@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -194,6 +195,14 @@ class _AuthorPageState extends State<AuthorPage> {
                           ),
                         ),
                       CatalogueAuthorDateEvidence(dateClaims),
+                      _AuthorDossierCard(
+                        authorName: widget.author.author,
+                        editions: [
+                          for (final w in works)
+                            for (final t in w.variants) t.info,
+                        ],
+                        forStore: storeBuild || (ShelfScope.maybeOf(context)?.forStore ?? false),
+                      ),
                       if (works.length > 12)
                         TextField(
                           onChanged: (text) => setState(() => _query = text),
@@ -290,6 +299,10 @@ class _WorkPageState extends State<WorkPage> {
                 .map((t) => t.info),
             forStore: storeBuild || shelf.forStore,
           ),
+        ),
+        _EditionDossierCard(
+          editions: [for (final t in work.variants) t.info],
+          forStore: storeBuild || shelf.forStore,
         ),
         WorkTexts(work),
         if (_related case final related?)
@@ -625,6 +638,322 @@ class _ReceptionLinksSection extends StatelessWidget {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+Future<Map<String, Pack>> _loadInstalledPacks(Shelf? shelf, Iterable<PackInfo> editions) async {
+  if (shelf == null) return const {};
+  final out = <String, Pack>{};
+  for (final info in editions) {
+    if (!shelf.has(info.id) || out.containsKey(info.id)) continue;
+    try {
+      out[info.id] = await shelf.open(info.id);
+    } on Object {
+      // Unreadable or partially installed pack stays unmeasured.
+    }
+  }
+  return out;
+}
+
+/// Compact collapsible author scholarly dossier (`CAT-04`).
+class _AuthorDossierCard extends StatefulWidget {
+  const _AuthorDossierCard({
+    required this.authorName,
+    required this.editions,
+    required this.forStore,
+  });
+
+  final String authorName;
+  final List<PackInfo> editions;
+  final bool forStore;
+
+  @override
+  State<_AuthorDossierCard> createState() => _AuthorDossierCardState();
+}
+
+class _AuthorDossierCardState extends State<_AuthorDossierCard> {
+  bool _expanded = false;
+  Future<Map<String, Pack>>? _packsFuture;
+  Shelf? _shelf;
+
+  void _ensureLoaded(Shelf? shelf) {
+    if (!_expanded) return;
+    if (_packsFuture != null && identical(_shelf, shelf)) return;
+    _shelf = shelf;
+    _packsFuture = _loadInstalledPacks(shelf, widget.editions);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.editions.isEmpty) return const SizedBox.shrink();
+    final shelf = ShelfScope.maybeOf(context);
+    _ensureLoaded(shelf);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        key: const ValueKey('author-dossier-card'),
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          dense: true,
+          initiallyExpanded: _expanded,
+          onExpansionChanged: (v) => setState(() {
+            _expanded = v;
+            if (v) _ensureLoaded(shelf);
+          }),
+          title: Text(
+            tr('Author dossier'),
+            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
+          children: [
+            FutureBuilder<Map<String, Pack>>(
+              future: _packsFuture,
+              builder: (context, snap) {
+                final dossier = buildAuthorDossier(
+                  authorName: widget.authorName,
+                  editions: widget.editions,
+                  installedPacks: snap.data ?? const {},
+                  forStore: widget.forStore,
+                );
+                final agg = dossier.aggregation;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        Text(
+                          '${tr('Distinct works')}: ${agg.distinctWorkCount}',
+                          style: textTheme.bodySmall,
+                        ),
+                        Text(
+                          '${tr('Originals')}: ${agg.originalEditionCount}',
+                          style: textTheme.bodySmall,
+                        ),
+                        Text(
+                          '${tr('Translations')}: ${agg.translationEditionCount}',
+                          style: textTheme.bodySmall,
+                        ),
+                        Text(
+                          '${tr('Excerpts')}: ${agg.excerptEditionCount}',
+                          style: textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        Text(
+                          '${tr('Installed')}: ${agg.installedEditionCount}/${agg.totalEditionCount}',
+                          style: textTheme.bodySmall,
+                        ),
+                        if (agg.measuredTokenCount case final tokens?)
+                          Text(
+                            '${tr('Measured tokens')}: $tokens'
+                            '${agg.tokenCountPartial ? ' (${tr('Partial')})' : ''}',
+                            style: textTheme.bodySmall,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    if (dossier.verifiedSourceIds.isEmpty)
+                      Text(
+                        tr('No verified external source ID'),
+                        style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                      )
+                    else
+                      Text(
+                        '${tr('Verified source IDs')}: '
+                        '${dossier.verifiedSourceIds.take(4).map((s) => s.display).join(' · ')}',
+                        style: textTheme.bodySmall,
+                      ),
+                    const SizedBox(height: 6),
+                    ActionChip(
+                      key: const ValueKey('copy-author-deep-link'),
+                      visualDensity: VisualDensity.compact,
+                      avatar: const Icon(Icons.link, size: 16),
+                      label: Text(tr('Copy deep link')),
+                      onPressed: () async {
+                        await Clipboard.setData(ClipboardData(text: dossier.deepLink));
+                        shelf?.notices.say(tr('Deep link copied'));
+                      },
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact collapsible edition technical dossier (`CAT-04`).
+class _EditionDossierCard extends StatefulWidget {
+  const _EditionDossierCard({required this.editions, required this.forStore});
+
+  final List<PackInfo> editions;
+  final bool forStore;
+
+  @override
+  State<_EditionDossierCard> createState() => _EditionDossierCardState();
+}
+
+class _EditionDossierCardState extends State<_EditionDossierCard> {
+  bool _expanded = false;
+  Future<Map<String, Pack>>? _packsFuture;
+  Shelf? _shelf;
+
+  void _ensureLoaded(Shelf? shelf) {
+    if (!_expanded) return;
+    if (_packsFuture != null && identical(_shelf, shelf)) return;
+    _shelf = shelf;
+    _packsFuture = _loadInstalledPacks(shelf, widget.editions);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = [
+      for (final info in widget.editions)
+        if (info.licence.availableInCorpus(forStore: widget.forStore)) info,
+    ];
+    if (visible.isEmpty) return const SizedBox.shrink();
+    final shelf = ShelfScope.maybeOf(context);
+    _ensureLoaded(shelf);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 4),
+      child: Material(
+        key: const ValueKey('edition-dossier-card'),
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          dense: true,
+          initiallyExpanded: _expanded,
+          onExpansionChanged: (v) => setState(() {
+            _expanded = v;
+            if (v) _ensureLoaded(shelf);
+          }),
+          title: Text(
+            tr('Edition dossier'),
+            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
+          children: [
+            FutureBuilder<Map<String, Pack>>(
+              future: _packsFuture,
+              builder: (context, snap) {
+                final opened = snap.data ?? const <String, Pack>{};
+                final dossiers = [
+                  for (final info in visible)
+                    ?buildEditionDossier(info, pack: opened[info.id], forStore: widget.forStore),
+                ];
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (idx, d) in dossiers.indexed) ...[
+                      if (idx > 0) const Divider(height: 16),
+                      Text(
+                        '${d.title} (${d.packId} · ${d.language} · ${d.licence})',
+                        style: textTheme.labelMedium,
+                      ),
+                      if (d.originalTitle case final orig?)
+                        Text('${tr('Original title')}: $orig', style: textTheme.bodySmall),
+                      if (d.sourceRelease case final rel?)
+                        Text('${tr('Source release')}: $rel', style: textTheme.bodySmall),
+                      Text(
+                        d.verifiedSourceIds.isEmpty
+                            ? tr('No verified external source ID')
+                            : '${tr('Verified source IDs')}: '
+                                  '${d.verifiedSourceIds.map((s) => s.display).join(' · ')}',
+                        style: textTheme.bodySmall,
+                      ),
+                      if (d.imprint.editors.isNotEmpty)
+                        Text(
+                          '${tr('Editors')}: ${d.imprint.editors.join(', ')}',
+                          style: textTheme.bodySmall,
+                        ),
+                      if (d.imprint.translators.isNotEmpty)
+                        Text(
+                          '${tr('Translators')}: ${d.imprint.translators.join(', ')}',
+                          style: textTheme.bodySmall,
+                        ),
+                      if (d.imprint.editionLabel case final edLabel?)
+                        Text('${tr('Imprint')}: $edLabel', style: textTheme.bodySmall),
+                      if (d.metrics.installed)
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 4,
+                          children: [
+                            Text(
+                              '${tr('Tokens')}: ${d.metrics.tokenCount}',
+                              style: textTheme.bodySmall,
+                            ),
+                            Text(
+                              '${tr('Passages')}: ${d.metrics.passageCount}',
+                              style: textTheme.bodySmall,
+                            ),
+                            Text(
+                              '${tr('Printed pages')}: '
+                              '${d.metrics.printedPageCount?.toString() ?? tr('Unverified')}',
+                              style: textTheme.bodySmall,
+                            ),
+                            Text(
+                              '${tr('Indexed pages')}: ${d.metrics.indexedPageCount ?? 0}',
+                              style: textTheme.bodySmall,
+                            ),
+                          ],
+                        )
+                      else
+                        Text(
+                          tr('Not installed'),
+                          style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      if (d.metrics.qualityFlags.isNotEmpty)
+                        Text(
+                          '${tr('Quality and verification notes')}: '
+                          '${d.metrics.qualityFlags.join(' · ')}',
+                          style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      const SizedBox(height: 4),
+                      ActionChip(
+                        key: ValueKey('copy-deep-link-${d.packId}'),
+                        visualDensity: VisualDensity.compact,
+                        avatar: const Icon(Icons.link, size: 16),
+                        label: Text(tr('Copy deep link')),
+                        onPressed: () async {
+                          final link = d.firstPassageDeepLink ?? d.deepLink;
+                          await Clipboard.setData(ClipboardData(text: link));
+                          shelf?.notices.say(tr('Deep link copied'));
+                        },
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

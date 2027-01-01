@@ -34,6 +34,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-10 Variant passage researcher (structured retrieval candidates & benchmarks).**
+  - Added [`variant_passage_researcher.dart`](../packages/folio_core/lib/src/variant_passage_researcher.dart)
+    (`VariantPassageQuery`, `VariantPassageQuery.fromSelection`, `VariantQueryTerm`,
+    `VariantPassageCandidate`, `VariantSearchReport`, `searchVariantPassages`,
+    `evaluateVariantResearcher`) supporting required/optional term slots, synonym/reading
+    alternatives, `surface`/`lemma`/`root` layers with explicit missing-layer warnings, Arabic
+    clitic-aware matching, minimum term coverage, token window width, `unordered`/`ordered`
+    constraints, and optional cross-passage spans, linking exact `[startToken, endToken)` source
+    spans and tagging every hit as an unreviewed retrieval candidate (`QuotationReviewStatus.candidate`)
+    with transparent score breakdowns (benchmarked for precision/recall and boundary behavior on
+    independent Arabic quotation and historical-translation fixtures in
+    [`variant_passage_researcher_test.dart`](../packages/folio_core/test/variant_passage_researcher_test.dart)).
+  - Registered `variant-passages` / `research_variant_passages` (supporting `scope:<name|facet-expr>`)
+    in [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart)
+    (tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    selection-seeded `Research variants` dialog (`_VariantPassageResearchDialog`) to
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **Crisp Diacritics `Polytonic Gentium 6.109` pin.**
   - Pinned `Polytonic Gentium 6.109` (`fdbe3e31...` from `CrispStrobe/crisp-diacritics` `c1bdf313` / `v0.3.3`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-2` obligatory partial-word Ancient Greek phonological rules (`οὔ` before punctuation, orthotone `ἔστι(ν)` after `εἰ`/`καί`/`ὡς`, proclitic acutes before unaccented enclitics, paroxytone + disyllabic `ἐστί(ν)`/`εἰσί(ν)` retention, and circumflex/precomposed-accent `Pass 5B-0` recognition; `95.12%` precision across 37 editions, `0` `ss08` / SBLGNT / UD regressions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
 
@@ -308,7 +328,7 @@ Completed plan items and lanes, newest first.
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
 - **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
-  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 160 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci` resolved to `SCH-04` works (`resolveLocusWorkId`) and `SCH-10` reception chains (`ReceptionGraph.linksForConcept`), Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and clickable loci, reception chips, Work Concept Index (`Concepts in this text`), cross-work Compare fallback, and Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 180 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci` resolved to `SCH-04` works (`resolveLocusWorkId`) and `SCH-10` reception chains (`ReceptionGraph.linksForConcept`), Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), cross-corpus subcorpus profiling integrated with `CAT-07` `SearchScope` (`profileCorpus`, `exportCorpusProfileTsv`, `folio terms --text=scope:<name|facet-expr>|all|id1,id2`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and clickable loci, reception chips, saved `SearchScope` filter chips, Work Concept Index (`Concepts in this text`), cross-work Compare fallback, and Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
   - Expanded [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) (`SCH-04`) to 54 canonical cross-script authors and 77 canonical works spanning Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, English, German, and French with shared short-name collision guards.
   - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.
   - Expanded [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) across Islamic, Geniza (`CUL T-S`), Oriental, and European repositories, `ESTC`/`STC`/`CSEL`/`CCSL`/`CCCM`/`MGH` bibliographies, and `exportReconciliationTsv` (`folio shelfmarks --format=tsv`).

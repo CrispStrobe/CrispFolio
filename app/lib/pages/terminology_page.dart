@@ -36,6 +36,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   String? _selectedId;
   String? _domainFilter;
   String? _languageFilter;
+  String? _scopeId;
   TermReviewStatus? _statusFilter;
   bool _loading = false;
   List<TermAttestation> _extracted = const [];
@@ -166,20 +167,30 @@ class _TerminologyPageState extends State<TerminologyPage> {
     ];
   }
 
+  Set<String>? _activeScopeEditionIds(Shelf? shelf) {
+    if (_scopeId == null || shelf == null) return null;
+    final scope = shelf.searchScopes.scopeById(_scopeId!);
+    if (scope == null) return null;
+    return scope.resolve(shelf.packs).matchedIds.toSet();
+  }
+
   Future<void> _scan(TermConcept concept, TerminologyConcordance concordance) async {
-    if (_loadedForId == concept.id) return;
+    final scanKey = '${concept.id}|${_scopeId ?? ''}';
+    if (_loadedForId == scanKey) return;
     final generation = ++_scanGeneration;
-    _loadedForId = concept.id;
+    _loadedForId = scanKey;
     setState(() {
       _loading = true;
       _extracted = const [];
     });
     final shelf = ShelfScope.of(context);
+    final allowedIds = _activeScopeEditionIds(shelf);
     final langs = {for (final e in concept.expressions) e.language};
     final found = <TermAttestation>[];
     for (final info in shelf.packs) {
       if (!mounted || _scanGeneration != generation) return;
       if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
+      if (allowedIds != null && !allowedIds.contains(info.id)) continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
           (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
@@ -1080,19 +1091,21 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final concordance = _activeConcordance(context);
     final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
-    if (!_comparing &&
-        !_studying &&
-        !_indexing &&
-        selected != null &&
-        _loadedForId != selected.id) {
+    final scanKey = selected == null ? null : '${selected.id}|${_scopeId ?? ''}';
+    final scopes = shelf?.searchScopes.scopes ?? const <SearchScope>[];
+    final allowedIds = _activeScopeEditionIds(shelf);
+    if (!_comparing && !_studying && !_indexing && selected != null && _loadedForId != scanKey) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_scan(selected, concordance));
       });
     }
     final recorded = selected == null
         ? const <TermAttestation>[]
-        : concordance.attestationsFor(selected.id);
-    final extracted = selected != null && _loadedForId == selected.id
+        : [
+            for (final r in concordance.attestationsFor(selected.id))
+              if (allowedIds == null || allowedIds.contains(r.editionId)) r,
+          ];
+    final extracted = selected != null && _loadedForId == scanKey
         ? _extracted
         : const <TermAttestation>[];
     final recordedKeys = <(String, String)>{for (final r in recorded) (r.editionId, r.ref)};
@@ -1109,7 +1122,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 (a.language.startsWith('jrb') && _languageFilter == 'ar')))
           a,
     ];
-    final loading = _loading || (selected != null && _loadedForId != selected.id);
+    final loading = _loading || (selected != null && _loadedForId != scanKey);
     final showCards = selected != null && !loading && attestations.isNotEmpty;
     final domains = concordance.domains;
     final isCustom =
@@ -1415,6 +1428,39 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                       const SizedBox(height: 12),
                       Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
+                      if (scopes.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            FilterChip(
+                              key: const ValueKey('terminology-scope-all'),
+                              visualDensity: VisualDensity.compact,
+                              label: Text(tr('All')),
+                              selected: _scopeId == null,
+                              onSelected: (_) => setState(() {
+                                _scopeId = null;
+                                _loadedForId = null;
+                              }),
+                            ),
+                            for (final sc in scopes)
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 320),
+                                child: FilterChip(
+                                  key: ValueKey('terminology-scope-${sc.id}'),
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text('Scope: ${sc.name}', overflow: TextOverflow.ellipsis),
+                                  selected: _scopeId == sc.id,
+                                  onSelected: (on) => setState(() {
+                                    _scopeId = on ? sc.id : null;
+                                    _loadedForId = null;
+                                  }),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                       if (allAttestations.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Wrap(

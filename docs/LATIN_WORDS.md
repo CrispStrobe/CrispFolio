@@ -18,6 +18,12 @@ to use it for that occurrence. Undo returns it to automatic suggestions.
 Switching dictionaries keeps your choices while the passage stays open.
 Changing the grammatical reading clears that word’s choice.
 
+When a word could belong to different dictionary entries, use **Reading**
+to choose the analysis before asking for a contextual meaning. For example,
+*legi* can belong to the verb *lego* or the noun *lex*. If you run **Syntax**,
+Folio can use a matching word class to narrow the request to a single lemma.
+Hiding syntax removes that evidence. An explicit reading takes priority.
+
 Lookup works offline. The optional model skips manually glossed targets.
 It can still receive the surrounding sentence when you request analysis.
 Edition glosses stay read-only. Reimport a private TEI dictionary to enable

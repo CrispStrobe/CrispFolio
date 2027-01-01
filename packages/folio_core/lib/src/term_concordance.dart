@@ -703,6 +703,113 @@ class TerminologyConcordance {
   List<ConceptCoOccurrence> conceptCoOccurrences(Pack pack, {int limit = 25, int maxRefs = 5}) =>
       profileWork(pack, maxRefsPerConcept: maxRefs).coOccurrences.take(limit).toList();
 
+  /// Aggregates philosophical concept frequencies, language coverage, domain
+  /// distribution, and co-occurring concept clusters across a multilingual
+  /// subcorpus [packs] (`SCH-03 × CAT-07`).
+  CorpusTermProfile profileCorpus(List<Pack> packs, {int maxRefsPerConcept = 5}) {
+    final editionIds = <String>[];
+    final languages = <String>{};
+    var totalPassages = 0;
+    var passagesWithTerms = 0;
+
+    final labelById = <String, String>{};
+    final domainById = <String, String>{};
+    final totalByConcept = <String, int>{};
+    final countByEdition = <String, Map<String, int>>{};
+    final langsByConcept = <String, Set<String>>{};
+    final formsByConceptLang = <String, Map<String, Set<String>>>{};
+    final domainCounts = <String, int>{};
+
+    final pairCounts = <String, int>{};
+    final pairLabels = <String, (String, String, String, String)>{};
+    final pairRefs = <String, List<String>>{};
+
+    for (final pack in packs) {
+      final wp = profileWork(pack, maxRefsPerConcept: maxRefsPerConcept);
+      editionIds.add(wp.editionId);
+      if (wp.language.isNotEmpty) languages.add(wp.language);
+      totalPassages += wp.totalPassages;
+      passagesWithTerms += wp.passagesWithTerms;
+      for (final MapEntry(key: dom, value: count) in wp.domainCounts.entries) {
+        domainCounts[dom] = (domainCounts[dom] ?? 0) + count;
+      }
+      for (final e in wp.entries) {
+        labelById[e.conceptId] = e.label;
+        domainById[e.conceptId] = e.domain;
+        totalByConcept[e.conceptId] = (totalByConcept[e.conceptId] ?? 0) + e.passageCount;
+        (countByEdition[e.conceptId] ??= <String, int>{})[wp.editionId] = e.passageCount;
+        if (wp.language.isNotEmpty) {
+          (langsByConcept[e.conceptId] ??= <String>{}).add(wp.language);
+          final langForms = (formsByConceptLang[e.conceptId] ??= <String, Set<String>>{});
+          (langForms[wp.language] ??= <String>{}).addAll(e.matchedForms);
+        }
+      }
+      for (final co in wp.coOccurrences) {
+        final key = '${co.firstConceptId}|${co.secondConceptId}';
+        pairCounts[key] = (pairCounts[key] ?? 0) + co.sharedPassageCount;
+        pairLabels[key] = (co.firstConceptId, co.firstLabel, co.secondConceptId, co.secondLabel);
+        final refs = pairRefs.putIfAbsent(key, () => <String>[]);
+        for (final r in co.sampleRefs) {
+          if (refs.length >= maxRefsPerConcept) break;
+          refs.add('${wp.editionId}:$r');
+        }
+      }
+    }
+
+    final entries = <CorpusTermProfileEntry>[
+      for (final id in totalByConcept.keys)
+        CorpusTermProfileEntry(
+          conceptId: id,
+          label: labelById[id]!,
+          domain: domainById[id]!,
+          workCount: countByEdition[id]!.length,
+          totalPassageCount: totalByConcept[id]!,
+          languages: (langsByConcept[id] ?? const <String>{}).toList()..sort(),
+          passageCountByEdition: Map<String, int>.unmodifiable(countByEdition[id]!),
+          formsByLanguage: {
+            for (final MapEntry(key: l, value: fs)
+                in (formsByConceptLang[id] ?? const <String, Set<String>>{}).entries)
+              l: fs.toList(),
+          },
+        ),
+    ];
+    entries.sort((a, b) {
+      final wCmp = b.workCount.compareTo(a.workCount);
+      if (wCmp != 0) return wCmp;
+      final pCmp = b.totalPassageCount.compareTo(a.totalPassageCount);
+      return pCmp != 0 ? pCmp : a.label.compareTo(b.label);
+    });
+
+    final coOccurrences = <ConceptCoOccurrence>[
+      for (final MapEntry(key: key, value: count) in pairCounts.entries)
+        ConceptCoOccurrence(
+          firstConceptId: pairLabels[key]!.$1,
+          firstLabel: pairLabels[key]!.$2,
+          secondConceptId: pairLabels[key]!.$3,
+          secondLabel: pairLabels[key]!.$4,
+          sharedPassageCount: count,
+          sampleRefs: pairRefs[key] ?? const [],
+        ),
+    ];
+    coOccurrences.sort((a, b) {
+      final cmp = b.sharedPassageCount.compareTo(a.sharedPassageCount);
+      if (cmp != 0) return cmp;
+      final c1 = a.firstLabel.compareTo(b.firstLabel);
+      return c1 != 0 ? c1 : a.secondLabel.compareTo(b.secondLabel);
+    });
+
+    final sortedLangs = languages.toList()..sort();
+    return CorpusTermProfile(
+      editionIds: List<String>.unmodifiable(editionIds),
+      languages: List<String>.unmodifiable(sortedLangs),
+      totalPassages: totalPassages,
+      passagesWithTerms: passagesWithTerms,
+      domainCounts: Map<String, int>.unmodifiable(domainCounts),
+      entries: List<CorpusTermProfileEntry>.unmodifiable(entries),
+      coOccurrences: List<ConceptCoOccurrence>.unmodifiable(coOccurrences.take(25).toList()),
+    );
+  }
+
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
   List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
@@ -1569,6 +1676,100 @@ String exportWorkComparisonTsv(WorkTermProfileComparison cmp) {
         '${e.passageCount}',
         '',
         _tsvCell(e.matchedForms.join('; ')),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Aggregated statistics for one philosophical concept across a multilingual
+/// subcorpus (`SCH-03 × CAT-07`).
+class CorpusTermProfileEntry {
+  const CorpusTermProfileEntry({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.workCount,
+    required this.totalPassageCount,
+    required this.languages,
+    required this.passageCountByEdition,
+    required this.formsByLanguage,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final int workCount;
+  final int totalPassageCount;
+  final List<String> languages;
+  final Map<String, int> passageCountByEdition;
+  final Map<String, List<String>> formsByLanguage;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    'workCount': workCount,
+    'totalPassageCount': totalPassageCount,
+    'languages': languages,
+    'passageCountByEdition': passageCountByEdition,
+    'formsByLanguage': formsByLanguage,
+  };
+}
+
+/// Cross-corpus philosophical concept profile spanning multiple editions and
+/// languages (`SCH-03 × CAT-07`).
+class CorpusTermProfile {
+  const CorpusTermProfile({
+    required this.editionIds,
+    required this.languages,
+    required this.totalPassages,
+    required this.passagesWithTerms,
+    required this.domainCounts,
+    required this.entries,
+    this.coOccurrences = const [],
+  });
+
+  final List<String> editionIds;
+  final List<String> languages;
+  final int totalPassages;
+  final int passagesWithTerms;
+  final Map<String, int> domainCounts;
+  final List<CorpusTermProfileEntry> entries;
+  final List<ConceptCoOccurrence> coOccurrences;
+
+  Map<String, Object?> toJson() => {
+    'editionIds': editionIds,
+    'editionCount': editionIds.length,
+    'languages': languages,
+    'totalPassages': totalPassages,
+    'passagesWithTerms': passagesWithTerms,
+    'domainCounts': domainCounts,
+    'entries': [for (final e in entries) e.toJson()],
+    if (coOccurrences.isNotEmpty) 'coOccurrences': [for (final c in coOccurrences) c.toJson()],
+  };
+}
+
+/// Serializes a [CorpusTermProfile] to UTF-8 TSV (`SCH-03 × CAT-07`).
+String exportCorpusProfileTsv(CorpusTermProfile profile) {
+  final out = StringBuffer(
+    'concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\tcounts_by_edition\tforms_by_language\n',
+  );
+  for (final e in profile.entries) {
+    final byEd = e.passageCountByEdition.entries.map((kv) => '${kv.key}=${kv.value}').join('; ');
+    final byLang = e.formsByLanguage.entries
+        .map((kv) => '${kv.key}: ${kv.value.join(', ')}')
+        .join(' | ');
+    out.writeln(
+      [
+        _tsvCell(e.conceptId),
+        _tsvCell(e.label),
+        _tsvCell(e.domain),
+        '${e.workCount}',
+        '${e.totalPassageCount}',
+        _tsvCell(e.languages.join(', ')),
+        _tsvCell(byEd),
+        _tsvCell(byLang),
       ].join('\t'),
     );
   }
