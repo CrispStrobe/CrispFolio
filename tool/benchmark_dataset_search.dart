@@ -23,6 +23,14 @@ Future<void> main(List<String> args) async {
   final parsed = clock.elapsedMicroseconds;
   final index = WorkSearchIndex(works);
   final indexed = clock.elapsedMicroseconds;
+  final authorClock = Stopwatch()..start();
+  final firstAuthor = index.search('Alfarabi').toList();
+  final firstAuthorMicros = authorClock.elapsedMicroseconds;
+  if (firstAuthor.isEmpty) throw StateError('No works for Alfarabi');
+  final keywordClock = Stopwatch()..start();
+  final firstKeyword = index.search('De intellectu').toList();
+  final firstKeywordMicros = keywordClock.elapsedMicroseconds;
+  if (firstKeyword.isEmpty) throw StateError('No works for De intellectu');
   const queries = [
     'Alfarabi',
     'al-Fārābī',
@@ -81,7 +89,9 @@ Future<void> main(List<String> args) async {
       'readerRows': works.length,
       'decompressMs': decompressed / 1000,
       'parseMs': (parsed - decompressed) / 1000,
-      'indexConstructionMs': (indexed - parsed) / 1000,
+      'authorityIndexConstructionMs': (indexed - parsed) / 1000,
+      'coldAuthorQueryMs': firstAuthorMicros / 1000,
+      'coldKeywordQueryMs': firstKeywordMicros / 1000,
       'warmQueryP50Ms': percentile(.50) / 1000,
       'warmQueryP95Ms': percentile(.95) / 1000,
       'warmQueryMaxMs': times.last / 1000,

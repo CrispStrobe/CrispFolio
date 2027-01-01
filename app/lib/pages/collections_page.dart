@@ -297,6 +297,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
   static bool _matchesQueryInfo(PackInfo info, String query) {
     final q = query.trim();
     if (q.isEmpty) return true;
+    if (catalogueSearchAuthority(q) case final authority?) {
+      return matchesCatalogueAuthority(info.author ?? '', authority);
+    }
     final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
     String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
     final words = [
@@ -703,8 +706,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
       return query.every((w) => hay.contains(' $w'));
     }
 
-    // Editions and ids are known to the lists only.
-    final ids = query.isEmpty
+    final authority = catalogueSearchAuthority(_query);
+    // Editions and ids are known to the lists only. An exact reviewed author
+    // query is an identity lookup, so title/translator substring hits do not apply.
+    final ids = query.isEmpty || authority != null
         ? const <String>{}
         : {
             for (final e in catEntries)
@@ -724,6 +729,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final parts = <CorpusText>[];
     for (final a in corpus.authors) {
       final name = shownAuthor(a.author);
+      if (authority != null && !matchesCatalogueAuthority(a.author, authority)) continue;
       if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
       // The work itself stays whole: its other languages are what readers want next.
       final fitting = filtered
@@ -742,6 +748,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       if (_group == _CatalogueGroup.work) {
         for (final w in fitting.works) {
           if (query.isEmpty ||
+              authority != null ||
               names('$known ${w.title} ${w.shownTitle}') ||
               w.translators.any(names) ||
               w.variants.any(
@@ -756,9 +763,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
         continue;
       }
-      final itself = query.isEmpty || a.author.isNotEmpty && names(known);
+      final itself = query.isEmpty || authority != null || a.author.isNotEmpty && names(known);
       if (itself) authors.add(fitting);
-      if (query.isEmpty) continue;
+      if (query.isEmpty || authority != null) continue;
       for (final w in fitting.works) {
         if (itself
             ? names(w.shownTitle)
@@ -1067,7 +1074,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
       return query.every((w) => hay.contains(' $w'));
     }
 
-    final ids = query.isEmpty
+    final authority = catalogueSearchAuthority(_query);
+    final ids = query.isEmpty || authority != null
         ? const <String>{}
         : {
             for (final e in catEntries)
@@ -1076,9 +1084,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
               for (final w in indexes.search(c, works, _query)) w.id,
           };
     for (final a in corpus.authors) {
+      if (authority != null && !matchesCatalogueAuthority(a.author, authority)) continue;
       if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
       final known = '${a.author} ${shownAuthor(a.author)} ${a.spellings.join(' ')}';
-      final authorMatches = query.isEmpty || a.author.isNotEmpty && names(known);
+      final authorMatches =
+          query.isEmpty || authority != null || a.author.isNotEmpty && names(known);
       for (final w in a.works) {
         final matches =
             authorMatches ||

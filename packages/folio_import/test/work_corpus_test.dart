@@ -48,6 +48,13 @@ void main() {
     );
     expect(knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'), isNot('Ibn Rushd'));
     expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
+    final farabiAuthority = catalogueSearchAuthority('الفارابي')!;
+    final rushdAuthority = catalogueSearchAuthority('Ibn Rusd')!;
+    expect(matchesCatalogueAuthority('Alpharabius', farabiAuthority), isTrue);
+    expect(matchesCatalogueAuthority('anonymous (perhaps al-Fārābī)', farabiAuthority), isFalse);
+    expect(matchesCatalogueAuthority('Averroes', rushdAuthority), isTrue);
+    expect(matchesCatalogueAuthority('Abū Muḥammad ʿAbdallāh Ibn Rušd', rushdAuthority), isFalse);
+    expect(catalogueSearchAuthority('Ibn Ezra'), isNull);
     final all = [for (final source in sources) ...await worksOf(source)];
     final search = WorkSearchIndex(all);
     for (final query in [
