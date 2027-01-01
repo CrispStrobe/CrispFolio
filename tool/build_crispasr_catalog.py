@@ -199,7 +199,25 @@ PIPER_REVIEWED = {'piper-en_GB-cori-medium-f16.gguf': {'url': 'https://huggingfa
                                      'license': 'MIT (upstream collection tag); CC-BY-4.0 dataset: MLS, SLR94',
                                      'languages': ['de']}}
 
+# The GGUF card omits the upstream v1.5 language table.
+# https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5
+MOSS_15 = 'ar cs da de el en es fa fi fr he hi hu it ja ko mk ms nl pl pt ro ru sv sw th tl tr vi yue zh'.split()
+TINY_VOCA = 'cstr/tiny-voca-GGUF/resolve/07a864d19b3adbe2b486c9d8602e40e2803f6510/'
+TINY_FILES = {
+    'tiny-voca-f16.gguf': (13222624, '1925f109f5be806c73bbdcc62768c97c9c9a2a2e2bcb22d068531fa2725b416e'),
+    'tiny-voca-f32.gguf': (22239776, '8cec8315fa61dc481e4b3eeb3ec987899308026d39af1043f54bb9c2022bf089'),
+    'tiny-voca-q4_0.gguf': (13589088, '74e38dc7eae86ba4cd79e4bb10ce88796ff6581c3287360df33289639dbbcd7b'),
+}
+
+
+def tiny_voca():
+    for name, (size, digest) in TINY_FILES.items():
+        yield dict(url=HF + TINY_VOCA + name, title=name, backend='tiny-voca', kind='tts',
+                   languages=['ar', 'en'], bytes=size, sha256=digest, license='apache-2.0')
+
+
 def records(cpp, weaver):
+    yield from tiny_voca()
     # The upstream collection tag does not express per-voice training rights.
     # Only the exact, source-bound December conversions are offered. Do not
     # permit a refreshed repo listing to introduce an unreviewed voice.
@@ -246,6 +264,11 @@ def resolve(row, repos):
             row['sha256'] = digest
     card = hf.get('cardData') or {}
     tags = languages(row['backend'], path, card)
+    if repo == 'cstr/moss-tts-v1.5-GGUF' and row['kind'] == 'tts':
+        row['languages'] = MOSS_15.copy()
+    if repo == 'cstr/qwen3-tts-1.7b-customvoice-GGUF' and row['kind'] == 'tts':
+        # https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+        row['languages'] = sorted(set(row['languages'] or tags) | {'ru'})
     if row['backend'] == 'vibevoice-tts':
         # The legacy Emma alias is the exact same English speaker as en-Emma_woman.
         if path.endswith('/vibevoice-voice-emma.gguf') or path == 'vibevoice-voice-emma.gguf':

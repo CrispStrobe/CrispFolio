@@ -2263,6 +2263,8 @@ const french = {
   "Export vocabulary TSV (Anki)": "Exporter le vocabulaire TSV (Anki)",
   "Enroll matching TSV vocabulary": "Inscrire le vocabulaire TSV correspondant",
   "Copy progress summary": "Copier le résumé de progression",
+  "Male voice": "Voix masculine",
+  "Female voice": "Voix féminine",
   "Device": "Appareil",
   "Download and play": "Télécharger et lire",
   "All speech synthesis models": "Tous les modèles de synthèse vocale",

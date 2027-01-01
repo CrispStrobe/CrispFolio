@@ -19,9 +19,9 @@ class SpeechManifestTest(unittest.TestCase):
         # These counts cover the complete pinned registry and catalogue union.
         rows = self.rows
         urls = [url for r in rows for url in (r['url'], *r.get('mirrors', []))]
-        self.assertEqual(len(urls), 701)
+        self.assertEqual(len(urls), 704)
         self.assertEqual(len(set(urls)), len(urls))
-        self.assertEqual(len(rows), 683)
+        self.assertEqual(len(rows), 686)
         self.assertEqual(len({r['sha256'] for r in rows}), len(rows))
         for url in urls:
             self.assertRegex(url, r'^https://(?:huggingface.co/.+/resolve|raw.githubusercontent.com/CrispStrobe/CrispASR)/[a-f0-9]{40}/')
@@ -33,6 +33,19 @@ class SpeechManifestTest(unittest.TestCase):
             self.assertIsInstance(row['license'], str)
             self.assertFalse(set(row['languages']) & {'jp', 'sp', 'kr'})
         self.assertTrue(any({'zh', 'yue'} <= set(r['languages']) for r in rows))
+
+    def test_synthesis_languages(self):
+        rows = [r for r in self.rows if r['kind'] == 'tts']
+        tiny = [r for r in rows if r['backend'] == 'tiny-voca']
+        self.assertEqual(len(tiny), 3)
+        self.assertTrue(all(r['languages'] == ['ar', 'en'] for r in tiny))
+        moss = next(r for r in rows if r['backend'] == 'moss-tts')
+        self.assertTrue({'ar', 'fa', 'he'} <= set(moss['languages']))
+        self.assertEqual(resolve(dict(moss, languages=[]), {})['languages'], moss['languages'])
+        for row in rows:
+            if '/qwen3-tts-1.7b-customvoice-GGUF/' in row['url']:
+                self.assertIn('ru', row['languages'])
+                self.assertNotIn('ar', row['languages'])
 
     def test_piper_exact_reviewed_payloads(self):
         rows = {r['url'].rsplit('/', 1)[-1]: r for r in self.rows if r['backend'] == 'piper'}

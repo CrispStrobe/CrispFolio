@@ -672,11 +672,11 @@ const _sharedWords = {
       '14516cb5bb1207cd0b02f5299eb4f4ef1c7d08d25858815123bc087b728dda79',
 };
 
-// Single-thread CrispASR build cd2f7810, artifact 18283155361, with the
+// Single-thread CrispASR build 9c105682, artifact 18397676727, with the
 // licence and notices from that revision. See app/web/crispasr/README.md.
 const _readerRuntime = {
   'app/web/crispasr/libwhisper.wasm':
-      'ee3a8cdd538b183f70dddac0a16846d1943f5c2366fdd7eaf3b1a3b9e9235161',
+      'ad7544fcc5fbf159587e240f3cdb1d29d4f2093b56c2712f1ee74b06c4c7587a',
   'app/web/crispasr/libwhisper.js':
       '12a304ed75098de3d7f8456f3e58bc98cabb1563ad44f2fe784bf160716ff3ff',
   'app/web/crispasr/LICENSE': 'aa918fb53ff1948e12cdae8136e045210fb6db222a1f6f0c14bad48e6de2100e',

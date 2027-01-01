@@ -57,15 +57,26 @@ class ReaderVoice {
   final Set<String> languages;
   final String name;
   bool supports(String tag) => languages.contains(assetLanguage(tag));
-  String get title => voice.backend == 'pokka-tts' ? name : 'Kokoro · $name';
+  String get title => voice.backend == 'kokoro' ? 'Kokoro · $name' : name;
   final SpeechAsset voice;
   final List<SpeechAsset> files;
   int missing(Set<String> installed) =>
       files.where((f) => !installed.contains(f.url)).fold<int>(0, (n, f) => n + f.bytes);
   String get key => 'folio:${voice.backend}:${voice.file}';
-  String label(Set<String> installed) {
+  Iterable<(String, String)> options(Set<String> installed) sync* {
+    if (voice.backend == 'tiny-voca') {
+      yield ('$key:arcs_male', label(installed, speaker: tr('Male voice')));
+      yield ('$key:arcs_female', label(installed, speaker: tr('Female voice')));
+    } else {
+      yield (key, label(installed));
+    }
+  }
+
+  String label(Set<String> installed, {String? speaker}) {
     final remaining = missing(installed);
-    return 'CrispASR · $title · ${remaining == 0 ? tr('Installed') : assetSize(remaining)}';
+    final size = remaining == 0 ? tr('Installed') : assetSize(remaining);
+    if (speaker != null) return '$title · $speaker · $size';
+    return 'CrispASR · $title · $size';
   }
 }
 
@@ -108,7 +119,20 @@ class SpeechAssets {
       result[voice.url] = ReaderVoice({language}, name, voice, files);
     }
     for (final model in byFile.values) {
-      if (model.backend != 'pokka-tts' || model.kind != 'tts') continue;
+      if (model.kind != 'tts') continue;
+      if (model.backend == 'tiny-voca') {
+        final tiny = RegExp(r'^tiny-voca-(f16|f32|q4_0)\.gguf$').firstMatch(model.file);
+        if (tiny != null) {
+          result[model.url] = ReaderVoice(
+            model.languages,
+            'Tiny-Voca · ${tiny[1]!.toUpperCase()}',
+            model,
+            [model],
+          );
+        }
+        continue;
+      }
+      if (model.backend != 'pokka-tts') continue;
       final match = RegExp(r'^pokka(-mini)?-(q4_k|q8_0|f16)\.gguf$').firstMatch(model.file);
       if (match == null) continue;
       final family = match[1] == null ? 'Pokka' : 'Pokka Mini';

@@ -14,7 +14,11 @@ const dispatch = new Function('importScripts','whisper_factory','fetch','caches'
   url => url === '../assets/assets/crispasr.json' ? new Response(catalog) : fetch(url),
   {open: async () => null}, message => { result = message; },
 );
-await dispatch({data: {language:'ar',backend:'pokka-tts',selected,text:'السَّلَامُ عَلَيْكُمْ.'}});
+const speaker = process.argv[3];
+const backend = selected.startsWith('chatterbox-') ? 'chatterbox'
+  : selected.startsWith('tiny-voca-') ? 'tiny-voca' : 'pokka-tts';
+await dispatch({data: {language:'ar',backend,selected,speaker,text:'السَّلَامُ عَلَيْكُمْ.'}});
 assert.ok(!result.error, result.error);
 assert.ok(result.rate > 0 && result.pcm.length > result.rate / 10);
-console.log(selected, result.pcm.length, 'samples at', result.rate, 'Hz');
+const hash = await crypto.subtle.digest('SHA-256',result.pcm);
+console.log(selected, speaker || backend, Buffer.from(hash).toString('hex').slice(0,16), result.pcm.length, 'samples at', result.rate, 'Hz');

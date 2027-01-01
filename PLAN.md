@@ -11,6 +11,10 @@ Active, scoped work ahead for CrispFolio.
 - Extend Arabic tables beyond the Munqidh candidates with separately reviewed classical forms and passive paradigms. Check new cells against independent examples.
 - Check stored WordNet versions in Downloads and offer an in-place upgrade for older packs without a sense index.
 - Extend read-aloud to native CrispASR sessions and verify additional voice and dictionary pairs against language-specific samples.
+  - Measure Chatterbox T3 and S3Gen separately on the native backend. Require audio within the playback timeout before enabling the model for reading.
+  - Benchmark native MOSS-TTS v1.5 with its codec for Arabic, Hebrew and Persian. Measure peak memory and first audio latency.
+  - Test Qwen3 CustomVoice with its matching codec and named speakers in supported languages.
+  - Verify a conversion of Audio8 Realistic Air with Arabic samples before listing it separately from the earlier 11-language model.
 
 
 - **Manual device & field checklists:** [`docs/PLAN.md`](docs/PLAN.md)
