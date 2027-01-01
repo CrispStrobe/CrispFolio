@@ -62,6 +62,7 @@ import '../parts/passage_text.dart';
 import '../parts/token_reveal.dart';
 import '../parts/read_aloud.dart';
 import '../parts/reader_bar.dart';
+import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../theme.dart';
 import '../words/words.dart';

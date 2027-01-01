@@ -402,6 +402,7 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
         autofocus: true,
         skipTraversal: true,
         child: Scaffold(
+          bottomNavigationBar: const StatusBar(),
           appBar: AppBar(
             title: Text(tr('Independent parallel panes')),
             actions: [
