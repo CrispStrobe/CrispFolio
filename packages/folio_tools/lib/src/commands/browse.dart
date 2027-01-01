@@ -86,8 +86,9 @@ Future<Json> _corpus(Library library, Json a) async {
     };
   }
   final found = _lookUp(corpus, words);
-  if (found.titled)
+  if (found.titled) {
     return {..._listed(library, found.works, texts, limit, open: true), ...availability};
+  }
   if (found.authors.length > 1) return {...authors(found.authors), ...availability};
   return {
     ..._listed(library, found.works, texts, limit),

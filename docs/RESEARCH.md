@@ -245,7 +245,7 @@ folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json -
 folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
 ```
 
-### Measure scale, cancellation parity & compare pinned runs (`STUDY-14`)
+### Measure scale, cancellation parity, and run-to-run diffs
 
 Run the multi-scale benchmark across distinct works (default `10k` and `100k`, or
 `100k` and `1M` tokens, or `--scales=installed`) to record cold/warm indexing,
@@ -277,7 +277,7 @@ folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --changed_only
 folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --format=verify   # exit code 2 on regressions
 ```
 
-### Fixed-review-budget reuse evaluation across strata (`STUDY-13`)
+### Fixed-review-budget reuse evaluation across strata
 
 Compare **lexical**, **exact-cosine semantic**, **indexed-HNSW semantic** (on the exact same vectors), **hybrid (RRF)**, and any pinned external baseline (such as a Passim export) on the same adjudicated cases across **Latin direct quotations**, **OCR noise**, **paraphrase**, **translated pairs**, **boilerplate**, **topical overlap**, and **shared sources**. Open **Text reuse → Fixed-Budget Reuse Evaluation** in the Reader App or run:
 
