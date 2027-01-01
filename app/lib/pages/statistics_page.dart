@@ -54,12 +54,26 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _showMetricCollocs = false;
   bool _showCa = false;
   CorrespondenceAnalysisResult? _ca;
+  bool _showTrends = false;
+  bool _trendsByPart = false;
+  final TextEditingController _trendsController = TextEditingController();
+  WordTrendsResult? _trends;
+  bool _showKeyness = false;
+  String? _keynessRefId;
+  bool _keynessLoading = false;
+  KeynessResult? _keyness;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
   @override
   void initState() {
     super.initState();
     _count();
+  }
+
+  @override
+  void dispose() {
+    _trendsController.dispose();
+    super.dispose();
   }
 
   List<int> _passagesOf(String part) {
@@ -136,6 +150,74 @@ class _StatisticsPageState extends State<StatisticsPage> {
       if (counts.isNotEmpty) table[_name(part)] = counts;
     }
     _ca = correspondenceAnalysis(table, dims: 2, maxColumns: 60);
+  }
+
+  void _computeTrends() {
+    if (_trendsController.text.trim().isEmpty && _frequent.isNotEmpty) {
+      _trendsController.text = _frequent.take(3).map((w) => w.word).join(', ');
+    }
+    final queries = _trendsController.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .take(4)
+        .toList();
+    if (queries.isEmpty) {
+      _trends = null;
+      return;
+    }
+    _trends = wordTrends(
+      [_pack],
+      queries,
+      segments: 8,
+      byPart: _trendsByPart && _parts.length >= 2,
+    );
+  }
+
+  Future<void> _computeKeyness(Shelf shelf, String refSpec) async {
+    setState(() {
+      _keynessRefId = refSpec;
+      _keynessLoading = true;
+      _error = null;
+    });
+    try {
+      final refPacks = <Pack>[];
+      var refLabel = refSpec;
+      if (refSpec.startsWith('scope:')) {
+        final scopeId = refSpec.substring('scope:'.length);
+        final scope = shelf.searchScopes.scopeById(scopeId);
+        if (scope != null) {
+          refLabel = 'Scope: ${scope.name}';
+          final lemmasById = {for (final item in shelf.items) item.info.id: item.lemmas};
+          final resolved = scope.resolve(shelf.packs, lemmasById: lemmasById);
+          for (final info in resolved.matched) {
+            if (info.id == _pack.info.id) continue;
+            refPacks.add(await shelf.openTransient(info.id));
+          }
+        }
+      } else {
+        final pack = await shelf.openTransient(refSpec);
+        refLabel = pack.info.shownTitle;
+        refPacks.add(pack);
+      }
+      if (!mounted || _keynessRefId != refSpec) return;
+      final targetSc = Subcorpus(_pack.info.shownTitle, [
+        SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag),
+      ]);
+      final refSc = Subcorpus.ofPacks(refLabel, refPacks);
+      final res = corpusKeyness(targetSc, refSc, limit: 25);
+      setState(() {
+        _keyness = res;
+        _keynessLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _keynessLoading = false;
+        });
+      }
+    }
   }
 
   List<PackInfo> _othersFor(List<ShelfItem> items) {
@@ -456,6 +538,50 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     onSelected: _compare,
                   ),
                 ],
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    FilterChip(
+                      label: const Text('Word trends'),
+                      selected: _showTrends,
+                      onSelected: (v) => setState(() {
+                        _showTrends = v;
+                        if (v) _computeTrends();
+                      }),
+                    ),
+                    if (others.isNotEmpty || ShelfScope.of(context).searchScopes.scopes.isNotEmpty)
+                      FilterChip(
+                        label: const Text('Keywords (G²)'),
+                        selected: _showKeyness,
+                        onSelected: (v) {
+                          setState(() => _showKeyness = v);
+                          if (v && _keyness == null && others.isNotEmpty) {
+                            unawaited(_computeKeyness(ShelfScope.of(context), others.first.id));
+                          }
+                        },
+                      ),
+                  ],
+                ),
+                if (_showTrends) ...[
+                  const SizedBox(height: 12),
+                  _WordTrendsCard(
+                    controller: _trendsController,
+                    result: _trends,
+                    canUseParts: _parts.length >= 2,
+                    byPart: _trendsByPart,
+                    onToggleByPart: (v) => setState(() {
+                      _trendsByPart = v;
+                      _computeTrends();
+                    }),
+                    onRun: () => setState(_computeTrends),
+                  ),
+                ],
+                if (_showKeyness) ...[
+                  const SizedBox(height: 12),
+                  _buildKeynessCard(context, ShelfScope.of(context), others, info),
+                ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
                 const SizedBox(height: 28),
@@ -475,6 +601,91 @@ class _StatisticsPageState extends State<StatisticsPage> {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildKeynessCard(
+    BuildContext context,
+    Shelf shelf,
+    List<PackInfo> others,
+    PackInfo info,
+  ) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final scopes = shelf.searchScopes.scopes;
+    final res = _keyness;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'Keywords & Specificities (G² / Log Ratio)',
+              'Compare this text against a reference edition or saved CAT-07 subcorpus.',
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final o in others.take(8))
+                  ChoiceChip(
+                    label: Text(o.shownTitle),
+                    selected: _keynessRefId == o.id,
+                    onSelected: (_) => unawaited(_computeKeyness(shelf, o.id)),
+                  ),
+                for (final sc in scopes)
+                  ChoiceChip(
+                    avatar: const Icon(Icons.filter_list, size: 16),
+                    label: Text('Scope: ${sc.name}'),
+                    selected: _keynessRefId == 'scope:${sc.id}',
+                    onSelected: (_) => unawaited(_computeKeyness(shelf, 'scope:${sc.id}')),
+                  ),
+              ],
+            ),
+            if (_keynessLoading) ...[
+              const SizedBox(height: 10),
+              const LinearProgressIndicator(),
+            ] else if (res != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                '${res.targetName} (${res.targetTokens} tok) vs ${res.referenceName} (${res.referenceTokens} tok)',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 6),
+              if (res.items.isEmpty)
+                const Text('No keywords above frequency threshold.')
+              else
+                for (final item in res.items.take(15))
+                  InkWell(
+                    onTap: () => _search(item.term),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              item.term,
+                              style: readingStyle(context, info.language, 16).copyWith(height: 1.2),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Text(
+                            '${item.targetCount}:${item.referenceCount} · '
+                            'G² ${item.logLikelihood >= 0 ? '+' : ''}${item.logLikelihood.toStringAsFixed(1)} · '
+                            'LR ${item.logRatio >= 0 ? '+' : ''}${item.logRatio.toStringAsFixed(1)}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: item.logLikelihood >= 0 ? colors.primary : colors.tertiary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+            ],
+          ],
         ),
       ),
     );
@@ -721,4 +932,208 @@ class _Row extends StatelessWidget {
       ),
     );
   }
+}
+
+class _WordTrendsCard extends StatelessWidget {
+  const _WordTrendsCard({
+    required this.controller,
+    required this.result,
+    required this.canUseParts,
+    required this.byPart,
+    required this.onToggleByPart,
+    required this.onRun,
+  });
+
+  final TextEditingController controller;
+  final WordTrendsResult? result;
+  final bool canUseParts;
+  final bool byPart;
+  final ValueChanged<bool> onToggleByPart;
+  final VoidCallback onRun;
+
+  static const _palette = [
+    Color(0xFF1B5E20),
+    Color(0xFF0D47A1),
+    Color(0xFFB71C1C),
+    Color(0xFFE65100),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final res = result;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'Word Trends (relative frequency per 10,000 words)',
+              'Enter comma-separated words or lemmas to compare their trajectories across segments.',
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SizedBox(
+                  width: 280,
+                  child: TextField(
+                    key: const ValueKey('word-trends-input'),
+                    controller: controller,
+                    decoration: const InputDecoration(
+                      labelText: 'Terms (comma-separated)',
+                      isDense: true,
+                    ),
+                    onSubmitted: (_) => onRun(),
+                  ),
+                ),
+                FilledButton(onPressed: onRun, child: const Text('Plot')),
+                if (canUseParts)
+                  FilterChip(
+                    label: const Text('By part'),
+                    selected: byPart,
+                    onSelected: onToggleByPart,
+                  ),
+              ],
+            ),
+            if (res != null && res.segmentLabels.isNotEmpty && res.series.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  for (var i = 0; i < res.series.length; i++)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: _palette[i % _palette.length],
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${res.series[i].query} (${res.series[i].totalCount})',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 200,
+                child: CustomPaint(
+                  painter: _WordTrendsPainter(
+                    result: res,
+                    palette: _palette,
+                    axisColor: colors.outlineVariant,
+                    textColor: colors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WordTrendsPainter extends CustomPainter {
+  _WordTrendsPainter({
+    required this.result,
+    required this.palette,
+    required this.axisColor,
+    required this.textColor,
+  });
+
+  final WordTrendsResult result;
+  final List<Color> palette;
+  final Color axisColor;
+  final Color textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const leftPad = 36.0;
+    const rightPad = 14.0;
+    const topPad = 12.0;
+    const bottomPad = 24.0;
+    final plotW = math.max(1.0, size.width - leftPad - rightPad);
+    final plotH = math.max(1.0, size.height - topPad - bottomPad);
+
+    final axisPaint = Paint()
+      ..color = axisColor
+      ..strokeWidth = 1;
+    canvas.drawLine(
+      Offset(leftPad, topPad + plotH),
+      Offset(leftPad + plotW, topPad + plotH),
+      axisPaint,
+    );
+    canvas.drawLine(Offset(leftPad, topPad), Offset(leftPad, topPad + plotH), axisPaint);
+
+    var maxY = 1.0;
+    for (final s in result.series) {
+      for (final v in s.relativePer10k) {
+        if (v > maxY) maxY = v;
+      }
+    }
+
+    final n = result.segmentLabels.length;
+    double xAt(int idx) => n <= 1 ? leftPad + plotW / 2 : leftPad + (idx / (n - 1)) * plotW;
+    double yAt(double val) => topPad + plotH - (val / maxY) * plotH;
+
+    // X-axis segment labels (spaced to avoid overlap).
+    final step = math.max(1, (n / 6).ceil());
+    for (var i = 0; i < n; i += step) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: result.segmentLabels[i],
+          style: TextStyle(color: textColor, fontSize: 10),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: 64);
+      tp.paint(canvas, Offset(xAt(i) - tp.width / 2, topPad + plotH + 4));
+    }
+
+    // Y-axis max label.
+    final maxTp = TextPainter(
+      text: TextSpan(
+        text: maxY.toStringAsFixed(0),
+        style: TextStyle(color: textColor, fontSize: 10),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    maxTp.paint(canvas, Offset(2, topPad - 4));
+
+    for (var si = 0; si < result.series.length; si++) {
+      final series = result.series[si];
+      final color = palette[si % palette.length];
+      final linePaint = Paint()
+        ..color = color
+        ..strokeWidth = 2.0
+        ..style = PaintingStyle.stroke;
+      final dotPaint = Paint()..color = color;
+      final path = Path();
+      for (var i = 0; i < series.relativePer10k.length; i++) {
+        final pt = Offset(xAt(i), yAt(series.relativePer10k[i]));
+        if (i == 0) {
+          path.moveTo(pt.dx, pt.dy);
+        } else {
+          path.lineTo(pt.dx, pt.dy);
+        }
+        canvas.drawCircle(pt, 3.0, dotPaint);
+      }
+      canvas.drawPath(path, linePaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _WordTrendsPainter old) => old.result != result;
 }

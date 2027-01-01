@@ -211,6 +211,32 @@ void main() {
 
     final agg = await cmd('aggregate')(folder, {'text': 'scope:latin-wits'});
     expect((agg['scope'] as Map)['scopeId'], 'latin-wits');
+
+    final key = await cmd('keyness')(folder, {'text': 'wit.a', 'reference': 'scope:latin-wits'});
+    expect(key['target'], 'wit.a');
+    expect(key['items'], isA<List<Object?>>());
+
+    final thes = await cmd('thesaurus')(folder, {'text': 'scope:latin-wits', 'word': 'mundus'});
+    expect(thes['word'], isNotEmpty);
+
+    final tr = await cmd('trends')(folder, {
+      'text': 'scope:latin-wits',
+      'words': 'deus,creo',
+      'segments': 3,
+    });
+    expect((tr['series'] as List), hasLength(2));
+
+    final corr = await cmd('correct-token')(folder, {
+      'text': 'wit.a',
+      'token': 1,
+      'lemma': 'optimus',
+      'pos': 'ADJ',
+      'relation': 'amod',
+    });
+    expect(corr['persisted'], isTrue);
+    expect(corr['lemma'], 'optimus');
+    final reloadedAfterEdit = await folder.open('wit.a');
+    expect(reloadedAfterEdit.layer('lemma')?.value(1), 'optimus');
     await folder.close();
   });
 }

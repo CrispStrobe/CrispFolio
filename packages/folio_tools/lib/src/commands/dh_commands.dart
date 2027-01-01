@@ -4,10 +4,14 @@ final List<Command> _dhCommands = [
   _sketchCommand,
   _sketchDiffCommand,
   _textometryCommand,
+  _keynessCommand,
+  _thesaurusCommand,
+  _trendsCommand,
   _reuseCommand,
   _collateMultiCommand,
   _stemmaCommand,
   _publishCommand,
+  _correctTokenCommand,
 ];
 
 const _sketchCommand = Command(
@@ -734,3 +738,287 @@ Future<Json> _publish(Library library, Json a) async {
 }
 
 String _showPublish(Json r) => r['output'] as String;
+
+// ---------------------------------------------------------------------------
+// Keyness / Specificities, Distributional Thesaurus, Word Trends & UD Edit
+// (DH-21, DH-23)
+// ---------------------------------------------------------------------------
+
+const _keynessCommand = Command(
+  'keyness',
+  'corpus_keyness',
+  'Compute AntConc-style keywords and TXM-style specificities (signed Dunning G², Hardie Log '
+      'Ratio, %DIFF, BIC) comparing a target text, TEI structure, or CAT-07 scope:<name> against '
+      'a reference corpus.',
+  [
+    Param('text', 'Target text ID(s), all, or scope:<name>', required: true),
+    Param('reference', 'Reference corpus ID(s), all, or scope:<name>', fallback: 'all'),
+    Param(
+      'structure',
+      'Optional TEI structural filter on target (e.g. quote, -quote, cit[type=biblical])',
+    ),
+    Param('sort', 'Ranking metric: ll, logratio, or pctdiff', fallback: 'll'),
+    Param('limit', 'Maximum keyword rows to return (up to 100)', type: 'integer', fallback: 30),
+  ],
+  _keyness,
+  _showKeyness,
+);
+
+Future<Json> _keyness(Library library, Json a) async {
+  final targetSpec = (a['text'] as String).trim();
+  final refSpec = (a['reference'] as String).trim();
+  final structure = (a['structure'] as String?)?.trim();
+  final sortStr = (a['sort'] as String).trim().toLowerCase();
+  final limit = a['limit'] as int;
+  if (limit < 1 || limit > 100) throw UserError('limit must be between 1 and 100');
+  final sortBy = switch (sortStr) {
+    'll' || 'g2' || 'loglikelihood' => KeynessSort.logLikelihood,
+    'logratio' || 'lr' => KeynessSort.logRatio,
+    'pctdiff' || 'percentdiff' => KeynessSort.percentDiff,
+    _ => throw UserError('Unknown sort "$sortStr": use ll, logratio, or pctdiff'),
+  };
+
+  final targetPacks = await _resolveTextPacks(library, targetSpec);
+  final refPacksAll = await _resolveTextPacks(library, refSpec);
+  // When comparing a subset against "all" without a TEI structure split, exclude
+  // the target packs from the reference pool when other texts are installed.
+  final targetIds = {for (final p in targetPacks) p.info.id};
+  final refPacks = (refSpec == 'all' && (structure == null || structure.isEmpty))
+      ? [
+          for (final p in refPacksAll)
+            if (!targetIds.contains(p.info.id)) p,
+        ]
+      : refPacksAll;
+  final effectiveRef = refPacks.isEmpty ? refPacksAll : refPacks;
+
+  final targetSc = Subcorpus.ofPacks(targetSpec, targetPacks, structure: structure);
+  final refSc = Subcorpus.ofPacks(refSpec, effectiveRef);
+  final res = corpusKeyness(targetSc, refSc, sortBy: sortBy, limit: limit);
+  return {
+    ...res.toJson(),
+    'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
+    'sources': [for (final p in targetPacks) _source(p.info)],
+  };
+}
+
+String _showKeyness(Json r) {
+  final items = _list(r, 'items');
+  final lines = <String>[
+    'Keyness: "${r['target']}" (${r['target_tokens']} tokens) vs "${r['reference']}" '
+        '(${r['reference_tokens']} tokens) · sorted by ${r['sort']}',
+  ];
+  if (items.isEmpty) {
+    lines.add('  (no keywords above threshold)');
+    return lines.join('\n');
+  }
+  for (final item in items) {
+    final ll = item['log_likelihood'] as num;
+    final sign = ll >= 0 ? '+' : '';
+    lines.add(
+      '  ${item['term']}: target=${item['target_count']} (${item['target_per_10k']}/10k) · '
+      'ref=${item['reference_count']} (${item['reference_per_10k']}/10k) · '
+      'G²=$sign$ll · LogRatio=${item['log_ratio']}',
+    );
+  }
+  return lines.join('\n');
+}
+
+const _thesaurusCommand = Command(
+  'thesaurus',
+  'word_thesaurus',
+  'Build a Sketch Engine-style distributional thesaurus for a target word or lemma by ranking '
+      'vocabulary items with the highest cosine similarity over shared dependency or collocate '
+      'profiles.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('word', 'Target word or lemma', required: true),
+    Param(
+      'window',
+      'Positional fallback window when syntax is absent',
+      type: 'integer',
+      fallback: 3,
+    ),
+    Param('limit', 'Maximum similar words to return (up to 50)', type: 'integer', fallback: 20),
+  ],
+  _thesaurus,
+  _showThesaurus,
+);
+
+Future<Json> _thesaurus(Library library, Json a) async {
+  final word = (a['word'] as String).trim();
+  final window = a['window'] as int;
+  final limit = a['limit'] as int;
+  if (word.isEmpty) throw UserError('Expected a target word or lemma');
+  if (window < 1 || window > 15) throw UserError('window must be between 1 and 15');
+  if (limit < 1 || limit > 50) throw UserError('limit must be between 1 and 50');
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = distributionalThesaurus(packs, word, window: window, limit: limit);
+  return {
+    ...res.toJson(),
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showThesaurus(Json r) {
+  final entries = _list(r, 'entries');
+  final mode = r['used_syntax'] == true ? 'dependency profiles' : 'positional collocate profiles';
+  final lines = <String>[
+    'Distributional Thesaurus for "${r['word']}" (${r['frequency']} occurrences · $mode)',
+  ];
+  if (entries.isEmpty) {
+    lines.add('  (no distributionally similar words found)');
+    return lines.join('\n');
+  }
+  for (final e in entries) {
+    final shared = ((e['shared_features'] as List?) ?? const []).take(3).join(', ');
+    lines.add(
+      '  ${e['word']} · sim=${e['similarity']} · freq=${e['frequency']}'
+      '${shared.isEmpty ? '' : ' · shared: $shared'}',
+    );
+  }
+  return lines.join('\n');
+}
+
+const _trendsCommand = Command(
+  'trends',
+  'word_trends',
+  'Compute Voyant-style relative-frequency trajectories across equal sequential segments or '
+      'structural parts for one or more comma-separated words or queries.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('words', 'Comma-separated target words, lemmas, or queries', required: true),
+    Param('segments', 'Number of sequential bins (2..50)', type: 'integer', fallback: 10),
+    Param('by_part', 'Use structural work parts instead of equal bins (no|yes)', fallback: 'no'),
+  ],
+  _trends,
+  _showTrends,
+);
+
+Future<Json> _trends(Library library, Json a) async {
+  final rawWords = (a['words'] as String)
+      .split(',')
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
+  if (rawWords.isEmpty) throw UserError('Expected at least one word or query');
+  final segments = a['segments'] as int;
+  if (segments < 1 || segments > 50) throw UserError('segments must be between 1 and 50');
+  final byPart = (a['by_part'] as String).trim().toLowerCase() == 'yes';
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = wordTrends(packs, rawWords, segments: segments, byPart: byPart);
+  return {
+    ...res.toJson(),
+    'by_part': byPart,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showTrends(Json r) {
+  final segs = _list(r, 'segments');
+  final series = _list(r, 'series');
+  final labels = [for (final s in segs) s['label']].join(' | ');
+  final lines = <String>['Word Trends (${segs.length} segments: $labels)'];
+  for (final s in series) {
+    final counts = (s['counts'] as List).join(', ');
+    final rel = (s['relative_per_10k'] as List).join(', ');
+    lines.add('  ${s['query']} (total ${s['total']}): counts=[$counts] · per10k=[$rel]');
+  }
+  return lines.join('\n');
+}
+
+const _correctTokenCommand = Command(
+  'correct-token',
+  'correct_ud_token',
+  'Inspect or manually correct Universal Dependencies fields (lemma, UPOS, XPOS, morph/FEATS, '
+      'head, relation/DEPREL, NER) on a single token in an installed text and persist the updated '
+      'pack with manual-correction provenance.',
+  [
+    _text,
+    Param('token', '0-based absolute token index inside the pack', type: 'integer', required: true),
+    Param('lemma', 'Optional corrected lemma'),
+    Param('pos', 'Optional corrected UPOS tag (e.g. NOUN, VERB, ADJ)'),
+    Param('xpos', 'Optional corrected language-specific POS tag'),
+    Param('morph', 'Optional corrected UD morphological features (e.g. Case=Nom|Number=Sing)'),
+    Param(
+      'head',
+      'Optional corrected 0-based head token index (-1 for sentence root)',
+      type: 'integer',
+    ),
+    Param('relation', 'Optional corrected UD dependency relation (e.g. nsubj, obj, root)'),
+    Param('ner', 'Optional corrected named-entity label'),
+  ],
+  _correctToken,
+  _showCorrectToken,
+);
+
+Future<Json> _correctToken(Library library, Json a) async {
+  final id = (a['text'] as String).trim();
+  final tokenIndex = a['token'] as int;
+  final pack = await library.open(id);
+  if (tokenIndex < 0 || tokenIndex >= pack.tokenCount) {
+    throw UserError('token $tokenIndex out of range 0..${pack.tokenCount - 1}');
+  }
+
+  final lemma = a['lemma'] as String?;
+  final pos = a['pos'] as String?;
+  final xpos = a['xpos'] as String?;
+  final morph = a['morph'] as String?;
+  final head = a['head'] as int?;
+  final relation = a['relation'] as String?;
+  final ner = a['ner'] as String?;
+
+  final hasEdit =
+      lemma != null ||
+      pos != null ||
+      xpos != null ||
+      morph != null ||
+      head != null ||
+      relation != null ||
+      ner != null;
+
+  var resultPack = pack;
+  var persisted = false;
+  if (hasEdit) {
+    final builder = correctTokenAnnotation(
+      pack,
+      tokenIndex,
+      lemma: lemma,
+      pos: pos,
+      xpos: xpos,
+      morph: morph,
+      head: head,
+      relation: relation,
+      ner: ner,
+    );
+    final bytes = builder.build();
+    resultPack = Pack.open(bytes);
+    if (library is WritableLibrary) {
+      await library.store(bytes);
+      persisted = true;
+    }
+  }
+
+  final snap = udTokenAt(resultPack, tokenIndex);
+  return {
+    'text': id,
+    'persisted': persisted,
+    'token': snap.token,
+    'surface': snap.text,
+    'lemma': snap.lemma,
+    'pos': snap.pos,
+    'xpos': snap.xpos,
+    'morph': snap.morph,
+    'head': snap.head,
+    'relation': snap.relation,
+    'ner': snap.ner,
+    'source': _source(resultPack.info),
+  };
+}
+
+String _showCorrectToken(Json r) =>
+    '${r['text']}#${r['token']} "${r['surface']}" · '
+    'lemma=${r['lemma']} · pos=${r['pos']} · morph=${r['morph']} · '
+    'head=${r['head'] ?? 'root'} · rel=${r['relation']}'
+    '${r['persisted'] == true ? ' (saved)' : ''}';

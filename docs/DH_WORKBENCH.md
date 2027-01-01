@@ -43,19 +43,23 @@ folio aggregate all --tag=cit --group-by=bibl/@corresp --format=markdown
 folio aggregate plato --tag=persName --group-by=@ref --format=csv
 ```
 
-### Textometry, Virtual Subcorpora, Word Sketches & Correspondence Analysis (`DH-03`)
+### Textometry, Keyness, Word Sketches, Thesaurus, Trends & Correspondence Analysis (`DH-03`, `DH-17`, `DH-21`, `DH-24`)
 - **Lexical richness & dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, and Gries's $DP$ across works, parts, reusable `CAT-07` named subcorpora (`scope:<name>`), or TEI structural subcorpora (`--structure=quote` / `--structure=-quote`).
 - **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
-- **Word Sketches, Sketch Diff & Collocation Networks (`folio sketch`, `folio sketch-diff`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words or subcorpora via `sketchDiff` (`deltaLogDice`), and builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`).
-- **Correspondence Analysis (`--ca=yes`):** Pure-Dart Jacobi SVD factorial coordinates across texts or parts.
+- **Keywords & Specificities (`folio keyness` / `corpus_keyness`):** AntConc/TXM-style subcorpus comparison using signed Dunning Log-Likelihood ($G^2$), Hardie's Log Ratio, %DIFF, and BIC (`scope:<name>` supported for both target and reference).
+- **Word Sketches, Sketch Diff, Collocation Networks & Distributional Thesaurus (`folio sketch`, `folio sketch-diff`, `folio thesaurus`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words via `sketchDiff` (`deltaLogDice`), builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`), and computes Sketch Engine–style **Distributional Thesaurus** similarity (`distributionalThesaurus`) over shared dependency or collocate profiles.
+- **Word Trends & Correspondence Analysis (`folio trends`, `--ca=yes`):** Voyant-style multi-series relative-frequency trajectories across equal sequential segments or structural parts (`wordTrends`), plus pure-Dart Jacobi SVD Correspondence Analysis coordinates.
 
 ```sh
 folio sketch scope:patristics deus --limit=15 --network=graphml
 folio sketch-diff sblgnt λόγος σοφία
+folio thesaurus scope:patristics mundus --limit=15
+folio keyness aug --reference=scope:chronicles --sort=ll
+folio trends aug deus,gratia,fides --segments=10
 folio textometry scope:patristics --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
-In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage` — including side-by-side **Sketch Diff** and a radial **Collocation Network** canvas with GraphML/DOT copy) and **Text reuse** (`ReusePage`).
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, a Voyant-style multi-series **Word trends** line chart, a **Keywords ($G^2$)** subcorpus comparison panel (supporting reference editions and saved `CAT-07` `Scope:` subcorpora), Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage` — including side-by-side **Sketch Diff**, tap-to-pivot **Distributional Thesaurus**, and a radial **Collocation Network** canvas with GraphML/DOT copy) and **Text reuse** (`ReusePage`).
 
 ---
 
@@ -74,21 +78,23 @@ folio reuse vul,aug,thom --mode=hybrid --feature=spelling --cluster=yes
 folio reuse thom --against=all --mode=verbatim --min-tokens=4
 ```
 
-In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts, choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe or **Copy CSV**, switch between tier-badged **Matches** and Passim-style **Clusters**, jump straight into `ReaderPage`, and click **Record fontium** on any match to persist a standoff `fontes` annotation (`addFontiumAnnotation`) directly onto the target pack's *apparatus fontium*.
+In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts (or tap a saved `CAT-07` `Scope:` chip), choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe or **Copy CSV**, switch between tier-badged **Matches** and Passim-style **Clusters**, jump straight into `ReaderPage`, and click **Record fontium** on any match to persist a standoff `fontes` annotation (`addFontiumAnnotation`) directly onto the target pack's *apparatus fontium*.
 
 ---
 
-## 3. Universal Dependencies, CoNLL-U & External NLP Bridges
+## 3. Universal Dependencies, CoNLL-U, Treebank Editing & External NLP Bridges
 
 *Interoperates cleanly with UDPipe, Stanza, spaCy, CLTK, and TreeTagger alongside CrispFolio's built-in `CrispNLP` and pure-Dart spaCy pipelines.*
 
 - **Lossless CoNLL-U Round-Trip (`DH-06`):** Maps `FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD` (canonical 0-based absolute token index, empty for root), `DEPREL` (`relation`), `SpaceAfter=No`, and `NER`/`Entity` cleanly to and from `Pack` layers.
 - **Linguistically Annotated TEI (`tei-ling`):** Exports `<w xml:id="..." lemma="..." pos="..." msd="..." ana="#deprel" corresp="#head">`.
 - **External Stdio NLP Bridge (`DH-07`, `DH-16`):** `folio tag-external` (backed by `runExternalConlluNlp`, with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`, or a custom `--cmd="..."`) pipes a pack's tokens as CoNLL-U to an external CLI tool, merges returned UD layers back onto the pack with `nlp-provenance` metadata, and saves the updated pack.
+- **Interactive UD Treebank Correction (`DH-23` / `DH-07`):** `folio correct-token` (`correct_ud_token` MCP tool) and the **Edit UD treebank** dialog inside the reader study pane (`WordDetails`) let scholars correct `lemma`, `UPOS`, `FEATS`, `HEAD`, `DEPREL`, and `NER` per token and persist provenance-tagged updates straight back into the `FOLIO1` pack for immediate CoNLL-U / `tei-ling` export.
 
 ```sh
 folio import treebank.conllu --id=my.tb --title="My Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
 folio tag-external my.tb --backend=udpipe --model=latin-perseus.udpipe
+folio correct-token my.tb --token=1 --lemma=optimus --pos=ADJ --relation=amod
 folio export my.tb --format=conllu --out=out.conllu
 folio export my.tb --format=tei-ling --out=out.xml
 ```
@@ -99,8 +105,8 @@ folio export my.tb --format=tei-ling --out=out.xml
 
 *Covers CollateX, Stemmaweb, SplitsTree/PAUP*, Classical Text Editor (CTE), and TEI Publisher workflows.*
 
-### Multi-Witness Variant-Graph Collation (`DH-08`, `DH-15`)
-`folio collate-multi` aligns 2 or more installed witnesses simultaneously into a variant graph with historical spelling normalization, editorial variant categorization (`orthographic`, `omission`, `addition`, `transposition`, `substantive`), and transposition detection:
+### Multi-Witness Variant-Graph Collation & GraphML Round-Trip (`DH-08`, `DH-15`, `DH-22`)
+`folio collate-multi` aligns 2 or more installed witnesses simultaneously into a variant graph with historical spelling normalization, editorial variant categorization (`orthographic`, `omission`, `addition`, `transposition`, `substantive`, `grammatical`, `lexical`, `nonsense`), transposition detection, and lossless CollateX/Stemmaweb GraphML import (`parseCollateGraphMl`):
 
 ```sh
 folio collate-multi wit.a,wit.b,wit.c,wit.d --format=tei
@@ -109,7 +115,7 @@ folio collate-multi wit.a,wit.b,wit.c --format=dot        # Graphviz DOT
 folio collate-multi wit.a,wit.b,wit.c --format=csv        # Alignment table CSV
 ```
 
-In the Flutter GUI, **Collate** (`CollationPage`) includes a **Multi-witness** mode where you can select additional installed witnesses, step through passages, filter by `VariantCategory` or variants-only, and copy TEI parallel-segmentation XML, GraphML, or CSV alignment tables directly.
+In the Flutter GUI, **Collate** (`CollationPage`) includes a **Multi-witness** mode where you can select additional installed witnesses, step through passages, filter by `VariantCategory` or variants-only, interactively reclassify any variation place's `VariantCategory`, toggle **Run stemma** (live Neighbor-Joining Newick + Fitch parsimony + Split Decomposition contamination check excluding orthographic variants), and copy TEI parallel-segmentation XML, GraphML, CSV, Newick, or NEXUS directly.
 
 ### Phylogenetic Stemmatology & Contamination Analysis (`DH-09`, `DH-19`)
 Complements CrispFolio's existing **CBGM** genealogy (`folio family`) with undirected phylogenetic methods that work even without manual editorial priority judgements and explicitly expose **manuscript contamination**:
@@ -151,8 +157,12 @@ Every CLI command is exposed identically over `folio mcp`:
 | `folio aggregate` | `aggregate_tei_structure` |
 | `folio sketch` | `word_sketch` |
 | `folio sketch-diff` | `word_sketch_diff` |
+| `folio thesaurus` | `word_thesaurus` |
+| `folio keyness` | `corpus_keyness` |
+| `folio trends` | `word_trends` |
 | `folio textometry` | `corpus_textometry` |
 | `folio reuse` | `corpus_text_reuse` |
+| `folio correct-token` | `correct_ud_token` |
 | `folio collate-multi` | `collate_multiple_witnesses` |
 | `folio stemma` | `witness_stemma` |
 | `folio publish` | `publish_critical_edition` |
