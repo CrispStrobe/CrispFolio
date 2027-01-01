@@ -44,6 +44,8 @@ The [Arabic Gazetteer v0.1.0](https://huggingface.co/datasets/Bayanat-Labs/arabi
 
 The [NoorGhateh public XML sample](https://zenodo.org/records/18138582) by Behrouz Minaei-Bidgoli is CC BY 4.0. It contains 313 written forms from a jurisprudence excerpt with 510 parsed morphemes. CrispEmbed reserves the sample for independent evaluation. It scores 261 byte-aligned words, with 145 annotated split words. The public file is a small reference for reviewing bound clitics and coarse morphology. The reader already offers the same title as `openiti-sharai` in the [OpenITI catalogue](OPENITI_READINGS.md). An edition overlap check found 51 normalized five-word windows shared with NoorGhateh, covering 103 of its 313 words. Treat the two sources as overlapping evidence. The reader's OpenITI witness remains CC BY-NC-SA 4.0. [CrispEmbed NoorGhateh benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-noorghateh/README.md)
 
+The [QCRI WikiNews reference](https://github.com/kdarwish/Farasa/tree/d1fa27050cee4af81b47b6f39ac671cefb22e049) supplies 18,300 manually segmented and tagged words. Its release specifies evaluation and allows copying and distribution. CrispEmbed reserves it for evaluation and retains 15,913 words after projection and overlap screening. The source noun tag covers both common and proper nouns. [CrispEmbed WikiNews benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-wikinews/README.md)
+
 ## Next candidates for evaluation
 
 | Source | Terms and intended use |
