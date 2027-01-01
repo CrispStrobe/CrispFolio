@@ -1,10 +1,5 @@
 name: Verify oversized Salamanca TEI coverage
 on:
-  push:
-    branches: [codex/verify-salamanca-volumes-20270101]
-    paths:
-      - 'tool/verify_salamanca_volumes.py'
-      - '.github/workflows/verify-salamanca-volumes.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,10 +1,5 @@
 name: Audit unedited TEI authority metadata
 on:
-  push:
-    branches: [codex/audit-unedited-tei-20270101]
-    paths:
-      - 'tool/audit_unedited_tei.py'
-      - '.github/workflows/audit-unedited-tei.yml'
   workflow_dispatch:
 permissions:
   contents: read
