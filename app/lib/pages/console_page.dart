@@ -30,9 +30,32 @@ class ConsolePage extends StatefulWidget {
 
 class _ConsolePageState extends State<ConsolePage> {
   late final TextEditingController _input = TextEditingController(text: widget.initialScript ?? '');
+  final TextEditingController _cellTitle = TextEditingController();
+  final TextEditingController _cellBody = TextEditingController();
   FolioScriptSession? _session;
   bool _running = false;
   bool _didAutoRun = false;
+  bool _notebookMode = false;
+  late ResearchNotebook _notebook = ResearchNotebook(
+    id: 'nb-${widget.pack?.info.id ?? 'corpus'}',
+    title: '${widget.pack?.info.title ?? 'Corpus'} Research Notebook',
+    cells: [
+      const NotebookCell(
+        id: 'c-1',
+        kind: NotebookCellKind.narrative,
+        title: 'Research Question',
+        content: 'Document your corpus scope, inclusion/exclusion rules, and findings.',
+      ),
+      NotebookCell(
+        id: 'c-2',
+        kind: NotebookCellKind.command,
+        title: 'Inspect installed corpus',
+        command: (widget.initialScript?.trim().isNotEmpty ?? false)
+            ? widget.initialScript!.trim()
+            : 'texts',
+      ),
+    ],
+  );
 
   @override
   void didChangeDependencies() {
@@ -48,6 +71,8 @@ class _ConsolePageState extends State<ConsolePage> {
   @override
   void dispose() {
     _input.dispose();
+    _cellTitle.dispose();
+    _cellBody.dispose();
     super.dispose();
   }
 
@@ -57,10 +82,111 @@ class _ConsolePageState extends State<ConsolePage> {
     if (session == null || trimmed.isEmpty || _running) return;
     setState(() => _running = true);
     try {
-      await session.run(trimmed);
+      final steps = await session.run(trimmed);
+      if (mounted) {
+        _notebook = _notebook.recordCommand(
+          trimmed,
+          origin: 'console',
+          ok: steps.every((s) => s.ok),
+          elapsedMs: steps.fold<int>(0, (n, s) => n + s.elapsedMs),
+        );
+      }
     } finally {
       if (mounted) setState(() => _running = false);
     }
+  }
+
+  Future<void> _replayNotebookCells() async {
+    final session = _session;
+    if (session == null || _running) return;
+    setState(() => _running = true);
+    try {
+      final updated = <NotebookCell>[];
+      var nb = _notebook;
+      for (final c in nb.cells) {
+        if (c.kind == NotebookCellKind.command && c.command.trim().isNotEmpty) {
+          final steps = await session.run(c.command);
+          final out = [for (final s in steps) s.text].where((t) => t.isNotEmpty).join('\n');
+          updated.add(c.copyWith(outputText: out));
+          nb = nb.recordCommand(
+            c.command,
+            origin: 'replay',
+            ok: steps.every((s) => s.ok),
+            elapsedMs: steps.fold<int>(0, (n, s) => n + s.elapsedMs),
+          );
+        } else {
+          updated.add(c);
+        }
+      }
+      if (mounted) setState(() => _notebook = nb.copyWith(cells: updated));
+    } finally {
+      if (mounted) setState(() => _running = false);
+    }
+  }
+
+  void _addNotebookCell(NotebookCellKind kind) {
+    final body = _cellBody.text.trim();
+    final title = _cellTitle.text.trim();
+    final text = body.isNotEmpty
+        ? body
+        : (kind == NotebookCellKind.command ? 'texts' : 'Notes and interpretation.');
+    final id = 'c-${_notebook.cells.length + 1}';
+    final cell = kind == NotebookCellKind.command
+        ? NotebookCell(
+            id: id,
+            kind: NotebookCellKind.command,
+            title: title.isEmpty ? 'Command cell' : title,
+            command: text,
+          )
+        : NotebookCell(
+            id: id,
+            kind: kind,
+            title: title.isEmpty
+                ? (kind == NotebookCellKind.note ? 'Private note' : 'Narrative note')
+                : title,
+            content: text,
+            isPrivate: kind == NotebookCellKind.note,
+          );
+    setState(() {
+      _notebook = _notebook.addCell(cell);
+      _cellTitle.clear();
+      _cellBody.clear();
+    });
+  }
+
+  Future<List<Pack>> _notebookPacks(Shelf shelf) async {
+    final packs = <Pack>[];
+    if (widget.pack != null) packs.add(widget.pack!);
+    for (final item in shelf.items) {
+      if (isText(item.info) && packs.length < 12 && packs.every((p) => p.info.id != item.info.id)) {
+        packs.add(await shelf.openTransient(item.info.id));
+      }
+    }
+    return packs;
+  }
+
+  Future<void> _exportNotebook(Shelf shelf, String kind) async {
+    final packs = await _notebookPacks(shelf);
+    final stamped = _notebook.withPackReceipts(packs);
+    final priv = stamped.privacyRedactionSummary(includePrivate: false);
+    final String payload;
+    final String label;
+    if (kind == 'folio') {
+      payload = stamped.toFolioScript(includePrivate: false);
+      label = '.folio script';
+    } else if (kind == 'bundle') {
+      payload = const JsonEncoder.withIndent('  ')
+          .convert(stamped.toPublicBundle(includePrivate: false, packs: packs));
+      label = 'public bundle JSON';
+    } else {
+      payload = stamped.toMarkdown(includePrivate: false, packs: packs);
+      label = 'public Markdown notebook';
+    }
+    unawaited(Clipboard.setData(ClipboardData(text: payload)));
+    shelf.notices.say(
+      'Copied $label (withheld ${priv['stripped_private_cells']} private cell(s), '
+      '${priv['redacted_restricted_passages']} restricted passage(s))',
+    );
   }
 
   List<(String label, String script)> _recipes() {
@@ -143,8 +269,17 @@ class _ConsolePageState extends State<ConsolePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Workbench console', overflow: TextOverflow.ellipsis),
+        title: Text(
+          _notebookMode ? 'Research notebook' : 'Workbench console',
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
+          IconButton(
+            key: const ValueKey('console-notebook-toggle'),
+            tooltip: _notebookMode ? 'Switch to Console mode' : 'Switch to Research Notebook mode',
+            icon: Icon(_notebookMode ? Icons.terminal : Icons.menu_book_outlined),
+            onPressed: () => setState(() => _notebookMode = !_notebookMode),
+          ),
           IconButton(
             key: const ValueKey('export-methods-appendix'),
             tooltip: 'Copy Zenodo-ready Methods Appendix',
@@ -173,6 +308,150 @@ class _ConsolePageState extends State<ConsolePage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
+              if (_notebookMode) ...[
+                Card(
+                  key: const ValueKey('console-notebook-view'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '${_notebook.title} (${_notebook.cells.length} cell(s) · ${_notebook.commandHistory.length} recorded command(s))',
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Combine narrative, executable commands, passages, and private notes in ordered cells. '
+                          'Public exports strip private notes and redact restricted texts by default.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            FilledButton.icon(
+                              key: const ValueKey('notebook-replay-btn'),
+                              onPressed: _running ? null : _replayNotebookCells,
+                              icon: const Icon(Icons.play_circle_outline, size: 16),
+                              label: const Text('Replay All'),
+                            ),
+                            OutlinedButton.icon(
+                              key: const ValueKey('notebook-export-md-btn'),
+                              onPressed: () => unawaited(_exportNotebook(shelf, 'markdown')),
+                              icon: const Icon(Icons.article_outlined, size: 16),
+                              label: const Text('Copy Public Markdown'),
+                            ),
+                            OutlinedButton.icon(
+                              key: const ValueKey('notebook-export-folio-btn'),
+                              onPressed: () => unawaited(_exportNotebook(shelf, 'folio')),
+                              icon: const Icon(Icons.code, size: 16),
+                              label: const Text('Copy .folio Script'),
+                            ),
+                            OutlinedButton.icon(
+                              key: const ValueKey('notebook-export-bundle-btn'),
+                              onPressed: () => unawaited(_exportNotebook(shelf, 'bundle')),
+                              icon: const Icon(Icons.inventory_2_outlined, size: 16),
+                              label: const Text('Copy Public Bundle'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        TextField(
+                          key: const ValueKey('notebook-cell-title'),
+                          controller: _cellTitle,
+                          decoration: const InputDecoration(
+                            labelText: 'New cell title (optional)',
+                            isDense: true,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          key: const ValueKey('notebook-cell-body'),
+                          controller: _cellBody,
+                          minLines: 2,
+                          maxLines: 4,
+                          decoration: const InputDecoration(
+                            labelText: 'Cell prose, command, or private note',
+                            border: OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            ActionChip(
+                              key: const ValueKey('notebook-add-narrative-btn'),
+                              avatar: const Icon(Icons.notes, size: 15),
+                              label: const Text('Add Narrative'),
+                              onPressed: () => _addNotebookCell(NotebookCellKind.narrative),
+                            ),
+                            ActionChip(
+                              key: const ValueKey('notebook-add-command-btn'),
+                              avatar: const Icon(Icons.terminal, size: 15),
+                              label: const Text('Add Command'),
+                              onPressed: () => _addNotebookCell(NotebookCellKind.command),
+                            ),
+                            ActionChip(
+                              key: const ValueKey('notebook-add-private-btn'),
+                              avatar: const Icon(Icons.lock_outline, size: 15),
+                              label: const Text('Add Private Note'),
+                              onPressed: () => _addNotebookCell(NotebookCellKind.note),
+                            ),
+                          ],
+                        ),
+                        const Divider(height: 20),
+                        for (final c in _notebook.cells)
+                          Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: c.isPrivate
+                                  ? colors.tertiaryContainer.withValues(alpha: 0.35)
+                                  : colors.surfaceContainerLow,
+                              borderRadius: const BorderRadius.all(Radius.circular(8)),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  '[${c.kind.name}${c.isPrivate ? ' · private' : ''}] ${c.title}',
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: c.isPrivate ? colors.tertiary : colors.primary,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  c.kind == NotebookCellKind.command ? c.command : c.content,
+                                  style: c.kind == NotebookCellKind.command
+                                      ? const TextStyle(fontFamily: 'monospace', fontSize: 12)
+                                      : theme.textTheme.bodySmall,
+                                ),
+                                if (c.outputText.isNotEmpty) ...[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    c.outputText,
+                                    maxLines: 6,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'monospace',
+                                      fontSize: 11,
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
               Text(
                 'Run any CrispFolio CLI/MCP command, bind \$variables, and chain pipes '
                 '(| filter, | sort, | take, | count, | select, | csv, | tsv, | json) offline.',

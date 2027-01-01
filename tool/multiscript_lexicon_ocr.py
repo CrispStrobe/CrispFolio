@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import urllib.request
@@ -342,6 +343,8 @@ def fetch_page_image(
 
 
 def run_tesseract_on_image(img: Image.Image, langs: str, psm: int = 6) -> str:
+    env = dict(os.environ)
+    env.setdefault("OMP_THREAD_LIMIT", "1")
     with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp:
         img.save(tmp.name, format="PNG")
         proc = subprocess.run(
@@ -349,6 +352,7 @@ def run_tesseract_on_image(img: Image.Image, langs: str, psm: int = 6) -> str:
             capture_output=True,
             text=True,
             check=True,
+            env=env,
         )
         return proc.stdout
 

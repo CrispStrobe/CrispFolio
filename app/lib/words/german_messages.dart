@@ -1386,6 +1386,13 @@ const germanMessages = {
   'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
   'Expected JSON array': 'JSON-Liste erwartet',
   'Unsafe sidecar filename "{0}"': 'Unsicherer Sidecar-Dateiname „{0}“',
+  'Unsafe study job id "{0}"': 'Unsichere Studienauftragskennung „{0}“',
+  'Corrupt study job checkpoint for "{0}"': 'Beschädigter Prüfpunkt für Studienauftrag „{0}“',
+  'Invalid job_id "{0}"': 'Ungültige Auftragskennung „{0}“',
+  'Invalid study job id "{0}"': 'Ungültige Studienauftragskennung „{0}“',
+  'Provide --recipe or an existing --job_id':
+      'Bitte --recipe oder eine vorhandene --job_id angeben',
+  'Stale': 'Veraltet',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

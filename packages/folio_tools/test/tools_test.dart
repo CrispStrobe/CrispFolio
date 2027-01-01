@@ -1408,6 +1408,7 @@ void main() {
       'appendix': {'text': 'gnt', 'format': 'markdown'},
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
       'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
+      'study-job': {'action': 'list'},
       'lexicon-search': {'query': 'ἀρχ*'},
       'lexicon-senses': {'query': 'beginning'},
       'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},
@@ -1422,6 +1423,8 @@ void main() {
         'action': 'agreement',
         'reviews': 'span:a:0-5->b:0-5,alice,confirmed\nspan:a:0-5->b:0-5,bob,confirmed',
       },
+      'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
+      'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -2958,6 +2961,13 @@ void main() {
       final bare = await cmd.run(lib, {'query': 'Gregory'});
       expect(bare['ambiguous'], isTrue);
       expect(cmd.show(bare), contains('Ambiguous bare short author name'));
+
+      final authorsTsv = await cmd.run(lib, {'kind': 'authors', 'format': 'tsv'});
+      expect(cmd.show(authorsTsv), startsWith('author_id\tpreferred_name\tfloruit\t'));
+      expect(cmd.show(authorsTsv), contains('author:john-scottus-eriugena\tJohn Scottus Eriugena'));
+      final worksTsv = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'tsv'});
+      expect(cmd.show(worksTsv), startsWith('work_id\tauthor_id\tpreferred_title\t'));
+      expect(cmd.show(worksTsv), contains('work:john-scottus-eriugena/periphyseon'));
     },
   );
 

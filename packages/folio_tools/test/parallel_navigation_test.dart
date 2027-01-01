@@ -304,4 +304,88 @@ void main() {
     skip: path == null,
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test(
+    'registered StandoffAlignment drives ParallelIndex passage and token navigation (PAIR-05)',
+    () {
+      Pack make(String id, String lang, Map<String, List<String>> passages) {
+        final pb = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: lang,
+            edition: 'test',
+            source: 'test',
+            attribution: 'test',
+            licence: Licence.parse('CC0-1.0'),
+          ),
+        );
+        for (final MapEntry(key: ref, value: words) in passages.entries) {
+          pb.passage(ref);
+          for (var i = 0; i < words.length; i++) {
+            pb.token(words[i], after: i + 1 < words.length ? ' ' : '');
+          }
+        }
+        return Pack.open(pb.build());
+      }
+
+      final src = make('pair.grc', 'grc', {
+        'prop.1': ['Πᾶν', 'πλῆθος', 'μετέχει', 'πῃ', 'τοῦ', 'ἑνός.'],
+        'prop.2': ['Πᾶν', 'τὸ', 'μετέχον', 'τοῦ', 'ἑνὸς'],
+      });
+      final tgt = make('pair.en', 'en', {
+        'I': ['Every', 'manifold', 'in', 'some', 'way', 'participates', 'unity.'],
+        'II': ['All', 'that', 'participates', 'unity'],
+      });
+      final doc = AlignmentExchangeDocument(
+        provenance: const AlignmentExchangeProvenance(
+          sourceEditionId: 'pair.grc',
+          targetEditionId: 'pair.en',
+          sourceLanguage: 'grc',
+          targetLanguage: 'en',
+        ),
+        units: const [
+          AlignmentUnit(
+            id: 'p1',
+            granularity: AlignmentGranularity.paragraph,
+            sourceSpans: [AlignmentSpan(ref: 'prop.1')],
+            targetSpans: [AlignmentSpan(ref: 'I')],
+            origin: AlignmentLinkOrigin.automatic,
+            confidence: 0.92,
+          ),
+          AlignmentUnit(
+            id: 'p2',
+            granularity: AlignmentGranularity.paragraph,
+            sourceSpans: [AlignmentSpan(ref: 'prop.2')],
+            targetSpans: [AlignmentSpan(ref: 'II')],
+            origin: AlignmentLinkOrigin.automatic,
+            confidence: 0.90,
+          ),
+          AlignmentUnit(
+            id: 'w1',
+            granularity: AlignmentGranularity.word,
+            sourceSpans: [AlignmentSpan(ref: 'prop.1', startToken: 1, endToken: 2)],
+            targetSpans: [AlignmentSpan(ref: 'I', startToken: 1, endToken: 2)],
+            origin: AlignmentLinkOrigin.automatic,
+            confidence: 0.95,
+          ),
+        ],
+      );
+      expect(StandoffAlignment.register(src, tgt, doc), isTrue);
+      addTearDown(() => StandoffAlignment.unregister(src, tgt));
+
+      final idx = ParallelIndex(src, tgt);
+      final hit = idx.at(1);
+      expect(hit.method, 'standoff-automatic');
+      expect(hit.choices.single.passage, 1);
+      expect(hit.choices.single.text, contains('All that participates unity'));
+
+      final tokHit = idx.atToken(1); // πλῆθος -> manifold
+      expect(tokHit.method, 'standoff-automatic');
+      expect(tokHit.choices.single.token, 1);
+
+      final scroll = idx.estimatedScrollPosition(1);
+      expect(scroll, (token: 1, method: 'standoff-automatic'));
+    },
+  );
 }

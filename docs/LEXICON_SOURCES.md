@@ -209,5 +209,13 @@ Per the official [BSB MDZ FAQ](https://www.digitale-sammlungen.de/en/faq) and [R
   - `camena-rossi-1645` (Gian Vittorio Rossi, *Pinacotheca Imaginum Illustrium* 1645, **306** scholar biographies, SHA-256 `89e2d682e247…`)
   - `camena-lonitzer-1551` (Adam Lonitzer, *Naturalis Historiae Opus Novum* 1551, **168** herbal/naturalia articles, 37 with polytonic Greek, SHA-256 `9ef58b916094…`)
   - `camena-cartari-1581` (Vincenzo Cartari, *Imagines Deorum* 1581, **58** classical mythography articles, 25 with polytonic Greek, SHA-256 `78c957209268…`)
+- **Tier B — CAMENA *Thesaurus Eruditionis* Wave 5 onomasticon, glossary, legal & biographical reference packs (published & read-back verified at [HF revision `f0d7efb5`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf), [run 53141095416](https://github.com/CrispStrobe/CrispFolio/actions/runs/53141095416))**: Seven further `CC-BY-SA-4.0` reference and bilingual glossary packs (**23,482 articles**, 8.54 MB `.folio.gz` total, strictly Tier B download-only, bringing the CAMENA dictionary & reference suite to **28 packs / 215,841 articles**):
+  - `camena-dupuy-1634` (Jacques Dupuy, *Nominum Propriorum Index* to de Thou’s *Historiae* 1634, **17,886** Neo-Latin ↔ vernacular proper-name & place-name articles, SHA-256 `32689148cebb…`)
+  - `camena-pexenfelder-juridica-1704` (Michael Pexenfelder SJ, *Apparatus Eruditionis · Juridica Vocabula* 1704, **1,118** Latin–German legal glossary articles, SHA-256 `9593fb29b8f7…`)
+  - `camena-pexenfelder-de-la-1704` (Michael Pexenfelder SJ, *Apparatus Eruditionis · Index Germanico-Latinus* 1704, **3,686** Early New High German → Latin vocabulary articles, language `de`, SHA-256 `2470029c221e…`)
+  - `camena-lauterbach-compendium` (Wolfgang Adam Lauterbach, *Compendium Juris* c. 1697, **370** Digest/Pandect Roman-law title articles across Books I–L, 84 with decoded polytonic Greek, SHA-256 `5ab61c3777ff…`)
+  - `camena-lotichius-1625` (Johann Peter Lotichius, *Bibliotheca Poetica* 1625–1628, **202** classical & Neo-Latin poet biographies across Parts I–IV, SHA-256 `2b1241149f37…`)
+  - `camena-beze-1580` (Théodore de Bèze, *Icones Virorum Doctrina Simul et Pietate Illustrium* 1580, **130** humanist/Reformer biographies & Latin emblems, SHA-256 `4829e82486cb…`)
+  - `camena-reusner-1719` (Nicolaus Reusner, *Icones sive Imagines Virorum Literis Illustrium* 1719, **90** A–Z German humanist scholar biographies, SHA-256 `640fa4ecc6c7…`)
 
 

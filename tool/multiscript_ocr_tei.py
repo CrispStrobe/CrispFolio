@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""Parse sharded multi-script column-OCR JSONL(.gz) output into structured-sense
+TEI P5 dictionary entries (`needs_review`) preserving exact PDF page & column
+provenance:
+
+- `sen-1841`       — Ramdhun Sen, *Dictionary in Persian and English* (1841, PDM 1.0, Persian script -> English)
+- `barb-1886`      — Heinrich Alfred Barb, *Persisch-deutsches Glossar* (1886, PDM 1.0, romanized Persian -> German)
+- `wahrmund-1870`  — Adolf Wahrmund, *Handwörterbuch der deutschen und neu-arabischen Sprache* (1870, PDM 1.0, German -> Arabic)
+
+Usage:
+    python3 tool/multiscript_ocr_tei.py <kind> <pages.jsonl.gz> <outdir>
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+
+@dataclass(frozen=True)
+class OcrLexiconSpec:
+    kind: str
+    pack_id: str
+    title: str
+    lang: str
+    item_id: str
+    licence: str
+    credit: str
+
+
+OCR_SPECS: dict[str, OcrLexiconSpec] = {
+    "sen-1841": OcrLexiconSpec(
+        kind="sen-1841",
+        pack_id="sen-1841-ocr",
+        title="Ramdhun Sen Dictionary in Persian and English (1841, column OCR candidates)",
+        lang="fa",
+        item_id="bub_gb_3T1bAAAAQAAJ",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Ramdhun Sen, A Dictionary in Persian and English (Calcutta: Baptist Mission Press, "
+            "2nd ed. 1841). Internet Archive item bub_gb_3T1bAAAAQAAJ (Public Domain Mark 1.0). "
+            "2-column Tesseract fas+eng OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "barb-1886": OcrLexiconSpec(
+        kind="barb-1886",
+        pack_id="barb-1886-ocr",
+        title="Heinrich Alfred Barb Persisch-deutsches Glossar (1886, column OCR candidates)",
+        lang="fa",
+        item_id="bub_gb_2PlBAAAAYAAJ",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Heinrich Alfred Barb, Persisch-deutsches Glossar zum Transcriptions-Lesebuch der "
+            "persischen Sprache (Vienna 1886). Internet Archive item bub_gb_2PlBAAAAYAAJ "
+            "(Public Domain Mark 1.0). 2-column Tesseract deu+frk OCR candidate extraction by "
+            "CrispFolio, marked needs_review."
+        ),
+    ),
+    "wahrmund-1870": OcrLexiconSpec(
+        kind="wahrmund-1870",
+        pack_id="wahrmund-1870-ocr",
+        title="Wahrmund Handwörterbuch der deutschen und neu-arabischen Sprache (1870, column OCR candidates)",
+        lang="de",
+        item_id="bub_gb_-xJRAAAAcAAJ",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Adolf Wahrmund, Handwörterbuch der deutschen und neu-arabischen Sprache, Band II: "
+            "Deutsch-neuarabischer Theil (Giessen: J. Ricker, 1870). Internet Archive item "
+            "bub_gb_-xJRAAAAcAAJ (Public Domain Mark 1.0). 2-column Tesseract frk+deu+ara OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+}
+
+_BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+_FA_AR_DIACRITICS = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+_PERSIAN_ARABIC_SEQ = re.compile(
+    r"[\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*"
+)
+
+
+def _clean(s: str) -> str:
+    s = _BIDI_RE.sub("", s)
+    s = "".join(ch if ch == "\t" or ord(ch) >= 32 else " " for ch in s)
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def _join_lines(parts: list[str]) -> str:
+    out: list[str] = []
+    for part in parts:
+        p = part.strip()
+        if not p:
+            continue
+        if out and (out[-1].endswith("¬") or (out[-1].endswith("-") and not out[-1].endswith("--"))):
+            out[-1] = out[-1][:-1] + p
+        else:
+            out.append(p)
+    return re.sub(r"\s+", " ", " ".join(out)).strip()
+
+
+def _normalize_persian(tok: str) -> str:
+    s = _FA_AR_DIACRITICS.sub("", tok)
+    s = s.replace("\u064a", "\u06cc").replace("\u0643", "\u06a9")
+    s = s.replace("\u0629", "\u0647").replace("\u0649", "\u06cc")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _split_semicolon_senses(body: str, *, max_senses: int = 12) -> list[dict[str, str]]:
+    parts = [p.strip() for p in re.split(r"\s*;\s*", body) if len(p.strip()) >= 3]
+    if len(parts) <= 1:
+        return [{"n": "1", "text": body}]
+    merged: list[str] = []
+    for p in parts:
+        if merged and len(merged[-1]) < 3:
+            merged[-1] = f"{merged[-1]}; {p}"
+        else:
+            merged.append(p)
+    if len(merged) > max_senses:
+        merged = merged[: max_senses - 1] + ["; ".join(merged[max_senses - 1 :])]
+    return [{"n": str(i), "text": p} for i, p in enumerate(merged, 1)]
+
+
+def _iter_column_lines(pages: list[dict]):
+    for rec in pages:
+        page_num = int(rec["page"])
+        for col in rec.get("columns", []):
+            col_num = int(col["column"])
+            lines = col.get("lines", [])
+            for line_idx, raw in enumerate(lines, 1):
+                s = _clean(raw)
+                if not s:
+                    continue
+                # Skip lone page numbers or 1-char running-head noise at top of column.
+                if line_idx <= 2 and (
+                    re.fullmatch(r"[\d۰-۹٠-٩\[\]|().,:\- ]{1,8}", s)
+                    or (len(s) <= 3 and not _PERSIAN_ARABIC_SEQ.search(s))
+                ):
+                    continue
+                yield page_num, col_num, line_idx, s
+
+
+# ── 1. Ramdhun Sen 1841 (Persian script -> English) ─────────────────────────
+
+_SEN_HEAD_RE = re.compile(
+    r"^(?:[\d۰-۹٠-٩|\[\]()\-*•]+\s+)*"
+    r"([\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*"
+    r"(?:\s+[\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*){0,2})"
+    r"\s+([A-Za-z][A-Za-z\-’'āīūáíúàìùâîûäïüöéèë, .;:()]{4,})$"
+)
+
+
+def parse_sen_1841_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        # Skip title/preface pages before actual dictionary body if no Persian headword.
+        m = _SEN_HEAD_RE.match(s)
+        if m:
+            printed = m.group(1).strip()
+            rest = m.group(2).strip()
+            norm = _normalize_persian(printed)
+            if len(norm.replace(" ", "").replace("\u200c", "")) >= 2 and len(re.findall(r"[A-Za-z]", rest)) >= 3:
+                current = {
+                    "id": f"sen-1841-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": norm,
+                    "printed_headword": printed,
+                    "parts": [rest],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 15:
+            # Avoid absorbing a new page's unrelated running header.
+            if not _PERSIAN_ARABIC_SEQ.search(s) or len(re.findall(r"[A-Za-z]", s)) >= 4:
+                current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 6 or len(re.findall(r"[A-Za-z]", body)) < 4:
+            continue
+        lead = body[:80].lower()
+        if re.search(r",\s*to\s+[a-z]", lead) or lead.startswith("to "):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:adj\.|adjective)\b", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|adverb)\b", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:prep\.|preposition)\b", lead):
+            e["pos"] = "prep"
+        elif re.search(r"\b(?:noun|subst\.)\b", lead):
+            e["pos"] = "noun"
+        e["body"] = body
+        e["senses"] = _split_semicolon_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+# ── 2. Heinrich Alfred Barb 1886 (romanized Persian -> German) ──────────────
+
+_BARB_HEAD_RE = re.compile(
+    r"^(?:[-*•|]\s+)?"
+    r"([a-zäöüßſ][a-zäöüßſA-Z()'\-&@]{1,22}(?::\s*[a-zäöüßſ][a-zäöüßſ()'\-&@]{1,22})?)"
+    r"\s+([A-ZÄÖÜa-zäöüß].{3,})$"
+)
+_BARB_SKIP_HEADS = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer",
+    "und", "oder", "mit", "von", "vom", "zur", "zum", "aus", "bei", "für", "auf", "über",
+    "unter", "nach", "vor", "durch", "ohne", "gegen", "sich", "nicht", "auch", "noch",
+    "aber", "wie", "als", "wenn", "weil", "dass", "daß", "sehr", "mehr", "viel", "alle",
+    "alles", "andere", "einige", "jeder", "dieser", "jener", "welcher", "sein", "seine",
+    "haben", "werden", "machen", "lassen", "geben", "nehmen", "gehen", "kommen", "stehen",
+    "schicken", "neigen", "streben", "vermehren", "beter", "treide", "kammer", "schaft",
+    "ung", "heit", "keit", "lich", "isch", "arab", "pers", "plur", "sing", "vgl", "s",
+    "od", "u", "v", "z", "d", "h", "b", "m", "f", "n",
+}
+
+
+def parse_barb_1886_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    prev_ended = True
+    for page, col, lno, s in _iter_column_lines(pages):
+        # Skip frontmatter pages (title, preface) before the glossary proper (~page 10+).
+        if page < 9:
+            continue
+        m = _BARB_HEAD_RE.match(s)
+        if m and (prev_ended or (m.group(2)[0].isupper() and not s.startswith("-"))):
+            raw_head = m.group(1).strip()
+            rest = m.group(2).strip()
+            lemma_base = raw_head.split(":")[0].strip("()-'&@ ").replace("ſ", "s")
+            if (
+                len(lemma_base) >= 2
+                and lemma_base.lower() not in _BARB_SKIP_HEADS
+                and not lemma_base.endswith(("ung", "heit", "keit", "schaft"))
+                and len(re.findall(r"[A-Za-zÄÖÜäöüß]", rest)) >= 3
+            ):
+                current = {
+                    "id": f"barb-1886-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": lemma_base,
+                    "printed_headword": raw_head,
+                    "parts": [f"{raw_head} {rest}" if ":" in raw_head else rest],
+                }
+                entries.append(current)
+                prev_ended = s.endswith((".", ")", "!", "?"))
+                continue
+        if current is not None and len(current["parts"]) < 10:
+            current["parts"].append(s)
+        prev_ended = s.endswith((".", ")", "!", "?"))
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 5 or len(re.findall(r"[A-Za-zÄÖÜäöüß]", body)) < 4:
+            continue
+        if ":" in e["printed_headword"]:
+            e["pos"] = "verb"
+        elif re.match(r"^[A-ZÄÖÜ][a-zäöüß]{2,}", body):
+            e["pos"] = "noun"
+        e["body"] = body
+        e["senses"] = _split_semicolon_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+# ── 3. Adolf Wahrmund 1870 (German -> Arabic) ───────────────────────────────
+
+_WAHRMUND_DE_HEAD_RE = re.compile(
+    r"^([A-ZÄÖÜa-zäöüß][A-Za-zÄÖÜäöüß\-]{1,30})"
+    r"\s+(s\.\s*[mfn]\.|adj\.|adv\.|v\.\s*[anr]\.|prep\.|conj\.|interj\.|pron\.|pl\.|impers\.)"
+    r"\s*(.*)$"
+)
+_WAHRMUND_POS_MAP = {
+    "s.": "noun",
+    "pl.": "noun",
+    "v.": "verb",
+    "impers.": "verb",
+    "adj.": "adj",
+    "adv.": "adv",
+    "prep.": "prep",
+    "conj.": "conj",
+    "interj.": "interj",
+    "pron.": "pron",
+}
+
+
+def parse_wahrmund_1870_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 10:
+            continue
+        m = _WAHRMUND_DE_HEAD_RE.match(s)
+        if m:
+            head = m.group(1).strip("-")
+            pos_raw = m.group(2).strip().lower()
+            rest = m.group(3).strip()
+            if len(head) >= 2:
+                pos_key = pos_raw.split()[0]
+                pos = _WAHRMUND_POS_MAP.get(pos_key, "")
+                current = {
+                    "id": f"wahrmund-1870-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": head,
+                    "printed_headword": f"{head} {m.group(2).strip()}",
+                    "pos": pos,
+                    "parts": [f"{m.group(2).strip()} {rest}".strip()],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 45:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 8 or len(re.findall(r"[A-Za-zÄÖÜäöüß\u0621-\u064A]", body)) < 5:
+            continue
+        if not e.get("pos"):
+            e.pop("pos", None)
+        e["body"] = body
+        e["senses"] = _split_semicolon_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+OCR_PARSERS = {
+    "sen-1841": parse_sen_1841_ocr,
+    "barb-1886": parse_barb_1886_ocr,
+    "wahrmund-1870": parse_wahrmund_1870_ocr,
+}
+
+
+def load_pages_jsonl(path: Path) -> list[dict]:
+    opener = gzip.open if path.suffix == ".gz" else open
+    pages: list[dict] = []
+    with opener(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            s = line.strip()
+            if s:
+                pages.append(json.loads(s))
+    pages.sort(key=lambda r: int(r["page"]))
+    return pages
+
+
+def write_ocr_tei(
+    spec: OcrLexiconSpec,
+    entries: list[dict],
+    outdir: Path,
+    *,
+    source_sha256: str,
+) -> tuple[Path, Path]:
+    outdir.mkdir(parents=True, exist_ok=True)
+    jsonl_path = outdir / f"{spec.kind}-ocr-candidates.jsonl"
+    tei_path = outdir / f"{spec.kind}.xml"
+
+    with jsonl_path.open("w", encoding="utf-8") as jf:
+        for e in entries:
+            jf.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+    with tei_path.open("w", encoding="utf-8") as tf:
+        tf.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        tf.write('<TEI xmlns="http://www.tei-c.org/ns/1.0">\n')
+        tf.write("<teiHeader><fileDesc><titleStmt>")
+        tf.write(f"<title>{escape(spec.title)}</title>")
+        tf.write("</titleStmt><sourceDesc><p>")
+        tf.write(escape(f"{spec.credit} Source OCR JSONL SHA-256: {source_sha256}."))
+        tf.write("</p></sourceDesc></fileDesc></teiHeader>\n<text><body>\n")
+        for e in entries:
+            printed = e.get("printed_headword", e["headword"])
+            label_attr = printed if printed != e["headword"] else e["id"]
+            note = (
+                f"{spec.kind} ({spec.item_id}), p. {e['page']} col. {e['column']} line {e['line']}, "
+                f"printed headword {printed}, needs_review"
+            )
+            variant_orth = (
+                f'<orth type="printed" xml:lang="{escape(spec.lang)}">{escape(printed)}</orth>'
+                if printed != e["headword"] and spec.lang in ("fa", "ar", "syc")
+                else ""
+            )
+            gram_xml = f"<gramGrp><pos>{escape(e['pos'])}</pos></gramGrp>" if e.get("pos") else ""
+            senses = e.get("senses") or [{"n": "1", "text": e["body"]}]
+            senses_xml = "".join(
+                f'<sense n="{escape(s.get("n") or str(i))}"><def>{escape(s["text"])}</def></sense>'
+                for i, s in enumerate(senses, 1)
+            )
+            tf.write(
+                f'<entry xml:id="{escape(e["id"])}" n="{escape(label_attr)}">'
+                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}</form>'
+                f"{gram_xml}{senses_xml}"
+                f'<note type="review">needs_review</note>'
+                f"<note>{escape(note)}</note>"
+                "</entry>\n"
+            )
+        tf.write("</body></text></TEI>\n")
+    return jsonl_path, tei_path
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("kind", choices=sorted(OCR_PARSERS.keys()))
+    ap.add_argument("pages_jsonl", type=Path, help="Merged page OCR JSONL or JSONL.gz")
+    ap.add_argument("outdir", type=Path)
+    args = ap.parse_args()
+
+    spec = OCR_SPECS[args.kind]
+    raw_bytes = args.pages_jsonl.read_bytes()
+    src_sha = hashlib.sha256(raw_bytes).hexdigest()
+    pages = load_pages_jsonl(args.pages_jsonl)
+    entries = OCR_PARSERS[args.kind](pages)
+    jsonl_path, tei_path = write_ocr_tei(spec, entries, args.outdir, source_sha256=src_sha)
+    tei_bytes = tei_path.read_bytes()
+    summary = {
+        "kind": args.kind,
+        "pack_id": spec.pack_id,
+        "item_id": spec.item_id,
+        "licence": spec.licence,
+        "ocr_pages": len(pages),
+        "ocr_jsonl_sha256": src_sha,
+        "entries": len(entries),
+        "multi_sense_entries": sum(1 for e in entries if len(e.get("senses") or []) >= 2),
+        "entries_with_pos": sum(1 for e in entries if e.get("pos")),
+        "tei_bytes": len(tei_bytes),
+        "tei_sha256": hashlib.sha256(tei_bytes).hexdigest(),
+        "jsonl": str(jsonl_path),
+        "tei": str(tei_path),
+    }
+    (args.outdir / "metadata.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

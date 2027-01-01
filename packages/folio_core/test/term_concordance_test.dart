@@ -590,6 +590,24 @@ void main() {
       contains('intersubjectivity'),
     );
     expect(concordance.lookup('الإنشاء').map((c) => c.id), contains('speech-act-performative'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(340));
+    expect(concordance.lookup('actus purus').map((c) => c.id), contains('pure-act-actus-purus'));
+    expect(concordance.lookup('causa sui').map((c) => c.id), contains('self-caused-causa-sui'));
+    expect(concordance.lookup('conatus').map((c) => c.id), contains('conatus-striving'));
+    expect(
+      concordance.lookup('harmonia praestabilita').map((c) => c.id),
+      contains('pre-established-harmony'),
+    );
+    expect(concordance.lookup('πάντα ῥεῖ').map((c) => c.id), contains('flux-becoming-panta-rhei'));
+    expect(concordance.lookup('ἀταραξία').map((c) => c.id), contains('ataraxia-tranquility'));
+    expect(concordance.lookup('clinamen').map((c) => c.id), contains('atomic-swerve-clinamen'));
+    expect(concordance.lookup('अपोह').map((c) => c.id), contains('exclusion-meaning-apoha'));
+    expect(
+      concordance.lookup('विशिष्टाद्वैत').map((c) => c.id),
+      contains('qualified-nondualism-vishishtadvaita'),
+    );
+    expect(concordance.lookup('संस्कार').map((c) => c.id), contains('mental-disposition-samskara'));
+    expect(concordance.lookup('Sprachspiel').map((c) => c.id), contains('language-game'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -607,7 +625,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'speech-act-performative');
+    expect(fromJson.last.id, 'language-game');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

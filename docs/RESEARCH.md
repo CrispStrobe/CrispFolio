@@ -385,6 +385,52 @@ Tune thresholds on labeled examples in each language pair. Topic matches are com
   Hold out whole works and report offsets, thresholds, language pair and OCR conditions.
   Treat unreviewed examples as unknown.
 
+## Running large studies in the background (`folio study-job`)
+
+For multi-edition corpora or recipes combining several analysis steps (coverage, feature tables, lexical diversity, concordances, and text reuse), use **`folio study-job`** (MCP tool `manage_study_jobs`, or **Run in background** in **Statistics → Research recipes**). Both the command line and the Reader share the same deterministic job ID (`study-<hash>` derived from the recipe, pack SHA-256 digests, recorded NLP/model provenance, and execution options) and store atomic `.folio-job.json` checkpoints under `<FOLIO_HOME>/jobs/` (or IndexedDB in browser builds).
+
+### Quick workflow
+
+```sh
+# 1. Start a large multi-step study with an explicit working-set memory budget
+folio study-job --action=run --recipe=@study.json --memory_budget_mb=128
+
+# 2. Or execute in bounded chunks (pausing cleanly after 2 steps)
+folio study-job --action=run --recipe=@study.json --batch_size=4 --max_steps=2
+
+# 3. Inspect progress, phase, and staleness from any terminal or the Reader
+folio study-job --action=list
+folio study-job --action=status --job_id=study-a1b2c3d4e5f6
+
+# 4. Resume after an interruption, cancellation, or restart without redoing finished steps
+folio study-job --action=resume --job_id=study-a1b2c3d4e5f6
+
+# 5. Export the completed result as JSON, a single CSV table, or a methods report
+folio study-job --action=result --job_id=study-a1b2c3d4e5f6 --table=pos > pos.csv
+folio study-job --action=result --job_id=study-a1b2c3d4e5f6 --format=methods
+```
+
+### Parameters (`folio study-job` / MCP `manage_study_jobs`)
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `--action` | `list` | One of `list`, `run`, `start`, `status`, `resume`, `retry`, `cancel`, `result`, or `delete`. |
+| `--job_id` | *(auto)* | Explicit job ID, or omit on `run`/`start` to derive the shared deterministic `study-<12-hex>` ID automatically from recipe + pack digests + model provenance. |
+| `--recipe` | — | Version 1 research recipe JSON (`@file` or inline). Required for `run`/`start`; optional for `resume`/`retry`. |
+| `--table` | — | Print one named result table as UTF-8 CSV when returning results. |
+| `--format` | `run` | Output format for completed results: `run` (full JSON), `recipe` (pinned recipe), `methods` (plain-text report), or `verify` (fail if any recipe check fails). |
+| `--memory_budget_mb` | `128` | Soft working-set memory budget in MB (`16–4096`) used to size pack batches automatically. |
+| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`). `0` selects automatically from `--memory_budget_mb`. |
+| `--max_steps` | `0` | Pause cleanly after completing at most N steps (`0` runs to completion). |
+| `--force_restart` | `no` | Set `yes` to discard prior or stale checkpoints and restart from step 1. |
+
+### Reliability guarantees
+
+- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
+- **Exact parity across interruptions:** Resuming a paused, cancelled, or restarted job reproduces the exact same tables, `review_key` identifiers, `unmatched_reviews`, and check summaries as an uninterrupted `folio research` run.
+- **Automatic stale-result invalidation:** Whenever an installed edition’s bytes, recorded NLP/model provenance, recipe steps, or execution options change, `status` flags the job `stale` with explicit reasons (such as `input_changed:<id>` or `model_changed:<id>`) and `result` refuses to return outdated tables until you run `--action=retry` or `--force_restart=yes`.
+- **In the Reader:** Open **Statistics → Research recipes**, pick a memory budget (`64–512 MB`), and click **Run in background** to track live phase progress, copy the shared CLI job ID, **Cancel** cleanly without losing finished checkpoints, or open **Background jobs** to resume, retry, inspect, or delete saved runs.
+
 ## Reproduction and limits
 
 `--format=recipe` resolves scopes to actual IDs, fills defaults and pins all pack bytes by
@@ -394,10 +440,11 @@ version, result tables and unmatched decisions. The methods export omits the quo
 snippets and individual review notes. Preserve the exact build, model files and prepared
 directions separately. A pack checksum alone cannot identify external models.
 
-The recipe editor is designed for local studies. A run holds selected packs and results
-in memory. Try a small text or named scope first. Full library scans and very large
-tables can block interactive use. The tool does not provide distributed indexing,
-general-purpose shell execution, a full CQP grammar, or calibrated attribution decisions.
+The recipe editor and background job runner are designed for local studies on your machine or
+browser storage. Try a small text or named scope first when tuning queries, then switch to
+`folio study-job` (or **Run in background**) with an appropriate `--memory_budget_mb` for
+multi-edition corpora. CrispFolio does not provide distributed cluster indexing,
+general-purpose shell execution, a full CQP grammar, or automatic attribution decisions.
 
 ### Design references
 
@@ -410,19 +457,3 @@ general-purpose shell execution, a full CQP grammar, or calibrated attribution d
 - [Passim](https://github.com/dasmiq/passim) and
   [TextPAIR](https://artfl-project.uchicago.edu/text-pair) separate retrieval and alignment.
   The candidate review here adds explicit target markup coverage and human decisions.
-
-## How to measure progress toward the reference tools
-
-| Research need | Existing path and what this work connects | Next acceptance test |
-| --- | --- | --- |
-| [Stanza](https://stanfordnlp.github.io/stanza/) and UD | Existing pack import, external tagger bridge, correction and exports. The adapter verifies token alignment, and each run records coverage. | Compare held-out text for each language, period and OCR condition. Publish lemma accuracy, UPOS accuracy, feature F1 and labeled attachment, including exclusions. |
-| [CQP](https://cwb.sourceforge.io/files/CQP_Tutorial/) and Sketch Engine | Indexed layers, token predicates, TEI selections, KWIC, dependency sketches and context links. | Run a shared fixture of regex, sentence boundaries, case agreement and dependency paths against a reference implementation. Report unsupported constructs separately from zero hits. |
-| AntConc and [quanteda](https://quanteda.io/reference/dfm.html) | Concordances, frequency tables, dispersion, n-grams, collocations, sparse matrices and external models. | Reconcile every count and denominator on one frozen corpus. Add date intervals and document-level uncertainty for multi-work comparisons. |
-| Passim and TextPAIR | Token seeding, local alignment, clustering, markup evidence, span IDs and paired reading. | Evaluate unseen works with OCR variants and shared-source controls. Publish candidate recall, inspected precision, median span overlap, peak memory and wall time. |
-| Cross-language search | Prepared multilingual vectors and a bounded target scan with separate cosine results. | Compare approximate retrieval against exact top-k on held-out language pairs before making it the default. Measure lost positives and false friends. |
-| Stata-style repeatability | The form writes the editable recipe. The CLI, GUI and MCP run it. A saved run pins input packs. | Round-trip every interactive filter into the same recipe. Reproduce tables, reviews and reader jumps from a clean installation. |
-
-The next step after opening the concordance or reviewing a pair would be to send selected
-passages back as a named subcorpus. A history of edits and a visible count of excluded
-passages would make each transition auditable. For long tasks, a cancellable background job
-with a reusable disk index should precede any claim about million-document performance.

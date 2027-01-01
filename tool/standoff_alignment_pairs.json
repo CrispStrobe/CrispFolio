@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ghazali-munqidh-ar-en",
+    "work": "al-Munqidh min al-ḍalāl",
+    "author": "Al-Ghazali",
+    "sourceId": "arabic-wikisource.ghazali-munqidh",
+    "targetId": "wikisource.al-ghazali-confessions"
+  },
+  {
+    "id": "alcinous-didaskalikos-grc-en",
+    "work": "Didaskalikos",
+    "author": "Alcinous",
+    "sourceId": "tlg0693.tlg001.1st1k-grc1",
+    "targetId": "vetera-library-a.alcinous-didaskalikos-en"
+  },
+  {
+    "id": "proclus-elements-grc-en",
+    "work": "Elements of Theology",
+    "author": "Proclus",
+    "sourceId": "neoplatonic.elements-creuzer",
+    "targetId": "neoplatonic.elements-taylor"
+  },
+  {
+    "id": "cusanus-de-docta-ignorantia-la-en",
+    "work": "De docta ignorantia",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-docta-ignorantia-la-section-view",
+    "targetId": "vetera-library-a.de-docta-ignorantia-en"
+  },
+  {
+    "id": "dionysius-mystica-grc-en",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.mystical-theology-grc-section-view",
+    "targetId": "vetera-library-a.mystical-theology-en"
+  },
+  {
+    "id": "dionysius-mystica-grc-la",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.mystical-theology-grc-section-view",
+    "targetId": "vetera-library-a.mystical-theology-la"
+  },
+  {
+    "id": "leibniz-monadologie-fr-en",
+    "work": "La Monadologie",
+    "author": "Gottfried Wilhelm Leibniz",
+    "sourceId": "french-thought.leibniz-monadologie",
+    "targetId": "speculative-philosophy-b.leibniz-monadology-latta-en"
+  },
+  {
+    "id": "leibniz-monadologie-fr-de",
+    "work": "La Monadologie",
+    "author": "Gottfried Wilhelm Leibniz",
+    "sourceId": "french-thought.leibniz-monadologie",
+    "targetId": "speculative-philosophy-a.leibniz-monadologie-de"
+  },
+  {
+    "id": "philo-de-opificio-mundi-grc-en",
+    "work": "De Opificio Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg001.1st1k-grc1",
+    "targetId": "tlg0018.tlg001.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-opificio-mundi-grc-de",
+    "work": "De Opificio Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg001.1st1k-grc1",
+    "targetId": "speculative-philosophy-a.philo-de-opificio-mundi-de"
+  }
+]

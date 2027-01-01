@@ -47,6 +47,8 @@ const _camenaWave3Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9eb986adb30da9dda330e79185d0fd28bc996975/packs';
 const _camenaWave4Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ee76751293c94a1b70d047a88e039b386bbcb6fc/packs';
+const _camenaWave5Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1788,4 +1790,196 @@ final _camenaCartari1581 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave4Packs,
   madeSha256: '78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb',
+);
+
+final _camenaDupuy1634 = CatalogueEntry.made(
+  3.8,
+  () => PackInfo(
+    id: 'camena-dupuy-1634',
+    title: 'Nominum Propriorum Index (Dupuy / de Thou, 1634)',
+    author: 'Jacques Dupuy (Iacobus Puteanus)',
+    edition: 'Geneva 1634 · CAMENA TEI (CC BY-SA 4.0) · 17,886 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Jacques Dupuy (Iacobus Puteanus), Nominum Propriorum Virorum, Mulierum, Populorum '
+        'quae in Jacobi Augusti Thuani Historiis leguntur Index (Geneva: Petrus Aubert, 1634). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by '
+        'Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/dupuy.html',
+    revision: 'CAMENA TEI SHA-256 55f8ec13696ba458f469361c2bc6b950c3689f6d84e10f04e2a27cdbbb18cf30',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Comprehensive A–Z Neo-Latin to vernacular historical onomasticon of personal, ethnic, and geographic names from Jacques-Auguste de Thou’s Historiae.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-dupuy-1634/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '32689148cebb340a8569871dc0b52d9f84ffb09b40ed60eac3ac1d1aac54af6c',
+);
+
+final _camenaPexenfelderJuridica1704 = CatalogueEntry.made(
+  0.4,
+  () => PackInfo(
+    id: 'camena-pexenfelder-juridica-1704',
+    title: 'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)',
+    author: 'Michael Pexenfelder, SJ',
+    edition: 'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 1,118 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum — Juridica '
+        'Vocabula (Sulzbach: Martin Endter, 1704). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/pexen/',
+    revision: 'CAMENA TEI SHA-256 d9ed9eeff9e7d891ef73341bcdae04bdd6075e292f27d34d6b6d72406f59d44a',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z Latin–German legal glossary from the appendix to Michael Pexenfelder’s Apparatus Eruditionis.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-pexenfelder-juridica-1704/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '9593fb29b8f7cce080c730243b2e4beeb2f7d5ff1bc7a3dec8fde578f2f1a318',
+);
+
+final _camenaPexenfelderDeLa1704 = CatalogueEntry.made(
+  1.1,
+  () => PackInfo(
+    id: 'camena-pexenfelder-de-la-1704',
+    title: 'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)',
+    author: 'Michael Pexenfelder, SJ',
+    edition: 'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 3,686 entries',
+    language: 'de',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum — Index V. '
+        'Germanico-Latinus (Sulzbach: Martin Endter, 1704). Digitized by CAMENA (Heidelberg '
+        'University / University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/pexen/',
+    revision: 'CAMENA TEI SHA-256 72a015e7c0bc030e7b8041f33fc3b9ce195912e9655fc737bd1be185363f9701',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z Early New High German to Latin vocabulary from Index V of Michael Pexenfelder’s Apparatus Eruditionis.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-pexenfelder-de-la-1704/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '2470029c221e2c6ec64dac5459b57ebb2132fb1de89cd8482034f05f06b9bb6e',
+);
+
+final _camenaLauterbachCompendium = CatalogueEntry.made(
+  2.0,
+  () => PackInfo(
+    id: 'camena-lauterbach-compendium',
+    title: 'Compendium Juris (Wolfgang Adam Lauterbach, c. 1697)',
+    author: 'Wolfgang Adam Lauterbach (ed. Johann Jacob Schütz)',
+    edition: 'Tübingen & Frankfurt c. 1697 · CAMENA TEI (CC BY-SA 4.0) · 370 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Wolfgang Adam Lauterbach, Compendium Juris (ed. Johann Jacob Schütz; Tübingen, '
+        'Frankfurt am Main & Leipzig: Johann Georg Cotta / E. & J. R. Thurn, not before 1697). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by '
+        'Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lauterbach.html',
+    revision: 'CAMENA TEI SHA-256 5f7316f7281fe56f9fc8227a83eb204e6867002dc5c45aaa1561e3af1b68f3ad',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Systematic Roman-law reference compendium covering Digest/Pandect Books I–L with legal definitions and citations (84 entries with decoded polytonic Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lauterbach-compendium/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '5ab61c3777ff1dd0cb5ead5848353f3dc26cbc636eea8c11c662acafe84d0b27',
+);
+
+final _camenaLotichius1625 = CatalogueEntry.made(
+  0.9,
+  () => PackInfo(
+    id: 'camena-lotichius-1625',
+    title: 'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)',
+    author: 'Johann Peter Lotichius',
+    edition: 'Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0) · 202 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johann Peter Lotichius, Bibliotheca Poetica, Partes I–IV (Frankfurt am Main: Lucas '
+        'Jennisius, 1625–1628). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lotichius.html',
+    revision: 'CAMENA TEI SHA-256 1e87d48f1847521b338e8b1cb9fb09d99959d4a78aa2e7dfec86981494e0180b',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Four-part biographical lexicon of classical Greek, Roman, and Renaissance Neo-Latin poets (Part 1 XML contains Parts I, II, and the Poetriae appendix; epistolary appendix omitted).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lotichius-1625/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '2b1241149f378b3ca641101a9af8e6adeabf914989355e216ccc1657bb7c3962',
+);
+
+final _camenaBeze1580 = CatalogueEntry.made(
+  0.2,
+  () => PackInfo(
+    id: 'camena-beze-1580',
+    title: 'Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)',
+    author: 'Théodore de Bèze',
+    edition: 'Geneva 1580 · CAMENA TEI (CC BY-SA 4.0) · 130 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Théodore de Bèze, Icones, id est Verae Imagines Virorum Doctrina Simul et Pietate '
+        'Illustrium, quibus adiectae sunt nonnullae picturae quas Emblemata vocant (Geneva: '
+        'Joannes Laonius, 1580). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/beze.html',
+    revision: 'CAMENA TEI SHA-256 e71ddc65e3950dcd8dd1196178740a0d884992bbbd9ba5626476faac57b1dbdd',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Renaissance biographical gallery of European humanists and Reformers together with 44 Latin moral emblems.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-beze-1580/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '4829e82486cb0a5ff52261a1d1eb7988f998cf96105921f273e65a97a29db5ab',
+);
+
+final _camenaReusner1719 = CatalogueEntry.made(
+  0.1,
+  () => PackInfo(
+    id: 'camena-reusner-1719',
+    title: 'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
+    author: 'Nicolaus Reusner',
+    edition: 'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Nicolaus Reusner, Icones sive Imagines Virorum Literis Illustrium (Frankfurt am Main: '
+        'Balthasar Diehl, 1719). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/reusner.html',
+    revision: 'CAMENA TEI SHA-256 e74f65510572762d4b0cebf3224a0993a1c566c210097f5d431b7a60934f3940',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z biographical gallery of 90 German Renaissance scholars, jurists, physicians, and theologians.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-reusner-1719/.',
+    ],
+  ),
+  madeAt: _camenaWave5Packs,
+  madeSha256: '640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97',
 );
