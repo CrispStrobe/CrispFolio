@@ -263,10 +263,10 @@
       "hf_revision": "d5084d8bd7ddd7f82379a8c7ffdc660d5ed21438",
       "hf_path": "lexicons/a/jastrow/Jastrow-1903.xml",
       "hf_collated": "lexicons/a/jastrow/Jastrow-1903-collated.xml",
-      "pack_revision": "c34d9f86ab40ed8ec1d6628bf33da81d39034cd4",
+      "pack_revision": "65069618f934382520f2a0264c48c0e596c78f56",
       "pack_path": "packs/jastrow.folio.gz",
-      "pack_bytes": 8232187,
-      "pack_sha256": "06a32c034a8b6a086a66f12f719941a467308ed9068cb2b7018f4923f2dc53a9",
+      "pack_bytes": 27102191,
+      "pack_sha256": "fdd494f4fc87235aba712a3b8ca8c0cfceb804c226e7e9ede80282315d594b24",
       "catalogue_id": "jastrow",
       "articles": 32512,
       "warnings": 0
@@ -561,10 +561,10 @@
         "lexicons/b/qamus-ilc-pilot/sources/ILC-115.zip",
         "lexicons/b/qamus-ilc-pilot/sources/ILC-128.zip"
       ],
-      "pack_revision": "27e90e5c2628a778fc85f3719012f1c5c176fbd5",
+      "pack_revision": "65069618f934382520f2a0264c48c0e596c78f56",
       "pack_path": "packs/qamus-ilc-pilot.folio.gz",
-      "pack_bytes": 783929,
-      "pack_sha256": "c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3",
+      "pack_bytes": 2721299,
+      "pack_sha256": "492ff30ebef7f1fc7835fbdcd41ee66dd0a2dc094e076187b2cf0201b0571fde",
       "catalogue_id": "qamus-ilc-pilot"
     },
     {
@@ -1396,10 +1396,10 @@
       "hf_derived": [
         "lexicons/b/latin-wordnet/latin-wordnet-en.xml.gz"
       ],
-      "pack_revision": "3de481dcc67dbd9b4d6534153045498ae99a81b6",
+      "pack_revision": "65069618f934382520f2a0264c48c0e596c78f56",
       "pack_path": "packs/latin-wordnet.folio.gz",
-      "pack_bytes": 15354942,
-      "pack_sha256": "983bee49358d46516514f238a5ee2cb9bbec6ce220b1ac293e0684341232795a",
+      "pack_bytes": 72531918,
+      "pack_sha256": "bc5aad64950c564a45e466b4a20301fade25d25d656ffd5eb6d7dd51d3eece1a",
       "catalogue_id": "latin-wordnet",
       "articles": 36294
     },
