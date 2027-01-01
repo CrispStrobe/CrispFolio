@@ -874,3 +874,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 4. Check automatic paragraph and sentence matching against independent translations, including omissions and merged sentences.
 5. Exercise the reader in Chromium on desktop and phone layouts, offline and across scripts, with repeatable assertions.
 6. Reconcile the remaining CrispEmbed OCR work and CrispOffice stabilization separately. Inspect conflicts, licenses, model opt-ins and test results before integrating. Keep unrelated work intact.
+
+### Medieval spelling evidence in the shared Latin analyzer, 2027-01-01
+
+- Move single-change spelling generation to CrispNLP, preserving direct dictionary readings and edition annotations. Compare missing h, i/y, nasal assimilation and other bounded spelling patterns against pinned test data. Reject unrestricted vowel exchanges.
+- Record spelling-only hits and errors separately from lexical lemma coverage. Treat the charter sample as development data. Verify the other three domains and retain the original token spans and macron safeguards.
+- Consume the same implementation in Folio and Office. Exercise the reader's existing ambiguity and spelling tests, the portable analyzer and the Office query boundary.
