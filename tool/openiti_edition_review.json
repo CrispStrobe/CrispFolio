@@ -65,5 +65,86 @@
     "edition": "Exact print basis unidentified",
     "scope": "Ancient authorship and a cleanup tag do not establish this edition’s provenance",
     "decision": "hold"
+  },
+  {
+    "uri": "0200YahyaIbnBitriq.FusulAbuqrat.GRAR000050-ara1",
+    "edition": "M. T. Houtsma, 1883, vol. 1, pp. 107–116",
+    "editionYear": 1883,
+    "editorDeathYear": 1943,
+    "scope": "Arabic Aphorisms excerpts preserved by al-Yaʿqūbī",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/texts"
+  },
+  {
+    "uri": "0259HunaynIbnIshaq.FusulAbuqrat.GRAR000052-ara1",
+    "edition": "John Tytler, 1832, pp. 1–65",
+    "editionYear": 1832,
+    "editorDeathYear": 1837,
+    "scope": "Medieval Arabic translation of the Hippocratic Aphorisms",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/view/hipp.aphor-transl-ar1"
+  },
+  {
+    "uri": "0259HunaynIbnIshaq.RisalaFiMaTurjima.GRAR000054-ara1",
+    "edition": "Gotthelf Bergsträsser, 1925, Arabic pp. 1–53",
+    "editionYear": 1925,
+    "editorDeathYear": 1933,
+    "scope": "Arabic body of the letter on Syriac and Arabic translations of Galen",
+    "decision": "tier-b",
+    "evidence": "https://works.www.wellcomecollection.org/works/j357bdwz"
+  },
+  {
+    "uri": "0288ThabitIbnQurra.AbluniyusFiMakhrutat.GRAR000011-ara1",
+    "edition": "Ludwig Nix, 1889, pp. 4–16",
+    "editionYear": 1889,
+    "editorDeathYear": 1904,
+    "scope": "Arabic definitions and text of Book V as printed in the excerpt",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/view/apoll.conica-transl-ar1"
+  },
+  {
+    "uri": "0298IshaqIbnHunayn.AristuFiCibara.GRAR000025-ara1",
+    "edition": "Isidor Pollak, 1913, pp. 1–34",
+    "editionYear": 1913,
+    "editorDeathYear": 1922,
+    "scope": "Arabic translation of On Interpretation",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/texts"
+  },
+  {
+    "uri": "0298IshaqIbnHunayn.MaqulatLiAristutalis.GRAR000019-ara1",
+    "edition": "Julius Theodor Zenker, 1846",
+    "editionYear": 1846,
+    "editorDeathYear": 1884,
+    "scope": "Arabic translation of the Categories",
+    "decision": "tier-b",
+    "evidence": "https://www.nli.org.il/en/books/NNL_ALEPH990031617230205171/NLI"
+  },
+  {
+    "uri": "0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000056-ara1",
+    "edition": "R. O. Besthorn and J. L. Heiberg, 1897",
+    "editionYear": 1897,
+    "editorDeathYear": 1928,
+    "scope": "Arabic commentary on Book I with the translation attributed to al-Ḥajjāj",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/texts"
+  },
+  {
+    "uri": "0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000057-ara1",
+    "edition": "R. O. Besthorn and J. L. Heiberg, 1900",
+    "editionYear": 1900,
+    "editorDeathYear": 1928,
+    "scope": "Arabic commentary on Book II with the translation attributed to al-Ḥajjāj",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/texts"
+  },
+  {
+    "uri": "0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000058-ara1",
+    "edition": "R. O. Besthorn and J. L. Heiberg, 1905",
+    "editionYear": 1905,
+    "editorDeathYear": 1928,
+    "scope": "Arabic commentary on Book III; the OpenITI version note mislabels it as Book II",
+    "decision": "tier-b",
+    "evidence": "https://www.graeco-arabic-studies.org/texts"
   }
 ]

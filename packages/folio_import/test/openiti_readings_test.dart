@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(99));
+    expect(readings, hasLength(108));
     expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(70));
     var reviewed = 0;
     for (final entry in readings) {

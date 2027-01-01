@@ -114,6 +114,133 @@ final _openItiReadings = [
       sourceReview:
           'Arabic oath preserved in Ibn Abī Uṣaybiʿa, ed. August Müller, 1882, vol. 1, pp. 25–26.',
     ),
+    _openItiReading(
+      id: 'aphorisms-houtsma',
+      author: 'Hippocrates, attributed Arabic translator al-Biṭrīq',
+      title: 'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)',
+      repo: 'RELEASE',
+      file: '0200YahyaIbnBitriq.FusulAbuqrat.GRAR000050-ara1',
+      digest:
+          '6a2ef988d0d4d7b10525bf6670e779a4670548f68cd00dde7cc9887a47427157',
+      sourceReview:
+          'Arabic Aphorisms excerpts preserved by al-Yaʿqūbī. M. T. Houtsma, 1883, vol. 1, pp. 107–116.',
+      revision: _reviewedOpenItiRelease,
+      size: 20080,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'aphorisms-tytler',
+      author: 'Hippocrates, trans. Ḥunayn ibn Isḥāq',
+      title: 'فصول أبقراط · Aphorisms (Arabic, 1832)',
+      repo: 'RELEASE',
+      file: '0259HunaynIbnIshaq.FusulAbuqrat.GRAR000052-ara1',
+      digest:
+          'b78669bf261b557630ed06ab82f4a03ea0e07b1fa6447d1f3067d326ac768c3f',
+      sourceReview:
+          'Medieval Arabic translation of the Hippocratic Aphorisms. John Tytler, 1832, pp. 1–65.',
+      revision: _reviewedOpenItiRelease,
+      size: 92337,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'hunayn-galen-letter',
+      author: 'Ḥunayn ibn Isḥāq',
+      title: 'رسالة حنين في كتب جالينوس · Letter on Galen (1925)',
+      repo: 'RELEASE',
+      file: '0259HunaynIbnIshaq.RisalaFiMaTurjima.GRAR000054-ara1',
+      digest:
+          'ab25ba8e74764a3fd222c3935a8161eb198815bc6b8bb1f990a9e3dd1f35a5ab',
+      sourceReview:
+          'Arabic body of the letter on Syriac and Arabic translations of Galen. Gotthelf Bergsträsser, 1925, Arabic pp. 1–53.',
+      revision: _reviewedOpenItiRelease,
+      size: 116691,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'conics-nix',
+      author:
+          'Apollonius of Perga, Arabic version associated with Ṯābit ibn Qurra',
+      title: 'المخروطات · Conics, Book V (Arabic, 1889)',
+      repo: 'RELEASE',
+      file: '0288ThabitIbnQurra.AbluniyusFiMakhrutat.GRAR000011-ara1',
+      digest:
+          'd9389172fdb09c334d01617c1296bd4e76bebc50eda09b202a2e04a3e1847a63',
+      sourceReview:
+          'Arabic definitions and text of Book V as printed in the excerpt. Ludwig Nix, 1889, pp. 4–16.',
+      revision: _reviewedOpenItiRelease,
+      size: 25578,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'interpretation-pollak',
+      author: 'Aristotle, trans. Isḥāq ibn Ḥunayn',
+      title: 'العبارة · On Interpretation (Arabic, 1913)',
+      repo: 'RELEASE',
+      file: '0298IshaqIbnHunayn.AristuFiCibara.GRAR000025-ara1',
+      digest:
+          'e8deaabf8109fd5c4d2f56eea6789e87fd3ee5c29aa1d77f7a3fe4b106d6f7b2',
+      sourceReview:
+          'Arabic translation of On Interpretation. Isidor Pollak, 1913, pp. 1–34.',
+      revision: _reviewedOpenItiRelease,
+      size: 69683,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'categories-zenker',
+      author: 'Aristotle, trans. Isḥāq ibn Ḥunayn',
+      title: 'المقولات · Categories (Arabic, 1846)',
+      repo: 'RELEASE',
+      file: '0298IshaqIbnHunayn.MaqulatLiAristutalis.GRAR000019-ara1',
+      digest:
+          'b2b15cad9f08c23e57619ca3c8ca8c5ab1501e1e9de9a4fc91ffddd5fa302409',
+      sourceReview:
+          'Arabic translation of the Categories. Julius Theodor Zenker, 1846.',
+      revision: _reviewedOpenItiRelease,
+      size: 96742,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-1',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book I (1897)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000056-ara1',
+      digest:
+          '19645fd09bb89121ebe726088e6973857e3b0c9eeaae84ddd7eca35f373623bf',
+      sourceReview:
+          'Arabic commentary on Book I with the translation attributed to al-Ḥajjāj. R. O. Besthorn and J. L. Heiberg, 1897.',
+      revision: _reviewedOpenItiRelease,
+      size: 193091,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-2',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book II (1900)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000057-ara1',
+      digest:
+          '0624c5b4bc7dc12a60d465e4b2927ab7929b0df56f36b67e82935774780809a2',
+      sourceReview:
+          'Arabic commentary on Book II with the translation attributed to al-Ḥajjāj. R. O. Besthorn and J. L. Heiberg, 1900.',
+      revision: _reviewedOpenItiRelease,
+      size: 77949,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-3',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book III (1905)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000058-ara1',
+      digest:
+          'bf28f42b53c72a27e468b97d1ae506206d33e77cc623dfaeb41377ed9fc136f4',
+      sourceReview:
+          'Arabic commentary on Book III; the OpenITI version note mislabels it as Book II. R. O. Besthorn and J. L. Heiberg, 1905.',
+      revision: _reviewedOpenItiRelease,
+      size: 154586,
+      sourceCredit: _graecoArabicCredit,
+    ),
   ],
   if (!storeBuild)
     _openItiReading(

@@ -77,3 +77,21 @@ Four editions from the Digital Corpus for Graeco-Arabic Studies were checked aga
 | Hippocratic Oath, Arabic witness preserved by Ibn Abī Uṣaybiʿa | Müller 1882, vol. 1, pp. 25–26 | 1 | 2 |
 
 [Margoliouth print record](https://catalogue.bnf.fr/ark:/12148/cb31183554c) · [Prognostic source](https://www.graeco-arabic-studies.org/texts/compare/prognostic) · [Oath source and translator attribution](https://www.graeco-arabic-studies.org/view/hipp.iusiur-transl-ar1)
+
+### Further historical texts
+
+Nine more direct OpenITI downloads use the same release pin and licence. Print dates and editorial credits were checked against the underlying Graeco-Arabic Corpus records and historical bibliographies. The source scope is explicit for extracts. Each file was opened through its catalogue entry and reopened as a reading pack with unique references and zero importer warnings.
+
+| Witness | Print basis | Passages | Page markers |
+|---|---|---:|---:|
+| Hippocrates, *Aphorisms*, al-Yaʿqūbī excerpts, attributed to al-Biṭrīq | Houtsma 1883, vol. 1, pp. 107–116 | 135 | 10 |
+| Hippocrates, *Aphorisms*, Ḥunayn’s Arabic translation | Tytler 1832, pp. 1–65 | 768 | 65 |
+| Ḥunayn ibn Isḥāq, letter on the Syriac and Arabic translations of Galen | Bergsträsser 1925, Arabic pp. 1–53 | 279 | 53 |
+| Apollonius, *Conics*, Arabic definitions and selection from Book V | Nix 1889, pp. 4–16 | 10 | 13 |
+| Aristotle, *On Interpretation*, Isḥāq ibn Ḥunayn’s Arabic translation | Pollak 1913, pp. 1–34 | 83 | 34 |
+| Aristotle, *Categories*, Isḥāq ibn Ḥunayn’s Arabic translation | Zenker 1846 | 33 | 47 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book I | Besthorn and Heiberg 1897 | 104 | 93 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book II | Besthorn and Heiberg 1900 | 32 | 38 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book III | Besthorn and Heiberg 1905 | 85 | 74 |
+
+The third Euclid file identifies Book III in its text header and body. OpenITI’s version note mistakenly calls it Book II. The catalogue uses the book number and print date from the upstream Graeco-Arabic Corpus. [Graeco-Arabic source catalogue](https://www.graeco-arabic-studies.org/texts) · [Bergsträsser print record](https://works.www.wellcomecollection.org/works/j357bdwz) · [Zenker print record](https://www.nli.org.il/en/books/NNL_ALEPH990031617230205171/NLI) · [Besthorn–Heiberg bibliography](https://ci.nii.ac.jp/author/DA12560851)
