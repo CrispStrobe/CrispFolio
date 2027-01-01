@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "suite_id": "study12-latin-greek-baseline",
-  "version": "2.0.0",
-  "evidence_kind": "realEvaluation",
+  "version": "2.0.1",
+  "evidence_kind": "syntheticRegression",
   "seed": 42,
   "pack_sha256": {
     "study12.la.dev": "d1b6b3abd66ef6419cb333a938b07380470318d53ad483dc18c710d0be636dc3",
@@ -24,11 +24,12 @@
     "study12.grc.pred": "CC0-1.0"
   },
   "preprocessing": [
+    "Constructed CC0 regression sentences and deliberately modified predictions, not historical held-out treebanks or external model inference; split labels exercise split-hygiene checks",
     "Frozen CC0 CoNLL-U inputs parsed directly by parseConllu (Dart) and tool/verify_study12_baseline.py (Python 3 stdlib)",
     "Query spans use pack-global half-open [start, end) token indices including punctuation",
     "FeatureUnit.word excludes punctuation tokens via pack.layer(word) (quanteda remove_punct=TRUE, N=27); FeatureUnit.lemma retains CoNLL-U PUNCT lemmas via pack.layer(lemma~) (quanteda remove_punct=FALSE, N=33 target / N=29 reference)",
     "Keyness uses full 2x2 uncorrected Dunning G2 (matching quanteda textstat_keyness measure=lr correction=none) and Hardie Log Ratio with 0.5 zero-cell smoothing",
-    "UD evaluation uses pretokenized alignment over identical basic token forms across Latin and Ancient Greek held-out treebanks"
+    "UD evaluation uses pretokenized alignment over identical basic token forms across constructed Latin and Ancient Greek fixtures"
   ],
   "thresholds": {
     "reuse_min_tokens": 3,
@@ -508,7 +509,7 @@
           "end": 25
         }
       ],
-      "reference_tool": "CQP / verify_study12_baseline.py",
+      "reference_tool": "Python query reference (CQP-compatible expression)",
       "stratum": "la",
       "note": "Case-agreeing ADJ+NOUN within sentence; rejects Bono(Abl)+verbum(Acc)"
     },
@@ -534,7 +535,7 @@
           "end": 31
         }
       ],
-      "reference_tool": "CQP / verify_study12_baseline.py",
+      "reference_tool": "Python query reference (CQP-compatible expression)",
       "stratum": "la",
       "note": "Inflected forms lucem/lux across held-out Latin sentences"
     },
@@ -560,7 +561,7 @@
           "end": 32
         }
       ],
-      "reference_tool": "CQP / verify_study12_baseline.py",
+      "reference_tool": "Python query reference (CQP-compatible expression)",
       "stratum": "la",
       "note": "Past-tense finite verbs docuit, scripsit, laudavit"
     },
@@ -569,7 +570,7 @@
       "pack_id": "study12.la.gold",
       "query": "[lemma=\"elephantus\"]",
       "expected_hits": 0,
-      "reference_tool": "CQP / verify_study12_baseline.py",
+      "reference_tool": "Python query reference (CQP-compatible expression)",
       "stratum": "la",
       "note": "Legitimate zero-hit negative query"
     },
@@ -590,7 +591,7 @@
           "end": 22
         }
       ],
-      "reference_tool": "CQP / verify_study12_baseline.py",
+      "reference_tool": "Python query reference (CQP-compatible expression)",
       "stratum": "grc",
       "note": "Polytonic Ancient Greek ADJ+NOUN spans"
     }
@@ -607,7 +608,7 @@
       "unit": "lemma",
       "expected": 33.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la",
       "note": "Non-punctuation lexical denominator N"
     },
@@ -621,7 +622,7 @@
       "unit": "word",
       "expected": 27.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -635,7 +636,7 @@
       "term": "sapientia",
       "expected": 4.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -648,7 +649,7 @@
       "unit": "lemma",
       "expected": 22.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -664,7 +665,7 @@
       "window": 2,
       "expected": 4.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "Sketch Engine / verify_study12_baseline.py",
+      "reference_tool": "Python collocation reference (LogDice formula)",
       "stratum": "la"
     },
     {
@@ -680,7 +681,7 @@
       "window": 2,
       "expected": 1.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "Sketch Engine / verify_study12_baseline.py",
+      "reference_tool": "Python collocation reference (LogDice formula)",
       "stratum": "la"
     },
     {
@@ -696,7 +697,7 @@
       "window": 2,
       "expected": 3.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "Sketch Engine / verify_study12_baseline.py",
+      "reference_tool": "Python collocation reference (LogDice formula)",
       "stratum": "la"
     },
     {
@@ -712,7 +713,7 @@
       "window": 2,
       "expected": 12.192645077942396,
       "abs_tolerance": 0.000001,
-      "reference_tool": "Sketch Engine / verify_study12_baseline.py",
+      "reference_tool": "Python collocation reference (LogDice formula)",
       "stratum": "la"
     },
     {
@@ -728,7 +729,7 @@
       "unit": "lemma",
       "expected": 33.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -744,7 +745,7 @@
       "unit": "lemma",
       "expected": 29.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -760,7 +761,7 @@
       "unit": "lemma",
       "expected": 34.0,
       "abs_tolerance": 0.0,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -777,7 +778,7 @@
       "term": "sapientia",
       "expected": 1.6867484900944798,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la",
       "note": "Positive signed 2x2 G2 (4/27 vs 1/24)"
     },
@@ -795,7 +796,7 @@
       "term": "sapientia",
       "expected": 1.8135868757691187,
       "abs_tolerance": 0.000001,
-      "reference_tool": "Hardie Log Ratio / verify_study12_baseline.py",
+      "reference_tool": "Python Hardie Log Ratio reference",
       "stratum": "la"
     },
     {
@@ -812,7 +813,7 @@
       "term": "senatus",
       "expected": -2.531026803660108,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la",
       "note": "Negative signed 2x2 G2 (1/27 vs 4/24)"
     },
@@ -830,7 +831,7 @@
       "term": "senatus",
       "expected": -2.1864131242308815,
       "abs_tolerance": 0.000001,
-      "reference_tool": "Hardie Log Ratio / verify_study12_baseline.py",
+      "reference_tool": "Python Hardie Log Ratio reference",
       "stratum": "la"
     },
     {
@@ -847,7 +848,7 @@
       "weighting": "raw",
       "expected": 4.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -864,7 +865,7 @@
       "weighting": "per10k",
       "expected": 1212.1212121212122,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -881,7 +882,7 @@
       "weighting": "tfidf",
       "expected": 0.1277695552825604,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     },
     {
@@ -898,7 +899,7 @@
       "weighting": "raw",
       "expected": 4.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "R/quanteda + verify_study12_baseline.py",
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
       "stratum": "la"
     }
   ],
@@ -913,7 +914,7 @@
       "metric": "token_alignment_f1",
       "expected": 1.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -926,7 +927,7 @@
       "metric": "sentence_alignment_f1",
       "expected": 1.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -939,7 +940,7 @@
       "metric": "upos",
       "expected": 0.9393939393939394,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -952,7 +953,7 @@
       "metric": "lemma",
       "expected": 0.9393939393939394,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -965,7 +966,7 @@
       "metric": "morph_f1",
       "expected": 0.9736842105263158,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -978,7 +979,7 @@
       "metric": "uas",
       "expected": 0.9696969696969697,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -991,7 +992,7 @@
       "metric": "las",
       "expected": 0.9090909090909091,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "la"
     },
     {
@@ -1004,7 +1005,7 @@
       "metric": "token_alignment_f1",
       "expected": 1.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1017,7 +1018,7 @@
       "metric": "sentence_alignment_f1",
       "expected": 1.0,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1030,7 +1031,7 @@
       "metric": "upos",
       "expected": 0.96,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1043,7 +1044,7 @@
       "metric": "lemma",
       "expected": 0.96,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1056,7 +1057,7 @@
       "metric": "morph_f1",
       "expected": 0.9811320754716981,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1069,7 +1070,7 @@
       "metric": "uas",
       "expected": 0.96,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     },
     {
@@ -1082,7 +1083,7 @@
       "metric": "las",
       "expected": 0.92,
       "abs_tolerance": 0.000001,
-      "reference_tool": "CoNLL-2018 / verify_study12_baseline.py",
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
       "stratum": "grc"
     }
   ],
