@@ -168,7 +168,8 @@ Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently active — claim one of `DH-39`–`DH-44` before implementation)* | — | — | — |
+| **DH-39** | `claimed` (2027-01-01) | Declarative Sketch Grammar DSL (2-hop `obl+case`, active/passive split, coordination symmetry), `--pos`/`--structure`/`--graph-node` scoping, GDEX good-example ranking & Diachronic Word Sketches (`CLI + MCP + GUI`) | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/word_sketch_page.dart` |
+| **DH-41** | `claimed` (2027-01-01) | Non-destructive `.folio-layer` NLP overlay output (`combo`/`udpipe`/`stanza`/`spacy`/`cltk`/`treetagger`), tagger agreement diff, deterministic KWIC thinning (`--sample`/`--seed`), `L3..R3` breakdown, GDEX sort & scholarly concordance coding (`CLI + MCP + GUI`) | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_core/lib/src/conllu.dart`, `packages/folio_tools/lib/src/external_nlp_io.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart` |
 
 #### Open Lanes
 - [ ] **DH-39 (P1) Declarative Word Sketch Grammars, GDEX & Diachronic Sketches (CLI + MCP + GUI):** Replace hardcoded 1-hop UD relations in `wordSketch` with a declarative Sketch Grammar DSL supporting 2-hop prepositional/case constructions (`verb + obl + case`), passive/active separation, coordination symmetry, `--pos`/`--structure`/`--graph-node` scoping, GDEX good-example ranking for concordance snippets, and chronological Word Sketch Over Time using `SCH-04` dates.
