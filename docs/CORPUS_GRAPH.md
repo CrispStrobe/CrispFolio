@@ -48,8 +48,9 @@ Text-Fabric's external feature modules (`mod=...`) map directly to CrispFolio's 
   - `otype.tf`, `oslots.tf` (compact contiguous ranges + discontinuous slot lists), `otext.tf` (`@config` metadata and `{before}{text}{after}` / `{text}{trailer}` format patterns),
   - sequential blank-line cursor alignment in sparse `@node` / `@edge` files,
   - `@valueType=int` vs. `@valueType=str`, `@description`, and `@edgeValues`.
-- **External `.tf` feature modules (`mod=` parity):** `importTextFabricOverlay` and `importTextFabricOverlayZip` compile slot-level or new-node-type `.tf` modules into stand-off `.folio-layer` overlays anchored to an installed base pack.
-- **Graph-preserving TEI & PAGE XML:** `importTeiWithGraph` and `importPagesWithGraph` materialize overlapping logical hierarchies (`section`, `passage`, `speaker_turn`) alongside physical layout hierarchies (`page`, `region`, `line`) without XML nesting conflicts.
+  - Both the CLI (`folio import <tf-folder-or-zip>`) and the Reader `ImportPage` auto-detect `.tf.zip` archives and automatically bundle sibling `*.tf` files around `otype.tf`.
+- **External `.tf` feature modules (`mod=` parity):** `importTextFabricOverlay` and `importTextFabricOverlayZip` compile slot-level or new-node-type `.tf` modules into stand-off `.folio-layer` overlays anchored to an installed base pack. From the CLI, run `folio import-overlay <base-text> <file.tf, folder or zip> --licence=… --attribution=…` to compile and attach directly (or pass `--out=<file.folio-layer>` to package a shareable overlay file), or `folio import <file.folio-layer>` to attach an existing overlay.
+- **Graph-preserving TEI & PAGE XML:** `importTeiWithGraph` and `importPagesWithGraph` (available on the CLI via `folio import --graph <file.xml>`) materialize overlapping logical hierarchies (`section`, `passage`, `speaker_turn`) alongside physical layout hierarchies (`page`, `region`, `line`) without XML nesting conflicts.
 
 ---
 
@@ -121,9 +122,9 @@ All corpus-graph capabilities are registered once in `packages/folio_tools/lib/s
 ## 6. Reader UI (`GRAPH-08`)
 
 `CorpusGraphPage` (`app/lib/pages/corpus_graph_page.dart`, launched from the Reader edition dossier in `app/lib/parts/offers.dart` with EN/FR/DE localization) provides three tabs:
-1. **Schema & Features:** Edition and overlay licence badges, `otype` span tables, hierarchy overlap summary, and expandable feature distributions with clickable value chips that drill straight into a pre-filled `GraphQuery`.
-2. **Structural Query:** Verified recipe chips, multi-line `GraphQuery` editor, inline `Group by` aggregation (`@section`, `@ref`, `@type`, or any feature), provenance-stamped **Copy TSV** / **Copy counts TSV** export, interactive Node Inspector with clickable `levUp`/`levDown`/`edgesOut`/`edgesIn` graph walking, and direct jump-to-passage in `ReaderPage`.
-3. **Corpus Docs:** Full rendered Markdown documentation with provenance badge (`Measured offline schema` vs. `ai-generated / unreviewed`) and **Copy Markdown**.
+1. **Schema & Features:** Edition and overlay licence badges (with one-tap `.folio-layer` attach/detach respecting store-build licence rules), `otype` span tables, hierarchy overlap summary, and expandable feature distributions with clickable value chips that drill straight into a pre-filled `GraphQuery`.
+2. **Structural Query:** Verified deterministic and AI-proposed recipe chips, multi-line `GraphQuery` editor, inline `Group by` aggregation (`@section`, `@ref`, `@type`, or any feature), provenance-stamped **Copy TSV** / **Copy counts TSV** export, interactive Node Inspector with clickable `levUp`/`levDown`/`edgesOut`/`edgesIn` graph walking, and direct jump-to-passage in `ReaderPage`.
+3. **Corpus Docs:** Full rendered Markdown documentation with provenance badge (`Measured offline schema` vs. `ai-generated / unreviewed`), an opt-in **Enrich with AI docs** action when a user AI service is configured (disabled automatically when `forbidsAiDocumentation` applies), and **Copy Markdown**.
 
 ---
 
