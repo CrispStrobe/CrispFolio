@@ -6,6 +6,9 @@ on:
       - 'tool/study13_epic_retrieval*'
       - 'tool/test_study13_epic_retrieval.py'
       - 'tool/study18_anchor_ablation.*'
+      - 'tool/study19_blind_review.py'
+      - 'tool/test_study19_blind_review.py'
+      - 'docs/research/study19-adjudication.md'
       - 'packages/folio_core/lib/src/reuse_eval.dart'
       - 'packages/folio_core/lib/src/text_reuse.dart'
       - '.github/workflows/study13-epic-retrieval.yml'
@@ -62,6 +65,17 @@ jobs:
         run: |
           dart run tool/study18_anchor_ablation.dart study13-epic-output
           python tool/study18_anchor_ablation.py study13-epic-output
+      - name: Prepare blinded human review packet (no synthetic labels)
+        run: |
+          PYTHONPATH=tool python -m unittest discover -s tool -p 'test_study19_blind_review.py'
+          python tool/study19_blind_review.py prepare study13-epic-output/anchor-receipt.json study19-review
+      - name: Archive only the blinded reference-ID panel and blank template
+        uses: actions/upload-artifact@v4
+        with:
+          name: study19-blind-review-panel
+          path: |
+            study19-review/blind-panel.json
+            study19-review/reviewer-template.json
       - name: Archive benchmark receipts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
