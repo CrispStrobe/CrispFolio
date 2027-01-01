@@ -48,9 +48,13 @@ def main() -> None:
     for d in (cache_dir, exports_dir, out_dir):
         d.mkdir(parents=True, exist_ok=True)
 
+    # 0. Compile Dart pack exporter/verifier AOT once (eliminates 30x JIT startup overhead)
+    exporter_bin = work_dir / "export_pack_tokens"
+    run(["dart", "compile", "exe", "tool/export_pack_tokens.dart", "-o", str(exporter_bin)])
+
     # 1. Export philosophical terminology registry once
     terms_path = work_dir / "terms.json"
-    run(["dart", "run", "tool/export_pack_tokens.dart", "export-terms", str(terms_path)])
+    run([str(exporter_bin), "export-terms", str(terms_path)])
 
     # 2. Export all distinct CrispFolio packs once
     exported: dict[str, Path] = {}
@@ -60,7 +64,7 @@ def main() -> None:
                 continue
             out_json = exports_dir / f"{wid.replace('/', '_')}.json"
             run([
-                "dart", "run", "tool/export_pack_tokens.dart",
+                str(exporter_bin),
                 "export", wid, str(out_json),
                 "--cache-dir", str(cache_dir),
             ])
@@ -94,7 +98,7 @@ def main() -> None:
         print(json.dumps(receipt, ensure_ascii=False), flush=True)
 
         verify_out = run([
-            "dart", "run", "tool/export_pack_tokens.dart",
+            str(exporter_bin),
             "verify", p["sourceId"], p["targetId"], str(align_path),
             "--cache-dir", str(cache_dir),
         ])
