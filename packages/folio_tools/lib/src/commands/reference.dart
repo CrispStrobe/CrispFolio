@@ -208,7 +208,14 @@ Future<Json> _define(Library library, Json a) async {
       if (!infer) break;
     }
   }
-  return {'entries': entries.values.expand((e) => e).toList()};
+  final found = entries.values.expand((e) => e).toList();
+  // Keep direct headword lookup first. Only when nothing was found, try
+  // installed form/inflection tables with the same query.
+  if (found.isEmpty && field == 'auto') {
+    final fallback = await _define(library, {...a, 'field': 'form'});
+    if ((fallback['entries'] as List).isNotEmpty) return fallback;
+  }
+  return {'entries': found};
 }
 
 typedef LatinGloss = ({String lemma, String text, bool words});

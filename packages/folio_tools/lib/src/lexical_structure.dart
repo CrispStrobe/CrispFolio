@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 
@@ -117,13 +118,25 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
     }
   }
 
+  var numbered = false;
   if (senses.isEmpty) {
-    final definition = [
+    final lines = [
       for (var t = bodyStart; t < end; t++)
         if (text.value(t).trim().isNotEmpty) text.value(t).trim(),
-    ].join('\n');
-    if (definition.isNotEmpty) {
-      _addSense(senses, ref, 1, definition, true);
+    ];
+    final heading = RegExp(r'^(?:\d+|[IVXLC]+|[A-Za-z])[.)]\s+');
+    final starts = [
+      for (final (i, line) in lines.indexed)
+        if (heading.hasMatch(line)) i,
+    ];
+    if (starts.length >= 2) {
+      numbered = true;
+      for (final (i, from) in starts.indexed) {
+        final to = i + 1 < starts.length ? starts[i + 1] : lines.length;
+        _addSense(senses, ref, i + 1, lines.sublist(from, to).join('\n'), provisional);
+      }
+    } else if (lines.isNotEmpty) {
+      _addSense(senses, ref, 1, lines.join('\n'), true);
     }
   }
   return LexicalEntryRecord(
@@ -135,6 +148,8 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
         ? 'teiSense'
         : hasWordnet
         ? 'wordnet'
+        : numbered
+        ? 'numbered'
         : 'fallback',
     provisional: provisional,
   );
@@ -200,16 +215,37 @@ Future<List<LexicalFormRecord>> lexicalFormLemmas(
       }
       continue;
     }
+    final forms = pack.layer('form');
     final text = pack.layer('text');
     if (text == null) continue;
     final weights = pack.layer('n');
     final weightsByLemma = <String, double>{};
-    for (var t = 0; t < pack.tokenCount; t++) {
-      if (fold(text.value(t), wantedLanguage) != foldedQuery) continue;
+    void take(int t) {
       final passage = pack.passageOf(t);
       final lemma = pack.refs[passage].replaceFirst(RegExp(r'~\d+$'), '');
       final weight = double.tryParse(weights?.value(t) ?? '') ?? 1;
       weightsByLemma.update(lemma, (n) => n + weight, ifAbsent: () => weight);
+    }
+
+    if (forms != null) {
+      final term = forms.terms.lowerBound(foldedQuery);
+      if (term < forms.terms.length && forms.terms[term] == foldedQuery) {
+        if (forms.indexed) {
+          final positions = Uint32List(forms.count(term));
+          forms.positions(term, positions, 0);
+          for (final t in positions) {
+            take(t);
+          }
+        } else {
+          for (var t = 0; t < pack.tokenCount; t++) {
+            if (forms.id(t) == term) take(t);
+          }
+        }
+      }
+    } else {
+      for (var t = 0; t < pack.tokenCount; t++) {
+        if (fold(text.value(t), wantedLanguage) == foldedQuery) take(t);
+      }
     }
     final rows = [
       for (final MapEntry(:key, :value) in weightsByLemma.entries)

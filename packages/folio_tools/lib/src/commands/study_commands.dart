@@ -271,7 +271,7 @@ final List<Command> _studyCommands = [
           final structured =
               lexical is Map &&
               senses.length > 1 &&
-              const {'explicit', 'teiSense', 'wordnet'}.contains(lexical['structure']);
+              const {'explicit', 'teiSense', 'wordnet', 'numbered'}.contains(lexical['structure']);
           final headline =
               '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
           final body = structured

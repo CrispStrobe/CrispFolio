@@ -52,6 +52,17 @@ void main() {
     expect(record.senses.map((s) => s.definition), ['reckoning\nCic. Tusc. 1.10', 'reason']);
   });
 
+  test('numbered older articles become ordered candidate senses without source markup', () {
+    final builder = PackBuilder(_info('numbered', 'la', 'lexicon'))
+      ..passage('creo')
+      ..token('creo', after: '\n', layers: const {'lemma': 'creo'})
+      ..token('1. to make, create', after: '\n')
+      ..token('2. to elect', after: '\n');
+    final record = lexicalEntryRecord(Pack.open(builder.build()), 0);
+    expect(record.structure, 'numbered');
+    expect(record.senses.map((s) => s.definition), ['1. to make, create', '2. to elect']);
+  });
+
   test('form lookup maps inflected forms through installed tables to dictionary entries', () async {
     final forms = PackBuilder(_info('greek-forms', 'grc', 'forms'))
       ..passage('λυω')
@@ -71,6 +82,9 @@ void main() {
     expect(hit['matchedForm'], 'ἔλυσα');
     expect((hit['formCandidates'] as List), hasLength(1));
     expect(define.show(response), contains('matched form: ἔλυσα'));
-    expect((await define(library, {'word': 'ἔλυσα', 'language': 'grc'}))['entries'], isEmpty);
+    final automatic = await define(library, {'word': 'ἔλυσα', 'language': 'grc'});
+    final automaticHit = (automatic['entries'] as List).single as Json;
+    expect(automaticHit['headword'], 'λυω');
+    expect(automaticHit['matchedForm'], 'ἔλυσα');
   });
 }

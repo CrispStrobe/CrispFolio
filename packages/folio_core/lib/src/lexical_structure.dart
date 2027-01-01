@@ -95,8 +95,8 @@ class LexicalEntryRecord {
   final List<LexicalSenseRecord> senses;
   final List<LexicalFormRecord> forms;
 
-  /// `explicit` (source-supplied records), `teiSense`, `wordnet`, or
-  /// `fallback` (one article body treated as a single provisional sense).
+  /// `explicit` (source-supplied records), `teiSense`, `wordnet`, `numbered`
+  /// (numbered source lines) or `fallback` (one whole-article sense).
   final String structure;
   final bool provisional;
   final List<String> notes;
