@@ -81,14 +81,10 @@ void main() {
     final reference = fixture('reference');
     final lib = MemoryLibrary([target, reference]);
     final cmd = _cmd('study-benchmark');
-    final args = {
-      'manifest': raw,
-      'manifest_path': manifestFile.path,
-      'format': 'verify',
-    };
+    final args = {'manifest': raw, 'manifest_path': manifestFile.path, 'format': 'verify'};
     final res = await cmd(lib, args);
     expect(res['summary'], containsPair('all_passed', true), reason: cmd.show(res));
-    final assertions = (res['assertions'] as List).cast<Map>();
+    final assertions = (res['assertions'] as List).cast<Map<String, Object?>>();
     final observed = {for (final a in assertions) a['case_id']: a['observed']};
     expect(observed, {
       'latin_starter_verbs': 3,
@@ -101,18 +97,18 @@ void main() {
     expect(assertions.every((a) => a['passed'] == true), isTrue);
     expect(assertions.first['note'], contains('lab-target:A.1'));
     expect(assertions.first['note'], contains('lab-target:B.1'));
-    expect((res['split_hygiene'] as Map)['clean'], isTrue);
+    expect((res['split_hygiene'] as Map<String, Object?>)['clean'], isTrue);
     expect(res['reproducible_command'], contains(manifestFile.path));
-    expect((jsonDecode(cmd.show(res)) as Map)['assertions'], assertions);
+    expect((jsonDecode(cmd.show(res)) as Map<String, Object?>)['assertions'], assertions);
 
     final changed = raw.replaceFirst('"expected_hits": 3', '"expected_hits": 4');
     final fail = await cmd(lib, {...args, 'manifest': changed});
     expect(fail['summary'], containsPair('all_passed', false));
-    final failure = (fail['failures'] as List).single as Map;
+    final failure = (fail['failures'] as List).single as Map<String, Object?>;
     expect(failure['case_id'], 'latin_starter_verbs');
     expect(failure['expected'], 4);
     expect(failure['observed'], 3);
-    expect((jsonDecode(cmd.show(fail)) as Map)['failures'], fail['failures']);
+    expect((jsonDecode(cmd.show(fail)) as Map<String, Object?>)['failures'], fail['failures']);
 
     final missing = await cmd(MemoryLibrary([target]), args);
     expect(missing['summary'], containsPair('all_passed', false));
@@ -124,12 +120,22 @@ void main() {
       await folder.store(target.bytes);
       await folder.store(reference.bytes);
       final broken = File('${temporary.path}/changed manifest.json')..writeAsStringSync(changed);
-      expect(await runCli([
-        'study-benchmark', '--manifest=@${manifestFile.path}', '--format=verify',
-      ], library: folder, cancel: CancellationToken()), 0);
-      expect(await runCli([
-        'study-benchmark', '--manifest=@${broken.path}', '--format=verify',
-      ], library: folder, cancel: CancellationToken()), 2);
+      expect(
+        await runCli(
+          ['study-benchmark', '--manifest=@${manifestFile.path}', '--format=verify'],
+          library: folder,
+          cancel: CancellationToken(),
+        ),
+        0,
+      );
+      expect(
+        await runCli(
+          ['study-benchmark', '--manifest=@${broken.path}', '--format=verify'],
+          library: folder,
+          cancel: CancellationToken(),
+        ),
+        2,
+      );
     } finally {
       await folder.close();
       temporary.deleteSync(recursive: true);

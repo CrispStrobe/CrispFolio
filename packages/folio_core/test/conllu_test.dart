@@ -179,11 +179,13 @@ void main() {
     for (final predicted in [first, reordered, substituted, resegmented]) {
       expect(
         () => evaluateConllu(predicted, sampleConllu, language: 'la'),
-        throwsA(isA<FormatException>().having(
-          (e) => e.message,
-          'message',
-          contains('UD alignment mismatch at sentence'),
-        )),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            contains('UD alignment mismatch at sentence'),
+          ),
+        ),
       );
     }
   });

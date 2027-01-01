@@ -171,6 +171,11 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 
 Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests.
 
+#### Active Claims
+| Lane | Status | Scope / Owner | Target Files |
+|---|---|---|---|
+| **STUDY-09** | In progress | Version benchmark manifests (`schema_version: 2` while preserving v1 replay); reject empty suites, duplicate cases, absent query layers, missing reuse packs, and changed input digests; record full SHA-256 pack/model digests, licences, preprocessing, thresholds, and reference outputs; link every scored case to its split and audit actual pack texts for work, author, edition, and near-duplicate leakage; gate `realEvaluation` on passing provenance & split verification; distinguish `passed`, `legitimate_zero`, `failed_comparison`, `invalid_input`, and `unsupported_operation` across text/Markdown/CSV/JSON/failures/verify exports and `BenchmarkPage`; add comprehensive negative tests across core, CLI/MCP, and Reader | `packages/folio_core/lib/src/study_benchmark.dart`, `packages/folio_tools/lib/src/commands/benchmark_commands.dart`, `app/lib/pages/benchmark_page.dart`, tests, user-facing `docs/` |
+
 #### P0 — Make the results trustworthy
 
 - [ ] **STUDY-09 · Validate evidence before scoring.** Version the manifest and preserve v1 replay. Reject empty suites, duplicate cases, absent query layers, missing reuse packs and changed inputs. Record full pack and applicable model digests, licences, preprocessing, thresholds and reference outputs. Link each scored case to its split and audit the actual texts for work, author, edition and near-duplicate leakage.

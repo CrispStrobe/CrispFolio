@@ -49,17 +49,19 @@ void main() {
     var raw = File(path).readAsStringSync();
     final shelf = await shelfWith(const []);
     for (final name in ['target', 'reference']) {
-      await shelf.add(parseConllu(
-        File('${root.path}/docs/research/$name.conllu').readAsStringSync(),
-        PackInfo(
-          id: 'lab-$name',
-          title: 'Demo $name',
-          language: 'la',
-          licence: Licence.parse('CC0-1.0'),
-          attribution: 'CrispFolio example',
-          source: 'docs/research/$name.conllu',
-        ),
-      ).build());
+      await shelf.add(
+        parseConllu(
+          File('${root.path}/docs/research/$name.conllu').readAsStringSync(),
+          PackInfo(
+            id: 'lab-$name',
+            title: 'Demo $name',
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'CrispFolio example',
+            source: 'docs/research/$name.conllu',
+          ),
+        ).build(),
+      );
     }
     String? copied;
     final messenger = tester.binding.defaultBinaryMessenger;
@@ -70,30 +72,34 @@ void main() {
       return null;
     });
     addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
-    await tester.pumpWidget(ShelfScope(
-      shelf: shelf,
-      child: MaterialApp(home: BenchmarkPage(
-        includeTimings: false,
-        selectManifest: () async => (path: path, json: raw),
-      )),
-    ));
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: BenchmarkPage(
+            includeTimings: false,
+            selectManifest: () async => (path: path, json: raw),
+          ),
+        ),
+      ),
+    );
     Future<void> tap(String key) async {
       final finder = find.byKey(ValueKey(key));
       await tester.ensureVisible(finder);
       await tester.tap(finder);
       await tester.pumpAndSettle();
     }
+
     Future<void> compareJson() async {
       await tap('bench-copy-json');
       final gui = jsonDecode(copied!) as Map;
       final command = commands.firstWhere((c) => c.name == 'study-benchmark');
-      final cli = await command(shelf, {
-        'manifest': raw, 'manifest_path': path, 'format': 'json',
-      });
+      final cli = await command(shelf, {'manifest': raw, 'manifest_path': path, 'format': 'json'});
       expect(gui['assertions'], cli['assertions']);
       expect(gui['summary'], cli['summary']);
       expect(gui['reproducible_command'], cli['reproducible_command']);
     }
+
     await tester.pumpAndSettle();
     await tap('bench-open-manifest');
     expect(find.textContaining('6/6 passed'), findsOneWidget);
@@ -108,5 +114,4 @@ void main() {
     await compareJson();
     expect(tester.takeException(), isNull);
   });
-
 }

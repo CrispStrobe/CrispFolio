@@ -1236,9 +1236,8 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
 }
 
 // Quote the supplied path for a POSIX shell.
-String _quoteManifestPath(String path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path)
-    ? path
-    : "'${path.replaceAll("'", "'\"'\"'")}'";
+String _quoteManifestPath(String path) =>
+    RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path) ? path : "'${path.replaceAll("'", "'\"'\"'")}'";
 
 /// Executes a custom [manifest] against [packsById] using the same shared
 /// evaluator as the built-in suite (`STUDY-01`).
@@ -1338,10 +1337,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     }.toList()..sort();
     final inputsComplete = involvedIds.every(packsById.containsKey);
     final matches = inputsComplete
-        ? ReuseIndex.build(
-            [for (final id in involvedIds) packsById[id]!],
-            recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3),
-          ).scanAll()
+        ? ReuseIndex.build([
+            for (final id in involvedIds) packsById[id]!,
+          ], recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3)).scanAll()
         : <ReuseMatch>[];
     bool hasPassage(Pack pack, String ref) {
       for (var i = 0; i < pack.passageCount; i++) {
@@ -1372,7 +1370,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
           valid ? (matched ? 1 : 0) : -1,
           absTolerance: 0,
           stratum: c.stratum,
-          note: '${c.sourceId}:${c.sourceRef} ↔ ${c.targetId}:${c.targetRef}'
+          note:
+              '${c.sourceId}:${c.sourceRef} ↔ ${c.targetId}:${c.targetRef}'
               '${valid ? '' : ' — missing reuse pack or passage'}',
         ),
       );
@@ -1399,9 +1398,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     );
   }
 
-  final corpusRevs = {
-    for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes),
-  };
+  final corpusRevs = {for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes)};
 
   return StudyBenchmarkReport(
     provenance: BenchmarkProvenance(
@@ -1431,7 +1428,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     reuseReport: reuseReport,
     splitAudit: splitAudit,
     timings: const [],
-    reproducibleCommand: 'folio study-benchmark --manifest=@'
+    reproducibleCommand:
+        'folio study-benchmark --manifest=@'
         '${_quoteManifestPath(manifestPath ?? 'manifest.json')} --format=verify',
   );
 }

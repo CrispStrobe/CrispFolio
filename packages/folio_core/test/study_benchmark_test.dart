@@ -185,18 +185,19 @@ void main() {
     expect(fails.single['observed'], 1.0);
   });
   test('STUDY-09: invalid suites and absent annotations cannot pass as zero results', () {
-    final builder = PackBuilder(
-      PackInfo(
-        id: 'plain',
-        title: 'Plain',
-        language: 'la',
-        licence: Licence.parse('CC0-1.0'),
-        attribution: 'Test',
-        source: 'none',
-      ),
-    )
-      ..passage('1')
-      ..token('Deus');
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'plain',
+              title: 'Plain',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'Test',
+              source: 'none',
+            ),
+          )
+          ..passage('1')
+          ..token('Deus');
     final pack = Pack.open(builder.build());
     final check = {
       'case_id': 'zero',
@@ -204,21 +205,29 @@ void main() {
       'query': '[pos="VERB"]',
       'expected_hits': 0,
     };
-    StudyBenchmarkReport run(Map<String, Object?> manifest) =>
-        runManifestStudyBenchmark(
-          parseStudyBenchmarkManifest(jsonEncode(manifest)),
-          {'plain': pack},
-        );
+    StudyBenchmarkReport run(Map<String, Object?> manifest) => runManifestStudyBenchmark(
+      parseStudyBenchmarkManifest(jsonEncode(manifest)),
+      {'plain': pack},
+    );
     expect(() => run({}), throwsFormatException);
-    expect(() => run({'query_checks': [check, check]}), throwsFormatException);
     expect(
-      () => run({'evidence_kind': 'realEvaluation', 'query_checks': [check]}),
+      () => run({
+        'query_checks': [check, check],
+      }),
       throwsFormatException,
     );
-    final invalid = run({'query_checks': [check]});
+    expect(
+      () => run({
+        'evidence_kind': 'realEvaluation',
+        'query_checks': [check],
+      }),
+      throwsFormatException,
+    );
+    final invalid = run({
+      'query_checks': [check],
+    });
     expect(invalid.allPassed, isFalse);
     expect(invalid.failures.single.note, contains('no "pos"'));
     expect(invalid.failures.single.observed, -1);
   });
-
 }
