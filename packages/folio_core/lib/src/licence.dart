@@ -102,6 +102,8 @@ class Licence {
     Licence('CC-BY-SA-3.0-US', Distribution.download, shareAlike: true),
     Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
+    // RightsStatements.org No Copyright – Non-Commercial Use Only 1.0.
+    Licence('LicenseRef-NoC-NC-1.0', Distribution.download, nonCommercial: true),
     Licence('CC-BY-NC-SA-3.0', Distribution.download, shareAlike: true, nonCommercial: true),
     // U.S.-ported grant (Alpheios), not the SPDX unported 3.0 licence.
     Licence(

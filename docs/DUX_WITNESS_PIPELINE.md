@@ -1,5 +1,27 @@
 # From facsimiles to comparable witnesses in CrispFolio
 
+## Read and edit the published witnesses
+
+The Latin *Dux neutrorum* witness packs use CrispFolio’s standard download catalogue. The release includes the full 1520 print drafts and the completed medieval manuscript drafts. The reader keeps separate shelfmarks, folio references and source links. These are OCR drafts. The separately downloadable I.30 §2 sample contains an image-checked apparatus on one locus.
+
+- [Bamberg 1520 reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-dux-1520-bamberg)
+- [Bamberg and Munich copies of the 1520 print](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-dux-1520-bamberg,maimonides-dux-1520-munich)
+- [Reviewed I.30 §2 apparatus](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-dux-i30-reviewed-apparatus)
+- [Hugging Face catalogue and downloads](https://huggingface.co/datasets/cstr/crispfolio-sources) · [Release and checksum record](../tool/dux_witnesses_published.json)
+
+Search for **Dux neutrorum** or **Moses Maimonides** in **Texts** to install a copy in the open web or desktop build. In **Collate → Multi-witness**, choose the copies and their corresponding ranges. Use **Add apparatus entry** in the study pane to record commentary or a reading, and **Export** for diplomatic TEI or a critical edition. **Statistics** and **Concordance** work on the installed text. Features that require morphology or dependency annotations use those layers when available.
+
+```sh
+folio get maimonides-dux-1520-bamberg maimonides-dux-1520-munich maimonides-dux-i30-reviewed-apparatus
+folio dossier --text=maimonides-dux-1520-bamberg
+folio textometry maimonides-dux-1520-bamberg
+folio collate-multi maimonides-dux-1520-bamberg,maimonides-dux-1520-munich --refs=15,17 --format=tei
+folio export maimonides-dux-1520-bamberg --format=tei-ms --out=bamberg.tei.xml
+folio publish maimonides-dux-i30-reviewed-apparatus --format=web-edition > i30.html
+```
+
+The dataset carries the compressed e-texts and a small canvas inventory, with the original institutions hosting the facsimiles. The inventory includes blank or non-text scans without a reader passage. The credit and terms are recorded separately for each witness. The four 1520 copies carry the source non-commercial terms in the catalogue. The Graz pack is CrispFolio’s transcription of the medieval text. The linked Graz images retain their undetermined image rights. [MDZ reuse and credit](https://digitale-sammlungen.de/de/download-moeglichkeiten) · [Gallica terms](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica) · [NuBIS terms](https://nubis.bis-sorbonne.fr/conditions-d-utilisation/)
+
 ## What works today
 
 | Step | CLI and MCP | GUI |
@@ -63,6 +85,8 @@ The three MDZ runs cover 742 scan positions, including blanks. The local packs r
 
 The full Sorbonne draft covers 166 canvases. The automatic polygon stage failed on scan 184. A reviewed two-column layout recovered 77 body lines and four marginal or folio-mark lines on that page. The full reading bundle takes about 10 MB. The source PAGE files, including word and glyph geometry, are kept in the worker archive.
 
+Cambridge, Trinity College, O.8.37 covers 458 canvases from ff. 1r–229v, with 12,279 text passages in the OCR draft. [Trinity College manuscript](https://mss-cat.trin.cam.ac.uk/Manuscript/O.8.37)
+
 Saint-Omer MS 608 has a complete 122-spread draft. Graz II 482 has a complete 164-scan draft. The Graz retry transferred finalized PAGE batches to durable storage, then sealed the full span. Five scans retain layout-review flags in the installed draft, including the four that failed in the first run. Oxford, Bodl. 437 has a complete 238-canvas draft from f. 1r to f. 118v, including the inserted leaves 108a and 108b. Its import contains 16,977 text passages and has layout repairs on scans 60, 67, 82, 175 and 232. The worker reported 1,923 empty line detections and 16 lines without legible tokens. Review those signals against the images to determine any actual omissions. In the CATMuS run, 15,979 of 16,977 nonempty line detections scored below the 0.80 review threshold. The median line confidence was 0.7016. These uncalibrated scores support selecting pages for image review. For Oxford, check a spread of ordinary pages as well as the repaired scans before deciding where to adapt the recognizer. The Oxford pilot fixes 18 training pages, four validation pages, and six image-only test pages. The test includes ff. 16r–v, 59v–60r, and 115r–v. Use the reviewed PAGE exports with `htr_training_bundle.py` and hold all six scans out of internal training and model selection. [Oxford split and scan hashes](benchmarks/dux-oxford-review-split.json) Munich, Clm 7936b has a complete 250-scan draft from the Colab T4 run. The installed pack has 25,162 passages. Its citations use scan ordinals 3–252 while folio-level image checks are pending. The archive retains all 12 finalized PAGE batches. The saved `Dux complete manuscript drafts` scope contains Sorbonne, Saint-Omer, Graz, Oxford and Munich.
 
 An image-checked print regression covers 46 selected body lines across all seven requested passages. Strict NFC with collapsed whitespace measured 1.54% CER on the raw output and 1.02% with existing image corrections. On 31 identical crops, stock scored 1.54% and the earlier fine-tune 2.67%. Three illustrated initials dropped by the line crops were audited separately. Use these lines as fixed regression examples. The image-reviewed [Bamberg scan 214 transcription](benchmarks/dux-1520-bamberg-214.diplomatic.txt) adds the running title and all 48 body lines. On this one full printed page, strict NFC CER was 0.50% on Bamberg scan 214, 0.83% on Munich scan 216 and 0.78% on Regensburg scan 218 against the Bamberg reference. All three images show the same page. Paris candidate 222 scored 21.82% with provider ALTO and remains pending image verification. The text reference has one review with OCR prefill and has no line geometry. Stock training exposure is unverified. Reserve the page across all copies and require independently reviewed pages across layouts for production qualification. [Full-page score receipt](benchmarks/dux-1520-print-full-page.json)
@@ -73,7 +97,7 @@ The Sorbonne I.30 sample covers images 51–52, folios 25v–26r. On the Sorbonn
 
 For inspection, the local draft comparison joins Bamberg `21.27–22.23` to Sorbonne `25v.84–26r.25`. Set both ranges under **Collate → Multi-witness → Witness ranges** or use the following command. The chapter anchors identify corresponding text. Individual OCR substitutions remain candidates for image review.
 
-The reviewed I.30 §2 sample records *virorum* in Saint-Omer, *vinorum* in the Bamberg print and *vivorum* in Sorbonne and Graz. The sample links each witness to its scan and retains the critical edition as a source. The abbreviation expansion is stated in the TEI header. [Critical apparatus](https://doi.org/10.4000/yod.4061)
+The reviewed I.30 §2 sample records *virorum* in Saint-Omer, *vinorum* in the Bamberg print and *vivorum* in Sorbonne and Graz. The TEI links the four scans and records that abbreviations were expanded. Diana Di Segni’s edition helped locate and cross-check the passage. The journal and the DOI record identify the article’s licence as CC BY-NC 4.0. CC BY 4.0 in the catalogue covers CrispFolio’s own annotation and markup. The pack carries the three historical word forms and a short note from the image review. [Di Segni’s article](https://doi.org/10.4000/yod.4061) · [Article licence record](https://api.crossref.org/works/10.4000/yod.4061)
 
 ```sh
 folio collate maimonides-dux-1520-bamberg --witness=maimonides-dux-sorbonne-601-i30-sample \

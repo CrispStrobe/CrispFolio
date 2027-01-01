@@ -50,6 +50,7 @@ part 'catalogue/ocp.dart';
 part 'catalogue/ocp.g.dart';
 part 'catalogue/learning.dart';
 part 'catalogue/teaching_readers.dart';
+part 'catalogue/dux_witnesses.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -166,6 +167,7 @@ final List<CatalogueEntry> catalogue = [
   _arabicTatoeba('de', 'German', 0.69, 2730),
   _drey1819(true),
   _drey1819(false),
+  ..._duxWitnesses,
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
