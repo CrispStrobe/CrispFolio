@@ -11,6 +11,7 @@ from tool.multiscript_ocr_tei import (
     OCR_SPECS,
     load_pages_jsonl,
     parse_barb_1886_ocr,
+    parse_bretschneider_1840_ocr,
     parse_freytag_1837_ocr,
     parse_pape_1864_ocr,
     parse_sen_1841_ocr,
@@ -352,6 +353,32 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
             ns = {"tei": "http://www.tei-c.org/ns/1.0"}
             orths = [el.text for el in root.findall(".//tei:entry[1]//tei:orth", ns)]
             self.assertEqual(orths, ["ἀμφιπεριίσταμαι", "ἀμφι-περι-ίσταμαι"])
+
+    def test_bretschneider_1840_extracts_greek_to_latin_entries(self) -> None:
+        pages = [
+            {
+                "page": 60,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "46 ΑΠΟΚ—",
+                            "; ᾿Ἀπόκρισις» εως, ἡ, (ab ἀποκρίνομαι, quod vid.) responsio, Luc. 2, 47. — 2) sermo alloquentis.",
+                            "Κρημνός. οῦ, ὁ, (a κρεμάννυμι) declivitas loci, locus praeruptus; praecipitium. Matth. 8, 32.",
+                            "Δίψυχος, ov, (ex δίς et ψυχή) proprie: divisus mente, ambiguus; dubius, incertus. Iac. 1, 8.",
+                        ],
+                    }
+                ],
+            }
+        ]
+        entries = parse_bretschneider_1840_ocr(pages)
+        self.assertEqual([e["headword"] for e in entries], ["ἀπόκρισις", "κρημνός", "δίψυχος"])
+        self.assertEqual(entries[0]["printed_headword"], "Ἀπόκρισις")
+        self.assertEqual(entries[0]["pos"], "noun")
+        self.assertEqual(len(entries[0]["senses"]), 2)
+        self.assertEqual(entries[1]["pos"], "noun")
+        self.assertEqual(entries[2]["pos"], "adj")
+        self.assertGreaterEqual(len(entries[2]["senses"]), 2)
 
 
 if __name__ == "__main__":
