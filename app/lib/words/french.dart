@@ -1,5 +1,11 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Reference texts": "Textes de référence",
+  "and · conjunction": "et · conjonction",
+  "so · conjunction": "donc · conjonction",
+  "did not · negative particle · governs the jussive": "ne … pas (passé) · particule négative · régit le jussif",
+  "will not · negative particle · governs the subjunctive": "ne … pas (futur) · particule négative · régit le subjonctif",
+  "Vowel selection uses spelling frequencies weighted by the preceding and following words. The score is a relative weight among recorded spellings.": "La fréquence de chaque vocalisation est pondérée selon le mot précédent et le mot suivant. Le score indique son poids relatif parmi les variantes enregistrées.",
   "Same morphology": "Même morphologie",
   "Dictionary order": "Ordre des dictionnaires",
   "Translation languages": "Langues de traduction",
@@ -1618,6 +1624,9 @@ const french = {
   'Latin BERT suggestions · Georges 1843': 'Suggestions de Latin BERT · Georges 1843',
   'Other meanings · {0}': 'Autres sens · {0}',
   'Unverified OCR': 'Reconnaissance de texte non vérifiée',
+  'Why this meaning?': 'Pourquoi ce sens ?',
+  'Closest Latin examples for this sense. Model inputs may expand dictionary fragments. Similarity is not a probability.': 'Exemples latins les plus proches pour ce sens. Certains fragments du dictionnaire ont pu être complétés pour le modèle. La similarité ne représente pas une probabilité.',
+  'Cosine similarity · {0}': 'Similarité cosinus · {0}',
   'Cosine margin · {0}': 'Écart des cosinus · {0}',
   'Check the local Georges citation index and Latin BERT helper.':
       'Vérifiez l’index local des citations de Georges et le service Latin BERT.',
@@ -1848,6 +1857,9 @@ const french = {
   'Distribution': 'Répartition',
   'Choose word aligner…': 'Choisir l’aligneur de mots…',
   'Choose word aligner': 'Choisir l’aligneur de mots',
+  'Latin–German morphology': 'Morphologie latin–allemand',
+  'Experimental · Groups Latin lemmas and German word forms offline.':
+      'Expérimental · Regroupe hors ligne les lemmes latins et les formes allemandes.',
   'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
   'Co-occurrence alignment from the texts alone':
       'Alignement par cooccurrence à partir des textes seuls',

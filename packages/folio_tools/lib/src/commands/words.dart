@@ -422,6 +422,42 @@ List<Json> decodeArabicCandidates(String raw) {
   );
 }
 
+/// Only segment an analyzer-selected function word. A spelling such as
+/// ولم can also represent a lexical word with a real three-letter root.
+typedef ArabicParticle = ({String? prefix, String lemma, String pos, String? mood});
+
+ArabicParticle? arabicParticle(Json? reading) {
+  final pos = reading?['pos'];
+  final lex = reading?['lex'], form = reading?['diac'];
+  if (pos is! String ||
+      lex is! String ||
+      form is! String ||
+      !(pos.startsWith('part_') || const {'part', 'prep', 'conj', 'conj_sub'}.contains(pos))) {
+    return null;
+  }
+  final stem = fold(lex, 'ar');
+  if (stem.isEmpty) return null;
+  final prefix = form.startsWith('وَ')
+      ? 'وَ'
+      : form.startsWith('فَ')
+      ? 'فَ'
+      : null;
+  final bare = fold(form, 'ar');
+  if (bare != stem && (prefix == null || bare != '${prefix[0]}$stem')) return null;
+  return (
+    prefix: bare == stem ? null : prefix,
+    lemma: lex,
+    pos: pos,
+    mood: pos != 'part_neg'
+        ? null
+        : switch (stem) {
+            'لم' => 'jussive',
+            'لن' => 'subjunctive',
+            _ => null,
+          },
+  );
+}
+
 /// CAMeL's i also occurs on perfect forms in existing packs. Only
 /// display moods with unambiguous labels in the stored feature subset.
 String? arabicVerbMood(Json reading) => reading['pos'] != 'verb'
@@ -1102,6 +1138,13 @@ Json _analysis(Pack pack, int token, String? order) {
   final named = namedBy(pack, token);
   return {
     if (ranked != null) ...{
+      if (arabicParticle(_firstArabicReading(values['text']!, ranked.candidates, ranked.chosen))
+          case final particle?)
+        'segments': [
+          if (particle.prefix case final prefix?)
+            {'form': prefix, 'pos': 'conj', 'gloss': prefix == 'وَ' ? 'and' : 'so'},
+          {'form': particle.lemma, 'pos': particle.pos, 'governs': ?particle.mood},
+        ],
       'readingOrder': ranked.canRank ? order : 'stored',
       'chosenReading': ?ranked.chosen,
       'camelCandidates': ranked.candidates,
@@ -1434,8 +1477,18 @@ Future<Json> _align(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
+  final morphology = a['morphology'];
+  if (morphology != null &&
+      (morphology != 'latin-german' ||
+          !{
+            familyOf(source.info.language),
+            familyOf(translation.info.language),
+          }.containsAll({'latin', 'german'}))) {
+    throw UserError('Use morphology latin-german with a Latin and a German text');
+  }
   final helpers = await alignmentHelpers(library, source, translation);
-  final alignment = TranslationLinks(source, translation, helpers: helpers);
+  final alignment = TranslationLinks(source, translation, helpers: helpers)
+    ..morphology = morphology != null;
   MeaningSearchModel? reader;
   if (alignment.matcher case final matcher?) {
     final anchors = a['anchors'] as String?;
@@ -1477,6 +1530,7 @@ Future<Json> _align(Library library, Json a) async {
   return {
     'text': source.info.id,
     'translation': stored.info.id,
+    'morphology': ?morphology,
     'matched_sentences': ?alignment.matcher?.trust.name,
     if (alignment.matcher case final m?) ...{
       'source_found': (m.covered * 100).round(),

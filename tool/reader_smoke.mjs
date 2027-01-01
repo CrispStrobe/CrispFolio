@@ -213,7 +213,10 @@ try {
     await tap(/Reading view/);
     await tap(/Word by word/, 'menuitem');
   }
-  await tap(/^[ء-ي]/);
+  await tap(/^وَ?لَ?م/);
+  await expectText('and · conjunction');
+  await expectText('did not · negative particle · governs the jussive');
+  assert.doesNotMatch(await tree(), /Root · (Arabic ChainBank|Lisān)|cinch \(chair\)|Vowel marks via الكتاب المقدس/);
   await expectText('Input without vowel marks');
   await tap(/Input without vowel marks/);
   await expectText('Input with vowel marks');

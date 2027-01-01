@@ -27,6 +27,10 @@ final List<Command> _studyCommands = [
             'the same lengths. It finds what is missing in one of them',
       ),
       Param(
+        'morphology',
+        'Experimental Latin–German alignment keys: latin-german. Default: folded forms and supplied source lemmas.',
+      ),
+      Param(
         'anchors',
         'If the texts are divided differently: known places, first that of the source, such as '
             '227a=12,230b=15, or auto to try numbers of passages printed in the translation, or '
