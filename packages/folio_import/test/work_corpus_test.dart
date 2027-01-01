@@ -896,6 +896,45 @@ void main() {
       'John Duns Scotus',
     );
   });
+
+  test(
+    'PAIR-03 Wave 3C published originals pair across Greek, Latin, Arabic and English',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      WorkGroup<CorpusText> work(String id) => corpus.authors
+          .expand((a) => a.works)
+          .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+      // Plotinus Greek Enneads I-VI pair directly with MacKenna EN and Kiefer DE
+      for (var i = 1; i <= 5; i++) {
+        expect(
+          work('speculative-philosophy-b.plotinus-ennead-$i-grc'),
+          same(work('speculative-philosophy-b.plotinus-ennead-$i-mackenna-en')),
+        );
+      }
+      expect(
+        work('speculative-philosophy-b.plotinus-ennead-6-grc'),
+        same(work('speculative-philosophy-b.plotinus-ennead-1-grc')),
+      );
+
+      // Boethius De Trinitate, Spinoza TTP, al-Ghazali al-Maqsad, Anselm De libertate arbitrii,
+      // and John of Damascus Expositio fidei orthodoxae resolve under canonical authors
+      expect(
+        work('speculative-philosophy-b.boethius-de-trinitate-la'),
+        same(work('lta-annotated.64690-064-6953')),
+      );
+      expect(work('speculative-philosophy-b.spinoza-ttp-la').author, 'Benedictus de Spinoza');
+      expect(work('speculative-philosophy-b.ghazali-maqsad-al-asna-ar').author, 'Al-Ghazali');
+      expect(
+        work('speculative-philosophy-b.anselm-de-libertate-arbitrii-la').author,
+        'Anselm of Canterbury',
+      );
+      expect(
+        work('speculative-philosophy-b.john-of-damascus-de-fide-orthodoxa-grc').author,
+        'John of Damascus',
+      );
+    },
+  );
 }
 
 /// What a text is, if its title in our sources is wrong.

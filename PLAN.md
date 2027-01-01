@@ -201,7 +201,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| **PAIR-03 (Wave 3C)** | In progress | Acquire, revid/SHA-256-pin, and publish 11 proofread speculative philosophy/theology originals via GitHub Actions (`secrets.HF_TOKEN`): Plotinus *Enneades I–VI* polytonic Greek (`el.wikisource.org`, pairing 1:1 with Wave 3B MacKenna `en`), Spinoza *Tractatus theologico-politicus* Latin (`la.wikisource.org`, Praefatio + Caput I–XX), al-Ghazālī *al-Maqṣad al-asnā* Arabic (`ar.wikisource.org`), Boethius *De Trinitate* Latin (`la.wikisource.org`), Anselm *De libertate arbitrii* Latin (`la.wikisource.org`), and John of Damascus *Expositio fidei orthodoxae* Greek (`el.wikisource.org`), then wire into `speculative_philosophy_b.g.dart` | `tool/speculative_wave3c.json`, `tool/publish_speculative_wave3b.py`, `.github/workflows/speculative-philosophy-wave3c-publish.yml`, `packages/folio_import/lib/src/works/speculative_philosophy_b.g.dart`, `PLAN.md` |
+| *(none active)* | — | Claim a lane below and push to `origin/main` before starting work | — |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
@@ -213,7 +213,13 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
     - Descartes *Meditationes de prima philosophia* (`descartes-meditationes-at-la`, Adam & Tannery Latin, 128 KB, `03fda5f5…`), pairing with Molyneux EN
     - John Duns Scotus *Quaestiones subtilissimae in Metaphysicen* (`duns-scotus-quaestiones-metaphysicen-la`, Prologus + Libri I–III, V–IX, XI, 2.44 MB clean proofread Latin, `62f73162…`)
     - Plotinus *Enneads I–V* (`plotinus-ennead-{1..5}-mackenna-en`, 45 tractates, sole translator Stephen MacKenna 1917–1926 d. 1934, 1.21 MB total; Vol. 5 / Ennead VI co-tr. B. S. Page d. 1986 explicitly HELD pending EU/UK life+70). Fraktur/Greek OCR-degraded IA scans (`descardinalsund00schagoog`, `okinddieberhmtee00ghaz`, `proclidiadochii04procgoog`) and mis-tagged copyrighted `Duns-scotus-quodlibetales` rejected after live text sampling.
-  - [ ] **Wave 3C (In progress — CI publishing 11 proofread Wikisource originals):** Plotinus *Enneades I–VI* polytonic Greek, Spinoza *Tractatus theologico-politicus* Latin, al-Ghazālī *al-Maqṣad al-asnā* Arabic, Boethius *De Trinitate* Latin, Anselm *De libertate arbitrii* Latin, John of Damascus *Expositio fidei orthodoxae* Greek.
+  - [x] **Wave 3C (Shipped 2027-01-01, HF commit `147433c4fdfe2e0828fa6109752d5a5ee97af250`, audit `audit/speculative-wave3c-40a0b39412b389ad.json`, GH Actions run `53164387645`):** Published **11** revid- and SHA-256-pinned, human-proofread Tier B (`CC-BY-SA-4.0`) originals (`manifest` 24,072 → 24,083, `0` held, `3.57 MB` total) and wired all 11 into `packages/folio_import/lib/src/works/speculative_philosophy_b.g.dart` (`work_corpus_test.dart` + `words_test.dart` passing):
+    - Plotinus *Enneades I–VI* polytonic Greek (`plotinus-ennead-{1..6}-grc`, all 54 tractates, 2.38 MB total, pairing 1:1 with Wave 3B MacKenna `en` & Kiefer `de`)
+    - Spinoza *Tractatus theologico-politicus* Latin (`spinoza-ttp-la`, Praefatio + Capita I–XX, 525 KB, `c3106afd…`)
+    - al-Ghazālī *al-Maqṣad al-asnā* Arabic (`ghazali-maqsad-al-asna-ar`, 431 KB, `65634767…`)
+    - Boethius *De Trinitate* Latin (`boethius-de-trinitate-la`, 19 KB, `528bf1fd…`, pairing with LTA PL 64)
+    - Anselm *De libertate arbitrii* Latin (`anselm-de-libertate-arbitrii-la`, 37 KB, `e6a40470…`)
+    - John of Damascus *Expositio fidei orthodoxae* polytonic Greek (`john-of-damascus-de-fide-orthodoxa-grc`, 156 KB, `a9a30d95…`)
   - [ ] **Wave 3D (Remaining Open — Clean Originals & Historical Translations):**
     - **al-Ghazālī:** W. H. T. Gairdner 1924 `en` *Mishkāt al-anwār* (d. 1928, PD — needs clean proofread transcription); Hans Bauer 1912–22 `de` *Iḥyāʾ* books (d. 1937, PD).
     - **Proclus:** Clean proofread Greek originals for *In Timaeum* (Diehl 1903–06), *In Parmenidem* (Cousin 1864 `grc`/`la`), *Platonic Theology* (Portus 1618 `grc`/`la`) to pair with Taylor English translations.
