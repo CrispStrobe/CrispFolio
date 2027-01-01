@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ucm-287710-kindi-pages",
+    "item": "287710",
+    "provider": "ucm",
+    "format": "pdf",
+    "url": "https://patrimoniodigital.ucm.es/files/original/235332c8a23e8dafc498f4e801a81043296c6361.pdf",
+    "meta_url": "https://patrimoniodigital.ucm.es/s/patrimonio/item/287710",
+    "rights_url": "https://patrimoniodigital.ucm.es/api/items/287710",
+    "media_url": "https://patrimoniodigital.ucm.es/api/media/290634",
+    "author": "alcorpus-kindi-5e642be635",
+    "work": "alcorpus-kindi-grad",
+    "title": "De gradibus medicinarum compositarum",
+    "edition": "Alchindus de gradibus medicinarum compositarum (Salamanca, 1501), Biblioteca Histórica UCM BH INC M-38(2), pages 3–18 of scan",
+    "year": "1501",
+    "language": "la",
+    "note": "Historic Latin translation, Gerard of Cremona identified in first page rubric; exact page-bounded extract of parent PDF pages 3–18, starts Incipit liber Iacob Alchindi and includes explicit and historical appended remarks on final page. Separate Arnaud de Villeneuve work begins on page 19 and is excluded; page 2 Arnaud prologue and title page 1 excluded. Distinct from existing composite 1531 print and Arabic/Latin ALCorpus TEI, not new underlying work. Historical medical philosophy, not contemporary clinical advice; no OCR.",
+    "translator": "Gerard of Cremona",
+    "translator_dates": "c.1114–1187",
+    "content_role": "primary",
+    "credit": "Biblioteca Histórica Marqués de Valdecilla, Universidad Complutense de Madrid (UCM), BH INC M-38(2), CC BY 4.0, https://patrimoniodigital.ucm.es/s/patrimonio/item/287710. Page-bounded excerpt (PDF pages 3–18), no other changes.",
+    "section_pages": [
+      3,
+      18
+    ],
+    "parent_bytes": 41807199,
+    "parent_sha256": "c92f84a4b106f9ddce34ee5d0501a6916ad5c16162e30e927756c94209e03762",
+    "parent_md5": "3e3de981ee6d77d131c0c355680294b8",
+    "bytes": 10025595,
+    "sha256": "637eccad93ed3bc331fb731e5df982ec79389f0bdf9ec5d6db71871fad877c9d",
+    "pages": 16
+  }
+]
