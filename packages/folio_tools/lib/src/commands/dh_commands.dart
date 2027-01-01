@@ -31,6 +31,8 @@ final List<Command> _dhCommands = [
   _notebookCommand,
   _intertextNetworkCommand,
   _hypothesesCommand,
+  _topicModelCommand,
+  _authorshipCommand,
 ];
 
 const _sketchCommand = Command(
@@ -3827,3 +3829,456 @@ String _showHypotheses(Json r) {
   }
   return lines.join('\n');
 }
+
+// ---------------------------------------------------------------------------
+// Unsupervised Topic Modeling — Collapsed Gibbs LDA & NMF (DH-55)
+// ---------------------------------------------------------------------------
+
+const _topicModelCommand = Command(
+  'topic-model',
+  'corpus_topic_model',
+  'Fit a deterministic unsupervised topic model (Collapsed Gibbs LDA or Multiplicative-Update '
+      'NMF) across installed texts, passages, or fixed-size token chunks with FREX exclusivity '
+      'rankings, UMass/NPMI coherence, diachronic topic proportions, top representative passages, '
+      'and CSV/JSON/R/Python exports.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('algorithm', 'Algorithm: lda (default) or nmf', fallback: 'lda'),
+    Param('topics', 'Number of topics K (2..50)', type: 'integer', fallback: 5),
+    Param('unit', 'Document segmentation unit: auto, pack, passage, or chunk', fallback: 'auto'),
+    Param(
+      'feature',
+      'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+      fallback: 'auto',
+    ),
+    Param('chunk_tokens', 'Tokens per chunk when unit=chunk (15..5000)', type: 'integer', fallback: 120),
+    Param('min_df', 'Minimum document frequency for vocabulary inclusion', type: 'integer', fallback: 2),
+    Param('max_df_ratio', 'Maximum document frequency fraction (0.1..1.0)', fallback: '0.85'),
+    Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
+    Param('stopwords', 'Remove built-in multilingual stopwords: yes or no', fallback: 'yes'),
+    Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
+    Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
+    Param('iterations', 'Sampling/factorization iterations (10..1000)', type: 'integer', fallback: 80),
+    Param('seed', 'Deterministic RNG seed', type: 'integer', fallback: 42),
+    Param('top_words', 'Top terms per topic (3..50)', type: 'integer', fallback: 10),
+    Param('top_docs', 'Representative passages per topic (1..30)', type: 'integer', fallback: 5),
+    Param('date_bin', 'Diachronic bin width in years when texts have dates', type: 'integer', fallback: 100),
+    Param(
+      'format',
+      'Output format: text, markdown, topics_csv, docs_csv, r, python, or json',
+      fallback: 'text',
+    ),
+  ],
+  _topicModel,
+  _showTopicModel,
+);
+
+Future<Json> _topicModel(Library library, Json a) async {
+  final packList = await _resolveTextPacks(library, a['text'] as String);
+  final packMap = {for (final p in packList) p.info.id: p};
+
+  final algStr = (a['algorithm'] as String).trim().toLowerCase();
+  final alg = TopicAlgorithm.values.where((v) => v.name == algStr).firstOrNull;
+  if (alg == null) {
+    throw UserError('Unknown algorithm "$algStr": use lda or nmf');
+  }
+
+  final unitStr = (a['unit'] as String).trim().toLowerCase();
+  final unit = TopicUnit.values.where((v) => v.name == unitStr).firstOrNull;
+  if (unit == null) {
+    throw UserError('Unknown unit "$unitStr": use auto, pack, passage, or chunk');
+  }
+
+  final featStr = (a['feature'] as String).trim().toLowerCase();
+  final feat = FeatureUnit.values.where((v) => v.name == featStr).firstOrNull;
+  if (feat == null) {
+    throw UserError(
+      'Unknown feature "$featStr": use auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+    );
+  }
+
+  final maxDfRatio = double.tryParse((a['max_df_ratio'] as String).trim());
+  if (maxDfRatio == null || maxDfRatio <= 0 || maxDfRatio > 1.0) {
+    throw UserError('max_df_ratio must be a number in (0, 1]');
+  }
+
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'markdown', 'topics_csv', 'docs_csv', 'r', 'python', 'json'}.contains(format)) {
+    throw UserError(
+      'Unknown format "$format": use text, markdown, topics_csv, docs_csv, r, python, or json',
+    );
+  }
+
+  final topicCount = (a['topics'] as int).clamp(2, 50);
+  final removeStopwords = (a['stopwords'] as String).trim().toLowerCase() != 'no';
+  final extraStops = {
+    for (final s in ((a['extra_stopwords'] as String?) ?? '').split(','))
+      if (s.trim().isNotEmpty) s.trim(),
+  };
+  final posFilter = [
+    for (final p in ((a['pos'] as String?) ?? '').split(','))
+      if (p.trim().isNotEmpty) p.trim().toUpperCase(),
+  ];
+
+  final res = fitTopicModel(
+    packMap,
+    algorithm: alg,
+    topicCount: topicCount,
+    unit: unit,
+    feature: feat,
+    chunkTokens: (a['chunk_tokens'] as int).clamp(15, 5000),
+    minDocFreq: (a['min_df'] as int).clamp(1, 1000),
+    maxDocFreqRatio: maxDfRatio,
+    minTermLength: (a['min_length'] as int).clamp(1, 20),
+    removeStopwords: removeStopwords,
+    stopwords: extraStops,
+    allowedPos: posFilter,
+    iterations: (a['iterations'] as int).clamp(10, 1000),
+    seed: a['seed'] as int,
+    topWords: (a['top_words'] as int).clamp(3, 50),
+    topDocs: (a['top_docs'] as int).clamp(1, 30),
+    dateBinWidth: (a['date_bin'] as int).clamp(10, 500),
+  );
+
+  final output = switch (format) {
+    'markdown' => res.toMarkdown(),
+    'topics_csv' => res.topicsToCsv(),
+    'docs_csv' => res.documentsToCsv(),
+    'r' => res.toRScript(),
+    'python' => res.toPythonScript(),
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...res.toJson(),
+    'output': ?output,
+    'sources': [for (final p in packList) _source(p.info)],
+  };
+}
+
+String _showTopicModel(Json r) {
+  if (r['output'] case final String out) return out;
+  final alg = (r['algorithm'] as String? ?? 'lda').toUpperCase();
+  final lines = <String>[
+    'Topic Model ($alg, K=${r['topic_count']}, unit=${r['unit']}): '
+        '${r['document_count']} docs · ${r['vocabulary_size']} vocab · '
+        'NPMI=${r['mean_npmi_coherence']} · UMass=${r['mean_umass_coherence']}',
+  ];
+  for (final t in _list(r, 'topics')) {
+    final share = (((t['corpus_share'] as num?) ?? 0) * 100).toStringAsFixed(1);
+    final top = ((t['top_terms'] as List?) ?? const [])
+        .take(6)
+        .map((e) => (e as Map)['term'])
+        .join(', ');
+    lines.add('  T${t['topic_id']} ($share%, NPMI=${t['npmi_coherence']}): $top');
+  }
+  final bins = _list(r, 'diachronic_bins');
+  if (bins.isNotEmpty) {
+    lines.add('  Diachronic bins: ${bins.length} periods (${bins.first['bin']} .. ${bins.last['bin']})');
+  }
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Authorship Verification & Craig's Zeta (DH-56)
+// ---------------------------------------------------------------------------
+
+const _authorshipCommand = Command(
+  'authorship',
+  'corpus_authorship',
+  'Stylometric authorship verification and distinctive-vocabulary analysis: Craig’s Zeta '
+      '(equal-slice preferred/avoided vocabulary), General Impostors (Koppel & Winter '
+      'random-subspace verification with calibrated abstention zone), and multi-MFW Bootstrap '
+      'Consensus stylometry.',
+  [
+    Param('mode', 'Analysis mode: zeta, impostors, or consensus', required: true),
+    Param(
+      'target',
+      'Disputed text ID (for impostors/consensus) or primary corpus text IDs/scope (for zeta)',
+      required: true,
+    ),
+    Param(
+      'candidates',
+      'Secondary corpus IDs (for zeta), candidate author IDs (for impostors), or '
+          'author=id1+id2,author2=id3 / comma-separated IDs (for consensus)',
+      required: true,
+    ),
+    Param(
+      'impostors',
+      'Optional comma-separated impostor distractor text IDs (for impostors; defaults to all other installed texts)',
+    ),
+    Param('metric', 'Distance metric: cosine (default), burrows, or minmax', fallback: 'cosine'),
+    Param(
+      'feature',
+      'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+      fallback: 'auto',
+    ),
+    Param('mfw', 'Most-frequent words for impostors (5..5000)', type: 'integer', fallback: 200),
+    Param(
+      'mfw_bands',
+      'Comma-separated MFW thresholds for consensus mode',
+      fallback: '50,100,150,200,300',
+    ),
+    Param('slice_tokens', 'Tokens per equal slice for zeta mode', type: 'integer', fallback: 200),
+    Param(
+      'iterations',
+      'Random-subspace iterations (impostors) or bootstrap draws per MFW band (consensus)',
+      type: 'integer',
+      fallback: 80,
+    ),
+    Param('feature_fraction', 'Subspace feature fraction for impostors (0.15..1.0)', fallback: '0.5'),
+    Param('low_threshold', 'Lower abstention threshold for impostors (0..1)', fallback: '0.35'),
+    Param('high_threshold', 'Upper abstention threshold for impostors (0..1)', fallback: '0.65'),
+    Param('limit', 'Top terms per polarity in zeta mode (1..200)', type: 'integer', fallback: 25),
+    Param('seed', 'Deterministic RNG seed', type: 'integer', fallback: 42),
+    Param('format', 'Output format: text, markdown, csv, or json', fallback: 'text'),
+  ],
+  _authorship,
+  _showAuthorship,
+);
+
+AuthorshipMetric _parseAuthorshipMetric(String raw) {
+  switch (raw.trim().toLowerCase()) {
+    case 'cosine':
+    case 'cosinedelta':
+    case 'wurzburg':
+      return AuthorshipMetric.cosineDelta;
+    case 'burrows':
+    case 'burrowsdelta':
+    case 'classic':
+      return AuthorshipMetric.burrowsDelta;
+    case 'minmax':
+    case 'ruzicka':
+      return AuthorshipMetric.minmax;
+    default:
+      throw UserError('Unknown metric "$raw": use cosine, burrows, or minmax');
+  }
+}
+
+Future<Json> _authorship(Library library, Json a) async {
+  final mode = (a['mode'] as String).trim().toLowerCase();
+  if (!const {'zeta', 'impostors', 'consensus'}.contains(mode)) {
+    throw UserError('Unknown mode "$mode": use zeta, impostors, or consensus');
+  }
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'markdown', 'csv', 'json'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, markdown, csv, or json');
+  }
+  final featStr = (a['feature'] as String).trim().toLowerCase();
+  final feat = FeatureUnit.values.where((v) => v.name == featStr).firstOrNull;
+  if (feat == null) {
+    throw UserError(
+      'Unknown feature "$featStr": use auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+    );
+  }
+  final metric = _parseAuthorshipMetric(a['metric'] as String);
+  final seed = a['seed'] as int;
+
+  if (mode == 'zeta') {
+    final primaryList = await _resolveTextPacks(library, a['target'] as String);
+    final secondaryList = await _resolveTextPacks(library, a['candidates'] as String);
+    final res = computeCraigsZeta(
+      primaryPacks: {for (final p in primaryList) p.info.id: p},
+      secondaryPacks: {for (final p in secondaryList) p.info.id: p},
+      primaryLabel: a['target'] as String,
+      secondaryLabel: a['candidates'] as String,
+      feature: feat,
+      sliceTokens: (a['slice_tokens'] as int).clamp(10, 50000),
+      limit: (a['limit'] as int).clamp(1, 200),
+    );
+    final output = switch (format) {
+      'markdown' => res.toMarkdown(),
+      'csv' => res.toCsv(),
+      _ => null,
+    };
+    return {
+      'mode': 'zeta',
+      'format': format,
+      ...res.toJson(),
+      'output': ?output,
+      'sources': [for (final p in {...primaryList, ...secondaryList}) _source(p.info)],
+    };
+  }
+
+  // Disputed text (single pack).
+  final targetList = await _resolveTextPacks(library, a['target'] as String);
+  if (targetList.length != 1) {
+    throw UserError('For "$mode" mode, target must resolve to exactly one disputed text.');
+  }
+  final disputed = targetList.first;
+
+  if (mode == 'impostors') {
+    final candList = await _resolveTextPacks(library, a['candidates'] as String);
+    final candMap = {
+      for (final p in candList)
+        if (p.info.id != disputed.info.id) p.info.id: p,
+    };
+    if (candMap.isEmpty) {
+      throw UserError('At least one candidate text distinct from target is required.');
+    }
+
+    final rawImpostors = (a['impostors'] as String?)?.trim() ?? '';
+    final List<Pack> impList = rawImpostors.isNotEmpty
+        ? await _resolveTextPacks(library, rawImpostors)
+        : await _resolveTextPacks(library, 'all');
+    final impMap = {
+      for (final p in impList)
+        if (p.info.id != disputed.info.id && !candMap.containsKey(p.info.id)) p.info.id: p,
+    };
+    if (impMap.isEmpty) {
+      throw UserError(
+        'No impostor distractor texts available; install additional texts or pass --impostors=<ids>.',
+      );
+    }
+
+    final featFrac = double.tryParse((a['feature_fraction'] as String).trim());
+    final lowTh = double.tryParse((a['low_threshold'] as String).trim());
+    final highTh = double.tryParse((a['high_threshold'] as String).trim());
+    if (featFrac == null || featFrac < 0.15 || featFrac > 1.0) {
+      throw UserError('feature_fraction must be between 0.15 and 1.0');
+    }
+    if (lowTh == null || highTh == null || lowTh < 0 || highTh > 1 || lowTh > highTh) {
+      throw UserError('low_threshold and high_threshold must satisfy 0 <= low <= high <= 1');
+    }
+
+    final res = verifyAuthorshipImpostors(
+      disputedId: disputed.info.id,
+      disputedPack: disputed,
+      candidatePacks: candMap,
+      impostorPacks: impMap,
+      metric: metric,
+      feature: feat,
+      mfw: (a['mfw'] as int).clamp(5, 5000),
+      iterations: (a['iterations'] as int).clamp(10, 1000),
+      featureFraction: featFrac,
+      lowThreshold: lowTh,
+      highThreshold: highTh,
+      seed: seed,
+    );
+    final output = switch (format) {
+      'markdown' => res.toMarkdown(),
+      'csv' => res.toCsv(),
+      _ => null,
+    };
+    return {
+      'mode': 'impostors',
+      'format': format,
+      ...res.toJson(),
+      'output': ?output,
+      'sources': [
+        _source(disputed.info),
+        for (final p in candMap.values) _source(p.info),
+        for (final p in impMap.values) _source(p.info),
+      ],
+    };
+  }
+
+  // Consensus mode: parse "author=id1+id2,author2=id3" OR plain comma-separated IDs.
+  final rawCands = (a['candidates'] as String).trim();
+  final grouped = <String, Map<String, Pack>>{};
+  final allPacks = <Pack>[disputed];
+  if (rawCands.contains('=')) {
+    for (final segment in rawCands.split(',')) {
+      final s = segment.trim();
+      if (s.isEmpty) continue;
+      final eq = s.indexOf('=');
+      if (eq <= 0 || eq == s.length - 1) {
+        throw UserError('Invalid candidate group "$s": use Author=id1+id2');
+      }
+      final authorName = s.substring(0, eq).trim();
+      final idList = s.substring(eq + 1).split('+').map((e) => e.trim()).where((e) => e.isNotEmpty);
+      final map = grouped.putIfAbsent(authorName, () => {});
+      for (final id in idList) {
+        if (id == disputed.info.id) continue;
+        final pack = await library.open(id);
+        map[pack.info.id] = pack;
+        allPacks.add(pack);
+      }
+    }
+  } else {
+    final candList = await _resolveTextPacks(library, rawCands);
+    for (final p in candList) {
+      if (p.info.id == disputed.info.id) continue;
+      final key = (p.info.author != null && p.info.author!.trim().isNotEmpty)
+          ? p.info.author!.trim()
+          : p.info.id;
+      grouped.putIfAbsent(key, () => {})[p.info.id] = p;
+      allPacks.add(p);
+    }
+  }
+  grouped.removeWhere((_, v) => v.isEmpty);
+  if (grouped.length < 2) {
+    throw UserError(
+      'Consensus mode requires at least 2 distinct candidate authors (use AuthorA=id1+id2,AuthorB=id3).',
+    );
+  }
+
+  final bands = <int>[];
+  for (final part in (a['mfw_bands'] as String).split(',')) {
+    final n = int.tryParse(part.trim());
+    if (n != null && n >= 5) bands.add(n);
+  }
+  final res = bootstrapConsensusStylometry(
+    disputedId: disputed.info.id,
+    disputedPack: disputed,
+    candidateAuthors: grouped,
+    metric: metric,
+    feature: feat,
+    mfwBands: bands.isEmpty ? const [50, 100, 150, 200, 300] : bands,
+    bootstrapSamples: (a['iterations'] as int).clamp(5, 500),
+    seed: seed,
+  );
+  final output = switch (format) {
+    'markdown' => res.toMarkdown(),
+    'csv' => res.toCsv(),
+    _ => null,
+  };
+  return {
+    'mode': 'consensus',
+    'format': format,
+    ...res.toJson(),
+    'output': ?output,
+    'sources': [for (final p in allPacks) _source(p.info)],
+  };
+}
+
+String _showAuthorship(Json r) {
+  if (r['output'] case final String out) return out;
+  final mode = r['mode'] as String? ?? 'impostors';
+  if (mode == 'zeta') {
+    final pref = _list(r, 'preferred')
+        .take(8)
+        .map((e) => '${e['term']} (+${e['zeta']})')
+        .join(', ');
+    final avoid = _list(r, 'avoided')
+        .take(8)
+        .map((e) => '${e['term']} (${e['zeta']})')
+        .join(', ');
+    return [
+      'Craig’s Zeta (${r['primary_label']} vs. ${r['secondary_label']}, slice=${r['slice_tokens']} tokens): '
+          '${r['primary_slices']} vs. ${r['secondary_slices']} slices',
+      '  Preferred: $pref',
+      '  Avoided:   $avoid',
+    ].join('\n');
+  }
+  if (mode == 'impostors') {
+    final lines = <String>[
+      'General Impostors (${r['disputed_id']} vs. ${(r['candidate_ids'] as List?)?.join(', ')}): '
+          'score=${r['score']} (${r['candidate_wins']}/${r['iterations']}) · verdict=${r['verdict']}',
+    ];
+    for (final imp in _list(r, 'top_matching_impostors').take(4)) {
+      lines.add('  Competing impostor: ${imp['id']} (${imp['wins']} wins)');
+    }
+    return lines.join('\n');
+  }
+  final lines = <String>[
+    'Bootstrap Consensus (${r['disputed_id']}, stable=${r['stable_across_bands']}):',
+  ];
+  for (final c in _list(r, 'candidates')) {
+    lines.add(
+      '  ${c['author']}: ${c['support_percent']}% (${c['wins']}/${c['total_trials']}, mean dist=${c['mean_distance']})',
+    );
+  }
+  return lines.join('\n');
+}
+

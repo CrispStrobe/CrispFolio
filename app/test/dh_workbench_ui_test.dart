@@ -408,6 +408,8 @@ void main() {
 
     await tester.tap(find.widgetWithText(FilterChip, 'Keywords (G²)'));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -180));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Keywords & Specificities'), findsOneWidget);
     expect(find.text('Scope: Chronicles'), findsOneWidget);
     expect(find.textContaining('G² +'), findsWidgets);
@@ -1337,6 +1339,97 @@ void main() {
       await tester.tap(find.text('Confirm').first);
       await tester.pumpAndSettle();
       expect(find.text('confirmedByHuman'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-55 & DH-56: StatisticsPage renders Topic Modeling (LDA/NMF) and Authorship (Zeta/Impostors/Consensus) cards',
+    (tester) async {
+      PackBuilder mk(String id, String author, String edition, List<String> lines) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: '$id ($edition)',
+            author: author,
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        for (var p = 0; p < lines.length; p++) {
+          b.passage('1.${p + 1}');
+          final ws = lines[p].split(' ');
+          for (var i = 0; i < ws.length; i++) {
+            b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+          }
+        }
+        return b;
+      }
+
+      final shelf = await shelfWith([
+        ImportResult(
+          mk('tm_meta', 'Author A', '1250', [
+            'igitur quoniam essentia substantia forma materia actus potentia causa',
+            'igitur quoniam forma substantia materia actus potentia essentia causa',
+            'igitur quoniam actus potentia essentia substantia forma materia causa',
+          ]),
+        ),
+        ImportResult(
+          mk('tm_eth', 'Author B', '1450', [
+            'namque quippe virtus iustitia prudentia temperantia fortitudo civitas lex',
+            'namque quippe iustitia lex civitas virtus prudentia temperantia fortitudo',
+            'namque quippe prudentia fortitudo virtus iustitia civitas lex temperantia',
+          ]),
+        ),
+        ImportResult(
+          mk('tm_ast', 'Author C', '1460', [
+            'sane porro stella planeta sphaera motus caelum orbis luna',
+            'sane porro sphaera caelum planeta motus stella orbis luna',
+            'sane porro orbis luna stella caelum planeta motus sphaera',
+          ]),
+        ),
+      ]);
+
+      final pack = await shelf.open('tm_meta');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      // Open Topics (LDA/NMF) card
+      final topicsChip = find.byKey(const ValueKey('stats-topics-chip'));
+      await tester.ensureVisible(topicsChip);
+      await tester.tap(topicsChip);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-topics-card')), findsOneWidget);
+      expect(find.textContaining('mean NPMI'), findsOneWidget);
+
+      // Switch to NMF
+      await tester.tap(find.byKey(const ValueKey('stats-topics-alg-nmf')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('frobenius_error'), findsOneWidget);
+
+      // Open Authorship & Zeta card
+      final authChip = find.byKey(const ValueKey('stats-authorship-chip'));
+      await tester.ensureVisible(authChip);
+      await tester.tap(authChip);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-authorship-card')), findsOneWidget);
+      expect(find.textContaining('Preferred (+Zeta):'), findsOneWidget);
+
+      // Switch to General Impostors
+      final impBtn = find.byKey(const ValueKey('stats-authorship-mode-impostors'));
+      await tester.ensureVisible(impBtn);
+      await tester.tap(impBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Impostor pool:'), findsOneWidget);
+
+      // Switch to Bootstrap Consensus
+      final consBtn = find.byKey(const ValueKey('stats-authorship-mode-consensus'));
+      await tester.ensureVisible(consBtn);
+      await tester.tap(consBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Stability across MFW bands'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
