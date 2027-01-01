@@ -100,6 +100,7 @@ part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
 part 'reader/row.dart';
+part 'reader/shared_citations.dart';
 part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
