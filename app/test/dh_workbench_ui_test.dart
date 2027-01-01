@@ -219,6 +219,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Neighbor-Joining · Fitch parsimony:'), findsOneWidget);
+    expect(find.textContaining('PAUP* diagnostics: CI='), findsOneWidget);
+    expect(find.textContaining('NJ↔UPGMA RF='), findsOneWidget);
+    expect(find.text('Midpoint'), findsOneWidget);
+    expect(find.byKey(const ValueKey('copy-stemma-svg')), findsOneWidget);
     expect(find.textContaining('Contamination:'), findsOneWidget);
     expect(find.textContaining('incompatible split pairs'), findsOneWidget);
     expect(find.text('Copy Newick'), findsOneWidget);

@@ -52,15 +52,37 @@ class _FamilyPageState extends State<FamilyPage> {
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
   late CharacterMatrix _matrix;
   late PhyloNode _njTree;
+  late PhyloNode _rootedTree;
   late String _njNewick;
   late int _parsimony;
+  late ParsimonyDiagnostics _diagnostics;
+  late RobinsonFouldsResult _rfNjUpgma;
   late SplitNetwork _splitNetwork;
   late BootstrapResult _bootstrap;
+
+  /// Rooting mode for the NJ phylogram: 'midpoint', 'none', or a witness ID.
+  var _rootMode = 'midpoint';
 
   @override
   void initState() {
     super.initState();
     _compare();
+  }
+
+  void _applyRoot() {
+    if (_rootMode == 'none') {
+      _rootedTree = _njTree;
+    } else if (_rootMode == 'midpoint') {
+      _rootedTree = midpointRoot(_njTree);
+    } else if (_matrix.witnesses.contains(_rootMode)) {
+      _rootedTree = rootTreeAtOutgroup(_njTree, _rootMode);
+    } else {
+      _rootMode = 'midpoint';
+      _rootedTree = midpointRoot(_njTree);
+    }
+    _njNewick = _rootedTree.toNewick();
+    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(_rootedTree, _matrix);
+    _diagnostics = evaluateSiteDiagnostics(_rootedTree, _matrix);
   }
 
   void _compare() {
@@ -94,8 +116,8 @@ class _FamilyPageState extends State<FamilyPage> {
     });
     _matrix = CharacterMatrix.fromTextStates(_states, hands: _hands);
     _njTree = neighborJoining(_matrix);
-    _njNewick = _njTree.toNewick();
-    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(_njTree, _matrix);
+    _applyRoot();
+    _rfNjUpgma = robinsonFouldsDistance(_rootedTree, upgma(_matrix));
     _splitNetwork = splitDecomposition(_matrix);
     _bootstrap = bootstrapSupport(_matrix, replicates: 50);
   }
@@ -280,9 +302,31 @@ class _FamilyPageState extends State<FamilyPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
-                            style: theme.textTheme.titleSmall,
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              if (_matrix.witnesses.length >= 2)
+                                ChoiceMenu<String>(
+                                  label: 'Root',
+                                  value: _rootMode,
+                                  options: [
+                                    const ('midpoint', 'Midpoint'),
+                                    const ('none', 'Unrooted'),
+                                    for (final w in _matrix.witnesses)
+                                      (w, 'Outgroup: ${_name(_states, w)}'),
+                                  ],
+                                  onChanged: (mode) => setState(() {
+                                    _rootMode = mode;
+                                    _applyRoot();
+                                  }),
+                                ),
+                            ],
                           ),
                           const SizedBox(height: 8),
                           if (_matrix.witnesses.length >= 2)
@@ -290,7 +334,7 @@ class _FamilyPageState extends State<FamilyPage> {
                               height: (_matrix.witnesses.length * 28.0).clamp(140.0, 320.0),
                               child: CustomPaint(
                                 painter: _PhylogenyTreePainter(
-                                  root: _njTree,
+                                  root: _rootedTree,
                                   labelOf: (id) => _name(_states, id),
                                   lineColor: colors.primary,
                                   nodeColor: colors.secondary,
@@ -301,6 +345,14 @@ class _FamilyPageState extends State<FamilyPage> {
                           const SizedBox(height: 6),
                           SelectableText(_njNewick, style: small),
                           const SizedBox(height: 6),
+                          Text(
+                            'PAUP* diagnostics: CI=${_diagnostics.ensembleCi.toStringAsFixed(2)} · '
+                            'RI=${_diagnostics.ensembleRi.toStringAsFixed(2)} · '
+                            'homoplastic sites: ${_diagnostics.homoplasticSites}/${_diagnostics.sites.length} · '
+                            'NJ↔UPGMA RF=${_rfNjUpgma.distance}/${_rfNjUpgma.maxDistance}',
+                            style: small,
+                          ),
+                          const SizedBox(height: 4),
                           Text(
                             'Contamination: ${_splitNetwork.incompatiblePairs} incompatible split pairs '
                             '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
@@ -321,6 +373,21 @@ class _FamilyPageState extends State<FamilyPage> {
                             spacing: 8,
                             runSpacing: 6,
                             children: [
+                              OutlinedButton.icon(
+                                key: const ValueKey('copy-stemma-svg'),
+                                icon: const Icon(Icons.polyline_outlined, size: 16),
+                                label: const Text('Copy Stemma SVG'),
+                                onPressed: () {
+                                  final svg = renderTreeSvg(
+                                    _rootedTree,
+                                    bootstrap: _bootstrap,
+                                    diagnostics: _diagnostics,
+                                    title: _pack.info.shownTitle,
+                                  );
+                                  unawaited(Clipboard.setData(ClipboardData(text: svg)));
+                                  shelf.notices.say('Copied stemma SVG');
+                                },
+                              ),
                               OutlinedButton.icon(
                                 icon: const Icon(Icons.account_tree_outlined, size: 16),
                                 label: const Text('Copy Newick'),
