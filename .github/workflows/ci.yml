@@ -62,7 +62,12 @@ jobs:
         run: dart pub get
       - name: Format
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
-        run: dart format --output=none --set-exit-if-changed packages tool/licence_check.dart
+        run: |
+          if ! dart format --output=none --set-exit-if-changed packages tool/licence_check.dart; then
+            dart format packages tool/licence_check.dart
+            git diff -- packages tool/licence_check.dart
+            exit 1
+          fi
       - name: Analyse
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: dart analyze packages tool/licence_check.dart
@@ -93,7 +98,12 @@ jobs:
       - name: App, format
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         working-directory: app
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: |
+          if ! dart format --output=none --set-exit-if-changed lib test; then
+            dart format lib test
+            git diff -- lib test
+            exit 1
+          fi
       - name: App, analyse
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         working-directory: app
