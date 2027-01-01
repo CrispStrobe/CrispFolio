@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "workflow_run_id": 53163903071,
+  "workflow_run_url": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071",
+  "pr_head": "5b3dcfd9aa50620c5f067e59736ae6d29695a5b4",
+  "base_commit": "d4ad0477bca7448f4d4b19721f8a39aa7b4833c2",
+  "tested_merge_commit": "cf406e352c715d6784a312111e80def56ad3c495",
+  "protocol": "pretokenized cross-treebank Stanza predictions, UFAL CoNLL-2018 scorer and independent feature-pair counts versus CrispFolio eval-ud",
+  "tolerance_percentage_points": 0.0051,
+  "source": "Published CI log PASS lines; full prediction and scorer receipts are linked artifacts",
+  "languages": {
+    "grc": {
+      "artifact_id": 18411507988,
+      "artifact_url": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071/artifacts/18411507988",
+      "checks": [
+        {
+          "check": "gold_words",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "predicted_words",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "aligned_words",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "aligned_words_report",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "same_character_stream",
+          "expected": "True",
+          "observed": "True"
+        },
+        {
+          "check": "alignment_mode",
+          "expected": "pretokenized",
+          "observed": "pretokenized"
+        },
+        {
+          "check": "gold_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "predicted_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "aligned_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "sentence_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "tokenization_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "upos_denominator",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "upos_pct",
+          "expected": 87.02201622247972,
+          "observed": 87.02
+        },
+        {
+          "check": "lemma_denominator",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "lemma_pct",
+          "expected": 87.94901506373117,
+          "observed": 87.95
+        },
+        {
+          "check": "uas_denominator",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "uas_pct",
+          "expected": 70.56778679026651,
+          "observed": 70.57
+        },
+        {
+          "check": "las_denominator",
+          "expected": 863,
+          "observed": 863
+        },
+        {
+          "check": "las_pct",
+          "expected": 56.89455388180765,
+          "observed": 56.89
+        },
+        {
+          "check": "morph_gold_features",
+          "expected": 2476,
+          "observed": 2476
+        },
+        {
+          "check": "morph_predicted_features",
+          "expected": 2025,
+          "observed": 2025
+        },
+        {
+          "check": "morph_correct_features",
+          "expected": 1788,
+          "observed": 1788
+        },
+        {
+          "check": "morph_f1_pct",
+          "expected": 79.44901133081538,
+          "observed": 79.45
+        }
+      ]
+    }
+  }
+}
