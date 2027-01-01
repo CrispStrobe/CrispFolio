@@ -199,7 +199,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none — PAIR-07 Wave 4 closed 2027-01-01)* | — | Claim an open lane below before starting work | — |
+| **PAIR-07 (Wave 5)** | In progress | Add proportional super-block coalescing (`_coalesce_to_target_count`) to `tool/align_pair.py` + unit tests for asymmetric-granularity pairs; add Plotinus *Enneads I–V* (`grc` ↔ MacKenna `en`), Spinoza *Ethica* (`la` ↔ Elwes `en`), and Aquinas *In libros Posteriorum analyticorum* & *In libros De caelo* (`la` ↔ `en`) to `tool/standoff_alignment_pairs.json`; publish verified 4-level CSLS alignments to `cstr/crispfolio-sources` via GitHub Actions (`secrets.HF_TOKEN`), verify decoded quality, and update `defaultStandoffCatalogRevision` | `tool/align_pair.py`, `tool/test_align_pair.py`, `tool/standoff_alignment_pairs.json`, `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
