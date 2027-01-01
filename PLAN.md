@@ -916,3 +916,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Freeze a fresh passage sample and provisional sense labels before inspecting model outputs. Exclude prior evaluation passages and training quotations. Keep corpus annotations and model predictions separate.
 - Compare the current local Latin BERT helper with a dependency-informed variant, reporting wrong suggestions and abstentions. Use annotated edges as a diagnostic only. Require evidence before changing the reader or Office defaults.
 - Exercise the evaluation with unit checks and the installed Georges index. Publish reproducible results and limitations in CrispEmbed.
+
+### Georges ranking and calibration experiment
+
+- Expand research training with the extended OCR index, withholding reviewed target lemmas from fitting and calibration. Keep unchecked text out of user suggestions.
+- Compare frequency, Latin BERT, multilingual E5 and a combined ranking on the frozen passage sample. Separate confidence calibration from fitting by lemma. Report abstention, mistakes and calibration transfer. Keep current reader defaults unless independently validated.
+- Run locally with pinned model files, add reproducible tests and document the outcome in CrispEmbed.
