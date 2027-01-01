@@ -37,7 +37,12 @@ void main() {
           'selected': selected,
           'analyses': [
             <String, String>{},
-            {'lex': 'قِبْلَة', 'diac': 'القِبْلَةِ', 'root': 'ق.ب.ل', 'pos': 'noun'},
+            {
+              'lex': 'قِبْلَة',
+              'diac': 'القِبْلَةِ',
+              'root': 'ق.ب.ل',
+              'pos': 'noun',
+            },
           ],
         },
       ],

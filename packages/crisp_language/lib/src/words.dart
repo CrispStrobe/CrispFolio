@@ -9,7 +9,13 @@ part 'words_stems2.dart';
 /// [lemma] is the dictionary headword. [citation] is the infinitive for
 /// verbs when known. [form] marks selected predictable long vowels only.
 /// Features are pipe-separated grammatical attributes, one reading per row.
-typedef WordForm = ({String lemma, String pos, String features, String form, String citation});
+typedef WordForm = ({
+  String lemma,
+  String pos,
+  String features,
+  String form,
+  String citation,
+});
 
 const _fold = {
   'ā': 'a',
@@ -50,11 +56,22 @@ const _fold = {
 final _marks = RegExp('[^a-ik-uw-z]');
 String _key(String value) => value.toLowerCase().replaceAllMapped(
   _marks,
-  (m) => _fold[m[0]] ?? (m[0]!.codeUnitAt(0) >= 0x300 && m[0]!.codeUnitAt(0) <= 0x36f ? '' : m[0]!),
+  (m) =>
+      _fold[m[0]] ??
+      (m[0]!.codeUnitAt(0) >= 0x300 && m[0]!.codeUnitAt(0) <= 0x36f
+          ? ''
+          : m[0]!),
 );
 
 typedef _Ending = ({String text, String key, String features, int penalty});
-typedef _Stem = ({String text, int bank, String lemma, String pos, String citation, int rank});
+typedef _Stem = ({
+  String text,
+  int bank,
+  String lemma,
+  String pos,
+  String citation,
+  int rank,
+});
 
 class _Lexicon {
   final stems = <String, List<_Stem>>{};
@@ -63,8 +80,9 @@ class _Lexicon {
   final _lines = _endings.trimRight().split('\n');
   final _banks = <int, List<_Ending>>{};
 
-  List<_Ending> endings(int bank) =>
-      _banks[bank] ??= [for (final token in _lines[bank].split(' ')) _ending(token)];
+  List<_Ending> endings(int bank) => _banks[bank] ??= [
+    for (final token in _lines[bank].split(' ')) _ending(token),
+  ];
 
   _Lexicon() {
     _load('');
@@ -141,7 +159,8 @@ List<WordForm> wordForms(String word) {
       for (final stem in stems) {
         for (final ending in _lexicon.endings(stem.bank)) {
           if (ending.key != rest) continue;
-          if (tail == 'cum' && (stem.pos != 'pron' || !ending.features.contains('Case=Abl'))) {
+          if (tail == 'cum' &&
+              (stem.pos != 'pron' || !ending.features.contains('Case=Abl'))) {
             continue;
           }
           if (tail == 'met' && stem.pos != 'pron') continue;
@@ -150,7 +169,8 @@ List<WordForm> wordForms(String word) {
               stem.rank * 2 +
               ending.penalty * 6 +
               (tail.isEmpty ? 0 : 24) +
-              (ending.features.contains('Case=Nom') || ending.features.contains('PronType=Rel')
+              (ending.features.contains('Case=Nom') ||
+                      ending.features.contains('PronType=Rel')
                   ? 0
                   : 1);
           if ((scores[value] ?? 100) > score) scores[value] = score;
@@ -168,7 +188,9 @@ List<WordForm> wordForms(String word) {
   // Bucket by score to retain stable source order for ties.
   final ordered = <int, List<WordForm>>{};
   scores.forEach((value, score) => (ordered[score] ??= []).add(value));
-  return [for (final score in ordered.keys.toList()..sort()) ...ordered[score]!];
+  return [
+    for (final score in ordered.keys.toList()..sort()) ...ordered[score]!,
+  ];
 }
 
 /// Generate dictionary-based inflections for a headword or infinitive.

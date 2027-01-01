@@ -22,7 +22,10 @@ void main() {
       features: 'Case=Gen|Number=Sing|Person=3',
     );
     final forms = lookupLatin('eius');
-    expect(latinGenderOptions(broad, forms), unorderedEquals(['Masc', 'Fem', 'Neut']));
+    expect(
+      latinGenderOptions(broad, forms),
+      unorderedEquals(['Masc', 'Fem', 'Neut']),
+    );
     expect(latinGenderOptions(forms.first, forms), isEmpty);
   });
 }

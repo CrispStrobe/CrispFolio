@@ -22,7 +22,8 @@ const german = {
   "Classical ranking uses the sentence model or stored context and case rules. Modern ranking sorts by nativeRank, then modernOrder. Neither changes the text.": "Klassisch nutzt das Satzmodell oder gespeicherte Kontextwerte und Kasusregeln. Modern sortiert nach nativeRank, dann modernOrder. Der Text bleibt unverändert.",
   "CAMeL Morph matches the selected root or lemma in spelling-compatible readings. Each word counts once. Saved vowel choices take priority.": "CAMeL Morph sucht die Wurzel oder das Lemma in Lesarten mit passender Schreibung. Jede Wortstelle zählt einmal. Gespeicherte Vokalisierungen haben Vorrang.",
   "Input with vowel marks": "Eingabe mit Vokalzeichen",
-  "The model analyses the selected sentence. Offsets count UTF-8 bytes from the start of the sentence.": "Das Modell analysiert den ausgewählten Satz. Positionen zählen UTF-8-Bytes ab Satzanfang.",
+  "The model analyses the selected sentence. Offsets count UTF-8 bytes from the start of the sentence.":
+      "Das Modell analysiert den ausgewählten Satz. Positionen zählen UTF-8-Bytes ab Satzanfang.",
   "to change, to shift": "sich ändern, wechseln",
   "stratagem, expedient": "List, Kunstgriff",
   'Result columns': 'Ergebnisspalten',
@@ -1403,6 +1404,7 @@ const german = {
   'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.': 'Wählen Sie ein Wort für Morphologie, Glossen und Wörterbücher oder eine Stellenangabe für Anmerkungen, Varianten, Zitate und Parallelausgaben.',
   'Transliteration': 'Umschrift',
   'Below each word of the original': 'Unter jedem Wort des Originals',
+  'Possible WordNet sense': 'Mögliche WordNet-Bedeutung',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
   'Link words automatically': 'Wörter automatisch verknüpfen',

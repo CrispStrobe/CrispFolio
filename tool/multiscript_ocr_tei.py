@@ -165,6 +165,20 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "Tesseract grc+frk+deu OCR candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "bretschneider-1840": OcrLexiconSpec(
+        kind="bretschneider-1840",
+        pack_id="bretschneider-1840-ocr",
+        title="Bretschneider Lexicon Manuale Graeco-Latinum in libros Novi Testamenti · 1840 (column OCR candidates)",
+        lang="grc",
+        item_id="lexiconmanualeg04bretgoog",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Karl Gottlieb Bretschneider, Lexicon manuale Graeco-Latinum in libros Novi Testamenti "
+            "(3rd ed., Leipzig: J. A. Barth, 1840; complete A–Ω, 499 pp.). Internet Archive item "
+            "lexiconmanualeg04bretgoog (NOT_IN_COPYRIGHT). 2-column Tesseract grc+lat OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -964,6 +978,80 @@ def parse_pape_1864_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+_BRET_HEAD_RE = re.compile(
+    r"^(?:[;:,.\"'«»*“”’᾿᾽|\]\[()\-\s]{1,5})?"
+    r"([\u0370-\u03FF\u1F00-\u1FFF][\u0370-\u03FF\u1F00-\u1FFF]{1,32})"
+    r"\s*(?:[,.\u00bb»]\s*|\()(.{3,})$"
+)
+_BRET_GRAM_OR_ETYM = re.compile(
+    r"^(?:οῦ|οὔ|οὐ|ῆς|ἧς|ης|εως|εος|ος|ου|ον|α|η|ι|ιδος|ατος|ή|όν|ός|ό|ὁ|ἡ|τό|τὸ|"
+    r"a\s|ab\s|ex\s|e\s|pro\s|f\.\s|fut\.|perf\.|aor\.|cognatum|nom\.|nomen|in\s|vide|vid\.|"
+    r"ov,|oU,|we,|qc,|«oc,|5,|3,|\$)"
+)
+
+
+def parse_bretschneider_1840_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 15:
+            continue
+        if lno <= 2 and "," not in s and "(" not in s and len(s) <= 28:
+            continue
+        m = _BRET_HEAD_RE.match(s)
+        if m:
+            raw_head = m.group(1).strip()
+            rest = m.group(2).strip()
+            norm_raw = _normalize_pape_greek(raw_head)
+            norm_lower = norm_raw.lower()
+            if norm_lower.endswith("σ"):
+                norm_lower = norm_lower[:-1] + "ς"
+            greek_letters = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF]", norm_lower)
+            has_lat = len(re.findall(r"[A-Za-z]", rest)) >= 4
+            starts_upper_or_gram = norm_raw[0].isupper() or bool(_BRET_GRAM_OR_ETYM.match(rest))
+            if (
+                len(greek_letters) >= 2
+                and norm_lower not in _PAPE_GREEK_STOPWORDS
+                and has_lat
+                and starts_upper_or_gram
+            ):
+                sep = " (" if f"{m.group(1)} (" in s or f"{m.group(1)}(" in s else ", "
+                current = {
+                    "id": f"bret-1840-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": norm_lower,
+                    "printed_headword": norm_raw,
+                    "parts": [f"{norm_raw}{sep}{rest}"],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 50:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:90]
+        hw_plain = re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", e["headword"])).lower()
+        if re.search(r",\s*(?:ὁ|ἡ|τό|τὸ|οῦ|οὔ|ῆς|ἧς|εως|εος|5|3)(?=\s|,|\.|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r",\s*(?:ου,\s*ὁ,\s*ἡ|η,\s*ον|α,\s*ον|ον|ov)(?=\s|,|\.|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|Adv\.)\b", lead) or hw_plain.endswith(("ως", "δην", "δον")):
+            e["pos"] = "adv"
+        elif hw_plain.endswith(("ω", "μαι", "μι")):
+            e["pos"] = "verb"
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
@@ -974,6 +1062,7 @@ OCR_PARSERS = {
     "vullers-1855": parse_vullers_1855_ocr,
     "vullers-1864-vol2": parse_vullers_1864_vol2_ocr,
     "pape-1864": parse_pape_1864_ocr,
+    "bretschneider-1840": parse_bretschneider_1840_ocr,
 }
 
 
