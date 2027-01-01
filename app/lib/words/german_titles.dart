@@ -680,4 +680,6 @@ const germanTitles = {
       'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
   'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 entries':
       'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 Einträge',
+  'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
 };
