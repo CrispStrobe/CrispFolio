@@ -138,5 +138,6 @@ export 'src/search_export.dart';
 export 'src/variant_passage_researcher.dart';
 export 'src/corpus_graph.dart';
 export 'src/corpus_profile.dart';
+export 'src/script.dart';
 export 'src/graph_query.dart';
 export 'src/lazy_pack.dart';

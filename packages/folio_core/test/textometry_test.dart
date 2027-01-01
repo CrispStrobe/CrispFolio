@@ -367,4 +367,133 @@ void main() {
     );
     expect(kwicNarr.totalHits, 1);
   });
+
+  test('statistical tests: welchTTest, contingency2x2 (Fisher), and mannKendallTrend (DH-36)', () {
+    final wt = welchTTest(const [10.0, 12.0, 11.0, 13.0], const [1.0, 2.0, 1.5, 2.5]);
+    expect(wt.tStat, greaterThan(10.0));
+    expect(wt.pValue, lessThan(0.01));
+
+    final ct = contingency2x2(18, 2, 3, 17);
+    expect(ct.chiSquare, greaterThan(15.0));
+    expect(ct.cramersV, greaterThan(0.6));
+    expect(ct.fisherPValue, lessThan(0.001));
+    expect(ct.oddsRatio, greaterThan(10.0));
+
+    final rising = mannKendallTrend(const [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]);
+    expect(rising.tau, closeTo(1.0, 1e-6));
+    expect(rising.spearmanRho, closeTo(1.0, 1e-6));
+    expect(rising.pValue, lessThan(0.02));
+
+    final flat = mannKendallTrend(const [3.0, 3.0, 3.0, 3.0]);
+    expect(flat.tau, 0.0);
+  });
+
+  test(
+    'corpusKeyness computes dispersion Range %, Gries DP, Welch t, and POS/morph units (DH-36)',
+    () {
+      Pack makeMorphPack(String id, List<(String w, String pos, String morph)> toks) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'none',
+          ),
+        );
+        b.passage('1.1');
+        for (final t in toks) {
+          b.token(t.$1, layers: {'lemma': t.$1, 'pos': t.$2, 'morph': t.$3});
+        }
+        return Pack.open(b.build());
+      }
+
+      final t1 = makeMorphPack('t1', [
+        for (var i = 0; i < 6; i++) ('creatur', 'VERB', 'Voice=Pass|Tense=Pres'),
+        ('deus', 'NOUN', 'Case=Nom'),
+      ]);
+      final t2 = makeMorphPack('t2', [
+        for (var i = 0; i < 5; i++) ('dicitur', 'VERB', 'Voice=Pass|Tense=Pres'),
+        ('deus', 'NOUN', 'Case=Nom'),
+      ]);
+      final r1 = makeMorphPack('r1', [
+        for (var i = 0; i < 6; i++) ('deus', 'NOUN', 'Case=Nom'),
+        ('fecit', 'VERB', 'Voice=Act|Tense=Past'),
+      ]);
+      final r2 = makeMorphPack('r2', [
+        for (var i = 0; i < 6; i++) ('rex', 'NOUN', 'Case=Nom'),
+        ('dixit', 'VERB', 'Voice=Act|Tense=Past'),
+      ]);
+
+      final morphKw = corpusKeyness(
+        Subcorpus.ofPacks('target', [t1, t2]),
+        Subcorpus.ofPacks('ref', [r1, r2]),
+        unit: FeatureUnit.morph,
+        sortBy: KeynessSort.welchT,
+      );
+      expect(morphKw.unit, FeatureUnit.morph);
+      expect(morphKw.targetSegments, 2);
+      final pass = morphKw.items.firstWhere((i) => i.term == 'Voice=Pass');
+      expect(pass.targetRangePct, 100.0);
+      expect(pass.welchT, greaterThan(5.0));
+      expect(pass.griesDp, lessThan(0.2));
+    },
+  );
+
+  test(
+    'buildDocumentFeatureMatrix exports CSV, MTX, tidy TSV, docvars, R, Python, and CQL columns (DH-35)',
+    () {
+      Pack makeDfmPack(String id, List<(String w, Map<String, String> layers)> toks) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'none',
+          ),
+        );
+        b.passage('1.1');
+        for (final t in toks) {
+          b.token(t.$1, layers: t.$2);
+        }
+        return Pack.open(b.build());
+      }
+
+      final p1 = makeDfmPack('doc1', const [
+        ('Deus', {'lemma': 'deus', 'pos': 'NOUN'}),
+        ('creavit', {'lemma': 'creo', 'pos': 'VERB'}),
+        ('caelum', {'lemma': 'caelum', 'pos': 'NOUN'}),
+      ]);
+      final p2 = makeDfmPack('doc2', const [
+        ('Rex', {'lemma': 'rex', 'pos': 'NOUN'}),
+        ('dixit', {'lemma': 'dico', 'pos': 'VERB'}),
+        ('verbum', {'lemma': 'verbum', 'pos': 'NOUN'}),
+      ]);
+
+      final dfm = buildDocumentFeatureMatrix(
+        [p1, p2],
+        unit: FeatureUnit.pos,
+        weighting: DfmWeighting.tfidf,
+      );
+      expect(dfm.documents, hasLength(2));
+      expect(dfm.features, containsAll(['NOUN', 'VERB']));
+      expect(dfm.toCsv(), contains('doc_id,tokens,'));
+      expect(dfm.toDocvarsCsv(), contains('doc1,doc1,doc1,la,CC0-1.0,3,1'));
+      expect(dfm.toMatrixMarket(), startsWith('%%MatrixMarket matrix coordinate real general'));
+      expect(dfm.toTidyTsv(), contains('doc1\tNOUN\t2\t'));
+      expect(dfm.toRScript(), contains('library(quanteda)'));
+      expect(dfm.toPythonScript(), contains('import pandas as pd'));
+
+      final cqlDfm = buildDocumentFeatureMatrix(
+        [p1, p2],
+        customQueries: const ['[pos="VERB"] [pos="NOUN"]'],
+      );
+      expect(cqlDfm.features, ['Q:[pos="VERB"] [pos="NOUN"]']);
+      expect(cqlDfm.rows[0][0], 1);
+      expect(cqlDfm.rows[1][0], 1);
+    },
+  );
 }
