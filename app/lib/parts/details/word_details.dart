@@ -600,9 +600,11 @@ class _WordDetailsState extends State<_WordDetails> {
     final shownHeadline = _readingRange(_pack, _shelf, word.$2, word.$3);
     final parallel = widget.beside?.call(_pack);
     final aligned = parallel != null && linked(_pack, parallel);
-    final earlyTranslation =
-        _arabic && aligned && linkedTo(_pack, word.$2, word.$3, parallel).isNotEmpty;
     final isLatin = familyOf(info.language) == 'latin';
+    final hasCounterpart =
+        (_arabic || isLatin) && aligned && linkedTo(_pack, word.$2, word.$3, parallel).isNotEmpty;
+    final earlyTranslation = _arabic && hasCounterpart;
+    final latinCounterpart = isLatin && hasCounterpart;
     final hints = isLatin && _parts.length == 1 && _parts.single['gloss'] == null
         ? latinWordHints(
             _parts.single['text']!,
@@ -695,6 +697,8 @@ class _WordDetailsState extends State<_WordDetails> {
           ['lemma', 'pos', 'morph', 'gloss'].every((k) => _parts.single[k] == null))
         if (latinGuessText(_parts.single['text']!) case final guess?) Text(guess),
       for (final hint in hints) LatinHintLine(hint),
+      if (latinCounterpart)
+        _Counterparts(_pack, word.$2, word.$3, parallel, onChanged: widget.onLinked),
       if (hasDiff)
         Padding(
           padding: const EdgeInsets.only(top: 2),
@@ -838,7 +842,8 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
             StudySection('sentence', tr('Translation'), [
               if (aligned) ...[
-                _Counterparts(_pack, word.$2, word.$3, parallel, onChanged: widget.onLinked),
+                if (!latinCounterpart)
+                  _Counterparts(_pack, word.$2, word.$3, parallel, onChanged: widget.onLinked),
                 if (!earlyTranslation) _Renderings(_pack, word.$2, parallel),
               ],
               if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
