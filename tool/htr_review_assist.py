@@ -19,6 +19,14 @@ from historical_ocr import (
 )
 
 
+REVIEW_LANGUAGES = {
+    "ar": "Arabic",
+    "grc": "Ancient Greek",
+    "he": "Hebrew",
+    "la": "Latin",
+}
+
+
 def crop_polygon(image, points):
     from PIL import Image, ImageDraw
 
@@ -43,7 +51,10 @@ def contact_sheet(images):
     height = sum(strip.height + spacing for strip in strips) + spacing
     sheet = Image.new("RGB", (max(strip.width for strip in strips) + gutter + spacing, height), "white")
     draw = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default(size=20)
+    try:
+        font = ImageFont.load_default(size=20)
+    except TypeError:
+        font = ImageFont.load_default()
     top = spacing
     for index, strip in enumerate(strips, 1):
         draw.text((10, top + strip.height // 2 - 11), str(index), font=font, fill="black")
@@ -75,11 +86,12 @@ def normalize_proposals(result, count):
     return [readings[index] for index in range(1, count + 1)]
 
 
-def ask(model, api_key, image_bytes, count, candidates=None):
+def ask(model, api_key, image_bytes, count, candidates=None, *, language="he"):
+    name = REVIEW_LANGUAGES[language]
     instruction = (
-        "Read the Hebrew manuscript, one numbered image row at a time. "
+        f"Read the {name} manuscript, one numbered image row at a time. "
         "Return a JSON object with a lines array and one {row, text, unclear} object "
-        f"for every row from 1 to {count}. Return text in logical Hebrew Unicode order. "
+        f"for every row from 1 to {count}. Return text in logical {name} Unicode order. "
         "Keep manuscript spelling and abbreviation signs. Use [?] for material you cannot see. "
         "Set unclear to true when a line is clipped, merged, or ambiguous. "
         "Do not fill gaps from adjacent lines, expected wording, or language knowledge."
@@ -102,7 +114,7 @@ def ask(model, api_key, image_bytes, count, candidates=None):
     return normalize_proposals(extract_json_object(content), count), meta
 
 
-def prepare_batches(campaign, requested_pages, batch_size):
+def prepare_batches(campaign, requested_pages, batch_size, max_lines=None):
     from PIL import Image
 
     development = json.loads((campaign / "development.json").read_bytes())["pages"]
@@ -112,10 +124,12 @@ def prepare_batches(campaign, requested_pages, batch_size):
     unknown = set(requested_pages) - indexed.keys()
     if unknown:
         raise ValueError(f"Pages outside the development manifest: {', '.join(sorted(unknown))}")
-    for page_id in requested_pages or list(indexed):
-        page = indexed[page_id]
-        if page["split"] not in ("train", "validation"):
+    selected = requested_pages or list(indexed)
+    for page_id in selected:
+        if indexed[page_id]["split"] not in ("train", "validation"):
             raise ValueError(f"{page_id} is outside the development splits")
+    for page_id in selected:
+        page = indexed[page_id]
         data = (campaign / "drafts" / page_id / "report.json").read_bytes()
         report = json.loads(data)
         source = (campaign / page["image"]).read_bytes()
@@ -125,20 +139,27 @@ def prepare_batches(campaign, requested_pages, batch_size):
         flagged = [line for line in report["lines"] if line["review"]]
         if len({line["id"] for line in flagged}) != len(flagged):
             raise ValueError(f"{page_id} contains duplicate flagged line IDs")
+        if max_lines is not None:
+            flagged = flagged[:max_lines]
+            max_lines -= len(flagged)
         with Image.open(io.BytesIO(source)) as image:
             for start in range(0, len(flagged), batch_size):
                 lines = flagged[start : start + batch_size]
                 sheet = contact_sheet([crop_polygon(image, line["polygon"]) for line in lines])
                 yield page_id, start + 1, image_hash, sha256(data).hexdigest(), lines, sheet
+        if max_lines == 0:
+            return
 
 
-def review_batch(output, model, api_key, batch):
+def review_batch(output, model, api_key, batch, *, language="he", image_only=False):
     page_id, start, image_hash, report_hash, lines, sheet = batch
     directory = output / page_id
     target = directory / f"{start:04d}.json"
     provenance = {
         "page_id": page_id,
         "model": model,
+        "language": language,
+        "image_only": image_only,
         "image_sha256": image_hash,
         "report_sha256": report_hash,
         "sheet_sha256": sha256(sheet).hexdigest(),
@@ -150,7 +171,8 @@ def review_batch(output, model, api_key, batch):
         fcntl.flock(lock, fcntl.LOCK_EX)
         if target.exists():
             saved = json.loads(target.read_bytes())
-            if saved["inputs"] != provenance:
+            # Older receipts used Hebrew with OCR hints.
+            if {"language": "he", "image_only": False, **saved["inputs"]} != provenance:
                 raise ValueError(f"{target}: proposal inputs changed")
             cached = saved["proposals"]
             if [line["id"] for line in cached] != provenance["line_ids"]:
@@ -159,8 +181,8 @@ def review_batch(output, model, api_key, batch):
                 "lines": [dict(line, row=row) for row, line in enumerate(cached, 1)],
             }, len(lines))
             return target, "cached"
-        choices, metadata = ask(model, api_key, sheet, len(lines),
-                                [[line["text"], line["alternative"]] for line in lines])
+        hints = None if image_only else [[line["text"], line["alternative"]] for line in lines]
+        choices, metadata = ask(model, api_key, sheet, len(lines), hints, language=language)
         proposals = [
             {"id": line["id"], "text": text, "unclear": unclear}
             for line, (text, unclear) in zip(lines, choices, strict=True)
@@ -180,19 +202,27 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--page", action="append", default=[], help="Development page ID; repeat to select pages")
     parser.add_argument("--model", default=DEFAULT_REVIEW_MODEL)
+    parser.add_argument("--language", choices=REVIEW_LANGUAGES, default="he")
+    parser.add_argument("--image-only", action="store_true", help="Omit the starting OCR readings")
+    parser.add_argument("--max-lines", type=int, help="Maximum flagged lines across all pages")
     parser.add_argument("--env-file", type=Path, action="append", default=[])
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
-    if args.batch_size < 1 or args.workers < 1 or len(args.page) != len(set(args.page)):
+    if (args.batch_size < 1 or args.workers < 1 or args.max_lines is not None and args.max_lines < 1
+            or len(args.page) != len(set(args.page))):
         parser.error("Use positive sizes and distinct page IDs")
     key = resolve_api_key(args.env_file, ["OPENROUTER_API_KEY4", "OPENROUTER_API_KEY"])
     failures = 0
-    batches = iter(prepare_batches(args.campaign, args.page, args.batch_size))
+    batches = iter(prepare_batches(args.campaign, args.page, args.batch_size, args.max_lines))
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = {}
         for batch in batches:
-            jobs[pool.submit(review_batch, args.out, args.model, key, batch)] = batch[:2]
+            job = pool.submit(
+                review_batch, args.out, args.model, key, batch,
+                language=args.language, image_only=args.image_only,
+            )
+            jobs[job] = batch[:2]
             if len(jobs) == args.workers:
                 done, _ = wait(jobs, return_when=FIRST_COMPLETED)
                 failures += collect(done, jobs)
