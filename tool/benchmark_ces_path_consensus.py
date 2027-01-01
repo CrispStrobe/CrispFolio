@@ -186,7 +186,7 @@ def sequence_matrices(x,y,encoders):
     return mats
 
 
-def path_pair(mats,removed=()):
+def path_pair(mats,removed=(),extra_features=None):
     """Mask every match span containing a withdrawn target unit, before DP."""
     rewards=[]
     for mat,floor in zip(mats,PATH_FLOORS):
@@ -207,11 +207,13 @@ def path_pair(mats,removed=()):
         margin=min(bridge_margin(r,e,left,right) for r in rewards)
         adjacent=(a,b)==(1,1) and left==(i-1,j-1,1,1) and right==(i+1,j+1,1,1)
         context_ok=adjacent and (2,2) in mats[0] and min(mats[0][2,2][i-1,j-1],mats[0][2,2][i,j])>=.75 and min(mats[1][2,2][i-1,j-1],mats[1][2,2][i,j])>=.84
-        features.append(dict(contextAgreement=bool(context_ok),span=e,raw=float(mats[0][a,b][i,j]),e5=float(mats[1][a,b][i,j]),mini=float(mats[2][a,b][i,j]),pathMargin=margin,flankGap=gap,interior=min(i,j,n-i-a,m-j-b)))
+        feature=dict(contextAgreement=bool(context_ok),span=e,raw=float(mats[0][a,b][i,j]),e5=float(mats[1][a,b][i,j]),mini=float(mats[2][a,b][i,j]),pathMargin=margin,flankGap=gap,interior=min(i,j,n-i-a,m-j-b))
+        if extra_features is not None:feature.update(extra_features(mats,e,removed))
+        features.append(feature)
     return cov,features
 
 
-def candidate_cases(records,old,context,encoders,ap,lex=None):
+def candidate_cases(records,old,context,encoders,ap,lex=None,extra_features=None):
     cs,_,_,_,seen=context;cases=[];cache={};matrix_cache={};lex_cache={}
     for c,prev in zip(cs,filtered(old,None,ap),strict=True):
         w,g,d,name=(c[k] for k in ('w','gid','d','name'));labels=c['labels'];full=full_pool(records,w,g,d,name,labels)
@@ -225,7 +227,7 @@ def candidate_cases(records,old,context,encoders,ap,lex=None):
             for v,allowed in pool.items():
                 y=records[v]['docs'][1-d];removed=tuple(sorted(set(range(len(y)))-allowed));key=(w,d,v);pkey=(*key,removed)
                 if key not in matrix_cache:matrix_cache[key]=sequence_matrices(x,y,encoders)
-                if pkey not in cache:cache[pkey]=path_pair(matrix_cache[key],removed)
+                if pkey not in cache:cache[pkey]=path_pair(matrix_cache[key],removed,extra_features)
                 cov,offers=cache[pkey];parents.append((cov,v,offers))
             parents.sort(key=lambda t:(-t[0],t[1]));cov,v,offers=parents[0]
             # Even a single available document needs an absolute coverage gate.
@@ -239,6 +241,7 @@ def candidate_cases(records,old,context,encoders,ap,lex=None):
                     edges=[(s,v,t,classify(records,w,d,s,v,t)) for s in si for t in tj]
                     nwords=sum(len(all_x[s].split()) for s in si);mwords=sum(len(all_y[t].split()) for t in tj)
                     enriched=dict(f,edges=edges,coverage=cov,minTokens=min(nwords,mwords),lengthRatio=min(nwords,mwords)/max(1,nwords,mwords))
+                    if extra_features is not None:enriched["minMemberChars"]=min([len(all_x[s].replace(" ","")) for s in si]+[len(all_y[t].replace(" ","")) for t in tj])
                     if lex is not None:
                         # Candidate and every same-shape rival in both full
                         # excerpts compete; never compute a residual-only rank.
