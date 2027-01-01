@@ -13,7 +13,7 @@ class HistoricalProviderPublicationTest(unittest.TestCase):
         d = next(r for r in json.loads(REGISTRY.read_text())
                  if r["item"] == report["item"] and r["format"] == "txt")
         key = f'{d["author"]}/{d["work"]}/internet-archive-{d["item"]}'
-        old = dict(path=f'authors/{key}/{d["language"]}-raw-ocr.txt',
+        old = dict(path=f'authors/{d["author"]}/works/{d["work"]}/internet-archive-{d["item"]}/{d["language"]}-raw-ocr.txt',
                    sha256=d["sha256"],bytes=d["bytes"],licence=PD,credit="source",
                    store_eligible=False,commercial_training_candidate=False,licence_tier="B")
         source = dict(id=key,url=d["meta_url"],edition=d["edition"],licence=PD,
