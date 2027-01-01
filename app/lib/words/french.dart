@@ -1,5 +1,30 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Copy translation": "Copier la traduction",
+  "Copy word": "Copier le mot",
+  "Copy reading": "Copier la lecture",
+  "Copy phrase": "Copier le groupe de mots",
+  "Copied": "Copié",
+  "Shorten": "Raccourcir",
+  "Extend": "Étendre",
+  "Preceding words": "Mots précédents",
+  "Following words": "Mots suivants",
+  "Declension": "Déclinaison",
+  "Conjugation": "Conjugaison",
+  "Indefinite · generated": "Indéfini · généré",
+  "CAMeL Morph · forms in this edition": "CAMeL Morph · formes dans cette édition",
+  "No matches": "Aucun résultat",
+  "Forms include attached particles and pronouns. Each compatible analysis has its own cell.": "Les formes incluent les particules et pronoms attachés. Chaque analyse compatible a sa propre cellule.",
+  "Other readings": "Autres lectures",
+  "Modern Arabic": "Arabe moderne",
+  "Rank readings": "Classer les lectures",
+  "Ranking · {0}": "Classement · {0}",
+  "Classical ranking uses the sentence model or stored context and case rules. Modern ranking sorts by nativeRank, then modernOrder. Neither changes the text.": "Le classement classique utilise le modèle de phrase ou le contexte enregistré et les règles de cas. Le classement moderne trie par nativeRank puis modernOrder. Le texte reste inchangé.",
+  "CAMeL Morph matches the selected root or lemma in spelling-compatible readings. Each word counts once. Saved vowel choices take priority.": "CAMeL Morph recherche la racine ou le lemme dans les lectures compatibles avec la graphie. Chaque occurrence compte une fois. Les vocalisations enregistrées sont prioritaires.",
+  "Input with vowel marks": "Entrée avec signes de vocalisation",
+  "The model analyses the selected sentence. Offsets count UTF-8 bytes from the start of the sentence.": "Le modèle analyse la phrase sélectionnée. Les positions comptent les octets UTF-8 depuis le début de la phrase.",
+  "to change, to shift": "changer, se déplacer",
+  "stratagem, expedient": "stratagème, expédient",
   'Result columns': 'Colonnes des résultats',
   "1 matching edition": "1 édition correspondante",
   "{0} matching editions": "{0} éditions correspondantes",
@@ -640,7 +665,6 @@ const french = {
   "Unvocalized": "Non vocalisé",
   "Choose analysis model": "Choisir le modèle d’analyse",
   "Downloaded": "Téléchargé",
-  "Predict without vowel marks": "Prédire sans les signes de vocalisation",
   "Compare with edition tags": "Comparer avec les étiquettes de l’édition",
   "Bible dictionaries": "Dictionnaires bibliques",
   "All dictionaries": "Tous les dictionnaires",
@@ -1116,8 +1140,6 @@ const french = {
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} signets, {1} repères de lecture et {2} lectures choisies restaurés',
   'by the model': 'selon le modèle',
-  'This word was never seen with points or accents':
-      'Ce mot n’a jamais été rencontré avec voyelles ou accents',
   'Points and accents added by a program, doubtful ({0})':
       'Voyelles et accents ajoutés par un programme, incertains ({0})',
   'Points and accents added by a program ({0})':

@@ -190,6 +190,94 @@
           }
         ]
       }
+    },
+    {
+      "language": "grc",
+      "treebank": "Ancient Greek PTNK",
+      "repository": "UniversalDependencies/UD_Ancient_Greek-PTNK",
+      "revision": "df0b550c9c6b52a568a0184bfcf190279ffe501a",
+      "release": "r2.17",
+      "path": "grc_ptnk-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "split": "test",
+      "source_sha256": "0cbd3512c08f451b530aed0626d32e04f6164e9f1977de6c439c509d5e0016d9",
+      "source_bytes": 1209450,
+      "sample_sha256": "55aba02dd8b0107af93086714ee6597f6c35703c821ec73cff74a29bf620557a",
+      "sentence_ids": [
+        "Septuagint-Genesis-19:1-grc",
+        "Septuagint-Genesis-19:2-grc",
+        "Septuagint-Genesis-19:3-grc",
+        "Septuagint-Genesis-19:4-grc",
+        "Septuagint-Genesis-19:5-grc",
+        "Septuagint-Genesis-19:6-grc",
+        "Septuagint-Genesis-19:7-grc",
+        "Septuagint-Genesis-19:8-grc",
+        "Septuagint-Genesis-19:9-grc",
+        "Septuagint-Genesis-19:10-grc",
+        "Septuagint-Genesis-19:11-grc",
+        "Septuagint-Genesis-19:12-grc",
+        "Septuagint-Genesis-19:13-grc",
+        "Septuagint-Genesis-19:14-grc",
+        "Septuagint-Genesis-19:15-grc",
+        "Septuagint-Genesis-19:16-grc",
+        "Septuagint-Genesis-19:17-grc",
+        "Septuagint-Genesis-19:18-grc",
+        "Septuagint-Genesis-19:19-grc",
+        "Septuagint-Genesis-19:20-grc",
+        "Septuagint-Genesis-19:21-grc",
+        "Septuagint-Genesis-19:22-grc",
+        "Septuagint-Genesis-19:23-grc",
+        "Septuagint-Genesis-19:24-grc",
+        "Septuagint-Genesis-19:25-grc",
+        "Septuagint-Genesis-19:26-grc",
+        "Septuagint-Genesis-19:27-grc",
+        "Septuagint-Genesis-19:28-grc",
+        "Septuagint-Genesis-19:29-grc",
+        "Septuagint-Genesis-19:30-grc",
+        "Septuagint-Genesis-19:31-grc",
+        "Septuagint-Genesis-19:32-grc"
+      ],
+      "tokens": 863,
+      "eligible_sentences": 405,
+      "source_sentences": 410,
+      "excluded_sentences": {
+        "nonbasic_rows": 5
+      },
+      "model": {
+        "repository": "stanfordnlp/stanza-grc",
+        "revision": "8ba93e62a79b67636fe8cd6a2ddd296dc19444b9",
+        "release": "v1.10.0",
+        "licence": "Apache-2.0",
+        "package": "perseus",
+        "training_treebank": "Ancient Greek Perseus",
+        "files": [
+          {
+            "path": "models/tokenize/perseus.pt",
+            "md5": "03f28ac135b1e50d909233806fd13131",
+            "bytes": 643313
+          },
+          {
+            "path": "models/pos/perseus_nocharlm.pt",
+            "md5": "fefd8557710fe69fe34604fc49002653",
+            "bytes": 18372328
+          },
+          {
+            "path": "models/lemma/perseus_nocharlm.pt",
+            "md5": "1244829f0b77e534b6f186ef8aaef8d0",
+            "bytes": 4754169
+          },
+          {
+            "path": "models/depparse/perseus_nocharlm.pt",
+            "md5": "732eb815a1fc97540b9934e8e5e57c73",
+            "bytes": 92638319
+          },
+          {
+            "path": "models/pretrain/conll17.pt",
+            "md5": "264dac470d65eba9b8aa937fbf162c85",
+            "bytes": 19844392
+          }
+        ]
+      }
     }
   ]
 }

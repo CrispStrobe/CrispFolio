@@ -368,6 +368,47 @@ Available read-only `/graph/*` bridge endpoints: `/graph/profile`, `/graph/featu
 
 ---
 
+### 2.10 Reproducible JSON study recipes (`folio research` & `folio study-job`)
+
+For publication-grade, SHA-256-pinned reproducibility across CLI, MCP (`corpus_research`), background study jobs (`folio study-job`), and the Reader **Research recipes** workbench, include `graph_search` and `graph_aggregate` steps directly in a version 1 research recipe (see [Reproducible Research Recipes](RESEARCH.md)):
+
+```json
+{
+  "version": 1,
+  "text": "n1904",
+  "steps": [
+    {
+      "id": "crossing_clauses",
+      "op": "graph_search",
+      "query": "v:verse\nc:clause\nc <> v",
+      "features": "typ",
+      "limit": 200
+    },
+    {
+      "id": "clause_x_tense",
+      "op": "graph_aggregate",
+      "query": "c:clause\n  w:word sp=verb",
+      "group_by": "typ",
+      "cross_by": "tense",
+      "node_index": 0,
+      "cross_node_index": 1
+    }
+  ],
+  "checks": [
+    { "id": "crossing-total", "table": "crossing_clauses", "where": { "pack": "n1904" }, "column": "total_matches", "equals": 2628 }
+  ]
+}
+```
+
+```sh
+folio research --recipe=@graph-study.json --table=clause_x_tense > clause_x_tense.csv
+folio research --recipe=@graph-study.json --format=verify
+folio research --recipe=@graph-study.json --format=methods > methods.txt
+folio study-job --action=run --recipe=@graph-study.json --memory_budget_mb=256
+```
+
+---
+
 ## 3. `GraphQuery` Language Reference
 
 `GraphQuery` templates follow Text-Fabric's readable indented style: each non-empty line declares either a **node atom** (with optional predicates) or an **explicit relation** between labeled atoms.

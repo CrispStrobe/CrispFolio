@@ -1,5 +1,41 @@
 part of '../catalogue.dart';
 
+// The notice must accompany every copy, including converted articles.
+const _hebrewWordNetNotice = '''Copyright: 2007 Noam Ordan and Shuly Wintner.
+
+Hebrew Wordnet
+
+This software and database is being provided to you, the LICENSEE, by
+the University of Haifa under the following license.  By obtaining,
+using and/or copying this software and database, you agree that you
+have read, understood, and will comply with these terms and
+conditions:
+
+ Permission to use, copy, modify and distribute this software and
+ database and its documentation for any purpose and without fee or
+ royalty is hereby granted, provided that you agree to comply with
+ the following copyright notice and statements, including the
+ disclaimer, and that the same appear on ALL copies of the software,
+ database and documentation, including modifications that you make
+ for internal use or for distribution.
+
+Hebrew WordNet Copyright 2007 by Noam Ordan and Shuly Wintner.  All rights
+reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND the University of
+Haifa MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED.  BY
+WAY OF EXAMPLE, BUT NOT LIMITATION, the University of Haifa MAKES NO
+REPRESENTATIONS OR WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY
+PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED SOFTWARE, DATABASE
+OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY PATENTS,
+COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+The name of the University of Haifa may not be used in advertising or
+publicity pertaining to distribution of the software and/or database.
+Title to copyright in this software, database and any associated
+documentation shall at all times remain with University of Haifa and
+LICENSEE agrees to preserve same.''';
+
 /// Read from raw GitHub because its archive domain limits cross-origin requests.
 Stream<String> _laneTei(Loader fetch) async* {
   const files = <String>[
@@ -144,6 +180,26 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
   _naveTopics,
   _abbottSmith,
+  CatalogueEntry(
+    1,
+    () => PackInfo(
+      id: 'hebrew-wordnet',
+      title: 'Hebrew WordNet',
+      edition: 'Modern Hebrew definitions and synonyms from Open Multilingual WordNet',
+      language: 'he',
+      licence: Licence.parse('LicenseRef-Hebrew-WordNet'),
+      attribution: _hebrewWordNetNotice,
+      source:
+          'https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importHebrewWordNet(
+      await fetch(
+        raw('omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb/wn-data-heb.tab'),
+      ),
+      info,
+    ),
+  ),
   _hebrewStrong,
   _jastrow,
   _fuerstEn,

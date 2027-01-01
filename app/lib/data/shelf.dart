@@ -598,9 +598,18 @@ class Shelf extends ChangeNotifier
     return last.result;
   }
 
-  void rememberArabicPrediction(Pack book, int passage, Json? result) {
+  void rememberArabicPrediction(
+    Pack book,
+    int passage,
+    Json? result, {
+    ArabicNlpSentence? sentence,
+  }) {
     if (result != null) {
-      final hints = arabicEditionSuggestions(book, passage, result);
+      final hints = arabicEditionSuggestions(
+        book,
+        passage,
+        sentence?.forEdition(book, passage, result) ?? result,
+      );
       final refresh = hints.isNotEmpty || (_arabicPrediction?.hints.isNotEmpty ?? false);
       _arabicPrediction = (
         book: WeakReference(book),
@@ -1607,14 +1616,15 @@ class Shelf extends ChangeNotifier
     Pack? book,
     int? passage,
     ArabicNlpInput? input,
+    ArabicNlpSentence? sentence,
   }) {
     final models = _models;
     if (model.language == 'ar' &&
         book != null &&
         passage != null &&
         models is build.ArabicEditionPredictor &&
-        (input?.source ?? text) == book.passageText(passage)) {
-      final rows = arabicRankInput(book, passage, input: input);
+        (input?.source ?? text) == (sentence?.text ?? book.passageText(passage))) {
+      final rows = arabicRankInput(book, passage, input: input, sentence: sentence);
       if (rows != null) {
         return (models as build.ArabicEditionPredictor).predictArabic(model, text, cancel, rows);
       }

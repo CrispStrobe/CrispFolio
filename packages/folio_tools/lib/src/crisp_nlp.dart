@@ -164,26 +164,81 @@ Iterable<({int start, int end, int from, int to})> editionWordSpans(Pack pack, i
   }
 }
 
+/// A punctuation-delimited sentence. Keep the unmodified model document
+/// sentence-relative, but match its tokens to edition layers by passage byte.
+class ArabicNlpSentence {
+  ArabicNlpSentence._(this.text, this.byteStart);
+  final String text;
+  final int byteStart;
+  late final int byteEnd = byteStart + utf8.encode(text).length;
+
+  static final _stop = RegExp(r'[.؟?!…۔]');
+  static bool endsAt(String gap) => _stop.hasMatch(gap);
+
+  static ArabicNlpSentence? at(Pack book, int passage, int token) {
+    if (token < book.start(passage) || token >= book.end(passage)) return null;
+    final after = book.layer('after')!;
+    var first = book.start(passage), start = 0;
+    for (final span in editionWordSpans(book, passage)) {
+      final gap = after.value(span.to - 1);
+      if (span.to < book.end(passage) && !endsAt(gap)) continue;
+      if (token < span.to) {
+        final lead = first == book.start(passage) ? book.lead(passage) : '';
+        return ArabicNlpSentence._('$lead${book.text(first, span.to)}', start);
+      }
+      first = span.to;
+      start = span.end + utf8.encode(gap).length;
+    }
+    return null;
+  }
+
+  /// Only for joining against edition tags and CAMeL candidates. Head indices
+  /// stay local to the model token list, even if the same sentence repeats.
+  Json forEdition(Pack book, int passage, Json document) {
+    if (document['text'] != text || document['sentenceByteStart'] != byteStart) {
+      throw UserError('CrispNLP returned a different passage.');
+    }
+    return {
+      'text': book.passageText(passage),
+      'tokens': [
+        for (final token in (document['tokens']! as List).cast<Json>())
+          {
+            ...token,
+            'start': (token['start'] as int) + byteStart,
+            'end': (token['end'] as int) + byteStart,
+          },
+      ],
+    };
+  }
+}
+
 /// The worker decodes candidate JSON off the UI thread. Only submit entire,
 /// unpointed, unedited words. Missing spans break the worker's context.
-String? arabicRankInput(Pack pack, int passage, {ArabicNlpInput? input}) {
+String? arabicRankInput(
+  Pack pack,
+  int passage, {
+  ArabicNlpInput? input,
+  ArabicNlpSentence? sentence,
+}) {
   final layer = pack.layer('camelCandidates');
   if (layer == null || pack.info.language != 'ar') return null;
   final offsets = input?.modelOffsets;
+  final base = sentence?.byteStart ?? 0;
   final text = pack.layer('text')!;
   final rows = <List<Object>>[];
   final letters = RegExp(r'^[ء-غف-ي]+$');
   var size = 0;
   for (final span in editionWordSpans(pack, passage)) {
-    if (span.to != span.from + 1) continue;
+    if (span.start < base || span.to != span.from + 1) continue;
+    if (sentence != null && span.end > sentence.byteEnd) break;
     final word = text.value(span.from);
     if (!letters.hasMatch(word) || AddedMarks.of(pack, span.from)?.chosen == true) continue;
     final raw = layer.value(span.from);
     if (raw.isEmpty || raw.length > 128 * 1024) continue;
     size += raw.length;
     if (size > 4 * 1024 * 1024) return null;
-    final start = offsets == null ? span.start : offsets[span.start];
-    final end = offsets == null ? span.end : offsets[span.end];
+    final start = offsets == null ? span.start - base : offsets[span.start - base];
+    final end = offsets == null ? span.end - base : offsets[span.end - base];
     if (start != null && end != null) rows.add([start, end, word, raw]);
   }
   return rows.isEmpty ? null : jsonEncode(rows);

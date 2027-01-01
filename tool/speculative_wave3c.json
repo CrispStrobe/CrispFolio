@@ -1,0 +1,538 @@
+[
+  {
+    "id": "plotinus-ennead-1-grc",
+    "author": "plotinus",
+    "work": "ennead-1",
+    "title": "Enneades — Ennead I",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Α (Ennead I, I.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead I, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%91",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Α/α",
+        "revid": 105085
+      },
+      {
+        "title": "Εννεάδες/Α/β",
+        "revid": 105350
+      },
+      {
+        "title": "Εννεάδες/Α/γ",
+        "revid": 105356
+      },
+      {
+        "title": "Εννεάδες/Α/δ",
+        "revid": 106184
+      },
+      {
+        "title": "Εννεάδες/Α/ε",
+        "revid": 104716
+      },
+      {
+        "title": "Εννεάδες/Α/στ",
+        "revid": 106223
+      },
+      {
+        "title": "Εννεάδες/Α/ζ",
+        "revid": 104717
+      },
+      {
+        "title": "Εννεάδες/Α/η",
+        "revid": 106182
+      },
+      {
+        "title": "Εννεάδες/Α/θ",
+        "revid": 106183
+      }
+    ],
+    "clean_bytes": 222910,
+    "clean_sha256": "324a23e60ae8e9866f42c6893a2ae4b0942d69bdf836e1901dd2134a353964f6"
+  },
+  {
+    "id": "plotinus-ennead-2-grc",
+    "author": "plotinus",
+    "work": "ennead-2",
+    "title": "Enneades — Ennead II",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Β (Ennead II, II.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead II, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%92",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Β/α",
+        "revid": 106222
+      },
+      {
+        "title": "Εννεάδες/Β/β",
+        "revid": 106220
+      },
+      {
+        "title": "Εννεάδες/Β/γ",
+        "revid": 106224
+      },
+      {
+        "title": "Εννεάδες/Β/δ",
+        "revid": 106225
+      },
+      {
+        "title": "Εννεάδες/Β/ε",
+        "revid": 106228
+      },
+      {
+        "title": "Εννεάδες/Β/στ",
+        "revid": 106232
+      },
+      {
+        "title": "Εννεάδες/Β/ζ",
+        "revid": 106221
+      },
+      {
+        "title": "Εννεάδες/Β/η",
+        "revid": 106226
+      },
+      {
+        "title": "Εννεάδες/Β/θ",
+        "revid": 106227
+      }
+    ],
+    "clean_bytes": 270291,
+    "clean_sha256": "5fc07172adf4d8a9171744c2b8608e3e32b33354a9275db4bdc1b7605bb016f7"
+  },
+  {
+    "id": "plotinus-ennead-3-grc",
+    "author": "plotinus",
+    "work": "ennead-3",
+    "title": "Enneades — Ennead III",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Γ (Ennead III, III.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead III, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%93",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Γ/α",
+        "revid": 141845
+      },
+      {
+        "title": "Εννεάδες/Γ/β",
+        "revid": 106231
+      },
+      {
+        "title": "Εννεάδες/Γ/γ",
+        "revid": 106311
+      },
+      {
+        "title": "Εννεάδες/Γ/δ",
+        "revid": 106230
+      },
+      {
+        "title": "Εννεάδες/Γ/ε",
+        "revid": 135430
+      },
+      {
+        "title": "Εννεάδες/Γ/στ",
+        "revid": 106299
+      },
+      {
+        "title": "Εννεάδες/Γ/ζ",
+        "revid": 106233
+      },
+      {
+        "title": "Εννεάδες/Γ/η",
+        "revid": 106283
+      },
+      {
+        "title": "Εννεάδες/Γ/θ",
+        "revid": 106234
+      }
+    ],
+    "clean_bytes": 395462,
+    "clean_sha256": "49a3a83c7797ededa653f9d79fa84eca5a4b7dccdb9be8d534009b84c8490644"
+  },
+  {
+    "id": "plotinus-ennead-4-grc",
+    "author": "plotinus",
+    "work": "ennead-4",
+    "title": "Enneades — Ennead IV",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Δ (Ennead IV, IV.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead IV, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%94",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Δ/α",
+        "revid": 106285
+      },
+      {
+        "title": "Εννεάδες/Δ/β",
+        "revid": 106286
+      },
+      {
+        "title": "Εννεάδες/Δ/γ",
+        "revid": 125675
+      },
+      {
+        "title": "Εννεάδες/Δ/δ",
+        "revid": 106297
+      },
+      {
+        "title": "Εννεάδες/Δ/ε",
+        "revid": 106282
+      },
+      {
+        "title": "Εννεάδες/Δ/στ",
+        "revid": 106287
+      },
+      {
+        "title": "Εννεάδες/Δ/ζ",
+        "revid": 106301
+      },
+      {
+        "title": "Εννεάδες/Δ/η",
+        "revid": 106303
+      },
+      {
+        "title": "Εννεάδες/Δ/θ",
+        "revid": 106302
+      }
+    ],
+    "clean_bytes": 447932,
+    "clean_sha256": "547a27444b045ad3fb831ec293cc3b183eed446c16f33539648acd44eb274952"
+  },
+  {
+    "id": "plotinus-ennead-5-grc",
+    "author": "plotinus",
+    "work": "ennead-5",
+    "title": "Enneades — Ennead V",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Ε (Ennead V, V.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead V, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%95",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Ε/α",
+        "revid": 106304
+      },
+      {
+        "title": "Εννεάδες/Ε/β",
+        "revid": 106300
+      },
+      {
+        "title": "Εννεάδες/Ε/γ",
+        "revid": 106306
+      },
+      {
+        "title": "Εννεάδες/Ε/δ",
+        "revid": 106305
+      },
+      {
+        "title": "Εννεάδες/Ε/ε",
+        "revid": 106298
+      },
+      {
+        "title": "Εννεάδες/Ε/στ",
+        "revid": 106294
+      },
+      {
+        "title": "Εννεάδες/Ε/ζ",
+        "revid": 106307
+      },
+      {
+        "title": "Εννεάδες/Ε/η",
+        "revid": 106296
+      },
+      {
+        "title": "Εννεάδες/Ε/θ",
+        "revid": 106295
+      }
+    ],
+    "clean_bytes": 285124,
+    "clean_sha256": "0916412b1301feaabcb8557fd24e3bb94de3865ea61e8293932efe4933cdfbbc"
+  },
+  {
+    "id": "plotinus-ennead-6-grc",
+    "author": "plotinus",
+    "work": "ennead-6",
+    "title": "Enneades — Ennead VI",
+    "source_slug": "el-wikisource-enneades",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Πλωτῖνος, Ἐννεάδες — Ἐννεάς Στ (Ennead VI, VI.1–9), Greek Wikisource",
+    "translator": null,
+    "credit": "Plotinus, Enneads (Ennead VI, Greek original), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%95%CE%BD%CE%BD%CE%B5%CE%AC%CE%B4%CE%B5%CF%82/%CE%A3%CF%84",
+    "rights_basis": "Plotinus (d. 270), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Εννεάδες/Στ/α",
+        "revid": 106293
+      },
+      {
+        "title": "Εννεάδες/Στ/β",
+        "revid": 106310
+      },
+      {
+        "title": "Εννεάδες/Στ/γ",
+        "revid": 106309
+      },
+      {
+        "title": "Εννεάδες/Στ/δ",
+        "revid": 106308
+      },
+      {
+        "title": "Εννεάδες/Στ/ε",
+        "revid": 106292
+      },
+      {
+        "title": "Εννεάδες/Στ/στ",
+        "revid": 106290
+      },
+      {
+        "title": "Εννεάδες/Στ/ζ",
+        "revid": 106288
+      },
+      {
+        "title": "Εννεάδες/Στ/η",
+        "revid": 106291
+      },
+      {
+        "title": "Εννεάδες/Στ/θ",
+        "revid": 106289
+      }
+    ],
+    "clean_bytes": 762646,
+    "clean_sha256": "f9f9f518a9eff0e7f75a310326b92b0b8d772f833a587afdaab7d0086c8f1eaf"
+  },
+  {
+    "id": "spinoza-ttp-la",
+    "author": "spinoza",
+    "work": "tractatus-theologico-politicus",
+    "title": "Tractatus theologico-politicus",
+    "source_slug": "la-wikisource-ttp",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Tractatus theologico-politicus (1670; Praefatio & Capita I–XX), Latin Wikisource",
+    "translator": null,
+    "credit": "Baruch Spinoza, Tractatus theologico-politicus (1670), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/Tractatus_theologico-politicus",
+    "rights_basis": "Baruch Spinoza (d. 1677), worldwide PD; Latin Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "Tractatus theologico-politicus/Praefatio",
+        "revid": 272505
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput I",
+        "revid": 272506
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput II",
+        "revid": 272507
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput III",
+        "revid": 272508
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput IV",
+        "revid": 272509
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput V",
+        "revid": 272510
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput VI",
+        "revid": 272511
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput VII",
+        "revid": 272512
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput VIII",
+        "revid": 272513
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput IX",
+        "revid": 272514
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput X",
+        "revid": 272515
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XI",
+        "revid": 272516
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XII",
+        "revid": 272517
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XIII",
+        "revid": 272518
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XIV",
+        "revid": 272519
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XV",
+        "revid": 272520
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XVI",
+        "revid": 272521
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XVII",
+        "revid": 272522
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XVIII",
+        "revid": 272523
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XIX",
+        "revid": 272524
+      },
+      {
+        "title": "Tractatus theologico-politicus/Caput XX",
+        "revid": 272525
+      }
+    ],
+    "clean_bytes": 524913,
+    "clean_sha256": "c3106afdc1d46807ed8bb65d30bb5b8d39c41bb83f934dd91610b9e805e90263"
+  },
+  {
+    "id": "ghazali-maqsad-al-asna-ar",
+    "author": "al-ghazali",
+    "work": "al-maqsad-al-asna",
+    "title": "al-Maqṣad al-asnā fī sharḥ asmāʾ Allāh al-ḥusnā",
+    "source_slug": "ar-wikisource-maqsad",
+    "variant_slug": "ar-wikisource",
+    "language": "ar",
+    "role": "original",
+    "edition": "المقصد الأسنى في شرح أسماء الله الحسنى (al-Maqṣad al-asnā), Arabic Wikisource",
+    "translator": null,
+    "credit": "Abū Ḥāmid al-Ghazālī, al-Maqṣad al-asnā, Arabic Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%85%D9%82%D8%B5%D8%AF_%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D9%89",
+    "rights_basis": "al-Ghazālī (d. 1111), medieval Arabic text in worldwide PD; Arabic Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "ar.wikisource.org",
+    "pages": [
+      {
+        "title": "المقصد الأسنى",
+        "revid": 305872
+      }
+    ],
+    "clean_bytes": 431414,
+    "clean_sha256": "65634767c74423a519a2e0d0eccfaad32afcd44632d00fb0a529e2339e662b3e"
+  },
+  {
+    "id": "boethius-de-trinitate-la",
+    "author": "boethius",
+    "work": "de-trinitate",
+    "title": "De Trinitate",
+    "source_slug": "la-wikisource-de-trinitate",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Anicius Manlius Severinus Boethius, Quomodo Trinitas unus Deus ac non tres dii (De Trinitate), Latin Wikisource",
+    "translator": null,
+    "credit": "Boethius, De Trinitate, Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/De_Trinitate_(Boethius)",
+    "rights_basis": "Boethius (d. 524), late antique Latin text in worldwide PD; Latin Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "De Trinitate (Boethius)",
+        "revid": 182610
+      }
+    ],
+    "clean_bytes": 19054,
+    "clean_sha256": "528bf1fd3aa598298420671b3f214c70378823b7db26c45a7f7607460b0b1b22"
+  },
+  {
+    "id": "anselm-de-libertate-arbitrii-la",
+    "author": "anselm-of-canterbury",
+    "work": "de-libertate-arbitrii",
+    "title": "De libertate arbitrii",
+    "source_slug": "la-wikisource-de-libertate-arbitrii",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Anselmus Cantuariensis, De libertate arbitrii, Latin Wikisource",
+    "translator": null,
+    "credit": "Anselm of Canterbury, De libertate arbitrii, Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/De_libertate_arbitrii",
+    "rights_basis": "Anselm of Canterbury (d. 1109), medieval Latin text in worldwide PD; Latin Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "De libertate arbitrii",
+        "revid": 170022
+      }
+    ],
+    "clean_bytes": 36982,
+    "clean_sha256": "e6a404701cade1d991622be1b60645d6ce998e767fd1f5c35e544b413eae0799"
+  },
+  {
+    "id": "john-of-damascus-de-fide-orthodoxa-grc",
+    "author": "john-of-damascus",
+    "work": "de-fide-orthodoxa",
+    "title": "Expositio fidei orthodoxae",
+    "source_slug": "el-wikisource-ekdosis",
+    "variant_slug": "grc-wikisource",
+    "language": "grc",
+    "role": "original",
+    "edition": "Ἰωάννης Δαμασκηνός, Ἔκδοσις ἀκριβὴς τῆς ὀρθοδόξου πίστεως (De fide orthodoxa), Greek Wikisource",
+    "translator": null,
+    "credit": "John of Damascus, Expositio fidei orthodoxae (Greek), Greek Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://el.wikisource.org/wiki/%CE%88%CE%BA%CE%B4%CE%BF%CF%83%CE%B9%CF%82_%CE%B1%CE%BA%CF%81%CE%B9%CE%B2%CE%AE%CF%82_%CF%84%CE%B7%CF%82_%CE%BF%CF%81%CE%B8%CE%BF%CE%B4%CF%8C%CE%BE%CE%BF%CF%85_%CF%80%CE%AF%CF%83%CF%84%CE%B5%CF%89%CF%82",
+    "rights_basis": "John of Damascus (d. 749), patristic Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "el.wikisource.org",
+    "pages": [
+      {
+        "title": "Έκδοσις ακριβής της ορθοδόξου πίστεως",
+        "revid": 165374
+      }
+    ],
+    "clean_bytes": 156435,
+    "clean_sha256": "a9a30d9528527c829cd7d61b58c14dfce71ac94856d19045b9239cb11d58a429"
+  }
+]

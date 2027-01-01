@@ -344,6 +344,8 @@ a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named o
 | `ngrams` | `n` 2–6, default 3. `skip` 0–3, default 0. `min_freq` defaults to 2. Includes range and joint PMI. |
 | `reuse` | Directed lexical candidates from a reference. Options below. |
 | `semantic` | One target and one or more sources, using existing compatible meaning indexes. Options below. |
+| `graph_search` | Required `query` (`GraphQuery` template). Optional `features` (comma-separated columns), `fmt` (`otext` display format), `offset` (default 0), and `limit` (1–10,000, default 100). Automatically merges attached `.folio-layer` overlays and includes `total_matches`. |
+| `graph_aggregate` | Required `query` and `group_by` (feature name, `@ref`, `@section`, or `@type`). Optional `cross_by` for tidy 2D cross-tabulations, `node_index` (default 0), and `cross_node_index` (defaults to `node_index`). |
 
 `coverage`, `features`, `examples`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
 `quote` or `-quote` and a `graph_node` selector for embedded graphs. KWIC retains spans
@@ -530,13 +532,13 @@ folio study-job --action=result --job_id=study-a1b2c3d4e5f6 --format=methods
 | `--table` | — | Print one named result table as UTF-8 CSV when returning results. |
 | `--format` | `run` | Output format for completed results: `run` (full JSON), `recipe` (pinned recipe), `methods` (plain-text report), or `verify` (fail if any recipe check fails). |
 | `--memory_budget_mb` | `128` | Soft working-set memory budget in MB (`16–4096`) used to size pack batches automatically. |
-| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`). `0` selects automatically from `--memory_budget_mb`. |
+| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`). `0` selects automatically from `--memory_budget_mb`. |
 | `--max_steps` | `0` | Pause cleanly after completing at most N steps (`0` runs to completion). |
 | `--force_restart` | `no` | Set `yes` to discard prior or stale checkpoints and restart from step 1. |
 
 ### Reliability guarantees
 
-- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
+- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
 - **Exact parity across interruptions:** Resuming a paused, cancelled, or restarted job reproduces the exact same tables, `review_key` identifiers, `unmatched_reviews`, and check summaries as an uninterrupted `folio research` run.
 - **Automatic stale-result invalidation:** Whenever an installed edition’s bytes, recorded NLP/model provenance, recipe steps, or execution options change, `status` flags the job `stale` with explicit reasons (such as `input_changed:<id>` or `model_changed:<id>`) and `result` refuses to return outdated tables until you run `--action=retry` or `--force_restart=yes`.
 - **In the Reader:** Open **Statistics → Research recipes**, pick a memory budget (`64–512 MB`), and click **Run in background** to track live phase progress, copy the shared CLI job ID, **Cancel** cleanly without losing finished checkpoints, or open **Background jobs** to resume, retry, inspect, or delete saved runs.

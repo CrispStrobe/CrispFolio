@@ -1572,7 +1572,15 @@ final List<Command> _studyCommands = [
         for (final e in entries) ...[
           '${e['lemma']} (${e['dictionaryId']} · ${e['edition']}) [${e['licence']}]',
           for (final s in _list(e, 'senses'))
-            '  ${s['id']}. ${s['definition']}${s['status'] != null ? ' (${s['status']})' : ''}',
+            () {
+              final def = '${s['definition'] ?? ''}';
+              final id = '${s['id'] ?? ''}';
+              final prefix =
+                  (id.isEmpty || (RegExp(r'^\d+$').hasMatch(id) && hasLeadingSenseMarker(def)))
+                  ? ''
+                  : '$id. ';
+              return '  $prefix$def${s['status'] != null ? ' (${s['status']})' : ''}';
+            }(),
         ],
         if (entries.isEmpty && extracted.isEmpty)
           for (final d in dicts)
@@ -2984,25 +2992,21 @@ Future<Json> _historicalDict(Library library, Json a) async {
   final citationsProse = (a['citations'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  final entries = <Json>[];
+  final entryRecords = <HistoricalDictionaryEntry>[];
   if (textId.isNotEmpty) {
     final pack = await library.open(textId);
-    for (final e in extractHistoricalDictionaryEntries(pack, query, limit: limit)) {
-      entries.add(e.toJson());
-    }
+    entryRecords.addAll(extractHistoricalDictionaryEntries(pack, query, limit: limit));
   } else if (query.isNotEmpty) {
     for (final info in library.packs) {
-      if (info.references != 'lexicon' || entries.length >= limit) continue;
+      if (info.references != 'lexicon' || entryRecords.length >= limit) continue;
+      if (sourceLang.isNotEmpty && !servesLanguage(info.language, sourceLang)) continue;
       final pack = await library.open(info.id);
-      for (final e in extractHistoricalDictionaryEntries(
-        pack,
-        query,
-        limit: limit - entries.length,
-      )) {
-        entries.add(e.toJson());
-      }
+      entryRecords.addAll(
+        extractHistoricalDictionaryEntries(pack, query, limit: limit - entryRecords.length),
+      );
     }
   }
+  final entries = [for (final e in entryRecords) e.toJson()];
   final parsedCitations = extractInlineDictionaryCitations(citationsProse);
   final extractedCitations = <Json>[
     for (final c in parsedCitations)
@@ -3026,10 +3030,14 @@ Future<Json> _historicalDict(Library library, Json a) async {
   if (format == 'tsv') {
     payload['tsv'] = citationsProse.isNotEmpty
         ? exportResolvedCitationsTsv(parsedCitations)
+        : entryRecords.isNotEmpty
+        ? exportHistoricalDictionaryEntriesTsv(entryRecords)
         : exportHistoricalDictionariesTsv(activeDicts);
   } else if (format == 'markdown') {
     payload['markdown'] = citationsProse.isNotEmpty
         ? exportResolvedCitationsMarkdown(parsedCitations)
+        : entryRecords.isNotEmpty
+        ? exportHistoricalDictionaryEntriesMarkdown(entryRecords)
         : exportHistoricalDictionariesMarkdown(activeDicts);
   } else if (format == 'json') {
     payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
