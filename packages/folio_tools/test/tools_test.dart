@@ -3012,6 +3012,28 @@ void main() {
       expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
       expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
+      // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
+      final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
+      final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
+      expect(corpusMap['editionCount'], 2);
+      expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
+      expect(
+        cmd.show(corpusRes),
+        startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+      );
+      expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+
+      final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
+      final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
+      expect(scopedCorpus['editionIds'], ['ethics-de']);
+      expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
+      expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
+      final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
+        (c) => c['id'] == 'virtue-arete',
+      );
+      final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
+      expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
+
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
         'domain': 'Ethics',
