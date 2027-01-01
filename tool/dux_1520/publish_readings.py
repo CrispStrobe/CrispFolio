@@ -3,8 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 import os
+import sys
+import gzip
 
-from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
 from latin_inventory import REPO, REVISION
 
 
@@ -30,14 +31,23 @@ def main():
         if item['licence'] != w['licence'] or len(item['boundaries']) != w['passages']:
             raise ValueError('Dux metadata mismatch')
         files.append(root / (item['reading'] + '.folio.gz'))
+        with gzip.open(files[-1], 'rb') as f:
+            if f.read(8) != b'FOLIO1\n\n':
+                raise ValueError('Not a pack')
     if prints or len(files) != 7:
         raise ValueError('Expected exactly four print companions')
     prefix = 'audit/dux-reading-v2/' + os.environ['GITHUB_SHA']
+    if sys.argv[1:] == ['--check']:
+        print('Ready to stage', len(files), 'files and', len(maps), 'boundary maps')
+        return
+    if sys.argv[1:] != ['--publish'] or os.environ.get('GITHUB_REF') != 'refs/heads/main':
+        raise ValueError('Publish only on main')
+    from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
     api = HfApi()
     parent = api.dataset_info(REPO).sha
     ops = [CommitOperationAdd(path_in_repo=prefix + '/' + p.name, path_or_fileobj=str(p))
            for p in files]
-    if api.list_repo_files(REPO, repo_type='dataset', revision=parent).count(prefix + '/inventory.json'):
+    if api.file_exists(REPO, prefix + '/inventory.json', repo_type='dataset', revision=parent):
         raise ValueError('Release path exists')
     commit = api.create_commit(repo_id=REPO, repo_type='dataset', parent_commit=parent,
                                operations=ops, commit_message='Add experimental Latin OCR maps and four Dux readings')

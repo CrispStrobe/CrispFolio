@@ -26,9 +26,14 @@ void main(List<String> args) {
 
   final copies = [
     for (final file in files)
-      if (duxPrints.keys.any((id) => file.uri.pathSegments.last == '$id.folio.gz' || file.uri.pathSegments.last == '$id.folio')) read(file),
+      if (duxPrints.keys.any(
+        (id) =>
+            file.uri.pathSegments.last == '$id.folio.gz' ||
+            file.uri.pathSegments.last == '$id.folio',
+      ))
+        read(file),
   ];
-  final maps = <Map<String,Object?>>[];
+  final maps = <Map<String, Object?>>[];
   for (final file in files) {
     final path = file.path;
     if (!path.endsWith('.folio') && !path.endsWith('.folio.gz')) continue;
@@ -49,7 +54,10 @@ void main(List<String> args) {
       'reading': reading.info.id,
       'blocks': reading.passageCount,
       'boundaries': map,
-      'evidence': {for (final (i,a) in links.indexed) if (a.data['witness'] case final ref?) '$i': ref},
+      'evidence': {
+        for (final (i, a) in links.indexed)
+          '$i': ?a.data['witness'],
+      },
     });
     final target = File('${out.path}/${reading.info.id}.folio.gz');
     target.createSync(exclusive: true);

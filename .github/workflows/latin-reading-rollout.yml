@@ -2,7 +2,7 @@ name: Latin OCR inventory and companion release
 on:
   workflow_dispatch:
   push:
-    branches: [main, codex/dux-witness-reflow]
+    branches: [main]
     paths: ['.github/workflows/latin-reading-rollout.yml']
 permissions:
   contents: read
@@ -27,10 +27,10 @@ jobs:
       - uses: dart-lang/setup-dart@v1
       - run: pip install huggingface_hub==0.36.0
       - run: dart pub get
-      - run: dart format tool/build_latin_readings.dart && git diff --unified=0
       - run: dart analyze tool/build_latin_readings.dart
       - run: python tool/dux_1520/latin_inventory.py
       - run: dart run tool/build_latin_readings.dart readings candidates
+      - run: python tool/dux_1520/publish_readings.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,6 +40,6 @@ jobs:
             readings/boundaries.json
             readings/maimonides-dux-1520-*.folio.gz
       - if: github.ref == 'refs/heads/main'
-        run: python tool/dux_1520/publish_readings.py
+        run: python tool/dux_1520/publish_readings.py --publish
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

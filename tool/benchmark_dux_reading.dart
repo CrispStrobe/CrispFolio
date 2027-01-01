@@ -192,19 +192,21 @@ Pack compare(Pack pack, List<Pack> copies) {
             as String;
     final solo = Pack.open(buildLatinReading(pack));
     final soloMap = solo.annotations.map((a) => a.data['boundary']![0]).join();
-    independent(pack, {
+    final maps = {
       'published': 'b' * map.length,
       'v1': baseline,
       'solo': soloMap,
       'joint': map,
-    });
+    };
+    independent(pack, maps, 'bamberg');
+    independent(pack, maps, 'heldout');
   }
   return reading;
 }
 
-void independent(Pack pack, Map<String, String> maps) {
+void independent(Pack pack, Map<String, String> maps, String sampleName) {
   final sample =
-      jsonDecode(File('docs/benchmarks/dux-reading-v2/bamberg.json').readAsStringSync())
+      jsonDecode(File('docs/benchmarks/dux-reading-v2/$sampleName.json').readAsStringSync())
           as Map<String, dynamic>;
   final pages = (sample['pages'] as Map<String, dynamic>).cast<String, Map<String, dynamic>>();
   for (final entry in maps.entries) {
@@ -231,11 +233,12 @@ void independent(Pack pack, Map<String, String> maps) {
         }
       }
     }
-    if (entry.key == 'joint' && (fp.isNotEmpty || tp.length < 44 || extra.isNotEmpty || absent.isNotEmpty)) {
+    if (sampleName == 'bamberg' && entry.key == 'joint' &&
+        (fp.isNotEmpty || tp.length < 44 || extra.isNotEmpty || absent.isNotEmpty)) {
       throw StateError('Boundary regression $fp $extra $absent');
     }
     print(
-      'HELD ${entry.key} joins=${tp.length} false=$fp missed=${missed.length} blocks=${blocks.length} extra=${extra.length} absent=$absent',
+      'HELD $sampleName ${entry.key} joins=${tp.length} false=$fp missed=${missed.length} blocks=${blocks.length} extra=${extra.length} absent=$absent',
     );
   }
 }
