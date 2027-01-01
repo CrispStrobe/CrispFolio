@@ -2,6 +2,23 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01 · Desktop speech and voice metadata
+
+- Preserved all 704 existing download URLs and added 80 more. The catalog
+  covers 764 distinct assets, including 174 speech synthesis models and
+  36 Arabic entries. The reader checks language, runtime support and companion
+  files separately. The speaker picker shares one download across presets.
+- Added a pinned CrispASR v0.8.61 helper to direct macOS and Linux packaging.
+  Verified helper discovery, extraction, response files, model checksums,
+  cancellation and cleanup. Store builds keep system playback.
+- Synthesized short samples in Colab with Chatterbox Arabic, Piper English,
+  Audio8 Realistic 0.6B English, Qwen3 CustomVoice 1.7B German and 0.6B
+  French. MOSS 1.5 Q4_K with its codec produced 34,560 samples at 24 kHz
+  for an Arabic greeting on a T4. The CPU attempt timed out after 200 seconds.
+- Added an opt-in import for a verified Ancient Greek voice when the selected
+  helper exposes `mms-grc`. The conversion and runtime are separate from
+  the app. No model weights ship with CrispFolio.
+
 ## 2027-01-01 · Arabic voices
 
 - Connected both Tiny-Voca speakers to the web reader. Colab synthesized the

@@ -16,8 +16,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote
 from urllib.request import urlopen
 
-ASR = 'cd2f78105ee9827ca272aa4cca5dd2d010f4d02f'
-WEAVER = 'b0de1d074844237d85ac0b7c260161e43d60bddf'
+ASR = '988f11ce67e33c673b18d8544b554aa839306d16'
+WEAVER = '084adb00294400f8e3a32244f9081d2d7d0cf6d3'
 HF = 'https://huggingface.co/'
 RESOLVE = re.compile(r'https://huggingface\.co/(datasets/)?([^/]+/[^/]+)/resolve/([^/]+)/(.+)')
 SHA = re.compile(r'[a-f0-9]{64}')
@@ -104,7 +104,7 @@ def model_kind(backend, filename, companion):
             return 'tokenizer'
         if 'silero' in name:
             return 'vad'
-        if any(s in name for s in ('codec', 'vae', 'vocoder', 'dac-', 'snac', 'vocos')):
+        if any(s in name for s in ('codec', 'vae', 'vocoder', 'dac-', 'snac', 'vocos', 's3gen', 'redae')):
             return 'codec'
         return 'companion'
     if 'aligner' in backend or backend == 'qwen3-fa':
@@ -133,7 +133,7 @@ def model_kind(backend, filename, companion):
         'kokoro', 'piper', 'kugelaudio', 'orpheus', 'tada', 'omnivoice',
         'lex-au-', 'kartoffel', 'chatterbox', 'lahgtna-', 'dia', 'phonon-31m',
         'raon-1b', 'supertonic', 'bark', 'csm', 'fastpitch', 'zonos',
-        'moss-voicegenerator',
+        'moss-voicegenerator', 'tiny-voca',
     )) or backend == 'raon':
         return 'tts'
     return 'asr'
@@ -199,25 +199,30 @@ PIPER_REVIEWED = {'piper-en_GB-cori-medium-f16.gguf': {'url': 'https://huggingfa
                                      'license': 'MIT (upstream collection tag); CC-BY-4.0 dataset: MLS, SLR94',
                                      'languages': ['de']}}
 
-# The GGUF card omits the upstream v1.5 language table.
+# Some conversion cards omit languages or assign the entire repo's language
+# list to monolingual downloads. Include the model's required companions when
+# filtering, even when the codec itself is language independent.
 # https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5
+# https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5
 MOSS_15 = 'ar cs da de el en es fa fi fr he hi hu it ja ko mk ms nl pl pt ro ru sv sw th tl tr vi yue zh'.split()
-TINY_VOCA = 'cstr/tiny-voca-GGUF/resolve/07a864d19b3adbe2b486c9d8602e40e2803f6510/'
-TINY_FILES = {
-    'tiny-voca-f16.gguf': (13222624, '1925f109f5be806c73bbdcc62768c97c9c9a2a2e2bcb22d068531fa2725b416e'),
-    'tiny-voca-f32.gguf': (22239776, '8cec8315fa61dc481e4b3eeb3ec987899308026d39af1043f54bb9c2022bf089'),
-    'tiny-voca-q4_0.gguf': (13589088, '74e38dc7eae86ba4cd79e4bb10ce88796ff6581c3287360df33289639dbbcd7b'),
+# https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+# https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+QWEN_12HZ = 'de en es fr it ja ko pt ru zh'.split()
+SYNTHESIS_LANGUAGES = {
+    'cstr/moss-tts-v1.5-GGUF': MOSS_15,
+    'cstr/moss-tts-local-v1.5-GGUF': MOSS_15,
+    'cstr/qwen3-tts-0.6b-customvoice-GGUF': QWEN_12HZ,
+    'cstr/qwen3-tts-1.7b-customvoice-GGUF': QWEN_12HZ,
+    'cstr/qwen3-tts-voices-GGUF': QWEN_12HZ,  # Designed packs for Qwen3 Base.
+    'cstr/miocodec-v2-44k-GGUF': ['en', 'ja'],  # MioTTS 0.6B
+    # https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator
+    'cstr/MOSS-VoiceGenerator-GGUF': ['en', 'zh'],
+    # https://huggingface.co/FireRedTeam/FireRedTTS3
+    'cstr/fireredtts3-GGUF': 'ar cs de el en es fi fr hi id it ja ko nl pl pt ro ru th tr uk vi yue zh'.split(),
 }
 
 
-def tiny_voca():
-    for name, (size, digest) in TINY_FILES.items():
-        yield dict(url=HF + TINY_VOCA + name, title=name, backend='tiny-voca', kind='tts',
-                   languages=['ar', 'en'], bytes=size, sha256=digest, license='apache-2.0')
-
-
 def records(cpp, weaver):
-    yield from tiny_voca()
     # The upstream collection tag does not express per-voice training rights.
     # Only the exact, source-bound December conversions are offered. Do not
     # permit a refreshed repo listing to introduce an unreviewed voice.
@@ -264,11 +269,13 @@ def resolve(row, repos):
             row['sha256'] = digest
     card = hf.get('cardData') or {}
     tags = languages(row['backend'], path, card)
-    if repo == 'cstr/moss-tts-v1.5-GGUF' and row['kind'] == 'tts':
-        row['languages'] = MOSS_15.copy()
-    if repo == 'cstr/qwen3-tts-1.7b-customvoice-GGUF' and row['kind'] == 'tts':
-        # https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
-        row['languages'] = sorted(set(row['languages'] or tags) | {'ru'})
+    if repo in SYNTHESIS_LANGUAGES and row['kind'] in {'tts', 'voice', 'codec'}:
+        row['languages'] = SYNTHESIS_LANGUAGES[repo].copy()
+    if repo == 'cstr/bananamind-tts-GGUF' and row['kind'] == 'tts':
+        if language := re.match(r'bananamind-tts-(de|en)-', path):
+            row['languages'] = [language[1]]
+    if repo == 'cstr/moss-tts-local-v1.5-GGUF' and not row['license']:
+        row['license'] = 'Apache-2.0 (upstream MOSS-TTS-Local-Transformer-v1.5 and MOSS-Audio-Tokenizer-v2)'
     if row['backend'] == 'vibevoice-tts':
         # The legacy Emma alias is the exact same English speaker as en-Emma_woman.
         if path.endswith('/vibevoice-voice-emma.gguf') or path == 'vibevoice-voice-emma.gguf':
@@ -284,6 +291,89 @@ def resolve(row, repos):
     if not row['license'] and row['kind'] != 'dictionary':
         row['license'] = card.get('license') or ''
     return row
+
+
+# The C++ registry usually lists the default quantization, not every file.
+# Include reviewed variants from the *same immutable revision* as that default.
+# Never import arbitrary repository siblings, reference recordings or test files.
+QUANTIZATIONS = {
+    'arktts-q4_k': 'f16 q8_0',
+    'bananamind-tts-de-q8_0': 'f32',
+    'bananamind-tts-en-q8_0': 'f32',
+    'breeze-tts-2-q4_k': 'f16 q8_0',
+    'chatterbox-v3-t3-q8_0': 'f16 q4_k',
+    'chatterbox-v3-s3gen-q8_0': 'f16 q4_k',
+    'chatterbox-finnish-nano-v0.1.3-t3-q8_0': 'f16 q4_k',
+    'chatterbox-nano-t3-q8_0': 'f16 q4_k',
+    'confucius4-tts-bigvgan-22k-f16': 'q8_0',
+    'confucius4-tts-s2a-q4_k': 'f16 q8_0',
+    'confucius4-tts-t2s-q4_k': 'f16 q8_0',
+    'cosyvoice3-flow-q8_0': 'f16',
+    'cosyvoice3-s3tok-f16': 'q4_k',
+    'dots-tts-soar-f16': 'q4_k q8_0',
+    'dots-tts-soar-vocoder-f16': 'q4_k q8_0',
+    'fireredtts3-base-q4_k': 'f16',
+    'irodori-tts-500m-v3-q4_k': 'f16 q8_0',
+    'irodori-tts-600m-v3-voicedesign-q4_k': 'f16',
+    'kokoro-de-hui-base-q8_0': 'f16',
+    'miocodec-v2-44k-q8_0': 'f16 q4_k',
+    'miotts-0.6b-q8_0': 'f16 q4_k',
+    'moss-tts-v1.5-q4_k': 'f16 q6_k q8_0',
+    'moss-tts-local-v1.5-f16': 'q4_k q6_k q8_0',
+    'moss-voicegenerator-f16': 'q4_k q8_0',
+    'omnivoice-f16': 'q4_k q8_0',
+    'omnivoice-tokenizer-f16': 'q8_0',
+    'orpheus-3b-0.1-ft-q8_0': 'f16 q4_k',
+    'parler-tts-mini-v1.1-q8_0': 'f16 q4_k',
+    'pocket-tts-french_24l-q8_0': 'f16',
+    'pocket-tts-german-q8_0': 'f16',
+    'pocket-tts-italian-q8_0': 'f16',
+    'pocket-tts-portuguese-q8_0': 'f16',
+    'pocket-tts-spanish-q8_0': 'f16',
+    'voxtral-4b-tts-q4_k': 'f16 q8_0',
+}
+
+
+def speech_siblings(name, row):
+    stem = name.removesuffix('.gguf')
+    for quant in QUANTIZATIONS.get(stem, '').split():
+        yield f"{stem.rsplit('-', 1)[0]}-{quant}.gguf", row['kind'], row['languages']
+    if name == 'kitten-tts-nano-0.8-f16.gguf':
+        for voice in 'bella bruno hugo jasper kiki leo luna rosie'.split():
+            yield f'voices/kitten-voice-{voice}.gguf', 'voice', ['en']
+    elif name == 'miotts-0.6b-q8_0.gguf':
+        for code, language in [('en', 'en'), ('jp', 'ja')]:
+            for voice in ['female', 'male']:
+                yield f'{code}_{voice}.emb.gguf', 'voice', [language]
+    elif name == 'speecht5-tts-f16.gguf':
+        yield 'speecht5-german-f16.gguf', 'tts', ['de']
+    elif name == 'moss-tts-local-v1.5-f16.gguf':
+        yield 'moss-tts-local-v1.5-codec-enc.gguf', 'codec', row['languages']
+    elif name == 'tada-tts-3b-ml-q4_k.gguf':
+        for code in 'ar ch de en es fr it ja pl pt'.split():
+            yield f'tada-aligner-{code}.gguf', 'align', ['zh' if code == 'ch' else code]
+        yield 'tada-encoder-f16.gguf', 'companion', row['languages']
+
+
+def add_speech_siblings(assets, repos):
+    # During --refresh repos may be keyed by a moving branch. Use the same
+    # immutable snapshot as the resolved registry entry for all its siblings.
+    snapshots = {(family, repo, meta['sha']): meta
+                 for (family, repo, _), meta in repos.items() if meta.get('sha')}
+    for item in list(assets.values()):
+        match = RESOLVE.fullmatch(item['url'])
+        if not match or match[1] or not match[2].startswith(('cstr/', 'JJarvinen/')):
+            continue
+        base = item['url'].removesuffix(match[4])
+        for filename, kind, codes in speech_siblings(match[4], item):
+            url = base + filename
+            if url in assets:
+                continue
+            row = resolve(dict(url=url, title=filename.split('/')[-1], backend=item['backend'],
+                               kind=kind, languages=codes, bytes=0, sha256='', license=item['license']), snapshots)
+            if row['bytes'] <= 0 or row['url'] != url:
+                raise ValueError(f'No matching pinned file for {url}')
+            assets[url] = row
 
 
 def combine(rows, repos, cache):
@@ -306,6 +396,7 @@ def combine(rows, repos, cache):
             entry['license'] = row['license']
         entry['sha256'] = entry['sha256'] or row['sha256']
         entry['bytes'] = entry['bytes'] or row['bytes']
+    add_speech_siblings(assets, repos)
     physical = {}
     for entry in assets.values():
         small_file(entry, cache)
@@ -390,16 +481,22 @@ def main():
     parser.add_argument('--refresh', action='store_true', help='Resolve mutable URLs again (use fresh cache)')
     args = parser.parse_args()
     cpp = source(args.registry, 'CrispASR', ASR, 'src/crispasr_model_registry.cpp',
-                 'a36b679f2cbb6c073e07578ccfd2a33d1959eb23d05375b03b58548798df8640')
+                 '5a2f5a1642b6b8b5a09c7197e59aa56a3716350fa4fcb9ea92576292b92ea68e')
     catalogue = source(args.weaver, 'CrisperWeaver', WEAVER, 'assets/models/catalog.json',
-                       '57d20eae8b2342f072e8a47db9c895f4830bb8f9011bd73b9b1cbcb360c97e55')
+                       'dd7b1edfa251d22e2cba46532151917e13c87bbc2da7a0863ceecb59036a0979')
     rows = list(records(cpp, json.loads(catalogue)))
     previous = [] if args.refresh else json.loads(args.output.read_bytes())
     pinned(rows, previous)
     repos = lookup([r['url'] for r in rows], args.cache)
-    if previous and not all(repos.values()):
+    if not all(repos.values()):
         raise ValueError('Could not reproduce pinned metadata')
     output = combine(rows, repos, args.cache)
+    for asset in output:
+        if asset['bytes'] <= 0 or not SHA.fullmatch(asset['sha256']):
+            raise ValueError(f'Incomplete download metadata for {asset["url"]}')
+        for url in (asset['url'], *asset.get('mirrors', ())):
+            if (match := RESOLVE.fullmatch(url)) and not re.fullmatch('[a-f0-9]{40}', match[3]):
+                raise ValueError(f'Unpinned download URL {url}')
     print(f'{len(rows)} references, {len(output)} assets, '
           f'{sum(bool(a["sha256"]) for a in output)} SHA-256 digests')
     args.output.write_text('[\n' + ',\n'.join(json.dumps(a, ensure_ascii=False, separators=(',', ':'))

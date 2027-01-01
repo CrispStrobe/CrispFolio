@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:crispfolio/data/asset_store.dart';
+import 'package:crispfolio/data/grc_voice.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,6 +53,20 @@ void main() {
       );
     }),
   );
+
+  test('Greek import rejects damaged files and removal leaves downloads alone', () async {
+    await install();
+    final greek = File.fromUri(root.uri.resolve('folio-voices-v1/mms-grc.cfvoice'));
+    await greek.writeAsBytes([1, 2]);
+    expect(await greekVoicePath(), isNull);
+    final handle = await greek.open(mode: FileMode.write);
+    await handle.truncate(greekVoiceBytes);
+    await handle.close();
+    expect(await greekVoicePath(), isNull);
+    await removeGreekVoice();
+    expect(await greek.exists(), isFalse);
+    expect(await installedAssets(), contains(url));
+  });
 
   test('only immutable HF files, including dataset and Unicode paths', () async {
     expect(validAssetUrl(url), isTrue);

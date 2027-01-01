@@ -23,3 +23,5 @@ Future<bool> readText(
   text.toJS,
   ((JSString value) => report(value.toDart)).toJS,
 ).toDart).toDart;
+
+Future<Set<String>> nativeSpeechBackends() async => <String>{};

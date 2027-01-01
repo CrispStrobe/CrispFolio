@@ -4,22 +4,36 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'asset_store.dart';
+import 'grc_voice.dart';
 import 'learning_voice_io.dart' as local;
+import 'native_speech.dart';
+import 'speech_assets.dart';
 
 final supportsReading =
     Platform.isMacOS ||
     Platform.isIOS ||
     Platform.isAndroid ||
-    (Platform.isLinux && !const bool.fromEnvironment('FOLIO_STORE_BUILD'));
+    ((Platform.isLinux || Platform.isWindows) && !const bool.fromEnvironment('FOLIO_STORE_BUILD'));
 const _channel = MethodChannel('crispfolio/learning_voice');
 int _generation = 0;
 Process? _speaker;
+NativeSpeech? _native;
+
+Future<Set<String>> nativeSpeechBackends() async {
+  final session = await NativeSpeech.discover();
+  return session == null ? <String>{} : await session.backends();
+}
+
+Future<bool> nativeSpeechAvailable() async => (await nativeSpeechBackends()).isNotEmpty;
 
 void stopReading() {
   _generation++;
+  _native?.cancel();
+  _native = null;
   _speaker?.kill();
   _speaker = null;
-  if (!Platform.isLinux) unawaited(_cancel());
+  if (Platform.isMacOS || Platform.isIOS || Platform.isAndroid) unawaited(_cancel());
 }
 
 Future<void> _cancel() async {
@@ -88,6 +102,68 @@ Future<bool> _linux(int generation, String voice, String line) async {
   }
 }
 
+Future<bool> _neural(
+  int generation,
+  String language,
+  String key,
+  String text,
+  void Function(String) report,
+) async {
+  bool current() => generation == _generation;
+  final session = await NativeSpeech.discover();
+  if (session == null || !current()) return false;
+  _native = session;
+  try {
+    final String backend;
+    final String? model;
+    String? codec;
+    String? speaker;
+    if (key == greekVoiceId) {
+      backend = 'mms-grc';
+      if (language != 'grc' || !(await session.backends()).contains(backend)) return false;
+      model = await greekVoicePath();
+    } else {
+      final catalog = await SpeechAssets.load();
+      final choice = catalog.nativeChoice(language, key);
+      if (choice == null || !current()) return false;
+      final voice = choice.voice;
+      backend = voice.voice.backend;
+      if (!(await session.backends()).contains(backend) || !current()) return false;
+      var last = -1;
+      final ready = await prepareVoice(voice, (fraction) {
+        if (!current()) return false;
+        final percent = (fraction * 100).floor();
+        if (last != percent) report('CrispASR · $percent%');
+        last = percent;
+        return current();
+      });
+      if (!ready || !current()) return false;
+      model = assetLocation(voice.voice.url);
+      codec = voice.files.length > 1 ? assetLocation(voice.files[1].url) : null;
+      if (voice.files.length > 1 && codec == null) return false;
+      speaker = choice.speaker;
+    }
+    if (model == null || !current()) return false;
+    final lines = readingSegments(text).toList();
+    for (final (i, line) in lines.indexed) {
+      if (!current()) return false;
+      report('CrispASR · ${i + 1} / ${lines.length}');
+      final ok = await session.speak(
+        backend: backend,
+        model: model,
+        language: assetLanguage(language),
+        text: line,
+        codec: codec,
+        speaker: speaker,
+      );
+      if (!ok) return false;
+    }
+    return current() && lines.isNotEmpty;
+  } finally {
+    if (_native == session) _native = null;
+  }
+}
+
 Future<bool> readText(
   String language,
   String voice,
@@ -95,7 +171,9 @@ Future<bool> readText(
   void Function(String) report,
 ) async {
   if (!supportsReading || text.trim().isEmpty || voice.isEmpty) return false;
+  _native?.cancel();
   final generation = ++_generation;
+  if (voice.startsWith('folio:')) return _neural(generation, language, voice, text, report);
   final available = await local.localVoices(language);
   if (generation != _generation || !available.any((item) => item.$1 == voice)) return false;
   final lines = readingSegments(text).toList();

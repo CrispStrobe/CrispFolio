@@ -3,6 +3,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/asset_store.dart';
+import '../data/grc_voice.dart';
 import '../data/learning_voice.dart';
 import '../data/speech_assets.dart';
 import '../pages/asset_manager_page.dart';
@@ -21,6 +22,15 @@ class _ReadAloudState extends State<ReadAloud> {
   int column = 0;
   bool running = false, extend = false;
   String? voice;
+  Map<String, Map<String, String>> speakers = {};
+  final selectedSpeakers = <String, String>{};
+  String? get speaker {
+    final choices = speakers[voice];
+    if (choices == null) return null;
+    final selected = selectedSpeakers[voice];
+    return choices.containsKey(selected) ? selected : choices.keys.first;
+  }
+
   String status = '';
   int ticket = 0;
   List<(String, String)> voices = [];
@@ -37,21 +47,26 @@ class _ReadAloudState extends State<ReadAloud> {
 
   Future<void> load({bool preferNew = false}) async {
     final current = ++ticket;
-    final options = await localLearningVoices(language);
+    final options = await localLearningVoices(language).catchError((_) => <(String, String)>[]);
+    final presets = <String, Map<String, String>>{};
     final sizes = <String, int>{};
     final neural = <(String, String)>[];
-    if (kIsWeb && !storeBuild) {
+    if (!storeBuild && supportsReading) {
       try {
         final assets = await SpeechAssets.load();
         final installed = await installedAssets().catchError((_) => <String>{});
-        final choices = assets.voices.values.where((v) => v.supports(language)).toList();
+        final backends = await nativeSpeechBackends();
+        if (language == 'grc' && backends.contains('mms-grc') && await greekVoicePath() != null) {
+          neural.add((greekVoiceId, 'CrispASR · $greekVoiceName · $greekVoiceLicense'));
+        }
+        final available = kIsWeb ? assets.voices : assets.nativeFor(backends);
+        final choices = available.values.where((v) => v.supports(language)).toList();
         choices.sort((a, b) => a.missing(installed).compareTo(b.missing(installed)));
         for (final v in choices) {
           final remaining = v.missing(installed);
-          for (final option in v.options(installed)) {
-            if (remaining > 0) sizes[option.$1] = remaining;
-            neural.add(option);
-          }
+          if (remaining > 0) sizes[v.key] = remaining;
+          if (v.speakers.isNotEmpty) presets[v.key] = v.speakers;
+          neural.add((v.key, v.label(installed)));
         }
       } catch (_) {
         // Device voices can still read if the optional catalogue is unavailable.
@@ -60,10 +75,15 @@ class _ReadAloudState extends State<ReadAloud> {
     if (!mounted || current != ticket) return;
     setState(() {
       if (preferNew) {
-        final added = neural.where((v) => downloads.containsKey(v.$1) && !sizes.containsKey(v.$1));
+        final added = neural.where(
+          (v) =>
+              !voices.any((old) => old.$1 == v.$1) ||
+              (downloads.containsKey(v.$1) && !sizes.containsKey(v.$1)),
+        );
         if (added.isNotEmpty) voice = added.first.$1;
       }
       downloads = sizes;
+      speakers = presets;
       voices = [for (final (id, name) in options) (id, '${tr('Device')} · $name'), ...neural];
       if (!voices.any((v) => v.$1 == voice)) voice = voices.firstOrNull?.$1;
       loading = false;
@@ -100,7 +120,7 @@ class _ReadAloudState extends State<ReadAloud> {
     try {
       ok =
           text.isNotEmpty &&
-          await readText(language, voice!, text, (s) {
+          await readText(language, speaker == null ? voice! : '$voice:$speaker', text, (s) {
             if (mounted && ticket == current) setState(() => status = s);
           });
     } catch (_) {
@@ -124,7 +144,7 @@ class _ReadAloudState extends State<ReadAloud> {
       title: Row(
         children: [
           Expanded(child: Text(tr('Read aloud'))),
-          if (kIsWeb && !storeBuild)
+          if (!storeBuild && supportsReading)
             IconButton(
               tooltip: tr('Asset manager'),
               icon: const Icon(Icons.storage_outlined),
@@ -203,6 +223,24 @@ class _ReadAloudState extends State<ReadAloud> {
                           voice = id;
                           status = '';
                         }),
+                ),
+              if (speakers[voice] case final Map<String, String> choices when !loading)
+                DropdownButton<String>(
+                  value: speaker,
+                  isExpanded: true,
+                  items: [
+                    for (final option in choices.entries)
+                      DropdownMenuItem(value: option.key, child: Text(option.value)),
+                  ],
+                  onChanged: running
+                      ? null
+                      : (id) {
+                          if (id == null) return;
+                          setState(() {
+                            selectedSpeakers[voice!] = id;
+                            status = '';
+                          });
+                        },
                 ),
               if (status.isNotEmpty) Text(status),
             ],

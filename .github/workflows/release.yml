@@ -105,7 +105,7 @@ jobs:
           set -euo pipefail
           changed=false
           last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
-          paths=(app packages pubspec.yaml pubspec.lock .github/workflows/release.yml)
+          paths=(app packages pubspec.yaml pubspec.lock .github/workflows/release.yml tool/stage_speech.py)
           if [ -n "$last" ] && git cat-file -e "$last^{commit}"; then
             git diff --quiet "$last" HEAD -- "${paths[@]}" || changed=true
           elif [ -n "$(git log -1 --since='24 hours ago' --format=%H -- "${paths[@]}")" ]; then
@@ -218,6 +218,7 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_publish_hafez_ocr.py'
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           python3 -B -m unittest discover -s tool -p 'test_build_crispasr_catalog.py'
+          python3 -B -m unittest discover -s tool -p 'test_stage_speech.py'
           nice -n 10 python3 -B -m unittest discover -s tool -p 'test_verify_catalog.py'
           nice -n 10 dart test -j 1 \
             packages/folio_core/test/{alignment_exchange,arabic_morph,morphology,bible_canon,latin_context,latin_hints,latin_irregulars,latin_names,latin_nominals,learning_authorities,manuscript_apparatus,mark_evidence,scholastic_refs,shelfmark_reconcile,term_concordance,word_study,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,reception_links,spans,translation,work_identity}_test.dart \
@@ -226,7 +227,7 @@ jobs:
             packages/folio_tools/test/{aids,alignment_calibration,arabic_context,ari07_tei_tmx_corrections,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,inspect,latin_dictionary,learning_commands,ocr_export,parallel_judaica,parallel_navigation,parallel_stress,reading_parity_commands,teaching_navigation,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{alignment_exchange_ui,bible_editions,bilingual_concordance_shortcut,latin_dictionary,latin_sentence,latin_word,quran,tafsir,routes,corpus,points,reader,scholarly_views,views,arabic_dictionary,compact_dictionaries,diacritics_fonts,judaeo_arabic,learn_page,learning_voice_native,read_aloud,speech_assets,asset_store,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,par02_word_links,parallel_navigation,parallel_scroll}_test.dart \
+            test/{alignment_exchange_ui,bible_editions,bilingual_concordance_shortcut,latin_dictionary,latin_sentence,latin_word,quran,tafsir,routes,corpus,points,reader,scholarly_views,views,arabic_dictionary,compact_dictionaries,diacritics_fonts,judaeo_arabic,learn_page,learning_voice_native,read_aloud,native_speech,speech_assets,asset_store,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,par02_word_links,parallel_navigation,parallel_scroll}_test.dart \
             test/{concordance,daf,edit_reading,marks,parallel_words,passage_density,places,crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |
@@ -382,11 +383,12 @@ jobs:
         working-directory: app
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev libgomp1 libgfortran5
           flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           test -x build/linux/x64/release/bundle/crispfolio
           build/linux/x64/release/bundle/crisp-ar --help
           cp linux/engines/crispnlp.LICENSE build/linux/x64/release/bundle/
+          nice -n 10 python3 ../tool/stage_speech.py linux build/linux/x64/release/bundle
           tar -czf ../dist/crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
       - name: Build Windows
         if: "!cancelled() && runner.os == 'Windows' && steps.app.outcome == 'success'"
@@ -407,6 +409,13 @@ jobs:
           for framework in App FlutterMacOS; do
             lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
           done
+          # Apple-only recovery may check out a tag that predates speech helpers.
+          if [[ -f ../tool/stage_speech.py || "${{ inputs.apple_tag != '' }}" == false ]]; then
+            direct="$RUNNER_TEMP/CrispFolio.app"
+            ditto "$bundle" "$direct"
+            nice -n 10 python3 ../tool/stage_speech.py macos "$direct"
+            bundle="$direct"
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal.zip
       - name: Build macOS (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
@@ -420,6 +429,7 @@ jobs:
           for framework in App FlutterMacOS; do
             lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
           done
+          test ! -e "$bundle/Contents/Helpers/crispasr"
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal-appstore.zip
       - name: Build iOS unsigned (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"

@@ -63,12 +63,28 @@ class ReaderVoice {
   int missing(Set<String> installed) =>
       files.where((f) => !installed.contains(f.url)).fold<int>(0, (n, f) => n + f.bytes);
   String get key => 'folio:${voice.backend}:${voice.file}';
+  // The key suffix is the exact CrispASR --voice value.
+  Map<String, String> get speakers => switch (voice.backend) {
+    'tiny-voca' => {'arcs_male': tr('Male voice'), 'arcs_female': tr('Female voice')},
+    'qwen3-tts' => const {
+      'aiden': 'Aiden',
+      'dylan': 'Dylan',
+      'eric': 'Eric',
+      'ono_anna': 'Ono Anna',
+      'ryan': 'Ryan',
+      'serena': 'Serena',
+      'sohee': 'Sohee',
+      'uncle_fu': 'Uncle Fu',
+      'vivian': 'Vivian',
+    },
+    _ => const {},
+  };
+
   Iterable<(String, String)> options(Set<String> installed) sync* {
-    if (voice.backend == 'tiny-voca') {
-      yield ('$key:arcs_male', label(installed, speaker: tr('Male voice')));
-      yield ('$key:arcs_female', label(installed, speaker: tr('Female voice')));
-    } else {
-      yield (key, label(installed));
+    final choices = speakers;
+    if (choices.isEmpty) yield (key, label(installed));
+    for (final speaker in choices.entries) {
+      yield ('$key:${speaker.key}', label(installed, speaker: speaker.value));
     }
   }
 
@@ -77,6 +93,29 @@ class ReaderVoice {
     final size = remaining == 0 ? tr('Installed') : assetSize(remaining);
     if (speaker != null) return '$title · $speaker · $size';
     return 'CrispASR · $title · $size';
+  }
+}
+
+/// Check cached files too. A receipt alone cannot establish that the model
+/// and its codec still match the catalog digests.
+Future<bool> prepareVoice(ReaderVoice voice, bool Function(double) progress) async {
+  if (voice.files.isEmpty || voice.files.any((file) => !file.verified)) return false;
+  final total = voice.files.fold<int>(0, (sum, file) => sum + file.bytes);
+  var done = 0;
+  try {
+    for (final file in voice.files) {
+      await installAsset(
+        file.url,
+        file.bytes,
+        file.digest,
+        (fraction) => progress((done + fraction * file.bytes) / total),
+      );
+      done += file.bytes;
+    }
+    return true;
+  } on Exception {
+    // Includes cancellation during verification, transfer or commit.
+    return false;
   }
 }
 
@@ -146,7 +185,118 @@ class SpeechAssets {
     return result;
   }
 
+  late final nativeVoices = _nativeVoices();
+
+  Map<String, ReaderVoice> nativeFor(Set<String> backends) => {
+    for (final entry in nativeVoices.entries)
+      if (backends.contains(entry.value.voice.backend)) entry.key: entry.value,
+  };
+
+  ({ReaderVoice voice, String? speaker})? nativeChoice(String language, String key) {
+    for (final voice in nativeVoices.values) {
+      if (!voice.supports(language)) continue;
+      if (key == voice.key && voice.speakers.isEmpty) return (voice: voice, speaker: null);
+      if (!key.startsWith('${voice.key}:')) continue;
+      final speaker = key.substring(voice.key.length + 1);
+      if (voice.speakers.containsKey(speaker)) return (voice: voice, speaker: speaker);
+    }
+    return null;
+  }
+
+  Map<String, ReaderVoice> _nativeVoices() {
+    // Lahgtna and Chatterbox both publish chatterbox-t3-f16.gguf.
+    final index = <(String, String), SpeechAsset>{};
+    for (final item in all) {
+      if (!item.verified || !item.gguf) continue;
+      final path = Uri.parse(item.url).pathSegments;
+      if (path.length == 5 && path.first == 'cstr') index[(path[1], item.file)] = item;
+    }
+    final result = <String, ReaderVoice>{};
+    void add(
+      String backend,
+      String repo,
+      String file,
+      String title, {
+      String? codec,
+      String? codecRepo,
+    }) {
+      final model = index[(repo, file)];
+      if (model == null || model.backend != backend || model.kind != 'tts') return;
+      final files = [model];
+      if (codec != null) {
+        final companion = index[(codecRepo ?? repo, codec)];
+        if (companion == null || companion.kind != 'codec' || companion.backend != backend) return;
+        if (codecRepo == null && Uri.parse(model.url).resolve(codec).toString() != companion.url) {
+          return;
+        }
+        files.add(companion);
+      }
+      result[model.url] = ReaderVoice(model.languages, title, model, files);
+    }
+
+    for (final voice in voices.values) {
+      final model = voice.voice;
+      if (model.backend != 'tiny-voca' && model.backend != 'pokka-tts') continue;
+      final repo = model.backend == 'tiny-voca'
+          ? 'tiny-voca-GGUF'
+          : model.file.startsWith('pokka-mini-')
+          ? 'pokka-mini-GGUF'
+          : 'pokka-GGUF';
+      if (index[(repo, model.file)] == model) result[model.url] = voice;
+    }
+    for (final (id, name) in const [
+      ('de_DE-mls', 'MLS'),
+      ('de_DE-thorsten_emotional', 'Thorsten Emotional'),
+      ('en_GB-cori', 'Cori'),
+    ]) {
+      add('piper', 'piper-voices-GGUF', 'piper-$id-medium-f16.gguf', 'Piper · $name');
+    }
+    for (final quant in ['q4_k', 'q8_0', 'f16']) {
+      add(
+        'arktts',
+        'Audio8-TTS-Realistic-0.6b-GGUF',
+        'arktts-$quant.gguf',
+        'Audio8 Realistic 0.6B · ${quant.toUpperCase()}',
+      );
+      for (final version in ['', '-v3']) {
+        final prefix = 'chatterbox$version';
+        add(
+          'chatterbox',
+          'chatterbox-GGUF',
+          '$prefix-t3-$quant.gguf',
+          'Chatterbox${version.isEmpty ? '' : ' v3'} · ${quant.toUpperCase()}',
+          codec: '$prefix-s3gen-$quant.gguf',
+        );
+      }
+    }
+    for (final size in ['0.6b', '1.7b']) {
+      for (final quant in ['q8_0', 'f16']) {
+        add(
+          'qwen3-tts',
+          'qwen3-tts-$size-customvoice-GGUF',
+          'qwen3-tts-12hz-$size-customvoice-$quant.gguf',
+          'Qwen3 CustomVoice ${size.toUpperCase()} · ${quant.toUpperCase()}',
+          codec: 'qwen3-tts-tokenizer-12hz.gguf',
+          codecRepo: 'qwen3-tts-tokenizer-12hz-GGUF',
+        );
+      }
+    }
+    for (final (backend, name) in const [('moss-tts', 'MOSS'), ('moss-tts-local', 'MOSS Local')]) {
+      for (final quant in ['q4_k', 'q6_k', 'q8_0', 'f16']) {
+        add(
+          backend,
+          '$backend-v1.5-GGUF',
+          '$backend-v1.5-$quant.gguf',
+          '$name 1.5 · ${quant.toUpperCase()}',
+          codec: '$backend-v1.5-codec.gguf',
+        );
+      }
+    }
+    return result;
+  }
+
   List<SpeechAsset> select({
+    Map<String, ReaderVoice>? availableVoices,
     String? language,
     String? task,
     String query = '',
@@ -155,6 +305,7 @@ class SpeechAssets {
     Set<String> downloaded = const {},
     Set<String>? installed,
   }) {
+    final choices = availableVoices ?? voices;
     final terms = query
         .trim()
         .toLowerCase()
@@ -164,25 +315,25 @@ class SpeechAssets {
     return all.where((item) {
       if (language != null && !item.languages.contains(assetLanguage(language))) return false;
       if (task != null && task != item.kind) return false;
-      if (gguf && !item.gguf || playable && !voices.containsKey(item.url)) return false;
+      if (gguf && !item.gguf || playable && !choices.containsKey(item.url)) return false;
       if (installed != null &&
           (!installed.contains(item.url) ||
-              (playable && voices[item.url]!.missing(installed) != 0))) {
+              (playable && choices[item.url]!.missing(installed) != 0))) {
         return false;
       }
       return terms.isEmpty || item.matches(terms);
     }).toList()..sort((a, b) {
       if (playable) {
-        final sizeA = voices[a.url]!.missing(downloaded);
-        final sizeB = voices[b.url]!.missing(downloaded);
+        final sizeA = choices[a.url]!.missing(downloaded);
+        final sizeB = choices[b.url]!.missing(downloaded);
         if (sizeA != sizeB) return sizeA.compareTo(sizeB);
       }
-      final rankA = voices.containsKey(a.url)
+      final rankA = choices.containsKey(a.url)
           ? 0
           : a.verified
           ? 1
           : 2;
-      final rankB = voices.containsKey(b.url)
+      final rankB = choices.containsKey(b.url)
           ? 0
           : b.verified
           ? 1

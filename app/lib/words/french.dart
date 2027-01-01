@@ -2277,6 +2277,8 @@ const french = {
   "Female voice": "Voix féminine",
   "Device": "Appareil",
   "Download and play": "Télécharger et lire",
+  "CrispASR playback unavailable on this device": "Lecture CrispASR indisponible sur cet appareil",
+  "Invalid Greek voice file": "Fichier de voix grecque invalide",
   "All speech synthesis models": "Tous les modèles de synthèse vocale",
   "Device pronunciation": "Prononciation de l’appareil",
   "No matching offline device voice is available.": "Aucune voix locale correspondante disponible.",
