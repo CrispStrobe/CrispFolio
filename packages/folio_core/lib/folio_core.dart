@@ -43,6 +43,7 @@ export 'src/latin_quantity.dart';
 export 'src/latin_verbs.dart';
 export 'src/lemmatizer.dart';
 export 'src/lexical_exclusions.dart';
+export 'src/lexical_profile.dart';
 export 'src/lexical_structure.dart';
 export 'src/lexicon.dart';
 export 'src/learning.dart';

@@ -72,6 +72,37 @@ vocabulary intentionally changes relative to the prior multilingual union;
 the old union is not a comparable scientific baseline. Use the same
 parameters, inputs and model version for reproducibility.
 
+### Portable lexical candidate profiles (version 1)
+
+The research recipe editor can copy and paste an operation-specific lexical
+candidate profile. Choose the corresponding analysis, layer and unit first,
+then paste the JSON and add the step. The same profile can be embedded as
+`lexical_profile` in a CLI/MCP research recipe:
+
+```json
+{
+  "schema": "folio.lexical-candidate-profile",
+  "version": 1,
+  "normalization": "pack-search-fold-v1",
+  "selection": "candidate-only-v1",
+  "language": "en",
+  "operation": "features",
+  "layer": "surface",
+  "document_unit": "pack",
+  "exclude_terms": ["and", "the"]
+}
+```
+
+This profile freezes the exact candidate selection, language, lexical layer
+and analysis unit. It rejects incompatible or unknown versions; if a recipe
+also gives `exclude_terms`, the canonical lists must agree. Old recipes
+without a profile retain their original unfiltered/explicit-list behavior.
+Profiles do not delete corpus tokens, fit topic models or impose text-reuse
+anchor rules. Those policies use their own configuration/receipts and are
+not silently translated into candidate profiles. Full replay also requires
+the enclosing recipe's query/analysis parameters, input pins and engine
+version.
+
 ## Try a complete study
 
 The [target](research/target.conllu) and [reference](research/reference.conllu) contain four

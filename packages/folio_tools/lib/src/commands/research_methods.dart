@@ -83,6 +83,9 @@ String researchMethods(Json result) {
     final name = step['id'] as String;
     final rows = _list(tables, name);
     lines.addAll(['', '$name · ${rows.length} rows returned', jsonEncode(step)]);
+    if (step['lexical_profile'] case final Json profile) {
+      lines.add('Lexical candidate profile v${profile['version']} · ${profile['language']} · ${profile['selection']}');
+    }
     if (step['exclude_terms'] case final List<Object?> exclusions when exclusions.isNotEmpty) {
       lines.add('Lexical candidate exclusions: ${exclusions.join(', ')}.');
       lines.add('Original counts, denominators and token positions are unchanged.');

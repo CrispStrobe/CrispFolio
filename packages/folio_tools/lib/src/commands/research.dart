@@ -45,8 +45,25 @@ class _ResearchOptions {
     throw FormatException('Expected non-empty "$key"');
   }
 
-  List<String> exclusions() {
-    if (!_fields.containsKey('exclude_terms')) return const [];
+  List<String> exclusions({
+    required String operation,
+    required String layer,
+    required String documentUnit,
+    required Iterable<Pack> packs,
+  }) {
+    LexicalCandidateProfile? profile;
+    if (_fields.containsKey('lexical_profile')) {
+      final raw = _fields.remove('lexical_profile');
+      if (raw is! Json) throw const FormatException('Expected an object for lexical_profile');
+      profile = LexicalCandidateProfile.fromJson(raw);
+      profile.check(languages:packs.map((p)=>p.info.language), operation:operation,
+        layer:layer, documentUnit:documentUnit);
+      resolved['lexical_profile'] = profile.toJson();
+    }
+    if (!_fields.containsKey('exclude_terms')) {
+      if (profile != null) resolved['exclude_terms'] = profile.excludeTerms;
+      return profile?.excludeTerms ?? const [];
+    }
     final value = _take('exclude_terms', const <String>[]);
     if (value is! List<Object?> ||
         value.length > 1000 ||
@@ -54,6 +71,9 @@ class _ResearchOptions {
       throw const FormatException('exclude_terms must be an array of up to 1000 individual words');
     }
     final terms = {for (final v in value.cast<String>()) v.trim()}.toList()..sort();
+    if (profile != null && jsonEncode(profile.excludeTerms) != jsonEncode(terms)) {
+      throw const FormatException('exclude_terms conflicts with lexical_profile');
+    }
     resolved['exclude_terms'] = terms;
     return terms;
   }
@@ -323,19 +343,22 @@ Future<List<Json>> _runAnalysis(
     case 'coverage':
       return researchCoverage(slice());
     case 'features':
+      final layer = args.string('layer');
+      final unit = args.string('unit','pack');
       return researchFeatures(
         slice(),
-        layer: args.string('layer'),
-        unit: args.string('unit', 'pack'),
-        excludeTerms: args.exclusions(),
+        layer: layer,
+        unit: unit,
+        excludeTerms: args.exclusions(operation:op,layer:layer,documentUnit:unit,packs:targets),
       );
     case 'keyness':
       requireSources();
+      final layer = args.string('layer');
       return researchFeatures(
         slice(),
-        layer: args.string('layer'),
+        layer: layer,
         unit: 'pack',
-        excludeTerms: args.exclusions(),
+        excludeTerms: args.exclusions(operation:op,layer:layer,documentUnit:'pack',packs:[...targets,...sources]),
         reference: Subcorpus.ofPacks(
           'reference',
           sources,
@@ -383,14 +406,15 @@ Future<List<Json>> _runAnalysis(
         for (final line in result.lines) {...line.toJson(), 'total_hits': result.totalHits},
       ];
     case 'collocations':
+      final lemmas = useLemmas();
       final result = collocationsFor(
         targets,
         query(),
-        lemmas: useLemmas(),
+        lemmas: lemmas,
         window: window(),
         minFreq: args.number('min_freq', 2, 1, 1000000),
         sortBy: args.named('metric', AssociationMetric.values, AssociationMetric.logDice),
-        excludeTerms: args.exclusions(),
+        excludeTerms: args.exclusions(operation:op,layer:lemmas?'lemma':'form',documentUnit:'window',packs:targets),
         limit: limit(),
       );
       return [
@@ -407,13 +431,14 @@ Future<List<Json>> _runAnalysis(
           },
       ];
     case 'ngrams':
+      final lemmas = useLemmas();
       final result = corpusNgrams(
         targets,
         n: args.number('n', 3, 2, 6),
         maxSkip: args.number('skip', 0, 0, 3),
-        excludeTerms: args.exclusions(),
+        excludeTerms: args.exclusions(operation:op,layer:lemmas?'lemma':'form',documentUnit:'bundle',packs:targets),
         minFreq: args.number('min_freq', 2, 1, 1000000),
-        lemmas: useLemmas(),
+        lemmas: lemmas,
         limit: limit(),
       );
       return [
