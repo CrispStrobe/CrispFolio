@@ -212,6 +212,91 @@ void main() {
     expect(hits(), isEmpty);
   });
 
+  testWidgets(
+    'compare combines a supported WordNet reading with an independent Georges abstention',
+    (tester) async {
+      final requests = <String>[];
+      await http.runWithClient(
+        () async {
+          final dictionary = PackBuilder(entryOf('lewis-short').info())
+            ..passage('creo')
+            ..token('creo', layers: {'lemma': 'creo'})
+            ..token('creo (verb.)')
+            ..token('I. produce, create')
+            ..token('II. elect');
+          final shelf = await _open(
+            tester,
+            _Offline(),
+            'creavit et creavit.',
+            0,
+            dictionary: ImportResult(dictionary),
+          );
+          final wn = importTeiDictionary(
+            '<TEI><entry><form><orth>creo</orth></form><sense><def>[noun] a king [verb] create or produce [verb] elect</def></sense></entry></TEI>',
+            info('latin-wordnet', 'la', 'lexicon'),
+          );
+          await shelf.add(wn.pack.build());
+          await tester.pumpAndSettle();
+          await tapVisible(tester, find.text('Glosses'));
+          expect(requests, isEmpty);
+          await tapVisible(tester, find.textContaining('Send this sentence to local Latin BERT'));
+          await tapVisible(tester, find.text('Georges · Lewis & Short · WordNet'));
+          expect(requests, ['/v1/georges', '/v1/latin-senses']);
+          expect(find.text('No clear meaning found in Georges.'), findsOneWidget);
+          expect(find.text('creavit (#1) · I. produce, create'), findsOneWidget);
+          expect(
+            find.text('creavit (#1) · Possible WordNet sense · [verb] create or produce'),
+            findsOneWidget,
+          );
+          expect(find.textContaining('creavit (#3) · Possible'), findsNothing);
+          await tapVisible(tester, find.byTooltip('Choose a dictionary'));
+          await tapVisible(
+            tester,
+            find.widgetWithText(CheckedPopupMenuItem<int>, 'Title of latin-wordnet'),
+          );
+          await tapVisible(
+            tester,
+            find.byTooltip('Look up creavit in Title of latin-wordnet').last,
+          );
+          await tapVisible(tester, find.text('[verb] elect'));
+          expect(find.text('Title of latin-wordnet · creo · [verb] elect'), findsOneWidget);
+          expect(requests, hasLength(2));
+        },
+        () => MockClient((request) async {
+          requests.add(request.url.path);
+          if (request.url.path == '/v1/georges') {
+            return http.Response(
+              jsonEncode({
+                'model': 'georges-1843-v1',
+                'source': 'georges-1843',
+                'results': <Json>[],
+              }),
+              200,
+            );
+          }
+          return http.Response(
+            jsonEncode({
+              'model': 'latin-bert-ls-v1',
+              'source': 'lewis-short',
+              'results': [
+                {
+                  'start': 0,
+                  'end': 7,
+                  'text': 'creavit',
+                  'lemma': 'creo',
+                  'key': 'creo',
+                  'section': 'I',
+                  'gap': 0.04,
+                },
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+    },
+  );
+
   testWidgets('Georges abstention opens a local dictionary without another request', (
     tester,
   ) async {

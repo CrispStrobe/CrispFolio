@@ -12,7 +12,7 @@ import '../words/words.dart';
 
 /// The helper returns section identifiers only. Display text always comes from
 /// the installed article. Never accept a shifted or duplicate occurrence.
-List<String> latinBertHints(Pack dictionary, List<Json> tokens, Json response) {
+List<String> latinBertHints(Pack dictionary, List<Json> tokens, Json response, {Pack? wordnet}) {
   if (response['model'] != 'latin-bert-ls-v1' ||
       response['source'] != 'lewis-short' ||
       response['results'] is! List) {
@@ -42,7 +42,18 @@ List<String> latinBertHints(Pack dictionary, List<Json> tokens, Json response) {
       r['key'] as String,
       r['section'] as String,
     );
-    if (heading != null) hints.add('${token['text']} (#${token['position']}) · $heading');
+    if (heading == null) continue;
+    final word = '${token['text']} (#${token['position']})';
+    hints.add('$word · $heading');
+    if (wordnet != null && wordnet.info.id == 'latin-wordnet' && token['pos'] is String) {
+      final entries = latinDictionaryArticles(wordnet, [token['lemma'] as String]);
+      final related = relatedLatinSynset(
+        token['pos'] as String,
+        heading,
+        entries.expand((a) => a.lines).where((l) => l.definition).map((l) => l.text),
+      );
+      if (related != null) hints.add('$word · ${tr('Possible WordNet sense')} · $related');
+    }
   }
   return hints;
 }
@@ -141,6 +152,41 @@ List<GeorgesHint> georgesHints(List<Json> tokens, Json response) {
 Future<List<GeorgesHint>> queryGeorges(String text, List<Json> tokens) async =>
     georgesHints(tokens, await _ask(text, tokens, 'georges'));
 
+enum _Source { georges, lewis, compare }
+
+// Each index can abstain or be unavailable independently. Keep the two
+// rankings distinct and never use a translation to manufacture agreement.
+Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens) async {
+  final lines = <Object>[];
+  try {
+    final hints = await queryGeorges(text, tokens);
+    lines.add(tr('Latin BERT suggestions · Georges 1843'));
+    lines.addAll(hints);
+    if (hints.isEmpty) lines.add(tr('No clear meaning found in Georges.'));
+  } catch (_) {
+    lines.add(tr('Check the local Georges citation index and Latin BERT helper.'));
+  }
+  try {
+    final response = await _ask(text, tokens, 'latin-senses');
+    final dictionary = await shelf.openTransient('lewis-short');
+    Pack? wordnet;
+    if (shelf.has('latin-wordnet')) {
+      try {
+        wordnet = await shelf.openTransient('latin-wordnet');
+      } catch (_) {
+        lines.add('Latin WordNet · ${tr('Could not open the selected dictionary.')}');
+      }
+    }
+    final hints = latinBertHints(dictionary, tokens, response, wordnet: wordnet);
+    lines.add(tr('Latin BERT suggestions · Lewis & Short'));
+    lines.addAll(hints);
+    if (hints.isEmpty) lines.add(tr('No clear section match.'));
+  } catch (_) {
+    lines.add(tr('Check the local Latin BERT helper and Lewis & Short dictionary.'));
+  }
+  return lines;
+}
+
 class LatinBert extends StatefulWidget {
   const LatinBert(this.text, this.tokens, {this.dictionaryMenu, super.key});
   final Widget? dictionaryMenu;
@@ -152,7 +198,8 @@ class LatinBert extends StatefulWidget {
 
 class _LatinBertState extends State<LatinBert> {
   Future<List<Object>>? _future;
-  bool _german = true;
+  _Source _source = _Source.georges;
+  bool get _german => _source == _Source.georges;
 
   Future<void> _open(Uri url) async {
     if (!await launchUrl(url, mode: LaunchMode.externalApplication).catchError((_) => false) &&
@@ -165,11 +212,17 @@ class _LatinBertState extends State<LatinBert> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final english = shelf.has('lewis-short');
-    void run(bool german) => setState(() {
-      _german = german;
-      _future = german
-          ? queryGeorges(widget.text, widget.tokens)
-          : queryLatinBert(widget.text, widget.tokens, () => shelf.openTransient('lewis-short'));
+    void run(_Source source) => setState(() {
+      _source = source;
+      _future = switch (source) {
+        _Source.compare => _compare(shelf, widget.text, widget.tokens),
+        _Source.georges => queryGeorges(widget.text, widget.tokens),
+        _Source.lewis => queryLatinBert(
+          widget.text,
+          widget.tokens,
+          () => shelf.openTransient('lewis-short'),
+        ),
+      };
     });
     final prompt = tr('Send this sentence to local Latin BERT (127.0.0.1)');
     return FutureBuilder<List<Object>>(
@@ -181,12 +234,20 @@ class _LatinBertState extends State<LatinBert> {
             const LinearProgressIndicator()
           else ...[
             if (english)
-              PopupMenuButton<bool>(
+              PopupMenuButton<_Source>(
                 tooltip: prompt,
                 onSelected: run,
-                itemBuilder: (_) => const [
-                  PopupMenuItem(value: true, child: Text('Georges 1843 (DE)')),
-                  PopupMenuItem(value: false, child: Text('Lewis & Short (EN)')),
+                itemBuilder: (_) => [
+                  const PopupMenuItem(value: _Source.georges, child: Text('Georges 1843 (DE)')),
+                  const PopupMenuItem(value: _Source.lewis, child: Text('Lewis & Short (EN)')),
+                  PopupMenuItem(
+                    value: _Source.compare,
+                    child: Text(
+                      shelf.has('latin-wordnet')
+                          ? 'Georges · Lewis & Short · WordNet'
+                          : 'Georges · Lewis & Short',
+                    ),
+                  ),
                 ],
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -197,14 +258,20 @@ class _LatinBertState extends State<LatinBert> {
                 ),
               )
             else
-              TextButton(onPressed: () => run(true), child: Text('$prompt · Georges 1843 (DE)')),
-            if (snapshot.hasData) ...[
-              Text(
-                _german
-                    ? tr('Latin BERT suggestions · Georges 1843')
-                    : tr('Latin BERT suggestions · Lewis & Short'),
-                style: Theme.of(context).textTheme.labelLarge,
+              TextButton(
+                onPressed: () => run(_Source.georges),
+                child: Text('$prompt · Georges 1843 (DE)'),
               ),
+            if (snapshot.hasData) ...[
+              if (_source == _Source.compare && widget.dictionaryMenu != null)
+                widget.dictionaryMenu!,
+              if (_source != _Source.compare)
+                Text(
+                  _german
+                      ? tr('Latin BERT suggestions · Georges 1843')
+                      : tr('Latin BERT suggestions · Lewis & Short'),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               if (snapshot.data!.isEmpty && _german) ...[
                 Text(tr('No clear meaning found in Georges.')),
                 if (widget.dictionaryMenu != null) widget.dictionaryMenu!,

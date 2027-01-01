@@ -40,7 +40,8 @@ final class ArudVerse {
       throw const FormatException('Unexpected crisp-arud line count.');
     }
     return [
-      for (final (i, row) in rows.indexed) ArudVerse._(i + 1, lines[i], _validate(jsonDecode(row))),
+      for (final (i, row) in rows.indexed)
+        ArudVerse._(i + 1, lines[i], _validate(jsonDecode(row))),
     ];
   }
 
@@ -53,7 +54,13 @@ final class ArudVerse {
     }
     final matches = value['matches'];
     final review = value['review'];
-    if (!const {'exact', 'first', 'second', 'both', 'incompatible'}.contains(status) ||
+    if (!const {
+          'exact',
+          'first',
+          'second',
+          'both',
+          'incompatible',
+        }.contains(status) ||
         value['first'] is! String ||
         value['second'] is! String ||
         value['ending'] is! String ||
@@ -64,7 +71,12 @@ final class ArudVerse {
       throw invalid;
     }
     for (final item in matches) {
-      if (item case {'name': String _, 'form': String _, 'first': String _, 'second': String _}) {
+      if (item case {
+        'name': String _,
+        'form': String _,
+        'first': String _,
+        'second': String _,
+      }) {
         continue;
       }
       throw invalid;
@@ -88,7 +100,10 @@ final class ArudVerse {
 /// One invocation per passage. Never passes verse text to a shell or argv.
 final class ArudScanner {
   ArudScanner({String? executable})
-    : executable = executable ?? Platform.environment['CRISP_ARUD_EXECUTABLE'] ?? 'crisp-arud';
+    : executable =
+          executable ??
+          Platform.environment['CRISP_ARUD_EXECUTABLE'] ??
+          'crisp-arud';
   final String executable;
   Process? _process;
   bool _closed = false;
@@ -101,7 +116,9 @@ final class ArudScanner {
   Future<List<ArudVerse>> scan(String text) async {
     if (_closed || _process != null) throw StateError('Scanner unavailable.');
     final input = utf8.encode(text.replaceAll(RegExp(r'\r\n?'), '\n'));
-    if (text.trim().isEmpty || input.length > 65536 || text.contains('\u0000')) {
+    if (text.trim().isEmpty ||
+        input.length > 65536 ||
+        text.contains('\u0000')) {
       throw const FormatException('Provide non-empty text of at most 64 KiB.');
     }
     final process = await Process.start(executable, const []);
@@ -126,7 +143,9 @@ final class ArudScanner {
             const Duration(seconds: 30),
             onTimeout: () {
               process.kill(ProcessSignal.sigkill);
-              throw TimeoutException('crisp-arud exceeded the 30 second limit.');
+              throw TimeoutException(
+                'crisp-arud exceeded the 30 second limit.',
+              );
             },
           );
       if (result.$1 != 0) throw StateError('crisp-arud failed.');
