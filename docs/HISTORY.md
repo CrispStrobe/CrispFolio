@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Redhouse 1890 Turkish–English Lexicon (`redhouse-ota-en`, Tier A public domain OCR candidate).**
+  - Integrated the two Internet Archive OCR parts of Sir James W. Redhouse, *A Turkish and English Lexicon* (Constantinople: A. H. Boyajian for the American Mission; London: Henry Frowde, 1890), part 1 SHA-256 `b08c25af…` (3,822,127 bytes) and part 2 `1da077de…` (4,603,020 bytes).
+  - Added `tool/redhouse.py` (conservative heuristic segmentation of OCR lines into **53,906 candidate entries**, preserving part/line/page and language marker, all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized headword candidates and retain OCR errors) and `tool/redhouse_pack.dart` (9,424,449-byte gzip pack, SHA-256 `5c6ed4f5…`).
+  - Raw OCR parts, candidate JSONL and TEI mirrored at `lexicons/a/redhouse-ota-en/` (HF `d30f4331`); pack `packs/redhouse-ota-en.folio.gz` at HF `1bff991e`. Added catalogue entry `redhouse-ota-en` (language `ota`), aid test, DE/FR titles, matrix/source/plan/audit updates. Not independently collated against the printed scan.
+
 - Added annotation layer import in the CLI and the reader’s [corpus graph](CORPUS_GRAPH.md). Attachments preserve the base edition and check its ID, token count and supplied digest.
 - Reconciled the dictionary catalogues, including the Elementary Lewis identifier alias, direct TEI imports and German and French metadata. Checked published packs against their catalogue IDs and licences.
 

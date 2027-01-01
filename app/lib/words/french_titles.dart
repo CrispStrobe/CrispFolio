@@ -3,6 +3,8 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  'Redhouse Turkish and English Lexicon (OCR, needs review)': 'Lexique turc-anglais de Redhouse (OCR, à vérifier)',
+  'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries': 'Constantinople 1890 · OCR Internet Archive, 53 906 entrées candidates',
   "Latin–German FreeDict Dictionary": "Dictionnaire FreeDict latin–allemand",
   "FreeDict 1.0.3 · 5,500 headwords": "FreeDict 1.0.3 · 5 500 entrées",
   "Latin–English FreeDict Dictionary": "Dictionnaire FreeDict latin–anglais",

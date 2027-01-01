@@ -1,10 +1,5 @@
 name: Publish pinned historical provider OCR
 on:
-  push:
-    branches: [codex/publish-screened-provider-ocr-20270101]
-    paths:
-      - 'tool/publish_historical_provider_ocr.py'
-      - '.github/workflows/publish-historical-provider-ocr.yml'
   workflow_dispatch:
 permissions:
   contents: read

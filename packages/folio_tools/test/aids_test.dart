@@ -164,6 +164,7 @@ void main() {
       ids(_info('tr'), AidKind.dictionary),
       containsAll(['wikt-tr', 'wikt-tr-de', 'freedict-tur-deu', 'freedict-tur-eng']),
     );
+    expect(ids(_info('ota'), AidKind.dictionary), containsAll(['wikt-ota', 'redhouse-ota-en']));
     expect(ids(_info('pi'), AidKind.dictionary), ['wikt-pi']);
     expect(ids(_info('got'), AidKind.dictionary), ['wikt-got']);
     expect(ids(_info('non'), AidKind.dictionary), ['wikt-non']);

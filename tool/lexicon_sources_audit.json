@@ -1449,6 +1449,31 @@
       "pack_sha256": "878bc1a86a2ae5648e30dc7c9b9439f6ad1ff39f4bfa7e172b33d78836c94a58",
       "catalogue_id": "wikt-el-de",
       "articles": 245
+    },
+    {
+      "id": "redhouse-ota-en",
+      "direction": "ota->en",
+      "format": "Internet Archive OCR plain text (two parts) + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/redhouse-a-turkish-and-english-lexicon-1890",
+      "ocr_url": "https://archive.org/details/redhouse-a-turkish-and-english-lexicon-1890",
+      "bytes_part1": 3822127,
+      "sha256_part1": "b08c25afc23ad576da9871d0817021e76732f46d21896dd0b10fb11bfd047666",
+      "bytes_part2": 4603020,
+      "sha256_part2": "1da077dec627e91f97053b9da88ca34ddeb10337f0eb371b737f4dcac7c74ba6",
+      "records": 53906,
+      "entries": 53906,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Sir James W. Redhouse, A Turkish and English Lexicon (Constantinople, 1890), public domain; Internet Archive OCR parts 1-2 preserved verbatim and mirrored with candidate JSONL/TEI under lexicons/a/redhouse-ota-en/. tool/redhouse.py extracts 53,906 heuristic candidate entries marked needs_review; Arabic-script headwords are often garbled by OCR and headwords are romanized candidates; running heads, column fragments and OCR errors remain. Not independently collated. Pack packs/redhouse-ota-en.folio.gz built by tool/redhouse_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "d30f43314af77d4527f38c9c94bbdef135816a6e",
+      "hf_path": "lexicons/a/redhouse-ota-en/",
+      "pack_revision": "1bff991e7208d339f86435fe2d469d0a7c5330fa",
+      "pack_path": "packs/redhouse-ota-en.folio.gz",
+      "pack_bytes": 9424449,
+      "pack_sha256": "5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945",
+      "catalogue_id": "redhouse-ota-en",
+      "articles": 53906
     }
   ],
   "held_or_unclear": [
@@ -1551,10 +1576,10 @@
       "action": "German 1915 Gesenius–Buhl is integrated from the RBT CC BY 4.0 transcription as gesenius-buhl-de (and labelled AI English translation gesenius-buhl-en). Latin lexica (Gesenius 1833, Buxtorf) still require independent OCR/extraction and edition checks."
     },
     {
-      "source": "Zenker (1866-76) Turkish-Arabic-Persian-German and Redhouse (1890) Turkish-English",
+      "source": "Zenker (1866-76) Turkish-Arabic-Persian-German; Redhouse (1890) Turkish-English candidate integrated as redhouse-ota-en",
       "direction": "tr->de / tr->en",
-      "evidence": "Public-domain scans",
-      "action": "Segment scripts/columns; extraction"
+      "evidence": "Public-domain scans; Redhouse OCR parts mirrored as redhouse-ota-en (needs_review); Zenker extraction pending",
+      "action": "Segment scripts/columns for Zenker; review Redhouse OCR candidates against print"
     }
   ]
 }

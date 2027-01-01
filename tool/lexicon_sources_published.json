@@ -1,6 +1,6 @@
 {
-  "revision": "65d3de722b41d53200ce1cef80ee556297eac646",
-  "parent": "f5e1c9974067329c0d8cc9fdcb8244fcb24332fe",
+  "revision": "d30f43314af77d4527f38c9c94bbdef135816a6e",
+  "parent": "48864fb10e05851059da411ab5425f8bbc377f0f",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -246,6 +246,26 @@
     "lexicons/a/jastrow/metadata.json": {
       "bytes": 1835,
       "sha256": "3f526e22a12dc6adc0dbac1a62b876712777c7fbc32584ae9de182ffd5ff1b28"
+    },
+    "lexicons/a/redhouse-ota-en/metadata.json": {
+      "bytes": 2170,
+      "sha256": "d1556b6454ec438b41ebf3d2bae5baf61ba9f952da78ca2d4c35cc231bd48ff0"
+    },
+    "lexicons/a/redhouse-ota-en/redhouse-1890-part1.txt": {
+      "bytes": 3822127,
+      "sha256": "b08c25afc23ad576da9871d0817021e76732f46d21896dd0b10fb11bfd047666"
+    },
+    "lexicons/a/redhouse-ota-en/redhouse-1890-part2.txt": {
+      "bytes": 4603020,
+      "sha256": "1da077dec627e91f97053b9da88ca34ddeb10337f0eb371b737f4dcac7c74ba6"
+    },
+    "lexicons/a/redhouse-ota-en/redhouse-ocr-candidates.jsonl": {
+      "bytes": 25065309,
+      "sha256": "8d97d3fd1e535740a66b2a62c85acaf8f1cd4350cf5c72b87b4570d7d51ea225"
+    },
+    "lexicons/a/redhouse-ota-en/redhouse-ota-en.xml": {
+      "bytes": 19595275,
+      "sha256": "b254aa52c98d44c18a26c775bda498baf12f72d218ad13ce6196145e276b7dfb"
     },
     "lexicons/a/sophocles/README.md": {
       "bytes": 4272,
