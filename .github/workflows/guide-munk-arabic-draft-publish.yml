@@ -1,0 +1,25 @@
+name: Publish Munk Arabic-script Guide draft
+on:
+  push:
+    branches: [corpus/guide-munk-arabic-draft-20270101]
+    paths:
+      - '.github/workflows/guide-munk-arabic-draft-publish.yml'
+      - 'tool/guide_arabic_release/**'
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-hq-etext-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Validate, publish, and read back the text and provenance
+        run: python3 tool/guide_arabic_release/publish.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

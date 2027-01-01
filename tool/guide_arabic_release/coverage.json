@@ -1,0 +1,103 @@
+{
+  "status": "machine-draft",
+  "scope": "all numbered books, introductions, preface and letter in the pinned Munk transcription",
+  "sourceParagraphs": 1454,
+  "draftParagraphs": 1454,
+  "numberedChapters": 178,
+  "models": {
+    "opencode-go/deepseek-v4.1-flash": 1441,
+    "verbatim Munk Hebrew quotation": 4,
+    "independent Munk review": 9
+  },
+  "missing": [],
+  "reviewFlags": {},
+  "flaggedParagraphs": [],
+  "qualitySpotCheck": {
+    "method": "Independent Munk rendering of three length-filtered paragraphs at evenly spaced positions per book. NFC and letters only for character scoring.",
+    "paragraphs": [
+      {
+        "id": "I.11.3",
+        "referenceLetters": 116,
+        "draftEdits": 1,
+        "searchViewEdits": 12
+      },
+      {
+        "id": "I.43.1",
+        "referenceLetters": 85,
+        "draftEdits": 4,
+        "searchViewEdits": 10
+      },
+      {
+        "id": "I.73.5",
+        "referenceLetters": 38,
+        "draftEdits": 0,
+        "searchViewEdits": 5
+      },
+      {
+        "id": "II.intro.26",
+        "referenceLetters": 65,
+        "draftEdits": 1,
+        "searchViewEdits": 5
+      },
+      {
+        "id": "II.18.3",
+        "referenceLetters": 118,
+        "draftEdits": 0,
+        "searchViewEdits": 9
+      },
+      {
+        "id": "II.38.7",
+        "referenceLetters": 59,
+        "draftEdits": 2,
+        "searchViewEdits": 2
+      },
+      {
+        "id": "III.13.1",
+        "referenceLetters": 76,
+        "draftEdits": 1,
+        "searchViewEdits": 5
+      },
+      {
+        "id": "III.41.7",
+        "referenceLetters": 94,
+        "draftEdits": 0,
+        "searchViewEdits": 5
+      },
+      {
+        "id": "III.51.13",
+        "referenceLetters": 55,
+        "draftEdits": 1,
+        "searchViewEdits": 9
+      }
+    ],
+    "totals": {
+      "referenceLetters": 706,
+      "draftEdits": 10,
+      "searchViewEdits": 62
+    }
+  },
+  "derivatives": {
+    "guide-arabic-draft.tei.xml": {
+      "bytes": 1390650,
+      "sha256": "e2035a9c26264668f38b247b01849f6e34684a027343ed890147d9ce8dcec558"
+    },
+    "guide-arabic-draft.txt": {
+      "bytes": 1339446,
+      "sha256": "05d1541b0641ffa883d306527b71734063e7b79a5d41efc379cd66f8093c04a3"
+    }
+  },
+  "numberedChaptersByBook": {
+    "III": 54,
+    "I": 76,
+    "II": 48
+  },
+  "source": {
+    "edition": "Salomon Munk’s Judeo-Arabic edition, via Sefaria",
+    "revision": "84a2cb41a89dd5444d6227a3e72b358062667895",
+    "sha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7"
+  },
+  "contextSource": {
+    "edition": "Ibn Tibbon Hebrew translation, via Sefaria",
+    "sha256": "d89236b734387a40a5d16743a28632c2bb4da4b15e2b73b38f352622bd03c994"
+  }
+}
