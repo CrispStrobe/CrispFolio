@@ -173,6 +173,13 @@ class FolioDataServer {
               '/reuse',
               '/sketch',
               '/appendix',
+              '/graph/profile',
+              '/graph/features',
+              '/graph/values',
+              '/graph/search',
+              '/graph/node',
+              '/graph/traverse',
+              '/graph/aggregate',
               '/client.R',
               '/client.py',
             ],
@@ -202,9 +209,15 @@ class FolioDataServer {
           _ => ContentType('text', 'plain', charset: 'utf-8'),
         };
         res.write(result['output'] as String);
-      } else if (rawFormat == 'csv' && cmdName == 'concordance' && result['csv'] is String) {
+      } else if (rawFormat == 'tsv' && result['tsv'] is String) {
+        res.headers.contentType = ContentType('text', 'tab-separated-values', charset: 'utf-8');
+        res.write(result['tsv'] as String);
+      } else if (rawFormat == 'csv' && result['csv'] is String) {
         res.headers.contentType = ContentType('text', 'csv', charset: 'utf-8');
         res.write(result['csv'] as String);
+      } else if (rawFormat == 'markdown' && result['markdown'] is String) {
+        res.headers.contentType = ContentType('text', 'markdown', charset: 'utf-8');
+        res.write(result['markdown'] as String);
       } else {
         res.headers.contentType = ContentType.json;
         res.write(jsonEncode(result));
@@ -284,6 +297,26 @@ class FolioDataServer {
         final fmt = (qp['format'] ?? 'markdown').trim().toLowerCase();
         final args = withParams('appendix', {'text': 'all', 'format': fmt});
         return ('appendix', args, fmt == 'json' ? null : fmt);
+      case '/graph/profile':
+        final fmt = (qp['format'] ?? 'json').trim().toLowerCase();
+        final args = withParams('profile', {'format': fmt});
+        return ('profile', args, fmt == 'markdown' ? 'markdown' : null);
+      case '/graph/features':
+        return ('features', withParams('features', const {}), null);
+      case '/graph/values':
+        return ('values', withParams('values', const {}), null);
+      case '/graph/search':
+        final fmt = (qp['format'] ?? 'json').trim().toLowerCase();
+        final args = withParams('graph-search', {'format': fmt});
+        return ('graph-search', args, fmt == 'tsv' ? 'tsv' : null);
+      case '/graph/node':
+        return ('node', withParams('node', const {}), null);
+      case '/graph/traverse':
+        return ('traverse', withParams('traverse', const {}), null);
+      case '/graph/aggregate':
+        final fmt = (qp['format'] ?? 'json').trim().toLowerCase();
+        final args = withParams('graph-aggregate', {'format': fmt});
+        return ('graph-aggregate', args, (fmt == 'tsv' || fmt == 'csv') ? fmt : null);
       default:
         return null;
     }
