@@ -76,6 +76,25 @@ class CamenaLexiconsTest(unittest.TestCase):
         self.assertEqual(entries[0]["variants"], ["Land-Schul", "Fürsten-Schul"])
         self.assertIn("Weinrich 1677 · DE SCHOLARUM.", entries[0]["note"])
 
+    def test_parse_div3_head_and_rossi_lonitzer_cleaning(self) -> None:
+        parabolae = """<TEI.2><text><body><div1><div2><head>A</head><pb n="3"/>
+        <div3><head>Abstinentia.</head><p>Vt medici abstinere iubent.</p></div3>
+        </div2></div1></body></text></TEI.2>"""
+        entries = cl.parse_div3_head(ET.fromstring(parabolae), "Lycosthenes_parabolae.xml")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["headword"], "Abstinentia")
+        self.assertIn("Lycosthenes / Erasmus 1602 · A", entries[0]["note"])
+
+        rossi = """<TEI.2><text><body><div1><div2><head>IV. FVLVIVS VRSINVS.</head>
+        <p>Vir clarissimus.</p></div2></div1></body></text></TEI.2>"""
+        r_entries = cl.parse_div2_head(ET.fromstring(rossi), "Rossi_pinacotheca_1.xml")
+        self.assertEqual(r_entries[0]["headword"], "FVLVIVS VRSINVS")
+
+        lon = """<TEI.2><text><body><div1><div2><head>SYCOMORUS. Caput I.</head>
+        <p>Arbor est.</p></div2></div1></body></text></TEI.2>"""
+        l_entries = cl.parse_div2_head(ET.fromstring(lon), "Lonitzer_historia_2.xml")
+        self.assertEqual(l_entries[0]["headword"], "SYCOMORUS")
+
 
 if __name__ == "__main__":
     unittest.main()
