@@ -61,4 +61,27 @@ void main() {
       );
     },
   );
+  test(
+    'inflection supports a lead but cannot create two independent clues',
+    () {
+      const city = '[noun] fortified city walls';
+      expect(relatedLatinSynset('n', 'cities with a wall', [city]), city);
+      expect(relatedLatinSynset('n', 'wall walls', [city]), isNull);
+      expect(
+        relatedLatinSynset('n', 'cities with a wall', [
+          city,
+          '[noun] wall painting',
+        ]),
+        isNull,
+      );
+      expect(
+        relatedLatinSynset('v', 'creates stars', ['[verb] create star']),
+        '[verb] create star',
+      );
+      expect(
+        relatedLatinSynset('n', 'places people', ['[noun] places people']),
+        isNull,
+      );
+    },
+  );
 }
