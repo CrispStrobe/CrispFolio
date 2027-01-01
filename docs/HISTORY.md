@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Crisp Diacritics `Polytonic Gentium 6.109` pin.**
+  - Pinned `Polytonic Gentium 6.109` (`fdbe3e31...` from `CrispStrobe/crisp-diacritics` `c1bdf313` / `v0.3.3`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-2` obligatory partial-word Ancient Greek phonological rules (`οὔ` before punctuation, orthotone `ἔστι(ν)` after `εἰ`/`καί`/`ὡς`, proclitic acutes before unaccented enclitics, paroxytone + disyllabic `ἐστί(ν)`/`εἰσί(ν)` retention, and circumflex/precomposed-accent `Pass 5B-0` recognition; `95.12%` precision across 37 editions, `0` `ss08` / SBLGNT / UD regressions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
+
 - **CAT-09 Guided structured query builder and formula-safe search-result TSV/XLSX export.**
   - Added [`search_export.dart`](../packages/folio_core/lib/src/search_export.dart)
     (`GuidedQuerySpec`, `GuidedQueryTerm`, `expandArabicClitics`, `QueryLayerAudit`,
