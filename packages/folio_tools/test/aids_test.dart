@@ -60,6 +60,10 @@ void main() {
       'camena-kahl-1612',
       'camena-hofmann-nomenclator-1698',
       'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);
@@ -85,6 +89,10 @@ void main() {
       'camena-kahl-1612',
       'camena-hofmann-nomenclator-1698',
       'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);
