@@ -140,4 +140,33 @@ void main() {
     expect(udTokenAt(rooted, 1).head, isNull);
     expect(udTokenAt(rooted, 1).relation, 'root');
   });
+
+  test('evaluateUdPacks and evaluateConllu compute UPOS/UFeats/Lemma/UAS/LAS (DH-33)', () {
+    final goldPack = Pack.open(parseConllu(sampleConllu, info).build());
+    // Exact self-evaluation must yield 100% across all scored layers.
+    final perfect = evaluateUdPacks(goldPack, goldPack);
+    expect(perfect.uposAccuracy, closeTo(1.0, 1e-9));
+    expect(perfect.featsAccuracy, closeTo(1.0, 1e-9));
+    expect(perfect.lemmaAccuracy, closeTo(1.0, 1e-9));
+    expect(perfect.uas, closeTo(1.0, 1e-9));
+    expect(perfect.las, closeTo(1.0, 1e-9));
+    expect(perfect.mismatches, isEmpty);
+    expect(perfect.toMarkdown(), contains('| LAS | 100.00 |'));
+
+    // Perturb one token's POS and relation and verify confusion + mismatch reporting.
+    final predPack = Pack.open(
+      correctTokenAnnotation(goldPack, 1, pos: 'NOUN', relation: 'obl').build(),
+    );
+    final report = evaluateUdPacks(predPack, goldPack);
+    expect(report.uposAccuracy, lessThan(1.0));
+    expect(report.las, lessThan(report.uas));
+    expect(report.uposConfusions, isNotEmpty);
+    expect(report.uposConfusions.first.gold, 'ADJ');
+    expect(report.uposConfusions.first.predicted, 'NOUN');
+    expect(report.mismatches.any((m) => m.field == 'upos'), isTrue);
+    expect(report.mismatches.any((m) => m.field == 'deprel'), isTrue);
+
+    final raw = evaluateConllu(exportConllu(predPack), sampleConllu, language: 'la');
+    expect(raw.uposAccuracy, closeTo(report.uposAccuracy, 1e-6));
+  });
 }

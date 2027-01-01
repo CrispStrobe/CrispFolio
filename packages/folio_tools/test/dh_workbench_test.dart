@@ -344,6 +344,50 @@ void main() {
     });
     expect(kwGraph['total_hits'], 0);
 
+    // DH-33: Offline UD treebank evaluation CLI/MCP command.
+    final ev = await cmd('eval-ud')(folder, {
+      'predicted': 'wit.a',
+      'gold': 'wit.a',
+      'format': 'markdown',
+    });
+    expect((ev['metrics_pct'] as Map)['upos'], 100.0);
+    expect(ev['output'], contains('| UPOS | 100.00 |'));
+
+    // DH-34: 2D TEI cross-tabulation with χ² & Cramér's V via folio aggregate --col-by.
+    final aggCt = await cmd('aggregate')(folder, {
+      'text': 'scope:latin-wits',
+      'tag': '*',
+      'group_by': 'tag',
+      'col_by': 'pack',
+      'format': 'csv',
+    });
+    expect(aggCt['crosstab'], isA<Map<String, Object?>>());
+    expect(aggCt['crosstab_output'], contains('"tag \\ pack"'));
+
+    // DH-35: Felsenstein bootstrap support & witness agreement CSV via folio stemma.
+    final bootRes = await cmd('stemma')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'method': 'nj',
+      'bootstrap': 25,
+      'export': 'agreement-csv',
+    });
+    expect(bootRes['bootstrap'], isA<Map<String, Object?>>());
+    expect(bootRes['output'], contains('witness,"wit.a"'));
+
+    // DH-36: Token-level alignment diff and batch fontium promotion via folio reuse.
+    final reuseAlign = await cmd('reuse')(folder, {
+      'text': 'scope:latin-wits',
+      'mode': 'verbatim',
+      'feature': 'spelling',
+      'min_tokens': 3,
+      'align': 'yes',
+      'promote': 'yes',
+    });
+    final rMatches = (reuseAlign['matches'] as List).cast<Map<String, Object?>>();
+    expect(rMatches, isNotEmpty);
+    expect(rMatches.first['alignment'], isA<List<Object?>>());
+    expect((reuseAlign['promoted_fontium'] as int), greaterThan(0));
+
     await folder.close();
   });
 }

@@ -1315,6 +1315,7 @@ void main() {
         'body': 'Editorial note',
         'token': 0,
       },
+      'eval-ud': {'predicted': 'gnt', 'gold': 'gnt'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},

@@ -686,3 +686,110 @@ List<ReuseMatch> semanticParaphraseMatches(
   out.sort((a, b) => b.score.compareTo(a.score));
   return out.take(limit).toList();
 }
+
+// ---------------------------------------------------------------------------
+// Token-Level Reuse Alignment Diff Inspector (DH-36)
+// ---------------------------------------------------------------------------
+
+/// Alignment relationship between one source token and target token in a reuse match.
+enum ReuseAlignmentKind { exact, normalized, substitution, insertion, deletion }
+
+/// One aligned token pair inside a [ReuseMatch] diff view (`DH-36`).
+typedef AlignedReuseToken = ({String sourceToken, String targetToken, ReuseAlignmentKind kind});
+
+/// Performs global token-level Needleman-Wunsch alignment over the matched spans
+/// of [match] in [source] and [target], classifying each position as `exact`,
+/// `normalized` (same folded/spelling key), `substitution`, `insertion`, or
+/// `deletion` (`DH-36`).
+List<AlignedReuseToken> alignReuseMatch(ReuseMatch match, Pack source, Pack target) {
+  List<String> sliceTokens(Pack p, int start, int end) {
+    final text = p.layer('text')!;
+    final a = start.clamp(0, p.tokenCount);
+    final b = end.clamp(a, p.tokenCount);
+    return [for (var t = a; t < b; t++) text.value(t).trim()].where((s) => s.isNotEmpty).toList();
+  }
+
+  final src = sliceTokens(source, match.sourceStart, match.sourceEnd);
+  final tgt = sliceTokens(target, match.targetStart, match.targetEnd);
+  final m = src.length;
+  final n = tgt.length;
+  if (m == 0 && n == 0) return const [];
+
+  final srcKeys = [for (final s in src) spellingKey(s, source.info.language)];
+  final tgtKeys = [for (final t in tgt) spellingKey(t, target.info.language)];
+
+  // Guard quadratic DP for very long spans.
+  if (m * n > 40000) {
+    final maxLen = math.max(m, n);
+    return [
+      for (var i = 0; i < maxLen; i++)
+        () {
+          final s = i < m ? src[i] : '';
+          final t = i < n ? tgt[i] : '';
+          final kind = s.isEmpty
+              ? ReuseAlignmentKind.insertion
+              : t.isEmpty
+              ? ReuseAlignmentKind.deletion
+              : s == t
+              ? ReuseAlignmentKind.exact
+              : srcKeys[i] == tgtKeys[i]
+              ? ReuseAlignmentKind.normalized
+              : ReuseAlignmentKind.substitution;
+          return (sourceToken: s, targetToken: t, kind: kind);
+        }(),
+    ];
+  }
+
+  const gap = -2;
+  final dp = List.generate(m + 1, (_) => List<int>.filled(n + 1, 0));
+  for (var i = 1; i <= m; i++) {
+    dp[i][0] = i * gap;
+  }
+  for (var j = 1; j <= n; j++) {
+    dp[0][j] = j * gap;
+  }
+  for (var i = 1; i <= m; i++) {
+    for (var j = 1; j <= n; j++) {
+      final sub = src[i - 1] == tgt[j - 1]
+          ? 3
+          : (srcKeys[i - 1].isNotEmpty && srcKeys[i - 1] == tgtKeys[j - 1])
+          ? 2
+          : -1;
+      final diag = dp[i - 1][j - 1] + sub;
+      final del = dp[i - 1][j] + gap;
+      final ins = dp[i][j - 1] + gap;
+      dp[i][j] = math.max(diag, math.max(del, ins));
+    }
+  }
+
+  final out = <AlignedReuseToken>[];
+  var i = m, j = n;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0) {
+      final sub = src[i - 1] == tgt[j - 1]
+          ? 3
+          : (srcKeys[i - 1].isNotEmpty && srcKeys[i - 1] == tgtKeys[j - 1])
+          ? 2
+          : -1;
+      if (dp[i][j] == dp[i - 1][j - 1] + sub) {
+        final kind = src[i - 1] == tgt[j - 1]
+            ? ReuseAlignmentKind.exact
+            : (srcKeys[i - 1].isNotEmpty && srcKeys[i - 1] == tgtKeys[j - 1])
+            ? ReuseAlignmentKind.normalized
+            : ReuseAlignmentKind.substitution;
+        out.add((sourceToken: src[i - 1], targetToken: tgt[j - 1], kind: kind));
+        i--;
+        j--;
+        continue;
+      }
+    }
+    if (i > 0 && dp[i][j] == dp[i - 1][j] + gap) {
+      out.add((sourceToken: src[i - 1], targetToken: '', kind: ReuseAlignmentKind.deletion));
+      i--;
+    } else {
+      out.add((sourceToken: '', targetToken: tgt[j - 1], kind: ReuseAlignmentKind.insertion));
+      j--;
+    }
+  }
+  return out.reversed.toList();
+}

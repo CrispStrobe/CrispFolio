@@ -629,4 +629,31 @@ void main() {
     expect(ed.stream(ApparatusStream.criticus).any((e) => e.body.contains('fecit')), isTrue);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('DH-36: ReusePage expands word-by-word Align diff and batch Records all fontium', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('diff-a', 'Source A', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+      _richLatinPack('diff-b', 'Target B', const [
+        ('1.1', ['in', 'principio', 'fecit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+    ]);
+    final packA = await shelf.open('diff-a');
+    await _pumpPage(tester, shelf, ReusePage(pack: packA));
+
+    expect(find.byKey(const ValueKey('record-all-fontium')), findsOneWidget);
+    final diffBtn = find.text('Align diff');
+    expect(diffBtn, findsWidgets);
+    await tester.tap(diffBtn.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Hide diff'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('record-all-fontium')));
+    await tester.pumpAndSettle();
+    expect(find.text('Recorded'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -48,7 +48,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
   String _teiGroupBy = 'text';
+  String? _teiColBy;
   StructureAggregateResult? _teiAggregate;
+  StructureCrossTab? _teiCrossTab;
   late LexicalRichness _richness;
   AssociationMetric _collocMetric = AssociationMetric.logDice;
   List<CollocationScore> _metricCollocs = const [];
@@ -126,8 +128,19 @@ class _StatisticsPageState extends State<StatisticsPage> {
         groupBy: _teiGroupBy,
         limit: 25,
       );
+      _teiCrossTab = (_teiColBy != null && _teiColBy!.isNotEmpty)
+          ? crossTabulateStructure(
+              [_pack],
+              tag: _structureTag!,
+              rowBy: _teiGroupBy,
+              colBy: _teiColBy!,
+              maxRows: 12,
+              maxCols: 8,
+            )
+          : null;
     } else {
       _teiAggregate = null;
+      _teiCrossTab = null;
     }
     if (widget.hits case final hits?) {
       _telling = _statistics.near(hits);
@@ -527,7 +540,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           _count();
                         }),
                       ),
-                      if (_structureTag != null)
+                      if (_structureTag != null) ...[
                         DropdownMenu<String>(
                           key: ValueKey('group $_teiGroupBy'),
                           label: const Text('Group by'),
@@ -549,8 +562,37 @@ class _StatisticsPageState extends State<StatisticsPage> {
                             });
                           },
                         ),
+                        DropdownMenu<String?>(
+                          key: ValueKey('col $_teiColBy'),
+                          label: const Text('Cross-tab'),
+                          initialSelection: _teiColBy,
+                          requestFocusOnTap: false,
+                          dropdownMenuEntries: const [
+                            DropdownMenuEntry(value: null, label: 'None'),
+                            DropdownMenuEntry(value: 'part', label: 'part'),
+                            DropdownMenuEntry(value: '@type', label: '@type'),
+                            DropdownMenuEntry(value: '@corresp', label: '@corresp'),
+                            DropdownMenuEntry(value: '@who', label: '@who'),
+                            DropdownMenuEntry(value: 'bibl/@corresp', label: 'bibl/@corresp'),
+                          ],
+                          onSelected: (c) => setState(() {
+                            _teiColBy = c;
+                            _count();
+                          }),
+                        ),
+                      ],
                     ],
                   ),
+                  if (_teiCrossTab case final ct? when ct.grandTotal > 0) ...[
+                    const SizedBox(height: 12),
+                    _TeiCrossTabCard(
+                      crossTab: ct,
+                      onCopyCsv: (csv) {
+                        unawaited(Clipboard.setData(ClipboardData(text: csv)));
+                        ShelfScope.of(context).notices.say('Copied TEI cross-tabulation CSV');
+                      },
+                    ),
+                  ],
                   if (_teiAggregate case final agg? when agg.buckets.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     Card(
@@ -1879,4 +1921,86 @@ class _VocabGrowthPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _VocabGrowthPainter old) => old.result != result;
+}
+
+class _TeiCrossTabCard extends StatelessWidget {
+  const _TeiCrossTabCard({required this.crossTab, required this.onCopyCsv});
+
+  final StructureCrossTab crossTab;
+  final ValueChanged<String> onCopyCsv;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Cross-tab <${crossTab.selector}>: ${crossTab.rowBy} × ${crossTab.colBy}',
+                  style: theme.textTheme.titleSmall,
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: const Text('Copy Cross-tab CSV'),
+                  onPressed: () => onCopyCsv(crossTab.toCsv()),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'N=${crossTab.grandTotal} · χ²=${crossTab.chiSquare.toStringAsFixed(2)} '
+              '(df=${crossTab.degreesOfFreedom}) · Cramér\'s V=${crossTab.cramersV.toStringAsFixed(3)}',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: DataTable(
+                columnSpacing: 14,
+                horizontalMargin: 8,
+                columns: [
+                  DataColumn(label: Text(crossTab.rowBy)),
+                  for (final col in crossTab.cols) DataColumn(label: Text(col), numeric: true),
+                  const DataColumn(label: Text('Total'), numeric: true),
+                ],
+                rows: [
+                  for (var r = 0; r < crossTab.rows.length; r++)
+                    DataRow(
+                      cells: [
+                        DataCell(Text(crossTab.rows[r])),
+                        for (var c = 0; c < crossTab.cols.length; c++)
+                          DataCell(
+                            Text(
+                              '${crossTab.counts[r][c]}',
+                              style: crossTab.residuals[r][c].abs() >= 1.96
+                                  ? TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: crossTab.residuals[r][c] > 0
+                                          ? colors.primary
+                                          : colors.error,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                        DataCell(Text('${crossTab.rowTotals[r]}')),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
