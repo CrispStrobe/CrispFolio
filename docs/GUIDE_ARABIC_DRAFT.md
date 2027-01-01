@@ -19,7 +19,7 @@ folio standoff-align --action=fetch --pair=guide-munk-script --revision=c177a38f
 folio read guide-arabic-munk-draft I.32.1 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
 ```
 
-For offline use, import the downloaded alignment with `folio standoff-align --action=import --alignment=@guide-munk-script.align.json.gz`. In the GUI, install Munk’s Judeo-Arabic edition from **Independent Judaica e-texts** and add the supplied `.folio` through **Library → Open files**. Open the two editions side by side. The parallel reader can fetch the published pair or load the file through **Import stand-off alignment**. All 1,454 links were checked against both packs’ native references and resolved in both directions. For example, Munk’s `Part 1.32.1` opens beside the draft’s `I.32.1`.
+For offline use, import the downloaded alignment with `folio standoff-align --action=import --alignment=@guide-munk-script.align.json.gz`. In the GUI, install Munk’s Judeo-Arabic edition from **Independent Judaica e-texts**, add the supplied `.folio` through **Library → Open files**, and open the paired reader link. The parallel reader can fetch the published pair or load the file through **Import stand-off alignment**. All 1,454 links were checked against both packs’ native references and resolved in both directions. For example, Munk’s `Part 1.32.1` opens beside the draft’s `I.32.1`. [Paired reader](https://crispstrobe.github.io/CrispFolio/#/read/guide-arabic-munk-draft,otzar-etext-a.guide-munk-1856-jrb/I.32.1)
 
 ## Reuse the alignment workflow
 
