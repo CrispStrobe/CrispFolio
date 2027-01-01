@@ -423,8 +423,8 @@ void main() {
     }
     expect(withSanskrit, greaterThanOrEqualTo(96));
 
-    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, Scholastic, Indian, Avicennan, Cosmological, and Idealist traditions.
-    expect(concordance.concepts.length, greaterThanOrEqualTo(180));
+    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, Scholastic, Indian, Avicennan, Cosmological, Neoplatonic, Political, and Idealist traditions.
+    expect(concordance.concepts.length, greaterThanOrEqualTo(200));
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
@@ -482,6 +482,23 @@ void main() {
     );
     expect(concordance.lookup('Aufhebung').map((c) => c.id), contains('sublation-aufhebung'));
     expect(concordance.lookup('Zweckmäßigkeit').map((c) => c.id), contains('teleology-telos'));
+    expect(concordance.lookup('στέρησις').map((c) => c.id), contains('privation-steresis'));
+    expect(concordance.lookup('πρόοδος').map((c) => c.id), contains('procession-proodos'));
+    expect(concordance.lookup('ἐπιστροφή').map((c) => c.id), contains('reversion-epistrophe'));
+    expect(concordance.lookup('الهوية').map((c) => c.id), contains('identity-tautotes'));
+    expect(concordance.lookup('الغيرية').map((c) => c.id), contains('difference-heterotes'));
+    expect(concordance.lookup('الحد الأوسط').map((c) => c.id), contains('middle-term-meson'));
+    expect(concordance.lookup('برهان الخلف').map((c) => c.id), contains('reductio-ad-absurdum'));
+    expect(concordance.lookup('المعقول').map((c) => c.id), contains('intelligible-noeton'));
+    expect(concordance.lookup('μεσότης').map((c) => c.id), contains('golden-mean-mesotes'));
+    expect(concordance.lookup('τυραννίς').map((c) => c.id), contains('tyranny-tyrannis'));
+    expect(concordance.lookup('πολιτεία').map((c) => c.id), contains('constitution-politeia'));
+    expect(concordance.lookup('Theodizee').map((c) => c.id), contains('evil-theodicy-malum'));
+    expect(
+      concordance.lookup('प्रत्यभिज्ञा').map((c) => c.id),
+      contains('recognition-anerkennung'),
+    );
+    expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -499,7 +516,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'teleology-telos');
+    expect(fromJson.last.id, 'recognition-anerkennung');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

@@ -1009,6 +1009,36 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Friedrich Nietzsche', 'Friedrich Wilhelm Nietzsche'],
     },
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:ibn-bajja',
+    preferredName: 'Ibn Bājja',
+    floruit: 'c. 1085–1139',
+    aliases: ['Ibn Bajja', 'Avempace', 'Abū Bakr Muḥammad ibn Yaḥyā ibn al-Ṣāʾigh'],
+    scriptVariants: {
+      'ar': ['ابن باجة', 'أبو بكر محمد بن يحيى بن الصائغ'],
+      'la': ['Avempace'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:francisco-suarez',
+    preferredName: 'Francisco Suárez',
+    floruit: '1548–1617',
+    aliases: ['Francisco Suarez', 'Suárez', 'Suarez', 'Franciscus Suarez'],
+    scriptVariants: {
+      'la': ['Franciscus Suarez'],
+      'es': ['Francisco Suárez'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:martin-luther',
+    preferredName: 'Martin Luther',
+    floruit: '1483–1546',
+    aliases: ['Luther', 'Martinus Lutherus'],
+    scriptVariants: {
+      'de': ['Martin Luther'],
+      'la': ['Martinus Lutherus'],
+    },
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).

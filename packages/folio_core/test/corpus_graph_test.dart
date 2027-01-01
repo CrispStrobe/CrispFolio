@@ -1,0 +1,185 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+PackInfo _info(String id) => PackInfo(
+  id: id,
+  title: 'Test Corpus',
+  language: 'hbo',
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'Test',
+  source: 'https://example.org',
+);
+
+void main() {
+  group('CorpusGraph (GRAPH-01)', () {
+    test('encodes overlapping hierarchies, discontinuous clauses, features and edges', () {
+      final pb = PackBuilder(_info('bhsa-sample'));
+      pb.passage('GEN.1.1');
+      final words = ['בְּ', 'רֵאשִׁית', 'בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַ', 'שָּׁמַיִם'];
+      final lemmas = ['ב', 'ראשית', 'ברא', 'אלהים', 'את', 'ה', 'שמים'];
+      final pos = ['prep', 'subs', 'verb', 'subs', 'prep', 'art', 'subs'];
+      for (var i = 0; i < words.length; i++) {
+        pb.token(
+          words[i],
+          after: i == 0 || i == 5 ? '' : ' ',
+          layers: {'lemma': lemmas[i], 'pos': pos[i]},
+        );
+      }
+      pb.passage('GEN.1.2');
+      pb.token('וְ', after: '', layers: {'lemma': 'ו', 'pos': 'conj'});
+      pb.token('הָ', after: '', layers: {'lemma': 'ה', 'pos': 'art'});
+      pb.token('אָרֶץ', after: ' ', layers: {'lemma': 'ארץ', 'pos': 'subs'});
+
+      final gb = CorpusGraphBuilder(
+        slotCount: pb.tokenCount,
+        slotType: 'word',
+        config: {'sectionTypes': 'book,chapter,verse', 'sectionFeatures': 'book,chapter,verse'},
+      );
+      final book = gb.addContiguousNode('book', 0, 10);
+      gb.setNodeFeature('book', book, 'Genesis');
+      final v1 = gb.addContiguousNode('verse', 0, 7);
+      final v2 = gb.addContiguousNode('verse', 7, 10);
+      gb.setIntNodeFeature('verse', v1, 1);
+      gb.setIntNodeFeature('verse', v2, 2);
+
+      // Clause crossing verse boundary (slots 2..8) AND a discontinuous clause (slots 0,1,4,5,6).
+      final crossClause = gb.addContiguousNode('clause', 2, 9);
+      gb.setNodeFeature('typ', crossClause, 'WayX', description: 'Clause type');
+      final discontClause = gb.addNode('clause', [0, 1, 4, 5, 6]);
+      gb.setNodeFeature('typ', discontClause, 'NmCl');
+
+      // Physical layout hierarchy overlapping linguistic clauses.
+      final line1 = gb.addContiguousNode('line', 0, 5);
+      final line2 = gb.addContiguousNode('line', 5, 10);
+      gb.setIntNodeFeature('line_no', line1, 1);
+      gb.setIntNodeFeature('line_no', line2, 2);
+
+      // Directed edges: unlabeled `mother` and valued `dep`.
+      gb.addEdge('mother', crossClause, discontClause, description: 'Clause mother');
+      gb.addEdge('dep', 3, 2, value: 'subj', description: 'Dependency');
+      gb.addEdge('dep', 6, 2, value: 'obj');
+
+      gb.writeTo(pb);
+      final pack = Pack.open(pb.build());
+      expect(pack.hasGraph, isTrue);
+
+      final g = CorpusGraph.of(pack);
+      expect(g.isNative, isTrue);
+      expect(g.slotCount, 10);
+      expect(g.slotType, 'word');
+      expect(g.nodeTypes, containsAll(['word', 'book', 'verse', 'clause', 'line']));
+
+      // Locate clauses via indexed feature lookup.
+      final wayx = g.nodesWithFeature('typ', 'WayX', type: 'clause');
+      final nmcl = g.nodesWithFeature('typ', 'NmCl', type: 'clause');
+      expect(wayx, hasLength(1));
+      expect(nmcl, hasLength(1));
+      final wayxId = wayx.single;
+      final nmclId = nmcl.single;
+
+      expect(g.isContiguous(wayxId), isTrue);
+      expect(g.isDiscontinuous(nmclId), isTrue);
+      expect(g.slotsOf(nmclId), [0, 1, 4, 5, 6]);
+      expect(g.containsSlot(nmclId, 1), isTrue);
+      expect(g.containsSlot(nmclId, 2), isFalse);
+      expect(g.containsSlot(nmclId, 5), isTrue);
+      expect(g.textOf(nmclId), contains(' … '));
+
+      // Overlapping hierarchy checks: wayx crosses verse 1 and verse 2.
+      final v1Nodes = g.nodesWithFeature('verse', '1', type: 'verse');
+      expect(v1Nodes, hasLength(1));
+      expect(g.crossesBoundary(wayxId, v1Nodes.single), isTrue);
+      expect(g.containsNode(v1Nodes.single, nmclId), isTrue);
+
+      // Locality: levUp / levDown.
+      final upFromSlot3 = g.levUp(3);
+      expect(upFromSlot3.map(g.nodeType), containsAll(['book', 'verse', 'clause', 'line']));
+      expect(g.levDown(wayxId, type: 'word'), [2, 3, 4, 5, 6, 7, 8]);
+
+      // Edges (forward + reverse).
+      final mothers = g.edgesOut('mother', wayxId);
+      expect(mothers, hasLength(1));
+      expect(mothers.single.to, nmclId);
+      expect(g.edgesIn('mother', nmclId).single.from, wayxId);
+
+      final depsIntoVerb = g.edgesIn('dep', 2);
+      expect(
+        depsIntoVerb.map((e) => (e.from, e.value)),
+        unorderedEquals([(3, 'subj'), (6, 'obj')]),
+      );
+
+      // PackBuilder.from preserves native graph.* sections verbatim.
+      final rebuilt = Pack.open(PackBuilder.from(pack).build());
+      expect(rebuilt.hasGraph, isTrue);
+      expect(CorpusGraph.of(rebuilt).nodesWithFeature('typ', 'NmCl'), hasLength(1));
+    });
+
+    test('synthesizes virtual CorpusGraph for legacy packs without graph.* sections', () {
+      final pb = PackBuilder(_info('legacy-grc'));
+      pb.passage('JHN.1.1');
+      pb.token(
+        'Ἐν',
+        after: ' ',
+        layers: {'lemma': 'ἐν', 'pos': 'ADP', 'head': '1', 'relation': 'case'},
+      );
+      pb.token(
+        'ἀρχῇ',
+        after: ' ',
+        layers: {'lemma': 'ἀρχή', 'pos': 'NOUN', 'head': '2', 'relation': 'obl'},
+      );
+      pb.token('ἦν', after: ' ', layers: {'lemma': 'εἰμί', 'pos': 'VERB'});
+      pb.annotations.add(Annotation('note', 0, 2, {'text': 'Opening phrase'}));
+
+      final pack = Pack.open(pb.build());
+      expect(pack.hasGraph, isFalse);
+
+      // Binary annotation index works without eagerly decoding all JSON.
+      expect(pack.annotationsInRange(0, 1), hasLength(1));
+      expect(pack.annotationsInRange(2, 3), isEmpty);
+
+      final g = CorpusGraph.of(pack);
+      expect(g.isNative, isFalse);
+      expect(g.nodeTypes, containsAll(['word', 'passage', 'section', 'note']));
+      expect(g.edgesOut('head', 0).single.to, 1);
+      expect(g.edgesOut('head', 0).single.value, 'case');
+      expect(g.nodesWithFeature('lemma', 'ἀρχή'), [1]);
+    });
+
+    test('attaches stand-off GraphOverlay (.folio-layer) without mutating base pack', () {
+      final pb = PackBuilder(_info('base-pd'));
+      pb.passage('1.1');
+      pb.token('In', after: ' ', layers: {'lemma': 'in'});
+      pb.token('principio', after: ' ', layers: {'lemma': 'principium'});
+      pb.token('erat', after: ' ', layers: {'lemma': 'sum'});
+      final base = Pack.open(pb.build());
+
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'discourse-ccbysa',
+          title: 'Discourse Overlay',
+          language: 'la',
+          licence: Licence.parse('CC-BY-SA-4.0'),
+          attribution: 'Overlay Authors',
+          source: 'https://example.org/overlay',
+        ),
+        baseId: 'base-pd',
+        tokenCount: base.tokenCount,
+      );
+      final clause = ob.graph.addContiguousNode('discourse_unit', 0, 3);
+      ob.graph.setNodeFeature('rhetoric', clause, 'exordium');
+      ob.graph.addEdge('focus', clause, 1, value: 'fronted');
+
+      final overlay = GraphOverlay.open(ob.build());
+      expect(overlay.info.licence, Licence.parse('CC-BY-SA-4.0'));
+
+      final merged = CorpusGraph.of(base, overlays: [overlay]);
+      expect(merged.overlays.single.id, 'discourse-ccbysa');
+      expect(merged.nodeTypes, contains('discourse_unit'));
+      final units = merged.nodesWithFeature('rhetoric', 'exordium', type: 'discourse_unit');
+      expect(units, hasLength(1));
+      expect(merged.edgesOut('focus', units.single).single.to, 1);
+      // Base pack remains completely unmodified.
+      expect(CorpusGraph.of(base).nodeTypes, isNot(contains('discourse_unit')));
+    });
+  });
+}
