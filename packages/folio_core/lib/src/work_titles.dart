@@ -748,6 +748,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Defense of Palamedes': ['Testimonia'],
     'Encomium of Helen': ['Testimonium'],
   },
+  'Gottfried Wilhelm Leibniz': {
+    'La Monadologie': ['Monadologie'],
+  },
   'Grattius': {
     'Cynegetica': ['Cynegeticon'],
   },
@@ -914,6 +917,9 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Epitome on Parva naturalia': ['Talḫīṣ kitāb al-ḥāss wa-l-maḥsūs'],
     'Middle Commentary on Prior Analytics': ['Talḫīṣ al-qiyās'],
+  },
+  'Ibn Ṭufayl': {
+    'Ḥayy ibn Yaqẓān': ['حي بن يقظان', 'Hayy ibn Yaqdhan'],
   },
   'Ignatius of Antioch': {
     'Epistulae interpolatae et epistulae suppositiciae (recensio longior) [Sp.]': [

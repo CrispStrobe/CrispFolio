@@ -685,6 +685,102 @@ void main() {
     // John of Damascus: On Holy Images (EN) + Orationes de imaginibus (GRC/LA)
     expect(work('pg94.orationes-de-imaginibus'), same(work('classical-history.pg49917')));
   });
+
+  test('already-hosted HF speculative philosophy texts pair with existing witnesses (PAIR-02)', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Maimonides Guide for the Perplexed: Friedländer EN pairs with JRB, HE, FR, LA
+    expect(
+      work('speculative-philosophy-a.maimonides-guide-friedlander'),
+      same(work('sefaria-classics.guide-for-the-perplexed')),
+    );
+
+    // Leibniz Monadologie: DE pairs with FR La Monadologie
+    expect(
+      work('speculative-philosophy-a.leibniz-monadologie-de'),
+      same(work('french-thought.leibniz-monadologie')),
+    );
+
+    // Ibn Tufayl Hayy ibn Yaqzan: Ockley & Bronnle EN pair with Arabic & 1686 Ashwell EN
+    expect(
+      work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+      same(work('speculative-philosophy-a.ibn-tufayl-hayy-bronnle')),
+    );
+    expect(
+      work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+      same(work('hq-arabic.90463596')),
+    );
+    expect(
+      work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+      same(work('eebo.ibn-tufayl-hayy')),
+    );
+
+    // Plotinus Enneades: Kiefer 1905 DE vols 1-2 pair with Greek & English Enneads
+    expect(
+      work('speculative-philosophy-b.plotinus-enneads-kiefer-1'),
+      same(work('tlg2000.tlg001.1st1k-grc1')),
+    );
+    expect(
+      work('speculative-philosophy-b.plotinus-enneads-kiefer-2'),
+      same(work('tlg2000.tlg001.1st1k-grc1')),
+    );
+
+    // Philo BKV German translations pair with Greek & English originals
+    expect(
+      work('speculative-philosophy-a.philo-de-opificio-mundi-de'),
+      same(work('tlg0018.tlg001.1st1k-grc1')),
+    );
+    expect(
+      work('speculative-philosophy-a.philo-de-abrahamo-de'),
+      same(work('tlg0018.tlg020.1st1k-grc1')),
+    );
+
+    // Pseudo-Dionysius BKV German translations pair with Greek/Latin/English
+    expect(
+      work('speculative-philosophy-a.dionysius-celestial-hierarchy-de'),
+      same(work('wikisource.dionysius-areopagita-de-caelesti-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-a.dionysius-ecclesiastical-hierarchy-de'),
+      same(work('pg3.de-ecclesiastica-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-a.dionysius-ecclesiastical-hierarchy-de'),
+      same(work('scta.dionysiusecclesiastica')),
+    );
+
+    // Origen BKV German translations pair with existing Greek/English
+    expect(
+      work('speculative-philosophy-a.origen-contra-celsum-de'),
+      same(work('tlg2042.tlg001.perseus-grc1')),
+    );
+    expect(
+      work('speculative-philosophy-a.origen-de-principiis-de'),
+      same(work('fathers.origen-first-principles')),
+    );
+
+    // Kant BBAW Latin-German pairs stand together
+    expect(
+      work('speculative-philosophy-b.kant-meditationes-de-igne-la'),
+      same(work('speculative-philosophy-b.kant-meditationes-de-igne-de')),
+    );
+    expect(
+      work('speculative-philosophy-b.kant-nova-dilucidatio-la'),
+      same(work('speculative-philosophy-b.kant-nova-dilucidatio-de')),
+    );
+    expect(
+      work('speculative-philosophy-b.kant-monadologia-physica-la'),
+      same(work('speculative-philosophy-b.kant-monadologia-physica-de')),
+    );
+
+    // Ibn Rushd: Fasl al-maqal & Tahafut al-tahafut Arabic witnesses present
+    expect(work('speculative-philosophy-b.averroes-fasl-ar-ws').author, 'Ibn Rushd');
+    expect(work('speculative-philosophy-b.averroes-tahafut-ar-openiti').author, 'Ibn Rushd');
+    expect(work('speculative-philosophy-a.averroes-poetics-la').author, 'Ibn Rushd');
+  });
 }
 
 /// What a text is, if its title in our sources is wrong.
