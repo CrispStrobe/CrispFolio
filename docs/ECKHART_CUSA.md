@@ -110,3 +110,25 @@ python3 tool/iiif_manuscript_fetch.py --id bav-vat-lat-1086 \
 # Policy guard: refuses --publish-images on BAV or NC witnesses with a permission error
 python3 tool/iiif_manuscript_fetch.py --id bav-vat-lat-1086 --publish-images
 ```
+
+---
+
+## 5. Private Research-Only Vault (Non-Redistributable Assets)
+
+For study-only manuscript folios (such as BAV DigiVatLib `Vat. lat. 1086`, `3899`, `1244`, `1245`), non-commercial manuscript images staged for HTR, and educational/TDM research texts (e.g., Bibliotheca Augustana, `eckhart.de`), CrispFolio provides [`tool/private_research_vault.py`](../tool/private_research_vault.py) targeting a **strictly private** HuggingFace dataset (`cstr/crispfolio-research-private`, `private=true`):
+
+- **Hard Isolation Guard:** Before any commit, the tool refuses `cstr/crispfolio-sources` and verifies via the HuggingFace API that `repo_info.private is True`.
+- **Append-Only Provenance:** Writes `vault_manifest.jsonl`, an immutable `audit/vault-*.json` receipt, and verifies SHA-256 digests on read-back.
+- **Clean Promotion Path:** Restricted scans and non-redistributable reference texts stay strictly inside the private vault and never enter public catalogue builds. Once an independent diplomatic or HTR transcription of a 14th/15th-century public-domain text is produced, that pure-text transcription (with zero restricted images bundled) can be promoted to the public corpus under `CC0-1.0` / `CC-BY-4.0`.
+
+```bash
+# Bootstrap key BAV Eckhart/Cusa folios and research texts into a private HF dataset
+HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
+  --repo cstr/crispfolio-research-private --init --publish bootstrap-eckhart-cusa
+
+# Fetch additional folio batches (e.g., Cusa Sermones Vat. lat. 1244) into the private vault
+HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
+  --repo cstr/crispfolio-research-private --publish \
+  fetch-folios --id bav-vat-lat-1244 --start 1 --end 50 --max-folios 50
+```
+
