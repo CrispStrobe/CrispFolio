@@ -16,6 +16,7 @@ from huggingface_hub.utils import HfHubHTTPError
 ROOT = Path(__file__).parent
 REPO = "cstr/crispfolio-sources"
 PREFIX = "authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/"
+WEISS_PREFIX = "authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/page-clean-20270101/"
 NS = {"t": "http://www.tei-c.org/ns/1.0"}
 PACK = "guide-arabic-munk-draft.folio"
 ALIGNMENT = "guide-munk-script.align.json.gz"
@@ -105,6 +106,15 @@ def main():
         payload = path.read_bytes()
         entry = catalog_entry(path.name.removesuffix(".align.json.gz"), payload)
         alignments[entry["id"]] = (entry, payload)
+    weiss = {}
+    if (ROOT / "weiss-clean").is_dir():
+        for path in sorted((ROOT / "weiss-clean").iterdir()):
+            payload = path.read_bytes()
+            name = path.name
+            if name in {"reading.tei.xml.gz", "ocr-audit.json.gz"}:
+                payload = gzip.decompress(payload)
+                name = name.removesuffix(".gz")
+            weiss[WEISS_PREFIX + name] = payload
 
     def remote(path, revision):
         return Path(hf_hub_download(REPO, path, repo_type="dataset", revision=revision, token=token)).read_bytes()
@@ -119,6 +129,7 @@ def main():
         index["updated"] = max(index["updated"], *(entry["updated"] for entry, _ in alignments.values()))
         index["alignments"] = [entries[key] for key in sorted(entries)]
         uploads = {PREFIX + name: (ROOT / name).read_bytes() for name in FILES}
+        uploads.update(weiss)
         uploads.update({entry["path"]: payload for entry, payload in alignments.values()})
         uploads[INDEX] = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode()
         try:
@@ -130,7 +141,7 @@ def main():
                     CommitOperationAdd(path_in_repo=path, path_or_fileobj=payload)
                     for path, payload in uploads.items()
                 ],
-                commit_message="Publish Munk script-rendering pack and inherited paragraph alignment",
+                commit_message="Publish Guide reading packs, source-page review, and paragraph alignments",
             )
             break
         except HfHubHTTPError as error:
