@@ -36,6 +36,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   String? _selectedId;
   String? _domainFilter;
   String? _languageFilter;
+  String? _scopeId;
   TermReviewStatus? _statusFilter;
   bool _loading = false;
   List<TermAttestation> _extracted = const [];
@@ -52,11 +53,14 @@ class _TerminologyPageState extends State<TerminologyPage> {
   String? _compareLoadedKey;
   int _compareGeneration = 0;
 
+  static const _allCorpusIndexId = '__all__';
+
   bool _indexing = false;
   String? _indexWorkId;
   String? _indexDomainFilter;
   bool _indexLoading = false;
   WorkTermProfile? _workProfile;
+  CorpusTermProfile? _corpusProfile;
   String? _indexLoadedKey;
   int _indexGeneration = 0;
 
@@ -166,20 +170,30 @@ class _TerminologyPageState extends State<TerminologyPage> {
     ];
   }
 
+  Set<String>? _activeScopeEditionIds(Shelf? shelf) {
+    if (_scopeId == null || shelf == null) return null;
+    final scope = shelf.searchScopes.scopeById(_scopeId!);
+    if (scope == null) return null;
+    return scope.resolve(shelf.packs).matchedIds.toSet();
+  }
+
   Future<void> _scan(TermConcept concept, TerminologyConcordance concordance) async {
-    if (_loadedForId == concept.id) return;
+    final scanKey = '${concept.id}|${_scopeId ?? ''}';
+    if (_loadedForId == scanKey) return;
     final generation = ++_scanGeneration;
-    _loadedForId = concept.id;
+    _loadedForId = scanKey;
     setState(() {
       _loading = true;
       _extracted = const [];
     });
     final shelf = ShelfScope.of(context);
+    final allowedIds = _activeScopeEditionIds(shelf);
     final langs = {for (final e in concept.expressions) e.language};
     final found = <TermAttestation>[];
     for (final info in shelf.packs) {
       if (!mounted || _scanGeneration != generation) return;
       if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
+      if (allowedIds != null && !allowedIds.contains(info.id)) continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
           (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
@@ -807,7 +821,41 @@ class _TerminologyPageState extends State<TerminologyPage> {
     setState(() {
       _indexLoading = true;
       _workProfile = null;
+      _corpusProfile = null;
     });
+    final isCorpus = workId == _allCorpusIndexId || workId.startsWith('scope:');
+    if (isCorpus) {
+      final readable = _readablePacks(shelf);
+      final readableIds = {for (final p in readable) p.id};
+      final List<String> targetIds;
+      if (workId == _allCorpusIndexId) {
+        targetIds = [for (final p in readable) p.id];
+      } else {
+        final scope = shelf.searchScopes.scopeById(workId.substring('scope:'.length));
+        targetIds = scope == null
+            ? const []
+            : [
+                for (final id in scope.resolve(shelf.packs).matchedIds)
+                  if (readableIds.contains(id)) id,
+              ];
+      }
+      final packs = <Pack>[];
+      for (final id in targetIds) {
+        if (!mounted || _indexGeneration != generation) return;
+        try {
+          packs.add(await shelf.openTransient(id));
+        } catch (_) {
+          // Ignore packs that fail to open locally.
+        }
+      }
+      if (!mounted || _indexGeneration != generation) return;
+      final corpus = concordance.profileCorpus(packs);
+      setState(() {
+        _corpusProfile = corpus;
+        _indexLoading = false;
+      });
+      return;
+    }
     WorkTermProfile? profile;
     try {
       final pack = await shelf.openTransient(workId);
@@ -839,8 +887,15 @@ class _TerminologyPageState extends State<TerminologyPage> {
         ),
       );
     }
-    final ids = {for (final p in readable) p.id};
-    final workId = ids.contains(_indexWorkId) ? _indexWorkId! : readable.first.id;
+    final scopes = shelf.searchScopes.scopes;
+    final packTitleById = {for (final p in readable) p.id: p.shownTitle};
+    final validIds = <String>{
+      for (final p in readable) p.id,
+      if (readable.length > 1) _allCorpusIndexId,
+      for (final sc in scopes) 'scope:${sc.id}',
+    };
+    final workId = validIds.contains(_indexWorkId) ? _indexWorkId! : readable.first.id;
+    final isCorpus = workId == _allCorpusIndexId || workId.startsWith('scope:');
     final expectedKey = '$workId|${concordance.concepts.length}';
     if (_indexLoadedKey != expectedKey) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -848,22 +903,135 @@ class _TerminologyPageState extends State<TerminologyPage> {
       });
     }
     final loading = _indexLoading || _indexLoadedKey != expectedKey;
-    final profile = _workProfile;
-    final allEntries = profile?.entries ?? const <WorkTermProfileEntry>[];
-    final visible = [
-      for (final e in allEntries)
+    final profile = isCorpus ? null : _workProfile;
+    final corpus = isCorpus ? _corpusProfile : null;
+    final visibleWork = [
+      for (final e in profile?.entries ?? const <WorkTermProfileEntry>[])
         if (_indexDomainFilter == null || e.domain == _indexDomainFilter) e,
     ];
-    final domainEntries = profile == null
-        ? const <MapEntry<String, int>>[]
-        : (profile.domainCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value)));
+    final visibleCorpus = [
+      for (final e in corpus?.entries ?? const <CorpusTermProfileEntry>[])
+        if (_indexDomainFilter == null || e.domain == _indexDomainFilter) e,
+    ];
+    final rawDomainMap = isCorpus
+        ? (corpus?.domainCounts ?? const <String, int>{})
+        : (profile?.domainCounts ?? const <String, int>{});
+    final domainEntries = rawDomainMap.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final coOccurrences = isCorpus
+        ? (corpus?.coOccurrences ?? const <ConceptCoOccurrence>[])
+        : (profile?.coOccurrences ?? const <ConceptCoOccurrence>[]);
+    final hasEntries = isCorpus
+        ? (corpus != null && corpus.entries.isNotEmpty)
+        : (profile != null && profile.entries.isNotEmpty);
+    final visibleCount = isCorpus ? visibleCorpus.length : visibleWork.length;
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
-      itemCount: 1 + (loading ? 0 : visible.length),
+      itemCount: 1 + (loading ? 0 : visibleCount),
       itemBuilder: (context, index) {
         if (index > 0) {
-          final entry = visible[index - 1];
+          if (isCorpus) {
+            final entry = visibleCorpus[index - 1];
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            '${entry.workCount}w · ${entry.totalPassageCount}×',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onPrimaryContainer,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                entry.label,
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                '${entry.domain} · ${entry.languages.join(', ')}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          key: ValueKey('index-inspect-${entry.conceptId}'),
+                          onPressed: () => setState(() {
+                            _indexing = false;
+                            _selectedId = entry.conceptId;
+                            _loadedForId = null;
+                          }),
+                          child: Text(tr('Inspect term')),
+                        ),
+                      ],
+                    ),
+                    if (entry.formsByLanguage.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      for (final kv in entry.formsByLanguage.entries)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 2),
+                          child: Text(
+                            '${kv.key}: ${kv.value.join(' · ')}',
+                            style: readingStyle(context, kv.key, 14),
+                            textDirection: _isRtl(kv.key) ? TextDirection.rtl : TextDirection.ltr,
+                          ),
+                        ),
+                    ],
+                    if (entry.passageCountByEdition.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          for (final kv in entry.passageCountByEdition.entries)
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 320),
+                              child: ActionChip(
+                                key: ValueKey('index-corpus-ed-${entry.conceptId}-${kv.key}'),
+                                visualDensity: VisualDensity.compact,
+                                avatar: const Icon(Icons.menu_book_outlined, size: 14),
+                                label: Text(
+                                  '${packTitleById[kv.key] ?? kv.key} (${kv.value})',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                onPressed: () => setState(() {
+                                  _indexWorkId = kv.key;
+                                  _indexDomainFilter = null;
+                                  _indexLoadedKey = null;
+                                }),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }
+          final entry = visibleWork[index - 1];
           return Card(
             margin: const EdgeInsets.only(bottom: 10),
             child: Padding(
@@ -960,6 +1128,16 @@ class _TerminologyPageState extends State<TerminologyPage> {
               isExpanded: true,
               decoration: InputDecoration(labelText: tr('Edition')),
               items: [
+                if (readable.length > 1)
+                  DropdownMenuItem(
+                    value: _allCorpusIndexId,
+                    child: Text('${tr('All')} (${readable.length})'),
+                  ),
+                for (final sc in scopes)
+                  DropdownMenuItem(
+                    value: 'scope:${sc.id}',
+                    child: Text('Scope: ${sc.name}', overflow: TextOverflow.ellipsis),
+                  ),
                 for (final p in readable)
                   DropdownMenuItem(
                     value: p.id,
@@ -981,7 +1159,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 padding: EdgeInsets.all(24),
                 child: Center(child: CircularProgressIndicator()),
               )
-            else if (profile == null || profile.entries.isEmpty)
+            else if (!hasEntries)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
@@ -994,8 +1172,12 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      '${profile.entries.length} · '
-                      '${profile.passagesWithTerms}/${profile.totalPassages}',
+                      isCorpus
+                          ? '${corpus!.entries.length} · ${corpus.editionIds.length} · '
+                                '${corpus.passagesWithTerms}/${corpus.totalPassages}'
+                                '${corpus.languages.isEmpty ? '' : ' · ${corpus.languages.join(', ')}'}'
+                          : '${profile!.entries.length} · '
+                                '${profile.passagesWithTerms}/${profile.totalPassages}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -1006,7 +1188,13 @@ class _TerminologyPageState extends State<TerminologyPage> {
                     icon: const Icon(Icons.copy, size: 16),
                     label: Text(tr('Copy TSV')),
                     onPressed: () => unawaited(
-                      Clipboard.setData(ClipboardData(text: exportWorkProfileTsv(profile))),
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: isCorpus
+                              ? exportCorpusProfileTsv(corpus!)
+                              : exportWorkProfileTsv(profile!),
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -1039,13 +1227,13 @@ class _TerminologyPageState extends State<TerminologyPage> {
                   ),
                 ),
               ],
-              if (profile.coOccurrences.isNotEmpty) ...[
+              if (coOccurrences.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      for (final (ci, co) in profile.coOccurrences.take(8).indexed) ...[
+                      for (final (ci, co) in coOccurrences.take(8).indexed) ...[
                         if (ci > 0) const SizedBox(width: 6),
                         ActionChip(
                           key: ValueKey('index-cooccur-${co.firstConceptId}-${co.secondConceptId}'),
@@ -1080,19 +1268,21 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final concordance = _activeConcordance(context);
     final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
-    if (!_comparing &&
-        !_studying &&
-        !_indexing &&
-        selected != null &&
-        _loadedForId != selected.id) {
+    final scanKey = selected == null ? null : '${selected.id}|${_scopeId ?? ''}';
+    final scopes = shelf?.searchScopes.scopes ?? const <SearchScope>[];
+    final allowedIds = _activeScopeEditionIds(shelf);
+    if (!_comparing && !_studying && !_indexing && selected != null && _loadedForId != scanKey) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_scan(selected, concordance));
       });
     }
     final recorded = selected == null
         ? const <TermAttestation>[]
-        : concordance.attestationsFor(selected.id);
-    final extracted = selected != null && _loadedForId == selected.id
+        : [
+            for (final r in concordance.attestationsFor(selected.id))
+              if (allowedIds == null || allowedIds.contains(r.editionId)) r,
+          ];
+    final extracted = selected != null && _loadedForId == scanKey
         ? _extracted
         : const <TermAttestation>[];
     final recordedKeys = <(String, String)>{for (final r in recorded) (r.editionId, r.ref)};
@@ -1109,7 +1299,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 (a.language.startsWith('jrb') && _languageFilter == 'ar')))
           a,
     ];
-    final loading = _loading || (selected != null && _loadedForId != selected.id);
+    final loading = _loading || (selected != null && _loadedForId != scanKey);
     final showCards = selected != null && !loading && attestations.isNotEmpty;
     final domains = concordance.domains;
     final isCustom =
@@ -1415,6 +1605,39 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                       const SizedBox(height: 12),
                       Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
+                      if (scopes.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            FilterChip(
+                              key: const ValueKey('terminology-scope-all'),
+                              visualDensity: VisualDensity.compact,
+                              label: Text(tr('All')),
+                              selected: _scopeId == null,
+                              onSelected: (_) => setState(() {
+                                _scopeId = null;
+                                _loadedForId = null;
+                              }),
+                            ),
+                            for (final sc in scopes)
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 320),
+                                child: FilterChip(
+                                  key: ValueKey('terminology-scope-${sc.id}'),
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text('Scope: ${sc.name}', overflow: TextOverflow.ellipsis),
+                                  selected: _scopeId == sc.id,
+                                  onSelected: (on) => setState(() {
+                                    _scopeId = on ? sc.id : null;
+                                    _loadedForId = null;
+                                  }),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                       if (allAttestations.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         Wrap(

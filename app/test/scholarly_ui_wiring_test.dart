@@ -1122,4 +1122,210 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'CAT-10: PassageDetails Research variants dialog seeds terms, edits synonyms, and labels unreviewed retrieval candidates',
+    (tester) async {
+      final sourceBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat10-ui-source',
+          title: 'De anima (source)',
+          author: 'Source Author',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test corpus',
+          source: 'https://example.org/src',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      sourceBuilder
+        ..passage('1.1')
+        ..token('soul', after: ' ')
+        ..token('governs', after: ' ')
+        ..token('body', after: ' ')
+        ..token('through', after: ' ')
+        ..token('reason');
+
+      final witnessBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat10-ui-witness',
+          title: 'Treatise on the Mind (witness)',
+          author: 'Later Witness',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test corpus',
+          source: 'https://example.org/wit',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      witnessBuilder
+        ..passage('2.4')
+        ..token('The', after: ' ')
+        ..token('spirit', after: ' ')
+        ..token('directs', after: ' ')
+        ..token('the', after: ' ')
+        ..token('body', after: ' ')
+        ..token('by', after: ' ')
+        ..token('intellect');
+
+      final shelf = await shelfWith([ImportResult(sourceBuilder), ImportResult(witnessBuilder)]);
+      addTearDown(shelf.dispose);
+      final sourcePack = await shelf.open('cat10-ui-source');
+
+      tester.view
+        ..physicalSize = const Size(960, 960)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('cat10-dialog'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(sourcePack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final researchButton = find.byTooltip('Research variants');
+      if (researchButton.evaluate().isNotEmpty) {
+        await tester.tap(researchButton.first);
+      } else {
+        await tester.tap(find.byTooltip('Passage actions').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Research variants'));
+      }
+      await tester.pumpAndSettle();
+
+      // Seeded term 0 should start with "soul"; add synonym "spirit".
+      expect(find.byKey(const ValueKey('variant-term-input-0')), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('variant-term-input-0')), 'soul, spirit');
+      await tester.enterText(
+        find.byKey(const ValueKey('variant-term-input-1')),
+        'governs, directs',
+      );
+      await tester.pumpAndSettle();
+
+      // Run variant passage search across installed editions.
+      await tester.tap(find.byKey(const ValueKey('variant-run-search')));
+      await tester.pumpAndSettle();
+
+      // Verify explicit unreviewed-candidate notice and witness hit.
+      expect(find.byKey(const ValueKey('variant-candidate-notice')), findsOneWidget);
+      expect(find.textContaining('not proven textual variants or dependence'), findsOneWidget);
+      expect(find.textContaining('Treatise on the Mind (witness)'), findsWidgets);
+      expect(find.textContaining('2.4'), findsWidgets);
+      expect(find.byKey(const ValueKey('variant-open-0')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-04: AuthorPage and WorkPage display measured author and edition dossiers with source IDs and deep links',
+    (tester) async {
+      final origInfo = PackInfo(
+        id: 'aristotle-metaph-grc-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'grc',
+        edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+        licence: Licence.parse('CC-BY-4.0'),
+        attribution: 'Perseus',
+        source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+        revision: 'v2026',
+        notes: const ['Reviewed Greek witness'],
+      );
+      final origBuilder = PackBuilder(origInfo)
+        ..passage('1.1')
+        ..token('πάντες', after: ' ')
+        ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trInfo = PackInfo(
+        id: 'aristotle-metaph-en-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'en',
+        translator: 'W. D. Ross',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Ross 1924',
+        source: 'https://archive.org/details/aristotlesmetaph00aris',
+      );
+
+      final shelf = await shelfWith([ImportResult(origBuilder)]);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        CorpusText.single(
+          CatalogueEntry(0.1, () => origInfo, (_, _) async => throw UnimplementedError()),
+        ),
+        CorpusText.single(
+          CatalogueEntry(0.1, () => trInfo, (_, _) async => throw UnimplementedError()),
+        ),
+      ]);
+      final authorGroup = corpus.authors.single;
+      final work = authorGroup.works.single;
+
+      tester.view
+        ..physicalSize = const Size(1000, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: AuthorPage(authorGroup)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('author-dossier-card')), findsOneWidget);
+      await tester.tap(find.text('Author dossier'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Distinct works: 1'), findsOneWidget);
+      expect(find.textContaining('Originals: 1'), findsOneWidget);
+      expect(find.textContaining('Translations: 1'), findsOneWidget);
+      expect(find.textContaining('Measured tokens: 2'), findsOneWidget);
+      expect(find.textContaining('Partial'), findsOneWidget);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(work)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('edition-dossier-card')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('edition-dossier-card')), findsOneWidget);
+      await tester.ensureVisible(find.text('Edition dossier'));
+      await tester.tap(find.text('Edition dossier'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('cts:urn:cts:greekLit:tlg0086.tlg025.perseus-grc2'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Source release: v2026'), findsOneWidget);
+      expect(find.textContaining('Printed pages: 1'), findsOneWidget);
+      expect(find.textContaining('Not installed'), findsWidgets);
+      expect(find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

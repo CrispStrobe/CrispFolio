@@ -423,8 +423,8 @@ void main() {
     }
     expect(withSanskrit, greaterThanOrEqualTo(96));
 
-    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, Scholastic, and Indian traditions.
-    expect(concordance.concepts.length, greaterThanOrEqualTo(160));
+    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, Scholastic, Indian, Avicennan, Cosmological, Neoplatonic, Political, and Idealist traditions.
+    expect(concordance.concepts.length, greaterThanOrEqualTo(200));
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
@@ -466,6 +466,39 @@ void main() {
     expect(concordance.lookup('التكليف').map((c) => c.id), contains('commandment-entole'));
     expect(concordance.lookup('श्रुति').map((c) => c.id), contains('revelation-apokalypsis'));
     expect(concordance.lookup('Menschenwürde').map((c) => c.id), contains('dignity-dignitas'));
+    expect(
+      concordance.lookup('الحس المشترك').map((c) => c.id),
+      contains('common-sense-koine-aisthesis'),
+    );
+    expect(concordance.lookup('القوة الوهمية').map((c) => c.id), contains('estimation-wahm'));
+    expect(concordance.lookup('التصور').map((c) => c.id), contains('conceiving-tasawwur'));
+    expect(concordance.lookup('التصديق').map((c) => c.id), contains('assent-tasdiq'));
+    expect(concordance.lookup('الفلك').map((c) => c.id), contains('celestial-sphere-sphaira'));
+    expect(concordance.lookup('ἀκρασία').map((c) => c.id), contains('incontinence-akrasia'));
+    expect(concordance.lookup('θεωρία').map((c) => c.id), contains('contemplation-theoria'));
+    expect(
+      concordance.lookup('Vorstellung').map((c) => c.id),
+      contains('representation-vorstellung'),
+    );
+    expect(concordance.lookup('Aufhebung').map((c) => c.id), contains('sublation-aufhebung'));
+    expect(concordance.lookup('Zweckmäßigkeit').map((c) => c.id), contains('teleology-telos'));
+    expect(concordance.lookup('στέρησις').map((c) => c.id), contains('privation-steresis'));
+    expect(concordance.lookup('πρόοδος').map((c) => c.id), contains('procession-proodos'));
+    expect(concordance.lookup('ἐπιστροφή').map((c) => c.id), contains('reversion-epistrophe'));
+    expect(concordance.lookup('الهوية').map((c) => c.id), contains('identity-tautotes'));
+    expect(concordance.lookup('الغيرية').map((c) => c.id), contains('difference-heterotes'));
+    expect(concordance.lookup('الحد الأوسط').map((c) => c.id), contains('middle-term-meson'));
+    expect(concordance.lookup('برهان الخلف').map((c) => c.id), contains('reductio-ad-absurdum'));
+    expect(concordance.lookup('المعقول').map((c) => c.id), contains('intelligible-noeton'));
+    expect(concordance.lookup('μεσότης').map((c) => c.id), contains('golden-mean-mesotes'));
+    expect(concordance.lookup('τυραννίς').map((c) => c.id), contains('tyranny-tyrannis'));
+    expect(concordance.lookup('πολιτεία').map((c) => c.id), contains('constitution-politeia'));
+    expect(concordance.lookup('Theodizee').map((c) => c.id), contains('evil-theodicy-malum'));
+    expect(
+      concordance.lookup('प्रत्यभिज्ञा').map((c) => c.id),
+      contains('recognition-anerkennung'),
+    );
+    expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -483,7 +516,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'dignity-dignitas');
+    expect(fromJson.last.id, 'recognition-anerkennung');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -567,7 +600,8 @@ void main() {
           ..token('ἀρετή', after: ' ')
           ..token('καὶ', after: ' ')
           ..token('εὐδαιμονία');
-    final grcProfile = concordance.profileWork(Pack.open(grcWorkBuilder.build()));
+    final grcWork = Pack.open(grcWorkBuilder.build());
+    final grcProfile = concordance.profileWork(grcWork);
     final cmp = compareWorkProfiles(profile, grcProfile);
     expect(cmp.shared.map((s) => s.conceptId), contains('virtue-arete'));
     expect(cmp.onlyInFirst.map((e) => e.conceptId), contains('justice-dikaiosyne'));
@@ -577,6 +611,24 @@ void main() {
     expect(cmpTsv, startsWith('status\tconcept_id\tlabel\tdomain\t'));
     expect(cmpTsv, contains('shared\tvirtue-arete\t'));
     expect(cmpTsv, contains('only_second\thappiness-eudaimonia\t'));
+
+    // Cross-corpus subcorpus concept profile across German + Greek works (`SCH-03 × CAT-07`).
+    final corpus = concordance.profileCorpus([deWork, grcWork]);
+    expect(corpus.editionIds, ['eth-work', 'eth-grc']);
+    expect(corpus.languages, containsAll(['de', 'grc']));
+    expect(corpus.totalPassages, 4);
+    expect(corpus.passagesWithTerms, 3);
+    expect(corpus.entries.first.conceptId, 'virtue-arete');
+    expect(corpus.entries.first.workCount, 2);
+    expect(corpus.entries.first.totalPassageCount, 3);
+    expect(corpus.entries.first.languages, containsAll(['de', 'grc']));
+    expect(corpus.coOccurrences, isNotEmpty);
+    final corpusTsv = exportCorpusProfileTsv(corpus);
+    expect(
+      corpusTsv,
+      startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+    );
+    expect(corpusTsv, contains('virtue-arete\tVirtue / Excellence\tEthics\t2\t3\t'));
   });
 
   test(

@@ -1355,6 +1355,8 @@ void main() {
       'scopes': {'action': 'list'},
       'arabic-names': {'nasab': 'ibn Rushd'},
       'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
+      'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
+      'dossier': {'text': 'gnt'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3011,6 +3013,28 @@ void main() {
       expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
       expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
+      // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
+      final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
+      final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
+      expect(corpusMap['editionCount'], 2);
+      expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
+      expect(
+        cmd.show(corpusRes),
+        startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+      );
+      expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+
+      final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
+      final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
+      expect(scopedCorpus['editionIds'], ['ethics-de']);
+      expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
+      expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
+      final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
+        (c) => c['id'] == 'virtue-arete',
+      );
+      final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
+      expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
+
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
         'domain': 'Ethics',
@@ -3563,6 +3587,109 @@ void main() {
       expect(xlsxRes['truncated'], isFalse);
       final bytes = base64Decode(xlsxRes['xlsxBase64']! as String);
       expect(bytes.sublist(0, 4), [0x50, 0x4B, 0x03, 0x04]);
+    },
+  );
+
+  test(
+    'CAT-10 variant-passages CLI/MCP ranks synonym/clitic retrieval candidates with exact spans and non-dependence notice',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ghazali-var-cli',
+                title: 'Tahafut al-Falasifa',
+                author: 'Al-Ghazali',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('4.2')
+            ..token('الضروري', after: ' ')
+            ..token('بالوجود', after: ' ')
+            ..token('واحد', after: ' ')
+            ..token('بذاته', after: '');
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'variant-passages');
+      expect(cmd.tool, 'research_variant_passages');
+
+      final res = await cmd(lib, {
+        'text': 'all',
+        'required': 'واجب|ضروري;وجود',
+        'optional': 'واحد;شريك',
+        'min_coverage': 50,
+        'window': 10,
+      });
+      final hits = (res['candidates']! as List).cast<Json>();
+      expect(hits, hasLength(1));
+      expect(hits.single['editionId'], 'ghazali-var-cli');
+      expect(hits.single['ref'], '4.2');
+      expect(hits.single['status'], 'candidate');
+      expect(cmd.show(res), contains('not a proven textual variant'));
+    },
+  );
+
+  test(
+    'CAT-04 dossier CLI/MCP separates source IDs, preserves calendar, and aggregates works without double-counting',
+    () async {
+      final origBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-grc-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'grc',
+                edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Perseus',
+                source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+                revision: 'v2026',
+              ),
+            )
+            ..passage('1.1')
+            ..token('πάντες', after: ' ')
+            ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-en-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'en',
+                translator: 'W. D. Ross',
+                licence: Licence.parse('LicenseRef-Public-Domain'),
+                attribution: 'Ross 1924',
+                source: 'https://archive.org/details/aristotlesmetaph00aris',
+              ),
+            )
+            ..passage('1.1')
+            ..token('All', after: ' ')
+            ..token('men', after: '.');
+
+      final lib = MemoryLibrary([Pack.open(origBuilder.build()), Pack.open(trBuilder.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'dossier');
+      final res = await cmd(lib, {'text': 'aristotle-metaph-grc-cli'});
+      final ed = res['editionDossier']! as Json;
+      final auth = res['authorDossier']! as Json;
+      final agg = auth['aggregation']! as Json;
+
+      expect(ed['packId'], 'aristotle-metaph-grc-cli');
+      expect((ed['verifiedSourceIds'] as List).first, containsPair('scheme', 'cts'));
+      expect((ed['imprint']! as Json)['publicationDate'], '1924 CE');
+      expect((ed['metrics']! as Json)['tokenCount'], 2);
+      expect((ed['metrics']! as Json)['printedPageCount'], 1);
+      expect(ed['deepLink'], '/read/aristotle-metaph-grc-cli');
+
+      expect(auth['authorId'], 'author:aristotle');
+      expect(agg['distinctWorkCount'], 1);
+      expect(agg['originalEditionCount'], 1);
+      expect(agg['translationEditionCount'], 1);
+      expect(agg['measuredTokenCount'], 4);
+      expect(cmd.show(res), contains('1 distinct work(s)'));
     },
   );
 }
