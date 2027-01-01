@@ -175,6 +175,42 @@
           "sha256": "15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13"
         }
       ]
+    },
+    {
+      "revision": "ee76751293c94a1b70d047a88e039b386bbcb6fc",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53139522434",
+      "files": [
+        {
+          "path": "packs/camena-pena-lobel-1571.folio.gz",
+          "bytes": 2217455,
+          "sha256": "15ebd4fb35a127bfee89c6e1c57ceb1ea1ff519675870d5a2fccb82bde2a1553"
+        },
+        {
+          "path": "packs/camena-giovio-1596.folio.gz",
+          "bytes": 1653828,
+          "sha256": "8ec5ab00457f7a557c67adbce16bc91ed926548490b404f8b3df9515f7daa5ad"
+        },
+        {
+          "path": "packs/camena-lycosthenes-parabolae-1602.folio.gz",
+          "bytes": 554738,
+          "sha256": "f3aac0a67e1a664b0501860a3492055e96898ac0bdd5d524449b1d6c759636ed"
+        },
+        {
+          "path": "packs/camena-rossi-1645.folio.gz",
+          "bytes": 2056084,
+          "sha256": "89e2d682e247256e8f5ee6494d67e23ed295dd9b5c319a0577d21a6088544710"
+        },
+        {
+          "path": "packs/camena-lonitzer-1551.folio.gz",
+          "bytes": 588858,
+          "sha256": "9ef58b9160946c513b80aad0cbf7afd68d01efcd41937a9694d844115b20be75"
+        },
+        {
+          "path": "packs/camena-cartari-1581.folio.gz",
+          "bytes": 867270,
+          "sha256": "78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb"
+        }
+      ]
     }
   ]
 }

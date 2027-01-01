@@ -400,6 +400,142 @@ DICTIONARIES: dict[str, dict] = {
             "Complete A–Z topical encyclopedia of classical Greek and Latin apophthegms (loci communes); embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.",
         ],
     },
+    "camena-pena-lobel-1571": {
+        "title": "Stirpium Adversaria Nova · Botanical Lexicon (Pena & L’Obel, 1571)",
+        "author": "Pierre Pena; Matthias de L’Obel",
+        "edition": "London 1571 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Pierre Pena and Matthias de L’Obel, Stirpium Adversaria Nova (London: Thomas "
+            "Purfoot, 1571). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/pena.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Pena_adversaria_1.xml",
+            "camena/thesaurus/Pena_adversaria_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Renaissance botanical and pharmacological Latin/Greek plant encyclopedia referencing Dioscorides and classical naturalists; embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.",
+        ],
+    },
+    "camena-giovio-1596": {
+        "title": "Elogia Virorum Illustrium (Paolo Giovio, 1596)",
+        "author": "Paolo Giovio (Paulus Iovius)",
+        "edition": "Basel 1596 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Paolo Giovio, Elogia Virorum Bellica Virtute et Litteris Illustrium (Basel: "
+            "Petrus Perna, 1596). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/giovio.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Giovio_elogia_1.xml",
+            "camena/thesaurus/Giovio_elogia_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Renaissance biographical lexicon and verse elogia of scholars, philosophers, poets, and military leaders.",
+        ],
+    },
+    "camena-lycosthenes-parabolae-1602": {
+        "title": "Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)",
+        "author": "Desiderius Erasmus; Conrad Lycosthenes",
+        "edition": "Geneva 1602 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Desiderius Erasmus and Conrad Lycosthenes, Parabolae sive Similitudines "
+            "(Geneva: Iacobus Stoer, 1602). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/lycosthenes.html",
+        "parser": "div3_head",
+        "files": [
+            "camena/thesaurus/Lycosthenes_parabolae.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z topical encyclopedia of classical similes and comparisons gathered from Plutarch, Seneca, Pliny, and Aristotle by Erasmus and arranged alphabetically by Lycosthenes.",
+        ],
+    },
+    "camena-rossi-1645": {
+        "title": "Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)",
+        "author": "Gian Vittorio Rossi (Ianus Nicius Erythraeus)",
+        "edition": "Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Gian Vittorio Rossi (Ianus Nicius Erythraeus), Pinacotheca Imaginum Illustrium "
+            "(Amsterdam: Jodocus Kalcovius, 1645). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/rossi.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Rossi_pinacotheca_1.xml",
+            "camena/thesaurus/Rossi_pinacotheca_2.xml",
+            "camena/thesaurus/Rossi_pinacotheca_3.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Three-part biographical lexicon of 16th- and 17th-century European scholars, jurists, poets, and theologians.",
+        ],
+    },
+    "camena-lonitzer-1551": {
+        "title": "Naturalis Historiae Opus Novum · Herbal & Naturalia (Lonitzer, 1551)",
+        "author": "Adam Lonitzer (Adamus Lonicerus)",
+        "edition": "Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Adam Lonitzer, Naturalis Historiae Opus Novum (Frankfurt am Main: Christian "
+            "Egenolph, 1551). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/lonitzer.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Lonitzer_historia_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Early modern Latin herbal and natural-history reference lexicon covering trees, plants, and medicinal properties.",
+        ],
+    },
+    "camena-cartari-1581": {
+        "title": "Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)",
+        "author": "Vincenzo Cartari (tr. Antoine du Verdier)",
+        "edition": "Lyon 1581 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Vincenzo Cartari, Imagines Deorum qui ab Antiquis Colebantur (Lyon: Barthélemy "
+            "Honorat, 1581). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/cartari.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Cartari_imagines.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Renaissance mythographical reference encyclopedia on classical deities, rites, and iconography.",
+        ],
+    },
 }
 
 # --- CAMENA TLG Greek Beta Code decoder ---
@@ -812,7 +948,7 @@ def _div_body_parts(div: ET.Element) -> list[str]:
 
 
 def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
-    """Parse <div2 type='section'> entries with <head> headwords (Tixier, Manuzio/Erasmus Adagia)."""
+    """Parse <div2 type='section'> entries with <head> headwords."""
     entries: list[dict] = []
     body = root.find(".//body")
     if body is None:
@@ -821,6 +957,16 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
         work_tag = "Tixier 1607"
     elif "Lycosthenes" in filename:
         work_tag = "Lycosthenes 1602"
+    elif "Pena" in filename:
+        work_tag = "Pena & L’Obel 1571"
+    elif "Giovio" in filename:
+        work_tag = "Giovio 1596"
+    elif "Rossi" in filename:
+        work_tag = "Rossi 1645"
+    elif "Lonitzer" in filename:
+        work_tag = "Lonitzer 1551"
+    elif "Cartari" in filename:
+        work_tag = "Cartari 1581"
     else:
         work_tag = "Erasmus / Manuzio 1603"
     page = ""
@@ -833,7 +979,12 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
             if head_el is None:
                 continue
             raw_head = elem_text(head_el)
-            head, label = clean_headword(raw_head)
+            cleaned_raw = raw_head
+            if "Rossi" in filename:
+                cleaned_raw = re.sub(r"^[IVXLCDM]+\.\s+", "", cleaned_raw)
+            elif "Lonitzer" in filename:
+                cleaned_raw = re.sub(r"\.\s*Caput\s+[IVXLCDM0-9]+\.?$", "", cleaned_raw, flags=re.I)
+            head, label = clean_headword(cleaned_raw)
             if not head or len(head) > 160:
                 continue
             parts = _div_body_parts(el)
@@ -846,6 +997,44 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
                 "parts": parts,
                 "note": f"{work_tag} · {filename}" + (f" · p. {page}" if page else ""),
             })
+    return entries
+
+
+def parse_div3_head(root: ET.Element, filename: str) -> list[dict]:
+    """Parse <div3> entries with <head> headwords under letter/topic <div2> sections."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    work_tag = "Lycosthenes / Erasmus 1602" if "Lycosthenes" in filename else filename
+    page = ""
+    for div2 in body.findall(".//div2"):
+        sec_el = div2.find("head")
+        sec = elem_text(sec_el) if sec_el is not None else ""
+        for el in div2.iter():
+            tag = el.tag.split("}")[-1]
+            if tag == "pb" and el.get("n"):
+                page = el.get("n", "")
+            elif tag == "div3":
+                head_el = el.find("head")
+                if head_el is None:
+                    continue
+                head, label = clean_headword(elem_text(head_el))
+                if not head or len(head) > 160:
+                    continue
+                parts = _div_body_parts(el)
+                if not parts:
+                    continue
+                note = f"{work_tag} · {sec}" if sec else f"{work_tag} · {filename}"
+                if page:
+                    note += f" · p. {page}"
+                entries.append({
+                    "headword": head,
+                    "label": label,
+                    "variants": [],
+                    "parts": parts,
+                    "note": note,
+                })
     return entries
 
 
@@ -920,6 +1109,7 @@ PARSERS = {
     "hofmann_nomenclator": parse_hofmann_nomenclator,
     "ducange_camena": parse_ducange_camena,
     "div2_head": parse_div2_head,
+    "div3_head": parse_div3_head,
     "weinrich_div3": parse_weinrich_div3,
 }
 

@@ -45,6 +45,8 @@ const _classicalLexicaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
 const _camenaWave3Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9eb986adb30da9dda330e79185d0fd28bc996975/packs';
+const _camenaWave4Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ee76751293c94a1b70d047a88e039b386bbcb6fc/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1624,4 +1626,166 @@ final _camenaLycosthenes1602 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave3Packs,
   madeSha256: '15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13',
+);
+
+final _camenaPenaLobel1571 = CatalogueEntry.made(
+  2.2,
+  () => PackInfo(
+    id: 'camena-pena-lobel-1571',
+    title: 'Stirpium Adversaria Nova · Botanical Lexicon (Pena & L’Obel, 1571)',
+    author: 'Pierre Pena; Matthias de L’Obel',
+    edition: 'London 1571 · CAMENA TEI (CC BY-SA 4.0) · 1,248 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Pierre Pena and Matthias de L’Obel, Stirpium Adversaria Nova (London: Thomas '
+        'Purfoot, 1571). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/pena.html',
+    revision: 'CAMENA TEI SHA-256 bb6b12d46b0359528c492e64084d8e7cb9081a25bfbf9d106cec348f5a8625f5',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Renaissance botanical and pharmacological Latin/Greek plant encyclopedia referencing Dioscorides and classical naturalists; embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode (345 entries with Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-pena-lobel-1571/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: '15ebd4fb35a127bfee89c6e1c57ceb1ea1ff519675870d5a2fccb82bde2a1553',
+);
+
+final _camenaGiovio1596 = CatalogueEntry.made(
+  1.7,
+  () => PackInfo(
+    id: 'camena-giovio-1596',
+    title: 'Elogia Virorum Illustrium (Paolo Giovio, 1596)',
+    author: 'Paolo Giovio (Paulus Iovius)',
+    edition: 'Basel 1596 · CAMENA TEI (CC BY-SA 4.0) · 813 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Paolo Giovio, Elogia Virorum Bellica Virtute et Litteris Illustrium (Basel: '
+        'Petrus Perna, 1596). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/giovio.html',
+    revision: 'CAMENA TEI SHA-256 5501001b2cf8bdc3dc45b2fe2b4aa303a1f26e9565a6cfb22cdb14a74ddbab13',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Renaissance biographical lexicon and verse elogia of scholars, philosophers, poets, and military leaders.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-giovio-1596/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: '8ec5ab00457f7a557c67adbce16bc91ed926548490b404f8b3df9515f7daa5ad',
+);
+
+final _camenaLycosthenesParabolae1602 = CatalogueEntry.made(
+  0.6,
+  () => PackInfo(
+    id: 'camena-lycosthenes-parabolae-1602',
+    title: 'Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)',
+    author: 'Desiderius Erasmus; Conrad Lycosthenes',
+    edition: 'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 402 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Desiderius Erasmus and Conrad Lycosthenes, Parabolae sive Similitudines '
+        '(Geneva: Iacobus Stoer, 1602). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lycosthenes.html',
+    revision: 'CAMENA TEI SHA-256 523707be8cf8027f0028c61494fc775e9bd61e0880aab272abf09fdde9c2ee61',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z topical encyclopedia of classical similes and comparisons gathered from Plutarch, Seneca, Pliny, and Aristotle by Erasmus and arranged alphabetically by Lycosthenes.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lycosthenes-parabolae-1602/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: 'f3aac0a67e1a664b0501860a3492055e96898ac0bdd5d524449b1d6c759636ed',
+);
+
+final _camenaRossi1645 = CatalogueEntry.made(
+  2.1,
+  () => PackInfo(
+    id: 'camena-rossi-1645',
+    title: 'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)',
+    author: 'Gian Vittorio Rossi (Ianus Nicius Erythraeus)',
+    edition: 'Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0) · 306 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Gian Vittorio Rossi (Ianus Nicius Erythraeus), Pinacotheca Imaginum Illustrium '
+        '(Amsterdam: Jodocus Kalcovius, 1645). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/rossi.html',
+    revision: 'CAMENA TEI SHA-256 1477329ababca91f1fa270f723115c1af97c1963c5c821adcdd6d07173b89fa8',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Three-part biographical lexicon of 16th- and 17th-century European scholars, jurists, poets, and theologians.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-rossi-1645/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: '89e2d682e247256e8f5ee6494d67e23ed295dd9b5c319a0577d21a6088544710',
+);
+
+final _camenaLonitzer1551 = CatalogueEntry.made(
+  0.6,
+  () => PackInfo(
+    id: 'camena-lonitzer-1551',
+    title: 'Naturalis Historiae Opus Novum · Herbal & Naturalia (Lonitzer, 1551)',
+    author: 'Adam Lonitzer (Adamus Lonicerus)',
+    edition: 'Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0) · 168 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Adam Lonitzer, Naturalis Historiae Opus Novum (Frankfurt am Main: Christian '
+        'Egenolph, 1551). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lonitzer.html',
+    revision: 'CAMENA TEI SHA-256 d545d8884c31d9ab7fc288aeafa35981ad5c398b32ce1a80886fd4e6cfc512ad',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Early modern Latin herbal and natural-history reference lexicon covering trees, plants, and medicinal properties (37 entries with decoded polytonic Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lonitzer-1551/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: '9ef58b9160946c513b80aad0cbf7afd68d01efcd41937a9694d844115b20be75',
+);
+
+final _camenaCartari1581 = CatalogueEntry.made(
+  0.9,
+  () => PackInfo(
+    id: 'camena-cartari-1581',
+    title: 'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
+    author: 'Vincenzo Cartari (tr. Antoine du Verdier)',
+    edition: 'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Vincenzo Cartari, Imagines Deorum qui ab Antiquis Colebantur (Lyon: Barthélemy '
+        'Honorat, 1581). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/cartari.html',
+    revision: 'CAMENA TEI SHA-256 3b80c28bb8a8ea04801e3c112725cc8b2e57fbbbd6a581dc7bc04530acf0e172',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Renaissance mythographical reference encyclopedia on classical deities, rites, and iconography (25 entries with decoded polytonic Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-cartari-1581/.',
+    ],
+  ),
+  madeAt: _camenaWave4Packs,
+  madeSha256: '78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb',
 );
