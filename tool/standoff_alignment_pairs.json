@@ -14,11 +14,18 @@
     "targetId": "vetera-library-a.alcinous-didaskalikos-en"
   },
   {
-    "id": "proclus-elements-grc-en",
-    "work": "Elements of Theology",
+    "id": "proclus-elementatio-physica-grc-en",
+    "work": "Elementatio physica",
     "author": "Proclus",
-    "sourceId": "neoplatonic.elements-creuzer",
-    "targetId": "neoplatonic.elements-taylor"
+    "sourceId": "vetera-library-a.elementatio-physica-proclus-grc",
+    "targetId": "vetera-library-a.elementatio-physica-proclus-en"
+  },
+  {
+    "id": "liber-de-causis-ar-la",
+    "work": "Liber de causis",
+    "author": "Pseudo-Aristotle",
+    "sourceId": "neoplatonic.causis-ar",
+    "targetId": "neoplatonic.causis-la"
   },
   {
     "id": "cusanus-de-docta-ignorantia-la-en",
@@ -42,20 +49,6 @@
     "targetId": "vetera-library-a.mystical-theology-la"
   },
   {
-    "id": "leibniz-monadologie-fr-en",
-    "work": "La Monadologie",
-    "author": "Gottfried Wilhelm Leibniz",
-    "sourceId": "french-thought.leibniz-monadologie",
-    "targetId": "speculative-philosophy-b.leibniz-monadology-latta-en"
-  },
-  {
-    "id": "leibniz-monadologie-fr-de",
-    "work": "La Monadologie",
-    "author": "Gottfried Wilhelm Leibniz",
-    "sourceId": "french-thought.leibniz-monadologie",
-    "targetId": "speculative-philosophy-a.leibniz-monadologie-de"
-  },
-  {
     "id": "philo-de-opificio-mundi-grc-en",
     "work": "De Opificio Mundi",
     "author": "Philo of Alexandria",
@@ -68,5 +61,19 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg001.1st1k-grc1",
     "targetId": "speculative-philosophy-a.philo-de-opificio-mundi-de"
+  },
+  {
+    "id": "kant-monadologia-physica-la-de",
+    "work": "Monadologia physica",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-monadologia-physica-la",
+    "targetId": "speculative-philosophy-b.kant-monadologia-physica-de"
+  },
+  {
+    "id": "kant-meditationes-de-igne-la-de",
+    "work": "Meditationes de igne",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-meditationes-de-igne-la",
+    "targetId": "speculative-philosophy-b.kant-meditationes-de-igne-de"
   }
 ]
