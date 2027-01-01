@@ -1322,7 +1322,7 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
-      'guide-links': {'ref': 'Part 2.1.1'},
+      'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},

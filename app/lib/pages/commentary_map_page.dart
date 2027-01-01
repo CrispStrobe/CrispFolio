@@ -7,40 +7,46 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 
-/// Shared Flutter UI for `SCH-01`: bidirectional positional chapter links
-/// between Maimonides' *Guide for the Perplexed* (Ibn Tibbon Hebrew) and its
-/// five medieval Hebrew commentaries (Efodi, Asher Crescas, Isaac Abarbanel,
-/// Shem Tov, Moses Narboni), showing explicit export gaps, honest unreviewed
-/// candidate labels, optional in-session human review tagging, live incipit
-/// previews when packs are installed, and TSV/Markdown/JSON exports.
-class GuideCommentariesPage extends StatefulWidget {
-  const GuideCommentariesPage({
+/// Universal Flutter UI for any declarative [CommentaryMapDocument]
+/// (`.commentary-map.json` / `.commentary-map.json.gz`), supporting arbitrary
+/// traditions and citation schemes (Maimonides, Avicenna, Averroes, Aristotle,
+/// Plato, Proclus, Aquinas, etc.) without work-specific hardcoding.
+class CommentaryMapPage extends StatefulWidget {
+  const CommentaryMapPage({
     super.key,
-    this.initialFromKey = 'guide',
-    this.initialRef = 'Part 2.1.1',
+    required this.document,
+    this.initialFromKey,
+    this.initialRef,
   });
 
-  final String initialFromKey;
-  final String initialRef;
+  final CommentaryMapDocument document;
+  final String? initialFromKey;
+  final String? initialRef;
 
   @override
-  State<GuideCommentariesPage> createState() => _GuideCommentariesPageState();
+  State<CommentaryMapPage> createState() => _CommentaryMapPageState();
 }
 
-class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
+class _CommentaryMapPageState extends State<CommentaryMapPage> {
   late String _fromKey;
   late final TextEditingController _refController;
-  int? _partFilter;
+  String? _groupFilter;
   bool _gapsOnly = false;
-  final Map<String, GuideLinkReviewRecord> _reviews = {};
+  final Map<String, CommentaryLinkReviewRecord> _reviews = {};
   Map<String, Pack> _installedPacks = const {};
   bool _loadedPacks = false;
+
+  CommentaryMapDocument get _doc => widget.document;
 
   @override
   void initState() {
     super.initState();
-    _fromKey = GuideChapterIndex.normalizeEditionKey(widget.initialFromKey) ?? 'guide';
-    _refController = TextEditingController(text: widget.initialRef);
+    final requestedFrom = widget.initialFromKey;
+    _fromKey = (requestedFrom != null && _doc.editionFor(requestedFrom) != null)
+        ? _doc.editionFor(requestedFrom)!.key
+        : _doc.baseKey;
+    final defaultRef = widget.initialRef ?? (_doc.units.isNotEmpty ? _doc.units.first.id : '');
+    _refController = TextEditingController(text: defaultRef);
   }
 
   @override
@@ -48,7 +54,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
     super.didChangeDependencies();
     if (!_loadedPacks) {
       _loadedPacks = true;
-      unawaited(_loadInstalledGuidePacks());
+      unawaited(_loadInstalledMapPacks());
     }
   }
 
@@ -58,16 +64,20 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
     super.dispose();
   }
 
-  Future<void> _loadInstalledGuidePacks() async {
+  Future<void> _loadInstalledMapPacks() async {
     final shelf = ShelfScope.maybeOf(context);
     if (shelf == null) return;
+    final wantedIds = {
+      for (final ed in _doc.editions)
+        if (ed.packId.isNotEmpty) ed.packId.toLowerCase(),
+    };
     final found = <String, Pack>{};
     for (final info in shelf.packs) {
-      if (GuideChapterIndex.normalizeEditionKey(info.id) != null) {
+      if (wantedIds.contains(info.id.toLowerCase()) || _doc.editionFor(info.id) != null) {
         try {
           found[info.id] = await shelf.open(info.id);
         } catch (_) {
-          // Ignore unreadable packs; candidate links remain inspectable offline.
+          // Ignore unreadable packs; declarative map remains browsable offline.
         }
       }
     }
@@ -80,9 +90,12 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Copied $label')));
   }
 
-  Future<void> _reviewLink(GuideCandidateLink link) async {
-    final commentaryKey = link.targetKey == 'guide' ? link.sourceKey : link.targetKey;
-    final existing = _reviews['${link.guideRef}|$commentaryKey'];
+  bool _isRtlLanguage(String lang) => const {'ar', 'he', 'jrb', 'fa', 'syc', 'arc'}.contains(lang);
+
+  Future<void> _reviewLink(CommentaryCandidateLink link) async {
+    final reviewEdKey = link.targetKey == _doc.baseKey ? link.sourceKey : link.targetKey;
+    final existing =
+        _reviews['${link.unitId.toLowerCase().replaceAll(RegExp(r'[\s_-]+'), '')}|${reviewEdKey.toLowerCase().replaceAll(RegExp(r'[\s_-]+'), '')}'];
     var status = existing?.status ?? link.reviewStatus;
     final reviewerCtrl = TextEditingController(text: existing?.reviewer ?? '');
     final refCtrl = TextEditingController(text: existing?.reviewedRef ?? link.targetRef ?? '');
@@ -92,7 +105,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text('Review ${link.guideRef} · $commentaryKey'),
+          title: Text('Review ${link.unitLabel} · $reviewEdKey'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -100,7 +113,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
               children: [
                 Text(
                   'Human review updates only this session overlay until exported. '
-                  'Positional matches stay unreviewed unless verified.',
+                  'Candidate links stay unreviewed unless verified.',
                   style: Theme.of(ctx).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 12),
@@ -108,7 +121,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    for (final s in GuideLinkReviewStatus.values)
+                    for (final s in CommentaryLinkReviewStatus.values)
                       ChoiceChip(
                         label: Text(s.label),
                         selected: status == s,
@@ -157,16 +170,16 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
 
     if (saved == true && mounted) {
       setState(() {
-        final rec = GuideLinkReviewRecord(
-          guideRef: link.guideRef,
-          commentaryKey: commentaryKey,
+        final rec = CommentaryLinkReviewRecord(
+          unitId: link.unitId,
+          editionKey: reviewEdKey,
           status: status,
           candidateRef: link.targetRef,
           reviewedRef: refCtrl.text.trim().isEmpty ? null : refCtrl.text.trim(),
           reviewer: reviewerCtrl.text.trim(),
           note: noteCtrl.text.trim(),
         );
-        if (status == GuideLinkReviewStatus.unreviewedCandidate && rec.note.isEmpty) {
+        if (status == CommentaryLinkReviewStatus.unreviewedCandidate && rec.note.isEmpty) {
           _reviews.remove(rec.compositeKey);
         } else {
           _reviews[rec.compositeKey] = rec;
@@ -182,28 +195,32 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final idx = GuideChapterIndex.canonical;
-    final resolution = idx.resolve(
+    final resolution = _doc.resolve(
       _refController.text,
       from: _fromKey,
       reviews: _reviews,
       installedPacks: _installedPacks,
     );
-    final coverage = idx.coverageReport(part: _partFilter, gapsOnly: _gapsOnly, reviews: _reviews);
+    final coverage = _doc.coverageReport(
+      group: _groupFilter,
+      gapsOnly: _gapsOnly,
+      reviews: _reviews,
+    );
+    final groups = _doc.groups;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Guide & 5 Commentaries'),
+        title: Text(_doc.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
-            key: const ValueKey('guide-copy-tsv'),
+            key: const ValueKey('cmap-copy-tsv'),
             tooltip: 'Copy TSV',
             icon: const Icon(Icons.table_chart_outlined),
             onPressed: () =>
                 _copy('TSV', resolution != null ? resolution.toTsv() : coverage.toTsv()),
           ),
           IconButton(
-            key: const ValueKey('guide-copy-markdown'),
+            key: const ValueKey('cmap-copy-markdown'),
             tooltip: 'Copy Markdown',
             icon: const Icon(Icons.description_outlined),
             onPressed: () => _copy(
@@ -212,7 +229,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
             ),
           ),
           IconButton(
-            key: const ValueKey('guide-copy-json'),
+            key: const ValueKey('cmap-copy-json'),
             tooltip: 'Copy JSON',
             icon: const Icon(Icons.data_object),
             onPressed: () => _copy(
@@ -226,9 +243,9 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
-          // Explicit unreviewed positional candidate disclosure banner.
+          // Explicit candidate disclosure banner.
           Container(
-            key: const ValueKey('guide-disclosure-banner'),
+            key: const ValueKey('cmap-disclosure-banner'),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: scheme.tertiaryContainer.withValues(alpha: 0.45),
@@ -239,12 +256,12 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Unreviewed positional candidates · Bidirectional index',
+                  'Bidirectional commentary map · ${_doc.id}',
                   style: theme.textTheme.titleSmall?.copyWith(color: scheme.onTertiaryContainer),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  GuideChapterIndex.defaultDisclosure,
+                  _doc.disclosure,
                   style: theme.textTheme.bodySmall?.copyWith(color: scheme.onTertiaryContainer),
                 ),
                 const SizedBox(height: 8),
@@ -254,7 +271,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                   children: [
                     Chip(
                       visualDensity: VisualDensity.compact,
-                      label: Text('${coverage.totalChapters} chapters'),
+                      label: Text('${coverage.totalUnits} units'),
                     ),
                     Chip(
                       visualDensity: VisualDensity.compact,
@@ -277,7 +294,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
           ),
           const SizedBox(height: 12),
 
-          // Direction & chapter controls.
+          // Direction & unit controls.
           Card(
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -290,10 +307,10 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      for (final ed in idx.editions)
+                      for (final ed in _doc.editions)
                         ChoiceChip(
-                          key: ValueKey('guide-from-${ed.key}'),
-                          label: Text(ed.key == 'guide' ? 'Guide (Ibn Tibbon)' : ed.author),
+                          key: ValueKey('cmap-from-${ed.key}'),
+                          label: Text('${ed.displayName} (${ed.role.wireName})'),
                           selected: _fromKey == ed.key,
                           onSelected: (_) => setState(() => _fromKey = ed.key),
                         ),
@@ -301,34 +318,30 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                   ),
                   const SizedBox(height: 10),
                   TextField(
-                    key: const ValueKey('guide-ref-input'),
+                    key: const ValueKey('cmap-ref-input'),
                     controller: _refController,
                     decoration: const InputDecoration(
-                      labelText: 'Chapter reference (e.g. Part 2.1.1, II.19, 1.4, 3.51)',
+                      labelText: 'Unit / chapter / section reference',
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
                     onChanged: (_) => setState(() {}),
                   ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final preset in const [
-                        ('Part 1.1.1', 'I.1'),
-                        ('Part 1.4.1', 'I.4 (Crescas gap)'),
-                        ('Part 2.1.1', 'II.1 (Abarbanel gap)'),
-                        ('Part 2.19.1', 'II.19 (Abarbanel 1st)'),
-                        ('Part 3.51.1', 'III.51'),
-                      ])
-                        ActionChip(
-                          visualDensity: VisualDensity.compact,
-                          label: Text(preset.$2),
-                          onPressed: () => setState(() => _refController.text = preset.$1),
-                        ),
-                    ],
-                  ),
+                  if (_doc.units.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final u in _doc.units.take(6))
+                          ActionChip(
+                            visualDensity: VisualDensity.compact,
+                            label: Text(u.label),
+                            onPressed: () => setState(() => _refController.text = u.id),
+                          ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -341,20 +354,20 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  'Enter a Guide chapter reference (Parts 1.1–1.76, 2.1–2.48, 3.1–3.54) to inspect bidirectional links and export gaps.',
+                  'Enter any unit reference from "${_doc.title}" to inspect bidirectional links and export gaps.',
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
             )
           else ...[
             Text(
-              '${resolution.chapterLabel} · ${resolution.fromEdition.key == "guide" ? "Guide → 5 Commentaries" : "${resolution.fromEdition.author} → Guide & 4 Siblings"}',
+              '${resolution.unit.label} · ${resolution.fromEdition.displayName} → ${resolution.links.length} editions',
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 6),
             if (resolution.sourceHasGap)
               Container(
-                key: const ValueKey('guide-source-gap-banner'),
+                key: const ValueKey('cmap-source-gap-banner'),
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -368,7 +381,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
               ),
             for (final link in resolution.links)
               Card(
-                key: ValueKey('guide-link-${link.targetKey}'),
+                key: ValueKey('cmap-link-${link.targetKey}'),
                 margin: const EdgeInsets.only(bottom: 8),
                 child: Padding(
                   padding: const EdgeInsets.all(12),
@@ -381,7 +394,8 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            '${link.targetAuthor} (${link.targetKey})',
+                            '${link.targetAuthor.isNotEmpty ? link.targetAuthor : link.targetKey} '
+                            '(${link.targetKey} · ${link.targetRole.wireName})',
                             style: theme.textTheme.titleSmall,
                           ),
                           Chip(
@@ -402,7 +416,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${link.direction} · ${link.targetPackId}',
+                        '${link.direction} · ${link.targetPackId.isEmpty ? link.targetKey : link.targetPackId}',
                         style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                       if (link.gapNotice != null) ...[
@@ -421,15 +435,22 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                       ],
                       if (link.targetIncipit != null) ...[
                         const SizedBox(height: 6),
-                        Directionality(
-                          textDirection: TextDirection.rtl,
-                          child: Text(link.targetIncipit!, style: theme.textTheme.bodySmall),
+                        Builder(
+                          builder: (context) {
+                            final lang = _doc.editionFor(link.targetKey)?.language ?? '';
+                            return Directionality(
+                              textDirection: _isRtlLanguage(lang)
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              child: Text(link.targetIncipit!, style: theme.textTheme.bodySmall),
+                            );
+                          },
                         ),
                       ],
                       if (link.lexicalOverlapTokens.isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(
-                          'Heuristic Hebrew overlap (${link.lexicalOverlapTokens.length}; not verification): '
+                          'Heuristic lexical overlap (${link.lexicalOverlapTokens.length}; not verification): '
                           '${link.lexicalOverlapTokens.take(6).join(", ")}',
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: scheme.onSurfaceVariant,
@@ -440,7 +461,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                       Align(
                         alignment: AlignmentDirectional.centerEnd,
                         child: TextButton.icon(
-                          key: ValueKey('guide-review-btn-${link.targetKey}'),
+                          key: ValueKey('cmap-review-btn-${link.targetKey}'),
                           icon: const Icon(Icons.rate_review_outlined, size: 16),
                           label: const Text('Review link'),
                           onPressed: () => unawaited(_reviewLink(link)),
@@ -457,7 +478,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
           Card(
             child: ExpansionTile(
               initiallyExpanded: true,
-              title: const Text('Coverage & Export Gaps (Parts I–III)'),
+              title: const Text('Coverage & Export Gaps'),
               childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               children: [
                 Wrap(
@@ -465,18 +486,19 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                   runSpacing: 6,
                   children: [
                     ChoiceChip(
-                      label: const Text('All Parts'),
-                      selected: _partFilter == null,
-                      onSelected: (_) => setState(() => _partFilter = null),
+                      label: const Text('All groups'),
+                      selected: _groupFilter == null,
+                      onSelected: (_) => setState(() => _groupFilter = null),
                     ),
-                    for (final p in const [1, 2, 3])
-                      ChoiceChip(
-                        label: Text('Part $p'),
-                        selected: _partFilter == p,
-                        onSelected: (_) => setState(() => _partFilter = p),
-                      ),
+                    for (final g in groups)
+                      if (g != 'All')
+                        ChoiceChip(
+                          label: Text(g),
+                          selected: _groupFilter == g,
+                          onSelected: (_) => setState(() => _groupFilter = g),
+                        ),
                     FilterChip(
-                      key: const ValueKey('guide-gaps-only-chip'),
+                      key: const ValueKey('cmap-gaps-only-chip'),
                       label: const Text('Gaps only'),
                       selected: _gapsOnly,
                       onSelected: (v) => setState(() => _gapsOnly = v),
@@ -488,12 +510,16 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    title: Text('${ec.edition.author} (${ec.edition.key})'),
+                    title: Text(
+                      '${ec.edition.displayName} (${ec.edition.key} · ${ec.edition.role.wireName})',
+                    ),
                     subtitle: Text(
-                      'I ${ec.partPopulated[0]}/${ec.partTotals[0]} · '
-                      'II ${ec.partPopulated[1]}/${ec.partTotals[1]} · '
-                      'III ${ec.partPopulated[2]}/${ec.partTotals[2]} · '
-                      'SHA-256 ${ec.edition.sha256.substring(0, 10)}',
+                      [
+                        for (final g in coverage.groups)
+                          '$g ${ec.groupPopulated[g] ?? 0}/${ec.groupTotals[g] ?? 0}',
+                        if (ec.edition.sha256.length >= 10)
+                          'SHA-256 ${ec.edition.sha256.substring(0, 10)}',
+                      ].join(' · '),
                     ),
                     trailing: Text(
                       ec.totalGaps == 0 ? '0 gaps' : '${ec.totalGaps} gaps',
@@ -505,7 +531,7 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                 if (_gapsOnly) ...[
                   const Divider(),
                   Text(
-                    'Chapters with export gaps (${coverage.rows.length})',
+                    'Units with export gaps (${coverage.units.length})',
                     style: theme.textTheme.labelLarge,
                   ),
                   const SizedBox(height: 6),
@@ -513,11 +539,13 @@ class _GuideCommentariesPageState extends State<GuideCommentariesPage> {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      for (final row in coverage.rows.take(30))
+                      for (final u in coverage.units.take(30))
                         ActionChip(
                           visualDensity: VisualDensity.compact,
-                          label: Text('${row.chapterLabel} (-${row.missingCommentaries.length})'),
-                          onPressed: () => setState(() => _refController.text = row.guideRef),
+                          label: Text(
+                            '${u.label} (-${u.missingEditions(_doc.commentaryKeys).length})',
+                          ),
+                          onPressed: () => setState(() => _refController.text = u.id),
                         ),
                     ],
                   ),
