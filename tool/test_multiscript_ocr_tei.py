@@ -14,6 +14,7 @@ from tool.multiscript_ocr_tei import (
     parse_freytag_1837_ocr,
     parse_sen_1841_ocr,
     parse_vullers_1855_ocr,
+    parse_vullers_1864_vol2_ocr,
     parse_wahrmund_1870_ocr,
     parse_wahrmund_1887_ar_ocr,
     parse_zenker_1866_ocr,
@@ -247,6 +248,46 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
             meta = json.loads(meta_json.read_text(encoding="utf-8"))
             self.assertEqual(meta["pdf_total_pages"], 1130)
             self.assertEqual(len(meta["volumes"]), 2)
+
+    def test_vullers_1864_vol2_mdz_preserves_bsb_canvas_provenance(self) -> None:
+        pages = [
+            {
+                "volume": "bsb10522330",
+                "volume_order": 1,
+                "page": 15,
+                "canvas_label": "8 (0015)",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "\u200fراست\u200e n. c. rectus, verus; 2) probus, sincerus.",
+                        ],
+                    }
+                ],
+            },
+            {
+                "volume": "bsb11451720",
+                "volume_order": 2,
+                "page": 11,
+                "canvas_label": "757 (0011)",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "\u200fکردن\u200e facere, agere; 2) constituere.",
+                        ],
+                    }
+                ],
+            },
+        ]
+        entries = parse_vullers_1864_vol2_ocr(pages)
+        self.assertEqual([e["headword"] for e in entries], ["راست", "کردن"])
+        self.assertEqual(entries[0]["pos"], "noun")
+        self.assertEqual(entries[1]["pos"], "verb")
+        self.assertIn("bsb10522330", entries[0]["volume"])
+        self.assertIn("8 (0015)", entries[0]["volume"])
+        self.assertEqual(OCR_SPECS["vullers-1864-vol2"].licence, "LicenseRef-NoC-NC-1.0")
+        self.assertIn("digitized by Google", OCR_SPECS["vullers-1864-vol2"].credit)
 
 
 if __name__ == "__main__":
