@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **340-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **360-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -21,7 +21,7 @@ You can search in any native script or scholarly transliteration (DIN 31635, IJM
 1. **Inline Reader Highlights (opt-in):** Open the reader view menu and toggle **Philosophical terms**. Detected terms appear with subtle dotted underlines in both primary and parallel columns. Tap any underlined word to view its cross-language equivalents and jump to the full registry entry.
 2. **Study Pane:** Open the passage study pane to see every concept detected in the current passage (**Passage details**) or matching the tapped word (**Word details**).
 3. **Concepts in this text / Terminology page:** From the reader menu choose **Concepts in this text** (or open **Terminology** from the main navigation):
-   - **Browse tab:** Search in any of the 11 languages; filter by philosophical domain, language chip, saved search scope, or review status (`Reviewed equivalent`, `Editorial glossary`, `Automatic suggestion`); tap **Canonical loci** chips to jump directly into installed primary works; inspect **Translation and reception** chips; mark attestations as reviewed; or add custom concepts.
+   - **Browse tab:** Search in any of the 11 languages; filter by philosophical domain, language chip, saved search scope, or review status (`Reviewed equivalent`, `Editorial glossary`, `Automatic suggestion`); tap **Canonical loci** chips to jump directly into installed primary works; inspect **Translation and reception** chips; copy any selected concept’s 11-language entry as **TSV** in one tap; mark attestations as reviewed; or add custom concepts.
    - **Concepts in this text / Subcorpus profiler:** Choose a single edition, **All**, or a saved search scope (`Scope: …`). View concepts ranked by frequency, filter by domain, inspect clickable **Co-occurring concept pairs**, view clickable inline **Concept progression** mini-bars, tap **Conceptually similar editions** chips to jump straight into a cross-language comparison, or copy **TSV**, **Matrix CSV**, or **GraphML** network exports in one click.
    - **Compare editions tab:** Audit terminology consistency across aligned editions, or compare shared philosophical vocabulary across any two unaligned works in different languages (Jaccard overlap, shared/distinct concept chips, and one-tap **Copy TSV**).
    - **Study terms tab:** Drill 11-language flashcards with flip reveal, RTL rendering, source-passage jumps, and **Copy Anki TSV**.
@@ -135,10 +135,11 @@ Finds verbatim shared spans from a source edition inside a citing edition. Autom
 | `--min_tokens` | `4` | Minimum contiguous shared tokens |
 | `--proclitics` | `no` | `yes`: ignore attached Arabic, Hebrew/Judaeo-Arabic, and Syriac proclitics during matching |
 | `--limit` | `50` | Maximum candidates to return |
-| `--format` | `text` | `text`, `tsv`, or `json` |
+| `--format` | `text` | `text`, `tsv`, `markdown`, or `json` |
 
 ```sh
 folio quotations commentary-ar --source=aristotle-ar --proclitics=yes --min_tokens=4 --format=tsv
+folio quotations commentary-ar --source=aristotle-ar --proclitics=yes --format=markdown > quotes.md
 ```
 
 ### Verify a specific quotation (`folio quote` / MCP `check_quotation`)
@@ -188,7 +189,7 @@ folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-traditi
 
 ## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-CrispFolio maintains a structured register of **37 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
+CrispFolio maintains a structured register of **37 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Eriug. Periph. I.441`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
 
 ### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
 
@@ -200,17 +201,18 @@ CrispFolio maintains a structured register of **37 historical dictionaries** acr
 | `--target_language` | *(all)* | Definition/gloss language filter (`en`, `de`, `fr`, `la`, `ar`) |
 | `--citations` | *(none)* | Extract inline primary-source citations from article prose and resolve canonical work IDs |
 | `--limit` | `20` | Maximum entries to return |
-| `--format` | `text` | `text`, `tsv`, or `json` |
+| `--format` | `text` | `text`, `tsv`, `markdown`, or `json` |
 
 ```sh
-# Filter the dictionary register and export to TSV
+# Filter the dictionary register and export to TSV or Markdown
 folio historical-dict --language=la --target_language=de --format=tsv
+folio historical-dict --language=la --target_language=de --format=markdown > latin_dicts.md
 
 # Query structured senses inside an installed dictionary
 folio historical-dict ratio --text=lewis-short
 
 # Resolve inline citations from dictionary prose to canonical work IDs
-folio historical-dict --citations="Arist. Metaph. 1028a; Gal. Nat. Fac. I.2; Spinoza Eth. 1p15" --format=tsv
+folio historical-dict --citations="Arist. Metaph. 1028a; Eriug. Periph. I.441; Ghaz. Mustasfa I" --format=markdown
 
 # Find which dictionary articles cite a specific passage in an installed work
 folio attested arist-met 1028a --dictionary=lsj

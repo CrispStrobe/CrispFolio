@@ -249,4 +249,35 @@ void main() {
     final wrongPos = searchLexiconSenses(lex, 'judgment', pos: 'verb');
     expect(wrongPos.total, 0);
   });
+
+  test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(37));
+    final prose =
+        'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
+        'Ghaz. Mustasfa I; TIE 12.';
+    final cites = extractInlineDictionaryCitations(prose);
+    final resolvedIds = [for (final c in cites) resolveCitationWorkId(c)];
+    expect(
+      resolvedIds,
+      containsAll([
+        'work:alexander-of-aphrodisias/de-anima',
+        'work:john-scottus-eriugena/periphyseon',
+        'work:lucretius/de-rerum-natura',
+        'work:dignaga/pramanasamuccaya',
+        'work:bhartrhari/vakyapadiya',
+        'work:al-ghazali/al-mustasfa',
+        'work:spinoza/tractatus-de-intellectus-emendatione',
+      ]),
+    );
+
+    final dictMd = exportHistoricalDictionariesMarkdown(
+      lookupHistoricalDictionaries(sourceLanguage: 'la', targetLanguage: 'de'),
+    );
+    expect(dictMd, contains('# Historical Dictionary Register'));
+    expect(dictMd, contains('`georges`'));
+
+    final citeMd = exportResolvedCitationsMarkdown(cites);
+    expect(citeMd, contains('# Resolved Historical Dictionary Citations'));
+    expect(citeMd, contains('`work:john-scottus-eriugena/periphyseon`'));
+  });
 }

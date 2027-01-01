@@ -608,6 +608,35 @@ void main() {
     );
     expect(concordance.lookup('संस्कार').map((c) => c.id), contains('mental-disposition-samskara'));
     expect(concordance.lookup('Sprachspiel').map((c) => c.id), contains('language-game'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(360));
+    expect(
+      concordance.lookup('burhan al-limma').map((c) => c.id),
+      contains('demonstration-propter-quid'),
+    );
+    expect(
+      concordance.lookup('demonstratio quia').map((c) => c.id),
+      contains('demonstration-quia'),
+    );
+    expect(
+      concordance.lookup('species intelligibilis').map((c) => c.id),
+      contains('intelligible-species'),
+    );
+    expect(concordance.lookup('synderesis').map((c) => c.id), contains('synderesis-moral-spark'));
+    expect(
+      concordance.lookup('ens rationis').map((c) => c.id),
+      contains('being-of-reason-ens-rationis'),
+    );
+    expect(concordance.lookup('השגחה פרטית').map((c) => c.id), contains('particular-providence'));
+    expect(concordance.lookup('παρώνυμον').map((c) => c.id), contains('paronymy-denominative'));
+    expect(concordance.lookup('उपाधि').map((c) => c.id), contains('limiting-adjunct-upadhi'));
+    expect(concordance.lookup('तुरीय').map((c) => c.id), contains('fourth-state-turiya'));
+    expect(concordance.lookup('धर्म').map((c) => c.id), contains('cosmic-order-dharma'));
+    expect(concordance.lookup('Supervenienz').map((c) => c.id), contains('supervenience'));
+    expect(concordance.lookup('Qualia').map((c) => c.id), contains('qualia-phenomenal-character'));
+    expect(
+      concordance.lookup('ontological commitment').map((c) => c.id),
+      contains('ontological-commitment'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -625,7 +654,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'language-game');
+    expect(fromJson.last.id, 'ontological-commitment');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

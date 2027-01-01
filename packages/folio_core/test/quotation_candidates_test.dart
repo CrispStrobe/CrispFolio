@@ -184,5 +184,17 @@ void main() {
     expect(hits[0].confidence, 1.0);
     expect(hits[1].sourceRef, '1.2');
     expect(hits[1].status, QuotationReviewStatus.candidate);
+
+    final summary = summarizeQuotationCandidates(hits);
+    expect(summary.totalCandidates, 2);
+    expect(summary.verifiedCount, 1);
+    expect(summary.unreviewedCount, 1);
+    expect(summary.uniqueSourcePassages, 2);
+
+    final md = exportQuotationCandidatesMarkdown(hits);
+    expect(md, contains('# Quotation Candidates Report'));
+    expect(md, contains('Verified: **1**'));
+    expect(md, contains('| Citing | Source | Tokens | Status | Citing Excerpt | Source Excerpt |'));
+    expect(md, contains('omnis doctrina vel rerum est vel signorum'));
   });
 }

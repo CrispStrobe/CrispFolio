@@ -1230,11 +1230,12 @@ final List<Command> _studyCommands = [
         'yes: strip attached Arabic, Hebrew/Judaeo-Arabic, and Syriac proclitics during matching',
         fallback: 'no',
       ),
-      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _quotations,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
       final items = _list(r, 'candidates');
       if (items.isEmpty) return 'No quotation candidates found.';
@@ -1501,11 +1502,12 @@ final List<Command> _studyCommands = [
         'Optional dictionary article prose to extract inline primary-source citations and resolve SCH-04 work IDs',
       ),
       Param('limit', 'Maximum entries to return', type: 'integer', fallback: 20),
-      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _historicalDict,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
       final entries = _list(r, 'entries');
       final dicts = _list(r, 'dictionaries');
@@ -2438,6 +2440,9 @@ Future<Json> _quotations(Library library, Json a) async {
   final procFlag = (a['proclitics'] as String? ?? 'no').trim().toLowerCase();
   final stripProclitics = procFlag == 'yes' || procFlag == 'true' || procFlag == '1';
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+  if (!const {'text', 'tsv', 'markdown', 'json'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, tsv, markdown, or json');
+  }
   final found = extractQuotationCandidates(
     citing,
     source,
@@ -2449,10 +2454,13 @@ Future<Json> _quotations(Library library, Json a) async {
     'citing': citing.info.id,
     'source': source.info.id,
     'stripSemiticProclitics': stripProclitics,
+    'summary': summarizeQuotationCandidates(found).toJson(),
     'candidates': [for (final c in found) c.toJson()],
   };
   if (format == 'tsv') {
     payload['tsv'] = exportQuotationCandidatesTsv(found);
+  } else if (format == 'markdown') {
+    payload['markdown'] = exportQuotationCandidatesMarkdown(found);
   } else if (format == 'json') {
     payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
   }
@@ -2944,6 +2952,10 @@ Future<Json> _historicalDict(Library library, Json a) async {
     payload['tsv'] = citationsProse.isNotEmpty
         ? exportResolvedCitationsTsv(parsedCitations)
         : exportHistoricalDictionariesTsv(activeDicts);
+  } else if (format == 'markdown') {
+    payload['markdown'] = citationsProse.isNotEmpty
+        ? exportResolvedCitationsMarkdown(parsedCitations)
+        : exportHistoricalDictionariesMarkdown(activeDicts);
   } else if (format == 'json') {
     payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
   }

@@ -115,6 +115,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Active Intellect'), findsWidgets);
+      expect(find.byKey(const ValueKey('concept-copy-tsv')), findsOneWidget);
       expect(find.textContaining('العقل الفعّال'), findsOneWidget);
       expect(find.textContaining('השכל הפועל'), findsOneWidget);
       expect(find.textContaining('νοῦς ποιητικός'), findsOneWidget);

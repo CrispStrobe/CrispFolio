@@ -1666,6 +1666,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       Row(
                         children: [
                           Expanded(child: Text(selected.label, style: theme.textTheme.titleLarge)),
+                          IconButton(
+                            key: const ValueKey('concept-copy-tsv'),
+                            tooltip: tr('Copy TSV'),
+                            visualDensity: VisualDensity.compact,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                            icon: const Icon(Icons.copy, size: 18),
+                            onPressed: () => unawaited(
+                              Clipboard.setData(ClipboardData(text: exportTermsTsv([selected]))),
+                            ),
+                          ),
                           if (isCustom && shelf != null)
                             IconButton(
                               key: const ValueKey('remove-custom-term'),

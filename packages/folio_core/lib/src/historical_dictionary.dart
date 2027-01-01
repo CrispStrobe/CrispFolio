@@ -902,9 +902,9 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Avic|Ghaz|Averr|Maim)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Eriug|Dign|Bhartr|Avic|Ghaz|Averr|Maim)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
-  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|ST|SCG|KrV)'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
 );
 
@@ -991,19 +991,39 @@ const Map<String, String> _citationWorkAbbreviations = {
   'avic. najat': 'work:ibn-sina/kitab-al-najat',
   'avic. isharat': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
   'ghaz. tahafut': 'work:al-ghazali/tahafut-al-falasifa',
+  'ghaz. mustasfa': 'work:al-ghazali/al-mustasfa',
   'averr. tt': 'work:ibn-rushd/tahafut-al-tahafut',
+  'averr. kashf': 'work:ibn-rushd/kashf-an-manahij-al-adilla',
   'maim. guide': 'work:maimonides/guide-for-the-perplexed',
   'maim. mt': 'work:maimonides/mishneh-torah',
   'maim. millot': 'work:maimonides/millot-ha-higgayon',
+  'maim. 8ch.': 'work:maimonides/eight-chapters',
   'ys': 'work:patanjali/yogasutra',
   'bsb': 'work:shankara/brahmasutrabhashya',
   'mmk': 'work:nagarjuna/mulamadhyamakakarika',
+  'vp': 'work:bhartrhari/vakyapadiya',
+  'bhartr. vp': 'work:bhartrhari/vakyapadiya',
+  'dign. ps': 'work:dignaga/pramanasamuccaya',
+  'ramanuja sb': 'work:ramanuja/sribhashya',
   'krv': 'work:kant/kritik-der-reinen-vernunft',
   'kpv': 'work:kant/kritik-der-praktischen-vernunft',
   'ku': 'work:kant/kritik-der-urteilskraft',
   'wdl': 'work:hegel/wissenschaft-der-logik',
   'gal. nat. fac.': 'work:galen/on-the-natural-faculties',
+  'alex. da': 'work:alexander-of-aphrodisias/de-anima',
+  'philop. in phys.': 'work:john-philoponus/in-physica',
+  'sext. ph': 'work:sextus-empiricus/outlines-of-pyrrhonism',
+  'parm. dk': 'work:parmenides/on-nature',
+  'heracl. dk': 'work:heraclitus/fragments',
+  'epicur. ep. men.': 'work:epicurus/letter-to-menoeceus',
+  'lucr. drn': 'work:lucretius/de-rerum-natura',
+  'drn': 'work:lucretius/de-rerum-natura',
+  'eriug. periph.': 'work:john-scottus-eriugena/periphyseon',
   'biruni ind.': 'work:al-biruni/india',
+  'ashari luma': 'work:al-ashari/kitab-al-luma',
+  'misk. tahdhib': 'work:miskawayh/tahdhib-al-akhlaq',
+  'razi mabahith': 'work:fakhr-al-din-al-razi/al-mabahith-al-mashriqiyya',
+  'tusi akhlaq': 'work:nasir-al-din-al-tusi/akhlaq-i-nasiri',
   'suhr. ishraq': 'work:suhrawardi/hikmat-al-ishraq',
   'sadra asfar': 'work:mulla-sadra/al-asfar-al-arbaa',
   'ibn arabi fusus': 'work:ibn-arabi/fusus-al-hikam',
@@ -1013,12 +1033,15 @@ const Map<String, String> _citationWorkAbbreviations = {
   'cusa doct. ign.': 'work:nicholas-of-cusa/de-docta-ignorantia',
   'spinoza eth.': 'work:spinoza/ethica',
   'spinoza ttp': 'work:spinoza/tractatus-theologico-politicus',
+  'spinoza tie': 'work:spinoza/tractatus-de-intellectus-emendatione',
+  'tie': 'work:spinoza/tractatus-de-intellectus-emendatione',
   'leibniz mon.': 'work:leibniz/monadologie',
   'leibniz theod.': 'work:leibniz/theodicee',
   'hobbes lev.': 'work:thomas-hobbes/leviathan',
   'locke ess.': 'work:john-locke/essay-concerning-human-understanding',
   'hume tr.': 'work:david-hume/treatise-of-human-nature',
   'rousseau cs': 'work:rousseau/social-contract',
+  'husserl ideen': 'work:edmund-husserl/ideen',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
@@ -1056,6 +1079,7 @@ List<HistoricalDictionaryCitation> extractInlineDictionaryCitations(
 }
 
 String _dictTsvCell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+String _dictMdCell(String s) => s.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
 
 /// Exports registered [dictionaries] metadata as UTF-8 TSV (`SCH-08`).
 String exportHistoricalDictionariesTsv(List<HistoricalDictionaryEdition> dictionaries) {
@@ -1080,6 +1104,28 @@ String exportHistoricalDictionariesTsv(List<HistoricalDictionaryEdition> diction
   return out.toString();
 }
 
+/// Formats registered [dictionaries] metadata as a Markdown table (`SCH-08`).
+String exportHistoricalDictionariesMarkdown(List<HistoricalDictionaryEdition> dictionaries) {
+  final out = StringBuffer()
+    ..writeln('# Historical Dictionary Register (${dictionaries.length})')
+    ..writeln();
+  if (dictionaries.isEmpty) {
+    out.writeln('_No matching historical dictionaries._');
+    return out.toString();
+  }
+  out
+    ..writeln('| ID | Title | Author | Year | Languages | Licence |')
+    ..writeln('|---|---|---|---|---|---|');
+  for (final d in dictionaries) {
+    out.writeln(
+      '| `${_dictMdCell(d.id)}` | ${_dictMdCell(d.title)} | ${_dictMdCell(d.author)} | '
+      '${_dictMdCell(d.publicationYear)} | `${d.sourceLanguage}` → `${d.targetLanguage}` | '
+      '`${_dictMdCell(d.licence)}` |',
+    );
+  }
+  return out.toString();
+}
+
 /// Exports extracted or parsed dictionary [citations] with resolved canonical
 /// `SCH-04` work IDs as UTF-8 TSV (`SCH-08 × SCH-04`).
 String exportResolvedCitationsTsv(List<HistoricalDictionaryCitation> citations) {
@@ -1093,6 +1139,32 @@ String exportResolvedCitationsTsv(List<HistoricalDictionaryCitation> citations) 
         _dictTsvCell(c.quote),
         _dictTsvCell(c.edition),
       ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Formats extracted or parsed dictionary [citations] with resolved canonical
+/// `SCH-04` work IDs as a Markdown table (`SCH-08 × SCH-04`).
+String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citations) {
+  final resolved = citations.where((c) => resolveCitationWorkId(c) != null).length;
+  final out = StringBuffer()
+    ..writeln('# Resolved Historical Dictionary Citations')
+    ..writeln()
+    ..writeln('- Extracted: **${citations.length}** · Resolved to canonical works: **$resolved**')
+    ..writeln();
+  if (citations.isEmpty) {
+    out.writeln('_No citations found._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Citation | Reference | Canonical Work ID |')
+    ..writeln('|---|---|---|');
+  for (final c in citations) {
+    final wid = resolveCitationWorkId(c);
+    out.writeln(
+      '| ${_dictMdCell(c.work)} | ${_dictMdCell(c.ref)} | '
+      '${wid == null ? '—' : '`${_dictMdCell(wid)}`'} |',
     );
   }
   return out.toString();

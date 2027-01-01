@@ -474,19 +474,54 @@ void main() {
 
       await tapVisible(tester, find.widgetWithText(ChoiceChip, 'Virtue / Excellence'));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Akhlaq-i Nasiri · 1'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Tugendlehre · 1'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Tugendlehre · 1'), findsOneWidget);
 
       // Tap German expression chip -> keeps German attestation, hides Persian.
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('expr-de-')),
+        -150,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapVisible(tester, find.byKey(const ValueKey('expr-de-')));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Tugendlehre · 1'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Tugendlehre · 1'), findsOneWidget);
       expect(find.text('Akhlaq-i Nasiri · 1'), findsNothing);
 
       // Tap All -> restores both attestations.
+      await tester.scrollUntilVisible(
+        find.widgetWithText(FilterChip, 'All'),
+        -150,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapVisible(tester, find.widgetWithText(FilterChip, 'All'));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Akhlaq-i Nasiri · 1'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Tugendlehre · 1'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Tugendlehre · 1'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

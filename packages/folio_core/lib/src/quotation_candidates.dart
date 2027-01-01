@@ -735,6 +735,115 @@ String exportQuotationBenchmarkMarkdown(QuotationBenchmarkReport report) {
   return out.toString();
 }
 
+/// Aggregate summary of extracted [QuotationCandidate]s (`SCH-05`).
+class QuotationSummary {
+  const QuotationSummary({
+    required this.totalCandidates,
+    required this.verifiedCount,
+    required this.editorialCount,
+    required this.unreviewedCount,
+    required this.rejectedCount,
+    required this.uniqueCitingPassages,
+    required this.uniqueSourcePassages,
+    required this.topSourceRefs,
+  });
+
+  final int totalCandidates;
+  final int verifiedCount;
+  final int editorialCount;
+  final int unreviewedCount;
+  final int rejectedCount;
+  final int uniqueCitingPassages;
+  final int uniqueSourcePassages;
+  final List<({String ref, int count})> topSourceRefs;
+
+  Map<String, Object?> toJson() => {
+    'totalCandidates': totalCandidates,
+    'verifiedCount': verifiedCount,
+    'editorialCount': editorialCount,
+    'unreviewedCount': unreviewedCount,
+    'rejectedCount': rejectedCount,
+    'uniqueCitingPassages': uniqueCitingPassages,
+    'uniqueSourcePassages': uniqueSourcePassages,
+    'topSourceRefs': [
+      for (final e in topSourceRefs) {'ref': e.ref, 'count': e.count},
+    ],
+  };
+}
+
+/// Computes summary statistics across extracted quotation [candidates] (`SCH-05`).
+QuotationSummary summarizeQuotationCandidates(
+  List<QuotationCandidate> candidates, {
+  int topLimit = 5,
+}) {
+  var verified = 0;
+  var editorial = 0;
+  var unreviewed = 0;
+  var rejected = 0;
+  final citingRefs = <String>{};
+  final sourceRefs = <String>{};
+  final sourceCounts = <String, int>{};
+  for (final c in candidates) {
+    switch (c.status) {
+      case QuotationReviewStatus.verified:
+        verified++;
+      case QuotationReviewStatus.editorial:
+        editorial++;
+      case QuotationReviewStatus.candidate:
+        unreviewed++;
+      case QuotationReviewStatus.rejected:
+        rejected++;
+    }
+    citingRefs.add('${c.citingEditionId}:${c.citingRef}');
+    sourceRefs.add('${c.sourceEditionId}:${c.sourceRef}');
+    sourceCounts[c.sourceRef] = (sourceCounts[c.sourceRef] ?? 0) + 1;
+  }
+  final ranked = sourceCounts.entries.toList()
+    ..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
+  return QuotationSummary(
+    totalCandidates: candidates.length,
+    verifiedCount: verified,
+    editorialCount: editorial,
+    unreviewedCount: unreviewed,
+    rejectedCount: rejected,
+    uniqueCitingPassages: citingRefs.length,
+    uniqueSourcePassages: sourceRefs.length,
+    topSourceRefs: [for (final e in ranked.take(topLimit)) (ref: e.key, count: e.value)],
+  );
+}
+
+/// Formats extracted quotation [candidates] as a Markdown report with summary
+/// statistics and side-by-side citing/source excerpts (`SCH-05`).
+String exportQuotationCandidatesMarkdown(List<QuotationCandidate> candidates) {
+  String mdCell(String s) => s.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  final summary = summarizeQuotationCandidates(candidates);
+  final out = StringBuffer()
+    ..writeln('# Quotation Candidates Report')
+    ..writeln()
+    ..writeln(
+      '- Total: **${summary.totalCandidates}** · Verified: **${summary.verifiedCount}** · '
+      'Editorial: **${summary.editorialCount}** · Unreviewed candidates: **${summary.unreviewedCount}** · '
+      'Unique source passages: **${summary.uniqueSourcePassages}**',
+    )
+    ..writeln();
+  if (candidates.isEmpty) {
+    out.writeln('_No quotation candidates found._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Citing | Source | Tokens | Status | Citing Excerpt | Source Excerpt |')
+    ..writeln('|---|---|---:|---|---|---|');
+  for (final c in candidates) {
+    out.writeln(
+      '| ${mdCell('${c.citingEditionId} ${c.citingRef}')} | '
+      '${mdCell('${c.sourceEditionId} ${c.sourceRef}')} | '
+      '${c.sharedTokens} | `${c.status.name}` | '
+      '${mdCell(c.citingExcerpt)} | ${mdCell(c.sourceExcerpt)} |',
+    );
+  }
+  return out.toString();
+}
+
 String _normToken(String token, String lang, {bool stripSemiticProclitics = false}) {
   var folded = fold(token.replaceAll(_nonWord, ''), lang).trim();
   if (!stripSemiticProclitics || folded.length < 4) return folded;

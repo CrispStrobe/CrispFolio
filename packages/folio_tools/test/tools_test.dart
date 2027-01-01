@@ -3214,8 +3214,17 @@ void main() {
       'format': 'tsv',
     });
     expect(quoteTsv['stripSemiticProclitics'], isTrue);
+    expect((quoteTsv['summary']! as Map)['totalCandidates'], 1);
     expect(quoteCmd.show(quoteTsv), startsWith('citing_edition\tciting_ref\tciting_start\t'));
     expect(quoteCmd.show(quoteTsv), contains('barheb-syc\t1.1\t1\t5\tarist-syc\t3.5'));
+    final quoteMd = await quoteCmd.run(quoteLib, {
+      'text': 'barheb-syc',
+      'source': 'arist-syc',
+      'proclitics': 'yes',
+      'format': 'markdown',
+    });
+    expect(quoteCmd.show(quoteMd), contains('# Quotation Candidates Report'));
+    expect(quoteCmd.show(quoteMd), contains('barheb-syc 1.1'));
 
     // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
     final ankiDeck = await cmd.run(lib, {
@@ -3330,6 +3339,20 @@ void main() {
       ]),
     );
     expect(hdCmd.show(hdCites), contains('→ work:porphyry/isagoge'));
+    final hdDictMd = await hdCmd.run(lib, {
+      'language': 'la',
+      'target_language': 'de',
+      'format': 'markdown',
+    });
+    expect(hdCmd.show(hdDictMd), contains('# Historical Dictionary Register'));
+    expect(hdCmd.show(hdDictMd), contains('`georges`'));
+    final hdCiteMd = await hdCmd.run(lib, {
+      'citations': 'See Eriug. Periph. I.441; Ghaz. Mustasfa I.',
+      'format': 'markdown',
+    });
+    expect(hdCmd.show(hdCiteMd), contains('# Resolved Historical Dictionary Citations'));
+    expect(hdCmd.show(hdCiteMd), contains('`work:john-scottus-eriugena/periphyseon`'));
+    expect(hdCmd.show(hdCiteMd), contains('`work:al-ghazali/al-mustasfa`'));
   });
 
   test('BIB-10, MED-33, EVD-03 CLI/MCP commands: lxx, dependence, and marks-evidence', () async {
