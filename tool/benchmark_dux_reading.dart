@@ -13,7 +13,7 @@ Future<void> main(List<String> args) async {
   final cache = args.isEmpty ? Directory.systemTemp.createTempSync('dux-') : Directory(args.first);
   final client = HttpClient()..autoUncompress = false;
   try {
-    var count = 0;
+    final packs = <Pack>[];
     for (final w in (manifest['witnesses'] as List<Object?>).cast<Map<String, dynamic>>()) {
       if (w['kind'] != 'print') continue;
       final path = w['pack_path'] as String;
@@ -31,26 +31,31 @@ Future<void> main(List<String> args) async {
       final bytes = file.readAsBytesSync();
       if (sha256.convert(bytes).toString() != w['pack_sha256']) throw StateError(path);
       final pack = Pack.open(Uint8List.fromList(gzip.decode(bytes)));
-      final reading = compare(pack);
+      packs.add(pack);
+    }
+    if (packs.length != 4) throw StateError('Expected four Dux prints');
+    for (final pack in packs) {
+      final reading = compare(pack, packs);
       final output = Platform.environment['DUX_READING_OUTPUT'];
       if (output != null) {
         final file = File('$output/${reading.info.id}.folio');
         file.createSync(recursive: true, exclusive: true);
         file.writeAsBytesSync(reading.bytes);
       }
-      count++;
     }
-    if (count != 4) throw StateError('Expected four Dux prints');
   } finally {
     client.close();
     if (args.isEmpty) cache.deleteSync(recursive: true);
   }
 }
 
-Pack compare(Pack pack) {
+Pack compare(Pack pack, List<Pack> copies) {
   final lines = List.generate(pack.passageCount, pack.passageText);
-  final reading = Pack.open(buildLatinReading(pack));
+  final reading = Pack.open(buildLatinReading(pack, copies: copies));
   final links = reading.annotations.where((a) => a.type == 'source-line').toList();
+  final supported = links.where((a) => a.data.containsKey('witness')).length;
+  final paragraphs = links.where((a) => a.data.containsKey('paragraph')).length;
+  print('EVIDENCE ${pack.info.id} supported=$supported geometry=$paragraphs');
   final counts = <String, int>{};
   final joined = <String>{};
   if (links.length != lines.length) throw StateError('Lost lines');
@@ -176,5 +181,64 @@ Pack compare(Pack pack) {
       'CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}',
     );
   }
+  if (id.endsWith('bamberg')) {
+    final old =
+        jsonDecode(File('docs/benchmarks/dux-reading-v1/boundaries.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final baseline =
+        (old['witnesses'] as List<Object?>).cast<Map<String, dynamic>>().singleWhere(
+              (w) => w['id'] == id,
+            )['boundaries']
+            as String;
+    final solo = Pack.open(buildLatinReading(pack));
+    final soloMap = solo.annotations.map((a) => a.data['boundary']![0]).join();
+    final maps = {
+      'published': 'b' * map.length,
+      'v1': baseline,
+      'solo': soloMap,
+      'joint': map,
+    };
+    independent(pack, maps, 'bamberg');
+    independent(pack, maps, 'heldout');
+  }
   return reading;
+}
+
+void independent(Pack pack, Map<String, String> maps, String sampleName) {
+  final sample =
+      jsonDecode(File('docs/benchmarks/dux-reading-v2/$sampleName.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final pages = (sample['pages'] as Map<String, dynamic>).cast<String, Map<String, dynamic>>();
+  for (final entry in maps.entries) {
+    final tp = <String>[], fp = <String>[], missed = <String>[];
+    final blocks = <String>[], extra = <String>[], absent = <String>[];
+    for (final page in pages.entries) {
+      final labels = page.value;
+      bool has(String key, int line) => (labels[key] as List<Object?>).contains(line);
+      for (var line = 1; line < (labels['lines'] as int); line++) {
+        if (has('ignore', line)) continue;
+        final ref = '${page.key}.$line';
+        final position = pack.findExact('${page.key}.${line + 1}')!;
+        if (pack.refs[position - 1] != ref) throw StateError('Alignment changed $ref');
+        final k = entry.value[position];
+        if ('dhi'.contains(k)) {
+          (has('join', line) ? tp : fp).add(ref);
+        } else if (has('join', line)) {
+          missed.add(ref);
+        }
+        if (k == 'b') {
+          (has('block', line) ? blocks : extra).add(ref);
+        } else if (has('block', line)) {
+          absent.add(ref);
+        }
+      }
+    }
+    if (sampleName == 'bamberg' && entry.key == 'joint' &&
+        (fp.isNotEmpty || tp.length < 44 || extra.isNotEmpty || absent.isNotEmpty)) {
+      throw StateError('Boundary regression $fp $extra $absent');
+    }
+    print(
+      'HELD $sampleName ${entry.key} joins=${tp.length} false=$fp missed=${missed.length} blocks=${blocks.length} extra=${extra.length} absent=$absent',
+    );
+  }
 }

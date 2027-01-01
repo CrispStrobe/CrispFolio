@@ -118,7 +118,8 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
     description = ET.SubElement(tree, 'Description')
     ET.SubElement(description, 'MeasurementUnit').text = 'pixel'
     software = ET.SubElement(ET.SubElement(description, 'Processing', ID='ocr'), 'processingSoftware')
-    ET.SubElement(software, 'softwareName').text = 'Kraken 7.3 / PP-OCRv6 small'
+    models = {p.get('model_name', 'Kraken 7.3 / PP-OCRv6 small') for p in pages.values()}
+    ET.SubElement(software, 'softwareName').text = ', '.join(sorted(models))
     tags = ET.SubElement(tree, 'Tags')
     for region, label in REGIONS.items():
         ET.SubElement(tags, 'OtherTag', ID=region, LABEL=label)
@@ -130,6 +131,8 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
     for scan, data in pages.items():
         key = f'scan-{scan}'
         image = f'https://api.digitale-sammlungen.de/iiif/image/v3/{witness}_{scan:05d}/full/max/0/default.jpg'
+        if witness == 'bpt6k8703449v':
+            image = data['image_url']
         ET.SubElement(tags, 'OtherTag', ID=key, TYPE='CrispFolioImage', LABEL=image)
         size = data.get('image_size') or (image_sizes or {}).get(f'{witness}:{scan}')
         dimensions = {'WIDTH': str(size[0]), 'HEIGHT': str(size[1])} if size else {}
@@ -179,6 +182,8 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
     read_header = ('Moses Maimonides · Dux seu Director dubitantium aut perplexorum\n'
                    f'Paris, Josse Bade, 1520 · {witness}\n'
                    'Machine transcription. Scan numbers refer to MDZ.\n\n')
+    if witness == 'bpt6k8703449v':
+        read_header = read_header.replace('MDZ', 'the Gallica canvas sequence')
     ET.indent(tree)
     ET.ElementTree(tree).write(output / f'{stem}.alto.xml', encoding='utf-8', xml_declaration=True)
     (output / f'{stem}.txt').write_text(read_header + '\n\n'.join(sections) + '\n', encoding='utf-8')

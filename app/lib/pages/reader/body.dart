@@ -1458,10 +1458,22 @@ class _ReaderState extends State<_Reader> {
     final messenger = ScaffoldMessenger.of(context);
     _buildingReading = true;
     try {
-      final id = latinReadingId(source);
+      final copies = <Pack>[];
+      if (duxPrints.containsKey(source.info.id)) {
+        for (final other in duxPrints.keys) {
+          if (other != source.info.id && shelf.has(other)) {
+            copies.add(await shelf.openTransient(other));
+          }
+        }
+      }
+      if (!mounted || !identical(source, _pack)) return;
+      final id = latinReadingId(source, copies: copies);
       if (!shelf.has(id)) {
         messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
-        final bytes = await compute(latinReadingFromBytes, source.bytes);
+        final bytes = await compute(latinReadingWithCopies, [
+          source.bytes,
+          for (final p in copies) p.bytes,
+        ]);
         if (!mounted || !identical(source, _pack)) return;
         if (!shelf.has(id)) await shelf.add(bytes);
       }
@@ -1860,7 +1872,7 @@ class _ReaderState extends State<_Reader> {
               tr('Open continuous OCR (local copy)'),
               () => unawaited(_openContinuous()),
             ),
-          if (_info.id.contains('-reading-v1-') && _pack.annotations.isNotEmpty)
+          if (_info.id.contains(RegExp(r'-reading-v[12]-')) && _pack.annotations.isNotEmpty)
             if (_pack.annotations.first.data['source'] case final id? when shelf.has(id))
               (
                 Icons.view_list,

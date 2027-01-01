@@ -1,5 +1,7 @@
 # Continuous Latin OCR pilot
 
+See [the v2 release notes](DUX_READING_V2.md) for the current algorithm and dataset workflow. The following describes the v1 benchmark.
+
 In the reader menu choose **Open continuous OCR (local copy)** on a Latin pack with MainZone line annotations. This installs a second, searchable edition locally. **Open original lines** returns to the first source reference of the current block. The source remains authoritative for scans, notes, apparatus, bookmarks and corrections. They are not copied onto the generated text. Existing local copies are keyed to the source bytes. Opening from an updated source creates a new copy.
 
 Inferred blocks aid reading. They are not authored paragraphs. Consecutive numbered main lines must share a page and column. The builder checks line length, heading cues and the known MDZ precept boundaries. Some headings and lists may still be misclassified. Page breaks, column breaks and ambiguous unmarked divisions may still split words. Paris has irregular page order and particularly noisy OCR.
