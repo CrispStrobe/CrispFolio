@@ -32,7 +32,6 @@ jobs:
           name: baseline-format
           path: baseline-format/
       - run: dart run tool/licence_check.dart
-      - working-directory: app
-        run: dart ../tool/licence_check.dart --app
+      - run: dart tool/licence_check.dart --app
       - working-directory: app
         run: flutter test --no-pub test/qa_journeys_test.dart

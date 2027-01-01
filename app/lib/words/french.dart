@@ -3,8 +3,10 @@ const french = {
   "Reference texts": "Textes de référence",
   "and · conjunction": "et · conjonction",
   "so · conjunction": "donc · conjonction",
-  "did not · negative particle · governs the jussive": "ne … pas (passé) · particule négative · régit le jussif",
-  "will not · negative particle · governs the subjunctive": "ne … pas (futur) · particule négative · régit le subjonctif",
+  "did not · negative particle · governs the jussive":
+      "ne … pas (passé) · particule négative · régit le jussif",
+  "will not · negative particle · governs the subjunctive":
+      "ne … pas (futur) · particule négative · régit le subjonctif",
   "Vowel selection uses spelling frequencies weighted by the preceding and following words. The score is a relative weight among recorded spellings.": "La fréquence de chaque vocalisation est pondérée selon le mot précédent et le mot suivant. Le score indique son poids relatif parmi les variantes enregistrées.",
   "Same morphology": "Même morphologie",
   "Dictionary order": "Ordre des dictionnaires",
