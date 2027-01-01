@@ -425,6 +425,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 ## 5. OCR, Scansion & Importers
 
 The [Dux neutrorum pilot](docs/DUX_1520_OCR.md) records the print witnesses, manuscript checks, and OCR import workflow. The [witness pipeline plan](docs/DUX_WITNESS_PIPELINE.md) describes the shared CLI and GUI entry points, automatic layout, and how to scale this to more copies and manuscripts.
+The [1520 reconstruction plan](docs/DUX_RECONSTRUCTION.md) defines the diplomatic, normalized print, and critical Latin layers. It records the image-checked I.30 §2 example and the validation required before changing the default reader.
 
 The [Weiss intake and automatic chapter alignment](docs/WEISS_PARALLEL.md) adds the historical German translation, infers numbering shifts from chapter openings, and tests whether the decoder leaves omitted chapters unmatched. Keep proposed chapter correspondences distinct from sentence and word evidence.
 

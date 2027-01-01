@@ -3,11 +3,13 @@
 
 import argparse
 from collections import Counter, defaultdict
+from contextlib import ExitStack
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from collate import body_rows_of, line_key, paired
+from consensus import line_consensus
 
 
 def provider_pages(path):
@@ -29,7 +31,8 @@ def provider_pages(path):
                           'bbox': [x, y, x + w, y + h], 'prediction': ' '.join(terms),
                           # The provider has not classified these lines into editorial zones.
                           'region': 'body'})
-        yield {'scan': page['scan'], 'source_url': page['canvas'],
+        yield {'scan': page['scan'], 'source_url': artifact.get('source') or page['canvas'],
+               'source_sha256': artifact.get('source_sha256') or artifact['sha256'],
                'witness': bundle['witness']['id'], 'lines': lines}
 
 
@@ -82,13 +85,21 @@ def candidates(base, witness, offset, radius, anchors, min_score, min_gap):
     return results
 
 
-def reordered_candidates(base, witness, min_score, min_gap):
+def reordered_candidates(base, witness, min_score, min_gap, anchors=None):
+    anchors = anchors or {}
+    anchored_scans = {scan for scan, _ in anchors.values()}
+    if not anchors.keys() <= base.keys() or not anchored_scans <= witness.keys() or len(anchored_scans) != len(anchors):
+        raise ValueError('Invalid or overlapping reviewed scan correspondences')
     by_shingle = defaultdict(list)
     for scan, (keys, _) in witness.items():
+        if scan in anchored_scans:
+            continue
         for key in keys:
             by_shingle[key].append(scan)
     forward, reverse = {}, defaultdict(list)
     for scan, (keys, _) in base.items():
+        if scan in anchors:
+            continue
         counts = Counter()
         for key in keys:
             counts.update(by_shingle.get(key, ()))
@@ -107,7 +118,8 @@ def reordered_candidates(base, witness, min_score, min_gap):
             ranked[0][0] - (ranked[1][0] if len(ranked) > 1 else 0) >= min_gap
         )
 
-    results = {}
+    results = {scan: {'scan': target, 'status': 'reviewed', 'printed_folio': label}
+               for scan, (target, label) in anchors.items()}
     for scan, ranked in forward.items():
         score, target = ranked[0] if ranked else (0, None)
         back = reverse[target] if target is not None else []
@@ -131,6 +143,10 @@ def main():
     parser.add_argument('--min-score-gap', type=float, default=0.08)
     parser.add_argument('--allow-reordered', action='store_true',
                         help='Use reciprocal matches without assuming the scan sequences ascend together')
+    parser.add_argument('--consensus', action='store_true',
+                        help='Write a traceable glyph-level same-print candidate for each matched line')
+    parser.add_argument('--recognizer', action='append', default=[], metavar='COPY=FAMILY',
+                        help='Group correlated recognizers, using the base witness ID or a --copy name')
     args = parser.parse_args()
     if not 0 < args.min_page_score <= 1 or not 0 <= args.min_score_gap <= 1 or args.radius < 1:
         parser.error('Use page-score thresholds in [0, 1] and a positive search radius')
@@ -148,18 +164,27 @@ def main():
             parser.error(f'Missing or duplicate witness {name}')
         anchors = {int(scan): (pair['scan'], pair['printed_folio'])
                    for scan, pair in known.get(name, {}).items()}
-        if args.allow_reordered and anchors:
-            parser.error('Use the anchored ordered comparison when applying reviewed scan pairs')
         comparison[name] = (
-            reordered_candidates(base, pages, args.min_page_score, args.min_score_gap)
+            reordered_candidates(base, pages, args.min_page_score, args.min_score_gap, anchors)
             if args.allow_reordered else
             candidates(base, pages, int(offset), args.radius, anchors, args.min_page_score, args.min_score_gap)
         )
         others[name] = pages
+    families = {}
+    for assignment in args.recognizer:
+        copy, separator, family = assignment.partition('=')
+        if not separator or copy not in (base_name, *others) or copy in families or not family.strip():
+            parser.error('Each --recognizer requires a unique known COPY and a nonempty FAMILY')
+        families[copy] = family.strip()
+    if args.consensus and families.keys() != {base_name, *others}:
+        parser.error('Supply --recognizer for every copy when requesting a consensus')
     args.output.mkdir(parents=True, exist_ok=True)
     counts = {name: Counter(row['status'] for row in rows.values()) for name, rows in comparison.items()}
     outcomes = Counter()
-    with (args.output / 'line-review.jsonl').open('w', encoding='utf-8') as queue:
+    with ExitStack() as stack:
+        queue = stack.enter_context((args.output / 'line-review.jsonl').open('w', encoding='utf-8'))
+        consensus = (stack.enter_context((args.output / 'line-consensus.jsonl').open('w', encoding='utf-8'))
+                     if args.consensus else None)
         for scan, (_, page) in base.items():
             lines = body_rows_of(page)
             aligned = {}
@@ -175,15 +200,21 @@ def main():
                 missing = len(matches) < len(aligned)
                 kind = 'unmatched' if missing else 'disagreement' if disagreement else 'agreement'
                 outcomes[kind] += 1
+                evidence = {
+                    'base_scan': scan, 'kind': kind,
+                    'lines': {base_name: row, **{n: m[2] for n, m in matches.items()}},
+                    'pages': {n: comparison[n][scan] for n in aligned},
+                }
                 if kind != 'agreement':
-                    queue.write(json.dumps({
-                        'base_scan': scan, 'kind': kind,
-                        'lines': {base_name: row, **{n: m[2] for n, m in matches.items()}},
-                        'pages': {n: comparison[n][scan] for n in aligned},
-                    }, ensure_ascii=False) + '\n')
+                    queue.write(json.dumps(evidence, ensure_ascii=False) + '\n')
+                if consensus is not None and matches:
+                    result = line_consensus(base_name, evidence['lines'], families)
+                    consensus.write(json.dumps({**evidence, **result}, ensure_ascii=False) + '\n')
     report = {'base': base_name, 'counts': counts, 'comparison': comparison, 'line_outcomes': outcomes,
               'matching': {'radius': args.radius, 'min_page_score': args.min_page_score,
                            'min_score_gap': args.min_score_gap, 'allow_reordered': args.allow_reordered}}
+    if args.consensus:
+        report['recognizer_families'] = families
     (args.output / 'scan-crosswalk.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'counts': counts, 'line_outcomes': outcomes}, indent=2))
 

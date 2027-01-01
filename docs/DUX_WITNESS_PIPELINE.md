@@ -11,6 +11,8 @@ The Latin *Dux neutrorum* witness packs use CrispFolio’s standard download cat
 
 Search for **Dux neutrorum** or **Moses Maimonides** in **Texts** to install a copy in the open web or desktop build. In **Collate → Multi-witness**, choose the copies and their corresponding ranges. Use **Add apparatus entry** in the study pane to record commentary or a reading, and **Export** for diplomatic TEI or a critical edition. **Statistics** and **Concordance** work on the installed text. Features that require morphology or dependency annotations use those layers when available.
 
+The [1520 reconstruction pilot](DUX_RECONSTRUCTION.md) describes the separate reading layers, the I.30 §2 evidence, and the glyph-level cross-copy proposals.
+
 ```sh
 folio get maimonides-dux-1520-bamberg maimonides-dux-1520-munich maimonides-dux-i30-reviewed-apparatus
 folio dossier --text=maimonides-dux-1520-bamberg

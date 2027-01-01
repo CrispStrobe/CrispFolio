@@ -6,7 +6,7 @@ import os
 import sys
 import gzip
 
-from latin_inventory import REPO, REVISION
+from latin_inventory import REPO, REVISION, print_packs
 
 
 def digest(path):
@@ -17,10 +17,16 @@ def main():
     report = json.loads(Path('inventory.json').read_bytes())
     if report['revision'] != REVISION or report['counts'].get('failed'):
         raise ValueError('Snapshot audit incomplete')
+    registered = print_packs()
+    if report['scope'] == 'dux-1520':
+        audited = {item['path']: item['sha256'] for item in report['files'] if item['status'] == 'candidate'}
+        if audited != {path: item['pack_sha256'] for path, item in registered.items()}:
+            raise ValueError('Dux snapshot audit incomplete')
+    elif report['scope'] != 'catalogue':
+        raise ValueError('Unknown snapshot audit scope')
     root = Path('readings')
     maps = json.loads((root / 'boundaries.json').read_bytes())
-    prints = {w['id']: w for w in json.loads(Path('tool/dux_witnesses_published.json').read_bytes())
-              ['witnesses'] if w['kind'] == 'print'}
+    prints = {w['id']: w for w in registered.values()}
     files = [Path('inventory.json'), root / 'boundaries.json', Path('docs/DUX_READING_V2.md')]
     for item in maps:
         if item['id'] not in prints:
