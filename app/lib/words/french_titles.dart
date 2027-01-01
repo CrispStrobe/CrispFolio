@@ -721,6 +721,4 @@ const frenchTitles = {
       'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
   'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
       'Francfort 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entrées',
-  'Führer der Unschlüssigen': 'Le Guide des égarés (trad. allemande)',
-  'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, trois livres',
 };

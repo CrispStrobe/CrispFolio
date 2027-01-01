@@ -45,6 +45,12 @@ void main() {
       'camena-rossi-1645',
       'camena-lonitzer-1551',
       'camena-cartari-1581',
+      'camena-dupuy-1634',
+      'camena-pexenfelder-juridica-1704',
+      'camena-lauterbach-compendium',
+      'camena-lotichius-1625',
+      'camena-beze-1580',
+      'camena-reusner-1719',
     ];
     expect(ids(latin, AidKind.dictionary), [
       'wikt-la-de',
