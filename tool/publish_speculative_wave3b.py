@@ -108,7 +108,19 @@ def clean_wikisource_html(raw_html: str) -> str:
     cleaned_lines = []
     for ln in txt.splitlines():
         s = re.sub(r"[ \t]+", " ", ln).strip()
-        if s in ("←", "→", "↑", "↓", "EPUB MOBI PDF RTF TXT", "edit", "recensere", "modifier", "bearbeiten"):
+        if s.lower() in (
+            "←",
+            "→",
+            "↑",
+            "↓",
+            "epub mobi pdf rtf txt",
+            "edit",
+            "recensere",
+            "modifier",
+            "bearbeiten",
+            "επεξεργασία",
+            "عدل",
+        ):
             continue
         cleaned_lines.append(s)
     # Strip trailing empty "Notes" heading left over after stripping reference lists
@@ -168,6 +180,12 @@ def fetch_wikisource_work(d: dict, cache: Path | None) -> tuple[dict, bytes | No
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--registry", type=Path, default=REGISTRY)
+    ap.add_argument("--lane", default="PAIR-03-Wave-3B")
+    ap.add_argument("--audit-prefix", default="speculative-wave3b")
+    ap.add_argument(
+        "--commit-summary",
+        default="PAIR-03 Wave 3B: publish {count} proofread speculative philosophy texts",
+    )
     ap.add_argument("--cached", type=Path)
     ap.add_argument("--inventory", type=Path)
     ap.add_argument("--publish", action="store_true")
@@ -347,7 +365,7 @@ def main() -> None:
 
         audit = dict(
             plan=PLAN,
-            lane="PAIR-03-Wave-3B",
+            lane=args.lane,
             date=DATE,
             parent=parent,
             added=added,
@@ -357,7 +375,7 @@ def main() -> None:
             manifest_after=len(tables["manifest"]) + len(new_rows["manifest"]),
         )
         audit_raw = (json.dumps(audit, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-        audit_path = f"audit/speculative-wave3b-{sha(audit_raw)[:16]}.json"
+        audit_path = f"audit/{args.audit_prefix}-{sha(audit_raw)[:16]}.json"
         upload_map[audit_path] = audit_raw
         return upload_map, added, skipped, held, audit_path
 
@@ -391,7 +409,7 @@ def main() -> None:
                 revision="main",
                 parent_commit=parent,
                 operations=ops,
-                commit_message=f"PAIR-03 Wave 3B: publish {len(added)} proofread speculative philosophy texts (Eckhart, Ghazali, Leibniz FR, Spinoza LA, Descartes LA, Duns Scotus LA, Plotinus MacKenna I-V)",
+                commit_message=args.commit_summary.format(count=len(added)),
             )
             break
         except HfHubHTTPError as exc:
