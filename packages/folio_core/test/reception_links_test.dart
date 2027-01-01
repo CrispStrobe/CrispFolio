@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(130));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(140));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -346,6 +346,10 @@ void main() {
           'erasmus-libero-arbitrio->luther-servo-arbitrio-refutation',
           'heidegger-sz->sartre-etre-et-neant-reception',
           'heidegger-sz->derrida-grammatologie-reception',
+          'eckhart-predigten->cusa-apologia-reception',
+          'cusa-docta-ignorantia->bruno-de-la-causa-reception',
+          'maximus-ambigua->palamas-triads-reception',
+          'husserl-ideen->levinas-totalite-et-infini-reception',
         ]),
       );
       expect(
@@ -405,11 +409,28 @@ void main() {
         resolveLocusWorkId('Derrida, De la grammatologie'),
         'work:derrida/de-la-grammatologie',
       );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De coniecturis I.11'),
+        'work:nicholas-of-cusa/de-coniecturis',
+      );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De visione Dei 9'),
+        'work:nicholas-of-cusa/de-visione-dei',
+      );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De li non aliud 1'),
+        'work:nicholas-of-cusa/de-li-non-aliud',
+      );
+      expect(resolveLocusWorkId('Gregory Palamas, Triads III.2'), 'work:gregory-palamas/triads');
+      expect(
+        resolveLocusWorkId('Levinas, Totalité et Infini'),
+        'work:emmanuel-levinas/totalite-et-infini',
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(445));
+      expect(resolvedConcepts, greaterThanOrEqualTo(465));
     },
   );
 
