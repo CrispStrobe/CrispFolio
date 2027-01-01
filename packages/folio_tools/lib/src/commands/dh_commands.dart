@@ -3774,7 +3774,7 @@ Future<Json> _hypotheses(Library library, Json a) async {
       budgetEval = evaluateHypothesesAtBudget(
         report.hypotheses,
         keys,
-        budgets: [5, 10, budget].toSet().toList()..sort(),
+        budgets: {5, 10, budget}.toList()..sort(),
       );
     }
   }

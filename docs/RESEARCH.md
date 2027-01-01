@@ -119,6 +119,27 @@ prototype results. No new retrieval, model inference or attribution assessment
 takes place. Keep the smaller author-specific shortlist separate. Use independent
 held-out works for a new accuracy comparison.
 
+### Run the built-in reproducible benchmark suite (`folio study-benchmark`)
+
+Run the shared expected-vs-observed parity suite identically from the CLI, MCP
+(`run_study_benchmark`), or **Statistics → Benchmark suite** in the Reader App:
+
+```sh
+folio study-benchmark                                               # built-in synthetic parity suite
+folio study-benchmark --format=markdown > benchmark_report.md       # full Markdown table + timings
+folio study-benchmark --format=failures > failures.json             # machine-readable failures only
+folio study-benchmark --manifest=@docs/benchmarks/study_benchmark_v1.json --format=json
+```
+
+The built-in suite is explicitly flagged `syntheticRegression` (verifying CQP,
+AntConc, Sketch Engine, `quanteda`, CoNLL-2018 UD evaluation, stratified reuse
+Recall@K / token-span IoU / hard-negative FP rates, HNSW ANN vs. exact cosine
+parity, split-hygiene leakage detection, and cold/warm `1x` vs. `4x` timings)
+so synthetic regression checks remain strictly separate from real held-out
+empirical accuracy claims. Supply a versioned `--manifest=@file.json` with
+`"evidence_kind": "realEvaluation"` and `split_records` to evaluate your own
+held-out corpora with automated work/author/edition/near-duplicate leakage checks.
+
 ## Take a table into the Workbench Console
 
 Select **Open in Console** under Results. Review the generated command, then run it.

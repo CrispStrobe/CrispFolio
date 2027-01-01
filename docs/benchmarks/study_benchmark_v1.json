@@ -1,0 +1,60 @@
+{
+  "suite_id": "study-01-latin-starter-v1",
+  "version": "1.0.0",
+  "evidence_kind": "syntheticRegression",
+  "seed": 42,
+  "licences": {
+    "docs/research/target.conllu": "CC0-1.0",
+    "docs/research/reference.conllu": "CC0-1.0"
+  },
+  "exclusions": [
+    "Synthetic starter regression fixture: verifies deterministic CLI/GUI parity only; not an empirical accuracy claim on unseen historical corpora."
+  ],
+  "query_checks": [
+    {
+      "case_id": "latin_starter_verbs",
+      "pack_id": "research-target",
+      "query": "[pos=\"VERB\"]",
+      "expected_hits": 4,
+      "reference_tool": "CQP / AntConc",
+      "stratum": "la",
+      "note": "Exact verb count in docs/research/target.conllu after import"
+    },
+    {
+      "case_id": "latin_starter_zero_count",
+      "pack_id": "research-target",
+      "query": "[lemma=\"nonexistent_token_xyz\"]",
+      "expected_hits": 0,
+      "reference_tool": "CQP / quanteda",
+      "stratum": "la",
+      "note": "Explicit zero-count check"
+    }
+  ],
+  "reuse_cases": [],
+  "split_records": [
+    {
+      "id": "starter_dev_1",
+      "split": "dev",
+      "work_id": "work:starter-ref",
+      "author": "Reference Author",
+      "edition_id": "ed:starter-ref-1",
+      "language": "la",
+      "period": "classical",
+      "genre": "prose",
+      "ocr_quality": "proofread",
+      "sample_text": "Senatus populusque Romanus leges antiquas servat."
+    },
+    {
+      "id": "starter_eval_1",
+      "split": "held_out",
+      "work_id": "work:starter-target",
+      "author": "Target Author",
+      "edition_id": "ed:starter-target-1",
+      "language": "la",
+      "period": "medieval",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Sapientia prima in principio lucem et ordinem creat."
+    }
+  ]
+}
