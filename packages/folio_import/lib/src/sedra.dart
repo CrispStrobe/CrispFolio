@@ -132,8 +132,10 @@ ImportResult importSedraV({
 
     String? primaryGloss;
     final body = <String>[];
+    final senseDetails = <int, ({String id, String gloss, String lang, String? source})>{};
     if (lexGlosses != null && lexGlosses.isNotEmpty) {
-      for (final (i, g) in lexGlosses.indexed) {
+      var senseIdx = 0;
+      for (final g in lexGlosses) {
         final prefix = _clean(g['prefix']);
         final meaning = _clean(g['meaning']);
         final postfix = _clean(g['postfix']);
@@ -146,12 +148,19 @@ ImportResult importSedraV({
         ];
         final formatted = parts.join(' ').trim();
         if (formatted.isEmpty) continue;
+        senseIdx++;
         primaryGloss ??= formatted;
         final gSrc = sources[_asInt(g['source_id'])];
         final langTag = iso.isNotEmpty && iso != 'eng' ? '[$iso] ' : '';
         final notePart = notes.isEmpty ? '' : ' ($notes)';
         final srcPart = (gSrc != null && gSrc != srcName) ? ' [$gSrc]' : '';
-        body.add('${i + 1}. $langTag$formatted$notePart$srcPart');
+        senseDetails[body.length] = (
+          id: '$senseIdx',
+          gloss: formatted,
+          lang: iso,
+          source: gSrc ?? srcName,
+        );
+        body.add('$senseIdx. $langTag$formatted$notePart$srcPart');
       }
     }
 
@@ -162,8 +171,10 @@ ImportResult importSedraV({
             ? 'Root: ${rootInfo.syriac}'
             : 'Root: ${rootInfo.syriac} (${rootInfo.verbClass})',
     ];
+    var glossOffset = 0;
     if (metaParts.isNotEmpty) {
       body.insert(0, metaParts.join(' · '));
+      glossOffset = 1;
     }
 
     final lexEtyms = etymologiesByLexeme[id];
@@ -213,11 +224,26 @@ ImportResult importSedraV({
         'source': ?sourceLabel,
       },
     );
-    for (final line in body) {
+    for (final (lineIdx, line) in body.indexed) {
+      final lineStart = pack.tokenCount;
       for (final m in _words.allMatches(line)) {
         pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
       }
+      final lineEnd = pack.tokenCount > lineStart ? pack.tokenCount - 1 : lineStart;
       pack.append('\n');
+      final detail = senseDetails[lineIdx - glossOffset];
+      if (detail != null && pack.tokenCount > lineStart) {
+        pack.annotations.add(
+          Annotation('sense', lineStart, lineEnd, {
+            'id': detail.id,
+            'gloss': detail.gloss,
+            'text': line,
+            if (detail.lang.isNotEmpty) 'language': detail.lang,
+            if (detail.source != null && detail.source!.isNotEmpty) 'source': detail.source!,
+            'status': 'editorial',
+          }),
+        );
+      }
     }
     count++;
   }

@@ -28,7 +28,9 @@ class _Articles {
     Iterable<String> lines, {
     Map<String, String> layers = const {},
     Set<int> definitions = const {},
+    Map<int, ({String id, String? label})> senseMeta = const {},
     String? label,
+    String? reviewStatus,
   }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
@@ -37,11 +39,33 @@ class _Articles {
       Annotation('head', pack.tokenCount, pack.tokenCount, {
         'text': head,
         if (label != null && label.isNotEmpty) 'articleLabel': label,
+        if (reviewStatus != null && reviewStatus.isNotEmpty) 'review': reviewStatus,
       }),
     );
     pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
+    var senseOrdinal = 0;
     for (final (i, text) in body.indexed) {
-      pack.token(text, after: '\n', layers: {if (definitions.contains(i)) 'teiSense': '1'});
+      final isSense = definitions.contains(i);
+      final tokenIndex = pack.tokenCount;
+      pack.token(text, after: '\n', layers: {if (isSense) 'teiSense': '1'});
+      if (isSense) {
+        senseOrdinal++;
+        final meta = senseMeta[i];
+        final senseId = (meta?.id.trim().isNotEmpty ?? false) ? meta!.id.trim() : '$senseOrdinal';
+        final cleanText = text.replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
+        final gloss = cleanText.length <= 160
+            ? cleanText
+            : '${String.fromCharCodes(cleanText.runes.take(156))}…';
+        pack.annotations.add(
+          Annotation('sense', tokenIndex, tokenIndex, {
+            'id': senseId,
+            'text': text,
+            if (gloss.isNotEmpty) 'gloss': gloss,
+            if (meta?.label != null && meta!.label!.trim().isNotEmpty) 'label': meta.label!.trim(),
+            if (reviewStatus != null && reviewStatus.isNotEmpty) 'status': 'candidate',
+          }),
+        );
+      }
     }
   }
 }
@@ -467,21 +491,49 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       continue;
     }
     final definitions = <int>{};
-    final body = _article(e, form, definitions);
+    final senseMeta = <int, ({String id, String? label})>{};
+    final body = _article(e, form, definitions, senseMeta);
     final roots = _named(e, {'gramGrp'})
         .expand((group) => _named(group, {'gram'}))
         .where((g) => g.getAttribute('type') == 'root')
         .map((g) => g.innerText.replaceAll(_spaces, ''))
         .toSet();
+    final pos = _named(e, {'gramGrp'})
+        .followedBy(_named(e, {'form'}).expand((f) => _named(f, {'gramGrp'})))
+        .expand((group) => _named(group, {'pos'}))
+        .map((p) => _line(p.innerText))
+        .firstWhere((p) => p.isNotEmpty, orElse: () => '');
+    final reviewStatus = _named(e, {'note'})
+        .where((n) => n.getAttribute('type') == 'review')
+        .map((n) => _line(n.innerText))
+        .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    String? primaryGloss;
+    if (definitions.isNotEmpty) {
+      final firstIdx = definitions.reduce((a, b) => a < b ? a : b);
+      if (firstIdx < body.length) {
+        final cleaned = _line(
+          body[firstIdx],
+        ).replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
+        if (cleaned.isNotEmpty) {
+          primaryGloss = cleaned.length <= 160
+              ? cleaned
+              : '${String.fromCharCodes(cleaned.runes.take(156))}…';
+        }
+      }
+    }
     out.add(
       form.innerText,
       body,
       layers: {
         if (info.language == 'ar' && roots.length == 1 && _arabicRoot.hasMatch(roots.single))
           'root': roots.single,
+        if (pos.isNotEmpty) 'pos': pos,
+        'gloss': ?primaryGloss,
       },
       definitions: definitions,
+      senseMeta: senseMeta,
       label: e.getAttribute('n'),
+      reviewStatus: reviewStatus.isEmpty ? null : reviewStatus,
     );
   }
   return out.result;
@@ -493,12 +545,22 @@ final _arabicRoot = RegExp(r'^[ء-غف-ي]{3,4}$');
 Iterable<XmlElement> _named(XmlElement e, Set<String> names) =>
     e.childElements.where((c) => names.contains(c.localName));
 
-List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
+List<String> _article(
+  XmlElement entry,
+  XmlElement head,
+  Set<int> definitions,
+  Map<int, ({String id, String? label})> senseMeta,
+) {
   final out = <String>[];
   // Keep the offsets aligned with the non-empty tokens written by _Articles.
-  void writeLine(String value, {bool definition = false}) {
+  void writeLine(String value, {bool definition = false, String? senseId, String? senseLabel}) {
     if (_line(value).isEmpty) return;
-    if (definition) definitions.add(out.length);
+    if (definition) {
+      definitions.add(out.length);
+      if (senseId != null && senseId.isNotEmpty) {
+        senseMeta[out.length] = (id: senseId, label: senseLabel);
+      }
+    }
     out.add(value);
   }
 
@@ -519,18 +581,25 @@ List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
     ].where((s) => s.isNotEmpty).join(' '),
   );
 
-  void sense(XmlElement s, String mark) {
+  void sense(XmlElement s, String mark, {String? fallbackId}) {
     final inner = _named(s, {'sense'}).toList();
     final said = <String>[];
     final remarks = <(String, bool)>[];
     var hasDefinition = false;
+    final explicitId = s.getAttribute('n')?.trim();
+    final senseId = (explicitId != null && explicitId.isNotEmpty) ? explicitId : fallbackId;
+    String? senseLabel;
     if (s.childElements.isEmpty) said.add(s.innerText);
     for (final c in s.childElements) {
       switch (c.localName) {
         case 'sense':
           break;
         case 'usg' || 'gramGrp' || 'lbl' when said.isEmpty:
-          said.add('(${_line(c.innerText)})');
+          final lbl = _line(c.innerText);
+          if (lbl.isNotEmpty) {
+            senseLabel ??= lbl;
+            said.add('($lbl)');
+          }
         case 'cit'
             when const {
               'trans',
@@ -558,12 +627,28 @@ List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
       }
     }
     final text = said.join(' ').replaceAll(_spaceBeforePunct, '');
-    if (text.isNotEmpty) writeLine('$mark$text', definition: hasDefinition);
+    if (text.isNotEmpty) {
+      writeLine('$mark$text', definition: hasDefinition, senseId: senseId, senseLabel: senseLabel);
+    }
+    var subDef = 0;
     for (final (value, definition) in remarks) {
-      writeLine(value, definition: definition);
+      if (definition) subDef++;
+      writeLine(
+        value,
+        definition: definition,
+        senseId: definition && senseId != null ? '$senseId.${subDef + 1}' : null,
+        senseLabel: senseLabel,
+      );
     }
     for (final (i, child) in inner.indexed) {
-      sense(child, inner.length == 1 ? '– ' : '– ${i + 1}. ');
+      final childId = child.getAttribute('n')?.trim();
+      sense(
+        child,
+        inner.length == 1 ? '– ' : '– ${i + 1}. ',
+        fallbackId: (childId != null && childId.isNotEmpty)
+            ? childId
+            : (senseId != null ? '$senseId.${i + 1}' : '${i + 1}'),
+      );
     }
   }
 
@@ -572,7 +657,12 @@ List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
   var n = 0;
   for (final c in entry.childElements) {
     if (c.localName == 'sense') {
-      sense(c, senses == 1 && c.getAttribute('n') == null ? '' : '${++n}. ');
+      final idx = ++n;
+      sense(
+        c,
+        senses == 1 && c.getAttribute('n') == null ? '' : '$idx. ',
+        fallbackId: c.getAttribute('n')?.trim().isNotEmpty == true ? c.getAttribute('n')! : '$idx',
+      );
     } else if (c.localName == 'etym') {
       writeLine('Etymology: ${_line(c.innerText)}');
     } else if (c.localName != 'form' && c.localName != 'gramGrp') {

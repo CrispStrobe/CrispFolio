@@ -2221,6 +2221,7 @@ const french = {
   "Arabic script": "Écriture arabe",
   "Ambiguous letters": "Lettres ambiguës",
   'Unreviewed AI-assisted definition': 'Définition assistée par IA non vérifiée',
+  'OCR candidate · needs review': 'Candidat OCR · à vérifier',
   'Tatoeba sentence': 'Phrase Tatoeba',
   'WordNet sense': 'Sens WordNet',
   'translation of #{0}': 'traduction de #{0}',

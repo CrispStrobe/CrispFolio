@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
@@ -61,4 +62,66 @@ void main() {
     expect(files.map(formatOf), everyElement('dictunifier'));
     expect(formatOf((name: 'Body.data', bytes: Uint8List(0))), 'dictunifier');
   });
+
+  test(
+    'define and lexicon-search distinguish senses, homographs, POS, wildcards, and review status',
+    () async {
+      const tei = '''
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+<entry xml:id="f1" n="1. RATIO">
+  <form><orth xml:lang="la">ratio</orth></form>
+  <gramGrp><pos>noun</pos></gramGrp>
+  <sense n="I"><def>reckoning, calculation, account</def></sense>
+  <sense n="II"><def>reason, judgment, understanding</def></sense>
+  <note type="review">needs_review</note>
+</entry>
+<entry xml:id="f2" n="CREO">
+  <form><orth xml:lang="la">creo</orth></form>
+  <gramGrp><pos>verb</pos></gramGrp>
+  <sense n="1"><def>to bring forth, create</def></sense>
+  <sense n="2"><def>to elect, appoint</def></sense>
+  <note type="review">needs_review</note>
+</entry>
+</body></text></TEI>
+''';
+      final imported = importTeiDictionary(
+        tei,
+        PackInfo(
+          id: 'forcellini-test',
+          title: 'Forcellini Test',
+          language: 'la',
+          licence: Licence.parse('LicenseRef-Public-Domain'),
+          attribution: 'Test',
+          source: 'https://example.invalid',
+          references: 'lexicon',
+        ),
+      );
+      final lib = MemoryLibrary([Pack.open(imported.pack.build())]);
+      final defineCmd = commands.firstWhere((c) => c.name == 'define');
+      final searchCmd = commands.firstWhere((c) => c.name == 'lexicon-search');
+
+      final defRes = await defineCmd(lib, {'word': 'ratio', 'places': 'no'});
+      final entries = (defRes['entries'] as List).cast<Json>();
+      expect(entries, hasLength(1));
+      expect(entries.single['articleLabel'], '1. RATIO');
+      expect(entries.single['reviewStatus'], 'needs_review');
+      expect(entries.single['pos'], 'noun');
+      expect(entries.single['senseCount'], 2);
+      final senses = (entries.single['senses'] as List).cast<Json>();
+      expect(senses.map((s) => s['id']), ['I', 'II']);
+
+      final wildRes = await defineCmd(lib, {'word': 'cr*', 'places': 'no'});
+      final wildEntries = (wildRes['entries'] as List).cast<Json>();
+      expect(wildEntries, hasLength(1));
+      expect(wildEntries.single['headword'], 'creo');
+      expect(wildEntries.single['senseCount'], 2);
+
+      final searchRes = await searchCmd(lib, {'query': 'r*', 'pos': 'noun', 'limit': 10});
+      expect(searchRes['total'], 1);
+      final hits = (searchRes['hits'] as List).cast<Json>();
+      expect(hits.single['lemma'], 'ratio');
+      expect(hits.single['senseCount'], 2);
+    },
+  );
 }

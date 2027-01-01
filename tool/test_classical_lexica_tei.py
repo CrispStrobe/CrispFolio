@@ -81,7 +81,32 @@ class ClassicalLexicaTeiTest(unittest.TestCase):
             xml_entries = root.findall(".//tei:entry", ns)
             self.assertEqual(len(xml_entries), 1)
             self.assertEqual(xml_entries[0].findtext(".//tei:orth", namespaces=ns), "abjuro")
-            self.assertIn("needs_review", xml_entries[0].findtext(".//tei:note", namespaces=ns) or "")
+            self.assertEqual(xml_entries[0].findtext(".//tei:gramGrp/tei:pos", namespaces=ns), "verb")
+            review_note = xml_entries[0].find(".//tei:note[@type='review']", ns)
+            self.assertIsNotNone(review_note)
+            self.assertEqual(review_note.text, "needs_review")
+
+    def test_parsers_distinguish_multiple_senses_stems_and_etymology(self) -> None:
+        forc = parse_forcellini(
+            "RATIO, onis, f. computus, calculus. § 1. Supputatio pecuniae. § 2. Facultas mentis.\n"
+        )
+        self.assertEqual(forc[0]["pos"], "noun")
+        self.assertGreaterEqual(len(forc[0]["senses"]), 3)
+        self.assertEqual([s["n"] for s in forc[0]["senses"][1:]], ["1", "2"])
+
+        stein = parse_steingass_fa(
+            "A. آب ab, s. Water, splendour; dignity, honour; edge of a sword.\n"
+        )
+        self.assertEqual(stein[0]["etym"], "Arabic")
+        self.assertEqual(stein[0]["pos"], "noun")
+        self.assertEqual(len(stein[0]["senses"]), 3)
+
+        ps = parse_payne_smith(
+            "\n"
+            "ܩܰܕܶܫ‎ verb Peal to be holy. Pa. to hallow, consecrate. Ethpa. to be sanctified.\n"
+        )
+        self.assertEqual(ps[0]["headword"], "ܩܕܫ")
+        self.assertEqual([s["n"] for s in ps[0]["senses"]], ["Peal", "Pa", "Ethpa"])
 
 
 if __name__ == "__main__":

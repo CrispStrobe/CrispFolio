@@ -2231,6 +2231,7 @@ const german = {
   "Arabic script": "Arabische Schrift",
   "Ambiguous letters": "Mehrdeutige Buchstaben",
   'Unreviewed AI-assisted definition': 'Ungeprüfte KI-gestützte Definition',
+  'OCR candidate · needs review': 'OCR-Kandidat · prüfungsbedürftig',
   'Tatoeba sentence': 'Tatoeba-Satz',
   'WordNet sense': 'WordNet-Bedeutung',
   'translation of #{0}': 'Übersetzung von #{0}',
