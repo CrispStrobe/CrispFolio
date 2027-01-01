@@ -130,23 +130,24 @@ class McpServer {
       case 'resources/list':
         return _result(id, {
           'resources': [
-            for (final p in _library.packs) ...[
-              {
-                'uri': 'folio://corpus/${p.id}/schema',
-                'name': '${p.title} — Graph Schema',
-                'description':
-                    'Measured node types, overlapping hierarchy matrix, and feature inventory for '
-                    '${p.id} (${p.language}, ${p.licence.id})',
-                'mimeType': 'application/json',
-              },
-              {
-                'uri': 'folio://corpus/${p.id}/docs',
-                'name': '${p.title} — Corpus Documentation',
-                'description':
-                    'Structured Markdown feature guide and verified GraphQuery recipes for ${p.id}',
-                'mimeType': 'text/markdown',
-              },
-            ],
+            for (final p in _library.packs)
+              if (!forStore || p.licence.availableInCorpus(forStore: true)) ...[
+                {
+                  'uri': 'folio://corpus/${p.id}/schema',
+                  'name': '${p.title} — Graph Schema',
+                  'description':
+                      'Measured node types, overlapping hierarchy matrix, and feature inventory for '
+                      '${p.id} (${p.language}, ${p.licence.id})',
+                  'mimeType': 'application/json',
+                },
+                {
+                  'uri': 'folio://corpus/${p.id}/docs',
+                  'name': '${p.title} — Corpus Documentation',
+                  'description':
+                      'Structured Markdown feature guide and verified GraphQuery recipes for ${p.id}',
+                  'mimeType': 'text/markdown',
+                },
+              ],
           ],
         });
       case 'resources/templates/list':
@@ -356,8 +357,14 @@ class McpServer {
     final packId = segs[0];
     final kind = segs[1];
     final pack = await _library.open(packId);
+    if (forStore && !pack.info.licence.availableInCorpus(forStore: true)) {
+      throw UserError(
+        'Edition "${pack.info.id}" is not permitted in store/MCP scope (${pack.info.licence.id}).',
+      );
+    }
+    final overlays = await overlaysFor(_library, packId, forStore: forStore);
     if (kind == 'schema' && segs.length == 2) {
-      final profile = CorpusProfile.of(pack);
+      final profile = CorpusProfile.of(pack, overlays: overlays);
       return {
         'uri': uri,
         'mimeType': 'application/json',
@@ -365,12 +372,12 @@ class McpServer {
       };
     }
     if (kind == 'docs' && segs.length == 2) {
-      final profile = CorpusProfile.of(pack);
+      final profile = CorpusProfile.of(pack, overlays: overlays);
       return {'uri': uri, 'mimeType': 'text/markdown', 'text': profile.toMarkdown()};
     }
     if (kind == 'features' && segs.length == 3) {
       final feat = segs[2];
-      final g = CorpusGraph.of(pack);
+      final g = CorpusGraph.of(pack, overlays: overlays);
       if (!g.nodeFeatureNames.contains(feat)) {
         throw UserError(
           'Unknown feature "$feat" in "$packId". Available: ${g.nodeFeatureNames.join(', ')}',
@@ -386,6 +393,16 @@ class McpServer {
           'licence': pack.info.licence.id,
           'attribution': pack.info.attribution,
         },
+        if (overlays.isNotEmpty)
+          'overlays': [
+            for (final o in overlays)
+              {
+                'id': o.info.id,
+                'title': o.info.title,
+                'licence': o.info.licence.id,
+                'attribution': o.info.attribution,
+              },
+          ],
         'feature': feat,
         'distinctCount': counts.length,
         'values': [
