@@ -64,6 +64,9 @@ void main() {
       'camena-weinrich-1677',
       'camena-koenig-1678',
       'camena-manutius-adagia-1603',
+      'camena-teissier-1686',
+      'camena-alegambe-1643',
+      'camena-lycosthenes-1602',
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);
@@ -93,6 +96,9 @@ void main() {
       'camena-weinrich-1677',
       'camena-koenig-1678',
       'camena-manutius-adagia-1603',
+      'camena-teissier-1686',
+      'camena-alegambe-1643',
+      'camena-lycosthenes-1602',
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);

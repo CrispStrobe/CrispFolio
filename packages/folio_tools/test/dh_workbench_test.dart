@@ -924,4 +924,178 @@ $r | select tier,score,aligned_tokens | csv
       expect((ev['output'] as String), contains('# Text Reuse Evaluation Report'));
     },
   );
+
+  test(
+    'STUDY-04 & STUDY-06: diachronic corpus explorer and blinded review/adjudication CLI/MCP commands',
+    () async {
+      Pack mkDated(String id, String? date, String text) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: 'la',
+            edition: date,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        b.passage('1.1');
+        final ws = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+        for (var i = 0; i < ws.length; i++) {
+          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+        }
+        return Pack.open(b.build());
+      }
+
+      final lib = MemoryLibrary([
+        mkDated('p1050', '1050', 'deus gratia fides spiritus caritas pax lumen'),
+        mkDated('p1085', 'c. 1085', 'deus gratia fides spiritus caritas pax amor'),
+        mkDated('p1320', '1320', 'bellum ratio natura ratio ratio ratio bellum'),
+        mkDated('p_undated', null, 'ratio ratio ratio undated text'),
+      ]);
+
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{};
+        for (final p in c.params) {
+          if (args.containsKey(p.name)) {
+            filled[p.name] = args[p.name];
+          } else if (p.fallback != null) {
+            filled[p.name] = p.fallback;
+          }
+        }
+        return c.call(lib, filled);
+      }
+
+      // STUDY-04: diachronic with gaps, undated isolation, uncertain-date disclosure, contrast & SVG/CSV
+      final dia = await run('diachronic', {
+        'text': 'all',
+        'queries': 'ratio,deus',
+        'bin_years': 100,
+        'contrast_split': '1200',
+        'format': 'svg',
+      });
+      expect(dia['included_dated_count'], 3);
+      expect(dia['undated_count'], 1);
+      expect(dia['gap_bin_count'], 2); // 1100-1199 and 1200-1299 are explicit gaps
+      expect((dia['output'] as String), contains('<svg'));
+      final series = (dia['series'] as List).cast<Map<Object?, Object?>>();
+      final ratioSeries = series.firstWhere((s) => s['query'] == 'ratio');
+      expect(ratioSeries['undated_hits'], 3);
+      expect((ratioSeries['contrast'] as Map<Object?, Object?>)['late_hits'], 4);
+      final bins = (ratioSeries['bins'] as List).cast<Map<Object?, Object?>>();
+      expect(bins.any((b) => b['is_gap'] == true), isTrue);
+      expect(bins.first['uncertain_date_docs'], 1);
+
+      final diaCsv = await run('diachronic', {
+        'text': 'all',
+        'queries': 'ratio',
+        'bin_years': 100,
+        'format': 'csv',
+      });
+      expect((diaCsv['output'] as String), contains('ci_low_per_10k'));
+
+      // STUDY-06: blind -> merge (with drift & disagreement) -> agreement -> export-gold
+      final blind = await run('adjudicate', {
+        'action': 'blind',
+        'text': 'p1050,p1085',
+        'mode': 'verbatim',
+        'seed': 7,
+        'format': 'jsonl',
+      });
+      expect(blind['item_count'] as int, greaterThanOrEqualTo(1));
+      final jsonl = blind['output'] as String;
+      expect(jsonl, isNot(contains('detector_score')));
+      final firstItem = jsonDecode(jsonl.trim().split('\n').first) as Map<String, Object?>;
+      final spanId = firstItem['span_id'] as String;
+      final sourceId = firstItem['source_id'] as String;
+      final targetId = firstItem['target_id'] as String;
+      final sourceSha = firstItem['source_sha256'] as String;
+
+      final revA = jsonEncode([
+        {
+          'span_id': spanId,
+          'source_id': sourceId,
+          'source_ref': '1.1',
+          'target_id': targetId,
+          'target_ref': '1.1',
+          'reviewer': 'alice',
+          'verdict': 'confirmed',
+          'source_sha256': sourceSha,
+          'note': 'PRIVATE alice note',
+        },
+        {
+          'span_id': 's2',
+          'source_id': 'p1050',
+          'source_ref': '1.1',
+          'target_id': 'p1320',
+          'target_ref': '1.1',
+          'reviewer': 'alice',
+          'verdict': 'rejected',
+        },
+      ]);
+      final revB = jsonEncode([
+        {
+          'span_id': spanId,
+          'source_id': sourceId,
+          'source_ref': '1.1',
+          'target_id': targetId,
+          'target_ref': '1.1',
+          'reviewer': 'bob',
+          'verdict': 'allusion',
+          'source_sha256': '00000000deadbeef',
+          'note': 'PRIVATE bob note',
+        },
+        {
+          'span_id': 's2',
+          'source_id': 'p1050',
+          'source_ref': '1.1',
+          'target_id': 'p1320',
+          'target_ref': '1.1',
+          'reviewer': 'bob',
+          'verdict': 'rejected',
+        },
+      ]);
+
+      final merged = await run('adjudicate', {
+        'action': 'merge',
+        'text': 'p1050,p1085,p1320',
+        'reviews': revA,
+        'other_reviews': revB,
+      });
+      expect(merged['disagreement_count'], 1);
+      expect(merged['drift_warning_count'] as int, greaterThanOrEqualTo(1));
+
+      final iaa = await run('adjudicate', {
+        'action': 'agreement',
+        'text': 'p1050,p1085,p1320',
+        'reviews': revA,
+        'other_reviews': revB,
+        'format': 'markdown',
+      });
+      expect(iaa['raw_agreement'], 0.5);
+      expect(iaa['cohens_kappa'], isNotNull);
+      expect(iaa['krippendorff_alpha'], isNotNull);
+      expect((iaa['output'] as String), contains('# Inter-Annotator Agreement Report'));
+
+      final gold = await run('adjudicate', {
+        'action': 'export-gold',
+        'text': 'p1050,p1085,p1320',
+        'reviews': revA,
+        'other_reviews': revB,
+        'include_notes': 'no',
+        'format': 'json',
+      });
+      expect((gold['output'] as String), isNot(contains('PRIVATE')));
+      expect(gold['unresolved_disagreements'], 1);
+
+      final goldCsv = await run('adjudicate', {
+        'action': 'export-gold',
+        'reviews': revA,
+        'format': 'csv',
+      });
+      expect((goldCsv['output'] as String), contains('source_id,source_ref,target_id,target_ref'));
+    },
+  );
 }

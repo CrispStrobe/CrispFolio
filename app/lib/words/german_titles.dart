@@ -632,4 +632,28 @@ const germanTitles = {
       'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)',
   'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries':
       'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4.503 Einträge',
+  'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)':
+      'Smith & Hall Englisch-Lateinisches Wörterbuch · 1871 (OCR, ungeprüft)',
+  'New York 1871 · IA Public Domain OCR, 9,765 candidate entries':
+      'New York 1871 · IA Public Domain OCR, 9.765 Kandidateneinträge',
+  'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)':
+      'Steingass Arabisch-Englisches Handwörterbuch · 1884 (OCR, ungeprüft)',
+  'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries':
+      'London 1884 · IA PDM 1.0 OCR, 20.526 Kandidateneinträge',
+  'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)':
+      'Kazimirski Dictionnaire arabe–français · 1860 (2 Bde., OCR, ungeprüft)',
+  'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries':
+      'Paris 1860 (2 Bde.) · IA Public Domain OCR, 20.012 Kandidateneinträge',
+  'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)':
+      'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
+  'Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5,315 entries':
+      'Genf 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5.315 Einträge',
+  'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)':
+      'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
+  'Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0) · 1,686 entries':
+      'Antwerpen 1643 · CAMENA TEI (CC BY-SA 4.0) · 1.686 Einträge',
+  'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)':
+      'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
+  'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries':
+      'Genf 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 Einträge',
 };

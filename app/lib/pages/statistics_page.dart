@@ -89,6 +89,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
   int _clusterK = 2;
   bool _clusterLoading = false;
   DfmClusterResult? _clusterResult;
+  bool _showDiachronic = false;
+  int _diachronicBinYears = 100;
+  bool _diachronicLoading = false;
+  final TextEditingController _diachronicController = TextEditingController();
+  DiachronicCorpusResult? _diachronicResult;
+  String? _expandedDiachronicKey;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
   late final KwicConcordanceResult? _kwicBase = widget.hits == null
@@ -114,6 +120,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   void dispose() {
     _trendsController.dispose();
     _ngramFilterController.dispose();
+    _diachronicController.dispose();
     super.dispose();
   }
 
@@ -405,6 +412,48 @@ class _StatisticsPageState extends State<StatisticsPage> {
         setState(() {
           _error = e;
           _clusterLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeDiachronic(Shelf shelf, List<PackInfo> others) async {
+    if (_diachronicController.text.trim().isEmpty) {
+      final seed = (widget.query != null && widget.query!.trim().isNotEmpty)
+          ? widget.query!.trim()
+          : _frequent.take(2).map((w) => w.word).join(', ');
+      _diachronicController.text = seed;
+    }
+    final raw = _diachronicController.text.trim();
+    final sep = raw.contains(';') ? ';' : ',';
+    final queries = [
+      for (final q in raw.split(sep))
+        if (q.trim().isNotEmpty) q.trim(),
+    ].take(4).toList();
+    if (queries.isEmpty) {
+      setState(() => _diachronicResult = null);
+      return;
+    }
+    setState(() {
+      _diachronicLoading = true;
+      _error = null;
+    });
+    try {
+      final packs = <Pack>[_pack];
+      for (final info in others.take(24)) {
+        packs.add(await shelf.openTransient(info.id));
+      }
+      if (!mounted) return;
+      final res = analyzeDiachronicCorpus(packs, queries, binYears: _diachronicBinYears);
+      setState(() {
+        _diachronicResult = res;
+        _diachronicLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _diachronicLoading = false;
         });
       }
     }
@@ -937,6 +986,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           }
                         },
                       ),
+                    FilterChip(
+                      key: const ValueKey('stats-diachronic-chip'),
+                      visualDensity: VisualDensity.compact,
+                      label: const Text('Diachronic'),
+                      selected: _showDiachronic,
+                      onSelected: (v) {
+                        setState(() => _showDiachronic = v);
+                        if (v && _diachronicResult == null) {
+                          unawaited(_computeDiachronic(ShelfScope.of(context), others));
+                        }
+                      },
+                    ),
                   ],
                 ),
                 if (_showTrends) ...[
@@ -986,6 +1047,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_showCluster) ...[
                   const SizedBox(height: 12),
                   _buildClusterCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showDiachronic) ...[
+                  const SizedBox(height: 12),
+                  _buildDiachronicCard(context, ShelfScope.of(context), others),
                 ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
@@ -1696,6 +1761,193 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         ),
                   ],
                 ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDiachronicCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final res = _diachronicResult;
+    return Card(
+      key: const ValueKey('stats-diachronic-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'Diachronic Corpus Explorer',
+              'Track vocabulary, lemmas, or CQP constructions across chronological bins with '
+                  'explicit gaps, undated-text disclosure, 95% confidence intervals, and OLS/Pettitt shifts.',
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('stats-diachronic-query'),
+                    controller: _diachronicController,
+                    decoration: const InputDecoration(
+                      labelText: 'Queries (comma or semicolon separated)',
+                      isDense: true,
+                    ),
+                    onSubmitted: (_) => unawaited(_computeDiachronic(shelf, others)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton.tonal(
+                  key: const ValueKey('stats-diachronic-run'),
+                  onPressed: _diachronicLoading
+                      ? null
+                      : () => unawaited(_computeDiachronic(shelf, others)),
+                  child: const Text('Analyze'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final w in const [50, 100, 200])
+                  ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text('${w}y bins'),
+                    selected: _diachronicBinYears == w,
+                    onSelected: (_) {
+                      setState(() => _diachronicBinYears = w);
+                      unawaited(_computeDiachronic(shelf, others));
+                    },
+                  ),
+                if (res != null) ...[
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.table_chart_outlined, size: 16),
+                    label: const Text('Copy CSV'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toCsv())));
+                      shelf.notices.say('Copied diachronic frequency CSV');
+                    },
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.image_outlined, size: 16),
+                    label: const Text('Copy SVG'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toSvg())));
+                      shelf.notices.say('Copied diachronic chart SVG');
+                    },
+                  ),
+                ],
+              ],
+            ),
+            if (_diachronicLoading) ...[
+              const SizedBox(height: 10),
+              const LinearProgressIndicator(),
+            ] else if (res != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                '${res.includedPacks.length} dated text(s) · ${res.undatedPacks.length} undated · '
+                '${res.gapBinCount} chronological gap bin(s)',
+                style: theme.textTheme.bodySmall,
+              ),
+              if (res.undatedPacks.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    'Undated texts excluded from timeline (never fabricated): '
+                    '${res.undatedPacks.map((u) => u.packId).take(8).join(', ')}',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.tertiary),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              for (final s in res.series) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 2),
+                  child: Text(
+                    '“${s.query}” · ${s.totalHits} dated hits'
+                    '${s.undatedHits > 0 ? ' (${s.undatedHits} undated)' : ''}'
+                    ' · OLS slope ${s.trajectory.slope.toStringAsFixed(3)} '
+                    '(R²=${s.trajectory.rSquared.toStringAsFixed(2)})'
+                    '${s.trajectory.changePointLabel.isNotEmpty ? ' · shift@${s.trajectory.changePointLabel} (p=${s.trajectory.pettittPValue.toStringAsFixed(3)})' : ''}',
+                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                for (final b in s.points) ...[
+                  if (b.isGap)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
+                      child: Text(
+                        '${b.binLabel}: [gap — 0 dated texts]',
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    )
+                  else ...[
+                    InkWell(
+                      onTap: () => setState(() {
+                        final k = '${s.query}::${b.binLabel}';
+                        _expandedDiachronicKey = _expandedDiachronicKey == k ? null : k;
+                      }),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${b.binLabel}: ${b.ratePer10k.toStringAsFixed(2)}/10k '
+                                '[95% CI ${b.ciLowPer10k.toStringAsFixed(2)}..${b.ciHighPer10k.toStringAsFixed(2)}] '
+                                '(${b.hits}/${b.tokens} tok · ${b.documentCount} doc'
+                                '${b.uncertainDateDocs > 0 ? ' · ${b.uncertainDateDocs} uncertain-date' : ''})',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            if (b.sampleHits.isNotEmpty)
+                              Icon(
+                                _expandedDiachronicKey == '${s.query}::${b.binLabel}'
+                                    ? Icons.expand_less
+                                    : Icons.expand_more,
+                                size: 18,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (_expandedDiachronicKey == '${s.query}::${b.binLabel}' &&
+                        b.sampleHits.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 16, bottom: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final hit in b.sampleHits)
+                              InkWell(
+                                onTap: () => unawaited(
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => ReaderPage(id: hit.packId, ref: hit.ref),
+                                    ),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 2),
+                                  child: Text(
+                                    '${hit.packId} ${hit.ref}: ${hit.snippet}',
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: colors.primary,
+                                    ),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ],
               ],
             ],
           ],

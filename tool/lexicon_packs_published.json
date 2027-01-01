@@ -107,6 +107,74 @@
           "sha256": "207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c"
         }
       ]
+    },
+    {
+      "revision": "912ba8edce5e7e063578bf264ce7e00d2ce3541c",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53133493958",
+      "files": [
+        {
+          "path": "packs/forcellini-devit-ocr.folio.gz",
+          "bytes": 44702109,
+          "sha256": "3f35cf0b1ea48edf788009c1ad748b3ea72bb78cc83f98f0cc01999d5a4d65f6"
+        },
+        {
+          "path": "packs/steingass-1892-ocr.folio.gz",
+          "bytes": 17513325,
+          "sha256": "d9ca45f362a8976749e9252890ed12b1b20ca7b2177e40375fcbede1ccdb337e"
+        },
+        {
+          "path": "packs/payne-smith-1903-ocr.folio.gz",
+          "bytes": 7438315,
+          "sha256": "2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c"
+        },
+        {
+          "path": "packs/sedra-syriac.folio.gz",
+          "bytes": 12217775,
+          "sha256": "a4c6cf540e98dad0014eaf0c1377fec1f7e4fe99a6440dc12fb697e34dd1c135"
+        }
+      ]
+    },
+    {
+      "revision": "b6f111c0213bd552e7cfddc198779d986b808c28",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53137171496",
+      "files": [
+        {
+          "path": "packs/smith-hall-1871-ocr.folio.gz",
+          "bytes": 13841706,
+          "sha256": "e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16"
+        },
+        {
+          "path": "packs/steingass-1884-ocr.folio.gz",
+          "bytes": 8132420,
+          "sha256": "d26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a"
+        },
+        {
+          "path": "packs/kazimirski-1860-ocr.folio.gz",
+          "bytes": 8048347,
+          "sha256": "0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2"
+        }
+      ]
+    },
+    {
+      "revision": "9eb986adb30da9dda330e79185d0fd28bc996975",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53137577920",
+      "files": [
+        {
+          "path": "packs/camena-teissier-1686.folio.gz",
+          "bytes": 3000322,
+          "sha256": "d376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31"
+        },
+        {
+          "path": "packs/camena-alegambe-1643.folio.gz",
+          "bytes": 3124362,
+          "sha256": "f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c"
+        },
+        {
+          "path": "packs/camena-lycosthenes-1602.folio.gz",
+          "bytes": 2697779,
+          "sha256": "15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13"
+        }
+      ]
     }
   ]
 }

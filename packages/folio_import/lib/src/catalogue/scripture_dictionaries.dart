@@ -41,6 +41,10 @@ const _classicalLexicaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
 const _camenaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/98f6c9b1e367be88e8a5a930058cccc734e78f3e/packs';
+const _classicalLexicaWave2Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
+const _camenaWave3Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9eb986adb30da9dda330e79185d0fd28bc996975/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1454,4 +1458,170 @@ final _camenaManutiusAdagia1603 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave2Packs,
   madeSha256: '207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c',
+);
+
+final _smithHall1871Ocr = CatalogueEntry.made(
+  13.8,
+  () => PackInfo(
+    id: 'smith-hall-1871-ocr',
+    title: 'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)',
+    author: 'William Smith; Theophilus D. Hall',
+    edition: 'New York 1871 · IA Public Domain OCR, 9,765 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'William Smith & Theophilus D. Hall, A Copious and Critical English-Latin Dictionary '
+        '(New York: Harper & Brothers, 1871). Internet Archive item copiouscriticale00smit '
+        '(NOT_IN_COPYRIGHT). Heuristic OCR candidate TEI extraction by CrispFolio, marked '
+        'needs_review.',
+    source: 'https://archive.org/details/copiouscriticale00smit',
+    revision:
+        'New York 1871 IA Public Domain TEI SHA-256 fb3cc6f890e9e8f73647ae9c4cef0e24d4efa84e6744e408d3b60d63426bd7c8',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain English–Latin lexicon (1,044 pp., IA NOT_IN_COPYRIGHT), complementing Latin→English Lewis & Short and Forcellini.',
+      '9,765 candidate entries with 28,882 segmented senses (7,648 multi-sense articles); every entry is marked needs_review and retains its OCR line number.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/smith-hall-1871-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: 'e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16',
+);
+
+final _steingass1884Ocr = CatalogueEntry.made(
+  8.1,
+  () => PackInfo(
+    id: 'steingass-1884-ocr',
+    title: 'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)',
+    author: 'Francis Joseph Steingass',
+    edition: 'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Francis Joseph Steingass, The Student’s Arabic-English Dictionary '
+        '(London: W. H. Allen, 1884). Internet Archive item '
+        'steingass-the-students-arabic-english-dictionary (Public Domain Mark 1.0). '
+        'Heuristic Arabic+English OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/steingass-the-students-arabic-english-dictionary',
+    revision:
+        'London 1884 IA PDM 1.0 TEI SHA-256 2041b888417f0e30c3f91179f2d36f6a06acad409078ddee4c9b8879bf826f74',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 scan witness preserving Arabic-script headwords alongside transliterations, verbal stems (II–X), and English glosses.',
+      '20,526 Arabic-script candidate entries with 44,842 segmented senses (10,944 multi-sense articles); every entry is marked needs_review and retains its OCR line number.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/steingass-1884-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: 'd26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a',
+);
+
+final _kazimirski1860Ocr = CatalogueEntry.made(
+  8.0,
+  () => PackInfo(
+    id: 'kazimirski-1860-ocr',
+    title: 'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)',
+    author: 'Albert de Biberstein-Kazimirski',
+    edition: 'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Albert de Biberstein-Kazimirski, Dictionnaire arabe-français '
+        '(Paris: Maisonneuve, 1860, Vols. I–II). Internet Archive items '
+        'dictionnairearab01bibeuoft and dictionnairearab02bibeuoft (NOT_IN_COPYRIGHT). '
+        'Heuristic Arabic+French OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/dictionnairearab01bibeuoft',
+    revision:
+        'Paris 1860 2-vol IA Public Domain TEI SHA-256 e1cf25aec07133985a62f58a5176d6168c135c1a7334f73060452490269e0c9b',
+    references: 'lexicon',
+    notes: const [
+      'Tier A complete 2-volume public-domain Arabic–French lexicon (IA NOT_IN_COPYRIGHT), independent of BnF Gallica commercial terms and BSB MDZ NoC-NC.',
+      '20,012 Arabic-script candidate entries with 35,106 segmented senses (6,849 multi-sense articles, numbered French senses and verb forms); paragraphs lacking Arabic script in IA DjVu await dedicated column OCR. Every entry is marked needs_review.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/kazimirski-1860-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: '0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2',
+);
+
+final _camenaTeissier1686 = CatalogueEntry.made(
+  3.0,
+  () => PackInfo(
+    id: 'camena-teissier-1686',
+    title: 'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
+    author: 'Antoine Teissier',
+    edition: 'Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5,315 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Antoine Teissier, Catalogus Auctorum qui Librorum Catalogos, Indices, Bibliothecas, '
+        'Virorum Litteratorum Elogia, Vitas, aut Orationes Funebres scriptis consignarunt '
+        '(Geneva: Samuel De Tournes, 1686–1705). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/teissier.html',
+    revision: 'CAMENA TEI SHA-256 d7f80fe9e72efcd87faf12454762031ded63b339cb250230bfa9daf4a482fab9',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z early modern bibliographical lexicon of cataloguers, biographers, and library indices.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-teissier-1686/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: 'd376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31',
+);
+
+final _camenaAlegambe1643 = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'camena-alegambe-1643',
+    title: 'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
+    author: 'Philippe Alegambe SJ',
+    edition: 'Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0) · 1,686 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Philippe Alegambe SJ, Bibliotheca Scriptorum Societatis Iesu (Antwerp: Joannes '
+        'Meursius, 1643). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/alegambe.html',
+    revision: 'CAMENA TEI SHA-256 afe2040be171437f012608af1dc1fd39897ed7ebc1d0a89375a16ab0cb448cd7',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z bio-bibliographical lexicon of Jesuit theologians, philosophers, scientists, and humanist writers.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-alegambe-1643/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: 'f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c',
+);
+
+final _camenaLycosthenes1602 = CatalogueEntry.made(
+  2.7,
+  () => PackInfo(
+    id: 'camena-lycosthenes-1602',
+    title: 'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
+    author: 'Conrad Lycosthenes (Konrad Wolffhart)',
+    edition: 'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Conrad Lycosthenes, Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus '
+        '(Geneva: Iacobus Stoer, 1602). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lycosthenes.html',
+    revision: 'CAMENA TEI SHA-256 7bcb88f3c3e6fef7fbe8746840ca11a7811f650a7d5f00d4fbd023dc6645a7bd',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z topical encyclopedia of classical Greek and Latin apophthegms (loci communes); embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lycosthenes-1602/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: '15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13',
 );

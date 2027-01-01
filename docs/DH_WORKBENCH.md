@@ -165,8 +165,32 @@ folio matrix scope:patristics --format=r > starter_quanteda.R
 folio matrix scope:patristics --queries='[pos="VERB" & morph="*Pass*"];in:quote lemma:deus' --format=csv
 ```
 
+### Diachronic Corpus Explorer (`folio diachronic`)
+Track words, lemmas, or CQP grammatical constructions across chronological bins without hiding missing centuries or fabricating dates for undated editions:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
+| `queries` *(required)* | — | Comma- or semicolon-separated words, lemmas, or CQP queries to track |
+| `--bin_years` | `100` | Chronological bin width in years (`1`–`1000`) |
+| `--from_year` / `--to_year` | *(auto)* | Optional inclusive start and end year filters (e.g., `1000` to `1500`) |
+| `--language` / `--author` | *(all)* | Optional ISO language code or author/title substring filter |
+| `--contrast_split` | *(none)* | Optional split year computing early (`<year`) vs. late (`>=year`) signed Dunning $G^2$ and Log Ratio |
+| `--format` | `text` | `text`, `json`, `csv`, or publication-ready `svg` (with shaded empty gaps and 95% confidence error bars) |
+
+Empty periods between dated works are rendered explicitly as chronological **gap bins**, undated texts are isolated and reported separately (never imputed), approximate dates (`c.`, `circa`, century spans) are flagged per bin, and every non-empty bin reports document-level 95% confidence intervals alongside clickable sample passages.
+
+```sh
+# Track vocabulary shift across centuries with an early-vs-late contrast at 1200
+folio diachronic scope:latin --queries=ratio,gratia --bin_years=100 --contrast_split=1200
+
+# Export publication-ready SVG chart (with shaded gaps & 95% CI error bars) or CSV table
+folio diachronic scope:latin --queries='[pos="VERB" & morph="*Pass*"]' --bin_years=50 --format=svg > passive_shift.svg
+folio diachronic scope:latin --queries=ratio,natura --from_year=1000 --to_year=1500 --format=csv > diachronic.csv
+```
+
 ### Using Statistics & Word Sketch in the Reader App
-Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart (with OLS slope/$R^2$ and Pettitt change-point shift badges), **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **PCA & Document Clustering** card (with clickable PC1 feature-loading chips that brush straight into KWIC), **N-grams & bundles**, **Stylometry (Delta)** with **Rolling Stylometry** window strip and Newick/CSV export, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, **Research recipes**, or the **Workbench Console** (`</>`).
+Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart (with OLS slope/$R^2$ and Pettitt change-point shift badges), **Diachronic** corpus explorer (with bin-width chips, gap & undated-text disclosure, 95% confidence intervals, expandable passage links into the Reader, and CSV/SVG export), **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **PCA & Document Clustering** card (with clickable PC1 feature-loading chips that brush straight into KWIC), **N-grams & bundles**, **Stylometry (Delta)** with **Rolling Stylometry** window strip and Newick/CSV export, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, **Research recipes**, or the **Workbench Console** (`</>`).
 
 ---
 
@@ -223,7 +247,32 @@ folio eval-reuse virgil,lucan --gold=@gold_allusions.csv --mode=tesserae --forma
 folio citation-graph scope:patristics --include_reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
+### Blinded Review, Inter-Annotator Agreement & Adjudication (`folio adjudicate`)
+Evaluate candidate text reuse rigorously across two or more independent offline scholars without leaking detector scores or overwriting anyone’s judgments:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `--action` | `agreement` | `blind` (export shuffled blinded JSONL packet), `merge` (conflict-preserving merge + edition-drift check), `agreement` (compute IAA metrics), or `export-gold` (versioned held-out gold set) |
+| `--text` | *(optional)* | Text ID(s), `all`, or `scope:<name>` (required for `blind`; used for SHA-256 edition-drift verification and licence receipts) |
+| `--reviews` / `--other_reviews` | *(none)* | Independent reviewer decision files (`@file` supported) in JSONL, JSON array, or CSV/TSV format |
+| `--mode` | `hybrid` | Detector mode when `--action=blind` (`verbatim`, `allusion`, `tesserae`, `hybrid`, or `all`) |
+| `--seed` | `42` | Deterministic seed for blinded packet shuffling and work-pair stratified `train`/`dev`/`test` splits |
+| `--include_notes` | `no` | `no` strips private reviewer notes from exported gold sets; set `yes` only for internal review bundles |
+| `--format` | `text` | `text`, `json`, `markdown`, `csv` (directly compatible with `folio eval-reuse --gold=@file`), or `jsonl` |
+
+```sh
+# 1. Export a deterministically shuffled blinded packet (detector scores hidden, SHA-256 digests stamped)
+folio adjudicate --action=blind --text=aug,thom --mode=hybrid --seed=42 --format=jsonl > review_packet.jsonl
+
+# 2. Merge two offline reviewers' decisions and compute Raw %, Cohen's κ, Fleiss's κ, Krippendorff's α & Span IoU
+folio adjudicate --action=agreement --text=aug,thom --reviews=@alice.csv --other_reviews=@bob.csv --format=markdown > iaa.md
+
+# 3. Export a versioned held-out gold set (work-pair stratified train/dev/test, private notes stripped)
+folio adjudicate --action=export-gold --text=aug,thom --reviews=@adjudicated.json --format=csv > gold_eval.csv
+folio eval-reuse aug,thom --gold=@gold_eval.csv --mode=tesserae --format=markdown
+```
+
+In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Blinded Review & Adjudication** dialog (one-tap blinded JSONL export, paste-to-merge IAA calculator with Cohen’s $\kappa$ / Fleiss’s $\kappa$ / Krippendorff’s $\alpha$ / edition-drift alerts, conflict-preserving adjudication chips, and held-out gold CSV export), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
 
 ---
 
