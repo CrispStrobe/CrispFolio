@@ -60,6 +60,7 @@ void main() {
     await tapVisible(tester, find.text('Match the sentences'));
 
     expect(requests, hasLength(1));
+    expect(find.byTooltip('Cancel'), findsOneWidget);
     expect(find.textContaining('scribit similitudines'), findsWidgets);
     expect(find.textContaining('schreibt Gleichnisse'), findsWidgets);
     requests.single.completeError(StateError('The browser has stopped this work'));
