@@ -1927,7 +1927,7 @@ class _ReaderState extends State<_Reader> {
                       ],
                     ),
                   );
-                  if (!mounted || ref == null || !identical(pack, _pack)) return;
+                  if (!context.mounted || ref == null || !identical(pack, _pack)) return;
                   await openReader(context, 'church.npnf2-04', ref: ref);
                 },
               ),
@@ -2094,6 +2094,15 @@ class _ReaderState extends State<_Reader> {
           (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+          if (_pack.passageCount > 0)
+            (
+              Icons.compare_arrows,
+              'Possible parallels',
+              () {
+                final search = _EchoSearch(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
           if (canCite && _pack.passageCount > 0 && canBeCited(_info))
             (
               Icons.history_edu,
