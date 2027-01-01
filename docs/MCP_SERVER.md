@@ -123,6 +123,7 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
 | `limit` | integer | no | `25` | Maximum matches per edition (1–500) |
 | `format` | string | no | `"text"` | `"text"`, `"tsv"`, or `"json"` |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
+| `features` | string | no | *(none)* | Optional comma-separated feature names to project onto every matched node (and add as TSV columns) |
 
 **Example JSON-RPC tool call:**
 
@@ -136,6 +137,7 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
     "arguments": {
       "text": "n1904",
       "query": "v:verse\nc:clause discontinuous=true\n  w:word sp=verb tense=aorist\nc <> v",
+      "features": "typ,lemma,tense,voice,mood",
       "count_only": "no",
       "limit": 10
     }
@@ -155,6 +157,7 @@ Returns full details for a single zero-based node ID (including `prev`/`next` si
 | `limit` | integer | no | `50` | Maximum nodes to return when inspecting by `ref` (1–500) |
 | `context` | string | no | `"yes"` | `"yes"` to include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
+| `features` | string | no | *(all features)* | Optional comma-separated feature names to project instead of returning every feature |
 
 ### `traverse_graph`
 Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named edges from a starting node.
@@ -168,6 +171,7 @@ Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named e
 | `type` | string | no | *(all)* | Optional target node-type filter (defaults to same type for `next`/`prev`) |
 | `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
+| `features` | string | no | *(none)* | Optional comma-separated feature names to include on each returned neighbor node |
 
 ### `aggregate_graph`
 Computes exact 1D frequency tables or 2D cross-tabulation matrices over `GraphQuery` matches without transferring every match over the wire.

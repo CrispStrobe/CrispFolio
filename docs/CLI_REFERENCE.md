@@ -148,9 +148,9 @@ See [Corpus Graphs & Overlays](CORPUS_GRAPH.md) for the query syntax and overlay
 | `folio profile` | `describe_corpus` | Offline schema summary, node types, overlap matrix, `otext` display formats, feature distributions, and verified example queries | `text*`, `--top=10`, `--samples=3`, `--format=json\|markdown` |
 | `folio features` | `list_features` | Inventory of all token layers, node features, and edge features | `text*`, `--kind=all\|node\|token\|edge` |
 | `folio values` | `feature_values` | Frequency distribution, tagset glosses, and sample nodes for one token, node, or edge feature | `text*`, `feature*`, `--type`, `--limit=30` |
-| `folio graph-search` | `search_graph` | Run a Text-Fabric-style structural/topological `GraphQuery` | `text*`, `query*`, `--count_only=no`, `--offset=0`, `--limit=25`, `--format=text\|tsv\|json`, `--fmt` |
-| `folio node` | `inspect_node` | Inspect one node by ID—or list all covering nodes for a passage `--ref`—with features, edges, siblings, and context | `text*`, `node`, `--ref`, `--type`, `--limit=50`, `--context=yes`, `--fmt` |
-| `folio traverse` | `traverse_graph` | Walk `levUp`, `levDown`, `overlapping`, `crossing`, `next`, `prev`, or any edge from a node | `text*`, `node*`, `relation*`, `--direction=out\|in`, `--type`, `--limit=50`, `--fmt` |
+| `folio graph-search` | `search_graph` | Run a Text-Fabric-style structural/topological `GraphQuery` | `text*`, `query*`, `--count_only=no`, `--offset=0`, `--limit=25`, `--format=text\|tsv\|json`, `--fmt`, `--features` |
+| `folio node` | `inspect_node` | Inspect one node by ID—or list all covering nodes for a passage `--ref`—with features, edges, siblings, and context | `text*`, `node`, `--ref`, `--type`, `--limit=50`, `--context=yes`, `--fmt`, `--features` |
+| `folio traverse` | `traverse_graph` | Walk `levUp`, `levDown`, `overlapping`, `crossing`, `next`, `prev`, or any edge from a node | `text*`, `node*`, `relation*`, `--direction=out\|in`, `--type`, `--limit=50`, `--fmt`, `--features` |
 | `folio graph-aggregate` | `aggregate_graph` | Exact 1D frequency counts or 2D cross-tabulations over `GraphQuery` matches | `text*`, `query*`, `group_by*`, `--cross_by`, `--node_index=0`, `--cross_node_index`, `--format=text\|tsv\|csv\|json` |
 | `folio doc` | `document_corpus` | Generate verified Markdown or JSON corpus documentation (offline, or opt-in LLM enrichment) | `text*`, `--service`, `--format=markdown\|json` |
 | `folio overlays` | `list_graph_overlays` | List attached `.folio-layer` overlays with licences, or detach one | `text*`, `--remove` |

@@ -615,5 +615,79 @@ void main() {
         expect((badFmt['result']! as Json)['isError'], isTrue);
       },
     );
+
+    test(
+      'search_graph, inspect_node, and traverse_graph support features projection and cross-node comparisons',
+      () async {
+        // 1. Cross-node feature equality (.lemma.) + features projection in JSON & TSV
+        final repeated = await _rpc(server, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {
+            'text': 'bhsa-demo',
+            'query': 'w1:word\nw2:word\nw1 << w2\nw1 .lemma. w2',
+            'features': 'lemma,sp',
+            'format': 'tsv',
+          },
+        });
+        final repBody = (repeated['result']! as Json)['structuredContent']! as Json;
+        expect(repBody['returned'], 1);
+        expect(repBody['features'], ['lemma', 'sp']);
+        final repNodes = (((repBody['matches']! as List).first as Json)['nodes']! as List)
+            .cast<Json>();
+        expect(repNodes[0]['features'], {'lemma': 'ה', 'sp': 'art'});
+        expect(repNodes[1]['features'], {'lemma': 'ה', 'sp': 'art'});
+        final tsv = repBody['tsv']! as String;
+        expect(tsv, contains('edition\tref\tnode_ids\tnode_types\ttext\tlemma\tsp'));
+        expect(tsv, contains('ה | ה\tart | art'));
+
+        // Plain-text CLI formatter includes compact [feat=val] tags
+        final searchCmd = commands.singleWhere((c) => c.name == 'graph-search');
+        final txt = searchCmd.show(
+          await searchCmd.run(MemoryLibrary([pack]), {
+            'text': 'bhsa-demo',
+            'query': 'c:clause typ=WayX\n  w:word sp=verb',
+            'count_only': 'no',
+            'offset': 0,
+            'limit': 25,
+            'format': 'text',
+            'features': 'typ,lemma',
+          }),
+        );
+        expect(txt, contains('[typ=WayX]'));
+        expect(txt, contains('[lemma=ברא]'));
+
+        // 2. inspect_node projects requested features on single node and --ref
+        final insp = await _rpc(server, 'tools/call', {
+          'name': 'inspect_node',
+          'arguments': {'text': 'bhsa-demo', 'node': 2, 'features': 'lemma'},
+        });
+        final inspBody = (insp['result']! as Json)['structuredContent']! as Json;
+        expect((inspBody['node']! as Json)['features'], {'lemma': 'ברא'});
+
+        // 3. traverse_graph projects requested features on returned neighbors
+        final trav = await _rpc(server, 'tools/call', {
+          'name': 'traverse_graph',
+          'arguments': {
+            'text': 'bhsa-demo',
+            'node': 2,
+            'relation': 'next',
+            'limit': 1,
+            'features': 'lemma,sp',
+          },
+        });
+        final travBody = (trav['result']! as Json)['structuredContent']! as Json;
+        expect(((travBody['nodes']! as List).first as Json)['features'], {
+          'lemma': 'אלהים',
+          'sp': 'subs',
+        });
+
+        // 4. Unknown feature in features param yields an actionable error
+        final badFeat = await _rpc(server, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {'text': 'bhsa-demo', 'query': 'word', 'features': 'no_such_feature'},
+        });
+        expect((badFeat['result']! as Json)['isError'], isTrue);
+      },
+    );
   });
 }

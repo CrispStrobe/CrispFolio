@@ -14,7 +14,12 @@ class GraphMatch {
   /// Convenience access by alias or zero-based atom index.
   int operator [](int index) => nodes[index];
 
-  Map<String, Object?> toJson(CorpusGraph g, {bool includeText = true, String? fmt}) {
+  Map<String, Object?> toJson(
+    CorpusGraph g, {
+    bool includeText = true,
+    String? fmt,
+    List<String> features = const [],
+  }) {
     final primary = nodes.first;
     return {
       'ref': g.passageRefOf(primary),
@@ -27,6 +32,8 @@ class GraphMatch {
             'lastSlot': g.lastSlot(n),
             if (g.isDiscontinuous(n)) 'discontinuous': true,
             if (includeText) 'text': g.formatText(n, fmt: fmt),
+            if (features.isNotEmpty)
+              'features': {for (final f in features) f: ?g.featureValue(f, n)},
           },
       ],
       if (aliases.isNotEmpty) 'aliases': aliases,
@@ -163,8 +170,16 @@ enum _RelKind {
   sameStart, // =:
   sameEnd, // :=
   sameBounds, // ::
+  distinct, // # or !=
   edgeOut, // -edge>
   edgeIn, // <edge-
+  edgeBoth, // <edge>
+  featEq, // .f. or .f1=f2.
+  featNeq, // .f#. or .f1!=f2.
+  featLt, // .f1<f2.
+  featLte, // .f1<=f2.
+  featGt, // .f1>f2.
+  featGte, // .f1>=f2.
 }
 
 class _Relation {
@@ -176,6 +191,8 @@ class _Relation {
     this.edgeValues = const [],
     this.minHops = 1,
     this.maxHops = 1,
+    this.leftFeature,
+    this.rightFeature,
   });
 
   final int fromAtom;
@@ -185,6 +202,21 @@ class _Relation {
   final List<String> edgeValues;
   final int minHops;
   final int maxHops;
+  final String? leftFeature;
+  final String? rightFeature;
+
+  bool get isNarrowing => switch (kind) {
+    _RelKind.disjoint ||
+    _RelKind.precedes ||
+    _RelKind.follows ||
+    _RelKind.distinct ||
+    _RelKind.featNeq ||
+    _RelKind.featLt ||
+    _RelKind.featLte ||
+    _RelKind.featGt ||
+    _RelKind.featGte => false,
+    _ => true,
+  };
 
   bool check(CorpusGraph g, int a, int b) {
     switch (kind) {
@@ -214,10 +246,34 @@ class _Relation {
         return g.lastSlot(a) == g.lastSlot(b);
       case _RelKind.sameBounds:
         return g.firstSlot(a) == g.firstSlot(b) && g.lastSlot(a) == g.lastSlot(b);
+      case _RelKind.distinct:
+        return a != b;
       case _RelKind.edgeOut:
         return _reachable(g, a, b, forward: true);
       case _RelKind.edgeIn:
         return _reachable(g, a, b, forward: false);
+      case _RelKind.edgeBoth:
+        return _reachable(g, a, b, forward: true) || _reachable(g, a, b, forward: false);
+      case _RelKind.featEq:
+      case _RelKind.featNeq:
+      case _RelKind.featLt:
+      case _RelKind.featLte:
+      case _RelKind.featGt:
+      case _RelKind.featGte:
+        final va = g.featureValue(leftFeature!, a);
+        final vb = g.featureValue(rightFeature!, b);
+        if (va == null || vb == null) return false;
+        if (kind == _RelKind.featEq) return va == vb;
+        if (kind == _RelKind.featNeq) return va != vb;
+        final ia = int.tryParse(va), ib = int.tryParse(vb);
+        final cmp = (ia != null && ib != null) ? ia.compareTo(ib) : va.compareTo(vb);
+        return switch (kind) {
+          _RelKind.featLt => cmp < 0,
+          _RelKind.featLte => cmp <= 0,
+          _RelKind.featGt => cmp > 0,
+          _RelKind.featGte => cmp >= 0,
+          _ => false,
+        };
     }
   }
 
@@ -308,9 +364,27 @@ class _Relation {
         return _walkNeighbors(g, boundNode, forward: true, wantType: wantType);
       case _RelKind.edgeIn:
         return _walkNeighbors(g, boundNode, forward: false, wantType: wantType);
+      case _RelKind.edgeBoth:
+        final merged = <int>{
+          ..._walkNeighbors(g, boundNode, forward: true, wantType: wantType),
+          ..._walkNeighbors(g, boundNode, forward: false, wantType: wantType),
+        };
+        return merged.toList()..sort();
+      case _RelKind.featEq:
+        final boundFeat = boundIsFrom ? leftFeature! : rightFeature!;
+        final targetFeat = boundIsFrom ? rightFeature! : leftFeature!;
+        final val = g.featureValue(boundFeat, boundNode);
+        if (val == null) return const [];
+        return g.nodesWithFeature(targetFeat, val, type: wantType);
       case _RelKind.disjoint:
       case _RelKind.precedes:
       case _RelKind.follows:
+      case _RelKind.distinct:
+      case _RelKind.featNeq:
+      case _RelKind.featLt:
+      case _RelKind.featLte:
+      case _RelKind.featGt:
+      case _RelKind.featGte:
         return null;
     }
   }
@@ -352,8 +426,16 @@ class _Relation {
     _RelKind.sameStart => _RelKind.sameStart,
     _RelKind.sameEnd => _RelKind.sameEnd,
     _RelKind.sameBounds => _RelKind.sameBounds,
+    _RelKind.distinct => _RelKind.distinct,
     _RelKind.edgeOut => _RelKind.edgeIn,
     _RelKind.edgeIn => _RelKind.edgeOut,
+    _RelKind.edgeBoth => _RelKind.edgeBoth,
+    _RelKind.featEq => _RelKind.featEq,
+    _RelKind.featNeq => _RelKind.featNeq,
+    _RelKind.featLt => _RelKind.featGt,
+    _RelKind.featLte => _RelKind.featGte,
+    _RelKind.featGt => _RelKind.featLt,
+    _RelKind.featGte => _RelKind.featLte,
   };
 }
 
@@ -419,6 +501,7 @@ class GraphQuery {
     for (final a in _atoms)
       for (final p in a.predicates)
         if (p.feature != 'discontinuous') p.feature,
+    for (final r in _relations) ...[?r.leftFeature, ?r.rightFeature],
     for (final q in _quantifiers)
       for (final b in q.branches) ...b.referencedFeatures,
   };
@@ -611,8 +694,9 @@ class GraphQuery {
         if (placed.contains(i)) continue;
         final hasNarrowRel = _relations.any(
           (r) =>
-              (r.fromAtom == i && placed.contains(r.toAtom)) ||
-              (r.toAtom == i && placed.contains(r.fromAtom)),
+              r.isNarrowing &&
+              ((r.fromAtom == i && placed.contains(r.toAtom)) ||
+                  (r.toAtom == i && placed.contains(r.fromAtom))),
         );
         final score = hasNarrowRel ? estCost[i] ~/ 4 : estCost[i] + 100000;
         if (best == null || score < bestScore) {
@@ -637,7 +721,7 @@ class GraphQuery {
             (r.toAtom == atom && boundSoFar.contains(r.fromAtom));
         if (connects) {
           stepRelations[step].add(r);
-          stepDriver[step] ??= r;
+          if (r.isNarrowing) stepDriver[step] ??= r;
         }
       }
       boundSoFar.add(atom);
@@ -921,6 +1005,8 @@ class _GraphQueryParser {
               edgeValues: prefixRel.edgeValues,
               minHops: prefixRel.minHops,
               maxHops: prefixRel.maxHops,
+              leftFeature: prefixRel.leftFeature,
+              rightFeature: prefixRel.rightFeature,
             ),
           );
         } else {
@@ -951,6 +1037,8 @@ class _GraphQueryParser {
       edgeValues: op.edgeValues,
       minHops: op.minHops,
       maxHops: op.maxHops,
+      leftFeature: op.leftFeature,
+      rightFeature: op.rightFeature,
     );
   }
 
@@ -969,6 +1057,7 @@ class _GraphQueryParser {
       '=:' => _RelKind.sameStart,
       ':=' => _RelKind.sameEnd,
       '::' => _RelKind.sameBounds,
+      '#' || '!=' => _RelKind.distinct,
       _ => null,
     };
     if (simple != null) return _ParsedRel(simple);
@@ -1003,6 +1092,51 @@ class _GraphQueryParser {
         minHops: minH,
         maxHops: maxH,
       );
+    }
+
+    // Bidirectional / undirected edge: `<edge>`, `<edge[v1|v2]>`, `<edge*1..3>`
+    final bothMatch = RegExp(
+      r'^<([A-Za-z0-9_.:-]+)(?:\[([^\]]+)\])?(?:\*(\d+)(?:\.\.(\d+))?)?>$',
+    ).firstMatch(token);
+    if (bothMatch != null) {
+      final minH = bothMatch[3] == null ? 1 : int.parse(bothMatch[3]!);
+      final maxH = bothMatch[4] == null
+          ? (bothMatch[3] == null ? 1 : minH)
+          : int.parse(bothMatch[4]!);
+      return _ParsedRel(
+        _RelKind.edgeBoth,
+        edgeName: bothMatch[1],
+        edgeValues: bothMatch[2] == null ? const [] : bothMatch[2]!.split('|'),
+        minHops: minH,
+        maxHops: maxH,
+      );
+    }
+
+    // Cross-node feature comparisons (Text-Fabric `.f.`, `.f1=f2.`, `.f1!=f2.`, `.f#.`, `.f1<f2.`):
+    final sameFeat = RegExp(r'^\.([A-Za-z0-9_:-]+)\.$').firstMatch(token);
+    if (sameFeat != null) {
+      final f = sameFeat[1]!;
+      return _ParsedRel(_RelKind.featEq, leftFeature: f, rightFeature: f);
+    }
+    final cmpFeat = RegExp(
+      r'^\.([A-Za-z0-9_:-]+)(!=|#|<=|>=|=|<|>)([A-Za-z0-9_:-]*)\.$',
+    ).firstMatch(token);
+    if (cmpFeat != null) {
+      final left = cmpFeat[1]!;
+      final opStr = cmpFeat[2]!;
+      final right = cmpFeat[3]!.isEmpty ? left : cmpFeat[3]!;
+      final kind = switch (opStr) {
+        '=' => _RelKind.featEq,
+        '!=' || '#' => _RelKind.featNeq,
+        '<' => _RelKind.featLt,
+        '<=' => _RelKind.featLte,
+        '>' => _RelKind.featGt,
+        '>=' => _RelKind.featGte,
+        _ => null,
+      };
+      if (kind != null) {
+        return _ParsedRel(kind, leftFeature: left, rightFeature: right);
+      }
     }
     return null;
   }
@@ -1146,6 +1280,8 @@ class _ParsedRel {
     this.edgeValues = const [],
     this.minHops = 1,
     this.maxHops = 1,
+    this.leftFeature,
+    this.rightFeature,
   });
 
   final _RelKind kind;
@@ -1153,4 +1289,6 @@ class _ParsedRel {
   final List<String> edgeValues;
   final int minHops;
   final int maxHops;
+  final String? leftFeature;
+  final String? rightFeature;
 }

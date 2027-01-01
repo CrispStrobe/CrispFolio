@@ -160,6 +160,69 @@ c:clause
         () => GraphQuery.parse('clause\n  -bogus_edge> clause').validate(g),
         throwsA(isA<FormatException>().having((e) => e.message, 'message', contains('mother'))),
       );
+      expect(
+        () => GraphQuery.parse('w1:word\nw2:word\nw1 .bogus_cmp. w2').validate(g),
+        throwsA(isA<FormatException>().having((e) => e.message, 'message', contains('lemma'))),
+      );
+    });
+
+    test('supports distinct (#), bidirectional edges (<edge>), and cross-node comparisons', () {
+      // Repeated lemma across two distinct slots (slots 5 and 8 both have lemma='ה')
+      final sameLem = GraphQuery.parse('''
+w1:word
+w2:word
+w1 << w2
+w1 .lemma. w2
+''').run(g).toList();
+      expect(sameLem, hasLength(1));
+      expect(sameLem.single.nodes, [5, 8]);
+
+      // Distinct node operator (#) prevents self-pairing
+      final distinctArts = GraphQuery.parse('''
+w1:word pos=art
+w2:word pos=art
+w1 # w2
+''').run(g).toList();
+      expect(distinctArts, hasLength(2)); // (5, 8) and (8, 5)
+      for (final m in distinctArts) {
+        expect(m[0], isNot(m[1]));
+      }
+
+      // Cross-node inequality (.typ!=typ.) paired with bidirectional edge (<mother>)
+      final diffTypLinked = GraphQuery.parse('''
+a:clause
+b:clause
+a <mother> b
+a .typ!=typ. b
+''').run(g).toList();
+      // c1 (WayX) -mother> c2 (NmCl), so both (c1, c2) and (c2, c1) match <mother> with different typ
+      expect(diffTypLinked, hasLength(2));
+
+      // Bidirectional valued edge (<dep[subj]>) matches in either direction
+      final bidirSubj = GraphQuery.parse('''
+a:word
+b:word
+a <dep[subj]> b
+''').run(g).toList();
+      expect(bidirSubj.map((m) => m.nodes).toSet(), {
+        [3, 2],
+        [2, 3],
+      });
+
+      // Numeric cross-node feature comparison (.verse_no<verse_no.)
+      final orderedVerses = GraphQuery.parse('''
+v1:verse
+v2:verse
+v1 .verse_no<verse_no. v2
+''').run(g).toList();
+      expect(orderedVerses, hasLength(1));
+      expect(g.intFeatureValue('verse_no', orderedVerses.single[0]), 1);
+      expect(g.intFeatureValue('verse_no', orderedVerses.single[1]), 2);
+
+      // Feature projection in GraphMatch.toJson
+      final json = sameLem.single.toJson(g, features: const ['lemma', 'pos']);
+      final nodes = (json['nodes']! as List).cast<Map<String, Object?>>();
+      expect(nodes.first['features'], {'lemma': 'ה', 'pos': 'art'});
     });
   });
 }
