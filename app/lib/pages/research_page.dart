@@ -69,6 +69,7 @@ class _ResearchPageState extends State<ResearchPage> {
   late final _query = TextEditingController(
     text: widget.query ?? '[pos="VERB" & morph="Voice=Pass"] [pos="ADP"]',
   );
+  final _excludeTerms = TextEditingController();
   final _graphQuery = TextEditingController();
   final _graphFeatures = TextEditingController();
   CorpusGraph? _cachedGraph;
@@ -123,6 +124,7 @@ class _ResearchPageState extends State<ResearchPage> {
     _bgCancel?.cancel();
     _editor.dispose();
     _query.dispose();
+    _excludeTerms.dispose();
     _graphQuery.dispose();
     _graphFeatures.dispose();
     super.dispose();
@@ -350,6 +352,10 @@ class _ResearchPageState extends State<ResearchPage> {
     );
   }
 
+  bool get _supportsExclusions =>
+      const {'collocations', 'ngrams'}.contains(_op) ||
+      (const {'features', 'keyness'}.contains(_op) && const {'surface', 'lemma'}.contains(_layer));
+
   bool get _needsReference => const {'reuse', 'semantic', 'keyness'}.contains(_op);
 
   Future<void> _addRowCheck(String table) async {
@@ -416,6 +422,10 @@ class _ResearchPageState extends State<ResearchPage> {
           throw const FormatException('Enter a graph query');
         }
       }
+      final excluded = [
+        for (final term in _excludeTerms.text.split(RegExp(r'[,\s]+')))
+          if (term.trim().isNotEmpty) term.trim(),
+      ];
       final graphFeatures = [
         for (final part in _graphFeatures.text.split(','))
           if (part.trim().isNotEmpty) part.trim(),
@@ -430,6 +440,7 @@ class _ResearchPageState extends State<ResearchPage> {
         if (id != _op) 'id': id,
         if (_op == 'features' || _op == 'keyness') 'layer': _layer,
         if (_op == 'features') 'unit': _unit,
+        if (_supportsExclusions && excluded.isNotEmpty) 'exclude_terms': excluded,
         if (const {'coverage', 'features', 'keyness', 'richness', 'kwic'}.contains(_op))
           'structure': ?widget.structure,
         if (_op == 'kwic' || _op == 'collocations') 'query': _query.text,
@@ -564,6 +575,30 @@ class _ResearchPageState extends State<ResearchPage> {
           ),
         if (_op == 'features')
           _choices('Unit', _unit, _labels(['pack', 'part', 'passage']), (v) => _unit = v),
+        if (_supportsExclusions) ...[
+          TextField(
+            key: const ValueKey('research-exclude-terms'),
+            enabled: !_busy,
+            controller: _excludeTerms,
+            decoration: const InputDecoration(
+              labelText: 'Exclude words (optional)',
+              hintText: 'Comma-separated words or lemmas',
+            ),
+          ),
+          if (commonFunctionWordsV1(widget.pack.info.language).isNotEmpty)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: _busy
+                    ? null
+                    : () => _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language).join(', '),
+                child: const Text('Use common function words (editable)'),
+              ),
+            ),
+          Text(_op == 'ngrams'
+              ? 'Hide bundles consisting entirely of excluded words.'
+              : 'Hide matching candidates; original counts and rates remain unchanged.'),
+        ],
         if (_needsReference)
           _choices('Reference for this recipe', _source, {
             for (final p in shelf.packs)

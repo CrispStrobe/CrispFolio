@@ -45,6 +45,18 @@ class _ResearchOptions {
     throw FormatException('Expected non-empty "$key"');
   }
 
+  List<String> exclusions() {
+    if (!_fields.containsKey('exclude_terms')) return const [];
+    final value = _take('exclude_terms', const <String>[]);
+    if (value is! List<Object?> || value.length > 1000 || value.any((v) =>
+        v is! String || v.trim().isEmpty || RegExp(r'\s').hasMatch(v.trim()))) {
+      throw const FormatException('exclude_terms must be an array of up to 1000 individual words');
+    }
+    final terms = {for (final v in value.cast<String>()) v.trim()}.toList()..sort();
+    resolved['exclude_terms'] = terms;
+    return terms;
+  }
+
   String? optional(String key) => _fields.containsKey(key) ? string(key) : null;
 
   List<String> anchors(List<Pack> sources) {
@@ -314,6 +326,7 @@ Future<List<Json>> _runAnalysis(
         slice(),
         layer: args.string('layer'),
         unit: args.string('unit', 'pack'),
+        excludeTerms: args.exclusions(),
       );
     case 'keyness':
       requireSources();
@@ -321,6 +334,7 @@ Future<List<Json>> _runAnalysis(
         slice(),
         layer: args.string('layer'),
         unit: 'pack',
+        excludeTerms: args.exclusions(),
         reference: Subcorpus.ofPacks(
           'reference',
           sources,
@@ -375,6 +389,7 @@ Future<List<Json>> _runAnalysis(
         window: window(),
         minFreq: args.number('min_freq', 2, 1, 1000000),
         sortBy: args.named('metric', AssociationMetric.values, AssociationMetric.logDice),
+        excludeTerms: args.exclusions(),
         limit: limit(),
       );
       return [
@@ -395,6 +410,7 @@ Future<List<Json>> _runAnalysis(
         targets,
         n: args.number('n', 3, 2, 6),
         maxSkip: args.number('skip', 0, 0, 3),
+        excludeTerms: args.exclusions(),
         minFreq: args.number('min_freq', 2, 1, 1000000),
         lemmas: useLemmas(),
         limit: limit(),

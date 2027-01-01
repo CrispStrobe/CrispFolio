@@ -8,6 +8,36 @@ Use **Statistics → Research recipes** to assemble an analysis, or supply its J
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
 process, install a model, edit an edition or promote a quotation.
 
+## Optional lexical candidate exclusions
+
+Use `exclude_terms` on lexical `features` / `keyness` (surface or lemma),
+`collocations` and `ngrams` steps. For example, an English collocation step:
+
+```json
+{"op":"collocations","query":"wisdom","layer":"form","exclude_terms":["the","of","and"],"window":5}
+```
+
+The Research recipe editor offers an editable, language-specific starter list
+for supported languages. The exact list is saved in the resolved recipe and
+methods appendix. Matching uses the pack’s normal search folding (case,
+diacritics and language-specific orthography), but **does not merge counted
+categories or delete tokens**. Filters apply before ranking limits, and rates,
+keyness contingency-table margins, collocation windows and original token
+positions do not change. N-grams are hidden only if *every* selected member
+is excluded; a phrase such as `in the beginning` can still be counted.
+A report with every observed category excluded returns no candidate rows;
+use `coverage` or the unfiltered recipe for complete evidence. Comparisons
+with exclusions need a shared folding convention. Grammatical counts,
+lexical richness, concordances and stylometry do not accept this option.
+
+This follows the distinction between configurable word selection in
+[AntConc](https://antconc-manual.readthedocs.io/en/latest/word_list.html) and
+[Sketch Engine](https://www.sketchengine.eu/quick-start-guide/word-list-lesson/),
+and positional versus feature selection in
+[quanteda](https://quanteda.io/reference/tokens_select.html). The preset is
+an exploratory convenience, not a historically validated stoplist. Review
+it for genre, era and language, especially negation and technical terms.
+
 ## Try a complete study
 
 The [target](research/target.conllu) and [reference](research/reference.conllu) contain four
