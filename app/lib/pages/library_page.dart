@@ -66,7 +66,7 @@ class _LibraryPageState extends State<LibraryPage> {
   final _field = TextEditingController();
   String _query = '';
   ArabicCoverageFilter? _coverage;
-  Future<Corpus<CorpusText>>? _collectionPreview;
+  Future<ReaderCatalogue>? _collectionPreview;
   bool? _previewForStore;
 
   Shelf? _cacheShelf;
@@ -252,23 +252,35 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 
-  Future<Corpus<CorpusText>> _previewCorpus(Shelf shelf) {
+  Future<ReaderCatalogue> _previewCorpus(Shelf shelf) {
     final restricted = storeBuild || shelf.forStore;
     if (_previewForStore != restricted || _collectionPreview == null) {
       _previewForStore = restricted;
-      _collectionPreview = corpusFor(shelf);
+      _collectionPreview = readerCatalogue(shelf);
     }
     return _collectionPreview!;
   }
 
-  Widget _collectionAuthors(Shelf shelf, String query) => FutureBuilder<Corpus<CorpusText>>(
+  Widget _collectionAuthors(Shelf shelf, String query) => FutureBuilder<ReaderCatalogue>(
     future: _previewCorpus(shelf),
     builder: (context, snapshot) {
-      if (snapshot.data case final corpus?) {
+      Widget retry() => ListTile(
+        title: Text(tr('Some editions could not be loaded.')),
+        trailing: TextButton(
+          onPressed: () => setState(() => _collectionPreview = null),
+          child: Text(tr('Retry')),
+        ),
+      );
+      if (snapshot.data case final result?) {
+        final corpus = result.corpus;
+        final authority = catalogueSearchAuthority(query);
+        bool exact(AuthorGroup<CorpusText> a) => authority == null
+            ? plainName(a.author) == plainName(query)
+            : matchesCatalogueAuthority(a.author, authority);
         final authors = [
           for (final author in corpus.authors)
             if (author.author.isNotEmpty &&
-                author.matchesName(query, localized: shownAuthor(author.author)))
+                (exact(author) || author.matchesName(query, localized: shownAuthor(author.author))))
               if (_coverage == null)
                 author
               else
@@ -280,18 +292,20 @@ class _LibraryPageState extends State<LibraryPage> {
                       if (work.variants.any((t) => _coverage!.matches(t.language, t.id))) work,
                   ],
                 ),
-        ].where((a) => a.works.isNotEmpty).take(5).toList();
-        if (authors.isEmpty) return const SizedBox.shrink();
+        ].where((a) => a.works.isNotEmpty).toList();
+        final primary = authors.where(exact).toList();
+        if (authors.isEmpty) return result.partial ? retry() : const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SectionTitle(tr('Matching collection authors')),
-            for (final author in authors) AuthorTile(author),
+            for (final author in primary) AuthorTile(author),
+            for (final author in authors.where((a) => !exact(a)).take(5)) AuthorTile(author),
+            if (result.partial) retry(),
           ],
         );
       }
-      // The searchable Collections page also supports partial/offline indexes.
-      return const SizedBox.shrink();
+      return snapshot.hasError ? retry() : const LinearProgressIndicator();
     },
   );
 
@@ -377,7 +391,9 @@ class _LibraryPageState extends State<LibraryPage> {
         ExpansionTile(
           key: ValueKey(q.isNotEmpty),
           tilePadding: EdgeInsets.zero,
-          title: Text(tr('Texts to download')),
+          title: Text(
+            q.isEmpty ? tr('Texts to download') : tr('Individual downloads outside collections'),
+          ),
           initiallyExpanded: q.isNotEmpty,
           children: [for (final e in otherTexts) OfferTile(e)],
         ),
@@ -457,9 +473,7 @@ class _LibraryPageState extends State<LibraryPage> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => searchCollections(q),
           ),
-          if (kIsWeb &&
-              const String.fromEnvironment('DATASET_REVISION').isNotEmpty &&
-              q.length >= 2)
+          if (q.length >= 2 && (kIsWeb || catalogueSearchAuthority(q) != null))
             _collectionAuthors(shelf, q),
         ],
         if (q.isEmpty &&

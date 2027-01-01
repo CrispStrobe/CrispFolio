@@ -1224,7 +1224,7 @@ class _BesideChoice extends StatefulWidget {
 }
 
 class _BesideChoiceState extends State<_BesideChoice> {
-  Future<CorpusWork?>? _work;
+  Future<ReaderCatalogue>? _catalogue;
 
   /// The volumes of Migne with the columns beside those of this text.
   Future<List<CorpusText>>? _facing;
@@ -1233,7 +1233,7 @@ class _BesideChoiceState extends State<_BesideChoice> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final shelf = ShelfScope.of(context), info = widget.pack.info;
-    _work ??= workWith(shelf, info);
+    _catalogue ??= readerCatalogue(shelf);
     _facing ??= () async {
       return [
         for (final id in sameVolume(info.id))
@@ -1288,23 +1288,45 @@ class _BesideChoiceState extends State<_BesideChoice> {
           onTap: () => Navigator.pop(context, _machine),
         ),
         FutureBuilder(
-          future: _work,
-          builder: (context, found) => found.connectionState != ConnectionState.done
-              ? const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              : switch (found.data) {
-                  final work? => WorkTexts(
+          future: _catalogue,
+          builder: (context, found) {
+            if (found.connectionState != ConnectionState.done) {
+              return const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            final info = widget.pack.info;
+            final work = found.data?.corpus.workOf(factsOf(info));
+            final without = {info.id, for (final o in others) o.id};
+            final editions = work == null
+                ? null
+                : WorkTexts(
                     work,
-                    reading: widget.pack.info,
-                    without: {widget.pack.info.id, for (final o in others) o.id},
+                    reading: info,
+                    without: without,
                     onRead: (id) => Navigator.pop(context, id),
-                    // Who takes a text from this list wants to see it.
                     onGet: (id) => Navigator.pop(context, '$_downloadPrefix$id'),
-                  ),
-                  null => Message(tr('No other texts of this work are known.')),
-                },
+                  );
+            final available = editions != null && editions.work.variants.any(editions.shows);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (found.hasError || found.data?.partial == true)
+                  ListTile(
+                    title: Text(tr('Some editions could not be loaded.')),
+                    trailing: TextButton(
+                      onPressed: () =>
+                          setState(() => _catalogue = readerCatalogue(ShelfScope.read(context))),
+                      child: Text(tr('Retry')),
+                    ),
+                  )
+                else if (!available && others.isEmpty)
+                  Message(tr('No other texts of this work are known.')),
+                if (editions != null) editions,
+              ],
+            );
+          },
         ),
       ],
     );

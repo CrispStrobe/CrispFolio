@@ -321,6 +321,37 @@ void main() {
     expect(find.byKey(ValueKey(only)), findsOneWidget);
   });
 
+  testWidgets('library finds the full Plato catalogue before the learning editions', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, desktop);
+    await tester.enterText(find.byType(TextField).first, 'Plato');
+    await tester.pumpAndSettle();
+    final plato = tester.widget<AuthorTile>(find.byType(AuthorTile).first);
+    expect(plato.author.author, 'Plato');
+    expect(plato.author.works.length, greaterThanOrEqualTo(36));
+    final summary = find.descendant(of: find.byType(AuthorTile).first, matching: find.byType(Text));
+    expect(tester.widgetList<Text>(summary).map((t) => t.data).join(' '), contains('German'));
+    expect(tester.widgetList<Text>(summary).map((t) => t.data).join(' '), contains('English'));
+  });
+
+  testWidgets('all editions filters downloadable Euthyphro translations by language', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([_plato('plato-grc', 'grc', 'τί νεώτερον')]);
+    await show(tester, shelf, desktop, route: '/read/$_euthyphro.plato-grc');
+    await tapVisible(tester, find.byTooltip('Show another text beside this one'));
+    await tapVisible(tester, find.text('All translations and editions…'));
+    Finder chip(String language) => find.byKey(ValueKey('edition-language-$language'));
+    await tapVisible(tester, chip('de'));
+    expect(find.text('Friedrich Schleiermacher'), findsOneWidget);
+    expect(find.text('Benjamin Jowett'), findsNothing);
+    await tapVisible(tester, chip('en'));
+    expect(find.text('Benjamin Jowett'), findsOneWidget);
+    expect(find.text('Friedrich Schleiermacher'), findsNothing);
+  });
+
   testWidgets('the menu of translations offers what is not here, and shows it at once', (
     tester,
   ) async {

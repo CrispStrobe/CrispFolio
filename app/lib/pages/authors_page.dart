@@ -71,8 +71,8 @@ class AuthorTile extends StatelessWidget {
 }
 
 String _named(List<String> languages) => [
-  for (final l in languages.take(4)) trLanguage(l),
-  if (languages.length > 4) '+${languages.length - 4}',
+  for (final l in languages.take(8)) trLanguage(l),
+  if (languages.length > 8) '+${languages.length - 8}',
 ].join(', ');
 
 /// A work in a list, with the languages it can be read in. If it has one text only, that
@@ -153,6 +153,7 @@ class _AuthorPageState extends State<AuthorPage> {
             ...allWorkSearchVariants(author.author, w.title),
             ...allWorkSearchVariants(author.author, w.shownTitle),
             for (final t in w.translators) plainName(t),
+            for (final l in w.languages) plainName(trLanguage(l.language)),
             for (final t in w.variants) plainName(t.facts.title),
           ],
         ),

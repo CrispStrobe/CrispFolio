@@ -1035,6 +1035,8 @@ const french = {
   'Download and compare': 'Télécharger et comparer',
   'Download and read': 'Télécharger et lire',
   'Unavailable source lists: {0}': 'Listes de sources indisponibles : {0}',
+  'Some editions could not be loaded.': 'Certaines éditions sont indisponibles.',
+  'Individual downloads outside collections': 'Téléchargements individuels hors collections',
   'Retry': 'Réessayer',
   'First letter': 'Première lettre',
   'All authors': 'Tous les auteurs',

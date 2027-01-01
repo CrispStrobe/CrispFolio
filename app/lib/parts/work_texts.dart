@@ -13,7 +13,7 @@ import 'offers.dart';
 
 /// The texts of [work] by language and source: editions of the original and
 /// translations, to download and to read.
-class WorkTexts extends StatelessWidget {
+class WorkTexts extends StatefulWidget {
   const WorkTexts(
     this.work, {
     super.key,
@@ -45,11 +45,11 @@ class WorkTexts extends StatelessWidget {
       !(reading != null && (text.isScan || work.areApart(text.id, reading!.id)));
 
   @override
-  Widget build(BuildContext context) {
+  State<WorkTexts> createState() => _WorkTextsState();
+
+  Widget _editions(BuildContext context, List<LanguageGroup<CorpusText>> groups) {
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context).textTheme;
-    final last = reading?.language.split('-').first;
-    final groups = reading == null ? work.languages : work.languagesFor(shelf, last: last);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -172,5 +172,56 @@ class WorkTexts extends StatelessWidget {
       (sources[source] ??= []).add(t);
     }
     return sources;
+  }
+}
+
+class _WorkTextsState extends State<WorkTexts> {
+  String? _language;
+
+  @override
+  void didUpdateWidget(WorkTexts oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.work.key != oldWidget.work.key || widget.reading?.id != oldWidget.reading?.id) {
+      _language = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final work = widget.work;
+    final last = widget.reading?.language.split('-').first;
+    final groups = last == null
+        ? work.languages
+        : work.languagesFor(ShelfScope.of(context), last: last);
+    final counts = <String, int>{};
+    for (final group in groups) {
+      final count = group.variants.where(widget.shows).length;
+      if (count > 0) counts[group.language] = count;
+    }
+    final filter = counts.containsKey(_language) ? _language : null;
+    if (counts.length < 2) return widget._editions(context, groups);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final code in <String?>[null, ...counts.keys])
+              ChoiceChip(
+                key: ValueKey('edition-language-$code'),
+                label: Text(
+                  code == null ? tr('All languages') : '${trLanguage(code)} (${counts[code]})',
+                ),
+                selected: filter == code,
+                onSelected: (active) => setState(() => _language = active ? code : null),
+              ),
+          ],
+        ),
+        widget._editions(context, [
+          for (final group in groups)
+            if (filter == null || filter == group.language) group,
+        ]),
+      ],
+    );
   }
 }

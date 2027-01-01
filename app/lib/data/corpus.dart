@@ -155,9 +155,27 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   }
 }
 
+/// Reader lookups can still use the available source lists if one deferred
+/// collection or the separate facsimile catalogue fails. Only corpusFor caches
+/// a complete result. Each retry reuses successfully loaded collection rows.
+typedef ReaderCatalogue = ({Corpus<CorpusText> corpus, bool partial});
+
+Future<ReaderCatalogue> readerCatalogue(Shelf shelf) async {
+  try {
+    return (corpus: await corpusFor(shelf), partial: false);
+  } on Object {
+    final indexes = await SourceIndexes.load(
+      collectionsHere,
+      forStore: storeBuild || shelf.forStore,
+    );
+    return (corpus: indexes.partialCorpus, partial: true);
+  }
+}
+
 /// The work that [info] is a text of, with all its texts, or null.
-Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
-    info.references == 'lexicon' ? null : (await corpusFor(shelf)).workOf(factsOf(info));
+Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async => info.references == 'lexicon'
+    ? null
+    : (await readerCatalogue(shelf)).corpus.workOf(factsOf(info));
 
 List<PackInfo>? _localCorpusPacks;
 Corpus<PackInfo>? _localCorpus;
@@ -205,7 +223,7 @@ CorpusText? standaloneReading(Shelf shelf, String id) {
 /// if it can be downloaded, the text. An id with the numbers of a work tells
 /// that much even where nobody offers the edition.
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
-  final work = (await corpusFor(shelf))
+  final work = (await readerCatalogue(shelf)).corpus
       .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
   return work == null
       ? null
