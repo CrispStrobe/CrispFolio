@@ -21,7 +21,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] Review the [171 newly supported lemma and word-class pairs](tool/GEORGES.md#additional-latin-spans-and-a-second-sample) against ETH page images. Keep both the unverified OCR and the second scan sample outside the default model until validated.
 - [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
-- [ ] Independently review the [Clementine sample](tool/GEORGES.md#real-passage-checks) and [verb challenge](tool/GEORGES.md#verb-challenge). Review the [additional PROIEL cases](tool/GEORGES.md#corroborating-sparse-senses) and collect independent contexts that distinguish personal affection from liking things. Require new held-out passages for any changes to the current threshold.
+- [ ] Independently review the [Clementine sample](tool/GEORGES.md#real-passage-checks) and [verb challenge](tool/GEORGES.md#verb-challenge). Review the [additional PROIEL cases](tool/GEORGES.md#corroborating-sparse-senses) and [personal object results](tool/GEORGES.md#personal-object-checks). Find additional evidence for short ambiguous phrases that currently receive no suggestion. Require new held-out passages for any changes to the current threshold.
 
 ## Dictionary source work
 

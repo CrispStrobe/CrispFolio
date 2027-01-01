@@ -186,3 +186,9 @@ flutter test --no-pub -j1 --dart-define=GEORGES_LIVE=true \
 The live test compares the German definition with the evaluator output for matching targets and checks abstention on false candidates. The offline test verifies automatic target selection or an explicit grammatical reading for ambiguous forms. A helper result from a full passage can differ from one generated for a single sentence.
 
 The updated helper recovered three additional correct Clementine suggestions and two correct verb challenge suggestions. In the separate PROIEL set it gave five correct and one wrong suggestion on 22 singly labelled examples, compared with one correct and one wrong previously. Both versions confused personal affection with liking a thing in sentence 76881. These provisional AI labels still need independent review.
+
+## Personal object checks
+
+Rebuild the local helper index with the [updated WORDS export](https://github.com/CrispStrobe/CrispEmbed/blob/b05d28fe2/tools/nlp/GEORGES.md#personal-objects). Use the passage evaluator with `--affection --reader-fixture /tmp/georges-reader.json` and repeat the live command above. The fixture includes 29 additional Clementine passages. For the new fixture format the test also checks that the helper withholds a suggestion for every recorded abstention. The widget test checks local dictionary selection after an empty response, including that the reader sends only one request.
+
+The helper withheld four previously incorrect meanings on the new development set. It still suggested only one correct meaning among 26 singly labelled examples. The other three passages have ambiguous labels. In the earlier PROIEL set it withheld the wrong suggestion for sentence 76881 and kept five correct ones. Two correct suggestions disappeared in dictionary citation testing. The results need independent review.

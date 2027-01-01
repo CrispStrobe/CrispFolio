@@ -35,13 +35,15 @@ void main() {
   if (fixture.isNotEmpty && const bool.fromEnvironment('GEORGES_LIVE')) {
     final cases = (jsonDecode(utf8.decode(base64Decode(fixture))) as List)
         .cast<Map<String, dynamic>>();
-    for (final row in cases.where((r) => r['matched'] == true || r['category'] == 'mismatch')) {
+    for (final row in cases.where(
+      (r) => r['matched'] == true || r['category'] == 'mismatch' || r['abstained'] == true,
+    )) {
       test('Live Georges target ${row['ref']}', () async {
         final token = row['token'] as Map<String, dynamic>;
         final hints = await queryGeorges(row['text'] as String, [
           {...token, 'position': 1},
         ]);
-        if (row['category'] == 'mismatch') {
+        if (row['category'] == 'mismatch' || row['abstained'] == true) {
           expect(hints, isEmpty);
         } else {
           expect(hints.single.reviewed, isTrue);

@@ -142,7 +142,8 @@ Future<List<GeorgesHint>> queryGeorges(String text, List<Json> tokens) async =>
     georgesHints(tokens, await _ask(text, tokens, 'georges'));
 
 class LatinBert extends StatefulWidget {
-  const LatinBert(this.text, this.tokens, {super.key});
+  const LatinBert(this.text, this.tokens, {this.dictionaryMenu, super.key});
+  final Widget? dictionaryMenu;
   final String text;
   final List<Json> tokens;
   @override
@@ -204,7 +205,11 @@ class _LatinBertState extends State<LatinBert> {
                     : tr('Latin BERT suggestions · Lewis & Short'),
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              if (snapshot.data!.isEmpty) Text(tr('No clear section match.')),
+              if (snapshot.data!.isEmpty && _german) ...[
+                Text(tr('No clear meaning found in Georges.')),
+                if (widget.dictionaryMenu != null) widget.dictionaryMenu!,
+              ] else if (snapshot.data!.isEmpty)
+                Text(tr('No clear section match.')),
               for (final line in snapshot.data!)
                 if (line is GeorgesHint) ...[
                   SelectableText('${line.word} · ${line.definition}'),

@@ -1560,6 +1560,8 @@ const german = {
   'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.': 'Optionale Makra folgen der gewählten oder erstgereihten Lesart. Skansion, Wortformen und Endungen aus vier Buchstaben ergänzen Längen. Eine explizite Kürze in der Skansion sperrt solche Ergänzungen.',
   'Possible analysis from spelling': 'Mögliche Analyse nach der Schreibweise',
   'Latin BERT suggestions · Lewis & Short': 'Vorschläge von Latin BERT · Lewis & Short',
+  'No clear meaning found in Georges.': 'Keine eindeutige Bedeutung bei Georges gefunden.',
+  'Choose a dictionary': 'Wörterbuch auswählen',
   'No clear section match.': 'Kein eindeutiger Wörterbuchabschnitt gefunden.',
   'Send this sentence to local Latin BERT (127.0.0.1)':
       'Diesen Satz an das lokale Latin BERT senden (127.0.0.1)',
