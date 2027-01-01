@@ -1,0 +1,1397 @@
+{
+  "scope": "Development pilot using frozen annotated Bamberg passages. One editorial review. No tuning or processing changes.",
+  "receipt": {
+    "pins": {
+      "expander": [
+        "mpilhlt/byt5-salamanca-abbr",
+        "ee7a37cfcf3f7ef06e8de23e6e6a982c26319662"
+      ],
+      "expander_tokenizer": [
+        "google/byt5-base",
+        "92d8c008d55cf7c254915bac165171dfe6c20c44"
+      ],
+      "boundary": [
+        "mpilhlt/canine-salamanca-boundary-classifier",
+        "5502953e716422f146b277b7f8967d33fef011f3"
+      ],
+      "boundary_tokenizer": [
+        "google/canine-s",
+        "75d6d0b3f4d0bffed0ca7ddd0b73949977d4ca02"
+      ]
+    },
+    "device": "cuda:0",
+    "torch": "2.14.1+cu130",
+    "threshold": 0.0016470615519210696,
+    "transformers": "5.5.0",
+    "panel_sha256": "e1ee053454d9d1f38d5733bc1abfb35dc50b572e4c1bedc0da5429e194f38943",
+    "embedding_check": "encoder token embeddings, decoder token embeddings, and output head matched safetensors exactly"
+  },
+  "scores": {
+    "expansions": {
+      "counts": {
+        "exact": 25,
+        "span_reference_characters": 174,
+        "span_edits": 3,
+        "ordinary_tokens": 258,
+        "line_reference_characters": 1769,
+        "line_edits": 4,
+        "lines": 21,
+        "incorrect": 2,
+        "ordinary_tokens_changed": 1,
+        "lines_with_outside_edits": 1
+      },
+      "cer": {
+        "span": 0.017241379310344827,
+        "line": 0.0022611644997173543
+      },
+      "details": [
+        {
+          "id": "bamberg21-47",
+          "spans": [
+            {
+              "source": "numerū",
+              "expected": "numerum",
+              "actual": "numerum",
+              "state": "exact"
+            },
+            {
+              "source": "vinoꝝ",
+              "expected": "vinorum",
+              "actual": "vinorum",
+              "state": "exact"
+            },
+            {
+              "source": "metalloꝝ",
+              "expected": "metallorum",
+              "actual": "metallorum",
+              "state": "exact"
+            },
+            {
+              "source": "plantarū",
+              "expected": "plantarum",
+              "actual": "plantarum",
+              "state": "exact"
+            },
+            {
+              "source": "ſimiliū",
+              "expected": "ſimilium",
+              "actual": "ſimilium",
+              "state": "exact"
+            },
+            {
+              "source": "Quędã",
+              "expected": "Quędam",
+              "actual": "Quędam",
+              "state": "exact"
+            },
+            {
+              "source": "quorũ",
+              "expected": "quorum",
+              "actual": "quorum",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg21-48",
+          "spans": [
+            {
+              "source": "aīam",
+              "expected": "animam",
+              "actual": "animam",
+              "state": "exact"
+            },
+            {
+              "source": "ſuã",
+              "expected": "ſuam",
+              "actual": "ſuam",
+              "state": "exact"
+            },
+            {
+              "source": "ſcientiã",
+              "expected": "ſcientiam",
+              "actual": "ſcientiam",
+              "state": "exact"
+            },
+            {
+              "source": "ipſorũ",
+              "expected": "ipſorum",
+              "actual": "ipſorum",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg21-50",
+          "spans": [
+            {
+              "source": "hoīm",
+              "expected": "hominum",
+              "actual": "hominim",
+              "state": "incorrect"
+            },
+            {
+              "source": "ſpeculatorū",
+              "expected": "ſpeculatorum",
+              "actual": "ſpeculatorum",
+              "state": "exact"
+            },
+            {
+              "source": "cōtrarietas",
+              "expected": "contrarietas",
+              "actual": "contrarietas",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [
+            {
+              "from_text": "ę",
+              "to_text": "æ",
+              "offset": 7
+            }
+          ],
+          "ordinary_token_changes": [
+            {
+              "text": "ſcientię",
+              "prediction": "ſcientiæ"
+            }
+          ]
+        },
+        {
+          "id": "bamberg21-split",
+          "spans": [
+            {
+              "source": "q̄¬dam",
+              "expected": "quæ¬dam",
+              "actual": "quan¬dam",
+              "state": "incorrect"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-4",
+          "spans": [
+            {
+              "source": "ꝗ̧",
+              "expected": "quam",
+              "actual": "quam",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-5",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-10",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-15",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-26",
+          "spans": [
+            {
+              "source": "Neqꝫ",
+              "expected": "Neque",
+              "actual": "Neque",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-27",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-36",
+          "spans": [
+            {
+              "source": "neqꝫ",
+              "expected": "neque",
+              "actual": "neque",
+              "state": "exact"
+            },
+            {
+              "source": "neqꝫ",
+              "expected": "neque",
+              "actual": "neque",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-44",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-45",
+          "spans": [
+            {
+              "source": "quacunqꝫ",
+              "expected": "quacunque",
+              "actual": "quacunque",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-47",
+          "spans": [
+            {
+              "source": "ꝙ",
+              "expected": "quod",
+              "actual": "quod",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-48",
+          "spans": [
+            {
+              "source": "neqꝫ",
+              "expected": "neque",
+              "actual": "neque",
+              "state": "exact"
+            }
+          ],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-3",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-6",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-7",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-19",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-39",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        },
+        {
+          "id": "bamberg214-40",
+          "spans": [],
+          "outside_edits": [],
+          "ordinary_token_changes": []
+        }
+      ]
+    },
+    "boundaries": {
+      "canine": {
+        "all": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 0,
+          "tn": 17
+        },
+        "unmarked": {
+          "tp": 13,
+          "fp": 2,
+          "fn": 0,
+          "tn": 17
+        }
+      },
+      "printed_mark": {
+        "all": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 13,
+          "tn": 19
+        },
+        "unmarked": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 19
+        }
+      },
+      "printed_mark_or_canine": {
+        "all": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 0,
+          "tn": 17
+        },
+        "unmarked": {
+          "tp": 13,
+          "fp": 2,
+          "fn": 0,
+          "tn": 17
+        }
+      }
+    }
+  },
+  "existing_crispfolio_v2": {
+    "source_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53189717207",
+    "reading": "maimonides-dux-1520-bamberg-reading-v2-67d3654cd8ea040d",
+    "source_sha256": "e6f0120ed05a63926daa4b46107526eba5deb7d3dc0888b3649064215920cdac",
+    "counts": {
+      "tn": 19,
+      "tp": 23,
+      "fn": 5
+    },
+    "rows": [
+      {
+        "id": "bamberg214-2-3",
+        "left_ref": "214.1",
+        "right_ref": "214.2",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-3-4",
+        "left_ref": "214.2",
+        "right_ref": "214.3",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-4-5",
+        "left_ref": "214.3",
+        "right_ref": "214.4",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-5-6",
+        "left_ref": "214.4",
+        "right_ref": "214.5",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-6-7",
+        "left_ref": "214.5",
+        "right_ref": "214.6",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-7-8",
+        "left_ref": "214.6",
+        "right_ref": "214.7",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-8-9",
+        "left_ref": "214.7",
+        "right_ref": "214.8",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-9-10",
+        "left_ref": "214.8",
+        "right_ref": "214.9",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-10-11",
+        "left_ref": "214.9",
+        "right_ref": "214.10",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-11-12",
+        "left_ref": "214.10",
+        "right_ref": "214.11",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-12-13",
+        "left_ref": "214.11",
+        "right_ref": "214.12",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-13-14",
+        "left_ref": "214.12",
+        "right_ref": "214.13",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-14-15",
+        "left_ref": "214.13",
+        "right_ref": "214.14",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-15-16",
+        "left_ref": "214.14",
+        "right_ref": "214.15",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-16-17",
+        "left_ref": "214.15",
+        "right_ref": "214.16",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-17-18",
+        "left_ref": "214.16",
+        "right_ref": "214.17",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-18-19",
+        "left_ref": "214.17",
+        "right_ref": "214.18",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-19-20",
+        "left_ref": "214.18",
+        "right_ref": "214.19",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-20-21",
+        "left_ref": "214.19",
+        "right_ref": "214.20",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-21-22",
+        "left_ref": "214.20",
+        "right_ref": "214.21",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-22-23",
+        "left_ref": "214.21",
+        "right_ref": "214.22",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-23-24",
+        "left_ref": "214.22",
+        "right_ref": "214.23",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-24-25",
+        "left_ref": "214.23",
+        "right_ref": "214.24",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-25-26",
+        "left_ref": "214.24",
+        "right_ref": "214.25",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-26-27",
+        "left_ref": "214.25",
+        "right_ref": "214.26",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-27-28",
+        "left_ref": "214.26",
+        "right_ref": "214.27",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-28-29",
+        "left_ref": "214.27",
+        "right_ref": "214.28",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-29-30",
+        "left_ref": "214.28",
+        "right_ref": "214.29",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-30-31",
+        "left_ref": "214.29",
+        "right_ref": "214.30",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-31-32",
+        "left_ref": "214.30",
+        "right_ref": "214.31",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-32-33",
+        "left_ref": "214.31",
+        "right_ref": "214.32",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-33-34",
+        "left_ref": "214.32",
+        "right_ref": "214.33",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-34-35",
+        "left_ref": "214.33",
+        "right_ref": "214.34",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-35-36",
+        "left_ref": "214.34",
+        "right_ref": "214.35",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-36-37",
+        "left_ref": "214.35",
+        "right_ref": "214.36",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-37-38",
+        "left_ref": "214.36",
+        "right_ref": "214.37",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-38-39",
+        "left_ref": "214.37",
+        "right_ref": "214.38",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-39-40",
+        "left_ref": "214.38",
+        "right_ref": "214.39",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-40-41",
+        "left_ref": "214.39",
+        "right_ref": "214.40",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-41-42",
+        "left_ref": "214.40",
+        "right_ref": "214.41",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-42-43",
+        "left_ref": "214.41",
+        "right_ref": "214.42",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-43-44",
+        "left_ref": "214.42",
+        "right_ref": "214.43",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-44-45",
+        "left_ref": "214.43",
+        "right_ref": "214.44",
+        "boundary": "i",
+        "join": true
+      },
+      {
+        "id": "bamberg214-45-46",
+        "left_ref": "214.44",
+        "right_ref": "214.45",
+        "boundary": "d",
+        "join": true
+      },
+      {
+        "id": "bamberg214-46-47",
+        "left_ref": "214.45",
+        "right_ref": "214.46",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-47-48",
+        "left_ref": "214.46",
+        "right_ref": "214.47",
+        "boundary": "s",
+        "join": false
+      },
+      {
+        "id": "bamberg214-48-49",
+        "left_ref": "214.47",
+        "right_ref": "214.48",
+        "boundary": "d",
+        "join": true
+      }
+    ]
+  },
+  "predictions": {
+    "expansions": [
+      {
+        "id": "bamberg21-47",
+        "prediction": "ramus numerum vinorum & metallorum & plantarum & ſimilium. Quędam vero ſunt quorum videt homo"
+      },
+      {
+        "id": "bamberg21-48",
+        "prediction": "animam ſuam cupidam vt ſciat ea: & perſequitur intellectus ſcientiam veritatis ipſorum: & inquiſitio"
+      },
+      {
+        "id": "bamberg21-50",
+        "prediction": "ſcientiæ & opiniones hominim ſpeculatorum. & inter eos incidit contrarietas & multiplicantur dubi."
+      },
+      {
+        "id": "bamberg21-split",
+        "prediction": "Sunt & quan¬dam quæ probantur homini eſſe impoſſibilia vt ſciantur ab eo: nec i"
+      },
+      {
+        "id": "bamberg214-4",
+        "prediction": "duobus rerum generibus, eſt multo amplius quam illud quod eſt manifeſtum. Reuer¬"
+      },
+      {
+        "id": "bamberg214-5",
+        "prediction": "tar autem ad propoſitum: & dicamus quod prohibitio inceſtus facit ad diminutionem"
+      },
+      {
+        "id": "bamberg214-10",
+        "prediction": "dam. Conſuetudo ſiquidem obtinet quod mulier aliqua inuenitur in domo cum viro"
+      },
+      {
+        "id": "bamberg214-15",
+        "prediction": "ſione: & quod non remanet via per quam accedatur ad tales: propter hoc timebunt ac"
+      },
+      {
+        "id": "bamberg214-26",
+        "prediction": "ad filiam, & propter hoc prohibitum fuit ramo & radici ne coniungantur. Neque dif"
+      },
+      {
+        "id": "bamberg214-27",
+        "prediction": "fert ſiue coniungitur radix ramo, vel ramus radici: & quod coniungantur radix & ra"
+      },
+      {
+        "id": "bamberg214-36",
+        "prediction": "tris, neque filia matris: ita non fuit prohibita filia matris, neque filia ſororis. Et iſta opi"
+      },
+      {
+        "id": "bamberg214-44",
+        "prediction": "vt quæratur quare hoc ſit prohibitum. Tu ſiquidem ſcis quod nobis prohibitum eſt val"
+      },
+      {
+        "id": "bamberg214-45",
+        "prediction": "de ne delectemur in adulterio quacunque occaſione. Prohibitum eſt nobis ne delecte¬"
+      },
+      {
+        "id": "bamberg214-47",
+        "prediction": "fecta: quod non licet nobis ſecundum legem noſtram vt tranſeat cogitatio noſtra ad ali"
+      },
+      {
+        "id": "bamberg214-48",
+        "prediction": "quid huius operis aliquo modo: neque moueamus membrum illud vt erigatur: nec vt fa¬"
+      },
+      {
+        "id": "bamberg214-3",
+        "prediction": "apprehendimus iuſtitiam quorundam iudiciorum eius. Quod autem latet nos in iſtis"
+      },
+      {
+        "id": "bamberg214-6",
+        "prediction": "illius actus & ad odium ipſius: vt parum de opere illo ſufficiat homini. Prohibitio"
+      },
+      {
+        "id": "bamberg214-7",
+        "prediction": "vero maſculi & beſtiæ valde manifeſta eſt: quia cum in re naturali multus vſus ſit"
+      },
+      {
+        "id": "bamberg214-19",
+        "prediction": "retur ad eas intrando & exeundo & miniſtrando. Pari ergo modo mulier moratur"
+      },
+      {
+        "id": "bamberg214-39",
+        "prediction": "filius fratris inuenitur aſſidue in domo patrui ſui: & conuerſatur cum vxore patrui"
+      },
+      {
+        "id": "bamberg214-40",
+        "prediction": "ſui, vel cum vxore ſua. Nonne vides quia pater conuerſabatur cum vxore filii ſui:"
+      }
+    ],
+    "boundaries": [
+      {
+        "id": "bamberg214-2-3",
+        "score": 1.5514693814111524e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-3-4",
+        "score": 9.682641575636808e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-4-5",
+        "score": 0.9992965459823608,
+        "join": true
+      },
+      {
+        "id": "bamberg214-5-6",
+        "score": 1.7634196183280437e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-6-7",
+        "score": 5.554069502977654e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-7-8",
+        "score": 4.794531378138345e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-8-9",
+        "score": 0.9998563528060913,
+        "join": true
+      },
+      {
+        "id": "bamberg214-9-10",
+        "score": 0.982288122177124,
+        "join": true
+      },
+      {
+        "id": "bamberg214-10-11",
+        "score": 1.7277054212172516e-05,
+        "join": false
+      },
+      {
+        "id": "bamberg214-11-12",
+        "score": 0.9999529123306274,
+        "join": true
+      },
+      {
+        "id": "bamberg214-12-13",
+        "score": 0.2713528275489807,
+        "join": true
+      },
+      {
+        "id": "bamberg214-13-14",
+        "score": 0.9999845027923584,
+        "join": true
+      },
+      {
+        "id": "bamberg214-14-15",
+        "score": 0.99996018409729,
+        "join": true
+      },
+      {
+        "id": "bamberg214-15-16",
+        "score": 0.9999620914459229,
+        "join": true
+      },
+      {
+        "id": "bamberg214-16-17",
+        "score": 0.9999855756759644,
+        "join": true
+      },
+      {
+        "id": "bamberg214-17-18",
+        "score": 0.9999897480010986,
+        "join": true
+      },
+      {
+        "id": "bamberg214-18-19",
+        "score": 0.9999127388000488,
+        "join": true
+      },
+      {
+        "id": "bamberg214-19-20",
+        "score": 1.5510979210375808e-05,
+        "join": false
+      },
+      {
+        "id": "bamberg214-20-21",
+        "score": 4.627989710570546e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-21-22",
+        "score": 1.2357816558505874e-05,
+        "join": false
+      },
+      {
+        "id": "bamberg214-22-23",
+        "score": 0.9999421834945679,
+        "join": true
+      },
+      {
+        "id": "bamberg214-23-24",
+        "score": 0.9999649524688721,
+        "join": true
+      },
+      {
+        "id": "bamberg214-24-25",
+        "score": 0.9999845027923584,
+        "join": true
+      },
+      {
+        "id": "bamberg214-25-26",
+        "score": 1.3522458175430074e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-26-27",
+        "score": 0.9991306662559509,
+        "join": true
+      },
+      {
+        "id": "bamberg214-27-28",
+        "score": 0.9992561936378479,
+        "join": true
+      },
+      {
+        "id": "bamberg214-28-29",
+        "score": 3.432183075346984e-05,
+        "join": false
+      },
+      {
+        "id": "bamberg214-29-30",
+        "score": 0.9894576668739319,
+        "join": true
+      },
+      {
+        "id": "bamberg214-30-31",
+        "score": 0.055427659302949905,
+        "join": true
+      },
+      {
+        "id": "bamberg214-31-32",
+        "score": 0.014719751663506031,
+        "join": true
+      },
+      {
+        "id": "bamberg214-32-33",
+        "score": 0.999995231628418,
+        "join": true
+      },
+      {
+        "id": "bamberg214-33-34",
+        "score": 0.9999300241470337,
+        "join": true
+      },
+      {
+        "id": "bamberg214-34-35",
+        "score": 0.0010694492375478148,
+        "join": false
+      },
+      {
+        "id": "bamberg214-35-36",
+        "score": 0.9998897314071655,
+        "join": true
+      },
+      {
+        "id": "bamberg214-36-37",
+        "score": 0.9999915361404419,
+        "join": true
+      },
+      {
+        "id": "bamberg214-37-38",
+        "score": 4.6530603867722675e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-38-39",
+        "score": 5.304757451085607e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-39-40",
+        "score": 0.9999101161956787,
+        "join": true
+      },
+      {
+        "id": "bamberg214-40-41",
+        "score": 1.4507560308629763e-06,
+        "join": false
+      },
+      {
+        "id": "bamberg214-41-42",
+        "score": 6.595039394596824e-07,
+        "join": false
+      },
+      {
+        "id": "bamberg214-42-43",
+        "score": 0.9999498128890991,
+        "join": true
+      },
+      {
+        "id": "bamberg214-43-44",
+        "score": 6.551827596013027e-07,
+        "join": false
+      },
+      {
+        "id": "bamberg214-44-45",
+        "score": 0.9989253878593445,
+        "join": true
+      },
+      {
+        "id": "bamberg214-45-46",
+        "score": 0.9999182224273682,
+        "join": true
+      },
+      {
+        "id": "bamberg214-46-47",
+        "score": 0.9885291457176208,
+        "join": true
+      },
+      {
+        "id": "bamberg214-47-48",
+        "score": 0.9996404647827148,
+        "join": true
+      },
+      {
+        "id": "bamberg214-48-49",
+        "score": 0.9999897480010986,
+        "join": true
+      }
+    ]
+  },
+  "existing_abbreviation_rules": {
+    "counts": {
+      "exact": 14,
+      "span_reference_characters": 174,
+      "span_edits": 31,
+      "missed": 12,
+      "ordinary_tokens": 258,
+      "line_reference_characters": 1769,
+      "line_edits": 31,
+      "lines": 21,
+      "incorrect": 1
+    },
+    "cer": {
+      "span": 0.1781609195402299,
+      "line": 0.017524024872809497
+    },
+    "details": [
+      {
+        "id": "bamberg21-47",
+        "spans": [
+          {
+            "source": "numerū",
+            "expected": "numerum",
+            "actual": "numerum",
+            "state": "exact"
+          },
+          {
+            "source": "vinoꝝ",
+            "expected": "vinorum",
+            "actual": "vinorum",
+            "state": "exact"
+          },
+          {
+            "source": "metalloꝝ",
+            "expected": "metallorum",
+            "actual": "metallorum",
+            "state": "exact"
+          },
+          {
+            "source": "plantarū",
+            "expected": "plantarum",
+            "actual": "plantarum",
+            "state": "exact"
+          },
+          {
+            "source": "ſimiliū",
+            "expected": "ſimilium",
+            "actual": "ſimilium",
+            "state": "exact"
+          },
+          {
+            "source": "Quędã",
+            "expected": "Quędam",
+            "actual": "Quędã",
+            "state": "missed"
+          },
+          {
+            "source": "quorũ",
+            "expected": "quorum",
+            "actual": "quorum",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-48",
+        "spans": [
+          {
+            "source": "aīam",
+            "expected": "animam",
+            "actual": "aīam",
+            "state": "missed"
+          },
+          {
+            "source": "ſuã",
+            "expected": "ſuam",
+            "actual": "ſuã",
+            "state": "missed"
+          },
+          {
+            "source": "ſcientiã",
+            "expected": "ſcientiam",
+            "actual": "ſcientiã",
+            "state": "missed"
+          },
+          {
+            "source": "ipſorũ",
+            "expected": "ipſorum",
+            "actual": "ipſorum",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-50",
+        "spans": [
+          {
+            "source": "hoīm",
+            "expected": "hominum",
+            "actual": "hoīm",
+            "state": "missed"
+          },
+          {
+            "source": "ſpeculatorū",
+            "expected": "ſpeculatorum",
+            "actual": "ſpeculatorum",
+            "state": "exact"
+          },
+          {
+            "source": "cōtrarietas",
+            "expected": "contrarietas",
+            "actual": "cōtrarietas",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-split",
+        "spans": [
+          {
+            "source": "q̄¬dam",
+            "expected": "quæ¬dam",
+            "actual": "quae¬dam",
+            "state": "incorrect"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-4",
+        "spans": [
+          {
+            "source": "ꝗ̧",
+            "expected": "quam",
+            "actual": "ꝗ̧",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-5",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-10",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-15",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-26",
+        "spans": [
+          {
+            "source": "Neqꝫ",
+            "expected": "Neque",
+            "actual": "Neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-27",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-36",
+        "spans": [
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          },
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-44",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-45",
+        "spans": [
+          {
+            "source": "quacunqꝫ",
+            "expected": "quacunque",
+            "actual": "quacunqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-47",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-48",
+        "spans": [
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-3",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-6",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-7",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-19",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-39",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-40",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      }
+    ]
+  }
+}
