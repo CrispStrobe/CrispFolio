@@ -6,24 +6,24 @@ CrispFolio’s scholarly toolkit shares a single pure-Dart engine across the **F
 
 ## 1. Philosophical Terminology Registry (`SCH-03`)
 
-The built-in philosophical terminology registry covers **160 canonical cross-tradition concepts across 11 languages and scripts**:
+The built-in philosophical terminology registry covers **180 canonical cross-tradition concepts across 11 languages and scripts**:
 
 | Code | Language / Script | Examples |
 |---|---|---|
-| `ar` | Classical Arabic | `العقل الفعّال`, `واجب الوجود`, `الجوهر الفرد`, `الكون`, `الفساد`, `المزاج`, `التكليف`, `الإشراق` |
-| `ar-Hebr` / `jrb` | Judaeo-Arabic (Hebrew script) | `אלעקל אלפעאל`, `אלגוהר אלפרד`, `אלמעני`, `אשתראכ אלאסם`, `אלכון`, `אלבאטן` |
-| `he` | Medieval & Philosophical Hebrew | `השכל הפועל`, `עצם`, `שיתוף השם`, `הוויה`, `הפסד`, `מצווה`, `כבוד האדם` |
-| `grc` | Ancient Greek (polytonic) | `νοῦς ποιητικός`, `οὐσία`, `γένος`, `ὁμωνυμία`, `γένεσις`, `φθορά`, `χάρις` |
-| `la` | Classical & Scholastic Latin | `intellectus agens`, `substantia`, `aequivocatio`, `univocatio`, `complexio`, `gratia`, `dignitas` |
-| `fa` | Classical Persian | `عقل فعال`, `واجب‌الوجود`, `معنی`, `کون`, `فساد`, `مزاج`, `لطف`, `کرامت` |
-| `syc` | Classical Syriac | `ܗܘܢܐ ܥܒܘܕܐ`, `ܓܢܣܐ`, `ܗܘܝܐ`, `ܚܒܠܐ`, `ܡܘܙܓܐ`, `ܛܝܒܘܬܐ`, `ܗܝܡܢܘܬܐ` |
-| `sa` | Sanskrit (Devanagari & IAST) | `सत्`, `अविद्या`, `माया`, `आत्मन्`, `ब्रह्मन्`, `श्रुति`, `श्रद्धा`, `शून्यता`, `प्रतीत्यसमुत्पाद` |
-| `en` | English | `active intellect`, `equivocation`, `univocity`, `generation`, `corruption`, `human dignity` |
-| `de` | German | `tätiger Verstand`, `Äquivokation`, `Entstehen`, `Vergehen`, `Offenbarung`, `Menschenwürde` |
-| `fr` | French | `intellect agent`, `équivocité`, `univocité`, `génération`, `corruption`, `dignité humaine` |
+| `ar` | Classical Arabic | `العقل الفعّال`, `واجب الوجود`, `الحس المشترك`, `القوة الوهمية`, `التصور`, `التصديق`, `الفلك`, `الإشراق` |
+| `ar-Hebr` / `jrb` | Judaeo-Arabic (Hebrew script) | `אלעקל אלפעאל`, `אלחס אלמשתרך`, `אלוהם`, `אלתצור`, `אלתצדיק`, `אלפלך`, `אלבאטן` |
+| `he` | Medieval & Philosophical Hebrew | `השכל הפועל`, `החוש המשותף`, `הכח המדמה`, `ציור`, `אימות`, `גלגל`, `כבוד האדם` |
+| `grc` | Ancient Greek (polytonic) | `νοῦς ποιητικός`, `κοινὴ αἴσθησις`, `αἰθήρ`, `βούλησις`, `ἀκρασία`, `θεωρία`, `πρᾶξις`, `τέχνη` |
+| `la` | Classical & Scholastic Latin | `intellectus agens`, `sensus communis`, `vis aestimativa`, `quinta essentia`, `anima mundi`, `repraesentatio` |
+| `fa` | Classical Persian | `عقل فعال`, `حس مشترک`, `قوه واهمه`, `تصور`, `تصدیق`, `فلک`, `جهان کوچک`, `نظریه` |
+| `syc` | Classical Syriac | `ܗܘܢܐ ܥܒܘܕܐ`, `ܪܓܫܐ ܓܘܢܝܐ`, `ܥܠܡܐ ܙܥܘܪܐ`, `ܬܐܘܪܝܐ`, `ܐܘܡܢܘܬܐ`, `ܪܘܫܡܐ` |
+| `sa` | Sanskrit (Devanagari & IAST) | `सत्`, `मनस्`, `आकाश`, `अविद्या`, `माया`, `आत्मन्`, `ब्रह्मन्`, `शून्यता`, `प्रतीत्यसमुत्पाद` |
+| `en` | English | `active intellect`, `common sense`, `estimation`, `conception`, `assent`, `sublation`, `teleology` |
+| `de` | German | `tätiger Verstand`, `Gemeinsinn`, `Vorstellung`, `Aufhebung`, `Zweckmäßigkeit`, `Menschenwürde` |
+| `fr` | French | `intellect agent`, `sens commun`, `estimative`, `représentation`, `sursomption`, `téléologie` |
 
 ### Traditions & Domains Covered
-Peripatetic / Aristotelian Metaphysics & Natural Philosophy (`γένεσις`/`φθορά` / `al-kawn wa-l-fasād`, `ἀλλοίωσις`, `κρᾶσις` / `mizāǧ`, `continuum`, `magnitude`, `number`), Porphyrian Predicables & Modality (`γένος`, `εἶδος`, `διαφορά`, `ἀνάγκη`, `ἐνδεχόμενον`), Scholastic Semantics & Logic (`ὁμωνυμία`/`aequivocatio`, `univocatio`, `axioma`, `hypothesis`, `paradox`, `fallacy`), Hermeneutics (`maʿnā` / `intentio`, `dalāla` / `signum`, `maǧāz`, `taʾwīl` / `hermēneia`, `iǧmāʿ`, `qiyās`, `tradition`), Aesthetics & Rhetoric (`μίμησις`, `κάθαρσις`, `ῥητορική`, `harmonia`), Stoic & Moral Psychology (`ἕξις` / `habitus`, `ὄρεξις`, `ἡδονή`, `ἀπάθεια`, `syneidēsis`, `dignitas`), Kantian & Idealist Philosophy (`Erscheinung`, `Ding an sich`, `transzendental`, `Autonomie`, `Sittengesetz`), Islamic Kalām & Philosophical Theology (`al-ǧawhar al-fard`, `kasb`, `ʿāda`, `tawḥīd`, `luṭf`/`gratia`, `īmān`/`fides`, `waḥy`/`revelation`, `taklīf`/`miṣwah`), Illuminationism (`išrāq`), Neoplatonism & Mysticism (`τὸ ἕν`, `ittiṣāl` / `devequt`, `nūr` / `lux`, `bāṭin` / `ẓāhir`), Political & Legal Philosophy (`polis`, `nomos`, `imperium`, `epieikeia`, `pactum`), and Indian Pramāṇavāda, Vedānta & Madhyamaka Buddhism (`anumāna`, `śabda`, `śruti`, `śraddhā`, `avidyā`, `māyā`, `ātman`, `brahman`, `duḥkha`, `mokṣa`, `karman`, `cit`, `śūnyatā`, `pratītyasamutpāda`).
+Peripatetic / Aristotelian Metaphysics & Natural Philosophy (`γένεσις`/`φθορά` / `al-kawn wa-l-fasād`, `ἀλλοίωσις`, `κρᾶσις` / `mizāǧ`, `sphaira`, `aithēr` / `quinta essentia`, `anima mundi`, `microcosm`, `continuum`, `magnitude`, `number`), Avicennan Internal Senses & Logic (`al-ḥiss al-muštarak` / `sensus communis`, `wahm` / `vis aestimativa`, `fikr` / `cogitatio`, `rasm` / `descriptio`, `taṣawwur` / `conceptio`, `taṣdīq` / `assensus`), Aristotelian Practical Philosophy (`bouleusis`, `hekousion`, `akrasia`, `megalopsychia`, `theōria`, `praxis`, `technē`), Porphyrian Predicables & Modality (`γένος`, `εἶδος`, `διαφορά`, `ἀνάγκη`, `ἐνδεχόμενον`), Scholastic Semantics & Logic (`ὁμωνυμία`/`aequivocatio`, `univocatio`, `axioma`, `hypothesis`, `paradox`, `fallacy`), Hermeneutics (`maʿnā` / `intentio`, `dalāla` / `signum`, `maǧāz`, `taʾwīl` / `hermēneia`, `iǧmāʿ`, `qiyās`, `tradition`), Aesthetics & Rhetoric (`μίμησις`, `κάθαρσις`, `ῥητορική`, `harmonia`), Stoic & Moral Psychology (`ἕξις` / `habitus`, `ὄρεξις`, `ἡδονή`, `ἀπάθεια`, `syneidēsis`, `dignitas`), Kantian & Idealist Philosophy (`Erscheinung`, `Ding an sich`, `Vorstellung`, `Aufhebung`, `Zweckmäßigkeit`, `transzendental`, `Autonomie`, `Sittengesetz`), Islamic Kalām & Philosophical Theology (`al-ǧawhar al-fard`, `kasb`, `ʿāda`, `tawḥīd`, `luṭf`/`gratia`, `īmān`/`fides`, `waḥy`/`revelation`, `taklīf`/`miṣwah`), Illuminationism (`išrāq`), Neoplatonism & Mysticism (`τὸ ἕν`, `ittiṣāl` / `devequt`, `nūr` / `lux`, `bāṭin` / `ẓāhir`), Political & Legal Philosophy (`polis`, `nomos`, `imperium`, `epieikeia`, `pactum`), and Indian Pramāṇavāda, Vedānta & Madhyamaka Buddhism (`anumāna`, `śabda`, `śruti`, `śraddhā`, `avidyā`, `māyā`, `ātman`, `brahman`, `duḥkha`, `mokṣa`, `karman`, `cit`, `śūnyatā`, `pratītyasamutpāda`).
 
 ### Detection Capabilities
 - **Diacritic-, transliteration-, and script-tolerant lookup:** Accepts native scripts, DIN 31635 / IJMES / IAST transliterations (`wāǧib`/`wajib`, `śūnyatā`/`shunyata`, `prakṛti`/`prakriti`), and Judaeo-Arabic ↔ Arabic script bridging.
@@ -35,7 +35,7 @@ Peripatetic / Aristotelian Metaphysics & Natural Philosophy (`γένεσις`/`�
 - **Passage & Word Study Pane:** `PassageDetails` lists every philosophical concept detected in the active passage; `WordDetails` shows concepts matching the tapped token or lemma.
 - **Concepts in this text (Work Concept Index):** From any open edition in the reader menu, select **Concepts in this text** to open `TerminologyPage` ranked by concept frequency (`profileWork`), with domain filter chips, clickable **Co-occurring concept pair** chips (`conceptCoOccurrences`), one-tap **Copy TSV** (`exportWorkProfileTsv`), `Inspect term`, and clickable passage references jumping straight back into the reader.
 - **Terminology Concordance (`TerminologyPage`):**
-  - **Browse:** Search in any of the 11 languages, filter by domain, language chip, or review status (`Reviewed equivalent` / `Editorial glossary` / `Automatic suggestion`), tap **Canonical loci** chips (`resolveLocusWorkId`) to open matching installed works directly in the reader, inspect live **Translation and reception** chips (`ReceptionGraph.linksForConcept`), mark attestations reviewed (persisted in `terminology.json`), and add custom multilingual concepts.
+  - **Browse:** Search in any of the 11 languages, filter by domain, language chip, saved `CAT-07` `SearchScope` (`Scope: …`), or review status (`Reviewed equivalent` / `Editorial glossary` / `Automatic suggestion`), tap **Canonical loci** chips (`resolveLocusWorkId`) to open matching installed works directly in the reader, inspect live **Translation and reception** chips (`ReceptionGraph.linksForConcept`), mark attestations reviewed (persisted in `terminology.json`), and add custom multilingual concepts.
   - **Compare editions:** Audit terminology consistency across aligned editions **or** compare shared philosophical vocabulary across any two unaligned works in different languages (`compareWorkProfiles` + Jaccard overlap + clickable shared concept chips + one-tap **Copy TSV**).
   - **Study terms:** Interactive 11-language flashcard drill with flip reveal, RTL script rendering, `View passages`, and one-click **Copy Anki TSV**.
   - **Import / Export Glossary:** Lossless UTF-8 TSV and JSON import/export (`exportTermsTsv`, `exportTermsJson`, `parseTermsAuto`).
@@ -46,6 +46,8 @@ folio terms "active intellect"                      # look up a concept across a
 folio terms --domain=Metaphysics --language=ar      # filter by philosophical domain and language
 folio terms --text=arist-met                        # whole-work concept frequency profile + co-occurring pairs
 folio terms --text=arist-met --format=tsv           # export whole-work concept profile as TSV
+folio terms --text=scope:lang:ar,he --format=tsv    # multilingual subcorpus concept profile across a CAT-07 scope (`profileCorpus`)
+folio terms --text=all --format=tsv                 # corpus-wide concept frequency & language spread matrix
 folio terms --text=arist-met --profile_with=kant-krv --format=tsv  # cross-language work concept comparison (Jaccard + shared/distinct)
 folio terms --text=arist-met --ref=1028a            # detect all philosophical concepts in one passage
 folio terms --text=phys-grc --with=phys-de --format=tsv   # aligned cross-edition terminology consistency audit

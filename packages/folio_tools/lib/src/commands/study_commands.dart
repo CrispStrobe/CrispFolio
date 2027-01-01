@@ -937,15 +937,19 @@ final List<Command> _studyCommands = [
     'terminology_concordance',
     'Looks up cross-language philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, '
         'Ancient Greek, Latin, Persian, Classical Syriac, Sanskrit, English, German, and French; '
-        'can filter by domain or language, detect concepts occurring in a passage (including via '
-        'lemmas), audit translation consistency against an aligned edition (`with`), and extract '
-        'attributed attestations from installed editions.',
+        'can filter by domain or language, profile a single text or a multilingual subcorpus '
+        '(`all`, comma-separated IDs, or `scope:<name|facet-expr>`), audit translation consistency '
+        'against an aligned edition (`with`), compare whole-work profiles (`profile_with`), and '
+        'extract attributed attestations from installed editions.',
     const [
       Param('query', 'Term, transliteration, concept label, or ID in any script'),
       Param('domain', 'Optional domain filter (e.g. Metaphysics, Logic, Ethics, Psychology)'),
       Param('language', 'Optional language filter (e.g. grc, la, ar, he, fa, syc, sa, en, de, fr)'),
-      Param('text', 'Optional installed text ID to detect philosophical concepts in'),
-      Param('ref', 'Optional passage reference within text (when text is given)'),
+      Param(
+        'text',
+        'Optional installed text ID, comma-separated IDs, all, or scope:<name|facet-expr> to profile or detect concepts in',
+      ),
+      Param('ref', 'Optional passage reference within text (when a single text ID is given)'),
       Param(
         'with',
         'Optional aligned target text ID to compare philosophical terminology rendering against text',
@@ -995,9 +999,22 @@ final List<Command> _studyCommands = [
         ].join('\n');
       }
       final concepts = _list(r, 'concepts');
-      if (concepts.isEmpty) return 'No matching terminology concept.';
+      final corpusProfile = r['corpusProfile'] as Map<Object?, Object?>?;
+      if (concepts.isEmpty && corpusProfile == null) return 'No matching terminology concept.';
       return [
-        if (r['profile'] case final Map<Object?, Object?> profile) ...[
+        if (corpusProfile != null) ...[
+          'Corpus concept profile: ${corpusProfile['editionCount']} editions '
+              '(${(corpusProfile['languages'] as List? ?? const []).join(', ')}) · '
+              '${corpusProfile['passagesWithTerms']}/${corpusProfile['totalPassages']} passages',
+          for (final e in (corpusProfile['entries'] as List? ?? const []).take(12))
+            '  ${(e as Map)['workCount']}w / ${e['totalPassageCount']}× ${e['label']} '
+                '(${e['domain']}) · ${(e['languages'] as List).join(', ')}',
+          if ((corpusProfile['coOccurrences'] as List? ?? const []).isNotEmpty) ...[
+            'Co-occurring concepts:',
+            for (final co in (corpusProfile['coOccurrences'] as List).take(8))
+              '  ${(co as Map)['sharedPassageCount']}× ${co['firstLabel']} + ${co['secondLabel']} · ${(co['sampleRefs'] as List).join(', ')}',
+          ],
+        ] else if (r['profile'] case final Map<Object?, Object?> profile) ...[
           'Concept profile: ${profile['editionTitle']} (${profile['passagesWithTerms']}/${profile['totalPassages']} passages)',
           for (final e in (profile['entries'] as List? ?? const []).take(10))
             '  ${(e as Map)['passageCount']}× ${e['label']} (${e['domain']}) · ${(e['sampleRefs'] as List).join(', ')}',
@@ -1724,21 +1741,56 @@ Future<Json> _terms(Library library, Json a) async {
 
   List<TermConcept> matched;
   WorkTermProfile? profile;
+  CorpusTermProfile? corpusProfile;
+  ResolvedSearchScope? resolvedScope;
+  List<Pack>? scopedPacks;
   if (textId.isNotEmpty) {
-    final pack = await library.open(textId);
-    if (ref.isEmpty) {
-      profile = concordance.profileWork(pack);
+    final isScope = textId.startsWith('scope:');
+    final isAll = textId == 'all';
+    final List<String> targetIds;
+    if (isScope) {
+      resolvedScope = _resolveScopeSpec(library, textId);
+      final infoById = {for (final p in library.packs) p.id: p};
+      targetIds = [
+        for (final id in resolvedScope.matchedIds)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(infoById[id]?.references)) id,
+      ];
+    } else if (isAll) {
+      targetIds = [
+        for (final p in library.packs)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(p.references)) p.id,
+      ];
+    } else {
+      targetIds = [
+        for (final id in textId.split(','))
+          if (id.trim().isNotEmpty) id.trim(),
+      ];
     }
-    final passages = ref.isEmpty
-        ? [for (var i = 0; i < pack.passageCount; i++) i]
-        : pack.resolve(ref);
-    final found = <String, TermConcept>{};
-    for (final p in passages) {
-      for (final hit in concordance.conceptsInPassage(pack, p)) {
-        found.putIfAbsent(hit.concept.id, () => hit.concept);
+    if (!isScope && !isAll && targetIds.length == 1) {
+      final pack = await library.open(targetIds.first);
+      if (ref.isEmpty) {
+        profile = concordance.profileWork(pack);
       }
+      final passages = ref.isEmpty
+          ? [for (var i = 0; i < pack.passageCount; i++) i]
+          : pack.resolve(ref);
+      final found = <String, TermConcept>{};
+      for (final p in passages) {
+        for (final hit in concordance.conceptsInPassage(pack, p)) {
+          found.putIfAbsent(hit.concept.id, () => hit.concept);
+        }
+      }
+      matched = found.values.toList();
+    } else {
+      final opened = <Pack>[for (final id in targetIds) await library.open(id)];
+      scopedPacks = opened;
+      corpusProfile = concordance.profileCorpus(opened);
+      if (opened.length == 1 && ref.isEmpty) {
+        profile = concordance.profileWork(opened.first);
+      }
+      final byId = {for (final c in concordance.concepts) c.id: c};
+      matched = [for (final e in corpusProfile.entries) ?byId[e.conceptId]];
     }
-    matched = found.values.toList();
     if (query.isNotEmpty) {
       final qIds = {for (final c in concordance.lookup(query)) c.id};
       matched = [
@@ -1767,13 +1819,23 @@ Future<Json> _terms(Library library, Json a) async {
   for (final c in matched) {
     final langs = language.isNotEmpty ? {language} : {for (final e in c.expressions) e.language};
     final packs = <Pack>[];
-    for (final info in library.packs) {
-      if (info.references == 'lexicon') continue;
-      final matches =
-          langs.any((l) => servesLanguage(info.language, l)) ||
-          (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
-      if (!matches) continue;
-      packs.add(await library.open(info.id));
+    if (scopedPacks != null) {
+      for (final pack in scopedPacks) {
+        final matches =
+            langs.any((l) => servesLanguage(pack.info.language, l)) ||
+            (pack.info.language.startsWith('jrb') &&
+                (langs.contains('ar') || langs.contains('he')));
+        if (matches) packs.add(pack);
+      }
+    } else {
+      for (final info in library.packs) {
+        if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
+        final matches =
+            langs.any((l) => servesLanguage(info.language, l)) ||
+            (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
+        if (!matches) continue;
+        packs.add(await library.open(info.id));
+      }
     }
     final attestations = concordance.extractAttestations(packs, c);
     final exprs = language.isEmpty ? c.expressions : c.forLanguage(language);
@@ -1797,15 +1859,22 @@ Future<Json> _terms(Library library, Json a) async {
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
-  final exportProfileTsv =
-      profile != null && query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
+  final noSubFilter = query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
+  final exportCorpusTsv = corpusProfile != null && noSubFilter;
+  final exportProfileTsv = !exportCorpusTsv && profile != null && noSubFilter;
   return {
     'concepts': concepts,
     'domains': concordance.domains,
     'languages': concordance.languages,
+    if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+    if (corpusProfile != null) 'corpusProfile': corpusProfile.toJson(),
     if (profile != null) 'profile': profile.toJson(),
     if (format == 'tsv')
-      'tsv': exportProfileTsv ? exportWorkProfileTsv(profile) : exportTermsTsv(filteredForExport),
+      'tsv': exportCorpusTsv
+          ? exportCorpusProfileTsv(corpusProfile)
+          : exportProfileTsv
+          ? exportWorkProfileTsv(profile)
+          : exportTermsTsv(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
