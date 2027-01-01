@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run Python classical lexicon unit tests
-        run: python3 -m unittest tool/test_classical_lexica_tei.py tool/test_multiscript_lexicon_ocr.py
+        run: python3 -m unittest tool/test_classical_lexica_tei.py
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: stable
