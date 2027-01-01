@@ -1389,6 +1389,7 @@ void main() {
         'baseline': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
         'candidate': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
       },
+      'reuse-budget': {'dataset': 'builtin', 'external': 'builtin', 'budget': 8},
       'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},

@@ -96,6 +96,7 @@ part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
 part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
+part 'commands/reuse_budget_commands.dart';
 part 'commands/commentary_map_commands.dart';
 
 typedef Json = Map<String, Object?>;
@@ -233,6 +234,7 @@ final List<Command> commands = [
   ..._graphCommands,
   ..._philologyCommands,
   ..._benchmarkCommands,
+  ..._reuseBudgetCommands,
   ..._commentaryMapCommands,
 ];
 
