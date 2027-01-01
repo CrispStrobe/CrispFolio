@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import sys
 import gzip
+import time
 
 from latin_inventory import REPO, REVISION, print_packs
 
@@ -52,18 +53,33 @@ def main():
     if sys.argv[1:] != ['--publish'] or os.environ.get('GITHUB_REF') != 'refs/heads/main':
         raise ValueError('Publish only on main')
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
+    from huggingface_hub.errors import HfHubHTTPError
     api = HfApi()
-    parent = api.dataset_info(REPO).sha
-    ops = [CommitOperationAdd(path_in_repo=prefix + '/' + p.name, path_or_fileobj=str(p))
-           for p in files]
-    if any(api.file_exists(REPO, op.path_in_repo, repo_type='dataset', revision=parent) for op in ops):
-        raise ValueError('Release path exists')
-    commit = api.create_commit(repo_id=REPO, repo_type='dataset', parent_commit=parent,
-                               operations=ops, commit_message='Add experimental Latin OCR maps and four Dux readings')
-    print('Dataset revision', commit.oid, flush=True)
+    paths = [prefix + '/' + p.name for p in files]
+    for attempt in range(5):
+        parent = api.dataset_info(REPO).sha
+        present = [api.file_exists(REPO, path, repo_type='dataset', revision=parent) for path in paths]
+        if all(present):
+            revision = parent
+            break
+        if any(present):
+            raise ValueError('Incomplete existing release')
+        ops = [CommitOperationAdd(path_in_repo=path, path_or_fileobj=str(p))
+               for path, p in zip(paths, files, strict=True)]
+        try:
+            revision = api.create_commit(
+                repo_id=REPO, repo_type='dataset', parent_commit=parent, operations=ops,
+                commit_message='Add experimental Latin OCR maps and four Dux readings',
+            ).oid
+            break
+        except HfHubHTTPError as err:
+            if attempt == 4 or err.response is None or err.response.status_code not in (409, 412):
+                raise
+            time.sleep(5 * (2 ** attempt))
+    print('Dataset revision', revision, flush=True)
     for p in files:
         fetched = hf_hub_download(REPO, prefix + '/' + p.name, repo_type='dataset',
-                                  revision=commit.oid, force_download=True)
+                                  revision=revision, force_download=True)
         if digest(fetched) != digest(p):
             raise ValueError('Readback mismatch: ' + p.name)
     print('Verified', len(files), 'files in', prefix)
