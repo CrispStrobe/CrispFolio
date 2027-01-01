@@ -1,6 +1,6 @@
 # Optional Arabic readings from OpenITI
 
-These twenty-five texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
+The readings documented here are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. These packs fetch directly from OpenITI.
 
 We apply the [OpenITI corpus licence](https://doi.org/10.5281/zenodo.10007820), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as for al-Ġazālī in this catalogue. These are repository witnesses. The DOI identifies the corpus and licence, not a byte-identical archive. Keep the edition identifier, attribution, noncommercial and share-alike terms with any adapted reading pack. Store builds exclude these entries.
 
@@ -64,3 +64,16 @@ flag possible omissions around V01P239 and V01P322, repetition at V01P454–464
 and uncertain page placement. The catalogue warns of gaps and repetition.
 Keep this witness out of blind alignment evaluation. The EScr transcription
 of Miḥakk al-naẓar is uncorrected OCR and was excluded.
+
+## Graeco-Arabic historical editions
+
+Four editions from the Digital Corpus for Graeco-Arabic Studies were checked against the edition descriptions, the bodies of the OpenITI files and their historical bibliographies. CrispFolio fetches the exact OpenITI release bytes as optional CC BY-NC-SA 4.0 downloads. All four passed catalogue import and pack reopening with unique passage references and zero importer warnings. [Pinned release](https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c) · [Edition rights review](GUIDE_ARABIC_RIGHTS.md#applying-german-terms-to-openiti-intake)
+
+| Witness | Print basis | Passages | Page markers |
+|---|---|---:|---:|
+| Aristotle, *Poetics*, Abū Bišr Mattā’s Arabic translation | Margoliouth 1887, pp. 1–76 | 88 | 76 |
+| Ibn Sīnā, *Al-Šifāʾ*, poetics section | Margoliouth 1887, pp. 80–112 | 23 | 33 |
+| Hippocrates, *Prognostic*, Arabic excerpts preserved by al-Yaʿqūbī | Klamroth 1886, pp. 189–233 | 57 | 30 |
+| Hippocratic Oath, Arabic witness preserved by Ibn Abī Uṣaybiʿa | Müller 1882, vol. 1, pp. 25–26 | 1 | 2 |
+
+[Margoliouth print record](https://catalogue.bnf.fr/ark:/12148/cb31183554c) · [Prognostic source](https://www.graeco-arabic-studies.org/texts/compare/prognostic) · [Oath source and translator attribution](https://www.graeco-arabic-studies.org/view/hipp.iusiur-transl-ar1)
