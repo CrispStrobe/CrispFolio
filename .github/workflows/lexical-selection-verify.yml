@@ -21,10 +21,10 @@ jobs:
       - working-directory: app
         run: flutter pub get
       - working-directory: app
-        run: dart format lib/pages/statistics_page.dart test/lexical_selection_statistics_test.dart
+        run: dart format lib/pages/statistics_page.dart test/lexical_selection_statistics_test.dart test/dh_workbench_ui_test.dart
       - run: |
           mkdir -p lexical-dialog-format
-          cp --parents app/lib/pages/statistics_page.dart app/test/lexical_selection_statistics_test.dart lexical-dialog-format/
+          cp --parents app/lib/pages/statistics_page.dart app/test/lexical_selection_statistics_test.dart app/test/dh_workbench_ui_test.dart lexical-dialog-format/
       - uses: actions/upload-artifact@v4
         with:
           name: lexical-dialog-format

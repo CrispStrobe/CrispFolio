@@ -1453,15 +1453,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   onPressed: () => _lexicalFilterController.text = preset.join(', '),
                   child: const Text('Use common function words'),
                 ),
-              const Text('Optional exclusions do not change counts or positions. Nonlexical layers, stylometry and grammar remain unfiltered.'),
+              const Text(
+                'Optional exclusions do not change counts or positions. Nonlexical layers, stylometry and grammar remain unfiltered.',
+              ),
             ],
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancel')),
           TextButton(
             onPressed: () {
               _lexicalFilterController.clear();
@@ -2461,10 +2460,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
             ),
           ),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancel')),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, true),
               child: const Text('Apply topic stopwords'),
@@ -2518,9 +2514,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     tooltip: 'Copy topic JSON receipt',
                     icon: const Icon(Icons.copy_rounded),
                     visualDensity: VisualDensity.compact,
-                    onPressed: () => unawaited(
-                      Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson()))),
-                    ),
+                    onPressed: () =>
+                        unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson())))),
                   ),
                 if (res != null && res.topics.isNotEmpty) ...[
                   TextButton.icon(
