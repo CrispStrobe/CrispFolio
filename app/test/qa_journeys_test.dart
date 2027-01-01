@@ -121,7 +121,24 @@ void main() {
     await tapWord(tester, 'الرَّحْمَٰنِ');
     await tester.pumpAndSettle();
     expect(find.textContaining('The Compassionate', findRichText: true), findsOneWidget);
-    expect(find.textContaining('الرحمة الرقة', findRichText: true), findsOneWidget);
+    final article = find.textContaining('الرحمة الرقة', findRichText: true);
+    expect(article, findsOneWidget);
+
+    // A confirmed root opens alongside the headword and can be folded independently.
+    final lisan = find.byWidgetPredicate(
+      (widget) => widget is ExpansionTile && widget.key == const ValueKey('lisan-ar'),
+    );
+    expect(lisan, findsOneWidget);
+    final header = find.descendant(of: lisan, matching: find.byType(ListTile)).first;
+    for (final expected in [findsNothing, findsOneWidget]) {
+      await tester.ensureVisible(header);
+      await tester.pumpAndSettle();
+      expect(header.hitTestable(), findsOneWidget);
+      await tester.tap(header);
+      await tester.pumpAndSettle();
+      expect(article, expected);
+      expect(find.textContaining('The Compassionate', findRichText: true), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
   });
 
