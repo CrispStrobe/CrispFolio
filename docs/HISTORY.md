@@ -2,6 +2,12 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01 · Arabic particles in word study
+
+- Follow the selected CAMeL reading for particle lookup. In Munqidh 1.5, وَ and لَمْ appear separately with the grammatical effect of negation. The CLI includes segments with ranked readings.
+- In the automatic pane, put Arabic analysis above translation links and homographs. Dictionary sections and individual sources can be collapsed. Show corpus weighting with the reading details.
+- Tested Munqidh 1.5 with both production lexicons and a noun with the same consonants.
+
 ## 2027-01-01 · Word study and web updates
 
 - Published reader `f83162b21` on Pages. Verified the production shell and worker version, JavaScript controls, both WordNet checksums and both Greek web models on Luke 24. Verified the vowel input controls and declension with a downloaded Munqidh pack in Flutter.

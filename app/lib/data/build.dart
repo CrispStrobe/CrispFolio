@@ -197,6 +197,7 @@ typedef LinkJob = ({
   Uint8List source,
   Uint8List translation,
   List<(Uint8List, Uint8List)> helpers,
+  bool morphology,
   SentenceDirections? directions,
 });
 
@@ -211,7 +212,7 @@ TranslationLinks startLinking(LinkJob job) => TranslationLinks.ofFiles(
   job.translation,
   helpers: job.helpers,
   directions: job.directions,
-);
+)..morphology = job.morphology;
 
 SentencePieces? piecesNow(LinkJob job) => piecesOf(startLinking(job).matcher);
 

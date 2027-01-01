@@ -1,5 +1,11 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Reference texts": "Referenztexte",
+  "and · conjunction": "und · Konjunktion",
+  "so · conjunction": "also · Konjunktion",
+  "did not · negative particle · governs the jussive": "nicht · Negationspartikel · regiert den Jussiv",
+  "will not · negative particle · governs the subjunctive": "nicht (zukünftig) · Negationspartikel · regiert den Subjunktiv",
+  "Vowel selection uses spelling frequencies weighted by the preceding and following words. The score is a relative weight among recorded spellings.": "Die Häufigkeit jeder Vokalisierung wird nach dem vorhergehenden und folgenden Wort gewichtet. Der Wert gibt ihren relativen Anteil unter den erfassten Varianten an.",
   "Same morphology": "Gleiche Morphologie",
   "Dictionary order": "Reihenfolge der Wörterbücher",
   "Translation languages": "Übersetzungssprachen",
@@ -1620,6 +1626,9 @@ const german = {
   'Latin BERT suggestions · Georges 1843': 'Vorschläge von Latin BERT · Georges 1843',
   'Other meanings · {0}': 'Weitere Bedeutungen · {0}',
   'Unverified OCR': 'Ungeprüfte Texterkennung',
+  'Why this meaning?': 'Warum diese Bedeutung?',
+  'Closest Latin examples for this sense. Model inputs may expand dictionary fragments. Similarity is not a probability.': 'Ähnlichste lateinische Beispiele für diese Bedeutung. Für das Modell wurden Wörterbuchfragmente teilweise ergänzt. Die Ähnlichkeit ist keine Wahrscheinlichkeit.',
+  'Cosine similarity · {0}': 'Kosinusähnlichkeit · {0}',
   'Cosine margin · {0}': 'Abstand der Kosinuswerte · {0}',
   'Check the local Georges citation index and Latin BERT helper.':
       'Lokalen Georges-Belegindex und Latin-BERT-Dienst prüfen.',
@@ -1853,6 +1862,9 @@ const german = {
   'Distribution': 'Verteilung',
   'Choose word aligner…': 'Wort-Aligner wählen…',
   'Choose word aligner': 'Wort-Aligner wählen',
+  'Latin–German morphology': 'Lateinisch-deutsche Morphologie',
+  'Experimental · Groups Latin lemmas and German word forms offline.':
+      'Experimentell · Gruppiert lateinische Lemmata und deutsche Wortformen offline.',
   'Statistical (built-in, offline)': 'Statistisch (eingebaut, offline)',
   'Co-occurrence alignment from the texts alone': 'Kookkurrenz-Ausrichtung allein aus den Texten',
   'Co-occurrence alignment with Arabic clitic stemming':

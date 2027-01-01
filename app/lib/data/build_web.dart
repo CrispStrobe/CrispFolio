@@ -96,6 +96,7 @@ List<JSAny?> _linkValues(LinkJob job) => [
   job.directions?.source.toJS,
   job.directions?.translation.toJS,
   (job.directions?.width ?? 0).toJS,
+  job.morphology.toJS,
   for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
 ];
 
