@@ -1,6 +1,6 @@
 {
-  "revision": "6312a1d06dca9fdb9109c90e31ee96a2068b910e",
-  "parent": "ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd",
+  "revision": "fc692b677d9c3dbaaba62c9635485c661bb25562",
+  "parent": "c9f9fda8c91905e822dd54057ed633471d3d2431",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -330,6 +330,54 @@
     "lexicons/b/freedict-ara-eng/metadata.json": {
       "bytes": 1891,
       "sha256": "7062390992b4fa4fd21d1965eeea20f2acab4c3397e58399eb3355d93902d547"
+    },
+    "lexicons/b/freedict-ell-deu/COPYING": {
+      "bytes": 22459,
+      "sha256": "41a8f57655bae359bea4a7e99c7a2aed171687d3dfb49614214538ba6dcbe75b"
+    },
+    "lexicons/b/freedict-ell-deu/ChangeLog": {
+      "bytes": 206,
+      "sha256": "329e071c2414b87f6e51512642582b1528143b6d43b492ee70699fe49a0d9003"
+    },
+    "lexicons/b/freedict-ell-deu/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-ell-deu/ell-deu.tei": {
+      "bytes": 6280524,
+      "sha256": "829a2a59c32757e08101b5903335f57b70ac13ca6062d070f3ea64791a28749d"
+    },
+    "lexicons/b/freedict-ell-deu/freedict-ell-deu-2026.12.07.src.tar.xz": {
+      "bytes": 448212,
+      "sha256": "5f539555575918eb1c53523adbbb0786551313e901d8d310ece9f3dd6ea44593"
+    },
+    "lexicons/b/freedict-ell-deu/metadata.json": {
+      "bytes": 1883,
+      "sha256": "a2cdb7abb11aa7e65df1b1bac2892e0f1ae4a36dd26c4dcedb4fe1f734b388e2"
+    },
+    "lexicons/b/freedict-ell-eng/COPYING": {
+      "bytes": 22459,
+      "sha256": "41a8f57655bae359bea4a7e99c7a2aed171687d3dfb49614214538ba6dcbe75b"
+    },
+    "lexicons/b/freedict-ell-eng/ChangeLog": {
+      "bytes": 206,
+      "sha256": "899bada24523479fcedc7859a1921ac584571c475db4ad96fa89521fa5950f18"
+    },
+    "lexicons/b/freedict-ell-eng/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-ell-eng/ell-eng.tei": {
+      "bytes": 13444859,
+      "sha256": "692317b811560a5b96cb4598bf9d136ba95f697159272c8d6ffd1c27fc5fb80d"
+    },
+    "lexicons/b/freedict-ell-eng/freedict-ell-eng-2026.12.07.src.tar.xz": {
+      "bytes": 818692,
+      "sha256": "0c996a6b91351f413eb8c653d773124ac4b162f08b2e12b8ce3212fe9d18046e"
+    },
+    "lexicons/b/freedict-ell-eng/metadata.json": {
+      "bytes": 1886,
+      "sha256": "a29a915f7f03523ad323c9bd8d500f2820fd021e39ae8970a8dd1c1bd24f7319"
     },
     "lexicons/b/freedict-ell-lat/COPYING": {
       "bytes": 22459,

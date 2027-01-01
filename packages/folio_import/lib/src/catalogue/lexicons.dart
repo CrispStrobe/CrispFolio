@@ -438,6 +438,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
   _wiktionary(9, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
   _freeDictEllLat,
+  _freeDictEllDeu,
+  _freeDictEllEng,
   _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
   _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),

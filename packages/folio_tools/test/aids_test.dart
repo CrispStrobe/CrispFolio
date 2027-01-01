@@ -142,7 +142,10 @@ void main() {
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
-    expect(ids(_info('el'), AidKind.dictionary), containsAll(['wikt-el', 'freedict-ell-lat']));
+    expect(
+      ids(_info('el'), AidKind.dictionary),
+      containsAll(['wikt-el', 'freedict-ell-lat', 'freedict-ell-deu', 'freedict-ell-eng']),
+    );
     expect(
       ids(_info('tr'), AidKind.dictionary),
       containsAll(['wikt-tr', 'wikt-tr-de', 'freedict-tur-deu', 'freedict-tur-eng']),

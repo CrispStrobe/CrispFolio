@@ -159,6 +159,50 @@ const _specs = <String, _Spec>{
           'Lewis & Short and Elementary Lewis remain the main Latin–English dictionaries.',
     ],
   ),
+  'ell-deu': _Spec(
+    id: 'freedict-ell-deu',
+    title: 'Greek–German FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 18,605 headwords',
+    language: 'el',
+    licence: 'CC-BY-SA-4.0',
+    attribution:
+        'Modern Greek–German FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    pair: 'ell-deu',
+    version: '2026.12.07',
+    sha256: '829a2a59c32757e08101b5903335f57b70ac13ca6062d070f3ea64791a28749d',
+    articles: 18605,
+    notes: [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Modern Greek (el) → German, generated from Wiktionary via DBnary; '
+          'not Ancient Greek (grc). Keep separate from classical Greek aids.',
+    ],
+  ),
+  'ell-eng': _Spec(
+    id: 'freedict-ell-eng',
+    title: 'Greek–English FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 43,252 headwords',
+    language: 'el',
+    licence: 'CC-BY-SA-4.0',
+    attribution:
+        'Modern Greek–English FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    pair: 'ell-eng',
+    version: '2026.12.07',
+    sha256: '692317b811560a5b96cb4598bf9d136ba95f697159272c8d6ffd1c27fc5fb80d',
+    articles: 43252,
+    notes: [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Modern Greek (el) → English, generated from Wiktionary via DBnary; '
+          'not Ancient Greek (grc).',
+    ],
+  ),
 };
 
 void main(List<String> args) {
@@ -179,8 +223,7 @@ void main(List<String> args) {
     language: spec.language,
     licence: Licence.parse(spec.licence),
     attribution: spec.attribution,
-    source:
-        'https://download.freedict.org/dictionaries/${spec.pair}/${spec.version}/',
+    source: 'https://download.freedict.org/dictionaries/${spec.pair}/${spec.version}/',
     revision: '${spec.version} · TEI SHA-256 ${spec.sha256}',
     references: 'lexicon',
     notes: spec.notes,

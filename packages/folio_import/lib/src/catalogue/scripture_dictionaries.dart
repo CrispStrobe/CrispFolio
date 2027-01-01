@@ -10,7 +10,7 @@ const _qamusPacks =
 const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
 const _freeDictPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/605ea28177cd4fb6723ee2c145f1dd687cb1b327/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9f9fda8c91905e822dd54057ed633471d3d2431/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
 const _ingerslevPacks =
@@ -584,6 +584,60 @@ final _freeDictTurDeu = CatalogueEntry.made(
   ),
   madeAt: _freeDictPacks,
   madeSha256: '2fa17b877a9f88f924a0e7b71b8ab2cacc09d28ae6d59562f9ca601a83fd5ca8',
+);
+
+final _freeDictEllDeu = CatalogueEntry.made(
+  1.8,
+  () => PackInfo(
+    id: 'freedict-ell-deu',
+    title: 'Greek–German FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 18,605 headwords',
+    language: 'el',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Modern Greek–German FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    source: 'https://download.freedict.org/dictionaries/ell-deu/2026.12.07/',
+    revision:
+        '2026.12.07 · TEI SHA-256 829a2a59c32757e08101b5903335f57b70ac13ca6062d070f3ea64791a28749d',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Modern Greek (el) → German, generated from Wiktionary via DBnary; not Ancient Greek (grc). Keep separate from classical Greek aids.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '6f3b0c5e40d7b84b729d383e60c67bb802ca6b219683fe45059ffd07e452460e',
+);
+
+final _freeDictEllEng = CatalogueEntry.made(
+  3.9,
+  () => PackInfo(
+    id: 'freedict-ell-eng',
+    title: 'Greek–English FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 43,252 headwords',
+    language: 'el',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Modern Greek–English FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    source: 'https://download.freedict.org/dictionaries/ell-eng/2026.12.07/',
+    revision:
+        '2026.12.07 · TEI SHA-256 692317b811560a5b96cb4598bf9d136ba95f697159272c8d6ffd1c27fc5fb80d',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Modern Greek (el) → English, generated from Wiktionary via DBnary; not Ancient Greek (grc). Keep separate from classical Greek aids.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '63ecfe28e882e77e25fa2ab676135dac89f0bccda58b6f6cd1c24df1c6cc919d',
 );
 
 final _freeDictEllLat = CatalogueEntry.made(
