@@ -175,6 +175,66 @@ class AlignPairTest(unittest.TestCase):
         plain_tgt = [{"ref": str(i + 1), "chars": 50} for i in range(5)]
         self.assertIsNone(ap._align_by_structural_refs(plain_src, plain_tgt))
 
+    def test_coalesce_to_target_count_preserves_coverage_and_order(self):
+        # Simulate 1:8 asymmetric granularity (15 coarse chapters vs 120 fine paragraphs)
+        coarse = [
+            {
+                "ref": str(i + 1),
+                "chars": 800,
+                "concepts": {f"c{i}"},
+                "numbers": {str(i + 1)},
+                "norms": {f"word{i}"},
+                "text": f"chapter {i + 1} " + "alpha " * 20,
+            }
+            for i in range(15)
+        ]
+        fine = [
+            {
+                "ref": str(j + 1),
+                "chars": 100,
+                "concepts": {f"c{j // 8}"},
+                "numbers": {str(j // 8 + 1)} if j % 8 == 0 else set(),
+                "norms": {f"word{j // 8}"},
+                "text": f"para {j + 1} " + "beta " * 3,
+            }
+            for j in range(120)
+        ]
+        merged, groups = ap._coalesce_to_target_count(fine, coarse)
+        self.assertEqual(len(merged), 15)
+        self.assertEqual([idx for g in groups for idx in g], list(range(120)))
+        self.assertTrue(all(len(g) == 8 for g in groups))
+
+        # Full end-to-end align_packs check with asymmetric 15 vs 120 passages
+        src = {
+            "info": {"id": "plotinus.grc", "language": "grc", "revision": "r1", "tokenCount": 300},
+            "passages": [
+                {
+                    "ref": str(i + 1),
+                    "tokens": [f"chapter{i + 1}", "νοῦς", "ψυχή", "ὄν"] * 5,
+                    "after": [" "] * 19 + ["."],
+                }
+                for i in range(15)
+            ],
+        }
+        tgt = {
+            "info": {"id": "plotinus.en", "language": "en", "revision": "r2", "tokenCount": 360},
+            "passages": [
+                {
+                    "ref": str(j + 1),
+                    "tokens": [f"chapter{j // 8 + 1}", "intellect", "soul"],
+                    "after": [" ", " ", "."],
+                }
+                for j in range(120)
+            ],
+        }
+        doc, receipt = ap.align_packs(src, tgt, ap.TerminologyIndex(None), ap.DenseEncoder("none"))
+        self.assertEqual(receipt["coalescedSide"], "target")
+        self.assertEqual(receipt["paragraphUnitsAligned"], 15)
+        self.assertEqual(receipt["paragraphUnitsUnaligned"], 0)
+        p_units = [u for u in doc["units"] if u["granularity"] == "paragraph"]
+        covered_tgt = [s["ref"] for u in p_units for s in u["target"]]
+        self.assertEqual(covered_tgt, [str(j + 1) for j in range(120)])
+
 
 if __name__ == "__main__":
     unittest.main()
