@@ -185,6 +185,12 @@ folio graph-aggregate n1904 'c:clause
 
 ---
 
+### Result columns
+
+In **Schema & graph**, open **Structural Query** and use **Result columns** to select features. Each match shows the selected values beside its nodes. **Copy TSV** exports them in selection order, with edition and layer credits. An empty value keeps its place in a multi-node match.
+
+The command line accepts the same feature names with `--features=lemma,sp`. Use `folio features <text>` to list names for that edition.
+
 ### 2.5 Attach external annotation overlays (`.tf` modules & `.folio-layer`)
 
 Text-Fabric external feature modules (`mod=...`)—such as a separately licensed phonology, discourse, or semantic-domain layer—can be compiled into stand-off `.folio-layer` overlays anchored to an installed base edition. Overlays **never mutate** the base `.folio` file and retain their own licence and attribution. If the overlay includes an `otext.tf` file declaring `@fmt:<name>=<template>` entries, those display formats become available automatically alongside the base edition's formats.

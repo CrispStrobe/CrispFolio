@@ -228,6 +228,12 @@ void main() {
           entry.info().title,
           ?entry.info().edition,
         ],
+      if (!storeBuild) ...{
+        'OpenITI · 0328AbuBishrIbnYunus.KitabAristutalisFiShicr.GRAR000015-ara1',
+        'OpenITI · 0428IbnSina.ShifaShicr.GRAR000034-ara1',
+        'OpenITI · 0259HunaynIbnIshaq.TaqdimatMacrifaLiAbuqrat.GRAR000053-ara1',
+        'OpenITI · 0300HubayshIbnHasan.CahdAbuqrat.GRAR000051-ara1',
+      },
       'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',

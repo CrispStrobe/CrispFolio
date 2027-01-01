@@ -241,7 +241,7 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 
 ## 7. Other Tool Families
 
-Beyond Corpus Graph tools, `folio mcp` exposes the full **131-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
+Beyond Corpus Graph tools, `folio mcp` exposes the full **132-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
 
 - **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `read_interlinear`, `manage_standoff_alignments`, `read_commentary`, `find_works`, `browse_corpus`, `author_edition_dossier`, `format_citation`
 - **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `extract_tei_elements`, `tei_cooccurrence_network`, `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_cluster`, `corpus_rolling_stylometry`, `word_trends`, `corpus_diachronic`, `corpus_text_reuse`, `evaluate_text_reuse`, `adjudicate_annotations`, `corpus_intertext_network`, `suggest_research_hypotheses`, `corpus_citation_graph`, `search_by_meaning`

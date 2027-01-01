@@ -3,6 +3,14 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  if (!storeBuild) ...{
+    'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poetik (Arabisch, 1887)',
+    'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Aš-Šifāʾ, Poetik (1887)',
+    'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':
+        'تقدمة المعرفة · Prognostikon (arabische Auszüge, 1886)',
+    'عهد أبقراط · Hippocratic Oath (Arabic, 1882)':
+        'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
+  },
   'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
