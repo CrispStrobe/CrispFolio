@@ -2435,4 +2435,18 @@ const german = {
   'Imprint': 'Impressum',
   'Tokens': 'Tokens',
   'Passages': 'Abschnitte',
+  'Result text size': 'Schriftgröße der Suchergebnisse',
+  'Result text size {0}': 'Schriftgröße der Suchergebnisse {0}',
+  'Offline-only': 'Nur offline',
+  'Online': 'Online',
+  'Online access enabled': 'Online-Zugriff aktiviert',
+  'Switch to online mode': 'In den Online-Modus wechseln',
+  'Switch to offline-only mode': 'In den Nur-Offline-Modus wechseln',
+  'Independent scroll': 'Unabhängig scrollen',
+  'Linked scrolling paused temporarily — each pane scrolls independently.':
+      'Verknüpftes Scrollen vorübergehend pausiert – jeder Bereich scrollt unabhängig.',
+  'Resize side panel': 'Seitenbereich in der Breite anpassen',
+  'Keep reader beside results': 'Lesebereich neben Ergebnissen behalten',
+  'Side-by-side reader': 'Lesebereich daneben',
+  'Open in full reader': 'Im vollständigen Lesebereich öffnen',
 };

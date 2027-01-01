@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **CAT-12 Research workflow polish (scroll sync, side-by-side search reading, typography, RTL footnotes, availability, MCP policy).**
+  - Enforced permitted scope and citation metadata exposure over MCP in [`mcp.dart`](../packages/folio_tools/lib/src/mcp.dart) and [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (`forStore` pack filtering on `format_citation` and `search_scopes`, redaction of local `file://`/filesystem `source` paths over MCP, and blocking private local search history actions over MCP by default; tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Added persisted `resultTextSize` and `panelWidth` preferences in [`shelf.dart`](../app/lib/data/shelf.dart), a separate `Result text size` slider in [`settings_page.dart`](../app/lib/pages/settings_page.dart), a live accessible `Online`/`Offline-only` status indicator in [`status_bar.dart`](../app/lib/parts/status_bar.dart), temporary independent scroll (`Independent scroll` chip + `Alt+L`/`Alt+P`) in [`parallel_panes.dart`](../app/lib/pages/reader/parallel_panes.dart), a draggable/keyboard-adjustable (`Alt+[`/`Alt+]`) reader side-panel resizer in [`body.dart`](../app/lib/pages/reader/body.dart), a wide-screen docked side-by-side reader retained across query switches in [`search_all_page.dart`](../app/lib/pages/search_all_page.dart), RTL-aligned `HitTile` using `resultTextSize` in [`hits.dart`](../app/lib/parts/hits.dart), and Unicode LRI/PDI BiDi-isolated RTL footnote and gap markers (`isolateBidiMarker`) in [`passage_text.dart`](../app/lib/parts/passage_text.dart), with DE/FR strings and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - Added [contextual Georges checks](../tool/GEORGES.md#corroborating-sparse-senses) for supported readings previously blocked by single citations. Sentence glosses can use an aligned syntax tag to disambiguate a lemma. Readers can choose it manually when the form remains ambiguous.
 
 ## 2026-12-31

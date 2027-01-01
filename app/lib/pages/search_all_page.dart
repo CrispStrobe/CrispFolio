@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/passage_text.dart';
 import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
@@ -14,6 +15,7 @@ import '../words/words.dart';
 import 'lexicon_page.dart';
 import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
+import 'reader_page.dart';
 import 'search_page.dart';
 import 'terminology_page.dart';
 import '../parts/typed.dart';
@@ -41,6 +43,8 @@ class _SearchAllPageState extends State<SearchAllPage> {
   var _ranInitial = false;
   late String? _activeScopeId = widget.initialScopeId;
   String? _deletedScopeNotice;
+  var _keepBeside = true;
+  ({Pack pack, int passage, Query query})? _dockedReading;
 
   @override
   void didChangeDependencies() {
@@ -355,167 +359,350 @@ class _SearchAllPageState extends State<SearchAllPage> {
         shelf.searchScopes.savedQueries.any(
           (q) => q.query == trimmed && q.scopeId == _activeScopeId,
         );
-    return PageFrame(
-      title: widget.books?.title ?? tr('Search'),
-      children: [
-        Typed(
-          _field,
-          languages: languages,
-          (direction) => TextField(
-            controller: _field,
-            textDirection: direction,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _run(),
-            style: readingStyle(context, 'grc', 19, typed: true).copyWith(height: 1.3),
-            decoration: InputDecoration(
-              labelText: widget.books == null ? tr('Search in all your texts') : tr('Search'),
-              errorText: _error,
-              errorMaxLines: 3,
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (widget.books == null && trimmed.isNotEmpty)
-                    IconButton(
-                      key: const ValueKey('star-current-query'),
-                      tooltip: tr('Star query'),
-                      icon: Icon(isCurrentStarred ? Icons.star : Icons.star_outline),
-                      onPressed: () {
-                        if (isCurrentStarred) {
-                          final match = shelf.searchScopes.savedQueries.firstWhere(
-                            (q) => q.query == trimmed && q.scopeId == _activeScopeId,
-                          );
-                          unawaited(shelf.deleteSavedSearchQuery(match.id));
-                        } else {
-                          final scope = _activeScopeId == null
-                              ? null
-                              : shelf.searchScopes.scopeById(_activeScopeId!);
-                          unawaited(
-                            shelf.saveStarredSearchQuery(
-                              query: trimmed,
-                              scopeId: scope?.id,
-                              scopeName: scope?.name,
-                              layers: _query?.layers ?? const [],
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ?ScriptKeysButton.forLanguages(_field, languages),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final docked = wide ? _dockedReading : null;
+    void openHit(Pack pack, Hit hit) {
+      if (wide && _keepBeside) {
+        setState(() => _dockedReading = (pack: pack, passage: hit.passage, query: _query!));
+      } else {
+        unawaited(openReader(context, pack.info.id, ref: pack.refs[hit.passage], query: _query));
+      }
+    }
+
+    final searchWidgets = <Widget>[
+      Typed(
+        _field,
+        languages: languages,
+        (direction) => TextField(
+          controller: _field,
+          textDirection: direction,
+          textInputAction: TextInputAction.search,
+          onSubmitted: (_) => _run(),
+          style: readingStyle(context, 'grc', 19, typed: true).copyWith(height: 1.3),
+          decoration: InputDecoration(
+            labelText: widget.books == null ? tr('Search in all your texts') : tr('Search'),
+            errorText: _error,
+            errorMaxLines: 3,
+            suffixIcon: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.books == null && trimmed.isNotEmpty)
                   IconButton(
-                    tooltip: tr('Search'),
-                    icon: const Icon(Icons.search),
-                    onPressed: _run,
+                    key: const ValueKey('star-current-query'),
+                    tooltip: tr('Star query'),
+                    icon: Icon(isCurrentStarred ? Icons.star : Icons.star_outline),
+                    onPressed: () {
+                      if (isCurrentStarred) {
+                        final match = shelf.searchScopes.savedQueries.firstWhere(
+                          (q) => q.query == trimmed && q.scopeId == _activeScopeId,
+                        );
+                        unawaited(shelf.deleteSavedSearchQuery(match.id));
+                      } else {
+                        final scope = _activeScopeId == null
+                            ? null
+                            : shelf.searchScopes.scopeById(_activeScopeId!);
+                        unawaited(
+                          shelf.saveStarredSearchQuery(
+                            query: trimmed,
+                            scopeId: scope?.id,
+                            scopeName: scope?.name,
+                            layers: _query?.layers ?? const [],
+                          ),
+                        );
+                      }
+                    },
                   ),
-                ],
-              ),
+                ?ScriptKeysButton.forLanguages(_field, languages),
+                IconButton(tooltip: tr('Search'), icon: const Icon(Icons.search), onPressed: _run),
+              ],
             ),
           ),
         ),
-        if (widget.books == null) _buildScopeBar(context, shelf, resolvedScope),
-        if (wider != null)
-          OtherSpellings(
-            onPressed: () {
-              _field.text = wider;
-              _run();
-            },
+      ),
+      if (widget.books == null) _buildScopeBar(context, shelf, resolvedScope),
+      if (wide)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilterChip(
+              key: const ValueKey('search-keep-reader-beside'),
+              avatar: const Icon(Icons.vertical_split_outlined, size: 16),
+              label: Text(tr('Keep reader beside results')),
+              selected: _keepBeside,
+              onSelected: (v) => setState(() {
+                _keepBeside = v;
+                if (!v) _dockedReading = null;
+              }),
+            ),
           ),
-        if (_found case final found?)
-          Later<_Found>(
-            key: ObjectKey(found),
-            found,
-            explain: explain,
-            (f) => Column(
+        ),
+      if (wider != null)
+        OtherSpellings(
+          onPressed: () {
+            _field.text = wider;
+            _run();
+          },
+        ),
+      if (_found case final found?)
+        Later<_Found>(
+          key: ObjectKey(found),
+          found,
+          explain: explain,
+          (f) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (f.texts.isEmpty) Message(tr('Nothing found'), icon: Icons.search_off),
+              for (final (pack, hits) in f.texts)
+                _InText(
+                  pack,
+                  hits,
+                  _query!,
+                  _field.text,
+                  onOpenFirst: () => openHit(pack, hits.first),
+                ),
+              if (f.texts.isNotEmpty && f.nothing.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                Text(tr('Nothing in {0}', [f.nothing.join(', ')]), style: small),
+              ],
+              if (f.skipped.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  tr(
+                    'Not searched, because the words are not analysed there: '
+                    '{0}',
+                    [f.skipped.join(', ')],
+                  ),
+                  style: small,
+                ),
+              ],
+            ],
+          ),
+        )
+      else ...[
+        if (widget.books == null) _buildHistorySection(context, shelf),
+        const SizedBox(height: 16),
+        Text(
+          tr(
+            'Accents, vowel points and capitals do not matter. "Two words" in quotation marks '
+            'stand together, * stands for any letters, and ~ after a word finds other spellings: '
+            'iustitia~ also finds iusticia.',
+          ),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 12),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.lightbulb_outline),
+          title: Text(tr('Search by meaning')),
+          subtitle: Text(tr('Describe a thought, and find it in texts of any language.')),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.compare_arrows),
+          title: Text(tr('Bilingual concordance')),
+          subtitle: Text(tr('Search stored word links across installed editions.')),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const LibraryConcordancePage())),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.translate_outlined),
+          title: Text(tr('Terminology concordance')),
+          subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.menu_book_outlined),
+          title: Text(tr('Lexicon')),
+          subtitle: Text(tr('Words by dictionary form across installed texts.')),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const LexiconPage())),
+        ),
+      ],
+    ];
+
+    if (docked == null) {
+      return PageFrame(title: widget.books?.title ?? tr('Search'), children: searchWidgets);
+    }
+
+    final dockedPack = docked.pack;
+    final dockedPassage = docked.passage.clamp(0, dockedPack.passageCount - 1);
+    final windowStart = (dockedPassage - 1).clamp(0, dockedPack.passageCount - 1);
+    final windowEnd = (dockedPassage + 2).clamp(0, dockedPack.passageCount - 1);
+    final dockedRtl = dockedPack.info.rightToLeft;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.books?.title ?? tr('Search'))),
+      body: Row(
+        children: [
+          Expanded(
+            flex: 5,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              children: searchWidgets,
+            ),
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(
+            flex: 5,
+            child: Column(
+              key: const ValueKey('search-docked-reader'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (f.texts.isEmpty) Message(tr('Nothing found'), icon: Icons.search_off),
-                for (final (pack, hits) in f.texts) _InText(pack, hits, _query!, _field.text),
-                if (f.texts.isNotEmpty && f.nothing.isNotEmpty) ...[
-                  const SizedBox(height: 20),
-                  Text(tr('Nothing in {0}', [f.nothing.join(', ')]), style: small),
-                ],
-                if (f.skipped.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    tr(
-                      'Not searched, because the words are not analysed there: '
-                      '{0}',
-                      [f.skipped.join(', ')],
+                Material(
+                  color: Theme.of(context).colorScheme.surfaceContainerLow,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                dockedPack.info.shownTitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              Text(
+                                '${tr('Side-by-side reader')} · '
+                                '${shownRef(dockedPack.refs[dockedPassage], dockedPack.info.references)}',
+                                style: small,
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: tr('Previous'),
+                          icon: const Icon(Icons.chevron_left),
+                          onPressed: dockedPassage > 0
+                              ? () => setState(
+                                  () => _dockedReading = (
+                                    pack: dockedPack,
+                                    passage: dockedPassage - 1,
+                                    query: docked.query,
+                                  ),
+                                )
+                              : null,
+                        ),
+                        IconButton(
+                          tooltip: tr('Next'),
+                          icon: const Icon(Icons.chevron_right),
+                          onPressed: dockedPassage + 1 < dockedPack.passageCount
+                              ? () => setState(
+                                  () => _dockedReading = (
+                                    pack: dockedPack,
+                                    passage: dockedPassage + 1,
+                                    query: docked.query,
+                                  ),
+                                )
+                              : null,
+                        ),
+                        TextButton.icon(
+                          key: const ValueKey('search-docked-open-full'),
+                          onPressed: () => openReader(
+                            context,
+                            dockedPack.info.id,
+                            ref: dockedPack.refs[dockedPassage],
+                            query: docked.query,
+                          ),
+                          icon: const Icon(Icons.open_in_new, size: 16),
+                          label: Text(tr('Open in full reader')),
+                        ),
+                        IconButton(
+                          key: const ValueKey('search-docked-close'),
+                          tooltip: tr('Close'),
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _dockedReading = null),
+                        ),
+                      ],
                     ),
-                    style: small,
                   ),
-                ],
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                    children: [
+                      for (var p = windowStart; p <= windowEnd; p++) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: p == dockedPassage
+                                ? BoxDecoration(
+                                    color: Theme.of(context).colorScheme.primaryContainer
+                                        .withValues(alpha: 0.22),
+                                    borderRadius: BorderRadius.circular(8),
+                                  )
+                                : null,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  shownRef(dockedPack.refs[p], dockedPack.info.references),
+                                  textDirection: dockedRtl ? TextDirection.rtl : TextDirection.ltr,
+                                  textAlign: dockedRtl ? TextAlign.right : TextAlign.left,
+                                  style: Theme.of(context).textTheme.labelMedium
+                                      ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                                ),
+                                const SizedBox(height: 4),
+                                PassageText(
+                                  pack: dockedPack,
+                                  from: dockedPack.start(p),
+                                  to: dockedPack.end(p),
+                                  lead: dockedPack.lead(p),
+                                  passage: p,
+                                  style: readingStyle(
+                                    context,
+                                    dockedPack.info.language,
+                                    shelf.textSize,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ],
             ),
-          )
-        else ...[
-          if (widget.books == null) _buildHistorySection(context, shelf),
-          const SizedBox(height: 16),
-          Text(
-            tr(
-              'Accents, vowel points and capitals do not matter. "Two words" in quotation marks '
-              'stand together, * stands for any letters, and ~ after a word finds other spellings: '
-              'iustitia~ also finds iusticia.',
-            ),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 12),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.lightbulb_outline),
-            title: Text(tr('Search by meaning')),
-            subtitle: Text(tr('Describe a thought, and find it in texts of any language.')),
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.compare_arrows),
-            title: Text(tr('Bilingual concordance')),
-            subtitle: Text(tr('Search stored word links across installed editions.')),
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const LibraryConcordancePage())),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.translate_outlined),
-            title: Text(tr('Terminology concordance')),
-            subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.menu_book_outlined),
-            title: Text(tr('Lexicon')),
-            subtitle: Text(tr('Words by dictionary form across installed texts.')),
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const LexiconPage())),
           ),
         ],
-      ],
+      ),
     );
   }
 }
 
 /// The first passage found in one text, and the way to the others.
 class _InText extends StatelessWidget {
-  const _InText(this.pack, this.hits, this.query, this.source);
+  const _InText(this.pack, this.hits, this.query, this.source, {this.onOpenFirst});
 
   final Pack pack;
   final List<Hit> hits;
   final Query query;
   final String source;
+  final VoidCallback? onOpenFirst;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       SectionTitle(pack.info.shownTitle),
-      HitTile(pack, hits.first, query),
+      HitTile(pack, hits.first, query, onTap: onOpenFirst),
       if (hits.length > 1)
         Align(
           alignment: Alignment.centerLeft,

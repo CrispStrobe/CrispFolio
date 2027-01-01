@@ -39,7 +39,14 @@ import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
-import 'mcp.dart' show currentCancellationToken, isRequestCancelled, reportProgress;
+import 'mcp.dart'
+    show
+        currentCancellationToken,
+        isMcpPrivateHistoryAllowed,
+        isMcpRequest,
+        isMcpStoreMode,
+        isRequestCancelled,
+        reportProgress;
 import 'meaning.dart';
 import 'models.dart';
 import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
