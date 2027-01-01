@@ -1103,6 +1103,15 @@ const germanMessages = {
       'in der Modellantwort wurde kein gültiges JSON-Objekt gefunden',
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
+  '{0} is not a valid gzip archive.': '{0} ist kein gültiges gzip-Archiv.',
+  'Unsafe stand-off alignment pair key "{0}"':
+      'Unsicherer Paarschlüssel für externe Ausrichtung „{0}“',
+  'Stand-off alignment input is empty.': 'Die Eingabe für die externe Ausrichtung ist leer.',
+  'Invalid stand-off alignment payload: expected JSON or gzipped .align.json.gz bytes.':
+      'Ungültige externe Ausrichtungsdaten: JSON oder komprimierte .align.json.gz-Daten erwartet.',
+  'Stand-off alignment JSON must be an object.':
+      'Das JSON einer externen Ausrichtung muss ein Objekt sein.',
+  'Stand-off alignment provenance must name two distinct valid edition IDs (got "{0}" and "{1}").': 'Die Herkunftsdaten der externen Ausrichtung müssen zwei verschiedene gültige Ausgaben-IDs nennen (erhalten: „{0}“ und „{1}“).',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
   "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
   "Too many pages": "Zu viele Seiten",

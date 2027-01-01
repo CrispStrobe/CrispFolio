@@ -123,6 +123,11 @@ String _alignmentLabel(ActiveAlignment active) => switch (active.source) {
   AlignmentSource.supplied => tr('Links supplied with the edition'),
   AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
   AlignmentSource.statistical => tr('Statistical alignment'),
+  AlignmentSource.standoffEditorial => tr('Stand-off editorial alignment'),
+  AlignmentSource.standoffAutomatic =>
+    active.credit == null
+        ? tr('Stand-off automatic alignment (unverified)')
+        : tr('Stand-off automatic alignment ({0}, unverified)', [active.credit!]),
   AlignmentSource.other => tr('Method not recorded'),
   AlignmentSource.model =>
     active.model == null

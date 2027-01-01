@@ -2543,4 +2543,23 @@ const german = {
   '{0} senses': '{0} Bedeutungen',
   'Sense {0}': 'Bedeutung {0}',
   'Open entry': 'Eintrag öffnen',
+  'Stand-off editorial alignment': 'Externe editorische Ausrichtung',
+  'Stand-off automatic alignment (unverified)': 'Externe automatische Ausrichtung (ungeprüft)',
+  'Stand-off automatic alignment ({0}, unverified)':
+      'Externe automatische Ausrichtung ({0}, ungeprüft)',
+  'Synchronized by stand-off editorial alignment.':
+      'Über externe editorische Ausrichtung synchronisiert.',
+  'Synchronized by automatic stand-off alignment. Not independently verified.':
+      'Über automatische externe Ausrichtung synchronisiert. Nicht unabhängig geprüft.',
+  'Sentences': 'Sätze',
+  'Remove stand-off alignment': 'Externe Ausrichtung entfernen',
+  'Import stand-off alignment': 'Externe Ausrichtung importieren',
+  'Load a .align.json or .align.json.gz file without changing editions.':
+      'Eine .align.json- oder .align.json.gz-Datei laden, ohne Ausgaben zu verändern.',
+  'Stand-off alignment removed.': 'Externe Ausrichtung entfernt.',
+  'Stand-off alignment imported and active.': 'Externe Ausrichtung importiert und aktiv.',
+  'Stand-off alignment saved, but edition revisions do not match.':
+      'Externe Ausrichtung gespeichert, aber die Ausgabenrevisionen stimmen nicht überein.',
+  'Stand-off alignment saved for another edition pair.':
+      'Externe Ausrichtung für ein anderes Ausgabenpaar gespeichert.',
 };

@@ -1,7 +1,16 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 
-enum AlignmentSource { none, supplied, strong, statistical, model, other }
+enum AlignmentSource {
+  none,
+  supplied,
+  strong,
+  statistical,
+  model,
+  standoffEditorial,
+  standoffAutomatic,
+  other,
+}
 
 /// What the reader actually displays. An installed model or an available
 /// translation alone says nothing about which links were used.
@@ -21,7 +30,12 @@ class ActiveAlignment {
   final bool corrected;
 
   /// Keep model notes compatible with workspaces from earlier releases.
-  String? get saved => credit ?? (source == AlignmentSource.none ? null : source.name);
+  String? get saved => switch (source) {
+    AlignmentSource.none => null,
+    AlignmentSource.standoffEditorial => source.name,
+    AlignmentSource.standoffAutomatic => source.name,
+    _ => credit ?? source.name,
+  };
 
   /// Interpret old credit-only notes as well as explicitly saved built-in methods.
   factory ActiveAlignment.fromSaved(String? value, {bool corrected = false}) {
@@ -62,6 +76,15 @@ class ActiveAlignment {
       return ActiveAlignment(
         numbered ? AlignmentSource.strong : AlignmentSource.statistical,
         corrected: corrected,
+      );
+    }
+    if (StandoffAlignment.of(text, translation) case final standoff?) {
+      final modelLabel = standoff.provenance.modelId.trim();
+      return ActiveAlignment(
+        standoff.isEditorial
+            ? AlignmentSource.standoffEditorial
+            : AlignmentSource.standoffAutomatic,
+        credit: modelLabel.isEmpty ? null : modelLabel,
       );
     }
     return ActiveAlignment(

@@ -230,12 +230,41 @@ void main() {
 
     test('round-trips JSON cleanly and hydrates after decodeJson', () {
       final decoded = AlignmentExchangeDocument.decodeJson(doc.encodeJson());
+      expect(standTogether(arabic, english), isFalse);
       expect(
         StandoffAlignment.register(english, arabic, decoded),
         isTrue,
       ); // registered in reverse arg order
+      expect(standTogether(arabic, english), isTrue);
+      expect(standTogether(english, arabic), isTrue);
       expect(linked(arabic, english), isTrue);
       expect(linksOf(arabic, 1, english).single.word, english.start(1) + 7);
+    });
+
+    test('computes canonical pair keys, validates IDs, and summarizes provenance', () {
+      expect(
+        standoffPairKey('arabic-wikisource.ghazali-munqidh', 'ghazali-munqidh-en-field'),
+        'arabic-wikisource.ghazali-munqidh__ghazali-munqidh-en-field',
+      );
+      expect(
+        standoffPairKey('ghazali-munqidh-en-field', 'arabic-wikisource.ghazali-munqidh'),
+        'arabic-wikisource.ghazali-munqidh__ghazali-munqidh-en-field',
+      );
+      expect(isValidStandoffEditionId('../evil'), isFalse);
+      expect(isValidStandoffEditionId('a/b'), isFalse);
+      expect(isValidStandoffEditionId('a__b'), isFalse);
+      expect(isValidStandoffEditionId('ghazali-munqidh-en-field'), isTrue);
+
+      final summary = summarizeStandoffAlignment(doc);
+      expect(summary.isEditorial, isFalse);
+      expect(summary.methodLabel, 'standoff-automatic');
+      expect(summary.paragraphUnits, 3);
+      expect(summary.sentenceUnits, 4);
+      expect(summary.wordUnits, 4);
+      expect(summary.unalignedUnits, 2);
+      expect(summary.manyToManyUnits, 1);
+      expect(summary.automaticUnits, doc.units.length);
+      expect(summary.editorialUnits, 0);
     });
   });
 }
