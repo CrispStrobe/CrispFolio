@@ -12,7 +12,7 @@ import benchmark_ces_blind_windows as prior
 from benchmark_ces_lexical_residual import require
 from benchmark_alibi_semantic_residual import MODEL_PINS, digest
 from benchmark_alibi_leaf_corroboration import MINILM_PINS
-from benchmark_semantic_window_expansion import fixed_plans, prepare, frozen_policies, full_pool
+from benchmark_semantic_window_expansion import development_receipt_digest, fixed_plans, prepare, frozen_policies, full_pool
 from benchmark_verse_window_expansion import read_edition, excerpt, PINS as FIRST_PINS, GREEK, REVISION
 from benchmark_window_expansion_refinement import report
 
@@ -46,14 +46,14 @@ def main():
     for k in ('source','alibi','e5','minilm','cache','guard','rescue','parent','refined'):p.add_argument(k,type=Path)
     p.add_argument('--threads',type=int,default=4);a=p.parse_args();gp,rp,gs,rs=frozen_policies(a)
     raw=a.parent.read_bytes();ref=a.refined.read_bytes();f=json.loads(raw);t=json.loads(ref)
-    require(f['stage']=='development' and t['stage']=='development' and t['parentSha256']==digest(raw) and t['additionPolicy']==f['selected']['addition'] and f['guardSha256']==gs and f['rescueSha256']==rs and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS,'Wrong frozen receipts')
+    require(f['stage']=='development' and t['stage']=='development' and t['parentSha256']==development_receipt_digest(raw) and t['additionPolicy']==f['selected']['addition'] and f['guardSha256']==gs and f['rescueSha256']==rs and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS,'Wrong frozen receipts')
     greek,gpin=read_edition(a.source,GREEK,PINS);records={};pins={GREEK:gpin};plan=[];extra=[]
     for w,(book,*spans) in WORKS.items():
         text,pin=read_edition(a.source,w,PINS);pins[w]=pin;pair={}
         for lo,hi in spans:pair[f'{w}:{book}:{lo}-{hi}']=excerpt(greek,text,book,lo,hi,{GREEK:gpin,w:pin})
         records.update(pair);pp,ee=shifted_plans(pair);plan.extend(pp);extra.extend(ee)
     cs,_,audit=prepare(records,plan,extra,a,gp,rp)
-    print(json.dumps(dict(stage='qualification',sourceRevision=REVISION,sourcePins=pins,reference='same book/chapter/verse number; variant absence unknown; synthetic displacement',sourceLicense='StatResGNT CC BY 4.0; targets Public Domain per source metadata',coverage={w:r['counts'] for w,r in records.items()},parentSha256=digest(raw),refinedSha256=digest(ref),guardSha256=gs,rescueSha256=rs,e5Pins=MODEL_PINS,minilmPins=MINILM_PINS,additionPolicy=t['additionPolicy'],vetoPolicy=None,additionRestriction='post-collision outside original pool only',encodings=audit,report=report(cs,None,t['additionPolicy'],True),readerPromotion=False),indent=2))
+    print(json.dumps(dict(stage='qualification',sourceRevision=REVISION,sourcePins=pins,reference='same book/chapter/verse number; variant absence unknown; synthetic displacement',sourceLicense='StatResGNT CC BY 4.0; targets Public Domain per source metadata',coverage={w:r['counts'] for w,r in records.items()},parentSha256=development_receipt_digest(raw),refinedSha256=digest(ref),guardSha256=gs,rescueSha256=rs,e5Pins=MODEL_PINS,minilmPins=MINILM_PINS,additionPolicy=t['additionPolicy'],vetoPolicy=None,additionRestriction='post-collision outside original pool only',encodings=audit,report=report(cs,None,t['additionPolicy'],True),readerPromotion=False),indent=2))
 
 
 if __name__=='__main__':main()
