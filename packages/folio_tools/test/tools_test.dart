@@ -3128,6 +3128,32 @@ void main() {
     expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
     expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
 
+    // SCH-05: folio quotations --proclitics=yes --format=tsv matches Syriac proclitic quotations.
+    final quoteCmd = commands.firstWhere((c) => c.name == 'quotations');
+    final sycSrc = PackBuilder(info('arist-syc', 'syc', 'numbers'))
+      ..passage('3.5')
+      ..token('ܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܡܬܝܕܥܢܐ');
+    final sycCit = PackBuilder(info('barheb-syc', 'syc', 'numbers'))
+      ..passage('1.1')
+      ..token('ܐܡܪ', after: ' ')
+      ..token('ܕܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܠܡܬܝܕܥܢܐ');
+    final quoteLib = MemoryLibrary([Pack.open(sycSrc.build()), Pack.open(sycCit.build())]);
+    final quoteTsv = await quoteCmd.run(quoteLib, {
+      'text': 'barheb-syc',
+      'source': 'arist-syc',
+      'proclitics': 'yes',
+      'format': 'tsv',
+    });
+    expect(quoteTsv['stripSemiticProclitics'], isTrue);
+    expect(quoteCmd.show(quoteTsv), startsWith('citing_edition\tciting_ref\tciting_start\t'));
+    expect(quoteCmd.show(quoteTsv), contains('barheb-syc\t1.1\t1\t5\tarist-syc\t3.5'));
+
     // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
     final ankiDeck = await cmd.run(lib, {
       'domain': 'Ethics',
