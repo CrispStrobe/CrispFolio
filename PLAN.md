@@ -896,3 +896,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Move single-change spelling generation to CrispNLP, preserving direct dictionary readings and edition annotations. Compare missing h, i/y, nasal assimilation and other bounded spelling patterns against pinned test data. Reject unrestricted vowel exchanges.
 - Record spelling-only hits and errors separately from lexical lemma coverage. Treat the charter sample as development data. Verify the other three domains and retain the original token spans and macron safeguards.
 - Consume the same implementation in Folio and Office. Exercise the reader's existing ambiguity and spelling tests, the portable analyzer and the Office query boundary.
+
+### Contextual Latin readings and WordNet evidence
+
+1. Upstream the reader's WordNet grammar normalization into CrispEmbed and synchronize both Dart consumers. Handle English inflection in gloss matching while requiring a unique sense with independent content words. Test competing senses and abstentions separately from lemma accuracy.
+2. Use adjacent noun agreement to break ties between inflections of a single modifier. Preserve edition and user decisions, model evidence, lexical alternatives and conservative macron placement.
+3. Measure first-choice case against the same pinned Biblical, Classical, charter and scholastic samples. Check local consumers and the live Georges boundary. Record results as regression data.
