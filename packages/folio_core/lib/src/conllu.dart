@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'corpus_graph.dart';
 import 'licence.dart';
 import 'pack.dart';
 
@@ -676,4 +679,345 @@ UdEvalReport evaluateConllu(
   final predPack = Pack.open(parseConllu(predictedConllu, info).build());
   final goldPack = Pack.open(parseConllu(goldConllu, info).build());
   return evaluateUdPacks(predPack, goldPack, maxMismatches: maxMismatches);
+}
+
+/// Builds a non-destructive stand-off `.folio-layer` [GraphOverlay] binary from
+/// Universal Dependencies CoNLL-U output aligned to [base], leaving [base.bytes]
+/// untouched and preserving separate overlay attribution and licence (DH-41).
+Uint8List buildNlpGraphOverlay(
+  Pack base,
+  String conllu, {
+  required String overlayId,
+  String? title,
+  String? backend,
+  Licence? licence,
+  String? attribution,
+  String? source,
+}) {
+  final cleanId = overlayId.trim();
+  if (cleanId.isEmpty) {
+    throw const FormatException('overlayId must not be empty');
+  }
+  final overlayInfo = PackInfo(
+    id: cleanId,
+    title: (title != null && title.trim().isNotEmpty)
+        ? title.trim()
+        : '${base.info.title} (${backend ?? cleanId} NLP overlay)',
+    language: base.info.language,
+    licence: licence ?? Licence.parse('CC0-1.0'),
+    attribution: (attribution != null && attribution.trim().isNotEmpty)
+        ? attribution.trim()
+        : 'Automated UD annotation via ${backend ?? cleanId}',
+    source: (source != null && source.trim().isNotEmpty) ? source.trim() : (backend ?? cleanId),
+  );
+  final parsed = Pack.open(parseConllu(conllu, overlayInfo).build());
+  final n = base.tokenCount;
+  if (parsed.tokenCount != n) {
+    throw FormatException(
+      'CoNLL-U token count (${parsed.tokenCount}) does not match base pack token count ($n)',
+    );
+  }
+
+  final builder = GraphOverlayBuilder(info: overlayInfo, baseId: base.info.id, tokenCount: n);
+  for (final name in const ['lemma', 'pos', 'xpos', 'morph', 'relation', 'ner']) {
+    final layer = parsed.layer(name);
+    if (layer == null) continue;
+    for (var t = 0; t < n; t++) {
+      final v = layer.value(t).trim();
+      if (v.isNotEmpty) {
+        builder.graph.setNodeFeature(name, t, v, description: 'UD $name (${backend ?? cleanId})');
+      }
+    }
+  }
+  final headLayer = parsed.layer('head');
+  final relLayer = parsed.layer('relation');
+  if (headLayer != null) {
+    for (var t = 0; t < n; t++) {
+      final rawHead = headLayer.value(t).trim();
+      if (rawHead.isEmpty) continue;
+      final headTok = int.tryParse(rawHead);
+      if (headTok == null || headTok < 0 || headTok >= n || headTok == t) continue;
+      final rel = relLayer?.value(t).trim();
+      final relVal = (rel != null && rel.isNotEmpty) ? rel : null;
+      builder.graph.addEdge(
+        'dep',
+        t,
+        headTok,
+        value: relVal,
+        description: 'UD dependency edge (${backend ?? cleanId})',
+      );
+      builder.graph.addEdge(
+        'head',
+        t,
+        headTok,
+        value: relVal,
+        description: 'UD dependency head (${backend ?? cleanId})',
+      );
+    }
+  }
+  return builder.build();
+}
+
+/// One token-level disagreement between two NLP annotation sets (DH-41).
+typedef NlpDisagreement = ({
+  int token,
+  String ref,
+  String form,
+  String field,
+  String aValue,
+  String bValue,
+});
+
+/// Inter-tagger agreement report comparing UPOS, lemma, morphology, UAS, and LAS
+/// across two UD-annotated packs or a base pack vs a stand-off `.folio-layer` overlay.
+class NlpAgreementReport {
+  const NlpAgreementReport({
+    required this.sourceA,
+    required this.sourceB,
+    required this.tokenCount,
+    required this.uposEvaluated,
+    required this.uposAgree,
+    required this.lemmaEvaluated,
+    required this.lemmaAgree,
+    required this.morphEvaluated,
+    required this.morphAgree,
+    required this.syntaxEvaluated,
+    required this.uasAgree,
+    required this.lasAgree,
+    required this.disagreements,
+  });
+
+  final String sourceA;
+  final String sourceB;
+  final int tokenCount;
+  final int uposEvaluated;
+  final int uposAgree;
+  final int lemmaEvaluated;
+  final int lemmaAgree;
+  final int morphEvaluated;
+  final int morphAgree;
+  final int syntaxEvaluated;
+  final int uasAgree;
+  final int lasAgree;
+  final List<NlpDisagreement> disagreements;
+
+  double get uposAgreement => uposEvaluated == 0 ? 0.0 : (uposAgree * 100.0) / uposEvaluated;
+  double get lemmaAgreement => lemmaEvaluated == 0 ? 0.0 : (lemmaAgree * 100.0) / lemmaEvaluated;
+  double get morphAgreement => morphEvaluated == 0 ? 0.0 : (morphAgree * 100.0) / morphEvaluated;
+  double get uas => syntaxEvaluated == 0 ? 0.0 : (uasAgree * 100.0) / syntaxEvaluated;
+  double get las => syntaxEvaluated == 0 ? 0.0 : (lasAgree * 100.0) / syntaxEvaluated;
+
+  Map<String, Object?> toJson() => {
+    'source_a': sourceA,
+    'source_b': sourceB,
+    'tokens': tokenCount,
+    'upos_evaluated': uposEvaluated,
+    'upos_agreement': double.parse(uposAgreement.toStringAsFixed(2)),
+    'lemma_evaluated': lemmaEvaluated,
+    'lemma_agreement': double.parse(lemmaAgreement.toStringAsFixed(2)),
+    'morph_evaluated': morphEvaluated,
+    'morph_agreement': double.parse(morphAgreement.toStringAsFixed(2)),
+    'syntax_evaluated': syntaxEvaluated,
+    'uas': double.parse(uas.toStringAsFixed(2)),
+    'las': double.parse(las.toStringAsFixed(2)),
+    'disagreements': [
+      for (final d in disagreements)
+        {
+          'token': d.token,
+          'ref': d.ref,
+          'form': d.form,
+          'field': d.field,
+          'a': d.aValue,
+          'b': d.bValue,
+        },
+    ],
+  };
+}
+
+NlpAgreementReport _compareUdStreams({
+  required Pack referencePack,
+  required String sourceA,
+  required String sourceB,
+  required String Function(int t, String field) getA,
+  required String Function(int t, String field) getB,
+  required int? Function(int t) headA,
+  required int? Function(int t) headB,
+  int maxDisagreements = 50,
+}) {
+  final n = referencePack.tokenCount;
+  var uposEval = 0, uposOk = 0;
+  var lemmaEval = 0, lemmaOk = 0;
+  var morphEval = 0, morphOk = 0;
+  var synEval = 0, uasOk = 0, lasOk = 0;
+  final diffs = <NlpDisagreement>[];
+
+  void recordDiff(int t, String field, String aVal, String bVal) {
+    if (diffs.length >= maxDisagreements) return;
+    final ref = referencePack.passageCount > 0
+        ? referencePack.refs[referencePack.passageOf(t)]
+        : '$t';
+    diffs.add((
+      token: t,
+      ref: ref,
+      form: referencePack.layer('text')?.value(t) ?? '',
+      field: field,
+      aValue: aVal,
+      bValue: bVal,
+    ));
+  }
+
+  for (var t = 0; t < n; t++) {
+    final pA = getA(t, 'pos');
+    final pB = getB(t, 'pos');
+    if (pA.isNotEmpty || pB.isNotEmpty) {
+      uposEval++;
+      if (pA.toUpperCase() == pB.toUpperCase()) {
+        uposOk++;
+      } else {
+        recordDiff(t, 'pos', pA, pB);
+      }
+    }
+
+    final lA = getA(t, 'lemma');
+    final lB = getB(t, 'lemma');
+    if (lA.isNotEmpty || lB.isNotEmpty) {
+      lemmaEval++;
+      if (lA == lB) {
+        lemmaOk++;
+      } else {
+        recordDiff(t, 'lemma', lA, lB);
+      }
+    }
+
+    final mA = getA(t, 'morph');
+    final mB = getB(t, 'morph');
+    if (mA.isNotEmpty || mB.isNotEmpty) {
+      morphEval++;
+      if (mA == mB) {
+        morphOk++;
+      } else {
+        recordDiff(t, 'morph', mA, mB);
+      }
+    }
+
+    final hA = headA(t);
+    final hB = headB(t);
+    final rA = getA(t, 'relation');
+    final rB = getB(t, 'relation');
+    if (hA != null || hB != null || rA.isNotEmpty || rB.isNotEmpty) {
+      synEval++;
+      final headMatch = hA == hB;
+      if (headMatch) uasOk++;
+      if (headMatch && rA == rB) {
+        lasOk++;
+      } else {
+        recordDiff(t, 'syntax', '${hA ?? 'root'}:$rA', '${hB ?? 'root'}:$rB');
+      }
+    }
+  }
+
+  return NlpAgreementReport(
+    sourceA: sourceA,
+    sourceB: sourceB,
+    tokenCount: n,
+    uposEvaluated: uposEval,
+    uposAgree: uposOk,
+    lemmaEvaluated: lemmaEval,
+    lemmaAgree: lemmaOk,
+    morphEvaluated: morphEval,
+    morphAgree: morphOk,
+    syntaxEvaluated: synEval,
+    uasAgree: uasOk,
+    lasAgree: lasOk,
+    disagreements: diffs,
+  );
+}
+
+/// Compares UD annotations (UPOS, lemma, morph, UAS, LAS) across two aligned [Pack]s.
+NlpAgreementReport compareNlpAnnotations(Pack a, Pack b, {int maxDisagreements = 50}) {
+  if (a.tokenCount != b.tokenCount) {
+    throw FormatException(
+      'Cannot compare packs with different token counts (${a.tokenCount} vs ${b.tokenCount})',
+    );
+  }
+  String layerVal(Pack p, int t, String field) {
+    if (field == 'relation') {
+      final r = p.layer('relation')?.value(t).trim() ?? '';
+      return r.isNotEmpty ? r : (p.layer('deprel')?.value(t).trim() ?? '');
+    }
+    return p.layer(field)?.value(t).trim() ?? '';
+  }
+
+  int? layerHead(Pack p, int t) {
+    final raw = p.layer('head')?.value(t).trim() ?? '';
+    return raw.isEmpty ? null : int.tryParse(raw);
+  }
+
+  return _compareUdStreams(
+    referencePack: a,
+    sourceA: a.info.id,
+    sourceB: b.info.id,
+    getA: (t, f) => layerVal(a, t, f),
+    getB: (t, f) => layerVal(b, t, f),
+    headA: (t) => layerHead(a, t),
+    headB: (t) => layerHead(b, t),
+    maxDisagreements: maxDisagreements,
+  );
+}
+
+/// Compares UD annotations on [base] against a stand-off `.folio-layer` [overlay]
+/// without modifying [base] (DH-41).
+NlpAgreementReport compareNlpGraphOverlay(
+  Pack base,
+  GraphOverlay overlay, {
+  int maxDisagreements = 50,
+}) {
+  if (base.tokenCount != overlay.tokenCount) {
+    throw FormatException(
+      'Overlay "${overlay.info.id}" token count (${overlay.tokenCount}) does not match '
+      'base pack "${base.info.id}" (${base.tokenCount})',
+    );
+  }
+  final mergedGraph = CorpusGraph.of(base, overlays: [overlay]);
+  String baseVal(int t, String field) {
+    if (field == 'relation') {
+      final r = base.layer('relation')?.value(t).trim() ?? '';
+      return r.isNotEmpty ? r : (base.layer('deprel')?.value(t).trim() ?? '');
+    }
+    return base.layer(field)?.value(t).trim() ?? '';
+  }
+
+  int? baseHead(int t) {
+    final raw = base.layer('head')?.value(t).trim() ?? '';
+    return raw.isEmpty ? null : int.tryParse(raw);
+  }
+
+  String overlayVal(int t, String field) {
+    if (field == 'relation') {
+      final depEdges = mergedGraph.edgesOut('dep', t);
+      if (depEdges.isNotEmpty && (depEdges.last.value?.isNotEmpty ?? false)) {
+        return depEdges.last.value!;
+      }
+    }
+    return mergedGraph.featureValue(field, t)?.trim() ?? '';
+  }
+
+  int? overlayHead(int t) {
+    final depEdges = mergedGraph.edgesOut('dep', t);
+    if (depEdges.isNotEmpty) return depEdges.last.to;
+    final headEdges = mergedGraph.edgesOut('head', t);
+    if (headEdges.isNotEmpty) return headEdges.last.to;
+    return null;
+  }
+
+  return _compareUdStreams(
+    referencePack: base,
+    sourceA: base.info.id,
+    sourceB: overlay.info.id,
+    getA: baseVal,
+    getB: overlayVal,
+    headA: baseHead,
+    headB: overlayHead,
+    maxDisagreements: maxDisagreements,
+  );
 }

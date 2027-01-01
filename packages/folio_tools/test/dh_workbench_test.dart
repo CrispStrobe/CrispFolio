@@ -456,6 +456,36 @@ $r | select tier,score,aligned_tokens | csv
     expect(rMatches.first['alignment'], isA<List<Object?>>());
     expect((reuseAlign['promoted_fontium'] as int), greaterThan(0));
 
+    // DH-38 + DH-41: CQP regex/alternation query + GDEX sort + deterministic thinning + breakdown
+    final kwicRes = await cmd('concordance')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'query': '([pos="VERB"] | [pos="ADP"]) [pos="NOUN"]',
+      'sort': 'gdex',
+      'sample': 2,
+      'seed': 42,
+      'breakdown': 'R1.pos',
+    });
+    expect(kwicRes['sort'], 'gdex');
+    expect((kwicRes['lines'] as List).length, lessThanOrEqualTo(2));
+    expect(kwicRes.containsKey('breakdown'), isTrue);
+
+    // DH-39: declarative Word Sketch with POS scoping, custom grammar, GDEX, and over_time diachronic
+    final diaSketch = await cmd('sketch')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'word': 'creo',
+      'pos': 'VERB',
+      'gdex': 'yes',
+      'over_time': 'yes',
+    });
+    expect(diaSketch['grammar'], 'ud-default');
+    expect(diaSketch['gdex'], isTrue);
+    expect(diaSketch['pos'], 'VERB');
+    expect(diaSketch.containsKey('diachronic'), isTrue);
+    expect(((diaSketch['diachronic'] as Map)['eras'] as List), ['wit.a', 'wit.b', 'wit.c']);
+
+    // DH-41: COMBO preset exists in externalNlpPresets
+    expect(externalNlpPresets.containsKey('combo'), isTrue);
+
     await folder.close();
   });
 }

@@ -474,6 +474,293 @@ typedef WordSketchPartner = ({
   String? sampleText,
 });
 
+/// Direction of a grammatical dependency relation relative to the target token
+/// in a declarative [SketchGrammar].
+enum SketchDirection {
+  /// Dependent attaches to target head (e.g. `amod` modifying target noun).
+  dependent,
+
+  /// Target attaches to partner head (e.g. target is `nsubj` of verb -> `nsubj_of`).
+  governor,
+
+  /// Symmetric relation (e.g. coordination `conj`): merges both directions under
+  /// one relation name so `A and B` links A->B and B->A symmetrically.
+  symmetric,
+
+  /// Two-hop prepositional/case construction: dependent (`obl`/`nmod`) has a
+  /// bridge child (default `case`) whose lemma parametrizes the relation label
+  /// (`{name}:{bridge}`, e.g. `obl_with:in`, `nmod_with:de`).
+  twoHopCase,
+}
+
+/// One declarative grammatical-relation rule in a [SketchGrammar].
+class SketchRule {
+  const SketchRule({
+    required this.name,
+    required this.deprel,
+    this.direction = SketchDirection.dependent,
+    this.targetPos,
+    this.partnerPos,
+    this.requireMorph,
+    this.excludeMorph,
+    this.bridgeDeprel = 'case',
+  });
+
+  /// Display/group name of the relation (for [SketchDirection.twoHopCase],
+  /// `{bridge}` is replaced by the adposition lemma or appended as `:$bridge`).
+  final String name;
+
+  /// Universal Dependencies `deprel` prefix/exact label (e.g. `nsubj`, `obl`, `conj`).
+  final String deprel;
+  final SketchDirection direction;
+
+  /// Optional UPOS filter on the target word (e.g. `VERB`, `NOUN`).
+  final String? targetPos;
+
+  /// Optional UPOS filter on the partner word.
+  final String? partnerPos;
+
+  /// Optional UD morphological feature that must appear on the head verb/target
+  /// (e.g. `Voice=Pass`).
+  final String? requireMorph;
+
+  /// Optional UD morphological feature that must NOT appear (e.g. `Voice=Pass`).
+  final String? excludeMorph;
+
+  /// Child dependency relation supplying the bridge lemma for [SketchDirection.twoHopCase].
+  final String bridgeDeprel;
+
+  bool matchesDeprel(String actual) {
+    final a = actual.toLowerCase();
+    final d = deprel.toLowerCase();
+    return a == d || a.startsWith('$d:');
+  }
+}
+
+/// Declarative Sketch Engine-style Word Sketch grammar over Universal Dependencies.
+class SketchGrammar {
+  const SketchGrammar({required this.name, required this.rules, this.includeUnmatchedUd = true});
+
+  final String name;
+  final List<SketchRule> rules;
+
+  /// When true, UD relations not claimed by an explicit rule still fall through
+  /// as `<deprel>` / `<deprel>_of`.
+  final bool includeUnmatchedUd;
+}
+
+/// Default Universal Dependencies Sketch Grammar featuring active/passive split,
+/// 2-hop prepositional `obl`/`nmod` + `case` constructions, and symmetric `conj`.
+const SketchGrammar defaultUdSketchGrammar = SketchGrammar(
+  name: 'ud-default',
+  rules: [
+    // Active / passive voice split on subjects and oblique agents.
+    SketchRule(name: 'nsubj_pass', deprel: 'nsubj:pass', direction: SketchDirection.dependent),
+    SketchRule(name: 'nsubj_pass_of', deprel: 'nsubj:pass', direction: SketchDirection.governor),
+    SketchRule(
+      name: 'nsubj_pass',
+      deprel: 'nsubj',
+      direction: SketchDirection.dependent,
+      requireMorph: 'Voice=Pass',
+    ),
+    SketchRule(
+      name: 'nsubj_pass_of',
+      deprel: 'nsubj',
+      direction: SketchDirection.governor,
+      requireMorph: 'Voice=Pass',
+    ),
+    SketchRule(
+      name: 'nsubj',
+      deprel: 'nsubj',
+      direction: SketchDirection.dependent,
+      excludeMorph: 'Voice=Pass',
+    ),
+    SketchRule(
+      name: 'nsubj_of',
+      deprel: 'nsubj',
+      direction: SketchDirection.governor,
+      excludeMorph: 'Voice=Pass',
+    ),
+    SketchRule(name: 'obl_agent', deprel: 'obl:agent', direction: SketchDirection.dependent),
+    SketchRule(name: 'obl_agent_of', deprel: 'obl:agent', direction: SketchDirection.governor),
+    // Two-hop prepositional/case constructions (`obl` + `case`, `nmod` + `case`).
+    SketchRule(name: 'obl_with', deprel: 'obl', direction: SketchDirection.twoHopCase),
+    SketchRule(name: 'nmod_with', deprel: 'nmod', direction: SketchDirection.twoHopCase),
+    // Core grammatical relations.
+    SketchRule(name: 'obj', deprel: 'obj', direction: SketchDirection.dependent),
+    SketchRule(name: 'obj_of', deprel: 'obj', direction: SketchDirection.governor),
+    SketchRule(name: 'iobj', deprel: 'iobj', direction: SketchDirection.dependent),
+    SketchRule(name: 'iobj_of', deprel: 'iobj', direction: SketchDirection.governor),
+    SketchRule(name: 'amod', deprel: 'amod', direction: SketchDirection.dependent),
+    SketchRule(name: 'amod_of', deprel: 'amod', direction: SketchDirection.governor),
+    SketchRule(name: 'advmod', deprel: 'advmod', direction: SketchDirection.dependent),
+    SketchRule(name: 'advmod_of', deprel: 'advmod', direction: SketchDirection.governor),
+    // Symmetric coordination.
+    SketchRule(name: 'conj_and', deprel: 'conj', direction: SketchDirection.symmetric),
+  ],
+);
+
+/// Parses a compact declarative Sketch Grammar DSL.
+///
+/// Format (one rule per line or separated by `;`):
+/// ```
+/// # Comment lines start with #
+/// @strict
+/// modifiers = dep:amod dir:dependent partner_pos:ADJ
+/// prep_obl = dep:obl dir:two_hop_case bridge:case
+/// passive_subj = dep:nsubj dir:dependent morph:Voice=Pass
+/// ```
+SketchGrammar parseSketchGrammar(String source, {String name = 'custom'}) {
+  final rules = <SketchRule>[];
+  var includeUnmatched = true;
+  for (final rawLine in source.split(RegExp(r'[\n;]'))) {
+    final line = rawLine.trim();
+    if (line.isEmpty || line.startsWith('#')) continue;
+    if (line == '@strict') {
+      includeUnmatched = false;
+      continue;
+    }
+    final eq = line.indexOf('=');
+    if (eq <= 0) {
+      throw FormatException('Invalid sketch grammar rule "$line": expected "name = dep:<rel> ..."');
+    }
+    final ruleName = line.substring(0, eq).trim();
+    final rhs = line.substring(eq + 1).trim();
+    if (ruleName.isEmpty || rhs.isEmpty) {
+      throw FormatException('Empty name or body in sketch grammar rule "$line"');
+    }
+    String? deprel;
+    var direction = SketchDirection.dependent;
+    String? targetPos;
+    String? partnerPos;
+    String? requireMorph;
+    String? excludeMorph;
+    var bridgeDeprel = 'case';
+
+    for (final tok in rhs.split(RegExp(r'\s+'))) {
+      final colon = tok.indexOf(':');
+      if (colon <= 0) {
+        throw FormatException('Expected key:value clause in sketch rule "$line", got "$tok"');
+      }
+      final k = tok.substring(0, colon).trim().toLowerCase();
+      final v = tok.substring(colon + 1).trim();
+      if (v.isEmpty) throw FormatException('Missing value for "$k:" in sketch rule "$line"');
+      switch (k) {
+        case 'dep' || 'deprel':
+          deprel = v;
+        case 'dir' || 'direction':
+          direction = switch (v.toLowerCase()) {
+            'dependent' || 'dep' || 'child' => SketchDirection.dependent,
+            'governor' || 'gov' || 'head' => SketchDirection.governor,
+            'symmetric' || 'sym' => SketchDirection.symmetric,
+            'two_hop_case' || 'twohop' || 'case' => SketchDirection.twoHopCase,
+            _ => throw FormatException('Unknown sketch direction "$v" in "$line"'),
+          };
+        case 'target_pos' || 'tpos':
+          targetPos = v.toUpperCase();
+        case 'partner_pos' || 'ppos':
+          partnerPos = v.toUpperCase();
+        case 'morph' || 'require_morph':
+          requireMorph = v;
+        case '!morph' || 'exclude_morph':
+          excludeMorph = v;
+        case 'bridge' || 'bridge_deprel':
+          bridgeDeprel = v;
+        default:
+          throw FormatException('Unknown sketch clause "$k" in "$line"');
+      }
+    }
+    if (deprel == null) {
+      throw FormatException('Sketch grammar rule "$ruleName" requires dep:<deprel>');
+    }
+    rules.add(
+      SketchRule(
+        name: ruleName,
+        deprel: deprel,
+        direction: direction,
+        targetPos: targetPos,
+        partnerPos: partnerPos,
+        requireMorph: requireMorph,
+        excludeMorph: excludeMorph,
+        bridgeDeprel: bridgeDeprel,
+      ),
+    );
+  }
+  return SketchGrammar(name: name, rules: rules, includeUnmatchedUd: includeUnmatched);
+}
+
+/// One candidate dictionary example scored by GDEX (Good Dictionary Examples).
+typedef GdexExample = ({String ref, String text, double score, int tokenCount});
+
+final _gdexWordRe = RegExp(r'[\p{L}\p{M}]+', unicode: true);
+final _gdexNoiseRe = RegExp(r'[0-9\[\]{}()/<>\\|@#%^&*=+~]');
+final _gdexEndPunctRe = RegExp(r'[.?!;·;।؟]["”»’\x27]*$');
+final _gdexStartUpperRe = RegExp(r'^["“«‘\x27]*[\p{Lu}\p{Lo}]', unicode: true);
+
+/// Computes a deterministic Sketch Engine-style GDEX (Good Dictionary Examples)
+/// quality score in `[0.0, 1.0]` for a candidate illustrative sentence/passage.
+///
+/// Rewards ideal length ([idealMin]–[idealMax] tokens), complete sentence
+/// boundaries, low numeric/markup noise, and lexical diversity.
+double scoreGdexSentence(String text, {int? tokenCount, int idealMin = 8, int idealMax = 22}) {
+  final trimmed = text.trim();
+  if (trimmed.isEmpty) return 0.0;
+  final words = [for (final m in _gdexWordRe.allMatches(trimmed)) m[0]!.toLowerCase()];
+  final n = tokenCount ?? words.length;
+  if (n <= 0) return 0.0;
+
+  // 1. Length score (0.35): ideal plateau [idealMin, idealMax].
+  double lenScore;
+  if (n >= idealMin && n <= idealMax) {
+    lenScore = 1.0;
+  } else if (n < idealMin) {
+    lenScore = (n / idealMin).clamp(0.0, 1.0);
+  } else {
+    lenScore = (1.0 - (n - idealMax) / (idealMax * 1.5)).clamp(0.0, 1.0);
+  }
+
+  // 2. Completeness score (0.25): starts cleanly and ends with terminal punctuation.
+  var compScore = 0.0;
+  if (_gdexStartUpperRe.hasMatch(trimmed)) compScore += 0.45;
+  if (_gdexEndPunctRe.hasMatch(trimmed)) compScore += 0.55;
+
+  // 3. Low-noise score (0.20): penalize digits, brackets, and markup symbols.
+  final noiseCount = _gdexNoiseRe.allMatches(trimmed).length;
+  final noiseRatio = noiseCount / trimmed.length;
+  final noiseScore = (1.0 - noiseRatio * 8.0).clamp(0.0, 1.0);
+
+  // 4. Lexical diversity score (0.20): unique-word ratio.
+  final diversityScore = words.isEmpty
+      ? 0.0
+      : (words.toSet().length / words.length).clamp(0.0, 1.0);
+
+  return (0.35 * lenScore + 0.25 * compScore + 0.20 * noiseScore + 0.20 * diversityScore).clamp(
+    0.0,
+    1.0,
+  );
+}
+
+/// Ranks candidate passages in [pack] by GDEX (Good Dictionary Examples) quality.
+List<GdexExample> rankGdexExamples(Pack pack, List<int> passages, {int limit = 10}) {
+  final seen = <int>{};
+  final scored = <({int passage, GdexExample ex})>[];
+  for (final p in passages) {
+    if (p < 0 || p >= pack.passageCount || !seen.add(p)) continue;
+    final text = pack.passageText(p).trim();
+    final tokCount = pack.end(p) - pack.start(p);
+    final score = scoreGdexSentence(text, tokenCount: tokCount);
+    scored.add((
+      passage: p,
+      ex: (ref: pack.refs[p], text: text, score: score, tokenCount: tokCount),
+    ));
+  }
+  scored.sort((a, b) {
+    final c = b.ex.score.compareTo(a.ex.score);
+    return c != 0 ? c : a.passage.compareTo(b.passage);
+  });
+  return [for (final s in scored.take(limit)) s.ex];
+}
+
 /// Dependency-grouped Word Sketch (Sketch Engine style) for a target lemma/word.
 class WordSketchResult {
   const WordSketchResult({
@@ -481,21 +768,96 @@ class WordSketchResult {
     required this.totalOccurrences,
     required this.hasSyntax,
     required this.relations,
+    this.grammarName = 'ud-default',
+    this.usedGdex = true,
   });
 
   final String target;
   final int totalOccurrences;
   final bool hasSyntax;
   final Map<String, List<WordSketchPartner>> relations;
+  final String grammarName;
+  final bool usedGdex;
+}
+
+/// One chronological era point for a grammatical collocate in a diachronic sketch.
+typedef DiachronicSketchPoint = ({String era, int count, double logDice});
+
+/// A grammatical collocate whose LogDice association shifts across eras/slices.
+typedef DiachronicSketchShift = ({
+  String relation,
+  String word,
+  int totalCount,
+  double earlyLogDice,
+  double lateLogDice,
+  double deltaLogDice,
+  List<DiachronicSketchPoint> timeline,
+});
+
+/// Result of a Diachronic Word Sketch tracking collocate shifts across eras or
+/// sequential text slices.
+class DiachronicSketchResult {
+  const DiachronicSketchResult({
+    required this.target,
+    required this.eras,
+    required this.sketchesByEra,
+    required this.shifts,
+  });
+
+  final String target;
+  final List<String> eras;
+  final Map<String, WordSketchResult> sketchesByEra;
+  final List<DiachronicSketchShift> shifts;
+}
+
+bool _morphHasFeature(String morph, String feature) {
+  if (morph.isEmpty) return false;
+  final target = feature.toLowerCase();
+  for (final part in morph.split(RegExp(r'[|;]'))) {
+    if (part.trim().toLowerCase() == target) return true;
+  }
+  return false;
 }
 
 /// Builds a Sketch Engine-style Word Sketch for [word] across [packs].
 ///
-/// Uses Universal Dependencies `head` + `deprel` (or `syntax`) layers when present
-/// to group collocates by grammatical relation (`nsubj`, `obj`, `amod`, `obl`,
-/// `nsubj_of`, `obj_of`, etc.) ranked by LogDice. Falls back to immediate left/right
-/// positional context (`preceded_by`, `followed_by`) when syntax layers are absent.
-WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation = 15}) {
+/// Uses a declarative [SketchGrammar] (defaulting to [defaultUdSketchGrammar])
+/// over Universal Dependencies `head` + `relation`/`deprel` layers — supporting
+/// active/passive voice splits, 2-hop prepositional `obl`/`nmod` + `case`
+/// constructions, and symmetric `conj` coordination — ranked by LogDice.
+/// Supports scoping by [pos], TEI [structure], or `CorpusGraph` [graphNode],
+/// and ranks illustrative sample sentences by GDEX when [useGdex] is true.
+WordSketchResult wordSketch(
+  List<Pack> packs,
+  String word, {
+  int limitPerRelation = 15,
+  String? pos,
+  String? structure,
+  String? graphNode,
+  SketchGrammar? grammar,
+  bool useGdex = true,
+}) => _wordSketchCore(
+  packs,
+  word,
+  limitPerRelation: limitPerRelation,
+  pos: pos,
+  structure: structure,
+  graphNode: graphNode,
+  grammar: grammar ?? defaultUdSketchGrammar,
+  useGdex: useGdex,
+);
+
+WordSketchResult _wordSketchCore(
+  List<Pack> packs,
+  String word, {
+  required int limitPerRelation,
+  String? pos,
+  String? structure,
+  String? graphNode,
+  required SketchGrammar grammar,
+  required bool useGdex,
+  (int startPassage, int endPassage)? passageRange,
+}) {
   final targetLower = word.trim();
   if (targetLower.isEmpty) {
     return WordSketchResult(
@@ -503,8 +865,15 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
       totalOccurrences: 0,
       hasSyntax: false,
       relations: const {},
+      grammarName: grammar.name,
+      usedGdex: useGdex,
     );
   }
+
+  final posFilter = pos?.trim().toUpperCase();
+  final structSelector = (structure != null && structure.trim().isNotEmpty)
+      ? StructureSelector.parse(structure.trim())
+      : null;
 
   var hasSyntax = false;
   var totalTarget = 0;
@@ -512,18 +881,31 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
   final relTotals = <String, int>{};
   final partnerTotals = <String, int>{};
   final shown = <String, String>{};
-  final samples = <String, ({String ref, String text})>{};
+  final samples = <String, ({String ref, String text, double gdex})>{};
 
   void addPair(String rel, String partnerKey, String partnerShown, Pack pack, int passage) {
+    if (partnerKey.isEmpty) return;
     relTotals.update(rel, (n) => n + 1, ifAbsent: () => 1);
     final byPartner = relCounts.putIfAbsent(rel, () => {});
     byPartner.update(partnerKey, (n) => n + 1, ifAbsent: () => 1);
     partnerTotals.update(partnerKey, (n) => n + 1, ifAbsent: () => 1);
     shown.putIfAbsent(partnerKey, () => partnerShown);
-    samples.putIfAbsent(
-      '$rel\u0000$partnerKey',
-      () => (ref: pack.refs[passage], text: pack.passageText(passage)),
-    );
+
+    final sampleKey = '$rel\u0000$partnerKey';
+    final existing = samples[sampleKey];
+    if (existing == null) {
+      final txt = pack.passageText(passage);
+      final score = useGdex
+          ? scoreGdexSentence(txt, tokenCount: pack.end(passage) - pack.start(passage))
+          : 0.0;
+      samples[sampleKey] = (ref: pack.refs[passage], text: txt, gdex: score);
+    } else if (useGdex) {
+      final txt = pack.passageText(passage);
+      final score = scoreGdexSentence(txt, tokenCount: pack.end(passage) - pack.start(passage));
+      if (score > existing.gdex) {
+        samples[sampleKey] = (ref: pack.refs[passage], text: txt, gdex: score);
+      }
+    }
   }
 
   for (final pack in packs) {
@@ -536,15 +918,48 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
     final display = pack.layer(useLemmas && pack.hasLayer('lemma') ? 'lemma' : 'text')!;
     final headLayer = pack.layer('head');
     final deprelLayer = pack.layer('relation') ?? pack.layer('deprel') ?? pack.layer('role');
+    final posLayer = pack.layer('pos');
+    final morphLayer = pack.layer('morph');
     final packHasSyntax = headLayer != null && deprelLayer != null;
     if (packHasSyntax) hasSyntax = true;
+
+    // Optional structural / CorpusGraph slot scoping.
+    Set<int>? allowedSlots;
+    if (structSelector != null) {
+      final spans = StructureIndex.of(pack).match(structSelector);
+      allowedSlots = <int>{
+        for (final s in spans)
+          for (var t = s.start; t < s.end && t < pack.tokenCount; t++) t,
+      };
+    }
+    if (graphNode != null && graphNode.trim().isNotEmpty) {
+      final gSlots = _graphSelectorSlots(pack, graphNode);
+      allowedSlots = allowedSlots == null ? gSlots : allowedSlots.intersection(gSlots);
+    }
 
     String normAt(int t) {
       final v = keys.value(t);
       return keys.name.endsWith('~') || keys.name == 'form' ? v : fold(v, lang);
     }
 
-    for (var p = 0; p < pack.passageCount; p++) {
+    String posAt(int t) => posLayer?.value(t).trim().toUpperCase() ?? '';
+    String morphAt(int t) => morphLayer?.value(t) ?? '';
+
+    bool matchesTarget(int t) {
+      if (allowedSlots != null && !allowedSlots.contains(t)) return false;
+      if (normAt(t) != foldedTarget) return false;
+      if (posFilter != null && posFilter.isNotEmpty && posLayer != null) {
+        if (posAt(t) != posFilter) return false;
+      }
+      return true;
+    }
+
+    final firstP = passageRange == null ? 0 : passageRange.$1.clamp(0, pack.passageCount);
+    final lastP = passageRange == null
+        ? pack.passageCount
+        : passageRange.$2.clamp(0, pack.passageCount);
+
+    for (var p = firstP; p < lastP; p++) {
       final pStart = pack.start(p), pEnd = pack.end(p);
       // Canonical CrispFolio `head` layer uses 0-based absolute token indices (empty for root).
       int? resolveHead(int t) {
@@ -555,8 +970,23 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
         return parsed;
       }
 
+      // Pre-index bridge children (e.g. `case` adpositions) within this passage for 2-hop rules.
+      Map<int, List<({String deprel, String lemma})>>? childBridges;
+      if (packHasSyntax && grammar.rules.any((r) => r.direction == SketchDirection.twoHopCase)) {
+        childBridges = <int, List<({String deprel, String lemma})>>{};
+        for (var t = pStart; t < pEnd; t++) {
+          final dep = deprelLayer.value(t).trim();
+          if (dep.isEmpty) continue;
+          final h = resolveHead(t);
+          if (h == null) continue;
+          final lemma = display.value(t).trim();
+          if (lemma.isEmpty) continue;
+          (childBridges[h] ??= []).add((deprel: dep.toLowerCase(), lemma: lemma));
+        }
+      }
+
       for (var t = pStart; t < pEnd; t++) {
-        final isTarget = normAt(t) == foldedTarget;
+        final isTarget = matchesTarget(t);
         if (isTarget) totalTarget++;
         if (!packHasSyntax) {
           if (!isTarget) continue;
@@ -575,14 +1005,82 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
         if (dep.isEmpty || dep == 'punct' || dep == 'root') continue;
         final h = resolveHead(t);
         if (h == null) continue;
-        if (isTarget) {
-          // Target is dependent of `h` via `dep` (e.g. target is `nsubj` of verb `h`).
-          final hk = normAt(h);
-          if (hk.isNotEmpty) addPair('${dep}_of', hk, display.value(h), pack, p);
-        } else if (normAt(h) == foldedTarget) {
-          // `t` is dependent of target `h` via `dep` (e.g. `amod` modifying target).
-          final tk = normAt(t);
-          if (tk.isNotEmpty) addPair(dep, tk, display.value(t), pack, p);
+
+        final headIsTarget = !isTarget && matchesTarget(h);
+        if (!isTarget && !headIsTarget) continue;
+
+        final targetTok = isTarget ? t : h;
+        final partnerTok = isTarget ? h : t;
+        final headMorph = morphAt(h);
+        final targetPosVal = posAt(targetTok);
+        final partnerPosVal = posAt(partnerTok);
+
+        var matchedRule = false;
+        for (final rule in grammar.rules) {
+          if (!rule.matchesDeprel(dep)) continue;
+          if (rule.targetPos != null && targetPosVal.isNotEmpty && targetPosVal != rule.targetPos) {
+            continue;
+          }
+          if (rule.partnerPos != null &&
+              partnerPosVal.isNotEmpty &&
+              partnerPosVal != rule.partnerPos) {
+            continue;
+          }
+          if (rule.requireMorph != null && !_morphHasFeature(headMorph, rule.requireMorph!)) {
+            continue;
+          }
+          if (rule.excludeMorph != null && _morphHasFeature(headMorph, rule.excludeMorph!)) {
+            continue;
+          }
+
+          if (rule.direction == SketchDirection.twoHopCase) {
+            final bridges = childBridges?[t];
+            final wantBridge = rule.bridgeDeprel.toLowerCase();
+            final matchingBridges = bridges
+                ?.where((b) => b.deprel == wantBridge || b.deprel.startsWith('$wantBridge:'))
+                .toList();
+            if (matchingBridges != null && matchingBridges.isNotEmpty) {
+              for (final b in matchingBridges) {
+                final relLabel = isTarget
+                    ? '${rule.name}_of:${b.lemma}'
+                    : (rule.name.contains('{bridge}')
+                          ? rule.name.replaceAll('{bridge}', b.lemma)
+                          : '${rule.name}:${b.lemma}');
+                addPair(relLabel, normAt(partnerTok), display.value(partnerTok), pack, p);
+              }
+              if (!grammar.includeUnmatchedUd) {
+                matchedRule = true;
+                break;
+              }
+            }
+            continue;
+          }
+
+          if (rule.direction == SketchDirection.symmetric) {
+            addPair(rule.name, normAt(partnerTok), display.value(partnerTok), pack, p);
+            matchedRule = true;
+            break;
+          }
+
+          if (rule.direction == SketchDirection.governor && isTarget) {
+            addPair(rule.name, normAt(h), display.value(h), pack, p);
+            matchedRule = true;
+            break;
+          }
+
+          if (rule.direction == SketchDirection.dependent && headIsTarget) {
+            addPair(rule.name, normAt(t), display.value(t), pack, p);
+            matchedRule = true;
+            break;
+          }
+        }
+
+        if (!matchedRule && grammar.includeUnmatchedUd) {
+          if (isTarget) {
+            addPair('${dep}_of', normAt(h), display.value(h), pack, p);
+          } else {
+            addPair(dep, normAt(t), display.value(t), pack, p);
+          }
         }
       }
     }
@@ -617,6 +1115,132 @@ WordSketchResult wordSketch(List<Pack> packs, String word, {int limitPerRelation
     totalOccurrences: totalTarget,
     hasSyntax: hasSyntax,
     relations: relations,
+    grammarName: grammar.name,
+    usedGdex: useGdex,
+  );
+}
+
+/// Computes a Diachronic Word Sketch across chronological eras (one per pack
+/// when multiple [packs] are provided, or [bins] sequential passage slices
+/// when a single pack is provided), highlighting rising and falling collocates.
+DiachronicSketchResult diachronicWordSketch(
+  List<Pack> packs,
+  String word, {
+  int bins = 3,
+  int limitPerRelation = 10,
+  String? pos,
+  String? structure,
+  String? graphNode,
+  SketchGrammar? grammar,
+  bool useGdex = true,
+  List<String>? eraLabels,
+}) {
+  final effectiveGrammar = grammar ?? defaultUdSketchGrammar;
+  final eras = <String>[];
+  final sketchesByEra = <String, WordSketchResult>{};
+
+  if (packs.length >= 2) {
+    for (var i = 0; i < packs.length; i++) {
+      final p = packs[i];
+      final label = (eraLabels != null && i < eraLabels.length && eraLabels[i].trim().isNotEmpty)
+          ? eraLabels[i].trim()
+          : p.info.id;
+      eras.add(label);
+      sketchesByEra[label] = _wordSketchCore(
+        [p],
+        word,
+        limitPerRelation: limitPerRelation * 2,
+        pos: pos,
+        structure: structure,
+        graphNode: graphNode,
+        grammar: effectiveGrammar,
+        useGdex: useGdex,
+      );
+    }
+  } else if (packs.length == 1 && packs.single.passageCount > 0) {
+    final p = packs.single;
+    final actualBins = bins.clamp(1, p.passageCount);
+    for (var b = 0; b < actualBins; b++) {
+      final startP = (b * p.passageCount) ~/ actualBins;
+      final endP = ((b + 1) * p.passageCount) ~/ actualBins;
+      if (endP <= startP) continue;
+      final refRange = startP == endP - 1
+          ? p.refs[startP]
+          : '${p.refs[startP]}–${p.refs[endP - 1]}';
+      final label = (eraLabels != null && b < eraLabels.length && eraLabels[b].trim().isNotEmpty)
+          ? eraLabels[b].trim()
+          : 'Part ${b + 1} ($refRange)';
+      eras.add(label);
+      sketchesByEra[label] = _wordSketchCore(
+        [p],
+        word,
+        limitPerRelation: limitPerRelation * 2,
+        pos: pos,
+        structure: structure,
+        graphNode: graphNode,
+        grammar: effectiveGrammar,
+        useGdex: useGdex,
+        passageRange: (startP, endP),
+      );
+    }
+  }
+
+  // Track every (relation, word) across all eras to compute early -> late LogDice delta.
+  final pairs = <(String, String)>{};
+  for (final sk in sketchesByEra.values) {
+    for (final entry in sk.relations.entries) {
+      for (final partner in entry.value) {
+        pairs.add((entry.key, partner.word));
+      }
+    }
+  }
+
+  final shifts = <DiachronicSketchShift>[];
+  for (final (rel, partnerWord) in pairs) {
+    final timeline = <DiachronicSketchPoint>[];
+    var totalCount = 0;
+    for (final era in eras) {
+      final partners = sketchesByEra[era]?.relations[rel];
+      WordSketchPartner? hit;
+      if (partners != null) {
+        for (final p in partners) {
+          if (p.word == partnerWord) {
+            hit = p;
+            break;
+          }
+        }
+      }
+      final cnt = hit?.count ?? 0;
+      final ld = hit?.logDice ?? 0.0;
+      totalCount += cnt;
+      timeline.add((era: era, count: cnt, logDice: ld));
+    }
+    if (timeline.isEmpty) continue;
+    final split = (timeline.length / 2).floor().clamp(1, timeline.length);
+    final earlySlice = timeline.sublist(0, split);
+    final lateSlice = timeline.length > split ? timeline.sublist(split) : timeline;
+    final earlyAvg = earlySlice.fold(0.0, (s, p) => s + p.logDice) / earlySlice.length;
+    final lateAvg = lateSlice.fold(0.0, (s, p) => s + p.logDice) / lateSlice.length;
+    shifts.add((
+      relation: rel,
+      word: partnerWord,
+      totalCount: totalCount,
+      earlyLogDice: earlyAvg,
+      lateLogDice: lateAvg,
+      deltaLogDice: lateAvg - earlyAvg,
+      timeline: timeline,
+    ));
+  }
+  shifts.sort((a, b) {
+    final c = b.deltaLogDice.abs().compareTo(a.deltaLogDice.abs());
+    return c != 0 ? c : b.totalCount.compareTo(a.totalCount);
+  });
+
+  return DiachronicSketchResult(
+    target: word,
+    eras: eras,
+    sketchesByEra: sketchesByEra,
+    shifts: shifts.take(limitPerRelation * 3).toList(),
   );
 }
 
@@ -2323,8 +2947,8 @@ String _styloNeighborJoiningNewick(List<String> taxa, List<List<double>> dist) {
 // ---------------------------------------------------------------------------
 
 /// Sorting axis for Key-Word-in-Context concordance lines (`AntConc` / `TXM` /
-/// `#LancsBox` parity).
-enum KwicSortKey { document, node, left1, left2, left3, right1, right2, right3 }
+/// `#LancsBox` / Sketch Engine GDEX parity).
+enum KwicSortKey { document, node, left1, left2, left3, right1, right2, right3, gdex }
 
 /// One Key-Word-in-Context concordance line.
 class KwicLine {
@@ -2341,6 +2965,7 @@ class KwicLine {
     required this.leftSortKeys,
     required this.nodeSortKey,
     required this.rightSortKeys,
+    this.gdexScore = 0.0,
   });
 
   final String packId;
@@ -2370,6 +2995,9 @@ class KwicLine {
   /// Folded sort keys for right context (`[0]` = R1, `[1]` = R2, `[2]` = R3).
   final List<String> rightSortKeys;
 
+  /// GDEX (Good Dictionary Examples) sentence quality score (`0.0..1.0`).
+  final double gdexScore;
+
   String get leftText => leftTokens.join(' ');
   String get nodeText => nodeTokens.join(' ');
   String get rightText => rightTokens.join(' ');
@@ -2381,6 +3009,7 @@ class KwicLine {
     'start': start,
     'end': end,
     'position': _round4(relativePosition),
+    'gdex': _round4(gdexScore),
     'left': leftText,
     'node': nodeText,
     'right': rightText,
@@ -2446,7 +3075,7 @@ class DispersionPlotRow {
   };
 }
 
-/// Complete sortable KWIC concordance + dispersion barcode plot result (`DH-29`).
+/// Complete sortable KWIC concordance + dispersion barcode plot result (`DH-29`, `DH-41`).
 class KwicConcordanceResult {
   const KwicConcordanceResult({
     required this.sortBy,
@@ -2454,6 +3083,8 @@ class KwicConcordanceResult {
     required this.totalHits,
     required this.lines,
     required this.dispersion,
+    this.sampledFrom,
+    this.sampleSeed,
   });
 
   final KwicSortKey sortBy;
@@ -2461,6 +3092,12 @@ class KwicConcordanceResult {
   final int totalHits;
   final List<KwicLine> lines;
   final List<DispersionPlotRow> dispersion;
+
+  /// Original concordance size before deterministic random thinning, if thinned.
+  final int? sampledFrom;
+
+  /// Deterministic PRNG seed used for random thinning, if thinned.
+  final int? sampleSeed;
 
   /// Returns a re-sorted copy of this concordance without re-running the query.
   KwicConcordanceResult sortedBy(KwicSortKey key) {
@@ -2472,6 +3109,34 @@ class KwicConcordanceResult {
       totalHits: totalHits,
       lines: sorted,
       dispersion: dispersion,
+      sampledFrom: sampledFrom,
+      sampleSeed: sampleSeed,
+    );
+  }
+
+  /// Deterministically thins this concordance to at most [sampleSize] lines
+  /// using a seeded Fisher–Yates shuffle (CWB/BNCweb/Sketch Engine reproducibility).
+  KwicConcordanceResult thinned(int sampleSize, {int seed = 42}) {
+    if (sampleSize <= 0 || lines.length <= sampleSize) return this;
+    final pool = List<KwicLine>.from(lines);
+    _sortKwicLines(pool, KwicSortKey.document);
+    final rng = math.Random(seed);
+    for (var i = pool.length - 1; i > 0; i--) {
+      final j = rng.nextInt(i + 1);
+      final tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    final kept = pool.sublist(0, sampleSize);
+    _sortKwicLines(kept, sortBy);
+    return KwicConcordanceResult(
+      sortBy: sortBy,
+      window: window,
+      totalHits: totalHits,
+      lines: kept,
+      dispersion: dispersion,
+      sampledFrom: sampledFrom ?? lines.length,
+      sampleSeed: seed,
     );
   }
 
@@ -2482,8 +3147,9 @@ class KwicConcordanceResult {
     String cell(String s) => sep == ','
         ? '"${s.replaceAll('"', '""')}"'
         : s.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
-    final out = StringBuffer(['pack_id', 'ref', 'position', 'left', 'node', 'right'].join(sep))
-      ..writeln();
+    final out = StringBuffer(
+      ['pack_id', 'ref', 'position', 'left', 'node', 'right', 'gdex'].join(sep),
+    )..writeln();
     for (final l in lines) {
       out.writeln(
         [
@@ -2493,6 +3159,7 @@ class KwicConcordanceResult {
           cell(l.leftText),
           cell(l.nodeText),
           cell(l.rightText),
+          _round4(l.gdexScore).toString(),
         ].join(sep),
       );
     }
@@ -2503,6 +3170,8 @@ class KwicConcordanceResult {
     'sort': sortBy.name,
     'window': window,
     'total_hits': totalHits,
+    if (sampledFrom != null) 'sampled_from': sampledFrom,
+    if (sampleSeed != null) 'sample_seed': sampleSeed,
     'lines': [for (final l in lines) l.toJson()],
     'dispersion': [for (final d in dispersion) d.toJson()],
   };
@@ -2522,6 +3191,8 @@ void _sortKwicLines(List<KwicLine> lines, KwicSortKey key) {
     switch (key) {
       case KwicSortKey.document:
         return docCmp(a, b);
+      case KwicSortKey.gdex:
+        c = b.gdexScore.compareTo(a.gdexScore);
       case KwicSortKey.node:
         c = a.nodeSortKey.compareTo(b.nodeSortKey);
         if (c == 0) c = at(a.rightSortKeys, 0).compareTo(at(b.rightSortKeys, 0));
@@ -2557,6 +3228,8 @@ KwicConcordanceResult kwicFromHits(
   KwicSortKey sortBy = KwicSortKey.right1,
   int limit = 200,
   Set<int>? allowedTokens,
+  int? sampleSize,
+  int seed = 42,
 }) {
   final w = window.clamp(1, 20);
   final textLayer = pack.layer('text')!;
@@ -2565,11 +3238,16 @@ KwicConcordanceResult kwicFromHits(
   final positions = <double>[];
   final lines = <KwicLine>[];
   final filteredHits = <Hit>[];
+  final gdexByPassage = <int, double>{};
 
   for (final hit in hits) {
     final pStart = pack.start(hit.passage);
     final pEnd = pack.end(hit.passage);
     final keptSpans = <Span>[];
+    final passageGdex = gdexByPassage.putIfAbsent(
+      hit.passage,
+      () => scoreGdexSentence(pack.passageText(hit.passage), tokenCount: pEnd - pStart),
+    );
     for (final span in hit.spans) {
       if (allowedTokens != null) {
         var inside = false;
@@ -2629,6 +3307,7 @@ KwicConcordanceResult kwicFromHits(
           leftSortKeys: leftKeys,
           nodeSortKey: nodeKey,
           rightSortKeys: rightKeys,
+          gdexScore: passageGdex,
         ),
       );
     }
@@ -2639,13 +3318,11 @@ KwicConcordanceResult kwicFromHits(
 
   positions.sort();
   final disp = computeDispersion(pack, filteredHits);
-  _sortKwicLines(lines, sortBy);
-  final capped = limit > 0 && lines.length > limit ? lines.sublist(0, limit) : lines;
-  return KwicConcordanceResult(
+  var result = KwicConcordanceResult(
     sortBy: sortBy,
     window: w,
     totalHits: positions.length,
-    lines: capped,
+    lines: lines,
     dispersion: [
       DispersionPlotRow(
         packId: pack.info.id,
@@ -2658,12 +3335,30 @@ KwicConcordanceResult kwicFromHits(
       ),
     ],
   );
+  if (sampleSize != null && sampleSize > 0) {
+    result = result.thinned(sampleSize, seed: seed);
+  } else {
+    result = result.sortedBy(sortBy);
+  }
+  if (limit > 0 && result.lines.length > limit) {
+    return KwicConcordanceResult(
+      sortBy: result.sortBy,
+      window: result.window,
+      totalHits: result.totalHits,
+      lines: result.lines.sublist(0, limit),
+      dispersion: result.dispersion,
+      sampledFrom: result.sampledFrom,
+      sampleSeed: result.sampleSeed,
+    );
+  }
+  return result;
 }
 
 /// Runs [query] (including CQL sequences and TEI structural selectors) across
 /// [packs] and returns a sortable KWIC concordance plus per-pack dispersion
-/// barcode rows (`DH-29`), optionally restricted by TEI [structure] or
-/// `CorpusGraph` [graphNode] (`DH-32`).
+/// barcode rows (`DH-29`, `DH-41`), optionally restricted by TEI [structure] or
+/// `CorpusGraph` [graphNode] (`DH-32`), and optionally thinned via [sampleSize]
+/// + deterministic [seed].
 KwicConcordanceResult kwicConcordance(
   List<Pack> packs,
   Query query, {
@@ -2672,6 +3367,8 @@ KwicConcordanceResult kwicConcordance(
   int limit = 200,
   String? structure,
   String? graphNode,
+  int? sampleSize,
+  int seed = 42,
 }) {
   final w = window.clamp(1, 20);
   if (packs.isEmpty) {
@@ -2709,14 +3406,262 @@ KwicConcordanceResult kwicConcordance(
     allDisp.addAll(res.dispersion);
   }
 
-  _sortKwicLines(allLines, sortBy);
-  final capped = limit > 0 && allLines.length > limit ? allLines.sublist(0, limit) : allLines;
-  return KwicConcordanceResult(
+  var combined = KwicConcordanceResult(
     sortBy: sortBy,
     window: w,
     totalHits: total,
-    lines: capped,
+    lines: allLines,
     dispersion: allDisp,
+  );
+  if (sampleSize != null && sampleSize > 0) {
+    combined = combined.thinned(sampleSize, seed: seed);
+  } else {
+    combined = combined.sortedBy(sortBy);
+  }
+  if (limit > 0 && combined.lines.length > limit) {
+    return KwicConcordanceResult(
+      sortBy: combined.sortBy,
+      window: combined.window,
+      totalHits: combined.totalHits,
+      lines: combined.lines.sublist(0, limit),
+      dispersion: combined.dispersion,
+      sampledFrom: combined.sampledFrom,
+      sampleSeed: combined.sampleSeed,
+    );
+  }
+  return combined;
+}
+
+/// One frequency row in a contextual KWIC breakdown (`L3..R3` × attribute) (`DH-41`).
+typedef KwicBreakdownRow = ({String value, int count, double percent});
+
+/// Frequency distribution of a linguistic attribute (`word`, `lemma`, `pos`,
+/// `morph`, `relation`) at a positional slot (`L3..L1`, `node`, `R1..R3`) across
+/// a [KwicConcordanceResult] (`DH-41`).
+class KwicBreakdownResult {
+  const KwicBreakdownResult({
+    required this.position,
+    required this.attribute,
+    required this.totalLines,
+    required this.matchedLines,
+    required this.rows,
+  });
+
+  final String position;
+  final String attribute;
+  final int totalLines;
+  final int matchedLines;
+  final List<KwicBreakdownRow> rows;
+
+  Map<String, Object?> toJson() => {
+    'position': position,
+    'attribute': attribute,
+    'total_lines': totalLines,
+    'matched_lines': matchedLines,
+    'rows': [
+      for (final r in rows)
+        {'value': r.value, 'count': r.count, 'percent': double.parse(r.percent.toStringAsFixed(2))},
+    ],
+  };
+
+  String toTsv() {
+    final buf = StringBuffer('value\tcount\tpercent\n');
+    for (final r in rows) {
+      buf.writeln('${r.value}\t${r.count}\t${r.percent.toStringAsFixed(2)}');
+    }
+    return buf.toString();
+  }
+}
+
+/// Computes a contextual frequency breakdown over [concordance] at [position]
+/// (`L3`, `L2`, `L1`, `node`, `R1`, `R2`, `R3`) for [attribute] (`word`,
+/// `lemma`, `pos`, `morph`, `relation`/`deprel`) (`DH-41`).
+KwicBreakdownResult kwicBreakdown(
+  List<Pack> packs,
+  KwicConcordanceResult concordance, {
+  String position = 'R1',
+  String attribute = 'pos',
+  int limit = 25,
+}) {
+  final posNorm = position.trim().toUpperCase();
+  final offset = switch (posNorm) {
+    'L3' || 'LEFT3' => -3,
+    'L2' || 'LEFT2' => -2,
+    'L1' || 'LEFT1' => -1,
+    'NODE' || '0' => 0,
+    'R1' || 'RIGHT1' => 1,
+    'R2' || 'RIGHT2' => 2,
+    'R3' || 'RIGHT3' => 3,
+    _ => throw FormatException(
+      'Unknown KWIC breakdown position "$position": use L3..L1, node, or R1..R3',
+    ),
+  };
+  final attrNorm = attribute.trim().toLowerCase();
+  final byId = {for (final p in packs) p.info.id: p};
+  final counts = <String, int>{};
+  var matched = 0;
+
+  String readAttr(Pack pack, int t) {
+    final layerName = switch (attrNorm) {
+      'word' || 'text' || 'form' => 'text',
+      'lemma' => pack.hasLayer('lemma') ? 'lemma' : 'text',
+      'pos' || 'upos' => 'pos',
+      'morph' || 'feats' => 'morph',
+      'relation' || 'deprel' || 'dep' => pack.hasLayer('relation') ? 'relation' : 'deprel',
+      _ => attrNorm,
+    };
+    return pack.layer(layerName)?.value(t).trim() ?? '';
+  }
+
+  for (final line in concordance.lines) {
+    final pack = byId[line.packId];
+    if (pack == null) continue;
+    final pStart = pack.start(line.passage);
+    final pEnd = pack.end(line.passage);
+    String val;
+    if (offset == 0) {
+      final parts = [
+        for (var t = line.start; t < line.end && t < pEnd; t++) readAttr(pack, t),
+      ].where((s) => s.isNotEmpty);
+      val = parts.join(' ');
+    } else if (offset < 0) {
+      final target = line.start + offset;
+      if (target < pStart || target >= pEnd) continue;
+      val = readAttr(pack, target);
+    } else {
+      final target = line.end + offset - 1;
+      if (target < pStart || target >= pEnd) continue;
+      val = readAttr(pack, target);
+    }
+    if (val.isEmpty) continue;
+    matched++;
+    counts.update(val, (n) => n + 1, ifAbsent: () => 1);
+  }
+
+  final sorted = counts.entries.toList()
+    ..sort((a, b) {
+      final c = b.value.compareTo(a.value);
+      return c != 0 ? c : a.key.compareTo(b.key);
+    });
+  final rows = <KwicBreakdownRow>[
+    for (final e in sorted.take(limit))
+      (value: e.key, count: e.value, percent: matched == 0 ? 0.0 : (e.value * 100.0) / matched),
+  ];
+  return KwicBreakdownResult(
+    position: posNorm == 'NODE' ? 'node' : posNorm,
+    attribute: attrNorm,
+    totalLines: concordance.lines.length,
+    matchedLines: matched,
+    rows: rows,
+  );
+}
+
+/// Scholarly qualitative coding record attached to a KWIC concordance hit (`DH-41`).
+class ConcordanceCode {
+  const ConcordanceCode({
+    required this.packId,
+    required this.ref,
+    required this.start,
+    required this.end,
+    required this.category,
+    this.note = '',
+    this.coder = '',
+    this.timestamp = '',
+  });
+
+  final String packId;
+  final String ref;
+  final int start;
+  final int end;
+  final String category;
+  final String note;
+  final String coder;
+  final String timestamp;
+
+  Map<String, Object?> toJson() => {
+    'pack_id': packId,
+    'ref': ref,
+    'start': start,
+    'end': end,
+    'category': category,
+    if (note.isNotEmpty) 'note': note,
+    if (coder.isNotEmpty) 'coder': coder,
+    if (timestamp.isNotEmpty) 'timestamp': timestamp,
+  };
+
+  factory ConcordanceCode.fromJson(Map<String, Object?> m) => ConcordanceCode(
+    packId: '${m['pack_id'] ?? ''}',
+    ref: '${m['ref'] ?? ''}',
+    start: (m['start'] as num?)?.toInt() ?? 0,
+    end: (m['end'] as num?)?.toInt() ?? 0,
+    category: '${m['category'] ?? ''}',
+    note: '${m['note'] ?? ''}',
+    coder: '${m['coder'] ?? ''}',
+    timestamp: '${m['timestamp'] ?? ''}',
+  );
+}
+
+/// Encodes scholarly concordance coding records as portable JSONL (`DH-41`).
+String encodeConcordanceCodesJsonl(List<ConcordanceCode> codes) {
+  final buf = StringBuffer();
+  for (final c in codes) {
+    final m = c.toJson();
+    final pairs = [
+      for (final e in m.entries)
+        '"${_jsonEsc(e.key)}":${e.value is num ? e.value : '"${_jsonEsc('${e.value}')}"'}',
+    ];
+    buf.writeln('{${pairs.join(',')}}');
+  }
+  return buf.toString();
+}
+
+String _jsonEsc(String s) => s
+    .replaceAll('\\', '\\\\')
+    .replaceAll('"', '\\"')
+    .replaceAll('\n', '\\n')
+    .replaceAll('\r', '\\r')
+    .replaceAll('\t', '\\t');
+
+/// Parses JSONL concordance coding records created by [encodeConcordanceCodesJsonl].
+List<ConcordanceCode> parseConcordanceCodesJsonl(String source) {
+  final out = <ConcordanceCode>[];
+  final pairRe = RegExp(r'"([^"\\]*(?:\\.[^"\\]*)*)"\s*:\s*(?:"([^"\\]*(?:\\.[^"\\]*)*)"|(-?\d+))');
+  String unesc(String s) => s
+      .replaceAll('\\n', '\n')
+      .replaceAll('\\r', '\r')
+      .replaceAll('\\t', '\t')
+      .replaceAll('\\"', '"')
+      .replaceAll('\\\\', '\\');
+  for (final raw in source.split('\n')) {
+    final line = raw.trim();
+    if (line.isEmpty) continue;
+    final m = <String, Object?>{};
+    for (final match in pairRe.allMatches(line)) {
+      final k = unesc(match[1]!);
+      if (match[2] != null) {
+        m[k] = unesc(match[2]!);
+      } else if (match[3] != null) {
+        m[k] = int.tryParse(match[3]!) ?? 0;
+      }
+    }
+    if (m.containsKey('category') && m.containsKey('pack_id')) {
+      out.add(ConcordanceCode.fromJson(m));
+    }
+  }
+  return out;
+}
+
+/// Persists a scholarly [ConcordanceCode] onto [builder] as a stand-off
+/// `kwic_code` span annotation without altering token text (`DH-41`).
+void addConcordanceCodeAnnotation(PackBuilder builder, ConcordanceCode code) {
+  builder.annotations.add(
+    Annotation('kwic_code', code.start, code.end, {
+      'category': code.category,
+      'ref': code.ref,
+      if (code.note.isNotEmpty) 'note': code.note,
+      if (code.coder.isNotEmpty) 'coder': code.coder,
+      if (code.timestamp.isNotEmpty) 'timestamp': code.timestamp,
+    }),
   );
 }
 

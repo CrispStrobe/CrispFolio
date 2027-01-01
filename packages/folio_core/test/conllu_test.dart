@@ -169,4 +169,64 @@ void main() {
     final raw = evaluateConllu(exportConllu(predPack), sampleConllu, language: 'la');
     expect(raw.uposAccuracy, closeTo(report.uposAccuracy, 1e-6));
   });
+
+  test(
+    'DH-41: buildNlpGraphOverlay preserves base bytes and compareNlpGraphOverlay computes UAS/LAS',
+    () {
+      final basePack = Pack.open(parseConllu(sampleConllu, info).build());
+      final originalBytes = List<int>.from(basePack.bytes);
+
+      // Alternative tagger CoNLL-U disagreeing on token 1 (`bonus` -> NOUN, head=3, obj)
+      // and token 6 (`lux` -> lemma `lumen`).
+      const altConllu = '''
+# sent_id = 1.1
+1\tDeus\tdeus\tNOUN\tN-SM\tCase=Nom|Number=Sing\t3\tnsubj\t_\tNER=B-PER
+2\tbonus\tbonus\tNOUN\tA-SM\tCase=Nom|Number=Sing\t3\tobj\t_\t_
+3\tcreavit\tcreo\tVERB\tV-3S\tTense=Perf|VerbForm=Fin\t0\troot\t_\t_
+4\tmundum\tmundus\tNOUN\tN-AM\tCase=Acc|Number=Sing\t3\tobj\t_\tSpaceAfter=No
+5\t.\t.\tPUNCT\t_\t_\t3\tpunct\t_\t_
+
+# sent_id = 1.2
+1\tDixit\tdico\tVERB\t_\t_\t0\troot\t_\t_
+2\tlux\tlumen\tNOUN\t_\tCase=Nom\t1\tnsubj\t_\tSpaceAfter=No
+3\t.\t.\tPUNCT\t_\t_\t1\tpunct\t_\t_
+''';
+
+      final overlayBytes = buildNlpGraphOverlay(
+        basePack,
+        altConllu,
+        overlayId: 'ud-combo-alt',
+        backend: 'combo',
+        licence: Licence.parse('CC-BY-4.0'),
+      );
+      // Base pack bytes remain 100% immutable!
+      expect(basePack.bytes, originalBytes);
+
+      final overlay = GraphOverlay.open(overlayBytes);
+      expect(overlay.info.id, 'ud-combo-alt');
+      expect(overlay.info.licence.id, 'CC-BY-4.0');
+      expect(overlay.baseId, basePack.info.id);
+      expect(overlay.tokenCount, basePack.tokenCount);
+
+      final mergedGraph = CorpusGraph.of(basePack, overlays: [overlay]);
+      expect(mergedGraph.overlays.single.id, 'ud-combo-alt');
+      expect(mergedGraph.featureValue('pos', 1), 'NOUN');
+      expect(mergedGraph.featureValue('lemma', 6), 'lumen');
+
+      final report = compareNlpGraphOverlay(basePack, overlay);
+      expect(report.tokenCount, 8);
+      expect(report.uposAgree, 7); // 7 of 8 UPOS agree (`bonus` differs)
+      expect(report.lemmaAgree, 7); // 7 of 8 lemmas agree (`lux` vs `lumen`)
+      expect(report.uasAgree, 7); // 7 of 8 heads agree
+      expect(report.lasAgree, 7);
+      expect(report.disagreements.any((d) => d.token == 1 && d.field == 'pos'), isTrue);
+      expect(report.disagreements.any((d) => d.token == 6 && d.field == 'lemma'), isTrue);
+
+      // Pack-to-pack comparison matches identical scores.
+      final altPack = Pack.open(parseConllu(altConllu, info).build());
+      final packDiff = compareNlpAnnotations(basePack, altPack);
+      expect(packDiff.uposAgreement, report.uposAgreement);
+      expect(packDiff.las, report.las);
+    },
+  );
 }

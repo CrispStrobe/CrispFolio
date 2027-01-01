@@ -737,4 +737,62 @@ void main() {
     expect(find.text('Recorded'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'DH-39: WordSketchPage exposes POS filter chips, GDEX badge, and Over time diachronic card',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('ws39', 'Diachronic Sermon', const [
+          ('1.1', ['creavit', 'deus', 'caelum']),
+          ('2.1', ['creavit', 'deus', 'terram']),
+          ('3.1', ['creavit', 'deus', 'lucem']),
+        ], withSyntax: true),
+      ]);
+      final pack = await shelf.open('ws39');
+      await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'creo'));
+
+      expect(find.widgetWithText(ChoiceChip, 'VERB'), findsOneWidget);
+      expect(find.widgetWithText(FilterChip, 'GDEX'), findsOneWidget);
+      expect(find.widgetWithText(FilterChip, 'Over time'), findsOneWidget);
+      expect(find.textContaining('grammar: ud-default'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Over time'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Diachronic Word Sketch'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-41: StatisticsPage KWIC card supports Sort GDEX, contextual breakdown, and inline coding',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('kw41', 'Coded Corpus', const [
+          ('1.1', ['creavit', 'deus', 'caelum']),
+          ('2.1', ['dixit', 'deus', 'terram']),
+        ], withSyntax: true),
+      ]);
+      final pack = await shelf.open('kw41');
+      final hits = Query.parse('deus').run(pack);
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack, query: 'deus', hits: hits));
+
+      await tester.tap(find.widgetWithText(FilterChip, 'KWIC & dispersion'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ChoiceChip, 'Sort GDEX'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'R1 POS'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Sort GDEX'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'R1 POS'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('NOUN: 2'), findsOneWidget);
+
+      // Tap inline `+ code` on first hit -> cycles to `metaphor` and shows `Copy Codes (1)`.
+      await tester.tap(find.text('+ code').first);
+      await tester.pumpAndSettle();
+      expect(find.text('metaphor'), findsOneWidget);
+      expect(find.text('Copy Codes (1)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
