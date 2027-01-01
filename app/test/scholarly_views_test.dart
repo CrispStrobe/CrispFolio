@@ -676,6 +676,8 @@ void main() {
 
       final toggle = find.byKey(const ValueKey('offline-only-switch'));
       await tester.scrollUntilVisible(toggle, 200, scrollable: find.byType(Scrollable).first);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -160));
+      await tester.pumpAndSettle();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(shelf.offlineOnly, isTrue);
@@ -786,4 +788,44 @@ void main() {
     expect(find.text('Holding regions'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'SCH-03 × CAT-07: TerminologyPage Work Concept Index profiles All editions and drills into one edition',
+    (tester) async {
+      final shelf = await shelfWith([
+        _packText('eth-de', 'Ethik DE', 'de', '1', 'Tugend und Gerechtigkeit'),
+        _packText('eth-grc', 'Ethica GRC', 'grc', '1', 'ἀρετή καὶ εὐδαιμονία'),
+      ]);
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage(initialWorkId: 'eth-de')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Single edition index loads first.
+      expect(find.text('1×'), findsWidgets);
+      expect(find.text('Virtue / Excellence'), findsOneWidget);
+
+      // Switch Edition dropdown to All (2) to profile across German + Greek subcorpus.
+      await tester.tap(find.byKey(const ValueKey('index-work-eth-de')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('All (2)').last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('2w · 2×'), findsOneWidget);
+      expect(find.textContaining('de: Tugend'), findsOneWidget);
+      expect(find.textContaining('grc: ἀρετή'), findsOneWidget);
+
+      // Tapping an edition chip drills straight into that single edition's concept index.
+      await tester.tap(find.byKey(const ValueKey('index-corpus-ed-virtue-arete-eth-grc')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('index-work-eth-grc')), findsOneWidget);
+      expect(find.text('Happiness / Beatitude'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

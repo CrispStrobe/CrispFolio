@@ -153,8 +153,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(54));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(77));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(68));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(100));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -176,11 +176,19 @@ void main() {
       expect(lookupScholarlyWork('ܚܐܘܬ ܚܟܡܬܐ')?.id, 'work:bar-hebraeus/cream-of-wisdom');
       expect(lookupScholarlyWork('אור השם')?.id, 'work:hasdai-crescas/or-hashem');
       expect(lookupScholarlyWork('מקור חיים')?.id, 'work:solomon-ibn-gabirol/fons-vitae');
+      expect(lookupScholarlyWork('מלות ההגיון')?.id, 'work:maimonides/millot-ha-higgayon');
+      expect(lookupScholarlyWork('كتاب الشعر')?.id, 'work:aristotle/poetics');
+      expect(
+        lookupScholarlyWork('الكون والفساد')?.id,
+        'work:aristotle/de-generatione-et-corruptione',
+      );
       expect(lookupScholarlyWork('मूलमध्यमककारिका')?.id, 'work:nagarjuna/mulamadhyamakakarika');
       expect(
         lookupScholarlyWork('Critique of Pure Reason')?.id,
         'work:kant/kritik-der-reinen-vernunft',
       );
+      expect(lookupScholarlyWork('Science of Logic')?.id, 'work:hegel/wissenschaft-der-logik');
+      expect(lookupScholarlyWork('Essais de Théodicée')?.id, 'work:leibniz/theodicee');
     },
   );
 }

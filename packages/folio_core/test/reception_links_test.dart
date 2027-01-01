@@ -138,6 +138,23 @@ void main() {
         ontologicalChain.map((l) => l.targetWorkId),
         containsAll(['work:descartes/meditationes', 'work:kant/kritik-der-reinen-vernunft']),
       );
+
+      // SCH-03 × SCH-04 × SCH-10: resolveLocusWorkId & ReceptionGraph.linksForConcept.
+      expect(resolveLocusWorkId('Aristotle, De anima III.5'), 'work:aristotle/de-anima');
+      expect(resolveLocusWorkId('Porphyry, Isagoge 2.15'), 'work:porphyry/isagoge');
+      expect(resolveLocusWorkId('Kant, KrV A248/B305'), 'work:kant/kritik-der-reinen-vernunft');
+      expect(resolveLocusWorkId('Śaṅkara, BSB I.1.1'), 'work:shankara/brahmasutrabhashya');
+
+      final genus = TerminologyConcordance().concepts.firstWhere((c) => c.id == 'genus-genos');
+      final genusLinks = graph.linksForConcept(genus);
+      expect(
+        genusLinks.map((l) => l.id),
+        containsAll([
+          'rec-porphyry-isagoge-boethius-latin',
+          'rec-porphyry-isagoge-syriac-athanasius',
+          'rec-porphyry-isagoge-arabic-dimashqi',
+        ]),
+      );
     },
   );
 
@@ -266,6 +283,41 @@ void main() {
         rtView.derivatives.any((n) => n.link.relation == ReceptionRelationKind.verseAdaptation),
         isTrue,
       );
+    },
+  );
+
+  test(
+    'SCH-03 × SCH-04 resolveLocusWorkId maps canonical abbreviations across the 200-concept registry',
+    () {
+      expect(resolveLocusWorkId('Plato, Rep. IV'), 'work:plato/republic');
+      expect(
+        resolveLocusWorkId('Proclus, Elem. Theol. 25–39'),
+        'work:proclus/elements-of-theology',
+      );
+      expect(resolveLocusWorkId('Aristotle, De an. II.3 414a29'), 'work:aristotle/de-anima');
+      expect(resolveLocusWorkId('Ibn ʿArabī, Fuṣūṣ'), 'work:ibn-arabi/fusus-al-hikam');
+      expect(resolveLocusWorkId('Ibn Sīnā, Shifāʾ Nafs I.5'), 'work:ibn-sina/kitab-al-shifa');
+      expect(
+        resolveLocusWorkId('Suhrawardī, Ḥikmat al-ishrāq II'),
+        'work:suhrawardi/hikmat-al-ishraq',
+      );
+      expect(resolveLocusWorkId('Hobbes, Leviathan XIII'), 'work:thomas-hobbes/leviathan');
+      expect(
+        resolveLocusWorkId('Maimonides, Millot ha-Higgayon 8'),
+        'work:maimonides/millot-ha-higgayon',
+      );
+      expect(resolveLocusWorkId('Aristotle, De caelo I.10 279b4'), 'work:aristotle/de-caelo');
+      expect(resolveLocusWorkId('Kant, KpV AA V.29'), 'work:kant/kritik-der-praktischen-vernunft');
+      expect(
+        resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
+        'work:hegel/wissenschaft-der-logik',
+      );
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(72));
+      expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
+      final resolvedConcepts = pilotPhilosophicalTerms
+          .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
+          .length;
+      expect(resolvedConcepts, greaterThanOrEqualTo(185));
     },
   );
 }

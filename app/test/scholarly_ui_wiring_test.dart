@@ -2,11 +2,16 @@ import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/names_page.dart';
+import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
+import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/pages/settings_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
 import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/parts/status_bar.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -1052,6 +1057,492 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Averroes'), findsOneWidget);
       expect(find.textContaining('al-Jadd'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-09: SearchPage guided query builder builds clitic-aware ordered proximity query and shows TSV/XLSX export controls',
+    (tester) async {
+      final arBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'nafs-ar-cat09',
+                title: 'Kitab al-Nafs',
+                author: 'Ibn Sina',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'plain',
+                revision: 'rev-1',
+              ),
+            )
+            ..passage('1')
+            ..token('والعلم', after: ' ')
+            ..token('بالعقل', after: ' ')
+            ..token('نور');
+      final pack = Pack.open(arBuilder.build());
+      final shelf = await shelfWith([ImportResult(arBuilder)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: SearchPage(pack: pack)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open Query builder dialog.
+      await tester.tap(find.byKey(const ValueKey('open-query-builder')));
+      await tester.pumpAndSettle();
+
+      // Enter Arabic term 1 with Clitic-aware enabled, add term 2 with Clitic-aware, set Ordered proximity.
+      await tester.enterText(find.byKey(const ValueKey('builder-term-0')), 'علم');
+      await tester.tap(find.byKey(const ValueKey('builder-clitic-0')));
+      await tester.tap(find.byKey(const ValueKey('builder-add-term')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('builder-term-1')), 'عقل');
+      await tester.tap(find.byKey(const ValueKey('builder-clitic-1')));
+      await tester.tap(find.byKey(const ValueKey('builder-prox-ordered')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('builder-gap-2')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('query-builder-preview')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('query-builder-apply')));
+      await tester.pumpAndSettle();
+
+      // Compiled query executes against unsegmented Arabic pack and exposes TSV + XLSX export controls.
+      expect(find.textContaining('Found in 1 passage'), findsOneWidget);
+      expect(find.byKey(const ValueKey('export-search-tsv')), findsOneWidget);
+      expect(find.byKey(const ValueKey('export-search-xlsx')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-10: PassageDetails Research variants dialog seeds terms, edits synonyms, and labels unreviewed retrieval candidates',
+    (tester) async {
+      final sourceBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat10-ui-source',
+          title: 'De anima (source)',
+          author: 'Source Author',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test corpus',
+          source: 'https://example.org/src',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      sourceBuilder
+        ..passage('1.1')
+        ..token('soul', after: ' ')
+        ..token('governs', after: ' ')
+        ..token('body', after: ' ')
+        ..token('through', after: ' ')
+        ..token('reason');
+
+      final witnessBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat10-ui-witness',
+          title: 'Treatise on the Mind (witness)',
+          author: 'Later Witness',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test corpus',
+          source: 'https://example.org/wit',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      witnessBuilder
+        ..passage('2.4')
+        ..token('The', after: ' ')
+        ..token('spirit', after: ' ')
+        ..token('directs', after: ' ')
+        ..token('the', after: ' ')
+        ..token('body', after: ' ')
+        ..token('by', after: ' ')
+        ..token('intellect');
+
+      final shelf = await shelfWith([ImportResult(sourceBuilder), ImportResult(witnessBuilder)]);
+      addTearDown(shelf.dispose);
+      final sourcePack = await shelf.open('cat10-ui-source');
+
+      tester.view
+        ..physicalSize = const Size(960, 960)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('cat10-dialog'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(sourcePack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final researchButton = find.byTooltip('Research variants');
+      if (researchButton.evaluate().isNotEmpty) {
+        await tester.tap(researchButton.first);
+      } else {
+        await tester.tap(find.byTooltip('Passage actions').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Research variants'));
+      }
+      await tester.pumpAndSettle();
+
+      // Seeded term 0 should start with "soul"; add synonym "spirit".
+      expect(find.byKey(const ValueKey('variant-term-input-0')), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('variant-term-input-0')), 'soul, spirit');
+      await tester.enterText(
+        find.byKey(const ValueKey('variant-term-input-1')),
+        'governs, directs',
+      );
+      await tester.pumpAndSettle();
+
+      // Run variant passage search across installed editions.
+      await tester.tap(find.byKey(const ValueKey('variant-run-search')));
+      await tester.pumpAndSettle();
+
+      // Verify explicit unreviewed-candidate notice and witness hit.
+      expect(find.byKey(const ValueKey('variant-candidate-notice')), findsOneWidget);
+      expect(find.textContaining('not proven textual variants or dependence'), findsOneWidget);
+      expect(find.textContaining('Treatise on the Mind (witness)'), findsWidgets);
+      expect(find.textContaining('2.4'), findsWidgets);
+      expect(find.byKey(const ValueKey('variant-open-0')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-04: AuthorPage and WorkPage display measured author and edition dossiers with source IDs and deep links',
+    (tester) async {
+      final origInfo = PackInfo(
+        id: 'aristotle-metaph-grc-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'grc',
+        edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+        licence: Licence.parse('CC-BY-4.0'),
+        attribution: 'Perseus',
+        source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+        revision: 'v2026',
+        notes: const ['Reviewed Greek witness'],
+      );
+      final origBuilder = PackBuilder(origInfo)
+        ..passage('1.1')
+        ..token('πάντες', after: ' ')
+        ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trInfo = PackInfo(
+        id: 'aristotle-metaph-en-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'en',
+        translator: 'W. D. Ross',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Ross 1924',
+        source: 'https://archive.org/details/aristotlesmetaph00aris',
+      );
+
+      final shelf = await shelfWith([ImportResult(origBuilder)]);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        CorpusText.single(
+          CatalogueEntry(0.1, () => origInfo, (_, _) async => throw UnimplementedError()),
+        ),
+        CorpusText.single(
+          CatalogueEntry(0.1, () => trInfo, (_, _) async => throw UnimplementedError()),
+        ),
+      ]);
+      final authorGroup = corpus.authors.single;
+      final work = authorGroup.works.single;
+
+      tester.view
+        ..physicalSize = const Size(1000, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: AuthorPage(authorGroup)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('author-dossier-card')), findsOneWidget);
+      await tester.tap(find.text('Author dossier'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Distinct works: 1'), findsOneWidget);
+      expect(find.textContaining('Originals: 1'), findsOneWidget);
+      expect(find.textContaining('Translations: 1'), findsOneWidget);
+      expect(find.textContaining('Measured tokens: 2'), findsOneWidget);
+      expect(find.textContaining('Partial'), findsOneWidget);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(work)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('edition-dossier-card')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('edition-dossier-card')), findsOneWidget);
+      await tester.ensureVisible(find.text('Edition dossier'));
+      await tester.tap(find.text('Edition dossier'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('cts:urn:cts:greekLit:tlg0086.tlg025.perseus-grc2'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Source release: v2026'), findsOneWidget);
+      expect(find.textContaining('Printed pages: 1'), findsOneWidget);
+      expect(find.textContaining('Not installed'), findsWidgets);
+      expect(find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-12: ParallelPanesPage temporary independent scroll toggle preserves sync lock and responds to Alt+L / Alt+P',
+    (tester) async {
+      final leftBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat12-par-left',
+          title: 'Source Edition',
+          language: 'grc',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'https://example.org/l',
+          references: 'plain',
+        ),
+      );
+      leftBuilder
+        ..passage('1.1')
+        ..token('λόγος')
+        ..passage('1.2')
+        ..token('νοῦς');
+
+      final rightBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat12-par-right',
+          title: 'Target Edition',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'https://example.org/r',
+          references: 'plain',
+        ),
+      );
+      rightBuilder
+        ..passage('1.1')
+        ..token('word')
+        ..passage('1.2')
+        ..token('intellect');
+
+      final shelf = await shelfWith([ImportResult(leftBuilder), ImportResult(rightBuilder)]);
+      addTearDown(shelf.dispose);
+      final left = await shelf.open('cat12-par-left');
+      final right = await shelf.open('cat12-par-right');
+
+      tester.view
+        ..physicalSize = const Size(1000, 800)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: ParallelPanesPage(
+              source: left,
+              target: right,
+              sourcePassage: 0,
+              targetPassage: 0,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Initially unlocked: temporary independent scroll chip is hidden.
+      expect(find.byKey(const ValueKey('parallel-temp-independent')), findsNothing);
+
+      // Alt+L enables linked scrolling and reveals the temporary independent scroll chip.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('parallel-temp-independent')), findsOneWidget);
+
+      // Alt+P pauses linked scrolling temporarily without turning off the lock switch.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyP);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Linked scrolling paused temporarily'), findsOneWidget);
+      expect(
+        tester.widget<SwitchListTile>(find.byKey(const ValueKey('parallel-sync-switch'))).value,
+        isTrue,
+      );
+
+      // Tapping the chip resumes linked scrolling cleanly.
+      await tester.tap(find.byKey(const ValueKey('parallel-temp-independent')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Linked scrolling paused temporarily'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-12: SearchAllPage retains side-by-side reader across query switches, separates resultTextSize, isolates RTL footnote markers, and exposes StatusBar availability',
+    (tester) async {
+      final storage = MemoryStorage();
+      final arabicBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat12-ar-pack',
+          title: 'Kitab al-Nafs',
+          author: 'Ibn Sina',
+          language: 'ar',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Open Arabic',
+          source: 'https://example.org/ar',
+          references: 'plain',
+        ),
+      );
+      arabicBuilder
+        ..passage('1.1')
+        ..token('العقل', after: ' ')
+        ..token('المستفاد', after: '.')
+        ..passage('1.2')
+        ..token('البرهان', after: ' ')
+        ..token('اليقيني', after: '.');
+      arabicBuilder.annotations.add(
+        Annotation('note', 0, 1, {'n': '1', 'text': 'Editorial footnote on al-aql'}),
+      );
+
+      final shelf = await shelfWith([ImportResult(arabicBuilder)], storage: storage);
+      addTearDown(shelf.dispose);
+      shelf
+        ..textSize = 24
+        ..resultTextSize = 14
+        ..panelWidth = 460;
+      await shelf.saveSettings();
+
+      // Reload verifies persistence of resultTextSize and panelWidth.
+      final reloaded = Shelf(storage);
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.resultTextSize, 14);
+      expect(reloaded.panelWidth, 460);
+
+      // Verify BiDi isolation helper and PassageText rendering of Arabic RTL footnote marker.
+      expect(isolateBidiMarker('[1]', rtl: true), '\u2066[1]\u2069');
+      expect(isolateBidiMarker('[1]', rtl: false), '[1]');
+
+      final arabicPack = await shelf.open('cat12-ar-pack');
+
+      tester.view
+        ..physicalSize = const Size(1200, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: Column(
+                children: [
+                  PassageText(
+                    pack: arabicPack,
+                    from: arabicPack.start(0),
+                    to: arabicPack.end(0),
+                    passage: 0,
+                    style: const TextStyle(fontSize: 20),
+                  ),
+                  const Expanded(child: SearchAllPage(initialQuery: 'العقل')),
+                ],
+              ),
+              bottomNavigationBar: const StatusBar(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 1. Arabic RTL footnote marker is BiDi-isolated inside the rendered PassageText.
+      final rich = tester.widget<RichText>(
+        find.descendant(of: find.byType(PassageText).first, matching: find.byType(RichText)),
+      );
+      expect(rich.text.toPlainText(), contains('\u2066[1]\u2069'));
+
+      // 2. StatusBar exposes live Online / Offline-only toggle.
+      expect(find.byKey(const ValueKey('status-bar-availability')), findsOneWidget);
+      expect(find.text('Online'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('status-bar-availability')));
+      await tester.pumpAndSettle();
+      expect(shelf.offlineOnly, isTrue);
+      expect(find.text('Offline-only'), findsOneWidget);
+
+      // 3. Tapping a search hit opens the docked side-by-side reader on wide screens.
+      expect(find.byKey(const ValueKey('search-keep-reader-beside')), findsOneWidget);
+      await tester.tap(find.text('1.1').first);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('search-docked-reader')), findsOneWidget);
+
+      // 4. Switching to a completely different query retains the docked side-by-side reader!
+      await tester.enterText(find.byType(TextField).first, 'البرهان');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('search-docked-reader')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('search-docked-reader')),
+          matching: find.textContaining('Side-by-side reader · 1.1'),
+        ),
+        findsOneWidget,
+      );
+
+      // 5. SettingsPage exposes separate Result text size slider.
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: SettingsPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('settings-result-text-size')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -1,0 +1,279 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+Pack _syntaxPack() {
+  final info = PackInfo(
+    id: 'la.syntax',
+    title: 'Latin Syntax Test',
+    language: 'la',
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'Test',
+    source: 'none',
+  );
+  final b = PackBuilder(info);
+
+  // Part 1: two sentences about "deus" creating light and world.
+  b.passage('1.1');
+  // 0:Deus 1:bonus 2:creavit 3:mundum
+  b.token('Deus', layers: {'lemma': 'deus', 'pos': 'NOUN', 'head': '2', 'relation': 'nsubj'});
+  b.token('bonus', layers: {'lemma': 'bonus', 'pos': 'ADJ', 'head': '0', 'relation': 'amod'});
+  b.token('creavit', layers: {'lemma': 'creo', 'pos': 'VERB', 'relation': 'root'});
+  b.token(
+    'mundum',
+    after: '.',
+    layers: {'lemma': 'mundus', 'pos': 'NOUN', 'head': '2', 'relation': 'obj'},
+  );
+
+  b.passage('1.2');
+  // 4:Deus 5:bonus 6:creavit 7:lucem
+  b.token('Deus', layers: {'lemma': 'deus', 'pos': 'NOUN', 'head': '6', 'relation': 'nsubj'});
+  b.token('bonus', layers: {'lemma': 'bonus', 'pos': 'ADJ', 'head': '4', 'relation': 'amod'});
+  b.token('creavit', layers: {'lemma': 'creo', 'pos': 'VERB', 'relation': 'root'});
+  b.token(
+    'lucem',
+    after: '.',
+    layers: {'lemma': 'lux', 'pos': 'NOUN', 'head': '6', 'relation': 'obj'},
+  );
+
+  // Part 2: different vocabulary (rex / bellum) to test dispersion and CA.
+  b.passage('2.1');
+  // 8:Rex 9:gessit 10:bellum
+  b.token('Rex', layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '9', 'relation': 'nsubj'});
+  b.token('gessit', layers: {'lemma': 'gero', 'pos': 'VERB', 'relation': 'root'});
+  b.token(
+    'bellum',
+    after: '.',
+    layers: {'lemma': 'bellum', 'pos': 'NOUN', 'head': '9', 'relation': 'obj'},
+  );
+
+  b.passage('2.2');
+  // 11:Rex 12:vicit 13:hostem
+  b.token('Rex', layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '12', 'relation': 'nsubj'});
+  b.token('vicit', layers: {'lemma': 'vinco', 'pos': 'VERB', 'relation': 'root'});
+  b.token(
+    'hostem',
+    after: '.',
+    layers: {'lemma': 'hostis', 'pos': 'NOUN', 'head': '12', 'relation': 'obj'},
+  );
+
+  b.annotations.add(Annotation(teiStructureType, 0, 4, {'tag': 'quote'}));
+  return Pack.open(b.build());
+}
+
+void main() {
+  final pack = _syntaxPack();
+
+  test('lexicalRichness computes TTR, MATTR, hapax and structural subcorpora', () {
+    final whole = lexicalRichness(Subcorpus.ofPacks('all', [pack]), mattrWindow: 4);
+    expect(whole.tokens, 14);
+    expect(whole.types, 10);
+    expect(whole.ttr, closeTo(10 / 14, 1e-6));
+    expect(whole.mattr, inInclusiveRange(0.7, 1.0));
+
+    final quotesOnly = lexicalRichness(Subcorpus.ofPacks('quotes', [pack], structure: 'quote'));
+    expect(quotesOnly.tokens, 4);
+    expect(quotesOnly.types, 4);
+
+    final nonQuotes = lexicalRichness(Subcorpus.ofPacks('prose', [pack], structure: '-quote'));
+    expect(nonQuotes.tokens, 10);
+  });
+
+  test('computeDispersion calculates Juilland D and Gries DP', () {
+    // "deus" appears ONLY in part 1 -> concentrated (low Juilland D, high Gries DP).
+    final concentrated = computeDispersion(pack, Query.parse('lemma:deus').run(pack));
+    expect(concentrated.totalMatches, 2);
+    expect(concentrated.partsWithHits, 1);
+    expect(concentrated.juillandD, closeTo(0.0, 1e-6));
+    expect(concentrated.griesDP, greaterThan(0.3));
+
+    // "pos:NOUN" appears across both parts -> high Juilland D, low Gries DP.
+    final even = computeDispersion(pack, Query.parse('pos:NOUN').run(pack));
+    expect(even.partsWithHits, 2);
+    expect(even.juillandD, greaterThan(0.8));
+    expect(even.griesDP, lessThan(0.2));
+  });
+
+  test('collocationsFor ranks collocates by LogDice, MI, t-score and G2', () {
+    final colls = collocationsFor(
+      [pack],
+      Query.parse('lemma:deus').run(pack).isEmpty ? Query.parse('deus') : Query.parse('lemma:deus'),
+      window: 2,
+      minFreq: 2,
+    );
+    expect(colls.map((c) => c.word), containsAll(['bonus', 'creo']));
+    expect(colls.first.logDice, greaterThan(10.0));
+    expect(colls.first.mi, greaterThan(0.0));
+    expect(colls.first.logLikelihood, greaterThan(0.0));
+  });
+
+  test('wordSketch groups collocates by dependency relation with LogDice', () {
+    final sketch = wordSketch([pack], 'deus');
+    expect(sketch.hasSyntax, isTrue);
+    expect(sketch.totalOccurrences, 2);
+    expect(sketch.relations['amod']?.first.word, 'bonus');
+    expect(sketch.relations['amod']?.first.count, 2);
+    expect(sketch.relations['nsubj_of']?.first.word, 'creo');
+    expect(sketch.relations['nsubj_of']?.first.count, 2);
+
+    final verbSketch = wordSketch([pack], 'creo');
+    expect(verbSketch.relations['nsubj']?.first.word, 'deus');
+    expect(verbSketch.relations['obj']?.map((p) => p.word), containsAll(['mundus', 'lux']));
+  });
+
+  test('correspondenceAnalysis separates distinct lexical profiles in 2D', () {
+    final ca = correspondenceAnalysis({
+      'part1': {'deus': 8, 'lux': 6, 'mundus': 5, 'rex': 0, 'bellum': 0},
+      'part2': {'deus': 7, 'lux': 5, 'mundus': 6, 'rex': 1, 'bellum': 0},
+      'part3': {'deus': 0, 'lux': 0, 'mundus': 1, 'rex': 9, 'bellum': 7},
+    });
+    expect(ca.eigenvalues, isNotEmpty);
+    expect(ca.explainedInertia.first, greaterThan(70.0));
+    // part1 & part2 should sit on the same side of axis 1, opposite part3.
+    final x1 = ca.rowCoords['part1']!.first;
+    final x2 = ca.rowCoords['part2']!.first;
+    final x3 = ca.rowCoords['part3']!.first;
+    expect(x1 * x2, greaterThan(0));
+    expect(x1 * x3, lessThan(0));
+  });
+
+  test('sketchDiff compares grammatical partners and computes deltaLogDice (DH-17)', () {
+    final diff = sketchDiff([pack], 'deus', 'creo');
+    expect(diff.wordA, 'deus');
+    expect(diff.wordB, 'creo');
+    expect(diff.relations.containsKey('amod'), isTrue);
+    expect(diff.relations['amod']!.first.word, 'bonus');
+    expect(diff.relations['amod']!.first.deltaLogDice, greaterThan(0));
+    expect(diff.relations.containsKey('obj'), isTrue);
+    expect(diff.relations['obj']!.first.deltaLogDice, lessThan(0));
+  });
+
+  test('collocationNetwork builds 2-hop graph and exports GraphML and DOT (DH-17)', () {
+    final net = collocationNetwork([pack], 'deus', depth: 2, window: 2, minFreq: 1);
+    expect(net.nodes, contains('deus'));
+    expect(net.edges, isNotEmpty);
+    expect(net.toGraphMl(), contains('<graphml'));
+    expect(net.toDot(), contains('graph CollocationNetwork'));
+  });
+
+  test('corpusKeyness computes signed G², Log Ratio, and BIC (DH-21)', () {
+    final infoA = PackInfo(
+      id: 'k.target',
+      title: 'Target',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final infoB = PackInfo(
+      id: 'k.ref',
+      title: 'Reference',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final bA = PackBuilder(infoA)..passage('1');
+    for (final w in ['gratia', 'gratia', 'gratia', 'gratia', 'fides', 'fides', 'et', 'in']) {
+      bA.token(w);
+    }
+    final bB = PackBuilder(infoB)..passage('1');
+    for (final w in ['bellum', 'bellum', 'bellum', 'bellum', 'gladius', 'gladius', 'et', 'in']) {
+      bB.token(w);
+    }
+    final res = corpusKeyness(
+      Subcorpus.ofPacks('target', [Pack.open(bA.build())]),
+      Subcorpus.ofPacks('ref', [Pack.open(bB.build())]),
+    );
+    expect(res.positive.map((i) => i.term), contains('gratia'));
+    expect(res.negative.map((i) => i.term), contains('bellum'));
+    final gratia = res.items.firstWhere((i) => i.term == 'gratia');
+    expect(gratia.logLikelihood, greaterThan(0));
+    expect(gratia.logRatio, greaterThan(0));
+  });
+
+  test('distributionalThesaurus ranks words sharing dependency partners (DH-21)', () {
+    final infoT = PackInfo(
+      id: 'thes.test',
+      title: 'Thesaurus Test',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    // "mundus" and "caelum" both appear as obj of "creo" and modified by "bonus".
+    final b = PackBuilder(infoT)
+      ..passage('1')
+      ..token('creavit')
+      ..token('mundum')
+      ..token('bonum')
+      ..passage('2')
+      ..token('creavit')
+      ..token('caelum')
+      ..token('bonum')
+      ..passage('3')
+      ..token('dixit')
+      ..token('verbum')
+      ..token('novum');
+    b.layer('lemma', [
+      'creo',
+      'mundus',
+      'bonus',
+      'creo',
+      'caelum',
+      'bonus',
+      'dico',
+      'verbum',
+      'novus',
+    ]);
+    b.layer('head', ['', '0', '1', '', '3', '4', '', '6', '7']);
+    b.layer('relation', ['root', 'obj', 'amod', 'root', 'obj', 'amod', 'root', 'obj', 'amod']);
+    final p = Pack.open(b.build());
+
+    final thes = distributionalThesaurus([p], 'mundus');
+    expect(thes.usedSyntax, isTrue);
+    expect(thes.entries, isNotEmpty);
+    expect(thes.entries.first.word, 'caelum');
+    expect(thes.entries.first.similarity, closeTo(1.0, 0.01));
+    expect(thes.entries.first.sharedFeatures, contains('obj_of:creo'));
+  });
+
+  test('wordTrends computes relative frequencies across sequential bins and parts (DH-21)', () {
+    final tr = wordTrends([pack], ['deus', 'creo'], segments: 3);
+    expect(tr.segmentLabels, ['S1', 'S2', 'S3']);
+    expect(tr.series, hasLength(2));
+    expect(tr.series.first.query, 'deus');
+    expect(tr.series.first.totalCount, greaterThan(0));
+    expect(tr.series.first.relativePer10k, hasLength(3));
+
+    final byPart = wordTrends([pack], ['deus'], byPart: true);
+    expect(byPart.segmentLabels, isNotEmpty);
+  });
+
+  test('corpusNgrams extracts contiguous and skip-gram lexical bundles with PMI (DH-25)', () {
+    final ng = corpusNgrams([pack], n: 2, minFreq: 2);
+    expect(ng.entries, isNotEmpty);
+    expect(ng.entries.first.count, greaterThanOrEqualTo(2));
+    expect(ng.toCsv(), contains('ngram,count,range,per_10k,pmi'));
+
+    // 1-skip bigram captures discontinuous pairs within a passage.
+    final skip = corpusNgrams([pack], n: 2, maxSkip: 1, contains: 'deus', minFreq: 1);
+    expect(skip.entries.any((e) => e.tokens.contains('deus')), isTrue);
+  });
+
+  test('burrowsDelta ranks stylistically closest authors and emits Newick (DH-26)', () {
+    final samples = {
+      'authA_1': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'in'],
+      'authA_2': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'de'],
+      'authB_1': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'autem', 'vero'],
+      'authB_2': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'enim', 'vero'],
+    };
+    final res = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.cosine);
+    expect(res.nearestFor('authA_1').first.sample, 'authA_2');
+    expect(res.nearestFor('authB_1').first.sample, 'authB_2');
+    expect(res.newick, endsWith(';'));
+    expect(res.toCsv(), contains('"authA_1"'));
+
+    final classic = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.classic);
+    expect(classic.nearestFor('authA_1').first.sample, 'authA_2');
+  });
+}

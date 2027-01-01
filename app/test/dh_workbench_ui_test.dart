@@ -1,0 +1,554 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/pages/collation_page.dart';
+import 'package:crispfolio/pages/export_page.dart';
+import 'package:crispfolio/pages/family_page.dart';
+import 'package:crispfolio/pages/reuse_page.dart';
+import 'package:crispfolio/pages/statistics_page.dart';
+import 'package:crispfolio/pages/word_sketch_page.dart';
+import 'package:crispfolio/parts/details.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+ImportResult _richLatinPack(
+  String id,
+  String title,
+  List<(String ref, List<String> words)> passages, {
+  bool withSyntax = false,
+}) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: title,
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'test',
+      source: 'test',
+      references: 'plain',
+    ),
+  );
+  var globalIdx = 0;
+  for (final (ref, words) in passages) {
+    b.passage(ref);
+    final pStart = globalIdx;
+    for (var i = 0; i < words.length; i++) {
+      final w = words[i];
+      b.token(
+        w,
+        after: i + 1 == words.length ? '.' : ' ',
+        layers: withSyntax
+            ? {
+                'lemma': w.toLowerCase(),
+                'pos': i == 0 ? 'VERB' : 'NOUN',
+                'head': i == 0 ? '' : '$pStart',
+                'relation': i == 0 ? 'root' : (i == 1 ? 'nsubj' : 'obj'),
+              }
+            : const {},
+      );
+      globalIdx++;
+    }
+  }
+  return ImportResult(b);
+}
+
+Future<void> _pumpPage(WidgetTester tester, Shelf shelf, Widget page) async {
+  tester.view
+    ..physicalSize = const Size(1280, 960)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ShelfScope(
+      shelf: shelf,
+      child: MaterialApp(home: page),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('DH-13: ReusePage detects verbatim reuse matches and Passim clusters', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('src-a', 'Source A', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+      _richLatinPack('src-b', 'Source B', const [
+        ('2.1', ['nam', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+      _richLatinPack('src-c', 'Source C', const [
+        ('3.1', ['dixit', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+    ]);
+    final pack = await shelf.open('src-a');
+    await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+    expect(find.text('Text reuse'), findsOneWidget);
+    expect(find.textContaining('matches ·'), findsOneWidget);
+    expect(find.textContaining('creavit deus caelum'), findsWidgets);
+
+    // Switch to Clusters view.
+    await tester.tap(find.textContaining('Clusters ('));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cluster #1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-14: WordSketchPage displays dependency relations and 5-metric collocations', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('lat-syn', 'Syntax Corpus', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+        ('1.2', ['creavit', 'deus', 'terram']),
+        ('1.3', ['creavit', 'dominus', 'lucem']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('lat-syn');
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'creavit'));
+
+    expect(find.textContaining('dependency syntax'), findsOneWidget);
+    expect(find.text('nsubj'), findsOneWidget);
+    expect(find.text('obj'), findsOneWidget);
+    expect(find.text('deus'), findsWidgets);
+
+    // Switch collocation association metric to MI and G².
+    await tester.tap(find.text('MI'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('G²'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-14: StatisticsPage shows richness, TEI aggregation, 2D CA plot, and hit dispersion',
+    (tester) async {
+      final tei = importTei(
+        '<TEI><text><body>'
+        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote><bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
+        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote><bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
+        '<div type="textpart" n="3"><p n="1">pax vobis verbum veritatis.</p></div>'
+        '</body></text></TEI>',
+        info('tei-stat', 'la', 'TEI Study'),
+      );
+      final shelf = await shelfWith([tei]);
+      final pack = await shelf.open('tei-stat');
+
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+      expect(find.textContaining('MATTR('), findsOneWidget);
+      expect(find.byTooltip('Word Sketch'), findsOneWidget);
+      expect(find.byTooltip('Text reuse'), findsOneWidget);
+
+      // Toggle 2D Correspondence Analysis scatter plot.
+      await tester.tap(find.text('Correspondence Analysis'));
+      await tester.pumpAndSettle();
+      expect(find.text('Correspondence Analysis (2D)'), findsOneWidget);
+      expect(find.textContaining('Dim 1:'), findsOneWidget);
+
+      // Hit dispersion + collocation metric switcher.
+      final hits = Query.parse('verbum').run(pack);
+      await _pumpPage(
+        tester,
+        shelf,
+        StatisticsPage(key: const ValueKey('hits'), pack: pack, query: 'verbum', hits: hits),
+      );
+      expect(find.textContaining('Juilland D'), findsOneWidget);
+      expect(find.textContaining('Gries DP'), findsOneWidget);
+      await tester.tap(find.text('Association metrics'));
+      await tester.pumpAndSettle();
+      expect(find.text('Collocation association metrics'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-15: CollationPage multi-witness mode aligns 3 witnesses and exports formats', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('w-a', 'Codex A', const [
+        ('1.1', ['in', 'principio', 'erat', 'verbum']),
+      ]),
+      _richLatinPack('w-b', 'Codex B', const [
+        ('1.1', ['in', 'principio', 'fuit', 'verbum']),
+      ]),
+      _richLatinPack('w-c', 'Codex C', const [
+        ('1.1', ['in', 'principio', 'erat', 'sermo']),
+      ]),
+    ]);
+    final pack = await shelf.open('w-a');
+    await _pumpPage(tester, shelf, CollationPage(pack: pack));
+
+    await tester.tap(find.text('Multi-witness'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2 witnesses ·'), findsOneWidget);
+    expect(find.text('Copy TEI'), findsOneWidget);
+    expect(find.text('Copy GraphML'), findsOneWidget);
+    expect(find.text('Copy CSV'), findsOneWidget);
+
+    // Add third witness Codex C.
+    await tester.tap(find.widgetWithText(FilterChip, 'Codex C'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3 witnesses ·'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-09/16: FamilyPage Phylogeny & splits toggle displays NJ Newick and splits', (
+    tester,
+  ) async {
+    final tei = importTei(
+      '<TEI><teiHeader><listWit>'
+      '<witness n="A"/><witness n="B"/><witness n="C"/><witness n="D"/>'
+      '</listWit></teiHeader><text><body><p n="1">'
+      '<app><rdg n="a" wit="A B">unus</rdg><rdg n="b" wit="C D">duo</rdg></app> '
+      '<app><rdg n="a" wit="A C">tres</rdg><rdg n="b" wit="B D">quattuor</rdg></app>'
+      '</p></body></text></TEI>',
+      info('fam-phylo', 'la', 'Stemma Test'),
+    );
+    final shelf = await shelfWith([tei]);
+    final pack = await shelf.open('fam-phylo');
+
+    await _pumpPage(tester, shelf, FamilyPage(pack: pack));
+    await tester.tap(find.text('Phylogeny & splits'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Neighbor-Joining · Fitch parsimony:'), findsOneWidget);
+    expect(find.textContaining('Contamination:'), findsOneWidget);
+    expect(find.textContaining('incompatible split pairs'), findsOneWidget);
+    expect(find.text('Copy Newick'), findsOneWidget);
+    expect(find.text('Copy NEXUS'), findsOneWidget);
+    expect(find.text('Copy SplitsTree'), findsOneWidget);
+    expect(find.text('Publish edition'), findsOneWidget);
+
+    await tester.tap(find.text('Publish edition'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExportPage), findsOneWidget);
+    expect(find.text('Standalone interactive web edition (HTML)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-17: WordSketchPage supports Sketch Diff and 2-hop Collocation Network', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('lat-diff', 'Diff Corpus', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+        ('1.2', ['creavit', 'deus', 'terram']),
+        ('1.3', ['dixit', 'dominus', 'verbum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('lat-diff');
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'creavit'));
+
+    await tester.enterText(find.byType(TextField).at(1), 'dixit');
+    await tester.tap(find.text('Sketch'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sketch Diff: creavit'), findsOneWidget);
+
+    await tester.tap(find.text('Collocation Network'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Collocation Network ('), findsOneWidget);
+    expect(find.text('Copy GraphML'), findsOneWidget);
+    expect(find.text('Copy DOT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-18/20: ReusePage applies saved SearchScope chips, records fontium, and exposes Copy CSV',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('r-a', 'Alpha', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+        _richLatinPack('r-b', 'Beta', const [
+          ('2.1', ['et', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+      ]);
+      await shelf.upsertSearchScope(
+        SearchScope(
+          id: 'lat-pair',
+          name: 'Latin Pair',
+          facets: SearchScopeFacets(languages: ['la']),
+        ),
+      );
+      final pack = await shelf.open('r-a');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      expect(find.text('Scope: Latin Pair'), findsOneWidget);
+      await tester.tap(find.text('Scope: Latin Pair'));
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('Copy CSV'), findsOneWidget);
+      expect(find.text('Record fontium'), findsWidgets);
+      await tester.tap(find.text('Record fontium').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Recorded'), findsWidgets);
+
+      final updatedA = await shelf.open('r-a');
+      final updatedB = await shelf.open('r-b');
+      final hasFontes =
+          updatedA.annotations.any((a) => a.type == 'fontes') ||
+          updatedB.annotations.any((a) => a.type == 'fontes');
+      expect(hasFontes, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-15: ExportPage exposes CoNLL-U, TEI-ling, Typst, reledmac, and web-edition', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('exp-a', 'Edition A', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+    ]);
+    String? savedName;
+    Uint8List? savedBytes;
+    await _pumpPage(
+      tester,
+      shelf,
+      ExportPage(
+        shelf.packs.first,
+        onSaveFile: (name, bytes, {from}) async {
+          savedName = name;
+          savedBytes = bytes;
+          return true;
+        },
+      ),
+    );
+
+    // Open format dropdown and pick Standalone interactive web edition (HTML).
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    expect(find.text('Universal Dependencies (CoNLL-U)').last, findsOneWidget);
+    expect(find.text('Typst critical edition (PDF source)').last, findsOneWidget);
+    expect(find.text('LaTeX reledmac critical edition').last, findsOneWidget);
+    await tester.tap(find.text('Standalone interactive web edition (HTML)').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(savedName, endsWith('.html'));
+    expect(utf8.decode(savedBytes!), contains('<!DOCTYPE html>'));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-24: WordSketchPage renders Distributional Thesaurus and pivots on tap', (
+    tester,
+  ) async {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'thes-ui',
+        title: 'Thesaurus UI',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      ),
+    );
+    b
+      ..passage('1.1')
+      ..token('creavit')
+      ..token('mundum')
+      ..token('bonum')
+      ..passage('1.2')
+      ..token('creavit')
+      ..token('caelum')
+      ..token('bonum');
+    b.layer('lemma', ['creo', 'mundus', 'bonus', 'creo', 'caelum', 'bonus']);
+    b.layer('head', ['', '0', '1', '', '3', '4']);
+    b.layer('relation', ['root', 'obj', 'amod', 'root', 'obj', 'amod']);
+    final shelf = await shelfWith([ImportResult(b)]);
+    final pack = await shelf.open('thes-ui');
+
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'mundus'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Thesaurus'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Distributional Thesaurus · mundus'), findsOneWidget);
+    expect(find.text('caelum'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-24: StatisticsPage renders Word Trends chart and Keywords (G²) panel', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('stat-t', 'Target Sermon', const [
+        ('1.1', ['gratia', 'gratia', 'fides', 'deus', 'gratia']),
+        ('2.1', ['gratia', 'fides', 'caritas', 'deus', 'gratia']),
+      ]),
+      _richLatinPack('stat-r', 'Reference Chronicle', const [
+        ('1.1', ['bellum', 'bellum', 'gladius', 'rex', 'bellum']),
+        ('2.1', ['bellum', 'miles', 'exercitus', 'rex', 'bellum']),
+      ]),
+    ]);
+    await shelf.upsertSearchScope(
+      SearchScope(id: 'chron-scope', name: 'Chronicles', editionIds: const {'stat-r'}),
+    );
+    final pack = await shelf.open('stat-t');
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Word trends'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Word Trends (relative frequency'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Keywords (G²)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Keywords & Specificities'), findsOneWidget);
+    expect(find.text('Scope: Chronicles'), findsOneWidget);
+    expect(find.textContaining('G² +'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-22: CollationPage multi-witness mode supports variant reclassification and Run stemma',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('ms-a', 'Codex A', const [
+          ('1.1', ['in', 'principio', 'erat', 'verbum']),
+        ]),
+        _richLatinPack('ms-b', 'Codex B', const [
+          ('1.1', ['in', 'principio', 'erat', 'sermo']),
+        ]),
+        _richLatinPack('ms-c', 'Codex C', const [
+          ('1.1', ['in', 'principio', 'fuit', 'verbum']),
+        ]),
+      ]);
+      final packA = await shelf.open('ms-a');
+      await _pumpPage(tester, shelf, CollationPage(pack: packA));
+
+      await tester.tap(find.text('Multi-witness'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilterChip, 'Codex C'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Run stemma'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Multi-witness Stemma (3 witnesses'), findsOneWidget);
+      expect(find.text('Copy Newick'), findsOneWidget);
+      expect(find.text('Copy NEXUS'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-23: WordDetails Edit UD treebank dialog persists token corrections to Shelf', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('ud-edit', 'Treebank Text', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('ud-edit');
+    await _pumpPage(
+      tester,
+      shelf,
+      Scaffold(
+        body: DetailView(detail: Detail.word(pack, 1), onSearch: (_) {}),
+      ),
+    );
+
+    final editBtn = find.byKey(const ValueKey('edit-ud-treebank'));
+    await tester.ensureVisible(editBtn);
+    await tester.tap(editBtn);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const ValueKey('ud-lemma-field')), 'dominus');
+    await tester.enterText(find.byKey(const ValueKey('ud-pos-field')), 'PROPN');
+    await tester.enterText(find.byKey(const ValueKey('ud-relation-field')), 'nsubj');
+    await tester.tap(find.byKey(const ValueKey('ud-save-button')));
+    await tester.pumpAndSettle();
+
+    final reloaded = await shelf.open('ud-edit');
+    expect(reloaded.layer('lemma')?.value(1), 'dominus');
+    expect(reloaded.layer('pos')?.value(1), 'PROPN');
+    expect(reloaded.layer('relation')?.value(1), 'nsubj');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-25/26: StatisticsPage renders N-grams & bundles and Stylometry (Delta)', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('sty-a', 'Sermon A', const [
+        ('1.1', ['in', 'principio', 'et', 'in', 'principio', 'deus', 'et', 'non']),
+        ('2.1', ['in', 'principio', 'et', 'in', 'principio', 'lux', 'et', 'non']),
+      ]),
+      _richLatinPack('sty-b', 'Chronicle B', const [
+        ('1.1', ['sed', 'autem', 'rex', 'sed', 'autem', 'bellum', 'vero', 'nam']),
+        ('2.1', ['sed', 'autem', 'miles', 'sed', 'autem', 'gladius', 'vero', 'nam']),
+      ]),
+    ]);
+    final pack = await shelf.open('sty-a');
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'N-grams & bundles'));
+    await tester.pumpAndSettle();
+    expect(find.text('N-grams & Lexical Bundles'), findsOneWidget);
+    expect(find.textContaining('2-gram'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, '2-gram'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('in principio'), findsWidgets);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Stylometry (Delta)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Stylometry (Burrows'), findsOneWidget);
+    expect(find.text('Copy Newick'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-27/28: ReusePage exposes Copy Citation GraphML and CollationPage imports GraphML',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('cg-a', 'Alpha', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+        _richLatinPack('cg-b', 'Beta', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'mundum', 'et', 'terram']),
+        ]),
+      ]);
+      final packA = await shelf.open('cg-a');
+      await _pumpPage(tester, shelf, ReusePage(pack: packA));
+      expect(find.byTooltip('Copy Citation GraphML'), findsOneWidget);
+
+      await _pumpPage(tester, shelf, CollationPage(pack: packA));
+      await tester.tap(find.text('Multi-witness'));
+      await tester.pumpAndSettle();
+
+      const externalGraphMl = '''
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="k0" for="node" attr.name="t" attr.type="string"/>
+  <key id="k1" for="edge" attr.name="witness" attr.type="string"/>
+  <graph edgedefault="directed">
+    <node id="start"><data key="k0">#start</data></node>
+    <node id="n1"><data key="k0">Deus</data></node>
+    <node id="n2"><data key="k0">bonus</data></node>
+    <node id="n3"><data key="k0">magnus</data></node>
+    <node id="end"><data key="k0">#end</data></node>
+    <edge source="start" target="n1"><data key="k1">W1 W2 W3</data></edge>
+    <edge source="n1" target="n2"><data key="k1">W1 W2</data></edge>
+    <edge source="n1" target="n3"><data key="k1">W3</data></edge>
+    <edge source="n2" target="end"><data key="k1">W1 W2</data></edge>
+    <edge source="n3" target="end"><data key="k1">W3</data></edge>
+  </graph>
+</graphml>''';
+
+      await tester.tap(find.byKey(const ValueKey('import-graphml-button')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('graphml-import-field')), externalGraphMl);
+      await tester.tap(find.byKey(const ValueKey('graphml-import-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('3 witnesses · 2 segments · 1 variants'), findsOneWidget);
+      expect(find.text('Clear imported GraphML'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

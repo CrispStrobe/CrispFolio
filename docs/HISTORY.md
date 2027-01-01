@@ -2,7 +2,67 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01
+
+- **Crisp Diacritics `Polytonic Gentium 6.110` pin.**
+  - Pinned `Polytonic Gentium 6.110` (`390e8b31...` from `CrispStrobe/crisp-diacritics` `ecbff1c7` / `v0.3.4`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-3` train-verified orthotone `ἔστι(ν)` triggers, exact-boundary relative `ὃ`/`οἳ`/`αἳ` rules, and targeted `Pass 5B-0` space restoration before circumflexes, orthotone `ἔστι(ν)`, and non-chain `σέ`/`σοί` (`97.23%` pitch-only precision across 37 editions, `+163` net bare words on the 10 paired works, `0` regressions on SBLGNT / UD / 40 `ss08` intact editions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
+
+- **CAT-12 Research workflow polish (scroll sync, side-by-side search reading, typography, RTL footnotes, availability, MCP policy).**
+  - Enforced permitted scope and citation metadata exposure over MCP in [`mcp.dart`](../packages/folio_tools/lib/src/mcp.dart) and [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (`forStore` pack filtering on `format_citation` and `search_scopes`, redaction of local `file://`/filesystem `source` paths over MCP, and blocking private local search history actions over MCP by default; tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Added persisted `resultTextSize` and `panelWidth` preferences in [`shelf.dart`](../app/lib/data/shelf.dart), a separate `Result text size` slider in [`settings_page.dart`](../app/lib/pages/settings_page.dart), a live accessible `Online`/`Offline-only` status indicator in [`status_bar.dart`](../app/lib/parts/status_bar.dart), temporary independent scroll (`Independent scroll` chip + `Alt+L`/`Alt+P`) in [`parallel_panes.dart`](../app/lib/pages/reader/parallel_panes.dart), a draggable/keyboard-adjustable (`Alt+[`/`Alt+]`) reader side-panel resizer in [`body.dart`](../app/lib/pages/reader/body.dart), a wide-screen docked side-by-side reader retained across query switches in [`search_all_page.dart`](../app/lib/pages/search_all_page.dart), RTL-aligned `HitTile` using `resultTextSize` in [`hits.dart`](../app/lib/parts/hits.dart), and Unicode LRI/PDI BiDi-isolated RTL footnote and gap markers (`isolateBidiMarker`) in [`passage_text.dart`](../app/lib/parts/passage_text.dart), with DE/FR strings and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
+- Added [contextual Georges checks](../tool/GEORGES.md#corroborating-sparse-senses) for supported readings previously blocked by single citations. Sentence glosses can use an aligned syntax tag to disambiguate a lemma. Readers can choose it manually when the form remains ambiguous.
+
 ## 2026-12-31
+
+- **GRAPH-01–08 Annotated corpus graph, Text-Fabric I/O, zero-copy `mmap` runtime, `GraphQuery`, MCP resources/prompts, Doc4CF & Reader UI.**
+  - Added native `FOLIO1` `graph.*` sections, stand-off `FOLIOL1` `.folio-layer` overlays (`GraphOverlay`), and binary-indexed `Pack.annotationsInRange` in [`corpus_graph.dart`](../packages/folio_core/lib/src/corpus_graph.dart) and [`pack.dart`](../packages/folio_core/lib/src/pack.dart) (`GRAPH-01`, tested in [`corpus_graph_test.dart`](../packages/folio_core/test/corpus_graph_test.dart)).
+  - Added pure-Dart bidirectional `.tf` I/O (`parseTfFile`, `importTextFabric`, `exportTextFabric`, ZIP import/export) and graph-preserving TEI/PAGE ingestion in [`text_fabric.dart`](../packages/folio_import/lib/src/text_fabric.dart) (`GRAPH-02`, tested in [`text_fabric_test.dart`](../packages/folio_import/test/text_fabric_test.dart)).
+  - Added POSIX `dart:ffi` read-only `mmapReadOnlyFile` wired into `FolderLibrary` (`mmap_io.dart`, `mmap_test.dart`), `LazyPackReader` LRU section-range pager (`lazy_pack.dart`), and repeatable `tool/graph_benchmark.dart` (`GRAPH-03`).
+  - Added pure-Dart structural/topological `GraphQuery` engine (`[[`, `]]`, `&&`, `<>`, `==`, `||`, `<:`, `:>`, `<<`, `>>`, `=:`, `:=`, `::`, directed/valued/bounded-transitive edges, `/without/`, `/with/`, `/or/`, 1D/2D `aggregate()`) in [`graph_query.dart`](../packages/folio_core/lib/src/graph_query.dart) (`GRAPH-04`, tested in [`graph_query_test.dart`](../packages/folio_core/test/graph_query_test.dart)).
+  - Added 8 unified CLI/MCP graph commands (`profile`/`describe_corpus`, `features`/`list_features`, `values`/`feature_values`, `graph-search`/`search_graph` with `CAT-07` `scope:` resolution, `node`/`inspect_node`, `traverse`/`traverse_graph`, `graph-aggregate`/`aggregate_graph`, `doc`/`document_corpus`) in [`graph_commands.dart`](../packages/folio_tools/lib/src/commands/graph_commands.dart) and extended [`mcp.dart`](../packages/folio_tools/lib/src/mcp.dart) with `resources/*` and `prompts/*` (`GRAPH-05`).
+  - Added offline deterministic `CorpusProfile` (`corpus_profile.dart`, `GRAPH-06`) and opt-in execution-verified Doc4CF enrichment (`corpus_doc.dart`, `GRAPH-07`, enforcing `forbidsAiDocumentation` no-AI guards and tagging AI prose `ai-generated / unreviewed`), tested in [`graph_mcp_doc_test.dart`](../packages/folio_tools/test/graph_mcp_doc_test.dart).
+  - Shipped [`corpus_graph_page.dart`](../app/lib/pages/corpus_graph_page.dart) (Schema & Features drill-down, interactive `levUp`/`levDown`/edge node walking, inline `Group by` aggregation, TSV/Markdown export, EN/FR/DE i18n, tested in [`corpus_graph_page_test.dart`](../app/test/corpus_graph_page_test.dart)) and qualified end-to-end against both the Munich BSB Cod. hebr. 106 f. 32v TEI witness (`tool/qualify_graph_stack.dart`) and the full **`CenterBLC/N1904` 1.0.0** Greek NT `.tf` corpus (61 `.tf` files, 84.04 MB → 101.62 MB `FOLIO1`, 137,779 words, 497,525 nodes, 0 warnings; `LazyPackReader` 21,433 / 106,556,860 bytes; `mmap` open 51 ms / ~0 kB RSS delta vs. heap 134 ms / +105,972 kB; `clause <> verse` = 2,628 hits in 181 ms; `discontinuous clause + aorist verb` = 8,247 hits in 134 ms; `indicative verb -parent> wg` = 15,617 hits in 102 ms; `discontinuous phrase` aggregation = 7,299 hits in 31 ms).
+
+- **CAT-10 Variant passage researcher (structured retrieval candidates & benchmarks).**
+  - Added [`variant_passage_researcher.dart`](../packages/folio_core/lib/src/variant_passage_researcher.dart)
+    (`VariantPassageQuery`, `VariantPassageQuery.fromSelection`, `VariantQueryTerm`,
+    `VariantPassageCandidate`, `VariantSearchReport`, `searchVariantPassages`,
+    `evaluateVariantResearcher`) supporting required/optional term slots, synonym/reading
+    alternatives, `surface`/`lemma`/`root` layers with explicit missing-layer warnings, Arabic
+    clitic-aware matching, minimum term coverage, token window width, `unordered`/`ordered`
+    constraints, and optional cross-passage spans, linking exact `[startToken, endToken)` source
+    spans and tagging every hit as an unreviewed retrieval candidate (`QuotationReviewStatus.candidate`)
+    with transparent score breakdowns (benchmarked for precision/recall and boundary behavior on
+    independent Arabic quotation and historical-translation fixtures in
+    [`variant_passage_researcher_test.dart`](../packages/folio_core/test/variant_passage_researcher_test.dart)).
+  - Registered `variant-passages` / `research_variant_passages` (supporting `scope:<name|facet-expr>`)
+    in [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart)
+    (tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    selection-seeded `Research variants` dialog (`_VariantPassageResearchDialog`) to
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
+- **Crisp Diacritics `Polytonic Gentium 6.109` pin.**
+  - Pinned `Polytonic Gentium 6.109` (`fdbe3e31...` from `CrispStrobe/crisp-diacritics` `c1bdf313` / `v0.3.3`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-2` obligatory partial-word Ancient Greek phonological rules (`οὔ` before punctuation, orthotone `ἔστι(ν)` after `εἰ`/`καί`/`ὡς`, proclitic acutes before unaccented enclitics, paroxytone + disyllabic `ἐστί(ν)`/`εἰσί(ν)` retention, and circumflex/precomposed-accent `Pass 5B-0` recognition; `95.12%` precision across 37 editions, `0` `ss08` / SBLGNT / UD regressions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
+
+- **CAT-09 Guided structured query builder and formula-safe search-result TSV/XLSX export.**
+  - Added [`search_export.dart`](../packages/folio_core/lib/src/search_export.dart)
+    (`GuidedQuerySpec`, `GuidedQueryTerm`, `expandArabicClitics`, `QueryLayerAudit`,
+    `buildSearchResultExport`, `exportSearchResultsTsv`, `exportSearchResultsXlsx`) compiling
+    mixed `form`/`exact`/`lemma`/`root` terms, alternatives, wildcards, Arabic clitic-aware
+    proclitic expansion, and ordered/unordered proximity onto CrispFolio's `Query` AST, auditing
+    missing pack layers, flagging cross-page spans (`crossesPageBoundary`), and exporting
+    formula-safe TSV and two-sheet OOXML `.xlsx` (`Results`, `Info`) with explicit row-limit
+    truncation disclosure and zero extra data transfer (tested in
+    [`search_export_test.dart`](../packages/folio_core/test/search_export_test.dart)).
+  - Registered `search-export` / `export_search_results` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    `_GuidedQueryBuilderDialog` + `Export TSV` / `Export XLSX` actions to
+    [`search_page.dart`](../app/lib/pages/search_page.dart) with German/French translations and
+    widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
 - **CAT-08 Structured Arabic personal-name queries and contradiction evidence.**
   - Added [`arabic_names.dart`](../packages/folio_core/lib/src/arabic_names.dart)
@@ -58,14 +118,14 @@ Completed plan items and lanes, newest first.
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
 - **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
-  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 140 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) + Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
-  - Expanded [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) (`SCH-04`) to 54 canonical cross-script authors and 77 canonical works spanning Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, English, German, and French with shared short-name collision guards.
+  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 200 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with 200/200 concepts carrying primary-source `loci` resolved to `SCH-04` works (`resolveLocusWorkId`, covering 185+ concepts) and `SCH-10` reception chains (`ReceptionGraph.linksForConcept`), Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), cross-corpus subcorpus profiling integrated with `CAT-07` `SearchScope` (`profileCorpus`, `exportCorpusProfileTsv`, `folio terms --text=scope:<name|facet-expr>|all|id1,id2`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and clickable loci, reception chips, saved `SearchScope` filter chips, Work & Subcorpus Concept Index (`All` / saved scopes with edition drill-down), cross-work Compare fallback, and Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Expanded [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) (`SCH-04`) to 68 canonical cross-script authors and 101 canonical works spanning Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, Danish, English, German, and French with shared short-name collision guards.
   - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.
   - Expanded [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) across Islamic, Geniza (`CUL T-S`), Oriental, and European repositories, `ESTC`/`STC`/`CSEL`/`CCSL`/`CCCM`/`MGH` bibliographies, and `exportReconciliationTsv` (`folio shelfmarks --format=tsv`).
   - Added reviewed early-print & medieval Latin abbreviation registers, `verifyDiplomaticOffsets`, and `summarizeDiplomaticSync` in [`diplomatic_sync.dart`](../packages/folio_core/lib/src/diplomatic_sync.dart) (`SCH-07`, `folio diplomatic --rules --summary`).
   - Expanded [`historical_dictionary.dart`](../packages/folio_core/lib/src/historical_dictionary.dart) (`SCH-08` × `SCH-04`) to 25 canonical historical dictionaries with language filtering (`lookupHistoricalDictionaries`), inline prose citation extraction (`extractInlineDictionaryCitations`), canonical work-ID resolution (`resolveCitationWorkId`), and `folio historical-dict --language --target_language --citations`.
   - Added critical-edition formatter, TSV/Markdown apparatus exporters, and pairwise `witnessAgreementMatrix` to [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart) (`SCH-09`).
-  - Expanded [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) (`SCH-10`) to 62 reviewed citable links (including Porphyry’s *Isagoge* `grc → syc → ar → he → la`, Avicenna → Bar Hebraeus, Suhrawardī → Mullā Ṣadrā, Maimonides → Gersonides → Crescas → Spinoza, Anselm → Descartes → Kant, and Nāgārjuna → Śaṅkara), added `ReceptionGraph.traceTerminology` (`folio reception --terms` + clickable bridge chips in [`authors_page.dart`](../app/lib/pages/authors_page.dart)), and published [`docs/SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md).
+  - Expanded [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) (`SCH-10`) to 72 reviewed citable links (including Porphyry’s *Isagoge* `grc → syc → ar → he → la`, Aristotle’s *Poetics*/*Rhetoric*/*De caelo*/*De generatione et corruptione*, Plato’s *Sophist* → Plotinus, Avicenna → Bar Hebraeus, Suhrawardī → Mullā Ṣadrā, Maimonides’s *Guide* & *Millot ha-Higgayon* → Moses ibn Tibbon / Gersonides → Crescas → Spinoza, Anselm → Descartes → Leibniz’s *Théodicée* → Kant → Hegel’s *Wissenschaft der Logik*, and Nāgārjuna → Śaṅkara), added `ReceptionGraph.traceTerminology` (`folio reception --terms` + clickable bridge chips in [`authors_page.dart`](../app/lib/pages/authors_page.dart)), and published [`docs/SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md).
 
 - **Crisp Diacritics `Polytonic Gentium 6.108` & `FOLIO-LATIN-031`.**
   - Pinned `Polytonic Gentium 6.108` (`31dcf62c...` from `CrispStrobe/crisp-diacritics` `e8c1b9d7`) alongside `Niqqud Noto 2.008`, `Crisp Tashkeel Prose 0.200`, and `Crisp Arud 1.001` in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart) with SHA-256 verification and corrupted-cache recovery (tested in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart)).

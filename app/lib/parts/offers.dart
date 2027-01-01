@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/catalogue_cache.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../pages/corpus_graph_page.dart';
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
@@ -344,7 +345,13 @@ class OfferTile extends StatelessWidget {
 
 /// Everything known about a text: scholarly provenance, technical identifiers,
 /// layers, annotations, and licence terms.
-Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? pack}) {
+Future<void> showAbout(
+  BuildContext context,
+  PackInfo info, {
+  int? words,
+  Pack? pack,
+  void Function(String ref)? onOpenRef,
+}) {
   final forStore = storeBuild || (ShelfScope.maybeRead(context)?.forStore ?? false);
   final claims = catalogueEvidenceFor([info], forStore: forStore);
   final chronology = CatalogueAuthorChronology(forStore: forStore);
@@ -476,7 +483,30 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? p
             ),
           ),
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        actions: [
+          if (pack != null)
+            TextButton(
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CorpusGraphPage(
+                      pack: pack,
+                      onOpenRef: onOpenRef == null
+                          ? null
+                          : (ref) {
+                              navigator.pop();
+                              onOpenRef(ref);
+                            },
+                    ),
+                  ),
+                );
+              },
+              child: Text(tr('Schema & graph')),
+            ),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+        ],
       );
     },
   );

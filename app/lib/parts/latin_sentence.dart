@@ -358,6 +358,17 @@ class _LatinSentenceState extends State<_LatinSentence> {
     ];
   }
 
+  static String _universalPos(String pos) =>
+      const {
+        'verb': 'VERB',
+        'noun': 'NOUN',
+        'adj': 'ADJ',
+        'adv': 'ADV',
+        'name': 'PROPN',
+        'prep': 'ADP',
+      }[pos.toLowerCase()] ??
+      pos.toUpperCase();
+
   // The prediction has sentence-local UTF-8 offsets. Never attach a
   // neighbouring occurrence's prediction or reuse one for a split token.
   List<Widget> _rows(BuildContext context, _LatinSpan span, List<Json>? tokens, Pack? dictionary) {
@@ -391,29 +402,39 @@ class _LatinSentenceState extends State<_LatinSentence> {
         final end = byte + utf8.encode(word).length;
         final supplied = _pack.layer('lemma')?.value(t) ?? '';
         final readings = _candidates(t);
-        final lemmas = readings.map((r) => r.lemma).toSet();
         final editionPos = _pack.layer('pos')?.value(t) ?? '';
+        final aligned = modelIndex[t];
+        final predicted = aligned == null ? null : tokens![aligned]['pos'];
+        final lemmas = readings.map((r) => r.lemma).toSet();
+        final evidence = editionPos.isNotEmpty ? _universalPos(editionPos) : predicted;
+        // Narrow an ambiguous dictionary request only when an aligned tag
+        // selects exactly one lemma. Never guess between names and common words.
+        final narrow =
+            _chosen[t] == null &&
+            supplied.isEmpty &&
+            lemmas.length > 1 &&
+            evidence != null &&
+            evidence != 'PROPN' &&
+            !readings.any((r) => _universalPos(r.pos) == 'PROPN');
+        final candidates = narrow
+            ? readings.where((r) => _universalPos(r.pos) == evidence)
+            : readings;
         final pos =
             _chosen[t]?.pos ??
-            (editionPos.isNotEmpty ? editionPos : readings.map((r) => r.pos).toSet().singleOrNull);
-        final upos =
-            const {
-              'verb': 'VERB',
-              'noun': 'NOUN',
-              'adj': 'ADJ',
-              'adv': 'ADV',
-              'name': 'PROPN',
-              'prep': 'ADP',
-            }[pos?.toLowerCase()] ??
-            pos?.toUpperCase();
-        final lemma = _chosen[t]?.lemma ?? (supplied.isNotEmpty ? supplied : lemmas.singleOrNull);
+            (editionPos.isNotEmpty
+                ? editionPos
+                : candidates.map((r) => r.pos).toSet().singleOrNull);
+        final upos = pos == null ? null : _universalPos(pos);
+        final lemma =
+            _chosen[t]?.lemma ??
+            (supplied.isNotEmpty ? supplied : candidates.map((r) => r.lemma).toSet().singleOrNull);
         if (lemma != null &&
             upos != "PROPN" &&
             !_meanings.containsKey(t) &&
             !_local.containsKey(t) &&
             (_pack.layer('gloss')?.value(t) ?? '').isEmpty &&
             RegExp(r'^\p{L}+$', unicode: true).hasMatch(word) &&
-            (modelIndex[t] == null || tokens![modelIndex[t]!]['pos'] != 'PROPN')) {
+            predicted != 'PROPN') {
           targets.add({
             'start': byte,
             'end': end,
@@ -662,10 +683,19 @@ class _LatinSentenceState extends State<_LatinSentence> {
                       ],
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                        child: Icon(
-                          choice == null ? Icons.arrow_drop_down : Icons.check_circle_outline,
-                          size: 20,
-                          color: choice == null ? null : theme.colorScheme.primary,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (_glosses &&
+                                choice == null &&
+                                readings.map((r) => r.lemma).toSet().length > 1)
+                              Text(tr('Reading'), style: theme.textTheme.labelSmall),
+                            Icon(
+                              choice == null ? Icons.arrow_drop_down : Icons.check_circle_outline,
+                              size: 20,
+                              color: choice == null ? null : theme.colorScheme.primary,
+                            ),
+                          ],
                         ),
                       ),
                     ),

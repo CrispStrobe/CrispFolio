@@ -1292,6 +1292,21 @@ void main() {
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
+      'aggregate': {'text': 'gnt'},
+      'sketch': {'text': 'gnt', 'word': 'ἀρχή'},
+      'sketch-diff': {'text': 'gnt', 'word': 'ἀρχή', 'other': 'λόγος'},
+      'textometry': {'text': 'gnt'},
+      'keyness': {'text': 'gnt', 'reference': 'gnt'},
+      'thesaurus': {'text': 'gnt', 'word': 'ἀρχή'},
+      'trends': {'text': 'gnt', 'words': 'ἀρχή,λόγος', 'segments': 3},
+      'ngrams': {'text': 'gnt', 'n': 2, 'min_freq': 1},
+      'stylometry': {'text': 'gnt', 'by_part': 'yes', 'mfw': 10},
+      'reuse': {'text': 'gnt'},
+      'citation-graph': {'text': 'gnt'},
+      'collate-multi': {'text': 'gnt,gnt'},
+      'stemma': {'text': 'apparatus'},
+      'publish': {'text': 'apparatus'},
+      'correct-token': {'text': 'gnt', 'token': 0},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1346,6 +1361,13 @@ void main() {
       'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'scopes': {'action': 'list'},
       'arabic-names': {'nasab': 'ibn Rushd'},
+      'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
+      'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
+      'dossier': {'text': 'gnt'},
+      'reconcile-corpus': {
+        'manifest_json':
+            '[{"id":"c1","sourceName":"OpenITI","title":"Logos","language":"grc","textLicence":"CC-BY-4.0","attribution":"Test","sourceVersion":"v1"}]',
+      },
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -1359,6 +1381,14 @@ void main() {
         'mode': 'declare',
       },
       'learn-tsv': {'text': 'gnt'},
+      'profile': {'text': 'gnt'},
+      'features': {'text': 'gnt'},
+      'values': {'text': 'gnt', 'feature': 'text'},
+      'graph-search': {'text': 'gnt', 'query': 'passage\n  word'},
+      'node': {'text': 'gnt', 'node': 0},
+      'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
+      'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
+      'doc': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -3002,6 +3032,28 @@ void main() {
       expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
       expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
+      // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
+      final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
+      final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
+      expect(corpusMap['editionCount'], 2);
+      expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
+      expect(
+        cmd.show(corpusRes),
+        startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+      );
+      expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+
+      final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
+      final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
+      expect(scopedCorpus['editionIds'], ['ethics-de']);
+      expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
+      expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
+      final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
+        (c) => c['id'] == 'virtue-arete',
+      );
+      final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
+      expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
+
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
         'domain': 'Ethics',
@@ -3495,6 +3547,415 @@ void main() {
       });
       final datedMatches = (dated['matches']! as List).cast<Json>();
       expect(datedMatches.map((m) => (m['profile']! as Json)['id']), ['author:ibn-rushd-al-jadd']);
+    },
+  );
+
+  test(
+    'CAT-09 search-export CLI/MCP exports formula-safe TSV & XLSX with clitic expansion and truncation disclosure',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-export-cli',
+                title: 'Kitab al-Nafs',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Cairo 1952',
+                source: 'https://example.org/nafs',
+                revision: 'rev-1952',
+              ),
+            )
+            ..passage('1')
+            ..token('والعلم', after: ' ')
+            ..token('نور', after: '')
+            ..passage('2')
+            ..token('بالعلم', after: ' ')
+            ..token('حياة', after: '');
+      b.annotations.add(Annotation('page', 0, 1, {'n': 'p. 11', 'edition': 'Cairo 1952'}));
+
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'search-export');
+      expect(cmd.tool, 'export_search_results');
+
+      // Clitic-aware TSV export capped at 1 row discloses truncation explicitly.
+      final tsvRes = await cmd(lib, {
+        'text': 'ar-export-cli',
+        'query': 'علم',
+        'clitic_aware': 'yes',
+        'format': 'tsv',
+        'limit': 1,
+      });
+      expect(tsvRes['exportedRows'], 1);
+      expect(tsvRes['totalMatchingSpans'], 2);
+      expect(tsvRes['truncated'], isTrue);
+      expect(tsvRes['tsv'], contains('والعلم'));
+      expect(tsvRes['tsv'], contains('p. 11'));
+      expect(tsvRes['tsv'], contains('rev-1952'));
+      expect(cmd.show(tsvRes), contains('[Truncated at 1 of 2 spans]'));
+
+      // XLSX base64 export decodes to a valid ZIP archive.
+      final xlsxRes = await cmd(lib, {
+        'text': 'ar-export-cli',
+        'query': 'علم',
+        'clitic_aware': 'yes',
+        'format': 'xlsx_base64',
+      });
+      expect(xlsxRes['exportedRows'], 2);
+      expect(xlsxRes['truncated'], isFalse);
+      final bytes = base64Decode(xlsxRes['xlsxBase64']! as String);
+      expect(bytes.sublist(0, 4), [0x50, 0x4B, 0x03, 0x04]);
+    },
+  );
+
+  test(
+    'CAT-10 variant-passages CLI/MCP ranks synonym/clitic retrieval candidates with exact spans and non-dependence notice',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ghazali-var-cli',
+                title: 'Tahafut al-Falasifa',
+                author: 'Al-Ghazali',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('4.2')
+            ..token('الضروري', after: ' ')
+            ..token('بالوجود', after: ' ')
+            ..token('واحد', after: ' ')
+            ..token('بذاته', after: '');
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'variant-passages');
+      expect(cmd.tool, 'research_variant_passages');
+
+      final res = await cmd(lib, {
+        'text': 'all',
+        'required': 'واجب|ضروري;وجود',
+        'optional': 'واحد;شريك',
+        'min_coverage': 50,
+        'window': 10,
+      });
+      final hits = (res['candidates']! as List).cast<Json>();
+      expect(hits, hasLength(1));
+      expect(hits.single['editionId'], 'ghazali-var-cli');
+      expect(hits.single['ref'], '4.2');
+      expect(hits.single['status'], 'candidate');
+      expect(cmd.show(res), contains('not a proven textual variant'));
+    },
+  );
+
+  test(
+    'CAT-04 dossier CLI/MCP separates source IDs, preserves calendar, and aggregates works without double-counting',
+    () async {
+      final origBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-grc-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'grc',
+                edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Perseus',
+                source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+                revision: 'v2026',
+              ),
+            )
+            ..passage('1.1')
+            ..token('πάντες', after: ' ')
+            ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-en-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'en',
+                translator: 'W. D. Ross',
+                licence: Licence.parse('LicenseRef-Public-Domain'),
+                attribution: 'Ross 1924',
+                source: 'https://archive.org/details/aristotlesmetaph00aris',
+              ),
+            )
+            ..passage('1.1')
+            ..token('All', after: ' ')
+            ..token('men', after: '.');
+
+      final lib = MemoryLibrary([Pack.open(origBuilder.build()), Pack.open(trBuilder.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'dossier');
+      final res = await cmd(lib, {'text': 'aristotle-metaph-grc-cli'});
+      final ed = res['editionDossier']! as Json;
+      final auth = res['authorDossier']! as Json;
+      final agg = auth['aggregation']! as Json;
+
+      expect(ed['packId'], 'aristotle-metaph-grc-cli');
+      expect((ed['verifiedSourceIds'] as List).first, containsPair('scheme', 'cts'));
+      expect((ed['imprint']! as Json)['publicationDate'], '1924 CE');
+      expect((ed['metrics']! as Json)['tokenCount'], 2);
+      expect((ed['metrics']! as Json)['printedPageCount'], 1);
+      expect(ed['deepLink'], '/read/aristotle-metaph-grc-cli');
+
+      expect(auth['authorId'], 'author:aristotle');
+      expect(agg['distinctWorkCount'], 1);
+      expect(agg['originalEditionCount'], 1);
+      expect(agg['translationEditionCount'], 1);
+      expect(agg['measuredTokenCount'], 4);
+      expect(cmd.show(res), contains('1 distinct work(s)'));
+    },
+  );
+
+  test(
+    'CAT-12 MCP exposes only permitted scope and citation metadata, redacts local paths, and blocks private history by default',
+    () async {
+      final permitted =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-open-pack',
+                author: 'Al-Farabi',
+                title: 'Kitab al-Huruf',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Open Arabic Corpus',
+                source: 'file:///home/private/user/local-copy.txt',
+              ),
+            )
+            ..passage('1.1')
+            ..token('الحرف');
+
+      final tierB =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-tierb-pack',
+                author: 'Ibn Rushd',
+                title: 'Tahafut (NC witness)',
+                language: 'ar',
+                licence: Licence.parse('CC-BY-NC-SA-4.0'),
+                attribution: 'OpenITI NC',
+                source: 'https://openiti.org/example',
+              ),
+            )
+            ..passage('1.1')
+            ..token('التهافت');
+
+      final lib = MemoryLibrary([Pack.open(permitted.build()), Pack.open(tierB.build())]);
+      lib.searchScopes.saveStarredQuery(query: 'private draft', scopeId: 'all');
+
+      final mcp = McpServer(lib, forStore: true);
+
+      // 1. Permitted edition citation succeeds and strips local file:// source path.
+      final okResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 1,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-open-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final okResult = okResp['result']! as Json;
+      expect(okResult['isError'], isNot(true));
+      final okStructured = okResult['structuredContent']! as Json;
+      expect(okStructured['editionId'], 'cat12-open-pack');
+      expect(okStructured.containsKey('source'), isFalse);
+
+      // 2. Non-permitted Tier B edition citation is rejected in store/MCP mode.
+      final blockedResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 2,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-tierb-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final blockedResult = blockedResp['result']! as Json;
+      expect(blockedResult['isError'], isTrue);
+      expect(
+        ((blockedResult['content']! as List).first as Json)['text'],
+        contains('not permitted'),
+      );
+
+      // 3. Scope preview over MCP filters out non-permitted Tier B packs.
+      final scopeResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 3,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'preview', 'languages': 'ar'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final scopeStructured = (scopeResp['result']! as Json)['structuredContent']! as Json;
+      final matched = ((scopeStructured['resolved']! as Json)['matchedIds']! as List)
+          .cast<String>();
+      expect(matched, ['cat12-open-pack']);
+      expect(matched, isNot(contains('cat12-tierb-pack')));
+
+      // 4. Private local search history is blocked over MCP by default.
+      final histResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 4,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'history'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final histResult = histResp['result']! as Json;
+      expect(histResult['isError'], isTrue);
+      expect(
+        ((histResult['content']! as List).first as Json)['text'],
+        contains('Private local search history is not exposed over MCP'),
+      );
+    },
+  );
+
+  test(
+    'CAT-11 reconcile-corpus audits overlap, 3-layer rights, discovery blocks, and TSV via CLI and MCP',
+    () async {
+      final heldPack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'ar-ihya',
+                  title: 'Ihya ulum al-din',
+                  author: 'al-Ghazali',
+                  language: 'ar',
+                  licence: Licence.parse('CC-BY-4.0'),
+                  attribution: 'OpenITI verified witness',
+                  source: 'https://raw.githubusercontent.com/OpenITI/0505Ghazali.IhyaCulumDin',
+                  notes: const ['source-id: 0505Ghazali.IhyaCulumDin.Shamela0009472-ara1'],
+                ),
+              )
+              ..passage('1.1')
+              ..token('العلم'))
+            .build(),
+      );
+      final shelf = MemoryLibrary([heldPack]);
+      final cmd = commands.singleWhere((c) => c.name == 'reconcile-corpus');
+
+      final manifest = jsonEncode([
+        // 1. Exact OpenITI source-ID overlap, clean Tier A
+        {
+          'id': 'cand-exact',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.Shamela0009472-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI',
+          'sourceVersion': '2023.1.8',
+        },
+        // 2. Normalized work overlap (different witness of same OpenITI work), CC-BY-SA annotations -> Tier B
+        {
+          'id': 'cand-ann-tierb',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.JK000001-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'annotationLicence': 'CC-BY-SA-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI + CC-BY-SA morph',
+          'sourceVersion': '2023.1.8',
+        },
+        // 3. Discovery-only reference (kashshaf.com) — never an ingestion grant
+        {
+          'id': 'cand-kashshaf',
+          'sourceName': 'Kashshaf',
+          'author': 'Ibn Sina',
+          'title': 'al-Shifa',
+          'language': 'ar',
+          'discoveryReferenceOnly': true,
+          'authorDeathYear': 1037,
+        },
+        // 4. Unverified edition licence despite medieval death year -> rights-blocked
+        {
+          'id': 'cand-death-only',
+          'sourceName': 'ModernPrintScan',
+          'author': 'Ibn Rushd',
+          'title': 'Tahafut al-Tahafut',
+          'language': 'ar',
+          'authorDeathYear': 1198,
+        },
+      ]);
+
+      final full = await cmd(shelf, {'manifest_json': manifest, 'format': 'tsv'});
+      final summary = full['summary']! as Json;
+      expect(summary['totalCandidates'], 4);
+      expect(summary['exactOverlaps'], 1);
+      expect(summary['normalizedOverlaps'], 1);
+      expect(summary['discoveryReferences'], 1);
+      expect(summary['rightsBlocked'], 1);
+      expect(summary['tierAEligible'], 1);
+      expect(summary['tierBOnly'], 1);
+      expect(full['tsv'] as String, contains('cand-ann-tierb\tOpenITI'));
+      expect(cmd.show(full), contains('candidate_id\tsource_name'));
+
+      // Store mode excludes Tier B (CC-BY-SA annotation) candidate as rightsBlocked.
+      final store = await cmd(shelf, {'manifest_json': manifest, 'for_store': 'yes'});
+      final storeSummary = store['summary']! as Json;
+      expect(storeSummary['tierAEligible'], 1);
+      expect(storeSummary['tierBOnly'], 0);
+      expect(storeSummary['rightsBlocked'], 2);
+
+      // MCP store-mode automatically enforces forStore: true.
+      final mcp = McpServer(shelf, forStore: true);
+      final mcpResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 91,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'reconcile_arabic_corpus',
+                      'arguments': {'manifest_json': manifest},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final mcpStructured = (mcpResp['result']! as Json)['structuredContent']! as Json;
+      expect(mcpStructured['forStore'], isTrue);
+      expect((mcpStructured['summary']! as Json)['tierBOnly'], 0);
+
+      // Malformed JSON throws UserError.
+      await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
     },
   );
 }

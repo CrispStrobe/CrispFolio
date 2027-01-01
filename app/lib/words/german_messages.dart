@@ -500,6 +500,11 @@ const germanMessages = {
   'TEI XML, also dictionaries': 'TEI-XML, auch Wörterbücher',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI-XML (Wörterbücher: TEI Lex-0)',
   'TEI XML (diplomatic manuscript)': 'TEI-XML (diplomatische Handschrift)',
+  'TEI XML (linguistic <w> annotations)': 'TEI-XML (linguistische <w>-Annotationen)',
+  'Universal Dependencies (CoNLL-U)': 'Universal Dependencies (CoNLL-U)',
+  'Typst critical edition (PDF source)': 'Kritische Ausgabe in Typst (PDF-Quelle)',
+  'LaTeX reledmac critical edition': 'Kritische Ausgabe in LaTeX (reledmac)',
+  'Standalone interactive web edition (HTML)': 'Eigenständige interaktive Web-Ausgabe (HTML)',
   'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE-XML (HTR)',
   'Lector Markdown (OCR/HTR)': 'Lector-Markdown (OCR/HTR)',
@@ -1045,6 +1050,7 @@ const germanMessages = {
   'Bad state: The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
   'The model is not on this device': 'Das Modell ist nicht auf diesem Gerät',
   'The model file is incomplete': 'Die Datei des Modells ist unvollständig',
+  'External NLP backend "{0}" timed out': 'Zeitüberschreitung beim externen NLP-Backend „{0}“',
 
   // Files that cannot be read
   'No readable TEI text or sourceDoc lines':
@@ -1194,6 +1200,20 @@ const germanMessages = {
       'Hebräische E-Texte mit nichtkommerziellen oder Share-Alike-Lizenzen',
   'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
   'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
+  'Text-Fabric corpus (.tf directory or ZIP)': 'Text-Fabric-Korpus (.tf-Ordner oder ZIP)',
+  'Text-Fabric corpus (.tf ZIP archive)': 'Text-Fabric-Korpus (.tf-ZIP-Archiv)',
+  'Empty .tf file "{0}"': 'Leere .tf-Datei „{0}“',
+  'Expected @node, @edge or @config in "{0}", found "{1}"':
+      '@node, @edge oder @config in „{0}“ erwartet, „{1}“ gefunden',
+  'Text-Fabric corpus requires otype.tf (@node)':
+      'Ein Text-Fabric-Korpus benötigt otype.tf (@node)',
+  'Text-Fabric corpus requires oslots.tf (@edge)':
+      'Ein Text-Fabric-Korpus benötigt oslots.tf (@edge)',
+  'otype.tf does not define node 1 (slotType)': 'otype.tf definiert Knoten 1 (slotType) nicht',
+  'Text-Fabric corpus has zero slots': 'Das Text-Fabric-Korpus enthält keine Slots',
+  'LLM response did not contain a JSON object':
+      'Die Antwort des Sprachmodells enthielt kein JSON-Objekt',
+  'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

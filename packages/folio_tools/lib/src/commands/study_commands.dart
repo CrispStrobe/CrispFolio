@@ -2,6 +2,7 @@ part of '../commands.dart';
 
 final List<Command> _studyCommands = [
   _kwicCommand,
+  _aggregateCommand,
   Command(
     'align',
     'align_translation',
@@ -936,15 +937,19 @@ final List<Command> _studyCommands = [
     'terminology_concordance',
     'Looks up cross-language philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, '
         'Ancient Greek, Latin, Persian, Classical Syriac, Sanskrit, English, German, and French; '
-        'can filter by domain or language, detect concepts occurring in a passage (including via '
-        'lemmas), audit translation consistency against an aligned edition (`with`), and extract '
-        'attributed attestations from installed editions.',
+        'can filter by domain or language, profile a single text or a multilingual subcorpus '
+        '(`all`, comma-separated IDs, or `scope:<name|facet-expr>`), audit translation consistency '
+        'against an aligned edition (`with`), compare whole-work profiles (`profile_with`), and '
+        'extract attributed attestations from installed editions.',
     const [
       Param('query', 'Term, transliteration, concept label, or ID in any script'),
       Param('domain', 'Optional domain filter (e.g. Metaphysics, Logic, Ethics, Psychology)'),
       Param('language', 'Optional language filter (e.g. grc, la, ar, he, fa, syc, sa, en, de, fr)'),
-      Param('text', 'Optional installed text ID to detect philosophical concepts in'),
-      Param('ref', 'Optional passage reference within text (when text is given)'),
+      Param(
+        'text',
+        'Optional installed text ID, comma-separated IDs, all, or scope:<name|facet-expr> to profile or detect concepts in',
+      ),
+      Param('ref', 'Optional passage reference within text (when a single text ID is given)'),
       Param(
         'with',
         'Optional aligned target text ID to compare philosophical terminology rendering against text',
@@ -994,9 +999,22 @@ final List<Command> _studyCommands = [
         ].join('\n');
       }
       final concepts = _list(r, 'concepts');
-      if (concepts.isEmpty) return 'No matching terminology concept.';
+      final corpusProfile = r['corpusProfile'] as Map<Object?, Object?>?;
+      if (concepts.isEmpty && corpusProfile == null) return 'No matching terminology concept.';
       return [
-        if (r['profile'] case final Map<Object?, Object?> profile) ...[
+        if (corpusProfile != null) ...[
+          'Corpus concept profile: ${corpusProfile['editionCount']} editions '
+              '(${(corpusProfile['languages'] as List? ?? const []).join(', ')}) · '
+              '${corpusProfile['passagesWithTerms']}/${corpusProfile['totalPassages']} passages',
+          for (final e in (corpusProfile['entries'] as List? ?? const []).take(12))
+            '  ${(e as Map)['workCount']}w / ${e['totalPassageCount']}× ${e['label']} '
+                '(${e['domain']}) · ${(e['languages'] as List).join(', ')}',
+          if ((corpusProfile['coOccurrences'] as List? ?? const []).isNotEmpty) ...[
+            'Co-occurring concepts:',
+            for (final co in (corpusProfile['coOccurrences'] as List).take(8))
+              '  ${(co as Map)['sharedPassageCount']}× ${co['firstLabel']} + ${co['secondLabel']} · ${(co['sampleRefs'] as List).join(', ')}',
+          ],
+        ] else if (r['profile'] case final Map<Object?, Object?> profile) ...[
           'Concept profile: ${profile['editionTitle']} (${profile['passagesWithTerms']}/${profile['totalPassages']} passages)',
           for (final e in (profile['entries'] as List? ?? const []).take(10))
             '  ${(e as Map)['passageCount']}× ${e['label']} (${e['domain']}) · ${(e['sampleRefs'] as List).join(', ')}',
@@ -1588,6 +1606,164 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'search-export',
+    'export_search_results',
+    'Exports formula-safe TSV, JSON, or base64-encoded OOXML XLSX search results with matched '
+        'span, context, stable edition/ref, evidenced original volume/page, cross-page boundary '
+        'flag, query, metadata, source version, and explicit row-limit/truncation status without '
+        'extra data transfer (CAT-09). Accepts edition IDs, all, or scope:<name|facet-expr>.',
+    const [
+      Param('text', 'Installed edition ID(s), all, or scope:<name|facet-expr>', required: true),
+      Param('query', 'CrispFolio query string', required: true),
+      Param('format', 'tsv (default), json, or xlsx_base64', fallback: 'tsv'),
+      Param('limit', 'Maximum exported span rows (1–2000)', type: 'integer', fallback: 200),
+      Param('context', 'Context tokens on each side (0–30)', type: 'integer', fallback: 8),
+      Param(
+        'clitic_aware',
+        'yes: expand plain Arabic single-word query terms with common proclitics',
+        fallback: 'no',
+      ),
+    ],
+    _searchExport,
+    (r) {
+      if (r['tsv'] case final String tsv) {
+        final trunc = r['truncated'] == true
+            ? '\n[Truncated at ${r['exportedRows']} of ${r['totalMatchingSpans']} spans]'
+            : '';
+        return '$tsv$trunc'.trimRight();
+      }
+      return 'Exported ${r['exportedRows']} of ${r['totalMatchingSpans']} span(s) '
+          '(${r['format']}${r['truncated'] == true ? ', truncated' : ''}).';
+    },
+  ),
+  Command(
+    'variant-passages',
+    'research_variant_passages',
+    'Variant passage researcher: retrieves ranked unreviewed passage candidates across installed '
+        'editions or a CAT-07 scope:<name> using required/optional terms, pipe-separated synonyms, '
+        'surface/lemma/root layers, minimum coverage, window width, and ordered/unordered matching '
+        '(CAT-10). Every hit is labelled as an unreviewed retrieval candidate with exact source spans.',
+    const [
+      Param('text', 'Installed edition ID(s), all, or scope:<name|facet-expr>', required: true),
+      Param(
+        'required',
+        'Semicolon-separated required term slots (use | for synonyms/alternatives)',
+      ),
+      Param(
+        'optional',
+        'Semicolon-separated optional term slots (use | for synonyms/alternatives)',
+      ),
+      Param('layer', 'surface (default), lemma, or root', fallback: 'surface'),
+      Param('min_coverage', 'Minimum term coverage percent (0–100)', type: 'integer', fallback: 60),
+      Param('window', 'Maximum candidate token window width', type: 'integer', fallback: 25),
+      Param('order', 'unordered (default) or ordered', fallback: 'unordered'),
+      Param('clitic_aware', 'yes: expand Arabic surface terms with proclitics', fallback: 'yes'),
+      Param('cross_passage', 'yes: allow windows across consecutive passages', fallback: 'no'),
+      Param('limit', 'Maximum ranked candidates to return', type: 'integer', fallback: 20),
+    ],
+    _variantPassages,
+    (r) {
+      final hits = _list(r, 'candidates');
+      if (hits.isEmpty) return 'No variant passage retrieval candidates found.';
+      return [
+        for (final h in hits) ...[
+          '${h['editionId']} ${h['ref']}${h['endRef'] != null ? '–${h['endRef']}' : ''} '
+              '[${h['startToken']}..${h['endToken']}] (score ${h['score']}, ${h['status']})',
+          '  "${h['excerpt']}"',
+          '  ${h['explanation']}',
+        ],
+        VariantPassageCandidate.candidateNotice,
+      ].join('\n');
+    },
+  ),
+  Command(
+    'dossier',
+    'author_edition_dossier',
+    'Returns an enriched author and/or edition scholarly dossier (CAT-04): verified external '
+        'source IDs distinct from pack ID, source release, life dates, original title/script '
+        'aliases, conservative imprint/calendar metadata, measured installed token/page counts '
+        '(leaving uninstalled counts null), quality flags, stable deep links, and non-double-'
+        'counting work aggregation.',
+    const [
+      Param('text', 'Optional installed edition pack ID to inspect'),
+      Param('author', 'Optional author name (in any script) to build an aggregated author dossier'),
+    ],
+    _dossier,
+    (r) {
+      final lines = <String>[];
+      if (r['authorDossier'] case final Json author) {
+        final agg = author['aggregation']! as Json;
+        lines.add(
+          'Author: ${author['displayName']} (${author['authorId']}) · '
+          '${agg['distinctWorkCount']} distinct work(s), '
+          '${agg['totalEditionCount']} edition(s) '
+          '(${agg['originalEditionCount']} orig, '
+          '${agg['translationEditionCount']} tr, '
+          '${agg['excerptEditionCount']} excerpt)',
+        );
+        if (agg['measuredTokenCount'] case final int tokens) {
+          lines.add(
+            '  Measured tokens: $tokens'
+            '${agg['tokenCountPartial'] == true ? ' (partial)' : ''}',
+          );
+        }
+        lines.add('  Deep link: ${author['deepLink']}');
+      }
+      if (r['editionDossier'] case final Json ed) {
+        final m = ed['metrics']! as Json;
+        lines.add(
+          'Edition: ${ed['title']} (${ed['packId']} · ${ed['language']} · ${ed['licence']})',
+        );
+        if (ed['sourceRelease'] case final String rel) lines.add('  Release: $rel');
+        final sids = (ed['verifiedSourceIds'] as List? ?? const []).cast<Json>();
+        if (sids.isNotEmpty) {
+          lines.add('  Source IDs: ${sids.map((s) => '${s['scheme']}:${s['value']}').join(', ')}');
+        }
+        if (m['installed'] == true) {
+          lines.add(
+            '  Measured: ${m['tokenCount']} tokens, ${m['passageCount']} passages, '
+            'printed pages: ${m['printedPageCount'] ?? 'unverified'}, '
+            'indexed pages: ${m['indexedPageCount']}',
+          );
+        } else {
+          lines.add('  Not installed (counts unknown)');
+        }
+        lines.add('  Deep link: ${ed['deepLink']}');
+      }
+      return lines.isEmpty ? 'No matching dossier.' : lines.join('\n');
+    },
+  ),
+  Command(
+    'reconcile-corpus',
+    'reconcile_arabic_corpus',
+    'Reconciles an external corpus JSON manifest against installed packs with exact and '
+        'normalized work overlap, independent text/annotation/metadata licence checks (marking '
+        'CC-BY-SA annotations and CC-BY-NC-SA OpenITI texts as Tier B only), discovery-only '
+        'reference blocking (never treating kashshaf.com or author death as an ingestion grant), '
+        'and formula-safe TSV/JSON reporting (CAT-11).',
+    const [
+      Param(
+        'manifest_json',
+        'JSON array of external candidate objects (id, sourceName, sourceId, author, title, '
+            'language, textLicence, annotationLicence, metadataLicence, attribution, sourceVersion, '
+            'sha256, discoveryReferenceOnly, authorDeathYear)',
+        required: true,
+      ),
+      Param('for_store', 'yes: enforce strict Tier A store-build eligibility', fallback: 'no'),
+      Param('format', 'json (default) or tsv', fallback: 'json'),
+    ],
+    _reconcileCorpus,
+    (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      final s = r['summary']! as Json;
+      return 'Reconciled ${s['totalCandidates']} candidate(s) against ${r['heldCount']} held pack(s): '
+          '${s['exactOverlaps']} exact, ${s['normalizedOverlaps']} normalized work overlap, '
+          '${s['newCandidates']} new, ${s['discoveryReferences']} discovery-only, '
+          '${s['rightsBlocked']} rights-blocked '
+          '(Tier A: ${s['tierAEligible']}, Tier B: ${s['tierBOnly']}).';
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1692,21 +1868,56 @@ Future<Json> _terms(Library library, Json a) async {
 
   List<TermConcept> matched;
   WorkTermProfile? profile;
+  CorpusTermProfile? corpusProfile;
+  ResolvedSearchScope? resolvedScope;
+  List<Pack>? scopedPacks;
   if (textId.isNotEmpty) {
-    final pack = await library.open(textId);
-    if (ref.isEmpty) {
-      profile = concordance.profileWork(pack);
+    final isScope = textId.startsWith('scope:');
+    final isAll = textId == 'all';
+    final List<String> targetIds;
+    if (isScope) {
+      resolvedScope = _resolveScopeSpec(library, textId);
+      final infoById = {for (final p in library.packs) p.id: p};
+      targetIds = [
+        for (final id in resolvedScope.matchedIds)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(infoById[id]?.references)) id,
+      ];
+    } else if (isAll) {
+      targetIds = [
+        for (final p in library.packs)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(p.references)) p.id,
+      ];
+    } else {
+      targetIds = [
+        for (final id in textId.split(','))
+          if (id.trim().isNotEmpty) id.trim(),
+      ];
     }
-    final passages = ref.isEmpty
-        ? [for (var i = 0; i < pack.passageCount; i++) i]
-        : pack.resolve(ref);
-    final found = <String, TermConcept>{};
-    for (final p in passages) {
-      for (final hit in concordance.conceptsInPassage(pack, p)) {
-        found.putIfAbsent(hit.concept.id, () => hit.concept);
+    if (!isScope && !isAll && targetIds.length == 1) {
+      final pack = await library.open(targetIds.first);
+      if (ref.isEmpty) {
+        profile = concordance.profileWork(pack);
       }
+      final passages = ref.isEmpty
+          ? [for (var i = 0; i < pack.passageCount; i++) i]
+          : pack.resolve(ref);
+      final found = <String, TermConcept>{};
+      for (final p in passages) {
+        for (final hit in concordance.conceptsInPassage(pack, p)) {
+          found.putIfAbsent(hit.concept.id, () => hit.concept);
+        }
+      }
+      matched = found.values.toList();
+    } else {
+      final opened = <Pack>[for (final id in targetIds) await library.open(id)];
+      scopedPacks = opened;
+      corpusProfile = concordance.profileCorpus(opened);
+      if (opened.length == 1 && ref.isEmpty) {
+        profile = concordance.profileWork(opened.first);
+      }
+      final byId = {for (final c in concordance.concepts) c.id: c};
+      matched = [for (final e in corpusProfile.entries) ?byId[e.conceptId]];
     }
-    matched = found.values.toList();
     if (query.isNotEmpty) {
       final qIds = {for (final c in concordance.lookup(query)) c.id};
       matched = [
@@ -1735,13 +1946,23 @@ Future<Json> _terms(Library library, Json a) async {
   for (final c in matched) {
     final langs = language.isNotEmpty ? {language} : {for (final e in c.expressions) e.language};
     final packs = <Pack>[];
-    for (final info in library.packs) {
-      if (info.references == 'lexicon') continue;
-      final matches =
-          langs.any((l) => servesLanguage(info.language, l)) ||
-          (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
-      if (!matches) continue;
-      packs.add(await library.open(info.id));
+    if (scopedPacks != null) {
+      for (final pack in scopedPacks) {
+        final matches =
+            langs.any((l) => servesLanguage(pack.info.language, l)) ||
+            (pack.info.language.startsWith('jrb') &&
+                (langs.contains('ar') || langs.contains('he')));
+        if (matches) packs.add(pack);
+      }
+    } else {
+      for (final info in library.packs) {
+        if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
+        final matches =
+            langs.any((l) => servesLanguage(info.language, l)) ||
+            (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
+        if (!matches) continue;
+        packs.add(await library.open(info.id));
+      }
     }
     final attestations = concordance.extractAttestations(packs, c);
     final exprs = language.isEmpty ? c.expressions : c.forLanguage(language);
@@ -1765,15 +1986,22 @@ Future<Json> _terms(Library library, Json a) async {
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
-  final exportProfileTsv =
-      profile != null && query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
+  final noSubFilter = query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
+  final exportCorpusTsv = corpusProfile != null && noSubFilter;
+  final exportProfileTsv = !exportCorpusTsv && profile != null && noSubFilter;
   return {
     'concepts': concepts,
     'domains': concordance.domains,
     'languages': concordance.languages,
+    if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+    if (corpusProfile != null) 'corpusProfile': corpusProfile.toJson(),
     if (profile != null) 'profile': profile.toJson(),
     if (format == 'tsv')
-      'tsv': exportProfileTsv ? exportWorkProfileTsv(profile) : exportTermsTsv(filteredForExport),
+      'tsv': exportCorpusTsv
+          ? exportCorpusProfileTsv(corpusProfile)
+          : exportProfileTsv
+          ? exportWorkProfileTsv(profile)
+          : exportTermsTsv(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
@@ -2260,8 +2488,25 @@ Future<Json> _marksEvidence(Library library, Json a) async {
   };
 }
 
+List<PackInfo> _permittedPacks(Library library) => isMcpStoreMode()
+    ? [
+        for (final p in library.packs)
+          if (p.licence.availableInCorpus(forStore: true)) p,
+      ]
+    : library.packs;
+
+bool _isLocalFilesystemPath(String value) =>
+    value.startsWith('file://') ||
+    value.startsWith('/') ||
+    RegExp(r'^[A-Za-z]:[\\/]').hasMatch(value);
+
 Future<Json> _citation(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
+  if (isMcpStoreMode() && !pack.info.licence.availableInCorpus(forStore: true)) {
+    throw UserError(
+      'Edition "${pack.info.id}" is not permitted in store/MCP scope (${pack.info.licence.id}).',
+    );
+  }
   final startRef = (a['ref'] as String? ?? '').trim();
   final endRef = (a['end_ref'] as String? ?? '').trim();
   final startMatches = pack.resolve(startRef);
@@ -2295,7 +2540,7 @@ Future<Json> _citation(Library library, Json a) async {
   final nativeTitle = (a['native_title'] as String?)?.trim();
   final transliteratedTitle = (a['transliterated_title'] as String?)?.trim();
   final citation = EditionCitation.passages(pack, first, last);
-  return {
+  final out = <String, Object?>{
     ...citation.toJson(
       nativeTitle: (nativeTitle == null || nativeTitle.isEmpty) ? null : nativeTitle,
       transliteratedTitle: (transliteratedTitle == null || transliteratedTitle.isEmpty)
@@ -2304,6 +2549,12 @@ Future<Json> _citation(Library library, Json a) async {
     ),
     'selectedStyle': ?selectedStyle,
   };
+  if (isMcpRequest() &&
+      out['source'] is String &&
+      _isLocalFilesystemPath(out['source'] as String)) {
+    out.remove('source');
+  }
+  return out;
 }
 
 List<String> _csvList(Object? raw) => [
@@ -2313,6 +2564,7 @@ List<String> _csvList(Object? raw) => [
 ];
 
 SearchScope _buildScopeFromArgs(Library library, Json a, {required String name}) {
+  final permitted = _permittedPacks(library);
   final editions = _csvList(a['editions']);
   final excluded = _csvList(a['excluded']);
   final facets = SearchScopeFacets(
@@ -2332,29 +2584,46 @@ SearchScope _buildScopeFromArgs(Library library, Json a, {required String name})
     editionIds: editions,
     excludedIds: excluded,
     facets: facets,
-    pinnedRevisions: SearchScope.snapshotRevisions(editions, library.packs),
+    pinnedRevisions: SearchScope.snapshotRevisions(editions, permitted),
   );
 }
 
 /// Resolves a `scope:<id|name|facet-expr>` reference against [library].
 ResolvedSearchScope _resolveScopeSpec(Library library, String rawSpec) {
+  final permitted = _permittedPacks(library);
   final body = rawSpec.substring('scope:'.length).trim();
   if (body.isEmpty) {
     throw UserError('Specify a scope name or facet expression after "scope:"');
   }
   if (library is SearchScopeLibrary) {
     final saved = library.searchScopes.scopeById(body) ?? library.searchScopes.scopeByName(body);
-    if (saved != null) return saved.resolve(library.packs);
+    if (saved != null) return saved.resolve(permitted);
   }
   if (body.contains(':')) {
     final inline = SearchScopeStore.parseInlineExpression(body, name: body);
-    return inline.resolve(library.packs);
+    return inline.resolve(permitted);
   }
   throw UserError('No saved search scope "$body"');
 }
 
+const _privateHistoryScopeActions = {
+  'history',
+  'clear_history',
+  'pause_history',
+  'resume_history',
+  'star',
+};
+
 Future<Json> _searchScopes(Library library, Json a) async {
   final action = (a['action'] as String? ?? 'list').trim().toLowerCase();
+  if (isMcpRequest() &&
+      !isMcpPrivateHistoryAllowed() &&
+      _privateHistoryScopeActions.contains(action)) {
+    throw UserError(
+      'Private local search history is not exposed over MCP; only permitted scope metadata is shared.',
+    );
+  }
+  final permitted = _permittedPacks(library);
   final store = library is SearchScopeLibrary ? library.searchScopes : SearchScopeStore();
   Future<void> persist() async {
     if (library is SearchScopeLibrary) await library.saveSearchScopes();
@@ -2363,10 +2632,10 @@ Future<Json> _searchScopes(Library library, Json a) async {
   switch (action) {
     case 'list':
       return {
-        'historyEnabled': store.historyEnabled,
+        if (!isMcpRequest() || isMcpPrivateHistoryAllowed()) 'historyEnabled': store.historyEnabled,
         'scopes': [
           for (final s in store.scopes) ...[
-            {...s.toJson(), ...s.resolve(library.packs).toJson()},
+            {...s.toJson(), ...s.resolve(permitted).toJson()},
           ],
         ],
       };
@@ -2376,7 +2645,7 @@ Future<Json> _searchScopes(Library library, Json a) async {
       if (name.isEmpty) throw UserError('Missing "name" for saving a search scope');
       final scope = store.upsertScope(_buildScopeFromArgs(library, a, name: name));
       await persist();
-      final resolved = scope.resolve(library.packs);
+      final resolved = scope.resolve(permitted);
       return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
 
     case 'delete':
@@ -2411,7 +2680,7 @@ Future<Json> _searchScopes(Library library, Json a) async {
       } else {
         throw UserError('Specify "name" of a saved scope or facet/edition filters to preview');
       }
-      final resolved = scope.resolve(library.packs);
+      final resolved = scope.resolve(permitted);
       return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
 
     case 'history':
@@ -2536,4 +2805,351 @@ Future<Json> _arabicNames(Library library, Json a) async {
     'matches': [for (final m in matches) m.toJson()],
     'evidenceNotice': ArabicNameMatch.nonVerdictNotice,
   };
+}
+
+Future<Json> _searchExport(Library library, Json a) async {
+  final rawText = (a['text'] as String).trim();
+  final rawQuery = (a['query'] as String).trim();
+  if (rawQuery.isEmpty) throw UserError('Missing "query"');
+  final format = (a['format'] as String? ?? 'tsv').trim().toLowerCase();
+  if (!const {'tsv', 'json', 'xlsx_base64'}.contains(format)) {
+    throw UserError('Unknown format "$format": use tsv, json, or xlsx_base64');
+  }
+  final limit = (a['limit'] as int? ?? 200).clamp(1, 2000);
+  final contextTokens = (a['context'] as int? ?? 8).clamp(0, 30);
+  final cliticAware = (a['clitic_aware'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+
+  final effectiveQuery = cliticAware && !rawQuery.contains(':') && !rawQuery.contains('"')
+      ? GuidedQuerySpec(
+          terms: [
+            for (final tok in rawQuery.split(RegExp(r'\s+')))
+              if (tok.isNotEmpty) GuidedQueryTerm(alternatives: [tok], cliticAware: true),
+          ],
+        ).buildQueryString()
+      : rawQuery;
+
+  final Query query;
+  try {
+    query = Query.parse(effectiveQuery);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+
+  final List<String> ids;
+  String? scopeSummary;
+  final warnings = <String>[];
+  if (rawText.startsWith('scope:')) {
+    final resolved = _resolveScopeSpec(library, rawText);
+    ids = resolved.matchedIds;
+    scopeSummary = '${resolved.scope.name} (${resolved.scope.id})';
+    if (resolved.missingIds.isNotEmpty) {
+      warnings.add('Missing scope edition(s): ${resolved.missingIds.join(', ')}');
+    }
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    ids = wanted.contains('all')
+        ? _readable(library)
+        : [for (final w in wanted) ...await _installedTexts(library, w)];
+    scopeSummary = wanted.contains('all') ? 'All installed texts' : ids.join(', ');
+  }
+
+  final results = <(Pack, List<Hit>)>[];
+  for (final id in ids) {
+    final pack = await openOnce(library, id);
+    final missingLayers = [
+      for (final l in query.layers)
+        if (!pack.queryLayers.contains(l)) l,
+    ];
+    if (missingLayers.isNotEmpty) {
+      warnings.add('Skipped $id: missing layer(s) ${missingLayers.join(', ')}');
+      continue;
+    }
+    final hits = query.run(pack);
+    if (hits.isNotEmpty) results.add((pack, hits));
+  }
+
+  final bundle = buildSearchResultExport(
+    results,
+    query: effectiveQuery,
+    maxRows: limit,
+    contextTokens: contextTokens,
+    scopeSummary: scopeSummary,
+    warnings: warnings,
+  );
+  return {
+    'format': format,
+    ...bundle.toJson(),
+    if (format == 'tsv') 'tsv': exportSearchResultsTsv(bundle),
+    if (format == 'xlsx_base64') 'xlsxBase64': base64Encode(exportSearchResultsXlsx(bundle)),
+  };
+}
+
+List<VariantQueryTerm> _parseVariantSlots(
+  String raw, {
+  required VariantTermLayer layer,
+  required VariantTermRequirement requirement,
+  required bool cliticAware,
+}) => [
+  for (final slot in raw.split(';'))
+    if (slot.trim().isNotEmpty)
+      VariantQueryTerm(
+        alternatives: [
+          for (final alt in slot.split('|'))
+            if (alt.trim().isNotEmpty) alt.trim(),
+        ],
+        layer: layer,
+        requirement: requirement,
+        cliticAware: cliticAware,
+      ),
+];
+
+Future<Json> _variantPassages(Library library, Json a) async {
+  final rawText = (a['text'] as String).trim();
+  final reqRaw = (a['required'] as String? ?? '').trim();
+  final optRaw = (a['optional'] as String? ?? '').trim();
+  if (reqRaw.isEmpty && optRaw.isEmpty) {
+    throw UserError('Specify at least one term in "required" or "optional"');
+  }
+  final layerRaw = (a['layer'] as String? ?? 'surface').trim().toLowerCase();
+  final layer = switch (layerRaw) {
+    '' || 'surface' => VariantTermLayer.surface,
+    'lemma' => VariantTermLayer.lemma,
+    'root' => VariantTermLayer.root,
+    _ => throw UserError('Unknown layer "$layerRaw": use surface, lemma, or root'),
+  };
+  final orderRaw = (a['order'] as String? ?? 'unordered').trim().toLowerCase();
+  final order = switch (orderRaw) {
+    '' || 'unordered' => VariantOrderConstraint.unordered,
+    'ordered' => VariantOrderConstraint.ordered,
+    _ => throw UserError('Unknown order "$orderRaw": use unordered or ordered'),
+  };
+  final minCovPct = (a['min_coverage'] as int? ?? 60).clamp(0, 100);
+  final window = (a['window'] as int? ?? 25).clamp(1, 200);
+  final limit = (a['limit'] as int? ?? 20).clamp(1, 200);
+  final cliticAware = (a['clitic_aware'] as String? ?? 'yes').trim().toLowerCase() == 'yes';
+  final crossPassage = (a['cross_passage'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+
+  final terms = [
+    ..._parseVariantSlots(
+      reqRaw,
+      layer: layer,
+      requirement: VariantTermRequirement.required,
+      cliticAware: cliticAware,
+    ),
+    ..._parseVariantSlots(
+      optRaw,
+      layer: layer,
+      requirement: VariantTermRequirement.optional,
+      cliticAware: cliticAware,
+    ),
+  ];
+  if (terms.isEmpty) {
+    throw UserError('Specify at least one non-empty term in "required" or "optional"');
+  }
+
+  final List<String> ids;
+  if (rawText.startsWith('scope:')) {
+    ids = _resolveScopeSpec(library, rawText).matchedIds;
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    ids = wanted.contains('all')
+        ? _readable(library)
+        : [for (final w in wanted) ...await _installedTexts(library, w)];
+  }
+  final packs = <Pack>[for (final id in ids) await openOnce(library, id)];
+  final report = searchVariantPassages(
+    packs,
+    VariantPassageQuery(
+      terms: terms,
+      minCoverage: minCovPct / 100.0,
+      windowTokens: window,
+      order: order,
+      allowCrossPassage: crossPassage,
+      limit: limit,
+    ),
+  );
+  return report.toJson();
+}
+
+Future<Json> _dossier(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final authorQuery = (a['author'] as String? ?? '').trim();
+  if (textId.isEmpty && authorQuery.isEmpty) {
+    throw UserError('Specify "text" and/or "author": folio dossier --text=<id> --author=<name>');
+  }
+
+  EditionDossier? editionDossier;
+  String? resolvedAuthor = authorQuery.isEmpty ? null : authorQuery;
+
+  if (textId.isNotEmpty) {
+    final pack = await openOnce(library, textId);
+    editionDossier = buildEditionDossier(pack.info, pack: pack);
+    if (resolvedAuthor == null && (pack.info.author?.trim().isNotEmpty ?? false)) {
+      resolvedAuthor = pack.info.author!.trim();
+    }
+  }
+
+  AuthorDossier? authorDossier;
+  if (resolvedAuthor != null && resolvedAuthor.isNotEmpty) {
+    final targetRecord = isAmbiguousShortAuthorName(resolvedAuthor)
+        ? null
+        : lookupScholarlyAuthor(resolvedAuthor);
+    final targetKey = plainName(resolvedAuthor);
+    final matchingInfos = <PackInfo>[];
+    final opened = <String, Pack>{};
+    for (final info in library.packs) {
+      final rawAuthor = (info.author ?? '').trim();
+      if (rawAuthor.isEmpty) continue;
+      final rec = isAmbiguousShortAuthorName(rawAuthor) ? null : lookupScholarlyAuthor(rawAuthor);
+      final matches =
+          (targetRecord != null && rec != null && rec.id == targetRecord.id) ||
+          plainName(rawAuthor) == targetKey;
+      if (!matches) continue;
+      matchingInfos.add(info);
+      opened[info.id] = await openOnce(library, info.id);
+    }
+    authorDossier = buildAuthorDossier(
+      authorName: resolvedAuthor,
+      editions: matchingInfos,
+      installedPacks: opened,
+    );
+  }
+
+  return {
+    if (editionDossier != null) 'editionDossier': editionDossier.toJson(),
+    if (authorDossier != null) 'authorDossier': authorDossier.toJson(),
+  };
+}
+
+Future<Json> _reconcileCorpus(Library library, Json a) async {
+  final rawJson = (a['manifest_json'] as String? ?? '').trim();
+  if (rawJson.isEmpty) {
+    throw UserError('Specify "manifest_json" with a JSON array of candidate records.');
+  }
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(rawJson);
+  } on FormatException catch (e) {
+    throw UserError('Invalid manifest_json: ${e.message}');
+  }
+  if (decoded is! List) {
+    throw UserError('manifest_json must be a JSON array of candidate objects.');
+  }
+
+  final forStoreRaw = (a['for_store'] as String? ?? 'no').trim().toLowerCase();
+  if (!const {'yes', 'no'}.contains(forStoreRaw)) {
+    throw UserError('Unknown for_store "$forStoreRaw": use yes or no');
+  }
+  final forStore = forStoreRaw == 'yes' || isMcpStoreMode();
+
+  final format = (a['format'] as String? ?? 'json').trim().toLowerCase();
+  if (!const {'json', 'tsv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use json or tsv');
+  }
+
+  String? str(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is String) {
+      final t = v.trim();
+      return t.isEmpty ? null : t;
+    }
+    return null;
+  }
+
+  bool? flag(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is bool) return v;
+    if (v is String) {
+      final lower = v.trim().toLowerCase();
+      if (lower == 'true' || lower == 'yes') return true;
+      if (lower == 'false' || lower == 'no') return false;
+    }
+    return null;
+  }
+
+  int? whole(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is int) return v;
+    if (v is num) return v.toInt();
+    if (v is String) return int.tryParse(v.trim());
+    return null;
+  }
+
+  final candidates = <CorpusCandidateRecord>[];
+  for (var i = 0; i < decoded.length; i++) {
+    final item = decoded[i];
+    if (item is! Map) {
+      throw UserError('manifest_json[$i] must be a JSON object.');
+    }
+    final map = Map<String, Object?>.from(item);
+    final rightsMap = map['rights'] is Map ? Map<String, Object?>.from(map['rights']! as Map) : map;
+    final id = str(map, 'id') ?? 'candidate-${i + 1}';
+    final sourceName = str(map, 'sourceName', 'source_name') ?? 'external';
+    final title = str(map, 'title');
+    if (title == null) {
+      throw UserError('manifest_json[$i] is missing required "title".');
+    }
+    final language = str(map, 'language') ?? 'ar';
+    final kindRaw = (str(map, 'kind') ?? 'original').toLowerCase();
+    final kind =
+        CorpusWitnessKind.values.where((k) => k.name.toLowerCase() == kindRaw).firstOrNull ??
+        CorpusWitnessKind.original;
+    final compRaw = (str(map, 'completeness') ?? 'unknown').toLowerCase();
+    final completeness =
+        CorpusCompleteness.values.where((c) => c.name.toLowerCase() == compRaw).firstOrNull ??
+        CorpusCompleteness.unknown;
+
+    candidates.add(
+      CorpusCandidateRecord(
+        id: id,
+        sourceName: sourceName,
+        title: title,
+        language: language,
+        author: str(map, 'author'),
+        sourceId: str(map, 'sourceId', 'source_id'),
+        url: str(map, 'url'),
+        kind: kind,
+        completeness: completeness,
+        qualityNote: str(map, 'qualityNote', 'quality_note') ?? '',
+        rights: CorpusRightsAudit(
+          textLicence: str(rightsMap, 'textLicence', 'text_licence'),
+          annotationLicence: str(rightsMap, 'annotationLicence', 'annotation_licence'),
+          metadataLicence: str(rightsMap, 'metadataLicence', 'metadata_licence'),
+          attribution: str(rightsMap, 'attribution') ?? '',
+          sourceVersion: str(rightsMap, 'sourceVersion', 'source_version') ?? '',
+          sha256: str(rightsMap, 'sha256') ?? str(map, 'sha256'),
+          authorDeathYear: whole(rightsMap, 'authorDeathYear', 'author_death_year'),
+          discoveryReferenceOnly:
+              flag(rightsMap, 'discoveryReferenceOnly', 'discovery_reference_only') ?? false,
+          hasIndependentEditionClearance:
+              flag(
+                rightsMap,
+                'hasIndependentEditionClearance',
+                'has_independent_edition_clearance',
+              ) ??
+              true,
+        ),
+      ),
+    );
+  }
+
+  final held = <CorpusHeldRecord>[
+    for (final info in _permittedPacks(library))
+      CorpusHeldRecord(
+        id: info.id,
+        inventory: 'installed',
+        title: info.title,
+        language: info.language,
+        author: info.author,
+        sourceId: extractVerifiedSourceIds(info).firstOrNull?.value,
+        url: _isLocalFilesystemPath(info.source) ? null : info.source,
+        sha256: (info.revision?.startsWith('sha256:') ?? false)
+            ? info.revision!.substring(7)
+            : null,
+        licence: info.licence.id,
+      ),
+  ];
+
+  final report = reconcileCorpusManifest(candidates, held, forStore: forStore);
+  return {...report.toJson(), if (format == 'tsv') 'tsv': report.exportTsv()};
 }

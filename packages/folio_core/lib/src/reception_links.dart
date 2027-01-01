@@ -1073,6 +1073,150 @@ const List<ReceptionLink> pilotReceptionLinks = [
         'Śaṅkara’s Tarkapāda refutation of Buddhist Śūnyavāda and Vijñānavāda distinguishes Advaita Vedānta’s non-dual Brahman from Madhyamaka emptiness.',
     citation: 'Śaṅkara, Brahmasūtrabhāṣya II.2.28–32 (ed. J. L. Shastri)',
   ),
+  ReceptionLink(
+    id: 'rec-aristotle-poetics-matta-arabic',
+    sourceWorkId: 'work:aristotle/poetics',
+    targetWorkId: 'work:aristotle/poetics',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'syc',
+    targetLanguage: 'ar',
+    agent: 'Abū Bishr Mattā ibn Yūnus',
+    date: 'c. 932',
+    evidence:
+        'Baghdad Syriac-to-Arabic translation of Aristotle’s Poetics (Kitāb al-Shiʿr) preserved in BnF arabe 2346 and commented on by al-Fārābī, Ibn Sīnā, and Ibn Rushd.',
+    citation: 'Aristoteles Semitico-Latinus: Poetics (ed. J. Tkatsch, 1928–1932; D. Gutas, 2012)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-poetics-hermannus-latin',
+    sourceWorkId: 'work:aristotle/poetics',
+    targetWorkId: 'work:aristotle/poetics',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Hermannus Alemannus',
+    date: '1256',
+    evidence:
+        'Toledo Arabic-to-Latin translation of Ibn Rushd’s Middle Commentary on the Poetics, the principal medieval Latin access to Aristotle’s Poetics before Moerbeke.',
+    citation: 'Aristoteles Latinus XXXIII: De arte poetica (ed. L. Minio-Paluello, 1968)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-rhetoric-arabic',
+    sourceWorkId: 'work:aristotle/rhetoric',
+    targetWorkId: 'work:aristotle/rhetoric',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Early Abbasid translator (BnF arabe 2346)',
+    date: '9th c.',
+    evidence:
+        'Old Arabic translation of Aristotle’s Rhetoric (Kitāb al-Khaṭāba) transmitted inside the Baghdad Organon tradition.',
+    citation: 'M. C. Lyons, Aristotle’s Ars Rhetorica: The Arabic Version (Cambridge, 1982)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-de-caelo-ibn-bitriq-arabic',
+    sourceWorkId: 'work:aristotle/de-caelo',
+    targetWorkId: 'work:aristotle/de-caelo',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Yaḥyā ibn al-Biṭrīq',
+    date: 'early 9th c.',
+    evidence:
+        'Foundational Arabic translation of Aristotle’s De caelo (Kitāb al-Samāʾ wa-l-ʿālam), later revised by Ḥunayn ibn Isḥāq and rendered into Latin by Gerard of Cremona.',
+    citation: 'G. Endress, Die arabischen Übersetzungen von Aristoteles’ Schrift De Caelo (1966)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-de-caelo-gerard-latin',
+    sourceWorkId: 'work:aristotle/de-caelo',
+    targetWorkId: 'work:aristotle/de-caelo',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Gerard of Cremona',
+    date: 'c. 1170',
+    evidence:
+        'Toledo Arabic-to-Latin translation of De caelo et mundo, standard in 13th-century Paris natural philosophy prior to Moerbeke.',
+    citation: 'I. Opelt, “Zur Übersetzungstechnik des Gerhard von Cremona”, Glotta 38 (1959)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-gc-ishaq-arabic',
+    sourceWorkId: 'work:aristotle/de-generatione-et-corruptione',
+    targetWorkId: 'work:aristotle/de-generatione-et-corruptione',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'syc',
+    targetLanguage: 'ar',
+    agent: 'Isḥāq ibn Ḥunayn',
+    date: 'late 9th c.',
+    evidence:
+        'Arabic translation of De generatione et corruptione (Kitāb al-Kawn wa-l-fasād), underlying Ibn Rushd’s Middle Commentary and its Hebrew/Latin versions.',
+    citation:
+        'H. Eichner, Averroes’ Mittlerer Kommentar zu Aristoteles’ De generatione et corruptione (2005)',
+  ),
+  ReceptionLink(
+    id: 'rec-plato-sophist-plotinus-enneads',
+    sourceWorkId: 'work:plato/sophist',
+    targetWorkId: 'work:plotinus/enneads',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'grc',
+    agent: 'Plotinus',
+    date: 'c. 263–268',
+    sourceRef: 'Sophist 254d–259e',
+    targetRef: 'Enn. VI.2',
+    evidence:
+        'Plotinus adopts Plato’s five megista genē from the Sophist (being, rest, motion, sameness, difference) as the primary genera of the intelligible world.',
+    citation: 'Plotinus, Enneads VI.2.7–8 (ed. P. Henry & H.-R. Schwyzer)',
+  ),
+  ReceptionLink(
+    id: 'rec-maimonides-millot-moses-ibn-tibbon',
+    sourceWorkId: 'work:maimonides/millot-ha-higgayon',
+    targetWorkId: 'work:maimonides/millot-ha-higgayon',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'jrb',
+    targetLanguage: 'he',
+    agent: 'Moses ibn Tibbon',
+    date: '1254',
+    evidence:
+        'Standard medieval Hebrew translation of Maimonides’s Treatise on the Art of Logic (Millot ha-Higgayon), shaping Hebrew philosophical terminology across Europe.',
+    citation: 'I. Efros, Maimonides’ Treatise on Logic (Makālah fi-Ṣināʿat al-Manṭik) (AAJR, 1938)',
+  ),
+  ReceptionLink(
+    id: 'rec-leibniz-theodicee-kant-krv',
+    sourceWorkId: 'work:leibniz/theodicee',
+    targetWorkId: 'work:kant/kritik-der-reinen-vernunft',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'fr',
+    targetLanguage: 'de',
+    agent: 'Immanuel Kant',
+    date: '1781',
+    targetRef: 'A260/B316–A292/B349',
+    evidence:
+        'Kant’s Amphiboly of Concepts of Reflection and subsequent essay Über das Mißlingen aller philosophischen Versuche in der Theodicee (1791) critically reassess Leibnizian optimism and principle of sufficient reason.',
+    citation: 'I. Kant, Kritik der reinen Vernunft (1781); AA VIII, pp. 253–271',
+  ),
+  ReceptionLink(
+    id: 'rec-kant-krv-hegel-logik',
+    sourceWorkId: 'work:kant/kritik-der-reinen-vernunft',
+    targetWorkId: 'work:hegel/wissenschaft-der-logik',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    agent: 'G. W. F. Hegel',
+    date: '1812–1816',
+    evidence:
+        'Hegel’s Science of Logic systematically transforms Kant’s transcendental logic, antinomies, and categories into a dialectical ontology of Being, Essence, and Concept.',
+    citation: 'G. W. F. Hegel, Wissenschaft der Logik (GW 11–12, 1812–1816)',
+  ),
 ];
 
 /// Terminological bridge across the languages of a work’s reception chain
@@ -1247,6 +1391,29 @@ class ReceptionGraph {
       links: chain,
       concepts: matched,
     );
+  }
+
+  /// Resolves the canonical `SCH-04` works cited in [concept.loci] and returns
+  /// reviewed `SCH-10` translation and reception links touching those works
+  /// (`SCH-03 × SCH-04 × SCH-10`).
+  List<ReceptionLink> linksForConcept(
+    TermConcept concept, {
+    bool onlyReviewed = true,
+    int limit = 12,
+  }) {
+    final seenLinkIds = <String>{};
+    final out = <ReceptionLink>[];
+    for (final locus in concept.loci) {
+      final workId = resolveLocusWorkId(locus);
+      if (workId == null) continue;
+      for (final link in forWork(workId, onlyReviewed: onlyReviewed)) {
+        if (seenLinkIds.add(link.id)) {
+          out.add(link);
+          if (out.length >= limit) return out;
+        }
+      }
+    }
+    return out;
   }
 
   /// Directional base-work ↔ derivative ↔ translation view for [workId]
@@ -1509,4 +1676,215 @@ class WorkRelationView {
     'matchedInstalledIds': installedIds(),
     'scopeDisclaimer': scopeDisclaimer,
   };
+}
+
+final List<(RegExp, String)> _locusWorkPatterns = [
+  (
+    RegExp(r'\bLong\s+Commentary\s+on\s+De\s+anima\b', caseSensitive: false),
+    'work:ibn-rushd/long-commentary-de-anima',
+  ),
+  (RegExp(r'\bDe\s+an(?:ima|\.)|\bDA\b', caseSensitive: false), 'work:aristotle/de-anima'),
+  (RegExp(r'\bMetaph(?:\.|ysics|ysica)\b', caseSensitive: false), 'work:aristotle/metaphysics'),
+  (
+    RegExp(r'\b(?:EN|NE|Nicomachean\s+Ethics|Eth\.\s*Nic\.)\b', caseSensitive: false),
+    'work:aristotle/nicomachean-ethics',
+  ),
+  (RegExp(r'\bCat(?:\.|egories|egoriae)\b', caseSensitive: false), 'work:aristotle/categories'),
+  (RegExp(r'\bPhys(?:\.|ics|ica)\b', caseSensitive: false), 'work:aristotle/physics'),
+  (RegExp(r'\bPol(?:\.|itics|itica)\b', caseSensitive: false), 'work:aristotle/politics'),
+  (RegExp(r'\bPoet(?:\.|ics|ica)\b', caseSensitive: false), 'work:aristotle/poetics'),
+  (RegExp(r'\bRhet(?:\.|oric|orica)\b', caseSensitive: false), 'work:aristotle/rhetoric'),
+  (RegExp(r'\bTop(?:\.|ics|ica)\b', caseSensitive: false), 'work:aristotle/topics'),
+  (RegExp(r'\bDe\s+caelo\b', caseSensitive: false), 'work:aristotle/de-caelo'),
+  (
+    RegExp(r'\bDe\s+gen(?:\.|eratione)\s+et\s+corr', caseSensitive: false),
+    'work:aristotle/de-generatione-et-corruptione',
+  ),
+  (
+    RegExp(r'\bAn\.\s*Post\.|\bPosterior\s+Analytics\b', caseSensitive: false),
+    'work:aristotle/posterior-analytics',
+  ),
+  (
+    RegExp(r'\bAn\.\s*Pr\.|\bPrior\s+Analytics\b', caseSensitive: false),
+    'work:aristotle/prior-analytics',
+  ),
+  (
+    RegExp(r'\bDe\s+int(?:\.|erpretatione)\b', caseSensitive: false),
+    'work:aristotle/de-interpretatione',
+  ),
+  (
+    RegExp(r'\bResp(?:\.|ublic|ublica)\b|\bPlato,\s*Rep\.', caseSensitive: false),
+    'work:plato/republic',
+  ),
+  (RegExp(r'\bTim(?:\.|aeus)\b', caseSensitive: false), 'work:plato/timaeus'),
+  (RegExp(r'\bPhaedo\b|\bPhd\.', caseSensitive: false), 'work:plato/phaedo'),
+  (RegExp(r'\bPhaedr(?:\.|us)\b', caseSensitive: false), 'work:plato/phaedrus'),
+  (RegExp(r'\bPlato,\s*Soph(?:\.|ist|ista)\b', caseSensitive: false), 'work:plato/sophist'),
+  (RegExp(r'\bPlato,\s*Meno\b', caseSensitive: false), 'work:plato/meno'),
+  (RegExp(r'\bSymp(?:\.|osium)\b', caseSensitive: false), 'work:plato/symposium'),
+  (RegExp(r'\bParm(?:\.|enides)\b', caseSensitive: false), 'work:plato/parmenides'),
+  (RegExp(r'\bTheaet(?:\.|etus)\b|\bTht\.', caseSensitive: false), 'work:plato/theaetetus'),
+  (RegExp(r'\bPlato,\s*Laws\b', caseSensitive: false), 'work:plato/laws'),
+  (RegExp(r'\bIsagoge\b|\bIsag\.', caseSensitive: false), 'work:porphyry/isagoge'),
+  (RegExp(r'\bEnn(?:\.|eads)\b', caseSensitive: false), 'work:plotinus/enneads'),
+  (
+    RegExp(
+      r'\bElements\s+of\s+Theology\b|\bElem\.\s*Theol\.|\bProclus,\s*ET\b',
+      caseSensitive: false,
+    ),
+    'work:proclus/elements-of-theology',
+  ),
+  (
+    RegExp(r'\bDe\s+div(?:inis)?\.?\s+nom', caseSensitive: false),
+    'work:pseudo-dionysius/de-divinis-nominibus',
+  ),
+  (RegExp(r'\bDe\s+officiis\b|\bCic\.\s*Off\.', caseSensitive: false), 'work:cicero/de-officiis'),
+  (RegExp(r'\bTusc(?:\.|ulanae)\b', caseSensitive: false), 'work:cicero/tusculanae-disputationes'),
+  (RegExp(r'\bEnchiridion\b', caseSensitive: false), 'work:epictetus/enchiridion'),
+  (RegExp(r'\bMarcus\s+Aurelius,\s*Med', caseSensitive: false), 'work:marcus-aurelius/meditations'),
+  (RegExp(r'\bConsolatio\b', caseSensitive: false), 'work:boethius/consolatio-philosophiae'),
+  (
+    RegExp(r'\bOn\s+First\s+Philosophy\b', caseSensitive: false),
+    'work:al-kindi/on-first-philosophy',
+  ),
+  (RegExp(r'\bVirtuous\s+City\b', caseSensitive: false), 'work:al-farabi/virtuous-city'),
+  (RegExp(r'\bOn\s+the\s+Intellect\b', caseSensitive: false), 'work:al-farabi/on-the-intellect'),
+  (
+    RegExp(
+      r'\bShif[āa]ʾ?(?=$|[\s,.)])|\bIl[āa]hiyy[āa]t\b|\bIbn\s+S[īi]n[āa],\s*(?:al-Sam[āa]ʿ|al-Maq[ūu]l[āa]t|Kit[āa]b\s+al-Nafs|al-Burh[āa]n)',
+      caseSensitive: false,
+    ),
+    'work:ibn-sina/kitab-al-shifa',
+  ),
+  (RegExp(r'\bNaj[āa]t\b', caseSensitive: false), 'work:ibn-sina/kitab-al-najat'),
+  (RegExp(r'\bIsh[āa]r[āa]t\b', caseSensitive: false), 'work:ibn-sina/al-isharat-wa-l-tanbihat'),
+  (
+    RegExp(
+      r'\bTah[āa]fut\s+al-fal[āa]sifa\b|\bAl-(?:Gh|Ġ)az[āa]l[īi],\s*Tah[āa]fut\b',
+      caseSensitive: false,
+    ),
+    'work:al-ghazali/tahafut-al-falasifa',
+  ),
+  (RegExp(r'\bMunqidh\b', caseSensitive: false), 'work:al-ghazali/al-munqidh-min-al-dalal'),
+  (
+    RegExp(r'\bI[ḥh]y[āa]ʾ?(?=$|[\s,.)])', caseSensitive: false),
+    'work:al-ghazali/ihya-ulum-al-din',
+  ),
+  (
+    RegExp(r'\bTah[āa]fut\s+al-tah[āa]fut\b', caseSensitive: false),
+    'work:ibn-rushd/tahafut-al-tahafut',
+  ),
+  (RegExp(r'\bFa[ṣs]l\s+al-maq[āa]l\b', caseSensitive: false), 'work:ibn-rushd/fasl-al-maqal'),
+  (RegExp(r'\bFons\s+vitae\b', caseSensitive: false), 'work:solomon-ibn-gabirol/fons-vitae'),
+  (
+    RegExp(r'(?:^|[\s,(])[ḤH]ikmat\s+al-ishr[āa]q\b', caseSensitive: false),
+    'work:suhrawardi/hikmat-al-ishraq',
+  ),
+  (RegExp(r'\bFu[ṣs][ūu][ṣs](?=$|[\s,.)])', caseSensitive: false), 'work:ibn-arabi/fusus-al-hikam'),
+  (RegExp(r'\bAsf[āa]r\b', caseSensitive: false), 'work:mulla-sadra/al-asfar-al-arbaa'),
+  (RegExp(r'\bMuqaddima\b', caseSensitive: false), 'work:ibn-khaldun/muqaddima'),
+  (RegExp(r'\bGuide\b|\bMoreh\b', caseSensitive: false), 'work:maimonides/guide-for-the-perplexed'),
+  (RegExp(r'\bMishneh\s+Torah\b', caseSensitive: false), 'work:maimonides/mishneh-torah'),
+  (RegExp(r'\bMillot\s+ha-Higgayon\b', caseSensitive: false), 'work:maimonides/millot-ha-higgayon'),
+  (
+    RegExp(r'\bAm[āa]n[āa]t\b|\bEmunot\b', caseSensitive: false),
+    'work:saadia-gaon/kitab-al-amanat-wa-l-itiqadat',
+  ),
+  (RegExp(r'\bKuzari\b', caseSensitive: false), 'work:judah-halevi/kuzari'),
+  (RegExp(r'\bOr\s+ha-Shem\b', caseSensitive: false), 'work:hasdai-crescas/or-hashem'),
+  (RegExp(r'\bMil[ḥh]amot\s+ha-Shem\b', caseSensitive: false), 'work:gersonides/milhamot-hashem'),
+  (RegExp(r'\bConf(?:\.|essiones)\b', caseSensitive: false), 'work:augustine/confessiones'),
+  (RegExp(r'\bDe\s+civ(?:itate)?\s+Dei\b', caseSensitive: false), 'work:augustine/de-civitate-dei'),
+  (RegExp(r'\bDe\s+Trin(?:itate)?\b', caseSensitive: false), 'work:augustine/de-trinitate'),
+  (RegExp(r'\bProslogion\b', caseSensitive: false), 'work:anselm-of-canterbury/proslogion'),
+  (
+    RegExp(r'\bST\b|\bSumma\s+theologiae\b', caseSensitive: false),
+    'work:thomas-aquinas/summa-theologiae',
+  ),
+  (
+    RegExp(r'\bSCG\b|\bSumma\s+contra\s+Gentiles\b', caseSensitive: false),
+    'work:thomas-aquinas/summa-contra-gentiles',
+  ),
+  (
+    RegExp(r'\bDe\s+ente\s+et\s+essentia\b', caseSensitive: false),
+    'work:thomas-aquinas/de-ente-et-essentia',
+  ),
+  (RegExp(r'\bOrdinatio\b', caseSensitive: false), 'work:john-duns-scotus/ordinatio'),
+  (RegExp(r'\bSumma\s+logicae\b', caseSensitive: false), 'work:william-of-ockham/summa-logicae'),
+  (
+    RegExp(r'\bDe\s+docta\s+ignorantia\b', caseSensitive: false),
+    'work:nicholas-of-cusa/de-docta-ignorantia',
+  ),
+  (RegExp(r'\bYogas[ūu]tra\b', caseSensitive: false), 'work:patanjali/yogasutra'),
+  (RegExp(r'\bBuddhacarita\b', caseSensitive: false), 'work:asvaghosa/buddhacarita'),
+  (
+    RegExp(r'\bM[ūu]lamadhyamakak[āa]rik[āa]\b|\bMMK\b', caseSensitive: false),
+    'work:nagarjuna/mulamadhyamakakarika',
+  ),
+  (
+    RegExp(r'\bPram[āa][ṇn]av[āa]rttika\b', caseSensitive: false),
+    'work:dharmakirti/pramanavarttika',
+  ),
+  (
+    RegExp(r'\bBSB\b|\bBrahmas[ūu]trabh[āa][ṣs]ya\b', caseSensitive: false),
+    'work:shankara/brahmasutrabhashya',
+  ),
+  (RegExp(r'\bMeditationes\b', caseSensitive: false), 'work:descartes/meditationes'),
+  (RegExp(r'\bSpinoza,\s*(?:Ethica|Eth\.|Ep\.)\b', caseSensitive: false), 'work:spinoza/ethica'),
+  (
+    RegExp(r'\bSpinoza,\s*TTP\b', caseSensitive: false),
+    'work:spinoza/tractatus-theologico-politicus',
+  ),
+  (RegExp(r'\bMonadologie\b', caseSensitive: false), 'work:leibniz/monadologie'),
+  (RegExp(r'\bTh[ée]odic[ée]e\b', caseSensitive: false), 'work:leibniz/theodicee'),
+  (RegExp(r'\bHobbes,\s*Leviathan\b', caseSensitive: false), 'work:thomas-hobbes/leviathan'),
+  (
+    RegExp(r'\bLocke,\s*Essay\b', caseSensitive: false),
+    'work:john-locke/essay-concerning-human-understanding',
+  ),
+  (
+    RegExp(r'\bHume,\s*Treatise\b', caseSensitive: false),
+    'work:david-hume/treatise-of-human-nature',
+  ),
+  (
+    RegExp(r'\bRousseau,\s*(?:Du\s+contrat\s+social|Social\s+Contract)\b', caseSensitive: false),
+    'work:rousseau/social-contract',
+  ),
+  (
+    RegExp(r'\bKrV\b|\bKritik\s+der\s+reinen\s+Vernunft\b', caseSensitive: false),
+    'work:kant/kritik-der-reinen-vernunft',
+  ),
+  (
+    RegExp(r'\bKpV\b|\bKritik\s+der\s+praktischen\s+Vernunft\b', caseSensitive: false),
+    'work:kant/kritik-der-praktischen-vernunft',
+  ),
+  (
+    RegExp(r'\bKU\b|\bKritik\s+der\s+Urteilskraft\b', caseSensitive: false),
+    'work:kant/kritik-der-urteilskraft',
+  ),
+  (RegExp(r'\bGrundlegung\b', caseSensitive: false), 'work:kant/grundlegung'),
+  (
+    RegExp(r'\bPh[äa]nomenologie\b', caseSensitive: false),
+    'work:hegel/phaenomenologie-des-geistes',
+  ),
+  (
+    RegExp(r'\bWissenschaft\s+der\s+Logik\b', caseSensitive: false),
+    'work:hegel/wissenschaft-der-logik',
+  ),
+];
+
+/// Resolves a primary-source philosophical locus string (e.g. from
+/// `TermConcept.loci`, such as `'Aristotle, De anima III.5'`,
+/// `'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.5'`, `'Kant, KrV A248/B305'`) to a verified
+/// canonical `SCH-04` [ScholarlyWorkRecord.id], or `null` when unrecognized
+/// (`SCH-03 × SCH-04 × SCH-10`).
+String? resolveLocusWorkId(String locus) {
+  final trimmed = locus.trim();
+  if (trimmed.isEmpty) return null;
+  for (final (pattern, workId) in _locusWorkPatterns) {
+    if (pattern.hasMatch(trimmed)) {
+      return lookupScholarlyWork(workId)?.id;
+    }
+  }
+  return lookupScholarlyWork(trimmed)?.id;
 }
