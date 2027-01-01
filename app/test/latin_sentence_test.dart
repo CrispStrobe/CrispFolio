@@ -813,4 +813,28 @@ void main() {
     expect(find.text('Lux est.'), findsOneWidget);
     expect(models.inputs, hasLength(1));
   });
+
+  testWidgets('non-TEI structured Latin dictionaries offer clickable senses in sentence lookup', (
+    tester,
+  ) async {
+    const rammingerJsonl =
+        '{"id":"creo-1","headword":"creo","pos":"verb","senses":['
+        '{"definition":"erschaffen","attestations":["Deus creavit caelum."]},'
+        '{"definition":"ernennen"}'
+        ']}';
+    await _open(
+      tester,
+      _Offline(),
+      'creavit et creavit.',
+      0,
+      dictionary: importRammingerJsonl(rammingerJsonl, info('ramminger', 'la', 'lexicon')),
+    );
+    await tapVisible(tester, find.text('Glosses'));
+    await tapVisible(tester, find.byTooltip('Sentence dictionary'));
+    await tapVisible(tester, find.widgetWithText(CheckedPopupMenuItem<int>, 'Title of ramminger'));
+    await tapVisible(tester, find.byTooltip('Look up creavit in Title of ramminger').last);
+    expect(find.widgetWithText(TextButton, '· Deus creavit caelum.'), findsNothing);
+    await tapVisible(tester, find.text('2. ernennen'));
+    expect(find.text('Title of ramminger · creo · 2. ernennen'), findsOneWidget);
+  });
 }

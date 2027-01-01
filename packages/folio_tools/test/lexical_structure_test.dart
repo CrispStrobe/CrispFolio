@@ -703,4 +703,77 @@ void main() {
       expect(md, contains('reason, faculty of thought'));
     },
   );
+
+  test(
+    'Latin WordNet compound synsets expand cleanly across define, lexicon-search, and per-sense POS lexicon-senses',
+    () async {
+      const wnTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="lwn2-000001" n="lwn2-000001">
+          <form><orth xml:lang="la">creo</orth></form>
+          <sense><def>[noun] a king
+[verb] create or produce
+[verb] elect</def></sense>
+          <note>POS: noun, verb · Latin WordNet 2.0, CC BY-SA 4.0</note>
+        </entry>
+      </body></text></TEI>''';
+      final wnPack = Pack.open(
+        importTeiDictionary(wnTei, _info('latin-wordnet', 'la', 'lexicon')).pack.build(),
+      );
+      final record = lexicalEntryRecord(wnPack, 0);
+      expect(record.partOfSpeech, 'noun, verb');
+      expect(record.senses, hasLength(3));
+      expect(record.senses.map((s) => s.definition), [
+        '[noun] a king',
+        '[verb] create or produce',
+        '[verb] elect',
+      ]);
+
+      final lib = MemoryLibrary([wnPack]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      final search = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+
+      final defRes = await define(lib, {'word': 'creo', 'places': 'no'});
+      final defEntry = (defRes['entries'] as List).cast<Json>().single;
+      expect(defEntry['pos'], 'noun, verb');
+      expect(defEntry['senseCount'], 3);
+
+      final searchRes = await search(lib, {'query': 'cre*', 'pos': 'verb'});
+      expect(searchRes['total'], 1);
+
+      final verbHit = await searchSenses(lib, {'query': 'elect', 'pos': 'verb'});
+      expect(verbHit['total'], 1);
+      final hit = (verbHit['hits'] as List).cast<Json>().single;
+      expect(hit['pos'], 'verb');
+      expect((hit['sense'] as Map)['definition'], '[verb] elect');
+
+      // Per-sense POS filter must not leak [noun] synset when filtering by verb.
+      final wrongPos = await searchSenses(lib, {'query': 'king', 'pos': 'verb'});
+      expect(wrongPos['total'], 0);
+
+      final nounHit = await searchSenses(lib, {'query': 'king', 'pos': 'noun'});
+      expect(nounHit['total'], 1);
+      expect(((nounHit['hits'] as List).cast<Json>().single)['pos'], 'noun');
+    },
+  );
+
+  test(
+    'latinDictionaryArticles exposes selectable explicit senses for non-TEI structured Latin dictionaries',
+    () {
+      const rammingerJsonl =
+          '{"id":"creo-1","headword":"creo","pos":"verb","senses":['
+          '{"definition":"erschaffen, hervorbringen","attestations":["Deus creavit caelum."]},'
+          '{"definition":"wählen, ernennen"}'
+          ']}';
+      final ramminger = Pack.open(
+        importRammingerJsonl(rammingerJsonl, _info('ramminger', 'la', 'lexicon')).pack.build(),
+      );
+      final articles = latinDictionaryArticles(ramminger, ['creo']);
+      expect(articles, hasLength(1));
+      final defs = articles.single.lines.where((l) => l.definition).map((l) => l.text).toList();
+      final notes = articles.single.lines.where((l) => !l.definition).map((l) => l.text).toList();
+      expect(defs, ['1. erschaffen, hervorbringen', '2. wählen, ernennen']);
+      expect(notes, ['· Deus creavit caelum.']);
+    },
+  );
 }
