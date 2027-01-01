@@ -946,3 +946,56 @@ List<WitnessAgreementPair> witnessAgreementMatrix(List<Pack> witnesses) {
   }
   return out;
 }
+
+String _appTsvCell(String raw) =>
+    raw.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+String _appMdEsc(String raw) =>
+    raw.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes pairwise [WitnessAgreementPair] statistics to UTF-8 TSV (`SCH-09`).
+String exportWitnessAgreementTsv(List<WitnessAgreementPair> pairs) {
+  final out = StringBuffer(
+    'witness_a\twitness_b\tshared_passages\texact\torthographic_only\t'
+    'substantive_divergences\tsubstantive_agreement\n',
+  );
+  for (final p in pairs) {
+    out.writeln(
+      [
+        _appTsvCell(p.witnessA),
+        _appTsvCell(p.witnessB),
+        '${p.sharedPassages}',
+        '${p.exactMatches}',
+        '${p.orthographicOnlyMatches}',
+        '${p.substantiveDivergences}',
+        p.substantiveAgreement.toStringAsFixed(4),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Formats pairwise [WitnessAgreementPair] statistics as a readable Markdown
+/// agreement table (`SCH-09`).
+String exportWitnessAgreementMarkdown(List<WitnessAgreementPair> pairs) {
+  final out = StringBuffer()
+    ..writeln('# Witness Agreement Matrix')
+    ..writeln();
+  if (pairs.isEmpty) {
+    out.writeln('_No witness pairs to compare._');
+    return out.toString();
+  }
+  out
+    ..writeln(
+      '| Witness A | Witness B | Shared | Exact | Orthographic Only | Substantive Divergences | Agreement |',
+    )
+    ..writeln('|---|---|---:|---:|---:|---:|---:|');
+  for (final p in pairs) {
+    out.writeln(
+      '| `${_appMdEsc(p.witnessA)}` | `${_appMdEsc(p.witnessB)}` | ${p.sharedPassages} | '
+      '${p.exactMatches} | ${p.orthographicOnlyMatches} | ${p.substantiveDivergences} | '
+      '${(p.substantiveAgreement * 100).toStringAsFixed(1)}% |',
+    );
+  }
+  return out.toString();
+}

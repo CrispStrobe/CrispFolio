@@ -51,8 +51,7 @@ _Span? _span(Map<String, Object?> map) {
   final a = map['source_start'], b = map['source_end'];
   final c = map['target_start'], d = map['target_end'];
   if (a == null || b == null || c == null || d == null) return null;
-  if (a is! int || b is! int || c is! int || d is! int ||
-      a < 0 || c < 0 || b <= a || d <= c) {
+  if (a is! int || b is! int || c is! int || d is! int || a < 0 || c < 0 || b <= a || d <= c) {
     throw const FormatException('Invalid half-open span offsets');
   }
   return (a, b, c, d);
@@ -76,7 +75,13 @@ Map<String, Object?> _spanJson(_Span? s) => {
 /// Snapshot of the actual ranked candidates shown to a reviewer. List order
 /// is authoritative; never resort or canonicalize source/target identifiers.
 class SavedReuseRanking {
-  SavedReuseRanking._(this.mode, this.directed, this.packDigests, this.missingVectorIndexes, this.candidates);
+  SavedReuseRanking._(
+    this.mode,
+    this.directed,
+    this.packDigests,
+    this.missingVectorIndexes,
+    this.candidates,
+  );
 
   final String mode;
   final bool directed;
@@ -117,7 +122,10 @@ class SavedReuseRanking {
     final digests = _digests(json['pack_sha256']);
     final missing = [
       for (final id in _array(json['missing_vector_indexes'], 'missing_vector_indexes'))
-        if (id is String && digests.containsKey(id)) id else throw const FormatException('Invalid missing vector pack ID'),
+        if (id is String && digests.containsKey(id))
+          id
+        else
+          throw const FormatException('Invalid missing vector pack ID'),
     ];
     final candidates = <Map<String, Object?>>[];
     for (final raw in _array(json['candidates'], 'candidates')) {
@@ -166,7 +174,11 @@ Map<String, Object?> evaluateSavedReuseRanking(
   int globalBudget = 100,
   Map<String, Pack>? installedPacks,
 }) {
-  if (!ranking.directed) throw const FormatException('Use a directed ranking; canonical unordered pairs cannot establish direction');
+  if (!ranking.directed) {
+    throw const FormatException(
+      'Use a directed ranking; canonical unordered pairs cannot establish direction',
+    );
+  }
   if (globalBudget < 1) throw const FormatException('Review budget must be positive');
   if (!const {'train', 'dev', 'test', 'held_out'}.contains(split)) {
     throw FormatException('Unknown gold split "$split"');
@@ -188,7 +200,9 @@ Map<String, Object?> evaluateSavedReuseRanking(
     final entry = _object(raw, 'gold entry');
     final pair = _pair(entry);
     if (entry['split'] != split) {
-      if (const {'train', 'dev'}.contains(entry['split'])) developmentPackIds.addAll([pair.$1, pair.$3]);
+      if (const {'train', 'dev'}.contains(entry['split'])) {
+        developmentPackIds.addAll([pair.$1, pair.$3]);
+      }
       continue;
     }
     selected++;
@@ -202,7 +216,9 @@ Map<String, Object?> evaluateSavedReuseRanking(
       }
       if (installedPacks != null) {
         final pack = installedPacks[id];
-        if (pack == null || sha256Hex(pack.bytes) != digest || pack.info.licence.id != licences[id]) {
+        if (pack == null ||
+            sha256Hex(pack.bytes) != digest ||
+            pack.info.licence.id != licences[id]) {
           throw FormatException('Installed pack differs from adjudication evidence "$id"');
         }
       }
@@ -285,7 +301,10 @@ Map<String, Object?> evaluateSavedReuseRanking(
   var reciprocalSum = 0.0;
   for (final entry in byQuery.entries) {
     final correct = entry.value;
-    final found = [for (final pair in correct) if (bestRank[pair] case final int rank) rank];
+    final found = [
+      for (final pair in correct)
+        if (bestRank[pair] case final int rank) rank,
+    ];
     final rr = found.isEmpty ? 0.0 : 1 / found.reduce(math.min);
     reciprocalSum += rr;
     final recall = <String, double>{};
@@ -325,16 +344,20 @@ Map<String, Object?> evaluateSavedReuseRanking(
     'precision': precision,
     'recall': recall,
     'f1': precision != null && recall != null && precision + recall > 0
-        ? 2 * precision * recall / (precision + recall) : null,
+        ? 2 * precision * recall / (precision + recall)
+        : null,
     'hard_negative_false_positive_rate': _rate(retrievedNegatives.length, negatives.length),
     'query_count': byQuery.length,
-    'recall_at_k': {for (final k in depths) 'at_$k': byQuery.isEmpty ? null : recallSums[k]! / byQuery.length},
+    'recall_at_k': {
+      for (final k in depths) 'at_$k': byQuery.isEmpty ? null : recallSums[k]! / byQuery.length,
+    },
     'mrr': byQuery.isEmpty ? null : reciprocalSum / byQuery.length,
     'queries': queryReports,
-    'mean_span_iou': bestIou.isEmpty ? null :
-        bestIou.values.fold(0.0, (a, b) => a + b) / bestIou.length,
+    'mean_span_iou': bestIou.isEmpty
+        ? null
+        : bestIou.values.fold(0.0, (a, b) => a + b) / bestIou.length,
     'span_overlap_scored': bestIou.length,
-    'annotated_gold_spans': goldSpans.values.fold(0, (n, spans) => n + spans.length),
+    'annotated_gold_spans': goldSpans.values.fold<int>(0, (n, spans) => n + spans.length),
     'global_review_budget': {
       'limit': globalBudget,
       'reviewed_rows': math.min(globalBudget, ranking.candidates.length),
@@ -344,6 +367,9 @@ Map<String, Object?> evaluateSavedReuseRanking(
       'recall': _rate(budgetPairs.length, positives.length),
       'judged_precision': _rate(budgetPositive, budgetPositive + budgetNegative),
     },
-    'missed_gold': [for (final pair in positives) if (!bestRank.containsKey(pair)) _pairJson(pair)],
+    'missed_gold': [
+      for (final pair in positives)
+        if (!bestRank.containsKey(pair)) _pairJson(pair),
+    ],
   };
 }

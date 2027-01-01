@@ -177,6 +177,9 @@ def run_shard(args: argparse.Namespace) -> None:
                 psm=args.psm,
             )
             rec["lexicon_id"] = args.lexicon_id
+            if args.volume:
+                rec["volume"] = args.volume
+                rec["volume_order"] = args.volume_order
             rec["pdf_sha256"] = pdf_sha
             rec["pdf_bytes"] = pdf_bytes
             rec["pdf_total_pages"] = total_pages
@@ -199,15 +202,17 @@ def run_shard(args: argparse.Namespace) -> None:
     for r in results:
         for k, v in r["script_counts"].items():
             agg[k] += v
+    vol_tag = f" vol={args.volume}" if args.volume else ""
     print(
-        f"{args.lexicon_id} shard {start}..{end}/{total_pages}: "
+        f"{args.lexicon_id}{vol_tag} shard {start}..{end}/{total_pages}: "
         f"{len(results)} pages in {elapsed:.1f}s (workers={workers}) scripts={agg}",
         flush=True,
     )
 
 
 def run_merge(args: argparse.Namespace) -> None:
-    pages_by_num: dict[int, dict] = {}
+    pages_by_key: dict[tuple[int, int], dict] = {}
+    volumes_info: dict[tuple[int, str], dict] = {}
     pdf_sha = ""
     pdf_bytes = 0
     pdf_total_pages = 0
@@ -222,15 +227,35 @@ def run_merge(args: argparse.Namespace) -> None:
                 if not s:
                     continue
                 rec = json.loads(s)
-                pages_by_num[int(rec["page"])] = rec
+                vol_order = int(rec.get("volume_order", 1))
+                vol_label = str(rec.get("volume", ""))
+                pages_by_key[(vol_order, int(rec["page"]))] = rec
                 if not pdf_sha and rec.get("pdf_sha256"):
                     pdf_sha = rec["pdf_sha256"]
                     pdf_bytes = int(rec.get("pdf_bytes", 0))
                     pdf_total_pages = int(rec.get("pdf_total_pages", 0))
                     langs = rec.get("tesseract_langs", "")
                     lexicon_id = rec.get("lexicon_id", "")
+                if vol_label:
+                    vkey = (vol_order, vol_label)
+                    if vkey not in volumes_info:
+                        volumes_info[vkey] = {
+                            "volume": vol_label,
+                            "volume_order": vol_order,
+                            "pdf_sha256": rec.get("pdf_sha256", ""),
+                            "pdf_bytes": int(rec.get("pdf_bytes", 0)),
+                            "pdf_total_pages": int(rec.get("pdf_total_pages", 0)),
+                            "ocr_pages": 0,
+                        }
 
-    ordered = [pages_by_num[k] for k in sorted(pages_by_num)]
+    ordered = [pages_by_key[k] for k in sorted(pages_by_key)]
+    for rec in ordered:
+        vol_label = str(rec.get("volume", ""))
+        if vol_label:
+            vkey = (int(rec.get("volume_order", 1)), vol_label)
+            if vkey in volumes_info:
+                volumes_info[vkey]["ocr_pages"] += 1
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("wb") as raw_out:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, compresslevel=9, mtime=0) as gz:
@@ -249,7 +274,11 @@ def run_merge(args: argparse.Namespace) -> None:
         "lexicon_id": lexicon_id,
         "pdf_sha256": pdf_sha,
         "pdf_bytes": pdf_bytes,
-        "pdf_total_pages": pdf_total_pages,
+        "pdf_total_pages": (
+            sum(v["pdf_total_pages"] for v in volumes_info.values())
+            if len(volumes_info) > 1
+            else pdf_total_pages
+        ),
         "ocr_pages": len(ordered),
         "tesseract_langs": langs,
         "total_lines": total_lines,
@@ -257,6 +286,8 @@ def run_merge(args: argparse.Namespace) -> None:
         "pages_jsonl_gz_sha256": sha256_file(args.out),
         "pages_jsonl_gz_bytes": args.out.stat().st_size,
     }
+    if volumes_info:
+        meta["volumes"] = [volumes_info[k] for k in sorted(volumes_info)]
     if args.meta_out:
         args.meta_out.parent.mkdir(parents=True, exist_ok=True)
         args.meta_out.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -271,6 +302,8 @@ def main() -> int:
     p_shard.add_argument("--lexicon-id", required=True)
     p_shard.add_argument("--pdf-url", required=True)
     p_shard.add_argument("--pdf-cache", type=Path, default=None)
+    p_shard.add_argument("--volume", default="", help="Optional volume label (e.g. '1', '2', 'suppl')")
+    p_shard.add_argument("--volume-order", type=int, default=1, help="Sort order for multi-volume merges")
     p_shard.add_argument("--langs", required=True)
     p_shard.add_argument("--columns", type=int, default=2)
     p_shard.add_argument("--dpi", type=int, default=200)

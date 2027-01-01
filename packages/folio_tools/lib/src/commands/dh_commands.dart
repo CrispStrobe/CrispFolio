@@ -33,6 +33,7 @@ final List<Command> _dhCommands = [
   _hypothesesCommand,
   _topicModelCommand,
   _authorshipCommand,
+  _grammarProfileCommand,
 ];
 
 const _sketchCommand = Command(
@@ -718,7 +719,7 @@ Future<Json> _reuse(Library library, Json a) async {
         final pieces = idx.pieceVectors();
         if (pieces.isEmpty) continue;
         vectors[entry.key] = pieces;
-        missingVectors.remove(entry.key);
+        if (idx.complete) missingVectors.remove(entry.key);
         semanticPacksIndexed++;
       }
     }
@@ -2216,7 +2217,11 @@ const _evalUdCommand = Command(
     Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
     Param('predicted_conllu', 'Optional raw predicted CoNLL-U text', table: true),
     Param('gold_conllu', 'Optional raw gold CoNLL-U text', table: true),
-    Param('alignment', 'pretokenized (strict) or raw_text (character-range coverage)', fallback: 'pretokenized'),
+    Param(
+      'alignment',
+      'pretokenized (strict) or raw_text (character-range coverage)',
+      fallback: 'pretokenized',
+    ),
     Param(
       'max_mismatches',
       'Maximum token mismatches to include (0..200)',
@@ -2970,7 +2975,9 @@ Future<Json> _evalReuse(Library library, Json a) async {
   }
   if (a['text'] == null) throw UserError('Provide text IDs or --rankings=@file.json');
   if (const {'paraphrase', 'all'}.contains(a['mode'])) {
-    throw UserError('Save a ranking from reuse or Reader for semantic evaluation; no lexical-only substitute');
+    throw UserError(
+      'Save a ranking from reuse or Reader for semantic evaluation; no lexical-only substitute',
+    );
   }
   final mode = ReuseMode.values
       .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
@@ -4371,6 +4378,123 @@ String _showAuthorship(Json r) {
     lines.add(
       '  ${c['author']}: ${c['support_percent']}% (${c['wins']}/${c['total_trials']}, mean dist=${c['mean_distance']})',
     );
+  }
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Morphosyntactic & Dependency Grammar Profiler (DH-57)
+// ---------------------------------------------------------------------------
+
+const _grammarProfileCommand = Command(
+  'grammar-profile',
+  'corpus_grammar_profile',
+  'Profile corpus-wide UPOS & morphological feature distributions, morphological entropy, '
+      'Mean/Normalized Dependency Distance (MDD/NDD), tree depth, head-initial/final branching, '
+      'subordination & non-projectivity ratios, verb valency frames, and optional comparative '
+      'syntactic keyness (G² / Log Ratio) with explicit annotation-coverage disclosure.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'reference',
+      'Optional reference corpus text ID(s), all, or scope:<name> for comparative syntactic keyness',
+    ),
+    Param('verb', 'Optional verb lemma filter for extracted valency frames'),
+    Param(
+      'include_punct',
+      'Include punctuation arcs in dependency distance metrics: no (default) or yes',
+      fallback: 'no',
+    ),
+    Param(
+      'max_frames',
+      'Maximum verb valency frames to return (1..100)',
+      type: 'integer',
+      fallback: 20,
+    ),
+    Param(
+      'max_contrasts',
+      'Maximum comparative keyness contrasts (1..200)',
+      type: 'integer',
+      fallback: 25,
+    ),
+    Param('format', 'Output format: text, markdown, csv, r, python, or json', fallback: 'text'),
+  ],
+  _grammarProfile,
+  _showGrammarProfile,
+);
+
+Future<Json> _grammarProfile(Library library, Json a) async {
+  final targets = await _resolveTextPacks(library, a['text'] as String);
+  final refSpec = (a['reference'] as String?)?.trim() ?? '';
+  final refs = refSpec.isNotEmpty ? await _resolveTextPacks(library, refSpec) : const <Pack>[];
+
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'markdown', 'csv', 'r', 'python', 'json'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, markdown, csv, r, python, or json');
+  }
+  final includePunct = (a['include_punct'] as String).trim().toLowerCase() == 'yes';
+  final verb = (a['verb'] as String?)?.trim();
+
+  final res = profileCorpusGrammar(
+    targets,
+    referencePacks: refs,
+    verbFilter: verb != null && verb.isNotEmpty ? verb : null,
+    includePunctInSyntax: includePunct,
+    maxValencyFrames: (a['max_frames'] as int).clamp(1, 100),
+    maxContrasts: (a['max_contrasts'] as int).clamp(1, 200),
+  );
+
+  final output = switch (format) {
+    'markdown' => res.toMarkdown(),
+    'csv' => res.toCsv(),
+    'r' => res.toRScript(),
+    'python' => res.toPythonScript(),
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...res.toJson(),
+    'output': ?output,
+    'sources': [
+      for (final p in {...targets, ...refs}) _source(p.info),
+    ],
+  };
+}
+
+String _showGrammarProfile(Json r) {
+  if (r['output'] case final String out) return out;
+  final cov = (r['coverage'] as Map<Object?, Object?>?) ?? const {};
+  final posPct = (((cov['pos_coverage'] as num?) ?? 0) * 100).toStringAsFixed(1);
+  final morphPct = (((cov['morph_coverage'] as num?) ?? 0) * 100).toStringAsFixed(1);
+  final synPct = (((cov['syntax_coverage'] as num?) ?? 0) * 100).toStringAsFixed(1);
+  final lines = <String>[
+    'Grammar Profile (${(r['pack_ids'] as List?)?.join(', ')}): '
+        '${cov['total_tokens']} tokens · POS $posPct% · Morph $morphPct% · Syntax $synPct%',
+  ];
+  if (r['upos_entropy_bits'] != null || r['morph_bundle_entropy_bits'] != null) {
+    lines.add(
+      '  Complexity: H(UPOS)=${r['upos_entropy_bits'] ?? 'n/a'} bits · '
+      'H(Morph)=${r['morph_bundle_entropy_bits'] ?? 'n/a'} bits · '
+      'Passive=${r['passive_voice_ratio'] ?? 'n/a'} · Noun/Verb=${r['noun_to_verb_ratio'] ?? 'n/a'}',
+    );
+  }
+  if (r['syntax'] case final Map<Object?, Object?> syn) {
+    lines.add(
+      '  Syntax (${syn['sentence_count']} sents): MDD=${syn['mdd']} · NDD=${syn['ndd']} · '
+      'Depth=${syn['mean_tree_depth']}/${syn['max_tree_depth']} · '
+      'Head-Init=${syn['head_initial_ratio']} · Subord=${syn['subordination_ratio']}',
+    );
+  }
+  for (final f in _list(r, 'valency_frames').take(6)) {
+    lines.add('  Valency [${f['frame']}]: ${f['count']} (${f['percent_of_verbs']}%)');
+  }
+  for (final c in _list(r, 'contrasts').take(6)) {
+    lines.add(
+      '  Contrast [${c['channel']}:${c['feature']}]: G²=${c['log_likelihood']}, LogRatio=${c['log_ratio']}',
+    );
+  }
+  for (final w in (r['warnings'] as List?) ?? const []) {
+    lines.add('  Note: $w');
   }
   return lines.join('\n');
 }

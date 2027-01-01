@@ -672,7 +672,10 @@ StratifiedReuseReport evaluateStratifiedReuse(
       for (final k in reviewDepths)
         k: idxs.isEmpty ? 0.0 : matched.where((i) => bestRank[i]! <= k).length / idxs.length,
     };
-    final scoredIou = [for (final i in matched) if (bestIou[i] case final double iou) iou];
+    final scoredIou = [
+      for (final i in matched)
+        if (bestIou[i] case final double iou) iou,
+    ];
     final sIou = scoredIou.isEmpty
         ? null
         : scoredIou.fold(0.0, (s, iou) => s + iou) / scoredIou.length;
@@ -758,8 +761,8 @@ class BenchmarkAssertion {
   });
 
   final BenchmarkCaseStatus? inputStatus;
-  BenchmarkCaseStatus get status => inputStatus ??
-      (passed ? BenchmarkCaseStatus.passed : BenchmarkCaseStatus.failedComparison);
+  BenchmarkCaseStatus get status =>
+      inputStatus ?? (passed ? BenchmarkCaseStatus.passed : BenchmarkCaseStatus.failedComparison);
 
   final String caseId;
   final String category;
@@ -1196,7 +1199,8 @@ class StudyBenchmarkManifest {
   Set<String> get requiredPackIds => {
     for (final q in queryChecks) q.packId,
     for (final r in reuseCases) ...[r.sourceId, r.targetId],
-    if (schemaVersion == 2) for (final r in splitRecords) r.packId,
+    if (schemaVersion == 2)
+      for (final r in splitRecords) r.packId,
   };
 }
 
@@ -1336,7 +1340,9 @@ Map<String, Object?> _manifestMap(Object? value, String field) {
 
 Map<String, String> _manifestStringMap(Object? value, String field) => {
   for (final e in _manifestMap(value, field).entries)
-    e.key: e.value is String ? e.value as String : throw FormatException('$field values must be strings'),
+    e.key: e.value is String
+        ? e.value as String
+        : throw FormatException('$field values must be strings'),
 };
 
 List<String> _manifestStrings(Object? value, String field) {
@@ -1350,10 +1356,7 @@ List<String> _manifestStrings(Object? value, String field) {
 /// Validate the entire evidence boundary before executing any scored v2 case.
 /// Installed pack checksums bind the corpus and metadata; actual passage text
 /// (not an unrelated manifest sample) feeds leakage detection.
-SplitHygieneAudit _validateManifestV2(
-  StudyBenchmarkManifest manifest,
-  Map<String, Pack> packs,
-) {
+SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<String, Pack> packs) {
   Never invalid(String why) => throw FormatException('Invalid benchmark evidence: $why');
   bool heldOut(BenchmarkSplitRecord r) => const {'test', 'held_out'}.contains(r.split);
   final sha = RegExp(r'^[a-f0-9]{64}$');
@@ -1383,7 +1386,9 @@ SplitHygieneAudit _validateManifestV2(
   if (manifest.thresholds['reuse_min_tokens'] != 3 ||
       manifest.thresholds['near_duplicate_jaccard'] != 0.70 ||
       manifest.thresholds.length != 2) {
-    invalid('v2 requires the supported thresholds reuse_min_tokens=3 and near_duplicate_jaccard=0.70');
+    invalid(
+      'v2 requires the supported thresholds reuse_min_tokens=3 and near_duplicate_jaccard=0.70',
+    );
   }
 
   final byId = <String, BenchmarkSplitRecord>{};
@@ -1391,7 +1396,8 @@ SplitHygieneAudit _validateManifestV2(
   final refs = <(String, String)>{};
   final titleToWork = <String, String>{};
   for (final record in manifest.splitRecords) {
-    if (record.id.isEmpty || byId.containsKey(record.id) ||
+    if (record.id.isEmpty ||
+        byId.containsKey(record.id) ||
         !const {'train', 'dev', 'test', 'held_out'}.contains(record.split)) {
       invalid('duplicate, empty, or invalid split record "${record.id}"');
     }
@@ -1412,7 +1418,8 @@ SplitHygieneAudit _validateManifestV2(
     if (record.sampleText != text || record.language != pack.info.language) {
       invalid('split text or language mismatch for "${record.id}"');
     }
-    if (record.workId.trim().isEmpty || record.author.trim().isEmpty ||
+    if (record.workId.trim().isEmpty ||
+        record.author.trim().isEmpty ||
         record.editionId.trim().isEmpty) {
       invalid('missing work/author/edition identity for "${record.id}"');
     }
@@ -1443,8 +1450,11 @@ SplitHygieneAudit _validateManifestV2(
   void checkCase(String id, Iterable<BenchmarkSplitRecord> expected, int expectedValue) {
     final ids = manifest.caseSplits[id];
     final wanted = expected.map((r) => r.id).toSet();
-    if (ids == null || ids.toSet().length != ids.length ||
-        ids.length != wanted.length || !ids.toSet().containsAll(wanted) || wanted.isEmpty) {
+    if (ids == null ||
+        ids.toSet().length != ids.length ||
+        ids.length != wanted.length ||
+        !ids.toSet().containsAll(wanted) ||
+        wanted.isEmpty) {
       invalid('wrong or missing case_splits for "$id"');
     }
     for (final record in expected) {
@@ -1453,10 +1463,14 @@ SplitHygieneAudit _validateManifestV2(
       }
     }
     final output = manifest.referenceOutputs[id];
-    if (output == null || output['expected'] != expectedValue ||
-        output['tool'] is! String || (output['tool'] as String).trim().isEmpty ||
-        output['version'] is! String || (output['version'] as String).trim().isEmpty ||
-        output['receipt'] is! String || (output['receipt'] as String).trim().isEmpty) {
+    if (output == null ||
+        output['expected'] != expectedValue ||
+        output['tool'] is! String ||
+        (output['tool'] as String).trim().isEmpty ||
+        output['version'] is! String ||
+        (output['version'] as String).trim().isEmpty ||
+        output['receipt'] is! String ||
+        (output['receipt'] as String).trim().isEmpty) {
       invalid('missing or inconsistent pinned reference output for "$id"');
     }
   }
@@ -1472,7 +1486,9 @@ SplitHygieneAudit _validateManifestV2(
     }
     final source = byPack[c.sourceId]!.where((r) => r.passageRef == c.sourceRef).toList();
     final target = byPack[c.targetId]!.where((r) => r.passageRef == c.targetRef).toList();
-    if (source.length != 1 || target.length != 1) invalid('missing reuse passage for "${c.caseId}"');
+    if (source.length != 1 || target.length != 1) {
+      invalid('missing reuse passage for "${c.caseId}"');
+    }
     checkCase(c.caseId, [...source, ...target], c.isHardNegative ? 0 : 1);
   }
   final count = manifest.queryChecks.length + manifest.reuseCases.length;
@@ -1480,18 +1496,18 @@ SplitHygieneAudit _validateManifestV2(
     invalid('case_splits and reference_outputs must cover exactly the scored cases');
   }
   final audit = auditBenchmarkSplits(manifest.splitRecords);
-  if (real && (!audit.clean ||
-      !manifest.splitRecords.any(heldOut) ||
-      !manifest.splitRecords.any((r) => !heldOut(r) && r.excludedReason == null))) {
+  if (real &&
+      (!audit.clean ||
+          !manifest.splitRecords.any(heldOut) ||
+          !manifest.splitRecords.any((r) => !heldOut(r) && r.excludedReason == null))) {
     invalid('held-out split audit failed or development/held-out records are missing');
   }
   return audit;
 }
 
 // Quote the supplied path for a POSIX shell.
-String _quoteManifestPath(String path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path)
-    ? path
-    : "'${path.replaceAll("'", "'\"'\"'")}'";
+String _quoteManifestPath(String path) =>
+    RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path) ? path : "'${path.replaceAll("'", "'\"'\"'")}'";
 
 /// Executes a custom [manifest] against [packsById] using the same shared
 /// evaluator as the built-in suite (`STUDY-01`).
@@ -1501,7 +1517,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   BenchmarkEnvironment environment = const BenchmarkEnvironment(),
   String? manifestPath,
 }) {
-  if (manifest.schemaVersion == 1 && manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation) {
+  if (manifest.schemaVersion == 1 &&
+      manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation) {
     throw const FormatException(
       'Independent evaluation is not yet supported: provenance and split verification are required.',
     );
@@ -1518,7 +1535,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   if (caseIds.any((id) => id.isEmpty) || caseIds.toSet().length != caseIds.length) {
     throw const FormatException('Benchmark case IDs must be nonempty and unique');
   }
-  final verifiedAudit = manifest.schemaVersion == 2 ? _validateManifestV2(manifest, packsById) : null;
+  final verifiedAudit = manifest.schemaVersion == 2
+      ? _validateManifestV2(manifest, packsById)
+      : null;
   final assertions = <BenchmarkAssertion>[];
   final missingPacks = manifest.requiredPackIds.where((id) => !packsById.containsKey(id)).toList();
 
@@ -1594,10 +1613,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     }.toList()..sort();
     final inputsComplete = involvedIds.every(packsById.containsKey);
     final matches = inputsComplete
-        ? ReuseIndex.build(
-            [for (final id in involvedIds) packsById[id]!],
-            recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3),
-          ).scanAll()
+        ? ReuseIndex.build([
+            for (final id in involvedIds) packsById[id]!,
+          ], recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3)).scanAll()
         : <ReuseMatch>[];
     bool hasPassage(Pack pack, String ref) {
       for (var i = 0; i < pack.passageCount; i++) {
@@ -1629,7 +1647,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
           inputStatus: valid ? null : BenchmarkCaseStatus.invalidInput,
           absTolerance: 0,
           stratum: c.stratum,
-          note: '${c.sourceId}:${c.sourceRef} ↔ ${c.targetId}:${c.targetRef}'
+          note:
+              '${c.sourceId}:${c.sourceRef} ↔ ${c.targetId}:${c.targetRef}'
               '${valid ? '' : ' — missing reuse pack or passage'}',
         ),
       );
@@ -1639,9 +1658,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     }
   }
 
-  final splitAudit = verifiedAudit ?? (manifest.splitRecords.isEmpty
-      ? null
-      : auditBenchmarkSplits(manifest.splitRecords));
+  final splitAudit =
+      verifiedAudit ??
+      (manifest.splitRecords.isEmpty ? null : auditBenchmarkSplits(manifest.splitRecords));
   if (splitAudit != null) {
     assertions.add(
       BenchmarkAssertion.equal(
@@ -1656,9 +1675,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     );
   }
 
-  final corpusRevs = {
-    for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes),
-  };
+  final corpusRevs = {for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes)};
 
   return StudyBenchmarkReport(
     provenance: BenchmarkProvenance(
@@ -1693,7 +1710,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     manifestSchemaVersion: manifest.schemaVersion,
     caseSplits: manifest.caseSplits,
     referenceOutputs: manifest.referenceOutputs,
-    reproducibleCommand: 'folio study-benchmark --manifest=@'
+    reproducibleCommand:
+        'folio study-benchmark --manifest=@'
         '${_quoteManifestPath(manifestPath ?? 'manifest.json')} --format=verify',
   );
 }

@@ -309,4 +309,49 @@ void main() {
 
     expect(find.textContaining('אלהים'), findsWidgets);
   });
+
+  testWidgets('CorpusGraphPage supports 2D cross-tabulation DataTable and multi-atom match chips', (
+    tester,
+  ) async {
+    final pack = _samplePack();
+    await tester.pumpWidget(MaterialApp(home: CorpusGraphPage(pack: pack)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Structural Query'));
+    await tester.pumpAndSettle();
+
+    // Run a 2-atom query (clause containing words)
+    await tester.enterText(find.byType(TextField), 'clause\n  word');
+    await tester.tap(find.text('Run query'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 matches'), findsOneWidget);
+
+    // Group by typ (atom #1), then Cross by sp (auto-selects atom #2 = word)
+    final groupDropdown = find.text('No grouping');
+    await tester.ensureVisible(groupDropdown);
+    await tester.tap(groupDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Group: typ').last);
+    await tester.pumpAndSettle();
+
+    final crossDropdown = find.text('No cross-tab');
+    await tester.ensureVisible(crossDropdown);
+    await tester.tap(crossDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cross: sp').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Aggregation by typ × sp (3 matches)'), findsOneWidget);
+    expect(find.byType(DataTable), findsOneWidget);
+    expect(find.text(r'typ \ sp'), findsOneWidget);
+    expect(find.text('Copy counts CSV'), findsOneWidget);
+    expect(find.text('Cross atom #2'), findsOneWidget);
+
+    // Tap the second atom chip (word#2) inside a match card to inspect it directly
+    final matchChip = find.widgetWithText(ActionChip, 'word#2').last;
+    await tester.scrollUntilVisible(matchChip, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(matchChip);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Node #2 · word'), findsOneWidget);
+  });
 }

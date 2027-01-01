@@ -45,10 +45,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
   }
 
   void _run() {
-    _report = runBuiltinStudyBenchmark(
-      environment: _environment,
-      includeTimings: _includeTimings,
-    );
+    _report = runBuiltinStudyBenchmark(environment: _environment, includeTimings: _includeTimings);
   }
 
   Future<({String path, String json})?> _chooseManifest() async {
@@ -143,11 +140,13 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                   ),
                   if (_manifest != null)
                     OutlinedButton(
-                      onPressed: _busy ? null : () => setState(() {
-                        _manifest = null;
-                        _error = null;
-                        _run();
-                      }),
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() {
+                              _manifest = null;
+                              _error = null;
+                              _run();
+                            }),
                       child: const Text('Use built-in suite'),
                     ),
                 ],

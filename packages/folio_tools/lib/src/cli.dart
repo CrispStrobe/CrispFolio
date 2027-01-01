@@ -437,7 +437,12 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   // A query, a reference or the words to work on may stand without their name
   // even where they can be left out.
   final free = command.params
-      .where((p) => !p.required && const {'query', 'ref', 'words'}.contains(p.name))
+      .where(
+        (p) =>
+            !p.required &&
+            (const {'query', 'ref', 'words'}.contains(p.name) ||
+                (command.name == 'eval-reuse' && p.name == 'text')),
+      )
       .firstOrNull;
   final required = [
     for (final p in command.params)

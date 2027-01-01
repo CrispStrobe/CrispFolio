@@ -721,6 +721,23 @@ void main() {
           'arguments': {'text': 'bhsa-demo', 'query': 'word', 'features': 'no_such_feature'},
         });
         expect((badFeat['result']! as Json)['isError'], isTrue);
+
+        // 5. Exported formatGraphAggregationDelimited preserves overlay provenance on TSV
+        final tsvWithLayer = formatGraphAggregationDelimited({
+          'source': {'id': 'bhsa-demo', 'licence': 'CC0-1.0', 'attribution': 'Test'},
+          'overlays': [
+            {'id': 'mod-a', 'licence': 'CC-BY-SA-4.0', 'attribution': 'Overlay Team'},
+          ],
+          'groupBy': 'typ',
+          'totalMatches': 2,
+          'counts': [
+            {'value': 'WayX', 'count': 2},
+          ],
+        }, csv: false);
+        expect(
+          tsvWithLayer,
+          contains('# layer=mod-a\tlicence=CC-BY-SA-4.0\tattribution=Overlay Team'),
+        );
       },
     );
   });

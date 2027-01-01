@@ -179,11 +179,13 @@ void main() {
     for (final predicted in [first, reordered, substituted, resegmented]) {
       expect(
         () => evaluateConllu(predicted, sampleConllu, language: 'la'),
-        throwsA(isA<FormatException>().having(
-          (e) => e.message,
-          'message',
-          contains('UD alignment mismatch at sentence'),
-        )),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            contains('UD alignment mismatch at sentence'),
+          ),
+        ),
       );
     }
   });
@@ -248,10 +250,12 @@ void main() {
     },
   );
   test('STUDY-10 raw alignment reports tokenization apart from tag accuracy', () {
-    const gold = '1\tNew\tnew\tADJ\t_\t_\t2\tamod\t_\t_\n'
+    const gold =
+        '1\tNew\tnew\tADJ\t_\t_\t2\tamod\t_\t_\n'
         '2\tYork\tyork\tPROPN\t_\t_\t3\tnsubj\t_\t_\n'
         '3\tshines\tshine\tVERB\t_\t_\t0\troot\t_\t_\n';
-    const predicted = '1\tNewYork\tyork\tPROPN\t_\t_\t2\tnsubj\t_\t_\n'
+    const predicted =
+        '1\tNewYork\tyork\tPROPN\t_\t_\t2\tnsubj\t_\t_\n'
         '2\tshines\tshine\tVERB\t_\t_\t0\troot\t_\t_\n';
     final report = evaluateConllu(predicted, gold, rawText: true);
     expect(report.textMatches, isTrue);
@@ -259,7 +263,11 @@ void main() {
     expect(report.uposScored, 1);
     expect(report.uposAccuracy, 1);
     expect((report.toJson()['alignment'] as Map)['tokenization_f1_pct'], 40.0);
-    final different = evaluateConllu(predicted.replaceFirst('NewYork', 'OldYork'), gold, rawText: true);
+    final different = evaluateConllu(
+      predicted.replaceFirst('NewYork', 'OldYork'),
+      gold,
+      rawText: true,
+    );
     expect(different.textMatches, isFalse);
     expect((different.toJson()['metrics_pct'] as Map)['upos'], isNull);
   });
@@ -278,5 +286,4 @@ void main() {
     expect(report.morphF1, closeTo(2 / 3, 1e-9));
     expect((report.toJson()['metrics_pct'] as Map)['xpos'], isNull);
   });
-
 }
