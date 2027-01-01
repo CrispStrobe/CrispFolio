@@ -232,15 +232,24 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
           !line.startsWith('Derivative: '),
       orElse: () => '',
     );
+    final clean = article.toList();
     out.add(
       word,
-      article,
+      clean,
       layers: {
         if (roots[root] case final letters?) 'root': letters.replaceAll(' ', ''),
         if (pos.isNotEmpty) 'pos': pos,
         if (gloss.isNotEmpty) 'gloss': gloss,
         if (related.isNotEmpty) 'related': related.join('|'),
       },
+      senses: [
+        for (final (i, line) in clean.indexed)
+          LexicalSenseRecord(
+            id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+          ),
+      ],
     );
   }
   return out.result;
@@ -261,13 +270,22 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
   for (final MapEntry(key: sense, value: words) in senses.entries) {
     for (final word in words) {
       final synonyms = words.where((w) => w != word).toList();
+      final lines = [
+        if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
+        'Princeton WordNet 3.0 synset: $sense',
+      ];
       out.add(
         word,
-        [
-          if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
-          'Princeton WordNet 3.0 synset: $sense',
-        ],
+        lines,
         layers: {if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|')},
+        senses: [
+          for (final (i, line) in lines.indexed)
+            LexicalSenseRecord(
+              id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+              order: i + 1,
+              definition: line,
+            ),
+        ],
       );
     }
   }
@@ -293,7 +311,19 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
   }
   if (entries.isEmpty) throw const FormatException('No Arabic verb patterns');
   for (final MapEntry(key: root, value: patterns) in entries.entries) {
-    out.add(root, patterns);
+    final lines = patterns.toList();
+    out.add(
+      root,
+      lines,
+      senses: [
+        for (final (i, line) in lines.indexed)
+          LexicalSenseRecord(
+            id: '${root.replaceAll(' ', '_')}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+          ),
+      ],
+    );
   }
   return out.result;
 }

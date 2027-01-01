@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Turns a STEPBible lexicon (TBESG, TFLSJ) into a pack: one passage
@@ -16,9 +17,10 @@ ImportResult importStepLexicon(String source, PackInfo info) {
     // entry it is grouped under.
     final id = cells[1].split(' ').first;
     final headword = cells[3].trim();
-    pack.passage(id);
+    final start = pack.tokenCount;
+    final ref = pack.passage(id);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': headword,
         'translit': cells[4].trim(),
         'morph': cells[5].trim(),
@@ -39,6 +41,20 @@ ImportResult importStepLexicon(String source, PackInfo info) {
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(body)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    final lines = [
+      for (final line in body.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      senses: [
+        for (final (i, line) in lines.indexed)
+          LexicalSenseRecord(id: '$id.s${i + 1}', order: i + 1, definition: line),
+      ],
+    );
   }
   return ImportResult(pack);
 }
@@ -85,12 +101,28 @@ ImportResult importBdb(String lexicon, String index, String augmented, PackInfo 
     e.children.forEach(write);
     if (e.getElement('status')?.innerText == 'base') result.warn('article is only an outline');
     final pack = result.pack;
-    pack.passage(strong.firstOrNull ?? id);
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': headword}));
+    final start = pack.tokenCount;
+    final ref = pack.passage(strong.firstOrNull ?? id);
+    pack.annotations.add(Annotation('head', start, start, {'text': headword}));
     pack.token(headword, layers: {'lemma': headword, 'strong': strong.join(' ')});
-    for (final m in RegExp(r'(\S+)(\s*)').allMatches(body.toString().trim())) {
+    final bodyText = body.toString().trim();
+    for (final m in RegExp(r'(\S+)(\s*)').allMatches(bodyText)) {
       pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
     }
+    final lines = [
+      for (final line in bodyText.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      senses: [
+        for (final (i, line) in lines.indexed)
+          LexicalSenseRecord(id: '$id.s${i + 1}', order: i + 1, definition: line),
+      ],
+    );
   }
   return result;
 }

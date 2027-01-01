@@ -13,6 +13,8 @@ Completed plan items and lanes, newest first.
   - Extended explicit lexical-record emission to Perseus P4 lexicons (`lewis-short`, `lsj-full`, `elementary-lewis`), preserving parsed sense definitions and labels during future pack rebuilds; generated state and numbered fallback continue to cover existing packs.
   - Extended explicit lexical-record emission to Strong’s Hebrew (`importHebrewStrong`), Abbott-Smith, Thayer, Autenrieth and Sophocles importers, with shared `addLexicalAnnotation` helper; existing packs still gain conservative fallback extraction where no annotation was written.
   - Extended explicit records to Lane (`importLane`), Lisān (`importLisanOpenIti`) and NEUU Bible dictionaries (`_BibleArticles`), splitting source paragraphs/definitions into ordered senses. Added `lexicalFormsForLemma` so dictionary entries can show forms from installed form/inflection tables in `lexical.forms` (and the GUI Forms section).
+  - Extended explicit records to STEPBible lexicons (`importStepLexicon`), old Open Scriptures BDB (`importBdb`), Whitaker’s WORDS (`importWordsLexicon`), Arabic ChainBank, Arabic WordNet and Arabic verb-table importers. Updated the WORDS annotation test for the new lexical annotation.
+
 
 
 
