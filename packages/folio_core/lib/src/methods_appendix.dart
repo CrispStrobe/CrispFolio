@@ -517,6 +517,52 @@ folio_sketch <- function(text, word, pos = "", gdex = "no", over_time = "no") {
 folio_appendix <- function(text = "all", format = "markdown") {
   paste(readLines(.folio_url("/appendix", list(text = text, format = format)), warn = FALSE), collapse = "\\n")
 }
+
+folio_graph_profile <- function(text, top = 10, samples = 3) {
+  jsonlite::fromJSON(.folio_url("/graph/profile", list(text = text, top = top, samples = samples)))
+}
+
+folio_graph_features <- function(text, kind = "all") {
+  jsonlite::fromJSON(.folio_url("/graph/features", list(text = text, kind = kind)))
+}
+
+folio_graph_values <- function(text, feature, type = "", limit = 30) {
+  q <- list(text = text, feature = feature, limit = limit)
+  if (nzchar(type)) q\$type <- type
+  jsonlite::fromJSON(.folio_url("/graph/values", q))
+}
+
+folio_graph_search <- function(text, query, features = "", fmt = "", limit = 100, offset = 0) {
+  q <- list(text = text, query = query, limit = limit, offset = offset, format = "tsv")
+  if (nzchar(features)) q\$features <- features
+  if (nzchar(fmt)) q\$fmt <- fmt
+  utils::read.delim(.folio_url("/graph/search", q), comment.char = "#", stringsAsFactors = FALSE, check.names = FALSE)
+}
+
+folio_graph_node <- function(text, node = NULL, ref = "", type = "", features = "", fmt = "") {
+  q <- list(text = text)
+  if (!is.null(node)) q\$node <- node
+  if (nzchar(ref)) q\$ref <- ref
+  if (nzchar(type)) q\$type <- type
+  if (nzchar(features)) q\$features <- features
+  if (nzchar(fmt)) q\$fmt <- fmt
+  jsonlite::fromJSON(.folio_url("/graph/node", q))
+}
+
+folio_graph_traverse <- function(text, node, relation, direction = "out", type = "", features = "", fmt = "", limit = 50) {
+  q <- list(text = text, node = node, relation = relation, direction = direction, limit = limit)
+  if (nzchar(type)) q\$type <- type
+  if (nzchar(features)) q\$features <- features
+  if (nzchar(fmt)) q\$fmt <- fmt
+  jsonlite::fromJSON(.folio_url("/graph/traverse", q))
+}
+
+folio_graph_aggregate <- function(text, query, group_by, cross_by = "", node_index = 0, cross_node_index = NULL) {
+  q <- list(text = text, query = query, group_by = group_by, node_index = node_index, format = "csv")
+  if (nzchar(cross_by)) q\$cross_by <- cross_by
+  if (!is.null(cross_node_index)) q\$cross_node_index <- cross_node_index
+  utils::read.csv(.folio_url("/graph/aggregate", q), check.names = FALSE, stringsAsFactors = FALSE)
+}
 ''';
 }
 
@@ -591,5 +637,105 @@ class FolioClient:
 
     def appendix(self, text: str = "all", fmt: str = "markdown") -> str:
         return self._get("/appendix", {"text": text, "format": fmt}).decode("utf-8")
+
+    def graph_profile(self, text: str, top: int = 10, samples: int = 3) -> dict[str, Any]:
+        return json.loads(self._get("/graph/profile", {"text": text, "top": top, "samples": samples}))
+
+    def graph_features(self, text: str, kind: str = "all") -> dict[str, Any]:
+        return json.loads(self._get("/graph/features", {"text": text, "kind": kind}))
+
+    def graph_values(self, text: str, feature: str, node_type: str = "", limit: int = 30) -> dict[str, Any]:
+        return json.loads(self._get("/graph/values", {"text": text, "feature": feature, "type": node_type, "limit": limit}))
+
+    def graph_search(
+        self,
+        text: str,
+        query: str,
+        features: str = "",
+        fmt: str = "",
+        count_only: str = "no",
+        offset: int = 0,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        return json.loads(self._get("/graph/search", {
+            "text": text, "query": query, "features": features, "fmt": fmt,
+            "count_only": count_only, "offset": offset, "limit": limit, "format": "json",
+        }))
+
+    def graph_search_tsv(self, text: str, query: str, features: str = "", fmt: str = "", offset: int = 0, limit: int = 100) -> str:
+        return self._get("/graph/search", {
+            "text": text, "query": query, "features": features, "fmt": fmt,
+            "offset": offset, "limit": limit, "format": "tsv",
+        }).decode("utf-8")
+
+    def graph_search_dataframe(self, text: str, query: str, features: str = "", fmt: str = "", offset: int = 0, limit: int = 100):
+        import pandas as pd  # optional dependency
+        return pd.read_csv(io.StringIO(self.graph_search_tsv(
+            text=text, query=query, features=features, fmt=fmt, offset=offset, limit=limit,
+        )), sep="\\t", comment="#")
+
+    def graph_node(self, text: str, node: int | None = None, ref: str = "", node_type: str = "", features: str = "", fmt: str = "") -> dict[str, Any]:
+        return json.loads(self._get("/graph/node", {
+            "text": text, "node": node, "ref": ref, "type": node_type, "features": features, "fmt": fmt,
+        }))
+
+    def graph_traverse(
+        self,
+        text: str,
+        node: int,
+        relation: str,
+        direction: str = "out",
+        node_type: str = "",
+        features: str = "",
+        fmt: str = "",
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        return json.loads(self._get("/graph/traverse", {
+            "text": text, "node": node, "relation": relation, "direction": direction,
+            "type": node_type, "features": features, "fmt": fmt, "limit": limit,
+        }))
+
+    def graph_aggregate(
+        self,
+        text: str,
+        query: str,
+        group_by: str,
+        cross_by: str = "",
+        node_index: int = 0,
+        cross_node_index: int | None = None,
+    ) -> dict[str, Any]:
+        return json.loads(self._get("/graph/aggregate", {
+            "text": text, "query": query, "group_by": group_by, "cross_by": cross_by,
+            "node_index": node_index, "cross_node_index": cross_node_index, "format": "json",
+        }))
+
+    def graph_aggregate_csv(
+        self,
+        text: str,
+        query: str,
+        group_by: str,
+        cross_by: str = "",
+        node_index: int = 0,
+        cross_node_index: int | None = None,
+    ) -> str:
+        return self._get("/graph/aggregate", {
+            "text": text, "query": query, "group_by": group_by, "cross_by": cross_by,
+            "node_index": node_index, "cross_node_index": cross_node_index, "format": "csv",
+        }).decode("utf-8")
+
+    def graph_aggregate_dataframe(
+        self,
+        text: str,
+        query: str,
+        group_by: str,
+        cross_by: str = "",
+        node_index: int = 0,
+        cross_node_index: int | None = None,
+    ):
+        import pandas as pd  # optional dependency
+        return pd.read_csv(io.StringIO(self.graph_aggregate_csv(
+            text=text, query=query, group_by=group_by, cross_by=cross_by,
+            node_index=node_index, cross_node_index=cross_node_index,
+        )))
 ''';
 }
