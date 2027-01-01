@@ -362,6 +362,11 @@ const frenchMessages = {
   'Invalid Abbott-Smith dictionary': 'Lexique Abbott-Smith incorrect',
   'Dictionary verification failed: {0}': 'Échec de la vérification du dictionnaire : {0}',
   'Incomplete dictionary: {0}': 'Dictionnaire incomplet : {0}',
+  'Missing TEI <body> in Elyot 1538 XML': 'Balise TEI <body> manquante dans le XML d’Elyot 1538',
+  'No dictionary entries found in Elyot 1538 XML':
+      'Aucune entrée de dictionnaire trouvée dans le XML d’Elyot 1538',
+  'No dictionary entries found in Perseus XML':
+      'Aucune entrée de dictionnaire trouvée dans le XML Perseus',
   "Unverified Dodson XML": "Impossible de vérifier le fichier XML du lexique de Dodson.",
   "Incomplete Dodson entry: {0}": "Entrée incomplète du lexique de Dodson : {0}",
   "Incomplete Dodson lexicon": "Le lexique de Dodson est incomplet.",
