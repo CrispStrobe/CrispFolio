@@ -715,6 +715,15 @@ class _ReceptionLinksSection extends StatelessWidget {
                     unawaited(Clipboard.setData(ClipboardData(text: exportReceptionTsv(links)))),
               ),
               ActionChip(
+                key: const ValueKey('reception-copy-markdown'),
+                visualDensity: VisualDensity.compact,
+                avatar: const Icon(Icons.article_outlined, size: 16),
+                label: const Text('Markdown'),
+                onPressed: () => unawaited(
+                  Clipboard.setData(ClipboardData(text: exportReceptionMarkdown(links))),
+                ),
+              ),
+              ActionChip(
                 key: const ValueKey('reception-copy-graphml'),
                 visualDensity: VisualDensity.compact,
                 avatar: const Icon(Icons.hub_outlined, size: 16),

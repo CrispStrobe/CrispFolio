@@ -801,6 +801,32 @@ void main() {
     expect(concordance.lookup('Fallibilismus').map((c) => c.id), contains('fallibilism-epistemic'));
     expect(concordance.lookup('μερεολογία').map((c) => c.id), contains('mereology-part-whole'));
     expect(concordance.lookup('Funktionalismus').map((c) => c.id), contains('functionalism-mind'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(460));
+    expect(concordance.lookup('الواقعية').map((c) => c.id), contains('philosophical-realism'));
+    expect(concordance.lookup('nominalism').map((c) => c.id), contains('nominalism'));
+    expect(concordance.lookup('conceptualism').map((c) => c.id), contains('conceptualism'));
+    expect(
+      concordance.lookup('transzendentaler Idealismus').map((c) => c.id),
+      contains('transcendental-idealism'),
+    );
+    expect(concordance.lookup('Empirismus').map((c) => c.id), contains('empiricism'));
+    expect(concordance.lookup('Rationalismus').map((c) => c.id), contains('rationalism'));
+    expect(
+      concordance.lookup('الجزء الذي لا يتجزأ').map((c) => c.id),
+      contains('logical-atomism-atomism'),
+    );
+    expect(concordance.lookup('Nihilismus').map((c) => c.id), contains('nihilism'));
+    expect(
+      concordance.lookup('Eigentlichkeit').map((c) => c.id),
+      contains('authenticity-eigentlichkeit'),
+    );
+    expect(
+      concordance.lookup('Geworfenheit').map((c) => c.id),
+      contains('thrownness-geworfenheit'),
+    );
+    expect(concordance.lookup('Biopolitik').map((c) => c.id), contains('biopolitics-biopower'));
+    expect(concordance.lookup('public reason').map((c) => c.id), contains('public-reason'));
+    expect(concordance.lookup('التواضع').map((c) => c.id), contains('humility-tawadu'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -810,6 +836,13 @@ void main() {
     expect(fromTsv.first.id, sample.first.id);
     expect(fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'), isTrue);
 
+    // Markdown export preserves label, ID, domain, loci, and multilingual table.
+    final singleMd = exportTermsMarkdown([sample.first]);
+    expect(singleMd, contains('# ${sample.first.label} (`${sample.first.id}`)'));
+    expect(singleMd, contains('| Language | Form | Transliteration | Variants |'));
+    final multiMd = exportTermsMarkdown(sample);
+    expect(multiMd, contains('# Philosophical Terminology Registry (5)'));
+
     // JSON round-trip preserves full fidelity including transliterations & loci.
     final jsonText = exportTermsJson(concordance.concepts.skip(80).toList());
     final fromJson = parseTermsAuto(jsonText);
@@ -818,7 +851,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'functionalism-mind');
+    expect(fromJson.last.id, 'humility-tawadu');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
