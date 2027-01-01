@@ -591,13 +591,17 @@ class _ResearchPageState extends State<ResearchPage> {
               child: TextButton(
                 onPressed: _busy
                     ? null
-                    : () => _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language).join(', '),
+                    : () =>
+                          _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language)
+                              .join(', '),
                 child: const Text('Use common function words (editable)'),
               ),
             ),
-          Text(_op == 'ngrams'
-              ? 'Hide bundles consisting entirely of excluded words.'
-              : 'Hide matching candidates; original counts and rates remain unchanged.'),
+          Text(
+            _op == 'ngrams'
+                ? 'Hide bundles consisting entirely of excluded words.'
+                : 'Hide matching candidates; original counts and rates remain unchanged.',
+          ),
         ],
         if (_needsReference)
           _choices('Reference for this recipe', _source, {

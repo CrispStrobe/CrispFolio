@@ -16,20 +16,27 @@ void main() {
       ..physicalSize = const Size(1200, 1700)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final b = PackBuilder(PackInfo(
-      id: 'target',
-      title: 'Target',
-      language: 'en',
-      licence: Licence.parse('CC0-1.0'),
-      attribution: 'Test',
-      source: 'test',
-    ))..passage('1');
+    final b = PackBuilder(
+      PackInfo(
+        id: 'target',
+        title: 'Target',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      ),
+    )..passage('1');
     for (final w in ['the', 'the', 'light', 'and', 'truth']) {
       b.token(w);
     }
     final shelf = await shelfWith([ImportResult(b)]);
     final pack = await shelf.open('target');
-    await tester.pumpWidget(ShelfScope(shelf: shelf, child: MaterialApp(home: ResearchPage(pack: pack))));
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: ResearchPage(pack: pack)),
+      ),
+    );
     await tester.pumpAndSettle();
 
     Future<void> tap(Finder finder) async {
@@ -51,7 +58,9 @@ void main() {
     final step = (recipe['steps'] as List<Object?>).last as Json;
     expect(step['exclude_terms'], ['the', 'and']);
     expect(step['layer'], 'surface');
-    final result = await tester.runAsync(() => researchCommand(shelf, {'recipe': jsonEncode(recipe)}));
+    final result = await tester.runAsync(
+      () => researchCommand(shelf, {'recipe': jsonEncode(recipe)}),
+    );
     final rows = ((result!['tables'] as Json)['features'] as List<Object?>).cast<Json>();
     expect(rows.map((r) => r['value']), unorderedEquals(['light', 'truth']));
     expect(rows.every((r) => r['observed'] == 5 && r['per_10k'] == 2000.0), isTrue);
