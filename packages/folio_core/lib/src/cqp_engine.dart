@@ -546,7 +546,7 @@ class _CqpParser {
     return atom;
   }
 
-  CqpTokenNode _parseTokenAtom() {
+  CqpNode _parseTokenAtom() {
     String? label;
     if (_matchLabelPrefix(s, pos) case final m?) {
       label = m.$1;
@@ -596,13 +596,15 @@ class _CqpParser {
     final body = s.substring(bodyStart, i).trim();
     pos = i + 1;
     if (body.isEmpty) return CqpTokenNode(const [], label: label);
-    final clauses = _splitClauses(body);
-    final preds = [for (final c in clauses) _parsePredicate(c)];
-    return CqpTokenNode(preds, label: label);
+    final branches = [
+      for (final branch in _splitClauses(body, disjunction: true))
+        CqpTokenNode([for (final c in _splitClauses(branch)) _parsePredicate(c)], label: label),
+    ];
+    return branches.length == 1 ? branches.single : CqpAltNode(branches);
   }
 
-  /// Splits CQL conjunction clauses on `&` / `&&`, ignoring quotes and `/.../`.
-  List<String> _splitClauses(String body) {
+  /// Split flat token-predicate conjunctions and disjunctions; ignore quoted and regex literals.
+  List<String> _splitClauses(String body, {bool disjunction = false}) {
     final out = <String>[];
     var start = 0;
     var quote = 0;
@@ -632,11 +634,25 @@ class _CqpParser {
         quote = cu;
       } else if (cu == 0x2F) {
         inRegex = true;
-      } else if (cu == 0x26) {
+      } else if ((!disjunction && cu == 0x26) || (disjunction && cu == 0x7C)) {
+        final doubled = i + 1 < body.length && body.codeUnitAt(i + 1) == cu;
+        if (disjunction && !doubled) {
+          // Unquoted value alternatives (pos=VERB|AUX) are legacy syntax.
+          // An explicit predicate after a separated | is a boolean OR.
+          final left = body.substring(start, i).trimRight();
+          final right = body.substring(i + 1).trimLeft();
+          final separated =
+              left.length != i - start ||
+              right.length != body.length - i - 1 ||
+              left.endsWith('"') ||
+              left.endsWith("'") ||
+              left.endsWith('/');
+          if (!separated || (right.isNotEmpty && !_cqlClause.hasMatch(right))) continue;
+        }
         final part = body.substring(start, i).trim();
         if (part.isEmpty) _fail('Empty CQL clause');
         out.add(part);
-        if (i + 1 < body.length && body.codeUnitAt(i + 1) == 0x26) i++;
+        if (doubled) i++;
         start = i + 1;
       }
     }

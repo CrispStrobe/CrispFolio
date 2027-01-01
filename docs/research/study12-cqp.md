@@ -23,8 +23,12 @@ Ancient Greek PTNK (405 passages, 10,187 words), with separate SHA-256 pins.
 It adds four query cases per language: POS disjunction, three-token sequence
 with alternation, morphology alternation, and a labelled adjective/noun case
 agreement constraint. CWB indexes the Case feature as a separate positional
-attribute, independently derived from raw UD FEATS. The prior 14-case result
-above is unchanged; do not infer 22-case agreement until CI runs.
+attribute, independently derived from raw UD FEATS. The prior 14-case result above is unchanged. The first expanded reference run
+[passed 20/22](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179295651):
+both POS-predicate disjunction cases failed with no CrispFolio hits (2,458 Latin
+and 1,605 Greek expected). The query parser now compiles explicit token-level
+disjunction into existing NFA alternation; the same cases are retained for
+retesting without changing the external expectations.
 
 ## Inputs and comparison
 
