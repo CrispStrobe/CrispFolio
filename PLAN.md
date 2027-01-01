@@ -205,6 +205,36 @@ Follow a result from a statistical pattern to the underlying passages, a reviewa
 
 For every increment, use one shared implementation for CLI and GUI, include a replayable example, test native and browser behavior, and document unsupported cases. Preserve the difference between absent markup and missing coverage. Track accuracy and scale separately from feature availability. Save each working increment to GitHub with its tests and record the verification outcome.
 
+### Independent validation of corpus research
+
+Start with **STUDY-08** so another researcher can reproduce the published example from an empty library. Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests.
+
+#### P0 — Make the results trustworthy
+
+- [ ] **STUDY-08 · Replay the published Latin example end to end.** Align the [starter manifest](docs/benchmarks/study_benchmark_v1.json) with the [documented imports](docs/RESEARCH.md#try-a-complete-study). The guide installs `lab-target` and `lab-reference`. The manifest asks for `research-target` and expects four verbs. The [target](docs/research/target.conllu) tags only *Amatur*, *narrat* and *tacet* as verbs. Derive split records from the actual passages.
+  - Let **Statistics → Benchmark suite** open the same local manifest as `folio study-benchmark --manifest=@file.json` and MCP. Show missing inputs, the exact passages behind each discrepancy and a replay command that uses the supplied file.
+  - Extend the [command test](packages/folio_tools/test/study_benchmark_command_test.dart) and [Reader test](app/test/benchmark_page_test.dart) to check every outcome. Require three verb hits, zero hits for the absent lemma, a match between A.1 and R.1 and no B.1 match. Compare case IDs and results across interfaces. Deliberately change an expectation and require a visible failure, matching JSON and a nonzero CLI verification exit.
+
+- [ ] **STUDY-09 · Validate evidence before scoring.** Version the manifest and preserve v1 replay. Reject empty suites, duplicate cases, absent query layers, missing reuse packs and changed inputs. Record full pack and applicable model digests, licences, preprocessing, thresholds and reference outputs. Link each scored case to its split and audit the actual texts for work, author, edition and near-duplicate leakage.
+  - Allow `realEvaluation` only after provenance and split checks pass. Distinguish invalid inputs, unsupported operations, legitimate zero results and failed comparisons in every export. Prove these cases with negative tests.
+
+- [ ] **STUDY-10 · Detect misaligned grammar predictions.** The [UD scorer](packages/folio_core/lib/src/conllu.dart) compares only the shorter token sequence. A correct prefix can hide a missing sentence. In pretokenized mode require identical sentence boundaries, token counts and forms. Reject truncated, reordered and substituted inputs with the first mismatch location. In raw-text mode measure alignment and tokenization errors separately. Test missing annotations and report the denominator for each metric.
+
+- [ ] **STUDY-11 · Score the same candidates shown to reviewers.** Feed saved directed lexical, allusive and semantic rankings into `folio eval-reuse` and the Reader. Import the versioned STUDY-06 judgments, select the held-out split and keep unjudged pairs separate from explicit negatives. Preserve direction when IDs sort differently. Flag missing vector indexes.
+  - Compute Recall@K and reciprocal rank per query, separately from a global review budget. Test two queries whose correct sources both rank first, an ID rename and a semantic-only match. One exact and one disjoint annotated match must average 0.5 span overlap. If either side lacks offsets, report overlap as unavailable and disclose how many cases were scored.
+
+#### P1 — Publish independent comparisons
+
+- [ ] **STUDY-12 · Publish a Latin corpus and grammar baseline.** Freeze a rights-cleared held-out sample. Pin tool versions, scripts, reference outputs and numeric tolerances. Reconcile each mismatch or document the unsupported case.
+  - **Queries and statistics.** Give CrispFolio and CQP the same tokens. Compare passage IDs and start/end offsets. Match frequencies, denominators, collocation windows, logDice, signed G², log ratios and sparse matrix cells to independently computed R/quanteda results. Test a shifted hit with unchanged totals and a reversed keyness sign with unchanged row counts. Both must fail and show the disputed values.
+  - **Grammar.** Connect external manifests to `folio eval-ud`. Compare Stanza or UDPipe predictions against independent UD gold and cross-check with the official scorer. Publish alignment coverage, lemma and UPOS accuracy, morphology F1, UAS and LAS by treebank. Repeat on a second language from DH-07.
+
+- [ ] **STUDY-13 · Measure reuse at a fixed review budget.** Extend SCH-05 with independently adjudicated unseen works. Start with Latin quotations, then add a translated pair from ARI-06. Include OCR noise, paraphrase, boilerplate, topical overlap and shared sources. Compare lexical, semantic and hybrid results against a pinned external run such as Passim on the same eligible cases. Publish recall at 1, 5 and 10, judged precision, hard-negative false positives, span overlap and uncertainty by stratum. Compare indexed multilingual retrieval with exact cosine search on the same vectors. Show misses and competing sources side by side. Keep attribution a human decision.
+
+- [ ] **STUDY-14 · Measure scale and publish changes between releases.** Use distinct works at increasing sizes, initially 100k and 1M tokens. Measure cold and warm indexing, peak memory and index size. Time the first visible hit separately from full query completion. Record hardware and sample counts. Report median and 95th-percentile latency. Check cancellation and restart against identical tables and review keys. Compare two pinned runs in the Reader or CLI, inspect changed cases and export the differences without private notes or restricted text.
+
+For each language, task and corpus size, publish the inputs permitted by the licence, replay instructions, denominators, exclusions, uncertainty and unresolved differences. Limit comparisons to the conditions actually tested.
+
 ### Speculative Philosophy & Theology Multilingual Pairing & Alignment (`PAIR-01`–`PAIR-07`)
 
 Systematically expand and align multilingual/multi-variant pairings for **speculative and systematic philosophy and theology** — prioritizing **Meister Eckhart, Nicholas of Cusa, Maimonides, al-Ghazālī, Thomas Aquinas, John Duns Scotus, Pseudo-Dionysius, Alkinoos (Alcinous), Philo of Alexandria, Proclus, and Plotinus**, together with closely linked Peripatetic, Neoplatonic, Arabico-Latin, Judaic, Patristic, Scholastic, and Early Modern/Idealist thinkers (Ibn Sīnā, Ibn Rushd, al-Fārābī, al-Kindī, Ibn Ṭufayl, Ibn Gabirol, Saadia Gaon, Origen, Gregory of Nyssa, Maximus, John of Damascus, Boethius, Eriugena, Anselm, Bonaventure, Albertus Magnus, Spinoza, Leibniz, Kant, Fichte, Schelling, Hegel).
