@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **ARI-05 Large-library bilingual concordance benchmark, header-only layer probing & source-match pruning.**
+  - Added `BilingualConcordance.hasMatchIn` / `recordCheckedPair` in [`bilingual_concordance.dart`](../packages/folio_core/lib/src/bilingual_concordance.dart), optional header-only `inspectLayers` + empty-side early exit + source-match target-open pruning in [`library_concordance.dart`](../packages/folio_tools/lib/src/library_concordance.dart), and `FolderLibrary.inspectLayerNames` via `LazyPackReader` in [`folder.dart`](../packages/folio_tools/lib/src/folder.dart) (tested in [`library_concordance_test.dart`](../packages/folio_tools/test/library_concordance_test.dart) and [`mmap_test.dart`](../packages/folio_tools/test/mmap_test.dart)).
+  - Added repeatable AOT/JIT benchmark [`tool/benchmark_bilingual_concordance.dart`](../tool/benchmark_bilingual_concordance.dart): across 40 linked pairs (80 packs, 960,000 tokens, 14.46 MB on disk), isolated AOT peak RSS remained **36.6 MB**, full pack opens dropped from 120 to 40–80, and common/medium/rare/absent query latency dropped from `241/101/83/75 ms` to **`196/62/35/32 ms`** (`opt-mmap`) with exact hit/pair parity. Also formatted `tool/doederlein_pack.dart`, `tool/doederlein_fr_pack.dart`, and `tool/verify_source_native_tei.dart`.
+
 - **Redhouse 1890 Turkish–English Lexicon (`redhouse-ota-en`, Tier A public domain OCR candidate).**
   - Integrated the two Internet Archive OCR parts of Sir James W. Redhouse, *A Turkish and English Lexicon* (Constantinople: A. H. Boyajian for the American Mission; London: Henry Frowde, 1890), part 1 SHA-256 `b08c25af…` (3,822,127 bytes) and part 2 `1da077de…` (4,603,020 bytes).
   - Added `tool/redhouse.py` (conservative heuristic segmentation of OCR lines into **53,906 candidate entries**, preserving part/line/page and language marker, all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized headword candidates and retain OCR errors) and `tool/redhouse_pack.dart` (9,424,449-byte gzip pack, SHA-256 `5c6ed4f5…`).

@@ -71,6 +71,34 @@ class BilingualConcordance {
 
   int get pairsSearched => _seen.length;
 
+  /// Returns whether [source] contains at least one folded form or lemma match
+  /// for [query] (caching the matched passage→token map on [source] for reuse
+  /// by [add]). Callers can use this to avoid opening linked target editions
+  /// when a source pack has zero hits.
+  bool hasMatchIn(Pack source) {
+    if (query.trim().isEmpty ||
+        examplesPerRendering < 0 ||
+        (author != null && source.info.author != author)) {
+      return false;
+    }
+    final wanted = fold(query.trim(), source.info.language);
+    if (wanted.isEmpty) return false;
+    final matches = _matches[source] ??= _matchingTokens(source, wanted);
+    return matches.isNotEmpty;
+  }
+
+  /// Records a verified linked edition pair as searched when [hasMatchIn]
+  /// already proved [source] contains no hits for [query], keeping
+  /// [pairsSearched] exhaustive without opening [target].
+  void recordCheckedPair(PackInfo source, PackInfo target) {
+    if (query.trim().isEmpty ||
+        examplesPerRendering < 0 ||
+        (author != null && source.author != author)) {
+      return;
+    }
+    _seen.add((source.id, target.id));
+  }
+
   void add(Pack source, Pack target) {
     if (query.trim().isEmpty ||
         examplesPerRendering < 0 ||
@@ -82,13 +110,14 @@ class BilingualConcordance {
     final language = source.info.language, otherLanguage = target.info.language;
     final wanted = fold(query.trim(), language);
     if (wanted.isEmpty) return;
+    final matches = _matches[source] ??= _matchingTokens(source, wanted);
+    if (matches.isEmpty) return;
     final sourceForms = source.layer('text')!, sourceLemmas = source.layer('lemma~');
     final targetForms = target.layer('text')!, targetLemmas = target.layer('lemma~');
     final sourceLemmasFolded = source.hasLayer('lemma');
     final targetLemmasFolded = target.hasLayer('lemma');
     final foldedSource = <String, String>{};
     final foldedTarget = <String, String>{};
-    final matches = _matches[source] ??= _matchingTokens(source, wanted);
     for (final match in matches.entries) {
       final p = match.key, tokens = match.value;
       final links = <int, Map<int, bool>>{};
