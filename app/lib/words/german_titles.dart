@@ -3,8 +3,10 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
-  'Redhouse Turkish and English Lexicon (OCR, needs review)': 'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
-  'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries': 'Konstantinopel 1890 · Internet Archive OCR, 53.906 Kandidateneinträge',
+  'Redhouse Turkish and English Lexicon (OCR, needs review)':
+      'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries':
+      'Konstantinopel 1890 · Internet Archive OCR, 53.906 Kandidateneinträge',
   "Latin–German FreeDict Dictionary": "FreeDict-Wörterbuch Latein–Deutsch",
   "FreeDict 1.0.3 · 5,500 headwords": "FreeDict 1.0.3 · 5.500 Stichwörter",
   "Latin–English FreeDict Dictionary": "FreeDict-Wörterbuch Latein–Englisch",
