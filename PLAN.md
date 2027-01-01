@@ -1,5 +1,8 @@
 # Roadmap
 
+- Expand the Quran catalogue with verified Arabic scripts and verse-aligned translations. Keep restricted imports separate from open downloads. Add prominent surah browsing, Arabic and Latin search, ayah selection and clear next/previous navigation. Check phone, desktop and web routes.
+- Coordinate Greek OCR, speech and alignment ports in the engine repositories. Pin reference tensors before GGML comparison, qualify mixed precision on decoded outputs and defer the 12B translation model.
+
 Active, scoped work ahead for CrispFolio.
 
 - Keep speaker labels attached to their speeches in shared parallel alignment. Test short exchanges, Greek punctuation, differing turn markers, ordinary prose and the Euthyphro 3e–4a pair. Preserve edition text and explicit editorial links.
