@@ -1402,6 +1402,9 @@ const germanMessages = {
   'Provide --recipe or an existing --job_id':
       'Bitte --recipe oder eine vorhandene --job_id angeben',
   'Stale': 'Veraltet',
+  'Commentary map input is empty.': 'Die Kommentarkarte enthält keine Daten.',
+  'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Ungültige Kommentarkarte: Erwartet werden JSON- oder gzip-komprimierte .commentary-map.json.gz-Daten.',
+  'Unsafe commentary map id "{0}"': 'Unsichere Kommentarkarten-Kennung „{0}“',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

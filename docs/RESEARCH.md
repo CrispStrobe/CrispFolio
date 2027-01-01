@@ -189,7 +189,7 @@ rejected rather than reported as zero observations.
 
 Select **Directed ranking** in the Text reuse Reader, run the scan, and choose
 **Copy ranking JSON**. Use **Copy Gold JSON** in the adjudication dialog for the
-versioned STUDY-06 bundle (private notes are excluded). Choose **Evaluate test gold
+versioned adjudication bundle (private notes are excluded). Choose **Evaluate test gold
 JSON** to score the saved visible ordering, or replay the identical ranking in CLI:
 
 ```sh
@@ -212,8 +212,8 @@ evaluation remains a diagnostic, not equivalent to the adjudicated protocol.
 ### Evaluate grammar alignment
 
 ```sh
-folio eval-ud --predicted-conllu=@prediction.conllu --gold-conllu=@gold.conllu --alignment=pretokenized --json
-folio eval-ud --predicted-conllu=@prediction.conllu --gold-conllu=@gold.conllu --alignment=raw_text --json
+folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=pretokenized --json
+folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=raw_text --json
 ```
 
 Pretokenized mode rejects the first differing sentence boundary or form. Raw-text

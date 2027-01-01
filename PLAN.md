@@ -169,22 +169,7 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 
 ### Independent validation of corpus research
 
-Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests.
-
-#### Active Claims
-| Lane | Status | Scope / Owner | Target Files |
-|---|---|---|---|
-| **STUDY-09** | In progress | Version benchmark manifests (`schema_version: 2` while preserving v1 replay); reject empty suites, duplicate cases, absent query layers, missing reuse packs, and changed input digests; record full SHA-256 pack/model digests, licences, preprocessing, thresholds, and reference outputs; link every scored case to its split and audit actual pack texts for work, author, edition, and near-duplicate leakage; gate `realEvaluation` on passing provenance & split verification; distinguish `passed`, `legitimate_zero`, `failed_comparison`, `invalid_input`, and `unsupported_operation` across text/Markdown/CSV/JSON/failures/verify exports and `BenchmarkPage`; add comprehensive negative tests across core, CLI/MCP, and Reader | `packages/folio_core/lib/src/study_benchmark.dart`, `packages/folio_tools/lib/src/commands/benchmark_commands.dart`, `app/lib/pages/benchmark_page.dart`, tests, user-facing `docs/` |
-
-#### P0 — Make the results trustworthy
-
-- [ ] **STUDY-09 · Validate evidence before scoring.** Version the manifest and preserve v1 replay. Reject empty suites, duplicate cases, absent query layers, missing reuse packs and changed inputs. Record full pack and applicable model digests, licences, preprocessing, thresholds and reference outputs. Link each scored case to its split and audit the actual texts for work, author, edition and near-duplicate leakage.
-  - Allow `realEvaluation` only after provenance and split checks pass. Distinguish invalid inputs, unsupported operations, legitimate zero results and failed comparisons in every export. Prove these cases with negative tests.
-
-- [ ] **STUDY-10 · Detect misaligned grammar predictions.** The [UD scorer](packages/folio_core/lib/src/conllu.dart) compares only the shorter token sequence. A correct prefix can hide a missing sentence. In pretokenized mode require identical sentence boundaries, token counts and forms. Reject truncated, reordered and substituted inputs with the first mismatch location. In raw-text mode measure alignment and tokenization errors separately. Test missing annotations and report the denominator for each metric.
-
-- [ ] **STUDY-11 · Score the same candidates shown to reviewers.** Feed saved directed lexical, allusive and semantic rankings into `folio eval-reuse` and the Reader. Import the versioned STUDY-06 judgments, select the held-out split and keep unjudged pairs separate from explicit negatives. Preserve direction when IDs sort differently. Flag missing vector indexes.
-  - Compute Recall@K and reciprocal rank per query, separately from a global review budget. Test two queries whose correct sources both rank first, an ID rename and a semantic-only match. One exact and one disjoint annotated match must average 0.5 span overlap. If either side lacks offsets, report overlap as unavailable and disclose how many cases were scored.
+Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests. All P0 validation foundations (`STUDY-08`–`STUDY-11`) are shipped and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).
 
 #### P1 — Publish independent comparisons
 

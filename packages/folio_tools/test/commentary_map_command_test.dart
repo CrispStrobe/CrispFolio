@@ -34,7 +34,9 @@ void main() {
     final cmd = _cmd('commentary-map');
     expect(cmd.tool, 'commentary_map');
 
-    final guideJsonFile = File('../../docs/guide-chapters.json');
+    final guideJsonFile = File('docs/guide-chapters.json').existsSync()
+        ? File('docs/guide-chapters.json')
+        : File('../../docs/guide-chapters.json');
     expect(guideJsonFile.existsSync(), isTrue);
     final rawJson = guideJsonFile.readAsStringSync();
 

@@ -2217,7 +2217,11 @@ const _evalUdCommand = Command(
     Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
     Param('predicted_conllu', 'Optional raw predicted CoNLL-U text', table: true),
     Param('gold_conllu', 'Optional raw gold CoNLL-U text', table: true),
-    Param('alignment', 'pretokenized (strict) or raw_text (character-range coverage)', fallback: 'pretokenized'),
+    Param(
+      'alignment',
+      'pretokenized (strict) or raw_text (character-range coverage)',
+      fallback: 'pretokenized',
+    ),
     Param(
       'max_mismatches',
       'Maximum token mismatches to include (0..200)',
@@ -2971,7 +2975,9 @@ Future<Json> _evalReuse(Library library, Json a) async {
   }
   if (a['text'] == null) throw UserError('Provide text IDs or --rankings=@file.json');
   if (const {'paraphrase', 'all'}.contains(a['mode'])) {
-    throw UserError('Save a ranking from reuse or Reader for semantic evaluation; no lexical-only substitute');
+    throw UserError(
+      'Save a ranking from reuse or Reader for semantic evaluation; no lexical-only substitute',
+    );
   }
   final mode = ReuseMode.values
       .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())

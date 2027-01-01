@@ -188,10 +188,7 @@ class _ReusePageState extends State<ReusePage> {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Held-out ranked reuse evaluation'),
-          content: SizedBox(
-            width: 560,
-            child: SingleChildScrollView(child: SelectableText(json)),
-          ),
+          content: SizedBox(width: 560, child: SingleChildScrollView(child: SelectableText(json))),
           actions: [
             TextButton(
               onPressed: () {
@@ -200,10 +197,7 @@ class _ReusePageState extends State<ReusePage> {
               },
               child: const Text('Copy JSON'),
             ),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
-            ),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
           ],
         ),
       );
