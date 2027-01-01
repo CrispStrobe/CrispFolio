@@ -168,7 +168,9 @@ Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently active — claim one of `DH-38`–`DH-44` before implementation)* | — | — | — |
+| **DH-38** | `claimed` (2027-01-01) | Full CQP extensions (regex `/pat/`, grouped alternation `(A\|B)+`, labeled agreement `a:[...] b:[...] :: a.Case==b.Case`, `within s\|clause\|<tag>`, `dep(a,b,rel)` bridge, memoized NFA) (`CLI + MCP + GUI`) | `packages/folio_core/lib/src/query.dart`, `packages/folio_core/test/query_test.dart`, `app/lib/pages/search_page.dart` |
+| **DH-39** | `claimed` (2027-01-01) | Declarative Sketch Grammar DSL (2-hop `obl+case`, active/passive split, coordination symmetry), `--pos`/`--structure`/`--graph-node` scoping, GDEX good-example ranking & Diachronic Word Sketches (`CLI + MCP + GUI`) | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/word_sketch_page.dart` |
+| **DH-41** | `claimed` (2027-01-01) | Non-destructive `.folio-layer` NLP overlay output (`combo`/`udpipe`/`stanza`/`spacy`/`cltk`/`treetagger`), tagger agreement diff, deterministic KWIC thinning (`--sample`/`--seed`), `L3..R3` breakdown, GDEX sort & scholarly concordance coding (`CLI + MCP + GUI`) | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_core/lib/src/conllu.dart`, `packages/folio_tools/lib/src/external_nlp_io.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart` |
 
 #### Open Lanes
 - [ ] **DH-38 (P1) Full CQP Query Extensions & `GraphQuery` Bridge (CLI + MCP + GUI):** Extend `Query` CQL with regex literals (`/pat/`), parenthesized token alternation `([pos="ADJ"]|[pos="DET"])+`, labeled agreement constraints (`a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case`), `within s|clause|<tag>` boundaries, and `dep(a,b,rel)` bridging directly into `CorpusGraph`; lift the `_maxRepeat=20` / `_unboundedRepeat=8` caps with NFA execution.
