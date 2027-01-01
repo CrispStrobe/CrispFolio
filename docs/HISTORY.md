@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt 13 large Wiktionary packs with unified structured lexical annotations (HF `6bfb7f25d7852e341220b57376fa36ffdf01be46`).**
+  - Republished `wikt-grc`, `wikt-grc-de`, `wikt-he`, `wikt-arc`, `wikt-syc`, `wikt-ar`, `wikt-fa`, `wikt-ota`, `wikt-cop`, `wikt-gmh`, `wikt-goh`, `wikt-la-de` and `wikt-tr`; added `_wiktionaryPacks` pin and updated catalogue sizes, audit receipts and publication register. `wikt-la` rebuild was deferred because its 110 MB source did not finish within the local build window.
+
 - **Rebuilt 27 Wiktionary (kaikki/Wiktextract) dictionary packs with unified structured lexical annotations (HF `bb8c70692e325b0396517d2f18b19879a1e98b92`).**
   - Rebuilt the 27 locally mirrored/newly fetched Tier B wiktionary packs (including `wikt-sa`, `wikt-enm`, `wikt-dum`, `wikt-el`, `wikt-el-de`, `wikt-pi`, all 19 ancient-language packs plus `wikt-ar-de` and `wikt-tr-de`), updating all six shared wikt pack pins, catalogue sizes, audit receipts and publication register.
 

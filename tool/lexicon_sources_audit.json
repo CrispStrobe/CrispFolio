@@ -112,7 +112,10 @@
       "hf_revision": "31f83ebec7f959656216eeb7b14fe757b373f994",
       "hf_path": "packs/wikt-tr.folio.gz",
       "catalogue_id": "wikt-tr",
-      "articles": 28259
+      "articles": 28259,
+      "pack_revision": "6bfb7f25d7852e341220b57376fa36ffdf01be46",
+      "pack_bytes": 10258209,
+      "pack_sha256": "9e09aad4ccf81f4639bab7e57cc219c23781580569f0a057ff5fefe4a010ddd0"
     },
     {
       "id": "wikt-tr-de",

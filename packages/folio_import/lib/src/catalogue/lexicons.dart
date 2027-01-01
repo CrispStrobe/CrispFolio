@@ -1,5 +1,8 @@
 part of '../catalogue.dart';
 
+const _wiktionaryPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6bfb7f25d7852e341220b57376fa36ffdf01be46/packs';
+
 const _sedraPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4731337372d91b04b891721489c12ff02657a477/packs';
 
@@ -295,10 +298,10 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ],
   _handbooks('ubs-things-greek', 'grc', 'Greek'),
   _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
-  _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
-  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _wiktionary(10, 'wikt-grc', 'grc', 'Ancient Greek', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true, madeAt: _wiktionaryPacks),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
-  _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  _wiktionary(5, 'wikt-la-de', 'la', 'Latin', german: true, madeAt: _wiktionaryPacks),
   _freeDictLatDeu,
   _freeDictLatEng,
   _ingerslevDe,
@@ -346,9 +349,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _smithHall1871Ocr,
   _smithHallEnLa,
   _forcellini1828,
-  _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
-  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
-  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _wiktionary(5, 'wikt-he', 'he', 'Hebrew', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac', madeAt: _wiktionaryPacks),
   _payneSmith1903Ocr,
   CatalogueEntry(
     14.6,
@@ -557,13 +560,13 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ),
   _qamus,
   _freeDictAraEng,
-  _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
+  _wiktionary(10, 'wikt-ar', 'ar', 'Arabic', madeAt: _wiktionaryPacks),
   _steingass1884Ocr,
   _kazimirski1860Ocr,
   _wahrmundArDe,
   _freytag1837Ocr,
   _wahrmund1887ArDeOcr,
-  _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
+  _wiktionary(6, 'wikt-fa', 'fa', 'Persian', madeAt: _wiktionaryPacks),
   _dehkhodaFaEn,
   _steingass1892Ocr,
   _sen1841Ocr,
@@ -574,9 +577,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _vullers1864Vol2Ocr,
   _freeDictTurEng,
   _freeDictTurDeu,
-  _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _wiktionary(4, 'wikt-ota', 'ota', 'Ottoman Turkish', madeAt: _wiktionaryPacks),
   _redhouseOtaEn,
-  _wiktionary(8, 'wikt-tr', 'tr', 'Turkish', madeAt: _turkishPacks),
+  _wiktionary(10, 'wikt-tr', 'tr', 'Turkish', madeAt: _wiktionaryPacks),
   _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
   _wiktionary(6, 'wikt-sa', 'sa', 'Sanskrit', madeAt: _sanskritPacks),
@@ -609,9 +612,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-mga', 'mga', 'Middle Irish', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-wlm', 'wlm', 'Middle Welsh', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-nci', 'nci', 'Classical Nahuatl', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
-  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
-  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
+  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German', madeAt: _wiktionaryPacks),
   _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
   CatalogueEntry.made(
     16,

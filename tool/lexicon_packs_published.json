@@ -844,6 +844,77 @@
           "sha256": "f799b05ec3b919d328cfe9ba076bd0cf0cff0aab1a686df389d79ae26588428c"
         }
       ]
+    },
+    {
+      "revision": "6bfb7f25d7852e341220b57376fa36ffdf01be46",
+      "note": "Rebuilt 13 large Wiktionary (kaikki/Wiktextract) packs with unified structured lexical annotations; wikt-la deferred due source size.",
+      "files": [
+        {
+          "path": "packs/wikt-ar.folio.gz",
+          "bytes": 9732398,
+          "sha256": "91dd587b980c187f008e02cce322323f1da33f1decca3e73155d6259939f0a92"
+        },
+        {
+          "path": "packs/wikt-arc.folio.gz",
+          "bytes": 553415,
+          "sha256": "999bb145116dc0e7f99c85793ac4933910c20043f7b1ed8829a8f0c976e379de"
+        },
+        {
+          "path": "packs/wikt-cop.folio.gz",
+          "bytes": 866733,
+          "sha256": "eac79c0e86bf9acd0dfbe707d77514582c6212de64594b4e83ee56de0475d4d5"
+        },
+        {
+          "path": "packs/wikt-fa.folio.gz",
+          "bytes": 6248372,
+          "sha256": "de55a9897f4099f8001c8c87922798b31d2cb476b1cd0b7745df09e0c8f34dd2"
+        },
+        {
+          "path": "packs/wikt-gmh.folio.gz",
+          "bytes": 176469,
+          "sha256": "1e99f16092f53470279eb3fe768e014373b6103cad603808fe026f88ad72ed10"
+        },
+        {
+          "path": "packs/wikt-goh.folio.gz",
+          "bytes": 625597,
+          "sha256": "58419c5e099a629314341d32276fc0accd065df31910c37c01bb37704f8c0189"
+        },
+        {
+          "path": "packs/wikt-grc.folio.gz",
+          "bytes": 10373697,
+          "sha256": "ca8f9094d246a27da7eb44799a685b2f0da3b8247e05c0945bd117a4971b927f"
+        },
+        {
+          "path": "packs/wikt-grc-de.folio.gz",
+          "bytes": 478781,
+          "sha256": "d4087c93116a921deb1fde863961bc062794b63c59353b9410d1e376e7f3f2ba"
+        },
+        {
+          "path": "packs/wikt-he.folio.gz",
+          "bytes": 4910921,
+          "sha256": "255fad292d984bc8f6b1ffa9a5d77108c6c3f74ced4baddd0b9b733c5055e2d2"
+        },
+        {
+          "path": "packs/wikt-la-de.folio.gz",
+          "bytes": 4564753,
+          "sha256": "1c55ca2724734bc6ed3f5910955b2ba261ff531fe79ea3c0b592bfca6a8413e9"
+        },
+        {
+          "path": "packs/wikt-ota.folio.gz",
+          "bytes": 3915346,
+          "sha256": "a7c23cca458e5de72ebaf793cf89f33f04217518d60c54364ec59e0d0a46a1a2"
+        },
+        {
+          "path": "packs/wikt-syc.folio.gz",
+          "bytes": 1244607,
+          "sha256": "e520c55bd47d40fd601efec49de99ad93b056c1b1dabf6d15e2ae5131f55fc1e"
+        },
+        {
+          "path": "packs/wikt-tr.folio.gz",
+          "bytes": 10258209,
+          "sha256": "9e09aad4ccf81f4639bab7e57cc219c23781580569f0a057ff5fefe4a010ddd0"
+        }
+      ]
     }
   ]
 }
