@@ -413,6 +413,187 @@
           "sha256": "0761a2d5a0ae442c6ff0af03ac96d24600ad1c7e1366a6df66e35e2b6781186b"
         }
       ]
+    },
+    {
+      "revision": "8f67eaa0dceadf180fb13db508a2466a7b077222",
+      "note": "Rebuilt all 35 CAMENA Thesaurus Tier B packs with unified structured lexical import (TEI Lex-0/entry notes/POS); 35 packs verified against index.",
+      "files": [
+        {
+          "path": "packs/camena-alegambe-1643.folio.gz",
+          "bytes": 3418808,
+          "sha256": "8535e626dcb07e4ab9cf3cd99a1fab70286ded150fff767d63ffa23d0bab5d9e"
+        },
+        {
+          "path": "packs/camena-bartholin-1660.folio.gz",
+          "bytes": 865034,
+          "sha256": "189fe62a109924604ba2a664f54e63e708691992ad1c41f02669fbd04913ef93"
+        },
+        {
+          "path": "packs/camena-beze-1580.folio.gz",
+          "bytes": 239186,
+          "sha256": "c2beed15537395caf0909bf94fbfdea4ee28e146f2fbb8035c97e6b11f63ef65"
+        },
+        {
+          "path": "packs/camena-cartari-1581.folio.gz",
+          "bytes": 1249621,
+          "sha256": "3bbf1f7d777f25c5dc5c2dd4d9a464a5b013611ccf1ac0ee497731de2d1654c8"
+        },
+        {
+          "path": "packs/camena-dausque-1677.folio.gz",
+          "bytes": 2738234,
+          "sha256": "05ddc34cdf31d011015a4bd18ab84c9179c12c5578dc42414115baf8e4b2117b"
+        },
+        {
+          "path": "packs/camena-ducange-1710.folio.gz",
+          "bytes": 8253748,
+          "sha256": "7239ab42b539b9f81b3b9c317628b53142f56ce177813efad54ff4bd1caa8265"
+        },
+        {
+          "path": "packs/camena-dupuy-1634.folio.gz",
+          "bytes": 4634630,
+          "sha256": "bb42c3317c7af609b9eaed57700840d68988db311c5babb159b7b7858a4d9fe1"
+        },
+        {
+          "path": "packs/camena-gesner-1749.folio.gz",
+          "bytes": 22772025,
+          "sha256": "3a2e5b7f459b8b9390650eb0f619d5d3e39ffb13e2d29b9e8492dc7a14877afc"
+        },
+        {
+          "path": "packs/camena-giovio-1596.folio.gz",
+          "bytes": 1800559,
+          "sha256": "5342c422a1b8bc78e9c04d65fbc582588ca6af683940261e9975a61878df96c5"
+        },
+        {
+          "path": "packs/camena-hackspan-1664.folio.gz",
+          "bytes": 1484220,
+          "sha256": "6f90527682edc29cc34b4299e9be6e815231f01a1956729ba21b9a53f9a66817"
+        },
+        {
+          "path": "packs/camena-hofmann-nomenclator-1698.folio.gz",
+          "bytes": 4742508,
+          "sha256": "264ae8932c88a34dde8e885d017141ee1124e296cb3401a8cfb81d3eda215c6a"
+        },
+        {
+          "path": "packs/camena-jonston-1650.folio.gz",
+          "bytes": 5248351,
+          "sha256": "bfc6e546dcc6b8ce4be38d5b6e7e05aea1fbac90e18a58be5eb0b31c2070e8dc"
+        },
+        {
+          "path": "packs/camena-junius-1606.folio.gz",
+          "bytes": 5780032,
+          "sha256": "0e1a2495d80fd47b7d13888cf1549f569809000e34b6c53c4f580ff1ab57f15f"
+        },
+        {
+          "path": "packs/camena-junius-appendix-1606.folio.gz",
+          "bytes": 598861,
+          "sha256": "154a3415969de6333e7afab1cdff2962445cd3ef06685ba3126005a2f49fffb2"
+        },
+        {
+          "path": "packs/camena-kahl-1612.folio.gz",
+          "bytes": 5929520,
+          "sha256": "2f47f0a3265f836390ec0c1cac043a5a71af904fce7117488ccadbdca2101ac6"
+        },
+        {
+          "path": "packs/camena-kahl-appendix-1612.folio.gz",
+          "bytes": 862578,
+          "sha256": "51dc1c5518c5a0b394a4205f0719694f1369caf7309da2c78a3f925d50e4dcc9"
+        },
+        {
+          "path": "packs/camena-koenig-1678.folio.gz",
+          "bytes": 9645829,
+          "sha256": "2ae73c4b575dd6a1463e2ed2257766e7411a08db92bf81c2e03431d503fa4c5a"
+        },
+        {
+          "path": "packs/camena-lauterbach-compendium.folio.gz",
+          "bytes": 2252319,
+          "sha256": "6a9e967a173da1a329f1a535b27bdc2c8b433e8e3a6ffdc30b613d9dcea57a9f"
+        },
+        {
+          "path": "packs/camena-lonitzer-1551.folio.gz",
+          "bytes": 633386,
+          "sha256": "3483f483ea05f8ac549c353adad6a4ffe332822280d8324abd8ce98d94d828f8"
+        },
+        {
+          "path": "packs/camena-lotichius-1625.folio.gz",
+          "bytes": 994330,
+          "sha256": "2debac1f8db03ddb9a06736388863163ba7deaabd343111f637a191ab78a7e02"
+        },
+        {
+          "path": "packs/camena-lycosthenes-1602.folio.gz",
+          "bytes": 2941547,
+          "sha256": "24050f54e694f151d779488fa0ab486a64d79822fd23a72dc56666e1ec6ed5fb"
+        },
+        {
+          "path": "packs/camena-lycosthenes-parabolae-1602.folio.gz",
+          "bytes": 612934,
+          "sha256": "fbbd06b6f054ecd6963e4d4b146e818f4be2ef62550199f9b57223b4cff2156b"
+        },
+        {
+          "path": "packs/camena-manutius-adagia-1603.folio.gz",
+          "bytes": 7520915,
+          "sha256": "0b3c9a5fd8f95e2171139dbdd7a6f69517c238ae934a98db8d3b83f57fe3bdef"
+        },
+        {
+          "path": "packs/camena-nolte-1744.folio.gz",
+          "bytes": 6505265,
+          "sha256": "a1cdfeff40f288e071115315a3fedb4c1fec7f5b8474822da5dc11907e0effd5"
+        },
+        {
+          "path": "packs/camena-pena-lobel-1571.folio.gz",
+          "bytes": 2446065,
+          "sha256": "bbe4f194c282046f811b00a57987ec51b5055b992bb1a53467438a9a6b23e718"
+        },
+        {
+          "path": "packs/camena-pexenfelder-apparatus-1670.folio.gz",
+          "bytes": 1911537,
+          "sha256": "ca4e74d65b0c4e8e147b2604d83ebc3187925596bceddb1c7f577dfe28a61c25"
+        },
+        {
+          "path": "packs/camena-pexenfelder-de-la-1704.folio.gz",
+          "bytes": 1338783,
+          "sha256": "055a6453a7aa0b2d089252f4330cbc311fa66f857c12c29ea3ac7a16d279ee0c"
+        },
+        {
+          "path": "packs/camena-pexenfelder-juridica-1704.folio.gz",
+          "bytes": 480888,
+          "sha256": "d571c5ec86e6ca981def0158dc6a1875e4e64299715f91c7e661a27874c572cd"
+        },
+        {
+          "path": "packs/camena-reusner-1719.folio.gz",
+          "bytes": 135244,
+          "sha256": "22b1d2a130cc860ade1cc9f55b2956d10ca4ef746aa26d1fc76280cae5ffa2a2"
+        },
+        {
+          "path": "packs/camena-rossi-1645.folio.gz",
+          "bytes": 2191724,
+          "sha256": "df09582e74fe37067fbc37face45c932abe1ff6982783cbd7a512766e6a3105d"
+        },
+        {
+          "path": "packs/camena-sj-privilegia-1615.folio.gz",
+          "bytes": 211084,
+          "sha256": "26824a1f4201712b1f79f498e4433f5943bb532617f262f83256311d4bb5de30"
+        },
+        {
+          "path": "packs/camena-teissier-1686.folio.gz",
+          "bytes": 3555062,
+          "sha256": "41bf70214e5cd851f7b6b14adefdc76417a52ab866f20f56c3d25fc0bc31e3f9"
+        },
+        {
+          "path": "packs/camena-tixier-1607.folio.gz",
+          "bytes": 4283851,
+          "sha256": "26f0381a585fcf568572d9e2ab4ff13c3b1ed84efde969eb5b97aa475f765c6f"
+        },
+        {
+          "path": "packs/camena-weinrich-1677.folio.gz",
+          "bytes": 6287804,
+          "sha256": "f7e87d312c3b33af288b2a10db73dfcffdf498b9ef3db3145bad1a31f764f802"
+        },
+        {
+          "path": "packs/camena-zwinger-1724.folio.gz",
+          "bytes": 2440520,
+          "sha256": "cf03277e40e3e61d96fbb78727f462e77243d2587f5a5d0bbfb5259f3279a759"
+        }
+      ]
     }
   ]
 }

@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt all 35 CAMENA Thesaurus packs with unified structured lexical import (HF `8f67eaa0dceadf180fb13db508a2466a7b077222`).**
+  - Rebuilt and published the 35 Tier B `camena-*` packs (145,763+ articles; 127 MB compressed) after the TEI/entry-notes fixes; catalogue pins/sizes/`madeSha256`, publication register and audit receipts updated, verified against `packs/index.jsonl`.
+
 - **Rebuilt 10 FreeDict packs with unified structured lexical import (HF `c51ade6f9c661167f0f2b4def5e4c0e071cacdda`).**
   - Regenerated `freedict-ara-eng`, `freedict-tur-eng`, `freedict-tur-deu`, `freedict-ell-deu`, `freedict-ell-eng`, `freedict-deu-lat`, `freedict-eng-lat`, `freedict-ell-lat`, `freedict-lat-deu` and `freedict-lat-eng` through the fixed TEI/entry-notes importer, publishing 10 verified packs and updating catalogue pins, sizes, hashes, audit receipts and the publication register.
 
