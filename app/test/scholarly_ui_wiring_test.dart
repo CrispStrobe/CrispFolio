@@ -1,7 +1,9 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/names_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
+import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
@@ -994,6 +996,129 @@ void main() {
       final savedScope = shelf.searchScopes.scopes.single;
       expect(savedScope.editionIds, containsAll(['guide-he-cat06', 'summa-la-cat06']));
       expect(savedScope.editionIds, isNot(contains('unrelated-grc-cat06')));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-08: NamesPage structured Arabic personal-name panel explains matched and incompatible components across loose/strict modes',
+    (tester) async {
+      final arBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'fasl-ar-cat08',
+                title: 'Fasl al-Maqal',
+                author: 'أبو الوليد محمد بن رشد القرطبي',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'plain',
+              ),
+            )
+            ..passage('1')
+            ..token('رشد');
+      final pack = Pack.open(arBuilder.build());
+      final shelf = await shelfWith([ImportResult(arBuilder)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: NamesPage(pack: pack)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Auto-visible on Arabic packs with non-verdict notice.
+      expect(find.byKey(const ValueKey('arabic-name-query-panel')), findsOneWidget);
+      expect(find.text('Component evidence only — not an identity verdict.'), findsOneWidget);
+
+      // Query ambiguous Ibn Rushd + al-Hafid in Loose mode -> surfaces both matched and incompatible components.
+      await tester.enterText(find.byKey(const ValueKey('ar-name-nasab')), 'ibn Rushd');
+      await tester.enterText(find.byKey(const ValueKey('ar-name-laqab')), 'al-Ḥafīd');
+      await tester.pumpAndSettle();
+      expect(find.text('Matched evidence'), findsWidgets);
+      expect(find.text('Incompatible components'), findsOneWidget);
+      expect(find.textContaining('Averroes'), findsOneWidget);
+      expect(find.textContaining('al-Jadd'), findsWidgets);
+
+      // Switching to Strict mode excludes the contradictory Grandfather candidate.
+      await tester.tap(find.byKey(const ValueKey('ar-name-mode-strict')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Averroes'), findsOneWidget);
+      expect(find.textContaining('al-Jadd'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-09: SearchPage guided query builder builds clitic-aware ordered proximity query and shows TSV/XLSX export controls',
+    (tester) async {
+      final arBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'nafs-ar-cat09',
+                title: 'Kitab al-Nafs',
+                author: 'Ibn Sina',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'plain',
+                revision: 'rev-1',
+              ),
+            )
+            ..passage('1')
+            ..token('والعلم', after: ' ')
+            ..token('بالعقل', after: ' ')
+            ..token('نور');
+      final pack = Pack.open(arBuilder.build());
+      final shelf = await shelfWith([ImportResult(arBuilder)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: SearchPage(pack: pack)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open Query builder dialog.
+      await tester.tap(find.byKey(const ValueKey('open-query-builder')));
+      await tester.pumpAndSettle();
+
+      // Enter Arabic term 1 with Clitic-aware enabled, add term 2 with Clitic-aware, set Ordered proximity.
+      await tester.enterText(find.byKey(const ValueKey('builder-term-0')), 'علم');
+      await tester.tap(find.byKey(const ValueKey('builder-clitic-0')));
+      await tester.tap(find.byKey(const ValueKey('builder-add-term')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('builder-term-1')), 'عقل');
+      await tester.tap(find.byKey(const ValueKey('builder-clitic-1')));
+      await tester.tap(find.byKey(const ValueKey('builder-prox-ordered')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('builder-gap-2')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('query-builder-preview')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('query-builder-apply')));
+      await tester.pumpAndSettle();
+
+      // Compiled query executes against unsegmented Arabic pack and exposes TSV + XLSX export controls.
+      expect(find.textContaining('Found in 1 passage'), findsOneWidget);
+      expect(find.byKey(const ValueKey('export-search-tsv')), findsOneWidget);
+      expect(find.byKey(const ValueKey('export-search-xlsx')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

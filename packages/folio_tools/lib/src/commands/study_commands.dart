@@ -1561,6 +1561,76 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'arabic-names',
+    'search_arabic_names',
+    'Structured Arabic personal-name search over kunya, ism, nasab, laqab, nisba, and known-name '
+        'aliases with optional loose/strict mode, OCR/hamza tolerance, and death-date bounds '
+        'applied only where reviewed death metadata exists. Reports matched and contradictory '
+        'components strictly as evidence, never as identity verdicts (CAT-08).',
+    const [
+      Param('query', 'Optional free-text Arabic or transliterated personal name to parse'),
+      Param('kunya', 'Teknonymic (e.g. "Abū al-Walīd", "أبو علي")'),
+      Param('ism', 'Given name (e.g. "Muḥammad", "الحسين")'),
+      Param('nasab', 'Patronymic (e.g. "ibn Rushd", "ابن سينا")'),
+      Param('laqab', 'Honorific/epithet (e.g. "al-Ḥafīd", "الشيخ الرئيس")'),
+      Param('nisba', 'Relational/geographic adjective (e.g. "al-Qurṭubī", "الغزالي")'),
+      Param('alias', 'Known-name shuhra alias (e.g. "Averroes", "Avicenna")'),
+      Param('mode', 'loose (default) or strict', fallback: 'loose'),
+      Param('death_from', 'Optional earliest reviewed death year (integer)', type: 'integer'),
+      Param('death_through', 'Optional latest reviewed death year (integer)', type: 'integer'),
+      Param('era', 'Calendar era for death bounds: ce (default) or ah', fallback: 'ce'),
+      Param(
+        'text',
+        'Optional installed pack ID to also include parsed person names from that pack',
+      ),
+    ],
+    _arabicNames,
+    (r) {
+      final matches = _list(r, 'matches');
+      if (matches.isEmpty) return 'No matching Arabic personal-name profiles.';
+      return [
+        for (final m in matches) ...[
+          '${(m['profile'] as Json)['displayName']} (${(m['profile'] as Json)['id']})'
+              '${m['reviewedDeathLabel'] != null ? ' · d. ${m['reviewedDeathLabel']}' : ''}',
+          for (final ev in _list(m, 'matchedEvidence')) '  + ${ev['explanation']}',
+          for (final ev in _list(m, 'incompatibleEvidence')) '  ! ${ev['explanation']}',
+        ],
+        ArabicNameMatch.nonVerdictNotice,
+      ].join('\n');
+    },
+  ),
+  Command(
+    'search-export',
+    'export_search_results',
+    'Exports formula-safe TSV, JSON, or base64-encoded OOXML XLSX search results with matched '
+        'span, context, stable edition/ref, evidenced original volume/page, cross-page boundary '
+        'flag, query, metadata, source version, and explicit row-limit/truncation status without '
+        'extra data transfer (CAT-09). Accepts edition IDs, all, or scope:<name|facet-expr>.',
+    const [
+      Param('text', 'Installed edition ID(s), all, or scope:<name|facet-expr>', required: true),
+      Param('query', 'CrispFolio query string', required: true),
+      Param('format', 'tsv (default), json, or xlsx_base64', fallback: 'tsv'),
+      Param('limit', 'Maximum exported span rows (1–2000)', type: 'integer', fallback: 200),
+      Param('context', 'Context tokens on each side (0–30)', type: 'integer', fallback: 8),
+      Param(
+        'clitic_aware',
+        'yes: expand plain Arabic single-word query terms with common proclitics',
+        fallback: 'no',
+      ),
+    ],
+    _searchExport,
+    (r) {
+      if (r['tsv'] case final String tsv) {
+        final trunc = r['truncated'] == true
+            ? '\n[Truncated at ${r['exportedRows']} of ${r['totalMatchingSpans']} spans]'
+            : '';
+        return '$tsv$trunc'.trimRight();
+      }
+      return 'Exported ${r['exportedRows']} of ${r['totalMatchingSpans']} span(s) '
+          '(${r['format']}${r['truncated'] == true ? ', truncated' : ''}).';
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2462,4 +2532,139 @@ Future<Json> _searchScopes(Library library, Json a) async {
         'clear_history, pause_history, resume_history, or star',
       );
   }
+}
+
+Future<Json> _arabicNames(Library library, Json a) async {
+  final modeRaw = (a['mode'] as String? ?? 'loose').trim().toLowerCase();
+  final mode = switch (modeRaw) {
+    '' || 'loose' => ArabicNameMatchMode.loose,
+    'strict' => ArabicNameMatchMode.strict,
+    _ => throw UserError('Unknown mode "$modeRaw": use loose or strict'),
+  };
+  final eraRaw = (a['era'] as String? ?? 'ce').trim().toLowerCase();
+  final era = switch (eraRaw) {
+    '' || 'ce' => HistoricalDateEra.ce,
+    'ah' => HistoricalDateEra.ah,
+    _ => throw UserError('Unknown era "$eraRaw": use ce or ah'),
+  };
+  final deathFrom = a['death_from'] as int?;
+  final deathThrough = a['death_through'] as int?;
+  HistoricalDateBounds? deathBounds;
+  if (deathFrom != null || deathThrough != null) {
+    try {
+      deathBounds = HistoricalDateBounds.fromYears(
+        from: deathFrom == null ? null : HistoricalYear(deathFrom, era),
+        through: deathThrough == null ? null : HistoricalYear(deathThrough, era),
+      );
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+  final query = ArabicNameQuery(
+    freeText: a['query'] as String?,
+    kunya: a['kunya'] as String?,
+    ism: a['ism'] as String?,
+    nasab: a['nasab'] as String?,
+    laqab: a['laqab'] as String?,
+    nisba: a['nisba'] as String?,
+    alias: a['alias'] as String?,
+    mode: mode,
+    deathBounds: deathBounds,
+  );
+  if (query.isEmpty) {
+    throw UserError(
+      'Specify query or at least one name component (kunya, ism, nasab, laqab, nisba, alias)',
+    );
+  }
+  final profiles = [...buildPilotArabicNameProfiles()];
+  final textId = (a['text'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    profiles.addAll(ArabicNameDirectory.profilesFromPack(pack));
+  }
+  final dir = ArabicNameDirectory(profiles: profiles);
+  final matches = dir.search(query);
+  return {
+    'mode': mode.name,
+    'parsedComponents': {for (final e in query.effectiveComponents().entries) e.key.name: e.value},
+    'matches': [for (final m in matches) m.toJson()],
+    'evidenceNotice': ArabicNameMatch.nonVerdictNotice,
+  };
+}
+
+Future<Json> _searchExport(Library library, Json a) async {
+  final rawText = (a['text'] as String).trim();
+  final rawQuery = (a['query'] as String).trim();
+  if (rawQuery.isEmpty) throw UserError('Missing "query"');
+  final format = (a['format'] as String? ?? 'tsv').trim().toLowerCase();
+  if (!const {'tsv', 'json', 'xlsx_base64'}.contains(format)) {
+    throw UserError('Unknown format "$format": use tsv, json, or xlsx_base64');
+  }
+  final limit = (a['limit'] as int? ?? 200).clamp(1, 2000);
+  final contextTokens = (a['context'] as int? ?? 8).clamp(0, 30);
+  final cliticAware = (a['clitic_aware'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+
+  final effectiveQuery = cliticAware && !rawQuery.contains(':') && !rawQuery.contains('"')
+      ? GuidedQuerySpec(
+          terms: [
+            for (final tok in rawQuery.split(RegExp(r'\s+')))
+              if (tok.isNotEmpty) GuidedQueryTerm(alternatives: [tok], cliticAware: true),
+          ],
+        ).buildQueryString()
+      : rawQuery;
+
+  final Query query;
+  try {
+    query = Query.parse(effectiveQuery);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+
+  final List<String> ids;
+  String? scopeSummary;
+  final warnings = <String>[];
+  if (rawText.startsWith('scope:')) {
+    final resolved = _resolveScopeSpec(library, rawText);
+    ids = resolved.matchedIds;
+    scopeSummary = '${resolved.scope.name} (${resolved.scope.id})';
+    if (resolved.missingIds.isNotEmpty) {
+      warnings.add('Missing scope edition(s): ${resolved.missingIds.join(', ')}');
+    }
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    ids = wanted.contains('all')
+        ? _readable(library)
+        : [for (final w in wanted) ...await _installedTexts(library, w)];
+    scopeSummary = wanted.contains('all') ? 'All installed texts' : ids.join(', ');
+  }
+
+  final results = <(Pack, List<Hit>)>[];
+  for (final id in ids) {
+    final pack = await openOnce(library, id);
+    final missingLayers = [
+      for (final l in query.layers)
+        if (!pack.queryLayers.contains(l)) l,
+    ];
+    if (missingLayers.isNotEmpty) {
+      warnings.add('Skipped $id: missing layer(s) ${missingLayers.join(', ')}');
+      continue;
+    }
+    final hits = query.run(pack);
+    if (hits.isNotEmpty) results.add((pack, hits));
+  }
+
+  final bundle = buildSearchResultExport(
+    results,
+    query: effectiveQuery,
+    maxRows: limit,
+    contextTokens: contextTokens,
+    scopeSummary: scopeSummary,
+    warnings: warnings,
+  );
+  return {
+    'format': format,
+    ...bundle.toJson(),
+    if (format == 'tsv') 'tsv': exportSearchResultsTsv(bundle),
+    if (format == 'xlsx_base64') 'xlsxBase64': base64Encode(exportSearchResultsXlsx(bundle)),
+  };
 }

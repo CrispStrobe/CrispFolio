@@ -47,7 +47,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
     super.didChangeDependencies();
     if (_ranInitial) return;
     _ranInitial = true;
-    if (_field.text.trim().isNotEmpty) _run(updateUrl: false);
+    if (_field.text.trim().isNotEmpty) _run(updateUrl: false, deferRecord: true);
   }
 
   @override
@@ -64,7 +64,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
     return scope.resolve(shelf.packs, lemmasById: lemmasById);
   }
 
-  void _run({bool updateUrl = true, bool record = true}) {
+  void _run({bool updateUrl = true, bool record = true, bool deferRecord = false}) {
     ArabicTyping.finish(_field);
     final shelf = ShelfScope.of(context);
     final trimmed = _field.text.trim();
@@ -89,14 +89,23 @@ class _SearchAllPageState extends State<SearchAllPage> {
         final targets = _texts(shelf);
         _found = _search(shelf, query, targets);
         if (record && widget.books == null) {
-          unawaited(
-            shelf.recordSearchQuery(
-              query: trimmed,
-              scopeId: activeScope?.id,
-              scopeName: activeScope?.name,
-              layers: query.layers,
-            ),
-          );
+          void saveHistory() {
+            if (!mounted) return;
+            unawaited(
+              shelf.recordSearchQuery(
+                query: trimmed,
+                scopeId: activeScope?.id,
+                scopeName: activeScope?.name,
+                layers: query.layers,
+              ),
+            );
+          }
+
+          if (deferRecord) {
+            WidgetsBinding.instance.addPostFrameCallback((_) => saveHistory());
+          } else {
+            saveHistory();
+          }
         }
       } on FormatException catch (e) {
         _error = e.message;
@@ -280,13 +289,14 @@ class _SearchAllPageState extends State<SearchAllPage> {
             ),
           const SizedBox(height: 8),
         ],
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
-            Expanded(
-              child: Text(
-                enabled ? tr('Recent queries') : tr('History paused'),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+            Text(
+              enabled ? tr('Recent queries') : tr('History paused'),
+              style: Theme.of(context).textTheme.titleSmall,
             ),
             TextButton(
               key: const ValueKey('toggle-history-logging'),

@@ -1249,6 +1249,29 @@ class ReceptionGraph {
     );
   }
 
+  /// Resolves the canonical `SCH-04` works cited in [concept.loci] and returns
+  /// reviewed `SCH-10` translation and reception links touching those works
+  /// (`SCH-03 × SCH-04 × SCH-10`).
+  List<ReceptionLink> linksForConcept(
+    TermConcept concept, {
+    bool onlyReviewed = true,
+    int limit = 12,
+  }) {
+    final seenLinkIds = <String>{};
+    final out = <ReceptionLink>[];
+    for (final locus in concept.loci) {
+      final workId = resolveLocusWorkId(locus);
+      if (workId == null) continue;
+      for (final link in forWork(workId, onlyReviewed: onlyReviewed)) {
+        if (seenLinkIds.add(link.id)) {
+          out.add(link);
+          if (out.length >= limit) return out;
+        }
+      }
+    }
+    return out;
+  }
+
   /// Directional base-work ↔ derivative ↔ translation view for [workId]
   /// (`CAT-06`), linking canonical works, verified installed editions,
   /// evidence/review states, and unresolved external base works without
@@ -1509,4 +1532,155 @@ class WorkRelationView {
     'matchedInstalledIds': installedIds(),
     'scopeDisclaimer': scopeDisclaimer,
   };
+}
+
+final List<(RegExp, String)> _locusWorkPatterns = [
+  (RegExp(r'\bDe\s+anima\b|\bDA\b', caseSensitive: false), 'work:aristotle/de-anima'),
+  (RegExp(r'\bMetaph(?:\.|ysics|ysica)\b', caseSensitive: false), 'work:aristotle/metaphysics'),
+  (
+    RegExp(r'\b(?:EN|Nicomachean\s+Ethics|Eth\.\s*Nic\.)\b', caseSensitive: false),
+    'work:aristotle/nicomachean-ethics',
+  ),
+  (RegExp(r'\bCat(?:\.|egories|egoriae)\b', caseSensitive: false), 'work:aristotle/categories'),
+  (RegExp(r'\bPhys(?:\.|ics|ica)\b', caseSensitive: false), 'work:aristotle/physics'),
+  (RegExp(r'\bPol(?:\.|itics|itica)\b', caseSensitive: false), 'work:aristotle/politics'),
+  (
+    RegExp(r'\bAn\.\s*Post\.|\bPosterior\s+Analytics\b', caseSensitive: false),
+    'work:aristotle/posterior-analytics',
+  ),
+  (
+    RegExp(r'\bAn\.\s*Pr\.|\bPrior\s+Analytics\b', caseSensitive: false),
+    'work:aristotle/prior-analytics',
+  ),
+  (
+    RegExp(r'\bDe\s+int(?:\.|erpretatione)\b', caseSensitive: false),
+    'work:aristotle/de-interpretatione',
+  ),
+  (RegExp(r'\bResp(?:\.|ublic|ublica)\b', caseSensitive: false), 'work:plato/republic'),
+  (RegExp(r'\bTim(?:\.|aeus)\b', caseSensitive: false), 'work:plato/timaeus'),
+  (RegExp(r'\bPhaedo\b|\bPhd\.', caseSensitive: false), 'work:plato/phaedo'),
+  (RegExp(r'\bSymp(?:\.|osium)\b', caseSensitive: false), 'work:plato/symposium'),
+  (RegExp(r'\bParm(?:\.|enides)\b', caseSensitive: false), 'work:plato/parmenides'),
+  (RegExp(r'\bTheaet(?:\.|etus)\b|\bTht\.', caseSensitive: false), 'work:plato/theaetetus'),
+  (RegExp(r'\bPlato,\s*Laws\b', caseSensitive: false), 'work:plato/laws'),
+  (RegExp(r'\bIsagoge\b|\bIsag\.', caseSensitive: false), 'work:porphyry/isagoge'),
+  (RegExp(r'\bEnn(?:\.|eads)\b', caseSensitive: false), 'work:plotinus/enneads'),
+  (
+    RegExp(r'\bElements\s+of\s+Theology\b|\bProclus,\s*ET\b', caseSensitive: false),
+    'work:proclus/elements-of-theology',
+  ),
+  (
+    RegExp(r'\bDe\s+div(?:inis)?\.?\s+nom', caseSensitive: false),
+    'work:pseudo-dionysius/de-divinis-nominibus',
+  ),
+  (RegExp(r'\bDe\s+officiis\b|\bCic\.\s*Off\.', caseSensitive: false), 'work:cicero/de-officiis'),
+  (RegExp(r'\bTusc(?:\.|ulanae)\b', caseSensitive: false), 'work:cicero/tusculanae-disputationes'),
+  (RegExp(r'\bEnchiridion\b', caseSensitive: false), 'work:epictetus/enchiridion'),
+  (RegExp(r'\bMarcus\s+Aurelius,\s*Med', caseSensitive: false), 'work:marcus-aurelius/meditations'),
+  (RegExp(r'\bConsolatio\b', caseSensitive: false), 'work:boethius/consolatio-philosophiae'),
+  (
+    RegExp(r'\bOn\s+First\s+Philosophy\b', caseSensitive: false),
+    'work:al-kindi/on-first-philosophy',
+  ),
+  (RegExp(r'\bVirtuous\s+City\b', caseSensitive: false), 'work:al-farabi/virtuous-city'),
+  (RegExp(r'\bOn\s+the\s+Intellect\b', caseSensitive: false), 'work:al-farabi/on-the-intellect'),
+  (
+    RegExp(r'\bShif[āa]ʾ?\b|\bIl[āa]hiyy[āa]t\b', caseSensitive: false),
+    'work:ibn-sina/kitab-al-shifa',
+  ),
+  (RegExp(r'\bIsh[āa]r[āa]t\b', caseSensitive: false), 'work:ibn-sina/al-isharat-wa-l-tanbihat'),
+  (
+    RegExp(r'\bTah[āa]fut\s+al-fal[āa]sifa\b', caseSensitive: false),
+    'work:al-ghazali/tahafut-al-falasifa',
+  ),
+  (RegExp(r'\bMunqidh\b', caseSensitive: false), 'work:al-ghazali/al-munqidh-min-al-dalal'),
+  (RegExp(r'\bIḥy[āa]ʾ\b|\bIhya\b', caseSensitive: false), 'work:al-ghazali/ihya-ulum-al-din'),
+  (
+    RegExp(r'\bTah[āa]fut\s+al-tah[āa]fut\b', caseSensitive: false),
+    'work:ibn-rushd/tahafut-al-tahafut',
+  ),
+  (RegExp(r'\bFa[ṣs]l\s+al-maq[āa]l\b', caseSensitive: false), 'work:ibn-rushd/fasl-al-maqal'),
+  (RegExp(r'\bFons\s+vitae\b', caseSensitive: false), 'work:solomon-ibn-gabirol/fons-vitae'),
+  (
+    RegExp(r'\bḤikmat\s+al-ishr[āa]q\b|\bHikmat\s+al-ishraq\b', caseSensitive: false),
+    'work:suhrawardi/hikmat-al-ishraq',
+  ),
+  (RegExp(r'\bMuqaddima\b', caseSensitive: false), 'work:ibn-khaldun/muqaddima'),
+  (RegExp(r'\bGuide\b|\bMoreh\b', caseSensitive: false), 'work:maimonides/guide-for-the-perplexed'),
+  (RegExp(r'\bMishneh\s+Torah\b', caseSensitive: false), 'work:maimonides/mishneh-torah'),
+  (
+    RegExp(r'\bAm[āa]n[āa]t\b|\bEmunot\b', caseSensitive: false),
+    'work:saadia-gaon/kitab-al-amanat-wa-l-itiqadat',
+  ),
+  (RegExp(r'\bKuzari\b', caseSensitive: false), 'work:judah-halevi/kuzari'),
+  (RegExp(r'\bOr\s+ha-Shem\b', caseSensitive: false), 'work:hasdai-crescas/or-hashem'),
+  (RegExp(r'\bMil[ḥh]amot\s+ha-Shem\b', caseSensitive: false), 'work:gersonides/milhamot-hashem'),
+  (RegExp(r'\bConf(?:\.|essiones)\b', caseSensitive: false), 'work:augustine/confessiones'),
+  (RegExp(r'\bDe\s+civ(?:itate)?\s+Dei\b', caseSensitive: false), 'work:augustine/de-civitate-dei'),
+  (RegExp(r'\bDe\s+Trin(?:itate)?\b', caseSensitive: false), 'work:augustine/de-trinitate'),
+  (RegExp(r'\bProslogion\b', caseSensitive: false), 'work:anselm-of-canterbury/proslogion'),
+  (
+    RegExp(r'\bST\b|\bSumma\s+theologiae\b', caseSensitive: false),
+    'work:thomas-aquinas/summa-theologiae',
+  ),
+  (
+    RegExp(r'\bSCG\b|\bSumma\s+contra\s+Gentiles\b', caseSensitive: false),
+    'work:thomas-aquinas/summa-contra-gentiles',
+  ),
+  (
+    RegExp(r'\bDe\s+ente\s+et\s+essentia\b', caseSensitive: false),
+    'work:thomas-aquinas/de-ente-et-essentia',
+  ),
+  (RegExp(r'\bOrdinatio\b', caseSensitive: false), 'work:john-duns-scotus/ordinatio'),
+  (RegExp(r'\bSumma\s+logicae\b', caseSensitive: false), 'work:william-of-ockham/summa-logicae'),
+  (
+    RegExp(r'\bDe\s+docta\s+ignorantia\b', caseSensitive: false),
+    'work:nicholas-of-cusa/de-docta-ignorantia',
+  ),
+  (RegExp(r'\bYogas[ūu]tra\b', caseSensitive: false), 'work:patanjali/yogasutra'),
+  (RegExp(r'\bBuddhacarita\b', caseSensitive: false), 'work:asvaghosa/buddhacarita'),
+  (
+    RegExp(r'\bM[ūu]lamadhyamakak[āa]rik[āa]\b|\bMMK\b', caseSensitive: false),
+    'work:nagarjuna/mulamadhyamakakarika',
+  ),
+  (
+    RegExp(r'\bPram[āa][ṇn]av[āa]rttika\b', caseSensitive: false),
+    'work:dharmakirti/pramanavarttika',
+  ),
+  (
+    RegExp(r'\bBSB\b|\bBrahmas[ūu]trabh[āa][ṣs]ya\b', caseSensitive: false),
+    'work:shankara/brahmasutrabhashya',
+  ),
+  (RegExp(r'\bMeditationes\b', caseSensitive: false), 'work:descartes/meditationes'),
+  (RegExp(r'\bSpinoza,\s*(?:Ethica|Ep\.)\b', caseSensitive: false), 'work:spinoza/ethica'),
+  (
+    RegExp(r'\bSpinoza,\s*TTP\b', caseSensitive: false),
+    'work:spinoza/tractatus-theologico-politicus',
+  ),
+  (RegExp(r'\bMonadologie\b', caseSensitive: false), 'work:leibniz/monadologie'),
+  (
+    RegExp(r'\bKrV\b|\bKritik\s+der\s+reinen\s+Vernunft\b', caseSensitive: false),
+    'work:kant/kritik-der-reinen-vernunft',
+  ),
+  (RegExp(r'\bGrundlegung\b', caseSensitive: false), 'work:kant/grundlegung'),
+  (
+    RegExp(r'\bPh[äa]nomenologie\b', caseSensitive: false),
+    'work:hegel/phaenomenologie-des-geistes',
+  ),
+];
+
+/// Resolves a primary-source philosophical locus string (e.g. from
+/// `TermConcept.loci`, such as `'Aristotle, De anima III.5'`,
+/// `'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.5'`, `'Kant, KrV A248/B305'`) to a verified
+/// canonical `SCH-04` [ScholarlyWorkRecord.id], or `null` when unrecognized
+/// (`SCH-03 × SCH-04 × SCH-10`).
+String? resolveLocusWorkId(String locus) {
+  final trimmed = locus.trim();
+  if (trimmed.isEmpty) return null;
+  for (final (pattern, workId) in _locusWorkPatterns) {
+    if (pattern.hasMatch(trimmed)) {
+      return lookupScholarlyWork(workId)?.id;
+    }
+  }
+  return lookupScholarlyWork(trimmed)?.id;
 }
