@@ -1409,6 +1409,7 @@ void main() {
       'appendix': {'text': 'gnt', 'format': 'markdown'},
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
       'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
+      'study-job': {'action': 'list'},
       'lexicon-search': {'query': 'ἀρχ*'},
       'lexicon-senses': {'query': 'beginning'},
       'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},

@@ -98,4 +98,50 @@ void main() {
     expect(rows.single['source_id'], 'earlier');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('background study jobs share job ID with CLI, show progress and reopen via dialog', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(1200, 1700)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shelf = await shelfWith([_text('later'), _text('earlier')]);
+    final pack = await shelf.open('later');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: StatisticsPage(pack: pack)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Future<void> tap(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byTooltip('Research recipes'));
+    await tap(find.byKey(const ValueKey('research-run-bg')));
+
+    // Background job status card appears with deterministic study- ID and completed status.
+    expect(find.byKey(const ValueKey('research-bg-card')), findsOneWidget);
+    expect(find.textContaining('study-'), findsWidgets);
+    expect(find.textContaining('folio study-job --action=status --job_id=study-'), findsOneWidget);
+
+    // Persisted in Shelf's cross-platform StudyJobStore and visible via Background jobs dialog.
+    final savedJobs = await tester.runAsync(() => shelf.studyJobStore.listJobs());
+    expect(savedJobs, hasLength(1));
+    expect(savedJobs!.single.status, StudyJobStatus.completed);
+
+    await tap(find.byKey(const ValueKey('research-jobs-btn')));
+    expect(find.text('Background study jobs'), findsOneWidget);
+    expect(find.textContaining(savedJobs.single.jobId), findsWidgets);
+    expect(find.text('Open result'), findsOneWidget);
+    await tap(find.text('Open result'));
+    expect(find.text('Background study jobs'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

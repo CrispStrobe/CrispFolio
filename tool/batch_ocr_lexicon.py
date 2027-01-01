@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Sharded column-aware multi-script OCR over public-domain lexicon PDFs.
+
+Downloads an Internet Archive (or direct) PDF, renders a page range with
+`pdftoppm`, splits each page into printed columns via vertical ink projection
+(`tool/multiscript_lexicon_ocr.find_column_boxes`), runs Tesseract 5 LSTM in
+parallel across CPU cores, and writes deterministic per-shard JSONL outputs.
+
+Usage:
+    python3 tool/batch_ocr_lexicon.py shard \
+        --lexicon-id sen-1841-ocr \
+        --pdf-url https://archive.org/download/bub_gb_3T1bAAAAQAAJ/bub_gb_3T1bAAAAQAAJ.pdf \
+        --langs fas+eng --columns 2 --dpi 200 \
+        --start-page 1 --end-page 60 \
+        --out /tmp/sen-1841.shard_0.jsonl
+
+    python3 tool/batch_ocr_lexicon.py merge \
+        --inputs /tmp/sen-1841.shard_*.jsonl \
+        --out /tmp/sen-1841.pages.jsonl.gz \
+        --meta-out /tmp/sen-1841.ocr_meta.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import gzip
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+from PIL import Image
+
+from tool.multiscript_lexicon_ocr import (
+    count_scripts,
+    find_column_boxes,
+    run_tesseract_on_image,
+)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download_pdf(url: str, dest: Path) -> Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.is_file() and dest.stat().st_size > 0:
+        return dest
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    subprocess.run(
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "4",
+            "--retry-delay",
+            "3",
+            "--connect-timeout",
+            "30",
+            "--max-time",
+            "300",
+            "-A",
+            "CrispFolio-BatchOCR/1.0 (+https://github.com/CrispStrobe/CrispFolio)",
+            "-o",
+            str(tmp),
+            url,
+        ],
+        check=True,
+    )
+    tmp.replace(dest)
+    return dest
+
+
+def pdf_page_count(pdf_path: Path) -> int:
+    out = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True)
+    m = re.search(r"^Pages:\s+(\d+)", out, re.MULTILINE)
+    if not m:
+        raise ValueError(f"Could not determine page count from pdfinfo for {pdf_path}")
+    return int(m.group(1))
+
+
+def ocr_single_rendered_page(
+    page_num: int,
+    img_path: Path,
+    *,
+    langs: str,
+    columns: int,
+    psm: int,
+) -> dict:
+    with Image.open(img_path) as img:
+        w, h = img.size
+        boxes = find_column_boxes(img, columns=columns)
+        col_entries = []
+        totals = {"latin": 0, "arabic": 0, "syriac": 0, "hebrew": 0, "greek": 0}
+        for col_idx, box in enumerate(boxes, 1):
+            crop = img.crop(box)
+            text = run_tesseract_on_image(crop, langs=langs, psm=psm)
+            lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+            counts = count_scripts(text)
+            for k, v in counts.items():
+                totals[k] += v
+            col_entries.append({
+                "column": col_idx,
+                "box": list(box),
+                "lines": lines,
+                "script_counts": counts,
+            })
+        return {
+            "page": page_num,
+            "image_size": [w, h],
+            "columns": col_entries,
+            "script_counts": totals,
+        }
+
+
+def run_shard(args: argparse.Namespace) -> None:
+    pdf_path = args.pdf_cache or Path(tempfile.gettempdir()) / f"{args.lexicon_id}.pdf"
+    download_pdf(args.pdf_url, pdf_path)
+    pdf_sha = sha256_file(pdf_path)
+    pdf_bytes = pdf_path.stat().st_size
+    total_pages = pdf_page_count(pdf_path)
+
+    start = max(1, args.start_page)
+    end = min(total_pages, args.end_page) if args.end_page > 0 else total_pages
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if start > end:
+        args.out.write_text("", encoding="utf-8")
+        print(f"Empty shard {start}..{end} (PDF has {total_pages} pages)", flush=True)
+        return
+
+    workers = args.workers or (os.cpu_count() or 2)
+    t0 = time.monotonic()
+    results: list[dict] = []
+
+    with tempfile.TemporaryDirectory(prefix=f"ocr_{args.lexicon_id}_") as tmp:
+        tmp_dir = Path(tmp)
+        prefix = tmp_dir / "page"
+        subprocess.run(
+            [
+                "pdftoppm",
+                "-r",
+                str(args.dpi),
+                "-f",
+                str(start),
+                "-l",
+                str(end),
+                "-png",
+                str(pdf_path),
+                str(prefix),
+            ],
+            check=True,
+        )
+        rendered: list[tuple[int, Path]] = []
+        for p in sorted(tmp_dir.glob("page-*.png")):
+            m = re.search(r"page-(\d+)\.png$", p.name)
+            if m:
+                rendered.append((int(m.group(1)), p))
+
+        def _work(item: tuple[int, Path]) -> dict:
+            pnum, path = item
+            rec = ocr_single_rendered_page(
+                pnum,
+                path,
+                langs=args.langs,
+                columns=args.columns,
+                psm=args.psm,
+            )
+            rec["lexicon_id"] = args.lexicon_id
+            rec["pdf_sha256"] = pdf_sha
+            rec["pdf_bytes"] = pdf_bytes
+            rec["pdf_total_pages"] = total_pages
+            rec["tesseract_langs"] = args.langs
+            rec["dpi"] = args.dpi
+            return rec
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = [ex.submit(_work, item) for item in rendered]
+            for fut in concurrent.futures.as_completed(futures):
+                results.append(fut.result())
+
+    results.sort(key=lambda r: r["page"])
+    with args.out.open("w", encoding="utf-8") as f:
+        for rec in results:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    elapsed = time.monotonic() - t0
+    agg = {"latin": 0, "arabic": 0, "syriac": 0, "hebrew": 0, "greek": 0}
+    for r in results:
+        for k, v in r["script_counts"].items():
+            agg[k] += v
+    print(
+        f"{args.lexicon_id} shard {start}..{end}/{total_pages}: "
+        f"{len(results)} pages in {elapsed:.1f}s (workers={workers}) scripts={agg}",
+        flush=True,
+    )
+
+
+def run_merge(args: argparse.Namespace) -> None:
+    pages_by_num: dict[int, dict] = {}
+    pdf_sha = ""
+    pdf_bytes = 0
+    pdf_total_pages = 0
+    langs = ""
+    lexicon_id = ""
+    for path in sorted(args.inputs):
+        if not path.is_file():
+            continue
+        with path.open("r", encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s:
+                    continue
+                rec = json.loads(s)
+                pages_by_num[int(rec["page"])] = rec
+                if not pdf_sha and rec.get("pdf_sha256"):
+                    pdf_sha = rec["pdf_sha256"]
+                    pdf_bytes = int(rec.get("pdf_bytes", 0))
+                    pdf_total_pages = int(rec.get("pdf_total_pages", 0))
+                    langs = rec.get("tesseract_langs", "")
+                    lexicon_id = rec.get("lexicon_id", "")
+
+    ordered = [pages_by_num[k] for k in sorted(pages_by_num)]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("wb") as raw_out:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, compresslevel=9, mtime=0) as gz:
+            for rec in ordered:
+                gz.write((json.dumps(rec, ensure_ascii=False) + "\n").encode("utf-8"))
+
+    agg = {"latin": 0, "arabic": 0, "syriac": 0, "hebrew": 0, "greek": 0}
+    total_lines = 0
+    for rec in ordered:
+        for k, v in rec.get("script_counts", {}).items():
+            agg[k] += v
+        for col in rec.get("columns", []):
+            total_lines += len(col.get("lines", []))
+
+    meta = {
+        "lexicon_id": lexicon_id,
+        "pdf_sha256": pdf_sha,
+        "pdf_bytes": pdf_bytes,
+        "pdf_total_pages": pdf_total_pages,
+        "ocr_pages": len(ordered),
+        "tesseract_langs": langs,
+        "total_lines": total_lines,
+        "script_counts": agg,
+        "pages_jsonl_gz_sha256": sha256_file(args.out),
+        "pages_jsonl_gz_bytes": args.out.stat().st_size,
+    }
+    if args.meta_out:
+        args.meta_out.parent.mkdir(parents=True, exist_ok=True)
+        args.meta_out.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(meta, ensure_ascii=False), flush=True)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_shard = sub.add_parser("shard", help="OCR a PDF page range into one shard JSONL")
+    p_shard.add_argument("--lexicon-id", required=True)
+    p_shard.add_argument("--pdf-url", required=True)
+    p_shard.add_argument("--pdf-cache", type=Path, default=None)
+    p_shard.add_argument("--langs", required=True)
+    p_shard.add_argument("--columns", type=int, default=2)
+    p_shard.add_argument("--dpi", type=int, default=200)
+    p_shard.add_argument("--psm", type=int, default=6)
+    p_shard.add_argument("--start-page", type=int, required=True)
+    p_shard.add_argument("--end-page", type=int, required=True)
+    p_shard.add_argument("--workers", type=int, default=0)
+    p_shard.add_argument("--out", type=Path, required=True)
+
+    p_merge = sub.add_parser("merge", help="Merge shard JSONLs into ordered gzipped JSONL")
+    p_merge.add_argument("--inputs", type=Path, nargs="+", required=True)
+    p_merge.add_argument("--out", type=Path, required=True)
+    p_merge.add_argument("--meta-out", type=Path, default=None)
+
+    args = ap.parse_args()
+    if args.cmd == "shard":
+        run_shard(args)
+    else:
+        run_merge(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

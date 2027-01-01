@@ -661,8 +661,9 @@ class ResearchNotebook {
           }
         case NotebookCellKind.figure:
           if (c.content.isNotEmpty) b.writeln(c.content);
-          if (c.figureSvg.isNotEmpty)
+          if (c.figureSvg.isNotEmpty) {
             b.writeln('*(Embedded SVG figure: ${c.figureSvg.length} chars)*');
+          }
           b.writeln();
         case NotebookCellKind.subcorpus:
           b.writeln(c.content);

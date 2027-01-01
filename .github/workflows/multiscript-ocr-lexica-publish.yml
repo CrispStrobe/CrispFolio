@@ -1,0 +1,186 @@
+name: Sharded multi-script column-OCR classical lexica (Sen 1841, Barb 1886, Wahrmund 1870)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-multiscript-ocr-wave1
+  cancel-in-progress: false
+jobs:
+  ocr_shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ramdhun Sen 1841 (fa->en, Persian script, 239 pp., PDM 1.0)
+          - lexicon_id: sen-1841-ocr
+            pdf_url: https://archive.org/download/bub_gb_3T1bAAAAQAAJ/bub_gb_3T1bAAAAQAAJ.pdf
+            langs: fas+eng
+            columns: 2
+            shard: 0
+            start: 1
+            end: 60
+          - lexicon_id: sen-1841-ocr
+            pdf_url: https://archive.org/download/bub_gb_3T1bAAAAQAAJ/bub_gb_3T1bAAAAQAAJ.pdf
+            langs: fas+eng
+            columns: 2
+            shard: 1
+            start: 61
+            end: 120
+          - lexicon_id: sen-1841-ocr
+            pdf_url: https://archive.org/download/bub_gb_3T1bAAAAQAAJ/bub_gb_3T1bAAAAQAAJ.pdf
+            langs: fas+eng
+            columns: 2
+            shard: 2
+            start: 121
+            end: 180
+          - lexicon_id: sen-1841-ocr
+            pdf_url: https://archive.org/download/bub_gb_3T1bAAAAQAAJ/bub_gb_3T1bAAAAQAAJ.pdf
+            langs: fas+eng
+            columns: 2
+            shard: 3
+            start: 181
+            end: 260
+          # Heinrich Alfred Barb 1886 (fa->de, romanized, 113 pp., PDM 1.0)
+          - lexicon_id: barb-1886-ocr
+            pdf_url: https://archive.org/download/bub_gb_2PlBAAAAYAAJ/bub_gb_2PlBAAAAYAAJ.pdf
+            langs: deu+frk
+            columns: 2
+            shard: 0
+            start: 1
+            end: 60
+          - lexicon_id: barb-1886-ocr
+            pdf_url: https://archive.org/download/bub_gb_2PlBAAAAYAAJ/bub_gb_2PlBAAAAYAAJ.pdf
+            langs: deu+frk
+            columns: 2
+            shard: 1
+            start: 61
+            end: 130
+          # Adolf Wahrmund 1870 (de->ar, German->Arabic, 586 pp., PDM 1.0)
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 0
+            start: 1
+            end: 75
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 1
+            start: 76
+            end: 150
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 2
+            start: 151
+            end: 225
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 3
+            start: 226
+            end: 300
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 4
+            start: 301
+            end: 375
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 5
+            start: 376
+            end: 450
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 6
+            start: 451
+            end: 525
+          - lexicon_id: wahrmund-1870-ocr
+            pdf_url: https://archive.org/download/bub_gb_-xJRAAAAcAAJ/bub_gb_-xJRAAAAcAAJ.pdf
+            langs: frk+deu+ara
+            columns: 2
+            shard: 7
+            start: 526
+            end: 620
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Poppler, Tesseract multi-script packs, and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-fas tesseract-ocr-ara tesseract-ocr-deu tesseract-ocr-frk tesseract-ocr-eng
+          python3 -m pip install -q Pillow
+      - name: Run column-OCR shard ${{ matrix.lexicon_id }} #${{ matrix.shard }}
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: >-
+          python3 -m tool.batch_ocr_lexicon shard
+          --lexicon-id "${{ matrix.lexicon_id }}"
+          --pdf-url "${{ matrix.pdf_url }}"
+          --langs "${{ matrix.langs }}"
+          --columns "${{ matrix.columns }}"
+          --dpi 200
+          --start-page "${{ matrix.start }}"
+          --end-page "${{ matrix.end }}"
+          --out "$RUNNER_TEMP/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-${{ matrix.lexicon_id }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl
+          retention-days: 1
+
+  assemble_and_publish:
+    needs: ocr_shard
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow for batch_ocr_lexicon merge import
+        run: python3 -m pip install -q Pillow 'huggingface_hub==0.36.0'
+      - name: Run Python OCR TEI unit tests
+        run: python3 -m unittest tool/test_multiscript_ocr_tei.py tool/test_multiscript_lexicon_ocr.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Assemble TEI, build & smoke-verify packs, and publish to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_multiscript_ocr_lexica.py
+          --shards-dir "$RUNNER_TEMP/shards"
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

@@ -6,7 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart'
     show
+        CancellationToken,
         Json,
+        StudyJobRunner,
         researchCommand,
         researchCsv,
         researchExamples,
@@ -69,6 +71,9 @@ class _ResearchPageState extends State<ResearchPage> {
   String? _source, _table, _error;
   bool _busy = false;
   Json? _result;
+  StudyJobProgress? _bgProgress;
+  CancellationToken? _bgCancel;
+  int _memoryBudgetMb = 128;
   int _start = 0;
   static const _pageSize = 10;
 
@@ -76,6 +81,7 @@ class _ResearchPageState extends State<ResearchPage> {
 
   @override
   void dispose() {
+    _bgCancel?.cancel();
     _editor.dispose();
     _query.dispose();
     super.dispose();
@@ -136,6 +142,171 @@ class _ResearchPageState extends State<ResearchPage> {
       _result = result;
       _table = _tables.keys.last;
     });
+  }
+
+  Future<void> _runBackground({
+    String? jobId,
+    bool resumeOnly = false,
+    bool retry = false,
+    bool forceRestart = false,
+  }) async {
+    final shelf = ShelfScope.of(context);
+    final token = CancellationToken();
+    setState(() {
+      _invalidate();
+      _bgCancel = token;
+    });
+    final runner = StudyJobRunner(shelf);
+    try {
+      final outcome = await runner.runJob(
+        recipeJson: resumeOnly ? null : _editor.text,
+        jobId: jobId,
+        memoryBudgetMb: _memoryBudgetMb,
+        resumeOnly: resumeOnly,
+        retry: retry,
+        forceRestart: forceRestart,
+        cancelToken: token,
+        onProgress: (p) {
+          if (mounted) setState(() => _bgProgress = p);
+        },
+      );
+      if (!mounted) return;
+      final rec = outcome.record;
+      setState(() {
+        _bgProgress = rec.toProgress();
+        if (rec.status == StudyJobStatus.completed) {
+          _result = rec.toResearchResult();
+          _table = _tables.keys.last;
+        }
+      });
+    } finally {
+      if (mounted && identical(_bgCancel, token)) {
+        setState(() => _bgCancel = null);
+      }
+    }
+  }
+
+  void _cancelBackground() {
+    _bgCancel?.cancel();
+  }
+
+  Future<void> _openJobsDialog() async {
+    final shelf = ShelfScope.of(context);
+    final runner = StudyJobRunner(shelf);
+    var jobs = await runner.listJobs();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModal) => AlertDialog(
+          title: const Text('Background study jobs'),
+          content: SizedBox(
+            width: 520,
+            child: jobs.isEmpty
+                ? const Text('No background study jobs saved yet.')
+                : ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: jobs.length,
+                    separatorBuilder: (_, _) => const Divider(height: 12),
+                    itemBuilder: (_, idx) {
+                      final j = jobs[idx];
+                      final id = j['job_id'] as String;
+                      final status = j['status'] as String;
+                      final pct = (((j['fraction'] as num?) ?? 0) * 100).round();
+                      final stale = j['stale'] == true;
+                      final reasons = (j['reasons'] as List<Object?>?)?.join(', ') ?? '';
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: SelectableText(
+                                  '$id · $status ($pct%)',
+                                  style: Theme.of(ctx).textTheme.titleSmall,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: 'Copy job ID',
+                                icon: const Icon(Icons.copy, size: 18),
+                                onPressed: () async {
+                                  await Clipboard.setData(ClipboardData(text: id));
+                                  shelf.notices.say('Job ID copied');
+                                },
+                              ),
+                            ],
+                          ),
+                          Text('${j['completed_steps']}/${j['total_steps']} · ${j['phase_label']}'),
+                          if (stale && reasons.isNotEmpty)
+                            Text(
+                              '${trMessage('Stale')}: $reasons',
+                              style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+                            ),
+                          Wrap(
+                            spacing: 6,
+                            children: [
+                              if (status == 'completed' && !stale)
+                                TextButton(
+                                  onPressed: () async {
+                                    final res = await runner.readResult(id);
+                                    if (!ctx.mounted || !mounted) return;
+                                    Navigator.of(ctx).pop();
+                                    setState(() {
+                                      _invalidate();
+                                      _result = res;
+                                      _table = _tables.keys.last;
+                                      _editor.text = _pretty.convert(res['recipe']);
+                                    });
+                                  },
+                                  child: const Text('Open result'),
+                                ),
+                              if (status == 'paused' || status == 'cancelled')
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(ctx).pop();
+                                    unawaited(
+                                      _try(() => _runBackground(jobId: id, resumeOnly: true)),
+                                    );
+                                  },
+                                  child: const Text('Resume'),
+                                ),
+                              if (status == 'failed' || stale)
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(ctx).pop();
+                                    unawaited(
+                                      _try(
+                                        () => _runBackground(
+                                          jobId: id,
+                                          retry: true,
+                                          forceRestart: stale,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Retry'),
+                                ),
+                              TextButton(
+                                onPressed: () async {
+                                  await runner.deleteJob(id);
+                                  jobs = await runner.listJobs();
+                                  setModal(() {});
+                                },
+                                child: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Close')),
+          ],
+        ),
+      ),
+    );
   }
 
   bool get _needsReference => const {'reuse', 'semantic', 'keyness'}.contains(_op);
@@ -379,11 +550,39 @@ class _ResearchPageState extends State<ResearchPage> {
         Wrap(
           spacing: 8,
           runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             FilledButton.icon(
               onPressed: _busy ? null : () => unawaited(_try(_run)),
               icon: const Icon(Icons.play_arrow),
               label: const Text('Run recipe'),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('research-run-bg'),
+              onPressed: _busy ? null : () => unawaited(_try(_runBackground)),
+              icon: const Icon(Icons.schedule_send),
+              label: const Text('Run in background'),
+            ),
+            TextButton.icon(
+              key: const ValueKey('research-jobs-btn'),
+              onPressed: _busy ? null : () => unawaited(_openJobsDialog()),
+              icon: const Icon(Icons.work_history_outlined),
+              label: const Text('Background jobs'),
+            ),
+            DropdownButton<int>(
+              key: const ValueKey('research-memory-budget'),
+              value: _memoryBudgetMb,
+              onChanged: _busy
+                  ? null
+                  : (v) {
+                      if (v != null) setState(() => _memoryBudgetMb = v);
+                    },
+              items: const [
+                DropdownMenuItem(value: 64, child: Text('64 MB')),
+                DropdownMenuItem(value: 128, child: Text('128 MB')),
+                DropdownMenuItem(value: 256, child: Text('256 MB')),
+                DropdownMenuItem(value: 512, child: Text('512 MB')),
+              ],
             ),
             TextButton(
               onPressed: _busy ? null : () => unawaited(_try(_open)),
@@ -409,10 +608,111 @@ class _ResearchPageState extends State<ResearchPage> {
           ],
         ),
         const SelectableText('folio research --recipe=@study.json'),
-        if (_busy) const LinearProgressIndicator(),
+        if (_bgProgress case final bg?) _backgroundJobCard(bg, shelf),
+        if (_busy && _bgProgress == null) const LinearProgressIndicator(),
         if (_error case final error?) Message(trMessage(error), icon: Icons.error_outline),
         if (_result != null && _table != null) ..._results(),
       ],
+    );
+  }
+
+  Widget _backgroundJobCard(StudyJobProgress bg, Shelf shelf) {
+    final pct = (bg.fraction * 100).round();
+    final running = _bgCancel != null && bg.status == StudyJobStatus.running;
+    final peakMb = (bg.peakEstimatedBytes / (1024 * 1024)).toStringAsFixed(1);
+    final budgetMb = (bg.memoryBudgetBytes / (1024 * 1024)).round();
+    return Card(
+      key: const ValueKey('research-bg-card'),
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: SelectableText(
+                    '${bg.jobId} · ${bg.status.name} ($pct%)',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Copy job ID',
+                  icon: const Icon(Icons.copy, size: 18),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: bg.jobId));
+                    shelf.notices.say('Job ID copied');
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            LinearProgressIndicator(
+              value: running
+                  ? bg.fraction
+                  : (bg.status == StudyJobStatus.completed ? 1.0 : bg.fraction),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${bg.phaseLabel} · ${bg.completedSteps}/${bg.totalSteps} · $peakMb / $budgetMb MB',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            SelectableText(
+              'folio study-job --action=status --job_id=${bg.jobId}',
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+            ),
+            if (bg.staleReasons.isNotEmpty)
+              Text(
+                '${trMessage('Stale')}: ${bg.staleReasons.join(', ')}',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (running)
+                  OutlinedButton.icon(
+                    key: const ValueKey('research-cancel-bg'),
+                    onPressed: _cancelBackground,
+                    icon: const Icon(Icons.cancel_outlined, size: 18),
+                    label: const Text('Cancel'),
+                  ),
+                if (!running &&
+                    (bg.status == StudyJobStatus.paused || bg.status == StudyJobStatus.cancelled))
+                  FilledButton.icon(
+                    key: const ValueKey('research-resume-bg'),
+                    onPressed: _busy
+                        ? null
+                        : () => unawaited(
+                            _try(() => _runBackground(jobId: bg.jobId, resumeOnly: true)),
+                          ),
+                    icon: const Icon(Icons.play_circle_outline, size: 18),
+                    label: const Text('Resume'),
+                  ),
+                if (!running &&
+                    (bg.status == StudyJobStatus.failed || bg.status == StudyJobStatus.stale))
+                  FilledButton.icon(
+                    key: const ValueKey('research-retry-bg'),
+                    onPressed: _busy
+                        ? null
+                        : () => unawaited(
+                            _try(
+                              () => _runBackground(
+                                jobId: bg.jobId,
+                                retry: true,
+                                forceRestart: bg.status == StudyJobStatus.stale,
+                              ),
+                            ),
+                          ),
+                    icon: const Icon(Icons.refresh, size: 18),
+                    label: const Text('Retry'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -28,8 +29,10 @@ import 'package:http/http.dart' as http;
 import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
+import 'cancel.dart';
 import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
+import 'study_job_store.dart';
 import 'version.dart';
 import 'columns.dart';
 import 'compact_lexical_assets.dart';
@@ -64,6 +67,7 @@ part 'commands/reading.dart';
 part 'commands/research.dart';
 part 'commands/research_checks.dart';
 part 'commands/research_methods.dart';
+part 'commands/study_job_commands.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
 part 'commands/arabic_clauses.dart';
@@ -210,6 +214,7 @@ const _markModelParam = Param(
 final List<Command> commands = [
   ..._textCommands,
   researchCommand,
+  studyJobCommand,
   ..._studyCommands,
   ..._inspectionCommands,
   ..._learningCommands,

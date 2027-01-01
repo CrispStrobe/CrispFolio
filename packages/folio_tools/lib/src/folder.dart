@@ -25,6 +25,8 @@ import 'models.dart';
 import 'services.dart';
 import 'sidecar_manager.dart';
 import 'sidecar_manager_io.dart';
+import 'study_job_store.dart';
+import 'study_job_store_io.dart';
 import 'whole_texts.dart' show Listener;
 
 /// Packs stored as `<id>.folio` in one folder.
@@ -34,6 +36,7 @@ class FolderLibrary
         SearchScopeLibrary,
         GraphOverlayLibrary,
         SidecarIndexLibrary,
+        StudyJobLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -45,7 +48,8 @@ class FolderLibrary
         Closeable {
   FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024, this.useMmap = true})
     : _open = PackCache<Pack>(maxBytes: cacheBytes),
-      sidecarStore = FolderSidecarStore(folder);
+      sidecarStore = FolderSidecarStore(folder),
+      studyJobStore = FolderStudyJobStore(folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -60,6 +64,9 @@ class FolderLibrary
 
   @override
   final SidecarStore sidecarStore;
+
+  @override
+  final StudyJobStore studyJobStore;
 
   SearchScopeStore? _searchScopes;
 

@@ -1386,6 +1386,13 @@ const frenchMessages = {
   'Expected JSON object from LLM': 'Objet JSON attendu du modèle de langue',
   'Expected JSON array': 'Tableau JSON attendu',
   'Unsafe sidecar filename "{0}"': 'Nom de fichier d’index auxiliaire non sûr « {0} »',
+  'Unsafe study job id "{0}"': 'Identifiant de tâche d’étude non sûr « {0} »',
+  'Corrupt study job checkpoint for "{0}"':
+      'Point de reprise corrompu pour la tâche d’étude « {0} »',
+  'Invalid job_id "{0}"': 'Identifiant job_id non valide « {0} »',
+  'Invalid study job id "{0}"': 'Identifiant de tâche d’étude non valide « {0} »',
+  'Provide --recipe or an existing --job_id': 'Fournissez --recipe ou un --job_id existant',
+  'Stale': 'Obsolète',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.
