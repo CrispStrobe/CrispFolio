@@ -1547,3 +1547,512 @@ WordTrendsResult wordTrends(
 
   return WordTrendsResult(segmentLabels: binLabels, segmentTokens: binCounts, series: outSeries);
 }
+
+// ---------------------------------------------------------------------------
+// N-Grams, Lexical Bundles & Skip-Grams (AntConc / #LancsBox / TXM, DH-25)
+// ---------------------------------------------------------------------------
+
+/// One recurring contiguous n-gram or skip-gram lexical bundle.
+typedef NgramEntry = ({
+  String ngram,
+  List<String> tokens,
+  int count,
+  int range,
+  double per10k,
+  double pmi,
+});
+
+/// N-gram / skip-gram extraction result with CSV and JSON export.
+class NgramResult {
+  const NgramResult({
+    required this.n,
+    required this.maxSkip,
+    required this.totalTokens,
+    required this.rangeUnits,
+    required this.entries,
+  });
+
+  final int n;
+  final int maxSkip;
+  final int totalTokens;
+  final int rangeUnits;
+  final List<NgramEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'n': n,
+    'max_skip': maxSkip,
+    'total_tokens': totalTokens,
+    'range_units': rangeUnits,
+    'entries': [
+      for (final e in entries)
+        {
+          'ngram': e.ngram,
+          'tokens': e.tokens,
+          'count': e.count,
+          'range': e.range,
+          'per_10k': _round4(e.per10k),
+          'pmi': _round4(e.pmi),
+        },
+    ],
+  };
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('ngram,count,range,per_10k,pmi\n');
+    for (final e in entries) {
+      out.writeln('${q(e.ngram)},${e.count},${e.range},${_round4(e.per10k)},${_round4(e.pmi)}');
+    }
+    return out.toString();
+  }
+}
+
+/// Extracts contiguous [n]-grams (`maxSkip == 0`) or [maxSkip]-skip [n]-grams
+/// across [packs], reporting corpus frequency, dispersion range across texts or
+/// work parts, normalized rate per 10,000 tokens, and joint PMI cohesion.
+NgramResult corpusNgrams(
+  List<Pack> packs, {
+  int n = 3,
+  int maxSkip = 0,
+  String? contains,
+  String? startsWith,
+  int minFreq = 2,
+  int minRange = 1,
+  bool? lemmas,
+  int limit = 50,
+}) {
+  final size = n.clamp(2, 6);
+  final skip = maxSkip.clamp(0, 3);
+  if (packs.isEmpty) {
+    return NgramResult(n: size, maxSkip: skip, totalTokens: 0, rangeUnits: 0, entries: const []);
+  }
+
+  final lang = packs.first.info.language;
+  final filterContains = (contains?.trim().isEmpty ?? true) ? null : fold(contains!.trim(), lang);
+  final filterStarts = (startsWith?.trim().isEmpty ?? true) ? null : fold(startsWith!.trim(), lang);
+
+  final unigrams = <String, int>{};
+  final counts = <String, int>{};
+  final displayFor = <String, List<String>>{};
+  final rangeMap = <String, Set<String>>{};
+  final units = <String>{};
+  var totalTokens = 0;
+
+  void emitCombos(
+    List<String> keys,
+    List<String> displays,
+    int startIdx,
+    int remainingSkip,
+    List<int> chosen,
+    String unitId,
+  ) {
+    if (chosen.length == size) {
+      final chosenKeys = [for (final i in chosen) keys[i]];
+      if (filterStarts != null && chosenKeys.first != filterStarts) return;
+      if (filterContains != null && !chosenKeys.contains(filterContains)) return;
+      final gramKey = chosenKeys.join('\u0000');
+      counts[gramKey] = (counts[gramKey] ?? 0) + 1;
+      displayFor.putIfAbsent(gramKey, () => [for (final i in chosen) displays[i]]);
+      (rangeMap[gramKey] ??= <String>{}).add(unitId);
+      return;
+    }
+    final need = size - chosen.length;
+    final maxNext = math.min(keys.length - need, startIdx + remainingSkip);
+    for (var next = startIdx; next <= maxNext; next++) {
+      chosen.add(next);
+      emitCombos(keys, displays, next + 1, remainingSkip - (next - startIdx), chosen, unitId);
+      chosen.removeLast();
+    }
+  }
+
+  final singlePack = packs.length == 1;
+  for (final pack in packs) {
+    final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+    final keyLayer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    final dispLayer = useLemmas
+        ? (pack.layer('lemma') ?? keyLayer)
+        : (pack.layer('text') ?? keyLayer);
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final rawPart = pack.partOf(p);
+      final unitId = singlePack ? (rawPart.isNotEmpty ? rawPart : pack.refs[p]) : pack.info.id;
+      units.add(unitId);
+
+      final pKeys = <String>[];
+      final pDisps = <String>[];
+      for (var t = pack.start(p); t < pack.end(p); t++) {
+        final raw = keyLayer.value(t).trim();
+        if (raw.isEmpty) continue;
+        final k = fold(raw, pack.info.language);
+        if (k.isEmpty) continue;
+        pKeys.add(k);
+        final d = dispLayer.value(t).trim();
+        pDisps.add(d.isEmpty ? k : d);
+        unigrams[k] = (unigrams[k] ?? 0) + 1;
+        totalTokens++;
+      }
+
+      if (pKeys.length < size) continue;
+      final chosen = <int>[];
+      for (var i = 0; i <= pKeys.length - size; i++) {
+        chosen
+          ..clear()
+          ..add(i);
+        emitCombos(pKeys, pDisps, i + 1, skip, chosen, unitId);
+      }
+    }
+  }
+
+  if (totalTokens == 0) {
+    return NgramResult(
+      n: size,
+      maxSkip: skip,
+      totalTokens: 0,
+      rangeUnits: units.length,
+      entries: const [],
+    );
+  }
+
+  final entries = <NgramEntry>[];
+  counts.forEach((gramKey, c) {
+    if (c < minFreq) return;
+    final rng = rangeMap[gramKey]?.length ?? 0;
+    if (rng < minRange) return;
+    final parts = gramKey.split('\u0000');
+    final pJoint = c / totalTokens;
+    var prod = 1.0;
+    for (final w in parts) {
+      prod *= (unigrams[w] ?? 1) / totalTokens;
+    }
+    final pmi = prod > 0 ? math.log(pJoint / prod) / math.ln2 : 0.0;
+    final disp = displayFor[gramKey] ?? parts;
+    entries.add((
+      ngram: disp.join(' '),
+      tokens: disp,
+      count: c,
+      range: rng,
+      per10k: (c / totalTokens) * 10000.0,
+      pmi: pmi,
+    ));
+  });
+
+  entries.sort((a, b) {
+    final c = b.count.compareTo(a.count);
+    if (c != 0) return c;
+    final r = b.range.compareTo(a.range);
+    if (r != 0) return r;
+    return b.pmi.compareTo(a.pmi);
+  });
+
+  return NgramResult(
+    n: size,
+    maxSkip: skip,
+    totalTokens: totalTokens,
+    rangeUnits: units.length,
+    entries: limit > 0 && entries.length > limit ? entries.sublist(0, limit) : entries,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Stylometry & Authorship Attribution (Burrows's & Cosine Delta, DH-26)
+// ---------------------------------------------------------------------------
+
+/// Distance metric for Burrows's Delta stylometric attribution.
+enum DeltaMetric {
+  /// Würzburg Cosine Delta ($1 - \cos(z_a, z_b)$, Evert et al. 2017).
+  cosine,
+
+  /// Classic Burrows's Delta (mean Manhattan distance over z-scored MFW).
+  classic,
+
+  /// Argamon Quadratic Delta (root mean square Euclidean distance over z-scores).
+  quadratic,
+}
+
+/// One ranked stylistic neighbor for a sample in [StylometryResult].
+typedef StylometryNeighbor = ({String sample, double distance});
+
+/// Full Burrows's Delta stylometric distance matrix and Neighbor-Joining dendrogram.
+class StylometryResult {
+  const StylometryResult({
+    required this.metric,
+    required this.mfw,
+    required this.features,
+    required this.samples,
+    required this.distances,
+    required this.newick,
+  });
+
+  final DeltaMetric metric;
+  final int mfw;
+  final List<String> features;
+  final List<String> samples;
+  final List<List<double>> distances;
+  final String newick;
+
+  /// Ranks all other samples by increasing stylometric Delta distance from [sample].
+  List<StylometryNeighbor> nearestFor(String sample) {
+    final idx = samples.indexOf(sample);
+    if (idx < 0) return const [];
+    final out = <StylometryNeighbor>[
+      for (var j = 0; j < samples.length; j++)
+        if (j != idx) (sample: samples[j], distance: distances[idx][j]),
+    ]..sort((a, b) => a.distance.compareTo(b.distance));
+    return out;
+  }
+
+  Map<String, Object?> toJson() => {
+    'metric': metric.name,
+    'mfw': mfw,
+    'feature_count': features.length,
+    'top_features': features.take(25).toList(),
+    'samples': samples,
+    'distances': [
+      for (final row in distances) [for (final d in row) _round4(d)],
+    ],
+    'newick': newick,
+  };
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('sample,${samples.map(q).join(',')}\n');
+    for (var i = 0; i < samples.length; i++) {
+      final row = [for (final d in distances[i]) _round4(d).toString()].join(',');
+      out.writeln('${q(samples[i])},$row');
+    }
+    return out.toString();
+  }
+}
+
+/// Computes Burrows's Delta (Classic Manhattan, Würzburg Cosine, or Quadratic)
+/// over the top [mfw] corpus-wide Most Frequent Words z-scored across [samples].
+StylometryResult burrowsDelta(
+  Map<String, List<String>> samples, {
+  int mfw = 100,
+  DeltaMetric metric = DeltaMetric.cosine,
+}) {
+  final names = [
+    for (final e in samples.entries)
+      if (e.value.isNotEmpty) e.key,
+  ];
+  final nSamples = names.length;
+  if (nSamples < 2) {
+    return StylometryResult(
+      metric: metric,
+      mfw: mfw,
+      features: const [],
+      samples: names,
+      distances: [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)],
+      newick: nSamples == 1 ? '(${_njLabel(names.first)});' : '',
+    );
+  }
+
+  // 1. Relative frequencies per sample + global frequency ranking.
+  final globalCounts = <String, int>{};
+  final perSampleCounts = <Map<String, int>>[];
+  final perSampleTotals = <int>[];
+  for (final name in names) {
+    final toks = samples[name]!;
+    final counts = <String, int>{};
+    for (final t in toks) {
+      counts[t] = (counts[t] ?? 0) + 1;
+      globalCounts[t] = (globalCounts[t] ?? 0) + 1;
+    }
+    perSampleCounts.add(counts);
+    perSampleTotals.add(toks.length);
+  }
+
+  final rankedVocab = globalCounts.entries.toList()
+    ..sort((a, b) {
+      final c = b.value.compareTo(a.value);
+      return c != 0 ? c : a.key.compareTo(b.key);
+    });
+  final features = [for (final e in rankedVocab.take(mfw.clamp(5, 500))) e.key];
+  final fCount = features.length;
+  if (fCount == 0) {
+    return StylometryResult(
+      metric: metric,
+      mfw: mfw,
+      features: const [],
+      samples: names,
+      distances: [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)],
+      newick: '',
+    );
+  }
+
+  // 2. Relative frequency matrix [sample][feature] and column-wise z-scores.
+  final rel = [
+    for (var i = 0; i < nSamples; i++)
+      [
+        for (var j = 0; j < fCount; j++)
+          (perSampleCounts[i][features[j]] ?? 0) / perSampleTotals[i],
+      ],
+  ];
+
+  final z = [for (var i = 0; i < nSamples; i++) List<double>.filled(fCount, 0.0)];
+  for (var j = 0; j < fCount; j++) {
+    var mean = 0.0;
+    for (var i = 0; i < nSamples; i++) {
+      mean += rel[i][j];
+    }
+    mean /= nSamples;
+    var variance = 0.0;
+    for (var i = 0; i < nSamples; i++) {
+      final d = rel[i][j] - mean;
+      variance += d * d;
+    }
+    final sd = math.sqrt(variance / nSamples);
+    if (sd > 1e-12) {
+      for (var i = 0; i < nSamples; i++) {
+        z[i][j] = (rel[i][j] - mean) / sd;
+      }
+    }
+  }
+
+  // 3. Pairwise Delta distance matrix.
+  final dist = [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)];
+  for (var i = 0; i < nSamples; i++) {
+    for (var k = i + 1; k < nSamples; k++) {
+      double d;
+      switch (metric) {
+        case DeltaMetric.classic:
+          var sum = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            sum += (z[i][j] - z[k][j]).abs();
+          }
+          d = sum / fCount;
+        case DeltaMetric.quadratic:
+          var sumSq = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            final diff = z[i][j] - z[k][j];
+            sumSq += diff * diff;
+          }
+          d = math.sqrt(sumSq / fCount);
+        case DeltaMetric.cosine:
+          var dot = 0.0, na = 0.0, nb = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            dot += z[i][j] * z[k][j];
+            na += z[i][j] * z[i][j];
+            nb += z[k][j] * z[k][j];
+          }
+          final denom = math.sqrt(na) * math.sqrt(nb);
+          d = denom > 1e-12 ? (1.0 - (dot / denom)).clamp(0.0, 2.0) : 1.0;
+      }
+      dist[i][k] = d;
+      dist[k][i] = d;
+    }
+  }
+
+  return StylometryResult(
+    metric: metric,
+    mfw: mfw,
+    features: features,
+    samples: names,
+    distances: dist,
+    newick: _styloNeighborJoiningNewick(names, dist),
+  );
+}
+
+/// Runs [burrowsDelta] directly over [packs] (or over parts of a single pack
+/// when [byPart] is true, useful for detecting composite authorship or
+/// interpolations).
+StylometryResult burrowsDeltaPacks(
+  List<Pack> packs, {
+  int mfw = 100,
+  DeltaMetric metric = DeltaMetric.cosine,
+  bool byPart = false,
+  bool? lemmas,
+}) {
+  final samples = <String, List<String>>{};
+  for (final pack in packs) {
+    final useLemmas =
+        lemmas ?? false; // Stylometry defaults to surface/folded words (function words).
+    final layer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    if (byPart) {
+      for (var p = 0; p < pack.passageCount; p++) {
+        final rawPart = pack.partOf(p);
+        final key = packs.length == 1
+            ? (rawPart.isNotEmpty ? rawPart : pack.refs[p])
+            : (rawPart.isNotEmpty ? '${pack.info.id}:$rawPart' : pack.info.id);
+        final list = samples[key] ??= <String>[];
+        for (var t = pack.start(p); t < pack.end(p); t++) {
+          final w = layer.value(t).trim();
+          if (w.isNotEmpty) list.add(w);
+        }
+      }
+    } else {
+      final list = samples[pack.info.id] ??= <String>[];
+      for (var t = 0; t < pack.tokenCount; t++) {
+        final w = layer.value(t).trim();
+        if (w.isNotEmpty) list.add(w);
+      }
+    }
+  }
+  return burrowsDelta(samples, mfw: mfw, metric: metric);
+}
+
+String _njLabel(String s) => s.replaceAll(RegExp(r'[\s,:;()\[\]]+'), '_');
+
+String _styloNeighborJoiningNewick(List<String> taxa, List<List<double>> dist) {
+  final n = taxa.length;
+  if (n == 0) return '';
+  if (n == 1) return '${_njLabel(taxa.first)};';
+  if (n == 2) {
+    final h = (dist[0][1] / 2.0).toStringAsFixed(4);
+    return '(${_njLabel(taxa[0])}:$h,${_njLabel(taxa[1])}:$h);';
+  }
+  final active = [for (var i = 0; i < n; i++) i];
+  final labels = {for (var i = 0; i < n; i++) i: _njLabel(taxa[i])};
+  final d = <int, Map<int, double>>{
+    for (var i = 0; i < n; i++) i: {for (var j = 0; j < n; j++) j: dist[i][j]},
+  };
+  var nextId = n;
+
+  while (active.length > 2) {
+    final m = active.length;
+    final r = <int, double>{};
+    for (final i in active) {
+      var sum = 0.0;
+      for (final j in active) {
+        if (i != j) sum += d[i]![j]!;
+      }
+      r[i] = sum;
+    }
+    var bestI = active[0], bestJ = active[1];
+    var bestQ = double.infinity;
+    for (var a = 0; a < m; a++) {
+      for (var b = a + 1; b < m; b++) {
+        final i = active[a], j = active[b];
+        final q = (m - 2) * d[i]![j]! - r[i]! - r[j]!;
+        if (q < bestQ) {
+          bestQ = q;
+          bestI = i;
+          bestJ = j;
+        }
+      }
+    }
+    final dij = d[bestI]![bestJ]!;
+    final bi = math.max(0.0, 0.5 * dij + (r[bestI]! - r[bestJ]!) / (2 * (m - 2)));
+    final bj = math.max(0.0, dij - bi);
+    final u = nextId++;
+    labels[u] =
+        '(${labels[bestI]}:${bi.toStringAsFixed(4)},${labels[bestJ]}:${bj.toStringAsFixed(4)})';
+    d[u] = {};
+    for (final k in active) {
+      if (k == bestI || k == bestJ) continue;
+      final duk = math.max(0.0, 0.5 * (d[bestI]![k]! + d[bestJ]![k]! - dij));
+      d[u]![k] = duk;
+      d[k]![u] = duk;
+    }
+    active
+      ..remove(bestI)
+      ..remove(bestJ)
+      ..add(u);
+  }
+  final a = active[0], b = active[1];
+  final half = math.max(0.0, d[a]![b]! / 2.0).toStringAsFixed(4);
+  return '(${labels[a]}:$half,${labels[b]}:$half);';
+}

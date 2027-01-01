@@ -7,7 +7,10 @@ final List<Command> _dhCommands = [
   _keynessCommand,
   _thesaurusCommand,
   _trendsCommand,
+  _ngramsCommand,
+  _stylometryCommand,
   _reuseCommand,
+  _citationGraphCommand,
   _collateMultiCommand,
   _stemmaCommand,
   _publishCommand,
@@ -596,14 +599,15 @@ const _stemmaCommand = Command(
   'stemma',
   'witness_stemma',
   'Phylogenetic stemmatology and contamination analysis (Neighbor-Joining, UPGMA, Fitch '
-      'parsimony, and Bandelt-Dress Split Decomposition / SplitsTree) over an apparatus pack '
-      'or multiple collated witness packs. Exports summary, Newick, NEXUS, or NEXUS SPLITS.',
+      'parsimony, and Bandelt-Dress Split Decomposition / SplitsTree) over an apparatus pack, '
+      'multiple collated witness packs, or external CollateX/Stemmaweb GraphML. Exports summary, '
+      'Newick, NEXUS, or NEXUS SPLITS.',
   [
     Param(
       'text',
-      'One apparatus text ID, or 2+ comma-separated witness text IDs to collate first',
-      required: true,
+      'One apparatus text ID, or 2+ comma-separated witness text IDs / scope:<name> to collate first',
     ),
+    Param('graphml', 'Optional CollateX/Stemmaweb GraphML variant graph to analyze directly'),
     Param('method', 'nj, upgma, or splits', fallback: 'splits'),
     Param('ignore_orthographic', 'yes: exclude orthographic-only sites', fallback: 'yes'),
     Param('export', 'Output view: summary, newick, nexus, or splits-nexus', fallback: 'summary'),
@@ -613,7 +617,11 @@ const _stemmaCommand = Command(
 );
 
 Future<Json> _stemma(Library library, Json a) async {
-  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final rawText = (a['text'] as String?)?.trim() ?? '';
+  final rawGraphMl = (a['graphml'] as String?)?.trim() ?? '';
+  if (rawText.isEmpty && rawGraphMl.isEmpty) {
+    throw UserError('Expected either text or graphml input');
+  }
   final method = (a['method'] as String).trim().toLowerCase();
   final ignoreOrtho = (a['ignore_orthographic'] as String).trim().toLowerCase() != 'no';
   final export = (a['export'] as String).trim().toLowerCase();
@@ -625,16 +633,22 @@ Future<Json> _stemma(Library library, Json a) async {
   }
 
   final CharacterMatrix matrix;
-  if (packs.length == 1) {
-    final states = TextStates.of(packs.single);
-    matrix = CharacterMatrix.fromTextStates(states, ignoreOrthographic: ignoreOrtho);
-  } else {
-    final collation = collateMultipleWitnesses(
-      [for (final p in packs) WitnessInput.fromPack(p.info.id, p)],
-      language: packs.first.info.language,
-      normalizeSpelling: ignoreOrtho,
-    );
+  if (rawGraphMl.isNotEmpty) {
+    final collation = parseCollateGraphMl(rawGraphMl);
     matrix = CharacterMatrix.fromCollation(collation, ignoreOrthographic: ignoreOrtho);
+  } else {
+    final packs = await _resolveTextPacks(library, rawText);
+    if (packs.length == 1) {
+      final states = TextStates.of(packs.single);
+      matrix = CharacterMatrix.fromTextStates(states, ignoreOrthographic: ignoreOrtho);
+    } else {
+      final collation = collateMultipleWitnesses(
+        [for (final p in packs) WitnessInput.fromPack(p.info.id, p)],
+        language: packs.first.info.language,
+        normalizeSpelling: ignoreOrtho,
+      );
+      matrix = CharacterMatrix.fromCollation(collation, ignoreOrthographic: ignoreOrtho);
+    }
   }
 
   final njTree = neighborJoining(matrix);
@@ -1022,3 +1036,220 @@ String _showCorrectToken(Json r) =>
     'lemma=${r['lemma']} · pos=${r['pos']} · morph=${r['morph']} · '
     'head=${r['head'] ?? 'root'} · rel=${r['relation']}'
     '${r['persisted'] == true ? ' (saved)' : ''}';
+
+// ---------------------------------------------------------------------------
+// N-Grams/Skip-Grams, Burrows's Delta Stylometry & Citation Graph (DH-25..27)
+// ---------------------------------------------------------------------------
+
+const _ngramsCommand = Command(
+  'ngrams',
+  'corpus_ngrams',
+  'Extract AntConc/#LancsBox-style contiguous n-grams (lexical bundles) or k-skip n-grams '
+      'with corpus frequency, dispersion range, normalized rate per 10,000 tokens, and joint PMI.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('n', 'N-gram length (2..6)', type: 'integer', fallback: 3),
+    Param('skip', 'Maximum skipped tokens per n-gram (0..3)', type: 'integer', fallback: 0),
+    Param('contains', 'Optional word/lemma that must appear inside the n-gram'),
+    Param('starts_with', 'Optional word/lemma that must start the n-gram'),
+    Param('min_freq', 'Minimum frequency threshold', type: 'integer', fallback: 2),
+    Param('min_range', 'Minimum number of distinct texts/parts', type: 'integer', fallback: 1),
+    Param('limit', 'Maximum n-grams to return (up to 100)', type: 'integer', fallback: 40),
+    Param('format', 'Output format: text, json, or csv', fallback: 'text'),
+  ],
+  _ngrams,
+  _showNgrams,
+);
+
+Future<Json> _ngrams(Library library, Json a) async {
+  final n = a['n'] as int;
+  final skip = a['skip'] as int;
+  final minFreq = a['min_freq'] as int;
+  final minRange = a['min_range'] as int;
+  final limit = a['limit'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (n < 2 || n > 6) throw UserError('n must be between 2 and 6');
+  if (skip < 0 || skip > 3) throw UserError('skip must be between 0 and 3');
+  if (limit < 1 || limit > 100) throw UserError('limit must be between 1 and 100');
+  if (!const {'text', 'json', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or csv');
+  }
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = corpusNgrams(
+    packs,
+    n: n,
+    maxSkip: skip,
+    contains: a['contains'] as String?,
+    startsWith: a['starts_with'] as String?,
+    minFreq: minFreq,
+    minRange: minRange,
+    limit: limit,
+  );
+  return {
+    ...res.toJson(),
+    'format': format,
+    'output': ?(format == 'csv' ? res.toCsv() : null),
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showNgrams(Json r) {
+  if (r['output'] case final String out) return out;
+  final entries = _list(r, 'entries');
+  final skip = r['max_skip'] as int;
+  final lines = <String>[
+    '${r['n']}-grams${skip > 0 ? ' ($skip-skip)' : ''} · ${r['total_tokens']} tokens across '
+        '${r['range_units']} units (${entries.length} shown)',
+  ];
+  for (final e in entries) {
+    lines.add(
+      '  "${e['ngram']}" · count=${e['count']} · range=${e['range']} · '
+      '${e['per_10k']}/10k · PMI=${e['pmi']}',
+    );
+  }
+  return lines.join('\n');
+}
+
+const _stylometryCommand = Command(
+  'stylometry',
+  'corpus_stylometry',
+  'Compute Burrows\'s Delta stylometric attribution (Würzburg Cosine Delta, Classic Manhattan '
+      'Delta, or Quadratic Delta) over z-scored top-M Most Frequent Words across installed texts, '
+      'a CAT-07 scope:<name>, or parts of one work, returning distances and a Neighbor-Joining '
+      'Newick dendrogram.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('target', 'Optional sample ID to rank closest stylistic neighbors for'),
+    Param('mfw', 'Number of top Most Frequent Words (5..500)', type: 'integer', fallback: 100),
+    Param('metric', 'Delta metric: cosine, classic, or quadratic', fallback: 'cosine'),
+    Param('by_part', 'Compare structural parts internally (no|yes)', fallback: 'no'),
+    Param('format', 'Output format: text, json, csv, or newick', fallback: 'text'),
+  ],
+  _stylometry,
+  _showStylometry,
+);
+
+Future<Json> _stylometry(Library library, Json a) async {
+  final mfw = a['mfw'] as int;
+  final metricStr = (a['metric'] as String).trim().toLowerCase();
+  final byPart = (a['by_part'] as String).trim().toLowerCase() == 'yes';
+  final format = (a['format'] as String).trim().toLowerCase();
+  final target = (a['target'] as String?)?.trim();
+  if (mfw < 5 || mfw > 500) throw UserError('mfw must be between 5 and 500');
+  final metric = switch (metricStr) {
+    'cosine' => DeltaMetric.cosine,
+    'classic' || 'manhattan' => DeltaMetric.classic,
+    'quadratic' || 'euclidean' => DeltaMetric.quadratic,
+    _ => throw UserError('Unknown metric "$metricStr": use cosine, classic, or quadratic'),
+  };
+  if (!const {'text', 'json', 'csv', 'newick'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, or newick');
+  }
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = burrowsDeltaPacks(packs, mfw: mfw, metric: metric, byPart: byPart);
+  final focus = (target != null && target.isNotEmpty)
+      ? target
+      : (res.samples.isNotEmpty ? res.samples.first : null);
+  final nearest = focus == null ? const <StylometryNeighbor>[] : res.nearestFor(focus);
+  final output = switch (format) {
+    'csv' => res.toCsv(),
+    'newick' => res.newick,
+    _ => null,
+  };
+  return {
+    ...res.toJson(),
+    'format': format,
+    'target': ?focus,
+    'nearest': [
+      for (final n in nearest)
+        {'sample': n.sample, 'distance': double.parse(n.distance.toStringAsFixed(4))},
+    ],
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showStylometry(Json r) {
+  if (r['output'] case final String out) return out;
+  final nearest = _list(r, 'nearest');
+  final lines = <String>[
+    'Stylometry (${r['metric']} Delta · ${r['feature_count']} MFW · '
+        '${(r['samples'] as List).length} samples)',
+  ];
+  if (r['target'] != null && nearest.isNotEmpty) {
+    lines.add('Closest stylistic neighbors to "${r['target']}":');
+    for (final n in nearest) {
+      lines.add('  ${n['sample']} · delta=${n['distance']}');
+    }
+  }
+  if ((r['newick'] as String).isNotEmpty) {
+    lines.add('Newick: ${r['newick']}');
+  }
+  return lines.join('\n');
+}
+
+const _citationGraphCommand = Command(
+  'citation-graph',
+  'corpus_citation_graph',
+  'Build a directed intertextual citation network across installed texts or scope:<name> from '
+      'explicit TEI <cit>/<bibl>/<ref> tags, persisted fontes/testimonium annotations, and '
+      'optional text-reuse detection. Exports summary, JSON, Gephi GraphML, Graphviz DOT, or CSV.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'include_reuse',
+      'Also scan verbatim text reuse and merge edges into the graph (no|yes)',
+      fallback: 'no',
+    ),
+    Param('format', 'Output format: text, json, graphml, dot, or csv', fallback: 'text'),
+  ],
+  _citationGraph,
+  _showCitationGraph,
+);
+
+Future<Json> _citationGraph(Library library, Json a) async {
+  final includeReuse = (a['include_reuse'] as String).trim().toLowerCase() == 'yes';
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'graphml', 'dot', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, graphml, dot, or csv');
+  }
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  var reuseMatches = const <ReuseMatch>[];
+  if (includeReuse && packs.length >= 2) {
+    final idx = ReuseIndex.build(packs, recipe: const ReuseRecipe(mode: ReuseMode.verbatim));
+    reuseMatches = idx.scanAll();
+  }
+  final graph = buildCitationGraph(packs, reuseMatches: reuseMatches);
+  final output = switch (format) {
+    'graphml' => graph.toGraphMl(),
+    'dot' => graph.toDot(),
+    'csv' => graph.toCsv(),
+    _ => null,
+  };
+  return {
+    ...graph.toJson(),
+    'format': format,
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showCitationGraph(Json r) {
+  if (r['output'] case final String out) return out;
+  final topCited = _list(r, 'top_cited');
+  final edges = _list(r, 'edges');
+  final lines = <String>[
+    'Intertextual Citation Graph: ${r['node_count']} nodes · ${r['edge_count']} directed edges',
+  ];
+  if (topCited.isNotEmpty) {
+    lines.add('Most-cited authorities:');
+    for (final n in topCited.take(10)) {
+      lines.add('  ${n['label']} (${n['id']}) · ${n['citations']} citations');
+    }
+  }
+  for (final e in edges.take(15)) {
+    lines.add('  ${e['source']} -> ${e['target']} [${e['kind']}] ×${e['weight']}');
+  }
+  return lines.join('\n');
+}

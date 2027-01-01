@@ -237,6 +237,40 @@ void main() {
     expect(corr['lemma'], 'optimus');
     final reloadedAfterEdit = await folder.open('wit.a');
     expect(reloadedAfterEdit.layer('lemma')?.value(1), 'optimus');
+
+    final ng = await cmd('ngrams')(folder, {
+      'text': 'scope:latin-wits',
+      'n': 2,
+      'min_freq': 1,
+      'format': 'csv',
+    });
+    expect(ng['output'], contains('ngram,count,range,per_10k,pmi'));
+
+    final stylo = await cmd('stylometry')(folder, {
+      'text': 'scope:latin-wits',
+      'metric': 'cosine',
+      'mfw': 20,
+    });
+    expect((stylo['samples'] as List).length, 3);
+    expect(stylo['newick'], isNotEmpty);
+
+    final cg = await cmd('citation-graph')(folder, {
+      'text': 'scope:latin-wits',
+      'include_reuse': 'yes',
+      'format': 'graphml',
+    });
+    expect(cg['output'], contains('<graphml'));
+
+    final col = await cmd('collate-multi')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'format': 'graphml',
+    });
+    final stemFromGml = await cmd('stemma')(folder, {
+      'graphml': col['output'] as String,
+      'method': 'nj',
+    });
+    expect((stemFromGml['witnesses'] as List), hasLength(3));
+    expect(stemFromGml['newick'], isNotEmpty);
     await folder.close();
   });
 }
