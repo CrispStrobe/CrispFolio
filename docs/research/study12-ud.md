@@ -85,11 +85,31 @@ GitHub, each language uploads these files and the Python environment for
 review, including when a numeric comparison fails. The full model
 downloads are excluded from artifacts.
 
+## Pilot results (executed)
+
+[Workflow run 53158656015](https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015) succeeded on both
+languages using PR head `72e98024d56d4cef8445d202185a2c08557a7663`. All 23 checks per language passed.
+The [machine-readable comparison summary](study12-ud-results.json) preserves
+the values printed in the successful jobs; full receipts remain available
+in the [Latin artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015/artifacts/18409795622) and
+[Sanskrit artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015/artifacts/18410180039) (subject to Actions retention).
+
+| Gold / model | Words | UPOS | Lemma | Morphology feature micro-F1 | UAS | LAS |
+|---|---:|---:|---:|---:|---:|---:|
+| Latin LLCT / ITTB | 1,027 | 80.14% | 72.54% | 69.88% | 58.03% | 45.28% |
+| Sanskrit UFAL / Vedic | 143 | 10.49% | 12.59% | 19.31% | 16.78% | 6.29% |
+
+All basic words and sentences aligned under the forced pretokenization
+protocol. Latin reference morphology counts: 2,808 gold feature pairs,
+3,643 predicted, 2,254 correct. Sanskrit: 395 gold, 247 predicted, 62
+correct. All counts and aligned UPOS/lemma/UAS/LAS denominators were exact.
+The low Sanskrit transfer scores are observed model performance on this
+small cross-treebank sample, not a harness failure. These measures assess
+agreement of evaluators on external predictions, not the general accuracy
+of a CrispFolio-trained model.
+
 ## What remains
 
-The source/sample pins and harness tests can be checked without a model.
-Do not treat a self-comparison or a queued run as external validation;
-publish the actual prediction and comparison receipts only after executing
-the models. Raw text, multiword-token alignment and corpus-level
+The source/sample pins and harness tests can also be checked without a model. Raw text, multiword-token alignment and corpus-level
 independence still need dedicated validation. The separate CQP and
 R/quanteda query/statistics comparisons are also outstanding.
