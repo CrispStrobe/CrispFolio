@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "lane": "CAT-11",
+  "policy": {
+    "blanket_import_allowed": false,
+    "author_death_resolves_edition_rights": false,
+    "independent_rights_layers": [
+      "text",
+      "annotation",
+      "metadata"
+    ],
+    "discovery_only_references": [
+      {
+        "name": "Kashshaf Arabic Corpus Catalogue",
+        "url": "https://www.kashshaf.com/corpus",
+        "about_url": "https://www.kashshaf.com/about",
+        "status": "discovery_reference_only_not_ingestion_grant"
+      }
+    ],
+    "tier_b_rules": [
+      "CC-BY-SA annotations are Tier B only where eligible.",
+      "CC-BY-NC-SA OpenITI-derived texts are Tier B only where eligible."
+    ]
+  },
+  "held_inventories": {
+    "counts_by_file": {
+      "arabic_coverage.jsonl": 417,
+      "openiti_coverage.jsonl": 25,
+      "historical_islamic_works.json": 35,
+      "dcgas_arabic_works.json": 15,
+      "tafsir_center.json": 6,
+      "tafsir_openiti.json": 34,
+      "tafsir_openiti_2.json": 32,
+      "tafsir_openiti_3.json": 38,
+      "arabic_vocalized_works.json": 68,
+      "arabico_latin_round4_openiti.json": 10,
+      "arabico_latin_round4.json": 41
+    },
+    "total_records": 721,
+    "distinct_sha256": 564,
+    "distinct_openiti_uris": 139,
+    "distinct_openiti_works": 137,
+    "licence_tiers": {
+      "tier_b": 320,
+      "unverified": 142,
+      "tier_a": 259
+    }
+  },
+  "external_candidate_reconciliation": {
+    "eiw_openiti_candidates": {
+      "present": true,
+      "source": "Early Islamic Works (CC BY 4.0 metadata); linked texts separately licensed",
+      "disclaimer": "A linked OpenITI work can contain a quotation or bibliographic reference rather than the named EIW work. Never ingest automatically.",
+      "total_leads": 799,
+      "overlap_breakdown": {
+        "disjoint_new_candidate": 520,
+        "normalized_work_overlap": 279
+      },
+      "rights_breakdown": {
+        "tier_b": 799
+      },
+      "sample_disjoint_candidates": [
+        {
+          "uri": "0238IbnHabibQurtubi.AdabNisa.Shamela0026808-ara1.mARkdown",
+          "work_prefix": "0238ibnhabibqurtubi.adabnisa",
+          "title": "Adab al-Nisa'",
+          "attestation": "Disputed or later",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0243HarithMuhasibi.AdabNufus.JK000850-ara1",
+          "work_prefix": "0243harithmuhasibi.adabnufus",
+          "title": "Adab al-Nufus",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0300IshaqRuhawi.AdabTabib.GRAR000078-ara1",
+          "work_prefix": "0300ishaqruhawi.adabtabib",
+          "title": "Adab al-Tabib",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0219IbnMuslimBasri.Ahadith.Shamela0030305-ara1",
+          "work_prefix": "0219ibnmuslimbasri.ahadith",
+          "title": "Ahadith Affan ibn Muslim",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0250IbnCatiyyaShami.Ahadith.ShamAY0032745-ara1",
+          "work_prefix": "0250ibncatiyyashami.ahadith",
+          "title": "Ahadith from the Kitab al-Khilafa of Ibn Atiyya",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0128IbnAbiHabibMisri.AhadithYazid.Shamela0030310-ara1",
+          "work_prefix": "0128ibnabihabibmisri.ahadithyazid",
+          "title": "Ahadith Yazid ibn Abi Habib",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0311AbuBakrKhallal.AhkamAhlMilal.Shamela0009428-ara1.mARkdown",
+          "work_prefix": "0311abubakrkhallal.ahkamahlmilal",
+          "title": "Ahkam Ahl al-Milal",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0301AbuBakrFaryabi.AhkamCidayn.Shamela0008276-ara1",
+          "work_prefix": "0301abubakrfaryabi.ahkamcidayn",
+          "title": "Ahkam al-Idayn",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0241IbnHanbal.AhkamNisa.Shamela0095563-ara1.mARkdown",
+          "work_prefix": "0241ibnhanbal.ahkamnisa",
+          "title": "Ahkam al-Nisa'",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0289YahyaBinCumarAndalusi.AhkamSuq.ShamAY0036466-ara1",
+          "work_prefix": "0289yahyabincumarandalusi.ahkamsuq",
+          "title": "Ahkam al-Suq",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0259IbnYacqubJuzjani.AhwalRijal.JK000664-ara1",
+          "work_prefix": "0259ibnyacqubjuzjani.ahwalrijal",
+          "title": "Ahwal al-Rijal",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        },
+        {
+          "uri": "0257AbuHiffanMihzami.AkhbarAbiNuwas.Shamela0005369-ara1",
+          "work_prefix": "0257abuhiffanmihzami.akhbarabinuwas",
+          "title": "Akhbar Abi Nuwas",
+          "attestation": "Widely accepted",
+          "state": "candidate-only",
+          "effective_tier": "tier_b"
+        }
+      ]
+    }
+  }
+}

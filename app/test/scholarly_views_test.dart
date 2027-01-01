@@ -676,6 +676,8 @@ void main() {
 
       final toggle = find.byKey(const ValueKey('offline-only-switch'));
       await tester.scrollUntilVisible(toggle, 200, scrollable: find.byType(Scrollable).first);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -160));
+      await tester.pumpAndSettle();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(shelf.offlineOnly, isTrue);
