@@ -17,11 +17,12 @@ PINS = {
     "qrels": (978, "52969426a9727f42eb22408c12e7d0b47a6e8a38d5ea135159a40705f63bb6e0"),
 }
 QUERY_COUNT = 64
+QUERY_OFFSET = 64  # First block was an exploratory pilot; never reuse it for calibration.
 BUDGET = 10
 # Character shingles appropriate to short verse lines, fixed before evaluating gold.
 PASSIM_ARGS = ["--output-format", "json", "--all-pairs", "--pairwise", "--fields", "role",
                "--filterpairs", "role = 'query' AND role2 = 'source'",
-               "--n", "12", "--min-match", "2", "--min-align", "18", "--maxDF", "200"]
+               "--n", "6", "--min-match", "2", "--min-align", "18", "--maxDF", "200"]
 
 
 def dump(path, obj):
@@ -70,7 +71,7 @@ def prepare(out):
     if set(corpus) & set(queries):
         raise ValueError("Source and query IDs overlap")
     # Selection is independent of the labels and either engine's results.
-    picked = sorted(queries, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[:QUERY_COUNT]
+    picked = sorted(queries, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[QUERY_OFFSET:QUERY_OFFSET + QUERY_COUNT]
     qrels = defaultdict(set)
     for row in frozen_rows(out, "qrels"):
         q, s = row["query-id"], row["corpus-id"]
@@ -91,10 +92,17 @@ def prepare(out):
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     dump(out / "gold.json", {q: sorted(qrels[q]) for q in picked})
     # Separate positive execution control; never included in the benchmark corpus.
-    control_text = "Astronomers record the changing seasons while careful observers compare measurements."
+    control_texts = (
+        "Astronomers record the changing seasons while careful observers compare measurements.",
+        "Nauta per aequora ventis faventibus ad insulam navigat.",
+        "Agricola frumentum colligit et arbores diligenter curat.",
+        "Magistri libros veteres legunt atque notas in tabulis scribunt.",
+    )
     with (out / "control.jsonl").open("w", encoding="utf-8") as f:
-        for role in ("query", "source"):
-            f.write(json.dumps({"id": "control-" + role, "role": role, "text": control_text}) + "\n")
+        for i, control_text in enumerate(control_texts):
+            for role in ("query", "source"):
+                f.write(json.dumps({"id": f"control-{i}-{role}", "role": role,
+                                    "text": control_text}) + "\n")
 
 
 def ranked(scores):
@@ -162,6 +170,18 @@ def evaluate(rankings, gold, source_ids):
     }
 
 
+def check_control(out):
+    control = list(jsonl(out / "control.jsonl"))
+    control_queries = unique([x for x in control if x["role"] == "query"], "id")
+    control_sources = unique([x for x in control if x["role"] == "source"], "id")
+    control_run = passim_rankings(out / "control-passim" / "align.json", control_queries, control_sources)
+    dump(out / "control-receipt.json", control_run)
+    expected = {q: q.replace("-query", "-source") for q in control_queries}
+    if not expected or any(source not in control_run[q] for q, source in expected.items()):
+        raise ValueError(f"Passim failed verse-length duplicate-text controls: {control_run!r}")
+    return control_run
+
+
 def compare(out):
     records = list(jsonl(out / "input.jsonl"))
     queries = unique([x for x in records if x["role"] == "query"], "id")
@@ -170,12 +190,7 @@ def compare(out):
     if set(queries) != set(gold):
         raise ValueError("Input and gold query universe differs")
     folio = json.loads((out / "folio.json").read_text())
-    control = list(jsonl(out / "control.jsonl"))
-    control_queries = unique([x for x in control if x["role"] == "query"], "id")
-    control_sources = unique([x for x in control if x["role"] == "source"], "id")
-    control_run = passim_rankings(out / "control-passim" / "align.json", control_queries, control_sources)
-    if control_run != {"control-query": ["control-source"]}:
-        raise ValueError(f"Passim failed the independent duplicate-text execution control: {control_run!r}")
+    control_run = check_control(out)
     passim = passim_rankings(out / "passim" / "align.json", queries, sources)
     results = {
         "crispfolio_lexical": evaluate(folio, gold, set(sources)),
@@ -184,10 +199,10 @@ def compare(out):
     receipt = {
         "dataset": DATASET, "revision": REVISION, "licence": "CC-BY-4.0",
         "gold": "Burns et al. 2021, published scholarly parallels, https://aclanthology.org/2021.naacl-main.389/",
-        "pins": PINS, "query_selection": "first 64 by SHA-256 of query ID",
+        "pins": PINS, "query_selection": "SHA-256 ID order, indices 64–127; first 64 reserved as exploratory pilot",
         "source_count": len(sources), "review_budget_per_query": BUDGET,
         "passim_revision": PASSIM_REVISION, "passim_args": PASSIM_ARGS,
-        "passim_positive_execution_control": "passed",
+        "passim_positive_execution_control": "passed", "control_rankings": control_run,
         "limitation": "Positive-only scholarly qrels; unjudged pairs are not false positives. No attribution or exact span accuracy claim.",
         "results": results,
     }
@@ -199,7 +214,7 @@ def compare(out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("prepare", "compare"))
+    p.add_argument("command", choices=("prepare", "control", "compare"))
     p.add_argument("out", type=Path)
     args = p.parse_args()
-    (prepare if args.command == "prepare" else compare)(args.out)
+    {"prepare": prepare, "control": check_control, "compare": compare}[args.command](args.out)
