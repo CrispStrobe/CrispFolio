@@ -1214,6 +1214,15 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
+                  if (!isCorpus && profile != null)
+                    TextButton.icon(
+                      key: const ValueKey('index-copy-markdown'),
+                      icon: const Icon(Icons.description_outlined, size: 16),
+                      label: const Text('Markdown'),
+                      onPressed: () => unawaited(
+                        Clipboard.setData(ClipboardData(text: exportWorkProfileMarkdown(profile))),
+                      ),
+                    ),
                   if (isCorpus && _corpusMatrix != null && _corpusMatrix!.conceptIds.isNotEmpty)
                     TextButton.icon(
                       key: const ValueKey('index-copy-matrix-csv'),
