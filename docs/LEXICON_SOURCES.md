@@ -230,5 +230,13 @@ Per the official [BSB MDZ FAQ](https://www.digitale-sammlungen.de/en/faq) and [R
   - `camena-lotichius-1625` (Johann Peter Lotichius, *Bibliotheca Poetica* 1625–1628, **202** classical & Neo-Latin poet biographies across Parts I–IV, SHA-256 `2b1241149f37…`)
   - `camena-beze-1580` (Théodore de Bèze, *Icones Virorum Doctrina Simul et Pietate Illustrium* 1580, **130** humanist/Reformer biographies & Latin emblems, SHA-256 `4829e82486cb…`)
   - `camena-reusner-1719` (Nicolaus Reusner, *Icones sive Imagines Virorum Literis Illustrium* 1719, **90** A–Z German humanist scholar biographies, SHA-256 `640fa4ecc6c7…`)
+- **Tier B — CAMENA *Thesaurus Eruditionis* Wave 6 bilingual glossary, legal & natural-science encyclopedia packs (published & read-back verified at [HF revision `d350bb48`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d350bb484934eb20c9278900fa68684ec364dc89), [run 53143514910](https://github.com/CrispStrobe/CrispFolio/actions/runs/53143514910))**: Seven further `CC-BY-SA-4.0` glossary, legal, canon-law, zoological, anatomical, and medical reference packs (**3,997 articles**, 10.40 MB `.folio.gz` total, strictly Tier B download-only, bringing the CAMENA dictionary & reference suite to **35 packs / 219,838 articles**):
+  - `camena-junius-appendix-1606` (Hadrianus Junius, *Nomenclator · Greek–Latin Topical Appendix* 1606, **2,297** entries with 2,324 searchable polytonic Greek variants, SHA-256 `50f2621d9e0e…`)
+  - `camena-kahl-appendix-1612` (Johann Kahl, *Formulae Antiquae Populi Romani & De Verbis Feudalibus* 1612, **459** Roman legal formulae & A–Z feudal-law glossary articles, 25 with polytonic Greek, SHA-256 `69577ee5ed0b…`)
+  - `camena-jonston-1650` (Johannes Jonston, *Historia Naturalis* 5 vols. 1650–1653, **746** zoological species/taxon articles, 432 with decoded polytonic Greek, SHA-256 `3be3e98ef09b…`)
+  - `camena-sj-privilegia-1615` (*Compendium Privilegiorum et Gratiarum Societatis Iesu* 1615, **119** A–Z canon-law privilege articles, SHA-256 `2d34e4436036…`)
+  - `camena-bartholin-1660` (Thomas Bartholin, *Anatomia Reformata* 1660, **177** anatomical reference articles, SHA-256 `b95d0cb8d3bb…`)
+  - `camena-pexenfelder-apparatus-1670` (Michael Pexenfelder SJ, *Apparatus Eruditionis* 1670, **101** topical Baroque encyclopedia chapters, SHA-256 `249ed88b313d…`)
+  - `camena-zwinger-1724` (Theodor Zwinger, *Compendium Medicinae Universae* 1724, **98** medical, chemical & pathological reference articles, SHA-256 `189168cb26dd…`)
 
 

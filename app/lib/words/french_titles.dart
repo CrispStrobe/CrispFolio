@@ -746,4 +746,32 @@ const frenchTitles = {
   'Forcellini Totius Latinitatis Lexicon (OCR, needs review)': 'Lexique latin de Forcellini, Totius Latinitatis Lexicon (OCR, à vérifier)',
   'London 1828 · Internet Archive OCR, 35,832 candidate entries': 'Londres 1828 · OCR Internet Archive, 35 832 entrées candidates',
 
+  'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
+      'Nomenclator · Appendice thématique grec-latin (Junius, 1606)',
+  'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':
+      'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2 297 entrées',
+  'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)':
+      'Lexicon Iuridicum · Formulae Antiquae et De Verbis Feudalibus (Kahl, 1612)',
+  'Geneva 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entries':
+      'Genève 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entrées',
+  'Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)':
+      'Historia Naturalis · Encyclopédie zoologique (Jonston, 1650–1653)',
+  'Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entries':
+      'Francfort 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entrées',
+  'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)':
+      'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)',
+  'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entries':
+      'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entrées',
+  'Anatomia Reformata · Anatomical Reference (Bartholin, 1660)':
+      'Anatomia Reformata · Référence anatomique (Bartholin, 1660)',
+  'The Hague 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entries':
+      'La Haye 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entrées',
+  'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)':
+      'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)',
+  'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entries':
+      'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entrées',
+  'Compendium Medicinae Universae (Theodor Zwinger, 1724)':
+      'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
+  'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
+      'Bâle 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entrées',
 };
