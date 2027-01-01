@@ -5,6 +5,11 @@ on:
     paths:
       - 'tool/study12_cqp*'
       - 'tool/test_study12_cqp.py'
+      - 'tool/study19_cqp_windows.*'
+      - 'tool/test_study19_cqp_windows.py'
+      - 'packages/folio_core/lib/src/statistics.dart'
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/lib/src/textometry.dart'
       - 'docs/research/study12-ud.json'
       - 'packages/folio_core/lib/src/cqp_engine.dart'
       - 'packages/folio_core/lib/src/query.dart'
@@ -43,6 +48,11 @@ jobs:
         run: Rscript tool/study12_cqp_reference.R study12-cqp-output
       - name: Compare exact result multisets
         run: python3 tool/study12_cqp.py compare study12-cqp-output
+      - name: Independent CQP concordance-window and lexical-selection ablation
+        run: |
+          PYTHONPATH=tool python3 -m unittest discover -s tool -p 'test_study19_cqp_windows.py'
+          dart run tool/study19_cqp_windows.dart study12-cqp-output
+          python3 tool/study19_cqp_windows.py study12-cqp-output
       - name: Archive reference results and comparison
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -52,4 +62,5 @@ jobs:
             study12-cqp-output/receipt.json
             study12-cqp-output/folio.json
             study12-cqp-output/cqp.json
+            study12-cqp-output/study19-window-receipt.json
           if-no-files-found: warn
