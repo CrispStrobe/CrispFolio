@@ -596,6 +596,7 @@ const _reuseCommand = Command(
       fallback: 10,
     ),
     Param('tesserae_exclude_terms', 'Optional comma-separated Tesserae lexical anchors to exclude'),
+    Param('anchor_profile', 'Versioned Tesserae anchor profile JSON; overrides anchor settings', table: true),
     Param(
       'tesserae_max_source_df_ratio',
       'Optional maximum source-passage incidence fraction in (0,1]',
@@ -678,6 +679,17 @@ Future<Json> _reuse(Library library, Json a) async {
       'Unknown feature "${a['feature']}": use auto, char, surface, spelling, lemma, or domain',
     );
   }
+  TesseraeAnchorProfile? anchorProfile;
+  if (a['anchor_profile'] case final String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Json) throw const FormatException('Expected profile JSON object');
+      anchorProfile = TesseraeAnchorProfile.fromJson(decoded);
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+    if (mode != ReuseMode.tesserae) throw UserError('anchor_profile requires mode=tesserae');
+  }
   final tesseraeStops = a['tesserae_stopword_count'] as int;
   final tesseraeExclusions = _lexicalExcludeTerms({'exclude_terms': a['tesserae_exclude_terms']});
   final rawTesseraeDf = a['tesserae_max_source_df_ratio'] as String?;
@@ -727,6 +739,13 @@ Future<Json> _reuse(Library library, Json a) async {
     if (againstPacks != null)
       for (final p in againstPacks) p.info.id: p,
   };
+  if (anchorProfile != null) {
+    try {
+      anchorProfile.check(packById.values.map((p) => p.info.language));
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+  }
   final recipe = ReuseRecipe(
     mode: mode,
     feature: feature,
@@ -736,6 +755,7 @@ Future<Json> _reuse(Library library, Json a) async {
     minCosine: minCosine,
     commonSourceIds: commonSourceIds,
     directed: a['directed'] == 'yes',
+    tesseraeAnchorProfile: anchorProfile,
     tesseraeStopwordCount: tesseraeStops,
     tesseraeExcludeTerms: tesseraeExclusions,
     tesseraeMaxSourceDfRatio: tesseraeDf,
@@ -868,6 +888,15 @@ Future<Json> _reuse(Library library, Json a) async {
 
   return {
     'recipe': recipe.toJson(),
+    'input_roles': {
+      'text': [for (final p in primaryPacks) p.info.id],
+      'against': againstPacks == null ? null : [for (final p in againstPacks) p.info.id],
+    },
+    'input_sha256': {
+      for (final id in (packById.keys.toList()..sort()))
+        id: sha256.convert(packById[id]!.bytes).toString(),
+    },
+    if (mode == ReuseMode.tesserae) 'anchor_algorithm_version': 'tesserae-rare-anchors-v1',
     if (runSemantic) 'missing_vector_indexes': missingVectors.toList()..sort(),
     if (a['ranking'] == 'yes')
       'ranking': SavedReuseRanking.capture(
@@ -4141,6 +4170,7 @@ const _topicModelCommand = Command(
     Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
     Param('stopwords', 'Remove language-specific default stopwords: yes or no', fallback: 'yes'),
     Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
+    Param('vocabulary_profile', 'Versioned topic vocabulary profile JSON; overrides preprocessing settings', table: true),
     Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
     Param(
       'iterations',
@@ -4221,8 +4251,29 @@ Future<Json> _topicModel(Library library, Json a) async {
       if (p.trim().isNotEmpty) p.trim().toUpperCase(),
   ];
 
+  TopicVocabularyProfile? vocabularyProfile;
+  if (a['vocabulary_profile'] case final String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Json) throw const FormatException('Expected profile JSON object');
+      vocabularyProfile = TopicVocabularyProfile.fromJson(decoded);
+      vocabularyProfile.check(packList.map((p) => p.info.language));
+      for (final pack in packList) {
+        if (vocabularyProfile.feature == 'lemma' && !pack.hasLayer('lemma~')) {
+          throw FormatException('${pack.info.id} lacks the requested lemma layer');
+        }
+        if (vocabularyProfile.allowedPos.isNotEmpty &&
+            pack.layer('pos') == null && pack.layer('upos') == null) {
+          throw FormatException('${pack.info.id} lacks the requested POS layer');
+        }
+      }
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+  }
   final res = fitTopicModel(
     packMap,
+    vocabularyProfile: vocabularyProfile,
     algorithm: alg,
     topicCount: topicCount,
     unit: unit,

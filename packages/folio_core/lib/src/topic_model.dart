@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'diachronic.dart';
 import 'fold.dart';
 import 'lexical_exclusions.dart';
+import 'lexical_profile.dart';
+import 'methods_appendix.dart' show sha256Hex;
 import 'pack.dart';
 import 'textometry.dart';
 
@@ -597,12 +599,34 @@ TopicModelResult fitTopicModel(
   int topDocs = 5,
   int dateBinWidth = 100,
   Map<String, int>? packYears,
+  TopicVocabularyProfile? vocabularyProfile,
 }) {
   if (packs.isEmpty) {
     throw ArgumentError('At least one pack is required for topic modeling.');
   }
   if (topicCount < 2) {
     throw ArgumentError('topicCount must be at least 2 (got $topicCount).');
+  }
+  if (vocabularyProfile != null) {
+    vocabularyProfile.check(packs.values.map((p) => p.info.language));
+    feature = FeatureUnit.values.byName(vocabularyProfile.feature);
+    unit = TopicUnit.values.byName(vocabularyProfile.documentUnit);
+    for (final pack in packs.values) {
+      if (feature == FeatureUnit.lemma && !pack.hasLayer('lemma~')) {
+        throw FormatException('${pack.info.id} lacks the requested lemma layer');
+      }
+      if (vocabularyProfile.allowedPos.isNotEmpty &&
+          pack.layer('pos') == null && pack.layer('upos') == null) {
+        throw FormatException('${pack.info.id} lacks the requested POS layer');
+      }
+    }
+    minDocFreq = vocabularyProfile.minDocFreq;
+    maxDocFreqRatio = vocabularyProfile.maxDocFreqRatio;
+    minTermLength = vocabularyProfile.minTermLength;
+    chunkTokens = vocabularyProfile.chunkTokens;
+    stopwords = vocabularyProfile.excludeTerms.toSet();
+    allowedPos = vocabularyProfile.allowedPos;
+    removeStopwords = vocabularyProfile.presetTerms.isNotEmpty;
   }
   final effectiveIters = iterations.clamp(10, 1000);
   final effectiveChunk = chunkTokens.clamp(15, 5000);
@@ -617,7 +641,8 @@ TopicModelResult fitTopicModel(
   final languages = packs.values.map((p) => p.info.language).toSet().toList()..sort();
   final defaultsByLanguage = {
     for (final lang in languages)
-      lang: removeStopwords && lexical ? commonFunctionWordsV1(lang) : const <String>[],
+      lang: vocabularyProfile?.presetTerms ??
+          (removeStopwords && lexical ? commonFunctionWordsV1(lang) : const <String>[]),
   };
   final stopsByLanguage = {
     for (final lang in languages)
@@ -633,7 +658,13 @@ TopicModelResult fitTopicModel(
         if (defaultsByLanguage[lang]!.isEmpty) lang,
   ];
   final preprocessing = <String, Object?>{
-    'stopword_policy': 'language_common_function_words_v1',
+    'stopword_policy': vocabularyProfile == null ? 'language_common_function_words_v1' : 'frozen_topic_vocabulary_v1',
+    'normalization': 'pack-search-fold-v1',
+    'algorithm_version': 'topic-model-v1',
+    'input_sha256': {
+      for (final id in (packs.keys.toList()..sort())) id: sha256Hex(packs[id]!.bytes),
+    },
+    'fit_settings': {'top_words': effectiveTopWords, 'top_docs': effectiveTopDocs, 'date_bin_width': dateBinWidth},
     'defaults_enabled': removeStopwords,
     'applied_to_lexical_features': lexical,
     'custom_stopwords': customStops,
@@ -663,6 +694,48 @@ TopicModelResult fitTopicModel(
     }
   }
 
+  // Export a portable policy only if the feature layer is uniform and
+  // explicit. Auto/mixed-layer runs still retain their ordinary receipt.
+  final effectiveFeatures = {
+    for (final pack in packs.values)
+      feature == FeatureUnit.auto
+          ? (pack.hasLayer('lemma~') ? FeatureUnit.lemma : FeatureUnit.word)
+          : feature,
+  };
+  if (vocabularyProfile != null) {
+    preprocessing['vocabulary_profile'] = vocabularyProfile.toJson();
+  } else if (languages.length == 1 &&
+      effectiveFeatures.length == 1 &&
+      const {FeatureUnit.word, FeatureUnit.lemma}.contains(effectiveFeatures.single) &&
+      (effectiveFeatures.single != FeatureUnit.lemma ||
+          packs.values.every((pack) => pack.hasLayer('lemma~'))) &&
+      (posAllow.isEmpty ||
+          packs.values.every((pack) => pack.layer('pos') != null || pack.layer('upos') != null))) {
+    // Unusual legacy settings remain usable, but are not exported as a v1 profile.
+    try {
+      final profile = TopicVocabularyProfile(
+        language: languages.single,
+        feature: effectiveFeatures.single.name,
+        documentUnit: resolvedUnit.name,
+        presetTerms: defaultsByLanguage[languages.single]!,
+        excludeTerms: customStops,
+        minDocFreq: minDocFreq,
+        maxDocFreqRatio: maxDocFreqRatio,
+        minTermLength: minTermLength,
+        chunkTokens: effectiveChunk,
+        allowedPos: posAllow.toList(),
+      );
+      preprocessing['vocabulary_profile'] = profile.toJson();
+    } on FormatException {
+      // The unprofiled legacy run retains its recorded effective settings.
+    }
+  }
+  preprocessing['feature_by_pack'] = {
+    for (final entry in packs.entries)
+      entry.key: (feature == FeatureUnit.auto
+          ? (entry.value.hasLayer('lemma~') ? FeatureUnit.lemma : FeatureUnit.word)
+          : feature).name,
+  };
   final rawDocs = <_RawTopicDoc>[];
   final sortedIds = packs.keys.toList()..sort();
   for (final packId in sortedIds) {
