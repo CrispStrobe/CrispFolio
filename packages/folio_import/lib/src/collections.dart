@@ -703,6 +703,14 @@ ScholarlyAuthorRecord? _searchAuthority(String name) => isAmbiguousShortAuthorNa
 ScholarlyAuthorRecord? _sourceAuthority(String name) =>
     _sourceAuthorities.putIfAbsent(name, () => _searchAuthority(name));
 
+/// Resolve only a reviewed, unambiguous exact author query. Shared with
+/// standalone catalogue offers and grouped author/work browsing.
+ScholarlyAuthorRecord? catalogueSearchAuthority(String query) => _searchAuthority(query);
+
+/// Match the credited author, never title text, translator or disputed names.
+bool matchesCatalogueAuthority(String name, ScholarlyAuthorRecord authority) =>
+    _sourceAuthority(name)?.id == authority.id;
+
 String _authorSearchText(String name) => _searchAuthors.putIfAbsent(name, () {
   final authority = _sourceAuthority(name);
   return plainName(
