@@ -47,6 +47,17 @@ folio aggregate plato --tag=persName --group_by=@ref --format=csv     # prosopog
 folio aggregate aug --tag=cit --group_by=@type --col_by=part --format=csv
 ```
 
+### Structured TEI Element Extraction & Entity Networks (`folio tei-extract`, `folio tei-network`)
+Extract complete BaseX/eXist-db-style tabular rows for any TEI element — capturing nested child tags (`quote`, `bibl`, `ref`), child attributes (`@corresp`, `@target`, `@ref`), enclosing `<said @who>` speaker attribution, and optional regex filtering — or build undirected weighted co-occurrence networks of `<persName>`, `<placeName>`, or `<bibl>` entities for Gephi (`graphml`), Graphviz (`dot`), or CSV:
+
+```sh
+# Extract all biblical citations with nested <quote> & <bibl> and enclosing <said @who> speakers
+folio tei-extract scope:patristics --selector='cit[type=biblical]' --children=quote,bibl --where_attr='bibl/@corresp' --where_pattern='JHN' --format=csv > john_cits.csv
+
+# Build a passage-level <persName> co-occurrence network for Gephi
+folio tei-network plato --tag=persName --group_by=auto --unit=passage --min_weight=2 --format=graphml > speakers.graphml
+```
+
 ---
 
 ## 2. Concordances, Word Sketches, Keyness, Matrices & Stylometry
@@ -154,8 +165,32 @@ folio matrix scope:patristics --format=r > starter_quanteda.R
 folio matrix scope:patristics --queries='[pos="VERB" & morph="*Pass*"];in:quote lemma:deus' --format=csv
 ```
 
+### Diachronic Corpus Explorer (`folio diachronic`)
+Track words, lemmas, or CQP grammatical constructions across chronological bins without hiding missing centuries or fabricating dates for undated editions:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
+| `queries` *(required)* | — | Comma- or semicolon-separated words, lemmas, or CQP queries to track |
+| `--bin_years` | `100` | Chronological bin width in years (`1`–`1000`) |
+| `--from_year` / `--to_year` | *(auto)* | Optional inclusive start and end year filters (e.g., `1000` to `1500`) |
+| `--language` / `--author` | *(all)* | Optional ISO language code or author/title substring filter |
+| `--contrast_split` | *(none)* | Optional split year computing early (`<year`) vs. late (`>=year`) signed Dunning $G^2$ and Log Ratio |
+| `--format` | `text` | `text`, `json`, `csv`, or publication-ready `svg` (with shaded empty gaps and 95% confidence error bars) |
+
+Empty periods between dated works are rendered explicitly as chronological **gap bins**, undated texts are isolated and reported separately (never imputed), approximate dates (`c.`, `circa`, century spans) are flagged per bin, and every non-empty bin reports document-level 95% confidence intervals alongside clickable sample passages.
+
+```sh
+# Track vocabulary shift across centuries with an early-vs-late contrast at 1200
+folio diachronic scope:latin --queries=ratio,gratia --bin_years=100 --contrast_split=1200
+
+# Export publication-ready SVG chart (with shaded gaps & 95% CI error bars) or CSV table
+folio diachronic scope:latin --queries='[pos="VERB" & morph="*Pass*"]' --bin_years=50 --format=svg > passive_shift.svg
+folio diachronic scope:latin --queries=ratio,natura --from_year=1000 --to_year=1500 --format=csv > diachronic.csv
+```
+
 ### Using Statistics & Word Sketch in the Reader App
-Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart (with OLS slope/$R^2$ and Pettitt change-point shift badges), **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **PCA & Document Clustering** card (with clickable PC1 feature-loading chips that brush straight into KWIC), **N-grams & bundles**, **Stylometry (Delta)** with **Rolling Stylometry** window strip and Newick/CSV export, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, **Research recipes**, or the **Workbench Console** (`</>`).
+Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart (with OLS slope/$R^2$ and Pettitt change-point shift badges), **Diachronic** corpus explorer (with bin-width chips, gap & undated-text disclosure, 95% confidence intervals, expandable passage links into the Reader, and CSV/SVG export), **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **PCA & Document Clustering** card (with clickable PC1 feature-loading chips that brush straight into KWIC), **N-grams & bundles**, **Stylometry (Delta)** with **Rolling Stylometry** window strip and Newick/CSV export, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, **Research recipes**, or the **Workbench Console** (`</>`).
 
 ---
 
@@ -212,7 +247,32 @@ folio eval-reuse virgil,lucan --gold=@gold_allusions.csv --mode=tesserae --forma
 folio citation-graph scope:patristics --include_reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
+### Blinded Review, Inter-Annotator Agreement & Adjudication (`folio adjudicate`)
+Evaluate candidate text reuse rigorously across two or more independent offline scholars without leaking detector scores or overwriting anyone’s judgments:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `--action` | `agreement` | `blind` (export shuffled blinded JSONL packet), `merge` (conflict-preserving merge + edition-drift check), `agreement` (compute IAA metrics), or `export-gold` (versioned held-out gold set) |
+| `--text` | *(optional)* | Text ID(s), `all`, or `scope:<name>` (required for `blind`; used for SHA-256 edition-drift verification and licence receipts) |
+| `--reviews` / `--other_reviews` | *(none)* | Independent reviewer decision files (`@file` supported) in JSONL, JSON array, or CSV/TSV format |
+| `--mode` | `hybrid` | Detector mode when `--action=blind` (`verbatim`, `allusion`, `tesserae`, `hybrid`, or `all`) |
+| `--seed` | `42` | Deterministic seed for blinded packet shuffling and work-pair stratified `train`/`dev`/`test` splits |
+| `--include_notes` | `no` | `no` strips private reviewer notes from exported gold sets; set `yes` only for internal review bundles |
+| `--format` | `text` | `text`, `json`, `markdown`, `csv` (directly compatible with `folio eval-reuse --gold=@file`), or `jsonl` |
+
+```sh
+# 1. Export a deterministically shuffled blinded packet (detector scores hidden, SHA-256 digests stamped)
+folio adjudicate --action=blind --text=aug,thom --mode=hybrid --seed=42 --format=jsonl > review_packet.jsonl
+
+# 2. Merge two offline reviewers' decisions and compute Raw %, Cohen's κ, Fleiss's κ, Krippendorff's α & Span IoU
+folio adjudicate --action=agreement --text=aug,thom --reviews=@alice.csv --other_reviews=@bob.csv --format=markdown > iaa.md
+
+# 3. Export a versioned held-out gold set (work-pair stratified train/dev/test, private notes stripped)
+folio adjudicate --action=export-gold --text=aug,thom --reviews=@adjudicated.json --format=csv > gold_eval.csv
+folio eval-reuse aug,thom --gold=@gold_eval.csv --mode=tesserae --format=markdown
+```
+
+In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Blinded Review & Adjudication** dialog (one-tap blinded JSONL export, paste-to-merge IAA calculator with Cohen’s $\kappa$ / Fleiss’s $\kappa$ / Krippendorff’s $\alpha$ / edition-drift alerts, conflict-preserving adjudication chips, and held-out gold CSV export), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
 
 ---
 
@@ -269,21 +329,25 @@ folio collate-multi wit-a,wit-b,wit-c --format=csv > collation.csv
 
 In the Reader App, open **Collate** and switch to **Multi-witness** mode to select witnesses, import external CollateX/Stemmaweb GraphML, interactively reclassify variant categories, toggle live stemmatology, and copy TEI, GraphML, CSV, Newick, or NEXUS.
 
-### Phylogenetic stemmatology & CBGM (`folio stemma`, `folio family`)
-Complement editorial **CBGM** (`folio family`, `folio arose`) with undirected phylogenetic trees, bootstrap clade support, and Bandelt–Dress **Split Decomposition** contamination analysis (compatible with SplitsTree and PAUP*):
+### Phylogenetic stemmatology, PAUP* diagnostics & CBGM (`folio stemma`, `folio stemma-diagnostics`, `folio family`)
+Complement editorial **CBGM** (`folio family`, `folio arose`) with Neighbor-Joining/UPGMA trees, outgroup or midpoint rooting, bootstrap clade support, NJ-vs-UPGMA Robinson–Foulds topology distance, PAUP* per-site & ensemble Consistency Index (`CI`) and Retention Index (`RI`) homoplasy detection, Bandelt–Dress **Split Decomposition**, and standalone publication-grade vector **SVG** stemma rendering:
 
 ```sh
 folio stemma my-apparatus --method=splits --bootstrap=100
 folio stemma wit-a,wit-b,wit-c,wit-d --export=nexus > witnesses.nex
 folio stemma wit-a,wit-b,wit-c,wit-d --export=splits-nexus > splits.nex
 folio stemma --graphml="$(cat external.graphml)" --method=nj --export=newick
+
+# Root at an outgroup (or midpoint), inspect PAUP* CI/RI homoplasy, and render a vector SVG stemma
+folio stemma-diagnostics my-apparatus --root=midpoint --bootstrap=100 --format=svg > stemma.svg
+folio stemma-diagnostics my-apparatus --root=CodexA --format=csv > site_ci_ri.csv
 ```
 
-In the Reader App, open **Family of the witnesses** and toggle **Phylogeny & splits** to view the phylogram canvas, Fitch parsimony score, bootstrap support, contamination metrics, and one-click export buttons.
+In the Reader App, open **Family of the witnesses** and toggle **Phylogeny & splits** to switch rooting (**Midpoint**, **Unrooted**, or any **Outgroup** witness), view the phylogram canvas, Fitch parsimony score, PAUP* `CI`/`RI` & homoplastic site counts, NJ↔UPGMA Robinson–Foulds distance, bootstrap support, contamination metrics, and one-click **Copy Stemma SVG**, Newick, NEXUS, SplitsTree, and Agreement CSV buttons.
 
 ### Authoring & publishing 4-stream critical editions (`folio annotate-apparatus`, `folio publish`, `folio export`)
 Combine four synchronized streams — *apparatus criticus*, *apparatus fontium*, *apparatus testimoniorum*, and *commentary* — via `folio annotate-apparatus` or the **Add apparatus entry** dialog in the reader study pane, then publish to:
-- **Standalone HTML5 Web Edition** (`--format=web-edition`): interactive zero-dependency reader with toggleable apparatus streams, diplomatic/normalized view, optional side-by-side translation, search, and stemmatology panel.
+- **Standalone HTML5 Web Edition** (`--format=web-edition`): interactive zero-dependency reader with toggleable apparatus streams, diplomatic/normalized view, **Witness Reconstruction switcher** (displaying each manuscript’s full reconstructed text per passage), optional side-by-side translation, live search across witness text and apparatus, and an embedded midpoint-rooted vector **SVG stemma** with PAUP* `CI`/`RI` diagnostics.
 - **Typst** (`--format=typst`): print-ready source with line numbers, RTL support, Conspectus Siglorum, and multi-stream footnotes.
 - **LaTeX `reledmac`** (`--format=reledmac`): compilable XeLaTeX/LuaLaTeX source with `\Afootnote`–`\Dfootnote`.
 

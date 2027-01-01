@@ -362,38 +362,86 @@ final List<Command> _graphCommands = [
   Command(
     'node',
     'inspect_node',
-    'Inspect one node in a corpus graph: its type, slots, surface text, all node/token features, '
-        'incoming/outgoing edges, and enclosing (levUp) / embedded (levDown) overlapping contexts.',
+    'Inspect one node by zero-based ID—or list all graph nodes covering a passage reference '
+        '(--ref=GEN.1.1)—with type, slots, surface text, features, edges, and enclosing/embedded '
+        'contexts.',
     const [
       _text,
-      Param('node', 'Zero-based node ID', type: 'integer', required: true),
-      Param('context', 'yes: include levUp and levDown node summaries', fallback: 'yes'),
+      Param('node', 'Zero-based node ID (omit when using --ref)', type: 'integer'),
+      Param('context', 'yes: include levUp, levDown, and prev/next sibling IDs', fallback: 'yes'),
+      Param('ref', 'Passage or section reference (e.g. GEN.1.1, JHN 1:1) to list covering nodes'),
+      Param('type', 'Optional node type filter when inspecting by --ref'),
+      Param(
+        'limit',
+        'Maximum nodes to return when inspecting by --ref',
+        type: 'integer',
+        fallback: 50,
+      ),
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
       final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
-      final node = a['node'] as int;
-      if (node < 0 || node >= g.nodeCount) {
-        throw UserError('Node $node out of range 0..${g.nodeCount - 1}');
+      final node = a['node'] as int?;
+      final ref = (a['ref'] as String?)?.trim();
+      if (node == null && (ref == null || ref.isEmpty)) {
+        throw UserError('Provide either a zero-based node ID or --ref=<passage>');
+      }
+      if (ref != null && ref.isNotEmpty) {
+        final wantType = a['type'] as String?;
+        if (wantType != null && !g.nodeTypes.contains(wantType)) {
+          throw UserError('Unknown node type "$wantType". Available: ${g.nodeTypes.join(', ')}');
+        }
+        final passages = pack.resolve(ref);
+        if (passages.isEmpty) {
+          throw UserError('${pack.info.id} has no passage "$ref"');
+        }
+        final limit = (a['limit'] as int).clamp(1, 500);
+        final matched = g.nodesAtRef(ref, type: wantType);
+        final shown = matched.take(limit).toList();
+        return {
+          'source': _source(pack.info),
+          if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+          'ref': ref,
+          'passages': [for (final p in passages) pack.refs[p]],
+          'type': ?wantType,
+          'totalNodes': matched.length,
+          'returned': shown.length,
+          'nodes': [
+            for (final n in shown)
+              {
+                'id': n,
+                'type': g.nodeType(n),
+                'firstSlot': g.firstSlot(n),
+                'lastSlot': g.lastSlot(n),
+                'discontinuous': g.isDiscontinuous(n),
+                'text': g.textOf(n),
+                'features': g.nodeFeaturesOf(n),
+              },
+          ],
+        };
+      }
+      final id = node!;
+      if (id < 0 || id >= g.nodeCount) {
+        throw UserError('Node $id out of range 0..${g.nodeCount - 1}');
       }
       final includeContext = (a['context'] as String).toLowerCase() != 'no';
       return {
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
         'node': {
-          'id': node,
-          'type': g.nodeType(node),
-          'ref': g.passageRefOf(node),
-          'firstSlot': g.firstSlot(node),
-          'lastSlot': g.lastSlot(node),
-          'slotCount': g.slotCountOf(node),
-          'discontinuous': g.isDiscontinuous(node),
-          if (g.slotCountOf(node) <= 64) 'slots': g.slotsOf(node),
-          'text': g.textOf(node),
-          'features': g.nodeFeaturesOf(node),
+          'id': id,
+          'type': g.nodeType(id),
+          'ref': g.passageRefOf(id),
+          'firstSlot': g.firstSlot(id),
+          'lastSlot': g.lastSlot(id),
+          'slotCount': g.slotCountOf(id),
+          'discontinuous': g.isDiscontinuous(id),
+          if (g.slotCountOf(id) <= 64) 'slots': g.slotsOf(id),
+          'text': g.textOf(id),
+          'features': g.nodeFeaturesOf(id),
           'edgesOut': {
-            for (final e in g.allEdgesOut(node).entries)
+            for (final e in g.allEdgesOut(id).entries)
               e.key: [
                 for (final edge in e.value)
                   {
@@ -404,7 +452,7 @@ final List<Command> _graphCommands = [
               ],
           },
           'edgesIn': {
-            for (final e in g.allEdgesIn(node).entries)
+            for (final e in g.allEdgesIn(id).entries)
               e.key: [
                 for (final edge in e.value)
                   {
@@ -415,12 +463,14 @@ final List<Command> _graphCommands = [
               ],
           },
           if (includeContext) ...{
+            'prev': ?g.prevNodes(id, limit: 1).firstOrNull,
+            'next': ?g.nextNodes(id, limit: 1).firstOrNull,
             'levUp': [
-              for (final u in g.levUp(node).take(30))
+              for (final u in g.levUp(id).take(30))
                 {'id': u, 'type': g.nodeType(u), 'slots': g.slotCountOf(u)},
             ],
             'levDown': [
-              for (final d in g.levDown(node).take(40))
+              for (final d in g.levDown(id).take(40))
                 {'id': d, 'type': g.nodeType(d), 'slots': g.slotCountOf(d)},
             ],
           },
@@ -432,14 +482,14 @@ final List<Command> _graphCommands = [
   Command(
     'traverse',
     'traverse_graph',
-    'Traverse outward/inward edges or overlapping topological neighborhoods (levUp, levDown, '
-        'overlapping, crossing) from a specific node.',
+    'Traverse outward/inward edges, sequential siblings (next, prev), or overlapping topological '
+        'neighborhoods (levUp, levDown, overlapping, crossing) from a specific node.',
     const [
       _text,
       Param('node', 'Zero-based starting node ID', type: 'integer', required: true),
       Param(
         'relation',
-        'levUp, levDown, overlapping, crossing, or an edge feature name',
+        'levUp, levDown, overlapping, crossing, next, prev, or an edge feature name',
         required: true,
       ),
       Param('direction', 'For edges: out or in', fallback: 'out'),
@@ -499,11 +549,29 @@ final List<Command> _graphCommands = [
             });
             if (items.length >= limit) break;
           }
+        case 'next':
+          for (final n in g.nextNodes(node, type: wantType, limit: limit)) {
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+          }
+        case 'prev':
+          for (final n in g.prevNodes(node, type: wantType, limit: limit)) {
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+          }
         default:
           if (!g.edgeFeatureNames.contains(rel)) {
             throw UserError(
-              'Unknown relation "$rel". Use levUp, levDown, overlapping, crossing, or an edge: '
-              '${g.edgeFeatureNames.isEmpty ? 'none' : g.edgeFeatureNames.join(', ')}',
+              'Unknown relation "$rel". Use levUp, levDown, overlapping, crossing, next, prev, or '
+              'an edge: ${g.edgeFeatureNames.isEmpty ? 'none' : g.edgeFeatureNames.join(', ')}',
             );
           }
           final edges = dir == 'in' ? g.edgesIn(rel, node) : g.edgesOut(rel, node);

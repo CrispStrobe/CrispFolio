@@ -154,6 +154,27 @@
           "sha256": "0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2"
         }
       ]
+    },
+    {
+      "revision": "9eb986adb30da9dda330e79185d0fd28bc996975",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53137577920",
+      "files": [
+        {
+          "path": "packs/camena-teissier-1686.folio.gz",
+          "bytes": 3000322,
+          "sha256": "d376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31"
+        },
+        {
+          "path": "packs/camena-alegambe-1643.folio.gz",
+          "bytes": 3124362,
+          "sha256": "f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c"
+        },
+        {
+          "path": "packs/camena-lycosthenes-1602.folio.gz",
+          "bytes": 2697779,
+          "sha256": "15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13"
+        }
+      ]
     }
   ]
 }

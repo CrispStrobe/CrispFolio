@@ -221,6 +221,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Neighbor-Joining · Fitch parsimony:'), findsOneWidget);
+    expect(find.textContaining('PAUP* diagnostics: CI='), findsOneWidget);
+    expect(find.textContaining('NJ↔UPGMA RF='), findsOneWidget);
+    expect(find.text('Midpoint'), findsOneWidget);
+    expect(find.byKey(const ValueKey('copy-stemma-svg')), findsOneWidget);
     expect(find.textContaining('Contamination:'), findsOneWidget);
     expect(find.textContaining('incompatible split pairs'), findsOneWidget);
     expect(find.text('Copy Newick'), findsOneWidget);
@@ -1067,6 +1071,120 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('sidecar-query-btn')));
       await tester.pumpAndSettle();
       expect(find.textContaining('creatur'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'STUDY-04: StatisticsPage Diachronic Corpus Explorer renders gaps, undated disclosure, 95% CI & exports',
+    (tester) async {
+      PackBuilder mkDated(String id, String? edition, String text) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        b.passage('1.1');
+        final ws = text.split(' ');
+        for (var i = 0; i < ws.length; i++) {
+          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+        }
+        return b;
+      }
+
+      final shelf = await shelfWith([
+        ImportResult(mkDated('dia1050', '1050', 'deus gratia fides spiritus pax')),
+        ImportResult(mkDated('dia1320', '1320', 'ratio natura ratio ratio bellum')),
+        ImportResult(mkDated('dia_undated', null, 'ratio undated text')),
+      ]);
+      final pack = await shelf.open('dia1050');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      await tester.tap(find.byKey(const ValueKey('stats-diachronic-chip')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-diachronic-card')), findsOneWidget);
+      expect(find.textContaining('dated text(s)'), findsOneWidget);
+      expect(find.textContaining('never fabricated'), findsOneWidget);
+      expect(find.textContaining('[gap — 0 dated texts]'), findsWidgets);
+      expect(find.text('Copy SVG'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'STUDY-06: ReusePage Review & Adjudicate dialog exports blinded JSONL, computes IAA & adjudicates disagreements',
+    (tester) async {
+      final tb1 = PackBuilder(
+        PackInfo(
+          id: 'adj1',
+          title: 'Source Work',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb1.passage('1.1');
+      final w1 = ['deus', 'gratia', 'fides', 'spiritus', 'caritas', 'pax', 'lumen'];
+      for (var i = 0; i < w1.length; i++) {
+        tb1.token(w1[i], after: i == w1.length - 1 ? '' : ' ');
+      }
+      final tb2 = PackBuilder(
+        PackInfo(
+          id: 'adj2',
+          title: 'Target Work',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb2.passage('1.1');
+      final w2 = ['deus', 'gratia', 'fides', 'spiritus', 'caritas', 'pax', 'amor'];
+      for (var i = 0; i < w2.length; i++) {
+        tb2.token(w2[i], after: i == w2.length - 1 ? '' : ' ');
+      }
+
+      final shelf = await shelfWith([ImportResult(tb1), ImportResult(tb2)]);
+      final pack = await shelf.open('adj1');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      await tester.tap(find.byKey(const ValueKey('reuse-adjudicate-btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('adjudicate-dialog')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('adjudicate-copy-blind-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('detector scores stripped'), findsOneWidget);
+
+      const csvReviews =
+          'span_id,reviewer,verdict,source_id,source_ref,target_id,target_ref\n'
+          's1,alice,confirmed,adj1,1.1,adj2,1.1\n'
+          's1,bob,allusion,adj1,1.1,adj2,1.1\n'
+          's2,alice,falsePositive,adj1,1.1,adj2,1.1\n'
+          's2,bob,falsePositive,adj1,1.1,adj2,1.1\n';
+      await tester.enterText(find.byKey(const ValueKey('adjudicate-reviews-field')), csvReviews);
+      await tester.tap(find.byKey(const ValueKey('adjudicate-compute-btn')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Raw 50.0%'), findsOneWidget);
+      expect(find.textContaining('Cohen κ='), findsOneWidget);
+      expect(find.textContaining('Disagreements (1)'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'confirmed'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Adjudicated: confirmed'), findsOneWidget);
+      expect(find.textContaining('alice=confirmed, bob=allusion'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('adjudicate-copy-gold-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('private notes stripped'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

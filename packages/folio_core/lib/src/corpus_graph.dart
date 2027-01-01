@@ -1082,6 +1082,137 @@ class CorpusGraph {
     return out;
   }
 
+  /// Nodes of [type] (defaulting to the type of [node]) that start strictly after
+  /// [node] ends (`firstSlot(n) > lastSlot(node)`), ordered nearest-first in
+  /// canonical slot order (Text-Fabric `L.n` parity).
+  List<int> nextNodes(int node, {String? type, int limit = 1}) {
+    if (limit <= 0) return const [];
+    final targetType = type ?? nodeType(node);
+    final afterSlot = lastSlot(node);
+    if (targetType == slotType) {
+      final out = <int>[];
+      for (var s = afterSlot + 1; s < slotCount && out.length < limit; s++) {
+        out.add(s);
+      }
+      return out;
+    }
+    final range = _store.typeRanges[targetType];
+    if (range == null) return const [];
+    final out = <int>[];
+    for (var s = afterSlot + 1; s < slotCount && out.length < limit; s++) {
+      if (s + 1 >= _store.slotNodesOffsets.length) break;
+      final a = _store.slotNodesOffsets[s], b = _store.slotNodesOffsets[s + 1];
+      if (a >= b) continue;
+      List<int>? atSlot;
+      for (var i = a; i < b; i++) {
+        final c = _store.slotNodesData[i];
+        if (c >= range.$1 && c < range.$2 && firstSlot(c) == s) {
+          (atSlot ??= <int>[]).add(c);
+        }
+      }
+      if (atSlot == null) continue;
+      if (atSlot.length > 1) atSlot.sort(compareCanonical);
+      for (final c in atSlot) {
+        out.add(c);
+        if (out.length >= limit) break;
+      }
+    }
+    return out;
+  }
+
+  /// Nodes of [type] (defaulting to the type of [node]) that end strictly before
+  /// [node] starts (`lastSlot(n) < firstSlot(node)`), ordered nearest-first
+  /// (Text-Fabric `L.p` parity).
+  List<int> prevNodes(int node, {String? type, int limit = 1}) {
+    if (limit <= 0) return const [];
+    final targetType = type ?? nodeType(node);
+    final beforeSlot = firstSlot(node);
+    if (targetType == slotType) {
+      final out = <int>[];
+      for (var s = beforeSlot - 1; s >= 0 && out.length < limit; s--) {
+        out.add(s);
+      }
+      return out;
+    }
+    final range = _store.typeRanges[targetType];
+    if (range == null) return const [];
+    final out = <int>[];
+    for (var s = beforeSlot - 1; s >= 0 && out.length < limit; s--) {
+      if (s + 1 >= _store.slotNodesOffsets.length) continue;
+      final a = _store.slotNodesOffsets[s], b = _store.slotNodesOffsets[s + 1];
+      if (a >= b) continue;
+      List<int>? atSlot;
+      for (var i = a; i < b; i++) {
+        final c = _store.slotNodesData[i];
+        if (c >= range.$1 && c < range.$2 && lastSlot(c) == s) {
+          (atSlot ??= <int>[]).add(c);
+        }
+      }
+      if (atSlot == null) continue;
+      if (atSlot.length > 1) atSlot.sort((x, y) => compareCanonical(y, x));
+      for (final c in atSlot) {
+        out.add(c);
+        if (out.length >= limit) break;
+      }
+    }
+    return out;
+  }
+
+  /// All nodes overlapping the half-open slot interval `[startSlot, endSlot)`,
+  /// optionally filtered to [type], sorted in canonical order.
+  List<int> nodesAtSlotRange(int startSlot, int endSlot, {String? type}) {
+    final lo = startSlot < 0 ? 0 : startSlot;
+    final hi = endSlot > slotCount ? slotCount : endSlot;
+    if (lo >= hi) return const [];
+    if (type == slotType) return [for (var s = lo; s < hi; s++) s];
+    final range = type == null ? null : _store.typeRanges[type];
+    if (type != null && range == null) return const [];
+    final seen = <int>{};
+    final out = <int>[];
+    for (var s = lo; s < hi; s++) {
+      if (type == null && seen.add(s)) out.add(s);
+      if (s + 1 >= _store.slotNodesOffsets.length) continue;
+      final a = _store.slotNodesOffsets[s], b = _store.slotNodesOffsets[s + 1];
+      for (var i = a; i < b; i++) {
+        final c = _store.slotNodesData[i];
+        if (!seen.add(c)) continue;
+        if (range != null && (c < range.$1 || c >= range.$2)) continue;
+        out.add(c);
+      }
+    }
+    out.sort(compareCanonical);
+    return out;
+  }
+
+  /// Resolves a passage or section reference (e.g. `GEN.1.1`, `JHN 1:1-5`) via
+  /// [Pack.resolve] and returns all covering graph nodes (optionally filtered to
+  /// [type]), sorted in canonical order (Text-Fabric `T.nodeFromSection` parity).
+  List<int> nodesAtRef(String ref, {String? type}) {
+    final passages = pack.resolve(ref);
+    if (passages.isEmpty) return const [];
+    final range = type == null || type == slotType ? null : _store.typeRanges[type];
+    if (type != null && type != slotType && range == null) return const [];
+    final seen = <int>{};
+    final out = <int>[];
+    for (final p in passages) {
+      final lo = pack.start(p), hi = pack.end(p);
+      for (var s = lo; s < hi; s++) {
+        if ((type == null || type == slotType) && seen.add(s)) out.add(s);
+        if (type == slotType) continue;
+        if (s + 1 >= _store.slotNodesOffsets.length) continue;
+        final a = _store.slotNodesOffsets[s], b = _store.slotNodesOffsets[s + 1];
+        for (var i = a; i < b; i++) {
+          final c = _store.slotNodesData[i];
+          if (!seen.add(c)) continue;
+          if (range != null && (c < range.$1 || c >= range.$2)) continue;
+          out.add(c);
+        }
+      }
+    }
+    out.sort(compareCanonical);
+    return out;
+  }
+
   /// All queryable node feature names (combining `FOLIO1` token layers and
   /// graph node features).
   late final List<String> nodeFeatureNames = List.unmodifiable(() {

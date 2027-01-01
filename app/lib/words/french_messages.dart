@@ -10,7 +10,34 @@ const frenchMessages = {
   'Expected "{0}" between 0 and 1': 'Pour « {0} », saisir une valeur entre 0 et 1.',
   'Expected an object for "{0}"': 'Un objet est attendu pour « {0} ».',
   'Unknown option "{0}"': 'Option « {0} » inconnue',
-  'Choose run, recipe or methods': 'Choisir run, recipe ou methods.',
+  'Choose run, recipe, methods or verify': 'Choisir run, recipe, methods ou verify.',
+  'Expected 1 to 256 research checks': 'Indiquer entre 1 et 256 vérifications.',
+  'Rename the analysis table "checks" to use research checks':
+      'Renommer le tableau « checks » avant de vérifier.',
+  'Expected an object at check {0}': 'Objet attendu pour la vérification {0}.',
+  'Give check {0} a unique simple id':
+      'Donner un identifiant simple et unique à la vérification {0}.',
+  'Unknown result table "{0}"': 'Tableau de résultats inconnu « {0} ».',
+  'Expected a nonnegative row count for "{0}"':
+      'Le nombre de lignes pour « {0} » doit être positif ou nul.',
+  'Expected a scalar "equals" value for "{0}"':
+      'Valeur scalaire attendue dans « equals » pour « {0} ».',
+  'Invalid numeric tolerance for "{0}"': 'Tolérance numérique invalide pour « {0} ».',
+  'Invalid check field "{0}" in "{1}"': 'Champ de vérification « {0} » invalide dans « {1} ».',
+  'Add checks to the recipe before verification':
+      'Ajouter des vérifications à la recette pour la valider.',
+  'Failed research checks: {0}': 'Échec des vérifications: {0}',
+  'Research checks passed · {0}/{1}': 'Vérifications réussies · {0}/{1}',
+  'View checks': 'Voir les vérifications',
+  'Count after filters and limits': 'Nombre après filtrage et limitation',
+  'Add check': 'Ajouter une vérification',
+  'Add row check': 'Vérifier le nombre de lignes',
+  'Matched {0} rows, expected one': '{0} lignes trouvées, une attendue',
+  'Cannot filter an empty table': 'Impossible de filtrer un tableau vide',
+  'Expected': 'Attendu',
+  'Observed': 'Observé',
+  'Passed': 'Réussite',
+  'Failed': 'Échec',
   'Choose either a table or a report format': 'Choisir soit un tableau, soit un format de rapport.',
   'Expected a version 1 research recipe': 'Une recette d’analyse de version 1 est attendue.',
   'Expected 1 to 32 analysis steps': 'Indiquer de 1 à 32 étapes d’analyse.',
@@ -267,16 +294,13 @@ const frenchMessages = {
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Speculative Philosophy & Theology (Public Domain)":
       "Philosophie et théologie spéculatives (Domaine public)",
-  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).":
-      "Témoins parallèles du domaine public de Maïmonide, Philon, Pseudo-Denys, Origène, Leibniz, Ibn Sīnā, Ibn Ṭufayl et Ibn Rushd (catégorie A).",
+  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).": "Témoins parallèles du domaine public de Maïmonide, Philon, Pseudo-Denys, Origène, Leibniz, Ibn Sīnā, Ibn Ṭufayl et Ibn Rushd (catégorie A).",
   "Speculative Philosophy & Theology (Open Licences)":
       "Philosophie et théologie spéculatives (Licences ouvertes)",
-  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).":
-      "Témoins parallèles sous CC BY-SA et CC BY-NC-SA de Plotin (Kiefer 1905), Kant (BBAW latin–allemand) et Ibn Rushd (catégorie B).",
-  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.":
-      "Chaque édition est vérifiée par empreinte par rapport à sa version figée dans cstr/crispfolio-sources.",
-  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.":
-      "Téléchargements facultatifs de catégorie B sous CC BY-SA 4.0 ou CC BY-NC-SA 4.0 ; exclus des versions pour boutiques.",
+  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).": "Témoins parallèles sous CC BY-SA et CC BY-NC-SA de Plotin (Kiefer 1905), Kant (BBAW latin–allemand) et Ibn Rushd (catégorie B).",
+  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.": "Chaque édition est vérifiée par empreinte par rapport à sa version figée dans cstr/crispfolio-sources.",
+  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.": "Téléchargements facultatifs de catégorie B sous CC BY-SA 4.0 ou CC BY-NC-SA 4.0 ; exclus des versions pour boutiques.",
+  "CC BY-SA 4.0 or CC BY-NC-SA 4.0 by edition": "CC BY-SA 4.0 ou CC BY-NC-SA 4.0 selon l’édition",
   "Early Modern Philosophy & Natural Philosophy": "Philosophie et philosophie naturelle modernes",
   "271 CC0 EEBO/ECCO/Evans-TCP classics: Bradwardine, Ockham, Julian of Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galileo, Hobbes, Locke, Boyle, Newton’s Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law and more (Tier A).": "271 classiques EEBO/ECCO/Evans-TCP sous CC0 : Bradwardine, Ockham, Julienne de Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galilée, Hobbes, Locke, Boyle, les Principia de Newton, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law et d’autres (catégorie A).",
   "Creeds, Catechisms & Conciliar Sources": "Symboles de foi, catéchismes et sources conciliaires",

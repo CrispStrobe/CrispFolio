@@ -147,3 +147,5 @@ export 'src/methods_appendix.dart';
 export 'src/sidecar_index.dart';
 export 'src/multivariate.dart';
 export 'src/reuse_eval.dart';
+export 'src/diachronic.dart';
+export 'src/adjudication.dart';

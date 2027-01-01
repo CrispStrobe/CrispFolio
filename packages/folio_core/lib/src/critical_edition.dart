@@ -576,11 +576,18 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
   final chosen = (passages ?? [for (var p = 0; p < pack.passageCount; p++) p]).toList();
   final byPassage = edition.entriesByPassage();
 
-  // Compute stemma summary if the edition has multiple witnesses.
-  final matrix = CharacterMatrix.fromTextStates(TextStates.of(pack));
+  // Compute stemma summary, PAUP* CI/RI diagnostics, and vector SVG if multi-witness.
+  final textStates = TextStates.of(pack);
+  final matrix = CharacterMatrix.fromTextStates(textStates);
   final hasStemma = matrix.witnesses.length >= 2 && matrix.sites.isNotEmpty;
-  final njNewick = hasStemma ? neighborJoining(matrix).toNewick() : '';
+  final njTree = hasStemma ? neighborJoining(matrix) : null;
+  final rootedNj = njTree != null ? midpointRoot(njTree) : null;
+  final njNewick = rootedNj != null ? rootedNj.toNewick() : '';
   final splitNet = hasStemma ? splitDecomposition(matrix) : null;
+  final diag = rootedNj != null ? evaluateSiteDiagnostics(rootedNj, matrix) : null;
+  final stemmaSvg = rootedNj != null ? renderTreeSvg(rootedNj, diagnostics: diag, width: 300) : '';
+
+  final witnessList = edition.witnesses.take(24).toList();
 
   String esc(String s) => s
       .replaceAll('&', '&amp;')
@@ -608,11 +615,23 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
       final q = translation.findExact(ref);
       if (q != null) trans = translation.passageText(q);
     }
+    final witTexts = <String, String>{};
+    if (witnessList.isNotEmpty) {
+      for (final w in witnessList) {
+        if (textStates.states.containsKey(w.id)) {
+          final wt = markedStateText(textStates.textOf(pack, p, w.id)).trim();
+          if (wt.isNotEmpty && wt != dipl.trim()) {
+            witTexts[w.sign] = wt;
+          }
+        }
+      }
+    }
     passageData.add({
       'ref': ref,
       'text': dipl,
       'norm': ?norm,
       'trans': ?trans,
+      if (witTexts.isNotEmpty) 'wits': witTexts,
       'app': [for (final e in byPassage[p] ?? const <CriticalApparatusEntry>[]) e.toJson()],
     });
   }
@@ -627,11 +646,16 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
     'hasEdition': hasEditionLayer,
     'hasTranslation': translation != null,
     'witnesses': [
-      for (final w in edition.witnesses) {'sign': w.sign, 'name': w.name},
+      for (final w in witnessList) {'sign': w.sign, 'name': w.name},
     ],
     'stemma': hasStemma
         ? {
             'newick': njNewick,
+            'svg': stemmaSvg,
+            'parsimony': diag!.totalSteps,
+            'ci': double.parse(diag.ensembleCi.toStringAsFixed(3)),
+            'ri': double.parse(diag.ensembleRi.toStringAsFixed(3)),
+            'homoplasticSites': diag.homoplasticSites,
             'incompatibleSplits': splitNet!.incompatiblePairs,
             'reticulationRatio': splitNet.reticulationRatio,
             'splits': [
@@ -642,6 +666,11 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
         : null,
     'passages': passageData,
   }).replaceAll('</', r'<\/');
+
+  final witOptions = witnessList.map((w) {
+    final wName = w.name ?? '';
+    return '<option value="${esc(w.sign)}">${esc(w.sign)}${wName.isEmpty ? '' : ' — ${esc(wName)}'}</option>';
+  }).join();
 
   return '''<!DOCTYPE html>
 <html lang="${esc(info.language)}"${info.rightToLeft ? ' dir="rtl"' : ''}>
@@ -655,17 +684,19 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
   header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   header h1{margin:0;font-size:1.15rem} .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:13px system-ui,sans-serif}
   .controls label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
-  .controls input[type=search]{padding:4px 8px;border:1px solid var(--border);border-radius:4px}
+  .controls input[type=search],.controls select{padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--fg)}
   main{display:grid;grid-template-columns:1fr 340px;max-width:1280px;margin:0 auto;gap:24px;padding:24px}
   @media(max-width:900px){main{grid-template-columns:1fr}}
   .passage{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:14px}
   .passage.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   .ref{font:600 12px system-ui,sans-serif;color:var(--accent);text-decoration:none;margin-inline-end:8px}
+  .wit-view{margin-top:6px;padding:6px 10px;background:#f5efe4;border-inline-start:3px solid var(--accent);border-radius:3px;font-size:.95rem}
   .trans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:var(--muted);font-size:.95rem}
   aside{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px;font:14px/1.5 system-ui,sans-serif}
   .badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600;margin-inline-end:6px;background:#efeae0;color:#4a3d2a}
   .entry{padding:8px 0;border-bottom:1px solid var(--border)} .entry:last-child{border-bottom:none}
   .stemma{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+  .stemma svg{max-width:100%;height:auto;margin:6px 0;border:1px solid var(--border);border-radius:4px}
   footer{max-width:1280px;margin:0 auto;padding:16px 24px 36px;color:var(--muted);font:12px system-ui,sans-serif}
 </style>
 </head>
@@ -674,6 +705,7 @@ String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<in
   <div><h1>${esc(info.title)}</h1>${info.author == null ? '' : '<small style="color:var(--muted)">${esc(info.author!)}</small>'}</div>
   <div class="controls">
     <input id="q" type="search" placeholder="Filter passages…">
+    ${witnessList.isEmpty ? '' : '<select id="wit" aria-label="Witness view"><option value="">Critical text</option>$witOptions</select>'}
     ${hasEditionLayer ? '<label><input id="norm" type="checkbox"> Normalized</label>' : ''}
     <label><input type="checkbox" class="stream" value="criticus" checked> Criticus</label>
     <label><input type="checkbox" class="stream" value="fontium" checked> Fontium</label>
@@ -697,31 +729,38 @@ const appEl = document.getElementById('app');
 const appTitle = document.getElementById('app-title');
 const qEl = document.getElementById('q');
 const normEl = document.getElementById('norm');
+const witEl = document.getElementById('wit');
 let activeRef = location.hash ? decodeURIComponent(location.hash.slice(1)) : (DATA.passages[0]?.ref || '');
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function activeStreams(){ return new Set([...document.querySelectorAll('.stream:checked')].map(x=>x.value)); }
 function renderApp(p){
   const streams = activeStreams();
   appTitle.textContent = p ? ('Apparatus · ' + p.ref) : 'Apparatus';
   const items = (p?.app || []).filter(e => streams.has(e.stream));
   appEl.innerHTML = items.length ? items.map(e =>
-    '<div class="entry"><span class="badge">' + e.stream + '</span>' +
-    (e.lemma ? '<strong>' + e.lemma + '</strong>] ' : '') + e.body + '</div>'
+    '<div class="entry"><span class="badge">' + escHtml(e.stream) + '</span>' +
+    (e.lemma ? '<strong>' + escHtml(e.lemma) + '</strong>] ' : '') + escHtml(e.body) + '</div>'
   ).join('') : '<p style="color:var(--muted)">No apparatus entries in selected streams.</p>';
 }
 function render(){
   const q = (qEl.value || '').trim().toLowerCase();
   const useNorm = normEl && normEl.checked;
+  const wit = witEl ? witEl.value : '';
   textEl.innerHTML = '';
   let activeObj = null;
   for (const p of DATA.passages) {
     const txt = (useNorm && p.norm) ? p.norm : p.text;
-    if (q && !txt.toLowerCase().includes(q) && !p.ref.toLowerCase().includes(q)) continue;
+    const witTxt = (wit && p.wits && p.wits[wit]) ? p.wits[wit] : '';
+    const appText = (p.app || []).map(e => (e.lemma || '') + ' ' + (e.body || '')).join(' ').toLowerCase();
+    if (q && !txt.toLowerCase().includes(q) && !witTxt.toLowerCase().includes(q) && !p.ref.toLowerCase().includes(q) && !appText.includes(q)) continue;
     if (p.ref === activeRef) activeObj = p;
     const div = document.createElement('article');
     div.className = 'passage' + (p.ref === activeRef ? ' selected' : '');
     div.id = p.ref;
-    div.innerHTML = '<a class="ref" href="#' + encodeURIComponent(p.ref) + '">' + p.ref + '</a>' +
-      '<span>' + txt + '</span>' + (p.trans ? '<div class="trans">' + p.trans + '</div>' : '');
+    div.innerHTML = '<a class="ref" href="#' + encodeURIComponent(p.ref) + '">' + escHtml(p.ref) + '</a>' +
+      '<span>' + escHtml(txt) + '</span>' +
+      (witTxt ? '<div class="wit-view"><span class="badge">' + escHtml(wit) + '</span>' + escHtml(witTxt) + '</div>' : '') +
+      (p.trans ? '<div class="trans">' + escHtml(p.trans) + '</div>' : '');
     div.onclick = () => { activeRef = p.ref; history.replaceState(null, '', '#' + encodeURIComponent(p.ref)); render(); };
     textEl.appendChild(div);
   }
@@ -730,11 +769,15 @@ function render(){
 if (DATA.stemma) {
   const s = DATA.stemma;
   document.getElementById('stemma').innerHTML =
-    '<strong>Stemma (Neighbor-Joining)</strong><div><code>' + s.newick + '</code></div>' +
-    '<div>Contamination splits: ' + s.incompatibleSplits + ' (reticulation ' + (s.reticulationRatio*100).toFixed(1) + '%)</div>';
+    '<strong>Stemma (Midpoint-rooted NJ)</strong>' +
+    (s.svg || '') +
+    '<div>CI=' + s.ci + ' · RI=' + s.ri + ' · homoplastic sites: ' + s.homoplasticSites + '</div>' +
+    '<div>Contamination splits: ' + s.incompatibleSplits + ' (reticulation ' + (s.reticulationRatio*100).toFixed(1) + '%)</div>' +
+    '<details><summary>Newick</summary><code>' + escHtml(s.newick) + '</code></details>';
 }
 qEl.oninput = render;
 if (normEl) normEl.onchange = render;
+if (witEl) witEl.onchange = render;
 document.querySelectorAll('.stream').forEach(el => el.onchange = render);
 render();
 </script>

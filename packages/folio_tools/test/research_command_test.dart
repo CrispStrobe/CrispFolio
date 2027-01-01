@@ -60,6 +60,111 @@ void main() {
   Future<Json> run(Json recipe, {String? table}) =>
       researchCommand(library, {'recipe': jsonEncode(recipe), 'table': ?table});
 
+  test('checks distinguish mismatches, missing cells and ambiguous rows', () async {
+    const column = {'table': 'tags', 'column': 'count'};
+    const nouns = {'value': 'NOUN'};
+    const absent = {'value': 'SYMBOL'};
+    final study = {
+      ..._study,
+      'checks': [
+        {...column, 'id': 'right', 'where': nouns, 'equals': 3.01, 'tolerance': 0.02},
+        {...column, 'id': 'wrong', 'where': nouns, 'equals': 4},
+        {...column, 'id': 'types', 'where': nouns, 'equals': '3'},
+        {...column, 'id': 'missing', 'where': absent, 'equals': null},
+        {...column, 'id': 'many', 'equals': null},
+        {'id': 'none', 'table': 'tags', 'where': absent, 'rows': 0},
+      ],
+    };
+    final report = await run(study, table: 'checks');
+    final rows = _rows(report, 'checks');
+    expect(report['check_summary'], {'total': 6, 'passed': 2});
+    expect(rows[1]['actual'], 3);
+    expect(rows[1]['reason'], 'mismatch');
+    expect(rows[3]['reason'], 'expected_one_row');
+    expect(rows[3]['matches'], 0);
+    expect(rows[4]['actual'], isNull);
+    expect(rows[4]['matches'], greaterThan(1));
+    expect(rows.last['passed'], isTrue);
+    expect(researchCommand.show(report), contains('wrong,false,tags,count,4,3'));
+    expect((await run(report['recipe'] as Json))['tables'], report['tables']);
+    await expectLater(
+      researchCommand(library, {'recipe': jsonEncode(study), 'format': 'verify'}),
+      throwsA(isA<UserError>().having((e) => e.message, 'failed IDs', contains('wrong, types'))),
+    );
+    final script = researchScript(report, 'checks');
+    final output = await FolioScriptSession(library).run('$script | count');
+    expect(output.single.text, '6 rows');
+  });
+
+  test('empty results cannot silently pass filtered checks', () async {
+    const count = {'table': 'kwic', 'rows': 0};
+    final report = await run({
+      ..._study,
+      'steps': [
+        {'op': 'kwic', 'query': 'absentword'},
+      ],
+      'checks': [
+        {...count, 'id': 'empty'},
+        {
+          ...count,
+          'id': 'filtered',
+          'where': {'ref': '1.1'},
+        },
+      ],
+    });
+    final rows = _rows(report, 'checks');
+    expect(rows.first['passed'], isTrue);
+    expect(rows.last['reason'], 'empty_table');
+    expect(rows.last['passed'], isFalse);
+  });
+
+  test('malformed expectations and absent verification rules fail explicitly', () async {
+    const check = {'id': 'rows', 'table': 'tags', 'rows': 1};
+    const cell = {'id': 'verbs', 'table': 'tags', 'column': 'count', 'equals': 2};
+    final rejected = throwsA(isA<UserError>());
+    for (final bad in <Object?>[
+      null,
+      [],
+      [check, check],
+      List.filled(257, check),
+      for (final c in [
+        {...check, 'table': 'typo'},
+        {...check, 'rows': -1},
+        {...check, 'equals': 1},
+        {...check, 'tolerance': 1},
+        {...cell, 'tolerance': -1},
+        {...cell, 'column': 'typo'},
+        {...cell, 'extra': true},
+        {...cell, 'column': 'note'},
+        {
+          ...check,
+          'where': {'typo': 0},
+        },
+      ])
+        [c],
+    ]) {
+      await expectLater(run({..._study, 'checks': bad}), rejected);
+    }
+    await expectLater(
+      researchCommand(library, {'recipe': jsonEncode(_study), 'format': 'verify'}),
+      rejected,
+    );
+    final legacy = {
+      ..._study,
+      'steps': [
+        {..._tags, 'id': 'checks'},
+      ],
+    };
+    expect((await run(legacy)).containsKey('check_summary'), isFalse);
+    await expectLater(
+      run({
+        ...legacy,
+        'checks': [check],
+      }),
+      rejected,
+    );
+  });
+
   test('the registered research command rejects malformed or ambiguous recipes', () async {
     expect(commands.singleWhere((c) => c.name == 'research'), same(researchCommand));
     expect(researchCommand.stores, isFalse);

@@ -26,6 +26,8 @@ final List<Command> _dhCommands = [
   _clusterCommand,
   _rollingStyleCommand,
   _evalReuseCommand,
+  _diachronicCommand,
+  _adjudicateCommand,
 ];
 
 const _sketchCommand = Command(
@@ -2971,4 +2973,307 @@ String _showEvalReuse(Json r) {
       'P=$p% · R=$rec% · F1=$f1% · MRR=${r['mrr']} '
       '(TP=${r['true_positives']}/${r['gold_count']}, FP=${r['false_positives']}, '
       'FN=${r['false_negatives']})';
+}
+
+// ---------------------------------------------------------------------------
+// Diachronic Corpus Explorer (STUDY-04) & Independent Adjudication (STUDY-06)
+// ---------------------------------------------------------------------------
+
+const _diachronicCommand = Command(
+  'diachronic',
+  'corpus_diachronic',
+  'Track vocabulary, lemmas, or CQP grammatical constructions across chronological time bins '
+      'with explicit gap bins, undated-pack disclosure, document-level 95% confidence intervals, '
+      'OLS/Pettitt change-points, optional early-vs-late period contrasts, and CSV/SVG exports.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'queries',
+      'Semicolon- or comma-separated words, lemmas, or CQP queries to track over time',
+      required: true,
+    ),
+    Param(
+      'bin_years',
+      'Width of each chronological bin in years (1..1000)',
+      type: 'integer',
+      fallback: 100,
+    ),
+    Param('from_year', 'Optional inclusive start year filter (e.g. 1000)'),
+    Param('to_year', 'Optional inclusive end year filter (e.g. 1500)'),
+    Param('language', 'Optional ISO language filter (e.g. la, grc, ar)'),
+    Param('author', 'Optional author/title substring filter'),
+    Param(
+      'contrast_split',
+      'Optional split year for early (<year) vs late (>=year) G²/LogRatio contrast',
+    ),
+    Param('format', 'Output format: text, json, csv, or svg', fallback: 'text'),
+  ],
+  _diachronic,
+  _showDiachronic,
+);
+
+Future<Json> _diachronic(Library library, Json a) async {
+  final rawQ = (a['queries'] as String).trim();
+  final sep = rawQ.contains(';') ? ';' : ',';
+  final queries = [
+    for (final q in rawQ.split(sep))
+      if (q.trim().isNotEmpty) q.trim(),
+  ];
+  if (queries.isEmpty) throw UserError('Expected at least one query in --queries');
+  final binYears = a['bin_years'] as int;
+  if (binYears < 1 || binYears > 1000) throw UserError('bin_years must be between 1 and 1000');
+
+  int? parseOptInt(String key) {
+    final s = (a[key] as String?)?.trim() ?? '';
+    if (s.isEmpty) return null;
+    final v = int.tryParse(s);
+    if (v == null) throw UserError('$key must be an integer');
+    return v;
+  }
+
+  final fromYear = parseOptInt('from_year');
+  final toYear = parseOptInt('to_year');
+  final splitYear = parseOptInt('contrast_split');
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'csv', 'svg'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, or svg');
+  }
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final DiachronicCorpusResult res;
+  try {
+    res = analyzeDiachronicCorpus(
+      packs,
+      queries,
+      binYears: binYears,
+      fromYear: fromYear,
+      toYear: toYear,
+      language: (a['language'] as String?)?.trim(),
+      authorContains: (a['author'] as String?)?.trim(),
+      contrastSplitYear: splitYear,
+    );
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+  final output = switch (format) {
+    'csv' => res.toCsv(),
+    'svg' => res.toSvg(),
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...res.toJson(),
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showDiachronic(Json r) {
+  if (r['output'] case final String out) return out;
+  final lines = <String>[
+    'Diachronic Corpus Explorer (bin=${r['bin_years']}y · ${r['included_dated_count']} dated · '
+        '${r['undated_count']} undated · ${r['gap_bin_count']} gap bin(s))',
+  ];
+  for (final s in _list(r, 'series')) {
+    lines.add(
+      '  Query "${s['query']}" (${s['total_hits']} dated hits, ${s['undated_hits']} undated) · '
+      'OLS slope=${s['ols_slope']} (R²=${s['r_squared']}) · shift@${s['change_point_label']} '
+      '(Pettitt p=${s['pettitt_p_value']})',
+    );
+    if (s['contrast'] case final Map<Object?, Object?> c) {
+      lines.add(
+        '    Contrast @${c['split_year']}: early=${c['early_rate_per_10k']}/10k '
+        'vs late=${c['late_rate_per_10k']}/10k · G²=${c['log_likelihood']} · LogRatio=${c['log_ratio']}',
+      );
+    }
+    for (final b in _list(s, 'bins')) {
+      if (b['is_gap'] == true) {
+        lines.add('    ${b['bin']}: [gap — 0 docs]');
+      } else {
+        lines.add(
+          '    ${b['bin']}: ${b['rate_per_10k']}/10k '
+          '[95% CI ${b['ci_low_per_10k']}..${b['ci_high_per_10k']}] '
+          '(${b['hits']}/${b['tokens']} tokens, ${b['documents']} docs'
+          '${(b['uncertain_date_docs'] as int? ?? 0) > 0 ? ', ${b['uncertain_date_docs']} uncertain-date' : ''})',
+        );
+      }
+    }
+  }
+  return lines.join('\n');
+}
+
+const _adjudicateCommand = Command(
+  'adjudicate',
+  'adjudicate_annotations',
+  'Support blinded scholarly review sets, conflict-preserving multi-reviewer merging with SHA-256 '
+      'edition-drift checks, inter-annotator agreement (Raw, Cohen\'s κ, Fleiss\'s κ, Krippendorff\'s α, '
+      'span IoU), and versioned held-out gold-set export.',
+  [
+    Param('action', 'Operation: blind, merge, agreement, or export-gold', fallback: 'agreement'),
+    Param(
+      'text',
+      'Optional text IDs, all, or scope:<name> (required for blind; used for SHA-256 drift & licence receipts)',
+    ),
+    Param(
+      'reviews',
+      'Reviewer decisions as JSONL, JSON array, or CSV/TSV (@file supported)',
+      table: true,
+    ),
+    Param(
+      'other_reviews',
+      'Optional second independent reviewer decisions file to merge (@file supported)',
+      table: true,
+    ),
+    Param(
+      'mode',
+      'Detector mode when action=blind: verbatim, allusion, tesserae, hybrid, or all',
+      fallback: 'hybrid',
+    ),
+    Param(
+      'seed',
+      'Deterministic seed for blinded shuffling or held-out splits',
+      type: 'integer',
+      fallback: 42,
+    ),
+    Param(
+      'include_notes',
+      'yes: retain private reviewer notes in exported gold set (default no strips private notes)',
+      fallback: 'no',
+    ),
+    Param('format', 'Output format: text, json, markdown, csv, or jsonl', fallback: 'text'),
+  ],
+  _adjudicate,
+  _showAdjudicate,
+);
+
+Future<Json> _adjudicate(Library library, Json a) async {
+  final action = (a['action'] as String).trim().toLowerCase();
+  if (!const {'blind', 'merge', 'agreement', 'export-gold'}.contains(action)) {
+    throw UserError('Unknown action "$action": use blind, merge, agreement, or export-gold');
+  }
+  final seed = a['seed'] as int;
+  final includeNotes = (a['include_notes'] as String).trim().toLowerCase() == 'yes';
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'markdown', 'csv', 'jsonl'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, markdown, csv, or jsonl');
+  }
+
+  final textSpec = (a['text'] as String?)?.trim() ?? '';
+  final packs = textSpec.isEmpty ? const <Pack>[] : await _resolveTextPacks(library, textSpec);
+  final packMap = {for (final p in packs) p.info.id: p};
+
+  if (action == 'blind') {
+    if (packs.length < 2) {
+      throw UserError('Provide at least two texts via --text for action=blind');
+    }
+    final mode = ReuseMode.values
+        .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
+        .firstOrNull;
+    if (mode == null) {
+      throw UserError(
+        'Unknown mode "${a['mode']}": use verbatim, allusion, tesserae, paraphrase, hybrid, or all',
+      );
+    }
+    final idx = ReuseIndex.build(packs, recipe: ReuseRecipe(mode: mode));
+    final matches = idx.scanAll();
+    final items = buildBlindedReviewSet(matches, packMap, seed: seed);
+    final jsonl = exportBlindedReviewJsonl(items, blinded: true);
+    return {
+      'action': 'blind',
+      'seed': seed,
+      'item_count': items.length,
+      'items': [for (final i in items) i.toJson(blinded: true)],
+      'format': format,
+      'output': ?(format == 'jsonl' ? jsonl : null),
+      'sources': [for (final p in packs) _source(p.info)],
+    };
+  }
+
+  final raw1 = (a['reviews'] as String?)?.trim() ?? '';
+  final raw2 = (a['other_reviews'] as String?)?.trim() ?? '';
+  if (raw1.isEmpty && raw2.isEmpty) {
+    throw UserError('Provide reviewer decisions via --reviews (and optional --other_reviews)');
+  }
+  final decisions = <ReviewerDecision>[];
+  try {
+    if (raw1.isNotEmpty) decisions.addAll(parseReviewerDecisions(raw1));
+    if (raw2.isNotEmpty) decisions.addAll(parseReviewerDecisions(raw2));
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+  if (decisions.isEmpty) throw UserError('No valid reviewer decisions found');
+
+  final merged = mergeReviewerDecisions(decisions, currentPacks: packMap.isEmpty ? null : packMap);
+  final iaa = computeInterAnnotatorAgreement(merged);
+
+  if (action == 'merge') {
+    return {
+      'action': 'merge',
+      'format': format,
+      ...merged.toJson(includePrivateNotes: includeNotes),
+      'agreement': iaa.toJson(),
+      if (packs.isNotEmpty) 'sources': [for (final p in packs) _source(p.info)],
+    };
+  }
+
+  if (action == 'export-gold') {
+    final gold = buildAdjudicatedGoldSet(
+      merged,
+      packsById: packMap.isEmpty ? null : packMap,
+      seed: seed,
+    );
+    final output = switch (format) {
+      'csv' => gold.toEvalCsv(),
+      'json' => const JsonEncoder.withIndent(
+        '  ',
+      ).convert(gold.toJson(includePrivateNotes: includeNotes)),
+      _ => null,
+    };
+    return {
+      'action': 'export-gold',
+      'format': format,
+      ...gold.toJson(includePrivateNotes: includeNotes),
+      'output': ?output,
+      if (packs.isNotEmpty) 'sources': [for (final p in packs) _source(p.info)],
+    };
+  }
+
+  return {
+    'action': 'agreement',
+    'format': format,
+    ...iaa.toJson(),
+    'drift_warning_count': merged.driftWarnings.length,
+    'drift_warnings': [for (final w in merged.driftWarnings) w.toJson()],
+    'disagreement_count': merged.conflicts.length,
+    'output': ?(format == 'markdown' ? iaa.toMarkdown() : null),
+    if (packs.isNotEmpty) 'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showAdjudicate(Json r) {
+  if (r['output'] case final String out) return out;
+  final action = r['action'] as String? ?? 'agreement';
+  if (action == 'blind') {
+    return 'Generated blinded review packet: ${r['item_count']} items (seed=${r['seed']}). '
+        'Pass --format=jsonl to export.';
+  }
+  if (action == 'export-gold') {
+    final sp = (r['splits'] as Map<Object?, Object?>?) ?? const {};
+    return 'Exported adjudicated gold set v${r['schema_version']}: ${r['entry_count']} resolved '
+        '(${r['unresolved_disagreements']} unresolved) · '
+        'splits train=${sp['train']} dev=${sp['dev']} test=${sp['test']}';
+  }
+  if (action == 'merge') {
+    return 'Merged ${r['total_spans']} spans across ${(r['reviewers'] as List).join(', ')}: '
+        '${r['disagreement_count']} disagreement(s), ${r['drift_warning_count']} edition-drift warning(s).';
+  }
+  final raw = ((r['raw_agreement'] as num) * 100).toStringAsFixed(1);
+  return 'Inter-Annotator Agreement (${r['reviewer_count']} reviewers, '
+      '${r['multi_rated_spans']}/${r['total_spans']} multi-rated spans): '
+      'Raw=$raw%'
+      '${r['cohens_kappa'] != null ? ' · Cohen κ=${r['cohens_kappa']}' : ''}'
+      '${r['fleiss_kappa'] != null ? ' · Fleiss κ=${r['fleiss_kappa']}' : ''}'
+      '${r['krippendorff_alpha'] != null ? ' · Krippendorff α=${r['krippendorff_alpha']}' : ''}'
+      '${r['mean_span_iou'] != null ? ' · Span IoU=${((r['mean_span_iou'] as num) * 100).toStringAsFixed(1)}%' : ''}'
+      ' · ${r['disagreement_count']} disagreement(s), ${r['drift_warning_count']} drift warning(s)';
 }

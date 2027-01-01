@@ -10,7 +10,32 @@ const germanMessages = {
   'Expected "{0}" between 0 and 1': 'Für „{0}“ einen Wert zwischen 0 und 1 eingeben.',
   'Expected an object for "{0}"': 'Für „{0}“ wird ein Objekt erwartet.',
   'Unknown option "{0}"': 'Unbekannte Option „{0}“',
-  'Choose run, recipe or methods': 'run, recipe oder methods wählen.',
+  'Choose run, recipe, methods or verify': 'run, recipe, methods oder verify wählen.',
+  'Expected 1 to 256 research checks': '1 bis 256 Prüfungen angeben.',
+  'Rename the analysis table "checks" to use research checks':
+      'Für Prüfungen die Tabelle „checks“ umbenennen.',
+  'Expected an object at check {0}': 'Für Prüfung {0} ein Objekt angeben.',
+  'Give check {0} a unique simple id': 'Prüfung {0} braucht eine eindeutige einfache ID.',
+  'Unknown result table "{0}"': 'Unbekannte Ergebnistabelle „{0}“.',
+  'Expected a nonnegative row count for "{0}"': 'Die Zeilenzahl für „{0}“ darf nicht negativ sein.',
+  'Expected a scalar "equals" value for "{0}"':
+      'Für „{0}“ einen skalaren Wert unter „equals“ angeben.',
+  'Invalid numeric tolerance for "{0}"': 'Ungültige Toleranz für „{0}“.',
+  'Invalid check field "{0}" in "{1}"': 'Ungültiges Prüffeld „{0}“ in „{1}“.',
+  'Add checks to the recipe before verification':
+      'Vor der Überprüfung Prüfungen zum Rezept hinzufügen.',
+  'Failed research checks: {0}': 'Fehlgeschlagene Prüfungen: {0}',
+  'Research checks passed · {0}/{1}': 'Prüfungen bestanden · {0}/{1}',
+  'View checks': 'Prüfungen ansehen',
+  'Count after filters and limits': 'Anzahl nach Filtern und Begrenzung',
+  'Add check': 'Prüfung hinzufügen',
+  'Add row check': 'Zeilenzahl prüfen',
+  'Matched {0} rows, expected one': '{0} Treffer, einer erwartet',
+  'Cannot filter an empty table': 'Leere Tabelle nicht filterbar',
+  'Expected': 'Erwartet',
+  'Observed': 'Beobachtet',
+  'Passed': 'Bestanden',
+  'Failed': 'Fehlgeschlagen',
   'Choose either a table or a report format':
       'Entweder eine Tabelle oder ein Berichtsformat wählen.',
   'Expected a version 1 research recipe': 'Ein Analyserezept der Version 1 wird erwartet.',
@@ -266,16 +291,13 @@ const germanMessages = {
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
   "Speculative Philosophy & Theology (Public Domain)":
       "Spekulative Philosophie und Theologie (Gemeinfrei)",
-  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).":
-      "Gemeinfreie Parallelzeugen zu Maimonides, Philon, Pseudo-Dionysios, Origenes, Leibniz, Ibn Sīnā, Ibn Ṭufayl und Ibn Rushd (Stufe A).",
+  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).": "Gemeinfreie Parallelzeugen zu Maimonides, Philon, Pseudo-Dionysios, Origenes, Leibniz, Ibn Sīnā, Ibn Ṭufayl und Ibn Rushd (Stufe A).",
   "Speculative Philosophy & Theology (Open Licences)":
       "Spekulative Philosophie und Theologie (Offene Lizenzen)",
-  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).":
-      "Parallelzeugen unter CC BY-SA und CC BY-NC-SA zu Plotin (Kiefer 1905), Kant (BBAW Latein–Deutsch) und Ibn Rushd (Stufe B).",
-  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.":
-      "Jede Ausgabe wird per Prüfsumme gegen ihren festen Stand in cstr/crispfolio-sources überprüft.",
-  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.":
-      "Optionale Downloads der Stufe B unter CC BY-SA 4.0 oder CC BY-NC-SA 4.0; nicht in Store-Builds enthalten.",
+  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).": "Parallelzeugen unter CC BY-SA und CC BY-NC-SA zu Plotin (Kiefer 1905), Kant (BBAW Latein–Deutsch) und Ibn Rushd (Stufe B).",
+  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.": "Jede Ausgabe wird per Prüfsumme gegen ihren festen Stand in cstr/crispfolio-sources überprüft.",
+  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.": "Optionale Downloads der Stufe B unter CC BY-SA 4.0 oder CC BY-NC-SA 4.0; nicht in Store-Builds enthalten.",
+  "CC BY-SA 4.0 or CC BY-NC-SA 4.0 by edition": "CC BY-SA 4.0 oder CC BY-NC-SA 4.0 je nach Ausgabe",
   "Early Modern Philosophy & Natural Philosophy":
       "Philosophie und Naturphilosophie der Frühen Neuzeit",
   "271 CC0 EEBO/ECCO/Evans-TCP classics: Bradwardine, Ockham, Julian of Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galileo, Hobbes, Locke, Boyle, Newton’s Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law and more (Tier A).": "271 CC0-Klassiker aus EEBO/ECCO/Evans-TCP: Bradwardine, Ockham, Julian von Norwich, Hilton, Morus, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galilei, Hobbes, Locke, Boyle, Newtons Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law und weitere (Stufe A).",

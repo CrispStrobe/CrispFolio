@@ -33,6 +33,10 @@ void main() {
     expect(await runCli(args, library: shelf), 0);
     final run = await researchCommand(shelf, {'recipe': await File(path).readAsString()});
     final tables = run['tables'] as Map<String, List<Json>>;
+    expect(tables['checks']!.where((row) => row['passed'] != true), isEmpty);
+    expect(run['check_summary'], {'total': 12, 'passed': 12});
+    final verify = ['research', '--recipe=@$path', '--format=verify'];
+    expect(await runCli(verify, library: shelf), 0);
     expect(tables['kwic']!.single['node'], 'Amatur a');
     final passive = tables['keyness']!.singleWhere((r) => r['value'] == 'Pass');
     expect(passive['observed'], 3);
@@ -44,6 +48,7 @@ void main() {
 
     final methods = researchCommand.show({...run, 'format': 'methods'});
     expect(methods, contains('Pack SHA-256'));
+    expect(methods, contains('Research checks passed · 12/12'));
     expect(methods, contains('Signed G²'));
     expect(methods, contains('"unknown":1'));
     expect(methods, isNot(contains('puer qui historias')));
