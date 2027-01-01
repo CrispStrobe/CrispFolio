@@ -1398,6 +1398,7 @@ void main() {
       'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
       'doc': {'text': 'gnt'},
       'overlays': {'text': 'gnt'},
+      'apparatus': {'text': 'apparatus'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -2952,209 +2953,255 @@ void main() {
     expect(remotePerm['status'], 'missing');
   });
 
-  test(
-    'SCH-03 terms supports domain, language, and passage concept detection across languages',
-    () async {
-      final faPack = open(
-        importPlain('سعادت و فضیلت در فلسفه اخلاق', info('ethics-fa', 'fa', 'numbers')),
-      );
-      final dePack = open(
-        importPlain('Die Tugend und die Glückseligkeit', info('ethics-de', 'de', 'numbers')),
-      );
-      final lib = MemoryLibrary([faPack, dePack]);
-      final cmd = commands.firstWhere((c) => c.name == 'terms');
+  test('SCH-03 terms supports domain, language, and passage concept detection across languages', () async {
+    final faPack = open(
+      importPlain('سعادت و فضیلت در فلسفه اخلاق', info('ethics-fa', 'fa', 'numbers')),
+    );
+    final dePack = open(
+      importPlain('Die Tugend und die Glückseligkeit', info('ethics-de', 'de', 'numbers')),
+    );
+    final lib = MemoryLibrary([faPack, dePack]);
+    final cmd = commands.firstWhere((c) => c.name == 'terms');
 
-      // Domain + language filter
-      final ethicsSa = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa'});
-      final ethicsConcepts = (ethicsSa['concepts']! as List).cast<Map<String, Object?>>();
-      expect(
-        ethicsConcepts.map((c) => c['id']),
-        containsAll(['virtue-arete', 'justice-dikaiosyne', 'happiness-eudaimonia']),
-      );
-      for (final c in ethicsConcepts) {
-        final exprs = (c['expressions']! as List).cast<Map<String, Object?>>();
-        expect(exprs.every((e) => e['language'] == 'sa'), isTrue);
-      }
-      expect(
-        (ethicsSa['languages']! as List).cast<String>(),
-        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
-      );
+    // Domain + language filter
+    final ethicsSa = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa'});
+    final ethicsConcepts = (ethicsSa['concepts']! as List).cast<Map<String, Object?>>();
+    expect(
+      ethicsConcepts.map((c) => c['id']),
+      containsAll(['virtue-arete', 'justice-dikaiosyne', 'happiness-eudaimonia']),
+    );
+    for (final c in ethicsConcepts) {
+      final exprs = (c['expressions']! as List).cast<Map<String, Object?>>();
+      expect(exprs.every((e) => e['language'] == 'sa'), isTrue);
+    }
+    expect(
+      (ethicsSa['languages']! as List).cast<String>(),
+      containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+    );
 
-      // Passage detection on Persian text finds virtue-arete and happiness-eudaimonia
-      // and collects attestations from both Persian and German installed editions.
-      final detected = await cmd.run(lib, {'text': 'ethics-fa', 'ref': '1'});
-      final found = (detected['concepts']! as List).cast<Map<String, Object?>>();
-      expect(found.map((c) => c['id']), containsAll(['virtue-arete', 'happiness-eudaimonia']));
-      final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
-      final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
-      expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
+    // Passage detection on Persian text finds virtue-arete and happiness-eudaimonia
+    // and collects attestations from both Persian and German installed editions.
+    final detected = await cmd.run(lib, {'text': 'ethics-fa', 'ref': '1'});
+    final found = (detected['concepts']! as List).cast<Map<String, Object?>>();
+    expect(found.map((c) => c['id']), containsAll(['virtue-arete', 'happiness-eudaimonia']));
+    final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
+    final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
+    expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
 
-      // Cross-edition terminology audit (`--with`) matches فضیلت → Tugend and سعادت → Glückseligkeit.
-      final audit = await cmd.run(lib, {'text': 'ethics-fa', 'with': 'ethics-de'});
-      expect(audit['matchedCount'], greaterThanOrEqualTo(2));
-      expect(audit['unmatchedCount'], 0);
-      final shown = cmd.show(audit);
-      expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
-      expect(shown, contains('Tugend'));
-      expect(shown, contains('Glückseligkeit'));
+    // Cross-edition terminology audit (`--with`) matches فضیلت → Tugend and سعادت → Glückseligkeit.
+    final audit = await cmd.run(lib, {'text': 'ethics-fa', 'with': 'ethics-de'});
+    expect(audit['matchedCount'], greaterThanOrEqualTo(2));
+    expect(audit['unmatchedCount'], 0);
+    final shown = cmd.show(audit);
+    expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
+    expect(shown, contains('Tugend'));
+    expect(shown, contains('Glückseligkeit'));
 
-      // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
-      final tsvGlossary = await cmd.run(lib, {
-        'domain': 'Ethics',
-        'language': 'sa',
-        'format': 'tsv',
-      });
-      expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
-      expect(cmd.show(tsvGlossary), contains('virtue-arete'));
+    // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
+    final tsvGlossary = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa', 'format': 'tsv'});
+    expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
+    expect(cmd.show(tsvGlossary), contains('virtue-arete'));
 
-      final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
-      final customAudit = await cmd.run(lib, {
-        'text': 'ethics-fa',
-        'with': 'ethics-de',
-        'glossary': customTsv,
-        'query': 'custom-akhlaq',
-        'format': 'tsv',
-      });
-      expect(customAudit['matchedCount'], 1);
-      expect(cmd.show(customAudit), contains('custom-akhlaq'));
-      expect(cmd.show(customAudit), contains('\tmatched\t'));
+    final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
+    final customAudit = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'with': 'ethics-de',
+      'glossary': customTsv,
+      'query': 'custom-akhlaq',
+      'format': 'tsv',
+    });
+    expect(customAudit['matchedCount'], 1);
+    expect(cmd.show(customAudit), contains('custom-akhlaq'));
+    expect(cmd.show(customAudit), contains('\tmatched\t'));
 
-      // Whole-work concept profile when --text is passed without --ref (plus TSV & co-occurrences).
-      final profiled = await cmd.run(lib, {'text': 'ethics-de'});
-      final profile = profiled['profile']! as Map<String, Object?>;
-      expect(profile['editionId'], 'ethics-de');
-      expect(profile['passagesWithTerms'], 1);
-      expect(profile['coOccurrences'], isNotEmpty);
-      expect(cmd.show(profiled), contains('Concept profile:'));
-      expect(cmd.show(profiled), contains('Co-occurring concepts:'));
-      final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
-      expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+    // Whole-work concept profile when --text is passed without --ref (plus TSV & co-occurrences).
+    final profiled = await cmd.run(lib, {'text': 'ethics-de'});
+    final profile = profiled['profile']! as Map<String, Object?>;
+    expect(profile['editionId'], 'ethics-de');
+    expect(profile['passagesWithTerms'], 1);
+    expect(profile['coOccurrences'], isNotEmpty);
+    expect(cmd.show(profiled), contains('Concept profile:'));
+    expect(cmd.show(profiled), contains('Co-occurring concepts:'));
+    final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
+    expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
 
-      // Cross-work concept profile comparison across Persian & German via --profile_with.
-      final profileCmp = await cmd.run(lib, {
-        'text': 'ethics-fa',
-        'profile_with': 'ethics-de',
-        'format': 'tsv',
-      });
-      final cmpMap = profileCmp['profileComparison']! as Map<String, Object?>;
-      expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
-      expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
-      expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
+    // Cross-work concept profile comparison across Persian & German via --profile_with.
+    final profileCmp = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'profile_with': 'ethics-de',
+      'format': 'tsv',
+    });
+    final cmpMap = profileCmp['profileComparison']! as Map<String, Object?>;
+    expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
+    expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
+    expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
-      // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
-      final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
-      final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
-      expect(corpusMap['editionCount'], 2);
-      expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
-      expect(
-        cmd.show(corpusRes),
-        startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
-      );
-      expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+    // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
+    final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
+    final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
+    expect(corpusMap['editionCount'], 2);
+    expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
+    expect(
+      cmd.show(corpusRes),
+      startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+    );
+    expect(cmd.show(corpusRes), contains('virtue-arete\t'));
 
-      final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
-      final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
-      expect(scopedCorpus['editionIds'], ['ethics-de']);
-      expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
-      expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
-      final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
-        (c) => c['id'] == 'virtue-arete',
-      );
-      final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
-      expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
+    final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
+    final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
+    expect(scopedCorpus['editionIds'], ['ethics-de']);
+    expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
+    final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
+      (c) => c['id'] == 'virtue-arete',
+    );
+    final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
+    expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
 
-      // Concept co-occurrence network export (--format=graphml & --format=dot) and --progression=yes.
-      final gmlRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'graphml'});
-      expect(cmd.show(gmlRes), contains('<graphml '));
-      expect(cmd.show(gmlRes), contains('virtue-arete'));
-      final dotRes = await cmd.run(lib, {'text': 'ethics-de', 'format': 'dot'});
-      expect(cmd.show(dotRes), startsWith('graph '));
-      expect(cmd.show(dotRes), contains('--'));
-      final progRes = await cmd.run(lib, {'text': 'ethics-de', 'progression': 'yes', 'bins': 2});
-      expect(progRes['progression'], isA<Map<Object?, Object?>>());
-      expect(cmd.show(progRes), contains('Concept progression:'));
-      final progTsv = await cmd.run(lib, {
-        'text': 'ethics-de',
-        'progression': 'yes',
-        'format': 'tsv',
-      });
-      expect(cmd.show(progTsv), startsWith('concept_id\tlabel\tdomain\ttotal_passages\t'));
+    // Concept co-occurrence network export (--format=graphml & --format=dot) and --progression=yes.
+    final gmlRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'graphml'});
+    expect(cmd.show(gmlRes), contains('<graphml '));
+    expect(cmd.show(gmlRes), contains('virtue-arete'));
+    final dotRes = await cmd.run(lib, {'text': 'ethics-de', 'format': 'dot'});
+    expect(cmd.show(dotRes), startsWith('graph '));
+    expect(cmd.show(dotRes), contains('--'));
+    final progRes = await cmd.run(lib, {'text': 'ethics-de', 'progression': 'yes', 'bins': 2});
+    expect(progRes['progression'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(progRes), contains('Concept progression:'));
+    final progTsv = await cmd.run(lib, {
+      'text': 'ethics-de',
+      'progression': 'yes',
+      'format': 'tsv',
+    });
+    expect(cmd.show(progTsv), startsWith('concept_id\tlabel\tdomain\ttotal_passages\t'));
 
-      // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
-      final ankiDeck = await cmd.run(lib, {
-        'domain': 'Ethics',
-        'language': 'grc,ar',
-        'format': 'anki',
-      });
-      expect(ankiDeck['sourceLanguage'], 'grc');
-      expect(ankiDeck['targetLanguage'], 'ar');
-      expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
-      expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
-      expect(cmd.show(ankiDeck), contains('grc-ar'));
+    // Edition × concept frequency matrix (--matrix=yes --format=csv|tsv --per_thousand=yes).
+    final matRes = await cmd.run(lib, {
+      'text': 'ethics-fa,ethics-de',
+      'matrix': 'yes',
+      'format': 'csv',
+      'per_thousand': 'yes',
+    });
+    expect(matRes['matrix'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(matRes), startsWith('edition_id,title,language,total_passages,'));
+    expect(cmd.show(matRes), contains('ethics-de'));
+    final matText = await cmd.run(lib, {'text': 'scope:lang:de', 'matrix': 'yes'});
+    expect(cmd.show(matText), contains('Concept matrix: 1 edition(s)'));
 
-      // SCH-10 × SCH-03: folio reception --trace=yes --terms maps concepts across the reception chain.
-      final recCmd = commands.firstWhere((c) => c.name == 'reception');
-      final recRes = await recCmd.run(lib, {
-        'query': 'work:aristotle/de-anima',
-        'trace': 'yes',
-        'reviewed': 'yes',
-        'terms': 'active intellect',
-      });
-      final bridge = recRes['terminologyBridge']! as Map<String, Object?>;
-      expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
-      expect(recCmd.show(recRes), contains('Terminology bridge'));
-      expect(recCmd.show(recRes), contains('العقل الفعّال'));
+    // SCH-09: folio apparatus / critical_apparatus extracts, filters, exports, and computes witness agreement.
+    final appCmd = commands.firstWhere((c) => c.name == 'apparatus');
+    final appBuilder = PackBuilder(info('wit-base', 'la', 'numbers'))
+      ..passage('1.1')
+      ..token('principium', after: ' ')
+      ..token('sapientiae', after: ' ')
+      ..token('timor')
+      ..annotations.addAll([
+        Annotation('reading', 0, 1, {'text': 'initium', 'wit': '#A #B', 'note': 'fol. 1r'}),
+        Annotation('reading', 0, 2, {'text': 'principium verae', 'wit': '#C'}),
+        Annotation('unclear', 2, 3, {'text': 'amor', 'wit': '#B', 'cert': 'low'}),
+      ]);
+    final witB = PackBuilder(info('wit-b', 'la', 'numbers'))
+      ..passage('1.1')
+      ..token('initium', after: ' ')
+      ..token('sapientiae', after: ' ')
+      ..token('timor');
+    final appLib = MemoryLibrary([Pack.open(appBuilder.build()), Pack.open(witB.build())]);
+    final appRes = await appCmd.run(appLib, {'text': 'wit-base'});
+    expect(appCmd.show(appRes), contains('Apparatus: wit-base'));
+    expect(appCmd.show(appRes), contains('principium ] initium'));
+    final appOverlap = await appCmd.run(appLib, {
+      'text': 'wit-base',
+      'overlapping': 'yes',
+      'format': 'markdown',
+    });
+    expect(appCmd.show(appOverlap), contains('### 1.1'));
+    expect(appCmd.show(appOverlap), contains('principium ] initium'));
+    expect(appCmd.show(appOverlap), isNot(contains('amor')));
+    final appTsv = await appCmd.run(appLib, {'text': 'wit-base', 'witness': 'B', 'format': 'tsv'});
+    expect(appCmd.show(appTsv), startsWith('ref\tkind\tstart\tend\tlemma\treading\twitnesses\t'));
+    expect(appCmd.show(appTsv), contains('initium'));
+    final appAgree = await appCmd.run(appLib, {
+      'text': 'wit-base,wit-b',
+      'agreement': 'yes',
+      'format': 'tsv',
+    });
+    expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
+    expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
 
-      // SCH-06: folio shelfmarks --format=tsv reconciles Süleymaniye & CUL Geniza variants.
-      final shelfCmd = commands.firstWhere((c) => c.name == 'shelfmarks');
-      final shelfTsv = await shelfCmd.run(lib, {
-        'references':
-            'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
-            'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
-            'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
-        'format': 'tsv',
-      });
-      expect(shelfCmd.show(shelfTsv), startsWith('canonical_key\tkind\trepository\t'));
-      expect(shelfCmd.show(shelfTsv), contains('ms:suleymaniye:ayasofya:2457'));
-      expect(shelfCmd.show(shelfTsv), contains('ms:cul:ts:ar. 43.1'));
+    // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
+    final ankiDeck = await cmd.run(lib, {
+      'domain': 'Ethics',
+      'language': 'grc,ar',
+      'format': 'anki',
+    });
+    expect(ankiDeck['sourceLanguage'], 'grc');
+    expect(ankiDeck['targetLanguage'], 'ar');
+    expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
+    expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
+    expect(cmd.show(ankiDeck), contains('grc-ar'));
 
-      // SCH-07: folio diplomatic --rules=medieval --summary=yes expands scholastic contractions.
-      final msPack = open(importPlain('ꝙ ē tñ', info('ms-la', 'la', 'numbers')));
-      final msLib = MemoryLibrary([msPack]);
-      final dipCmd = commands.firstWhere((c) => c.name == 'diplomatic');
-      final dipRes = await dipCmd.run(msLib, {
-        'text': 'ms-la',
-        'rules': 'medieval',
-        'summary': 'yes',
-      });
-      final dipSummary = dipRes['summary']! as Map<String, Object?>;
-      expect(dipSummary['offsetsVerified'], isTrue);
-      expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
-      expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
-      expect(dipCmd.show(dipRes), contains('quod est tamen'));
+    // SCH-10 × SCH-03: folio reception --trace=yes --terms maps concepts across the reception chain.
+    final recCmd = commands.firstWhere((c) => c.name == 'reception');
+    final recRes = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'reviewed': 'yes',
+      'terms': 'active intellect',
+    });
+    final bridge = recRes['terminologyBridge']! as Map<String, Object?>;
+    expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
+    expect(recCmd.show(recRes), contains('Terminology bridge'));
+    expect(recCmd.show(recRes), contains('العقل الفعّال'));
 
-      // SCH-08 × SCH-04: folio historical-dict filters by language and resolves inline citations.
-      final hdCmd = commands.firstWhere((c) => c.name == 'historical-dict');
-      final hdFiltered = await hdCmd.run(lib, {'language': 'la', 'target_language': 'de'});
-      expect(
-        (hdFiltered['dictionaries']! as List).cast<Map<String, Object?>>().map((d) => d['id']),
-        containsAll(['georges', 'georges-1843']),
-      );
-      final hdCites = await hdCmd.run(lib, {
-        'citations': 'See Arist. Metaph. 1028a; Porph. Isag. 2.15; BSB II.2.31.',
-      });
-      final extracted = (hdCites['extractedCitations']! as List).cast<Map<String, Object?>>();
-      expect(
-        extracted.map((c) => c['canonicalWorkId']),
-        containsAll([
-          'work:aristotle/metaphysics',
-          'work:porphyry/isagoge',
-          'work:shankara/brahmasutrabhashya',
-        ]),
-      );
-      expect(hdCmd.show(hdCites), contains('→ work:porphyry/isagoge'));
-    },
-  );
+    // SCH-06: folio shelfmarks --format=tsv reconciles Süleymaniye & CUL Geniza variants.
+    final shelfCmd = commands.firstWhere((c) => c.name == 'shelfmarks');
+    final shelfTsv = await shelfCmd.run(lib, {
+      'references':
+          'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
+          'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
+          'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
+      'format': 'tsv',
+    });
+    expect(shelfCmd.show(shelfTsv), startsWith('canonical_key\tkind\trepository\t'));
+    expect(shelfCmd.show(shelfTsv), contains('ms:suleymaniye:ayasofya:2457'));
+    expect(shelfCmd.show(shelfTsv), contains('ms:cul:ts:ar. 43.1'));
+
+    // SCH-07: folio diplomatic --rules=medieval --summary=yes expands scholastic contractions.
+    final msPack = open(importPlain('ꝙ ē tñ', info('ms-la', 'la', 'numbers')));
+    final msLib = MemoryLibrary([msPack]);
+    final dipCmd = commands.firstWhere((c) => c.name == 'diplomatic');
+    final dipRes = await dipCmd.run(msLib, {
+      'text': 'ms-la',
+      'rules': 'medieval',
+      'summary': 'yes',
+    });
+    final dipSummary = dipRes['summary']! as Map<String, Object?>;
+    expect(dipSummary['offsetsVerified'], isTrue);
+    expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
+    expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
+    expect(dipCmd.show(dipRes), contains('quod est tamen'));
+
+    // SCH-08 × SCH-04: folio historical-dict filters by language and resolves inline citations.
+    final hdCmd = commands.firstWhere((c) => c.name == 'historical-dict');
+    final hdFiltered = await hdCmd.run(lib, {'language': 'la', 'target_language': 'de'});
+    expect(
+      (hdFiltered['dictionaries']! as List).cast<Map<String, Object?>>().map((d) => d['id']),
+      containsAll(['georges', 'georges-1843']),
+    );
+    final hdCites = await hdCmd.run(lib, {
+      'citations': 'See Arist. Metaph. 1028a; Porph. Isag. 2.15; BSB II.2.31.',
+    });
+    final extracted = (hdCites['extractedCitations']! as List).cast<Map<String, Object?>>();
+    expect(
+      extracted.map((c) => c['canonicalWorkId']),
+      containsAll([
+        'work:aristotle/metaphysics',
+        'work:porphyry/isagoge',
+        'work:shankara/brahmasutrabhashya',
+      ]),
+    );
+    expect(hdCmd.show(hdCites), contains('→ work:porphyry/isagoge'));
+  });
 
   test('BIB-10, MED-33, EVD-03 CLI/MCP commands: lxx, dependence, and marks-evidence', () async {
     // 1. BIB-10: MT + LXX packs with Strong's links across Psalm numbering shift

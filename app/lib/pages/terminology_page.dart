@@ -61,6 +61,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   bool _indexLoading = false;
   WorkTermProfile? _workProfile;
   CorpusTermProfile? _corpusProfile;
+  ConceptMatrix? _corpusMatrix;
   ConceptProgression? _workProgression;
   String? _indexLoadedKey;
   int _indexGeneration = 0;
@@ -823,6 +824,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
       _indexLoading = true;
       _workProfile = null;
       _corpusProfile = null;
+      _corpusMatrix = null;
       _workProgression = null;
     });
     final isCorpus = workId == _allCorpusIndexId || workId.startsWith('scope:');
@@ -852,8 +854,10 @@ class _TerminologyPageState extends State<TerminologyPage> {
       }
       if (!mounted || _indexGeneration != generation) return;
       final corpus = concordance.profileCorpus(packs);
+      final matrix = concordance.conceptMatrix(packs);
       setState(() {
         _corpusProfile = corpus;
+        _corpusMatrix = matrix;
         _indexLoading = false;
       });
       return;
@@ -1206,6 +1210,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
+                  if (isCorpus && _corpusMatrix != null && _corpusMatrix!.conceptIds.isNotEmpty)
+                    TextButton.icon(
+                      key: const ValueKey('index-copy-matrix-csv'),
+                      icon: const Icon(Icons.grid_on_outlined, size: 16),
+                      label: const Text('Matrix CSV'),
+                      onPressed: () => unawaited(
+                        Clipboard.setData(
+                          ClipboardData(text: exportConceptMatrixCsv(_corpusMatrix!)),
+                        ),
+                      ),
+                    ),
                   if (coOccurrences.isNotEmpty)
                     TextButton.icon(
                       key: const ValueKey('index-copy-graphml'),
@@ -1280,103 +1295,129 @@ class _TerminologyPageState extends State<TerminologyPage> {
               ],
               if (!isCorpus &&
                   _workProgression != null &&
-                  _workProgression!.series.isNotEmpty &&
                   _workProgression!.binLabels.length >= 2) ...[
-                const SizedBox(height: 8),
-                Card(
-                  key: const ValueKey('index-progression-card'),
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                '${_workProgression!.binLabels.first} → ${_workProgression!.binLabels.last}',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            IconButton(
-                              key: const ValueKey('index-progression-copy-tsv'),
-                              visualDensity: VisualDensity.compact,
-                              tooltip: tr('Copy TSV'),
-                              icon: const Icon(Icons.copy, size: 15),
-                              onPressed: () => unawaited(
-                                Clipboard.setData(
-                                  ClipboardData(
-                                    text: exportConceptProgressionTsv(_workProgression!),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        for (final s in _workProgression!.series) ...[
-                          const SizedBox(height: 4),
-                          Row(
+                Builder(
+                  builder: (context) {
+                    final progSeries = [
+                      for (final s in _workProgression!.series)
+                        if (_indexDomainFilter == null || s.domain == _indexDomainFilter) s,
+                    ];
+                    if (progSeries.isEmpty) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Card(
+                        key: const ValueKey('index-progression-card'),
+                        margin: EdgeInsets.zero,
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              SizedBox(
-                                width: 120,
-                                child: Text(
-                                  s.label,
-                                  style: theme.textTheme.bodySmall,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    for (final count in s.binCounts) ...[
-                                      Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 1),
-                                          child: Builder(
-                                            builder: (context) {
-                                              final peak = s.binCounts.fold<int>(
-                                                1,
-                                                (a, b) => a > b ? a : b,
-                                              );
-                                              final h = count == 0
-                                                  ? 2.0
-                                                  : 4.0 + (12.0 * (count / peak));
-                                              return Container(
-                                                height: h,
-                                                decoration: BoxDecoration(
-                                                  color: count == 0
-                                                      ? theme.colorScheme.surfaceContainerHighest
-                                                      : theme.colorScheme.primary,
-                                                  borderRadius: BorderRadius.circular(2),
-                                                ),
-                                              );
-                                            },
-                                          ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      '${_workProgression!.binLabels.first} → ${_workProgression!.binLabels.last}',
+                                      style: theme.textTheme.labelSmall?.copyWith(
+                                        color: theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    key: const ValueKey('index-progression-copy-tsv'),
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: tr('Copy TSV'),
+                                    icon: const Icon(Icons.copy, size: 15),
+                                    onPressed: () => unawaited(
+                                      Clipboard.setData(
+                                        ClipboardData(
+                                          text: exportConceptProgressionTsv(_workProgression!),
                                         ),
                                       ),
-                                    ],
-                                  ],
-                                ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '${s.totalPassages}×',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                              for (final s in progSeries) ...[
+                                const SizedBox(height: 2),
+                                InkWell(
+                                  key: ValueKey('index-progression-row-${s.conceptId}'),
+                                  borderRadius: BorderRadius.circular(4),
+                                  onTap: () => setState(() {
+                                    _indexing = false;
+                                    _selectedId = s.conceptId;
+                                    _loadedForId = null;
+                                  }),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 2),
+                                    child: Row(
+                                      children: [
+                                        SizedBox(
+                                          width: 120,
+                                          child: Text(
+                                            s.label,
+                                            style: theme.textTheme.bodySmall,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Row(
+                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              for (final count in s.binCounts) ...[
+                                                Expanded(
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.symmetric(
+                                                      horizontal: 1,
+                                                    ),
+                                                    child: Builder(
+                                                      builder: (context) {
+                                                        final peak = s.binCounts.fold<int>(
+                                                          1,
+                                                          (a, b) => a > b ? a : b,
+                                                        );
+                                                        final h = count == 0
+                                                            ? 2.0
+                                                            : 4.0 + (12.0 * (count / peak));
+                                                        return Container(
+                                                          height: h,
+                                                          decoration: BoxDecoration(
+                                                            color: count == 0
+                                                                ? theme
+                                                                      .colorScheme
+                                                                      .surfaceContainerHighest
+                                                                : theme.colorScheme.primary,
+                                                            borderRadius: BorderRadius.circular(2),
+                                                          ),
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          '${s.totalPassages}×',
+                                          style: theme.textTheme.labelSmall?.copyWith(
+                                            color: theme.colorScheme.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                              ),
+                              ],
                             ],
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
               const SizedBox(height: 12),

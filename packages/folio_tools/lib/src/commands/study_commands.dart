@@ -966,17 +966,43 @@ final List<Command> _studyCommands = [
       Param('progression', 'yes: compute binned conceptual progression across text'),
       Param('bins', 'Number of progression bins (2–20, default 8)', type: 'integer', fallback: 8),
       Param(
+        'matrix',
+        'yes: build an edition × concept frequency matrix across text (all, comma-separated IDs, or scope:...)',
+      ),
+      Param(
+        'per_thousand',
+        'yes: normalize concept matrix values per 1,000 passages instead of raw counts',
+        fallback: 'no',
+      ),
+      Param(
         'format',
-        'Output format: text (default), tsv, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
+        'Output format: text (default), tsv, csv, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
         fallback: 'text',
       ),
     ],
     _terms,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['csv'] case final String csv) return csv.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
       if (r['graphml'] case final String gml) return gml.trimRight();
       if (r['dot'] case final String dot) return dot.trimRight();
+      if (r['matrix'] case final Map<Object?, Object?> mat) {
+        final cids = (mat['conceptIds'] as List? ?? const []).cast<String>();
+        final rows = (mat['rows'] as List? ?? const []).cast<Map<Object?, Object?>>();
+        return [
+          'Concept matrix: ${rows.length} edition(s) × ${cids.length} concept(s)',
+          if (cids.isEmpty)
+            '  No registered philosophical concepts detected.'
+          else ...[
+            '  Columns: ${cids.take(8).join(', ')}${cids.length > 8 ? ' …' : ''}',
+            for (final row in rows)
+              '  ${row['editionId']} (${row['language']}, ${row['totalPassages']}p): '
+                  '${row['totalConceptHits']} hit(s)  '
+                  '[${(row['counts'] as List).take(8).join(', ')}${cids.length > 8 ? ', …' : ''}]',
+          ],
+        ].join('\n');
+      }
       if (r['progression'] case final Map<Object?, Object?> prog) {
         final series = (prog['series'] as List? ?? const []).cast<Map<Object?, Object?>>();
         final labels = (prog['binLabels'] as List? ?? const []).cast<String>();
@@ -1284,6 +1310,77 @@ final List<Command> _studyCommands = [
           '  normalized: ${p['normalizedText']}',
         ]);
       }
+      return lines.join('\n');
+    },
+  ),
+  Command(
+    'apparatus',
+    'critical_apparatus',
+    'Extracts, filters, summarizes, and exports structured TEI critical apparatus entries '
+        '(substantive, omission, addition, transposition, orthographic, expansion, correction, '
+        'unclear, lacuna) with folio/IIIF anchors and overlap detection, or computes a pairwise '
+        'witness agreement matrix across comma-separated witness edition IDs (SCH-09).',
+    const [
+      Param(
+        'text',
+        'Installed edition ID (or comma-separated witness edition IDs when agreement=yes)',
+        required: true,
+      ),
+      Param('ref', 'Optional passage reference within text'),
+      Param(
+        'kind',
+        'Optional comma-separated variant kind filter: substantive, omission, addition, '
+            'transposition, orthographic, expansion, correction, unclear, lacuna',
+      ),
+      Param('witness', 'Optional comma-separated witness sigla filter (e.g. A,B)'),
+      Param(
+        'overlapping',
+        'yes: include only apparatus entries overlapping another entry span',
+        fallback: 'no',
+      ),
+      Param(
+        'uncertain',
+        'How to handle uncertain/lacuna readings: include (default), only, or exclude',
+        fallback: 'include',
+      ),
+      Param(
+        'agreement',
+        'yes: compute pairwise witness agreement matrix across comma-separated text IDs',
+        fallback: 'no',
+      ),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
+    ],
+    _apparatus,
+    (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
+      if (r['json'] case final String rawJson) return rawJson.trimRight();
+      if (r['agreement'] case final List<Object?> rawPairs) {
+        final pairs = rawPairs.cast<Json>();
+        if (pairs.isEmpty) return 'Need at least two witness editions for pairwise agreement.';
+        return [
+          'Witness agreement matrix (${(r['witnesses'] as List).length} witnesses):',
+          for (final p in pairs)
+            '  ${p['witnessA']} ↔ ${p['witnessB']}: '
+                '${(((p['substantiveAgreement'] as num) * 100)).toStringAsFixed(1)}% substantive '
+                '(${p['exactMatches']} exact, ${p['orthographicOnlyMatches']} ortho, '
+                '${p['substantiveDivergences']} diff / ${p['sharedPassages']} shared)',
+        ].join('\n');
+      }
+      final s = r['summary'] as Json?;
+      final passages = _list(r, 'passages');
+      final lines = <String>[
+        if (s != null)
+          'Apparatus: ${r['editionId']} · ${s['totalEntries']} entry/entries across '
+              '${s['passagesWithApparatus']}/${s['passageCount']} passages '
+              '(${s['overlappingEntries']} overlapping, ${s['uncertainEntries']} uncertain'
+              '${(s['witnessSigla'] as List).isEmpty ? '' : '; sigla: ${(s['witnessSigla'] as List).join(', ')}'})',
+        for (final p in passages) ...[
+          '${p['ref']}:',
+          for (final e in _list(p, 'entries')) '  ${e['formatted']}',
+        ],
+        if (passages.isEmpty) 'No matching apparatus entries.',
+      ];
       return lines.join('\n');
     },
   ),
@@ -1824,7 +1921,45 @@ Future<Json> _terms(Library library, Json a) async {
   final profileWithId = (a['profile_with'] as String? ?? '').trim();
   final progressionFlag = (a['progression'] as String? ?? '').trim().toLowerCase();
   final bins = ((a['bins'] as num?)?.toInt() ?? 8).clamp(2, 20);
+  final matrixFlag = (a['matrix'] as String? ?? '').trim().toLowerCase();
+  final perThousandFlag = (a['per_thousand'] as String? ?? '').trim().toLowerCase();
+  final perThousand =
+      perThousandFlag == 'yes' || perThousandFlag == 'true' || perThousandFlag == '1';
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (matrixFlag == 'yes' || matrixFlag == 'true' || matrixFlag == '1') {
+    final spec = textId.isEmpty ? 'all' : textId;
+    ResolvedSearchScope? matScope;
+    final List<String> matIds;
+    if (spec.startsWith('scope:')) {
+      matScope = _resolveScopeSpec(library, spec);
+      final infoById = {for (final p in library.packs) p.id: p};
+      matIds = [
+        for (final id in matScope.matchedIds)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(infoById[id]?.references)) id,
+      ];
+    } else if (spec == 'all') {
+      matIds = [
+        for (final p in library.packs)
+          if (!const {'lexicon', 'forms', crossReferences}.contains(p.references)) p.id,
+      ];
+    } else {
+      matIds = [
+        for (final id in spec.split(','))
+          if (id.trim().isNotEmpty) id.trim(),
+      ];
+    }
+    final opened = <Pack>[for (final id in matIds) await library.open(id)];
+    final matrix = concordance.conceptMatrix(opened, domain: domain.isEmpty ? null : domain);
+    return {
+      if (matScope != null) 'scope': matScope.toJson(),
+      'perThousand': perThousand,
+      'matrix': matrix.toJson(),
+      if (format == 'tsv') 'tsv': exportConceptMatrixTsv(matrix, perThousand: perThousand),
+      if (format == 'csv') 'csv': exportConceptMatrixCsv(matrix, perThousand: perThousand),
+      if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(matrix.toJson()),
+    };
+  }
 
   if (progressionFlag == 'yes' || progressionFlag == 'true' || progressionFlag == '1') {
     if (textId.isEmpty) {
@@ -2353,6 +2488,179 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
     if (includeSummary) 'summary': summarizeDiplomaticSync(pages).toJson(),
     'pages': [for (final p in pages) p.toJson()],
   };
+}
+
+Future<Json> _apparatus(Library library, Json a) async {
+  final textSpec = (a['text'] as String? ?? '').trim();
+  final ref = (a['ref'] as String? ?? '').trim();
+  final kindSpec = (a['kind'] as String? ?? '').trim().toLowerCase();
+  final witnessSpec = (a['witness'] as String? ?? '').trim();
+  final overlappingFlag = (a['overlapping'] as String? ?? 'no').trim().toLowerCase();
+  final onlyOverlapping =
+      overlappingFlag == 'yes' || overlappingFlag == 'true' || overlappingFlag == '1';
+  final uncertainMode = (a['uncertain'] as String? ?? 'include').trim().toLowerCase();
+  final agreementFlag = (a['agreement'] as String? ?? 'no').trim().toLowerCase();
+  final agreementMode = agreementFlag == 'yes' || agreementFlag == 'true' || agreementFlag == '1';
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (agreementMode) {
+    final ids = [
+      for (final id in textSpec.split(','))
+        if (id.trim().isNotEmpty) id.trim(),
+    ];
+    if (ids.length < 2) {
+      throw UserError(
+        'Witness agreement needs at least two comma-separated edition IDs: '
+        'folio apparatus --text=id1,id2 --agreement=yes',
+      );
+    }
+    final packs = <Pack>[for (final id in ids) await library.open(id)];
+    final pairs = witnessAgreementMatrix(packs);
+    final payload = {
+      'witnesses': ids,
+      'agreement': [for (final p in pairs) p.toJson()],
+    };
+    if (format == 'tsv') {
+      final buf = StringBuffer(
+        'witness_a\twitness_b\tshared_passages\texact\torthographic_only\t'
+        'substantive_divergences\tsubstantive_agreement\n',
+      );
+      for (final p in pairs) {
+        buf.writeln(
+          '${p.witnessA}\t${p.witnessB}\t${p.sharedPassages}\t${p.exactMatches}\t'
+          '${p.orthographicOnlyMatches}\t${p.substantiveDivergences}\t'
+          '${p.substantiveAgreement.toStringAsFixed(4)}',
+        );
+      }
+      return {...payload, 'tsv': buf.toString()};
+    }
+    if (format == 'json') {
+      return {...payload, 'json': const JsonEncoder.withIndent('  ').convert(payload)};
+    }
+    return payload;
+  }
+
+  final kindByName = {for (final k in VariantKind.values) k.name: k};
+  final kinds = <VariantKind>{};
+  if (kindSpec.isNotEmpty) {
+    for (final raw in kindSpec.split(',')) {
+      final name = raw.trim();
+      if (name.isEmpty) continue;
+      final k = kindByName[name];
+      if (k == null) {
+        throw UserError(
+          'Unknown apparatus variant kind "$name" (expected: ${kindByName.keys.join(', ')})',
+        );
+      }
+      kinds.add(k);
+    }
+  }
+  final witnesses = <String>{
+    for (final w in witnessSpec.split(','))
+      if (w.trim().isNotEmpty) w.trim(),
+  };
+  final includeUncertain = uncertainMode != 'exclude';
+  final onlyUncertain = uncertainMode == 'only';
+
+  final pack = await library.open(textSpec);
+  final summary = summarizeApparatus(pack);
+  final passageIndices = ref.isEmpty
+      ? [for (var p = 0; p < pack.passageCount; p++) p]
+      : pack.resolve(ref);
+  if (ref.isNotEmpty && passageIndices.isEmpty) {
+    throw UserError('Passage reference "$ref" not found in ${pack.info.id}');
+  }
+
+  final passageRows = <Json>[];
+  final singlePassage = passageIndices.length == 1 ? passageIndices.first : null;
+  final canUseDirectExport =
+      includeUncertain && !onlyUncertain && (ref.isEmpty || singlePassage != null);
+
+  for (final p in passageIndices) {
+    final entries = filterApparatus(
+      extractApparatus(pack, p),
+      kinds: kinds.isEmpty ? null : kinds,
+      witnesses: witnesses.isEmpty ? null : witnesses,
+      includeUncertain: includeUncertain,
+      onlyUncertain: onlyUncertain,
+      onlyOverlapping: onlyOverlapping,
+    );
+    if (entries.isEmpty) continue;
+    passageRows.add({
+      'ref': pack.refs[p],
+      'entries': [
+        for (final e in entries) {...e.toJson(), 'formatted': formatCriticalApparatusEntry(e)},
+      ],
+    });
+  }
+
+  final payload = <String, Object?>{
+    'editionId': pack.info.id,
+    'summary': summary.toJson(),
+    'passages': passageRows,
+  };
+
+  if (format == 'tsv') {
+    if (canUseDirectExport) {
+      payload['tsv'] = exportApparatusTsv(
+        pack,
+        passage: ref.isEmpty ? null : singlePassage,
+        kinds: kinds.isEmpty ? null : kinds,
+        witnesses: witnesses.isEmpty ? null : witnesses,
+        onlyOverlapping: onlyOverlapping,
+      );
+    } else {
+      String cell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+      final out = StringBuffer(
+        'ref\tkind\tstart\tend\tlemma\treading\twitnesses\tcertainty\tfolio\tcanvas\tnote\n',
+      );
+      for (final p in passageRows) {
+        final pRef = p['ref'] as String;
+        for (final e in (p['entries'] as List).cast<Json>()) {
+          final anchor = e['anchor'] as Json? ?? const {};
+          out.writeln(
+            [
+              cell(pRef),
+              cell(e['kind'] as String? ?? ''),
+              '${e['start']}',
+              '${e['end']}',
+              cell(e['lemma'] as String? ?? ''),
+              cell(e['reading'] as String? ?? ''),
+              cell(((e['witnesses'] as List?) ?? const []).join(' ')),
+              cell(e['certainty'] as String? ?? ''),
+              cell(anchor['citation'] as String? ?? ''),
+              cell(anchor['canvas'] as String? ?? ''),
+              cell(e['note'] as String? ?? ''),
+            ].join('\t'),
+          );
+        }
+      }
+      payload['tsv'] = out.toString();
+    }
+  } else if (format == 'markdown') {
+    if (canUseDirectExport) {
+      payload['markdown'] = exportApparatusMarkdown(
+        pack,
+        passage: ref.isEmpty ? null : singlePassage,
+        kinds: kinds.isEmpty ? null : kinds,
+        witnesses: witnesses.isEmpty ? null : witnesses,
+        onlyOverlapping: onlyOverlapping,
+      );
+    } else {
+      final out = StringBuffer();
+      for (final p in passageRows) {
+        out.writeln('### ${p['ref']}');
+        for (final e in (p['entries'] as List).cast<Json>()) {
+          out.writeln('- ${e['formatted']}');
+        }
+        out.writeln();
+      }
+      payload['markdown'] = out.toString();
+    }
+  } else if (format == 'json') {
+    payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
+  }
+  return payload;
 }
 
 Future<Json> _historicalDict(Library library, Json a) async {
