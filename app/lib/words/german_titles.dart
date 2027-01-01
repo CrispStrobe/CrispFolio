@@ -468,4 +468,7 @@ const germanTitles = {
       'The Dictionary of Syr Thomas Eliot Knyght (1538)',
   'London 1538 · EEBO-TCP Phase 1 TEI (26,338 entries)':
       'London 1538 · EEBO-TCP Phase 1 TEI (26.338 Einträge)',
+  'Redhouse Turkish and English Lexicon (OCR, needs review)': 'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries': 'Konstantinopel 1890 · Internet Archive OCR, 53.906 Kandidateneinträge',
+
 };

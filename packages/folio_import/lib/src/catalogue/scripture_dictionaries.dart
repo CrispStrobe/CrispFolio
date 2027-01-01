@@ -15,6 +15,8 @@ const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
+const _redhousePacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
@@ -604,6 +606,36 @@ final _ingerslevDe = CatalogueEntry.made(
   ),
   madeAt: _ingerslevPacks,
   madeSha256: '4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c',
+);
+
+final _redhouseOtaEn = CatalogueEntry.made(
+  9.4,
+  () => PackInfo(
+    id: 'redhouse-ota-en',
+    title: 'Redhouse Turkish and English Lexicon (OCR, needs review)',
+    author: 'Sir James W. Redhouse',
+    edition: 'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries',
+    language: 'ota',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Sir James W. Redhouse, A Turkish and English Lexicon, shewing in English the '
+        'significations of the Turkish terms (Constantinople: A. H. Boyajian for the '
+        'American Mission; London: Henry Frowde, 1890). Public domain. OCR from '
+        'Internet Archive item redhouse-a-turkish-and-english-lexicon-1890; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/redhouse-a-turkish-and-english-lexicon-1890',
+    revision:
+        'OCR parts SHA-256 b08c25afc23ad576da9871d0817021e76732f46d21896dd0b10fb11bfd047666 and '
+        '1da077dec627e91f97053b9da88ca34ddeb10337f0eb371b737f4dcac7c74ba6',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1890 print; OCR text is preserved and the heuristic segmentation is marked needs_review, not gold.',
+      'Each article retains its source part, OCR line and last observed page marker. Arabic-script headwords are frequently garbled by OCR; entries are keyed by the romanized headword candidate and definitions retain OCR errors and column fragments.',
+      'Raw OCR part 1 and part 2, candidate JSONL and generated TEI are mirrored under lexicons/a/redhouse-ota-en/.',
+    ],
+  ),
+  madeAt: _redhousePacks,
+  madeSha256: '5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(

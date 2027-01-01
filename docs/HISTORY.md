@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Redhouse 1890 Turkish–English Lexicon (`redhouse-ota-en`, Tier A public domain OCR candidate).**
+  - Integrated the two Internet Archive OCR parts of Sir James W. Redhouse, *A Turkish and English Lexicon* (Constantinople: A. H. Boyajian for the American Mission; London: Henry Frowde, 1890), part 1 SHA-256 `b08c25af…` (3,822,127 bytes) and part 2 `1da077de…` (4,603,020 bytes).
+  - Added `tool/redhouse.py` (conservative heuristic segmentation of OCR lines into **53,906 candidate entries**, preserving part/line/page and language marker, all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized headword candidates and retain OCR errors) and `tool/redhouse_pack.dart` (9,424,449-byte gzip pack, SHA-256 `5c6ed4f5…`).
+  - Raw OCR parts, candidate JSONL and TEI mirrored at `lexicons/a/redhouse-ota-en/` (HF `d30f4331`); pack `packs/redhouse-ota-en.folio.gz` at HF `1bff991e`. Added catalogue entry `redhouse-ota-en` (language `ota`), aid test, DE/FR titles, matrix/source/plan/audit updates. Not independently collated against the printed scan.
+
 - **Small Modern Greek–German Wiktionary supplement (`wikt-el-de`, Tier B CC BY-SA 4.0).**
   - Added German Wiktionary kaikki/Wiktextract `Neugriechisch` export (410 records → **245 articles**, raw gzip 100,050 bytes, SHA-256 `bcb39a7c…`) via `tool/dictionaries.dart` pack builder and catalogue entry `wikt-el-de`.
   - Raw gzip mirrored at HF `65d3de722b41d53200ce1cef80ee556297eac646`; pack `packs/wikt-el-de.folio.gz` (39,948 bytes, SHA-256 `878bc1a8…`) at HF `f5e1c9974067329c0d8cc9fdcb8244fcb24332fe`. Modern Greek (`el`), explicitly not Ancient Greek; small supplement to FreeDict `ell-deu`. Updated matrix, source audit and aid test.

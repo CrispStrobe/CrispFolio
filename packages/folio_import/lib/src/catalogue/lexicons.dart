@@ -417,6 +417,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictTurEng,
   _freeDictTurDeu,
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _redhouseOtaEn,
   _wiktionary(8, 'wikt-tr', 'tr', 'Turkish', madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),

@@ -44,6 +44,7 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 - [ ] Prioritize the two Marburg Pape volumes and both 1887 Arabic–German Wahrmund parts. Locate column boundaries, segment Greek, Arabic and Fraktur, and measure headword and sense accuracy against independent samples.
 - [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.
 - [x] Apply the OCR candidate workflow to **Ingerslev Latin–German** (ETH PDM OCR, `ingerslev-de`, 21,169 `needs_review` entries) — see `docs/HISTORY.md`.
+- [x] Integrate **Redhouse 1890 Turkish–English Lexicon** Internet Archive OCR as `redhouse-ota-en` (53,906 heuristic candidate entries, `needs_review`; raw OCR parts, candidates and TEI at `d30f4331`, pack at `1bff991e`; see `docs/HISTORY.md`).
 - [ ] Apply the scan workflow to Sen 1841 Persian–English and Steingass 1884 Arabic–English. Verify complete volume sets and seek a documented Persian–German source.
 - [x] Integrate **Döderlein’s Hand-book of Latin Synonymes** from Project Gutenberg #33197 as `doederlein-synonymes` (3,535 entries; see `docs/HISTORY.md`).
 - [x] Integrate full **Gesenius–Tregelles 1857** from yesudas/bible-dictionary-app as `gesenius-hebrew-en` (8,641 entries; see `docs/HISTORY.md` and the source comparison in `docs/LEXICON_SOURCES.md`).
