@@ -133,7 +133,7 @@ void main() {
         {...check, 'equals': 1},
         {...check, 'tolerance': 1},
         {...cell, 'tolerance': -1},
-        {...cell, 'column': 'missing'},
+        {...cell, 'column': 'nonexistent_field'},
         {...cell, 'extra': true},
         {...cell, 'column': 'note'},
         {

@@ -127,6 +127,7 @@ class Shelf extends ChangeNotifier
         WritableLibrary,
         SearchScopeLibrary,
         GraphOverlayLibrary,
+        SidecarIndexLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -149,6 +150,9 @@ class Shelf extends ChangeNotifier
        _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
 
   static const _serviceKeySlot = 'service.api_key';
+
+  @override
+  final SidecarStore sidecarStore = MemorySidecarStore();
 
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;

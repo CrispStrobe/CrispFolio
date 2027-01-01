@@ -39,6 +39,8 @@ const _camenaDuCangePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/885068444b8330722ba93ce80a83bdb19bd1e509/packs';
 const _classicalLexicaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
+const _camenaWave2Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/98f6c9b1e367be88e8a5a930058cccc734e78f3e/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1343,4 +1345,113 @@ final _payneSmith1903Ocr = CatalogueEntry.made(
   ),
   madeAt: _classicalLexicaPacks,
   madeSha256: '2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c',
+);
+
+final _camenaTixier1607 = CatalogueEntry.made(
+  3.9,
+  () => PackInfo(
+    id: 'camena-tixier-1607',
+    title: 'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
+    author: 'Jean Tixier de Ravisi (Ioannes Ravisius Textor)',
+    edition: 'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3,311 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Jean Tixier de Ravisi (Ioannes Ravisius Textor), Epithetorum Opus Absolutissimum '
+        '(Douai: Jean Bogard, 1607). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/tixier.html',
+    revision: 'CAMENA TEI SHA-256 4133c18c3f57f6e506930df0e5bb118d74d6540d8498a4114a8489afd867b971',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z Neo-Latin dictionary of classical poetic epithets, mythological names, and verse citations.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-tixier-1607/.',
+    ],
+  ),
+  madeAt: _camenaWave2Packs,
+  madeSha256: '17d15841fcbf8c504685b9777d76cea5cd485a0279d1b1d175208b5c65964628',
+);
+
+final _camenaWeinrich1677 = CatalogueEntry.made(
+  5.7,
+  () => PackInfo(
+    id: 'camena-weinrich-1677',
+    title: 'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)',
+    author: 'Melchior Weinrich (ed. Joseph Clauder)',
+    edition: 'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6,769 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Melchior Weinrich, Aerarium Poeticum, ed. Joseph Clauder (Frankfurt am Main: '
+        'Thomas Matthias Goetz Erben, 1677). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/weinrich.html',
+    revision: 'CAMENA TEI SHA-256 977c38e602d773e4ebddc7c51996a59c23d577480c59d7c1581d10c0b11c7431',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Topical Latin–German poetic phrase and synonym thesaurus; 5,014 German glosses from section headings are indexed as searchable variant forms.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-weinrich-1677/.',
+    ],
+  ),
+  madeAt: _camenaWave2Packs,
+  madeSha256: 'b86571681057925c8f7bb389551935b6a73a502d88ef43073b45d6cb6edfe347',
+);
+
+final _camenaKoenig1678 = CatalogueEntry.made(
+  8.4,
+  () => PackInfo(
+    id: 'camena-koenig-1678',
+    title: 'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)',
+    author: 'Georg Matthias König',
+    edition: 'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21,349 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Georg Matthias König, Bibliotheca Vetus et Nova (Altdorf: Endter / Meyer, 1678). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive '
+        'by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/koenig.html',
+    revision: 'CAMENA TEI SHA-256 62e982b73ccf2d329138a58bd0b791f4939b320190c70b5684d46d101cfe4009',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z early modern bio-bibliographical lexicon of classical, patristic, medieval, Oriental, and humanist authors.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-koenig-1678/.',
+    ],
+  ),
+  madeAt: _camenaWave2Packs,
+  madeSha256: '36388e16bfe2789932b550309c6bab0af5bc9b35648d40e73466342b1c2946d9',
+);
+
+final _camenaManutiusAdagia1603 = CatalogueEntry.made(
+  6.8,
+  () => PackInfo(
+    id: 'camena-manutius-adagia-1603',
+    title: 'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)',
+    author: 'Desiderius Erasmus; Paolo Manuzio',
+    edition: 'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Desiderius Erasmus and Paolo Manuzio, Adagia Optimorum Utriusque Linguae '
+        'Scriptorum Omnia (Oberursel: Cornelius Sutor / Lazarus Zetzner, 1603). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive '
+        'by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/manutius.html',
+    revision: 'CAMENA TEI SHA-256 64c5a080e3700486cd577fb7842959745e4245a13e6831d8418bede00dd24d20',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete 14-part Renaissance dictionary of classical Latin and Greek proverbs and idioms; embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode (3,804 entries with Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-manutius-adagia-1603/.',
+    ],
+  ),
+  madeAt: _camenaWave2Packs,
+  madeSha256: '207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c',
 );

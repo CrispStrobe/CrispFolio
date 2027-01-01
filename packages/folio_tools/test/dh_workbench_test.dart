@@ -795,4 +795,133 @@ $r | select tier,score,aligned_tokens | csv
       }
     },
   );
+
+  test(
+    'DH-52..54: cluster, rolling-style, trends change-point, reuse tesserae/heatmap/use_index & eval-reuse',
+    () async {
+      Pack mk(String id, String lang, List<(String, String)> passages) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: lang,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        for (final (ref, txt) in passages) {
+          b.passage(ref);
+          final ws = txt.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+          for (var i = 0; i < ws.length; i++) {
+            b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+          }
+        }
+        return Pack.open(b.build());
+      }
+
+      final lib = MemoryLibrary([
+        mk('a1', 'la', [
+          ('1.1', List.filled(4, 'deus gratia fides spiritus caritas pax').join(' ')),
+          ('1.2', List.filled(4, 'gratia fides deus pax spiritus caritas').join(' ')),
+        ]),
+        mk('a2', 'la', [
+          ('1.1', List.filled(4, 'deus fides gratia caritas spiritus pax').join(' ')),
+          ('1.2', List.filled(4, 'spiritus gratia deus caritas fides pax').join(' ')),
+        ]),
+        mk('b1', 'la', [
+          ('1.1', List.filled(4, 'bellum gladius miles castra legio hostis').join(' ')),
+          ('1.2', List.filled(4, 'miles castra bellum legio gladius hostis').join(' ')),
+        ]),
+        mk('b2', 'la', [
+          ('1.1', List.filled(4, 'legio castra bellum miles hostis gladius').join(' ')),
+          ('1.2', List.filled(4, 'hostis gladius bellum legio miles castra').join(' ')),
+        ]),
+        mk('comp', 'la', [
+          ('1.1', List.filled(6, 'deus gratia fides spiritus caritas pax').join(' ')),
+          ('2.1', List.filled(6, 'bellum gladius miles castra legio hostis').join(' ')),
+        ]),
+      ]);
+
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{};
+        for (final p in c.params) {
+          if (args.containsKey(p.name)) {
+            filled[p.name] = args[p.name];
+          } else if (p.fallback != null) {
+            filled[p.name] = p.fallback;
+          }
+        }
+        return c.call(lib, filled);
+      }
+
+      // DH-52: cluster (Ward + PCA)
+      final ward = await run('cluster', {
+        'text': 'a1,a2,b1,b2',
+        'method': 'ward',
+        'k': 2,
+        'unit': 'word',
+      });
+      expect(ward['k'], 2);
+      expect(ward['silhouette_score'] as num, greaterThan(0.5));
+      expect((ward['newick'] as String), endsWith(';'));
+
+      final pca = await run('cluster', {
+        'text': 'a1,a2,b1,b2',
+        'method': 'pca',
+        'unit': 'word',
+        'format': 'csv',
+      });
+      expect((pca['output'] as String), contains('PC1,PC2'));
+
+      // DH-52: rolling-style
+      final roll = await run('rolling-style', {
+        'target': 'comp',
+        'references': 'a1,b1',
+        'window': 30,
+        'step': 15,
+        'mfw': 20,
+      });
+      expect((roll['shifts'] as List), isNotEmpty);
+
+      // DH-52: trends OLS + Pettitt change-point
+      final tr = await run('trends', {'text': 'comp', 'words': 'bellum', 'segments': 6});
+      final s0 = (tr['series'] as List).first as Map;
+      expect(s0['ols_slope'], isA<num>());
+      expect(s0['change_point_label'], isA<String>());
+
+      // DH-53 & DH-54: reuse tesserae + heatmap SVG + use_index sidecar
+      final reuseRes = await run('reuse', {
+        'text': 'a1,a2',
+        'mode': 'tesserae',
+        'heatmap': 'svg',
+        'use_index': 'yes',
+      });
+      expect((reuseRes['matches'] as List), isNotEmpty);
+      expect((reuseRes['heatmap_output'] as String), contains('<svg'));
+      final sc = reuseRes['sidecar'] as Map;
+      expect(sc['used'], isTrue);
+      expect(sc['indexed_packs'], 2);
+
+      // Second call with use_index reuses cached sidecar
+      final reuseRes2 = await run('reuse', {
+        'text': 'a1,a2',
+        'mode': 'tesserae',
+        'use_index': 'yes',
+      });
+      expect((reuseRes2['sidecar'] as Map)['reused_packs'], 2);
+
+      // DH-53: eval-reuse
+      final ev = await run('eval-reuse', {
+        'text': 'a1,a2',
+        'gold': 'a1,1.1,a2,1.1',
+        'mode': 'tesserae',
+        'format': 'markdown',
+      });
+      expect(ev['true_positives'], 1);
+      expect(ev['recall'], 1.0);
+      expect((ev['output'] as String), contains('# Text Reuse Evaluation Report'));
+    },
+  );
 }

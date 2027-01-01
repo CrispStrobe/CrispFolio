@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'pack.dart';
 import 'parallels.dart';
+import 'reuse_eval.dart';
 import 'similar.dart';
 import 'structure.dart';
 
@@ -14,6 +15,9 @@ enum ReuseMode {
 
   /// Rare-word IDF + proximity allusion matching (Tesserae / ParallelFinder).
   allusion,
+
+  /// Tesserae v5 distance-penalized inverse-frequency, phonetic, and concept-bridge allusions.
+  tesserae,
 
   /// Dense embedding cosine similarity for paraphrases and cross-lingual reuse.
   paraphrase,
@@ -638,11 +642,23 @@ class ReuseIndex {
         recipe.mode == ReuseMode.allusion ||
         recipe.mode == ReuseMode.hybrid ||
         recipe.mode == ReuseMode.all;
+    final runTesserae = recipe.mode == ReuseMode.tesserae;
     if (runVerbatim) {
       results.addAll(_scanShingles(target, excludeSelf: excludeSelf));
     }
     if (runAllusion) {
       results.addAll(_scanAllusions(target, excludeSelf: excludeSelf, deferLimit: accept != null));
+    }
+    if (runTesserae) {
+      for (final src in packs) {
+        if (excludeSelf && src.info.id == target.info.id) continue;
+        final hits = scanTesseraeAllusions(
+          src,
+          target,
+          config: TesseraeConfig(maxResults: recipe.maxResults),
+        );
+        results.addAll(hits.map((h) => h.match));
+      }
     }
     if (accept != null) results.retainWhere(accept);
     var deduped = _deduplicate(results);
