@@ -7,13 +7,14 @@ import '../words/words.dart';
 /// labels and forms. Falls back to nothing when a source supplied no senses;
 /// the surrounding article view remains the readable raw-text fallback.
 class LexicalArticleView extends StatelessWidget {
-  const LexicalArticleView(this.lexical, {super.key});
+  const LexicalArticleView(this.entry, {super.key, this.expanded = false, this.formsOnly = false});
 
-  final Map<String, Object?> lexical;
+  final LexicalEntryRecord entry;
+  final bool expanded;
+  final bool formsOnly;
 
   @override
   Widget build(BuildContext context) {
-    final entry = LexicalEntryRecord.fromJson(lexical);
     final theme = Theme.of(context);
     final textStyle = theme.textTheme.bodyMedium;
     return Column(
@@ -24,14 +25,14 @@ class LexicalArticleView extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(trGrammar(pos), style: theme.textTheme.labelMedium),
           ),
-        for (final sense in entry.senses)
+        if (!formsOnly) for (final sense in expanded ? entry.senses : entry.senses.take(4))
           Padding(
             key: ValueKey('lexical-sense-${sense.id}'),
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (entry.senses.length > 1)
+                if (entry.senses.length > 1 && entry.structure != 'numbered')
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: Text(
@@ -72,13 +73,6 @@ class LexicalArticleView extends StatelessWidget {
                             ),
                           ),
                         ),
-                      if (sense.provisional)
-                        Text(
-                          tr('Unreviewed AI-assisted definition'),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.tertiary,
-                          ),
-                        ),
                     ],
                   ),
                 ),
@@ -94,17 +88,18 @@ class LexicalArticleView extends StatelessWidget {
             spacing: 8,
             runSpacing: 4,
             children: [
-              for (final form in entry.forms)
-                Chip(
+              for (final form in expanded ? entry.forms : entry.forms.take(5))
+                Tooltip(
+                  message: form.source ?? form.form,
+                  child: Chip(
                   label: Text(
                     [
                       form.form,
                       if (form.tags.isNotEmpty) form.tags.join(' '),
-                      if (form.source != null) form.source!,
                     ].join(' · '),
                   ),
                   visualDensity: VisualDensity.compact,
-                ),
+                )),
             ],
           ),
         ],

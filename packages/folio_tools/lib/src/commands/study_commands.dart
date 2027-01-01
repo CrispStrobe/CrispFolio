@@ -277,7 +277,7 @@ final List<Command> _studyCommands = [
               ? [
                   for (final raw in senses)
                     if (raw is Map)
-                      '${raw['order']}. ${raw['definition']}'
+                      '${lexical['structure'] == 'numbered' ? '' : "${raw['order']}. "}${raw['definition']}'
                           '${raw['examples'] is List && (raw['examples'] as List).isNotEmpty ? '\n   Examples: ${(raw['examples'] as List).join('; ')}' : ''}',
                 ].join('\n')
               : '${e['text']}';

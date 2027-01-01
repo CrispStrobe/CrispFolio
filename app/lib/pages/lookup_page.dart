@@ -298,7 +298,7 @@ class _LookupPageState extends State<LookupPage> {
             ),
           ),
         ),
-        if (!_isOnline && !arabic)
+        if (!_isOnline && inEntryMode && !arabic)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: FilterChip(

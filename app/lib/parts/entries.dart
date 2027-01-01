@@ -195,6 +195,10 @@ class _EntryState extends State<_Entry> {
         ? '$headword · $articleLabel'
         : headword;
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
+    final raw = e['lexical'];
+    final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
+    final structured = widget.at == null && record != null &&
+        record.senses.isNotEmpty && record.structure != 'fallback';
     final structuredSenses = _structuredSenses(e);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
@@ -264,7 +268,7 @@ class _EntryState extends State<_Entry> {
                 ),
               ),
             ),
-          if (structuredSenses.length >= 2)
+          if (!structured && structuredSenses.length >= 2)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Column(
@@ -282,7 +286,7 @@ class _EntryState extends State<_Entry> {
               ),
             )
           // A long article begins with forms and places. This says first what the word means.
-          else if (long && e['gloss'] != null)
+          else if (!structured && long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: SelectionArea(
@@ -293,33 +297,16 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          () {
-            final raw = e['lexical'];
-            final lexical = raw is Map ? raw.cast<String, Object?>() : null;
-            final record = lexical == null ? null : LexicalEntryRecord.fromJson(lexical);
-            final structured =
-                widget.at == null &&
-                record != null &&
-                record.senses.isNotEmpty &&
-                record.structure != 'fallback';
-            if (structured) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LexicalArticleView(lexical!),
-                  if (_open) ...[
-                    const SizedBox(height: 4),
-                    SelectableText.rich(_linked(text.length, style)),
-                  ],
-                  TextButton(
-                    onPressed: () => setState(() => _open = !_open),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    child: Text(_open ? tr('Show less') : tr('Show the whole article')),
-                  ),
-                ],
-              );
-            }
-            return widget.at != null || _places.isNotEmpty
+          if (structured) ...[
+            LexicalArticleView(record, expanded: _open),
+            if (_open) ...[
+              const SizedBox(height: 4),
+              SelectableText.rich(_linked(text.length, style), textDirection: arabicBody ? TextDirection.rtl : null),
+            ],
+          ] else ...[
+            if (widget.at == null && record != null && record.forms.isNotEmpty)
+              LexicalArticleView(record, expanded: _open, formsOnly: true),
+            widget.at != null || _places.isNotEmpty
                 ? SelectableText.rich(
                     key: _article,
                     _linked(long && !_open ? cutAt(text, 380) : text.length, style),
@@ -338,8 +325,8 @@ class _EntryState extends State<_Entry> {
                           ? TextDirection.ltr
                           : null,
                     ),
-                  );
-          }(),
+                  ),
+          ],
           if (arabicBody)
             FutureBuilder(
               future: shelf.open(id),
@@ -350,10 +337,7 @@ class _EntryState extends State<_Entry> {
                 return QuickTranslation(pack, at);
               },
             ),
-          if (long &&
-              !(widget.at == null &&
-                  e['lexical'] is Map &&
-                  (e['lexical'] as Map)['structure'] != 'fallback'))
+          if (long || structured || (widget.at == null && (record?.forms.length ?? 0) > 5))
             TextButton(
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
