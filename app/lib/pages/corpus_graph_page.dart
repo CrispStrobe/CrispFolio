@@ -1,0 +1,535 @@
+import 'package:flutter/services.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Interactive Corpus Graph Schema, Structural Query & Auto-Documentation view
+/// (`GRAPH-08`, surfacing `GRAPH-04`, `GRAPH-06`, and `GRAPH-07`).
+class CorpusGraphPage extends StatefulWidget {
+  const CorpusGraphPage({super.key, required this.pack, this.doc, this.onOpenRef});
+
+  final Pack pack;
+
+  /// Optional precomputed [CorpusDoc] (e.g. with opt-in LLM explanations).
+  final CorpusDoc? doc;
+
+  /// Optional callback invoked when the user taps a hit's passage reference.
+  final void Function(String ref)? onOpenRef;
+
+  @override
+  State<CorpusGraphPage> createState() => _CorpusGraphPageState();
+}
+
+class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProviderStateMixin {
+  late final TabController _tabs;
+  late final CorpusGraph _graph;
+  late final CorpusProfile _profile;
+  late final TextEditingController _queryController;
+
+  GraphQuery? _parsedQuery;
+  List<GraphMatch> _matches = const [];
+  int? _totalCount;
+  String? _queryError;
+  int? _inspectedNode;
+  String? _groupBy;
+  GraphAggregation? _aggregation;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabs = TabController(length: 3, vsync: this);
+    _graph = CorpusGraph.of(widget.pack);
+    _profile = widget.doc?.profile ?? CorpusProfile.of(widget.pack);
+    final initialQuery = _profile.recipes.isNotEmpty
+        ? _profile.recipes.first.query
+        : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
+    _queryController = TextEditingController(text: initialQuery);
+    _runQuery();
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    _queryController.dispose();
+    super.dispose();
+  }
+
+  void _runQuery() {
+    final text = _queryController.text.trim();
+    if (text.isEmpty) {
+      setState(() {
+        _parsedQuery = null;
+        _matches = const [];
+        _totalCount = 0;
+        _queryError = null;
+        _aggregation = null;
+      });
+      return;
+    }
+    try {
+      final q = GraphQuery.parse(text);
+      q.validate(_graph);
+      final hits = q.run(_graph, limit: 100).toList();
+      final total = hits.length < 100 ? hits.length : q.count(_graph);
+      final agg = _groupBy == null ? null : q.aggregate(_graph, groupBy: _groupBy!);
+      setState(() {
+        _parsedQuery = q;
+        _matches = hits;
+        _totalCount = total;
+        _queryError = null;
+        _inspectedNode = hits.isNotEmpty ? hits.first.nodes.first : null;
+        _aggregation = agg;
+      });
+    } on Object catch (e) {
+      setState(() {
+        _parsedQuery = null;
+        _matches = const [];
+        _totalCount = null;
+        _queryError = '$e';
+        _aggregation = null;
+      });
+    }
+  }
+
+  void _setGroupBy(String? groupBy) {
+    setState(() {
+      _groupBy = groupBy;
+      _aggregation = (groupBy == null || _parsedQuery == null)
+          ? null
+          : _parsedQuery!.aggregate(_graph, groupBy: groupBy);
+    });
+  }
+
+  void _queryFeatureValue(FeatureProfile f, String value) {
+    final targetType = f.kind == 'token_layer' ? _graph.slotType : '*';
+    final quoted =
+        RegExp(
+          r'[\s"'
+          "'"
+          r']',
+        ).hasMatch(value)
+        ? '"${value.replaceAll(r'\', r'\\').replaceAll('"', r'\"')}"'
+        : value;
+    _queryController.text = '$targetType ${f.name}=$quoted';
+    _runQuery();
+    _tabs.animateTo(1);
+  }
+
+  String _matchesTsv() {
+    String clean(String s) => s.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
+    final info = widget.pack.info;
+    final buf = StringBuffer()
+      ..writeln(
+        '# edition=${info.id}\tlicence=${info.licence.id}\tattribution=${clean(info.attribution)}',
+      )
+      ..writeln('ref\tnode_ids\tnode_types\ttext');
+    for (final m in _matches) {
+      final ref = _graph.passageRefOf(m.nodes.first) ?? 'slot:${_graph.firstSlot(m.nodes.first)}';
+      final ids = m.nodes.join(',');
+      final types = [for (final n in m.nodes) _graph.nodeType(n)].join(',');
+      final text = [for (final n in m.nodes) clean(_graph.textOf(n))].join(' | ');
+      buf.writeln('${clean(ref)}\t$ids\t$types\t$text');
+    }
+    return buf.toString();
+  }
+
+  String _aggregationTsv(GraphAggregation agg) {
+    String clean(String s) => s.replaceAll('\t', ' ').replaceAll('\n', ' ');
+    final info = widget.pack.info;
+    final buf = StringBuffer()
+      ..writeln(
+        '# edition=${info.id}\tlicence=${info.licence.id}\tgroup_by=${agg.groupBy}\ttotal=${agg.totalMatches}',
+      )
+      ..writeln('value\tcount');
+    for (final e in agg.counts.entries) {
+      buf.writeln('${clean(e.key)}\t${e.value}');
+    }
+    return buf.toString();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final doc = widget.doc;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${widget.pack.info.title} — Schema & Graph'),
+        bottom: TabBar(
+          controller: _tabs,
+          tabs: const [
+            Tab(text: 'Schema & Features'),
+            Tab(text: 'Structural Query'),
+            Tab(text: 'Corpus Docs'),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [_buildSchemaTab(context), _buildQueryTab(context), _buildDocsTab(context, doc)],
+      ),
+    );
+  }
+
+  Widget _buildSchemaTab(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${_profile.info.title} (${_profile.info.id})', style: textTheme.titleMedium),
+                const SizedBox(height: 6),
+                Text(
+                  '${_profile.isNativeGraph ? 'Native FOLIO1 corpus graph' : 'Projected FOLIO1 pack'} · '
+                  '${_profile.slotCount} ${_profile.slotType} slots · '
+                  '${_profile.nodeCount} nodes · ${_profile.passageCount} passages',
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Licence: ${_profile.info.licence.id} · ${_profile.info.attribution}',
+                  style: textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text('Node types (otype)', style: textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final t in _profile.nodeTypes)
+          ListTile(
+            dense: true,
+            title: Text(t.type),
+            subtitle: Text(
+              '${t.count} nodes · slots min ${t.minSlots} / med ${t.medianSlots} / max ${t.maxSlots}'
+              '${t.discontinuousCount > 0 ? ' · ${t.discontinuousCount} discontinuous' : ''}',
+            ),
+          ),
+        if (_profile.hierarchy.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Hierarchy & overlapping spans', style: textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final h in _profile.hierarchy)
+            ListTile(
+              dense: true,
+              title: Text('${h.typeA} ↔ ${h.typeB}: ${h.relation}'),
+              subtitle: Text(
+                'A nests B: ${h.nestedAB} · B nests A: ${h.nestedBA} · crossing: ${h.crossingCount}',
+              ),
+            ),
+        ],
+        const SizedBox(height: 16),
+        Text('Features (${_profile.features.length})', style: textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final f in _profile.features)
+          ExpansionTile(
+            title: Text('${f.name} (${f.kind}, ${f.valueType})'),
+            subtitle: Text(
+              '${f.populatedCount} populated · ${f.distinctCount} distinct'
+              '${f.description.isEmpty ? '' : ' · ${f.description}'}',
+            ),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    for (final v in f.topValues.take(12))
+                      ActionChip(
+                        label: Text(
+                          v.gloss == null
+                              ? '${v.value} (${v.count})'
+                              : '${v.value} · ${v.gloss} (${v.count})',
+                        ),
+                        tooltip: 'Query ${f.name}=${v.value}',
+                        onPressed: () => _queryFeatureValue(f, v.value),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        if (_profile.edges.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Edge features (${_profile.edges.length})', style: textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final e in _profile.edges)
+            ListTile(
+              dense: true,
+              title: Text('${e.name} (${e.populatedCount} edges)'),
+              subtitle: Text(e.topValues.take(6).map((v) => '${v.value} (${v.count})').join(', ')),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildQueryTab(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final recipes = widget.doc?.verifiedRecipes ?? _profile.recipes;
+    final groupChoices = <String>['@section', '@ref', '@type', ..._graph.nodeFeatureNames];
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (recipes.isNotEmpty) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (final r in recipes)
+                ActionChip(
+                  label: Text('${r.title} (${r.hitCount ?? 0})'),
+                  onPressed: () {
+                    _queryController.text = r.query;
+                    _runQuery();
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        TextField(
+          controller: _queryController,
+          maxLines: 5,
+          style: const TextStyle(fontFamily: 'monospace'),
+          decoration: const InputDecoration(
+            labelText: 'Structural GraphQuery template',
+            hintText: 'clause typ=WayX\n  word pos=verb',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            FilledButton.icon(
+              onPressed: _runQuery,
+              icon: const Icon(Icons.play_arrow),
+              label: const Text('Run query'),
+            ),
+            if (_totalCount != null) Text('$_totalCount matches', style: textTheme.titleSmall),
+            if (_matches.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => Clipboard.setData(ClipboardData(text: _matchesTsv())),
+                icon: const Icon(Icons.table_chart_outlined),
+                label: const Text('Copy TSV'),
+              ),
+            if (_parsedQuery != null)
+              DropdownButton<String?>(
+                value: _groupBy,
+                hint: const Text('Group by…'),
+                items: [
+                  const DropdownMenuItem<String?>(value: null, child: Text('No grouping')),
+                  for (final gName in groupChoices)
+                    DropdownMenuItem<String?>(value: gName, child: Text('Group: $gName')),
+                ],
+                onChanged: _setGroupBy,
+              ),
+          ],
+        ),
+        if (_queryError case final err?) ...[
+          const SizedBox(height: 8),
+          Text(err, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        ],
+        if (_aggregation case final agg?) ...[
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'Aggregation by ${agg.groupBy} (${agg.totalMatches} matches)',
+                        style: textTheme.titleSmall,
+                      ),
+                      const Spacer(),
+                      TextButton.icon(
+                        onPressed: () =>
+                            Clipboard.setData(ClipboardData(text: _aggregationTsv(agg))),
+                        icon: const Icon(Icons.copy, size: 18),
+                        label: const Text('Copy counts TSV'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final e in agg.counts.entries.take(20))
+                        Chip(label: Text('${e.key}: ${e.value}')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+        const SizedBox(height: 12),
+        if (_inspectedNode case final nodeId?) _buildNodeInspector(context, nodeId),
+        const SizedBox(height: 12),
+        for (final m in _matches.take(50))
+          Card(
+            child: ListTile(
+              title: Text(
+                [for (final n in m.nodes) '${_graph.nodeType(n)}#$n "${_graph.textOf(n)}"']
+                    .join('  →  '),
+              ),
+              subtitle: Text(
+                _graph.passageRefOf(m.nodes.first) ?? 'slot ${_graph.firstSlot(m.nodes.first)}',
+              ),
+              onTap: () => setState(() => _inspectedNode = m.nodes.first),
+              trailing: widget.onOpenRef != null && _graph.passageRefOf(m.nodes.first) != null
+                  ? IconButton(
+                      icon: const Icon(Icons.open_in_new),
+                      tooltip: 'Open passage',
+                      onPressed: () => widget.onOpenRef!(_graph.passageRefOf(m.nodes.first)!),
+                    )
+                  : null,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildNodeInspector(BuildContext context, int node) {
+    final features = _graph.nodeFeaturesOf(node);
+    final up = _graph.levUp(node).take(12).toList();
+    final down = _graph.levDown(node).take(12).toList();
+    final outs = _graph.allEdgesOut(node);
+    final ins = _graph.allEdgesIn(node);
+    return Card(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Node #$node · ${_graph.nodeType(node)} '
+              '(slots ${_graph.firstSlot(node)}..${_graph.lastSlot(node)}'
+              '${_graph.isDiscontinuous(node) ? ', discontinuous' : ''})',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            SelectableText(_graph.textOf(node)),
+            if (features.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final e in features.entries) Chip(label: Text('${e.key}=${e.value}')),
+                ],
+              ),
+            ],
+            if (up.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text('Enclosing (levUp):', style: Theme.of(context).textTheme.labelSmall),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final u in up)
+                    ActionChip(
+                      label: Text('${_graph.nodeType(u)}#$u'),
+                      onPressed: () => setState(() => _inspectedNode = u),
+                    ),
+                ],
+              ),
+            ],
+            if (down.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text('Embedded (levDown):', style: Theme.of(context).textTheme.labelSmall),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final d in down)
+                    ActionChip(
+                      label: Text('${_graph.nodeType(d)}#$d'),
+                      onPressed: () => setState(() => _inspectedNode = d),
+                    ),
+                ],
+              ),
+            ],
+            if (outs.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text('Edges out:', style: Theme.of(context).textTheme.labelSmall),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final entry in outs.entries)
+                    for (final edge in entry.value.take(8))
+                      ActionChip(
+                        label: Text(
+                          '${entry.key}${edge.value == null ? '' : '[${edge.value}]'} → '
+                          '${_graph.nodeType(edge.to)}#${edge.to}',
+                        ),
+                        onPressed: () => setState(() => _inspectedNode = edge.to),
+                      ),
+                ],
+              ),
+            ],
+            if (ins.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text('Edges in:', style: Theme.of(context).textTheme.labelSmall),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final entry in ins.entries)
+                    for (final edge in entry.value.take(8))
+                      ActionChip(
+                        label: Text(
+                          '${_graph.nodeType(edge.from)}#${edge.from} → '
+                          '${entry.key}${edge.value == null ? '' : '[${edge.value}]'}',
+                        ),
+                        onPressed: () => setState(() => _inspectedNode = edge.from),
+                      ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDocsTab(BuildContext context, CorpusDoc? doc) {
+    final markdown = doc?.toMarkdown() ?? _profile.toMarkdown();
+    final aiGenerated = doc?.aiGenerated ?? false;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(
+          children: [
+            Chip(label: Text(aiGenerated ? aiUnreviewedProvenance : 'Measured offline schema')),
+            const Spacer(),
+            TextButton.icon(
+              onPressed: () => Clipboard.setData(ClipboardData(text: markdown)),
+              icon: const Icon(Icons.copy),
+              label: const Text('Copy Markdown'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        SelectableText(markdown, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
+      ],
+    );
+  }
+}

@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
+import 'package:folio_import/folio_import.dart' show FilledDocx, exportTextFabric, fillDocx;
 import 'package:xml/xml.dart';
 
 import 'columns.dart';
@@ -34,6 +34,7 @@ const exportFormats = {
   'typst': ('Typst critical edition (PDF source)', 'typ'),
   'reledmac': ('LaTeX reledmac critical edition', 'tex'),
   'web-edition': ('Standalone interactive web edition (HTML)', 'html'),
+  'tf': ('Text-Fabric corpus (.tf ZIP archive)', 'zip'),
 };
 
 /// A stretch of text, and the note that stands after it.
@@ -322,8 +323,20 @@ Uint8List exportText(
         passages: passages,
       ),
     ),
+    'tf' => _exportTfZip(pack),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
+}
+
+Uint8List _exportTfZip(Pack pack) {
+  final files = exportTextFabric(pack);
+  final archive = Archive();
+  final names = files.keys.toList()..sort();
+  for (final name in names) {
+    final bytes = utf8.encode(files[name]!);
+    archive.addFile(ArchiveFile(name, bytes.length, bytes));
+  }
+  return Uint8List.fromList(ZipEncoder().encode(archive));
 }
 
 /// Writes [translation] into the Word document that [pack] was imported from,
