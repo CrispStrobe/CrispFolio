@@ -172,7 +172,7 @@ Follow a result from a statistical pattern to the underlying passages, a reviewa
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| _(none)_ | — | Claim a lane here and push to `origin/main` before starting work | — |
+| **STUDY-02** | In progress | Background study jobs with shared CLI/Reader deterministic job IDs, phase progress, cancellation, retry, atomic step/batch checkpointing, restart resume, stale-result invalidation, and memory budget (`study_job.dart`, `study_job_store*.dart`, `study_job_runner.dart`, `study_job_commands.dart` / `folio study-job` / MCP `manage_study_jobs`, `Shelf` & `ResearchPage` background runner + jobs dialog) | `packages/folio_core/lib/src/study_job.dart`, `packages/folio_tools/lib/src/study_job_*.dart`, `packages/folio_tools/lib/src/commands/study_job_commands.dart`, `packages/folio_tools/lib/src/commands/research.dart`, `app/lib/data/shelf.dart`, `app/lib/pages/research_page.dart`, tests, user-facing `docs/` |
 
 #### P0 — Evidence and reliability
 
