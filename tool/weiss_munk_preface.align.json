@@ -7,14 +7,15 @@
     "sourceLanguage": "de",
     "targetLanguage": "jrb",
     "sourceRevision": "sha256:99899fd4cf20d527b821e1279303fd92a9851c82aaac80cf17195af7ffa6fef3",
-    "targetRevision": "84a2cb41a89dd5444d6227a3e72b358062667895",
+    "targetRevision": "sha256:2abe6dc1b75fc4ca5ec9c238b5439f9a1ccadedb6ce71c2a62b4f6e946ec71c6",
     "sourceSha256": "99899fd4cf20d527b821e1279303fd92a9851c82aaac80cf17195af7ffa6fef3",
     "targetSha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7",
     "segmentation": "paragraph",
     "settings": {
       "method": "cross-edition-passage-comparison",
       "coverage": "Selected paragraphs in the opening of the preface",
-      "revalidateSourceSpans": true
+      "revalidateSourceSpans": true,
+      "targetCompatibleRevisions": ["84a2cb41a89dd5444d6227a3e72b358062667895"]
     }
   },
   "units": [

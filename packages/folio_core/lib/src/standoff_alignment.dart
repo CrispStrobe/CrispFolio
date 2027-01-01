@@ -152,12 +152,14 @@ class StandoffAlignment {
     return _matchesRevision(
           s,
           prov.sourceRevision,
+          prov.settings['sourceCompatibleRevisions'],
           prov.settings['revalidateSourceSpans'] == true,
           doc.units.expand((u) => u.sourceSpans),
         ) &&
         _matchesRevision(
           t,
           prov.targetRevision,
+          prov.settings['targetCompatibleRevisions'],
           prov.settings['revalidateTargetSpans'] == true,
           doc.units.expand((u) => u.targetSpans),
         );
@@ -166,12 +168,15 @@ class StandoffAlignment {
   static bool _matchesRevision(
     Pack pack,
     String revision,
+    Object? compatibleRevisions,
     bool revalidate,
     Iterable<AlignmentSpan> spans,
   ) {
     if (revision.isEmpty || (pack.info.revision ?? '').isEmpty || pack.info.revision == revision) {
       return true;
     }
+    if (compatibleRevisions is List && compatibleRevisions.contains(pack.info.revision))
+      return true;
     if (!revalidate || spans.isEmpty) return false;
     final refs = _refIndex(pack);
     return spans.every((span) {

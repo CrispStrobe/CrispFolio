@@ -29,7 +29,7 @@ At `1.intro.23`, the released paragraph group connects the discussion of parable
 
 ```sh
 folio get maimonides-guide-weiss otzar-etext-a.guide-munk-1856-jrb
-folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=e6be8c6f519feef473658fb6412417e55cb9bca6
+folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=0110e21ccd2f31695e50a358b945701eff09c0d2
 folio read maimonides-guide-weiss 1.intro.23 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
 ```
 

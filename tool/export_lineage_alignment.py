@@ -58,6 +58,13 @@ def build_alignment(source_rows, target_rows, manifest, *, require_complete=Fals
             raise ValueError(f"{side}: invalid SHA-256")
         for key in ("EditionId", "Language", "Revision", "Sha256"):
             provenance[side + key] = edition[key[0].lower() + key[1:]]
+        aliases = edition.get("compatibleRevisions", [])
+        if not isinstance(aliases, list) or any(
+            not isinstance(alias, str) or not alias or alias.strip() != alias for alias in aliases
+        ):
+            raise ValueError(f"{side}: invalid compatible revisions")
+        if aliases:
+            provenance["settings"][side + "CompatibleRevisions"] = aliases
     if provenance["sourceEditionId"] == provenance["targetEditionId"]:
         raise ValueError("Source and target must have distinct edition IDs")
 
