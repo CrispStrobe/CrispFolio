@@ -168,7 +168,9 @@ Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently claimed — open lanes below)* | — | — | — |
+| **DH-42** | In progress | Passim multi-sequence cluster alignment, overlap-density community clustering, chronological ordering & guarded AI triage (`forbidsAiDocumentation`) | `packages/folio_core/lib/src/text_reuse.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/reuse_page.dart`, tests |
+| **DH-43** | In progress | Loopback-only `folio serve-data` R/Python live data bridge (`crispfolio.R`/`crispfolio.py`) & Zenodo-ready Methods Appendix exporter (`folio appendix` / GUI) | `packages/folio_core/lib/src/methods_appendix.dart`, `packages/folio_tools/lib/src/data_server_io.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `packages/folio_tools/lib/src/cli.dart`, `app/lib/pages/console_page.dart`, `app/lib/pages/statistics_page.dart`, tests |
+| **DH-44** | In progress | Cross-linked visual brushing (CA/keywords → Word Sketch/KWIC/Reader), OCR-share uncertainty warnings, & hexameter/arūḍ prosody `.folio-layer` CQL overlays | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_core/lib/src/scansion.dart`, `packages/folio_core/lib/src/arabic_arud.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart`, `app/lib/pages/reuse_page.dart`, tests |
 
 #### Open Lanes
 - [ ] **DH-40 (P1) Persistent Multi-Pack Sidecar Indexes & Background Worker Execution:** Add incremental disk/mmap sidecar indexes (`.folio-cidx` inverted postings with decomposed UD `feat.*` columns, `.folio-ridx` character & word winnowing shingles, `.folio-ann` HNSW vectors) managed by `LibraryIndexManager`; move heavy DH computations off the Flutter UI thread into `worker.dart` with streaming progress and cancellation.
