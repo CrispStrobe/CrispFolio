@@ -124,10 +124,17 @@ void main() {
     expect(find.textContaining('matches'), findsOneWidget);
 
     // Inline Group-by aggregation
+    await tester.ensureVisible(find.text('No grouping'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('No grouping'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Group: @type').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('Aggregation by @type'),
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.textContaining('Aggregation by @type'), findsOneWidget);
     expect(find.text('Copy counts TSV'), findsOneWidget);
 
@@ -158,5 +165,75 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(aiUnreviewedProvenance), findsOneWidget);
     expect(find.textContaining('Sample AI overview.'), findsOneWidget);
+  });
+
+  testWidgets('CorpusGraphPage supports opt-in Doc4CF enrichment and enforces AI licence guard', (
+    tester,
+  ) async {
+    final pack = _samplePack();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CorpusGraphPage(
+          pack: pack,
+          llmCall: (system, user) async => '''
+{
+  "overview": "Live AI overview of Genesis Graph Demo.",
+  "featureExplanations": { "typ": "Clause grammatical type code." },
+  "disambiguationNotes": ["Clauses may cross verse boundaries."],
+  "queryRecipes": [
+    { "title": "All verbs in WayX", "query": "clause typ=WayX\\n  word sp=verb" },
+    { "title": "Hallucinated feature", "query": "word nonexistent=foo" }
+  ]
+}''',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Corpus Docs'));
+    await tester.pumpAndSettle();
+    expect(find.text('Measured offline schema'), findsOneWidget);
+    expect(find.text('Enrich with AI docs'), findsOneWidget);
+
+    await tester.tap(find.text('Enrich with AI docs'));
+    await tester.pumpAndSettle();
+    expect(find.text(aiUnreviewedProvenance), findsOneWidget);
+    expect(find.textContaining('Live AI overview of Genesis Graph Demo.'), findsOneWidget);
+    expect(find.textContaining('Hallucinated feature'), findsOneWidget);
+
+    // Verified AI recipe is now surfaced directly in Structural Query tab
+    await tester.tap(find.text('Structural Query'));
+    await tester.pumpAndSettle();
+    expect(find.text('All verbs in WayX (1)'), findsOneWidget);
+
+    // Edition with no-AI licence guard (e.g. SuttaCentral/Bilara) disables AI enrichment
+    final scPb = PackBuilder(
+      PackInfo(
+        id: 'sc-dn1',
+        title: 'Brahmajāla Sutta',
+        language: 'pi',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'SuttaCentral / Bilara',
+        source: 'https://suttacentral.net/dn1',
+      ),
+    );
+    scPb.passage('dn1:1.1');
+    scPb.token('evaṁ', after: ' ');
+    scPb.token('me', after: ' ');
+    final scPack = Pack.open(scPb.build());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CorpusGraphPage(
+          pack: scPack,
+          llmCall: (_, _) async => throw StateError('must not invoke LLM'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Corpus Docs'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enrich with AI docs'), findsNothing);
+    expect(find.text('AI documentation disabled by edition licence'), findsOneWidget);
   });
 }

@@ -21,6 +21,9 @@ const german = {
   "Pages": "Seiten",
   'Attach annotation layer (.folio-layer)': 'Annotationsebene hinzufügen (.folio-layer)',
   'Detach {0}?': '{0} lösen?',
+  'Enrich with AI docs': 'Mit KI-Dokumentation anreichern',
+  'AI documentation disabled by edition licence':
+      'KI-Dokumentation durch die Lizenz dieser Ausgabe gesperrt',
   "Date event": "Datumsereignis",
   "Birth year": "Geburtsjahr",
   "Death year": "Todesjahr",

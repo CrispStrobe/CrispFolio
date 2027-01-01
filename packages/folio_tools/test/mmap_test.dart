@@ -176,5 +176,95 @@ void main() {
         expect(layers, contains(linkLayer('src-grc')));
       },
     );
+
+    test('CLI imports .tf directories, --graph TEI, and Text-Fabric mod= overlays', () async {
+      final dir = Directory.systemTemp.createTempSync('folio_tf_cli_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final lib = FolderLibrary(Directory('${dir.path}/lib'));
+
+      // 1. Write a real .tf directory and import it via `folio import <dir>`
+      final tfDir = Directory('${dir.path}/sample_bhsa')..createSync();
+      File(
+        '${tfDir.path}/otype.tf',
+      ).writeAsStringSync('@node\n@valueType=str\n\n1-2\tword\n3\tclause\n');
+      File('${tfDir.path}/oslots.tf').writeAsStringSync('@edge\n\n3\t1-2\n');
+      File(
+        '${tfDir.path}/otext.tf',
+      ).writeAsStringSync('@config\n@fmt:text-orig-full={text}{trailer}\n\n');
+      File(
+        '${tfDir.path}/text.tf',
+      ).writeAsStringSync('@node\n@valueType=str\n\n1\tבראשית\n2\tברא\n');
+      File('${tfDir.path}/trailer.tf').writeAsStringSync('@node\n@valueType=str\n\n1\t \n2\t \n');
+      File('${tfDir.path}/sp.tf').writeAsStringSync('@node\n@valueType=str\n\n1\tsubs\n2\tverb\n');
+      expect(
+        await runCli(['import', tfDir.path, '--language=hbo', '--licence=CC0-1.0'], library: lib),
+        0,
+      );
+      final imported = await lib.open('sample-bhsa');
+      expect(CorpusGraph.of(imported).isNative, isTrue);
+      expect(imported.tokenCount, 2);
+
+      // 2. Compile an external .tf module directory into a stand-off overlay via `folio import-overlay`
+      final modDir = Directory('${dir.path}/phono_mod')..createSync();
+      File(
+        '${modDir.path}/phono.tf',
+      ).writeAsStringSync('@node\n@valueType=str\n\n1\tbereshit\n2\tbara\n');
+      final outLayer = File('${dir.path}/phono.folio-layer');
+      expect(
+        await runCli([
+          'import-overlay',
+          'sample-bhsa',
+          modDir.path,
+          '--id=phono',
+          '--title=Phonology Module',
+          '--licence=CC-BY-SA-4.0',
+          '--attribution=Phonology Team',
+          '--out=${outLayer.path}',
+        ], library: lib),
+        0,
+      );
+      expect(outLayer.existsSync(), isTrue);
+      expect(
+        await runCli([
+          'import-overlay',
+          'sample-bhsa',
+          modDir.path,
+          '--id=phono',
+          '--title=Phonology Module',
+          '--licence=CC-BY-SA-4.0',
+          '--attribution=Phonology Team',
+        ], library: lib),
+        0,
+      );
+      final attached = await lib.overlaysOf('sample-bhsa');
+      expect(attached, hasLength(1));
+      expect(attached.single.info.id, 'phono');
+      expect(attached.single.info.licence.id, 'CC-BY-SA-4.0');
+      final graph = CorpusGraph.of(imported, overlays: attached);
+      expect(graph.featureValue('phono', 1), 'bara');
+
+      // 3. Import TEI XML with --graph to preserve native corpus graph sections
+      final teiFile = File('${dir.path}/witness.xml')
+        ..writeAsStringSync(
+          '<TEI xmlns="http://www.tei-c.org/ns/1.0">'
+          '<teiHeader><fileDesc><titleStmt><title>W</title></titleStmt></fileDesc></teiHeader>'
+          '<text><body><div type="chapter" n="1"><p><pb n="2v"/>Alpha beta</p></div></body></text>'
+          '</TEI>',
+        );
+      expect(
+        await runCli([
+          'import',
+          '--graph',
+          teiFile.path,
+          '--id=w-graph',
+          '--language=en',
+          '--licence=CC0-1.0',
+        ], library: lib),
+        0,
+      );
+      final wPack = await lib.open('w-graph');
+      expect(CorpusGraph.of(wPack).isNative, isTrue);
+      expect(CorpusGraph.of(wPack).nodeTypes, contains('page'));
+    });
   });
 }
