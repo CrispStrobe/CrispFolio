@@ -11,6 +11,8 @@ const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c51ade6f9c661167f0f2b4def5e4c0e071cacdda/packs';
+const _dehkhodaFullPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _senPacks =
@@ -815,6 +817,35 @@ final _dehkhodaFaEn = CatalogueEntry.made(
   ),
   madeAt: _dehkhodaPacks,
   madeSha256: '0936439f08c6baf99661979e4de7ad1881c618e1732181cccd317380a847ed60',
+);
+
+
+final _dehkhodaFa = CatalogueEntry.made(
+  256.5,
+  () => PackInfo(
+    id: 'dehkhoda-fa',
+    title: 'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)',
+    author: 'Ali-Akbar Dehkhoda and collaborators',
+    edition: 'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries',
+    language: 'fa',
+    licence: Licence.parse('CC0-1.0'),
+    attribution:
+        'Ali-Akbar Dehkhoda, Loghatnameh (Dehkhoda Dictionary). Scraped release by '
+        'DehkhodaProject/DehkhodaProject 1.0, released under CC0 1.0 '
+        '(https://github.com/DehkhodaProject/DehkhodaProject). Converted by CrispFolio '
+        'without the original website navigation or footnotes (which the source never '
+        'published). Check the print dictionary before quoting.',
+    source: 'https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0',
+    revision: 'release 1.0 · dehkhoda.zip · 343,308 extracted entries (514 malformed/empty files and 506 printed entries absent)',
+    references: 'lexicon',
+    notes: const [
+      'Full Persian–Persian Dehkhoda from the CC0 DehkhodaProject release; separate from the AI-assisted Maani Persian–English subset.',
+      'Output of the original University of Tehran website scrape: 506 printed entries and footnotes are absent; 514 malformed/empty source files were skipped; poetry line breaks are joined in the clean text. Search and definitions are marked needs_review.',
+      'Raw release ZIP, derived JSONL.gz and metadata are mirrored under lexicons/a/dehkhoda-fa/.',
+    ],
+  ),
+  madeAt: _dehkhodaFullPacks,
+  madeSha256: '2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed',
 );
 
 final _freeDictAraEng = CatalogueEntry.made(

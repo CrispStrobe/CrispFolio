@@ -219,6 +219,7 @@ void main() {
     expect(ids(_info('fa'), AidKind.dictionary), [
       'wikt-fa',
       'dehkhoda-fa-en',
+      'dehkhoda-fa',
       'steingass-1892-ocr',
       'sen-1841-ocr',
       'barb-1886-ocr',

@@ -627,6 +627,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wahrmund1887ArDeOcr,
   _wiktionary(6, 'wikt-fa', 'fa', 'Persian', madeAt: _wiktionaryPacks),
   _dehkhodaFaEn,
+  _dehkhodaFa,
   _steingass1892Ocr,
   _sen1841Ocr,
   _barb1886Ocr,

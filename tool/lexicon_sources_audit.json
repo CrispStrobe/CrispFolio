@@ -1593,6 +1593,26 @@
       "pack_sha256": "2537681f7a153574892f966c5016444fc4f3387d3daa1bd897ca2428aa9bea0f",
       "catalogue_id": "forcellini-1828",
       "articles": 35832
+    },
+    {
+      "id": "dehkhoda-fa",
+      "direction": "fa->fa",
+      "format": "DehkhodaProject release ZIP -> compressed JSONL -> folio pack",
+      "source": "https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0",
+      "licence": "CC0-1.0",
+      "tier": "A",
+      "status": "integrated",
+      "entries": 343308,
+      "skipped_malformed": 514,
+      "notes": "Full Persian-Persian Dehkhoda from CC0 DehkhodaProject release 1.0; 506 printed entries and footnotes absent; poetry line breaks joined; search/definitions marked needs_review. Separate from AI-assisted Maani Persian-English subset.",
+      "hf_revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
+      "hf_path": "lexicons/a/dehkhoda-fa/",
+      "pack_revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
+      "pack_path": "packs/dehkhoda-fa.folio.gz",
+      "pack_bytes": 256519840,
+      "pack_sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed",
+      "catalogue_id": "dehkhoda-fa",
+      "articles": 343308
     }
   ],
   "held_or_unclear": [

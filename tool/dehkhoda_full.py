@@ -78,6 +78,7 @@ def parse_article(html: str) -> tuple[str, str]:
 
 def convert(source: Path, output: Path) -> int:
     count = 0
+    skipped = 0
     with zipfile.ZipFile(source) as archive, gzip.GzipFile(
         filename=str(output), mode="wb", compresslevel=9, mtime=0
     ) as out:
@@ -92,7 +93,11 @@ def convert(source: Path, output: Path) -> int:
                 html = archive.read(info).decode("utf-8")
             except UnicodeDecodeError:
                 html = archive.read(info).decode("utf-8", "replace")
-            head, text = parse_article(html)
+            try:
+                head, text = parse_article(html)
+            except ValueError:
+                skipped += 1
+                continue
             row = {
                 "id": f"{bucket}.{article_id}",
                 "source_file": f"{bucket}/{article_id}",
@@ -103,6 +108,7 @@ def convert(source: Path, output: Path) -> int:
             count += 1
     if count == 0:
         raise ValueError("No Dehkhoda articles found in archive")
+    print(f"skipped {skipped} malformed/empty articles", flush=True)
     return count
 
 

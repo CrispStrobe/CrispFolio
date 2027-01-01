@@ -948,6 +948,27 @@
           "sha256": "6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1"
         }
       ]
+    },
+    {
+      "revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
+      "note": "Published full Persian-Persian Dehkhoda dictionary from CC0 DehkhodaProject release 1.0, with raw ZIP, derived JSONL.gz, metadata and catalogued pack.",
+      "files": [
+        {
+          "path": "lexicons/a/dehkhoda-fa/dehkhoda.zip",
+          "bytes": 255433034,
+          "sha256": "f4085fa6cc40ad15fe2a0e019983715774311bf6d8e371001532bb40d6b48663"
+        },
+        {
+          "path": "lexicons/a/dehkhoda-fa/dehkhoda-fa.jsonl.gz",
+          "bytes": 63057963,
+          "sha256": "e2c98aeb037bf27f1ef9dae94bee6c747d736f2ca9f72f743d68052bfbecf335"
+        },
+        {
+          "path": "packs/dehkhoda-fa.folio.gz",
+          "bytes": 256519840,
+          "sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed"
+        }
+      ]
     }
   ]
 }
