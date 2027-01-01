@@ -561,4 +561,40 @@ const frenchTitles = {
   '1887 · Ionian University OCR/TEI, PTA': '1887 · OCR/TEI de l’université ionienne, PTA',
   'Sedra Syriac Lexicon': 'Lexique syriaque Sedra',
   'Sedra V · release 5.0 (2026)': 'Sedra V · version 5.0 (2026)',
+  'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)':
+      'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)',
+  'Leipzig 1749 · CAMENA TEI (CC BY-SA 4.0) · 56,650 entries':
+      'Leipzig 1749 · CAMENA TEI (CC BY-SA 4.0) · 56 650 entrées',
+  'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)':
+      'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)',
+  'Leipzig & Helmstedt 1744 · CAMENA TEI (CC BY-SA 4.0) · 7,440 entries':
+      'Leipzig et Helmstedt 1744 · CAMENA TEI (CC BY-SA 4.0) · 7 440 entrées',
+  'Nomenclator octilinguis (Hadrianus Junius, 1606)':
+      'Nomenclator octilinguis (Hadrianus Junius, 1606)',
+  'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 12,009 entries':
+      'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 12 009 entrées',
+  'Orthographia Latini Sermonis Vetus et Nova · Vol. 2 (Dausque, 1677)':
+      'Orthographia Latini Sermonis Vetus et Nova · t. 2 (Dausque, 1677)',
+  'Paris 1677 · CAMENA TEI (CC BY-SA 4.0) · 3,500 entries':
+      'Paris 1677 · CAMENA TEI (CC BY-SA 4.0) · 3 500 entrées',
+  'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)':
+      'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)',
+  'Altdorf 1664 · CAMENA TEI (CC BY-SA 4.0) · 744 entries':
+      'Altdorf 1664 · CAMENA TEI (CC BY-SA 4.0) · 744 entrées',
+  'Lexicon Iuridicum Iuris Caesarei simul et Canonici · A–T excerpts (Kahl, 1612)':
+      'Lexicon Iuridicum Iuris Caesarei simul et Canonici · extraits A–T (Kahl, 1612)',
+  'Geneva 1612 · CAMENA TEI A–T excerpts (CC BY-SA 4.0) · 25,856 entries':
+      'Genève 1612 · CAMENA TEI extraits A–T (CC BY-SA 4.0) · 25 856 entrées',
+  'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)':
+      'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)',
+  'Leiden 1698 · Nomenclator index only, CAMENA TEI (CC BY-SA 4.0) · 18,148 entries':
+      'Leyde 1698 · index Nomenclator seul, CAMENA TEI (CC BY-SA 4.0) · 18 148 entrées',
+  'Glossarium Mediae et Infimae Latinitatis · 1710 partial excerpts (Du Cange / CAMENA)':
+      'Glossarium Mediae et Infimae Latinitatis · extraits partiels 1710 (Du Cange / CAMENA)',
+  'Frankfurt 1710 · CAMENA TEI partial excerpts (CC BY-SA 4.0) · 21,416 entries':
+      'Francfort 1710 · CAMENA TEI extraits partiels (CC BY-SA 4.0) · 21 416 entrées',
+  'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, needs review)':
+      'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, à réviser)',
+  'Venice 1736–1740 (6 vols., A–Z) · IA PDM 1.0 OCR, 19,429 candidate entries':
+      'Venise 1736–1740 (6 vol., A–Z) · IA PDM 1.0 OCR, 19 429 entrées candidates',
 };
