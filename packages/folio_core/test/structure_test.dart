@@ -192,4 +192,20 @@ void main() {
     expect(() => Query.parse('[pos="NOUN"'), throwsFormatException);
     expect(() => Query.parse('[pos="NOUN"]{3,1}'), throwsFormatException);
   });
+
+  test(
+    'crossTabulateStructure computes 2D contingency, chi-square, residuals & exports (DH-34)',
+    () {
+      final ct = crossTabulateStructure([pack], tag: 'cit', rowBy: 'bibl/@corresp', colBy: 'part');
+      expect(ct.grandTotal, 3);
+      expect(ct.rows, containsAll(['JHN.1.1', 'PLATO.TIM.29']));
+      expect(ct.cols, containsAll(['1', '2']));
+      expect(ct.degreesOfFreedom, 1);
+      expect(ct.chiSquare, greaterThanOrEqualTo(0));
+      expect(ct.cramersV, inInclusiveRange(0.0, 1.0));
+      expect(ct.toCsv(), contains('"JHN.1.1"'));
+      expect(ct.toMarkdown(), contains('| bibl/@corresp \\ part |'));
+      expect(ct.toContingencyMap()['JHN.1.1'], isNotEmpty);
+    },
+  );
 }

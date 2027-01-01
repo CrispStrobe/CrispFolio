@@ -342,6 +342,20 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Du Cange', 'DuCange', 'Glossarium'],
   ),
   HistoricalDictionaryEdition(
+    id: 'sedra-syriac',
+    title: 'Sedra Syriac Lexicon',
+    author: 'George A. Kiraz & James Bennett (eds.)',
+    edition: 'Sedra V · release 5.0 (Beth Mardutho, 2026)',
+    publicationYear: '2026',
+    sourceLanguage: 'syc',
+    targetLanguage: 'en',
+    licence: 'CC-BY-NC-4.0',
+    attribution:
+        'Sedra, edited by George A. Kiraz and James Bennett. Beth Mardutho: The Syriac Institute. Data release 5.0 (2026). CC BY-NC 4.0.',
+    sourceUrl: 'https://sedra.bethmardutho.org/releases/v5.0/',
+    aliases: ['SEDRA', 'Sedra V', 'Sedra Syriac'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'whitaker-la',
     title: "Whitaker's WORDS",
     author: 'William A. Whitaker',
@@ -536,6 +550,58 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     attribution: 'Jacob & Wilhelm Grimm, Deutsches Wörterbuch (1854–1961), Wörterbuchnetz Trier',
     sourceUrl: 'https://woerterbuchnetz.de/?sigle=DWB',
     aliases: ['Grimm', 'DWB', 'Deutsches Wörterbuch'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'redhouse-ota-en',
+    title: 'A Turkish and English Lexicon',
+    author: 'Sir James W. Redhouse',
+    edition: 'Constantinople: A. H. Boyajian / London: Henry Frowde, 1890',
+    publicationYear: '1890',
+    sourceLanguage: 'ota',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Sir James W. Redhouse (1890), Internet Archive public domain scan/OCR',
+    sourceUrl: 'https://archive.org/details/turkishenglishle00redhuoft',
+    aliases: ['Redhouse', 'Redhouse 1890', 'Redhouse Turkish'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'ingerslev-la-de',
+    title: 'Lateinisch-deutsches Schul-Wörterbuch',
+    author: 'Christian Frederik Ingerslev',
+    edition: 'Braunschweig: Friedrich Vieweg und Sohn, 1855',
+    publicationYear: '1855',
+    sourceLanguage: 'la',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'C. F. Ingerslev (1855), public domain scan/OCR',
+    sourceUrl: 'https://archive.org/details/lateinischdeutsc00inge',
+    aliases: ['Ingerslev', 'Ingerslev 1855'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'doederlein-la',
+    title: 'Lateinische Synonyme und Etymologieen',
+    author: 'Ludwig von Döderlein',
+    edition: 'Leipzig: Friedrich Christian Wilhelm Vogel, 1826–1839',
+    publicationYear: '1826',
+    sourceLanguage: 'la',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Ludwig von Döderlein (1826–1839), public domain',
+    sourceUrl: 'https://archive.org/details/lateinischesynon01doduoft',
+    aliases: ['Döderlein', 'Doederlein', 'Döderlein Synonyme'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'strongs-greek',
+    title: 'Strong’s Greek Dictionary of the New Testament',
+    author: 'James Strong',
+    edition: 'New York: Hunt & Eaton, 1890 (Open Scriptures XML 1.4)',
+    publicationYear: '1890',
+    sourceLanguage: 'grc',
+    targetLanguage: 'en',
+    licence: 'CC0-1.0',
+    attribution: 'James Strong (1890), XML by Ulrik Petersen (Open Scriptures), public domain',
+    sourceUrl: 'https://github.com/openscriptures/strongs',
+    aliases: ['Strongs Greek', 'Strong Greek', 'G1-G5624'],
   ),
 ];
 
@@ -903,6 +969,23 @@ const Map<String, String> _citationWorkAbbreviations = {
   'kpv': 'work:kant/kritik-der-praktischen-vernunft',
   'ku': 'work:kant/kritik-der-urteilskraft',
   'wdl': 'work:hegel/wissenschaft-der-logik',
+  'gal. nat. fac.': 'work:galen/on-the-natural-faculties',
+  'biruni ind.': 'work:al-biruni/india',
+  'suhr. ishraq': 'work:suhrawardi/hikmat-al-ishraq',
+  'sadra asfar': 'work:mulla-sadra/al-asfar-al-arbaa',
+  'ibn arabi fusus': 'work:ibn-arabi/fusus-al-hikam',
+  'khaldun muq.': 'work:ibn-khaldun/muqaddima',
+  'scotus ord.': 'work:john-duns-scotus/ordinatio',
+  'ockham sl': 'work:william-of-ockham/summa-logicae',
+  'cusa doct. ign.': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'spinoza eth.': 'work:spinoza/ethica',
+  'spinoza ttp': 'work:spinoza/tractatus-theologico-politicus',
+  'leibniz mon.': 'work:leibniz/monadologie',
+  'leibniz theod.': 'work:leibniz/theodicee',
+  'hobbes lev.': 'work:thomas-hobbes/leviathan',
+  'locke ess.': 'work:john-locke/essay-concerning-human-understanding',
+  'hume tr.': 'work:david-hume/treatise-of-human-nature',
+  'rousseau cs': 'work:rousseau/social-contract',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
@@ -937,4 +1020,47 @@ List<HistoricalDictionaryCitation> extractInlineDictionaryCitations(
     out.add(HistoricalDictionaryCitation(work: work, ref: ref, edition: edition));
   }
   return out;
+}
+
+String _dictTsvCell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Exports registered [dictionaries] metadata as UTF-8 TSV (`SCH-08`).
+String exportHistoricalDictionariesTsv(List<HistoricalDictionaryEdition> dictionaries) {
+  final out = StringBuffer(
+    'id\ttitle\tauthor\tyear\tsource_language\ttarget_language\tlicence\tedition\tsource_url\n',
+  );
+  for (final d in dictionaries) {
+    out.writeln(
+      [
+        _dictTsvCell(d.id),
+        _dictTsvCell(d.title),
+        _dictTsvCell(d.author),
+        _dictTsvCell(d.publicationYear),
+        _dictTsvCell(d.sourceLanguage),
+        _dictTsvCell(d.targetLanguage),
+        _dictTsvCell(d.licence),
+        _dictTsvCell(d.edition),
+        _dictTsvCell(d.sourceUrl),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Exports extracted or parsed dictionary [citations] with resolved canonical
+/// `SCH-04` work IDs as UTF-8 TSV (`SCH-08 × SCH-04`).
+String exportResolvedCitationsTsv(List<HistoricalDictionaryCitation> citations) {
+  final out = StringBuffer('work\tref\tresolved_work_id\tquote\tedition\n');
+  for (final c in citations) {
+    out.writeln(
+      [
+        _dictTsvCell(c.work),
+        _dictTsvCell(c.ref),
+        _dictTsvCell(resolveCitationWorkId(c) ?? ''),
+        _dictTsvCell(c.quote),
+        _dictTsvCell(c.edition),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
 }

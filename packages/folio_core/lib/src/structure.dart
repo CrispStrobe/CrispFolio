@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'pack.dart';
 
 /// Annotation type used for preserved TEI structural spans inside a [Pack].
@@ -488,5 +490,261 @@ StructureAggregateResult aggregateStructure(
     distinctGroups: counts.length,
     unmatchedGroup: unmatchedGroup,
     buckets: buckets,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 2D TEI Structural Cross-Tabulation, Chi-Square & Residuals (DH-34)
+// ---------------------------------------------------------------------------
+
+/// 2D contingency table crossing two TEI structural axes (e.g. `bibl/@corresp`
+/// × `part` or `@who` × `@type`), with Pearson $\chi^2$, Cramér's $V$, and
+/// standardized Pearson residuals (`BaseX` / `TXM` parity, `DH-34`).
+class StructureCrossTab {
+  const StructureCrossTab({
+    required this.selector,
+    required this.rowBy,
+    required this.colBy,
+    required this.rows,
+    required this.cols,
+    required this.counts,
+    required this.rowTotals,
+    required this.colTotals,
+    required this.grandTotal,
+    required this.chiSquare,
+    required this.degreesOfFreedom,
+    required this.cramersV,
+    required this.residuals,
+  });
+
+  final String selector;
+  final String rowBy;
+  final String colBy;
+  final List<String> rows;
+  final List<String> cols;
+  final List<List<int>> counts;
+  final List<int> rowTotals;
+  final List<int> colTotals;
+  final int grandTotal;
+  final double chiSquare;
+  final int degreesOfFreedom;
+  final double cramersV;
+
+  /// Standardized Pearson residuals `(O - E) / sqrt(E)` for every cell.
+  final List<List<double>> residuals;
+
+  /// Returns a contingency map compatible with `correspondenceAnalysis(...)`.
+  Map<String, Map<String, int>> toContingencyMap() => {
+    for (var r = 0; r < rows.length; r++)
+      rows[r]: {for (var c = 0; c < cols.length; c++) cols[c]: counts[r][c]},
+  };
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer()
+      ..writeln([q('$rowBy \\ $colBy'), ...cols.map(q), '"total"'].join(','));
+    for (var r = 0; r < rows.length; r++) {
+      out.writeln([q(rows[r]), ...counts[r].map((n) => '$n'), '${rowTotals[r]}'].join(','));
+    }
+    out.writeln(['"total"', ...colTotals.map((n) => '$n'), '$grandTotal'].join(','));
+    return out.toString();
+  }
+
+  String toMarkdown() {
+    final out = StringBuffer()
+      ..writeln('| $rowBy \\ $colBy | ${cols.join(' | ')} | Total |')
+      ..writeln('|---|${cols.map((_) => '---:').join('|')}|---:|');
+    for (var r = 0; r < rows.length; r++) {
+      out.writeln('| ${rows[r]} | ${counts[r].join(' | ')} | ${rowTotals[r]} |');
+    }
+    out.writeln('| **Total** | ${colTotals.join(' | ')} | **$grandTotal** |');
+    return out.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'selector': selector,
+    'row_by': rowBy,
+    'col_by': colBy,
+    'rows': rows,
+    'cols': cols,
+    'counts': counts,
+    'row_totals': rowTotals,
+    'col_totals': colTotals,
+    'grand_total': grandTotal,
+    'chi_square': double.parse(chiSquare.toStringAsFixed(4)),
+    'df': degreesOfFreedom,
+    'cramers_v': double.parse(cramersV.toStringAsFixed(4)),
+    'residuals': [
+      for (final row in residuals) [for (final v in row) double.parse(v.toStringAsFixed(3))],
+    ],
+  };
+}
+
+({StructureSelector? child, String? attr, String mode}) _parseGroupExpr(String expr) {
+  final effective = expr.trim().isEmpty ? 'tag' : expr.trim();
+  final slash = effective.lastIndexOf('/');
+  if (slash >= 0) {
+    final prefix = effective.substring(0, slash).trim();
+    final leaf = effective.substring(slash + 1).trim();
+    if (prefix.isEmpty || leaf.isEmpty) {
+      throw FormatException('Invalid group-by expression "$effective"');
+    }
+    final child = StructureSelector.parse(prefix);
+    if (leaf.startsWith('@')) {
+      final attr = leaf.substring(1);
+      if (attr.isEmpty) throw FormatException('Missing attribute name in "$effective"');
+      return (child: child, attr: attr, mode: 'attr');
+    }
+    if (leaf == 'text' || leaf == 'tag') {
+      return (child: child, attr: null, mode: leaf);
+    }
+    throw FormatException('Unsupported group-by leaf "$leaf" in "$effective"');
+  }
+  if (effective.startsWith('@')) {
+    final attr = effective.substring(1);
+    if (attr.isEmpty) throw FormatException('Missing attribute name in "$effective"');
+    return (child: null, attr: attr, mode: 'attr');
+  }
+  if (const {'tag', 'text', 'part', 'ref', 'pack'}.contains(effective)) {
+    return (child: null, attr: null, mode: effective);
+  }
+  throw FormatException(
+    'Unsupported group-by "$effective". Use tag, text, part, ref, pack, @attr, or child/@attr.',
+  );
+}
+
+List<String> _extractGroupKeys(
+  Pack pack,
+  StructureIndex index,
+  StructureSpan span,
+  ({StructureSelector? child, String? attr, String mode}) parsed,
+) {
+  String? single(StructureSpan target) {
+    switch (parsed.mode) {
+      case 'tag':
+        return target.tag;
+      case 'text':
+        return target.textIn(pack);
+      case 'part':
+        final p = target.passageIn(pack);
+        return p < pack.passageCount ? pack.partOf(p) : '';
+      case 'ref':
+        final p = target.passageIn(pack);
+        return p < pack.passageCount ? pack.refs[p] : '';
+      case 'pack':
+        return pack.info.id;
+      case 'attr':
+        return target[parsed.attr!]?.trim();
+    }
+    return null;
+  }
+
+  if (parsed.child == null) {
+    final v = single(span);
+    return (v == null || v.isEmpty) ? const [] : [v];
+  }
+  final out = <String>[];
+  for (final c in index.descendantsOf(span, selector: parsed.child!)) {
+    final v = single(c);
+    if (v != null && v.isNotEmpty) out.add(v);
+  }
+  return out;
+}
+
+/// Cross-tabulates TEI structural spans matching [tag] across [packs] by
+/// [rowBy] and [colBy], computing Pearson $\chi^2$, degrees of freedom,
+/// Cramér's $V$, and standardized Pearson residuals (`DH-34`).
+StructureCrossTab crossTabulateStructure(
+  List<Pack> packs, {
+  String tag = '*',
+  required String rowBy,
+  required String colBy,
+  int maxRows = 30,
+  int maxCols = 20,
+}) {
+  final selector = StructureSelector.parse(tag);
+  final rowExpr = _parseGroupExpr(rowBy);
+  final colExpr = _parseGroupExpr(colBy);
+
+  final cellMap = <String, Map<String, int>>{};
+  final rowFreq = <String, int>{};
+  final colFreq = <String, int>{};
+
+  for (final pack in packs) {
+    final index = StructureIndex.of(pack);
+    for (final span in index.match(selector)) {
+      final rKeys = _extractGroupKeys(pack, index, span, rowExpr);
+      final cKeys = _extractGroupKeys(pack, index, span, colExpr);
+      for (final rk in rKeys) {
+        for (final ck in cKeys) {
+          final row = cellMap.putIfAbsent(rk, () => {});
+          row[ck] = (row[ck] ?? 0) + 1;
+          rowFreq[rk] = (rowFreq[rk] ?? 0) + 1;
+          colFreq[ck] = (colFreq[ck] ?? 0) + 1;
+        }
+      }
+    }
+  }
+
+  final rows = rowFreq.keys.toList()
+    ..sort((a, b) {
+      final c = rowFreq[b]!.compareTo(rowFreq[a]!);
+      return c != 0 ? c : a.compareTo(b);
+    });
+  final cols = colFreq.keys.toList()
+    ..sort((a, b) {
+      final c = colFreq[b]!.compareTo(colFreq[a]!);
+      return c != 0 ? c : a.compareTo(b);
+    });
+  final keptRows = rows.take(maxRows.clamp(1, 200)).toList();
+  final keptCols = cols.take(maxCols.clamp(1, 100)).toList();
+
+  final counts = [
+    for (final rk in keptRows) [for (final ck in keptCols) cellMap[rk]?[ck] ?? 0],
+  ];
+  final rowTotals = [for (final row in counts) row.fold<int>(0, (s, n) => s + n)];
+  final colTotals = [
+    for (var c = 0; c < keptCols.length; c++)
+      [for (var r = 0; r < keptRows.length; r++) counts[r][c]].fold<int>(0, (s, n) => s + n),
+  ];
+  final grandTotal = rowTotals.fold<int>(0, (s, n) => s + n);
+
+  var chiSq = 0.0;
+  final residuals = List.generate(
+    keptRows.length,
+    (_) => List<double>.filled(keptCols.length, 0.0),
+  );
+  if (grandTotal > 0) {
+    for (var r = 0; r < keptRows.length; r++) {
+      for (var c = 0; c < keptCols.length; c++) {
+        final expected = (rowTotals[r] * colTotals[c]) / grandTotal;
+        if (expected > 0) {
+          final diff = counts[r][c] - expected;
+          chiSq += (diff * diff) / expected;
+          residuals[r][c] = diff / math.sqrt(expected);
+        }
+      }
+    }
+  }
+  final df = math.max(0, (keptRows.length - 1) * (keptCols.length - 1));
+  final minDim = math.min(keptRows.length - 1, keptCols.length - 1);
+  final cramersV = (grandTotal > 0 && minDim > 0)
+      ? math.sqrt((chiSq / (grandTotal * minDim)).clamp(0.0, 1.0))
+      : 0.0;
+
+  return StructureCrossTab(
+    selector: tag,
+    rowBy: rowBy.trim(),
+    colBy: colBy.trim(),
+    rows: keptRows,
+    cols: keptCols,
+    counts: counts,
+    rowTotals: rowTotals,
+    colTotals: colTotals,
+    grandTotal: grandTotal,
+    chiSquare: chiSq,
+    degreesOfFreedom: df,
+    cramersV: cramersV,
+    residuals: residuals,
   );
 }

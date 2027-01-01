@@ -68,6 +68,8 @@ const frenchMessages = {
   "The source has no readable text": "La source ne contient aucun texte lisible",
   "Unsupported dataset e-text": "Format de texte non pris en charge dans ce jeu de données",
   "Incomplete OpenITI header": "En-tête OpenITI incomplet",
+  "Invalid Sedra table": "Table Sedra invalide",
+  "Invalid Sedra file": "Fichier Sedra invalide",
   "A prophet.": "Un prophète.",
   "Prophecy or prophethood, the office or gift of a prophet.":
       "Prophétie ou mission prophétique, la charge ou le don d’un prophète.",

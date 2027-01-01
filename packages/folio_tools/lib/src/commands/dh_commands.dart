@@ -19,15 +19,17 @@ final List<Command> _dhCommands = [
   _publishCommand,
   _correctTokenCommand,
   _annotateApparatusCommand,
+  _evalUdCommand,
 ];
 
 const _sketchCommand = Command(
   'sketch',
   'word_sketch',
   'Sketch Engine-style Word Sketch for a word or lemma across one or more installed texts. '
-      'Groups collocates by Universal Dependencies grammatical relation (nsubj, obj, amod, obl, '
-      'etc.) ranked by LogDice, or falls back to immediate positional context when syntax layers '
-      'are absent. Set network=yes|dot|graphml to also build a 2-hop #LancsBox collocation network.',
+      'Uses a declarative UD Sketch Grammar (active/passive split, 2-hop obl/nmod+case '
+      'prepositional constructions, symmetric conj), ranks collocates by LogDice, picks '
+      'GDEX-scored illustrative examples, and supports POS/TEI/CorpusGraph scoping, '
+      'diachronic sketches (over_time=yes), and 2-hop collocation networks (network=yes|dot|graphml).',
   [
     Param('text', 'Comma-separated installed text IDs or all', required: true),
     Param('word', 'Target word or lemma', required: true),
@@ -36,6 +38,34 @@ const _sketchCommand = Command(
       'Most partners per grammatical relation, up to 50',
       type: 'integer',
       fallback: 15,
+    ),
+    Param('pos', 'Optional UPOS filter on the target word (e.g. VERB, NOUN, ADJ)', fallback: ''),
+    Param(
+      'structure',
+      'Optional TEI structural scope selector (e.g. quote, cit[type=biblical])',
+      fallback: '',
+    ),
+    Param(
+      'graph_node',
+      'Optional CorpusGraph node selector (e.g. clause, clause[typ=WayX])',
+      fallback: '',
+    ),
+    Param(
+      'grammar',
+      'Optional declarative sketch grammar rules (semicolon- or newline-separated)',
+      fallback: '',
+    ),
+    Param('gdex', 'Pick illustrative examples by GDEX quality score: yes or no', fallback: 'yes'),
+    Param(
+      'over_time',
+      'Compute a Diachronic Word Sketch tracking collocate shifts across texts/slices: yes or no',
+      fallback: 'no',
+    ),
+    Param(
+      'bins',
+      'Sequential slices when over_time=yes on a single text (2..12)',
+      type: 'integer',
+      fallback: 3,
     ),
     Param(
       'network',
@@ -50,14 +80,82 @@ const _sketchCommand = Command(
 Future<Json> _sketch(Library library, Json a) async {
   final word = (a['word'] as String).trim();
   final limit = a['limit'] as int;
+  final pos = (a['pos'] as String).trim();
+  final structure = (a['structure'] as String).trim();
+  final graphNode = (a['graph_node'] as String).trim();
+  final grammarSrc = (a['grammar'] as String).trim();
+  final gdexRaw = (a['gdex'] as String).trim().toLowerCase();
+  final overTimeRaw = (a['over_time'] as String).trim().toLowerCase();
+  final bins = a['bins'] as int;
   final netMode = (a['network'] as String).trim().toLowerCase();
+
   if (word.isEmpty) throw UserError('Expected a target word or lemma');
   if (limit > 50) throw UserError('At most 50 partners per relation');
+  if (bins < 2 || bins > 12) throw UserError('bins must be between 2 and 12');
   if (!const {'no', 'yes', 'dot', 'graphml'}.contains(netMode)) {
     throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
   }
+  final useGdex = gdexRaw != 'no' && gdexRaw != 'false';
+  final overTime = overTimeRaw == 'yes' || overTimeRaw == 'true';
+
+  SketchGrammar? customGrammar;
+  if (grammarSrc.isNotEmpty) {
+    try {
+      customGrammar = parseSketchGrammar(grammarSrc);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+
   final packs = await _resolveTextPacks(library, a['text'] as String);
-  final res = wordSketch(packs, word, limitPerRelation: limit);
+  final res = wordSketch(
+    packs,
+    word,
+    limitPerRelation: limit,
+    pos: pos.isEmpty ? null : pos,
+    structure: structure.isEmpty ? null : structure,
+    graphNode: graphNode.isEmpty ? null : graphNode,
+    grammar: customGrammar,
+    useGdex: useGdex,
+  );
+
+  Json? diachronicJson;
+  if (overTime) {
+    final dia = diachronicWordSketch(
+      packs,
+      word,
+      bins: bins,
+      limitPerRelation: limit,
+      pos: pos.isEmpty ? null : pos,
+      structure: structure.isEmpty ? null : structure,
+      graphNode: graphNode.isEmpty ? null : graphNode,
+      grammar: customGrammar,
+      useGdex: useGdex,
+    );
+    diachronicJson = {
+      'eras': dia.eras,
+      'shifts': [
+        for (final s in dia.shifts)
+          {
+            'relation': s.relation,
+            'word': s.word,
+            'total_count': s.totalCount,
+            'early_log_dice': double.parse(s.earlyLogDice.toStringAsFixed(2)),
+            'late_log_dice': double.parse(s.lateLogDice.toStringAsFixed(2)),
+            'delta_log_dice': double.parse(s.deltaLogDice.toStringAsFixed(2)),
+            'timeline': [
+              for (final pt in s.timeline)
+                {
+                  'era': pt.era,
+                  'count': pt.count,
+                  'log_dice': double.parse(pt.logDice.toStringAsFixed(2)),
+                },
+            ],
+          },
+      ],
+    };
+  }
+
   Json? netJson;
   String? netExport;
   if (netMode != 'no') {
@@ -83,6 +181,11 @@ Future<Json> _sketch(Library library, Json a) async {
     'target': res.target,
     'occurrences': res.totalOccurrences,
     'has_syntax': res.hasSyntax,
+    'grammar': res.grammarName,
+    'gdex': res.usedGdex,
+    if (pos.isNotEmpty) 'pos': pos.toUpperCase(),
+    if (structure.isNotEmpty) 'structure': structure,
+    if (graphNode.isNotEmpty) 'graph_node': graphNode,
     'relations': {
       for (final e in res.relations.entries)
         e.key: [
@@ -92,9 +195,11 @@ Future<Json> _sketch(Library library, Json a) async {
               'count': p.count,
               'log_dice': double.parse(p.logDice.toStringAsFixed(2)),
               'sample_ref': ?p.sampleRef,
+              if (p.sampleText != null) 'sample_text': p.sampleText,
             },
         ],
     },
+    'diachronic': ?diachronicJson,
     'network': ?netJson,
     'network_export': ?netExport,
     'sources': [for (final p in packs) _source(p.info)],
@@ -104,10 +209,13 @@ Future<Json> _sketch(Library library, Json a) async {
 String _showSketch(Json r) {
   if (r['network_export'] case final exported?) return exported as String;
   final rels = (r['relations'] as Map).cast<String, Object?>();
-  final lines = <String>[
-    'Word Sketch for "${r['target']}" (${r['occurrences']} occurrences · '
-        '${r['has_syntax'] == true ? 'dependency relations' : 'positional fallback'})',
+  final meta = <String>[
+    '${r['occurrences']} occurrences',
+    r['has_syntax'] == true ? 'grammar ${r['grammar'] ?? 'ud-default'}' : 'positional fallback',
+    if (r['pos'] != null) 'POS ${r['pos']}',
+    if (r['gdex'] == true) 'GDEX',
   ];
+  final lines = <String>['Word Sketch for "${r['target']}" (${meta.join(' · ')})'];
   for (final e in rels.entries) {
     final partners = (e.value as List).cast<Json>();
     lines.add('  ${e.key}:');
@@ -115,6 +223,19 @@ String _showSketch(Json r) {
       lines.add(
         '    ${'${p['count']}'.padLeft(5)}  ${p['word']}  (LogDice ${p['log_dice']})'
         '${p['sample_ref'] == null ? '' : '  e.g. ${p['sample_ref']}'}',
+      );
+    }
+  }
+  if (r['diachronic'] case final Json dia) {
+    final eras = (dia['eras'] as List).cast<String>();
+    final shifts = (dia['shifts'] as List).cast<Json>();
+    lines.add('  Diachronic shifts across ${eras.join(' -> ')}:');
+    for (final s in shifts.take(15)) {
+      final delta = (s['delta_log_dice'] as num).toDouble();
+      final sign = delta >= 0 ? '+' : '';
+      lines.add(
+        '    ${s['relation']} · ${s['word']}  '
+        '(early ${s['early_log_dice']} -> late ${s['late_log_dice']}, Δ$sign${delta.toStringAsFixed(2)})',
       );
     }
   }
@@ -449,10 +570,21 @@ const _reuseCommand = Command(
       'yes: group overlapping reused passages into transmission clusters',
       fallback: 'yes',
     ),
+    Param(
+      'align',
+      'yes: include word-by-word alignment diff (exact/normalized/substitution/ins/del)',
+      fallback: 'no',
+    ),
+    Param(
+      'promote',
+      'yes: batch-promote matched parallels into target packs\' apparatus fontium',
+      fallback: 'no',
+    ),
     Param('limit', 'Most reuse matches to return, up to 200', type: 'integer', fallback: 30),
   ],
   _reuse,
   _showReuse,
+  stores: true,
 );
 
 Future<Json> _reuse(Library library, Json a) async {
@@ -483,12 +615,19 @@ Future<Json> _reuse(Library library, Json a) async {
     for (final id in ((a['common_source'] as String?) ?? '').split(','))
       if (id.trim().isNotEmpty) id.trim(),
   ];
+  final doAlign = (a['align'] as String).trim().toLowerCase() == 'yes';
+  final doPromote = (a['promote'] as String).trim().toLowerCase() == 'yes';
 
   final primaryPacks = await _resolveTextPacks(library, a['text'] as String);
   final againstSpec = (a['against'] as String?)?.trim();
   final againstPacks = (againstSpec == null || againstSpec.isEmpty)
       ? null
       : await _resolveTextPacks(library, againstSpec);
+  final packById = <String, Pack>{
+    for (final p in primaryPacks) p.info.id: p,
+    if (againstPacks != null)
+      for (final p in againstPacks) p.info.id: p,
+  };
   final recipe = ReuseRecipe(
     mode: mode,
     feature: feature,
@@ -516,13 +655,8 @@ Future<Json> _reuse(Library library, Json a) async {
   final runSemantic = mode == ReuseMode.paraphrase || mode == ReuseMode.all;
   var semanticPacksIndexed = 0;
   if (runSemantic && library is MeaningLibrary) {
-    final allPacks = <String, Pack>{
-      for (final p in primaryPacks) p.info.id: p,
-      if (againstPacks != null)
-        for (final p in againstPacks) p.info.id: p,
-    };
     final vectors = <String, List<EmbeddedPiece>>{};
-    for (final entry in allPacks.entries) {
+    for (final entry in packById.entries) {
       final idx = await openMeaning(library, entry.value);
       if (idx != null && idx.done > 0) {
         vectors[entry.key] = idx.pieceVectors();
@@ -581,10 +715,25 @@ Future<Json> _reuse(Library library, Json a) async {
   matches.sort((x, y) => y.score.compareTo(x.score));
   matches = matches.take(limit).toList();
 
+  var promotedCount = 0;
+  if (doPromote && library is WritableLibrary) {
+    final targetIds = {for (final m in matches) m.targetId};
+    for (final tid in targetIds) {
+      final tPack = packById[tid];
+      if (tPack == null) continue;
+      final res = promoteReuseMatchesToFontium(tPack, matches);
+      if (res.added > 0) {
+        await library.store(res.builder.build());
+        promotedCount += res.added;
+      }
+    }
+  }
+
   final clusters = doCluster ? clusterReuses(matches) : const <ReuseCluster>[];
   return {
     'recipe': recipe.toJson(),
     if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
+    if (doPromote) 'promoted_fontium': promotedCount,
     'matches': [
       for (final m in matches)
         {
@@ -601,6 +750,11 @@ Future<Json> _reuse(Library library, Json a) async {
             'diff': [
               for (final op in m.alignment.take(40))
                 {'op': op.kind.name, 'a': op.source, 'b': op.target},
+            ],
+          if (doAlign && packById[m.sourceId] != null && packById[m.targetId] != null)
+            'alignment': [
+              for (final tok in alignReuseMatch(m, packById[m.sourceId]!, packById[m.targetId]!))
+                {'source': tok.sourceToken, 'target': tok.targetToken, 'kind': tok.kind.name},
             ],
         },
     ],
@@ -743,7 +897,17 @@ const _stemmaCommand = Command(
     Param('graphml', 'Optional CollateX/Stemmaweb GraphML variant graph to analyze directly'),
     Param('method', 'nj, upgma, or splits', fallback: 'splits'),
     Param('ignore_orthographic', 'yes: exclude orthographic-only sites', fallback: 'yes'),
-    Param('export', 'Output view: summary, newick, nexus, or splits-nexus', fallback: 'summary'),
+    Param(
+      'bootstrap',
+      'Optional Felsenstein bootstrap replicates (0..500; e.g. 100 for clade support %)',
+      type: 'integer',
+      fallback: 0,
+    ),
+    Param(
+      'export',
+      'Output view: summary, newick, nexus, splits-nexus, or agreement-csv',
+      fallback: 'summary',
+    ),
   ],
   _stemma,
   _showStemma,
@@ -757,12 +921,18 @@ Future<Json> _stemma(Library library, Json a) async {
   }
   final method = (a['method'] as String).trim().toLowerCase();
   final ignoreOrtho = (a['ignore_orthographic'] as String).trim().toLowerCase() != 'no';
+  final bootReps = a['bootstrap'] as int;
   final export = (a['export'] as String).trim().toLowerCase();
   if (!const {'nj', 'upgma', 'splits'}.contains(method)) {
     throw UserError('Unknown method "$method": use nj, upgma, or splits');
   }
-  if (!const {'summary', 'newick', 'nexus', 'splits-nexus'}.contains(export)) {
-    throw UserError('Unknown export "$export": use summary, newick, nexus, or splits-nexus');
+  if (bootReps < 0 || bootReps > 500) {
+    throw UserError('bootstrap must be between 0 and 500');
+  }
+  if (!const {'summary', 'newick', 'nexus', 'splits-nexus', 'agreement-csv'}.contains(export)) {
+    throw UserError(
+      'Unknown export "$export": use summary, newick, nexus, splits-nexus, or agreement-csv',
+    );
   }
 
   final CharacterMatrix matrix;
@@ -789,11 +959,15 @@ Future<Json> _stemma(Library library, Json a) async {
   final chosenTree = method == 'upgma' ? upgmaTree : njTree;
   final parsimony = matrix.sites.isEmpty ? 0 : fitchParsimonyScore(chosenTree, matrix);
   final net = splitDecomposition(matrix);
+  final boot = bootReps > 0
+      ? bootstrapSupport(matrix, replicates: bootReps, useUpgma: method == 'upgma')
+      : null;
 
   final exported = switch (export) {
-    'newick' => chosenTree.toNewick(),
+    'newick' => boot?.annotatedNewick ?? chosenTree.toNewick(),
     'nexus' => matrix.toNexus(),
     'splits-nexus' => net.toNexusSplits(),
+    'agreement-csv' => witnessAgreementCsv(matrix),
     _ => null,
   };
 
@@ -802,7 +976,7 @@ Future<Json> _stemma(Library library, Json a) async {
     'export': export,
     'witnesses': matrix.witnesses,
     'informative_sites': matrix.sites.length,
-    'newick': chosenTree.toNewick(),
+    'newick': boot?.annotatedNewick ?? chosenTree.toNewick(),
     'fitch_parsimony': parsimony,
     'incompatible_splits': net.incompatiblePairs,
     'reticulation_ratio': double.parse(net.reticulationRatio.toStringAsFixed(3)),
@@ -815,6 +989,7 @@ Future<Json> _stemma(Library library, Json a) async {
           'trivial': s.isTrivial,
         },
     ],
+    'bootstrap': ?boot?.toJson(),
     'output': ?exported,
   };
 }
@@ -1562,24 +1737,36 @@ const _concordanceCommand = Command(
   'concordance',
   'corpus_kwic_concordance',
   'Sortable Key-Word-in-Context (KWIC) concordance and AntConc-style dispersion barcode plot '
-      'supporting full CrispFolio queries (CQL sequences, TEI in:<tag>, lemma/morph), '
-      'CAT-07 scope:<name>, CorpusGraph graph_node filters, L1-L3/R1-R3/node sorting, '
-      'and CSV/TSV export.',
+      'supporting full CrispFolio CQP queries (regex, alternation, :: agreement, dep(), within s), '
+      'CAT-07 scope:<name>, CorpusGraph graph_node filters, L1-L3/R1-R3/node/gdex sorting, '
+      'deterministic random thinning (sample/seed), contextual L3..R3 breakdown, and CSV/TSV export.',
   [
     Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
     Param(
       'query',
-      'Search query (supports CQL, in:<tag>, lemma:, morph:, phrases)',
+      'Search query (supports CQL/CQP, in:<tag>, lemma:, morph:, phrases)',
       required: true,
     ),
     Param(
       'sort',
-      'Sort axis: document, node, left1, left2, left3, right1, right2, or right3',
+      'Sort axis: document, node, left1..left3, right1..right3, or gdex',
       fallback: 'right1',
     ),
     Param('window', 'Context tokens on each side (1..20)', type: 'integer', fallback: 5),
     Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
     Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
+    Param(
+      'sample',
+      'Deterministic random thinning size (0 = keep all hits)',
+      type: 'integer',
+      fallback: 0,
+    ),
+    Param('seed', 'Deterministic PRNG seed for random thinning', type: 'integer', fallback: 42),
+    Param(
+      'breakdown',
+      'Optional contextual breakdown spec: <L3|L2|L1|node|R1|R2|R3>.<word|lemma|pos|morph|relation> (e.g. R1.pos)',
+      fallback: '',
+    ),
     Param('limit', 'Maximum KWIC lines to return (up to 500)', type: 'integer', fallback: 50),
     Param('format', 'Output format: text, json, csv, or tsv', fallback: 'text'),
   ],
@@ -1600,14 +1787,19 @@ Future<Json> _concordance(Library library, Json a) async {
     'right1' || 'r1' => KwicSortKey.right1,
     'right2' || 'r2' => KwicSortKey.right2,
     'right3' || 'r3' => KwicSortKey.right3,
+    'gdex' => KwicSortKey.gdex,
     _ => throw UserError(
-      'Unknown sort "$sortStr": use document, node, left1..left3, or right1..right3',
+      'Unknown sort "$sortStr": use document, node, left1..left3, right1..right3, or gdex',
     ),
   };
   final window = a['window'] as int;
+  final sample = a['sample'] as int;
+  final seed = a['seed'] as int;
+  final breakdownSpec = (a['breakdown'] as String).trim();
   final limit = a['limit'] as int;
   final format = (a['format'] as String).trim().toLowerCase();
   if (window < 1 || window > 20) throw UserError('window must be between 1 and 20');
+  if (sample < 0 || sample > 5000) throw UserError('sample must be between 0 and 5000');
   if (limit < 1 || limit > 500) throw UserError('limit must be between 1 and 500');
   if (!const {'text', 'json', 'csv', 'tsv'}.contains(format)) {
     throw UserError('Unknown format "$format": use text, json, csv, or tsv');
@@ -1627,7 +1819,20 @@ Future<Json> _concordance(Library library, Json a) async {
     limit: limit,
     structure: a['structure'] as String?,
     graphNode: a['graph_node'] as String?,
+    sampleSize: sample > 0 ? sample : null,
+    seed: seed,
   );
+  KwicBreakdownResult? breakdown;
+  if (breakdownSpec.isNotEmpty) {
+    final dot = breakdownSpec.indexOf('.');
+    final pos = dot < 0 ? breakdownSpec : breakdownSpec.substring(0, dot);
+    final attr = dot < 0 ? 'pos' : breakdownSpec.substring(dot + 1);
+    try {
+      breakdown = kwicBreakdown(packs, res, position: pos, attribute: attr);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
   final output = switch (format) {
     'csv' => res.toCsv(),
     'tsv' => res.toTsv(),
@@ -1635,6 +1840,7 @@ Future<Json> _concordance(Library library, Json a) async {
   };
   return {
     ...res.toJson(),
+    if (breakdown != null) 'breakdown': breakdown.toJson(),
     'query': rawQuery,
     'format': format,
     'output': ?output,
@@ -1646,8 +1852,11 @@ String _showConcordance(Json r) {
   if (r['output'] case final String out) return out;
   final linesList = _list(r, 'lines');
   final disp = _list(r, 'dispersion');
+  final sampleNote = r['sampled_from'] != null
+      ? ' · thinned ${linesList.length}/${r['sampled_from']} (seed ${r['sample_seed']})'
+      : '';
   final out = <String>[
-    'KWIC Concordance for "${r['query']}" (${r['total_hits']} hits · sorted by ${r['sort']})',
+    'KWIC Concordance for "${r['query']}" (${r['total_hits']} hits · sorted by ${r['sort']}$sampleNote)',
   ];
   if (disp.isNotEmpty) {
     out.add('Dispersion plot:');
@@ -1656,6 +1865,16 @@ String _showConcordance(Json r) {
         '  ${d['pack_id']} (${d['hits']} hits · D=${d['juilland_d']} · DP=${d['gries_dp']}) '
         '${d['barcode']}',
       );
+    }
+  }
+  if (r['breakdown'] case final Json bd) {
+    final rows = (bd['rows'] as List).cast<Json>();
+    out.add(
+      'Contextual breakdown ${bd['position']}.${bd['attribute']} '
+      '(${bd['matched_lines']}/${bd['total_lines']} lines):',
+    );
+    for (final row in rows.take(15)) {
+      out.add('  ${'${row['count']}'.padLeft(5)}  ${row['value']}  (${row['percent']}%)');
     }
   }
   for (final l in linesList) {
@@ -1829,3 +2048,99 @@ Future<Json> _annotateApparatus(Library library, Json a) async {
 String _showAnnotateApparatus(Json r) =>
     '${r['text']} ${r['ref']} [${r['stream']}] "${r['lemma']}" -> ${r['body']} '
     '(${r['stream_entries']} entries in stream${r['persisted'] == true ? ', saved' : ''})';
+
+// ---------------------------------------------------------------------------
+// Universal Dependencies Treebank Evaluation Command (DH-33 / DH-07 harness)
+// ---------------------------------------------------------------------------
+
+const _evalUdCommand = Command(
+  'eval-ud',
+  'evaluate_ud_annotations',
+  'Evaluate Universal Dependencies predictions (UPOS, XPOS, UFeats, Lemma, AllTags, UAS, LAS, '
+      'per-deprel F1, and UPOS confusion pairs) against a held-out gold treebank pack or raw '
+      'CoNLL-U text. Supports DH-07 model qualification offline.',
+  [
+    Param('predicted', 'Predicted installed text ID (or omit when passing predicted_conllu)'),
+    Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
+    Param('predicted_conllu', 'Optional raw predicted CoNLL-U text'),
+    Param('gold_conllu', 'Optional raw gold CoNLL-U text'),
+    Param(
+      'max_mismatches',
+      'Maximum token mismatches to include (0..200)',
+      type: 'integer',
+      fallback: 30,
+    ),
+    Param('format', 'Output format: text, json, or markdown', fallback: 'text'),
+  ],
+  _evalUd,
+  _showEvalUd,
+);
+
+Future<Json> _evalUd(Library library, Json a) async {
+  final predId = (a['predicted'] as String?)?.trim() ?? '';
+  final goldId = (a['gold'] as String?)?.trim() ?? '';
+  final predRaw = (a['predicted_conllu'] as String?)?.trim() ?? '';
+  final goldRaw = (a['gold_conllu'] as String?)?.trim() ?? '';
+  final maxMis = a['max_mismatches'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (maxMis < 0 || maxMis > 200) throw UserError('max_mismatches must be between 0 and 200');
+  if (!const {'text', 'json', 'markdown'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or markdown');
+  }
+
+  final Pack predPack;
+  final Pack goldPack;
+  final sources = <Json>[];
+  final tmpInfo = PackInfo(
+    id: 'eval.conllu',
+    title: 'CoNLL-U Eval',
+    language: 'und',
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'Evaluation',
+    source: 'memory',
+  );
+
+  if (predRaw.isNotEmpty) {
+    predPack = Pack.open(parseConllu(predRaw, tmpInfo).build());
+  } else if (predId.isNotEmpty) {
+    predPack = await openOnce(library, predId);
+    sources.add(_source(predPack.info));
+  } else {
+    throw UserError('Provide either predicted text ID or predicted_conllu');
+  }
+
+  if (goldRaw.isNotEmpty) {
+    goldPack = Pack.open(parseConllu(goldRaw, tmpInfo).build());
+  } else if (goldId.isNotEmpty) {
+    goldPack = await openOnce(library, goldId);
+    sources.add(_source(goldPack.info));
+  } else {
+    throw UserError('Provide either gold text ID or gold_conllu');
+  }
+
+  final report = evaluateUdPacks(predPack, goldPack, maxMismatches: maxMis);
+  return {
+    ...report.toJson(),
+    'format': format,
+    'output': ?(format == 'markdown' ? report.toMarkdown() : null),
+    if (sources.isNotEmpty) 'sources': sources,
+  };
+}
+
+String _showEvalUd(Json r) {
+  if (r['output'] case final String out) return out;
+  final m = (r['metrics_pct'] as Map).cast<String, Object?>();
+  final lines = <String>[
+    'UD Evaluation (${r['evaluated_tokens']} tokens): '
+        'UPOS ${m['upos']}% · UFeats ${m['feats']}% · Lemma ${m['lemma']}% · '
+        'UAS ${m['uas']}% · LAS ${m['las']}%',
+  ];
+  final confs = _list(r, 'upos_confusions');
+  if (confs.isNotEmpty) {
+    lines.add('Top UPOS confusions:');
+    for (final c in confs.take(5)) {
+      lines.add('  ${c['gold']} -> ${c['predicted']} (×${c['count']})');
+    }
+  }
+  return lines.join('\n');
+}

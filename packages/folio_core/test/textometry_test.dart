@@ -496,4 +496,256 @@ void main() {
       expect(cqlDfm.rows[1][0], 1);
     },
   );
+
+  test(
+    'DH-39: declarative SketchGrammar (2-hop obl+case, passive split, symmetric conj), GDEX, and diachronicWordSketch',
+    () {
+      final pb = PackBuilder(
+        PackInfo(
+          id: 'sketch-dh39',
+          title: 'Latin Sketch Grammar Fixture',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+
+      // Passage 1 (noisy short fragment — low GDEX):
+      // 0: rex (NOUN, nsubj->1)  1: regit (VERB, Act, root)  2: in (ADP, case->3)  3: urbe (NOUN, obl->1)
+      pb.passage('1.1');
+      pb.token(
+        'rex',
+        after: ' ',
+        layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '1', 'relation': 'nsubj'},
+      );
+      pb.token(
+        'regit',
+        after: ' ',
+        layers: {
+          'lemma': 'rego',
+          'pos': 'VERB',
+          'morph': 'Voice=Act',
+          'head': '',
+          'relation': 'root',
+        },
+      );
+      pb.token(
+        'in',
+        after: ' ',
+        layers: {'lemma': 'in', 'pos': 'ADP', 'head': '3', 'relation': 'case'},
+      );
+      pb.token(
+        'urbe',
+        after: ' [123]',
+        layers: {'lemma': 'urbs', 'pos': 'NOUN', 'head': '1', 'relation': 'obl'},
+      );
+
+      // Passage 2 (clean complete 9-word sentence — high GDEX, same active nsubj + passive + conj):
+      // 4: Rex  5: bonus  6: regit  7: populum  8: et  9: regina  10: amatur  11: in  12: urbe.
+      pb.passage('1.2');
+      pb.token(
+        'Rex',
+        after: ' ',
+        layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '6', 'relation': 'nsubj'},
+      );
+      pb.token(
+        'bonus',
+        after: ' ',
+        layers: {'lemma': 'bonus', 'pos': 'ADJ', 'head': '4', 'relation': 'amod'},
+      );
+      pb.token(
+        'regit',
+        after: ' ',
+        layers: {
+          'lemma': 'rego',
+          'pos': 'VERB',
+          'morph': 'Voice=Act',
+          'head': '',
+          'relation': 'root',
+        },
+      );
+      pb.token(
+        'populum',
+        after: ' ',
+        layers: {'lemma': 'populus', 'pos': 'NOUN', 'head': '6', 'relation': 'obj'},
+      );
+      pb.token(
+        'et',
+        after: ' ',
+        layers: {'lemma': 'et', 'pos': 'CCONJ', 'head': '9', 'relation': 'cc'},
+      );
+      pb.token(
+        'regina',
+        after: ' ',
+        layers: {'lemma': 'regina', 'pos': 'NOUN', 'head': '4', 'relation': 'conj'},
+      );
+      pb.token(
+        'regitur',
+        after: ' ',
+        layers: {
+          'lemma': 'rego',
+          'pos': 'VERB',
+          'morph': 'Voice=Pass',
+          'head': '',
+          'relation': 'root',
+        },
+      );
+      pb.token(
+        'populus',
+        after: ' ',
+        layers: {'lemma': 'populus', 'pos': 'NOUN', 'head': '10', 'relation': 'nsubj'},
+      );
+      pb.token(
+        'prudenter',
+        after: '.',
+        layers: {'lemma': 'prudenter', 'pos': 'ADV', 'head': '10', 'relation': 'advmod'},
+      );
+
+      final pack = Pack.open(pb.build());
+
+      // Default UD grammar: 2-hop `obl_with:in`, active `nsubj` vs passive `nsubj_pass`, and GDEX picks 1.2!
+      final regoSketch = wordSketch([pack], 'rego', pos: 'VERB', useGdex: true);
+      expect(regoSketch.grammarName, 'ud-default');
+      expect(regoSketch.usedGdex, isTrue);
+      expect(regoSketch.relations['obl_with:in']?.map((p) => p.word), contains('urbs'));
+      expect(regoSketch.relations['nsubj']?.map((p) => p.word), contains('rex'));
+      expect(regoSketch.relations['nsubj_pass']?.map((p) => p.word), contains('populus'));
+      // GDEX prefers passage 1.2 (complete sentence, ideal length, no `[123]`) over 1.1!
+      final rexPartner = regoSketch.relations['nsubj']!.firstWhere((p) => p.word == 'rex');
+      expect(rexPartner.sampleRef, '1.2');
+
+      // Symmetric `conj_and`: both `rex` -> `regina` and `regina` -> `rex`!
+      expect(
+        wordSketch([pack], 'rex').relations['conj_and']?.map((p) => p.word),
+        contains('regina'),
+      );
+      expect(
+        wordSketch([pack], 'regina').relations['conj_and']?.map((p) => p.word),
+        contains('rex'),
+      );
+
+      // Custom declarative SketchGrammar DSL with `@strict`.
+      final custom = parseSketchGrammar('''
+        # Only track adposition-bridged obliques
+        @strict
+        by_prep = dep:obl dir:two_hop_case bridge:case
+      ''', name: 'prep-only');
+      final customRes = wordSketch([pack], 'rego', grammar: custom);
+      expect(customRes.relations.keys, ['by_prep:in']);
+
+      // GDEX sentence scoring directly favors well-formed sentences over noisy fragments.
+      expect(
+        scoreGdexSentence('Rex bonus regit populum et regina regitur populus prudenter.'),
+        greaterThan(scoreGdexSentence('rex regit [123] 999')),
+      );
+      final ranked = rankGdexExamples(pack, [0, 1]);
+      expect(ranked.first.ref, '1.2');
+
+      // Diachronic Word Sketch across sequential slices tracks rising/falling collocates.
+      final dia = diachronicWordSketch([pack], 'rego', bins: 2);
+      expect(dia.eras, hasLength(2));
+      expect(dia.shifts, isNotEmpty);
+      expect(dia.shifts.any((s) => s.relation == 'obl_with:in' && s.deltaLogDice < 0), isTrue);
+      expect(dia.shifts.any((s) => s.relation == 'nsubj_pass' && s.deltaLogDice > 0), isTrue);
+    },
+  );
+
+  test(
+    'DH-41: KWIC GDEX sort, deterministic thinning, L3..R3 contextual breakdown, and ConcordanceCode',
+    () {
+      final pb = PackBuilder(
+        PackInfo(
+          id: 'kwic-dh41',
+          title: 'KWIC DH-41 Fixture',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      // 6 passages containing `deus`, with different R1 POS & varying GDEX quality.
+      final sents = [
+        ('1.1', [('deus', 'NOUN'), ('[99]', 'X')]), // noisy short -> low GDEX
+        (
+          '1.2',
+          [
+            ('In', 'ADP'),
+            ('principio', 'NOUN'),
+            ('creavit', 'VERB'),
+            ('deus', 'NOUN'),
+            ('caelum', 'NOUN'),
+            ('et', 'CCONJ'),
+            ('terram', 'NOUN'),
+            ('magnam', 'ADJ'),
+            ('hodie', 'ADV'),
+          ],
+        ),
+        ('1.3', [('Et', 'CCONJ'), ('dixit', 'VERB'), ('deus', 'NOUN'), ('fiat', 'VERB')]),
+        ('1.4', [('Videbat', 'VERB'), ('deus', 'NOUN'), ('lucem', 'NOUN'), ('bonam', 'ADJ')]),
+        ('1.5', [('Vocavit', 'VERB'), ('deus', 'NOUN'), ('diem', 'NOUN'), ('clarum', 'ADJ')]),
+        ('1.6', [('Fecit', 'VERB'), ('deus', 'NOUN'), ('caelum', 'NOUN'), ('altum', 'ADJ')]),
+      ];
+      for (final (ref, toks) in sents) {
+        pb.passage(ref);
+        for (var i = 0; i < toks.length; i++) {
+          final (w, p) = toks[i];
+          pb.token(
+            w,
+            after: i + 1 == toks.length ? (ref == '1.1' ? '' : '.') : ' ',
+            layers: {'lemma': w.toLowerCase(), 'pos': p},
+          );
+        }
+      }
+      final pack = Pack.open(pb.build());
+
+      // GDEX sort puts the clean 9-token sentence `1.2` ahead of noisy fragment `1.1`.
+      final byGdex = kwicConcordance([pack], Query.parse('deus'), sortBy: KwicSortKey.gdex);
+      expect(byGdex.totalHits, 6);
+      expect(byGdex.lines.first.ref, '1.2');
+      expect(byGdex.lines.last.ref, '1.1');
+      expect(byGdex.lines.first.gdexScore, greaterThan(byGdex.lines.last.gdexScore));
+
+      // Deterministic random thinning produces identical subsets for identical seeds.
+      final thinA = kwicConcordance([pack], Query.parse('deus'), sampleSize: 3, seed: 77);
+      final thinB = kwicConcordance([pack], Query.parse('deus'), sampleSize: 3, seed: 77);
+      expect(thinA.lines, hasLength(3));
+      expect(thinA.sampledFrom, 6);
+      expect(thinA.sampleSeed, 77);
+      expect([for (final l in thinA.lines) l.ref], [for (final l in thinB.lines) l.ref]);
+
+      // Contextual L1 / R1 POS breakdown.
+      final r1Pos = kwicBreakdown([pack], byGdex, position: 'R1', attribute: 'pos');
+      expect(r1Pos.position, 'R1');
+      expect(r1Pos.rows.first.value, 'NOUN');
+      expect(r1Pos.rows.first.count, 4); // caelum, lucem, diem, caelum
+      expect(r1Pos.toTsv(), contains('NOUN\t4\t'));
+
+      // Scholarly concordance coding JSONL round-trip & stand-off PackBuilder annotation.
+      final code = ConcordanceCode(
+        packId: pack.info.id,
+        ref: '1.2',
+        start: byGdex.lines.first.start,
+        end: byGdex.lines.first.end,
+        category: 'quotation',
+        note: 'Genesis opening',
+        coder: 'editor-1',
+      );
+      final jsonl = encodeConcordanceCodesJsonl([code]);
+      final parsedCodes = parseConcordanceCodesJsonl(jsonl);
+      expect(parsedCodes, hasLength(1));
+      expect(parsedCodes.single.category, 'quotation');
+      expect(parsedCodes.single.note, 'Genesis opening');
+
+      final annotatedBuilder = PackBuilder.from(pack);
+      addConcordanceCodeAnnotation(annotatedBuilder, code);
+      final annotatedPack = Pack.open(annotatedBuilder.build());
+      expect(
+        annotatedPack.annotations.any(
+          (a) => a.type == 'kwic_code' && a.data['category'] == 'quotation',
+        ),
+        isTrue,
+      );
+    },
+  );
 }

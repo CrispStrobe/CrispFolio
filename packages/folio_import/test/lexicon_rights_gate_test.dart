@@ -96,6 +96,7 @@ void main() {
       'wikt-he',
       'ubs-greek',
       'ubs-hebrew',
+      'sedra-syriac',
     ]) {
       final info = byId[tierBId];
       expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');

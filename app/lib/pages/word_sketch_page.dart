@@ -33,9 +33,13 @@ class _WordSketchPageState extends State<WordSketchPage> {
   final TextEditingController _compareController = TextEditingController();
   AssociationMetric _metric = AssociationMetric.logDice;
   int _window = 5;
+  String? _posFilter;
+  bool _useGdex = true;
+  bool _showDiachronic = false;
   bool _showNetwork = false;
   bool _showThesaurus = false;
   WordSketchResult? _sketch;
+  DiachronicSketchResult? _diachronic;
   SketchDiffResult? _diff;
   CollocationNetwork? _network;
   ThesaurusResult? _thesaurus;
@@ -63,6 +67,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
     if (raw.isEmpty) {
       setState(() {
         _sketch = null;
+        _diachronic = null;
         _diff = null;
         _network = null;
         _thesaurus = null;
@@ -72,7 +77,23 @@ class _WordSketchPageState extends State<WordSketchPage> {
       return;
     }
     try {
-      final sketch = wordSketch([widget.pack], raw, limitPerRelation: 15);
+      final sketch = wordSketch(
+        [widget.pack],
+        raw,
+        limitPerRelation: 15,
+        pos: _posFilter,
+        useGdex: _useGdex,
+      );
+      final diachronic = _showDiachronic
+          ? diachronicWordSketch(
+              [widget.pack],
+              raw,
+              bins: 3,
+              limitPerRelation: 10,
+              pos: _posFilter,
+              useGdex: _useGdex,
+            )
+          : null;
       final diff = cmp.isEmpty ? null : sketchDiff([widget.pack], raw, cmp, limitPerRelation: 15);
       final qStr = WordStatistics.hasLemmas(widget.pack) && !raw.contains(':') ? 'lemma:$raw' : raw;
       final q = Query.parse(qStr);
@@ -100,6 +121,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
           : null;
       setState(() {
         _sketch = sketch;
+        _diachronic = diachronic;
         _diff = diff;
         _network = net;
         _thesaurus = thes;
@@ -145,9 +167,11 @@ class _WordSketchPageState extends State<WordSketchPage> {
     final colors = theme.colorScheme;
     final info = widget.pack.info;
     final sketch = _sketch;
+    final diachronic = _diachronic;
     final diff = _diff;
     final net = _network;
     final thes = _thesaurus;
+    final hasPos = widget.pack.hasLayer('pos');
 
     return Scaffold(
       appBar: AppBar(
@@ -158,9 +182,14 @@ class _WordSketchPageState extends State<WordSketchPage> {
             icon: const Icon(Icons.terminal),
             onPressed: () {
               final w = _controller.text.trim();
-              final cmd = w.isEmpty
-                  ? 'sketch ${info.id} deus'
-                  : 'sketch ${info.id} "$w" network=${_showNetwork ? 'yes' : 'no'}';
+              final args = <String>[
+                if (_posFilter != null) 'pos=$_posFilter',
+                if (_showDiachronic) 'over_time=yes',
+                if (!_useGdex) 'gdex=no',
+                if (_showNetwork) 'network=yes',
+              ];
+              final suffix = args.isEmpty ? '' : ' ${args.join(' ')}';
+              final cmd = w.isEmpty ? 'sketch ${info.id} deus' : 'sketch ${info.id} "$w"$suffix';
               unawaited(
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -214,6 +243,22 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   FilledButton(onPressed: _run, child: const Text('Sketch')),
                   if (sketch != null) ...[
                     FilterChip(
+                      label: const Text('Over time'),
+                      selected: _showDiachronic,
+                      onSelected: (v) {
+                        setState(() => _showDiachronic = v);
+                        _run();
+                      },
+                    ),
+                    FilterChip(
+                      label: const Text('GDEX'),
+                      selected: _useGdex,
+                      onSelected: (v) {
+                        setState(() => _useGdex = v);
+                        _run();
+                      },
+                    ),
+                    FilterChip(
                       label: const Text('Collocation Network'),
                       selected: _showNetwork,
                       onSelected: (v) {
@@ -232,21 +277,107 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   ],
                 ],
               ),
+              if (hasPos) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('POS:', style: theme.textTheme.bodySmall),
+                    for (final posOpt in const [null, 'NOUN', 'VERB', 'ADJ'])
+                      ChoiceChip(
+                        visualDensity: VisualDensity.compact,
+                        label: Text(posOpt ?? 'All'),
+                        selected: _posFilter == posOpt,
+                        onSelected: (_) {
+                          setState(() => _posFilter = posOpt);
+                          if (_controller.text.trim().isNotEmpty) _run();
+                        },
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 12),
               if (_queryError case final e?)
                 Message(e, icon: Icons.error_outline)
               else if (sketch == null)
                 const Message(
-                  'Enter any word or lemma above to inspect its grammatical partners (Universal Dependencies), '
-                  'compare two words with Sketch Diff, find distributionally similar words (Thesaurus), '
-                  'or render a 2-hop Collocation Network.',
+                  'Enter any word or lemma above to inspect its grammatical partners (declarative UD '
+                  'Sketch Grammar with 2-hop prepositional & active/passive rules), rank examples by '
+                  'GDEX, track diachronic shifts Over time, compare with Sketch Diff, or render a '
+                  '2-hop Collocation Network.',
                 )
               else ...[
                 Text(
                   '${sketch.target} · ${sketch.totalOccurrences} occurrences · '
-                  '${sketch.hasSyntax ? 'dependency syntax' : 'positional context (no syntax layer)'}',
+                  '${sketch.hasSyntax ? 'dependency syntax · grammar: ${sketch.grammarName}' : 'positional context (no syntax layer)'}'
+                  '${sketch.usedGdex ? ' · GDEX examples' : ''}',
                   style: theme.textTheme.bodySmall,
                 ),
+                if (_showDiachronic && diachronic != null) ...[
+                  const SizedBox(height: 16),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Diachronic Word Sketch · ${diachronic.eras.join(' → ')}',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          if (diachronic.shifts.isEmpty)
+                            const Text(
+                              'Not enough grammatical collocates across slices to measure shifts.',
+                            )
+                          else
+                            for (final s in diachronic.shifts.take(12))
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 4),
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 110,
+                                      child: Text(
+                                        s.relation,
+                                        style: theme.textTheme.labelSmall?.copyWith(
+                                          color: colors.primary,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        s.word,
+                                        style: readingStyle(
+                                          context,
+                                          info.language,
+                                          15,
+                                        ).copyWith(height: 1.2),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${s.earlyLogDice.toStringAsFixed(1)} → ${s.lateLogDice.toStringAsFixed(1)} '
+                                      '(Δ${s.deltaLogDice >= 0 ? '+' : ''}${s.deltaLogDice.toStringAsFixed(1)})',
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        color: s.deltaLogDice > 0.5
+                                            ? colors.primary
+                                            : s.deltaLogDice < -0.5
+                                            ? colors.tertiary
+                                            : colors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 if (_showThesaurus && thes != null) ...[
                   const SizedBox(height: 16),
                   Card(

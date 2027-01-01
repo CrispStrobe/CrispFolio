@@ -412,6 +412,80 @@ $r | select tier,score,aligned_tokens | csv
     ], library: folder);
     expect(cliExit, 0);
 
+    // DH-45: Offline UD treebank evaluation CLI/MCP command.
+    final ev = await cmd('eval-ud')(folder, {
+      'predicted': 'wit.a',
+      'gold': 'wit.a',
+      'format': 'markdown',
+    });
+    expect((ev['metrics_pct'] as Map)['upos'], 100.0);
+    expect(ev['output'], contains('| UPOS | 100.00 |'));
+
+    // DH-46: 2D TEI cross-tabulation with χ² & Cramér's V via folio aggregate --col-by.
+    final aggCt = await cmd('aggregate')(folder, {
+      'text': 'scope:latin-wits',
+      'tag': '*',
+      'group_by': 'tag',
+      'col_by': 'pack',
+      'format': 'csv',
+    });
+    expect(aggCt['crosstab'], isA<Map<String, Object?>>());
+    expect(aggCt['crosstab_output'], contains('"tag \\ pack"'));
+
+    // DH-47: Felsenstein bootstrap support & witness agreement CSV via folio stemma.
+    final bootRes = await cmd('stemma')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'method': 'nj',
+      'bootstrap': 25,
+      'export': 'agreement-csv',
+    });
+    expect(bootRes['bootstrap'], isA<Map<String, Object?>>());
+    expect(bootRes['output'], contains('witness,"wit.a"'));
+
+    // DH-48: Token-level alignment diff and batch fontium promotion via folio reuse.
+    final reuseAlign = await cmd('reuse')(folder, {
+      'text': 'scope:latin-wits',
+      'mode': 'verbatim',
+      'feature': 'spelling',
+      'min_tokens': 3,
+      'align': 'yes',
+      'promote': 'yes',
+    });
+    final rMatches = (reuseAlign['matches'] as List).cast<Map<String, Object?>>();
+    expect(rMatches, isNotEmpty);
+    expect(rMatches.first['alignment'], isA<List<Object?>>());
+    expect((reuseAlign['promoted_fontium'] as int), greaterThan(0));
+
+    // DH-38 + DH-41: CQP regex/alternation query + GDEX sort + deterministic thinning + breakdown
+    final kwicRes = await cmd('concordance')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'query': '([pos="VERB"] | [pos="ADP"]) [pos="NOUN"]',
+      'sort': 'gdex',
+      'sample': 2,
+      'seed': 42,
+      'breakdown': 'R1.pos',
+    });
+    expect(kwicRes['sort'], 'gdex');
+    expect((kwicRes['lines'] as List).length, lessThanOrEqualTo(2));
+    expect(kwicRes.containsKey('breakdown'), isTrue);
+
+    // DH-39: declarative Word Sketch with POS scoping, custom grammar, GDEX, and over_time diachronic
+    final diaSketch = await cmd('sketch')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'word': 'creo',
+      'pos': 'VERB',
+      'gdex': 'yes',
+      'over_time': 'yes',
+    });
+    expect(diaSketch['grammar'], 'ud-default');
+    expect(diaSketch['gdex'], isTrue);
+    expect(diaSketch['pos'], 'VERB');
+    expect(diaSketch.containsKey('diachronic'), isTrue);
+    expect(((diaSketch['diachronic'] as Map)['eras'] as List), ['wit.a', 'wit.b', 'wit.c']);
+
+    // DH-41: COMBO preset exists in externalNlpPresets
+    expect(externalNlpPresets.containsKey('combo'), isTrue);
+
     await folder.close();
   });
 }

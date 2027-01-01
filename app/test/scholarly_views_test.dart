@@ -819,6 +819,7 @@ void main() {
       expect(find.text('2w · 2×'), findsOneWidget);
       expect(find.byKey(const ValueKey('index-copy-matrix-csv')), findsOneWidget);
       expect(find.byKey(const ValueKey('index-copy-graphml')), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-similar-eth-de-eth-grc')), findsOneWidget);
       expect(find.textContaining('de: Tugend'), findsOneWidget);
       expect(find.textContaining('grc: ἀρετή'), findsOneWidget);
 

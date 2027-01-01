@@ -55,6 +55,7 @@ class _FamilyPageState extends State<FamilyPage> {
   late String _njNewick;
   late int _parsimony;
   late SplitNetwork _splitNetwork;
+  late BootstrapResult _bootstrap;
 
   @override
   void initState() {
@@ -96,6 +97,7 @@ class _FamilyPageState extends State<FamilyPage> {
     _njNewick = _njTree.toNewick();
     _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(_njTree, _matrix);
     _splitNetwork = splitDecomposition(_matrix);
+    _bootstrap = bootstrapSupport(_matrix, replicates: 50);
   }
 
   void _set(VoidCallback change) => setState(() {
@@ -304,6 +306,16 @@ class _FamilyPageState extends State<FamilyPage> {
                             '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
                             style: small,
                           ),
+                          if (_bootstrap.clades.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              'Bootstrap (${_bootstrap.replicates}×): mean clade support '
+                              '${(_bootstrap.meanSupport * 100).toStringAsFixed(0)}% · '
+                              'top clade {${_bootstrap.clades.first.sideA.map((w) => _name(_states, w)).join(', ')}} '
+                              '(${(_bootstrap.clades.first.support * 100).round()}%)',
+                              style: small,
+                            ),
+                          ],
                           const SizedBox(height: 10),
                           Wrap(
                             spacing: 8,
@@ -313,7 +325,11 @@ class _FamilyPageState extends State<FamilyPage> {
                                 icon: const Icon(Icons.account_tree_outlined, size: 16),
                                 label: const Text('Copy Newick'),
                                 onPressed: () {
-                                  unawaited(Clipboard.setData(ClipboardData(text: _njNewick)));
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: _bootstrap.annotatedNewick),
+                                    ),
+                                  );
                                   shelf.notices.say('Copied Newick tree');
                                 },
                               ),
@@ -337,6 +353,18 @@ class _FamilyPageState extends State<FamilyPage> {
                                     ),
                                   );
                                   shelf.notices.say('Copied SplitsTree NEXUS splits');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.table_chart_outlined, size: 16),
+                                label: const Text('Copy Agreement CSV'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: witnessAgreementCsv(_matrix)),
+                                    ),
+                                  );
+                                  shelf.notices.say('Copied witness agreement matrix CSV');
                                 },
                               ),
                               OutlinedButton.icon(

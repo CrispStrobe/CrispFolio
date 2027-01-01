@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_translate/folio_translate.dart'
@@ -138,6 +139,8 @@ Future<int> runCli(
           return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);
+        case 'import-overlay':
+          return await _importOverlay(shelf, rest, cancel: token);
         case 'historical-ocr':
           return await historicalBatchCli(shelf, rest, token, client);
         case 'witness-ocr':
@@ -238,11 +241,12 @@ final _own = {
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'tag-external': (
-    'Tags and parses a pack using an external CoNLL-U NLP pipeline (UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
-    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--json]\n\n'
+    'Tags and parses a pack using an external CoNLL-U NLP pipeline (COMBO, UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
+    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--as-overlay] [--overlay-id=<id>] [--licence=<spdx>] [--json]\n\n'
         'Exports <text> as Universal Dependencies CoNLL-U to stdin of the selected external NLP\n'
         'process and merges the returned lemma, POS, morphology, head, and relation layers back\n'
-        'into the pack with provenance.',
+        'into the pack with provenance — or, with --as-overlay, saves a non-destructive stand-off\n'
+        '.folio-layer overlay without modifying the base pack bytes and reports tagger agreement.',
   ),
   'run': (
     'Executes a reproducible CrispFolio workbench script or pipeline expression',
@@ -270,10 +274,20 @@ final _own = {
         '  --manifest   a table with the column "file" and any of the above, for many files\n'
         '  --base       the witness whose words the text of a collation has; without it, the first\n'
         '  --prefix     what the ids begin with that are made from file names\n'
+        '  --graph      also write native corpus graph sections for TEI, ALTO, and PAGE XML\n'
         '  --again      also files that have not changed since the last time\n'
         '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
+  ),
+  'import-overlay': (
+    'Compiles external Text-Fabric (.tf) feature modules into a stand-off .folio-layer overlay',
+    'folio import-overlay <base-text> <file.tf, folder or zip>… [options]\n\n'
+        'Builds a stand-off .folio-layer overlay anchored to an installed base text (with its own\n'
+        'licence and attribution) and attaches it, or writes it to --out=<file.folio-layer>.\n\n'
+        '  --id --title --language --licence --attribution --source   overlay metadata\n'
+        '  --out        write the built .folio-layer file instead of attaching it to the library\n'
+        '  --again      replace an existing overlay with the same id (or overwrite --out)',
   ),
   'historical-ocr': (
     'Exports historical scans or saved OCR to ALTO, TEI and a diplomatic pack',
@@ -579,7 +593,9 @@ Future<int> _import(
   required CancellationToken cancel,
 }) async {
   cancel.throwIfCancelled();
-  final parser = ArgParser()..addFlag('again', negatable: false);
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addFlag('graph', negatable: false);
   for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
   }
@@ -611,6 +627,7 @@ Future<int> _import(
     footnotes: table('footnotes'),
     prefix: parsed.option('prefix') ?? '',
     again: parsed.flag('again'),
+    preserveGraph: parsed.flag('graph'),
   );
   final found = [for (final path in rest) ..._filesIn(path)];
   // Some works are spread over several files, one of which describes them.
@@ -618,7 +635,9 @@ Future<int> _import(
   UserFile read(String path) => (name: whole(path), bytes: Uint8List.fromList(_bytes(path)));
   final together = <String, List<String>>{}, parts = <String>{};
   for (final (path, _) in found) {
-    if (!RegExp(r'\.(ifo|conf)$', caseSensitive: false).hasMatch(path)) continue;
+    if (!RegExp(r'(\.(ifo|conf)|(^|[/\\])otype\.tf)$', caseSensitive: false).hasMatch(path)) {
+      continue;
+    }
     final belongs = belongingTo(read(path));
     if (belongs == null) continue;
     // Given alone, it finds the others beside it, a module below its folder.
@@ -652,11 +671,13 @@ Future<int> _import(
     final Iterable<UserFile> files;
     try {
       final own = together[path];
+      final lowerName = name.toLowerCase();
+      final isTfDir = lowerName == 'otype.tf' || lowerName.endsWith('/otype.tf');
       files = own == null
           ? unzipped([(name: name, bytes: read(path).bytes)]).toList()
           : [
               for (final f in unzipped([read(path), ...own.map(read)]))
-                (name: name, bytes: f.bytes),
+                (name: isTfDir ? f.name : name, bytes: f.bytes),
             ];
     } on FormatException catch (e) {
       failed++;
@@ -691,6 +712,99 @@ Future<int> _import(
       : texts + same == 0
       ? 2
       : 1;
+}
+
+Future<int> _importOverlay(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+}) async {
+  cancel.throwIfCancelled();
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addOption('out');
+  for (final o in const ['id', 'title', 'language', 'licence', 'attribution', 'source']) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length < 2) throw UserError(_help('import-overlay'));
+  final baseId = parsed.rest.first;
+  final inputs = parsed.rest.skip(1).toList();
+  final basePack = await library.open(baseId);
+  cancel.throwIfCancelled();
+  final baseSha = sha256.convert(basePack.bytes).toString();
+
+  final firstInput = inputs.first;
+  final defaultStem = firstInput
+      .replaceFirst(RegExp(r'[/\\]+$'), '')
+      .split(RegExp(r'[/\\]'))
+      .last
+      .replaceFirst(RegExp(r'\.(zip|tf)$', caseSensitive: false), '');
+  final id = parsed.option('id') ?? idFrom(defaultStem);
+  if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(id)) {
+    throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+  }
+  final givenLicence = parsed.option('licence');
+  final licence = givenLicence != null
+      ? licenceIn(givenLicence) ?? Licence.parse(givenLicence)
+      : Licence.parse('LicenseRef-Unknown');
+  final overlayInfo = PackInfo(
+    id: id,
+    title: parsed.option('title') ?? (defaultStem.isEmpty ? id : defaultStem),
+    language: parsed.option('language') ?? basePack.info.language,
+    licence: licence,
+    attribution: parsed.option('attribution') ?? (defaultStem.isEmpty ? id : defaultStem),
+    source: parsed.option('source') ?? firstInput,
+  );
+
+  final ({Uint8List bytes, GraphOverlay overlay, List<String> warnings}) built;
+  if (inputs.length == 1 && inputs.single.toLowerCase().endsWith('.zip')) {
+    built = importTextFabricOverlayZip(
+      _bytes(inputs.single),
+      basePack: basePack,
+      overlayInfo: overlayInfo,
+      baseSha256: baseSha,
+    );
+  } else {
+    final tfFiles = <String, String>{};
+    for (final path in inputs) {
+      for (final (full, _) in _filesIn(path)) {
+        final base = full.split(RegExp(r'[/\\]')).last;
+        if (!base.toLowerCase().endsWith('.tf') || base.startsWith('.')) continue;
+        tfFiles[base] = readText(full, _bytes(full));
+      }
+    }
+    if (tfFiles.isEmpty) {
+      throw UserError('No .tf feature files found in ${inputs.join(', ')}');
+    }
+    built = importTextFabricOverlay(
+      tfFiles,
+      basePack: basePack,
+      overlayInfo: overlayInfo,
+      baseSha256: baseSha,
+    );
+  }
+
+  for (final w in built.warnings) {
+    stderr.writeln('  $w');
+  }
+  if (parsed.option('out') case final out?) {
+    final target = File(out);
+    if (target.existsSync() && !parsed.flag('again')) {
+      throw UserError('${target.path} is there already. Pass --again to overwrite');
+    }
+    await target.writeAsBytes(built.bytes);
+    stdout.writeln(target.path);
+    return 0;
+  }
+  final layer = await attachGraphOverlay(
+    library,
+    built.bytes,
+    expectedText: basePack.info.id,
+    replace: parsed.flag('again'),
+  );
+  stdout.writeln('${layer.baseId} · ${layer.info.id} · ${layer.info.licence.id}');
+  return 0;
 }
 
 /// The files at [path], with the names they have below it.
@@ -1273,6 +1387,9 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
     ..addOption('backend')
     ..addOption('cmd')
     ..addOption('model')
+    ..addFlag('as-overlay', negatable: false)
+    ..addOption('overlay-id')
+    ..addOption('licence')
     ..addFlag('json', negatable: false);
   final parsed = parser.parse(arguments);
   if (parsed.rest.length != 1) throw UserError(_help('tag-external'));
@@ -1280,6 +1397,9 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
   final backend = parsed.option('backend')?.trim().toLowerCase();
   final cmd = parsed.option('cmd')?.trim();
   final model = parsed.option('model')?.trim();
+  final overlayIdOpt = parsed.option('overlay-id')?.trim();
+  final asOverlay = parsed.flag('as-overlay') || (overlayIdOpt != null && overlayIdOpt.isNotEmpty);
+  final licenceOpt = parsed.option('licence')?.trim();
 
   late final String executable;
   late final List<String> args;
@@ -1303,6 +1423,57 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
   }
 
   final pack = await library.open(id);
+  if (asOverlay) {
+    final safeBackend = label.replaceAll(RegExp(r'[^A-Za-z0-9_-]+'), '-');
+    final overlayId = (overlayIdOpt != null && overlayIdOpt.isNotEmpty)
+        ? overlayIdOpt
+        : '$id-$safeBackend';
+    final Licence? parsedLicence;
+    if (licenceOpt != null && licenceOpt.isNotEmpty) {
+      try {
+        parsedLicence = Licence.parse(licenceOpt);
+      } on FormatException catch (e) {
+        throw UserError('Invalid --licence "$licenceOpt": ${e.message}');
+      }
+    } else {
+      parsedLicence = null;
+    }
+    final result = await runExternalConlluOverlay(
+      pack,
+      executable: executable,
+      arguments: args,
+      overlayId: overlayId,
+      backendLabel: label,
+      licence: parsedLicence,
+    );
+    await library.saveOverlay(id, result.overlayBytes);
+    final agr = result.agreement;
+    if (parsed.flag('json')) {
+      stdout.writeln(
+        const JsonEncoder.withIndent('  ').convert({
+          'text': id,
+          'overlay_id': result.overlayId,
+          'backend': result.backend,
+          'tokens': result.tokenCount,
+          'bytes': result.overlayBytes.length,
+          if (agr != null) 'agreement': agr.toJson(),
+        }),
+      );
+    } else {
+      final agrSummary = agr == null
+          ? ''
+          : ' (UPOS ${agr.uposAgreement.toStringAsFixed(1)}%, '
+                'lemma ${agr.lemmaAgreement.toStringAsFixed(1)}%, '
+                'UAS ${agr.uas.toStringAsFixed(1)}%, LAS ${agr.las.toStringAsFixed(1)}%)';
+      stdout.writeln(
+        'Saved stand-off NLP overlay "${result.overlayId}" for $id '
+        '(${result.tokenCount} tokens, ${result.overlayBytes.length} bytes) via '
+        '${result.backend} without modifying base pack$agrSummary.',
+      );
+    }
+    return 0;
+  }
+
   final result = await runExternalConlluNlp(
     pack,
     executable: executable,

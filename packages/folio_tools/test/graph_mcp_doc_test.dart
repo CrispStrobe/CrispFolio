@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
@@ -386,5 +387,61 @@ void main() {
         expect((remBody['overlays']! as List), isEmpty);
       },
     );
+
+    test('unzipped and CorpusImport auto-detect .tf ZIPs, .tf folders, and --graph TEI', () {
+      // 1. Export pack to .tf.zip and pass it through unzipped + formatOf + CorpusImport
+      final tfZipBytes = exportText(pack, 'tf');
+      final zipUserFile = (name: 'bhsa_roundtrip.tf.zip', bytes: tfZipBytes);
+      final kept = unzipped([zipUserFile]).toList();
+      expect(kept, hasLength(1));
+      expect(formatOf(kept.single), 'tf');
+      final impZip = CorpusImport(
+        MemoryLibrary(const []),
+        facts: const {'language': 'hbo', 'licence': 'CC0-1.0'},
+      ).add(kept.single);
+      expect(impZip.problem, isNull);
+      final zipPack = Pack.open(impZip.packs.single);
+      expect(CorpusGraph.of(zipPack).isNative, isTrue);
+      expect(zipPack.tokenCount, pack.tokenCount);
+
+      // 2. Loose .tf files inside a folder are bundled together by belongingTo / unzipped
+      final decoded = ZipDecoder().decodeBytes(tfZipBytes);
+      final looseFiles = [
+        for (final entry in decoded)
+          if (entry.isFile)
+            (
+              name: 'my_tf_dir/${entry.name}',
+              bytes: Uint8List.fromList(entry.content as List<int>),
+            ),
+      ];
+      final bundled = unzipped(looseFiles).toList();
+      expect(bundled, hasLength(1));
+      expect(bundled.single.name, 'my_tf_dir.zip');
+      expect(formatOf(bundled.single), 'tf');
+      final impDir = CorpusImport(
+        MemoryLibrary(const []),
+        facts: const {'language': 'hbo', 'licence': 'CC0-1.0'},
+      ).add(bundled.single);
+      expect(impDir.problem, isNull);
+      final dirPack = Pack.open(impDir.packs.single);
+      expect(dirPack.info.id, 'my-tf-dir');
+      expect(CorpusGraph.of(dirPack).isNative, isTrue);
+
+      // 3. CorpusImport(preserveGraph: true) preserves native graph sections for TEI XML
+      const tei = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc><titleStmt><title>Demo</title></titleStmt></fileDesc></teiHeader>
+  <text><body><div type="chapter" n="1"><p><pb n="1r"/>Hello <lb/>world</p></div></body></text>
+</TEI>''';
+      final impTei = CorpusImport(
+        MemoryLibrary(const []),
+        facts: const {'id': 'tei-graph', 'language': 'en', 'licence': 'CC0-1.0'},
+        preserveGraph: true,
+      ).add((name: 'demo.xml', bytes: Uint8List.fromList(utf8.encode(tei))));
+      expect(impTei.problem, isNull);
+      final teiPack = Pack.open(impTei.packs.single);
+      expect(CorpusGraph.of(teiPack).isNative, isTrue);
+      expect(CorpusGraph.of(teiPack).nodeTypes, contains('page'));
+    });
   });
 }

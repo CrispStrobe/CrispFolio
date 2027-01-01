@@ -21,6 +21,9 @@ const french = {
   "Pages": "Pages",
   'Attach annotation layer (.folio-layer)': 'Joindre une couche d’annotations (.folio-layer)',
   'Detach {0}?': 'Détacher {0} ?',
+  'Enrich with AI docs': 'Enrichir avec la doc IA',
+  'AI documentation disabled by edition licence':
+      'Documentation IA désactivée par la licence de cette édition',
   "Date event": "Événement daté",
   "Birth year": "Année de naissance",
   "Death year": "Année de décès",

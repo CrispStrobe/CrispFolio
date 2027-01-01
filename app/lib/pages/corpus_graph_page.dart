@@ -17,6 +17,8 @@ class CorpusGraphPage extends StatefulWidget {
     this.library,
     this.forStore = storeBuild,
     this.doc,
+    this.service,
+    this.llmCall,
     this.onOpenRef,
   });
 
@@ -30,6 +32,12 @@ class CorpusGraphPage extends StatefulWidget {
   /// Optional precomputed [CorpusDoc] (e.g. with opt-in LLM explanations).
   final CorpusDoc? doc;
 
+  /// Optional configured AI service for opt-in Doc4CF enrichment (`GRAPH-07`).
+  final TranslationService? service;
+
+  /// Optional injectable LLM callback (primarily for offline/deterministic tests).
+  final CorpusDocLlmCall? llmCall;
+
   /// Optional callback invoked when the user taps a hit's passage reference.
   final void Function(String ref)? onOpenRef;
 
@@ -41,7 +49,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   late final TabController _tabs;
   late CorpusGraph _graph;
   late CorpusProfile _profile;
+  CorpusDoc? _doc;
   bool _busy = false;
+  bool _generatingDoc = false;
   List<GraphOverlay> _stored = const [];
   late final TextEditingController _queryController;
 
@@ -53,6 +63,22 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   String? _groupBy;
   GraphAggregation? _aggregation;
 
+  List<GraphOverlay> get _activeOverlays => widget.library != null
+      ? _stored
+      : widget.overlays
+            .where(
+              (layer) => !widget.forStore || layer.info.licence.availableInCorpus(forStore: true),
+            )
+            .toList();
+
+  bool get _aiForbidden =>
+      forbidsAiDocumentation(widget.pack.info) ||
+      _activeOverlays.any((o) => forbidsAiDocumentation(o.info));
+
+  bool get _canEnrichDoc =>
+      !_aiForbidden &&
+      (widget.llmCall != null || (widget.service != null && widget.service!.missing == null));
+
   @override
   void initState() {
     super.initState();
@@ -60,6 +86,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     final initial = widget.overlays
         .where((layer) => !widget.forStore || layer.info.licence.availableInCorpus(forStore: true))
         .toList();
+    _doc = widget.doc;
     _graph = CorpusGraph.of(widget.pack, overlays: initial);
     _profile =
         (widget.forStore ? null : widget.doc?.profile) ??
@@ -70,6 +97,30 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     _queryController = TextEditingController(text: initialQuery);
     _runQuery();
     if (widget.library != null) _changeLayers();
+  }
+
+  Future<void> _generateAiDoc() async {
+    if (_generatingDoc || !_canEnrichDoc) return;
+    setState(() => _generatingDoc = true);
+    try {
+      final generated = await generateCorpusDoc(
+        widget.pack,
+        overlays: _activeOverlays,
+        service: widget.service,
+        llmCall: widget.llmCall,
+      );
+      if (!mounted) return;
+      setState(() {
+        _doc = generated;
+        _profile = generated.profile;
+      });
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
+      }
+    } finally {
+      if (mounted) setState(() => _generatingDoc = false);
+    }
   }
 
   Future<void> _changeLayers({bool attach = false, PackInfo? remove}) async {
@@ -110,6 +161,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       final profile = CorpusProfile.of(widget.pack, overlays: layers);
       _graph = graph;
       _profile = profile;
+      _doc = null;
       _groupBy = null;
       _inspectedNode = null;
       _runQuery();
@@ -224,7 +276,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    final doc = widget.doc;
+    final doc = _doc;
     return Scaffold(
       appBar: AppBar(
         title: Text('${widget.pack.info.title} — Schema & Graph'),
@@ -376,7 +428,11 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
 
   Widget _buildQueryTab(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final recipes = widget.doc?.verifiedRecipes ?? _profile.recipes;
+    final seenQueries = {for (final r in _profile.recipes) r.query};
+    final aiRecipes = (_doc?.verifiedRecipes ?? const <VerifiedQueryRecipe>[])
+        .where((r) => r.verified && seenQueries.add(r.query))
+        .toList();
+    final recipes = [..._profile.recipes, ...aiRecipes];
     final groupChoices = <String>['@section', '@ref', '@type', ..._graph.nodeFeatureNames];
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -619,13 +675,30 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   Widget _buildDocsTab(BuildContext context, CorpusDoc? doc) {
     final markdown = doc?.toMarkdown() ?? _profile.toMarkdown();
     final aiGenerated = doc?.aiGenerated ?? false;
+    final aiForbidden = _aiForbidden;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Chip(label: Text(aiGenerated ? aiUnreviewedProvenance : 'Measured offline schema')),
-            const Spacer(),
+            if (aiForbidden)
+              Chip(label: Text(tr('AI documentation disabled by edition licence')))
+            else if (_canEnrichDoc)
+              FilledButton.tonalIcon(
+                onPressed: _generatingDoc ? null : _generateAiDoc,
+                icon: _generatingDoc
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.auto_awesome),
+                label: Text(tr('Enrich with AI docs')),
+              ),
             TextButton.icon(
               onPressed: () => Clipboard.setData(ClipboardData(text: markdown)),
               icon: const Icon(Icons.copy),
