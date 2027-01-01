@@ -27,7 +27,7 @@ class _ReadAloudState extends State<ReadAloud> {
   bool loading = true;
   Map<String, int> downloads = {};
   (Pack, int) get selected => widget.columns[column];
-  String get language => selected.$1.info.language.split('-').first.toLowerCase();
+  String get language => assetLanguage(selected.$1.info.language);
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _ReadAloudState extends State<ReadAloud> {
     load();
   }
 
-  Future<void> load() async {
+  Future<void> load({bool preferNew = false}) async {
     final current = ++ticket;
     final options = await localLearningVoices(language);
     final sizes = <String, int>{};
@@ -56,11 +56,12 @@ class _ReadAloudState extends State<ReadAloud> {
     }
     if (!mounted || current != ticket) return;
     setState(() {
+      if (preferNew) {
+        final added = neural.where((v) => downloads.containsKey(v.$1) && !sizes.containsKey(v.$1));
+        if (added.isNotEmpty) voice = added.first.$1;
+      }
       downloads = sizes;
-      voices = [
-        for (final (id, name) in options) (id, '${tr('Device')} · $name'),
-        ...neural,
-      ];
+      voices = [for (final (id, name) in options) (id, '${tr('Device')} · $name'), ...neural];
       if (!voices.any((v) => v.$1 == voice)) voice = voices.firstOrNull?.$1;
       loading = false;
     });
@@ -73,6 +74,7 @@ class _ReadAloudState extends State<ReadAloud> {
       running = false;
       status = '';
     });
+    if (voice?.startsWith('folio:') == true) load();
   }
 
   @override
@@ -104,9 +106,10 @@ class _ReadAloudState extends State<ReadAloud> {
     if (mounted && current == ticket) {
       setState(() {
         running = false;
-        if (ok) downloads.remove(voice);
         status = ok ? '' : tr('Playback failed');
       });
+      // Only a successful cache write makes a voice available offline.
+      if (voice?.startsWith('folio:') == true) await load();
     }
   }
 
@@ -130,7 +133,7 @@ class _ReadAloudState extends State<ReadAloud> {
                           builder: (_) => AssetManagerPage(language: language, readerOnly: true),
                         ),
                       );
-                      if (mounted) await load();
+                      if (mounted) await load(preferNew: true);
                     },
             ),
         ],

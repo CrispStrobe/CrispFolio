@@ -39,14 +39,22 @@ test('Arabic uses the embedded Pokka preset and verifies weights before loading'
   const selected='pokka-mini-q4_k.gguf';
   const item=catalog.find(row=>row.url.endsWith('/'+selected));
   const bytes='model';
+  item.bytes=bytes.length;
   item.sha256=createHash('sha256').update(bytes).digest('hex');
-  const calls=[];
+  const calls=[], stages=[], stored=new Map();
+  let requests=0;
+  const cache={
+    match:async key=>stored.get(key)?.clone(),
+    put:async (key,response)=>{stored.set(key,response);},
+    delete:async key=>stored.delete(key),
+  };
   async function run(language, file, body=bytes) {
     let last;
-    const context={onmessage:null,importScripts(){},crypto:webcrypto,caches:{open:async()=>null},
-      postMessage:m=>last=m,
+    const context={onmessage:null,importScripts(){},Response,crypto:webcrypto,caches:{open:async()=>cache},
+      postMessage:m=>{last=m;if(m.stage)stages.push(m.stage);},
       fetch:async url=>{
         if(url==='../assets/assets/crispasr.json')return Response.json(catalog);
+        requests++;
         assert.equal(url,item.url);
         return new Response(body);
       },
@@ -61,10 +69,44 @@ test('Arabic uses the embedded Pokka preset and verifies weights before loading'
     await context.onmessage({data:{language,selected:file,backend:'pokka-tts',text:'سلام'}});
     return last;
   }
-  assert.match((await run('ar',selected,'corrupt')).error,/SHA-256/);
+  assert.match((await run('ar',selected,'oversized')).error,/Oversized/);
+  assert.match((await run('ar',selected,'x')).error,/Incomplete/);
+  assert.match((await run('ar',selected,'wrong')).error,/SHA-256/);
   assert.match((await run('zz',selected)).error,/Unsupported/);
   assert.match((await run('ar','unknown.gguf')).error,/Unsupported/);
   assert.deepEqual(calls,[]);
+  assert.equal(stored.size,0);
   assert.equal((await run('ar',selected)).rate,24000);
+  assert.ok(stages.includes('1 / 1 · 100%'));
   assert.deepEqual(calls,[['/tts.gguf','pokka-tts',1],'ar']);
+  const before=requests;
+  assert.equal((await run('ar',selected)).rate,24000);
+  assert.equal(requests,before);
+  stored.set(item.url,new Response('wrong'));
+  assert.match((await run('ar',selected)).error,/SHA-256/);
+  assert.equal(stored.size,0);
+});
+
+test('Pokka dispatches the selected file and language, and stops its worker',async()=>{
+  let worker, terminated=false;
+  const window={};
+  class Worker {
+    constructor(url){worker=this;this.url=url;}
+    postMessage(data){this.data=data;}
+    terminate(){terminated=true;}
+  }
+  class AudioContext {
+    async resume(){}
+    async close(){}
+  }
+  vm.runInNewContext(script,{window,console,URL,Worker,AudioContext,setTimeout,clearTimeout,
+    document:{baseURI:'https://example.org/CrispFolio/'}});
+  const result=window.folioRead('ar','folio:pokka-tts:pokka-mini-q4_k.gguf','سلام',()=>{});
+  window.folioStop();
+  assert.equal(await result,false);
+  assert.equal(terminated,true);
+  assert.equal(worker.url.href,'https://example.org/CrispFolio/crispasr/reader.js');
+  assert.deepEqual({...worker.data},{
+    language:'ar',text:'سلام',backend:'pokka-tts',selected:'pokka-mini-q4_k.gguf'
+  });
 });
