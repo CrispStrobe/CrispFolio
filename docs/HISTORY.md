@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt 27 Wiktionary (kaikki/Wiktextract) dictionary packs with unified structured lexical annotations (HF `bb8c70692e325b0396517d2f18b19879a1e98b92`).**
+  - Rebuilt the 27 locally mirrored/newly fetched Tier B wiktionary packs (including `wikt-sa`, `wikt-enm`, `wikt-dum`, `wikt-el`, `wikt-el-de`, `wikt-pi`, all 19 ancient-language packs plus `wikt-ar-de` and `wikt-tr-de`), updating all six shared wikt pack pins, catalogue sizes, audit receipts and publication register.
+
 - **Rebuilt Sedra Syriac V pack with unified structured-lexical import (HF `4731337372d91b04b891721489c12ff02657a477`).**
   - Regenerated the Tier B `sedra-syriac` pack (33,445 articles, 14,639,493 bytes, SHA-256 `639c65ce…`) from the verified SEDRA v5 tables; added a dedicated `_sedraPacks` pin and updated size/hash, publication register and audit receipts.
 

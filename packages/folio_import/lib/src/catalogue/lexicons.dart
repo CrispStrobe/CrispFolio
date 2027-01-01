@@ -580,9 +580,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
   _wiktionary(6, 'wikt-sa', 'sa', 'Sanskrit', madeAt: _sanskritPacks),
-  _wiktionary(1, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
+  _wiktionary(4, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
   _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
-  _wiktionary(9, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
+  _wiktionary(10, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
   _wiktionary(1, 'wikt-el-de', 'el', 'Greek', german: true, madeAt: _modernGreekPacks),
   _freeDictEllLat,
   _freeDictEllDeu,
@@ -591,13 +591,13 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictEngLat,
   _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
   _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-frm', 'frm', 'Middle French', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-akk', 'akk', 'Akkadian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-sux', 'sux', 'Sumerian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-uga', 'uga', 'Ugaritic', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
+  _wiktionary(5, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-egy', 'egy', 'Egyptian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-peo', 'peo', 'Old Persian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-hit', 'hit', 'Hittite', madeAt: _ancientPacks),
@@ -871,17 +871,17 @@ const _perseusPacks =
 const _elementaryLewisPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/443344e24bcd844c3385c53c80ffa0c16099b994/packs';
 const _turkishPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _sanskritPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _middleEnglishPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c5e7491905d3d4a9678f50dbef803775514912aa/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _modernGreekPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5e1c9974067329c0d8cc9fdcb8244fcb24332fe/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _paliPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _ancientPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/483c084bc5817e09b434f6fc62d54d456f287e0d/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,
