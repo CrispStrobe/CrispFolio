@@ -792,6 +792,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
               onPressed: openBenchmark,
             ),
           IconButton(
+            tooltip: 'Lexical exclusions',
+            icon: const Icon(Icons.filter_list),
+            onPressed: () => unawaited(_openLexicalFilter()),
+          ),
+          IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
             onPressed: () {
@@ -867,8 +872,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     TextButton(onPressed: openBenchmark, child: const Text('Benchmark suite')),
                   ],
                 ),
-              _buildLexicalFilter(),
-              const SizedBox(height: 12),
+              if (_lexicalTerms.isNotEmpty)
+                Text(
+                  'Excluded candidates: ${_lexicalTerms.join(', ')}. Nonlexical layers, stylometry and grammar remain unfiltered.',
+                  key: const ValueKey('stats-applied-exclusions'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),
@@ -1418,50 +1427,57 @@ class _StatisticsPageState extends State<StatisticsPage> {
     );
   }
 
-  Widget _buildLexicalFilter() => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      TextField(
-        key: const ValueKey('stats-lexical-exclusions'),
-        controller: _lexicalFilterController,
-        decoration: const InputDecoration(
-          labelText: 'Exclude words (optional)',
-          hintText: 'Comma-separated words or lemmas',
+  Future<void> _openLexicalFilter() async {
+    _lexicalFilterController.text = _lexicalTerms.join(', ');
+    final preset = commonFunctionWordsV1(_pack.info.language);
+    final apply = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Lexical exclusions'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                key: const ValueKey('stats-lexical-exclusions'),
+                controller: _lexicalFilterController,
+                decoration: const InputDecoration(
+                  labelText: 'Exclude words (optional)',
+                  hintText: 'Comma-separated words or lemmas',
+                ),
+                onSubmitted: (_) => Navigator.pop(dialogContext, true),
+              ),
+              if (preset.isNotEmpty)
+                TextButton(
+                  onPressed: () => _lexicalFilterController.text = preset.join(', '),
+                  child: const Text('Use common function words'),
+                ),
+              const Text('Optional exclusions do not change counts or positions. Nonlexical layers, stylometry and grammar remain unfiltered.'),
+            ],
+          ),
         ),
-        onSubmitted: (_) => _applyLexicalFilter(),
-      ),
-      Wrap(
-        spacing: 8,
-        children: [
-          if (commonFunctionWordsV1(_pack.info.language).isNotEmpty)
-            TextButton(
-              onPressed: () {
-                _lexicalFilterController.text = commonFunctionWordsV1(_pack.info.language)
-                    .join(', ');
-                _applyLexicalFilter();
-              },
-              child: const Text('Use common function words'),
-            ),
-          TextButton(onPressed: _applyLexicalFilter, child: const Text('Apply exclusions')),
-          if (_lexicalTerms.isNotEmpty)
-            TextButton(
-              onPressed: () {
-                _lexicalFilterController.clear();
-                _applyLexicalFilter();
-              },
-              child: const Text('Clear exclusions'),
-            ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              _lexicalFilterController.clear();
+              Navigator.pop(dialogContext, true);
+            },
+            child: const Text('Clear exclusions'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Apply exclusions'),
+          ),
         ],
       ),
-      Text(
-        _lexicalTerms.isEmpty
-            ? 'All lexical candidates included. Optional exclusions do not change counts or positions.'
-            : 'Excluded candidates: ${_lexicalTerms.join(', ')}. Nonlexical layers, stylometry and grammar remain unfiltered.',
-        key: const ValueKey('stats-applied-exclusions'),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-    ],
-  );
+    );
+    if (mounted && apply == true) _applyLexicalFilter();
+  }
 
   Widget _buildBrushPanel(BuildContext context, PackInfo info, String term) {
     final theme = Theme.of(context);
@@ -2418,10 +2434,52 @@ class _StatisticsPageState extends State<StatisticsPage> {
     );
   }
 
-  void _applyTopicStops(Shelf shelf, List<PackInfo> others) {
+  Future<void> _openTopicStops(Shelf shelf, List<PackInfo> others) async {
+    _topicStopsController.text = _topicStops.join(', ');
+    var defaults = _topicDefaults;
+    final apply = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: const Text('Topic stopwords'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FilterChip(
+                  label: const Text('Language-specific default stopwords'),
+                  selected: defaults,
+                  onSelected: (value) => update(() => defaults = value),
+                ),
+                TextField(
+                  key: const ValueKey('stats-topic-custom-stopwords'),
+                  controller: _topicStopsController,
+                  decoration: const InputDecoration(labelText: 'Additional topic stopwords'),
+                  onSubmitted: (_) => Navigator.pop(dialogContext, true),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Apply topic stopwords'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || apply != true) return;
     try {
       final terms = parseLexicalExclusionTerms(_topicStopsController.text).toSet();
-      setState(() => _topicStops = terms);
+      setState(() {
+        _topicStops = terms;
+        _topicDefaults = defaults;
+      });
       unawaited(_computeTopics(shelf, others));
     } on FormatException catch (e) {
       shelf.notices.say(e.message);
@@ -2449,6 +2507,21 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
+                IconButton(
+                  tooltip: 'Topic stopwords',
+                  icon: const Icon(Icons.filter_list),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => unawaited(_openTopicStops(shelf, others)),
+                ),
+                if (res != null)
+                  IconButton(
+                    tooltip: 'Copy topic JSON receipt',
+                    icon: const Icon(Icons.copy_rounded),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => unawaited(
+                      Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson()))),
+                    ),
+                  ),
                 if (res != null && res.topics.isNotEmpty) ...[
                   TextButton.icon(
                     key: const ValueKey('stats-topics-copy-csv'),
@@ -2510,30 +2583,6 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
               ],
             ),
-            FilterChip(
-              label: const Text('Language-specific default stopwords'),
-              selected: _topicDefaults,
-              onSelected: (v) {
-                setState(() => _topicDefaults = v);
-                unawaited(_computeTopics(shelf, others));
-              },
-            ),
-            TextField(
-              key: const ValueKey('stats-topic-custom-stopwords'),
-              controller: _topicStopsController,
-              decoration: const InputDecoration(labelText: 'Additional topic stopwords'),
-              onSubmitted: (_) => _applyTopicStops(shelf, others),
-            ),
-            TextButton(
-              onPressed: () => _applyTopicStops(shelf, others),
-              child: const Text('Apply topic stopwords'),
-            ),
-            if (res != null)
-              TextButton(
-                onPressed: () =>
-                    unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson())))),
-                child: const Text('Copy topic JSON receipt'),
-              ),
             const SizedBox(height: 10),
             if (_topicsLoading)
               const Padding(

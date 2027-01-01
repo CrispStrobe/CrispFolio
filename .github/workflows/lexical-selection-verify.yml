@@ -1,0 +1,33 @@
+name: Lexical filter dialog regression (temporary)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lexical-selection-verify.yml'
+      - 'app/lib/pages/statistics_page.dart'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - working-directory: app
+        run: flutter pub get
+      - working-directory: app
+        run: dart format lib/pages/statistics_page.dart test/lexical_selection_statistics_test.dart
+      - run: |
+          mkdir -p lexical-dialog-format
+          cp --parents app/lib/pages/statistics_page.dart app/test/lexical_selection_statistics_test.dart lexical-dialog-format/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexical-dialog-format
+          path: lexical-dialog-format/
+      - working-directory: app
+        run: flutter test --no-pub test/dh_workbench_ui_test.dart test/lexical_selection_statistics_test.dart test/lexical_exclusions_recipe_test.dart
