@@ -13,6 +13,11 @@ void main() {
       'work:maimonides/guide-for-the-perplexed',
     );
     expect(german.madeSha256, matches(RegExp(r'^[a-f0-9]{64}$')));
+    final latin = catalogue.firstWhere((entry) => entry.info().title == 'Dux neutrorum');
+    final editions = [german.info(), latin.info()];
+    final work = Corpus.of(editions, factsOf).workOf(factsOf(german.info()))!;
+    expect(work.variants.map((info) => info.id), unorderedEquals(editions.map((info) => info.id)));
+    expect(isParallelCandidate(german.info(), latin.info()), isTrue);
   });
 
   test('Dux copies have distinct downloadable editions of the same work', () {

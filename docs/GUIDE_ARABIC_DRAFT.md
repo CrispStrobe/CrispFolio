@@ -2,7 +2,7 @@
 
 The independent Munk reading draft contains **1,454 passages** across all **178 numbered chapters** (76, 48, 54), the letter, preface and three introductions. It follows Munk’s Judeo-Arabic text, with Ibn Tibbon’s translation used to identify meaning and resolve ambiguities. Hebrew and Aramaic quotations can remain in their source script. The generated text carries its own edition identity. Atay’s editorial text, OpenITI OCR, Najaf e-text and scan images are absent. [Source and rights review](GUIDE_ARABIC_RIGHTS.md)
 
-The public dataset copy was read back from immutable revision `ca3d37d6bef660e5c3e49982a50fd56335052c82`. It includes the full TEI, plain text, provenance and coverage receipt. [Download TEI](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca3d37d6bef660e5c3e49982a50fd56335052c82/authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/ar-tei.xml) · [Download plain text](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca3d37d6bef660e5c3e49982a50fd56335052c82/authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/ar.txt) · [Publication and readback](https://github.com/CrispStrobe/CrispFolio/actions/runs/53147599221)
+The public dataset copy was read back from immutable revision `c177a38fdaf37870baeda33097231c42162517e4`. It includes the full TEI, plain text, reader pack, paragraph alignment, provenance and coverage receipt. [Download TEI](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c177a38fdaf37870baeda33097231c42162517e4/authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/ar-tei.xml) · [Download plain text](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c177a38fdaf37870baeda33097231c42162517e4/authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/ar.txt) · [Download reader pack](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c177a38fdaf37870baeda33097231c42162517e4/authors/moses-maimonides/works/guide-for-the-perplexed/munk-arabic-script-draft-20270101/guide-arabic-munk-draft.folio) · [Download alignment](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c177a38fdaf37870baeda33097231c42162517e4/alignments/guide-munk-script.align.json.gz) · [Publication and readback](https://github.com/CrispStrobe/CrispFolio/actions/runs/53155199948)
 
 DeepSeek V4.1 Flash via OpenCode Go supplied the contextual draft. The first generation returned 1,451 passages. Sixteen targeted retries addressed missing results, truncated text and likely Arabic words left in Hebrew script. Nine passages were independently revised against Munk, including cases of changed Hebrew quotations and a stray Latin transliteration. Four Hebrew epigraphs are preserved verbatim. The output was checked for all source references in order, all verified quotation spans and nonempty text. [Reviewed passages](../tool/guide_arabic_reviewed_paragraphs.json)
 
@@ -10,12 +10,28 @@ Nine distributed spot checks measured 10 letter edits over 706 reference letters
 
 ## Import and cite
 
-CrispFolio imports the Arabic TEI as one work with stable references, including `I.32.1`, `I.33.1`, `II.13.1`, `III.24.6` and `III.54.1`. The GUI can import the same TEI or the resulting `.folio` pack. The full import contains 143,045 reader words. Arabic-script text drafted from Munk remains linked to Munk’s own passage numbering when compared with another edition.
+CrispFolio imports the Arabic TEI as one work with stable references, including `I.32.1`, `I.33.1`, `II.13.1`, `III.24.6` and `III.54.1`. The full import contains 143,045 reader words. The reader pack preserves the edition ID and the TEI digest in its revision.
 
 ```sh
-folio import tei ar-tei.xml --language ar --id guide-arabic-munk-draft
-folio read guide-arabic-munk-draft I.33.1
+folio get otzar-etext-a.guide-munk-1856-jrb
+folio import guide-arabic-munk-draft.folio
+folio standoff-align --action=fetch --pair=guide-munk-script --revision=c177a38fdaf37870baeda33097231c42162517e4
+folio read guide-arabic-munk-draft I.32.1 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
 ```
+
+For offline use, import the downloaded alignment with `folio standoff-align --action=import --alignment=@guide-munk-script.align.json.gz`. In the GUI, install Munk’s Judeo-Arabic edition from **Independent Judaica e-texts** and add the supplied `.folio` through **Library → Open files**. Open the two editions side by side. The parallel reader can fetch the published pair or load the file through **Import stand-off alignment**. All 1,454 links were checked against both packs’ native references and resolved in both directions. For example, Munk’s `Part 1.32.1` opens beside the draft’s `I.32.1`.
+
+## Reuse the alignment workflow
+
+Save a stable source anchor at segmentation time and carry it through transcription, script conversion, or orthographic revision. Export one `anchor<TAB>ref` table per edition. The ref is the address in that edition’s CrispFolio pack. Include each edition’s ID, language, revision and source SHA-256 in the manifest, with a description of their relationship. The generic exporter joins the anchors, retains omissions or additions as explicit gaps, and rejects duplicate addresses or anchors. Use `--require-complete` for releases that must cover the whole input.
+
+```sh
+python3 tool/export_lineage_alignment.py editions.json source.tsv target.tsv pair.align.json.gz
+python3 tool/guide_arabic_review.py lineage tool/guide_arabic_lineage.json \
+  munk-jrb.json ar-tei.xml guide-munk-script.align.json.gz
+```
+
+Independent witnesses and translations need correspondences established by collation or alignment. Evaluate sentence and word matches within the verified passage pairs before publishing them. Use a [commentary map](COMMENTARY_MAPS.md) for cross-work chapter or section relationships, including candidates and gaps that need review. The Guide’s inherited IDs establish paragraph correspondence. The Arabic wording has its own editorial review status.
 
 ## Reproduce
 

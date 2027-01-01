@@ -15,6 +15,18 @@ PYTHONPATH=tool python3 tool/publish_weiss.py "$WORK"
 
 The Weiss chapter I.33 starts on printed p. 96, PDF p. 424. Its counterpart in the 1520 Bamberg copy starts at scan 23, line 20 and is labelled I.32. The edition-specific references stay independent.
 
+## Open Weiss beside Munk
+
+The reader lists Weiss together with the other editions of the *Guide*. From Weiss, open **Translation** and select Munk’s Judeo-Arabic edition. It can be downloaded from that menu. When the editions use distinct references, the reader checks for a published alignment before offering local matching.
+
+At `1.intro.23`, the released paragraph group connects the discussion of parables and flashes of insight to Munk’s `Prefatory Remarks.9`–`13`. The release covers four groups in the opening, including Weiss `1.intro.17`–`24`. [Weiss reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss/1.intro.23) · [Parallel reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss,otzar-etext-a.guide-munk-1856-jrb/1.intro.23) · [Alignment data](../tool/weiss_munk_preface.align.json)
+
+```sh
+folio get maimonides-guide-weiss otzar-etext-a.guide-munk-1856-jrb
+folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=1295fd9a5cbc949641121c63c7039b1da887302c
+folio read maimonides-guide-weiss 1.intro.23 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
+```
+
 ## Propose chapter links without hand-entered cross-edition anchors
 
 Extract starts independently from each edition’s headings, TEI divisions or contents tree. Retain the source page, local reference, and opening text. The Guide adapter takes the Bamberg scan-and-line text export and the source files `friedlander.txt`, `ibn-tibbon.json`, `munk-fr.json`, and `munk-jrb.json`. Its German input is optional. The matcher’s ordered JSON is grouped by edition and book. Each row carries a unique edition-local `ref`, integer printed chapter number `n`, and optionally `first` and `rubric` locators. Encode the openings in exactly that order with one multilingual vector per row. The encoder adapter in `tool/global_crispembed.cpp` accepts one opening per line. The pinned CrispEmbed E5-small model accepts the `query: ` prefix.
