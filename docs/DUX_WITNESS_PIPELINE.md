@@ -87,6 +87,19 @@ folio collate maimonides-dux-1520-bamberg --witness=maimonides-dux-sorbonne-601-
 3. Rerun flagged pages with alternative segmentation, or send only troublesome crops to a second recognizer. Kraken retries invalid line envelopes. If the polygonizer still fails on a detected line, a narrow baseline crop preserves that line for review. The draft flags pages that required a repair. Show disagreements on a facsimile overlay in the review queue. Store accepted edits against the canvas and preserve them when a new model reruns the page. Train a segmenter on reviewed regions and baselines once the queue has enough examples of recurring errors.
 4. Evaluate region recall, line coverage, split and merge errors, and reading order separately. Measure diplomatic CER on supplied gold crops and separately on complete pages, counting missing and extra text. Set the `<10% CER` target for complete held-out pages in each cohort that will ship with that quality claim. Report main text, marginalia and unusual layouts separately with their sample sizes. Hold out the same printed folio across every copy to avoid leakage. For manuscripts, split by codex or hand. Score image-verified diplomatic readings and keep expansions and normalization in a separate reading layer.
 
+### Oxford ruler exclusion and model comparison
+
+The 22 development images from Bodl. 437 have a visible scale outside the photographed leaf. An image review confirmed that an outer 10% band covers the scale and stays outside the leaf on those scans. The band is on the right of the checked rectos and on the left of the checked versos. The PAGE filter excluded **467 detections out of 1,699** across those pages. It keeps lines whose polygons touch the retained area and leaves the scan and coordinates intact. On f. 11r, the normal Kraken worker reran the filtered layout. All **49 retained predictions** matched the corresponding unfiltered predictions exactly.
+
+```sh
+python3 tool/htr_layout_band.py input.page.xml scan.jpg \
+  --side right --fraction 0.1 --out filtered.page.xml > layout-receipt.json
+```
+
+Set `layout_xml` to the filtered PAGE file for the recognition rerun. Check a camera profile on its own images before applying a band. The filter receipt identifies every removed line. The Oxford run used only training and validation images, and the proofread text status is still pending.
+
+CATMuS Latin and PP-OCRv6 small and medium ran on 225 identical line geometries across three development pages. All three returned text for each of the 139 detections spanning at least 45% of the scan width. Their strict NFC readings differed on every one of those 139 detections. In a separate PP-OCRv6 small run on f. 11r, the 3,000-pixel derivative recovered two additional nonempty detections. The image review found both local improvements and regressions at that resolution. Score the reviewed lines and whole pages before selecting either a recognizer or a scan size. [Oxford development comparison](benchmarks/dux-oxford-development-comparison.json)
+
 Use the [script-specific reference inventory](MANUSCRIPT_HTR_REFERENCES.md) to choose gold pages and specialist recognizers. The separate Munich Hebrew [agent-review pilot](HEBREW_AGENT_REVIEW.md) reached 12.61% CER on 57 held-out line crops against a provisional reference after two PP-OCRv6 small fine-tunes. On an earlier twelve-line sample, DeepSeek review reached 12.11% CER with Kraken hints, compared with 11.55% for the better Kraken pass. This supports testing DeepSeek as a reviewer on flagged lines and keeping its proposed changes traceable to the source crops.
 
 ## How to scale the Dux run
