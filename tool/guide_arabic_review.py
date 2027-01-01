@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+from export_lineage_alignment import build_alignment, write_alignment
 from guide_arabic_alignment import MUNK_SHA256, read_pinned, search_view
 from guide_arabic_batch import PROTECT
 
@@ -25,20 +26,26 @@ Keep Hebrew and Aramaic quotations and Hebrew lexical examples in Hebrew letters
 Return only a JSON array, one object per input with the exact id, arabic, and notes (an array of strings)."""
 
 
-def iter_segments(text):
+def addressed_segments(text):
     for name, label in (
         ("Letter to R Joseph son of Judah", "letter"),
         ("Prefatory Remarks", "preface"),
     ):
         for index, value in enumerate(text[name], 1):
-            yield f"{label}.{index}", value
+            yield f"{label}.{index}", f"{name}.{index}", value
     for part, label in enumerate(PART_LABELS, 1):
-        content = text[f"Part {part}"]
+        name = f"Part {part}"
+        content = text[name]
         for index, value in enumerate(content["Introduction"], 1):
-            yield f"{label}.intro.{index}", value
+            yield f"{label}.intro.{index}", f"{name}.Introduction.{index}", value
         for chapter, paragraphs in enumerate(content[""], 1):
             for index, value in enumerate(paragraphs, 1):
-                yield f"{label}.{chapter}.{index}", value
+                yield f"{label}.{chapter}.{index}", f"{name}.{chapter}.{index}", value
+
+
+def iter_segments(text):
+    for anchor, _, value in addressed_segments(text):
+        yield anchor, value
 
 
 def mapped_search(source, protected):
@@ -199,6 +206,25 @@ def export_tei(args):
     ET.ElementTree(root).write(args.output, encoding="utf-8", xml_declaration=True)
 
 
+def export_lineage(args):
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if manifest["source"]["sha256"] != MUNK_SHA256:
+        raise ValueError("The manifest must name the pinned Munk transcription")
+    munk = json.loads(read_pinned(args.munk, MUNK_SHA256))
+    tei = ET.fromstring(read_pinned(args.tei, manifest["target"]["sha256"]))
+    source = [(anchor, ref) for anchor, ref, _ in addressed_segments(munk["text"])]
+    target = []
+    ns = {"t": TEI}
+    for chapter in tei.findall("./t:text/t:body/t:div", ns):
+        for paragraph in chapter.findall("t:p", ns):
+            ref = f"{chapter.attrib['n']}.{paragraph.attrib['n']}"
+            if paragraph.get(f"{{{XML}}}id") != f"ar-{ref}":
+                raise ValueError(f"Missing inherited source ID at {ref}")
+            target.append((ref, ref))
+    document = build_alignment(source, target, manifest, require_complete=True)
+    write_alignment(args.output, document)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -221,6 +247,10 @@ def main():
     tei_command.add_argument("proposals", type=Path, nargs="+")
     tei_command.add_argument("--corrections", type=Path)
     tei_command.set_defaults(run=export_tei)
+    lineage_command = commands.add_parser("lineage")
+    for name in ("manifest", "munk", "tei", "output"):
+        lineage_command.add_argument(name, type=Path)
+    lineage_command.set_defaults(run=export_lineage)
     args = parser.parse_args()
     args.run(args)
 
