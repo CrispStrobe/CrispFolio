@@ -3,6 +3,18 @@ import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Weiss is a downloadable German edition of the same Guide work', () {
+    final german = catalogue.singleWhere((entry) => entry.info().id == 'maimonides-guide-weiss');
+    expect(german.info().language, 'de');
+    expect(german.info().translator, 'Adolf Weiss');
+    expect(german.info().licence.storeSafe, isTrue);
+    expect(
+      ScholarlyIdentity.fromPackInfo(german.info()).workId,
+      'work:maimonides/guide-for-the-perplexed',
+    );
+    expect(german.madeSha256, matches(RegExp(r'^[a-f0-9]{64}$')));
+  });
+
   test('Dux copies have distinct downloadable editions of the same work', () {
     final offers = catalogue
         .where((entry) => entry.info().id.startsWith('maimonides-dux-'))

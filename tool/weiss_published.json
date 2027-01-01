@@ -1,0 +1,24 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "revision": "d0919ab4f522cc718e99f8170369f4646833798f",
+  "entry": {
+    "path": "packs/maimonides-guide-weiss.folio.gz",
+    "author": "Moses Maimonides",
+    "title": "F\u00fchrer der Unschl\u00fcssigen",
+    "edition": "Adolf Weiss, Leipzig 1923\u201324, three books",
+    "licence": "LicenseRef-Public-Domain",
+    "credit": "Moses Maimonides, F\u00fchrer der Unschl\u00fcssigen, translated and annotated by Adolf Weiss (1849\u20131924), Leipzig: Felix Meiner, 1923\u201324. From the Leo Baeck Institute collection, digitized by Universit\u00e4tsbibliothek Johann Christian Senckenberg, Frankfurt, with the Center for Jewish History, New York. OCR by CrispFolio.",
+    "source": [
+      "https://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/4228387"
+    ],
+    "bytes": 2878724,
+    "sha256": "ee73148a0b9b1fae210cb35daac2c7767706db72e88269f368dc7b44b6773b6d"
+  },
+  "files": {
+    "packs/maimonides-guide-weiss.folio.gz": "ee73148a0b9b1fae210cb35daac2c7767706db72e88269f368dc7b44b6773b6d",
+    "authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/reading.tei.xml": "436d7210eb03c1c82d3d8abf49233e1a5b063696f9cf2ceec8729d433e1f7c0e",
+    "authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/ocr-audit.json": "b1a17b3aa96b4b9b5f06da9da8e79eaa51c3c1c8ae6f097ef8abc40ec4b00d29",
+    "authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/reading.txt.gz": "a31b34ab82d69f76388d39197f2c28e804b781fa9d84e596f7273ee6d21fdd21",
+    "authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/chapter-alignment-candidates-fff9cdce931afa79.json": "fff9cdce931afa7948970e08796ea153124247ea778d5ce320febaa7077638f0"
+  }
+}

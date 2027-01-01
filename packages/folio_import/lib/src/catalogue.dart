@@ -52,6 +52,7 @@ part 'catalogue/ocp.g.dart';
 part 'catalogue/learning.dart';
 part 'catalogue/teaching_readers.dart';
 part 'catalogue/dux_witnesses.dart';
+part 'catalogue/guide_weiss.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -169,6 +170,7 @@ final List<CatalogueEntry> catalogue = [
   _drey1819(true),
   _drey1819(false),
   ..._duxWitnesses,
+  _guideWeiss,
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
