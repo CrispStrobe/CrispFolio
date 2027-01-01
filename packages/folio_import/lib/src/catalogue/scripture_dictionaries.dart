@@ -29,6 +29,8 @@ const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
 const _doederleinFrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
+const _latinWordnetPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -262,6 +264,34 @@ final _horaeLatinae = CatalogueEntry.made(
   ),
   madeAt: _horaePacks,
   madeSha256: '10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592',
+);
+
+final _latinWordNet = CatalogueEntry.made(
+  15.4,
+  () => PackInfo(
+    id: 'latin-wordnet',
+    title: 'Latin WordNet 2.0 (Latin–English glosses)',
+    author: 'Latin WordNet project (Minozzi; Exeter)',
+    edition: 'Latin WordNet 2.0 CSV export · 36,294 lemmas',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Latin WordNet 2.0, ThomasK81/latinwordnet2 (commit '
+        'a5620e46e81821d010ea88e1c778a0717f1a8c4f), CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. Latin lemmas with English '
+        'WordNet-style glosses; CSV converted to CrispFolio entries.',
+    source: 'https://github.com/ThomasK81/latinwordnet2',
+    revision: 'a5620e46e81821d010ea88e1c778a0717f1a8c4f',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A semantic lexicon/synset resource, not a historical dictionary edition; '
+          'glosses are English WordNet-style definitions and should be checked '
+          'against a classical lexicon. Raw CSV archive and TEI mirrored.',
+    ],
+  ),
+  madeAt: _latinWordnetPacks,
+  madeSha256: '983bee49358d46516514f238a5ee2cb9bbec6ce220b1ac293e0684341232795a',
 );
 
 final _doederleinSynonymesFr = CatalogueEntry.made(

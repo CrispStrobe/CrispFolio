@@ -1376,6 +1376,32 @@
       "pack_sha256": "18cb03c673e2282e3836c07cb3b0b1d0f98aa01c3ea8fff76d2341cf5caa21d9",
       "catalogue_id": "doederlein-synonymes-fr",
       "articles": 3311
+    },
+    {
+      "id": "latin-wordnet",
+      "direction": "la->en",
+      "format": "Latin WordNet 2.0 CSV exports (converted to TEI + folio pack)",
+      "source": "https://github.com/ThomasK81/latinwordnet2",
+      "raw_archive_bytes": 6323069,
+      "raw_archive_sha256": "eaf63af0affe649bbe36ddb9cbda2444a5605f73e649c7914a6314b1173d75d5",
+      "tei_gzip_bytes": 18529746,
+      "records": 36294,
+      "entries": 36294,
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "notes": "Latin WordNet 2.0 CSV export from ThomasK81/latinwordnet2 commit a5620e46e81821d010ea88e1c778a0717f1a8c4f (CC BY-SA 4.0); Latin lemmas linked to literal synset English glosses, 36,294 entries. Semantic lexicon, not a historical dictionary edition. Raw archive contains 12 CSV files (despite .bz2 suffix uncompressed) and README; generated TEI mirrored gzip-compressed; pack packs/latin-wordnet.folio.gz built by tool/lwn2_pack.dart. Tier B share-alike, download-only, omitted from store builds.",
+      "status": "integrated",
+      "hf_revision": "5dea02478c0e6de3979363cb6ec3456e1b5a3943",
+      "hf_path": "lexicons/b/latin-wordnet/lwn2-data.tar.gz",
+      "hf_derived": [
+        "lexicons/b/latin-wordnet/latin-wordnet-en.xml.gz"
+      ],
+      "pack_revision": "3de481dcc67dbd9b4d6534153045498ae99a81b6",
+      "pack_path": "packs/latin-wordnet.folio.gz",
+      "pack_bytes": 15354942,
+      "pack_sha256": "983bee49358d46516514f238a5ee2cb9bbec6ce220b1ac293e0684341232795a",
+      "catalogue_id": "latin-wordnet",
+      "articles": 36294
     }
   ],
   "held_or_unclear": [

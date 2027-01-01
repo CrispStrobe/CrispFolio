@@ -282,6 +282,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _ingerslevDe,
   _doederleinSynonymes,
   _doederleinSynonymesFr,
+  _latinWordNet,
   _horaeLatinae,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
