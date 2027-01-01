@@ -450,11 +450,25 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
     values[p.name] = last ? positional.join(' ') : positional.removeAt(0);
     if (last) break;
   }
+  studyRuntimeProbe ??= (
+    environment: () => BenchmarkEnvironment(
+      surface: 'cli',
+      platform: Platform.operatingSystem,
+      cpuCount: Platform.numberOfProcessors,
+      notes: 'Dart ${Platform.version.split(' ').first}',
+    ),
+    peakRssBytes: () => ProcessInfo.maxRss,
+  );
   for (final p in command.params) {
     if (!parsed.wasParsed(p.name)) continue;
     final value = parsed.option(p.name)!;
     if (command.name == 'study-benchmark' && p.name == 'manifest' && value.startsWith('@')) {
       values['manifest_path'] = value.substring(1);
+    }
+    if (command.name == 'study-diff' &&
+        (p.name == 'baseline' || p.name == 'candidate') &&
+        value.startsWith('@')) {
+      values['${p.name}_label'] ??= value.substring(1);
     }
     values[p.name] = p.table && value.startsWith('@')
         ? readText(value, _bytes(value.substring(1)))
@@ -466,6 +480,9 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   );
   if (command.name == 'study-benchmark' && result['format'] == 'verify') {
     return (result['summary'] as Map)['all_passed'] == true ? 0 : 2;
+  }
+  if (command.name == 'study-diff' && result['format'] == 'verify') {
+    return (result['summary'] as Map)['has_regressions'] == true ? 2 : 0;
   }
   return 0;
 }

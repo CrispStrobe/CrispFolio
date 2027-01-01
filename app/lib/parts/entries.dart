@@ -206,6 +206,8 @@ class _EntryState extends State<_Entry> {
     final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
     final structured =
         widget.at == null &&
+        _places.isEmpty &&
+        _prefix.isEmpty &&
         record != null &&
         record.senses.isNotEmpty &&
         record.structure != 'fallback';

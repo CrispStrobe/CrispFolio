@@ -116,6 +116,8 @@ void main() {
             .firstWhere((e) => e.textEditingValue.text.contains(printed));
         final at = article.textEditingValue.text.indexOf(printed);
         final caret = article.renderEditable.getLocalRectForCaret(TextPosition(offset: at + 1));
+        article.renderEditable.showOnScreen(rect: caret.inflate(24));
+        await tester.pumpAndSettle();
         await tester.tapAt(article.renderEditable.localToGlobal(caret.center));
         await tester.pumpAndSettle();
       }

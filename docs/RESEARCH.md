@@ -185,6 +185,38 @@ reference-output origin and external model independence; matching a receipt does
 not independently authenticate the external reference run. Invalid inputs are
 rejected rather than reported as zero observations.
 
+### Measure scale, cancellation parity & compare pinned runs (`STUDY-14`)
+
+Run the multi-scale benchmark across distinct works (default `10k` and `100k`, or
+`100k` and `1M` tokens, or `--scales=installed`) to record cold/warm indexing,
+index size, Dart VM peak RSS, separate **first-visible-hit** vs. **full-query**
+median and 95th-percentile latencies, hardware/sample counts, and mid-flight
+cancellation + clean restart parity for tables and review keys:
+
+```sh
+folio study-scale --scales=100000,1000000 --samples=9 --seed=42 --check_cancel=yes --format=markdown
+folio study-scale --scales=installed --text=all --samples=9 --format=json > installed_scale.json
+```
+
+Baseline receipt measured on `linux` (4 CPUs, Dart 3.14.0, 9 samples, `pos=VERB & feat.Tense=Past`,
+seed 42; saved in [`docs/benchmarks/study14_scale_baseline.json`](benchmarks/study14_scale_baseline.json)):
+
+| Scale | Distinct works | Cold idx (ms) | Warm idx (ms) | First hit p50/p95 (ms) | Full query p50/p95 (ms) | Hits | Index (B) | Peak RSS (MiB) | Cancel/restart parity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 100k tokens | 6 (verified) | 564.47 | 196.35 | 1.83 / 29.38 | 4.64 / 38.11 | 9,700 | 501,961 | 1,025.5 | PASS (3,233/9,700 cancelled) |
+| 1M tokens | 10 (verified) | 4,212.44 | 1,894.04 | 22.26 / 138.90 | 54.91 / 218.69 | 96,260 | 4,912,819 | 1,201.9 | PASS (32,086/96,260 cancelled) |
+
+Compare any two pinned `study-benchmark`, `study-scale`, or `corpus_research`
+JSON runs in the CLI, MCP (`study_diff`), or **Statistics → Benchmark suite → Compare runs**
+in the Reader App. Diffs inspect regressions, improvements, metric shifts, timing
+deltas, and `review_key` status changes while strictly stripping private notes and
+restricted passage text (recording a `sanitization` proof count in every export):
+
+```sh
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --changed_only=yes --format=markdown
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --format=verify   # exit code 2 on regressions
+```
+
 ### Evaluate the same ranked reuse candidates
 
 Select **Directed ranking** in the Text reuse Reader, run the scan, and choose

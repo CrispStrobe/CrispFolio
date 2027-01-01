@@ -1,6 +1,17 @@
 part of '../commands.dart';
 
-const _benchmarkCommands = <Command>[_studyBenchmarkCommand];
+/// Optional platform telemetry hook (populated by `cli.dart` on Dart VM to
+/// report real OS, CPU count, and `ProcessInfo.maxRss` without importing
+/// `dart:io` in web-safe `folio_tools.dart`).
+typedef StudyRuntimeProbe = ({
+  BenchmarkEnvironment Function() environment,
+  int? Function() peakRssBytes,
+});
+
+/// Platform telemetry probe used by `study-scale` and `study-benchmark`.
+StudyRuntimeProbe? studyRuntimeProbe;
+
+const _benchmarkCommands = <Command>[_studyBenchmarkCommand, _studyScaleCommand, _studyDiffCommand];
 
 const _studyBenchmarkCommand = Command(
   'study-benchmark',
@@ -45,6 +56,102 @@ const _studyBenchmarkCommand = Command(
   _showStudyBenchmark,
 );
 
+const _studyScaleCommand = Command(
+  'study-scale',
+  'study_scale',
+  'Runs the STUDY-14 multi-scale benchmark across distinct works (e.g. 100k and 1M tokens) or '
+      'installed packs: records cold/warm indexing, index bytes, peak RSS (on Dart VM), separate '
+      'first-visible-hit vs. full-query p50/p95 latencies, hardware/sample counts, and mid-flight '
+      'cancellation + restart parity for tables and review keys.',
+  [
+    Param(
+      'scales',
+      'Comma-separated token scales (e.g. 10000,100000 or 100000,1000000), or "installed" to measure installed texts',
+      fallback: '10000,100000',
+    ),
+    Param(
+      'text',
+      'Optional text selector (comma-separated IDs, all, or scope:<name>) used when --scales=installed',
+    ),
+    Param(
+      'query',
+      'Sidecar query evaluated for first-hit vs. full-query latencies',
+      fallback: 'pos=VERB & feat.Tense=Past',
+    ),
+    Param(
+      'samples',
+      'Number of timed query samples per scale tier for p50/p95 latency (3..50)',
+      type: 'integer',
+      fallback: 9,
+    ),
+    Param(
+      'seed',
+      'Deterministic RNG seed for distinct-work scale generation',
+      type: 'integer',
+      fallback: 42,
+    ),
+    Param(
+      'check_cancel',
+      'yes: verify mid-flight cancellation and clean restart produce identical tables and review keys',
+      fallback: 'yes',
+    ),
+    Param('format', 'Output format: text, markdown, csv, or json', fallback: 'text'),
+  ],
+  _runStudyScale,
+  _showStudyScale,
+);
+
+const _studyDiffCommand = Command(
+  'study-diff',
+  'study_diff',
+  'Compares two pinned study runs (study-benchmark, study-scale, or corpus_research JSON), '
+      'reporting regressions, improvements, changed metrics, timing deltas, and review-key changes '
+      'while strictly omitting private reviewer notes and restricted passage text.',
+  [
+    Param(
+      'baseline',
+      'Baseline pinned run JSON (inline JSON or @path/to/baseline.json)',
+      required: true,
+      table: true,
+    ),
+    Param(
+      'candidate',
+      'Candidate pinned run JSON (inline JSON or @path/to/candidate.json)',
+      required: true,
+      table: true,
+    ),
+    Param(
+      'baseline_label',
+      'Optional short display label for the baseline run (CLI supplies filename for @file)',
+    ),
+    Param(
+      'candidate_label',
+      'Optional short display label for the candidate run (CLI supplies filename for @file)',
+    ),
+    Param(
+      'tolerance',
+      'Absolute numeric tolerance below which metric shifts count as unchanged',
+      fallback: '0.0001',
+    ),
+    Param(
+      'changed_only',
+      'yes: emit only changed, regressed, improved, added, or removed cases',
+      fallback: 'no',
+    ),
+    Param(
+      'format',
+      'Output format: text, markdown, csv, json, or verify (JSON with exit code 2 on regressions)',
+      fallback: 'text',
+    ),
+  ],
+  _runStudyDiff,
+  _showStudyDiff,
+);
+
+BenchmarkEnvironment _benchmarkEnvironment() =>
+    studyRuntimeProbe?.environment() ??
+    const BenchmarkEnvironment(surface: 'cli/mcp', platform: 'dart-vm-or-web', cpuCount: 1);
+
 Future<Json> _runStudyBenchmark(Library library, Json a) async {
   final fmt = (a['format'] as String).trim().toLowerCase();
   if (!const {'text', 'markdown', 'csv', 'json', 'failures', 'verify'}.contains(fmt)) {
@@ -56,11 +163,7 @@ Future<Json> _runStudyBenchmark(Library library, Json a) async {
   final includeTimings = (a['timings'] as String).trim().toLowerCase() != 'no';
   final rawManifest = (a['manifest'] as String?)?.trim() ?? '';
 
-  final env = const BenchmarkEnvironment(
-    surface: 'cli/mcp',
-    platform: 'dart-vm-or-web',
-    cpuCount: 1,
-  );
+  final env = _benchmarkEnvironment();
 
   final StudyBenchmarkReport report;
   if (a.containsKey('manifest')) {
@@ -93,6 +196,112 @@ Future<Json> _runStudyBenchmark(Library library, Json a) async {
   };
 
   return {...report.toJson(), 'format': fmt, if (output.isNotEmpty) 'output': output};
+}
+
+Future<Json> _runStudyScale(Library library, Json a) async {
+  final fmt = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'markdown', 'csv', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "${a['format']}": use text, markdown, csv, or json');
+  }
+  final samples = (a['samples'] as int).clamp(3, 50);
+  final seed = a['seed'] as int;
+  final query = (a['query'] as String).trim();
+  if (query.isEmpty) {
+    throw UserError('Query must not be empty.');
+  }
+  final checkCancel = (a['check_cancel'] as String).trim().toLowerCase() != 'no';
+  final rawScales = (a['scales'] as String).trim().toLowerCase();
+
+  List<Pack>? installed;
+  var parsedScales = const <int>[10000, 100000];
+  if (rawScales == 'installed') {
+    final selector = ((a['text'] as String?) ?? 'all').trim();
+    installed = await _resolveTextPacks(library, selector.isEmpty ? 'all' : selector);
+    if (installed.isEmpty) {
+      throw UserError('No installed texts matched for --scales=installed.');
+    }
+  } else {
+    final list = <int>[];
+    for (final part in rawScales.split(',')) {
+      final token = part.trim();
+      if (token.isEmpty) continue;
+      final int? n;
+      if (token.endsWith('m')) {
+        final v = double.tryParse(token.substring(0, token.length - 1));
+        n = v == null ? null : (v * 1000000).round();
+      } else if (token.endsWith('k')) {
+        final v = double.tryParse(token.substring(0, token.length - 1));
+        n = v == null ? null : (v * 1000).round();
+      } else {
+        n = int.tryParse(token);
+      }
+      if (n == null || n < 100 || n > 5000000) {
+        throw UserError(
+          'Invalid scale "$token": use token counts in 100..5000000 (e.g. 10000,100000,1000000) or "installed"',
+        );
+      }
+      list.add(n);
+    }
+    if (list.isEmpty) {
+      throw UserError('Provide at least one token scale or "installed".');
+    }
+    parsedScales = list;
+  }
+
+  final report = runStudyScaleBenchmark(
+    tokenScales: parsedScales,
+    installedPacks: installed,
+    query: query,
+    sampleCount: samples,
+    seed: seed,
+    checkCancellation: checkCancel,
+    environment: _benchmarkEnvironment(),
+    readPeakRssBytes: studyRuntimeProbe?.peakRssBytes,
+  );
+
+  final output = switch (fmt) {
+    'markdown' => report.toMarkdown(),
+    'csv' => report.toCsv(),
+    'json' => const JsonEncoder.withIndent('  ').convert(report.toJson()),
+    _ => '',
+  };
+  return {...report.toJson(), 'format': fmt, if (output.isNotEmpty) 'output': output};
+}
+
+Future<Json> _runStudyDiff(Library library, Json a) async {
+  final fmt = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'markdown', 'csv', 'json', 'verify'}.contains(fmt)) {
+    throw UserError('Unknown format "${a['format']}": use text, markdown, csv, json, or verify');
+  }
+  final tol = double.tryParse((a['tolerance'] as String).trim());
+  if (tol == null || tol < 0 || !tol.isFinite) {
+    throw UserError('Invalid tolerance "${a['tolerance']}": expected a non-negative number');
+  }
+  final changedOnly = (a['changed_only'] as String).trim().toLowerCase() == 'yes';
+  final baseline = (a['baseline'] as String?)?.trim() ?? '';
+  final candidate = (a['candidate'] as String?)?.trim() ?? '';
+
+  final StudyRunDiffReport diff;
+  try {
+    diff = compareStudyRuns(
+      baseline,
+      candidate,
+      tolerance: tol,
+      changedOnly: changedOnly,
+      baselineName: a['baseline_label'] as String?,
+      candidateName: a['candidate_label'] as String?,
+    );
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+
+  final output = switch (fmt) {
+    'markdown' => diff.toMarkdown(),
+    'csv' => diff.toCsv(),
+    'json' || 'verify' => const JsonEncoder.withIndent('  ').convert(diff.toJson()),
+    _ => diff.toText(),
+  };
+  return {...diff.toJson(), 'format': fmt, 'output': output};
 }
 
 /// Shared installed-pack resolver for the CLI, MCP and Reader.
@@ -152,3 +361,36 @@ String _showStudyBenchmark(Json r) {
   lines.add('  Reproduce: ${r['reproducible_command']}');
   return lines.join('\n');
 }
+
+String _showStudyScale(Json r) {
+  final fmt = r['format'] as String? ?? 'text';
+  if (fmt != 'text') return r['output'] as String? ?? '';
+  final env = r['environment'] as Json;
+  final tiers = _list(r, 'tiers');
+  final lines = <String>[
+    'Study Scale Benchmark: ${r['suite_id']} (${r['version']}) [${r['evidence_kind']}]',
+    '  Environment: ${env['surface']} on ${env['platform']} (${env['cpu_count']} CPUs)',
+    '  Query: ${r['query']} · Samples: ${r['sample_count']} · All checks passed: ${r['all_checks_passed']}',
+  ];
+  for (final t in tiers) {
+    final rss = t['peak_rss_bytes'] is num
+        ? ' · peak RSS ${((t['peak_rss_bytes'] as num) / (1024 * 1024)).toStringAsFixed(1)} MiB'
+        : '';
+    final cancel = t['cancellation_check'] as Json?;
+    final cancelLabel = cancel == null
+        ? ''
+        : ' · cancel/restart ${cancel['passed'] == true ? 'PASS' : 'FAIL'} '
+              '(tables=${cancel['tables_identical']}, keys=${cancel['review_keys_identical']})';
+    lines.add(
+      '  ${t['scale_label']}: ${t['actual_tokens']} tok across ${t['work_count']} distinct works · '
+      'cold idx ${t['cold_index_ms']} ms · warm idx ${t['warm_index_ms']} ms · '
+      'first-hit p50/p95 ${t['first_hit_p50_ms']}/${t['first_hit_p95_ms']} ms · '
+      'full-query p50/p95 ${t['full_query_p50_ms']}/${t['full_query_p95_ms']} ms · '
+      '${t['hit_count']} hits · ${t['index_bytes']} B$rss$cancelLabel',
+    );
+  }
+  lines.add('  Reproduce: ${r['reproducible_command']}');
+  return lines.join('\n');
+}
+
+String _showStudyDiff(Json r) => (r['output'] as String?) ?? '';
