@@ -248,4 +248,4 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 | `folio run` | Execute a `.folio` workbench script file, stdin (`-`), or inline `--expr` pipeline | `<script.folio \| ->` or `--expr "<script>"`, `--json` |
 | `folio shell` | Start an interactive offline workbench REPL (same language as the GUI Console) | *(none — supports `help`, `texts`, `vars`, `clear`, `exit`)* |
 | `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
-| `folio mcp` | Serve all 131 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
+| `folio mcp` | Serve all 132 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
