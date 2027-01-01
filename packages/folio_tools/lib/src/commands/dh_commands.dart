@@ -3851,18 +3851,38 @@ const _topicModelCommand = Command(
       'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
       fallback: 'auto',
     ),
-    Param('chunk_tokens', 'Tokens per chunk when unit=chunk (15..5000)', type: 'integer', fallback: 120),
-    Param('min_df', 'Minimum document frequency for vocabulary inclusion', type: 'integer', fallback: 2),
+    Param(
+      'chunk_tokens',
+      'Tokens per chunk when unit=chunk (15..5000)',
+      type: 'integer',
+      fallback: 120,
+    ),
+    Param(
+      'min_df',
+      'Minimum document frequency for vocabulary inclusion',
+      type: 'integer',
+      fallback: 2,
+    ),
     Param('max_df_ratio', 'Maximum document frequency fraction (0.1..1.0)', fallback: '0.85'),
     Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
     Param('stopwords', 'Remove built-in multilingual stopwords: yes or no', fallback: 'yes'),
     Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
     Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
-    Param('iterations', 'Sampling/factorization iterations (10..1000)', type: 'integer', fallback: 80),
+    Param(
+      'iterations',
+      'Sampling/factorization iterations (10..1000)',
+      type: 'integer',
+      fallback: 80,
+    ),
     Param('seed', 'Deterministic RNG seed', type: 'integer', fallback: 42),
     Param('top_words', 'Top terms per topic (3..50)', type: 'integer', fallback: 10),
     Param('top_docs', 'Representative passages per topic (1..30)', type: 'integer', fallback: 5),
-    Param('date_bin', 'Diachronic bin width in years when texts have dates', type: 'integer', fallback: 100),
+    Param(
+      'date_bin',
+      'Diachronic bin width in years when texts have dates',
+      type: 'integer',
+      fallback: 100,
+    ),
     Param(
       'format',
       'Output format: text, markdown, topics_csv, docs_csv, r, python, or json',
@@ -3903,7 +3923,15 @@ Future<Json> _topicModel(Library library, Json a) async {
   }
 
   final format = (a['format'] as String).trim().toLowerCase();
-  if (!const {'text', 'markdown', 'topics_csv', 'docs_csv', 'r', 'python', 'json'}.contains(format)) {
+  if (!const {
+    'text',
+    'markdown',
+    'topics_csv',
+    'docs_csv',
+    'r',
+    'python',
+    'json',
+  }.contains(format)) {
     throw UserError(
       'Unknown format "$format": use text, markdown, topics_csv, docs_csv, r, python, or json',
     );
@@ -3974,7 +4002,9 @@ String _showTopicModel(Json r) {
   }
   final bins = _list(r, 'diachronic_bins');
   if (bins.isNotEmpty) {
-    lines.add('  Diachronic bins: ${bins.length} periods (${bins.first['bin']} .. ${bins.last['bin']})');
+    lines.add(
+      '  Diachronic bins: ${bins.length} periods (${bins.first['bin']} .. ${bins.last['bin']})',
+    );
   }
   return lines.join('\n');
 }
@@ -4026,7 +4056,11 @@ const _authorshipCommand = Command(
       type: 'integer',
       fallback: 80,
     ),
-    Param('feature_fraction', 'Subspace feature fraction for impostors (0.15..1.0)', fallback: '0.5'),
+    Param(
+      'feature_fraction',
+      'Subspace feature fraction for impostors (0.15..1.0)',
+      fallback: '0.5',
+    ),
     Param('low_threshold', 'Lower abstention threshold for impostors (0..1)', fallback: '0.35'),
     Param('high_threshold', 'Upper abstention threshold for impostors (0..1)', fallback: '0.65'),
     Param('limit', 'Top terms per polarity in zeta mode (1..200)', type: 'integer', fallback: 25),
@@ -4096,7 +4130,9 @@ Future<Json> _authorship(Library library, Json a) async {
       'format': format,
       ...res.toJson(),
       'output': ?output,
-      'sources': [for (final p in {...primaryList, ...secondaryList}) _source(p.info)],
+      'sources': [
+        for (final p in {...primaryList, ...secondaryList}) _source(p.info),
+      ],
     };
   }
 
@@ -4246,14 +4282,11 @@ String _showAuthorship(Json r) {
   if (r['output'] case final String out) return out;
   final mode = r['mode'] as String? ?? 'impostors';
   if (mode == 'zeta') {
-    final pref = _list(r, 'preferred')
-        .take(8)
-        .map((e) => '${e['term']} (+${e['zeta']})')
-        .join(', ');
-    final avoid = _list(r, 'avoided')
-        .take(8)
-        .map((e) => '${e['term']} (${e['zeta']})')
-        .join(', ');
+    final pref = _list(
+      r,
+      'preferred',
+    ).take(8).map((e) => '${e['term']} (+${e['zeta']})').join(', ');
+    final avoid = _list(r, 'avoided').take(8).map((e) => '${e['term']} (${e['zeta']})').join(', ');
     return [
       'Craig’s Zeta (${r['primary_label']} vs. ${r['secondary_label']}, slice=${r['slice_tokens']} tokens): '
           '${r['primary_slices']} vs. ${r['secondary_slices']} slices',
@@ -4281,4 +4314,3 @@ String _showAuthorship(Json r) {
   }
   return lines.join('\n');
 }
-

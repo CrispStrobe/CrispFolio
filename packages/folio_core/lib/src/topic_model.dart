@@ -266,9 +266,7 @@ class TopicModelResult {
       final topStr = t.topTerms
           .map((e) => '${e.term}:${e.probability.toStringAsFixed(4)}')
           .join('; ');
-      final frexStr = t.frexTerms
-          .map((e) => '${e.term}:${e.frex.toStringAsFixed(4)}')
-          .join('; ');
+      final frexStr = t.frexTerms.map((e) => '${e.term}:${e.frex.toStringAsFixed(4)}').join('; ');
       buf.writeln(
         [
           '${t.topicId}',
@@ -365,11 +363,7 @@ class TopicModelResult {
       buf
         ..writeln()
         ..writeln('## Diachronic Topic Proportions');
-      final hdr = [
-        'Period',
-        'Docs',
-        for (var k = 1; k <= topicCount; k++) 'T$k',
-      ];
+      final hdr = ['Period', 'Docs', for (var k = 1; k <= topicCount; k++) 'T$k'];
       buf
         ..writeln('| ${hdr.join(' | ')} |')
         ..writeln('|${hdr.map((_) => '---').join('|')}|');
@@ -384,7 +378,10 @@ class TopicModelResult {
   }
 
   /// Generates a ready-to-run R (`topicmodels` / `stm` / `ggplot2`) script.
-  String toRScript({String docCsvPath = 'topic_documents.csv', String topicCsvPath = 'topics.csv'}) {
+  String toRScript({
+    String docCsvPath = 'topic_documents.csv',
+    String topicCsvPath = 'topics.csv',
+  }) {
     return '''# CrispFolio Topic Model Companion Script (R)
 # Generated for ${algorithm.name.toUpperCase()} (K=$topicCount, seed=$seed, unit=${unit.name})
 library(readr)
@@ -540,9 +537,8 @@ List<String> _tmExtractPassageTerms(
   if (indices.isEmpty) return const [];
   final stream = extractFeatureStream(pack, indices, feature);
   final lang = pack.info.language;
-  final lexical = feature != FeatureUnit.pos &&
-      feature != FeatureUnit.morph &&
-      feature != FeatureUnit.deprel;
+  final lexical =
+      feature != FeatureUnit.pos && feature != FeatureUnit.morph && feature != FeatureUnit.deprel;
   final out = <String>[];
   for (final item in stream) {
     final norm = lexical ? fold(item, lang).trim() : item.trim();
@@ -890,8 +886,7 @@ TopicModelResult fitTopicModel(
   for (var k = 0; k < K; k++) {
     shares[k] = D > 0 ? shares[k] / D : 0.0;
   }
-  final order = List<int>.generate(K, (i) => i)
-    ..sort((a, b) => shares[b].compareTo(shares[a]));
+  final order = List<int>.generate(K, (i) => i)..sort((a, b) => shares[b].compareTo(shares[a]));
 
   final orderedPhi = [for (final k in order) phi[k]];
   final orderedWeights = [for (final k in order) topicWordWeights[k]];
@@ -1091,7 +1086,12 @@ TopicModelResult fitTopicModel(
 
 String _formatYear(int y) => y < 0 ? '${-y} BCE' : '$y CE';
 
-({List<List<double>> phi, List<List<double>> theta, List<List<double>> topicWordCounts, double perplexity})
+({
+  List<List<double>> phi,
+  List<List<double>> theta,
+  List<List<double>> topicWordCounts,
+  double perplexity,
+})
 _runCollapsedGibbsLda({
   required List<List<int>> docWordIds,
   required int vocabSize,
@@ -1223,7 +1223,12 @@ _runCollapsedGibbsLda({
   return (phi: phi, theta: theta, topicWordCounts: counts, perplexity: perplexity);
 }
 
-({List<List<double>> phi, List<List<double>> theta, List<List<double>> topicWordWeights, double frobeniusError})
+({
+  List<List<double>> phi,
+  List<List<double>> theta,
+  List<List<double>> topicWordWeights,
+  double frobeniusError,
+})
 _runMultiplicativeNmf({
   required List<List<int>> docWordIds,
   required int vocabSize,
