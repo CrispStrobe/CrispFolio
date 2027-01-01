@@ -193,10 +193,15 @@ final List<Command> _graphCommands = [
       if (nodeType != null && !g.nodeTypes.contains(nodeType)) {
         throw UserError('Unknown node type "$nodeType". Available: ${g.nodeTypes.join(', ')}');
       }
-      if (!g.nodeFeatureNames.contains(feat)) {
-        throw UserError('Unknown feature "$feat". Available: ${g.nodeFeatureNames.join(', ')}');
+      final isNodeFeat = g.nodeFeatureNames.contains(feat);
+      final isEdgeFeat = !isNodeFeat && g.edgeFeatureNames.contains(feat);
+      if (!isNodeFeat && !isEdgeFeat) {
+        final available = [...g.nodeFeatureNames, ...g.edgeFeatureNames];
+        throw UserError('Unknown feature "$feat". Available: ${available.join(', ')}');
       }
-      final counts = g.featureValueCounts(feat, type: nodeType);
+      final counts = isEdgeFeat
+          ? g.edgeValueCounts(feat)
+          : g.featureValueCounts(feat, type: nodeType);
       final sorted = counts.entries.toList()
         ..sort((x, y) => y.value != x.value ? y.value.compareTo(x.value) : x.key.compareTo(y.key));
       final limit = (a['limit'] as int).clamp(1, 500);
@@ -205,6 +210,7 @@ final List<Command> _graphCommands = [
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
         'feature': feat,
+        'kind': isEdgeFeat ? 'edge' : 'node',
         'type': ?nodeType,
         'totalPopulated': total,
         'distinctCount': counts.length,
@@ -245,12 +251,14 @@ final List<Command> _graphCommands = [
       Param('offset', 'Matches to skip for pagination', type: 'integer', fallback: 0),
       Param('limit', 'Maximum matches to return per text', type: 'integer', fallback: 25),
       Param('format', 'text, tsv, or json', fallback: 'text'),
+      Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
     ],
     (library, a) async {
       final fmt = (a['format'] as String).toLowerCase();
       if (!const {'text', 'tsv', 'json'}.contains(fmt)) {
         throw UserError('Unknown format "$fmt". Use text, tsv, or json');
       }
+      final textFmt = (a['fmt'] as String?)?.trim();
       final rawQuery = a['query'] as String;
       final GraphQuery parsed;
       try {
@@ -282,6 +290,12 @@ final List<Command> _graphCommands = [
         final pack = singleExplicit ? await library.open(id) : await openOnce(library, id);
         final overlays = await _overlaysOf(library, pack.info.id);
         final g = CorpusGraph.of(pack, overlays: overlays);
+        if (textFmt != null && textFmt.isNotEmpty && !g.textFormats.containsKey(textFmt)) {
+          final msg = 'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}';
+          if (singleExplicit) throw UserError('${pack.info.id}: $msg');
+          skipped[id] = msg;
+          continue;
+        }
         try {
           parsed.validate(g);
         } on FormatException catch (e) {
@@ -305,10 +319,14 @@ final List<Command> _graphCommands = [
           results.add({
             'source': _source(pack.info),
             if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+            if (textFmt != null && textFmt.isNotEmpty) 'fmt': textFmt,
             'returned': page.length,
             'offset': offset,
             'hasMore': hasMore,
-            'matches': [for (final m in page) m.toJson(g)],
+            'matches': [
+              for (final m in page)
+                m.toJson(g, fmt: textFmt == null || textFmt.isEmpty ? null : textFmt),
+            ],
           });
         }
       }
@@ -377,11 +395,19 @@ final List<Command> _graphCommands = [
         type: 'integer',
         fallback: 50,
       ),
+      Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
       final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
+      final rawFmt = (a['fmt'] as String?)?.trim();
+      final textFmt = rawFmt == null || rawFmt.isEmpty ? null : rawFmt;
+      if (textFmt != null && !g.textFormats.containsKey(textFmt)) {
+        throw UserError(
+          'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}',
+        );
+      }
       final node = a['node'] as int?;
       final ref = (a['ref'] as String?)?.trim();
       if (node == null && (ref == null || ref.isEmpty)) {
@@ -402,6 +428,7 @@ final List<Command> _graphCommands = [
         return {
           'source': _source(pack.info),
           if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+          'fmt': ?textFmt,
           'ref': ref,
           'passages': [for (final p in passages) pack.refs[p]],
           'type': ?wantType,
@@ -415,7 +442,7 @@ final List<Command> _graphCommands = [
                 'firstSlot': g.firstSlot(n),
                 'lastSlot': g.lastSlot(n),
                 'discontinuous': g.isDiscontinuous(n),
-                'text': g.textOf(n),
+                'text': g.formatText(n, fmt: textFmt),
                 'features': g.nodeFeaturesOf(n),
               },
           ],
@@ -429,6 +456,7 @@ final List<Command> _graphCommands = [
       return {
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+        'fmt': ?textFmt,
         'node': {
           'id': id,
           'type': g.nodeType(id),
@@ -438,7 +466,7 @@ final List<Command> _graphCommands = [
           'slotCount': g.slotCountOf(id),
           'discontinuous': g.isDiscontinuous(id),
           if (g.slotCountOf(id) <= 64) 'slots': g.slotsOf(id),
-          'text': g.textOf(id),
+          'text': g.formatText(id, fmt: textFmt),
           'features': g.nodeFeaturesOf(id),
           'edgesOut': {
             for (final e in g.allEdgesOut(id).entries)
@@ -495,11 +523,19 @@ final List<Command> _graphCommands = [
       Param('direction', 'For edges: out or in', fallback: 'out'),
       Param('type', 'Optional target node type filter'),
       Param('limit', 'Maximum related nodes to return', type: 'integer', fallback: 50),
+      Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
       final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
+      final rawFmt = (a['fmt'] as String?)?.trim();
+      final textFmt = rawFmt == null || rawFmt.isEmpty ? null : rawFmt;
+      if (textFmt != null && !g.textFormats.containsKey(textFmt)) {
+        throw UserError(
+          'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}',
+        );
+      }
       final node = a['node'] as int;
       if (node < 0 || node >= g.nodeCount) {
         throw UserError('Node $node out of range 0..${g.nodeCount - 1}');
@@ -517,7 +553,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
           }
         case 'levDown':
@@ -526,7 +562,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
           }
         case 'overlapping':
@@ -535,7 +571,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
           }
         case 'crossing':
@@ -545,7 +581,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
             if (items.length >= limit) break;
           }
@@ -555,7 +591,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
           }
         case 'prev':
@@ -564,7 +600,7 @@ final List<Command> _graphCommands = [
               'id': n,
               'type': g.nodeType(n),
               'ref': g.passageRefOf(n),
-              'text': g.textOf(n),
+              'text': g.formatText(n, fmt: textFmt),
             });
           }
         default:
@@ -583,7 +619,7 @@ final List<Command> _graphCommands = [
               'type': g.nodeType(target),
               'ref': g.passageRefOf(target),
               if (e.value != null) 'edgeValue': e.value,
-              'text': g.textOf(target),
+              'text': g.formatText(target, fmt: textFmt),
             });
             if (items.length >= limit) break;
           }
@@ -591,6 +627,7 @@ final List<Command> _graphCommands = [
       return {
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+        'fmt': ?textFmt,
         'from': {'id': node, 'type': g.nodeType(node)},
         'relation': rel,
         'count': items.length,

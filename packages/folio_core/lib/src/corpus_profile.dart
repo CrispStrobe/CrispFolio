@@ -492,12 +492,25 @@ class CorpusProfile {
       'edgeCount': edges.length,
     },
     if (config.isNotEmpty) 'config': config,
+    'textFormats': textFormats,
     'nodeTypes': [for (final t in nodeTypes) t.toJson()],
     'hierarchy': [for (final h in hierarchy) h.toJson()],
     'features': [for (final f in features) f.toJson()],
     'edges': [for (final e in edges) e.toJson()],
     'recipes': [for (final r in recipes) r.toJson()],
   };
+
+  /// Declared Text-Fabric `otext` display formats (`@fmt:<name>=<template>`).
+  Map<String, String> get textFormats {
+    final out = <String, String>{};
+    for (final e in config.entries) {
+      if (e.key.startsWith('fmt:') && e.key.length > 4) {
+        out[e.key.substring(4)] = e.value;
+      }
+    }
+    if (out.isEmpty) out['text-orig-full'] = '{text}{after}';
+    return Map.unmodifiable(out);
+  }
 
   /// Renders structured human- and AI-readable Markdown corpus documentation.
   String toMarkdown() {
@@ -515,6 +528,11 @@ class CorpusProfile {
       );
     if (overlays.isNotEmpty) {
       b.writeln('- **Overlays:** ${overlays.map((o) => '`${o.id}` (${o.licence.id})').join(', ')}');
+    }
+    if (textFormats.isNotEmpty) {
+      b.writeln(
+        '- **Text formats:** ${textFormats.entries.map((e) => '`${e.key}` (`${e.value}`)').join(', ')}',
+      );
     }
     b
       ..writeln()

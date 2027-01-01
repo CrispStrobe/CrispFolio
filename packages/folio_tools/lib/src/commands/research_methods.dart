@@ -15,20 +15,14 @@ String researchScript(Json result, String table) {
 }
 
 /// Inspect a grammatical count in its original edition and subcorpus.
-/// Only emit simple UD tags that can be represented literally in a query.
+/// Use the same literal category as the table, including multi-valued UD tags.
 String? researchExamples(Json result, String table, Json row, String column) {
   if (column != 'count' && column != 'reference_count') return null;
   if (row['unit'] != 'pack' || row[column] == 0) return null;
   final layer = row['layer'], value = row['value'];
-  if (layer is! String || value is! String || !RegExp(r'^[\w:-]+$').hasMatch(value)) return null;
-  final String query;
-  if (const {'pos', 'xpos', 'relation'}.contains(layer)) {
-    query = '[$layer="$value"]';
-  } else if (RegExp(r'^morph:[A-Za-z][A-Za-z0-9]*$').hasMatch(layer)) {
-    query = '[morph="${layer.substring(6)}=$value"]';
-  } else {
-    return null;
-  }
+  if (layer is! String || value is! String || !RegExp(r'^[\w,:-]+$').hasMatch(value)) return null;
+  final tag = const {'pos', 'xpos', 'relation'}.contains(layer);
+  if (!tag && !layer.startsWith('morph:')) return null;
   final recipe = result['recipe'] as Json;
   final step = _list(recipe, 'steps').singleWhere((s) => s['id'] == table);
   final prefix = column == 'count' ? '' : 'reference_';
@@ -40,8 +34,10 @@ String? researchExamples(Json result, String table, Json row, String column) {
     'pins': {for (final id in text.split(',')) id: pins[id]},
     'steps': [
       {
-        'op': 'kwic',
-        'query': query,
+        'op': 'examples',
+        'id': 'kwic',
+        'layer': layer,
+        'value': value,
         'limit': 100,
         'structure': ?step['${prefix}structure'],
         'graph_node': ?step['${prefix}graph_node'],
@@ -101,6 +97,7 @@ String researchMethods(Json result) {
         lines.add('adds 0.5 to all four cells. No document-level inference or multiple testing.');
       case 'richness':
         lines.add('TTR divides distinct types by tokens. MATTR averages over moving windows.');
+      case 'examples':
       case 'kwic':
         final n = rows.isEmpty ? 0 : rows.first['total_hits'];
         lines.add('$n concordance spans before limiting. Offsets are zero-based, end-exclusive.');

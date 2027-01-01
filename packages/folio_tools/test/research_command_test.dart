@@ -313,6 +313,41 @@ void main() {
     expect(researchExamples(result, 'keyness', row, 'log2_ratio'), isNull);
   });
 
+  test('count links preserve multi-valued features and skip unannotated texts', () async {
+    final tagged = PackBuilder(_pack('cases').info)
+      ..passage('1')
+      ..token('puerum', layers: {'morph': 'Case=Acc'})
+      ..token('bellum', layers: {'morph': 'Case=Acc,Nom'})
+      ..token('matrem', layers: {'morph': 'Case=Acc'});
+    final plain = PackBuilder(_pack('plain').info)
+      ..passage('1')
+      ..token('arma');
+    await library.store(tagged.build());
+    await library.store(plain.build());
+    final result = await run({
+      ..._study,
+      'text': 'cases,plain',
+      'steps': [
+        {'op': 'keyness', 'layer': 'morph:Case'},
+        {'op': 'examples', 'layer': 'morph:Case', 'value': 'Acc', 'limit': 1},
+      ],
+    });
+    final preview = _rows(result, 'examples').single;
+    expect(preview['node'], 'puerum');
+    expect(preview['total_hits'], 2);
+    final session = FolioScriptSession(library);
+    final rows = _rows(result, 'keyness');
+    expect(rows, hasLength(2));
+    for (final row in rows) {
+      final script = researchExamples(result, 'keyness', row, 'count')!;
+      final output = (await session.run(script)).single;
+      expect(output.error, isNull);
+      expect(output.rows.length, row['count']);
+      final nodes = output.rows.map((r) => r['node']);
+      expect(nodes, row['value'] == 'Acc' ? ['puerum', 'matrem'] : ['bellum']);
+    }
+  });
+
   test('pinned tables can be piped and reviewed from the Workbench Console', () async {
     final study = {
       ..._study,

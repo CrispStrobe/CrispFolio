@@ -149,6 +149,11 @@ folio node n1904 --ref="JHN 1:1" --type=clause
 # Show span, text, all features, edges in/out, prev/next siblings, and enclosing/embedded nodes
 folio node n1904 142
 
+# Render text using a corpus-defined Text-Fabric otext format (listed in folio profile)
+folio graph-search bhsa 'clause typ=WayX' --fmt=lex-orig-plain --limit=10
+folio node bhsa 142 --fmt=text-trans-plain
+folio traverse bhsa 142 next --limit=3 --fmt=lex-orig-plain
+
 # Walk upward (levUp), downward (levDown), sequential siblings (next/prev), crossing, or edges
 folio traverse n1904 142 levUp --type=clause
 folio traverse n1904 142 next --limit=3
@@ -175,7 +180,7 @@ folio graph-aggregate n1904 'c:clause
 
 ### 2.5 Attach external annotation overlays (`.tf` modules & `.folio-layer`)
 
-Text-Fabric external feature modules (`mod=...`)—such as a separately licensed phonology, discourse, or semantic-domain layer—can be compiled into stand-off `.folio-layer` overlays anchored to an installed base edition. Overlays **never mutate** the base `.folio` file and retain their own licence and attribution.
+Text-Fabric external feature modules (`mod=...`)—such as a separately licensed phonology, discourse, or semantic-domain layer—can be compiled into stand-off `.folio-layer` overlays anchored to an installed base edition. Overlays **never mutate** the base `.folio` file and retain their own licence and attribution. If the overlay includes an `otext.tf` file declaring `@fmt:<name>=<template>` entries, those display formats become available automatically alongside the base edition's formats.
 
 **Compile and attach directly from `.tf` files, a folder, or a `.zip`:**
 
@@ -215,7 +220,7 @@ folio overlays bhsa-genesis
 folio overlays bhsa-genesis --remove=etcbc-phono
 ```
 
-Once attached, every graph command (`profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`) and the MCP server automatically merge the overlay's features/edges at query time and cite both the base edition's licence and each overlay's licence separately. App-store builds enforce store-safe licence filtering on overlays automatically.
+Once attached, every graph command (`profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`) and the MCP server automatically merge the overlay's features, edges, and `otext` display formats at query time and cite both the base edition's licence and each overlay's licence separately. App-store builds enforce store-safe licence filtering on overlays automatically.
 
 ---
 
@@ -268,13 +273,13 @@ Open any installed edition in the Reader, tap the **edition title / info** butto
 1. **Schema & Features:**
    - View edition and attached overlay licence badges.
    - Attach a `.folio-layer` file (toolbar paperclip icon) or detach an existing overlay without touching the base text.
-   - Browse node-type slot statistics (`min` / `median` / `max` / discontinuous counts), the empirical hierarchy overlap table, and expandable feature distributions.
-   - **Click any feature value chip** to jump straight to the Structural Query tab with a ready-to-run query for that value.
+   - Browse node-type slot statistics (`min` / `median` / `max` / discontinuous counts), the empirical hierarchy overlap table, declared `otext` text formats, and expandable feature distributions.
+   - **Click any feature value chip**—or **click any edge feature row**—to jump straight to the Structural Query tab with a ready-to-run query for that value or directed edge.
 2. **Structural Query:**
    - Click verified recipe chips or write multi-line `GraphQuery` templates directly.
-   - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant inline aggregations.
+   - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant inline aggregations, and when a corpus defines multiple `otext` templates, choose a **Format…** (such as transliterated, unpointed, or lemma-only rendering) for match cards, the Node Inspector, and TSV exports.
    - Use **Copy TSV** or **Copy counts TSV** to copy provenance-stamped tables to your clipboard.
-   - Click any match to inspect it in the **Node Inspector**, walk up/down (`levUp`/`levDown`) or along edges (`Edges out`/`Edges in`) by tapping node chips, or tap the open icon to jump directly to that passage in the Reader.
+   - Click any match to inspect it in the **Node Inspector**, step backward/forward across siblings with the **Previous / Next** buttons, walk up/down (`levUp`/`levDown`) or along edges (`Edges out`/`Edges in`) by tapping node chips, or tap the open icon to jump directly to that passage in the Reader.
 3. **Corpus Docs:**
    - Read and copy the complete Markdown documentation (**Copy Markdown**).
    - If you have configured an AI service in Settings (and the edition's licence allows it), tap **Enrich with AI docs** to generate verified AI explanations and add any verified AI query recipes directly to the Structural Query tab.
@@ -451,7 +456,7 @@ folio export <text> --format=tf [--out=<file.tf.zip>]
 ### Schema Discovery & Auto-Documentation
 
 #### `folio profile` *(MCP: `describe_corpus`)*
-Generates an offline schema summary: node types with slot statistics, empirical hierarchy overlap matrix, feature/edge inventories, sample attested nodes, and verified query recipes.
+Generates an offline schema summary: node types with slot statistics, empirical hierarchy overlap matrix, declared `otext` display formats (`textFormats`), feature/edge inventories, sample attested nodes, and verified query recipes.
 
 ```sh
 folio profile <text> [--top=10] [--samples=3] [--format=json|markdown]
@@ -477,7 +482,7 @@ folio features <text> [--kind=all|token|node|edge]
 | `--kind` | `all` \| `token` \| `node` \| `edge` | `all` | Filter by feature kind |
 
 #### `folio values` *(MCP: `feature_values`)*
-Returns exact value frequency counts and known scholarly tagset glosses for one feature.
+Returns exact value frequency counts and known scholarly tagset glosses for any token, node, or directed edge feature.
 
 ```sh
 folio values <text> <feature> [--type=<node-type>] [--limit=30]
@@ -486,8 +491,8 @@ folio values <text> <feature> [--type=<node-type>] [--limit=30]
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` *(required)* | string | — | Installed edition ID |
-| `feature` *(required)* | string | — | Feature name (from `folio features`) |
-| `--type` | string | *(all types)* | Restrict counts to one node type (e.g. `clause`, `word`) |
+| `feature` *(required)* | string | — | Node, token, or edge feature name (from `folio features`) |
+| `--type` | string | *(all types)* | Restrict counts to one node type for node/token features (e.g. `clause`, `word`) |
 | `--limit` | integer (1–500) | `30` | Maximum distinct values to return |
 
 #### `folio doc` *(MCP: `document_corpus`)*
@@ -522,13 +527,14 @@ folio graph-search <text|ids|all|scope:...> <query> [options]
 | `--offset` | integer | `0` | Number of matches to skip (pagination) |
 | `--limit` | integer (1–500) | `25` | Maximum matches returned per edition |
 | `--format` | `text` \| `tsv` \| `json` | `text` | Output format (`tsv` includes `# edition=… licence=…` header) |
+| `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
 
 #### `folio node` *(MCP: `inspect_node`)*
-Inspects one node by zero-based ID (type, slot range, discontinuity flag, surface text, all features, incoming/outgoing edges, `prev`/`next` sibling IDs, and enclosing/embedded contexts)—or lists all graph nodes covering a passage reference via `--ref`.
+Inspects one node by zero-based ID (type, slot range, discontinuity flag, surface or formatted text, all features, incoming/outgoing edges, `prev`/`next` sibling IDs, and enclosing/embedded contexts)—or lists all graph nodes covering a passage reference via `--ref`.
 
 ```sh
-folio node <text> <node-id> [--context=yes|no]
-folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50]
+folio node <text> <node-id> [--context=yes|no] [--fmt=<format>]
+folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50] [--fmt=<format>]
 ```
 
 | Parameter | Type | Default | Description |
@@ -539,12 +545,13 @@ folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50]
 | `--type` | string | *(all types)* | Filter returned nodes by node type when using `--ref` |
 | `--limit` | integer (1–500) | `50` | Maximum nodes returned when using `--ref` |
 | `--context` | `yes` \| `no` | `yes` | Include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
+| `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
 
 #### `folio traverse` *(MCP: `traverse_graph`)*
 Walks structural, sequential sibling (`next`/`prev`), or edge relationships from a starting node.
 
 ```sh
-folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50]
+folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50] [--fmt=<format>]
 ```
 
 | Parameter | Type | Default | Description |
@@ -555,6 +562,7 @@ folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-ty
 | `--direction` | `out` \| `in` | `out` | Direction when `relation` is an edge feature |
 | `--type` | string | *(all types)* | Filter returned nodes by node type (defaults to same type for `next`/`prev`) |
 | `--limit` | integer (1–500) | `50` | Maximum related nodes to return |
+| `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
 
 #### `folio graph-aggregate` *(MCP: `aggregate_graph`)*
 Computes exact 1D frequency tables or 2D cross-tabulations over `GraphQuery` matches.
@@ -597,6 +605,12 @@ print(profile.toMarkdown());
 final clauses = graph.nodesAtRef('GEN.1.1', type: 'clause');
 final nextClauses = clauses.isEmpty ? const <int>[] : graph.nextNodes(clauses.first, limit: 3);
 
+// Render using any Text-Fabric otext @fmt:* template (including overlay formats)
+final availableFormats = graph.textFormats; // e.g. {'text-orig-full': '{text}{after}', ...}
+if (clauses.isNotEmpty && availableFormats.containsKey('lex-orig-plain')) {
+  print(graph.formatText(clauses.first, fmt: 'lex-orig-plain'));
+}
+
 // Parse, validate, execute, and aggregate a structural query
 final query = GraphQuery.parse('''
 v:verse
@@ -624,11 +638,11 @@ final table = query.aggregate(
 
 | Class | Role |
 | --- | --- |
-| `CorpusGraph` | Read-only graph interface (`nodeType`, `slotsOf`, `firstSlot`, `lastSlot`, `isDiscontinuous`, `featureValue`, `featureValueCounts`, `levUp`, `levDown`, `overlapping`, `crossesBoundary`, `nextNodes`, `prevNodes`, `nodesAtSlotRange`, `nodesAtRef`, `edgesOut`, `edgesIn`, `passageRefOf`, `textOf`) |
+| `CorpusGraph` | Read-only graph interface (`nodeType`, `slotsOf`, `firstSlot`, `lastSlot`, `isDiscontinuous`, `featureValue`, `featureValueCounts`, `edgeValueCounts`, `levUp`, `levDown`, `overlapping`, `crossesBoundary`, `nextNodes`, `prevNodes`, `nodesAtSlotRange`, `nodesAtRef`, `edgesOut`, `edgesIn`, `passageRefOf`, `textOf`, `textFormats`, `formatText`) |
 | `CorpusGraphBuilder` | Builds native `FOLIO1` `graph.*` sections (`addContiguousNode`, `addDiscontinuousNode`, `setNodeFeature`, `setIntNodeFeature`, `addEdge`, `writeTo`) |
 | `GraphOverlay` / `GraphOverlayBuilder` | Opens and builds standalone `FOLIOL1` `.folio-layer` overlay files anchored to a base edition |
 | `GraphQuery` / `GraphMatch` / `GraphAggregation` | Parses, validates, plans, counts, streams, and aggregates structural queries |
-| `CorpusProfile` | Offline schema profiler (node-type stats, empirical hierarchy overlap matrix, tagset gloss decoders, verified recipes, JSON & Markdown export) |
+| `CorpusProfile` | Offline schema profiler (node-type stats, empirical hierarchy overlap matrix, declared `textFormats`, tagset gloss decoders, verified recipes, JSON & Markdown export) |
 | `LazyPackReader` | Section-level random-access reader with LRU cache for reading headers, metadata, or individual sections over HTTP range requests or local files |
 
 ### Text-Fabric & Archival Import/Export (`package:folio_import/folio_import.dart`)

@@ -38,6 +38,14 @@ void main() {
         if (a.kind == kind) a.id,
     ];
     final latin = _info('la-x-medieval');
+    const encyclopedias = [
+      'camena-pena-lobel-1571',
+      'camena-giovio-1596',
+      'camena-lycosthenes-parabolae-1602',
+      'camena-rossi-1645',
+      'camena-lonitzer-1551',
+      'camena-cartari-1581',
+    ];
     expect(ids(latin, AidKind.dictionary), [
       'wikt-la-de',
       'whitaker-la',
@@ -67,12 +75,7 @@ void main() {
       'camena-teissier-1686',
       'camena-alegambe-1643',
       'camena-lycosthenes-1602',
-      'camena-pena-lobel-1571',
-      'camena-giovio-1596',
-      'camena-lycosthenes-parabolae-1602',
-      'camena-rossi-1645',
-      'camena-lonitzer-1551',
-      'camena-cartari-1581',
+      ...encyclopedias,
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);
@@ -105,12 +108,7 @@ void main() {
       'camena-teissier-1686',
       'camena-alegambe-1643',
       'camena-lycosthenes-1602',
-      'camena-pena-lobel-1571',
-      'camena-giovio-1596',
-      'camena-lycosthenes-parabolae-1602',
-      'camena-rossi-1645',
-      'camena-lonitzer-1551',
-      'camena-cartari-1581',
+      ...encyclopedias,
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
     ]);

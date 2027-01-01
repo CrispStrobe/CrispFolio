@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'pack.dart';
+import 'query.dart';
 import 'textometry.dart';
 
 const _layers = ['surface', 'lemma', 'pos', 'xpos', 'relation', 'morph'];
@@ -93,6 +94,47 @@ String Function(int) _reader(Pack pack, String layer) {
   });
 }
 
+void _checkLayer(String layer) {
+  if (!_layers.contains(layer) && !_attribute.hasMatch(layer)) {
+    throw FormatException('Choose ${_layers.join(', ')}, or morph:Feature (e.g. morph:Voice)');
+  }
+}
+
+/// Show exactly the category counted by [researchFeatures]. A normal query
+/// may expand a morphology value or reject a pack with a missing layer.
+List<Map<String, Object?>> researchFeatureExamples(
+  Subcorpus target, {
+  required String layer,
+  required String value,
+  int window = 5,
+  int limit = 100,
+}) {
+  _checkLayer(layer);
+  if (value.isEmpty) throw const FormatException('Choose an observed feature value');
+  final lines = <KwicLine>[];
+  var total = 0;
+  for (final (pack, tokens) in _selections(target)) {
+    final read = _reader(pack, layer);
+    final hits = <Hit>[];
+    for (final t in tokens) {
+      if (read(t) != value) continue;
+      total++;
+      if (limit > 0 && total > limit) continue;
+      final passage = pack.passageOf(t);
+      if (hits.isEmpty || hits.last.passage != passage) {
+        hits.add((passage: passage, spans: <Span>[]));
+      }
+      hits.last.spans.add((start: t, end: t + 1));
+    }
+    if (hits.isEmpty) continue;
+    final result = kwicFromHits(pack, hits, window: window, sortBy: KwicSortKey.document, limit: 0);
+    lines.addAll(result.lines);
+  }
+  return [
+    for (final line in lines) {...line.toJson(), 'total_hits': total},
+  ];
+}
+
 class _Counts {
   final values = <String, int>{};
   int tokens = 0;
@@ -122,9 +164,7 @@ List<Map<String, Object?>> researchFeatures(
   required String unit,
   Subcorpus? reference,
 }) {
-  if (!_layers.contains(layer) && !_attribute.hasMatch(layer)) {
-    throw FormatException('Choose ${_layers.join(', ')}, or morph:Feature (e.g. morph:Voice)');
-  }
+  _checkLayer(layer);
   if (!const {'pack', 'part', 'passage'}.contains(unit)) {
     throw const FormatException('Choose pack, part or passage as the feature unit');
   }

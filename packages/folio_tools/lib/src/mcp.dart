@@ -378,12 +378,13 @@ class McpServer {
     if (kind == 'features' && segs.length == 3) {
       final feat = segs[2];
       final g = CorpusGraph.of(pack, overlays: overlays);
-      if (!g.nodeFeatureNames.contains(feat)) {
-        throw UserError(
-          'Unknown feature "$feat" in "$packId". Available: ${g.nodeFeatureNames.join(', ')}',
-        );
+      final isNodeFeat = g.nodeFeatureNames.contains(feat);
+      final isEdgeFeat = !isNodeFeat && g.edgeFeatureNames.contains(feat);
+      if (!isNodeFeat && !isEdgeFeat) {
+        final available = [...g.nodeFeatureNames, ...g.edgeFeatureNames];
+        throw UserError('Unknown feature "$feat" in "$packId". Available: ${available.join(', ')}');
       }
-      final counts = g.featureValueCounts(feat);
+      final counts = isEdgeFeat ? g.edgeValueCounts(feat) : g.featureValueCounts(feat);
       final sorted = counts.entries.toList()
         ..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
       final payload = {
@@ -404,6 +405,7 @@ class McpServer {
               },
           ],
         'feature': feat,
+        'kind': isEdgeFeat ? 'edge' : 'node',
         'distinctCount': counts.length,
         'values': [
           for (final e in sorted.take(100))
