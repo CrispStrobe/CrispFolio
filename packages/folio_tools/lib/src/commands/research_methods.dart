@@ -95,8 +95,9 @@ String researchMethods(Json result) {
     if (step['exclude_terms'] case final List<Object?> exclusions when exclusions.isNotEmpty) {
       lines.add('Lexical candidate exclusions: ${exclusions.join(', ')}.');
       lines.add('Original counts, denominators and token positions are unchanged.');
-      if (step['op'] == 'ngrams')
+      if (step['op'] == 'ngrams') {
         lines.add('Only bundles made entirely of excluded words are hidden.');
+      }
     }
     switch (step['op']) {
       case 'coverage':

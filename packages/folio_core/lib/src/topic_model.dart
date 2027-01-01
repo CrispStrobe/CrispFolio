@@ -616,7 +616,8 @@ TopicModelResult fitTopicModel(
         throw FormatException('${pack.info.id} lacks the requested lemma layer');
       }
       if (vocabularyProfile.allowedPos.isNotEmpty &&
-          pack.layer('pos') == null && pack.layer('upos') == null) {
+          pack.layer('pos') == null &&
+          pack.layer('upos') == null) {
         throw FormatException('${pack.info.id} lacks the requested POS layer');
       }
     }
@@ -641,7 +642,8 @@ TopicModelResult fitTopicModel(
   final languages = packs.values.map((p) => p.info.language).toSet().toList()..sort();
   final defaultsByLanguage = {
     for (final lang in languages)
-      lang: vocabularyProfile?.presetTerms ??
+      lang:
+          vocabularyProfile?.presetTerms ??
           (removeStopwords && lexical ? commonFunctionWordsV1(lang) : const <String>[]),
   };
   final stopsByLanguage = {
@@ -658,13 +660,19 @@ TopicModelResult fitTopicModel(
         if (defaultsByLanguage[lang]!.isEmpty) lang,
   ];
   final preprocessing = <String, Object?>{
-    'stopword_policy': vocabularyProfile == null ? 'language_common_function_words_v1' : 'frozen_topic_vocabulary_v1',
+    'stopword_policy': vocabularyProfile == null
+        ? 'language_common_function_words_v1'
+        : 'frozen_topic_vocabulary_v1',
     'normalization': 'pack-search-fold-v1',
     'algorithm_version': 'topic-model-v1',
     'input_sha256': {
       for (final id in (packs.keys.toList()..sort())) id: sha256Hex(packs[id]!.bytes),
     },
-    'fit_settings': {'top_words': effectiveTopWords, 'top_docs': effectiveTopDocs, 'date_bin_width': dateBinWidth},
+    'fit_settings': {
+      'top_words': effectiveTopWords,
+      'top_docs': effectiveTopDocs,
+      'date_bin_width': dateBinWidth,
+    },
     'defaults_enabled': removeStopwords,
     'applied_to_lexical_features': lexical,
     'custom_stopwords': customStops,
@@ -732,9 +740,11 @@ TopicModelResult fitTopicModel(
   }
   preprocessing['feature_by_pack'] = {
     for (final entry in packs.entries)
-      entry.key: (feature == FeatureUnit.auto
-          ? (entry.value.hasLayer('lemma~') ? FeatureUnit.lemma : FeatureUnit.word)
-          : feature).name,
+      entry.key:
+          (feature == FeatureUnit.auto
+                  ? (entry.value.hasLayer('lemma~') ? FeatureUnit.lemma : FeatureUnit.word)
+                  : feature)
+              .name,
   };
   final rawDocs = <_RawTopicDoc>[];
   final sortedIds = packs.keys.toList()..sort();

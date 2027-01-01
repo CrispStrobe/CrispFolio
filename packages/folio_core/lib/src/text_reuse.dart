@@ -159,8 +159,12 @@ class ReuseRecipe {
     List<String> tesseraeExcludeTerms = const [],
     double? tesseraeMaxSourceDfRatio,
     this.tesseraeAnchorProfile,
-  }) : _tesseraeStopwordCount = tesseraeStopwordCount,
+  }) : // Preserve the public constructor names for old recipes.
+       // ignore: prefer_initializing_formals
+       _tesseraeStopwordCount = tesseraeStopwordCount,
+       // ignore: prefer_initializing_formals
        _tesseraeExcludeTerms = tesseraeExcludeTerms,
+       // ignore: prefer_initializing_formals
        _tesseraeMaxSourceDfRatio = tesseraeMaxSourceDfRatio;
 
   final ReuseMode mode;
@@ -185,10 +189,11 @@ class ReuseRecipe {
   final TesseraeAnchorProfile? tesseraeAnchorProfile;
 
   int get tesseraeStopwordCount => tesseraeAnchorProfile?.stopwordCount ?? _tesseraeStopwordCount;
-  List<String> get tesseraeExcludeTerms => tesseraeAnchorProfile?.excludeTerms ?? _tesseraeExcludeTerms;
-  double? get tesseraeMaxSourceDfRatio =>
-      tesseraeAnchorProfile == null ? _tesseraeMaxSourceDfRatio : tesseraeAnchorProfile!.maxSourceDfRatio;
-
+  List<String> get tesseraeExcludeTerms =>
+      tesseraeAnchorProfile?.excludeTerms ?? _tesseraeExcludeTerms;
+  double? get tesseraeMaxSourceDfRatio => tesseraeAnchorProfile == null
+      ? _tesseraeMaxSourceDfRatio
+      : tesseraeAnchorProfile!.maxSourceDfRatio;
 
   Map<String, Object?> toJson() => {
     'mode': mode.name,
@@ -232,33 +237,33 @@ class ReuseRecipe {
       }
     }
     return ReuseRecipe(
-    tesseraeAnchorProfile: profile,
-    mode: ReuseMode.values.firstWhere((m) => m.name == j['mode'], orElse: () => ReuseMode.hybrid),
-    feature: ReuseFeature.values.firstWhere(
-      (f) => f.name == j['feature'],
-      orElse: () => ReuseFeature.auto,
-    ),
-    shingleSize: (j['shingle_size'] as int?) ?? 3,
-    charShingleSize: (j['char_shingle_size'] as int?) ?? 5,
-    winnowWindow: (j['winnow_window'] as int?) ?? 2,
-    minAlignedTokens: (j['min_aligned_tokens'] as int?) ?? 4,
-    minIdentity: (j['min_identity'] as num?)?.toDouble() ?? 0.55,
-    ocrTolerance: (j['ocr_tolerance'] as int?) ?? 1,
-    gapExtend: (j['gap_extend'] as int?) ?? -1,
-    bandWidth: (j['band_width'] as int?) ?? 48,
-    maxShingleFreq: (j['max_shingle_freq'] as int?) ?? 120,
-    maxResults: (j['max_results'] as int?) ?? 100,
-    unattributedOnly: (j['unattributed_only'] as bool?) ?? false,
-    minCosine: (j['min_cosine'] as num?)?.toDouble() ?? 0.72,
-    directed: j['directed'] == true,
-    tesseraeStopwordCount: (j['tesserae_stopword_count'] as int?) ?? 10,
-    tesseraeExcludeTerms: ((j['tesserae_exclude_terms'] as List?) ?? const []).cast<String>(),
-    tesseraeMaxSourceDfRatio: (j['tesserae_max_source_df_ratio'] as num?)?.toDouble(),
-    commonSourceIds: [
-      for (final id in (j['common_source_ids'] as List?) ?? const [])
-        if (id is String && id.trim().isNotEmpty) id.trim(),
-    ],
-  );
+      tesseraeAnchorProfile: profile,
+      mode: ReuseMode.values.firstWhere((m) => m.name == j['mode'], orElse: () => ReuseMode.hybrid),
+      feature: ReuseFeature.values.firstWhere(
+        (f) => f.name == j['feature'],
+        orElse: () => ReuseFeature.auto,
+      ),
+      shingleSize: (j['shingle_size'] as int?) ?? 3,
+      charShingleSize: (j['char_shingle_size'] as int?) ?? 5,
+      winnowWindow: (j['winnow_window'] as int?) ?? 2,
+      minAlignedTokens: (j['min_aligned_tokens'] as int?) ?? 4,
+      minIdentity: (j['min_identity'] as num?)?.toDouble() ?? 0.55,
+      ocrTolerance: (j['ocr_tolerance'] as int?) ?? 1,
+      gapExtend: (j['gap_extend'] as int?) ?? -1,
+      bandWidth: (j['band_width'] as int?) ?? 48,
+      maxShingleFreq: (j['max_shingle_freq'] as int?) ?? 120,
+      maxResults: (j['max_results'] as int?) ?? 100,
+      unattributedOnly: (j['unattributed_only'] as bool?) ?? false,
+      minCosine: (j['min_cosine'] as num?)?.toDouble() ?? 0.72,
+      directed: j['directed'] == true,
+      tesseraeStopwordCount: (j['tesserae_stopword_count'] as int?) ?? 10,
+      tesseraeExcludeTerms: ((j['tesserae_exclude_terms'] as List?) ?? const []).cast<String>(),
+      tesseraeMaxSourceDfRatio: (j['tesserae_max_source_df_ratio'] as num?)?.toDouble(),
+      commonSourceIds: [
+        for (final id in (j['common_source_ids'] as List?) ?? const [])
+          if (id is String && id.trim().isNotEmpty) id.trim(),
+      ],
+    );
   }
 }
 
@@ -661,7 +666,8 @@ class ReuseIndex {
   /// Builds a winnowing shingle index (token or character $k$-gram) over [packs] using [recipe].
   factory ReuseIndex.build(List<Pack> packs, {ReuseRecipe recipe = const ReuseRecipe()}) {
     if (recipe.mode != ReuseMode.tesserae &&
-        (recipe.tesseraeAnchorProfile != null || recipe.tesseraeStopwordCount != 10 ||
+        (recipe.tesseraeAnchorProfile != null ||
+            recipe.tesseraeStopwordCount != 10 ||
             recipe.tesseraeExcludeTerms.isNotEmpty ||
             recipe.tesseraeMaxSourceDfRatio != null)) {
       throw const FormatException('Tesserae anchor settings require mode=tesserae');

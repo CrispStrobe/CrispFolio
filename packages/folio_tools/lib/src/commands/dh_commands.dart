@@ -596,7 +596,11 @@ const _reuseCommand = Command(
       fallback: 10,
     ),
     Param('tesserae_exclude_terms', 'Optional comma-separated Tesserae lexical anchors to exclude'),
-    Param('anchor_profile', 'Versioned Tesserae anchor profile JSON; overrides anchor settings', table: true),
+    Param(
+      'anchor_profile',
+      'Versioned Tesserae anchor profile JSON; overrides anchor settings',
+      table: true,
+    ),
     Param(
       'tesserae_max_source_df_ratio',
       'Optional maximum source-passage incidence fraction in (0,1]',
@@ -4170,7 +4174,11 @@ const _topicModelCommand = Command(
     Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
     Param('stopwords', 'Remove language-specific default stopwords: yes or no', fallback: 'yes'),
     Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
-    Param('vocabulary_profile', 'Versioned topic vocabulary profile JSON; overrides preprocessing settings', table: true),
+    Param(
+      'vocabulary_profile',
+      'Versioned topic vocabulary profile JSON; overrides preprocessing settings',
+      table: true,
+    ),
     Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
     Param(
       'iterations',
@@ -4263,7 +4271,8 @@ Future<Json> _topicModel(Library library, Json a) async {
           throw FormatException('${pack.info.id} lacks the requested lemma layer');
         }
         if (vocabularyProfile.allowedPos.isNotEmpty &&
-            pack.layer('pos') == null && pack.layer('upos') == null) {
+            pack.layer('pos') == null &&
+            pack.layer('upos') == null) {
           throw FormatException('${pack.info.id} lacks the requested POS layer');
         }
       }

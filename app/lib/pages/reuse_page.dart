@@ -302,7 +302,9 @@ class _ReusePageState extends State<ReusePage> {
   void _copyAnchorProfile(Shelf shelf) {
     final recipe = _completedRecipe;
     final languages = _scannedPacks.values.map((p) => p.info.language).toSet();
-    if (recipe == null || recipe.mode != ReuseMode.tesserae || languages.length != 1) return;
+    if (recipe == null || recipe.mode != ReuseMode.tesserae || languages.length != 1) {
+      return;
+    }
     final profile = recipe.tesseraeAnchorProfile ?? TesseraeAnchorProfile(
       language: languages.single,
       stopwordCount: recipe.tesseraeStopwordCount,

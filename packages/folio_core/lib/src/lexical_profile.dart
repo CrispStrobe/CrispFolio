@@ -21,8 +21,9 @@ class LexicalCandidateProfile {
       'ngrams' => const {'form', 'lemma'}.contains(layer) && documentUnit == 'bundle',
       _ => false,
     };
-    if (!valid)
+    if (!valid) {
       throw const FormatException('Incompatible lexical profile operation, layer or document unit');
+    }
   }
 
   final String language;
@@ -236,8 +237,16 @@ class TopicVocabularyProfile {
 
   factory TopicVocabularyProfile.fromJson(Map<String, Object?> json) {
     final f = _ProfileFields(json, _fixed, {
-      'language', 'feature', 'document_unit', 'preset_terms', 'exclude_terms',
-      'min_doc_freq', 'max_doc_freq_ratio', 'min_term_length', 'chunk_tokens', 'allowed_pos',
+      'language',
+      'feature',
+      'document_unit',
+      'preset_terms',
+      'exclude_terms',
+      'min_doc_freq',
+      'max_doc_freq_ratio',
+      'min_term_length',
+      'chunk_tokens',
+      'allowed_pos',
     });
     return TopicVocabularyProfile(
       language: f.string('language'),
@@ -281,8 +290,7 @@ class TesseraeAnchorProfile {
   }) : language = _profileLanguage(language),
        excludeTerms = List.unmodifiable(LexicalCandidateProfile._terms(excludeTerms)) {
     final ratio = maxSourceDfRatio;
-    if (stopwordCount < 0 ||
-        (ratio != null && (!ratio.isFinite || ratio <= 0 || ratio > 1))) {
+    if (stopwordCount < 0 || (ratio != null && (!ratio.isFinite || ratio <= 0 || ratio > 1))) {
       throw const FormatException('Invalid Tesserae anchor profile settings');
     }
   }
@@ -303,7 +311,10 @@ class TesseraeAnchorProfile {
 
   factory TesseraeAnchorProfile.fromJson(Map<String, Object?> json) {
     final f = _ProfileFields(json, _fixed, {
-      'language', 'stopword_count', 'exclude_terms', 'max_source_df_ratio',
+      'language',
+      'stopword_count',
+      'exclude_terms',
+      'max_source_df_ratio',
     });
     return TesseraeAnchorProfile(
       language: f.string('language'),

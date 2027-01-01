@@ -82,10 +82,17 @@ void main() {
     final raw = profile.toJson();
     expect(() => TopicVocabularyProfile.fromJson({...raw, 'version': 2}), throwsFormatException);
     expect(() => TopicVocabularyProfile.fromJson({...raw, 'unknown': 1}), throwsFormatException);
-    expect(() => TopicVocabularyProfile.fromJson({...raw, 'max_doc_freq_ratio': 0}), throwsFormatException);
+    expect(
+      () => TopicVocabularyProfile.fromJson({...raw, 'max_doc_freq_ratio': 0}),
+      throwsFormatException,
+    );
     expect(() => profile.check(['en', 'fr']), throwsFormatException);
-    final pos = TopicVocabularyProfile(language: 'en', feature: 'word',
-        documentUnit: 'passage', allowedPos: ['NOUN']);
+    final pos = TopicVocabularyProfile(
+      language: 'en',
+      feature: 'word',
+      documentUnit: 'passage',
+      allowedPos: ['NOUN'],
+    );
     expect(() => fitTopicModel({'theme': pack}, vocabularyProfile: pos), throwsFormatException);
   });
 
@@ -101,8 +108,12 @@ void main() {
     final recipe = ReuseRecipe(mode: ReuseMode.tesserae, tesseraeAnchorProfile: profile);
     final replay = ReuseRecipe.fromJson(recipe.toJson());
     expect(replay.toJson(), recipe.toJson());
-    final explicit = ReuseRecipe(mode: ReuseMode.tesserae, tesseraeStopwordCount: 0,
-        tesseraeExcludeTerms: ['ET'], tesseraeMaxSourceDfRatio: 2 / 3);
+    final explicit = ReuseRecipe(
+      mode: ReuseMode.tesserae,
+      tesseraeStopwordCount: 0,
+      tesseraeExcludeTerms: ['ET'],
+      tesseraeMaxSourceDfRatio: 2 / 3,
+    );
     List<Object?> rows(ReuseRecipe recipe) => [
       for (final m in ReuseIndex.build([source], recipe: recipe).scan(target))
         (m.sourceRef, m.targetRef, m.sourceStart, m.sourceEnd, m.targetStart, m.targetEnd, m.score),
@@ -111,8 +122,14 @@ void main() {
     expect(rows(replay), isNotEmpty);
     expect(() => ReuseIndex.build([pack], recipe: replay), throwsFormatException);
     expect(() => ReuseIndex.build([source], recipe: replay).scan(pack), throwsFormatException);
-    expect(() => ReuseRecipe.fromJson({...recipe.toJson(), 'tesserae_stopword_count': 99}), throwsFormatException);
-    expect(() => TesseraeAnchorProfile.fromJson({...raw, 'feature': 'surface'}), throwsFormatException);
+    expect(
+      () => ReuseRecipe.fromJson({...recipe.toJson(), 'tesserae_stopword_count': 99}),
+      throwsFormatException,
+    );
+    expect(
+      () => TesseraeAnchorProfile.fromJson({...raw, 'feature': 'surface'}),
+      throwsFormatException,
+    );
     expect(ReuseRecipe.fromJson(const ReuseRecipe().toJson()).tesseraeStopwordCount, 10);
   });
 }
