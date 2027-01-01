@@ -680,4 +680,32 @@ const germanTitles = {
       'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
   'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 entries':
       'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 Einträge',
+  'Nominum Propriorum Index (Dupuy / de Thou, 1634)':
+      'Nominum Propriorum Index (Dupuy / de Thou, 1634)',
+  'Geneva 1634 · CAMENA TEI (CC BY-SA 4.0) · 17,886 entries':
+      'Genf 1634 · CAMENA TEI (CC BY-SA 4.0) · 17.886 Einträge',
+  'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)':
+      'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)',
+  'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 1,118 entries':
+      'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 1.118 Einträge',
+  'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)':
+      'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)',
+  'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 3,686 entries':
+      'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 3.686 Einträge',
+  'Compendium Juris (Wolfgang Adam Lauterbach, c. 1697)':
+      'Compendium Juris (Wolfgang Adam Lauterbach, um 1697)',
+  'Tübingen & Frankfurt c. 1697 · CAMENA TEI (CC BY-SA 4.0) · 370 entries':
+      'Tübingen & Frankfurt um 1697 · CAMENA TEI (CC BY-SA 4.0) · 370 Einträge',
+  'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)':
+      'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)',
+  'Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0) · 202 entries':
+      'Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0) · 202 Einträge',
+  'Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)':
+      'Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)',
+  'Geneva 1580 · CAMENA TEI (CC BY-SA 4.0) · 130 entries':
+      'Genf 1580 · CAMENA TEI (CC BY-SA 4.0) · 130 Einträge',
+  'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)':
+      'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
+  'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
+      'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 Einträge',
 };

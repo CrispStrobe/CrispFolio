@@ -211,6 +211,47 @@
           "sha256": "78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb"
         }
       ]
+    },
+    {
+      "revision": "f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53141095416",
+      "files": [
+        {
+          "path": "packs/camena-dupuy-1634.folio.gz",
+          "bytes": 3775166,
+          "sha256": "32689148cebb340a8569871dc0b52d9f84ffb09b40ed60eac3ac1d1aac54af6c"
+        },
+        {
+          "path": "packs/camena-pexenfelder-juridica-1704.folio.gz",
+          "bytes": 401562,
+          "sha256": "9593fb29b8f7cce080c730243b2e4beeb2f7d5ff1bc7a3dec8fde578f2f1a318"
+        },
+        {
+          "path": "packs/camena-pexenfelder-de-la-1704.folio.gz",
+          "bytes": 1112490,
+          "sha256": "2470029c221e2c6ec64dac5459b57ebb2132fb1de89cd8482034f05f06b9bb6e"
+        },
+        {
+          "path": "packs/camena-lauterbach-compendium.folio.gz",
+          "bytes": 1989602,
+          "sha256": "5ab61c3777ff1dd0cb5ead5848353f3dc26cbc636eea8c11c662acafe84d0b27"
+        },
+        {
+          "path": "packs/camena-lotichius-1625.folio.gz",
+          "bytes": 926332,
+          "sha256": "2b1241149f378b3ca641101a9af8e6adeabf914989355e216ccc1657bb7c3962"
+        },
+        {
+          "path": "packs/camena-beze-1580.folio.gz",
+          "bytes": 217386,
+          "sha256": "4829e82486cb0a5ff52261a1d1eb7988f998cf96105921f273e65a97a29db5ab"
+        },
+        {
+          "path": "packs/camena-reusner-1719.folio.gz",
+          "bytes": 119276,
+          "sha256": "640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97"
+        }
+      ]
     }
   ]
 }
