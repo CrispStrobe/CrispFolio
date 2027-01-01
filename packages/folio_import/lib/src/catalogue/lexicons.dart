@@ -199,6 +199,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ),
   _thayerGrc,
   _autenrieth,
+  _strongsGreek,
   _sophocles,
   _dodsonLexicon,
   _perseusLexicon(
