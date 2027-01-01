@@ -112,6 +112,10 @@ void main() {
       'camena-kahl-1612',
       'camena-hofmann-nomenclator-1698',
       'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
     ]) {
       final info = byId[tierBId];
       expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');
@@ -144,6 +148,12 @@ void main() {
       'ingerslev-de',
       'doederlein-synonymes',
       'ducange-1736-ocr',
+      'forcellini-devit-ocr',
+      'steingass-1892-ocr',
+      'payne-smith-1903-ocr',
+      'smith-hall-1871-ocr',
+      'steingass-1884-ocr',
+      'kazimirski-1860-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');

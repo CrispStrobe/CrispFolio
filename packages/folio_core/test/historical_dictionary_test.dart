@@ -233,4 +233,20 @@ void main() {
       expect(posMatched.hits.single.lemma, 'intellectus');
     },
   );
+
+  test('searchLexiconSenses finds individual senses by gloss/definition and filters by POS', () {
+    final lex = _sampleLexicon();
+    final byMeaning = searchLexiconSenses(lex, 'understanding');
+    expect(byMeaning.total, greaterThanOrEqualTo(1));
+    expect(byMeaning.hits.first.lemma, 'intellectus');
+    expect(byMeaning.hits.first.sense.id, '1');
+
+    final bySense2 = searchLexiconSenses(lex, 'judgment');
+    expect(bySense2.total, 1);
+    expect(bySense2.hits.single.lemma, 'ratio');
+    expect(bySense2.hits.single.sense.id, 'II');
+
+    final wrongPos = searchLexiconSenses(lex, 'judgment', pos: 'verb');
+    expect(wrongPos.total, 0);
+  });
 }

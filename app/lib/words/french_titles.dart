@@ -627,4 +627,32 @@ const frenchTitles = {
       'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, à réviser)',
   'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
       'Oxford 1903 · IA domaine public OCR, 12 704 entrées candidates',
+  'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)':
+      'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
+  'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3,311 entries':
+      'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3 311 entrées',
+  'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)':
+      'Aerarium Poeticum · Trésor poétique latin-allemand (Weinrich, 1677)',
+  'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6,769 entries':
+      'Francfort 1677 · CAMENA TEI (CC BY-SA 4.0) · 6 769 entrées',
+  'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)':
+      'Bibliotheca Vetus et Nova · Lexique des auteurs (König, 1678)',
+  'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21,349 entries':
+      'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21 349 entrées',
+  'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)':
+      'Adagia Optimorum Utriusque Linguae Scriptorum (Érasme / Manuce, 1603)',
+  'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries':
+      'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4 503 entrées',
+  'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)':
+      'Dictionnaire anglais-latin de Smith & Hall · 1871 (OCR, à réviser)',
+  'New York 1871 · IA Public Domain OCR, 9,765 candidate entries':
+      'New York 1871 · IA domaine public OCR, 9 765 entrées candidates',
+  'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)':
+      'Dictionnaire arabe-anglais de Steingass · 1884 (OCR, à réviser)',
+  'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries':
+      'Londres 1884 · IA PDM 1.0 OCR, 20 526 entrées candidates',
+  'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)':
+      'Dictionnaire arabe–français de Kazimirski · 1860 (2 vol., OCR, à réviser)',
+  'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries':
+      'Paris 1860 (2 vol.) · IA domaine public OCR, 20 012 entrées candidates',
 };

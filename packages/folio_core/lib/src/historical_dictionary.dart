@@ -455,9 +455,36 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     sourceLanguage: 'ar',
     targetLanguage: 'en',
     licence: 'LicenseRef-Public-Domain',
-    attribution: 'Francis Joseph Steingass (1884). Print edition only.',
-    sourceUrl: 'https://archive.org/details/studentsarabicen00steiuoft',
-    aliases: ['Steingass Arabic', 'Steingass 1884'],
+    attribution: 'Francis Joseph Steingass (1884), Internet Archive PDM 1.0 scan/OCR',
+    sourceUrl: 'https://archive.org/details/steingass-the-students-arabic-english-dictionary',
+    aliases: ['Steingass Arabic', 'Steingass 1884', 'steingass-1884-ocr'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'kazimirski-1860-ocr',
+    title: 'Dictionnaire arabe-français',
+    author: 'Albert de Biberstein-Kazimirski',
+    edition: 'Paris: Maisonneuve, 1860 (2 vols., IA Public Domain OCR)',
+    publicationYear: '1860',
+    sourceLanguage: 'ar',
+    targetLanguage: 'fr',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Albert de Biberstein-Kazimirski (1860), Internet Archive public domain scan/OCR',
+    sourceUrl: 'https://archive.org/details/dictionnairearab01bibeuoft',
+    aliases: ['Kazimirski', 'Kazimirski 1860', 'Biberstein-Kazimirski'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'smith-hall-1871-ocr',
+    title: 'A Copious and Critical English-Latin Dictionary',
+    author: 'William Smith & Theophilus D. Hall',
+    edition: 'New York: Harper & Brothers, 1871 (IA Public Domain OCR)',
+    publicationYear: '1871',
+    sourceLanguage: 'en',
+    targetLanguage: 'la',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'William Smith & Theophilus D. Hall (1871), Internet Archive public domain scan/OCR',
+    sourceUrl: 'https://archive.org/details/copiouscriticale00smit',
+    aliases: ['Smith & Hall', 'Smith-Hall 1871', 'English-Latin Dictionary'],
   ),
   HistoricalDictionaryEdition(
     id: 'wahrmund-ar',
@@ -1361,4 +1388,212 @@ RegExp? _foldedWildcardPattern(String query, String language) {
   if (parts.every((p) => p.isEmpty)) return RegExp(r'^.*$');
   final body = parts.map(RegExp.escape).join('.*');
   return RegExp('^$body\$');
+}
+
+/// One matched individual sense inside an installed lexicon [Pack], returned by
+/// [searchLexiconSenses] so scholars can jump from a meaning/gloss query straight
+/// to the exact sense of a lemma.
+class LexiconSenseHit {
+  const LexiconSenseHit({
+    required this.dictionaryId,
+    required this.passage,
+    required this.ref,
+    required this.headword,
+    required this.lemma,
+    required this.language,
+    required this.sense,
+    this.articleLabel = '',
+    this.partOfSpeech = '',
+    this.root = '',
+    this.reviewStatus = '',
+    this.matchRank = 0,
+  });
+
+  final String dictionaryId;
+  final int passage;
+  final String ref;
+  final String headword;
+  final String lemma;
+  final String language;
+  final HistoricalDictionarySense sense;
+  final String articleLabel;
+  final String partOfSpeech;
+  final String root;
+  final String reviewStatus;
+  final int matchRank;
+
+  Map<String, Object?> toJson() => {
+    'dictionary': dictionaryId,
+    'ref': ref,
+    'headword': headword,
+    'lemma': lemma,
+    'language': language,
+    if (articleLabel.isNotEmpty) 'articleLabel': articleLabel,
+    if (partOfSpeech.isNotEmpty) 'pos': partOfSpeech,
+    if (root.isNotEmpty) 'root': root,
+    if (reviewStatus.isNotEmpty) 'reviewStatus': reviewStatus,
+    'sense': sense.toJson(),
+  };
+}
+
+/// Paginated result of [searchLexiconSenses].
+class LexiconSenseSearchPage {
+  const LexiconSenseSearchPage({
+    required this.query,
+    required this.total,
+    required this.offset,
+    required this.hasMore,
+    required this.hits,
+  });
+
+  final String query;
+  final int total;
+  final int offset;
+  final bool hasMore;
+  final List<LexiconSenseHit> hits;
+
+  Map<String, Object?> toJson() => {
+    'query': query,
+    'total': total,
+    'offset': offset,
+    'hasMore': hasMore,
+    'hits': [for (final h in hits) h.toJson()],
+  };
+}
+
+/// Searches individual senses (glosses, definitions, domains) across an
+/// installed lexicon [dictionary] (reverse meaning lookup), distinguishing
+/// exact word-boundary matches from substring matches and preserving homograph
+/// labels, POS, root, and `needs_review` status.
+LexiconSenseSearchPage searchLexiconSenses(
+  Pack dictionary,
+  String query, {
+  String? pos,
+  int offset = 0,
+  int limit = 50,
+}) {
+  final raw = query.trim();
+  if (dictionary.info.references != 'lexicon' ||
+      dictionary.passageCount == 0 ||
+      raw.isEmpty ||
+      limit <= 0) {
+    return LexiconSenseSearchPage(
+      query: raw,
+      total: 0,
+      offset: offset < 0 ? 0 : offset,
+      hasMore: false,
+      hits: const [],
+    );
+  }
+  final lang = dictionary.info.language;
+  final needleLower = raw.toLowerCase();
+  final wordBoundaryRe = RegExp(
+    '(?<![\\p{L}\\p{N}])${RegExp.escape(needleLower)}(?![\\p{L}\\p{N}])',
+    unicode: true,
+    caseSensitive: false,
+  );
+  final wantPos = pos?.trim().toLowerCase() ?? '';
+
+  final lemmas = dictionary.layer('lemma');
+  final posLayer = dictionary.layer('pos');
+  final glossLayer = dictionary.layer('gloss');
+  final rootLayer = dictionary.layer('root');
+  final textLayer = dictionary.layer('text')!;
+  final edition = dictionary.info.edition ?? dictionary.info.title;
+
+  final scored = <({int rank, int passage, String senseId, LexiconSenseHit hit})>[];
+  for (var p = 0; p < dictionary.passageCount; p++) {
+    final start = dictionary.start(p), end = dictionary.end(p);
+    if (start >= end) continue;
+    final entryPos = (posLayer?.value(start) ?? '').trim();
+    if (wantPos.isNotEmpty && !entryPos.toLowerCase().contains(wantPos)) continue;
+
+    final headAnn = dictionary.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    var senses = extractArticleSenses(
+      dictionary,
+      p,
+      edition: edition,
+      defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+    );
+    if (senses.isEmpty) {
+      final body = dictionary.text(start + 1, end).trim();
+      final fallbackGloss = (glossLayer?.value(start) ?? '').trim();
+      if (body.isEmpty && fallbackGloss.isEmpty) continue;
+      senses = [
+        HistoricalDictionarySense(
+          id: '1',
+          gloss: fallbackGloss,
+          definition: body.isNotEmpty ? body : fallbackGloss,
+          status: reviewStatus.toLowerCase() == 'needs_review'
+              ? DictionarySenseStatus.candidate
+              : DictionarySenseStatus.editorial,
+        ),
+      ];
+    }
+
+    final lemmaVal = (lemmas?.value(start) ?? '').trim();
+    final headText = (headAnn?.data['text'] ?? '').trim();
+    final headword = headText.isNotEmpty
+        ? headText
+        : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
+    final lemma = lemmaVal.isNotEmpty ? lemmaVal : dictionary.refs[p];
+    final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
+    final root = (rootLayer?.value(start) ?? '').trim();
+
+    for (final s in senses) {
+      final glossLower = s.gloss.toLowerCase();
+      final defLower = s.definition.toLowerCase();
+      final domainLower = s.domain.toLowerCase();
+      int? rank;
+      if (glossLower == needleLower) {
+        rank = 0;
+      } else if (wordBoundaryRe.hasMatch(s.gloss) || wordBoundaryRe.hasMatch(s.domain)) {
+        rank = 1;
+      } else if (wordBoundaryRe.hasMatch(s.definition)) {
+        rank = 2;
+      } else if (needleLower.length >= 3 &&
+          (glossLower.contains(needleLower) ||
+              defLower.contains(needleLower) ||
+              domainLower.contains(needleLower))) {
+        rank = 3;
+      }
+      if (rank == null) continue;
+      scored.add((
+        rank: rank,
+        passage: p,
+        senseId: s.id,
+        hit: LexiconSenseHit(
+          dictionaryId: dictionary.info.id,
+          passage: p,
+          ref: dictionary.refs[p],
+          headword: headword,
+          lemma: lemma,
+          language: lang,
+          articleLabel: articleLabel,
+          partOfSpeech: entryPos,
+          root: root,
+          reviewStatus: reviewStatus,
+          sense: s,
+          matchRank: rank,
+        ),
+      ));
+    }
+  }
+
+  scored.sort((a, b) {
+    if (a.rank != b.rank) return a.rank.compareTo(b.rank);
+    if (a.passage != b.passage) return a.passage.compareTo(b.passage);
+    return a.senseId.compareTo(b.senseId);
+  });
+
+  final safeOffset = offset < 0 ? 0 : offset;
+  final pageHits = [for (final s in scored.skip(safeOffset).take(limit)) s.hit];
+  return LexiconSenseSearchPage(
+    query: raw,
+    total: scored.length,
+    offset: safeOffset,
+    hasMore: safeOffset + pageHits.length < scored.length,
+    hits: List<LexiconSenseHit>.unmodifiable(pageHits),
+  );
 }

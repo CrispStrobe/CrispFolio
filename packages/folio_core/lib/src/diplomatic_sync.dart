@@ -800,3 +800,74 @@ DiplomaticSyncSummary summarizeDiplomaticSync(List<DiplomaticPageSync> pages) {
     offsetVerificationErrors: List<String>.unmodifiable(errors),
   );
 }
+
+String _dipTsvCell(String raw) =>
+    raw.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+String _dipMdEsc(String raw) =>
+    raw.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes synchronized diplomatic and normalized [pages] to UTF-8 TSV with
+/// folio/scan anchors, expansion counts, and reversible offset verification
+/// status (`SCH-07`).
+String exportDiplomaticSyncTsv(List<DiplomaticPageSync> pages) {
+  final out = StringBuffer(
+    'edition_id\tfolio\tscan_number\tfirst_passage\tlast_passage\ttoken_count\t'
+    'expanded_count\treviewed_expansion_count\toffsets_verified\tdiplomatic_text\tnormalized_text\n',
+  );
+  for (final p in pages) {
+    final verified = verifyDiplomaticOffsets(p).isEmpty;
+    out.writeln(
+      [
+        _dipTsvCell(p.editionId),
+        _dipTsvCell(p.printedFolio.isNotEmpty ? p.printedFolio : p.folio),
+        p.scanNumber == null ? '' : '${p.scanNumber}',
+        '${p.firstPassage}',
+        '${p.lastPassage}',
+        '${p.tokens.length}',
+        '${p.expandedCount}',
+        '${p.reviewedExpansionCount}',
+        verified ? 'yes' : 'no',
+        _dipTsvCell(p.diplomaticText),
+        _dipTsvCell(p.normalizedText),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Formats synchronized diplomatic and normalized [pages] as a side-by-side
+/// Markdown report with aggregate offset verification counts (`SCH-07`).
+String exportDiplomaticSyncMarkdown(List<DiplomaticPageSync> pages) {
+  final summary = summarizeDiplomaticSync(pages);
+  final out = StringBuffer()
+    ..writeln('# Diplomatic / Normalized Synchronization Report')
+    ..writeln()
+    ..writeln(
+      '- Pages: **${summary.pageCount}** · Tokens: **${summary.tokenCount}** · '
+      'Expanded: **${summary.expandedCount}** · Offsets verified: **${summary.offsetsVerified}** · '
+      'Scan geometry: **${(summary.scanGeometryCoverage * 100).toStringAsFixed(0)}%**',
+    )
+    ..writeln();
+  if (pages.isEmpty) {
+    out.writeln('_No synchronized pages._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Folio / Scan | Expanded | Verified | Diplomatic | Normalized |')
+    ..writeln('|---|---:|---|---|---|');
+  for (final p in pages) {
+    final folioLabel = p.printedFolio.isNotEmpty ? p.printedFolio : p.folio;
+    final loc = [
+      if (folioLabel.isNotEmpty) 'fol. $folioLabel',
+      if (p.scanNumber != null) 'scan ${p.scanNumber}',
+      if (folioLabel.isEmpty && p.scanNumber == null) p.editionId,
+    ].join(' · ');
+    final verified = verifyDiplomaticOffsets(p).isEmpty ? 'yes' : 'no';
+    out.writeln(
+      '| ${_dipMdEsc(loc)} | ${p.expandedCount}/${p.tokens.length} | $verified | '
+      '${_dipMdEsc(p.diplomaticText)} | ${_dipMdEsc(p.normalizedText)} |',
+    );
+  }
+  return out.toString();
+}

@@ -253,6 +253,8 @@ class Collection {
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
+            'speculative-philosophy-a',
+            'speculative-philosophy-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -1148,6 +1150,22 @@ Future<String> _checkedText(
     throw FormatException('Edition differs from the verified copy of ${work.title}');
   }
   return utf8.decode(bytes);
+}
+
+Future<ImportResult> _speculativeWitness(PackInfo info, Work work, Loader fetch) async {
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  final result = switch (work.datasetParser) {
+    'gutenberg' => importGutenberg(source, info),
+    'bkv' => importBkv(source, info),
+    'tei' => importTei(source, info, paragraphs: true),
+    'openiti' => importOpenIti(source, info),
+    _ => importOcr(source, info),
+  };
+  if (result.pack.tokenCount == 0) {
+    throw const FormatException('The source has no readable text');
+  }
+  return result;
 }
 
 Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async =>
@@ -3917,5 +3935,35 @@ final List<Collection> collections = [
       info.revision = work.place.split('|')[1];
       return importScta(source, info);
     },
+  ),
+  Collection(
+    id: 'speculative-philosophy-a',
+    title: 'Speculative Philosophy & Theology (Public Domain)',
+    about:
+        'Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Project Gutenberg, Bibliothek der Kirchenväter and Ad Fontes Library; individual public-domain editions and translators named per work.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.',
+    ],
+    build: _speculativeWitness,
+  ),
+  Collection(
+    id: 'speculative-philosophy-b',
+    title: 'Speculative Philosophy & Theology (Open Licences)',
+    about:
+        'CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).',
+    licence: 'CC-BY-NC-SA-4.0',
+    licenceSummary: 'CC BY-SA 4.0 or CC BY-NC-SA 4.0 by edition',
+    credit:
+        'Open Greek and Latin (Leipzig), BBAW Digitale Kant-Edition, Arabic Wikisource and OpenITI; individual edition licences retained verbatim.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.',
+      'Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.',
+    ],
+    build: _speculativeWitness,
   ),
 ];

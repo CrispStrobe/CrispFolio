@@ -218,6 +218,27 @@ dꝫ\tdebet\ttoken\tenclitic -et glyph
       expect(summary.offsetsVerified, isTrue);
       expect(summary.scanGeometryCoverage, 1.0);
       expect(summary.countsByProvenance[ExpansionProvenance.reviewed], 6);
+
+      final tsv = exportDiplomaticSyncTsv(pages);
+      expect(
+        tsv,
+        startsWith(
+          'edition_id\tfolio\tscan_number\tfirst_passage\tlast_passage\ttoken_count\t'
+          'expanded_count\treviewed_expansion_count\toffsets_verified\tdiplomatic_text\t'
+          'normalized_text\n',
+        ),
+      );
+      expect(
+        tsv,
+        contains(
+          '\tyes\tſcientia ē ꝑfectio ꝙ dñs verū.\tscientia est perfectio quod dominus verum.',
+        ),
+      );
+
+      final md = exportDiplomaticSyncMarkdown(pages);
+      expect(md, contains('# Diplomatic / Normalized Synchronization Report'));
+      expect(md, contains('| Folio / Scan | Expanded | Verified | Diplomatic | Normalized |'));
+      expect(md, contains('scientia est perfectio quod dominus verum.'));
     },
   );
 }

@@ -962,4 +962,112 @@ void main() {
       await expectLater(cancelledJob.result, throwsA(isA<CancelledException>()));
     });
   });
+
+  testWidgets(
+    'DH-52: StatisticsPage renders PCA & Cluster card, Rolling Stylometry, and Word Trends OLS/shift',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('w52a', 'Theology A', [
+          ('1.1', List.filled(5, 'deus gratia fides spiritus caritas').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'gratia fides deus pax spiritus').join(' ').split(' ')),
+        ]),
+        _richLatinPack('w52b', 'History B', [
+          ('1.1', List.filled(5, 'bellum gladius miles castra legio').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'miles castra bellum legio gladius').join(' ').split(' ')),
+        ]),
+        _richLatinPack('w52c', 'History C', [
+          ('1.1', List.filled(5, 'legio castra bellum miles hostis').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'hostis gladius bellum legio miles').join(' ').split(' ')),
+        ]),
+      ]);
+      final pack = await shelf.open('w52a');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      // Open PCA & Cluster card.
+      await tester.tap(find.byKey(const ValueKey('stats-cluster-chip')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-cluster-card')), findsOneWidget);
+      expect(find.textContaining('cluster(s)'), findsOneWidget);
+      expect(find.textContaining('PC1'), findsWidgets);
+
+      // Open Stylometry card -> Rolling Stylometry renders alongside Burrows's Delta.
+      await tester.tap(find.widgetWithText(FilterChip, 'Stylometry (Delta)'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.textContaining('Rolling Stylometry'),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('Rolling Stylometry'), findsOneWidget);
+      expect(find.text('Copy Rolling CSV'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-53/54: ReusePage renders Heatmap tab and Corpus Sidecar Indexes dialog with feat.* query',
+    (tester) async {
+      final tb = PackBuilder(
+        PackInfo(
+          id: 'w53a',
+          title: 'Treebank A',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb.passage('1.1');
+      tb.token(
+        'mundus',
+        after: ' ',
+        layers: {'lemma': 'mundus', 'pos': 'NOUN', 'morph': 'Case=Nom|Number=Sing'},
+      );
+      tb.token(
+        'creatur',
+        after: ' ',
+        layers: {'lemma': 'creo', 'pos': 'VERB', 'morph': 'Tense=Pres|Voice=Pass'},
+      );
+      for (final w in ['in', 'principio', 'deus', 'caelum', 'terram']) {
+        tb.token(w, after: ' ', layers: {'lemma': w, 'pos': 'NOUN'});
+      }
+
+      final tb2 = PackBuilder(
+        PackInfo(
+          id: 'w53b',
+          title: 'Treebank B',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb2.passage('2.1');
+      for (final w in ['mundus', 'creatur', 'in', 'principio', 'deus', 'caelum', 'terram']) {
+        tb2.token(w, after: ' ', layers: {'lemma': w, 'pos': 'NOUN'});
+      }
+
+      final shelf = await shelfWith([ImportResult(tb), ImportResult(tb2)]);
+      final pack = await shelf.open('w53a');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      // Switch to Heatmap tab and confirm SVG/CSV export actions.
+      await tester.tap(find.byKey(const ValueKey('reuse-heatmap-tab')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reuse-heatmap-card')), findsOneWidget);
+      expect(find.text('Copy Heatmap SVG'), findsOneWidget);
+
+      // Open Corpus Sidecar Indexes dialog, build sidecars, and run decomposed UD feat.* query.
+      await tester.tap(find.byKey(const ValueKey('reuse-indexes-btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('sidecar-index-dialog')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sidecar-build-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('corpus.folio-cidx'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sidecar-query-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('creatur'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

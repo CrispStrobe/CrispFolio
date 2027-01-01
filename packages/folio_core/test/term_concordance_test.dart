@@ -558,6 +558,38 @@ void main() {
       contains('direct-perception-pratyaksha'),
     );
     expect(concordance.lookup('स्वसंवेदन').map((c) => c.id), contains('self-reflexive-awareness'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(320));
+    expect(
+      concordance.lookup('φαντασία καταληπτική').map((c) => c.id),
+      contains('kataleptic-impression'),
+    );
+    expect(concordance.lookup('οἰκείωσις').map((c) => c.id), contains('oikeiosis-appropriation'));
+    expect(
+      concordance.lookup('ἡγεμονικόν').map((c) => c.id),
+      contains('ruling-faculty-hegemonikon'),
+    );
+    expect(concordance.lookup('ἑνάς').map((c) => c.id), contains('henad-divine-unity'));
+    expect(
+      concordance.lookup('consequentia').map((c) => c.id),
+      contains('logical-consequence-consequentia'),
+    );
+    expect(
+      concordance.lookup('compossibilitas').map((c) => c.id),
+      contains('modal-compossibility'),
+    );
+    expect(concordance.lookup('צמצום').map((c) => c.id), contains('divine-contraction-tzimtzum'));
+    expect(concordance.lookup('प्रकृति').map((c) => c.id), contains('primordial-nature-prakriti'));
+    expect(concordance.lookup('पुरुष').map((c) => c.id), contains('pure-witness-purusha'));
+    expect(concordance.lookup('स्फोट').map((c) => c.id), contains('meaning-burst-sphota'));
+    expect(
+      concordance.lookup('अनेकान्तवाद').map((c) => c.id),
+      contains('non-onesidedness-anekantavada'),
+    );
+    expect(
+      concordance.lookup('Intersubjektivität').map((c) => c.id),
+      contains('intersubjectivity'),
+    );
+    expect(concordance.lookup('الإنشاء').map((c) => c.id), contains('speech-act-performative'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -575,7 +607,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'self-reflexive-awareness');
+    expect(fromJson.last.id, 'speech-act-performative');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

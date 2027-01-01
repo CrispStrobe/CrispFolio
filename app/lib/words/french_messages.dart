@@ -265,6 +265,18 @@ const frenchMessages = {
   "Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 331 classiques EEBO/Evans/ECCO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
+  "Speculative Philosophy & Theology (Public Domain)":
+      "Philosophie et théologie spéculatives (Domaine public)",
+  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).":
+      "Témoins parallèles du domaine public de Maïmonide, Philon, Pseudo-Denys, Origène, Leibniz, Ibn Sīnā, Ibn Ṭufayl et Ibn Rushd (catégorie A).",
+  "Speculative Philosophy & Theology (Open Licences)":
+      "Philosophie et théologie spéculatives (Licences ouvertes)",
+  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).":
+      "Témoins parallèles sous CC BY-SA et CC BY-NC-SA de Plotin (Kiefer 1905), Kant (BBAW latin–allemand) et Ibn Rushd (catégorie B).",
+  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.":
+      "Chaque édition est vérifiée par empreinte par rapport à sa version figée dans cstr/crispfolio-sources.",
+  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.":
+      "Téléchargements facultatifs de catégorie B sous CC BY-SA 4.0 ou CC BY-NC-SA 4.0 ; exclus des versions pour boutiques.",
   "Early Modern Philosophy & Natural Philosophy": "Philosophie et philosophie naturelle modernes",
   "271 CC0 EEBO/ECCO/Evans-TCP classics: Bradwardine, Ockham, Julian of Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galileo, Hobbes, Locke, Boyle, Newton’s Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law and more (Tier A).": "271 classiques EEBO/ECCO/Evans-TCP sous CC0 : Bradwardine, Ockham, Julienne de Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galilée, Hobbes, Locke, Boyle, les Principia de Newton, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law et d’autres (catégorie A).",
   "Creeds, Catechisms & Conciliar Sources": "Symboles de foi, catéchismes et sources conciliaires",

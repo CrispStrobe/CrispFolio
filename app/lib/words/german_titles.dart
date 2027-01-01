@@ -616,4 +616,32 @@ const germanTitles = {
       'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, ungeprüft)',
   'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
       'Oxford 1903 · IA Public Domain OCR, 12.704 Kandidateneinträge',
+  'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)':
+      'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
+  'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3,311 entries':
+      'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3.311 Einträge',
+  'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)':
+      'Aerarium Poeticum · Lateinisch-Deutscher Dichterthesaurus (Weinrich, 1677)',
+  'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6,769 entries':
+      'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6.769 Einträge',
+  'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)':
+      'Bibliotheca Vetus et Nova · Autorenlexikon (König, 1678)',
+  'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21,349 entries':
+      'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21.349 Einträge',
+  'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)':
+      'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)',
+  'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries':
+      'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4.503 Einträge',
+  'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)':
+      'Smith & Hall Englisch-Lateinisches Wörterbuch · 1871 (OCR, ungeprüft)',
+  'New York 1871 · IA Public Domain OCR, 9,765 candidate entries':
+      'New York 1871 · IA Public Domain OCR, 9.765 Kandidateneinträge',
+  'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)':
+      'Steingass Arabisch-Englisches Handwörterbuch · 1884 (OCR, ungeprüft)',
+  'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries':
+      'London 1884 · IA PDM 1.0 OCR, 20.526 Kandidateneinträge',
+  'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)':
+      'Kazimirski Dictionnaire arabe–français · 1860 (2 Bde., OCR, ungeprüft)',
+  'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries':
+      'Paris 1860 (2 Bde.) · IA Public Domain OCR, 20.012 Kandidateneinträge',
 };

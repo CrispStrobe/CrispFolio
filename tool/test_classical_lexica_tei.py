@@ -7,7 +7,10 @@ from tool.classical_lexica_tei import (
     PINNED_WITNESSES,
     parse_ducange,
     parse_forcellini,
+    parse_kazimirski,
     parse_payne_smith,
+    parse_smith_hall,
+    parse_steingass_ar,
     parse_steingass_fa,
     write_tei_and_jsonl,
 )
@@ -107,6 +110,45 @@ class ClassicalLexicaTeiTest(unittest.TestCase):
         )
         self.assertEqual(ps[0]["headword"], "ܩܕܫ")
         self.assertEqual([s["n"] for s in ps[0]["senses"]], ["Peal", "Pa", "Ethpa"])
+
+    def test_wave2_parsers_smith_hall_steingass_ar_and_kazimirski(self) -> None:
+        sh = parse_smith_hall(
+            "\n"
+            "administration: |. Execution, management : 1, administratio, Cic. "
+            "II. The persons constituting the government : gubernatores, Cic.\n"
+            "\n"
+            "apply : A, Trans.: 1. To lay or put on: adhibeo, 2. 2. admoveo, 2.\n"
+        )
+        self.assertEqual([e["headword"] for e in sh], ["administration", "apply"])
+        self.assertEqual([s["n"] for s in sh[0]["senses"]], ["I", "II"])
+        self.assertEqual(sh[1]["pos"], "verb")
+
+        sa = parse_steingass_ar(
+            "\n"
+            "fakar, u, INF. fakr, think, ponder over ; — II. tafkir, remind ; — V. tafakkur, meditate.\u200f (فكر)\n"
+            "\n"
+            "باغ bag, pl. bagat, garden (Pers.) ; orchard.\n"
+        )
+        self.assertEqual([e["headword"] for e in sa], ["فكر", "باغ"])
+        self.assertEqual(sa[0]["pos"], "verb")
+        self.assertEqual([s["n"] for s in sa[0]["senses"]], ["I", "II", "V"])
+        self.assertEqual(sa[1]["pos"], "noun")
+        self.assertEqual(len(sa[1]["senses"]), 2)
+
+        kz = parse_kazimirski(
+            "\n"
+            "قَابِلٌ 1° Qui vient, qui arrive à nous. 2. Futur, qui doit venir. 3. Prochain.\n"
+            "\n"
+            "ME 1. Noise without Arabic headword.\n"
+            "\n"
+            "قَابِلِيَةٌ fém. Aptitude, disposition pour quelque chose.\n",
+            vol_tag="v2",
+        )
+        self.assertEqual([e["headword"] for e in kz], ["قابل", "قابلية"])
+        self.assertEqual(kz[0]["printed_headword"], "قَابِلٌ")
+        self.assertEqual([s["n"] for s in kz[0]["senses"]], ["1", "2", "3"])
+        self.assertEqual(kz[1]["pos"], "noun")
+        self.assertEqual(kz[0]["volume"], "v2")
 
 
 if __name__ == "__main__":

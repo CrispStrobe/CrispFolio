@@ -145,3 +145,5 @@ export 'src/graph_query.dart';
 export 'src/lazy_pack.dart';
 export 'src/methods_appendix.dart';
 export 'src/sidecar_index.dart';
+export 'src/multivariate.dart';
+export 'src/reuse_eval.dart';

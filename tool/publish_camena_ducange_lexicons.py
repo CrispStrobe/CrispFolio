@@ -96,7 +96,16 @@ def build(stage: Path, work: Path, include_schott: bool) -> dict:
     dc_raw = work / "ducange-1736-raw"
     dc_out = work / "ducange-1736"
 
-    run("python3", "tool/camena_lexicons.py", "--cache", camena_cache, "--output", camena_out)
+    run(
+        "python3",
+        "tool/camena_lexicons.py",
+        "--cache",
+        camena_cache,
+        "--output",
+        camena_out,
+        "--only",
+        *EXPECTED_CAMENA_TEI.keys(),
+    )
     run("dart", "run", "tool/camena_lexicon_pack.dart", camena_out, camena_packs)
     run("python3", "tool/ducange_1736.py", "--input-dir", dc_raw, "--output-dir", dc_out)
     run(

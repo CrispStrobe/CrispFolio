@@ -23,6 +23,9 @@ final List<Command> _dhCommands = [
   _appendixCommand,
   _prosodyOverlayCommand,
   _indexCommand,
+  _clusterCommand,
+  _rollingStyleCommand,
+  _evalReuseCommand,
 ];
 
 const _sketchCommand = Command(
@@ -601,6 +604,16 @@ const _reuseCommand = Command(
       'yes: batch-promote matched parallels into target packs\' apparatus fontium',
       fallback: 'no',
     ),
+    Param(
+      'heatmap',
+      'Optional section-by-section borrowing heatmap output: no, csv, or svg',
+      fallback: 'no',
+    ),
+    Param(
+      'use_index',
+      'yes: incrementally build/reuse persistent .folio-ridx sidecar index and report reuse stats',
+      fallback: 'no',
+    ),
     Param('limit', 'Most reuse matches to return, up to 200', type: 'integer', fallback: 30),
   ],
   _reuse,
@@ -612,7 +625,7 @@ Future<Json> _reuse(Library library, Json a) async {
   final mode = ReuseMode.values.where((m) => m.name == (a['mode'] as String).trim()).firstOrNull;
   if (mode == null) {
     throw UserError(
-      'Unknown mode "${a['mode']}": use verbatim, allusion, paraphrase, hybrid, or all',
+      'Unknown mode "${a['mode']}": use verbatim, allusion, tesserae, paraphrase, hybrid, or all',
     );
   }
   final feature = ReuseFeature.values
@@ -633,6 +646,11 @@ Future<Json> _reuse(Library library, Json a) async {
   }
   final doClusterAlign = (a['cluster_align'] as String).trim().toLowerCase() == 'yes';
   final doVerifyAi = (a['verify_ai'] as String).trim().toLowerCase() == 'yes';
+  final heatmapFmt = (a['heatmap'] as String).trim().toLowerCase();
+  if (!const {'no', 'csv', 'svg'}.contains(heatmapFmt)) {
+    throw UserError('Unknown heatmap "$heatmapFmt": use no, csv, or svg');
+  }
+  final useIndex = (a['use_index'] as String).trim().toLowerCase() == 'yes';
   final unattributedOnly = (a['unattributed'] as String).trim().toLowerCase() == 'yes';
   final minCosine = double.tryParse((a['min_cosine'] as String).trim()) ?? 0.72;
   if (minCosine <= 0 || minCosine > 1.0) {
@@ -763,9 +781,34 @@ Future<Json> _reuse(Library library, Json a) async {
       ? clusterReuses(matches, minCommunityDensity: minOverlap, packYears: packYears)
       : const <ReuseCluster>[];
   final ocrWarn = assessCorpusOcrShare(packById.values.toList());
+
+  Json? sidecarReport;
+  if (useIndex) {
+    final manager = LibraryIndexManager(library);
+    final ridxRes = await manager.buildReuseIndex(packById.values.toList(), recipe: recipe);
+    sidecarReport = {
+      'used': true,
+      'feature': feature.name,
+      'packs': ridxRes.index.packs.length,
+      'indexed_packs': ridxRes.stats.indexedPacks,
+      'reused_packs': ridxRes.stats.reusedPacks,
+      'bytes': ridxRes.bytes,
+    };
+  }
+
+  final heatmap = heatmapFmt != 'no' ? buildReuseHeatmap(matches) : null;
+  final heatmapOutput = switch (heatmapFmt) {
+    'csv' => heatmap!.toCsv(),
+    'svg' => heatmap!.toSvg(),
+    _ => null,
+  };
+
   return {
     'recipe': recipe.toJson(),
     if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
+    'sidecar': ?sidecarReport,
+    if (heatmap != null) 'heatmap': heatmap.toJson(),
+    'heatmap_output': ?heatmapOutput,
     if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
     if (doPromote) 'promoted_fontium': promotedCount,
     'matches': [
@@ -831,6 +874,7 @@ Future<Json> _reuse(Library library, Json a) async {
 }
 
 String _showReuse(Json r) {
+  if (r['heatmap_output'] case final String out) return out;
   final matches = _list(r, 'matches');
   final clusters = _list(r, 'clusters');
   final lines = <String>[
@@ -1457,11 +1501,13 @@ Future<Json> _trends(Library library, Json a) async {
   final enrichedSeries = <Json>[];
   for (final s in res.series) {
     final mk = mannKendallTrend(s.relativePer10k);
+    final cp = analyzeTrajectoryChangePoint(s.relativePer10k, labels: res.segmentLabels);
     enrichedSeries.add({
       ...s.toJson(),
       'mann_kendall_tau': double.parse(mk.tau.toStringAsFixed(4)),
       'spearman_rho': double.parse(mk.spearmanRho.toStringAsFixed(4)),
       'trend_p_value': double.parse(mk.pValue.toStringAsFixed(4)),
+      ...cp.toJson(),
     });
   }
   return {
@@ -1482,9 +1528,14 @@ String _showTrends(Json r) {
     final rel = (s['relative_per_10k'] as List).join(', ');
     final tau = s['mann_kendall_tau'];
     final p = s['trend_p_value'];
+    final slope = s['ols_slope'];
+    final r2 = s['r_squared'];
+    final cpLabel = s['change_point_label'];
+    final cpP = s['pettitt_p_value'];
     lines.add(
       '  ${s['query']} (total ${s['total']}): counts=[$counts] · per10k=[$rel]'
-      '${tau == null ? '' : ' · τ=$tau (p=$p)'}',
+      '${tau == null ? '' : ' · τ=$tau (p=$p)'}'
+      '${slope == null ? '' : ' · OLS slope=$slope (R²=$r2) · shift@$cpLabel (p=$cpP)'}',
     );
   }
   return lines.join('\n');
@@ -2606,4 +2657,318 @@ String _showIndexManage(Json r) {
     );
   }
   return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Multivariate Clustering & PCA, Rolling Stylometry, and Reuse Evaluation
+// ---------------------------------------------------------------------------
+
+const _clusterCommand = Command(
+  'cluster',
+  'corpus_cluster',
+  'Run Principal Component Analysis (PCA with explained variance and feature loadings) and '
+      'document clustering (K-Means++ with Silhouette score, or Hierarchical Ward/Average/Complete '
+      'linkage with Newick dendrogram) over any corpus Document-Feature Matrix.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('method', 'Analysis method: ward, average, complete, kmeans, or pca', fallback: 'ward'),
+    Param('k', 'Number of clusters for clustering methods (1..20)', type: 'integer', fallback: 3),
+    Param(
+      'unit',
+      'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+      fallback: 'auto',
+    ),
+    Param('weighting', 'Feature weighting: raw, per10k, or tfidf', fallback: 'tfidf'),
+    Param('by_part', 'yes: treat each structural work part as a separate row', fallback: 'no'),
+    Param('max_features', 'Maximum features to retain (10..2000)', type: 'integer', fallback: 250),
+    Param('seed', 'Deterministic seed for K-Means++', type: 'integer', fallback: 42),
+    Param('format', 'Output format: text, json, csv, or newick', fallback: 'text'),
+  ],
+  _clusterCorpus,
+  _showClusterCorpus,
+);
+
+Future<Json> _clusterCorpus(Library library, Json a) async {
+  final methodStr = (a['method'] as String).trim().toLowerCase();
+  if (!const {'ward', 'average', 'complete', 'kmeans', 'pca'}.contains(methodStr)) {
+    throw UserError('Unknown method "$methodStr": use ward, average, complete, kmeans, or pca');
+  }
+  final k = a['k'] as int;
+  if (k < 1 || k > 20) throw UserError('k must be between 1 and 20');
+  final unit = FeatureUnit.values
+      .where((u) => u.name == (a['unit'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (unit == null) {
+    throw UserError(
+      'Unknown unit "${a['unit']}": use auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+    );
+  }
+  final weighting = DfmWeighting.values
+      .where((w) => w.name == (a['weighting'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (weighting == null) {
+    throw UserError('Unknown weighting "${a['weighting']}": use raw, per10k, or tfidf');
+  }
+  final byPart = (a['by_part'] as String).trim().toLowerCase() == 'yes';
+  final maxFeatures = (a['max_features'] as int).clamp(10, 2000);
+  final seed = a['seed'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'csv', 'newick'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, or newick');
+  }
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final dfm = buildDocumentFeatureMatrix(
+    packs,
+    unit: unit,
+    weighting: weighting,
+    byPart: byPart,
+    maxFeatures: maxFeatures,
+  );
+
+  if (methodStr == 'pca') {
+    final pca = computeDfmPca(dfm, components: 3);
+    return {
+      'method': 'pca',
+      'format': format,
+      ...pca.toJson(),
+      'output': ?(format == 'csv' ? pca.toCsv() : null),
+      'sources': [for (final p in packs) _source(p.info)],
+    };
+  }
+
+  final clusterMethod = DfmClusterMethod.values.byName(methodStr);
+  final res = clusterDfm(dfm, method: clusterMethod, k: k, seed: seed);
+  final output = switch (format) {
+    'csv' => res.toCsv(),
+    'newick' => res.newick ?? '',
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...res.toJson(),
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showClusterCorpus(Json r) {
+  if (r['output'] case final String out) return out;
+  final method = r['method'] as String? ?? 'ward';
+  if (method == 'pca') {
+    final ratios = ((r['explained_variance_ratio'] as List?) ?? const []).cast<num>();
+    final pct = [
+      for (var i = 0; i < ratios.length; i++) 'PC${i + 1}=${(ratios[i] * 100).toStringAsFixed(1)}%',
+    ];
+    final docs = _list(r, 'documents');
+    final lines = <String>['PCA (${docs.length} documents · ${pct.join(', ')})'];
+    for (final d in docs.take(25)) {
+      final coords = (d['coordinates'] as List).cast<num>();
+      final pc1 = coords.isNotEmpty ? coords[0].toStringAsFixed(3) : '0';
+      final pc2 = coords.length > 1 ? coords[1].toStringAsFixed(3) : '0';
+      lines.add('  ${d['id']}: PC1=$pc1, PC2=$pc2');
+    }
+    return lines.join('\n');
+  }
+  final clusters = _list(r, 'clusters');
+  final lines = <String>[
+    'Document Clustering (method=$method · k=${r['k']} · silhouette=${r['silhouette_score']}):',
+  ];
+  for (final c in clusters) {
+    final members = (c['members'] as List).cast<String>().join(', ');
+    final feats = (c['top_features'] as List).cast<String>().join(', ');
+    lines.add('  Cluster ${c['cluster']} (${c['size']}): $members');
+    if (feats.isNotEmpty) lines.add('    Distinctive features: $feats');
+  }
+  if (r['newick'] case final String nwk when nwk.isNotEmpty) {
+    lines.add('  Newick: $nwk');
+  }
+  return lines.join('\n');
+}
+
+const _rollingStyleCommand = Command(
+  'rolling-style',
+  'corpus_rolling_stylometry',
+  'Run R stylo-style sliding-window authorship attribution across a target text against reference '
+      'editions using Cosine, Classic, or Quadratic Burrows Delta, reporting per-window winners '
+      'and detected stylistic shift points.',
+  [
+    Param('target', 'Installed target text ID to slice into overlapping windows', required: true),
+    Param('references', 'Comma-separated reference text IDs, all, or scope:<name>', required: true),
+    Param('window', 'Window size in tokens (10..5000)', type: 'integer', fallback: 500),
+    Param('step', 'Step size in tokens (5..2500)', type: 'integer', fallback: 250),
+    Param('mfw', 'Most-frequent words to use (5..1000)', type: 'integer', fallback: 100),
+    Param('metric', 'Delta metric: cosine, classic, or quadratic', fallback: 'cosine'),
+    Param('format', 'Output format: text, json, or csv', fallback: 'text'),
+  ],
+  _rollingStyle,
+  _showRollingStyle,
+);
+
+Future<Json> _rollingStyle(Library library, Json a) async {
+  final target = await openOnce(library, (a['target'] as String).trim());
+  final refPacks = (await _resolveTextPacks(
+    library,
+    a['references'] as String,
+  )).where((p) => p.info.id != target.info.id).toList();
+  if (refPacks.isEmpty) {
+    throw UserError('Provide at least one reference text distinct from "${target.info.id}"');
+  }
+  final window = a['window'] as int;
+  final step = a['step'] as int;
+  final mfw = a['mfw'] as int;
+  if (window < 10 || window > 5000) throw UserError('window must be between 10 and 5000');
+  if (step < 5 || step > 2500) throw UserError('step must be between 5 and 2500');
+  final metric = DeltaMetric.values
+      .where((m) => m.name == (a['metric'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (metric == null) {
+    throw UserError('Unknown metric "${a['metric']}": use cosine, classic, or quadratic');
+  }
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or csv');
+  }
+
+  final res = rollingStylometry(
+    target,
+    refPacks,
+    windowTokens: window,
+    stepTokens: step,
+    mfw: mfw,
+    metric: metric,
+  );
+  return {
+    'format': format,
+    ...res.toJson(),
+    'output': ?(format == 'csv' ? res.toCsv() : null),
+    'sources': [_source(target.info), for (final p in refPacks) _source(p.info)],
+  };
+}
+
+String _showRollingStyle(Json r) {
+  if (r['output'] case final String out) return out;
+  final windows = _list(r, 'windows');
+  final shifts = _list(r, 'shifts');
+  final lines = <String>[
+    'Rolling Stylometry on ${r['target_id']} (${windows.length} windows · '
+        'metric=${r['metric']} · MFW=${r['mfw_used']} · ${shifts.length} style shift(s)):',
+  ];
+  if (r['attribution_share'] case final Map<Object?, Object?> share) {
+    final parts = [
+      for (final e in share.entries) '${e.key}=${((e.value as num) * 100).toStringAsFixed(1)}%',
+    ];
+    lines.add('  Share: ${parts.join(', ')}');
+  }
+  for (final s in shifts.take(15)) {
+    lines.add('  Shift at window ${s['window']} (${s['ref']}): ${s['from']} -> ${s['to']}');
+  }
+  for (final w in windows.take(25)) {
+    lines.add(
+      '  W${w['window']} [${w['start_ref']}..${w['end_ref']}]: '
+      '${w['winner_id']} (d=${w['winner_distance']}, margin=${w['margin']})',
+    );
+  }
+  return lines.join('\n');
+}
+
+const _evalReuseCommand = Command(
+  'eval-reuse',
+  'evaluate_text_reuse',
+  'Evaluate a CrispFolio text-reuse configuration (precision, recall, F1, MRR, missed gold pairs) '
+      'against a gold-standard list of attested passage pairs (CSV, TSV, or JSON).',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'gold',
+      'Gold reuse pairs as CSV/TSV (source_id,source_ref,target_id,target_ref) or JSON array (@file supported)',
+      required: true,
+      table: true,
+    ),
+    Param(
+      'mode',
+      'Detector mode: verbatim, allusion, tesserae, hybrid, or all',
+      fallback: 'hybrid',
+    ),
+    Param(
+      'feature',
+      'Feature level: auto, char, surface, spelling, lemma, or domain',
+      fallback: 'auto',
+    ),
+    Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
+    Param(
+      'directed',
+      'yes: require exact source->target direction when matching gold',
+      fallback: 'no',
+    ),
+    Param('limit', 'Maximum predictions to evaluate (up to 500)', type: 'integer', fallback: 100),
+    Param('format', 'Output format: text, json, or markdown', fallback: 'text'),
+  ],
+  _evalReuse,
+  _showEvalReuse,
+);
+
+Future<Json> _evalReuse(Library library, Json a) async {
+  final mode = ReuseMode.values
+      .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (mode == null) {
+    throw UserError(
+      'Unknown mode "${a['mode']}": use verbatim, allusion, tesserae, paraphrase, hybrid, or all',
+    );
+  }
+  final feature = ReuseFeature.values
+      .where((f) => f.name == (a['feature'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (feature == null) {
+    throw UserError(
+      'Unknown feature "${a['feature']}": use auto, char, surface, spelling, lemma, or domain',
+    );
+  }
+  final minTokens = a['min_tokens'] as int;
+  final directed = (a['directed'] as String).trim().toLowerCase() == 'yes';
+  final limit = (a['limit'] as int).clamp(1, 500);
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'markdown'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or markdown');
+  }
+
+  final List<ReuseGoldPair> gold;
+  try {
+    gold = parseReuseGoldPairs(a['gold'] as String);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+  if (gold.isEmpty) throw UserError('No valid gold pairs parsed from --gold');
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final recipe = ReuseRecipe(
+    mode: mode,
+    feature: feature,
+    minAlignedTokens: minTokens < 2 ? 2 : minTokens,
+    maxResults: limit,
+  );
+  final idx = ReuseIndex.build(packs, recipe: recipe);
+  final predicted = idx.scanAll();
+  final report = evaluateReusePredictions(predicted, gold, directed: directed);
+  return {
+    'mode': mode.name,
+    'feature': feature.name,
+    'directed': directed,
+    'format': format,
+    ...report.toJson(),
+    'output': ?(format == 'markdown' ? report.toMarkdown() : null),
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showEvalReuse(Json r) {
+  if (r['output'] case final String out) return out;
+  final p = ((r['precision'] as num) * 100).toStringAsFixed(1);
+  final rec = ((r['recall'] as num) * 100).toStringAsFixed(1);
+  final f1 = ((r['f1'] as num) * 100).toStringAsFixed(1);
+  return 'Reuse Evaluation (mode=${r['mode']} · feature=${r['feature']}): '
+      'P=$p% · R=$rec% · F1=$f1% · MRR=${r['mrr']} '
+      '(TP=${r['true_positives']}/${r['gold_count']}, FP=${r['false_positives']}, '
+      'FN=${r['false_negatives']})';
 }

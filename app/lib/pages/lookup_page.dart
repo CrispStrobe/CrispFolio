@@ -1,5 +1,5 @@
 import 'package:folio_core/folio_core.dart'
-    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings;
+    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings, PackInfo;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -33,6 +33,8 @@ const _online = {
   'Idiotikon': 'Schweizerisches Idiotikon',
 };
 
+enum _LocalLookupMode { entry, lemmata, senses }
+
 class LookupPage extends StatefulWidget {
   const LookupPage({super.key, this.word, this.online = false, this.place, this.dictionary});
 
@@ -50,11 +52,14 @@ class LookupPage extends StatefulWidget {
 class _LookupPageState extends State<LookupPage> {
   late final _field = TextEditingController(text: widget.word);
   late bool _isOnline = widget.online;
+  _LocalLookupMode _mode = _LocalLookupMode.entry;
+  String _posFilter = '';
   String _dictionary = 'DWB';
   late String _local = widget.dictionary ?? '';
   bool _prefilled = false;
   String? _asked;
   Future<List<Json>>? _result;
+  Future<Json>? _searchResult;
 
   @override
   void didChangeDependencies() {
@@ -71,6 +76,16 @@ class _LookupPageState extends State<LookupPage> {
     super.dispose();
   }
 
+  void _openHit(String headword, String dictionaryId) {
+    _field.text = headword;
+    setState(() {
+      _mode = _LocalLookupMode.entry;
+      _local = dictionaryId;
+      _searchResult = null;
+    });
+    _run();
+  }
+
   void _run() {
     ArabicTyping.finish(_field);
     final word = _field.text.trim();
@@ -78,7 +93,24 @@ class _LookupPageState extends State<LookupPage> {
     final shelf = ShelfScope.of(context);
     _asked = word;
     if (!_isOnline && !shelf.packs.any((p) => p.references == 'lexicon')) {
-      setState(() => _result = null);
+      setState(() {
+        _result = null;
+        _searchResult = null;
+      });
+      return;
+    }
+    if (!_isOnline && _mode != _LocalLookupMode.entry) {
+      final command = _mode == _LocalLookupMode.lemmata ? 'lexicon-search' : 'lexicon-senses';
+      final answer = runCommand(shelf, command, {
+        'query': word,
+        if (_local.isNotEmpty) 'dictionary': _local,
+        if (_posFilter.isNotEmpty) 'pos': _posFilter,
+        'limit': 60,
+      });
+      setState(() {
+        _result = null;
+        _searchResult = answer;
+      });
       return;
     }
     final answer = _isOnline
@@ -89,6 +121,7 @@ class _LookupPageState extends State<LookupPage> {
             if (_local.isNotEmpty) 'dictionary': _local,
           });
     setState(() {
+      _searchResult = null;
       _result = answer.then((r) => (r['entries'] as List).cast<Json>());
     });
   }
@@ -100,13 +133,32 @@ class _LookupPageState extends State<LookupPage> {
     if (_local.isNotEmpty && !installed.any((p) => p.id == _local)) {
       _local = '';
       _result = null;
+      _searchResult = null;
     }
-    final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
-    final showLatin = !_isOnline && _local.isEmpty && !arabic;
+    final inEntryMode = _isOnline || _mode == _LocalLookupMode.entry;
+    final arabic =
+        !_isOnline && inEntryMode && _local.isEmpty && _asked != null && isArabicWord(_asked!);
+    final showLatin = !_isOnline && inEntryMode && _local.isEmpty && !arabic;
     final hints = showLatin && _asked != null
         ? latinWordHints(_asked!, appLanguage, latinStudyReadings(_asked!))
         : const <LatinHint>[];
     final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
+    final helperText = _isOnline
+        ? tr('Headword. Use * for any letters: vernunft*')
+        : switch (_mode) {
+            _LocalLookupMode.entry => tr(
+              'Headword or Strong number, with or without accents: λογος, G3056',
+            ),
+            _LocalLookupMode.lemmata => tr('Headword or wildcard: cre*, ܡܠܟ*, ratio'),
+            _LocalLookupMode.senses => tr('Search glosses and definitions: reason, king, justice'),
+          };
+    final labelText = _isOnline
+        ? tr('Word')
+        : switch (_mode) {
+            _LocalLookupMode.entry => tr('Word'),
+            _LocalLookupMode.lemmata => tr('Lemmata'),
+            _LocalLookupMode.senses => tr('Senses'),
+          };
     return PageFrame(
       title: tr('Dictionaries'),
       children: [
@@ -118,6 +170,7 @@ class _LookupPageState extends State<LookupPage> {
             _isOnline = online;
             _asked = null;
             _result = null;
+            _searchResult = null;
           }),
         ),
         const SizedBox(height: 16),
@@ -127,7 +180,26 @@ class _LookupPageState extends State<LookupPage> {
             maintainState: true,
             child: InspectText(arud: arabicVerseScanner),
           ),
-        if (!_isOnline && installed.isNotEmpty)
+        if (!_isOnline && installed.isNotEmpty) ...[
+          ViewSwitch<_LocalLookupMode>(
+            key: const ValueKey('lookup-mode-switch'),
+            label: tr('Lookup mode'),
+            options: [
+              (_LocalLookupMode.entry, tr('Entry')),
+              (_LocalLookupMode.lemmata, tr('Lemmata')),
+              (_LocalLookupMode.senses, tr('Senses')),
+            ],
+            value: _mode,
+            onChanged: (mode) {
+              setState(() {
+                _mode = mode;
+                _result = null;
+                _searchResult = null;
+              });
+              if (_field.text.trim().isNotEmpty) _run();
+            },
+          ),
+          const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             key: ValueKey(_local),
             initialValue: _local,
@@ -149,10 +221,36 @@ class _LookupPageState extends State<LookupPage> {
                 _local = id!;
                 _asked = null;
                 _result = null;
+                _searchResult = null;
               });
               _run();
             },
           ),
+          if (_mode != _LocalLookupMode.entry) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final (code, label) in [
+                  ('', tr('All')),
+                  ('verb', tr('Verb')),
+                  ('noun', tr('Noun')),
+                  ('adj', tr('Adjective')),
+                ])
+                  ChoiceChip(
+                    key: ValueKey('lookup-pos-${code.isEmpty ? 'all' : code}'),
+                    label: Text(label),
+                    selected: _posFilter == code,
+                    onSelected: (_) {
+                      setState(() => _posFilter = code);
+                      if (_field.text.trim().isNotEmpty) _run();
+                    },
+                  ),
+              ],
+            ),
+          ],
+        ],
         if (_isOnline) ...[
           DropdownButtonFormField<String>(
             initialValue: _dictionary,
@@ -181,10 +279,8 @@ class _LookupPageState extends State<LookupPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _run(),
             decoration: InputDecoration(
-              labelText: tr('Word'),
-              helperText: _isOnline
-                  ? tr('Headword. Use * for any letters: vernunft*')
-                  : tr('Headword or Strong number, with or without accents: λογος, G3056'),
+              labelText: labelText,
+              helperText: helperText,
               helperMaxLines: 2,
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -202,7 +298,7 @@ class _LookupPageState extends State<LookupPage> {
         ),
         if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
         for (final hint in hints) LatinHintLine(hint, standalone: true),
-        if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
+        if (!_isOnline && inEntryMode && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
         if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hints.isEmpty)
           Message(
@@ -211,6 +307,36 @@ class _LookupPageState extends State<LookupPage> {
               'under Texts.',
             ),
           ),
+        if (_searchResult case final searchResult?)
+          Later<Json>(key: ObjectKey(searchResult), searchResult, explain: explain, (data) {
+            final hits = (data['hits'] as List? ?? const []).cast<Json>();
+            if (hits.isEmpty) {
+              return Message(
+                _mode == _LocalLookupMode.lemmata
+                    ? tr('No matching lemmata.')
+                    : tr('No matching senses.'),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final hit in hits)
+                  _mode == _LocalLookupMode.lemmata
+                      ? _LemmaHitTile(
+                          hit: hit,
+                          info: shelf.packById(hit['dictionary'] as String),
+                          onOpen: () =>
+                              _openHit(hit['headword'] as String, hit['dictionary'] as String),
+                        )
+                      : _SenseHitTile(
+                          hit: hit,
+                          info: shelf.packById(hit['dictionary'] as String),
+                          onOpen: () =>
+                              _openHit(hit['headword'] as String, hit['dictionary'] as String),
+                        ),
+              ],
+            );
+          }),
         if (_result case final result?)
           Later<List<Json>>(
             key: ObjectKey(result),
@@ -232,6 +358,83 @@ class _LookupPageState extends State<LookupPage> {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _LemmaHitTile extends StatelessWidget {
+  const _LemmaHitTile({required this.hit, required this.info, required this.onOpen});
+
+  final Json hit;
+  final PackInfo? info;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final headword = hit['headword'] as String;
+    final label = (hit['articleLabel'] as String? ?? '').trim();
+    final title = label.isNotEmpty && label != headword ? '$headword · $label' : headword;
+    final pos = (hit['pos'] as String? ?? '').trim();
+    final senseCount = hit['senseCount'] as int? ?? 0;
+    final gloss = (hit['gloss'] as String? ?? '').trim();
+    final review = (hit['reviewStatus'] as String? ?? '').trim();
+    final meta = [
+      if (info != null) info!.shownTitle else hit['dictionary'] as String,
+      if (pos.isNotEmpty) pos,
+      if (senseCount > 0) tr('{0} senses', ['$senseCount']),
+      if (review == 'needs_review') tr('OCR candidate · needs review'),
+    ].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: Text(
+        gloss.isEmpty ? meta : '$meta\n$gloss',
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: Icon(Icons.chevron_right, semanticLabel: tr('Open entry')),
+      onTap: onOpen,
+    );
+  }
+}
+
+class _SenseHitTile extends StatelessWidget {
+  const _SenseHitTile({required this.hit, required this.info, required this.onOpen});
+
+  final Json hit;
+  final PackInfo? info;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final headword = hit['headword'] as String;
+    final label = (hit['articleLabel'] as String? ?? '').trim();
+    final title = label.isNotEmpty && label != headword ? '$headword · $label' : headword;
+    final pos = (hit['pos'] as String? ?? '').trim();
+    final review = (hit['reviewStatus'] as String? ?? '').trim();
+    final sense = (hit['sense'] as Map).cast<String, Object?>();
+    final senseId = (sense['id'] as String? ?? '').trim();
+    final domain = (sense['domain'] as String? ?? '').trim();
+    final gloss = (sense['gloss'] as String? ?? '').trim();
+    final def = (sense['definition'] as String? ?? '').trim();
+    final body = gloss.isNotEmpty ? gloss : def;
+    final meta = [
+      if (info != null) info!.shownTitle else hit['dictionary'] as String,
+      if (senseId.isNotEmpty) tr('Sense {0}', [senseId]),
+      if (pos.isNotEmpty) pos,
+      if (domain.isNotEmpty) domain,
+      if (review == 'needs_review') tr('OCR candidate · needs review'),
+    ].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: Text(
+        body.isEmpty ? meta : '$meta\n$body',
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: Icon(Icons.chevron_right, semanticLabel: tr('Open entry')),
+      onTap: onOpen,
     );
   }
 }

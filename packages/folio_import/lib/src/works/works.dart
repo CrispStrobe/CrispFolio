@@ -112,6 +112,8 @@ import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
+import 'speculative_philosophy_a.g.dart' deferred as speculative_philosophy_a;
+import 'speculative_philosophy_b.g.dart' deferred as speculative_philosophy_b;
 import 'spiritual_texts.g.dart' deferred as spiritual_texts;
 import 'syriac.g.dart' deferred as syriac;
 import 'tafsir.g.dart' deferred as tafsir;
@@ -214,6 +216,12 @@ Future<String> rowsOf(String collection) async {
     case 'spiritual-texts':
       await spiritual_texts.loadLibrary();
       return spiritual_texts.rows;
+    case 'speculative-philosophy-a':
+      await speculative_philosophy_a.loadLibrary();
+      return speculative_philosophy_a.rows;
+    case 'speculative-philosophy-b':
+      await speculative_philosophy_b.loadLibrary();
+      return speculative_philosophy_b.rows;
     case 'vn-spanish-wikisource':
       await vn_spanish_wikisource.loadLibrary();
       return vn_spanish_wikisource.rows;

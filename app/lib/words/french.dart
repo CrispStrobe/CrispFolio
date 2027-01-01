@@ -2516,4 +2516,19 @@ const french = {
       'Accord morphologique étiqueté au sein d’une phrase.',
   'Syntactic dependency linked through the corpus graph.':
       'Dépendance syntaxique reliée via le graphe de corpus.',
+  'Entry': 'Entrée',
+  'Lemmata': 'Lemmes',
+  'Senses': 'Sens',
+  'Lookup mode': 'Mode de recherche',
+  'Verb': 'Verbe',
+  'Noun': 'Nom',
+  'Adjective': 'Adjectif',
+  'Headword or wildcard: cre*, ܡܠܟ*, ratio': 'Vedette ou joker : cre*, ܡܠܟ*, ratio',
+  'Search glosses and definitions: reason, king, justice':
+      'Rechercher dans les gloses et définitions : reason, king, justice',
+  'No matching lemmata.': 'Aucun lemme correspondant.',
+  'No matching senses.': 'Aucun sens correspondant.',
+  '{0} senses': '{0} sens',
+  'Sense {0}': 'Sens {0}',
+  'Open entry': 'Ouvrir l’entrée',
 };

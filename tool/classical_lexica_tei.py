@@ -99,6 +99,50 @@ PINNED_WITNESSES: dict[str, WitnessSpec] = {
             "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "smith-hall": WitnessSpec(
+        kind="smith-hall",
+        title="Smith & Hall Copious and Critical English-Latin Dictionary (1871, OCR candidates)",
+        lang="en",
+        default_item="copiouscriticale00smit",
+        default_licence="LicenseRef-Public-Domain",
+        default_bytes=11415202,
+        default_sha256="",
+        credit=(
+            "William Smith & Theophilus D. Hall, A Copious and Critical English-Latin Dictionary "
+            "(New York: Harper & Brothers, 1871). Internet Archive item copiouscriticale00smit "
+            "(NOT_IN_COPYRIGHT). Heuristic OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "steingass-ar": WitnessSpec(
+        kind="steingass-ar",
+        title="Steingass Student's Arabic-English Dictionary (1884, OCR candidates)",
+        lang="ar",
+        default_item="steingass-the-students-arabic-english-dictionary",
+        default_licence="PDM-1.0",
+        default_bytes=4321677,
+        default_sha256="",
+        credit=(
+            "Francis Joseph Steingass, The Student's Arabic-English Dictionary "
+            "(London: W. H. Allen, 1884). Internet Archive item "
+            "steingass-the-students-arabic-english-dictionary (Public Domain Mark 1.0). "
+            "Heuristic Arabic+English OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "kazimirski": WitnessSpec(
+        kind="kazimirski",
+        title="Kazimirski Dictionnaire arabe-français (1860, 2 vols., OCR candidates)",
+        lang="ar",
+        default_item="dictionnairearab01bibeuoft+02",
+        default_licence="LicenseRef-Public-Domain",
+        default_bytes=9060927,
+        default_sha256="",
+        credit=(
+            "Albert de Biberstein-Kazimirski, Dictionnaire arabe-français "
+            "(Paris: Maisonneuve, 1860, Vols. I-II). Internet Archive items "
+            "dictionnairearab01bibeuoft and dictionnairearab02bibeuoft (NOT_IN_COPYRIGHT). "
+            "Heuristic Arabic+French OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _LATIN_ABBREV_SKIP = {
@@ -437,11 +481,313 @@ def parse_payne_smith(text: str, *, vol_tag: str = "") -> list[dict]:
     return out
 
 
+_SMITH_HALL_HEAD = re.compile(
+    r"^([a-z][a-z'\-]{1,28}(?:\s+[a-z][a-z'\-]{1,18})?)\s*:\s+(.+)$"
+)
+_SMITH_HALL_SKIP = {
+    "phr", "lit", "fig", "esp", "gen", "orig", "obs", "syn", "comp", "contr",
+    "cf", "ex", "as", "so", "hence", "thus", "also", "or", "and", "for", "of",
+    "in", "to", "with", "from", "by", "on", "at", "but", "not", "viz", "sc",
+    "id", "ib", "ibid", "etc", "seq", "trans", "intrans", "pass", "refl",
+    "subst", "adj", "adv", "prep", "conj", "interj", "pron", "part", "pl",
+    "sing", "fem", "masc", "neut", "poet", "med", "leg", "milit", "naut",
+    "gram", "rhet", "phil", "math", "bot", "archit", "mus", "theol", "note",
+    "rem", "def", "dist", "opp", "der", "v", "q", "e", "i",
+}
+_SMITH_HALL_ROMAN_SPLIT = re.compile(
+    r"(?=(?:^|\s)(?:I{1,3}|IV|V|VI|VII|VIII|IX|X|\||I\])\.\s+[A-Z])"
+)
+_SMITH_HALL_NUM_SPLIT = re.compile(r"(?=(?:^|\s)[1-9][.,]\s+[a-zA-Z])")
+
+_ARABIC_WORD = re.compile(r"[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u0640]*")
+_ARABIC_DIACRITICS = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+_ARABIC_STEM_SPLIT = re.compile(
+    r"(?=(?:—|;—|\b)(?:I{2,3}|IV|V|VI|VII|VIII|IX|X|ii|iii|iv|v|vi|vii|viii|ix|x)\.\s+)"
+)
+_KAZIMIRSKI_SENSE_SPLIT = re.compile(
+    r"(?=(?:^|\s)(?:(?:1[0-5]|[1-9])(?:\.|°)|(?:I{2,3}|IV|V|VI|VII|VIII|IX|X)\.)\s+[A-ZÀ-ÖØ-Ý])"
+)
+
+
+def _arabic_consonantal(tok: str) -> str:
+    return _ARABIC_DIACRITICS.sub("", tok).strip()
+
+
+def _pick_arabic_headword(line: str) -> tuple[str, str] | None:
+    """Return (consonantal, printed) Arabic headword from an entry's opening line."""
+    tokens = [t for t in _ARABIC_WORD.findall(line) if len(_arabic_consonantal(t)) >= 2]
+    if not tokens:
+        return None
+    stripped = line.lstrip(" \t([«\"'0-9.°٠١٢٣٤٥٦٧٨٩")
+    if stripped and "\u0621" <= stripped[0] <= "\u0671":
+        chosen = tokens[0]
+    else:
+        rstripped = line.rstrip(" \t)]»\"'.,;:")
+        if rstripped and "\u0621" <= rstripped[-1] <= "\u0671":
+            chosen = tokens[-1]
+        else:
+            chosen = max(tokens, key=lambda w: len(_arabic_consonantal(w)))
+    cons = _arabic_consonantal(chosen)
+    if len(cons) < 2:
+        return None
+    return cons, chosen
+
+
+def _extract_smith_hall_senses(body: str) -> list[dict[str, str]]:
+    norm = re.sub(r"(?:^|\s)\|\.\s+", " I. ", body)
+    norm = re.sub(r"(?:^|\s)I\]\.\s+", " II. ", norm)
+    chunks = [c.strip() for c in _SMITH_HALL_ROMAN_SPLIT.split(norm) if c.strip()]
+    if len(chunks) > 1:
+        out: list[dict[str, str]] = []
+        for idx, ch in enumerate(chunks[:12], 1):
+            m = re.match(r"^(I{1,3}|IV|V|VI|VII|VIII|IX|X)\.\s+(.*)$", ch)
+            if m and m.group(2).strip():
+                out.append({"n": m.group(1), "text": m.group(2).strip()})
+            elif len(ch) >= 6:
+                out.append({"n": str(idx), "text": ch})
+        if out:
+            return out
+    num_chunks = [c.strip() for c in _SMITH_HALL_NUM_SPLIT.split(body) if c.strip()]
+    if len(num_chunks) > 1:
+        out = []
+        for idx, ch in enumerate(num_chunks[:12], 1):
+            m = re.match(r"^([1-9])[.,]\s+(.*)$", ch)
+            if m and m.group(2).strip():
+                out.append({"n": m.group(1), "text": m.group(2).strip()})
+            elif len(ch) >= 6:
+                out.append({"n": str(idx), "text": ch})
+        if out:
+            return out
+    return [{"n": "1", "text": body}]
+
+
+def parse_smith_hall(text: str, *, vol_tag: str = "") -> list[dict]:
+    lines = text.splitlines()
+    entries: list[dict] = []
+    current: dict | None = None
+    prev_blank = True
+    prev_ended = True
+    for idx, raw in enumerate(lines, 1):
+        s = _clean_line(raw)
+        if not s:
+            prev_blank = True
+            prev_ended = True
+            continue
+        m = _SMITH_HALL_HEAD.match(s)
+        if m and (prev_blank or prev_ended):
+            head = re.sub(r"\s+", " ", m.group(1).strip("'- "))
+            rest = m.group(2).strip()
+            first_word = head.split()[0]
+            if (
+                len(head) >= 2
+                and first_word not in _SMITH_HALL_SKIP
+                and len(rest) >= 4
+                and not rest[0].islower()
+            ):
+                current = {
+                    "id": f"smith-hall-{idx}",
+                    "line": idx,
+                    "headword": head,
+                    "printed_headword": head,
+                    "parts": [rest],
+                    "ocr_start": s,
+                }
+                entries.append(current)
+                prev_blank = False
+                prev_ended = s.endswith((".", ")", "!", "?"))
+                continue
+        if current is not None and len(current["parts"]) < 50:
+            current["parts"].append(s)
+        prev_blank = False
+        prev_ended = s.endswith((".", ")", "!", "?"))
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 12 or len(re.findall(r"[A-Za-z]", body)) < 6:
+            continue
+        lead = body[:90]
+        if re.search(r"\b(?:Trans\.|Intrans\.|v\.\s*[an]\.|To\s+[a-z])", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:adj\.)", lead, re.IGNORECASE):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.)", lead, re.IGNORECASE):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:prep\.)", lead, re.IGNORECASE):
+            e["pos"] = "prep"
+        elif re.search(r"\b(?:conj\.)", lead, re.IGNORECASE):
+            e["pos"] = "conj"
+        elif re.search(r"\b(?:interj\.)", lead, re.IGNORECASE):
+            e["pos"] = "interj"
+        elif re.search(r"\b(?:subst\.|n\.)", lead):
+            e["pos"] = "noun"
+        e["body"] = body
+        e["senses"] = _extract_smith_hall_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+def _extract_steingass_ar_senses(body: str) -> list[dict[str, str]]:
+    stem_chunks = [c.strip(" ;—-") for c in _ARABIC_STEM_SPLIT.split(body) if c.strip(" ;—-")]
+    if len(stem_chunks) > 1:
+        out: list[dict[str, str]] = []
+        for idx, ch in enumerate(stem_chunks[:12], 1):
+            m = re.match(r"^(I{2,3}|IV|V|VI|VII|VIII|IX|X|ii|iii|iv|v|vi|vii|viii|ix|x)\.\s+(.*)$", ch)
+            if m and m.group(2).strip():
+                form = m.group(1).upper()
+                out.append({"n": form, "label": f"Form {form}", "text": m.group(2).strip()})
+            else:
+                out.append({"n": "I" if idx == 1 else str(idx), "text": ch})
+        if out:
+            return out
+    parts = [p.strip() for p in re.split(r"\s*;\s*(?:—\s*)?", body) if len(p.strip()) >= 3]
+    if len(parts) > 1:
+        merged: list[str] = []
+        for p in parts:
+            if merged and len(merged[-1]) < 12:
+                merged[-1] = f"{merged[-1]}; {p}"
+            else:
+                merged.append(p)
+        if len(merged) > 10:
+            merged = merged[:9] + ["; ".join(merged[9:])]
+        return [{"n": str(i), "text": p} for i, p in enumerate(merged, 1)]
+    return [{"n": "1", "text": body}]
+
+
+def parse_steingass_ar(text: str, *, vol_tag: str = "") -> list[dict]:
+    lines = text.splitlines()
+    entries: list[dict] = []
+    current: dict | None = None
+    prev_blank = True
+    for idx, raw in enumerate(lines, 1):
+        s = _clean_line(raw)
+        if not s:
+            prev_blank = True
+            continue
+        if prev_blank:
+            picked = _pick_arabic_headword(s)
+            if picked is not None:
+                cons, printed = picked
+                current = {
+                    "id": f"steingass-ar-{idx}",
+                    "line": idx,
+                    "headword": cons,
+                    "printed_headword": printed,
+                    "parts": [s],
+                    "ocr_start": s,
+                }
+                entries.append(current)
+            else:
+                current = None
+        elif current is not None and len(current["parts"]) < 30:
+            current["parts"].append(s)
+        prev_blank = False
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100]
+        if re.search(r"\(\s*[\u0621-\u065F]+\s*\)|\bINF\.|\binf\.", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\badj\.", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\badv\.", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\bprep\.", lead):
+            e["pos"] = "prep"
+        elif re.search(r"\b(?:pl\.|s\.|f\.|m\.)", lead):
+            e["pos"] = "noun"
+        e["body"] = body
+        e["senses"] = _extract_steingass_ar_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+def _extract_kazimirski_senses(body: str) -> list[dict[str, str]]:
+    chunks = [c.strip() for c in _KAZIMIRSKI_SENSE_SPLIT.split(body) if c.strip()]
+    if len(chunks) > 1:
+        out: list[dict[str, str]] = []
+        for idx, ch in enumerate(chunks[:12], 1):
+            m = re.match(r"^(1[0-5]|[1-9]|I{2,3}|IV|V|VI|VII|VIII|IX|X)(?:\.|°)\s+(.*)$", ch)
+            if m and m.group(2).strip():
+                num = m.group(1)
+                if num in {"II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"}:
+                    out.append({"n": num, "label": f"Forme {num}", "text": m.group(2).strip()})
+                else:
+                    out.append({"n": num, "text": m.group(2).strip()})
+            elif idx == 1 and len(re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]", ch)) < 3:
+                continue
+            elif len(ch) >= 5:
+                out.append({"n": str(idx), "text": ch})
+        if out:
+            return out
+    return [{"n": "1", "text": body}]
+
+
+def parse_kazimirski(text: str, *, vol_tag: str = "") -> list[dict]:
+    lines = text.splitlines()
+    entries: list[dict] = []
+    current: dict | None = None
+    prev_blank = True
+    id_prefix = f"kazimirski-{vol_tag}" if vol_tag else "kazimirski"
+    for idx, raw in enumerate(lines, 1):
+        s = _clean_line(raw)
+        if not s:
+            prev_blank = True
+            continue
+        if prev_blank:
+            picked = _pick_arabic_headword(s)
+            if picked is not None:
+                cons, printed = picked
+                current = {
+                    "id": f"{id_prefix}-{idx}",
+                    "line": idx,
+                    "volume": vol_tag,
+                    "headword": cons,
+                    "printed_headword": printed,
+                    "parts": [s],
+                    "ocr_start": s,
+                }
+                entries.append(current)
+            else:
+                current = None
+        elif current is not None and len(current["parts"]) < 40:
+            current["parts"].append(s)
+        prev_blank = False
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 12 or len(re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]", body)) < 6:
+            continue
+        lead = body[:100]
+        if re.search(r"n\.\s*d['’]act\.|\b(?:II|III|IV|V|VI|VII|VIII|X)\.", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:fém\.|pl\.|Pl\.|s\.\s*[mf]\.)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\badj\.", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\badv\.", lead):
+            e["pos"] = "adv"
+        e["body"] = body
+        e["senses"] = _extract_kazimirski_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 PARSERS = {
     "forcellini": parse_forcellini,
     "ducange": parse_ducange,
     "steingass-fa": parse_steingass_fa,
     "payne-smith": parse_payne_smith,
+    "smith-hall": parse_smith_hall,
+    "steingass-ar": parse_steingass_ar,
+    "kazimirski": parse_kazimirski,
 }
 
 
@@ -480,7 +826,7 @@ def write_tei_and_jsonl(
             label_attr = printed if printed != e["headword"] else e["id"]
             variant_orth = (
                 f'<orth type="printed" xml:lang="{escape(spec.lang)}">{escape(printed)}</orth>'
-                if printed != e["headword"] and spec.lang == "syc"
+                if printed != e["headword"] and spec.lang in ("syc", "ar")
                 else ""
             )
             gram_xml = f"<gramGrp><pos>{escape(e['pos'])}</pos></gramGrp>" if e.get("pos") else ""
