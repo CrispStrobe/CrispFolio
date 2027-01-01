@@ -1413,6 +1413,11 @@ void main() {
         'gold': 'gnt,JHN 1:1,gnt-de,JHN 1:1',
         'mode': 'verbatim',
       },
+      'diachronic': {'text': 'gnt,gnt-de', 'queries': 'ἀρχῇ', 'bin_years': 100},
+      'adjudicate': {
+        'action': 'agreement',
+        'reviews': 'span:a:0-5->b:0-5,alice,confirmed\nspan:a:0-5->b:0-5,bob,confirmed',
+      },
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

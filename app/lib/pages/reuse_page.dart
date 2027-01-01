@@ -417,6 +417,12 @@ class _ReusePageState extends State<ReusePage> {
               onPressed: () => _copyCsv(shelf),
             ),
           IconButton(
+            key: const ValueKey('reuse-adjudicate-btn'),
+            tooltip: 'Blinded Review & Multi-Reviewer Adjudication',
+            icon: const Icon(Icons.fact_check_outlined),
+            onPressed: () => unawaited(_showAdjudicateDialog(context, shelf)),
+          ),
+          IconButton(
             key: const ValueKey('reuse-indexes-btn'),
             tooltip: 'Corpus Sidecar Indexes (.folio-cidx / .folio-ridx)',
             icon: const Icon(Icons.storage_outlined),
@@ -938,6 +944,13 @@ class _ReusePageState extends State<ReusePage> {
     await showDialog<void>(
       context: context,
       builder: (_) => _SidecarIndexDialog(shelf: shelf),
+    );
+  }
+
+  Future<void> _showAdjudicateDialog(BuildContext context, Shelf shelf) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => _AdjudicateDialog(shelf: shelf, matches: _matches, packsById: _scannedPacks),
     );
   }
 }
@@ -1535,6 +1548,278 @@ class _SidecarIndexDialogState extends State<_SidecarIndexDialog> {
                   padding: const EdgeInsets.only(top: 3),
                   child: Text(line, style: theme.textTheme.bodySmall),
                 ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+      ],
+    );
+  }
+}
+
+class _AdjudicateDialog extends StatefulWidget {
+  const _AdjudicateDialog({required this.shelf, required this.matches, required this.packsById});
+
+  final Shelf shelf;
+  final List<ReuseMatch> matches;
+  final Map<String, Pack> packsById;
+
+  @override
+  State<_AdjudicateDialog> createState() => _AdjudicateDialogState();
+}
+
+class _AdjudicateDialogState extends State<_AdjudicateDialog> {
+  final TextEditingController _reviewsController = TextEditingController();
+  AdjudicationMergeResult? _merged;
+  InterAnnotatorAgreement? _iaa;
+  String? _statusMessage;
+
+  @override
+  void dispose() {
+    _reviewsController.dispose();
+    super.dispose();
+  }
+
+  void _copyBlindedJsonl() {
+    final items = buildBlindedReviewSet(widget.matches, widget.packsById);
+    final jsonl = exportBlindedReviewJsonl(items, blinded: true);
+    unawaited(Clipboard.setData(ClipboardData(text: jsonl)));
+    widget.shelf.notices.say('Copied ${items.length} blinded review item(s) as JSONL');
+    setState(() {
+      _statusMessage =
+          'Exported ${items.length} blinded item(s) with SHA-256 edition stamps (detector scores stripped).';
+    });
+  }
+
+  void _computeAgreement() {
+    try {
+      final decisions = parseReviewerDecisions(_reviewsController.text);
+      if (decisions.isEmpty) {
+        setState(
+          () => _statusMessage = 'Paste JSONL, JSON array, or CSV reviewer decisions first.',
+        );
+        return;
+      }
+      final merged = mergeReviewerDecisions(
+        decisions,
+        currentPacks: widget.packsById.isEmpty ? null : widget.packsById,
+      );
+      final iaa = computeInterAnnotatorAgreement(merged);
+      setState(() {
+        _merged = merged;
+        _iaa = iaa;
+        _statusMessage = null;
+      });
+    } on FormatException catch (e) {
+      setState(() => _statusMessage = 'Could not parse reviewer decisions: ${e.message}');
+    }
+  }
+
+  void _adjudicateSpan(String spanId, String verdict) {
+    final cur = _merged;
+    if (cur == null) return;
+    final nextRecords = [
+      for (final r in cur.records)
+        if (r.spanId == spanId) r.resolve(verdict: verdict, adjudicator: 'adjudicator') else r,
+    ];
+    final nextMerged = AdjudicationMergeResult(
+      records: nextRecords,
+      reviewers: cur.reviewers,
+      driftWarnings: cur.driftWarnings,
+    );
+    setState(() {
+      _merged = nextMerged;
+      _iaa = computeInterAnnotatorAgreement(nextMerged);
+      _statusMessage = 'Adjudicated $spanId -> $verdict (all original reviewer votes preserved).';
+    });
+  }
+
+  void _copyGoldCsv() {
+    final cur = _merged;
+    if (cur == null) return;
+    final gold = buildAdjudicatedGoldSet(
+      cur,
+      packsById: widget.packsById.isEmpty ? null : widget.packsById,
+    );
+    unawaited(Clipboard.setData(ClipboardData(text: gold.toEvalCsv())));
+    widget.shelf.notices.say('Copied adjudicated gold CSV (${gold.entries.length} resolved spans)');
+    setState(() {
+      _statusMessage =
+          'Copied held-out gold CSV (${gold.entries.length} resolved, ${gold.unresolvedCount} unresolved; private notes stripped).';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final merged = _merged;
+    final iaa = _iaa;
+
+    return AlertDialog(
+      key: const ValueKey('adjudicate-dialog'),
+      title: const Text('Blinded Review & Adjudication'),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Export a shuffled blinded packet (detector scores hidden, SHA-256 digests stamped), '
+                'merge offline reviewers without overwriting votes, check edition drift & IAA '
+                '(Cohen’s κ, Fleiss’s κ, Krippendorff’s α, span IoU), and export held-out gold sets.',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  FilledButton.icon(
+                    key: const ValueKey('adjudicate-copy-blind-btn'),
+                    onPressed: widget.matches.isEmpty ? null : _copyBlindedJsonl,
+                    icon: const Icon(Icons.visibility_off_outlined, size: 16),
+                    label: Text('Copy Blinded JSONL (${widget.matches.length})'),
+                  ),
+                  if (iaa != null)
+                    OutlinedButton.icon(
+                      key: const ValueKey('adjudicate-copy-iaa-btn'),
+                      onPressed: () {
+                        unawaited(Clipboard.setData(ClipboardData(text: iaa.toMarkdown())));
+                        widget.shelf.notices.say(
+                          'Copied Inter-Annotator Agreement Markdown report',
+                        );
+                      },
+                      icon: const Icon(Icons.assessment_outlined, size: 16),
+                      label: const Text('Copy IAA Report'),
+                    ),
+                  if (merged != null)
+                    OutlinedButton.icon(
+                      key: const ValueKey('adjudicate-copy-gold-btn'),
+                      onPressed: _copyGoldCsv,
+                      icon: const Icon(Icons.verified_outlined, size: 16),
+                      label: const Text('Copy Gold CSV'),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                key: const ValueKey('adjudicate-reviews-field'),
+                controller: _reviewsController,
+                minLines: 3,
+                maxLines: 6,
+                decoration: const InputDecoration(
+                  labelText: 'Paste offline reviewer decisions (JSONL, JSON array, or CSV)',
+                  hintText: 'span_id,reviewer,verdict,source_id,source_ref,target_id,target_ref',
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('adjudicate-compute-btn'),
+                  onPressed: _computeAgreement,
+                  icon: const Icon(Icons.calculate_outlined, size: 16),
+                  label: const Text('Merge & Compute Agreement'),
+                ),
+              ),
+              if (_statusMessage case final msg?) ...[
+                const SizedBox(height: 8),
+                Text(msg, style: theme.textTheme.bodySmall?.copyWith(color: colors.primary)),
+              ],
+              if (merged != null && iaa != null) ...[
+                const Divider(height: 18),
+                Text(
+                  'Agreement (${iaa.reviewerCount} reviewers · ${iaa.multiRatedSpans}/${iaa.totalSpans} multi-rated): '
+                  'Raw ${(iaa.rawAgreement * 100).toStringAsFixed(1)}%'
+                  '${iaa.cohensKappa != null ? ' · Cohen κ=${iaa.cohensKappa!.toStringAsFixed(3)}' : ''}'
+                  '${iaa.fleissKappa != null ? ' · Fleiss κ=${iaa.fleissKappa!.toStringAsFixed(3)}' : ''}'
+                  '${iaa.krippendorffAlpha != null ? ' · Krippendorff α=${iaa.krippendorffAlpha!.toStringAsFixed(3)}' : ''}'
+                  '${iaa.meanSpanIou != null ? ' · Span IoU=${(iaa.meanSpanIou! * 100).toStringAsFixed(1)}%' : ''}',
+                  style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                if (merged.driftWarnings.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: colors.errorContainer.withValues(alpha: 0.65),
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Edition drift detected (${merged.driftWarnings.length} warning(s)):',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: colors.onErrorContainer,
+                          ),
+                        ),
+                        for (final w in merged.driftWarnings.take(4))
+                          Text(
+                            '• ${w.packId}: ${w.reason}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onErrorContainer,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (merged.conflicts.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    'Disagreements (${merged.conflicts.length}) — tap to adjudicate (preserves votes):',
+                    style: theme.textTheme.labelMedium,
+                  ),
+                  for (final r in merged.conflicts.take(8)) ...[
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainerLow,
+                        borderRadius: const BorderRadius.all(Radius.circular(8)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${r.spanId} (${r.votes.map((v) => '${v.reviewer}=${v.verdict}').join(', ')})'
+                            '${r.adjudicatedVerdict != null ? ' → Adjudicated: ${r.adjudicatedVerdict}' : ''}',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            children: [
+                              for (final v in const [
+                                'confirmed',
+                                'allusion',
+                                'paraphrase',
+                                'sharedSource',
+                                'falsePositive',
+                              ])
+                                ChoiceChip(
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text(v),
+                                  selected: r.adjudicatedVerdict == v,
+                                  onSelected: (_) => _adjudicateSpan(r.spanId, v),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ],
             ],
           ),
         ),
