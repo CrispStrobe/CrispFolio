@@ -14,6 +14,36 @@ PackInfo _info(String id, String language, String references) => PackInfo(
 );
 
 void main() {
+  test('form evidence stays within a language and preserves competing lemmas', () async {
+    final forms = PackBuilder(_info('en-forms', 'en', 'forms'))
+      ..passage('see')
+      ..token('saw')
+      ..passage('saw')
+      ..token('saw');
+    Pack dictionary(String language) {
+      final builder = PackBuilder(_info('dict-$language', language, 'lexicon'))
+        ..passage('see')
+        ..token('see', layers: const {'lemma': 'see'})
+        ..token('definition');
+      if (language == 'en') {
+        builder
+          ..passage('saw')
+          ..token('saw', layers: const {'lemma': 'saw'})
+          ..token('tool');
+      }
+      return Pack.open(builder.build());
+    }
+    final lib = MemoryLibrary([Pack.open(forms.build()), dictionary('en'), dictionary('de')]);
+    final define = commands.singleWhere((c) => c.name == 'define');
+    final response = await define(lib, {'word': 'saw', 'field': 'form'});
+    final rows = (response['entries'] as List).cast<Json>();
+    expect(rows.map((r) => r['headword']), ['saw', 'see']);
+    expect(rows.map((r) => r['dictionary']), everyElement('dict-en'));
+    expect(rows.last['matchedForm'], 'saw');
+    final exact = await define(lib, {'word': 'saw', 'field': 'headword'});
+    expect(exact['entries'], hasLength(1));
+  });
+
   test('TEI senses are preserved and exposed through define and lexical records', () async {
     const xml = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
       <entry xml:id="caput" n="caput-1"><form><orth xml:lang="la">caput</orth></form>

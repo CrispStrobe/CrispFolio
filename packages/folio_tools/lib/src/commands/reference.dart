@@ -69,20 +69,20 @@ Future<Json> _define(Library library, Json a) async {
   if (dictionaries.isEmpty) {
     throw UserError('No such dictionary installed. See: folio aids <text>');
   }
-  final formCandidates = <String, List<LexicalFormRecord>>{};
+  // Scope inflection evidence to its language. A Greek form table must
+  // never turn a matching spelling in another dictionary into a Greek lemma.
+  final candidatesByLanguage = <String, Map<String, List<LexicalFormRecord>>>{};
   if (field == 'form') {
-    final languages = <String>{?language, for (final d in dictionaries) d.language};
-    for (final lang in languages) {
+    for (final lang in dictionaries.map((d) => d.language.split('-').first).toSet()) {
+      final candidates = candidatesByLanguage[lang] = {};
       for (final candidate in await lexicalFormLemmas(library, lang, words.first)) {
         final lemma = candidate.lemma;
         if (lemma == null || lemma.isEmpty) continue;
-        (formCandidates[lemma] ??= []).add(candidate);
+        (candidates[lemma] ??= []).add(candidate);
       }
     }
   }
-  final entries = {
-    for (final word in {...words, ...formCandidates.keys}) word: <Json>[],
-  };
+  final entries = {for (final word in words) word: <Json>[]};
   // A text with its own lemmatization supplies an explicit fallback order.
   // For a standalone Latin lookup, preserve homographs and mark inferred keys.
   late final readings = latinStudyReadings(words.first);
@@ -93,7 +93,9 @@ Future<Json> _define(Library library, Json a) async {
   }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    final infer = field != 'form' && fallbacks == null && familyOf(info.language) == 'latin';
+    final formCandidates = candidatesByLanguage[info.language.split('-').first] ??
+        const <String, List<LexicalFormRecord>>{};
+    final infer = field == 'auto' && fallbacks == null && familyOf(info.language) == 'latin';
     final keys = {...words, if (infer) ...latin, if (field == 'form') ...formCandidates.keys};
     if (infer) {
       // Prefer the spelling used by each dictionary. An inflected
@@ -139,6 +141,7 @@ Future<Json> _define(Library library, Json a) async {
       }
     }
     for (final word in keys) {
+      if (field == 'strong' && !_strongDefRe.hasMatch(word)) continue;
       final found = _definitionPassages(pack, word).toList();
       if (found.isEmpty) continue;
       final rows = <Json>[];
@@ -238,7 +241,7 @@ Future<Json> _define(Library library, Json a) async {
         });
       }
       (entries[word] ??= []).addAll(rows);
-      if (!infer) break;
+      if (!infer && field != 'form') break;
     }
   }
   final found = entries.values.expand((e) => e).toList();

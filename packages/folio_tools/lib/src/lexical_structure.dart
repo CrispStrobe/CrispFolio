@@ -215,7 +215,7 @@ Future<List<LexicalFormRecord>> lexicalFormLemmas(
       }
       continue;
     }
-    final forms = pack.layer('form');
+    final forms = pack.layer('form') ?? pack.layer('text~');
     final text = pack.layer('text');
     if (text == null) continue;
     final weights = pack.layer('n');
@@ -292,11 +292,10 @@ Future<List<LexicalFormRecord>> lexicalFormsForLemma(
     final key = wanted;
     var rows = cache[key];
     if (rows == null) {
-      final passages = <int>[];
-      for (var passage = 0; passage < pack.passageCount; passage++) {
-        final ref = cleanRef(pack.refs[passage]);
-        if (fold(ref, wantedLanguage) == wanted) passages.add(passage);
-      }
+      // A wildcard lookup can return dozens of headwords from one table.
+      // Index its folded references once instead of rescanning for each hit.
+      final byLemma = _lemmaPassages[pack] ??= _indexLemmas(pack, wantedLanguage);
+      final passages = byLemma[wanted] ?? const <int>[];
       final text = pack.layer('text'), weights = pack.layer('n');
       rows = [];
       for (final passage in passages) {
@@ -328,6 +327,17 @@ Future<List<LexicalFormRecord>> lexicalFormsForLemma(
   }
   final ranked = found.values.toList()..sort((a, b) => (b.weight ?? 0).compareTo(a.weight ?? 0));
   return ranked.take(limit).toList(growable: false);
+}
+
+final _lemmaPassages = Expando<Map<String, List<int>>>('lemmaPassages');
+
+Map<String, List<int>> _indexLemmas(Pack pack, String language) {
+  final index = <String, List<int>>{};
+  for (var p = 0; p < pack.passageCount; p++) {
+    final key = fold(cleanRef(pack.refs[p]), language);
+    (index[key] ??= []).add(p);
+  }
+  return index;
 }
 
 String cleanRef(String ref) => ref.replaceFirst(RegExp(r'~\d+$'), '');
