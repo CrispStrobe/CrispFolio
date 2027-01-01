@@ -511,9 +511,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('in principio'), findsWidgets);
 
-    await tester.tap(find.widgetWithText(FilterChip, 'Stylometry (Delta)'));
+    final stylometryChip = find.widgetWithText(FilterChip, 'Stylometry (Delta)');
+    await tester.ensureVisible(stylometryChip);
+    await tester.tap(stylometryChip);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Stylometry (Burrows'), findsOneWidget);
+    final stylometryHeading = find.textContaining('Stylometry (Burrows');
+    await tester.scrollUntilVisible(
+      stylometryHeading,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(stylometryHeading, findsOneWidget);
     expect(find.text('Copy Newick'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
