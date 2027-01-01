@@ -129,6 +129,32 @@ final List<Command> _textCommands = [
     showCorpus,
   ),
   Command(
+    'editions',
+    'find_editions',
+    'Lists editions and translations of a work or edition using the corpus grouping. '
+        'An exact edition ID also returns its stored alignments. Corpus membership '
+        'describes the work; alignment evidence describes corresponding passages.',
+    const [
+      _text,
+      Param('language', 'Only editions in this language, such as la or he'),
+      Param('installed', 'Only editions already installed', fallback: 'no'),
+      Param('published', 'Include the published alignment catalogue', fallback: 'yes'),
+    ],
+    _findEditions,
+    (r) => [
+      showCorpus(r),
+      for (final pair in _list(r, 'stored_alignments'))
+        'Stored · ${pair['source_edition_id']} ↔ ${pair['target_edition_id']} · '
+            '${pair['paragraph_units']} paragraph units, ${pair['sentence_units']} sentence units, '
+            '${pair['word_units']} word units',
+      for (final pair in _list(r, 'published_alignments'))
+        'Published · ${pair['source_edition_id']} ↔ ${pair['target_edition_id']} · '
+            '${pair['paragraph_units_aligned']} paragraph groups',
+      if (r['published_alignments_unavailable'] == true)
+        'Published alignment catalogue unavailable.',
+    ].join('\n'),
+  ),
+  Command(
     'read',
     'read_passage',
     'Shows a passage, or a whole chapter, with notes, variant readings and page numbers. With '

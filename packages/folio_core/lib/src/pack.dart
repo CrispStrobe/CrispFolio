@@ -1053,6 +1053,22 @@ class Pack {
     return _pages[low].data['n'];
   }
 
+  /// Source page starts in the half-open token range [from, to).
+  Iterable<Annotation> pagesIn(int from, int to) sync* {
+    var low = 0, high = _pages.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      if (_pages[mid].start < from) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+    for (var i = low; i < _pages.length && _pages[i].start < to; i++) {
+      yield _pages[i];
+    }
+  }
+
   late final List<Annotation> _pages = [
     for (final a in annotations)
       if (a.type == 'page') a,

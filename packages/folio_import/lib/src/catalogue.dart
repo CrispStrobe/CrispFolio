@@ -29,6 +29,7 @@ import 'sophocles.dart';
 import 'sword.dart';
 import 'thayer.dart';
 import 'tatoeba.dart';
+import 'tei.dart';
 import 'tokenise.dart' show addPassage;
 import 'translations.dart';
 import 'ubs.dart';
@@ -171,6 +172,7 @@ final List<CatalogueEntry> catalogue = [
   _drey1819(false),
   ..._duxWitnesses,
   _guideWeiss,
+  _guideArabicDraft,
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,

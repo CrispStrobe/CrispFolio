@@ -234,6 +234,44 @@ def write_segment(chapter, lines):
         ET.SubElement(chapter, "p").text = reading(group)
 
 
+RUNNING_TITLE = re.compile(
+    r"(?:\d{1,4}\s+)?(?:EINLEITUNG|VORWORT|MOSE BEN MAIMON|"
+    r"[A-ZÄÖÜ]{4,36}\s+KAPITEL)(?:\s+[\w*]{1,4})?"
+)
+
+
+def remove_running_heads(body):
+    """Clear page-edge furniture while preserving paragraph ordinals and page anchors."""
+    removed = []
+    for book in body.findall("div"):
+        for section in book.findall("div"):
+            page = ""
+            opening = False
+            number = 0
+            for node in section:
+                if node.tag == "pb":
+                    page = node.get("n", "")
+                    opening = True
+                elif node.tag == "p":
+                    number += 1
+                    if not opening:
+                        continue
+                    value = " ".join((node.text or "").split())
+                    printed = re.search(r" p\. (\d+)$", page)
+                    page_number = printed and re.fullmatch(rf"{printed[1]}(?:\s*\*)?", value)
+                    if len(node) or not (page_number or RUNNING_TITLE.fullmatch(value)):
+                        opening = False
+                        continue
+                    removed.append({
+                        "ref": f"{book.get('n')}.{section.get('n')}.{number}",
+                        "page": page,
+                        "text": value,
+                    })
+                    # The TEI importer counts empty paragraphs before skipping their text.
+                    node.text = None
+    return removed
+
+
 def assemble(folder, tei, receipt, *, sample=None):
     root = ET.Element("TEI", {"xmlns": "http://www.tei-c.org/ns/1.0", "xml:lang": "de"})
     header = ET.SubElement(root, "teiHeader")
@@ -361,6 +399,7 @@ def assemble(folder, tei, receipt, *, sample=None):
             if chapter_counts[int(entry["chapter"].split(".")[1])] == 0
         ]
         audit["volumes"].append(detail)
+    audit["removed_running_heads"] = remove_running_heads(body)
     ET.indent(root)
     tree = ET.ElementTree(root)
     tree.write(tei, encoding="utf-8", xml_declaration=True)

@@ -212,6 +212,7 @@ class Shelf extends ChangeNotifier
         source.info.id,
         target.info.id,
       ).timeout(const Duration(seconds: 8));
+      await hydrateStandoff(source, target);
     } on Exception {
       // The reader can still offer local matching when a published pair is unavailable.
     } on StateError {

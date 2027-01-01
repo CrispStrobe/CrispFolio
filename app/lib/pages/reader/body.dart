@@ -780,6 +780,25 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
+  Future<void> _openIndependent(Pack other) async {
+    if (!mounted || other.passageCount == 0) return;
+    final here = _controller!.current.value;
+    final linked = partBeside(_pack, here, other).firstOrNull;
+    final saved = _shelf!.places[other.info.id];
+    final there = linked != null
+        ? other.passageOf(linked.from)
+        : saved == null
+        ? 0
+        : other.find(saved).firstOrNull ?? 0;
+    await openReader(
+      context,
+      _pack.info.id,
+      compared: [other.info.id],
+      ref: _pack.refs[here],
+      parallelRef: other.refs[there],
+    );
+  }
+
   /// Two editions of one work can be divided in different ways.
   Future<void> _offerMatching(PackInfo other, {String? column}) async {
     Future<void> show(String id) => column == null ? _showBeside(id) : _chooseColumn(column, id);
@@ -803,7 +822,7 @@ class _ReaderState extends State<_Reader> {
     var selected = installed ?? choices.firstOrNull;
     if (!mounted) return;
     var withModel = installed != null;
-    final match = await showDialog<bool>(
+    final match = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(tr('{0} is divided differently', [other.shownTitle])),
@@ -875,14 +894,20 @@ class _ReaderState extends State<_Reader> {
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'independent'),
+            child: Text(tr('Independent parallel panes')),
+          ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(context, 'match'),
             child: Text(tr('Match the sentences')),
           ),
         ],
       ),
     );
-    if (match != true || !mounted) return;
+    if (!mounted) return;
+    if (match == 'independent') return _openIndependent(candidate);
+    if (match != 'match') return;
     try {
       final model = withModel ? selected : null;
       if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
@@ -2007,27 +2032,7 @@ class _ReaderState extends State<_Reader> {
             ],
             downloads: () => controller.suggestedBibles,
             onChoose: _chooseColumn,
-            onIndependent: (other) {
-              final here = controller.current.value;
-              final aligned = partBeside(_pack, here, other).firstOrNull;
-              if (aligned == null) {
-                shelf.notices.say(
-                  tr('No supported counterpart at this position.'),
-                  kind: NoticeKind.warning,
-                );
-                return;
-              }
-              final there = other.passageOf(aligned.from);
-              unawaited(
-                openReader(
-                  context,
-                  _info.id,
-                  compared: [other.info.id],
-                  ref: _pack.refs[here],
-                  parallelRef: other.refs[there],
-                ),
-              );
-            },
+            onIndependent: (other) => unawaited(_openIndependent(other)),
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         if (compared.any((other) => registeredEditorialAlignment(_pack, other) != null))

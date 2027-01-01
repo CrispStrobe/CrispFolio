@@ -19,11 +19,17 @@ The Weiss chapter I.33 starts on printed p. 96, PDF p. 424. Its counterpart in t
 
 The reader lists Weiss together with the other editions of the *Guide*. From Weiss, open **Translation** and select Munk’s Judeo-Arabic edition. It can be downloaded from that menu. When the editions use distinct references, the reader checks for a published alignment before offering local matching.
 
+The two column selectors offer the editions by language, including the Latin witnesses, Ibn Tibbon’s Hebrew, Munk’s French, and the Arabic-script draft. You can start with either edition. Where a passage mapping is unavailable, choose **Independent parallel panes** to keep both texts open with their own navigation and references.
+
+`folio editions maimonides-guide-weiss` returns the same work family and reports the available alignments separately. Use `--language=la` or `--installed=yes` to narrow the list. The corresponding MCP tool is `find_editions`.
+
+The revised OCR removes 35 standalone running headers and printed page numbers at page edges. It preserves 2,808 readable passage references and all 1,075 original page locators. The reader displays page labels from the structured page breaks. [Cleaned edition and audit](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e6be8c6f519feef473658fb6412417e55cb9bca6/authors/moses-maimonides/works/guide-for-the-perplexed/weiss-1923-24/page-clean-20270101)
+
 At `1.intro.23`, the released paragraph group connects the discussion of parables and flashes of insight to spans in Munk’s `Prefatory Remarks.9`–`12`. The release covers six groups in the opening, including Weiss `1.intro.17`–`24`. [Weiss reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss/1.intro.23) · [Parallel reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss,otzar-etext-a.guide-munk-1856-jrb/1.intro.23) · [Alignment data](../tool/weiss_munk_preface.align.json)
 
 ```sh
 folio get maimonides-guide-weiss otzar-etext-a.guide-munk-1856-jrb
-folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=d05714ed8b445f53814b080290907ac5f7b8106c
+folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=e6be8c6f519feef473658fb6412417e55cb9bca6
 folio read maimonides-guide-weiss 1.intro.23 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
 ```
 
