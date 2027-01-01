@@ -6,6 +6,11 @@ on:
       - 'tool/study12_quanteda_keyness.R'
       - 'tool/study12_keyness_fixture.*'
       - 'tool/study17_lexical_selection.*'
+      - 'tool/study19_multilingual_*'
+      - 'tool/test_study19_multilingual_prepare.py'
+      - 'docs/research/study19-multilingual.json'
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/lib/src/fold.dart'
       - 'tool/study12_cqp.py'
       - 'docs/research/study12-ud.json'
       - 'packages/folio_core/lib/src/textometry.dart'
@@ -46,6 +51,12 @@ jobs:
         run: |
           dart run tool/study17_lexical_selection.dart study17-historical-input/inputs.json study17-historical-observations.json
           Rscript tool/study17_lexical_selection.R study17-historical-input/inputs.json study17-historical-observations.json study12-quanteda-output/study17-historical-receipt.json
+      - name: Independent multilingual feature-selection comparison
+        run: |
+          PYTHONPATH=tool python3 -m unittest discover -s tool -p 'test_study19_multilingual_prepare.py'
+          python3 tool/study19_multilingual_prepare.py study19-multilingual-input.json --cache study19-input-cache
+          dart run tool/study19_multilingual_selection.dart study19-multilingual-input.json study19-multilingual-observations.json
+          Rscript tool/study19_multilingual_selection.R study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study19-multilingual-receipt.json
       - name: Archive independent reference outputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
