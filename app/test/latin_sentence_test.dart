@@ -28,7 +28,13 @@ class _Syntax extends FakeModels {
         'text': text,
         'tokens': [
           for (final (word, start, end, pos, dep)
-              in text.startsWith('«')
+              in text == 'Legi potest.'
+                  ? [
+                      ('Legi', 0, 4, 'VERB', 'other'),
+                      ('potest', 5, 11, 'VERB', 'root'),
+                      ('.', 11, 12, 'PUNCT', 'punct'),
+                    ]
+                  : text.startsWith('«')
                   ? [
                       ('«', 0, 2, 'PUNCT', 'punct'),
                       ('terra', 2, 7, 'NOUN', 'nsubj'),
@@ -148,22 +154,61 @@ void main() {
         final word = token['text'] as String;
         await _open(tester, _Offline(), row['text'] as String, 0, focusWord: word);
         await tapVisible(tester, find.text('Glosses'));
-        final hits = <Json>[];
-        for (final request in tester.widgetList<LatinBert>(find.byType(LatinBert))) {
-          final bytes = utf8.encode(request.text);
-          for (final t in request.tokens) {
-            expect(utf8.decode(bytes.sublist(t['start'] as int, t['end'] as int)), t['text']);
-            if (t['text'] == word &&
-                (t['lemma'] as String).toLowerCase().replaceAll('v', 'u') == token['lemma']) {
-              hits.add(t);
+        List<Json> requests() {
+          final hits = <Json>[];
+          for (final request in tester.widgetList<LatinBert>(find.byType(LatinBert))) {
+            final bytes = utf8.encode(request.text);
+            for (final t in request.tokens) {
+              expect(utf8.decode(bytes.sublist(t['start'] as int, t['end'] as int)), t['text']);
+              if (t['text'] == word &&
+                  (t['lemma'] as String).toLowerCase().replaceAll('v', 'u') == token['lemma']) {
+                hits.add(t);
+              }
             }
           }
+          return hits;
+        }
+
+        var hits = requests();
+        if (row['matched'] == true && hits.isEmpty) {
+          // A form shared by distinct lemmas needs an explicit reading offline.
+          final options = latinStudyReadings(word);
+          expect(options.map((r) => r.lemma).toSet().length, greaterThan(1));
+          final lemma = options
+              .firstWhere((r) => r.lemma.toLowerCase().replaceAll('v', 'u') == token['lemma'])
+              .lemma;
+          await tapVisible(tester, find.byTooltip('Choose a reading for $word'));
+          await tapVisible(
+            tester,
+            find
+                .ancestor(
+                  of: find.textContaining(' · $lemma · '),
+                  matching: find.byType(CheckedPopupMenuItem<int>),
+                )
+                .first,
+          );
+          hits = requests();
         }
         if (row['category'] == 'mismatch') expect(hits, isEmpty);
         if (row['matched'] == true) expect(hits, hasLength(1));
       });
     }
   }
+
+  testWidgets('aligned syntax narrows a cross-class homograph only while visible', (tester) async {
+    await _open(tester, _Syntax(), 'Legi potest.', 0);
+    await tapVisible(tester, find.text('Glosses'));
+    Iterable<Json> hits() => tester
+        .widgetList<LatinBert>(find.byType(LatinBert))
+        .expand((b) => b.tokens)
+        .where((t) => t['text'] == 'Legi');
+    expect(hits(), isEmpty);
+    await tapVisible(tester, find.textContaining('· Syntax'));
+    expect(hits().single['lemma'], 'lego');
+    expect(hits().single['pos'], 'VERB');
+    await tapVisible(tester, find.text('Hide syntax'));
+    expect(hits(), isEmpty);
+  });
 
   Future<void> openPrivate(WidgetTester tester, {String? editionGloss}) async {
     await _open(

@@ -152,4 +152,19 @@ This offline widget test uses the selected word’s actual Folio token index. It
 
 Use the [shared challenge command](https://github.com/CrispStrobe/CrispEmbed/blob/fcdefea44/tools/nlp/GEORGES.md#verb-challenge-across-the-vulgate-and-perseus) with the two Perseus files to generate a combined local fixture. Run the same Flutter command above. It exercises 70 passages, including forms of *lex* that must not be sent as *lego*.
 
-The helper abstained on all 24 genuine verb uses and four false candidates. The mean score never put an accepted sense first. The closest individual citation matched four cases. The scope and confidence threshold remain unchanged. The labels are provisional and the challenge is deliberately selected for difficult cases.
+Before the scoring repair, the helper abstained on all 24 genuine verb uses and four false candidates. The mean score never put an accepted sense first. The closest individual citation matched four cases. The scope and confidence threshold remain unchanged. The labels are provisional and the challenge is deliberately selected for difficult cases.
+
+## Corroborating sparse senses
+
+Use [CrispNLP b3d390b58 or later](https://github.com/CrispStrobe/CrispEmbed/blob/b3d390b58/tools/nlp/GEORGES.md#single-citation-leaders) for both the helper and fixture export. Existing indexes work. Restart the helper after updating its Python source. Regenerate the combined fixture using the verb challenge command with the updated evaluator. From app/ with both local indexes available, run
+
+```sh
+flutter test --no-pub -j1 --dart-define=GEORGES_LIVE=true \
+  --dart-define=LATIN_LS_PACK=/path/to/lewis-short.folio \
+  --dart-define="GEORGES_PASSAGES_BASE64=$(base64 </tmp/georges-reader.json | tr -d '\n')" \
+  test/local_bert_live_test.dart test/latin_sentence_test.dart
+```
+
+The live test compares the German definition with the evaluator output for matching targets and checks abstention on false candidates. The offline test verifies automatic target selection or an explicit grammatical reading for ambiguous forms. A helper result from a full passage can differ from one generated for a single sentence.
+
+The updated helper recovered three additional correct Clementine suggestions and two correct verb challenge suggestions. In the separate PROIEL set it gave five correct and one wrong suggestion on 22 singly labelled examples, compared with one correct and one wrong previously. Both versions confused personal affection with liking a thing in sentence 76881. These provisional AI labels still need independent review.
