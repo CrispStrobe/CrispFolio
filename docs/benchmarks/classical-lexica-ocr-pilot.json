@@ -1,0 +1,494 @@
+{
+  "checked": "2027-01-01",
+  "engine": "Tesseract 5.3.4 LSTM (--oem 1 --psm 6) + vertical ink-projection column segmentation",
+  "status": "needs_review",
+  "pilot_pages": [
+    {
+      "lexicon_id": "kazimirski-1860",
+      "item_id": "dictionnairearab01bibeuoft",
+      "leaf": 60,
+      "licence": "NOT_IN_COPYRIGHT",
+      "iiif_url": "https://iiif.archive.org/iiif/dictionnairearab01bibeuoft$60/full/1600,/0/default.jpg",
+      "image_bytes": 575965,
+      "image_sha256": "0d0ee4d4d7e10195c634e92622e61d2cd5f4a7bdc8054f25d6277b620bc1f234",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt mixes partial Arabic with garbled Latin; ara+fra column OCR recovers Arabic roots.",
+      "image_size": [
+        1600,
+        2578
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+fra",
+      "total_script_counts": {
+        "latin": 1829,
+        "arabic": 106,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            827,
+            2578
+          ],
+          "line_count": 37,
+          "script_counts": {
+            "latin": 910,
+            "arabic": 54,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "50 ‏م‎",
+            "‎— ‏ل‎ Jusqu'à quelle quantité? —",
+            "‏أن‎ AU L ch Jusqu'à ce que. 2. Vers,",
+            "auprès, chez, avec mouvement. 3 fr",
+            "auprès de, sans mouvement; ex. ‏حجن‎ Ï",
+            "‏ددعو ننى اليم‎ Le à! as Le cachot"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            827,
+            0,
+            1600,
+            2578
+          ],
+          "line_count": 39,
+          "script_counts": {
+            "latin": 919,
+            "arabic": 52,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "ال",
+            "‎FER‏",
+            "‎Arriver tout, près,‏ (أهم ‎mère. 2. (n. d'acl.‏",
+            "‎s'approcher. IL. F | pour Fe Faire faire,‏",
+            "‎ordonner qu’on fasse. 111. 1. Être clair,‏",
+            "‎manifeste, évident. 2, Être proche, se‏"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "freytag-1837",
+      "item_id": "bub_gb_4QRaHXuTzAUC",
+      "leaf": 60,
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_4QRaHXuTzAUC$60/full/1600,/0/default.jpg",
+      "image_bytes": 273174,
+      "image_sha256": "1882134b449c24ce982bdd1a13f1d0a1c98229e3ce491b3aa6d294e3be530345",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt drops most Arabic roots; ara+lat column OCR recovers vocalized Arabic alongside Latin.",
+      "image_size": [
+        1600,
+        2006
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+lat",
+      "total_script_counts": {
+        "latin": 1794,
+        "arabic": 169,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            742,
+            2006
+          ],
+          "line_count": 47,
+          "script_counts": {
+            "latin": 888,
+            "arabic": 94,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "m",
+            "5. [P $- »",
+            "‎Pi. e Assecla:Tsequax ; studiose pe-‏ تببعة ‎lem.‏ تبيع",
+            "‎teus quaerensve; Adiutor, tutor; Debitor, qui pecu-‏",
+            "‎niam debet.‏",
+            "‎9.. M"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            742,
+            0,
+            1600,
+            2006
+          ],
+          "line_count": 46,
+          "script_counts": {
+            "latin": 906,
+            "arabic": 75,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "3 E",
+            "M F. ‏يج‎ (ab xz formatum novum verbum) Couver-",
+            "Ld",
+            "tit se;",
+            "\"c E regione, ex adverso tui.",
+            "S o- ‏عه‎"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "vullers-1855",
+      "item_id": "bub_gb_jJQA79bq2EEC",
+      "leaf": 60,
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_jJQA79bq2EEC$60/full/1600,/0/default.jpg",
+      "image_bytes": 371939,
+      "image_sha256": "89bc320ff0778d99aa63a234636415889a95727b2cd3d9c7c5a4e1e89b670d5b",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt has 0 Arabic/Persian characters; fas+lat column OCR recovers Persian-script lemmas.",
+      "image_size": [
+        1600,
+        2418
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+lat",
+      "total_script_counts": {
+        "latin": 1267,
+        "arabic": 510,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            744,
+            2418
+          ],
+          "line_count": 43,
+          "script_counts": {
+            "latin": 668,
+            "arabic": 234,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "]5 امد",
+            "‎appropinquatio, accessus ۵۰‏ آمد آمد",
+            "‎et R.‏",
+            "‎adventitius,‏ (آهدن ‎v.‏ ) آمدان ‎s.‏ آمدانه",
+            "‎accidentalis, casunlis M.‏",
+            "آمد وشد .8 آمد ورفت .5 آمد شد ‎JA s.‏ رفت"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            744,
+            0,
+            1600,
+            2418
+          ],
+          "line_count": 43,
+          "script_counts": {
+            "latin": 599,
+            "arabic": 276,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            ": Qul",
+            "‏بد آمدن‎ MM mali ominis esse Wilk. Chr.",
+            "‏بکار آمدن‎ utilitatem afferre, prodesse",
+            "Gul. 18. Spieg. Chr. 141. — ‏بچه کار‎",
+            "‏آیدت‎ »quid tibi prodest* Gul. ۰",
+            "‎oriri, nasci Spieg. Chr. 55.‏ بوجود آمدن"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "steingass-fa-1892",
+      "item_id": "EkdF_persian-english-dictionary-f.-steingass",
+      "leaf": 60,
+      "licence": "CC0-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/EkdF_persian-english-dictionary-f.-steingass$60/full/1600,/0/default.jpg",
+      "image_bytes": 607774,
+      "image_sha256": "9748ef5c8448e6e0c24cffb4bd0e35c1c8306e37908914d98ddcfe0b3e66cb5f",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt has 0 Persian-script characters (romanized only); fas+eng column OCR recovers Persian script.",
+      "image_size": [
+        1600,
+        2204
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+eng",
+      "total_script_counts": {
+        "latin": 2875,
+        "arabic": 359,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            688,
+            2204
+          ],
+          "line_count": 67,
+          "script_counts": {
+            "latin": 1500,
+            "arabic": 179,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "‎ie‏ اسپ",
+            "‎ispahbad khwura, Speech.‏ آمی‌بد خورة",
+            "‎leat ispichib, A town in Turkistan.‏",
+            "‎isped (S. sweta), White, colourless.‏ آسیید",
+            "‎ispahir, A sort of willow, the‏ اسییدار",
+            "‎aspen.‏"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            688,
+            0,
+            1600,
+            2204
+          ],
+          "line_count": 67,
+          "script_counts": {
+            "latin": 1375,
+            "arabic": 180,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "و سانش ر وا",
+            "‎(pl. of sitr), Veils.‏ 0۵/۳ استار ‎A‏",
+            "‎istir (from @. oraryp 7), Four; a‏ استار",
+            "‎weight of 43 miskals, or 65 drams.‏",
+            "‎istdr-bad, The‏ استارباد ‎alt istoribad,‏",
+            "‎city ۶ ۰‏"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "payne-smith-1903",
+      "item_id": "ACompendiousSyriacDictionary",
+      "leaf": 60,
+      "licence": "LicenseRef-Public-Domain",
+      "iiif_url": "https://archive.org/download/ACompendiousSyriacDictionary/page/n60_w1600.jpg",
+      "image_bytes": 495042,
+      "image_sha256": "c2a9b22614180089c067b0fa61620c274d084cb5b3622613a0f3264063e37b27",
+      "primary_script": "syriac",
+      "ia_djvu_baseline_note": "IA djvu.txt already has Syriac+English; syr+eng column OCR isolates 2-column reading order cleanly.",
+      "image_size": [
+        1300,
+        1733
+      ],
+      "columns": 2,
+      "tesseract_langs": "syr+eng",
+      "total_script_counts": {
+        "latin": 2209,
+        "arabic": 0,
+        "syriac": 549,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            671,
+            1733
+          ],
+          "line_count": 47,
+          "script_counts": {
+            "latin": 1068,
+            "arabic": 0,
+            "syriac": 339,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "¦ ܒܨܝܪܐܝܬ",
+            "‎rt. ip. adv. fess, very little, too‏ ܒܨܺܝܪܳܐܝܺܬ݂",
+            "‎they held low‏ ܒܨܺܝܪܳܐܝܺܬ݂ ܐܚܺܝܕ݂ܺܝܢ ܗ̱ܘܰܘ ‎Uitile;‏",
+            "‎opinions,‏",
+            "‎tt. 3. £. feumess, meanness, paucity,‏ ܒܨܺܝܪܽܘܬܐ",
+            "‎want or scarcity of‏ ܒܨܺܝܪܽܘܬ ܡܶܛܪܳܐ ‎deficiency;‏"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            671,
+            0,
+            1300,
+            1733
+          ],
+          "line_count": 49,
+          "script_counts": {
+            "latin": 1141,
+            "arabic": 0,
+            "syriac": 210,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "52 ‏ܒܩܪܐ‎",
+            "‎particle; ‏ܡܶܢ ܪ̈ܰܒܿܳܐ‎ BS a part of the whole;",
+            "the little finger.",
+            "Ibis rt. ‏ܐܡ ܒܨܐ‎ no pl. search, inquiry, ques-",
+            "tion, ecamination ; 9 She question the 14th 3",
+            "‏ܪܰܫܪܳܪܳܐ‎ Ihe the search for truth."
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "castell-1669",
+      "item_id": "HEBHEPT_DBS_HS",
+      "leaf": 80,
+      "licence": "LicenseRef-Public-Domain",
+      "iiif_url": "https://iiif.archive.org/iiif/HEBHEPT_DBS_HS$80/full/1600,/0/default.jpg",
+      "image_bytes": 751329,
+      "image_sha256": "0388ac559be2cf2047709406ddceda86fb42ec611c94b9faac53fae2d64db326",
+      "primary_script": "hebrew",
+      "ia_djvu_baseline_note": "IA djvu.txt ran Hebrew-only OCR across all 3 columns; 3-column polyglot OCR restores Latin+Semitic structure.",
+      "image_size": [
+        1600,
+        2437
+      ],
+      "columns": 3,
+      "tesseract_langs": "heb+syr+ara+lat",
+      "total_script_counts": {
+        "latin": 4513,
+        "arabic": 198,
+        "syriac": 111,
+        "hebrew": 221,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            469,
+            2437
+          ],
+          "line_count": 84,
+          "script_counts": {
+            "latin": 984,
+            "arabic": 91,
+            "syriac": 58,
+            "hebrew": 65,
+            "greek": 0
+          },
+          "sample_lines": [
+            "T",
+            "PT c\"",
+            "j ‏ܚܒ‎ * MN",
+            "AR. GJ * ‏ܗ‎ 35 45 51",
+            "P ‏ܡ‎ €x 5 2»  £$-8-",
+            "6o 75) 183 9 ‏לשל‎"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            469,
+            0,
+            940,
+            2437
+          ],
+          "line_count": 84,
+          "script_counts": {
+            "latin": 1827,
+            "arabic": 60,
+            "syriac": 17,
+            "hebrew": 56,
+            "greek": 0
+          },
+          "sample_lines": [
+            "i",
+            "517 1898",
+            "20. 19. Ad-coégit. \"Pro. 6. 7, Gal. 2. 14. lll. |",
+            "+4. cea. Num.25.3. lV. 7 V.",
+            "Conjunxit, fubj- Redegit, coégit. 6. Eccli.",
+            "13. 8. impofuit /estium C.5. 14. Intulit i4 (ac-"
+          ]
+        },
+        {
+          "column": 3,
+          "box": [
+            940,
+            0,
+            1600,
+            2437
+          ],
+          "line_count": 83,
+          "script_counts": {
+            "latin": 1702,
+            "arabic": 47,
+            "syriac": 36,
+            "hebrew": 100,
+            "greek": 0
+          },
+          "sample_lines": [
+            "nre 189, 9",
+            "+ ‏ܩܦ‎ 2 * - +4",
+            "c» ‏لزيى: 10 © ,ل و‎ 1",
+            "‏ܦܐ ܘܐ‎ + LT] ÷ ‏ܗܘܐ‎",
+            "‎355, J'iz 599 13 cJ 4",
+            "‏ܩ ܨ $ ܫ ܡܚ‎ £ 4 3 -"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    }
+  ]
+}

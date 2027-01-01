@@ -66,6 +66,8 @@ const germanMessages = {
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
   "Unsupported dataset e-text": "Nicht unterstütztes Textformat im Datensatz",
   "Incomplete OpenITI header": "Unvollständiger OpenITI-Kopfbereich",
+  "Invalid Sedra table": "Ungültige Sedra-Tabelle",
+  "Invalid Sedra file": "Ungültige Sedra-Datei",
   "A prophet.": "Ein Prophet.",
   "Prophecy or prophethood, the office or gift of a prophet.":
       "Prophetie oder Prophetentum, das Amt oder die Gabe eines Propheten.",

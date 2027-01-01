@@ -23,6 +23,7 @@ import 'ocp.dart';
 import 'perseus_lexicon.dart';
 import 'ramminger.dart';
 import 'report.dart';
+import 'sedra.dart';
 import 'sefaria.dart';
 import 'sophocles.dart';
 import 'sword.dart';

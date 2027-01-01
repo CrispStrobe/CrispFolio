@@ -342,6 +342,20 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Du Cange', 'DuCange', 'Glossarium'],
   ),
   HistoricalDictionaryEdition(
+    id: 'sedra-syriac',
+    title: 'Sedra Syriac Lexicon',
+    author: 'George A. Kiraz & James Bennett (eds.)',
+    edition: 'Sedra V · release 5.0 (Beth Mardutho, 2026)',
+    publicationYear: '2026',
+    sourceLanguage: 'syc',
+    targetLanguage: 'en',
+    licence: 'CC-BY-NC-4.0',
+    attribution:
+        'Sedra, edited by George A. Kiraz and James Bennett. Beth Mardutho: The Syriac Institute. Data release 5.0 (2026). CC BY-NC 4.0.',
+    sourceUrl: 'https://sedra.bethmardutho.org/releases/v5.0/',
+    aliases: ['SEDRA', 'Sedra V', 'Sedra Syriac'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'whitaker-la',
     title: "Whitaker's WORDS",
     author: 'William A. Whitaker',
