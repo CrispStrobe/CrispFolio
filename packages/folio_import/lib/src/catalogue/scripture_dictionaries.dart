@@ -67,6 +67,10 @@ const _multiscriptOcrBatch3Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b/packs';
 const _multiscriptOcrBatch4Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d9eb9332433ce72fc165207429c2eb0d217fb776/packs';
+const _multiscriptOcrBatch5Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b00f860195c0fd86e7e7fcd7e0ee4904da53cfa/packs';
+const _multiscriptOcrBatch6Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/50ff616b0c91e101363d9662202386a406247ed6/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -2543,4 +2547,64 @@ final _vullers1864Vol2Ocr = CatalogueEntry.made(
   ),
   madeAt: _multiscriptOcrBatch4Packs,
   madeSha256: '9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742',
+);
+
+final _pape1864Ocr = CatalogueEntry.made(
+  50.3,
+  () => PackInfo(
+    id: 'pape-1864-ocr',
+    title:
+        'Pape Handwörterbuch der griechischen Sprache · 2 vols. Α–Ω (1864, column OCR, needs review)',
+    author: 'Wilhelm Pape',
+    edition:
+        'Braunschweig 1864 (Vols. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu column OCR, 57,428 candidate entries',
+    language: 'grc',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Wilhelm Pape, Handwörterbuch der griechischen Sprache (2nd ed., Braunschweig: '
+        'Friedrich Vieweg und Sohn, 1864, Vols. I–II Α–Ω). Universitätsbibliothek Marburg '
+        'digital scans (eb/2023/0075 & eb/2023/0070, Public Domain Mark 1.0). 2-column '
+        'Tesseract grc+frk+deu OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml',
+    revision:
+        'Braunschweig 1864 2-vol 2837-scan UB Marburg PDM 1.0 column OCR TEI SHA-256 6a1f6c7154ba415d6f41328c583698bd0b1803f4c0bcba40775c04fa2628c7b4',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete 2-volume Ancient Greek -> German classical lexicon (Vol. I Α–Κ & Vol. II Λ–Ω, 2,837 dictionary scans) recovered independently via sharded 2-column Tesseract grc+frk+deu OCR over UB Marburg scans (3,702,122 polytonic Greek + 7,253,916 German/Latin chars). Distinct from CC BY-NC-ND Chaerephon/PTA Pape and Zeno 1880.',
+      '57,428 candidate entries with 103,913 segmented German senses (25,358 multi-sense articles); Fraktur long-s (ſ) is normalized to s for German reverse sense lookup, and compound-break hyphens are indexed alongside unhyphenated Greek lemmas.',
+      'Every entry is marked needs_review and retains exact Marburg volume, scan, column, and line provenance; raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/pape-1864-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch5Packs,
+  madeSha256: 'e68083fc9a3672b747d823b2cba8aaba56678d7ed3d230e2dfa1a5f068c3637a',
+);
+
+final _bretschneider1840Ocr = CatalogueEntry.made(
+  7.5,
+  () => PackInfo(
+    id: 'bretschneider-1840-ocr',
+    title:
+        'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)',
+    author: 'Karl Gottlieb Bretschneider',
+    edition:
+        'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries',
+    language: 'grc',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Karl Gottlieb Bretschneider, Lexicon manuale Graeco-Latinum in libros Novi Testamenti '
+        '(3rd ed., Leipzig: J. A. Barth, 1840; complete A–Ω, 499 pp.). Internet Archive item '
+        'lexiconmanualeg04bretgoog (NOT_IN_COPYRIGHT). 2-column Tesseract grc+lat OCR candidate '
+        'TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/lexiconmanualeg04bretgoog',
+    revision:
+        'Leipzig 1840 499-pp IA Public Domain column OCR TEI SHA-256 8cb5d9b0e6408669627f76c58a3bcfa8a43e6b282bb7ddcb1e4078af1991c321',
+    references: 'lexicon',
+    notes: const [
+      'Tier A Public Domain complete A–Ω Greek -> Latin New Testament and Hellenistic lexicon (3rd ed. 1840, 499/499 pages) recovered via sharded 2-column Tesseract grc+lat OCR (1,813,406 Latin + polytonic Greek chars).',
+      '3,364 candidate entries with 9,816 segmented Latin senses (2,957 multi-sense articles) preserving NT/LXX citations; capitalized printed Greek headwords are normalized to lowercase NFC Greek lemmas alongside their printed forms.',
+      'Every entry is marked needs_review and retains exact PDF page, column, and line provenance; raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/bretschneider-1840-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch6Packs,
+  madeSha256: '54674a6f13ea6c96732d574779a162a5102fed523fea79ce5c0d70e0e72324bd',
 );

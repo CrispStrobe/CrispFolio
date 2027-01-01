@@ -822,4 +822,10 @@ const frenchTitles = {
   'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)':
       'Vullers Lexicon Persico-Latinum · t. II (ر–ي, 1864, OCR MDZ en colonnes, à réviser)',
   'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries': 'Bonn 1864 (t. II ر–ي, 1 566 p., fa→la) · BSB MDZ NoC-NC 1.0 OCR fas+lat en colonnes, 43 310 entrées candidates',
+  'Pape Handwörterbuch der griechischen Sprache · 2 vols. Α–Ω (1864, column OCR, needs review)':
+      'Dictionnaire grec-allemand de Pape · 2 t. Α–Ω (1864, OCR en colonnes, à réviser)',
+  'Braunschweig 1864 (Vols. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu column OCR, 57,428 candidate entries': 'Brunswick 1864 (t. I–II Α–Ω, grc→de) · UB Marbourg PDM 1.0 OCR grc+frk+deu en colonnes, 57 428 entrées candidates',
+  'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)':
+      'Lexicon Manuale Graeco-Latinum de Bretschneider · 1840 (OCR en colonnes, à réviser)',
+  'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries': 'Leipzig 1840 (complet A–Ω, grc→la) · IA domaine public OCR grc+lat en colonnes, 3 364 entrées candidates',
 };

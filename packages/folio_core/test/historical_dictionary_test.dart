@@ -71,6 +71,8 @@ void main() {
     expect(lookupHistoricalDictionary('zenker-1866-ocr')?.targetLanguage, 'de');
     expect(lookupHistoricalDictionary('vullers-1855-ocr')?.targetLanguage, 'la');
     expect(lookupHistoricalDictionary('vullers-1864-vol2-ocr')?.licence, 'LicenseRef-NoC-NC-1.0');
+    expect(lookupHistoricalDictionary('pape-1864-ocr')?.targetLanguage, 'de');
+    expect(lookupHistoricalDictionary('bretschneider-1840-ocr')?.targetLanguage, 'la');
   });
 
   test(
