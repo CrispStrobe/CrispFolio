@@ -75,5 +75,96 @@
     "author": "Immanuel Kant",
     "sourceId": "speculative-philosophy-b.kant-meditationes-de-igne-la",
     "targetId": "speculative-philosophy-b.kant-meditationes-de-igne-de"
+  },
+  {
+    "id": "maimonides-eight-chapters-he-en",
+    "work": "Eight Chapters (Shemonah Peraqim)",
+    "author": "Maimonides",
+    "sourceId": "otzar-etext-a.sefaria-otz-008ae031071f",
+    "targetId": "wikisource.moses-maimonides-eight-chapters"
+  },
+  {
+    "id": "maimonides-eight-chapters-he-fr",
+    "work": "Eight Chapters (Shemonah Peraqim)",
+    "author": "Maimonides",
+    "sourceId": "otzar-etext-a.sefaria-otz-008ae031071f",
+    "targetId": "otzar-etext-a.sefaria-otz-2b7f31807a2a"
+  },
+  {
+    "id": "dionysius-divine-names-grc-en",
+    "work": "De divinis nominibus",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.on-the-divine-names-grc-section-view",
+    "targetId": "vetera-library-a.on-the-divine-names-en"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-en",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.the-celestial-hierarchy-grc-section-view",
+    "targetId": "vetera-library-a.the-celestial-hierarchy-en"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-la",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.the-celestial-hierarchy-grc-section-view",
+    "targetId": "vetera-library-a.the-celestial-hierarchy-la"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-en",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "vetera-library-a.de-visione-dei-en"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-es",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "vetera-library-a.de-visione-dei-es"
+  },
+  {
+    "id": "anselm-proslogion-la-en",
+    "work": "Proslogion",
+    "author": "Anselm of Canterbury",
+    "sourceId": "vetera-library-b.anselm-proslogion-la-section-view",
+    "targetId": "vetera-library-a.anselm-proslogion-en"
+  },
+  {
+    "id": "anselm-monologion-la-en",
+    "work": "Monologion",
+    "author": "Anselm of Canterbury",
+    "sourceId": "vetera-library-b.anselm-monologion-la-section-view",
+    "targetId": "vetera-library-a.anselm-monologion-en"
+  },
+  {
+    "id": "philo-de-abrahamo-grc-en",
+    "work": "De Abrahamo",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg020.1st1k-grc1",
+    "targetId": "tlg0018.tlg020.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-decalogo-grc-en",
+    "work": "De decalogo",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg023.1st1k-grc1",
+    "targetId": "tlg0018.tlg023.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-vita-contemplativa-grc-en",
+    "work": "De vita contemplativa",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg028.1st1k-grc1",
+    "targetId": "tlg0018.tlg028.1st1k-eng1"
+  },
+  {
+    "id": "kant-nova-dilucidatio-la-de",
+    "work": "Principiorum primorum cognitionis metaphysicae nova dilucidatio",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-nova-dilucidatio-la",
+    "targetId": "speculative-philosophy-b.kant-nova-dilucidatio-de"
   }
 ]

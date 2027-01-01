@@ -1433,4 +1433,55 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'DH-57: StatisticsPage renders Grammar Profiler with MDD/NDD, valency frames & comparative syntactic keyness',
+    (tester) async {
+      PackInfo mkInfo(String id, String title) => PackInfo(
+        id: id,
+        title: title,
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      );
+      const scholConllu = '''
+# sent_id = 1.1
+1\tRatio\tratio\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t2\tnsubj:pass\t_\t_
+2\tdicitur\tdico\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t0\troot\t_\t_
+3\tquod\tquod\tSCONJ\t_\t_\t5\tmark\t_\t_
+4\tveritas\tveritas\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t5\tnsubj:pass\t_\t_
+5\tcognoscitur\tcognosco\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t2\tccomp\t_\t_
+''';
+      const classConllu = '''
+# sent_id = 1.1
+1\tRex\trex\tNOUN\t_\tCase=Nom|Gender=Masc|Number=Sing\t3\tnsubj\t_\t_
+2\turbem\turbs\tNOUN\t_\tCase=Acc|Gender=Fem|Number=Sing\t3\tobj\t_\t_
+3\tvidit\tvideo\tVERB\t_\tMood=Ind|Tense=Past|VerbForm=Fin|Voice=Act\t0\troot\t_\t_
+''';
+      final shelf = await shelfWith([
+        ImportResult(parseConllu(scholConllu, mkInfo('gp_schol', 'Scholastic'))),
+        ImportResult(parseConllu(classConllu, mkInfo('gp_class', 'Classical'))),
+      ]);
+      final pack = await shelf.open('gp_schol');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      final chip = find.byKey(const ValueKey('stats-grammar-chip'));
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('stats-grammar-card')), findsOneWidget);
+      expect(find.textContaining('MDD 1.75'), findsOneWidget);
+      expect(find.textContaining('Top Verb Valency Frames'), findsOneWidget);
+      expect(find.textContaining('ccomp + nsubj:pass'), findsOneWidget);
+
+      final refChip = find.byKey(const ValueKey('stats-grammar-ref-gp_class'));
+      await tester.ensureVisible(refChip);
+      await tester.tap(refChip);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Comparative Syntactic Keyness'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

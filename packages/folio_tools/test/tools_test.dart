@@ -1431,6 +1431,7 @@ void main() {
       'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
       'topic-model': {'text': 'gnt,gnt-de', 'topics': 2, 'iterations': 15},
       'authorship': {'mode': 'zeta', 'target': 'gnt', 'candidates': 'gnt-de', 'slice_tokens': 10},
+      'grammar-profile': {'text': 'tree'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -3077,6 +3078,13 @@ void main() {
     expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
     expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
     expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
+    final profileCmpMd = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'profile_with': 'ethics-de',
+      'format': 'markdown',
+    });
+    expect(cmd.show(profileCmpMd), contains('# Cross-Work Concept Comparison:'));
+    expect(cmd.show(profileCmpMd), contains('`virtue-arete`'));
 
     // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
     final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
@@ -3088,6 +3096,9 @@ void main() {
       startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
     );
     expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+    final corpusMd = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'markdown'});
+    expect(cmd.show(corpusMd), contains('# Subcorpus Concept Profile:'));
+    expect(cmd.show(corpusMd), contains('`virtue-arete`'));
 
     final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
     final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
@@ -3198,6 +3209,13 @@ void main() {
     });
     expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
     expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
+    final appAgreeMd = await appCmd.run(appLib, {
+      'text': 'wit-base,wit-b',
+      'agreement': 'yes',
+      'format': 'markdown',
+    });
+    expect(appCmd.show(appAgreeMd), contains('# Witness Agreement Matrix'));
+    expect(appCmd.show(appAgreeMd), contains('| `wit-base` | `wit-b` |'));
 
     // SCH-05: folio quotations --proclitics=yes --format=tsv matches Syriac proclitic quotations.
     final quoteCmd = commands.firstWhere((c) => c.name == 'quotations');

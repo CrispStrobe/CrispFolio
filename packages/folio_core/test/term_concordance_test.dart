@@ -730,6 +730,49 @@ void main() {
       concordance.lookup('Falsifizierbarkeit').map((c) => c.id),
       contains('falsifiability-refutability'),
     );
+    expect(concordance.concepts.length, greaterThanOrEqualTo(420));
+    expect(
+      concordance.lookup('ἔλεγχος').map((c) => c.id),
+      contains('socratic-elenchus-refutation'),
+    );
+    expect(concordance.lookup('μαιευτική').map((c) => c.id), contains('maieutics-midwifery'));
+    expect(
+      concordance.lookup('καλοκἀγαθία').map((c) => c.id),
+      contains('kalokagathia-nobility-goodness'),
+    );
+    expect(
+      concordance.lookup('التناسخ').map((c) => c.id),
+      contains('metempsychosis-transmigration'),
+    );
+    expect(concordance.lookup('pantheism').map((c) => c.id), contains('pantheism-all-in-god'));
+    expect(
+      concordance.lookup('panentheism').map((c) => c.id),
+      contains('panentheism-world-in-god'),
+    );
+    expect(concordance.lookup('solipsism').map((c) => c.id), contains('solipsism'));
+    expect(
+      concordance.lookup('foundationalism').map((c) => c.id),
+      contains('foundationalism-epistemic'),
+    );
+    expect(concordance.lookup('coherentism').map((c) => c.id), contains('coherentism-epistemic'));
+    expect(concordance.lookup('reliabilism').map((c) => c.id), contains('reliabilism-epistemic'));
+    expect(
+      concordance.lookup('pragmatism').map((c) => c.id),
+      contains('pragmatism-practical-consequence'),
+    );
+    expect(concordance.lookup('deontology').map((c) => c.id), contains('deontology-duty-ethics'));
+    expect(
+      concordance.lookup('supererogation').map((c) => c.id),
+      contains('supererogation-beyond-duty'),
+    );
+    expect(
+      concordance.lookup('compatibilism').map((c) => c.id),
+      contains('compatibilism-soft-determinism'),
+    );
+    expect(
+      concordance.lookup('déconstruction').map((c) => c.id),
+      contains('deconstruction-differance'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -747,7 +790,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'falsifiability-refutability');
+    expect(fromJson.last.id, 'deconstruction-differance');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -847,6 +890,11 @@ void main() {
     expect(cmpTsv, startsWith('status\tconcept_id\tlabel\tdomain\t'));
     expect(cmpTsv, contains('shared\tvirtue-arete\t'));
     expect(cmpTsv, contains('only_second\thappiness-eudaimonia\t'));
+    final cmpMd = exportWorkComparisonMarkdown(cmp);
+    expect(cmpMd, contains('# Cross-Work Concept Comparison: Ethica ↔ Ethica Nicomachea'));
+    expect(cmpMd, contains('## Shared Concepts'));
+    expect(cmpMd, contains('`virtue-arete`'));
+    expect(cmpMd, contains('Happiness / Beatitude (1)'));
 
     // Cross-corpus subcorpus concept profile across German + Greek works (`SCH-03 × CAT-07`).
     final corpus = concordance.profileCorpus([deWork, grcWork]);
@@ -865,6 +913,10 @@ void main() {
       startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
     );
     expect(corpusTsv, contains('virtue-arete\tVirtue / Excellence\tEthics\t2\t3\t'));
+    final corpusMd = exportCorpusProfileMarkdown(corpus, title: 'Ethics');
+    expect(corpusMd, contains('# Subcorpus Concept Profile: Ethics'));
+    expect(corpusMd, contains('`virtue-arete`'));
+    expect(corpusMd, contains('## Top Co-Occurring Concepts'));
 
     // Concept progression across passage bins + GraphML/DOT co-occurrence network export (`SCH-03 × DH`).
     final prog = concordance.conceptProgression(deWork, bins: 3);

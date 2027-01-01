@@ -103,7 +103,7 @@ String formatGraphMatchesTsv(Json result) {
   return buf.toString().replaceFirst(RegExp(r'\n$'), '');
 }
 
-String _formatGraphAggregationDelimited(Json result, {required bool csv}) {
+String formatGraphAggregationDelimited(Json result, {required bool csv}) {
   final sep = csv ? ',' : '\t';
   String cell(String s) => csv ? _graphCsvCell(s) : _graphSanitizeCell(s);
   final src = result['source'] as Json? ?? const <String, Object?>{};
@@ -118,6 +118,15 @@ String _formatGraphAggregationDelimited(Json result, {required bool csv}) {
       '${crossBy == null ? '' : '\tcross_by=${_graphSanitizeCell(crossBy)}'}'
       '\ttotal=${result['totalMatches']}',
     );
+    if (result['overlays'] is List) {
+      for (final overlay in _list(result, 'overlays')) {
+        buf.writeln(
+          '# layer=${_graphSanitizeCell("${overlay['id']}")}'
+          '\tlicence=${_graphSanitizeCell("${overlay['licence']}")}'
+          '\tattribution=${_graphSanitizeCell("${overlay['attribution']}")}',
+        );
+      }
+    }
   }
   final matrix = result['matrix'] as Map<String, Object?>?;
   if (crossBy != null && matrix != null) {
@@ -748,10 +757,10 @@ final List<Command> _graphCommands = [
         ...agg.toJson(),
       };
       if (fmt == 'tsv') {
-        return {...payload, 'tsv': _formatGraphAggregationDelimited(payload, csv: false)};
+        return {...payload, 'tsv': formatGraphAggregationDelimited(payload, csv: false)};
       }
       if (fmt == 'csv') {
-        return {...payload, 'csv': _formatGraphAggregationDelimited(payload, csv: true)};
+        return {...payload, 'csv': formatGraphAggregationDelimited(payload, csv: true)};
       }
       if (fmt == 'json') return {...payload, 'format': 'json'};
       return payload;

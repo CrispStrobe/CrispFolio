@@ -1214,13 +1214,19 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
-                  if (!isCorpus && profile != null)
+                  if ((isCorpus && corpus != null) || (!isCorpus && profile != null))
                     TextButton.icon(
                       key: const ValueKey('index-copy-markdown'),
                       icon: const Icon(Icons.description_outlined, size: 16),
                       label: const Text('Markdown'),
                       onPressed: () => unawaited(
-                        Clipboard.setData(ClipboardData(text: exportWorkProfileMarkdown(profile))),
+                        Clipboard.setData(
+                          ClipboardData(
+                            text: isCorpus
+                                ? exportCorpusProfileMarkdown(corpus!, title: workId)
+                                : exportWorkProfileMarkdown(profile!),
+                          ),
+                        ),
                       ),
                     ),
                   if (isCorpus && _corpusMatrix != null && _corpusMatrix!.conceptIds.isNotEmpty)

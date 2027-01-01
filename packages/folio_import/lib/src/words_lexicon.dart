@@ -53,7 +53,7 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
       ref: ref,
       headword: headword,
       partOfSpeech: pos,
-      senses: [LexicalSenseRecord(id: '$headword.s1', order: 1, definition: meaning)],
+      senses: [LexicalSenseRecord(id: '$ref.s1', order: 1, definition: meaning)],
     );
   }
 

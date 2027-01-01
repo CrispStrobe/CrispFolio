@@ -524,9 +524,11 @@ class UdEvalReport {
 
   String toMarkdown() {
     final out = StringBuffer()
-      ..writeln('Alignment: $alignmentMode; $evaluatedTokens/$goldTokens gold tokens '
-          'and $evaluatedTokens/$predictedTokens predicted tokens; '
-          '$alignedSentences/$goldSentences gold sentences; text matches: $textMatches.')
+      ..writeln(
+        'Alignment: $alignmentMode; $evaluatedTokens/$goldTokens gold tokens '
+        'and $evaluatedTokens/$predictedTokens predicted tokens; '
+        '$alignedSentences/$goldSentences gold sentences; text matches: $textMatches.',
+      )
       ..writeln()
       ..writeln('| Metric | Accuracy (%) | Scored tokens |')
       ..writeln('|---|---:|---:|')
@@ -537,8 +539,10 @@ class UdEvalReport {
       ..writeln('| AllTags | ${_metric(allTagsAccuracy, uposScored)} | $uposScored |')
       ..writeln('| UAS | ${_metric(uas, syntaxScored)} | $syntaxScored |')
       ..writeln('| LAS | ${_metric(las, lasScored)} | $lasScored |');
-    out.writeln('Morphology micro-F1: ${morphF1 == null ? 'unavailable' : _pct(morphF1!)}% '
-        '($morphCorrectFeatures correct / $morphGoldFeatures gold / $morphPredictedFeatures predicted features).');
+    out.writeln(
+      'Morphology micro-F1: ${morphF1 == null ? 'unavailable' : _pct(morphF1!)}% '
+      '($morphCorrectFeatures correct / $morphGoldFeatures gold / $morphPredictedFeatures predicted features).',
+    );
     if (perDeprel.isNotEmpty) {
       out
         ..writeln()
@@ -604,6 +608,7 @@ UdEvalReport evaluateUdPacks(
       }
       return buffer.toString();
     }
+
     textMatches = ranges(gold, goldText, gSpans) == ranges(predicted, predictedText, pSpans);
     if (textMatches) {
       final predictedBySpan = {for (final (i, span) in pSpans.indexed) span: i};
@@ -612,10 +617,12 @@ UdEvalReport evaluateUdPacks(
       }
       Set<(int, int)> boundaries(Pack pack, List<(int, int)> spans) => {
         for (var i = 0; i < pack.passageCount; i++)
-          if (pack.start(i) < pack.end(i))
-            (spans[pack.start(i)].$1, spans[pack.end(i) - 1].$2),
+          if (pack.start(i) < pack.end(i)) (spans[pack.start(i)].$1, spans[pack.end(i) - 1].$2),
       };
-      alignedSentences = boundaries(gold, gSpans).intersection(boundaries(predicted, pSpans)).length;
+      alignedSentences = boundaries(
+        gold,
+        gSpans,
+      ).intersection(boundaries(predicted, pSpans)).length;
     }
   } else {
     final sentences = gold.passageCount < predicted.passageCount
@@ -764,7 +771,8 @@ UdEvalReport evaluateUdPacks(
         deprelGold[gRel] = (deprelGold[gRel] ?? 0) + 1;
         if (pRel.isNotEmpty) deprelPred[pRel] = (deprelPred[pRel] ?? 0) + 1;
       }
-      final headMatch = knownHead(predicted, pt, p) &&
+      final headMatch =
+          knownHead(predicted, pt, p) &&
           (g.head == null
               ? p.head == null
               : aligned.containsKey(g.head) && aligned[g.head] == p.head);
@@ -777,8 +785,14 @@ UdEvalReport evaluateUdPacks(
           addMismatch(t, ref, g.text, 'deprel', gRel, pRel);
         }
       } else {
-        addMismatch(t, ref, g.text, 'head', '${g.head ?? 'root'}',
-            knownHead(predicted, pt, p) ? '${p.head ?? 'root'}' : 'missing');
+        addMismatch(
+          t,
+          ref,
+          g.text,
+          'head',
+          '${g.head ?? 'root'}',
+          knownHead(predicted, pt, p) ? '${p.head ?? 'root'}' : 'missing',
+        );
       }
     }
   }

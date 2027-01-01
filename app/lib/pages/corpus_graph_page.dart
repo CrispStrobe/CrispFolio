@@ -61,6 +61,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   String? _queryError;
   int? _inspectedNode;
   String? _groupBy;
+  String? _crossBy;
+  int _groupAtom = 0;
+  int _crossAtom = 0;
   String? _textFormat;
   final _columns = <String>{};
   GraphAggregation? _aggregation;
@@ -165,6 +168,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       _profile = profile;
       _doc = null;
       _groupBy = null;
+      _crossBy = null;
+      _groupAtom = 0;
+      _crossAtom = 0;
       _columns.retainAll(graph.nodeFeatureNames);
       if (_textFormat != null && !graph.textFormats.containsKey(_textFormat)) {
         _textFormat = null;
@@ -187,6 +193,20 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     super.dispose();
   }
 
+  GraphAggregation? _computeAggregation(GraphQuery? q) {
+    if (q == null || _groupBy == null) return null;
+    final maxIdx = q.atomCount - 1;
+    final gIdx = _groupAtom.clamp(0, maxIdx);
+    final cIdx = _crossBy == null ? null : _crossAtom.clamp(0, maxIdx);
+    return q.aggregate(
+      _graph,
+      groupBy: _groupBy!,
+      crossBy: _crossBy,
+      nodeIndex: gIdx,
+      crossNodeIndex: cIdx,
+    );
+  }
+
   void _runQuery() {
     final text = _queryController.text.trim();
     if (text.isEmpty) {
@@ -204,7 +224,10 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       q.validate(_graph);
       final hits = q.run(_graph, limit: 100).toList();
       final total = hits.length < 100 ? hits.length : q.count(_graph);
-      final agg = _groupBy == null ? null : q.aggregate(_graph, groupBy: _groupBy!);
+      final maxIdx = q.atomCount - 1;
+      _groupAtom = _groupAtom.clamp(0, maxIdx);
+      _crossAtom = _crossAtom.clamp(0, maxIdx);
+      final agg = _computeAggregation(q);
       setState(() {
         _parsedQuery = q;
         _matches = hits;
@@ -227,9 +250,22 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   void _setGroupBy(String? groupBy) {
     setState(() {
       _groupBy = groupBy;
-      _aggregation = (groupBy == null || _parsedQuery == null)
-          ? null
-          : _parsedQuery!.aggregate(_graph, groupBy: groupBy);
+      if (groupBy == null) _crossBy = null;
+      _aggregation = _computeAggregation(_parsedQuery);
+    });
+  }
+
+  void _setCrossBy(String? crossBy) {
+    setState(() {
+      final wasNull = _crossBy == null;
+      _crossBy = crossBy;
+      if (crossBy != null &&
+          wasNull &&
+          (_parsedQuery?.atomCount ?? 1) > 1 &&
+          _crossAtom == _groupAtom) {
+        _crossAtom = _groupAtom == 0 ? 1 : 0;
+      }
+      _aggregation = _computeAggregation(_parsedQuery);
     });
   }
 
@@ -271,18 +307,18 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     });
   }
 
-  String _aggregationTsv(GraphAggregation agg) {
-    String clean(String s) => s.replaceAll('\t', ' ').replaceAll('\n', ' ');
-    final info = widget.pack.info;
-    final buf = StringBuffer()
-      ..writeln(
-        '# edition=${info.id}\tlicence=${info.licence.id}\tgroup_by=${agg.groupBy}\ttotal=${agg.totalMatches}',
-      )
-      ..writeln('value\tcount');
-    for (final e in agg.counts.entries) {
-      buf.writeln('${clean(e.key)}\t${e.value}');
-    }
-    return buf.toString();
+  String _aggregationDelimited(GraphAggregation agg, {required bool csv}) {
+    Json source(PackInfo info) => {
+      'id': info.id,
+      'licence': info.licence.id,
+      'attribution': info.attribution,
+    };
+    return formatGraphAggregationDelimited({
+      'source': source(widget.pack.info),
+      if (_activeOverlays.isNotEmpty)
+        'overlays': [for (final overlay in _activeOverlays) source(overlay.info)],
+      ...agg.toJson(),
+    }, csv: csv);
   }
 
   @override
@@ -543,6 +579,47 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                 ],
                 onChanged: _setGroupBy,
               ),
+            if (_parsedQuery != null && _groupBy != null && _parsedQuery!.atomCount > 1)
+              DropdownButton<int>(
+                value: _groupAtom.clamp(0, _parsedQuery!.atomCount - 1),
+                items: [
+                  for (var i = 0; i < _parsedQuery!.atomCount; i++)
+                    DropdownMenuItem<int>(value: i, child: Text('Group atom #${i + 1}')),
+                ],
+                onChanged: (idx) {
+                  if (idx == null) return;
+                  setState(() {
+                    _groupAtom = idx;
+                    _aggregation = _computeAggregation(_parsedQuery);
+                  });
+                },
+              ),
+            if (_parsedQuery != null && _groupBy != null)
+              DropdownButton<String?>(
+                value: _crossBy,
+                hint: const Text('Cross by…'),
+                items: [
+                  const DropdownMenuItem<String?>(value: null, child: Text('No cross-tab')),
+                  for (final cName in groupChoices)
+                    DropdownMenuItem<String?>(value: cName, child: Text('Cross: $cName')),
+                ],
+                onChanged: _setCrossBy,
+              ),
+            if (_parsedQuery != null && _crossBy != null && _parsedQuery!.atomCount > 1)
+              DropdownButton<int>(
+                value: _crossAtom.clamp(0, _parsedQuery!.atomCount - 1),
+                items: [
+                  for (var i = 0; i < _parsedQuery!.atomCount; i++)
+                    DropdownMenuItem<int>(value: i, child: Text('Cross atom #${i + 1}')),
+                ],
+                onChanged: (idx) {
+                  if (idx == null) return;
+                  setState(() {
+                    _crossAtom = idx;
+                    _aggregation = _computeAggregation(_parsedQuery);
+                  });
+                },
+              ),
             if (_graph.textFormats.length > 1)
               DropdownButton<String?>(
                 value: _textFormat,
@@ -568,30 +645,45 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        'Aggregation by ${agg.groupBy} (${agg.totalMatches} matches)',
+                        'Aggregation by ${agg.groupBy}'
+                        '${agg.crossBy == null ? '' : ' × ${agg.crossBy}'} '
+                        '(${agg.totalMatches} matches)',
                         style: textTheme.titleSmall,
                       ),
-                      const Spacer(),
                       TextButton.icon(
-                        onPressed: () =>
-                            Clipboard.setData(ClipboardData(text: _aggregationTsv(agg))),
+                        onPressed: () => Clipboard.setData(
+                          ClipboardData(text: _aggregationDelimited(agg, csv: false)),
+                        ),
                         icon: const Icon(Icons.copy, size: 18),
                         label: const Text('Copy counts TSV'),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => Clipboard.setData(
+                          ClipboardData(text: _aggregationDelimited(agg, csv: true)),
+                        ),
+                        icon: const Icon(Icons.grid_on, size: 18),
+                        label: const Text('Copy counts CSV'),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final e in agg.counts.entries.take(20))
-                        Chip(label: Text('${e.key}: ${e.value}')),
-                    ],
-                  ),
+                  if (agg.crossBy != null && agg.matrix != null)
+                    _buildAggregationMatrix(agg)
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final e in agg.counts.entries.take(20))
+                          Chip(label: Text('${e.key}: ${e.value}')),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -613,9 +705,33 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                     ].join(' · '),
                 ].join('  →  '),
               ),
-              subtitle: Text(
-                _graph.passageRefOf(m.nodes.first) ?? 'slot ${_graph.firstSlot(m.nodes.first)}',
-              ),
+              subtitle: m.nodes.length == 1
+                  ? Text(
+                      _graph.passageRefOf(m.nodes.first) ??
+                          'slot ${_graph.firstSlot(m.nodes.first)}',
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _graph.passageRefOf(m.nodes.first) ??
+                              'slot ${_graph.firstSlot(m.nodes.first)}',
+                        ),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            for (final n in m.nodes)
+                              ActionChip(
+                                visualDensity: VisualDensity.compact,
+                                label: Text('${_graph.nodeType(n)}#$n'),
+                                onPressed: () => setState(() => _inspectedNode = n),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
               onTap: () => setState(() => _inspectedNode = m.nodes.first),
               trailing: widget.onOpenRef != null && _graph.passageRefOf(m.nodes.first) != null
                   ? IconButton(
@@ -627,6 +743,47 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
             ),
           ),
       ],
+    );
+  }
+
+  Widget _buildAggregationMatrix(GraphAggregation agg) {
+    final matrix = agg.matrix!;
+    final colTotals = <String, int>{};
+    for (final row in matrix.values) {
+      for (final e in row.entries) {
+        colTotals[e.key] = (colTotals[e.key] ?? 0) + e.value;
+      }
+    }
+    final cols = colTotals.keys.toList()
+      ..sort((a, b) {
+        final cmp = (colTotals[b] ?? 0).compareTo(colTotals[a] ?? 0);
+        return cmp != 0 ? cmp : a.compareTo(b);
+      });
+    final shownCols = cols.take(10).toList();
+    final sortedRows = agg.counts.entries.toList()
+      ..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        headingRowHeight: 36,
+        dataRowMinHeight: 32,
+        dataRowMaxHeight: 40,
+        columns: [
+          DataColumn(label: Text('${agg.groupBy} \\ ${agg.crossBy}')),
+          for (final c in shownCols) DataColumn(numeric: true, label: Text(c)),
+          const DataColumn(numeric: true, label: Text('Total')),
+        ],
+        rows: [
+          for (final entry in sortedRows.take(15))
+            DataRow(
+              cells: [
+                DataCell(Text(entry.key)),
+                for (final c in shownCols) DataCell(Text('${matrix[entry.key]?[c] ?? 0}')),
+                DataCell(Text('${entry.value}')),
+              ],
+            ),
+        ],
+      ),
     );
   }
 

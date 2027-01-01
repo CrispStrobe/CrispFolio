@@ -110,6 +110,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
   CraigsZetaResult? _zetaResult;
   ImpostorsResult? _impostorsResult;
   BootstrapConsensusResult? _consensusResult;
+  bool _showGrammar = false;
+  String? _grammarRefId;
+  bool _grammarLoading = false;
+  GrammarProfileResult? _grammarResult;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
   late final KwicConcordanceResult? _kwicBase = widget.hits == null
@@ -607,6 +611,32 @@ class _StatisticsPageState extends State<StatisticsPage> {
         setState(() {
           _error = e;
           _authorshipLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeGrammar(Shelf shelf, List<PackInfo> others) async {
+    setState(() {
+      _grammarLoading = true;
+      _error = null;
+    });
+    try {
+      final refPacks = <Pack>[];
+      if (_grammarRefId != null && others.any((o) => o.id == _grammarRefId)) {
+        refPacks.add(await shelf.openTransient(_grammarRefId!));
+      }
+      if (!mounted) return;
+      final res = profileCorpusGrammar([_pack], referencePacks: refPacks);
+      setState(() {
+        _grammarResult = res;
+        _grammarLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _grammarLoading = false;
         });
       }
     }
@@ -1209,6 +1239,19 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           }
                         },
                       ),
+                    FilterChip(
+                      key: const ValueKey('stats-grammar-chip'),
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      label: const Text('Grammar'),
+                      selected: _showGrammar,
+                      onSelected: (v) {
+                        setState(() => _showGrammar = v);
+                        if (v && _grammarResult == null) {
+                          unawaited(_computeGrammar(ShelfScope.of(context), others));
+                        }
+                      },
+                    ),
                   ],
                 ),
                 if (_showTrends) ...[
@@ -1270,6 +1313,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_showAuthorship) ...[
                   const SizedBox(height: 12),
                   _buildAuthorshipCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showGrammar) ...[
+                  const SizedBox(height: 12),
+                  _buildGrammarCard(context, ShelfScope.of(context), others),
                 ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
@@ -2537,6 +2584,197 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       '(${c.wins}/${c.totalTrials}, mean dist ${c.meanDistance.toStringAsFixed(3)})',
                       style: theme.textTheme.bodySmall,
                     ),
+                  ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGrammarCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final res = _grammarResult;
+    return Card(
+      key: const ValueKey('stats-grammar-card'),
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Morphosyntactic & Dependency Grammar Profile',
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                if (res != null) ...[
+                  TextButton.icon(
+                    key: const ValueKey('stats-grammar-copy-csv'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toCsv())));
+                      shelf.notices.say('Copied grammar profile CSV');
+                    },
+                    icon: const Icon(Icons.copy_rounded, size: 15),
+                    label: const Text('CSV'),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('stats-grammar-copy-md'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toMarkdown())));
+                      shelf.notices.say('Copied grammar profile Markdown');
+                    },
+                    icon: const Icon(Icons.description_outlined, size: 15),
+                    label: const Text('Markdown'),
+                  ),
+                ],
+              ],
+            ),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Contrast syntax with:',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    label: const Text('None'),
+                    selected: _grammarRefId == null,
+                    onSelected: (_) {
+                      setState(() => _grammarRefId = null);
+                      unawaited(_computeGrammar(shelf, others));
+                    },
+                  ),
+                  for (final o in others.take(6))
+                    ChoiceChip(
+                      key: ValueKey('stats-grammar-ref-${o.id}'),
+                      visualDensity: VisualDensity.compact,
+                      label: Text(o.title, overflow: TextOverflow.ellipsis),
+                      selected: _grammarRefId == o.id,
+                      onSelected: (_) {
+                        setState(() => _grammarRefId = o.id);
+                        unawaited(_computeGrammar(shelf, others));
+                      },
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 10),
+            if (_grammarLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: LinearProgressIndicator(),
+              )
+            else if (res != null) ...[
+              Text(
+                'Coverage (${res.coverage.totalTokens} tokens): '
+                'POS ${(res.coverage.posCoverage * 100).toStringAsFixed(0)}% · '
+                'Morph ${(res.coverage.morphCoverage * 100).toStringAsFixed(0)}% · '
+                'Syntax ${(res.coverage.syntaxCoverage * 100).toStringAsFixed(0)}% · '
+                'Lemma ${(res.coverage.lemmaCoverage * 100).toStringAsFixed(0)}%',
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              if (res.warnings.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    res.warnings.join(' '),
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.tertiary),
+                  ),
+                ),
+              if (res.uposEntropyBits != null || res.morphBundleEntropyBits != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'H(UPOS) ${res.uposEntropyBits?.toStringAsFixed(2) ?? 'n/a'} bits · '
+                  'H(Morph) ${res.morphBundleEntropyBits?.toStringAsFixed(2) ?? 'n/a'} bits · '
+                  'Lexical density ${res.lexicalDensity != null ? '${(res.lexicalDensity! * 100).toStringAsFixed(1)}%' : 'n/a'} · '
+                  'Passive ${res.passiveVoiceRatio != null ? '${(res.passiveVoiceRatio! * 100).toStringAsFixed(1)}%' : 'n/a'}',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+              if (res.syntax case final syn?) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Dependency syntax (${syn.sentenceCount} sents, ${syn.arcCount} arcs): '
+                  'MDD ${syn.meanDependencyDistance.toStringAsFixed(2)} · '
+                  'NDD ${syn.normalizedDependencyDistance.toStringAsFixed(2)} · '
+                  'Depth ${syn.meanTreeDepth.toStringAsFixed(1)}/${syn.maxTreeDepth} · '
+                  'Head-initial ${(syn.headInitialRatio * 100).toStringAsFixed(0)}% · '
+                  'Subordination ${(syn.subordinationRatio * 100).toStringAsFixed(0)}%',
+                  style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                ),
+              ],
+              if (res.upos.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'UPOS: ${res.upos.take(8).map((u) => '${u.label} ${u.percent.toStringAsFixed(0)}%').join(' · ')}',
+                  style: theme.textTheme.labelSmall,
+                ),
+              ],
+              if (res.valencyFrames.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  'Top Verb Valency Frames',
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                for (final f in res.valencyFrames.take(6))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '[${f.frame}] · ${f.count} (${f.percentOfVerbs.toStringAsFixed(0)}%) — '
+                          '${f.topVerbs.take(4).map((v) => '${v.lemma}(${v.count})').join(', ')}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        if (f.examples.isNotEmpty)
+                          InkWell(
+                            onTap: () => unawaited(
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ReaderPage(
+                                    id: f.examples.first.packId,
+                                    ref: f.examples.first.ref,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              '${f.examples.first.packId} ${f.examples.first.ref}: ${f.examples.first.snippet}',
+                              style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+              if (res.contrasts.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  'Comparative Syntactic Keyness (vs. ${res.referencePackIds.join(', ')})',
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                for (final c in res.contrasts.take(6))
+                  Text(
+                    '[${c.channel}] ${c.feature}: G² ${c.logLikelihood >= 0 ? '+' : ''}${c.logLikelihood.toStringAsFixed(2)} · '
+                    'LogRatio ${c.logRatio.toStringAsFixed(2)} (${c.targetPer1000.toStringAsFixed(0)} vs. ${c.referencePer1000.toStringAsFixed(0)} /1k)',
+                    style: theme.textTheme.labelSmall,
                   ),
               ],
             ],

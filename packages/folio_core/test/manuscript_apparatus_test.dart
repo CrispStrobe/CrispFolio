@@ -336,6 +336,20 @@ void main() {
       final baseVsB = matrix.singleWhere((m) => m.witnessA == 'ms-base' && m.witnessB == 'ms-b');
       expect(baseVsB.substantiveDivergences, 1);
       expect(baseVsB.substantiveAgreement, 0.0);
+
+      final agTsv = exportWitnessAgreementTsv(matrix);
+      expect(
+        agTsv,
+        startsWith(
+          'witness_a\twitness_b\tshared_passages\texact\torthographic_only\t'
+          'substantive_divergences\tsubstantive_agreement\n',
+        ),
+      );
+      expect(agTsv, contains('ms-base\tms-d\t1\t0\t1\t0\t1.0000'));
+
+      final agMd = exportWitnessAgreementMarkdown(matrix);
+      expect(agMd, contains('# Witness Agreement Matrix'));
+      expect(agMd, contains('| `ms-base` | `ms-d` | 1 | 0 | 1 | 0 | 100.0% |'));
     },
   );
 }
