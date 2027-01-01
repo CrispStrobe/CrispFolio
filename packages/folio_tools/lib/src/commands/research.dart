@@ -197,7 +197,10 @@ Future<Json> _research(Library library, Json arguments) async {
     if (raw.containsKey('checks')) {
       final checks = _researchChecks(raw['checks'], tables);
       tables['checks'] = checks;
-      final failures = [for (final row in checks) if (row['passed'] == false) row['id']];
+      final failures = [
+        for (final row in checks)
+          if (row['passed'] == false) row['id'],
+      ];
       summary = {'total': checks.length, 'passed': checks.length - failures.length};
       if (format == 'verify' && failures.isNotEmpty) {
         throw UserError('Failed research checks: ${failures.join(', ')}');

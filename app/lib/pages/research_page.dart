@@ -487,15 +487,9 @@ class _ResearchPageState extends State<ResearchPage> {
       const SectionTitle('Results'),
       if (summary != null)
         Text(trMessage('Research checks passed · ${summary['passed']}/${summary['total']}')),
-      _choices(
-        'Table',
-        name,
-        {
-          for (final entry in _tables.entries)
-            entry.key: '${entry.key} · ${entry.value.length} rows',
-        },
-        _selectTable,
-      ),
+      _choices('Table', name, {
+        for (final entry in _tables.entries) entry.key: '${entry.key} · ${entry.value.length} rows',
+      }, _selectTable),
       Wrap(
         spacing: 8,
         children: [
