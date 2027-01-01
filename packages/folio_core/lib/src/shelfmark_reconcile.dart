@@ -444,7 +444,7 @@ String _compactId(String raw) => raw
 String _keyPart(String raw) => fold(raw, 'en').replaceAll(RegExp(r'[^a-z0-9]+'), '').trim();
 
 final _printPattern = RegExp(
-  r'^(?:(GW|ISTC|VD16|VD17|VD18|USTC|ESTC|STC|Wing|CSEL|CCSL|CCCM|MGH|PL|PG|Hain|HC)(?:\s*[:.,]\s*|\s+)([A-Za-z0-9./\- ]+)|(C|R)(?:\s*[:.,]\s*|\s+)(\d[A-Za-z0-9./\- ]*))$',
+  r'^(?:(GW|ISTC|VD16|VD17|VD18|USTC|ESTC|EDIT16|STC|Wing|CSEL|CCSL|CCCM|CSCO|GCS|MGH|SC|PO|PL|PG|BT|OCT|Hain|HC)(?:\s*[:.,]\s*|\s+)([A-Za-z0-9./\- ]+)|(C|R)(?:\s*[:.,]\s*|\s+)(\d[A-Za-z0-9./\- ]*))$',
   caseSensitive: false,
 );
 
@@ -816,6 +816,144 @@ final List<(RegExp, String)> _repoAliases = [
     ),
     'BJ',
   ),
+  // Austrian manuscripta.at monastic & university libraries, Swiss e-codices, and major European repositories.
+  (
+    RegExp(
+      r'(?:Klosterneuburg[,\s]+)?(?:Stiftsbibliothek\s+Klosterneuburg|Klosterneuburg[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Klosterneuburg\b)',
+      caseSensitive: false,
+    ),
+    'Klosterneuburg',
+  ),
+  (
+    RegExp(
+      r'(?:Melk[,\s]+)?(?:Stiftsbibliothek\s+Melk|Melk[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Melk\b)',
+      caseSensitive: false,
+    ),
+    'Melk',
+  ),
+  (
+    RegExp(
+      r'(?:Admont[,\s]+)?(?:Stiftsbibliothek\s+Admont|Admont[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Admont\b)',
+      caseSensitive: false,
+    ),
+    'Admont',
+  ),
+  (
+    RegExp(
+      r'(?:Kremsm[üu]nster[,\s]+)?(?:Stiftsbibliothek\s+Kremsm[üu]nster|Kremsm[üu]nster[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Kremsm[üu]nster\b)',
+      caseSensitive: false,
+    ),
+    'Kremsmünster',
+  ),
+  (
+    RegExp(
+      r'(?:Heiligenkreuz[,\s]+)?(?:Stiftsbibliothek\s+Heiligenkreuz|Heiligenkreuz[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Heiligenkreuz\b)',
+      caseSensitive: false,
+    ),
+    'Heiligenkreuz',
+  ),
+  (
+    RegExp(
+      r'(?:Zwettl[,\s]+)?(?:Stiftsbibliothek\s+Zwettl|Zwettl[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Zwettl\b)',
+      caseSensitive: false,
+    ),
+    'Zwettl',
+  ),
+  (
+    RegExp(
+      r'(?:Vorau[,\s]+)?(?:Stiftsbibliothek\s+Vorau|Vorau[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+Vorau\b)',
+      caseSensitive: false,
+    ),
+    'Vorau',
+  ),
+  (
+    RegExp(
+      r'(?:G[öo]ttweig[,\s]+)?(?:Stiftsbibliothek\s+G[öo]ttweig|G[öo]ttweig[,\s]+Stifts(?:bibliothek|bibl\.?)|\bStiB\s+G[öo]ttweig\b)',
+      caseSensitive: false,
+    ),
+    'Göttweig',
+  ),
+  (
+    RegExp(
+      r'(?:St\.?\s*Florian[,\s]+)?(?:Stiftsbibliothek\s+St\.?\s*Florian|St\.?\s*Florian[,\s]+Stifts(?:bibliothek|bibl\.?))',
+      caseSensitive: false,
+    ),
+    'StFlorian',
+  ),
+  (
+    RegExp(
+      r'(?:Graz[,\s]+)?(?:Universit[äa]tsbibliothek\s+Graz|UB\s+Graz)|Graz[,\s]+(?:Universit[äa]tsbibliothek|UB)\b',
+      caseSensitive: false,
+    ),
+    'Graz',
+  ),
+  (
+    RegExp(
+      r'(?:Innsbruck[,\s]+)?(?:ULB\s+Tirol|Universit[äa]ts-\s*und\s+Landesbibliothek\s+Tirol|UB\s+Innsbruck)|Innsbruck[,\s]+U(?:L)?B\b',
+      caseSensitive: false,
+    ),
+    'Innsbruck',
+  ),
+  (
+    RegExp(
+      r'(?:Salzburg[,\s]+)?(?:Erzabtei\s+St\.?\s*Peter|Stiftsbibliothek\s+St\.?\s*Peter|Salzburg[,\s]+St\.?\s*Peter)\b',
+      caseSensitive: false,
+    ),
+    'SalzburgStPeter',
+  ),
+  (
+    RegExp(
+      r'(?:Einsiedeln[,\s]+)?(?:Stiftsbibliothek\s+Einsiedeln|Einsiedeln[,\s]+Stifts(?:bibliothek|bibl\.?))',
+      caseSensitive: false,
+    ),
+    'Einsiedeln',
+  ),
+  (
+    RegExp(
+      r'(?:Engelberg[,\s]+)?(?:Stiftsbibliothek\s+Engelberg|Engelberg[,\s]+Stifts(?:bibliothek|bibl\.?))',
+      caseSensitive: false,
+    ),
+    'Engelberg',
+  ),
+  (
+    RegExp(r'(?:Bern[,\s]+)?(?:Burgerbibliothek(?:\s+Bern)?|\bBBB\b)', caseSensitive: false),
+    'Bern',
+  ),
+  (
+    RegExp(
+      r'(?:Z[üu]rich[,\s]+)?(?:Zentralbibliothek\s+Z[üu]rich|\bZB\s+Z[üu]rich\b)',
+      caseSensitive: false,
+    ),
+    'Zürich',
+  ),
+  (
+    RegExp(
+      r'(?:Bruxelles|Brussels|Br[üu]ssel)[,\s]+(?:KBR|Biblioth[èe]que\s+royale(?:\s+de\s+Belgique)?)\b|\bKBR\b',
+      caseSensitive: false,
+    ),
+    'KBR',
+  ),
+  (
+    RegExp(
+      r'(?:Leipzig[,\s]+)?(?:Universit[äa]tsbibliothek\s+Leipzig|UB\s+Leipzig)|Leipzig[,\s]+(?:Universit[äa]tsbibliothek|UB)\b',
+      caseSensitive: false,
+    ),
+    'Leipzig',
+  ),
+  (
+    RegExp(
+      r'(?:G[öo]ttingen[,\s]+)?(?:SUB\s+G[öo]ttingen|Nieders[äa]chsische\s+Staats-\s*und\s+Universit[äa]tsbibliothek)\b',
+      caseSensitive: false,
+    ),
+    'Göttingen',
+  ),
+  (
+    RegExp(
+      r'(?:Dresden[,\s]+)?(?:SLUB(?:\s+Dresden)?|S[äa]chsische\s+Landesbibliothek)\b',
+      caseSensitive: false,
+    ),
+    'SLUB',
+  ),
   (RegExp(r'\bM[üu]nchen\b|\bMunich\b', caseSensitive: false), 'BSB'),
   (RegExp(r'\bWien\b|\bVienna\b', caseSensitive: false), 'ÖNB'),
   (RegExp(r'\bParis\b', caseSensitive: false), 'BnF'),
@@ -825,6 +963,14 @@ final List<(RegExp, String)> _repoAliases = [
   (RegExp(r'\bAssisi\b', caseSensitive: false), 'Assisi'),
   (RegExp(r'\bBasel\b', caseSensitive: false), 'Basel'),
   (RegExp(r'\bHeidelberg\b', caseSensitive: false), 'Heidelberg'),
+  (RegExp(r'\bKlosterneuburg\b', caseSensitive: false), 'Klosterneuburg'),
+  (RegExp(r'\bMelk\b', caseSensitive: false), 'Melk'),
+  (RegExp(r'\bAdmont\b', caseSensitive: false), 'Admont'),
+  (RegExp(r'\bKremsm[üu]nster\b', caseSensitive: false), 'Kremsmünster'),
+  (RegExp(r'\bHeiligenkreuz\b', caseSensitive: false), 'Heiligenkreuz'),
+  (RegExp(r'\bZwettl\b', caseSensitive: false), 'Zwettl'),
+  (RegExp(r'\bVorau\b', caseSensitive: false), 'Vorau'),
+  (RegExp(r'\bEinsiedeln\b', caseSensitive: false), 'Einsiedeln'),
 ];
 
 final List<(RegExp, String, String)> _collectionAliases = [
@@ -832,12 +978,17 @@ final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Cgm\.?\s*', caseSensitive: false), 'Cgm', 'BSB'),
   (RegExp(r'^Cpg\.?\s*', caseSensitive: false), 'Cpg', 'Heidelberg'),
   (RegExp(r'^Cpl\.?\s*', caseSensitive: false), 'Cpl', 'Heidelberg'),
+  (RegExp(r'^CCl\.?\s*', caseSensitive: false), 'CCl', 'Klosterneuburg'),
   (RegExp(r'^(?:Chm\.?|Cod\.?\s*hebr\.?)\s*', caseSensitive: false), 'Cod. hebr.', ''),
   (RegExp(r'^Vat\.?\s*lat\.?\s*', caseSensitive: false), 'Vat. lat.', 'BAV'),
+  (RegExp(r'^Vat\.?\s*gr\.?\s*', caseSensitive: false), 'Vat. gr.', 'BAV'),
   (RegExp(r'^Vat\.?\s*ebr\.?\s*', caseSensitive: false), 'Vat. ebr.', 'BAV'),
+  (RegExp(r'^Urb\.?\s*lat\.?\s*', caseSensitive: false), 'Urb. lat.', 'BAV'),
   (RegExp(r'^Urb\.?\s*ebr\.?\s*', caseSensitive: false), 'Urb. ebr.', 'BAV'),
   (RegExp(r'^Barb\.?\s*lat\.?\s*', caseSensitive: false), 'Barb. lat.', 'BAV'),
   (RegExp(r'^Ott\.?\s*lat\.?\s*', caseSensitive: false), 'Ott. lat.', 'BAV'),
+  (RegExp(r'^Reg\.?\s*lat\.?\s*', caseSensitive: false), 'Reg. lat.', 'BAV'),
+  (RegExp(r'^Pal\.?\s*lat\.?\s*', caseSensitive: false), 'Pal. lat.', 'BAV'),
   (RegExp(r'^Cod\.?\s*Cus\.?\s*', caseSensitive: false), 'Cod. Cus.', 'Kues'),
   (RegExp(r'^Amplon\.?\s*', caseSensitive: false), 'Amplon.', 'Erfurt'),
   (RegExp(r'^De\s+Rossi\.?\s*', caseSensitive: false), 'De Rossi', 'Parma'),
@@ -853,24 +1004,31 @@ final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Marc\.?\s*gr\.?\s*', caseSensitive: false), 'Marc. gr.', 'Marciana'),
   (RegExp(r'^Marc\.?\s*lat\.?\s*', caseSensitive: false), 'Marc. lat.', 'Marciana'),
   (RegExp(r'^Ambros\.?\s*', caseSensitive: false), 'Ambros.', 'Ambrosiana'),
-  (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?|Heb\.?)\s*', caseSensitive: false), 'héb.', ''),
-  (RegExp(r'^(?:Ms\.?\s*)?germ\.?\s*', caseSensitive: false), 'germ.', ''),
-  (RegExp(r'^(?:Ms\.?\s*)?theol\.?\s*', caseSensitive: false), 'theol.', ''),
+  (RegExp(r'^suppl\.?\s*gr\.?\s*', caseSensitive: false), 'suppl. gr.', 'BnF'),
+  (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?|Heb\.?)\s+', caseSensitive: false), 'héb.', ''),
+  (RegExp(r'^(?:Ms\.?\s*)?germ\.?\s+', caseSensitive: false), 'germ.', ''),
+  (RegExp(r'^(?:Ms\.?\s*)?theol\.?\s+', caseSensitive: false), 'theol.', ''),
   (RegExp(r'^Neubauer\.?\s*', caseSensitive: false), 'Neubauer', 'Bodl'),
   (RegExp(r'^Opp\.?\s*', caseSensitive: false), 'Opp.', 'Bodl'),
   (RegExp(r'^Hunt\.?\s*', caseSensitive: false), 'Hunt.', 'Bodl'),
   (RegExp(r'^Mich\.?\s*', caseSensitive: false), 'Mich.', 'Bodl'),
   (RegExp(r'^Poc\.?\s*', caseSensitive: false), 'Poc.', 'Bodl'),
+  (RegExp(r'^Laud(?:\s+Misc\.?|\s+Lat\.?|\s+Or\.?)?\s*', caseSensitive: false), 'Laud', 'Bodl'),
+  (RegExp(r'^Digby\.?\s*', caseSensitive: false), 'Digby', 'Bodl'),
+  (RegExp(r'^Canon\.?\s*', caseSensitive: false), 'Canon.', 'Bodl'),
   (RegExp(r'^Scal\.?\s*', caseSensitive: false), 'Scal.', 'Leiden'),
   (RegExp(r'^Warn\.?\s*', caseSensitive: false), 'Warn.', 'Leiden'),
   (RegExp(r'^Harley\.?\s*', caseSensitive: false), 'Harley', 'BL'),
-  (RegExp(r'^Cod\.?\s*', caseSensitive: false), 'Cod.', ''),
-  (RegExp(r'^lat\.?\s*', caseSensitive: false), 'lat.', ''),
-  (RegExp(r'^gr\.?\s*', caseSensitive: false), 'gr.', ''),
-  (RegExp(r'^Or\.?\s*', caseSensitive: false), 'Or.', ''),
-  (RegExp(r'^Add\.?\s*', caseSensitive: false), 'Add.', ''),
-  (RegExp(r'^Ms\.?\s*lat\.?\s*', caseSensitive: false), 'lat.', ''),
-  (RegExp(r'^Ms\.?\s*', caseSensitive: false), 'Ms.', ''),
+  (RegExp(r'^Cod(?:\.\s*|\s+)', caseSensitive: false), 'Cod.', ''),
+  (RegExp(r'^lat(?:\.\s*|\s+)', caseSensitive: false), 'lat.', ''),
+  (RegExp(r'^gr(?:\.\s*|\s+)', caseSensitive: false), 'gr.', ''),
+  (RegExp(r'^fr(?:\.\s*|\s+)', caseSensitive: false), 'fr.', ''),
+  (RegExp(r'^ar(?:\.\s*|\s+)', caseSensitive: false), 'ar.', ''),
+  (RegExp(r'^syr(?:\.\s*|\s+)', caseSensitive: false), 'syr.', ''),
+  (RegExp(r'^Or(?:\.\s*|\s+)', caseSensitive: false), 'Or.', ''),
+  (RegExp(r'^Add(?:\.\s*|\s+)', caseSensitive: false), 'Add.', ''),
+  (RegExp(r'^Ms\.?\s*lat(?:\.\s*|\s+)', caseSensitive: false), 'lat.', ''),
+  (RegExp(r'^Ms(?:\.\s*|\s+)', caseSensitive: false), 'Ms.', ''),
 ];
 
 final _genericShelfmark = RegExp(

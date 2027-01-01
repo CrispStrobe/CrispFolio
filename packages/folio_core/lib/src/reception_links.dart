@@ -1665,6 +1665,169 @@ const List<ReceptionLink> pilotReceptionLinks = [
     citation:
         'Mose ben Maimon, Führer der Unschlüssigen, trans. Adolf Weiss (Meiner, Leipzig, 1923–1924)',
   ),
+  ReceptionLink(
+    id: 'plato-timaeus->alcinous-didaskalikos-compendium',
+    sourceWorkId: 'work:plato/timaeus',
+    targetWorkId: 'work:alcinous/didaskalikos',
+    relation: ReceptionRelationKind.commentary,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'grc',
+    agent: 'Alcinous',
+    date: '2nd c. CE',
+    sourceRef: 'Tim. 27d–52d',
+    targetRef: 'Didaskalikos 8–14',
+    evidence:
+        'Middle Platonic handbook systematically summarizing Plato’s Timaeus physics, Forms as thoughts of God, and three principles (God, Forms, matter).',
+    citation: 'Alcinous, The Handbook of Platonism, trans. John Dillon (Oxford, 1993)',
+  ),
+  ReceptionLink(
+    id: 'plato-republic->cicero-de-re-publica-reception',
+    sourceWorkId: 'work:plato/republic',
+    targetWorkId: 'work:cicero/de-re-publica',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Marcus Tullius Cicero',
+    date: '54–51 BCE',
+    sourceRef: 'Resp. IV–X',
+    targetRef: 'De re publica I–VI (Somnium Scipionis)',
+    evidence:
+        'Direct Roman political-philosophical transposition of Plato’s Republic culminating in the Dream of Scipio and Stoic-informed natural law (III.22).',
+    citation: 'Cicero, De re publica, ed. K. Ziegler (Teubner, 1969)',
+  ),
+  ReceptionLink(
+    id: 'cicero-de-re-publica->augustine-de-civitate-dei-reception',
+    sourceWorkId: 'work:cicero/de-re-publica',
+    targetWorkId: 'work:augustine/de-civitate-dei',
+    relation: ReceptionRelationKind.quotation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Augustine of Hippo',
+    date: '413–426',
+    sourceRef: 'De re publica II.42, III.22',
+    targetRef: 'De civitate Dei II.21, XIX.21–24',
+    evidence:
+        'Augustine preserves and critically debates Scipio’s definition of res publica and true justice from Cicero’s De re publica.',
+    citation: 'Augustine, De civitate Dei XIX.21 (CCSL 48)',
+  ),
+  ReceptionLink(
+    id: 'epicurus-menoeceus->seneca-epistulae-morales-reception',
+    sourceWorkId: 'work:epicurus/letter-to-menoeceus',
+    targetWorkId: 'work:seneca/epistulae-morales',
+    relation: ReceptionRelationKind.quotation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Lucius Annaeus Seneca',
+    date: 'c. 62–65 CE',
+    sourceRef: 'Ep. Men. 122–135',
+    targetRef: 'Epistulae morales 2–29',
+    evidence:
+        'Seneca systematically cites Epicurean maxims in the early Moral Letters while defending Stoic virtue as the sole intrinsic good.',
+    citation: 'Seneca, Ad Lucilium epistulae morales, ed. L. D. Reynolds (OCT, 1965)',
+  ),
+  ReceptionLink(
+    id: 'plotinus-enneads->ficino-theologia-platonica-reception',
+    sourceWorkId: 'work:plotinus/enneads',
+    targetWorkId: 'work:marsilio-ficino/theologia-platonica',
+    relation: ReceptionRelationKind.commentary,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Marsilio Ficino',
+    date: '1482',
+    sourceRef: 'Enn. IV.7, V.1',
+    targetRef: 'Theologia Platonica I–XVIII',
+    evidence:
+        'Ficino synthesizes Plotinus’s metaphysics of soul and intellect with Christian theology before publishing the first complete Latin Enneads (1492).',
+    citation:
+        'Marsilio Ficino, Platonic Theology, ed. J. Hankins & trans. M. J. B. Allen (I Tatti, 2001–2006)',
+  ),
+  ReceptionLink(
+    id: 'cusanus-docta-ignorantia->pico-oratio-reception',
+    sourceWorkId: 'work:nicholas-of-cusa/de-docta-ignorantia',
+    targetWorkId: 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Giovanni Pico della Mirandola',
+    date: '1486',
+    sourceRef: 'De docta ignorantia III.3',
+    targetRef: 'Oratio de hominis dignitate §§1–7',
+    evidence:
+        'Renaissance anthropology of the human being as microcosm and chameleon-like mediator draws on Cusanus’s contractum maximum and Platonic-Hermetic syncretism.',
+    citation:
+        'Giovanni Pico della Mirandola, Oration on the Dignity of Man, ed. F. Borghesi et al. (Cambridge, 2012)',
+  ),
+  ReceptionLink(
+    id: 'augustine-confessions->erasmus-de-libero-arbitrio-reception',
+    sourceWorkId: 'work:augustine/confessiones',
+    targetWorkId: 'work:erasmus/de-libero-arbitrio',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Desiderius Erasmus',
+    date: '1524',
+    sourceRef: 'Conf. VIII.8–10',
+    targetRef: 'De libero arbitrio diatribe',
+    evidence:
+        'Erasmus engages Patristic exegesis (Origen, Jerome, Augustine) to defend cooperative free choice against Luther’s necessitarian reading.',
+    citation: 'Desiderius Erasmus, De libero arbitrio διατριβή sive collatio (Basel, 1524)',
+  ),
+  ReceptionLink(
+    id: 'augustine-confessions->kant-religion-radical-evil',
+    sourceWorkId: 'work:augustine/confessiones',
+    targetWorkId: 'work:kant/religion-within-boundaries',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'de',
+    agent: 'Immanuel Kant',
+    date: '1793',
+    sourceRef: 'Conf. VII.3–5, VIII.5',
+    targetRef: 'Die Religion innerhalb der Grenzen der bloßen Vernunft I',
+    evidence:
+        'Kant critically reconstructs the Augustinian doctrine of original sin as a rational propensity to radical evil grounded in freedom of the will.',
+    citation: 'Immanuel Kant, Die Religion innerhalb der Grenzen der bloßen Vernunft (AA VI, 1793)',
+  ),
+  ReceptionLink(
+    id: 'rousseau-social-contract->hegel-philosophy-of-right-reception',
+    sourceWorkId: 'work:rousseau/social-contract',
+    targetWorkId: 'work:hegel/philosophy-of-right',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'fr',
+    targetLanguage: 'de',
+    agent: 'Georg Wilhelm Friedrich Hegel',
+    date: '1820',
+    sourceRef: 'Du contrat social I.6–8, II.3',
+    targetRef: 'Grundlinien der Philosophie des Rechts §§258, 273',
+    evidence:
+        'Hegel credits Rousseau with making the will the principle of the state while criticizing contractualism for conflating the general will with arbitrary common will.',
+    citation: 'G. W. F. Hegel, Grundlinien der Philosophie des Rechts §258 (Berlin, 1821)',
+  ),
+  ReceptionLink(
+    id: 'aristotle-de-int->frege-sinn-und-bedeutung-reception',
+    sourceWorkId: 'work:aristotle/de-interpretatione',
+    targetWorkId: 'work:gottlob-frege/uber-sinn-und-bedeutung',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'de',
+    agent: 'Gottlob Frege',
+    date: '1892',
+    sourceRef: 'De int. 1 16a3–18',
+    targetRef: 'Über Sinn und Bedeutung (ZfPhK 100)',
+    evidence:
+        'Frege replaces the classical Aristotelian-psychologistic sign–idea–thing triangle with an objective triad of sign, sense (Sinn), and reference (Bedeutung).',
+    citation:
+        'Gottlob Frege, “Über Sinn und Bedeutung”, Zeitschrift für Philosophie und philosophische Kritik 100 (1892), 25–50',
+  ),
 ];
 
 /// Terminological bridge across the languages of a work’s reception chain
@@ -2127,6 +2290,49 @@ class WorkRelationView {
 }
 
 final List<(RegExp, String)> _locusWorkPatterns = [
+  (
+    RegExp(r'\bEpistulae\s+morales\b|\bSeneca,\s*Ep\.', caseSensitive: false),
+    'work:seneca/epistulae-morales',
+  ),
+  (RegExp(r'\bDe\s+vita\s+beata\b', caseSensitive: false), 'work:seneca/de-vita-beata'),
+  (
+    RegExp(r'\bDidaskalikos\b|\bDidascalicus\b', caseSensitive: false),
+    'work:alcinous/didaskalikos',
+  ),
+  (
+    RegExp(r'\bTheologia\s+Platonica\b|\bPlatonic\s+Theology\b', caseSensitive: false),
+    'work:marsilio-ficino/theologia-platonica',
+  ),
+  (
+    RegExp(r'\bOratio\s+de\s+hominis\s+dignitate\b', caseSensitive: false),
+    'work:pico-della-mirandola/oratio-de-hominis-dignitate',
+  ),
+  (
+    RegExp(r'\bErasmus,\s*De\s+libero\s+arbitrio\b', caseSensitive: false),
+    'work:erasmus/de-libero-arbitrio',
+  ),
+  (RegExp(r'\bDe\s+re\s*publica\b', caseSensitive: false), 'work:cicero/de-re-publica'),
+  (
+    RegExp(
+      r'\bReligion\s+innerhalb\s+der\s+Grenzen\b|\bReligion\s+within\s+the\s+Boundaries\b',
+      caseSensitive: false,
+    ),
+    'work:kant/religion-within-boundaries',
+  ),
+  (
+    RegExp(
+      r'\bGrundlinien\s+der\s+Philosophie\s+des\s+Rechts\b|\bPhilosophy\s+of\s+Right\b',
+      caseSensitive: false,
+    ),
+    'work:hegel/philosophy-of-right',
+  ),
+  (
+    RegExp(
+      r'(?:^|[\s,(])[ÜU]ber\s+Sinn\s+und\s+Bedeutung\b|\bOn\s+Sense\s+and\s+Reference\b',
+      caseSensitive: false,
+    ),
+    'work:gottlob-frege/uber-sinn-und-bedeutung',
+  ),
   (
     RegExp(r'\bParmenides,\s*(?:DK|On\s+Nature|Peri\s+Physe)', caseSensitive: false),
     'work:parmenides/on-nature',

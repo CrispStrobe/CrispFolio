@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(88));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(125));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(95));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(135));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -200,6 +200,12 @@ void main() {
       expect(lookupScholarlyAuthor('भर्तृहरि')?.id, 'author:bhartrhari');
       expect(lookupScholarlyAuthor('रामानुज')?.id, 'author:ramanuja');
       expect(lookupScholarlyAuthor('إدموند هوسرل')?.id, 'author:edmund-husserl');
+      expect(lookupScholarlyAuthor('Χρύσιππος')?.id, 'author:chrysippus');
+      expect(lookupScholarlyAuthor('Ἀλκίνοος')?.id, 'author:alcinous');
+      expect(lookupScholarlyAuthor('Marsile Ficin')?.id, 'author:marsilio-ficino');
+      expect(lookupScholarlyAuthor('Jean Pic de la Mirandole')?.id, 'author:pico-della-mirandola');
+      expect(lookupScholarlyAuthor('غوتلوب فريغه')?.id, 'author:gottlob-frege');
+      expect(lookupScholarlyAuthor('Hans-Georg Gadamer')?.id, 'author:hans-georg-gadamer');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -227,6 +233,23 @@ void main() {
       expect(lookupScholarlyWork('वाक्यपदीय')?.id, 'work:bhartrhari/vakyapadiya');
       expect(lookupScholarlyWork('श्रीभाष्य')?.id, 'work:ramanuja/sribhashya');
       expect(lookupScholarlyWork('المستصفى')?.id, 'work:al-ghazali/al-mustasfa');
+      expect(lookupScholarlyWork('Διδασκαλικός')?.id, 'work:alcinous/didaskalikos');
+      expect(
+        lookupScholarlyWork('Theologia Platonica')?.id,
+        'work:marsilio-ficino/theologia-platonica',
+      );
+      expect(
+        lookupScholarlyWork('Oratio de hominis dignitate')?.id,
+        'work:pico-della-mirandola/oratio-de-hominis-dignitate',
+      );
+      expect(
+        lookupScholarlyWork('Über Sinn und Bedeutung')?.id,
+        'work:gottlob-frege/uber-sinn-und-bedeutung',
+      );
+      expect(
+        lookupScholarlyWork('Grundlinien der Philosophie des Rechts')?.id,
+        'work:hegel/philosophy-of-right',
+      );
 
       final authorsTsv = exportScholarlyAuthorsTsv(canonicalScholarlyAuthors);
       expect(
@@ -234,6 +257,7 @@ void main() {
         startsWith('author_id\tpreferred_name\tfloruit\taliases\tscript_variants\texternal_ids\n'),
       );
       expect(authorsTsv, contains('author:john-scottus-eriugena\tJohn Scottus Eriugena\t'));
+      expect(authorsTsv, contains('author:gottlob-frege\tGottlob Frege\t'));
 
       final worksTsv = exportScholarlyWorksTsv(canonicalScholarlyWorks);
       expect(
@@ -241,6 +265,7 @@ void main() {
         startsWith('work_id\tauthor_id\tpreferred_title\toriginal_language\ttitle_variants\n'),
       );
       expect(worksTsv, contains('work:bhartrhari/vakyapadiya\tauthor:bhartrhari\t'));
+      expect(worksTsv, contains('work:alcinous/didaskalikos\tauthor:alcinous\t'));
     },
   );
 }
