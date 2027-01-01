@@ -122,6 +122,24 @@ void main() {
       final hits = (searchRes['hits'] as List).cast<Json>();
       expect(hits.single['lemma'], 'ratio');
       expect(hits.single['senseCount'], 2);
+
+      final sensesCmd = commands.firstWhere((c) => c.name == 'lexicon-senses');
+      final senseRes = await sensesCmd(lib, {'query': 'judgment', 'limit': 10});
+      expect(senseRes['total'], 1);
+      final senseHits = (senseRes['hits'] as List).cast<Json>();
+      expect(senseHits.single['lemma'], 'ratio');
+      expect(senseHits.single['articleLabel'], '1. RATIO');
+      expect(senseHits.single['reviewStatus'], 'needs_review');
+      expect((senseHits.single['sense'] as Map)['id'], 'II');
+
+      final verbSense = await sensesCmd(lib, {'query': 'elect', 'pos': 'verb', 'limit': 10});
+      expect(verbSense['total'], 1);
+      final verbHits = (verbSense['hits'] as List).cast<Json>();
+      expect(verbHits.single['lemma'], 'creo');
+      expect((verbHits.single['sense'] as Map)['id'], '2');
+
+      final wrongPos = await sensesCmd(lib, {'query': 'elect', 'pos': 'noun', 'limit': 10});
+      expect(wrongPos['total'], 0);
     },
   );
 }

@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **300-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **320-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -172,10 +172,12 @@ Open **Authors** or a work’s **Dossier** to view incoming and outgoing recepti
 | `--relation` | *(all)* | `translation`, `commentary`, `gloss`, `abridgement`, `verseAdaptation`, `continuation`, `quotation`, `refutation`, or `reception` |
 | `--terms` | *(none)* | Philosophical concept query (or `yes`) to display equivalents across every language in the chain |
 | `--save_scope` | *(none)* | Save matching installed editions as a reusable named search scope |
+| `--format` | `text` | Output format: `text`, `tsv`, `graphml` (Gephi/Cytoscape), `dot` (Graphviz), or `json` |
 
 ```sh
 folio reception "Moreh Nevukhim"
 folio reception "work:aristotle/de-anima" --trace=yes --reviewed=yes --terms="active intellect"
+folio reception "work:aristotle/de-anima" --trace=yes --format=graphml > de_anima_reception.graphml
 folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-tradition
 ```
 
@@ -226,7 +228,7 @@ folio shelfmarks --references=@witnesses.tsv --conflicts_only=yes --format=markd
 ```
 
 ### Diplomatic transcription QA, expansion & page sync (`folio screen`, `folio expand`, `folio diplomatic`)
-CrispFolio **never overwrites your diplomatic transcription**. Instead, `folio expand` creates a separate, provenance-tagged `edition` layer (or linked expanded pack) while `folio diplomatic` keeps reversible character offsets synced to ALTO/PAGE or IIIF scan regions.
+CrispFolio **never overwrites your diplomatic transcription**. Instead, `folio expand` creates a separate, provenance-tagged `edition` layer (or linked expanded pack) while `folio diplomatic` keeps reversible character offsets synced to ALTO/PAGE or IIIF scan regions and exports verified side-by-side reports in `text`, `tsv`, `markdown`, or `json`.
 
 ```sh
 # 1. Screen a diplomatic text for long-s, ligatures, abbreviations, stray scripts, and spelling variants
@@ -235,8 +237,10 @@ folio screen ms-pack --variants=2
 # 2. Derive a normalized "edition" layer without touching the diplomatic base
 folio expand ms-pack --long_s=yes --ligatures=yes --abbreviations=@abbrev.tsv --spelling=@house_map.tsv
 
-# 3. Inspect synchronized diplomatic vs. normalized pages with offset verification
+# 3. Inspect or export synchronized diplomatic vs. normalized pages with offset verification
 folio diplomatic ms-pack --ref=f1r --rules=medieval --summary=yes
+folio diplomatic ms-pack --rules=medieval --format=tsv > diplomatic_sync.tsv
+folio diplomatic ms-pack --rules=medieval --format=markdown > diplomatic_sync.md
 ```
 
 ---

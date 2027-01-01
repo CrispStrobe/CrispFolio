@@ -2206,3 +2206,144 @@ String? resolveLocusWorkId(String locus) {
   }
   return lookupScholarlyWork(trimmed)?.id;
 }
+
+String _receptionTsvCell(String raw) =>
+    raw.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+String _receptionXmlEsc(String raw) => raw
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+
+String _receptionDotEsc(String raw) =>
+    raw.replaceAll(r'\', r'\\').replaceAll('"', r'\"').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes [links] from the `SCH-10` reception graph to UTF-8 TSV with
+/// canonical work IDs, languages, relation kind, review status, agent, date,
+/// evidence, and scholarly citation.
+String exportReceptionTsv(List<ReceptionLink> links) {
+  final out = StringBuffer(
+    'id\tsource_work_id\tsource_language\trelation\tstatus\ttarget_work_id\ttarget_language\t'
+    'agent\tdate\tsource_ref\ttarget_ref\tevidence\tcitation\n',
+  );
+  for (final l in links) {
+    out.writeln(
+      [
+        _receptionTsvCell(l.id),
+        _receptionTsvCell(l.sourceWorkId),
+        _receptionTsvCell(l.sourceLanguage),
+        _receptionTsvCell(l.relation.name),
+        _receptionTsvCell(l.status.name),
+        _receptionTsvCell(l.targetWorkId),
+        _receptionTsvCell(l.targetLanguage),
+        _receptionTsvCell(l.agent),
+        _receptionTsvCell(l.date),
+        _receptionTsvCell(l.sourceRef),
+        _receptionTsvCell(l.targetRef),
+        _receptionTsvCell(l.evidence),
+        _receptionTsvCell(l.citation),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Serializes [links] as a directed Gephi/Cytoscape GraphML network (`SCH-10`).
+String exportReceptionGraphMl(List<ReceptionLink> links) {
+  final nodes = <String, ({String label, String language})>{};
+  void ensureNode(String workId, String lang, String externalTitle) {
+    if (nodes.containsKey(workId)) return;
+    final rec = lookupScholarlyWork(workId);
+    final label = rec?.preferredTitle ?? (externalTitle.isNotEmpty ? externalTitle : workId);
+    final nodeLang = rec?.originalLanguage ?? lang;
+    nodes[workId] = (label: label, language: nodeLang);
+  }
+
+  for (final l in links) {
+    ensureNode(l.sourceWorkId, l.sourceLanguage, l.externalSourceTitle);
+    ensureNode(l.targetWorkId, l.targetLanguage, l.externalTargetTitle);
+  }
+
+  final out = StringBuffer()
+    ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+    ..writeln('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">')
+    ..writeln('  <key id="label" for="node" attr.name="label" attr.type="string"/>')
+    ..writeln('  <key id="language" for="node" attr.name="language" attr.type="string"/>')
+    ..writeln('  <key id="relation" for="edge" attr.name="relation" attr.type="string"/>')
+    ..writeln('  <key id="status" for="edge" attr.name="status" attr.type="string"/>')
+    ..writeln('  <key id="source_lang" for="edge" attr.name="source_language" attr.type="string"/>')
+    ..writeln('  <key id="target_lang" for="edge" attr.name="target_language" attr.type="string"/>')
+    ..writeln('  <key id="agent" for="edge" attr.name="agent" attr.type="string"/>')
+    ..writeln('  <key id="date" for="edge" attr.name="date" attr.type="string"/>')
+    ..writeln('  <key id="citation" for="edge" attr.name="citation" attr.type="string"/>')
+    ..writeln('  <graph id="reception_graph" edgedefault="directed">');
+  for (final entry in nodes.entries) {
+    out
+      ..writeln('    <node id="${_receptionXmlEsc(entry.key)}">')
+      ..writeln('      <data key="label">${_receptionXmlEsc(entry.value.label)}</data>')
+      ..writeln('      <data key="language">${_receptionXmlEsc(entry.value.language)}</data>')
+      ..writeln('    </node>');
+  }
+  for (final l in links) {
+    out
+      ..writeln(
+        '    <edge id="${_receptionXmlEsc(l.id)}" source="${_receptionXmlEsc(l.sourceWorkId)}" '
+        'target="${_receptionXmlEsc(l.targetWorkId)}">',
+      )
+      ..writeln('      <data key="relation">${_receptionXmlEsc(l.relation.name)}</data>')
+      ..writeln('      <data key="status">${_receptionXmlEsc(l.status.name)}</data>')
+      ..writeln('      <data key="source_lang">${_receptionXmlEsc(l.sourceLanguage)}</data>')
+      ..writeln('      <data key="target_lang">${_receptionXmlEsc(l.targetLanguage)}</data>');
+    if (l.agent.isNotEmpty) {
+      out.writeln('      <data key="agent">${_receptionXmlEsc(l.agent)}</data>');
+    }
+    if (l.date.isNotEmpty) {
+      out.writeln('      <data key="date">${_receptionXmlEsc(l.date)}</data>');
+    }
+    if (l.citation.isNotEmpty) {
+      out.writeln('      <data key="citation">${_receptionXmlEsc(l.citation)}</data>');
+    }
+    out.writeln('    </edge>');
+  }
+  out
+    ..writeln('  </graph>')
+    ..writeln('</graphml>');
+  return out.toString();
+}
+
+/// Serializes [links] as a directed Graphviz DOT graph (`SCH-10`).
+String exportReceptionDot(List<ReceptionLink> links) {
+  final nodes = <String, String>{};
+  void ensureNode(String workId, String externalTitle) {
+    if (nodes.containsKey(workId)) return;
+    final rec = lookupScholarlyWork(workId);
+    nodes[workId] = rec?.preferredTitle ?? (externalTitle.isNotEmpty ? externalTitle : workId);
+  }
+
+  for (final l in links) {
+    ensureNode(l.sourceWorkId, l.externalSourceTitle);
+    ensureNode(l.targetWorkId, l.externalTargetTitle);
+  }
+
+  final out = StringBuffer()
+    ..writeln('digraph reception_graph {')
+    ..writeln('  rankdir=LR;');
+  for (final entry in nodes.entries) {
+    out.writeln('  "${_receptionDotEsc(entry.key)}" [label="${_receptionDotEsc(entry.value)}"];');
+  }
+  for (final l in links) {
+    final edgeLabel = [
+      l.relation.name,
+      if (l.sourceLanguage != l.targetLanguage) '${l.sourceLanguage}→${l.targetLanguage}',
+      if (l.date.isNotEmpty) l.date,
+    ].join(' · ');
+    out.writeln(
+      '  "${_receptionDotEsc(l.sourceWorkId)}" -> "${_receptionDotEsc(l.targetWorkId)}" '
+      '[label="${_receptionDotEsc(edgeLabel)}"];',
+    );
+  }
+  out.writeln('}');
+  return out.toString();
+}

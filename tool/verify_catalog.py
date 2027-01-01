@@ -19,6 +19,7 @@ WITNESS_PREFIXES = (
     "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-",
     "neoplatonic.", "vn-independent-replacements.", "vn-spanish-wikisource.",
     "reformed-library-", "early-modern-tcp.", "creeds-and-councils.", "ref-transcriptions.", "zwingli-oll.",
+    "speculative-philosophy-",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "scholarly-etexts.", "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "medieval-tei-research.digiliblt-", "author-expansion.", "otzar-",
@@ -28,6 +29,7 @@ REVISION_FIRST = {"christian_commentaries", "christian_sermons", "scholarly_etex
 CHECK_LICENCE = HQ | DIGEST_FIRST | REVISION_FIRST | {
     "author_expansion", "otzar_etext_a", "otzar_etext_b", "otzar_dicta",
     "reformed_library_a", "reformed_library_b", "early_modern_tcp", "ref_transcriptions", "zwingli_oll",
+    "speculative_philosophy_a", "speculative_philosophy_b",
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
     "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
     "neoplatonic", "vn_independent_replacements", "vn_spanish_wikisource",
@@ -122,6 +124,11 @@ def audit(cache):
             # Mirror the SCTA importer’s explicit spelling conversion in
             # integrate_doctrina.scta_pins. Other licence names must match exactly.
             if key.startswith("scta.") and published == "public_domain":
+                published = "LicenseRef-Public-Domain"
+            if (
+                key.startswith("speculative-philosophy-a.")
+                and published == "BKV site statement (no formal licence); underlying edition public domain"
+            ):
                 published = "LicenseRef-Public-Domain"
             if not item or (digest and item["sha256"] != digest) or (licence and published != licence):
                 failures.append(f"{key} differs from {rev}/{path}")
