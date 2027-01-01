@@ -1581,5 +1581,190 @@
       "evidence": "Public-domain scans; Redhouse OCR parts mirrored as redhouse-ota-en (needs_review); Zenker extraction pending",
       "action": "Segment scripts/columns for Zenker; review Redhouse OCR candidates against print"
     }
-  ]
+  ],
+  "edition_level_witness_audit": {
+    "checked": "2027-01-01",
+    "sources_queried": [
+      "api.digitale-sammlungen.de/iiif/presentation/v2/*/manifest",
+      "archive.org/metadata/*",
+      "commons.wikimedia.org/w/api.php",
+      "sedra.bethmardutho.org"
+    ],
+    "witnesses": [
+      {
+        "id": "schleusner",
+        "work": "Schleusner, Novum Lexicon Graeco-Latinum in NT (1819) & Novus Thesaurus in LXX (1820-22)",
+        "direction": "grc->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/novusthesaurusp01mutzgoog (1822, NYPL/Google, NOT_IN_COPYRIGHT)"
+        ],
+        "held_witnesses": [
+          "https://archive.org/details/novumlexicongrae01schl (1819, UofT, IA rights=None)",
+          "https://archive.org/details/novumlexicongrae02schl (1819, UofT, IA rights=None)"
+        ],
+        "tier": "A (scan lead)",
+        "decision": "Independent OCR from NOT_IN_COPYRIGHT/PDM complete volume sets."
+      },
+      {
+        "id": "suicer",
+        "work": "Suicer, Thesaurus Ecclesiasticus e Patribus Graecis (2nd ed., Amsterdam 1728, 2 vols.)",
+        "direction": "grc->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/bub_gb_2Mc7CkgF7rsC (1728, BNC Florence, PDM 1.0)",
+          "https://archive.org/details/b3045783x_0002 (1728 vol. 2, Wellcome Library, PDM 1.0)"
+        ],
+        "held_witnesses": [],
+        "tier": "A (scan lead)",
+        "decision": "Verify complete vol. I + II A-Omega coverage under PDM 1.0 before OCR."
+      },
+      {
+        "id": "du-cange",
+        "work": "Du Cange, Glossarium Mediae et Infimae Latinitatis (Niort 1883-87) & Glossarium Graecitatis (1688/1793)",
+        "direction": "la->la/fr; grc->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/glossariummedia00welsgoog (1885, Oxford, NOT_IN_COPYRIGHT)",
+          "https://archive.org/details/glossariummedia00hensgoog (1883, NOT_IN_COPYRIGHT)",
+          "https://archive.org/details/bub_gb_aOhYAAAAcAAJ (1793 Greek glossary, BSB, PDM 1.0)"
+        ],
+        "held_witnesses": [
+          "http://ducange.enc.sorbonne.fr (XML CC BY-NC-ND 2.0 FR — ND excluded)",
+          "https://archive.org/details/Glossarium-mediae-et-infimae-latinitatis-vol-4-PHAIDRA_o_109008 (PHAIDRA Padova CC BY-NC-ND 4.0 — ND excluded)"
+        ],
+        "tier": "A (scan lead only; XML & PHAIDRA excluded)",
+        "decision": "Exclude all ND digital editions; pursue independent OCR from NOT_IN_COPYRIGHT/PDM scans."
+      },
+      {
+        "id": "forcellini",
+        "work": "Forcellini, Totius Latinitatis Lexicon (Padua 1771; 1816; 1831; 1858)",
+        "direction": "la->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/bub_gb_hgpLAAAAcAAJ (1771, PDM 1.0)",
+          "https://archive.org/details/bub_gb__Irk5r6Uj6cC (1816, BNC Rome, PDM 1.0)",
+          "https://archive.org/details/bub_gb_sKEv3_qD9cEC (1816, BNC Florence, PDM 1.0)",
+          "https://archive.org/details/bub_gb_yDw_AAAAcAAJ (1831, Lausanne, PDM 1.0)",
+          "https://archive.org/details/bub_gb_VeY-AAAAYAAJ (1858, NYPL, PDM 1.0)"
+        ],
+        "held_witnesses": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10496052/manifest (MDZ NoC-NC 1.0)",
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11936188/manifest (MDZ NoC-NC 1.0)"
+        ],
+        "tier": "A (PDM IA scan lead; MDZ NoC-NC links only)",
+        "decision": "Use PDM 1.0 IA scans; keep MDZ NoC-NC links external and hold 1940-41 reprint."
+      },
+      {
+        "id": "freytag",
+        "work": "Freytag, Lexicon Arabico-Latinum (Halle 1830-37, vols. I-IV & 1837 abridgment)",
+        "direction": "ar->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/bub_gb_4QRaHXuTzAUC (1837 abridgment, Naples, PDM 1.0)",
+          "https://archive.org/details/lexiconarabicol00freygoog (1837, Michigan, NOT_IN_COPYRIGHT)"
+        ],
+        "held_witnesses": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10521901/manifest (MDZ NoC-NC 1.0; same on bsb10521902/1903/1904)",
+          "https://archive.org/details/lexiconarabicola01freyuoft (UofT, IA rights=None)"
+        ],
+        "tier": "A (PDM/NIC IA scan lead; MDZ NoC-NC links only)",
+        "decision": "Use PDM/NIC IA scans for OCR; keep MDZ NoC-NC links external."
+      },
+      {
+        "id": "kazimirski",
+        "work": "Kazimirski, Dictionnaire arabe-français (Paris: Maisonneuve, 1860, vols. I-II)",
+        "direction": "ar->fr",
+        "cleared_scan_leads": [
+          "https://archive.org/details/dictionnairearab01bibeuoft (1860 vol. I, UofT, NOT_IN_COPYRIGHT)",
+          "https://archive.org/details/dictionnaireara01goog (1860 vol. I, Michigan, NOT_IN_COPYRIGHT)"
+        ],
+        "held_witnesses": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10571580/manifest (MDZ NoC-NC 1.0)",
+          "https://archive.org/details/dictionnairearab02bibe (1860 vol. II, Princeton, IA rights=None)"
+        ],
+        "tier": "A (vol. I NIC scan lead; verify vol. II PDM/NIC)",
+        "decision": "Locate explicit PDM/NIC vol. II witness before extraction; keep MDZ NoC-NC external."
+      },
+      {
+        "id": "vullers",
+        "work": "Vullers, Lexicon Persico-Latinum Etymologicum (Bonn 1855-64 + 1867 suppl.)",
+        "direction": "fa->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/ioannisaugustiv00vullgoog (1854/55, Michigan, NOT_IN_COPYRIGHT)"
+        ],
+        "held_witnesses": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522329/manifest (MDZ NoC-NC 1.0; same on bsb10522330)"
+        ],
+        "tier": "A (IA NIC scan lead; MDZ NoC-NC links only)",
+        "decision": "Verify complete vol. II and 1867 supplement under PDM/NIC before OCR."
+      },
+      {
+        "id": "steingass-comprehensive",
+        "work": "Steingass, A Comprehensive Persian-English Dictionary (London 1892)",
+        "direction": "fa->en",
+        "cleared_scan_leads": [
+          "https://archive.org/details/AComprehensivePersian-EnglishDictionary-FrancisJosephSteingass (IA PDM 1.0; confirm 1892 print pages)"
+        ],
+        "held_witnesses": [
+          "https://dsal.uchicago.edu/dictionaries/steingass/ (CC BY-NC-ND 2.0 — ND excluded)"
+        ],
+        "tier": "A (1892 PDM scan lead; DSAL excluded)",
+        "decision": "Do not copy DSAL CC BY-NC-ND data; use independent OCR of verified 1892 PD print."
+      },
+      {
+        "id": "payne-smith",
+        "work": "Payne Smith, Thesaurus Syriacus (1879-1901), Compendious Syriac Dictionary (1903), Supplement (1927)",
+        "direction": "syc->la/en",
+        "cleared_scan_leads": [
+          "https://commons.wikimedia.org/wiki/File:A_compendious_Syriac_Dictionary.pdf (1903, 40,818,926 B, Public domain)",
+          "https://archive.org/details/SupplementToTheThesaurusSyriacus (1927, Margoliouth d. 1933, publicdomain)"
+        ],
+        "tier_b_digital_leads": [
+          "https://sedra.bethmardutho.org/ (Beth Mardutho SEDRA, 35,892 lexemes citing Payne Smith 1879 & 1927, CC BY-NC 4.0 — Tier B opt-in only)"
+        ],
+        "held_witnesses": [
+          "https://archive.org/details/ACompendiousSyriacDictionarybasedOnR.PayneSmith-Vol011903Oxford (CC BY-NC-ND 3.0 — ND excluded)",
+          "https://archive.org/details/syriacusthesaur01paynuoft (UofT, IA rights=None; same on 02paynuoft)"
+        ],
+        "tier": "A (Commons 1903 & IA 1927 PDM scan leads) / B (SEDRA CC BY-NC 4.0)",
+        "decision": "Exclude ND IA upload; treat SEDRA strictly as Tier B opt-in; use Commons 1903 PDF for independent Tier A OCR."
+      },
+      {
+        "id": "brockelmann",
+        "work": "Brockelmann, Lexicon Syriacum (1st ed. Berlin 1895; 2nd ed. Halle 1928)",
+        "direction": "syc->la",
+        "cleared_scan_leads": [],
+        "held_witnesses": [
+          "https://archive.org/details/lexiconsyriacum00brocuoft (1895 UofT, IA rights=None)",
+          "https://archive.org/details/lexiconsyriacum00broc_0 (1928 UIUC, IA rights=None)",
+          "https://archive.org/details/32882013057610-lexiconsyriacum (1928 GWU Kiev, IA rights=None)"
+        ],
+        "tier": "Hold pending PDM/CC0 scan tag (print PD in US & EU/DE as of 2027-01-01; Brockelmann d. 1956)",
+        "decision": "Hold digital scan redistribution until an institutional PDM 1.0/CC0 scan is verified; exclude Sokoloff 2009 copyrighted English edition."
+      },
+      {
+        "id": "castell",
+        "work": "Castell, Lexicon Heptaglotton (London 1669, 2 vols.)",
+        "direction": "he/arc/syc/sam/gez/ar/fa->la",
+        "cleared_scan_leads": [],
+        "held_witnesses": [
+          "https://archive.org/details/LexiconHeptaglotton (CC BY-ND 3.0 — ND excluded)",
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11203033/manifest (MDZ NoC-NC 1.0; same on bsb11203034)",
+          "https://archive.org/details/bim_early-english-books-1475-1640_lexicon-heptaglotton-_castell-edmund_1669 (IA rights=None; microfilm show-through)"
+        ],
+        "tier": "Hold pending PDM 1.0/CC0 witness (ND & NoC-NC excluded)",
+        "decision": "Exclude CC BY-ND IA upload and MDZ NoC-NC scans; await explicit PDM 1.0 / CC0 high-res witness."
+      }
+    ]
+  },
+  "arabic_wordnet_v4_evaluation": {
+    "checked": "2027-01-01",
+    "receipt": "docs/benchmarks/awn4-msa-sense-audit.json",
+    "source_commit": "3d244b30a0e4a8807bc7509cac32342ad5a4e86d",
+    "xml_sha256": "bd24bee99026ecc773cf51f3dc58979d8424092a49dc80f90b938fb44d32a085",
+    "entries": 136041,
+    "senses": 184238,
+    "synsets": 120630,
+    "synsets_with_ili": 117414,
+    "withheld_synthetic_examples": 35483,
+    "xml_inline_ai_markers": 0,
+    "english_suffix_calque_synsets": 23,
+    "tier": "A (optional MSA semantic index only; AI definitions marked unreviewed, synthetic examples withheld, notices preserved)"
+  }
 }
