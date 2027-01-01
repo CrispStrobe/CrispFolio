@@ -170,6 +170,9 @@ void main() {
       'smith-hall-1871-ocr',
       'steingass-1884-ocr',
       'kazimirski-1860-ocr',
+      'sen-1841-ocr',
+      'barb-1886-ocr',
+      'wahrmund-1870-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');

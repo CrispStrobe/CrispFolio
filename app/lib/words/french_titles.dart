@@ -721,4 +721,16 @@ const frenchTitles = {
       'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
   'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
       'Francfort 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entrées',
+  'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)':
+      'Dictionnaire persan-anglais de Ramdhun Sen · 1841 (OCR en colonnes, à réviser)',
+  'Calcutta 1841 · IA PDM 1.0 fas+eng column OCR, 6,886 candidate entries':
+      'Calcutta 1841 · IA PDM 1.0 OCR fas+eng en colonnes, 6 886 entrées candidates',
+  'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)':
+      'Glossaire persan-allemand de Barb · 1886 (OCR en colonnes, à réviser)',
+  'Vienna 1886 · IA PDM 1.0 deu+frk column OCR, 2,139 candidate entries':
+      'Vienne 1886 · IA PDM 1.0 OCR deu+frk en colonnes, 2 139 entrées candidates',
+  'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)':
+      'Dictionnaire allemand-arabe de Wahrmund · 1870 (OCR en colonnes, à réviser)',
+  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
+      'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
 };

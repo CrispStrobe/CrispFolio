@@ -49,6 +49,8 @@ const _camenaWave4Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ee76751293c94a1b70d047a88e039b386bbcb6fc/packs';
 const _camenaWave5Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf/packs';
+const _multiscriptOcrPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1982,4 +1984,88 @@ final _camenaReusner1719 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave5Packs,
   madeSha256: '640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97',
+);
+
+final _sen1841Ocr = CatalogueEntry.made(
+  2.2,
+  () => PackInfo(
+    id: 'sen-1841-ocr',
+    title: 'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)',
+    author: 'Ramdhun Sen',
+    edition: 'Calcutta 1841 · IA PDM 1.0 fas+eng column OCR, 6,886 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ramdhun Sen, A Dictionary in Persian and English (Calcutta: Baptist Mission Press, '
+        '2nd ed. 1841). Internet Archive item bub_gb_3T1bAAAAQAAJ (Public Domain Mark 1.0). '
+        '2-column Tesseract fas+eng OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_3T1bAAAAQAAJ',
+    revision:
+        'Calcutta 1841 238-pp IA PDM 1.0 column OCR TEI SHA-256 0b51e1baaf71bf4eaed659f8c393d9dd0e70fa30449fef641429ea2d3be535d9',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 full-volume Persian-script -> English dictionary recovered via sharded 2-column Tesseract fas+eng OCR (58,204 Persian + 367,299 Latin chars across 238 pages, vs. 0 Persian chars in IA DjVu).',
+      '6,886 Persian-script candidate entries with 8,945 segmented senses (1,481 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/sen-1841-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: 'acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6',
+);
+
+final _barb1886Ocr = CatalogueEntry.made(
+  0.55,
+  () => PackInfo(
+    id: 'barb-1886-ocr',
+    title: 'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)',
+    author: 'Heinrich Alfred Barb',
+    edition: 'Vienna 1886 · IA PDM 1.0 deu+frk column OCR, 2,139 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Heinrich Alfred Barb, Persisch-deutsches Glossar zum Transcriptions-Lesebuch der '
+        'persischen Sprache (Vienna 1886). Internet Archive item bub_gb_2PlBAAAAYAAJ '
+        '(Public Domain Mark 1.0). 2-column Tesseract deu+frk OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_2PlBAAAAYAAJ',
+    revision:
+        'Vienna 1886 112-pp IA PDM 1.0 column OCR TEI SHA-256 62640616a29f2962ab1416febba557cd3fe7ee3067f4c9a7b916381503fdf4e0',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 romanized Persian -> German glossary recovered via 2-column Tesseract deu+frk OCR across all 112 pages.',
+      '2,139 candidate entries with 2,675 segmented senses (380 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/barb-1886-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: '2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930',
+);
+
+final _wahrmund1870Ocr = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'wahrmund-1870-ocr',
+    title: 'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition:
+        'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries',
+    language: 'de',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der deutschen und neu-arabischen Sprache, Band II: '
+        'Deutsch-neuarabischer Theil (Giessen: J. Ricker, 1870). Internet Archive item '
+        'bub_gb_-xJRAAAAcAAJ (Public Domain Mark 1.0). 2-column Tesseract frk+deu+ara OCR '
+        'candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_-xJRAAAAcAAJ',
+    revision:
+        'Giessen 1870 586-pp IA PDM 1.0 column OCR TEI SHA-256 01f351a5e3e92cf5abfb4ed0cade796add7fdb2a63490a753e33eb588cbf41e6',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 full-volume German -> Arabic dictionary recovered via sharded 2-column Tesseract frk+deu+ara OCR (158,283 Arabic + 711,545 German/Latin chars across 586 pages).',
+      '2,921 POS-tagged German -> Arabic candidate entries with 16,876 segmented senses (2,474 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/wahrmund-1870-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: '725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e',
 );

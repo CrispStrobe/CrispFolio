@@ -551,6 +551,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _dehkhodaFaEn,
   _steingass1892Ocr,
+  _sen1841Ocr,
+  _barb1886Ocr,
   _freeDictTurEng,
   _freeDictTurDeu,
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
@@ -608,6 +610,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       notes: const ['Many definitions were translated by a machine.'],
     ),
   ),
+  _wahrmund1870Ocr,
   CatalogueEntry.made(
     19,
     () => PackInfo(

@@ -252,6 +252,27 @@
           "sha256": "640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97"
         }
       ]
+    },
+    {
+      "revision": "64ca0a23f7f07a75927de608ebc64358ee5b0bed",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53141411620",
+      "files": [
+        {
+          "path": "packs/sen-1841-ocr.folio.gz",
+          "bytes": 2182094,
+          "sha256": "acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6"
+        },
+        {
+          "path": "packs/barb-1886-ocr.folio.gz",
+          "bytes": 547932,
+          "sha256": "2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930"
+        },
+        {
+          "path": "packs/wahrmund-1870-ocr.folio.gz",
+          "bytes": 3074301,
+          "sha256": "725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e"
+        }
+      ]
     }
   ]
 }
