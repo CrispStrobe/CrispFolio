@@ -9,7 +9,7 @@ Dart or CrispFolio runtime dependency), independently computes:
   4. Full 2x2 contingency signed Dunning G^2 and Hardie's Log Ratio (both positive & negative terms)
   5. Sparse Document-Feature Matrix cells (raw, per10k, smoothed TF-IDF)
   6. CoNLL-2018-compatible UD grammar metrics (alignment F1, UPOS, Lemma, UFeats, Morph micro-F1, UAS, LAS)
-     for both Latin and Ancient Greek held-out treebanks.
+     for both constructed Latin and Ancient Greek regression fixtures.
 
 Usage:
   python3 tool/verify_study12_baseline.py --print-reference

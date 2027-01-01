@@ -1448,6 +1448,37 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  bool _buildingReading = false;
+
+  Future<void> _openContinuous() async {
+    if (_buildingReading) return;
+    final source = _pack;
+    final shelf = _shelf!;
+    final p = _controller!.current.value;
+    final messenger = ScaffoldMessenger.of(context);
+    _buildingReading = true;
+    try {
+      final id = latinReadingId(source);
+      if (!shelf.has(id)) {
+        messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
+        final bytes = await compute(latinReadingFromBytes, source.bytes);
+        if (!mounted || !identical(source, _pack)) return;
+        if (!shelf.has(id)) await shelf.add(bytes);
+      }
+      final reading = await shelf.open(id);
+      if (!mounted || !identical(source, _pack)) return;
+      final link = reading.annotations
+          .where((a) => a.type == 'source-line' && a.data['ref'] == source.refs[p])
+          .firstOrNull;
+      final ref = link == null ? null : reading.refs[reading.passageOf(link.start)];
+      await openReader(context, id, ref: ref);
+    } catch (e) {
+      if (mounted) messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+    } finally {
+      _buildingReading = false;
+    }
+  }
+
   Future<void> _goTo() async {
     final target = await showGoToTarget(context, _pack, _controller!.current.value);
     if (target == null || !mounted) return;
@@ -1630,9 +1661,39 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     final compared = controller.comparedIn(view);
+    String? currentRef() {
+      final p = controller.detail?.pack == _pack
+          ? controller.detail!.passage
+          : controller.current.value;
+      return p >= 0 && p < _pack.refs.length ? _pack.refs[p] : null;
+    }
+
     void openStatistics() => unawaited(
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
+    void openCorpusGraph() {
+      final navigator = Navigator.of(context);
+      final forStore = storeBuild || shelf.forStore;
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => CorpusGraphPage(
+              forStore: forStore,
+              pack: _pack,
+              library: shelf.has(_pack.info.id) ? shelf : null,
+              service: !shelf.offlineOnly && shelf.service?.missing == null ? shelf.service : null,
+              initialRef: currentRef(),
+              onOpenRef: (ref) {
+                navigator.pop();
+                final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+                if (target != null) _jump(target);
+              },
+            ),
+          ),
+        ),
+      );
+    }
+
     void openCitations() => unawaited(
       Navigator.push(
         context,
@@ -1793,6 +1854,19 @@ class _ReaderState extends State<_Reader> {
         [
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
+          if (_pack.passageCount > 0 && hasLatinLines(_pack))
+            (
+              Icons.menu_book,
+              tr('Open continuous OCR (local copy)'),
+              () => unawaited(_openContinuous()),
+            ),
+          if (_info.id.contains('-reading-v1-') && _pack.annotations.isNotEmpty)
+            if (_pack.annotations.first.data['source'] case final id? when shelf.has(id))
+              (
+                Icons.view_list,
+                tr('Open original lines'),
+                () => unawaited(openReader(context, id, ref: _pack.refs[controller.current.value])),
+              ),
           (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
           if (_pack.hasLayer('lemma')) ...[
             (
@@ -1974,6 +2048,7 @@ class _ReaderState extends State<_Reader> {
         ],
         [
           (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
+          (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
@@ -2129,6 +2204,7 @@ class _ReaderState extends State<_Reader> {
                       context,
                       _info,
                       pack: _pack,
+                      currentRef: currentRef(),
                       onOpenRef: (ref) {
                         final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
                         if (target != null) _jump(target);

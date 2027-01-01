@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Preparing continuous OCR…": "Préparation du texte OCR continu…",
+  "Open continuous OCR (local copy)": "Ouvrir le texte OCR continu (copie locale)",
+  "Open original lines": "Ouvrir les lignes d’origine",
   "Copy translation": "Copier la traduction",
   "Copy word": "Copier le mot",
   "Copy reading": "Copier la lecture",
