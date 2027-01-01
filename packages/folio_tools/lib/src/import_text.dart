@@ -81,8 +81,19 @@ ImportResult importTextFabricZip(List<int> zipBytes, PackInfo info) {
 }
 
 /// The content of a user's file as text. TUSTEP's own files become the exchange
-/// format, and spreadsheets a table with tabs; everything else must be UTF-8.
+/// format, and spreadsheets a table with tabs; gzip-compressed `.gz` text files
+/// are decompressed automatically; everything else must be UTF-8.
 String readText(String name, List<int> bytes) {
+  if (bytes.length >= 2 &&
+      bytes[0] == 0x1f &&
+      bytes[1] == 0x8b &&
+      name.toLowerCase().endsWith('.gz')) {
+    try {
+      bytes = GZipDecoder().decodeBytes(bytes);
+    } on Exception {
+      throw UserError('$name is not a valid gzip archive.');
+    }
+  }
   if (isTustepFile(bytes)) return tustepExchange(Uint8List.fromList(bytes));
   if (isSpreadsheetFile(bytes)) return spreadsheetText(bytes);
   try {

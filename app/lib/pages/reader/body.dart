@@ -999,7 +999,10 @@ class _ReaderState extends State<_Reader> {
     final beside = target ?? _controller!.beside;
     if (beside == null) return;
     final shelf = _shelf!;
+    await shelf.hydrateStandoff(_pack, beside);
+    if (!mounted) return;
     final shared = [_pack, beside].every((p) => p.layerNames.contains('strong'));
+    final standoff = StandoffAlignment.of(_pack, beside);
     final active = ActiveAlignment.of(_pack, beside);
     var method = active.method ?? WordMatching.softmax;
     final current = _alignmentLabel(active);
@@ -1027,6 +1030,45 @@ class _ReaderState extends State<_Reader> {
                   Text('${_info.shownTitle} → ${beside.info.shownTitle}'),
                   Credit(tr('Current alignment · {0}', [current])),
                   if (active.corrected) Credit(tr('Your corrections take precedence.')),
+                  if (standoff != null)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      selected:
+                          active.source == AlignmentSource.standoffEditorial ||
+                          active.source == AlignmentSource.standoffAutomatic,
+                      leading: Icon(
+                        standoff.isEditorial ? Icons.verified_outlined : Icons.auto_awesome,
+                        size: 20,
+                      ),
+                      title: Text(
+                        standoff.isEditorial
+                            ? tr('Stand-off editorial alignment')
+                            : tr('Stand-off automatic alignment (unverified)'),
+                      ),
+                      subtitle: Text(
+                        [
+                          if (standoff.provenance.modelId.isNotEmpty) standoff.provenance.modelId,
+                          if (standoff.hasParagraphUnits) tr('Passages'),
+                          if (standoff.hasSentenceUnits) tr('Sentences'),
+                          if (standoff.hasWordLinks) tr('Words'),
+                        ].join(' · '),
+                      ),
+                      trailing: IconButton(
+                        tooltip: tr('Remove stand-off alignment'),
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        onPressed: () => Navigator.pop(context, 'standoff:remove'),
+                      ),
+                    ),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.upload_file_outlined, size: 20),
+                    title: Text(tr('Import stand-off alignment')),
+                    subtitle: Text(
+                      tr('Load a .align.json or .align.json.gz file without changing editions.'),
+                    ),
+                    onTap: () => Navigator.pop(context, 'standoff:import'),
+                  ),
+                  const Divider(),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     selected:
@@ -1109,12 +1151,56 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (choice == null || !mounted || !_controller!.compared.contains(beside)) return;
+    if (choice == 'standoff:import') {
+      await _importStandoffAlignment(beside);
+      return;
+    }
+    if (choice == 'standoff:remove') {
+      await shelf.removeStandoffAlignment(_info.id, beside.info.id);
+      if (!mounted) return;
+      _controller!.refreshStandoff();
+      shelf.notices.say(tr('Stand-off alignment removed.'));
+      return;
+    }
     await _linkWords(
       choice == 'statistical'
           ? null
           : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
       beside,
     );
+  }
+
+  Future<void> _importStandoffAlignment(Pack beside) async {
+    final shelf = _shelf!;
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(extensions: ['json', 'gz']),
+      ],
+    );
+    if (file == null || !mounted) return;
+    try {
+      final bytes = await file.readAsBytes();
+      final doc = decodeStandoffAlignmentBytes(bytes);
+      final hydrated = await shelf.importStandoffAlignment(doc);
+      if (!mounted) return;
+      if (hydrated) {
+        _controller!.refreshStandoff();
+        shelf.notices.say(tr('Stand-off alignment imported and active.'));
+      } else {
+        final pairMatches =
+            (doc.provenance.sourceEditionId == _info.id &&
+                doc.provenance.targetEditionId == beside.info.id) ||
+            (doc.provenance.sourceEditionId == beside.info.id &&
+                doc.provenance.targetEditionId == _info.id);
+        shelf.notices.say(
+          pairMatches
+              ? tr('Stand-off alignment saved, but edition revisions do not match.')
+              : tr('Stand-off alignment saved for another edition pair.'),
+        );
+      }
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
   }
 
   /// Links the words of the translation beside, better with a [model].

@@ -462,6 +462,8 @@ class ReaderController extends ChangeNotifier {
     }
     // Whoever chooses a text wants to see it.
     if (save && viewFor(roomy: roomy) == ReadingView.text) shelf.views.remove(info.id);
+    await shelf.hydrateStandoff(_pack, other);
+    if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       shelf.beside.remove(info.id);
       if (info.references != 'bible') return BesideNeedsMatching(other.info);
@@ -565,10 +567,13 @@ class ReaderController extends ChangeNotifier {
       if ((other.info.references == 'commentary' && info.references == 'bible') ||
           (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
-      } else if (_fitsBeside(other)) {
-        others.add(other);
       } else {
-        incompatible.add(other.info);
+        await shelf.hydrateStandoff(_pack, other);
+        if (_fitsBeside(other)) {
+          others.add(other);
+        } else {
+          incompatible.add(other.info);
+        }
       }
     }
     if (_closed) return const CompareResult();
@@ -641,6 +646,8 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
+    await shelf.hydrateStandoff(_pack, other);
+    if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       return info.references != 'bible'
           ? BesideNeedsMatching(other.info)
@@ -658,6 +665,15 @@ class ReaderController extends ChangeNotifier {
   /// Compatibility alias for [toggleColumn].
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) =>
       toggleColumn(id, roomy: roomy);
+
+  /// Refreshes layout and word-link caches after a stand-off alignment is
+  /// imported or removed while reading.
+  void refreshStandoff() {
+    _counterpartsDetail = null;
+    _counterpartsBeside = null;
+    _counterpartsPack = null;
+    _notifyLayout();
+  }
 
   /// Refresh only the column whose word links changed. Never resurrect an
   /// edition removed while the aligner or the shelf was busy.

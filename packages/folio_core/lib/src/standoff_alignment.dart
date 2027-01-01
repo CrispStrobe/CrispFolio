@@ -437,3 +437,190 @@ class StandoffAlignment {
     return byPassage;
   }
 }
+
+final _safeStandoffSegment = RegExp(r'^[A-Za-z0-9._:-]+$');
+final _safeStandoffPairKeyPattern = RegExp(r'^[A-Za-z0-9._-]+__[A-Za-z0-9._-]+$');
+
+/// Whether [editionId] is a valid, path-safe edition identifier for stand-off
+/// alignment persistence.
+bool isValidStandoffEditionId(String editionId) {
+  final id = editionId.trim();
+  if (id.isEmpty || id.length > 180) return false;
+  if (id == '.' || id == '..' || id.contains('..')) return false;
+  if (id.contains('/') || id.contains('\\') || id.contains('__')) return false;
+  return _safeStandoffSegment.hasMatch(id);
+}
+
+/// Canonical, order-independent, filesystem-safe pair key for storing a
+/// stand-off alignment between [editionA] and [editionB].
+///
+/// `(a, b)` and `(b, a)` always resolve to the exact same key because
+/// [StandoffAlignment] hydrates both directions from a single exchange file.
+String standoffPairKey(String editionA, String editionB) {
+  final a = editionA.trim();
+  final b = editionB.trim();
+  if (!isValidStandoffEditionId(a)) {
+    throw FormatException('Invalid stand-off alignment edition id "$editionA"');
+  }
+  if (!isValidStandoffEditionId(b)) {
+    throw FormatException('Invalid stand-off alignment edition id "$editionB"');
+  }
+  if (a == b) {
+    throw FormatException('Stand-off alignment requires two distinct editions ("$a")');
+  }
+  String sanitize(String id) => id.replaceAll(':', '_');
+  final first = a.compareTo(b) <= 0 ? sanitize(a) : sanitize(b);
+  final second = a.compareTo(b) <= 0 ? sanitize(b) : sanitize(a);
+  return '${first}__$second';
+}
+
+/// Whether [key] is a valid canonical stand-off pair key produced by
+/// [standoffPairKey].
+bool isValidStandoffPairKey(String key) =>
+    key.isNotEmpty &&
+    key.length <= 370 &&
+    !key.contains('..') &&
+    _safeStandoffPairKeyPattern.hasMatch(key);
+
+/// Structured provenance and unit-coverage summary of a stand-off
+/// [AlignmentExchangeDocument].
+class StandoffAlignmentSummary {
+  const StandoffAlignmentSummary({
+    required this.pairKey,
+    required this.sourceEditionId,
+    required this.targetEditionId,
+    required this.sourceLanguage,
+    required this.targetLanguage,
+    required this.sourceRevision,
+    required this.targetRevision,
+    required this.modelId,
+    required this.modelRevision,
+    required this.totalUnits,
+    required this.paragraphUnits,
+    required this.sentenceUnits,
+    required this.wordUnits,
+    required this.unalignedUnits,
+    required this.manyToManyUnits,
+    required this.editorialUnits,
+    required this.reviewedUnits,
+    required this.automaticUnits,
+    required this.isEditorial,
+  });
+
+  final String pairKey;
+  final String sourceEditionId;
+  final String targetEditionId;
+  final String sourceLanguage;
+  final String targetLanguage;
+  final String sourceRevision;
+  final String targetRevision;
+  final String modelId;
+  final String modelRevision;
+  final int totalUnits;
+  final int paragraphUnits;
+  final int sentenceUnits;
+  final int wordUnits;
+  final int unalignedUnits;
+  final int manyToManyUnits;
+  final int editorialUnits;
+  final int reviewedUnits;
+  final int automaticUnits;
+  final bool isEditorial;
+
+  String get methodLabel => isEditorial ? 'standoff-editorial' : 'standoff-automatic';
+
+  Map<String, Object?> toJson() => {
+    'pair_key': pairKey,
+    'source_edition_id': sourceEditionId,
+    'target_edition_id': targetEditionId,
+    if (sourceLanguage.isNotEmpty) 'source_language': sourceLanguage,
+    if (targetLanguage.isNotEmpty) 'target_language': targetLanguage,
+    if (sourceRevision.isNotEmpty) 'source_revision': sourceRevision,
+    if (targetRevision.isNotEmpty) 'target_revision': targetRevision,
+    if (modelId.isNotEmpty) 'model_id': modelId,
+    if (modelRevision.isNotEmpty) 'model_revision': modelRevision,
+    'method': methodLabel,
+    'is_editorial': isEditorial,
+    'total_units': totalUnits,
+    'paragraph_units': paragraphUnits,
+    'sentence_units': sentenceUnits,
+    'word_units': wordUnits,
+    'unaligned_units': unalignedUnits,
+    'many_to_many_units': manyToManyUnits,
+    'editorial_units': editorialUnits,
+    'reviewed_units': reviewedUnits,
+    'automatic_units': automaticUnits,
+  };
+}
+
+/// Computes a provenance and granularity breakdown for [doc].
+StandoffAlignmentSummary summarizeStandoffAlignment(AlignmentExchangeDocument doc) {
+  final prov = doc.provenance;
+  var paragraphs = 0;
+  var sentences = 0;
+  var words = 0;
+  var unaligned = 0;
+  var manyToMany = 0;
+  var editorial = 0;
+  var reviewed = 0;
+  var automatic = 0;
+  var anyAligned = false;
+  var allEditorial = true;
+
+  for (final u in doc.units) {
+    switch (u.granularity) {
+      case AlignmentGranularity.paragraph:
+        paragraphs++;
+      case AlignmentGranularity.sentence:
+        sentences++;
+      case AlignmentGranularity.word:
+        words++;
+    }
+    if (u.isUnaligned) unaligned++;
+    if (u.isManyToMany) manyToMany++;
+    if (u.editedByReader || u.origin == AlignmentLinkOrigin.reviewed) {
+      reviewed++;
+    } else if (u.origin == AlignmentLinkOrigin.editorial) {
+      editorial++;
+    } else {
+      automatic++;
+    }
+    if (!u.isUnaligned) {
+      anyAligned = true;
+      if (!u.editedByReader &&
+          u.origin != AlignmentLinkOrigin.editorial &&
+          u.origin != AlignmentLinkOrigin.reviewed) {
+        allEditorial = false;
+      }
+    }
+  }
+
+  final key =
+      isValidStandoffEditionId(prov.sourceEditionId) &&
+          isValidStandoffEditionId(prov.targetEditionId) &&
+          prov.sourceEditionId != prov.targetEditionId
+      ? standoffPairKey(prov.sourceEditionId, prov.targetEditionId)
+      : '';
+
+  return StandoffAlignmentSummary(
+    pairKey: key,
+    sourceEditionId: prov.sourceEditionId,
+    targetEditionId: prov.targetEditionId,
+    sourceLanguage: prov.sourceLanguage,
+    targetLanguage: prov.targetLanguage,
+    sourceRevision: prov.sourceRevision,
+    targetRevision: prov.targetRevision,
+    modelId: prov.modelId,
+    modelRevision: prov.modelRevision,
+    totalUnits: doc.units.length,
+    paragraphUnits: paragraphs,
+    sentenceUnits: sentences,
+    wordUnits: words,
+    unalignedUnits: unaligned,
+    manyToManyUnits: manyToMany,
+    editorialUnits: editorial,
+    reviewedUnits: reviewed,
+    automaticUnits: automatic,
+    isEditorial: anyAligned && allEditorial,
+  );
+}

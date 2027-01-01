@@ -31,6 +31,7 @@ Future<Json> _read(Library library, Json a) async {
     final String id => await library.open(id),
     _ => null,
   };
+  final standoff = other == null ? null : await hydrateStandoffAlignment(library, pack, other);
   if (other != null && found.every((p) => partBeside(pack, p, other).isEmpty)) {
     throw UserError(
       '"${other.info.id}" has nothing that corresponds to this place. If it is a translation that '
@@ -49,7 +50,10 @@ Future<Json> _read(Library library, Json a) async {
       'notes_from': notesFrom,
     if (other != null) ...{
       'beside': _source(other.info),
-      if (registeredEditorialAlignment(pack, other) != null) 'beside_alignment': 'chapter-estimate',
+      if (standoff != null)
+        'beside_alignment': standoff.methodLabel
+      else if (registeredEditorialAlignment(pack, other) != null)
+        'beside_alignment': 'chapter-estimate',
       // Terminals do not agree on where a line from right to left begins.
       'view': pack.info.rightToLeft || other.info.rightToLeft ? 'lines' : view,
     },

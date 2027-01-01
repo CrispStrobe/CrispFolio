@@ -23,7 +23,11 @@ class _ReopenPanes extends StatelessWidget {
     }
     return FutureBuilder<Pack>(
       key: ValueKey(targetId),
-      future: shelf.open(targetId),
+      future: () async {
+        final target = await shelf.open(targetId);
+        await shelf.hydrateStandoff(source, target);
+        return target;
+      }(),
       builder: (context, snapshot) {
         final target = snapshot.data;
         if (target == null) {
@@ -102,6 +106,15 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
   int _driver = 0;
   String? _notice;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(ShelfScope.read(context).hydrateStandoff(widget.source, widget.target));
+    });
+  }
+
   bool get _syncActive => _locked && !_tempIndependent;
 
   void _setLocked(bool value) {
@@ -167,6 +180,10 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
       return;
     }
     _notice = switch (hit.method) {
+      'standoff-editorial' => tr('Synchronized by stand-off editorial alignment.'),
+      'standoff-automatic' => tr(
+        'Synchronized by automatic stand-off alignment. Not independently verified.',
+      ),
       'word' => tr('Synchronized by stored word link. Not independently verified.'),
       'saved' => tr('Synchronized by saved passage link.'),
       'refined' || 'sentence' => tr('Synchronized by proposed sentence match.'),

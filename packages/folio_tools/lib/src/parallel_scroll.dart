@@ -98,6 +98,22 @@ class ParallelScrollIndex {
     if (saved.isNotEmpty) {
       return saved.length == 1 ? (passage: saved.single, token: null, method: 'saved') : null;
     }
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      if (token != null) {
+        final targetToken = standoff.targetTokenFor(source, token, target);
+        if (targetToken != null && permitted(targetToken)) {
+          return word(targetToken, standoff.methodLabel);
+        }
+      }
+      final stretches = standoff.partBesideFor(source, passage, target);
+      if (stretches != null && stretches.isNotEmpty) {
+        final t = stretches.first.from;
+        if (permitted(t)) {
+          return (passage: target.passageOf(t), token: null, method: standoff.methodLabel);
+        }
+      }
+      return null;
+    }
     if (_index.usesEditorialAddresses && address == null) return null;
     if (_registered && chapter == null) return null;
     if (token != null) {

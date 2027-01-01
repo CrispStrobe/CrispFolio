@@ -1105,6 +1105,13 @@ const frenchMessages = {
       'aucun objet JSON valide trouvé dans la réponse du modèle',
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} n’est pas en UTF-8. Enregistrez-le ou exportez-le en UTF-8.',
+  '{0} is not a valid gzip archive.': '{0} n’est pas une archive gzip valide.',
+  'Unsafe stand-off alignment pair key "{0}"':
+      'Clé de paire d’alignement externe non sécurisée « {0} »',
+  'Stand-off alignment input is empty.': 'L’entrée d’alignement externe est vide.',
+  'Invalid stand-off alignment payload: expected JSON or gzipped .align.json.gz bytes.': 'Données d’alignement externe invalides : JSON ou données compressées .align.json.gz attendues.',
+  'Stand-off alignment JSON must be an object.': 'Le JSON d’alignement externe doit être un objet.',
+  'Stand-off alignment provenance must name two distinct valid edition IDs (got "{0}" and "{1}").': 'La provenance de l’alignement externe doit indiquer deux identifiants d’édition distincts et valides (reçu « {0} » et « {1} »).',
   '{0} is an archive of a kind we do not know': '{0} est une archive d’un format inconnu',
   "Unsupported scan: {0}": "Format de scan non pris en charge : {0}",
   "Too many pages": "Trop de pages",

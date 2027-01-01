@@ -2531,4 +2531,22 @@ const french = {
   '{0} senses': '{0} sens',
   'Sense {0}': 'Sens {0}',
   'Open entry': 'Ouvrir l’entrée',
+  'Stand-off editorial alignment': 'Alignement éditorial externe',
+  'Stand-off automatic alignment (unverified)': 'Alignement automatique externe (non vérifié)',
+  'Stand-off automatic alignment ({0}, unverified)':
+      'Alignement automatique externe ({0}, non vérifié)',
+  'Synchronized by stand-off editorial alignment.': 'Synchronisé par alignement éditorial externe.',
+  'Synchronized by automatic stand-off alignment. Not independently verified.':
+      'Synchronisé par alignement automatique externe. Non vérifié indépendamment.',
+  'Sentences': 'Phrases',
+  'Remove stand-off alignment': 'Supprimer l’alignement externe',
+  'Import stand-off alignment': 'Importer un alignement externe',
+  'Load a .align.json or .align.json.gz file without changing editions.':
+      'Charger un fichier .align.json ou .align.json.gz sans modifier les éditions.',
+  'Stand-off alignment removed.': 'Alignement externe supprimé.',
+  'Stand-off alignment imported and active.': 'Alignement externe importé et actif.',
+  'Stand-off alignment saved, but edition revisions do not match.':
+      'Alignement externe enregistré, mais les révisions d’édition ne correspondent pas.',
+  'Stand-off alignment saved for another edition pair.':
+      'Alignement externe enregistré pour une autre paire d’éditions.',
 };
