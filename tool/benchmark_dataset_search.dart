@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
-import 'package:folio_import/src/translators.dart';
 
 /// Measures catalogue search on the actual current generated reader asset.
 /// This is a Dart VM baseline, not a mobile or browser latency claim.

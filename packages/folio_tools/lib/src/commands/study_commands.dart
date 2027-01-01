@@ -963,9 +963,11 @@ final List<Command> _studyCommands = [
         'glossary',
         'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
       ),
+      Param('progression', 'yes: compute binned conceptual progression across text'),
+      Param('bins', 'Number of progression bins (2–20, default 8)', type: 'integer', fallback: 8),
       Param(
         'format',
-        'Output format: text (default), tsv, json, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
+        'Output format: text (default), tsv, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
         fallback: 'text',
       ),
     ],
@@ -973,6 +975,30 @@ final List<Command> _studyCommands = [
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
+      if (r['graphml'] case final String gml) return gml.trimRight();
+      if (r['dot'] case final String dot) return dot.trimRight();
+      if (r['progression'] case final Map<Object?, Object?> prog) {
+        final series = (prog['series'] as List? ?? const []).cast<Map<Object?, Object?>>();
+        final labels = (prog['binLabels'] as List? ?? const []).cast<String>();
+        const bars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+        String spark(List<int> counts) {
+          final hi = counts.fold<int>(0, (a, b) => a > b ? a : b);
+          if (hi == 0) return List.filled(counts.length, '·').join();
+          return [
+            for (final c in counts)
+              c == 0 ? '·' : bars[((c * (bars.length - 1)) / hi).round().clamp(0, bars.length - 1)],
+          ].join();
+        }
+
+        return [
+          'Concept progression: ${prog['editionTitle']} (${prog['totalPassages']} passages, '
+              '${labels.length} bins: ${labels.isEmpty ? '' : '${labels.first} → ${labels.last}'})',
+          if (series.isEmpty) '  No registered philosophical concepts detected.',
+          for (final s in series)
+            '  ${spark((s['binCounts'] as List).cast<int>())}  ${s['totalPassages']}× '
+                '${s['label']} (${s['domain']})',
+        ].join('\n');
+      }
       if (r['profileComparison'] case final Map<Object?, Object?> cmp) {
         final shared = (cmp['shared'] as List? ?? const []).cast<Map<Object?, Object?>>();
         final pct = (((cmp['jaccardSimilarity'] as num? ?? 0) * 100)).toStringAsFixed(0);
@@ -1796,7 +1822,25 @@ Future<Json> _terms(Library library, Json a) async {
   final ref = (a['ref'] as String? ?? '').trim();
   final withId = (a['with'] as String? ?? '').trim();
   final profileWithId = (a['profile_with'] as String? ?? '').trim();
+  final progressionFlag = (a['progression'] as String? ?? '').trim().toLowerCase();
+  final bins = ((a['bins'] as num?)?.toInt() ?? 8).clamp(2, 20);
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (progressionFlag == 'yes' || progressionFlag == 'true' || progressionFlag == '1') {
+    if (textId.isEmpty) {
+      throw UserError(
+        'Concept progression needs a text ID: folio terms --text=<id> --progression=yes',
+      );
+    }
+    final pack = await library.open(textId);
+    final conceptIds = query.isEmpty ? null : [for (final c in concordance.lookup(query)) c.id];
+    final prog = concordance.conceptProgression(pack, bins: bins, conceptIds: conceptIds);
+    return {
+      'progression': prog.toJson(),
+      if (format == 'tsv') 'tsv': exportConceptProgressionTsv(prog),
+      if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(prog.toJson()),
+    };
+  }
 
   if (profileWithId.isNotEmpty) {
     if (textId.isEmpty) {
@@ -2000,6 +2044,24 @@ Future<Json> _terms(Library library, Json a) async {
   final noSubFilter = query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
   final exportCorpusTsv = corpusProfile != null && noSubFilter;
   final exportProfileTsv = !exportCorpusTsv && profile != null && noSubFilter;
+  if (format == 'graphml' || format == 'dot') {
+    final co = corpusProfile?.coOccurrences ?? profile?.coOccurrences;
+    if (co == null) {
+      throw UserError(
+        'Exporting a concept network requires a text or scope: folio terms --text=<id|all|scope:...> --format=$format',
+      );
+    }
+    final title = corpusProfile != null
+        ? (resolvedScope?.scope.name ?? textId)
+        : profile!.editionTitle;
+    return {
+      if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+      if (corpusProfile != null) 'corpusProfile': corpusProfile.toJson(),
+      if (profile != null) 'profile': profile.toJson(),
+      if (format == 'graphml') 'graphml': exportConceptNetworkGraphMl(co, title: title),
+      if (format == 'dot') 'dot': exportConceptNetworkDot(co, title: title),
+    };
+  }
   return {
     'concepts': concepts,
     'domains': concordance.domains,
