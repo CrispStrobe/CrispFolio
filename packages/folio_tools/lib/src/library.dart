@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'sidecar_manager.dart';
+import 'study_job_store.dart';
 
 /// The packs a user has. The app, the command line and the web each provide
 /// their own storage behind this interface.
@@ -87,22 +88,32 @@ Future<List<GraphOverlay>> overlaysFor(
 
 /// A library of packs already in memory.
 class MemoryLibrary
-    implements WritableLibrary, SearchScopeLibrary, GraphOverlayLibrary, SidecarIndexLibrary {
+    implements
+        WritableLibrary,
+        SearchScopeLibrary,
+        GraphOverlayLibrary,
+        SidecarIndexLibrary,
+        StudyJobLibrary {
   MemoryLibrary(
     Iterable<Pack> packs, {
     SearchScopeStore? searchScopes,
     Map<String, List<GraphOverlay>> overlays = const {},
     SidecarStore? sidecarStore,
+    StudyJobStore? studyJobStore,
   }) : _packs = {for (final p in packs) p.info.id: p},
        searchScopes = searchScopes ?? SearchScopeStore(),
        _overlays = {for (final e in overlays.entries) e.key: List<GraphOverlay>.of(e.value)},
-       sidecarStore = sidecarStore ?? MemorySidecarStore();
+       sidecarStore = sidecarStore ?? MemorySidecarStore(),
+       studyJobStore = studyJobStore ?? MemoryStudyJobStore();
 
   final Map<String, Pack> _packs;
   final Map<String, List<GraphOverlay>> _overlays;
 
   @override
   final SidecarStore sidecarStore;
+
+  @override
+  final StudyJobStore studyJobStore;
 
   @override
   final SearchScopeStore searchScopes;
