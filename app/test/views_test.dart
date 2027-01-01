@@ -343,7 +343,9 @@ void main() {
     expect(grcRect.left, greaterThan(laRect.right));
 
     // Technical metadata dialog opens from the (i) button in the AppBar.
-    await tester.tap(find.byTooltip('Technical metadata'));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.byTooltip('Technical metadata')),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Identifier'), findsOneWidget);
     expect(find.text('luther'), findsOneWidget);
