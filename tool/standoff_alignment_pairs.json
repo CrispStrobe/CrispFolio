@@ -341,5 +341,61 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg012.1st1k-grc1",
     "targetId": "tlg0018.tlg012.1st1k-eng1"
+  },
+  {
+    "id": "plotinus-ennead-1-grc-en",
+    "work": "Enneades, Ennead I",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-1-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-1-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-2-grc-en",
+    "work": "Enneades, Ennead II",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-2-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-2-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-3-grc-en",
+    "work": "Enneades, Ennead III",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-3-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-3-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-4-grc-en",
+    "work": "Enneades, Ennead IV",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-4-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-4-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-5-grc-en",
+    "work": "Enneades, Ennead V",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-5-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-5-mackenna-en"
+  },
+  {
+    "id": "spinoza-ethica-la-en",
+    "work": "Ethica",
+    "author": "Benedictus de Spinoza",
+    "sourceId": "speculative-philosophy-b.spinoza-ethica-la",
+    "targetId": "philosophy-translations.pg3800"
+  },
+  {
+    "id": "aquinas-posterior-analytics-la-en",
+    "work": "In libros Posteriorum analyticorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-en"
+  },
+  {
+    "id": "aquinas-de-caelo-la-en",
+    "work": "In libros De caelo et mundo expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-en"
   }
 ]

@@ -93,7 +93,8 @@ def clean_wikisource_html(raw_html: str) -> str:
         "references",
     ):
         h = _strip_div_class(h, cls)
-    h = re.sub(r"<(style|script|table|ol[^>]*class=\"[^\"]*references[^\"]*\")[^>]*>.*?</\1>", "", h, flags=re.S | re.I)
+    h = re.sub(r"<(style|script|table)[^>]*>.*?</\1>", "", h, flags=re.S | re.I)
+    h = re.sub(r'<ol[^>]*class="[^"]*references[^"]*"[^>]*>.*?</ol>', "", h, flags=re.S | re.I)
     h = re.sub(
         r'<span[^>]*class="[^"]*(?:pagenum|mw-editsection|ws-noexport|reference)[^"]*"[^>]*>.*?</span>',
         "",

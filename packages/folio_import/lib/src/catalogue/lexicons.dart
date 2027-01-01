@@ -350,6 +350,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
   _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _pape1864Ocr,
+  _bretschneider1840Ocr,
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
   _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
   _freeDictLatDeu,
