@@ -22,6 +22,8 @@ folio research --recipe=@docs/research/study.json > run.json
 folio research --recipe=@docs/research/study.json --table=pos > pos.csv
 folio research --recipe=@docs/research/study.json --format=methods > methods.txt
 folio research --recipe=@docs/research/study.json --format=recipe > pinned.json
+folio research --recipe=@docs/research/study.json --format=verify
+folio research --recipe=@docs/research/study.json --table=checks > checks.csv
 ```
 
 In the GUI import the same two files as CoNLL-U with language Latin. Open Statistics for the
@@ -49,6 +51,71 @@ on a reference count uses the reference editions and their filters. These links 
 nonzero whole-text counts for simple POS, XPOS, dependency and UD attribute values.
 Edit the generated command to change the 100-hit preview limit. In tables grouped by
 passage, select the reference to read the passage directly.
+
+## Verify expected results
+
+The sample ends with a `checks` table. It exercises twelve independently specified
+expectations about these four illustrative sentences. Select a check to inspect its
+source table and **View checks** to return. For example, A.1 has three nouns and a
+single passive. Among tokens with recorded voice, the target has one passive and
+two active forms. The reference has zero passive and three active forms. The resulting
+2×2 likelihood-ratio statistic is about 1.5876495. The direction is positive for
+passive voice and negative for active voice. This tests the arithmetic on a tiny
+example. It does not estimate annotation accuracy or establish a significant finding.
+
+To try a failure, change the expected `passive-count` from 1 to 2 in a copy and
+rerun it. The Reader shows 11/12 and lists both numbers. The regular JSON run still
+contains every result and a `check_summary`. `--format=verify` prints the summary
+on success and returns exit code 2 for missing checks, invalid recipes or failed
+expectations. Use the regular run or `--table=checks` to inspect all failures.
+
+Choose **Add row check** on an analysis table to enter an expected total. The
+editor adds it to the recipe. For a conditional count or a particular cell, edit
+the top-level `checks` array. This fragment uses the sample's table names.
+
+```json
+{
+  "checks": [
+    {"id": "passive", "table": "keyness", "where": {"value": "Pass"}, "column": "count", "equals": 1},
+    {"id": "no-closing-match", "table": "reuse", "where": {"target_ref": "B.1"}, "rows": 0}
+  ]
+}
+```
+
+- Give each check a unique simple ID and an existing table name. Supply 1–256
+  checks or omit the array. Only recipes with checks reserve the table name `checks`.
+- `where` compares all supplied fields exactly. `rows` counts matching returned rows,
+  after filtering, sampling and limits. It cannot establish absence outside those
+  results. For an empty table only an unfiltered count can pass.
+- `column` and `equals` require exactly one matching row. Missing or ambiguous
+  matches fail even when the expected value is null. An optional nonnegative
+  absolute `tolerance` applies to numbers before display rounding. Reviewer
+  `status` and `note` fields are excluded because they can change after retrieval.
+- Choose expected values from a separate annotation or calculation. Copying a
+  result back into the recipe only tests for change. Preserve pinned inputs, the
+  checks and the exact build with the study. A methods export includes the totals.
+
+### Replay the stored retrieval benchmark
+
+Run `python3 tool/research_rankings.py` from the repository root. This offline
+diagnostic re-scores the [saved rankings](benchmarks/passage-reuse.json) from
+`tool/benchmark_reuse.py` using only the Python standard library. It records
+the input digest. Each probe counts once, including repeated origins. The first
+acceptable source contributes its reciprocal rank, with zero for a miss at five.
+
+| Selected probes | Retrieval | Hits at 1 | Hits at 5 | MRR at 5 |
+| --- | --- | ---: | ---: | ---: |
+| Latin excerpts | Lexical | 5/7 | 6/7 | 0.743 |
+| Latin excerpts | Semantic | 6/7 | 6/7 | 0.857 |
+| Latin excerpts | Hybrid | 6/7 | 7/7 | 0.905 |
+| Constructed paraphrases | Lexical | 0/5 | 0/5 | 0.000 |
+| Constructed paraphrases | Semantic | 1/5 | 2/5 | 0.300 |
+| Constructed paraphrases | Hybrid | 1/5 | 2/5 | 0.300 |
+
+All three channels suggested candidates on both controls. These are stored
+prototype results. No new retrieval, model inference or attribution assessment
+takes place. Keep the smaller author-specific shortlist separate. Use independent
+held-out works for a new accuracy comparison.
 
 ## Take a table into the Workbench Console
 
