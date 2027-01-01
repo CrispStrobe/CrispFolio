@@ -2550,4 +2550,10 @@ const french = {
       'Alignement externe enregistré, mais les révisions d’édition ne correspondent pas.',
   'Stand-off alignment saved for another edition pair.':
       'Alignement externe enregistré pour une autre paire d’éditions.',
+  'Download published stand-off alignment': 'Télécharger l’alignement externe publié',
+  'Refresh published stand-off alignment': 'Actualiser l’alignement externe publié',
+  'No published stand-off alignment found for this pair.':
+      'Aucun alignement externe publié trouvé pour cette paire.',
+  'Published stand-off alignment downloaded and active.':
+      'Alignement externe publié téléchargé et actif.',
 };
