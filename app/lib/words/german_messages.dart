@@ -387,6 +387,10 @@ const germanMessages = {
   'Invalid Abbott-Smith dictionary': 'Ungültiges Abbott-Smith-Wörterbuch',
   'Dictionary verification failed: {0}': 'Prüfung des Wörterbuchs fehlgeschlagen: {0}',
   'Incomplete dictionary: {0}': 'Unvollständiges Wörterbuch: {0}',
+  'Missing TEI <body> in Elyot 1538 XML': 'TEI-<body> fehlt im Elyot-1538-XML',
+  'No dictionary entries found in Elyot 1538 XML':
+      'Keine Wörterbucheinträge im Elyot-1538-XML gefunden',
+  'No dictionary entries found in Perseus XML': 'Keine Wörterbucheinträge im Perseus-XML gefunden',
   "Unverified Dodson XML": "Die XML-Datei des Dodson-Wörterbuchs konnte nicht verifiziert werden.",
   "Incomplete Dodson entry: {0}": "Unvollständiger Eintrag im Dodson-Wörterbuch: {0}",
   "Incomplete Dodson lexicon": "Das Dodson-Wörterbuch ist unvollständig.",
