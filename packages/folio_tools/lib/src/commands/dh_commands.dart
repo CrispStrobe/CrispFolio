@@ -9,12 +9,15 @@ final List<Command> _dhCommands = [
   _trendsCommand,
   _ngramsCommand,
   _stylometryCommand,
+  _concordanceCommand,
+  _vocabGrowthCommand,
   _reuseCommand,
   _citationGraphCommand,
   _collateMultiCommand,
   _stemmaCommand,
   _publishCommand,
   _correctTokenCommand,
+  _annotateApparatusCommand,
 ];
 
 const _sketchCommand = Command(
@@ -218,6 +221,10 @@ const _textometryCommand = Command(
     Param('query', 'Optional query for collocation and dispersion analysis'),
     Param('structure', 'Optional TEI structural subcorpus selector (e.g. quote or -quote)'),
     Param(
+      'graph_node',
+      'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX] or -phrase[function=Objc])',
+    ),
+    Param(
       'metric',
       'Collocation sort metric: logdice, mi, mi3, tscore, or ll',
       fallback: 'logdice',
@@ -233,6 +240,7 @@ const _textometryCommand = Command(
 Future<Json> _textometry(Library library, Json a) async {
   final packs = await _resolveTextPacks(library, a['text'] as String);
   final structure = a['structure'] as String?;
+  final graphNode = a['graph_node'] as String?;
   final metricName = (a['metric'] as String).trim().toLowerCase();
   final metric = switch (metricName) {
     'logdice' => AssociationMetric.logDice,
@@ -248,10 +256,15 @@ Future<Json> _textometry(Library library, Json a) async {
   if (limit > 100) throw UserError('At most 100 collocates');
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
 
+  final subName = [
+    if (structure != null && structure.trim().isNotEmpty) structure.trim(),
+    if (graphNode != null && graphNode.trim().isNotEmpty) graphNode.trim(),
+  ].join(' & ');
   final sub = Subcorpus.ofPacks(
-    structure == null || structure.trim().isEmpty ? 'corpus' : structure.trim(),
+    subName.isEmpty ? 'corpus' : subName,
     packs,
     structure: structure,
+    graphNode: graphNode,
   );
   final rich = lexicalRichness(sub);
 
@@ -771,6 +784,10 @@ const _keynessCommand = Command(
       'structure',
       'Optional TEI structural filter on target (e.g. quote, -quote, cit[type=biblical])',
     ),
+    Param(
+      'graph_node',
+      'Optional CorpusGraph node/feature filter on target (e.g. clause[typ=WayX])',
+    ),
     Param('sort', 'Ranking metric: ll, logratio, or pctdiff', fallback: 'll'),
     Param('limit', 'Maximum keyword rows to return (up to 100)', type: 'integer', fallback: 30),
   ],
@@ -782,6 +799,7 @@ Future<Json> _keyness(Library library, Json a) async {
   final targetSpec = (a['text'] as String).trim();
   final refSpec = (a['reference'] as String).trim();
   final structure = (a['structure'] as String?)?.trim();
+  final graphNode = (a['graph_node'] as String?)?.trim();
   final sortStr = (a['sort'] as String).trim().toLowerCase();
   final limit = a['limit'] as int;
   if (limit < 1 || limit > 100) throw UserError('limit must be between 1 and 100');
@@ -794,10 +812,12 @@ Future<Json> _keyness(Library library, Json a) async {
 
   final targetPacks = await _resolveTextPacks(library, targetSpec);
   final refPacksAll = await _resolveTextPacks(library, refSpec);
-  // When comparing a subset against "all" without a TEI structure split, exclude
-  // the target packs from the reference pool when other texts are installed.
+  // When comparing a subset against "all" without a structural/graph split,
+  // exclude the target packs from the reference pool when other texts exist.
+  final hasSlice =
+      (structure != null && structure.isNotEmpty) || (graphNode != null && graphNode.isNotEmpty);
   final targetIds = {for (final p in targetPacks) p.info.id};
-  final refPacks = (refSpec == 'all' && (structure == null || structure.isEmpty))
+  final refPacks = (refSpec == 'all' && !hasSlice)
       ? [
           for (final p in refPacksAll)
             if (!targetIds.contains(p.info.id)) p,
@@ -805,12 +825,18 @@ Future<Json> _keyness(Library library, Json a) async {
       : refPacksAll;
   final effectiveRef = refPacks.isEmpty ? refPacksAll : refPacks;
 
-  final targetSc = Subcorpus.ofPacks(targetSpec, targetPacks, structure: structure);
+  final targetSc = Subcorpus.ofPacks(
+    targetSpec,
+    targetPacks,
+    structure: structure,
+    graphNode: graphNode,
+  );
   final refSc = Subcorpus.ofPacks(refSpec, effectiveRef);
   final res = corpusKeyness(targetSc, refSc, sortBy: sortBy, limit: limit);
   return {
     ...res.toJson(),
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
+    'graph_node': ?(graphNode != null && graphNode.isNotEmpty ? graphNode : null),
     'sources': [for (final p in targetPacks) _source(p.info)],
   };
 }
@@ -1052,6 +1078,8 @@ const _ngramsCommand = Command(
     Param('skip', 'Maximum skipped tokens per n-gram (0..3)', type: 'integer', fallback: 0),
     Param('contains', 'Optional word/lemma that must appear inside the n-gram'),
     Param('starts_with', 'Optional word/lemma that must start the n-gram'),
+    Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
+    Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
     Param('min_freq', 'Minimum frequency threshold', type: 'integer', fallback: 2),
     Param('min_range', 'Minimum number of distinct texts/parts', type: 'integer', fallback: 1),
     Param('limit', 'Maximum n-grams to return (up to 100)', type: 'integer', fallback: 40),
@@ -1081,6 +1109,8 @@ Future<Json> _ngrams(Library library, Json a) async {
     maxSkip: skip,
     contains: a['contains'] as String?,
     startsWith: a['starts_with'] as String?,
+    structure: a['structure'] as String?,
+    graphNode: a['graph_node'] as String?,
     minFreq: minFreq,
     minRange: minRange,
     limit: limit,
@@ -1253,3 +1283,279 @@ String _showCitationGraph(Json r) {
   }
   return lines.join('\n');
 }
+
+// ---------------------------------------------------------------------------
+// Sortable KWIC Concordance, Vocabulary Growth & Apparatus Editing (DH-29..32)
+// ---------------------------------------------------------------------------
+
+const _concordanceCommand = Command(
+  'concordance',
+  'corpus_kwic_concordance',
+  'Sortable Key-Word-in-Context (KWIC) concordance and AntConc-style dispersion barcode plot '
+      'supporting full CrispFolio queries (CQL sequences, TEI in:<tag>, lemma/morph), '
+      'CAT-07 scope:<name>, CorpusGraph graph_node filters, L1-L3/R1-R3/node sorting, '
+      'and CSV/TSV export.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'query',
+      'Search query (supports CQL, in:<tag>, lemma:, morph:, phrases)',
+      required: true,
+    ),
+    Param(
+      'sort',
+      'Sort axis: document, node, left1, left2, left3, right1, right2, or right3',
+      fallback: 'right1',
+    ),
+    Param('window', 'Context tokens on each side (1..20)', type: 'integer', fallback: 5),
+    Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
+    Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
+    Param('limit', 'Maximum KWIC lines to return (up to 500)', type: 'integer', fallback: 50),
+    Param('format', 'Output format: text, json, csv, or tsv', fallback: 'text'),
+  ],
+  _concordance,
+  _showConcordance,
+);
+
+Future<Json> _concordance(Library library, Json a) async {
+  final rawQuery = (a['query'] as String).trim();
+  if (rawQuery.isEmpty) throw UserError('Expected a query');
+  final sortStr = (a['sort'] as String).trim().toLowerCase();
+  final sortKey = switch (sortStr) {
+    'document' || 'doc' || 'ref' => KwicSortKey.document,
+    'node' => KwicSortKey.node,
+    'left1' || 'l1' => KwicSortKey.left1,
+    'left2' || 'l2' => KwicSortKey.left2,
+    'left3' || 'l3' => KwicSortKey.left3,
+    'right1' || 'r1' => KwicSortKey.right1,
+    'right2' || 'r2' => KwicSortKey.right2,
+    'right3' || 'r3' => KwicSortKey.right3,
+    _ => throw UserError(
+      'Unknown sort "$sortStr": use document, node, left1..left3, or right1..right3',
+    ),
+  };
+  final window = a['window'] as int;
+  final limit = a['limit'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (window < 1 || window > 20) throw UserError('window must be between 1 and 20');
+  if (limit < 1 || limit > 500) throw UserError('limit must be between 1 and 500');
+  if (!const {'text', 'json', 'csv', 'tsv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, or tsv');
+  }
+  final Query q;
+  try {
+    q = Query.parse(rawQuery);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = kwicConcordance(
+    packs,
+    q,
+    window: window,
+    sortBy: sortKey,
+    limit: limit,
+    structure: a['structure'] as String?,
+    graphNode: a['graph_node'] as String?,
+  );
+  final output = switch (format) {
+    'csv' => res.toCsv(),
+    'tsv' => res.toTsv(),
+    _ => null,
+  };
+  return {
+    ...res.toJson(),
+    'query': rawQuery,
+    'format': format,
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showConcordance(Json r) {
+  if (r['output'] case final String out) return out;
+  final linesList = _list(r, 'lines');
+  final disp = _list(r, 'dispersion');
+  final out = <String>[
+    'KWIC Concordance for "${r['query']}" (${r['total_hits']} hits · sorted by ${r['sort']})',
+  ];
+  if (disp.isNotEmpty) {
+    out.add('Dispersion plot:');
+    for (final d in disp) {
+      out.add(
+        '  ${d['pack_id']} (${d['hits']} hits · D=${d['juilland_d']} · DP=${d['gries_dp']}) '
+        '${d['barcode']}',
+      );
+    }
+  }
+  for (final l in linesList) {
+    final left = (l['left'] as String).padLeft(26);
+    out.add('  ${l['pack_id']} ${l['ref']}  $left  [${l['node']}]  ${l['right']}');
+  }
+  return out.join('\n');
+}
+
+const _vocabGrowthCommand = Command(
+  'vocab-growth',
+  'corpus_vocab_growth',
+  'Compute cumulative Vocabulary Growth Curve V(N) and hapax V1(N) with fitted Heaps\'s Law '
+      '(K, β) and Zipf rank-frequency slope (α) across installed texts, scope:<name>, TEI '
+      'structures, or CorpusGraph node slices.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
+    Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
+    Param('steps', 'Number of cumulative milestones (2..100)', type: 'integer', fallback: 20),
+    Param('format', 'Output format: text, json, or csv', fallback: 'text'),
+  ],
+  _vocabGrowth,
+  _showVocabGrowth,
+);
+
+Future<Json> _vocabGrowth(Library library, Json a) async {
+  final steps = a['steps'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (steps < 2 || steps > 100) throw UserError('steps must be between 2 and 100');
+  if (!const {'text', 'json', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or csv');
+  }
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final structure = a['structure'] as String?;
+  final graphNode = a['graph_node'] as String?;
+  final sub = Subcorpus.ofPacks(
+    a['text'] as String,
+    packs,
+    structure: structure,
+    graphNode: graphNode,
+  );
+  final res = vocabularyGrowth(sub, steps: steps);
+  return {
+    ...res.toJson(),
+    'format': format,
+    'output': ?(format == 'csv' ? res.toCsv() : null),
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showVocabGrowth(Json r) {
+  if (r['output'] case final String out) return out;
+  final pts = _list(r, 'points');
+  final lines = <String>[
+    'Vocabulary Growth: ${r['total_tokens']} tokens · ${r['total_types']} types · '
+        '${r['total_hapax']} hapax · Heaps K=${r['heaps_k']}, β=${r['heaps_beta']} · '
+        'Zipf α=${r['zipf_alpha']}',
+  ];
+  for (final p in pts) {
+    lines.add('  N=${p['tokens']}  V=${p['types']}  V1=${p['hapax']}');
+  }
+  return lines.join('\n');
+}
+
+const _annotateApparatusCommand = Command(
+  'annotate-apparatus',
+  'edit_critical_apparatus',
+  'Add a persistent multi-layer critical-edition apparatus entry (criticus, fontium, '
+      'testimoniorum, or commentary) to an installed pack and save back to the library.',
+  [
+    Param('text', 'Installed text ID', required: true),
+    Param(
+      'stream',
+      'Apparatus stream: criticus, fontium, testimoniorum, or commentary',
+      required: true,
+    ),
+    Param(
+      'body',
+      'Variant reading, source citation, testimonium, or commentary note',
+      required: true,
+    ),
+    Param('passage', 'Optional passage reference (defaults to token offset or first passage)'),
+    Param(
+      'token',
+      'Start token index (0-based, or relative within passage if passage is set)',
+      type: 'integer',
+    ),
+    Param('end_token', 'Optional exclusive end token index', type: 'integer'),
+    Param('witnesses', 'Optional witness sigla (e.g. "B C") or source authority'),
+    Param('source_ref', 'Optional canonical source reference (e.g. GEN.1.1)'),
+    Param('category', 'Optional variant category (e.g. lexical, orthographic, omission)'),
+    Param('note', 'Optional editorial note attached to a criticus reading'),
+  ],
+  _annotateApparatus,
+  _showAnnotateApparatus,
+);
+
+Future<Json> _annotateApparatus(Library library, Json a) async {
+  final id = (a['text'] as String).trim();
+  final streamStr = (a['stream'] as String).trim().toLowerCase();
+  final body = (a['body'] as String).trim();
+  final stream = switch (streamStr) {
+    'criticus' || 'crit' || 'reading' => ApparatusStream.criticus,
+    'fontium' || 'fontes' => ApparatusStream.fontium,
+    'testimoniorum' || 'testimonium' => ApparatusStream.testimoniorum,
+    'commentary' || 'note' => ApparatusStream.commentary,
+    _ => throw UserError(
+      'Unknown stream "$streamStr": use criticus, fontium, testimoniorum, or commentary',
+    ),
+  };
+  if (stream != ApparatusStream.criticus && body.isEmpty) {
+    throw UserError('Expected non-empty body for $streamStr apparatus entry');
+  }
+  final pack = await openOnce(library, id);
+  if (pack.tokenCount == 0) throw UserError('Pack "$id" has no tokens');
+
+  var start = 0;
+  var end = 1;
+  final passageRef = (a['passage'] as String?)?.trim();
+  final rawTok = a['token'] as int?;
+  final rawEnd = a['end_token'] as int?;
+  if (passageRef != null && passageRef.isNotEmpty) {
+    final pIdx = pack.findExact(passageRef);
+    if (pIdx == null) throw UserError('Passage "$passageRef" not found in "$id"');
+    final pStart = pack.start(pIdx);
+    final pEnd = pack.end(pIdx);
+    start = rawTok == null ? pStart : (pStart + rawTok).clamp(pStart, pEnd - 1);
+    end = rawEnd == null
+        ? (rawTok == null ? pEnd : start + 1)
+        : (pStart + rawEnd).clamp(start + 1, pEnd);
+  } else {
+    start = (rawTok ?? 0).clamp(0, pack.tokenCount - 1);
+    end = rawEnd == null ? start + 1 : rawEnd.clamp(start + 1, pack.tokenCount);
+  }
+
+  final builder = updatePackWithApparatus(
+    pack,
+    stream: stream,
+    start: start,
+    end: end,
+    text: body,
+    witnesses: (a['witnesses'] as String?) ?? '',
+    sourceRef: (a['source_ref'] as String?) ?? '',
+    category: (a['category'] as String?) ?? '',
+    note: (a['note'] as String?) ?? '',
+  );
+  final bytes = builder.build();
+  final updated = Pack.open(bytes);
+  var persisted = false;
+  if (library is WritableLibrary) {
+    await library.store(bytes);
+    persisted = true;
+  }
+  final passageIdx = updated.passageOf(start);
+  final ed = CriticalEdition.fromPack(updated);
+  return {
+    'text': id,
+    'stream': stream.name,
+    'ref': updated.refs[passageIdx],
+    'start': start,
+    'end': end,
+    'lemma': updated.text(start, end).trim(),
+    'body': body,
+    'persisted': persisted,
+    'stream_entries': ed.stream(stream).length,
+    'source': _source(updated.info),
+  };
+}
+
+String _showAnnotateApparatus(Json r) =>
+    '${r['text']} ${r['ref']} [${r['stream']}] "${r['lemma']}" -> ${r['body']} '
+    '(${r['stream_entries']} entries in stream${r['persisted'] == true ? ', saved' : ''})';

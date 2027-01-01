@@ -90,6 +90,108 @@ void addTestimoniumAnnotation(
   );
 }
 
+/// Appends a persistent critical-edition apparatus annotation for any of the
+/// four [ApparatusStream] layers (`criticus`, `fontium`, `testimoniorum`,
+/// `commentary`) onto [builder] (`DH-30` / Classical Text Editor parity).
+void addCriticalApparatusAnnotation(
+  PackBuilder builder, {
+  required ApparatusStream stream,
+  required int start,
+  required int end,
+  required String text,
+  String witnesses = '',
+  String sourceRef = '',
+  String category = '',
+  String note = '',
+  String provenance = 'manual-apparatus',
+}) {
+  final cleanText = text.trim();
+  final cleanWits = witnesses.trim();
+  final cleanSource = sourceRef.trim();
+  final cleanCat = category.trim();
+  final cleanNote = note.trim();
+  final cleanProv = provenance.trim();
+
+  switch (stream) {
+    case ApparatusStream.criticus:
+      builder.annotations.add(
+        Annotation('reading', start, end, {
+          'text': cleanText,
+          if (cleanWits.isNotEmpty) 'wit': cleanWits,
+          if (cleanCat.isNotEmpty) 'type': cleanCat,
+          if (cleanNote.isNotEmpty) 'note': cleanNote,
+          if (cleanProv.isNotEmpty) 'provenance': cleanProv,
+        }),
+      );
+    case ApparatusStream.fontium:
+      builder.annotations.add(
+        Annotation('fontes', start, end, {
+          'text': cleanText,
+          if (cleanWits.isNotEmpty) 'source': cleanWits,
+          if (cleanSource.isNotEmpty) 'source_ref': cleanSource,
+          if (cleanProv.isNotEmpty) 'provenance': cleanProv,
+        }),
+      );
+    case ApparatusStream.testimoniorum:
+      builder.annotations.add(
+        Annotation('testimonium', start, end, {
+          'text': cleanText,
+          if (cleanWits.isNotEmpty) 'witness': cleanWits,
+          if (cleanSource.isNotEmpty) 'source_ref': cleanSource,
+          if (cleanProv.isNotEmpty) 'provenance': cleanProv,
+        }),
+      );
+    case ApparatusStream.commentary:
+      builder.annotations.add(
+        Annotation('note', start, end, {
+          'kind': 'commentary',
+          'text': cleanText,
+          if (cleanSource.isNotEmpty) 'source_ref': cleanSource,
+          if (cleanProv.isNotEmpty) 'provenance': cleanProv,
+        }),
+      );
+  }
+}
+
+/// Returns a [PackBuilder] cloned from [pack] with a new multi-layer apparatus
+/// annotation attached at token span `[start, end)` (`DH-30`).
+PackBuilder updatePackWithApparatus(
+  Pack pack, {
+  required ApparatusStream stream,
+  required int start,
+  required int end,
+  required String text,
+  String witnesses = '',
+  String sourceRef = '',
+  String category = '',
+  String note = '',
+  String provenance = 'manual-apparatus',
+}) {
+  final n = pack.tokenCount;
+  if (n == 0) {
+    throw StateError('Cannot annotate apparatus on an empty pack');
+  }
+  final clampedStart = start.clamp(0, n - 1);
+  final clampedEnd = end <= clampedStart ? clampedStart + 1 : end.clamp(clampedStart + 1, n);
+  if (stream != ApparatusStream.criticus && text.trim().isEmpty) {
+    throw ArgumentError.value(text, 'text', 'Apparatus entry text must not be empty');
+  }
+  final builder = PackBuilder.from(pack);
+  addCriticalApparatusAnnotation(
+    builder,
+    stream: stream,
+    start: clampedStart,
+    end: clampedEnd,
+    text: text,
+    witnesses: witnesses,
+    sourceRef: sourceRef,
+    category: category,
+    note: note,
+    provenance: provenance,
+  );
+  return builder;
+}
+
 /// A multi-layer critical edition extracted from a [Pack] with synchronized
 /// *apparatus criticus*, *apparatus fontium*, *apparatus testimoniorum*, and commentary.
 class CriticalEdition {
