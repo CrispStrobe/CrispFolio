@@ -712,6 +712,18 @@ SOFTWARE.
 Third-party software, fonts, datasets, models and editions retain their
 own terms. The marketplace permission applies only to covered software.
 
+packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart contains a
+selection of inflected forms generated and grouped by CrispFolio using
+CrispEmbed and tool/generate_arabic_paradigms.py. The source data is
+Camel Morph MSA v1.0 © 2024 New York University Abu Dhabi, CC BY 4.0.
+https://github.com/CAMeL-Lab/camel_morph#data-license
+https://creativecommons.org/licenses/by/4.0/
+CrispEmbed source revision and SHA-256
+https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272
+fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909
+Generated selection SHA-256
+40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd
+
 packages/folio_core/lib/src/unicode_data.g.dart is derived from the Unicode
 Character Database, © Unicode, Inc., under the Unicode License v3
 (https://www.unicode.org/license.txt).
