@@ -211,7 +211,9 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
         // Some programs leave out the spaces, and then in the whole line.
         final strings = child.childElements.where((e) => e.localName == 'String');
         String? substitution(XmlElement? element, String type) =>
-            element?.getAttribute('SUBS_TYPE') == type ? element?.getAttribute('SUBS_CONTENT') : null;
+            element?.getAttribute('SUBS_TYPE') == type
+            ? element?.getAttribute('SUBS_CONTENT')
+            : null;
         final spaced = child.childElements.any((e) => e.localName == 'SP');
         for (final sub in child.childElements) {
           switch (sub.localName) {

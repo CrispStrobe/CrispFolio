@@ -87,15 +87,40 @@ Pack compare(Pack pack) {
   print(
     'RESULT $id ${lines.length} -> ${reading.passageCount} tokens=${pack.tokenCount} -> ${reading.tokenCount} signs=$signs $counts',
   );
-  final evidence = LatinEvidence(lines);
+  // A compact, text-free map can be distributed alongside the pinned pack.
+  final map = links.map((a) => a.data['boundary']![0]).join();
+  print('MAPHASH $id ${sha256.convert(utf8.encode(map))}');
+  for (var i = 0; i < map.length; i += 1000) {
+    final end = i + 1000 > map.length ? map.length : i + 1000;
+    print('MAP $id $i ${map.substring(i, end)}');
+  }
+  // Withhold every fifth line from frequency estimation. Internal words and
+  // spaces provide noisy proxy labels independent of our one-page check.
+  final evidence = LatinEvidence([
+    for (final (i, line) in lines.indexed)
+      if (i % 5 != 0) line,
+  ]);
+  var synthetic = 0, recovered = 0, marked = 0;
+  final clean = RegExp(r'^\p{Ll}{5,20}$', unicode: true);
   var negatives = 0, merged = 0;
-  for (final line in lines) {
+  for (final (i, line) in lines.indexed) {
+    if (i % 5 != 0) continue;
     final parts = line.split(' ');
     for (var j = 1; j < parts.length - 2; j++) {
+      final word = parts[j];
+      if (clean.hasMatch(word)) {
+        final cut = word.length ~/ 2;
+        final left = word.substring(0, cut);
+        final right = word.substring(cut);
+        synthetic++;
+        if (evidence.decide(left, right) == LatinBoundary.inferred) recovered++;
+        if (evidence.decide('$left-', right) == LatinBoundary.hyphen) marked++;
+      }
       negatives++;
       if (evidence.decide(parts[j], parts[j + 1]) == LatinBoundary.inferred) merged++;
     }
   }
+  print('SPLITS $id unmarked=$recovered hyphen=$marked total=$synthetic');
   print('CONTROL interior spaces merged=$merged/$negatives');
   final scan = {
     'bamberg': 214,
