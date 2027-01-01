@@ -114,6 +114,7 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 - [ ] **QA-01–QA-08 (live & physical tablet):** Repeat the eight core scholarly journeys against live published releases and physical tablets ([tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet)); offline fixtures are already automated in `app/test/qa_journeys_test.dart`.
 
 - [ ] **CAT-01** Save filtered TSV, JSONL and XLSX exports in a browser and on native devices. Reopen each file and verify the edition and author totals.
+- [ ] **CAT-03** Reopen copied catalogue links in a clean browser and check all filter dimensions (including known-date bounds, Arabic coverage, grouping, and a collection-specific view); verify narrow-phone author search and provenance expansion. Continue reviewed chronology beyond the current 62 authorities / 180 claims without inferring dates from legacy labels. Keep facet and work/edition-count semantics visible; measure full-catalogue sorting and filtering on low-memory devices.
 
 ### Dataset e-text completeness and current, fast discovery — `ETEXT-01–08` (2026-12-30)
 

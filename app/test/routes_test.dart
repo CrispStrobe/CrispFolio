@@ -5,6 +5,8 @@ import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/parts/offers.dart';
 import 'package:crispfolio/parts/reader_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +70,74 @@ void main() {
           .having((r) => r.compared, 'compared', ['vulgata', 'sblgnt'])
           .having((r) => r.ref, 'ref', 'GEN.1.1'),
     );
+  });
+
+  test('catalogue share URLs preserve the deployment path and encoded filter parameters', () {
+    final state = CatalogueFilterState(
+      query: 'أرسطو & Plato + 1',
+      groupBy: 'work',
+      collectionId: ':catalogue',
+      arabicCoverage: const CatalogueArabicCoverage(
+        metric: 'letters',
+        min: 25,
+        max: 75,
+        excludeOcr: true,
+      ),
+      dateCoverage: HistoricalDateCoverage.known,
+      dateThrough: HistoricalYear(1, HistoricalDateEra.bce),
+    );
+    final link = catalogueShareUrl(
+      Uri.parse('https://example.org/reader/?unused=1#/read/plato'),
+      state,
+    );
+    expect(link.path, '/reader/');
+    expect(link.hasQuery, isFalse);
+    final parsed = parseFolioRoute(link.fragment) as CatalogueRoute;
+    expect(parsed.filter.toQueryParameters(), state.toQueryParameters());
+    expect(parseFolioRoute('/catalogue?df=100001:ce'), isA<CatalogueRoute>());
+    expect(parseFolioRoute('/catalogue?df=3:ce&dt=2:ce'), isA<CatalogueRoute>());
+    expect(parseFolioRoute('/catalogue?q=%FF'), isA<HomeTabRoute>());
+  });
+
+  testWidgets('catalogue link opens the filtered catalogue and backs to HomePage', (tester) async {
+    final state = CatalogueFilterState(
+      query: 'Plato Republic',
+      dateCoverage: HistoricalDateCoverage.known,
+      dateFrom: HistoricalYear(400, HistoricalDateEra.bce),
+      dateThrough: HistoricalYear(300, HistoricalDateEra.bce),
+    );
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    await show(tester, shelf, desktop, route: state.toShareUri().toString());
+
+    expect(find.byType(CollectionsPage), findsOneWidget);
+    expect(find.text('Historical dates · Death year'), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+    final copied = find.byKey(const ValueKey('copy-catalogue-filter-link'));
+    expect(copied, findsOneWidget);
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        clipboard = (call.arguments as Map<Object?, Object?>)['text'] as String;
+      }
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tapVisible(tester, copied);
+    final parsed = parseFolioRoute(Uri.parse(clipboard!).fragment) as CatalogueRoute;
+    expect(parsed.filter.toQueryParameters(), state.toQueryParameters());
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('deep link to /read/<id>/<ref> opens passage and backs to HomePage', (tester) async {

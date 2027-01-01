@@ -45,6 +45,22 @@ final class ReadRoute extends FolioRoute {
       : (endRef != null && endRef!.isNotEmpty && endRef != ref ? '$ref-$endRef' : ref);
 }
 
+/// The catalogue, with the exact filter state from a shared link.
+final class CatalogueRoute extends FolioRoute {
+  const CatalogueRoute(this.filter);
+  final CatalogueFilterState filter;
+}
+
+/// A complete browser URL that preserves the deployment base path and opens
+/// the Flutter hash route, including any query parameters in the filter.
+Uri catalogueShareUrl(Uri base, CatalogueFilterState filter) => Uri(
+  scheme: base.scheme,
+  host: base.host,
+  port: base.hasPort ? base.port : null,
+  path: base.path,
+  fragment: filter.toShareUri().toString(),
+);
+
 /// The bookmarks and notes page.
 final class MarksRoute extends FolioRoute {
   const MarksRoute();
@@ -163,6 +179,8 @@ FolioRoute parseFolioRoute(String? raw) {
       return const MarksRoute();
     case 'sessions':
       return const SessionsRoute();
+    case 'catalogue' when segments.length == 1:
+      return CatalogueRoute(CatalogueFilterState.fromUri(uri));
     case 'read' when segments.length >= 2:
       final ids = [
         for (final part in segments[1].split(','))

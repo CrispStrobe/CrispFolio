@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
+import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
@@ -142,6 +143,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _field.text = _query;
       _collectionId = f.collectionId;
       _language = f.language;
+      if (f.arabicCoverage case final arabic?) {
+        _coverage = ArabicCoverageFilter(
+          metric: ArabicMetric.values.firstWhere(
+            (v) => v.name == arabic.metric,
+            orElse: () => ArabicMetric.words,
+          ),
+          min: arabic.min,
+          max: arabic.max,
+          unknown: arabic.unknown,
+          tierA: arabic.tierA,
+          excludeOcr: arabic.excludeOcr,
+        );
+      }
       _licence = _LicenceFilter.values.firstWhere(
         (v) => v.name == f.licence,
         orElse: () => _LicenceFilter.all,
@@ -202,8 +216,18 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   CatalogueFilterState _currentFilterState() => CatalogueFilterState(
     query: _query,
-    collectionId: _collectionId,
+    collectionId: widget.collection?.id ?? _collectionId,
     language: _language,
+    arabicCoverage: _coverage == null
+        ? null
+        : CatalogueArabicCoverage(
+            metric: _coverage!.metric.name,
+            min: _coverage!.min,
+            max: _coverage!.max,
+            unknown: _coverage!.unknown,
+            tierA: _coverage!.tierA,
+            excludeOcr: _coverage!.excludeOcr,
+          ),
     licence: _licence.name,
     sort: _sort.name,
     groupBy: _group.name,
@@ -508,7 +532,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 active: _group != _CatalogueGroup.source,
               ),
             ),
-            if (_group == _CatalogueGroup.author)
+            if (_byAuthor)
               PopupMenuButton<String>(
                 tooltip: tr('First letter'),
                 onSelected: (v) => setState(() => _letter = v.isEmpty ? null : v),
@@ -603,15 +627,18 @@ class _CollectionsPageState extends State<CollectionsPage> {
               active: _sort != _CatalogueSort.defaultOrder,
             ),
           ),
-          if (_hasFilters || _group != _CatalogueGroup.source)
+          if (_hasFilters || _group != _CatalogueGroup.source || widget.collection != null)
             IconButton(
               key: const ValueKey('copy-catalogue-filter-link'),
               tooltip: tr('Copy filter link'),
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.link, size: 18),
               onPressed: () async {
-                final uri = _currentFilterState().toShareUri().toString();
-                await Clipboard.setData(ClipboardData(text: uri));
+                final base = kIsWeb
+                    ? Uri.base
+                    : Uri.parse('https://crispstrobe.github.io/CrispFolio/');
+                final uri = catalogueShareUrl(base, _currentFilterState());
+                await Clipboard.setData(ClipboardData(text: uri.toString()));
                 if (!context.mounted) return;
                 ShelfScope.maybeOf(context)?.notices.say(tr('Filter link copied'));
               },
@@ -757,9 +784,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
       }
     }
-    int authorEditions(AuthorGroup<CorpusText> g) =>
-        g.works.fold(0, (sum, w) => sum + w.variants.length);
     if (_dates.sorts || _sort != _CatalogueSort.defaultOrder) {
+      // A collected volume may belong to several works. Use the same distinct
+      // count as AuthorTile, once per author rather than once per comparison.
+      final authorEditions = _sort == _CatalogueSort.editionCountDesc
+          ? {for (final author in authors) author.author: author.variantCount}
+          : const <String, int>{};
       int compareNames(String a, String b) => _dates.sorts
           ? _dates.compare(
               _chronology,
@@ -772,8 +802,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (date != 0) return date;
         return switch (_sort) {
           _CatalogueSort.editionCountDesc =>
-            authorEditions(b).compareTo(authorEditions(a)) != 0
-                ? authorEditions(b).compareTo(authorEditions(a))
+            authorEditions[b.author]!.compareTo(authorEditions[a.author]!) != 0
+                ? authorEditions[b.author]!.compareTo(authorEditions[a.author]!)
                 : plainName(a.author).compareTo(plainName(b.author)),
           _CatalogueSort.titleAsc =>
             plainName(a.works.first.shownTitle).compareTo(plainName(b.works.first.shownTitle)) != 0
