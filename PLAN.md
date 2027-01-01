@@ -822,3 +822,12 @@ Identified two distinct early Latin composite editions not present in the existi
 Round 10 remains pending until verified immutable HF receipt. Workflow uses shared concurrency, append-only retries and conservative tier B; both store-ineligible, not training-ready. 
 
 **Round 10 publication handoff:** [PR #421](https://github.com/CrispStrobe/CrispFolio/pull/421) merged `4462d098fcce8d56f294c6a198477611aec207da`. [Workflow run 53130575394](https://github.com/CrispStrobe/CrispFolio/actions/runs/53130575394) queued. Do not count as already published until immutable HF receipt/read-back; full local source bytes are already verified against UCM.
+
+### Reader and shared language integration, 2027-01-01
+
+1. Combine independently sourced Latin sense evidence where the dictionaries have defensible links. Keep conflicting evidence visible, preserve abstentions and avoid per-word overrides.
+2. Measure shared Latin analysis separately for classical, biblical, medieval and scholastic sources. Record missing coverage, sample provenance and limitations.
+3. Bring the selected word's dictionaries, grammar, sentence, translations and citations together in the inspector. Preserve offline lookup and explicit consent for remote services.
+4. Check automatic paragraph and sentence matching against independent translations, including omissions and merged sentences.
+5. Exercise the reader in Chromium on desktop and phone layouts, offline and across scripts, with repeatable assertions.
+6. Reconcile the remaining CrispEmbed OCR work and CrispOffice stabilization separately. Inspect conflicts, licenses, model opt-ins and test results before integrating. Keep unrelated work intact.
