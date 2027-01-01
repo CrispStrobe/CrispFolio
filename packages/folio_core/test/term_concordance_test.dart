@@ -865,6 +865,63 @@ void main() {
       contains('perfect-human-insan-kamil'),
     );
     expect(concordance.lookup('الكشف').map((c) => c.id), contains('unveiling-kashf'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(500));
+    expect(concordance.lookup('ἀμφιβολία').map((c) => c.id), contains('amphiboly-ambiguity'));
+    expect(
+      concordance.lookup('ἐνθύμημα').map((c) => c.id),
+      contains('enthymeme-rhetorical-syllogism'),
+    );
+    expect(concordance.lookup('locus communis').map((c) => c.id), contains('topos-commonplace'));
+    expect(
+      concordance.lookup('القوة الوهمية').map((c) => c.id),
+      contains('estimative-faculty-wahm'),
+    );
+    expect(
+      concordance.lookup('Abduktion').map((c) => c.id),
+      contains('abduction-inference-best-explanation'),
+    );
+    expect(
+      concordance.lookup('cogito ergo sum').map((c) => c.id),
+      contains('cogito-thinking-self'),
+    );
+    expect(
+      concordance.lookup('القول بالعادة').map((c) => c.id),
+      contains('occasionalism-causality'),
+    );
+    expect(
+      concordance.lookup('Sittlichkeit').map((c) => c.id),
+      contains('ethical-life-sittlichkeit'),
+    );
+    expect(
+      concordance.lookup('transzendentale Apperzeption').map((c) => c.id),
+      contains('transcendental-apperception'),
+    );
+    expect(concordance.lookup('ewige Wiederkehr').map((c) => c.id), contains('eternal-recurrence'));
+    expect(
+      concordance.lookup('العقد الاجتماعي').map((c) => c.id),
+      contains('social-contract-pactum'),
+    );
+    expect(
+      concordance.lookup('Gewaltenteilung').map((c) => c.id),
+      contains('separation-of-powers'),
+    );
+    expect(concordance.lookup('שלטון החוק').map((c) => c.id), contains('rule-of-law-nomocracy'));
+    expect(concordance.lookup('harm principle').map((c) => c.id), contains('harm-principle'));
+    expect(
+      concordance.lookup('διανεμητικὴ δικαιοσύνη').map((c) => c.id),
+      contains('distributive-justice'),
+    );
+    expect(concordance.lookup('mögliche Welten').map((c) => c.id), contains('possible-worlds'));
+    expect(
+      concordance.lookup('implicature').map((c) => c.id),
+      contains('conversational-implicature'),
+    );
+    expect(concordance.lookup('deflationism').map((c) => c.id), contains('deflationism-truth'));
+    expect(concordance.lookup('moral realism').map((c) => c.id), contains('moral-realism'));
+    expect(
+      concordance.lookup('virtue epistemology').map((c) => c.id),
+      contains('virtue-epistemology'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -889,7 +946,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'unveiling-kashf');
+    expect(fromJson.last.id, 'virtue-epistemology');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

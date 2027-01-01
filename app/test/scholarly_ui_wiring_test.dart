@@ -748,6 +748,9 @@ void main() {
       // Open Import/Export glossary dialog and import a TSV entry.
       await tester.tap(find.byKey(const ValueKey('glossary-exchange')));
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('glossary-copy-tsv')), findsOneWidget);
+      expect(find.byKey(const ValueKey('glossary-copy-json')), findsOneWidget);
+      expect(find.byKey(const ValueKey('glossary-copy-markdown')), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('glossary-import-input')),
         'custom-dasein\tDasein\tOntology\tla: existentia; de: Dasein; en: being-there',

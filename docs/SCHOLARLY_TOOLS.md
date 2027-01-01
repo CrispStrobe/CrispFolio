@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **480-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **500-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -82,7 +82,7 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **110 canonical authors and 165 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **115 canonical authors and 175 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
@@ -164,7 +164,7 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **140 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Markdown, TSV, or Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
+Explore **150 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Markdown, TSV, or Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
 Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links, copy **TSV**, **Markdown**, or **GraphML** reception networks in one tap, and click **Philosophical terms** concept chips across the chain.
@@ -194,7 +194,7 @@ folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-traditi
 
 ## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-CrispFolio maintains a structured register of **44 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic (including Lane, Freytag 1837, Kazimirski 1860, Wahrmund 1870, Steingass), Ottoman Turkish (Redhouse 1890, Zenker 1866–76), Persian (including Vullers 1855–67 Vols. I–II, Ramdhun Sen 1841, and Barb 1886), Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Cic. Rep. I.25`, `Porph. Isag. 2.15`, `Max. Amb. 7`, `Pal. Triads III.2`, `Eriug. Periph. I.441`, `Cusa Coni. I.11`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, `Wittg. PU 66`, `Haberm. TKH I`, or `BSB II.2.31`) directly to canonical work IDs.
+CrispFolio maintains a structured register of **46 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek (including LSJ, Pape 1864 `grc→de`, and Bretschneider 1840 `grc→la`), Hebrew & Rabbinic Aramaic, Arabic (including Lane, Freytag 1837, Kazimirski 1860, Wahrmund 1870, Steingass), Ottoman Turkish (Redhouse 1890, Zenker 1866–76), Persian (including Vullers 1855–67 Vols. I–II, Ramdhun Sen 1841, and Barb 1886), Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Arist. SE 166a6`, `Cic. Rep. I.25`, `Porph. Isag. 2.15`, `Max. Amb. 7`, `Pal. Triads III.2`, `Eriug. Periph. I.441`, `Cusa Coni. I.11`, `Burid. Phys. VIII`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, `Locke TT II.8`, `Mill Lib. I`, `Wittg. PU 66`, `Haberm. TKH I`, `Kripke NN I`, or `BSB II.2.31`) directly to canonical work IDs.
 
 ### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
 

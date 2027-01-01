@@ -259,18 +259,22 @@ void main() {
   });
 
   test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(44));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(46));
     expect(lookupHistoricalDictionaries(query: 'freytag'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'sen 1841'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'barb 1886'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'zenker'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'vullers'), hasLength(greaterThanOrEqualTo(2)));
+    expect(lookupHistoricalDictionary('pape-1864-ocr')?.targetLanguage, 'de');
+    expect(lookupHistoricalDictionary('bretschneider-1840-ocr')?.targetLanguage, 'la');
     final prose =
         'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
         'Ghaz. Mustasfa I; TIE 12; Sen. Ep. 95; Alcin. Did. 10; Grosset. Luce 1; '
         'Max. Amb. 7; Pal. Triads III.2; Eckh. BgT 1; Cusa Coni. I.11; Cusa VD 6; Cusa NA 1; '
         'Bruno Causa V; Luth. SA 18; Berk. Princ. 3; Montesq. EL XI.6; Nietz. Z II; '
-        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Haberm. TKH I; Derr. Gram. I; Lev. TI I; Rawls TJ 40.';
+        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Haberm. TKH I; Derr. Gram. I; Lev. TI I; Rawls TJ 40; '
+        'Arist. SE 166a6; Plat. Euthyphr. 10a; Cic. Top. 2; Burid. Phys. VIII; Grot. IBP I.1; '
+        'Desc. Disc. IV; Locke TT II.8; Mill Lib. I; Peirce CP 5.171; Kripke NN I.';
     final cites = extractInlineDictionaryCitations(prose);
     final resolvedIds = [for (final c in cites) resolveCitationWorkId(c)];
     expect(
@@ -304,6 +308,16 @@ void main() {
         'work:derrida/de-la-grammatologie',
         'work:emmanuel-levinas/totalite-et-infini',
         'work:john-rawls/a-theory-of-justice',
+        'work:aristotle/sophistici-elenchi',
+        'work:plato/euthyphro',
+        'work:cicero/topica',
+        'work:jean-buridan/quaestiones-in-physicam',
+        'work:hugo-grotius/de-iure-belli-ac-pacis',
+        'work:descartes/discours-de-la-methode',
+        'work:john-locke/two-treatises-of-government',
+        'work:john-stuart-mill/on-liberty',
+        'work:charles-sanders-peirce/collected-papers',
+        'work:saul-kripke/naming-and-necessity',
       ]),
     );
 
