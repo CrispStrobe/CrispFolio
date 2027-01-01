@@ -1,0 +1,94 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: lang,
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Ed. $id',
+      source: 'test',
+      references: 'numbers',
+    ),
+  );
+  for (final (ref, text) in passages) {
+    b.passage(ref);
+    final words = text.split(' ');
+    for (var i = 0; i < words.length; i++) {
+      b.token(words[i], after: i + 1 < words.length ? ' ' : '');
+    }
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  const words = 'wisdom guides reason toward truth through patient study';
+  final a = _pack('a', 'en', [('1', words)]);
+  final b = _pack('b', 'en', [
+    ('1', 'Wisdom guides reason, toward truth through patient study.'),
+    ('2', 'Patient study guides wisdom and reason toward justice'),
+    ('3', 'A sailor watches silver waves crossing the harbor'),
+  ]);
+  final q = PassageEchoQuery(a, 0);
+  test('folded wording outranks overlap', () => expect(q.match(b, 0)?.kind, EchoKind.wording));
+  test(
+    'reordered terms are only a candidate',
+    () => expect(q.match(b, 1)?.kind, EchoKind.paraphrase),
+  );
+  test('a bag of words in reverse order is insufficient', () {
+    final reversed = _pack('reverse', 'en', [('1', words.split(' ').reversed.join(' '))]);
+    expect(q.match(reversed, 0), isNull);
+  });
+  test('unrelated and same passage excluded', () {
+    expect(q.match(a, 0), isNull);
+    expect(q.match(b, 2), isNull);
+  });
+  test('repeated function words do not suffice', () {
+    const phrase = 'that they will have this with them';
+    final pack = _pack('c', 'en', [('1', phrase), ('2', phrase)]);
+    expect(PassageEchoQuery(pack, 0).match(pack, 1), isNull);
+  });
+  test('two concepts across languages, one is insufficient', () {
+    final terms = TerminologyConcordance(
+      concepts: [
+        for (final (en, la) in [('wisdom', 'sapientia'), ('truth', 'veritas')])
+          TermConcept(
+            id: en,
+            label: en,
+            domain: 'test',
+            expressions: [
+              TermExpression(language: 'en', form: en),
+              TermExpression(language: 'la', form: la),
+            ],
+          ),
+      ],
+    );
+    final latin = _pack('la', 'la', [('1', 'sapientia et veritas'), ('2', 'veritas')]);
+    final query = PassageEchoQuery(a, 0, registry: terms);
+    expect(query.match(latin, 0)?.kind, EchoKind.theme);
+    expect(query.match(latin, 1), isNull);
+  });
+  test('lexicon uses structured quotations, not incidental prose', () {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'dict',
+        title: 'dict',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+        references: 'lexicon',
+      ),
+    );
+    builder.passage('entry');
+    builder.token('entry');
+    builder.annotations.add(Annotation('sense', 0, 1, {'citation': 'Work|2.4|$words'}));
+    builder.passage('prose');
+    builder.token(words);
+    final lex = Pack.open(builder.build());
+    expect(q.match(lex, 0)?.evidence, contains('Work 2.4'));
+    expect(q.match(lex, 1), isNull);
+  });
+}
