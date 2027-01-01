@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- Moved vocalization review and its scoring details into Editing tools. The reader now searches for the next review candidate only when the menu opens.
+
 - Added Hebrew WordNet to the dictionary catalogue and CLI with the complete source notice, definitions, synonyms, synset IDs and approximate mapping markers. The live import produced 6,524 articles.
 - Grouped Arabic readings by vocalization, lemma and root. Added copy actions, direct lemma and root concordances, DMG root labels, source-linked family examples, edition form tables, optional ChainBank principal forms and an indefinite declension for حِيلَة. Linked translation now comes first in the automatic Arabic layout. Syntax uses the selected sentence with passage-relative offsets for the reader.
 

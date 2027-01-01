@@ -973,10 +973,13 @@ class _WordDetailsState extends State<_WordDetails> {
   /// Bible with few doubts, finding it takes some time.
   final _doubts = <bool, ({int? next, int near})>{};
 
-  Widget _nextDoubt(int token) {
+  PopupMenuItem<String>? _nextDoubt(int token) {
     final endings = _shelf.showCaseEndings;
+    final added = AddedMarks.of(_pack, token, caseEndings: endings);
+    if (added == null || !(added.doubtful || added.chosen) || isUncalibratedMark(_pack.info, added))
+      return null;
     final (:next, :near) = _doubts[endings] ??= doubtsAfter(_pack, token, caseEndings: endings);
-    if (next == null) return const SizedBox();
+    if (next == null) return null;
     final title = tr('Review next vocalization');
     final ref = _pack.refs[_pack.passageOf(next)];
     final explanation = [
@@ -991,17 +994,18 @@ class _WordDetailsState extends State<_WordDetails> {
         tr('Scores for readings that differ only in the hidden final vowels are combined.'),
       tr('Next match · {0}', [shownRef(ref, _pack.info.references)]),
     ].join('\n\n');
-    return Row(
-      children: [
-        Flexible(
-          child: TextButton.icon(
-            onPressed: _choosing ? null : () => widget.onVisit(next),
-            icon: const Icon(Icons.skip_next, size: 20),
-            label: Text(near == 0 ? title : '$title (${grouped(near)})'),
-          ),
-        ),
-        analysisInfo(context, explanation),
-      ],
+    return PopupMenuItem<String>(
+      value: 'vocalization',
+      enabled: !_choosing,
+      onTap: () => widget.onVisit(next),
+      child: Row(
+        children: [
+          const Icon(Icons.skip_next, size: 20),
+          const SizedBox(width: 8),
+          Expanded(child: Text(near == 0 ? title : '$title (${grouped(near)})')),
+          analysisInfo(context, explanation),
+        ],
+      ),
     );
   }
 
@@ -1124,8 +1128,6 @@ class _WordDetailsState extends State<_WordDetails> {
                 ),
               ),
             ),
-          if ((added.doubtful || added.chosen) && !isUncalibratedMark(info, added))
-            _nextDoubt(token),
         ],
       ),
     );
@@ -1418,9 +1420,11 @@ class _WordDetailsState extends State<_WordDetails> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      tr('Ranking · {0}', [ranking]),
-                      style: Theme.of(context).textTheme.labelMedium,
+                    Flexible(
+                      child: Text(
+                        tr('Ranking · {0}', [ranking]),
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
                     ),
                     const Icon(Icons.arrow_drop_down, size: 18),
                   ],
@@ -1849,6 +1853,7 @@ class _WordDetailsState extends State<_WordDetails> {
                       }
                     },
                     itemBuilder: (_) => [
+                      ?_nextDoubt(widget.detail.word!.$2),
                       for (final (id, key, icon, label) in [
                         ('treebank', 'edit-ud-treebank', Icons.edit_note, tr('Edit UD treebank')),
                         (
