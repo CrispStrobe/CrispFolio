@@ -2445,7 +2445,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
     // The expanded preset is an explicit editable list only for one language.
     // Avoid applying words from the displayed pack to multilingual models.
     final language = _pack.info.language;
-    final expanded = others.take(16).every((p) => p.language == language) &&
+    final expanded =
+        others.take(16).every((p) => p.language == language) &&
             commonFunctionWordsV1(language).isEmpty
         ? commonFunctionWordsV2(language)
         : const <String>[];

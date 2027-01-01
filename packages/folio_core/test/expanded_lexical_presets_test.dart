@@ -3,8 +3,24 @@ import 'package:test/test.dart';
 
 void main() {
   test('existing v1 presets are exactly unchanged', () {
-    for (final language in ['en', 'eng', 'la', 'lat', 'grc', 'el', 'de', 'deu',
-      'fr', 'fra', 'fre', 'ar', 'ara', 'he', 'heb', 'hbo']) {
+    for (final language in [
+      'en',
+      'eng',
+      'la',
+      'lat',
+      'grc',
+      'el',
+      'de',
+      'deu',
+      'fr',
+      'fra',
+      'fre',
+      'ar',
+      'ara',
+      'he',
+      'heb',
+      'hbo',
+    ]) {
       expect(commonFunctionWordsV2(language), commonFunctionWordsV1(language));
     }
   });
@@ -43,20 +59,33 @@ void main() {
 
   test('candidate exclusions remain exact words and do not rewrite tokens', () {
     final terms = commonFunctionWordsV2('es');
-    final profile = LexicalCandidateProfile(language: 'es', operation: 'features',
-        layer: 'surface', documentUnit: 'pack', excludeTerms: terms);
-    expect(LexicalCandidateProfile.fromJson(profile.toJson()).excludeTerms,
-        profile.excludeTerms);
-    final b = PackBuilder(PackInfo(id: 'example', title: 'Example', language: 'es',
-        licence: Licence.parse('CC0-1.0'), attribution: 'Constructed fixture', source: 'test'))
-      ..passage('1');
+    final profile = LexicalCandidateProfile(
+      language: 'es',
+      operation: 'features',
+      layer: 'surface',
+      documentUnit: 'pack',
+      excludeTerms: terms,
+    );
+    expect(LexicalCandidateProfile.fromJson(profile.toJson()).excludeTerms, profile.excludeTerms);
+    final b = PackBuilder(
+      PackInfo(
+        id: 'example',
+        title: 'Example',
+        language: 'es',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Constructed fixture',
+        source: 'test',
+      ),
+    )..passage('1');
     for (final token in ['el', 'no', 'camino', 'de', 'luz']) {
       b.token(token);
     }
     final pack = Pack.open(b.build());
     final exclusions = LexicalExclusions(profile.excludeTerms, pack.info.language);
-    final kept = [for (var i = 0; i < pack.tokenCount; i++)
-      if (!exclusions.matches(pack.layer('text')!.value(i))) i];
+    final kept = [
+      for (var i = 0; i < pack.tokenCount; i++)
+        if (!exclusions.matches(pack.layer('text')!.value(i))) i,
+    ];
     expect(kept, [1, 2, 4]);
     expect(pack.tokenCount, 5);
   });

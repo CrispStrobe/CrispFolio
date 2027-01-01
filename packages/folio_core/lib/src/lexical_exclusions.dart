@@ -72,9 +72,11 @@ List<String> commonFunctionWordsV2(String language) {
   if (prior.isNotEmpty) return prior;
   final lang = language.toLowerCase().split('-').first;
   final words = switch (lang) {
-    'it' || 'ita' => 'il lo la i gli le un uno una di del della dei delle a da in con per su e o che',
+    'it' ||
+    'ita' => 'il lo la i gli le un uno una di del della dei delle a da in con per su e o che',
     'es' || 'spa' => 'el la los las un una unos unas de del al a en por para con y e o u que',
-    'pt' || 'por' => 'o a os as um uma uns umas de do da dos das em no na nos nas por para com e ou que',
+    'pt' ||
+    'por' => 'o a os as um uma uns umas de do da dos das em no na nos nas por para com e ou que',
     'nl' || 'nld' || 'dut' => 'de het een en of van in op te met voor door dat die',
     'fa' || 'fas' || 'per' => 'و از به در با برای که را',
     'sa' || 'san' => 'च वा एव अपि तु अथ',
