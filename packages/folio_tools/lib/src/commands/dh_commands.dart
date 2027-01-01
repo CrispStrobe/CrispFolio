@@ -110,7 +110,9 @@ Future<Json> _sketch(Library library, Json a) async {
     throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
   }
   if (netMode != 'no' && (structure.isNotEmpty || graphNode.isNotEmpty)) {
-    throw UserError('Collocation networks do not support structural scope; use a scoped word sketch without network');
+    throw UserError(
+      'Collocation networks do not support structural scope; use a scoped word sketch without network',
+    );
   }
   final useGdex = gdexRaw != 'no' && gdexRaw != 'false';
   final overTime = overTimeRaw == 'yes' || overTimeRaw == 'true';
@@ -220,7 +222,9 @@ Future<Json> _sketch(Library library, Json a) async {
     'network': ?netJson,
     'network_export': ?netExport,
     'methods_receipt': _statisticsReceipt(
-      'sketch', a, {'text': packs},
+      'sketch',
+      a,
+      {'text': packs},
       normalization: 'sketch-layer-specific-v1',
       selection: 'unfiltered',
     ),
@@ -329,7 +333,9 @@ Future<Json> _sketchDiff(Library library, Json a) async {
         ],
     },
     'methods_receipt': _statisticsReceipt(
-      'sketch-diff', a, {'a': packsA, 'b': packsB ?? packsA},
+      'sketch-diff',
+      a,
+      {'a': packsA, 'b': packsB ?? packsA},
       normalization: 'sketch-layer-specific-v1',
       selection: 'unfiltered',
     ),
@@ -490,7 +496,9 @@ Future<Json> _textometry(Library library, Json a) async {
   };
 
   out['methods_receipt'] = _statisticsReceipt(
-    'textometry', a, {'text': packs},
+    'textometry',
+    a,
+    {'text': packs},
     normalization: 'pack-search-fold-v1',
     selection: 'collocation-candidates-only; richness/dispersion/CA unfiltered',
     excludeTerms: excludeTerms,
@@ -1407,12 +1415,20 @@ Future<Json> _keyness(Library library, Json a) async {
   return {
     ...res.toJson(),
     'methods_receipt': _statisticsReceipt(
-      'keyness', a, {'target': targetPacks, 'reference': effectiveRef},
+      'keyness',
+      a,
+      {'target': targetPacks, 'reference': effectiveRef},
       normalization: 'feature-layer-values-v1',
       selection: 'candidate-only-v1',
       excludeTerms: excludeTerms,
-      effectiveSelection: {'target_tokens': res.toJson()['target_tokens'], 'reference_tokens': res.toJson()['reference_tokens'],
-        'overlapping_pack_ids': effectiveRef.where((p) => targetIds.contains(p.info.id)).map((p) => p.info.id).toList()},
+      effectiveSelection: {
+        'target_tokens': res.toJson()['target_tokens'],
+        'reference_tokens': res.toJson()['reference_tokens'],
+        'overlapping_pack_ids': effectiveRef
+            .where((p) => targetIds.contains(p.info.id))
+            .map((p) => p.info.id)
+            .toList(),
+      },
     ),
     if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
@@ -1564,7 +1580,9 @@ Future<Json> _matrix(Library library, Json a) async {
     'format': format,
     ...matrixJson,
     'methods_receipt': _statisticsReceipt(
-      'matrix', a, {'text': packs},
+      'matrix',
+      a,
+      {'text': packs},
       normalization: 'feature-layer-values-v1',
       selection: 'candidate-only-v1/document-frequency-v1',
       excludeTerms: excludeTerms,
@@ -1692,7 +1710,9 @@ Future<Json> _trends(Library library, Json a) async {
   return {
     ...rawJson,
     'methods_receipt': _statisticsReceipt(
-      'trends', a, {'text': packs},
+      'trends',
+      a,
+      {'text': packs},
       normalization: 'query-layer-specific-v1',
       selection: 'unfiltered',
     ),
@@ -1878,7 +1898,9 @@ Future<Json> _ngrams(Library library, Json a) async {
   return {
     ...res.toJson(),
     'methods_receipt': _statisticsReceipt(
-      'ngrams', a, {'text': packs},
+      'ngrams',
+      a,
+      {'text': packs},
       normalization: 'pack-search-fold-v1',
       selection: 'hide-all-excluded-bundles-v1',
       excludeTerms: excludeTerms,
@@ -1958,7 +1980,9 @@ Future<Json> _stylometry(Library library, Json a) async {
   return {
     ...res.toJson(),
     'methods_receipt': _statisticsReceipt(
-      'stylometry', a, {'text': packs},
+      'stylometry',
+      a,
+      {'text': packs},
       normalization: 'burrows-delta-feature-layers-v1',
       selection: 'unfiltered',
       output: output,
@@ -2170,7 +2194,9 @@ Future<Json> _concordance(Library library, Json a) async {
   return {
     ...res.toJson(),
     'methods_receipt': _statisticsReceipt(
-      'concordance', a, {'text': packs},
+      'concordance',
+      a,
+      {'text': packs},
       normalization: 'query-layer-specific-v1',
       selection: 'unfiltered',
       output: output,
@@ -2256,7 +2282,9 @@ Future<Json> _vocabGrowth(Library library, Json a) async {
   return {
     ...res.toJson(),
     'methods_receipt': _statisticsReceipt(
-      'vocab-growth', a, {'text': packs},
+      'vocab-growth',
+      a,
+      {'text': packs},
       normalization: 'pack-search-fold-v1',
       selection: 'unfiltered',
       output: format == 'csv' ? res.toCsv() : null,
