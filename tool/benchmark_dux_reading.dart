@@ -10,13 +10,14 @@ Future<void> main(List<String> args) async {
   final manifest =
       jsonDecode(File('tool/dux_witnesses_published.json').readAsStringSync())
           as Map<String, dynamic>;
+  final cache = args.isEmpty ? Directory.systemTemp.createTempSync('dux-') : Directory(args.first);
   final client = HttpClient()..autoUncompress = false;
   try {
     var count = 0;
     for (final w in (manifest['witnesses'] as List<Object?>).cast<Map<String, dynamic>>()) {
       if (w['kind'] != 'print') continue;
       final path = w['pack_path'] as String;
-      final file = File('${args.firstOrNull ?? Directory.systemTemp.path}/$path');
+      final file = File('${cache.path}/$path');
       if (!file.existsSync() && args.isEmpty) {
         final uri = Uri.https(
           'huggingface.co',
@@ -30,16 +31,23 @@ Future<void> main(List<String> args) async {
       final bytes = file.readAsBytesSync();
       if (sha256.convert(bytes).toString() != w['pack_sha256']) throw StateError(path);
       final pack = Pack.open(Uint8List.fromList(gzip.decode(bytes)));
-      compare(pack);
+      final reading = compare(pack);
+      final output = Platform.environment['DUX_READING_OUTPUT'];
+      if (output != null) {
+        final file = File('$output/${reading.info.id}.folio');
+        file.createSync(recursive: true, exclusive: true);
+        file.writeAsBytesSync(reading.bytes);
+      }
       count++;
     }
     if (count != 4) throw StateError('Expected four Dux prints');
   } finally {
     client.close();
+    if (args.isEmpty) cache.deleteSync(recursive: true);
   }
 }
 
-void compare(Pack pack) {
+Pack compare(Pack pack) {
   final lines = List.generate(pack.passageCount, pack.passageText);
   final reading = Pack.open(buildLatinReading(pack));
   final links = reading.annotations.where((a) => a.type == 'source-line').toList();
@@ -81,13 +89,6 @@ void compare(Pack pack) {
   );
   final evidence = LatinEvidence(lines);
   var negatives = 0, merged = 0;
-  if (id.endsWith('bamberg')) {
-    for (final (i, a) in links.indexed) {
-      if (a.data['boundary'] == 'inferred' && i < 220) {
-        print('SAMPLE ${lines[i-1].split(' ').last} + ${lines[i].split(' ').first}');
-      }
-    }
-  }
   for (final line in lines) {
     final parts = line.split(' ');
     for (var j = 1; j < parts.length - 2; j++) {
@@ -150,4 +151,5 @@ void compare(Pack pack) {
       'CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}',
     );
   }
+  return reading;
 }

@@ -15,6 +15,30 @@ void main() {
     expect(e.decide('ita-', 'Roma'), LatinBoundary.space);
   });
 
+  test('require paired ALTO metadata and an exact diplomatic reconstruction', () {
+    final info = PackInfo(
+      id: 'paired',
+      title: 'Source',
+      language: 'la',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: 'Example',
+      source: 'local',
+    );
+    Pack read(String second) {
+      final result = importAlto('''
+<alto><Layout><Page><PrintSpace><TextBlock>
+<TextLine><String CONTENT="ver" SUBS_TYPE="HypPart1" SUBS_CONTENT="verbum"/><HYP/></TextLine>
+<TextLine><String CONTENT="bum" SUBS_TYPE="HypPart2" SUBS_CONTENT="$second"/></TextLine>
+</TextBlock></PrintSpace></Page></Layout></alto>''', info);
+      return Pack.open(buildLatinReading(Pack.open(result.pack.build())));
+    }
+
+    final correct = read('verbum');
+    expect(correct.passageText(0), 'verbum');
+    expect(correct.annotations.last.data['evidence'], 'ALTO');
+    expect(read('other').passageCount, 2);
+  });
+
   test('preserve pages, columns, non-body lines, rights and source offsets', () {
     final builder = PackBuilder(
       PackInfo(

@@ -84,7 +84,8 @@ class LatinEvidence {
 Uint8List latinReadingFromBytes(Uint8List bytes) => buildLatinReading(Pack.open(bytes));
 
 bool hasLatinLines(Pack source) =>
-    source.info.language == 'la' && source.annotations.any((a) => a.type == 'line');
+    source.info.language == 'la' &&
+    source.annotations.any((a) => a.type == 'line' && a.data['region'] == 'MainZone');
 
 String latinReadingId(Pack source) =>
     '${source.info.id}-reading-v1-${sha256.convert(source.bytes).toString().substring(0, 16)}';
@@ -114,6 +115,14 @@ Uint8List buildLatinReading(Pack source) {
     if (source.start(p) == a.start && source.end(p) == a.end) main[p] = a;
   }
   final range = duxPrints[info.id];
+  bool explicitJoin(int i) {
+    final word = main[i - 1]?.data['joinAfter'];
+    if (word == null || word.isEmpty || main[i]?.data['joinBefore'] != word) return false;
+    final a = _left.firstMatch(lines[i - 1]);
+    final b = _right.firstMatch(lines[i]);
+    return a != null && b != null && a[1]! + b[1]! == word;
+  }
+
   bool follows(int i) {
     if (!main.containsKey(i - 1) || !main.containsKey(i)) return false;
     final a = _ref.firstMatch(source.refs[i - 1]);
@@ -122,17 +131,20 @@ Uint8List buildLatinReading(Pack source) {
         b == null ||
         a[1] != b[1] ||
         a[2] != b[2] ||
-        int.parse(a[3]!) + 1 != int.parse(b[3]!))
+        int.parse(a[3]!) + 1 != int.parse(b[3]!)) {
       return false;
+    }
     final page = int.parse(b[1]!);
     if (range != null && (page < range.$1 || page > range.$2)) return false;
+    if (explicitJoin(i)) return true;
     final left = lines[i - 1];
     final right = lines[i];
     if (left.length < 35 ||
         right.length < 10 ||
         _heading.hasMatch(left) ||
-        _heading.hasMatch(right))
+        _heading.hasMatch(right)) {
       return false;
+    }
     return true;
   }
 
@@ -142,7 +154,11 @@ Uint8List buildLatinReading(Pack source) {
     final offsets = [0];
     final decisions = [LatinBoundary.space];
     while (end < lines.length && follows(end)) {
-      final decision = evidence.decide(lines[end - 1], lines[end]);
+      final decision = explicitJoin(end)
+          ? (_left.firstMatch(lines[end - 1])![2]!.isEmpty
+                ? LatinBoundary.inferred
+                : LatinBoundary.division)
+          : evidence.decide(lines[end - 1], lines[end]);
       if (decision == LatinBoundary.space) {
         text += ' ';
       } else if (decision != LatinBoundary.inferred) {
@@ -167,6 +183,7 @@ Uint8List buildLatinReading(Pack source) {
               : next,
           {
             'source': info.id,
+            if (j > 0 && explicitJoin(p)) 'evidence': 'ALTO',
             'ref': source.refs[p],
             'offset': '${offsets[j]}',
             'boundary': j == 0 ? 'block' : decision.name,

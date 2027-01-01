@@ -21,9 +21,17 @@ jobs:
             app/lib/pages/reader
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
-      - run: dart format --page-width=100 packages/folio_import/lib/latin_reading.dart packages/folio_import/test/latin_reading_test.dart app/lib/pages/reader_page.dart app/lib/pages/reader/body.dart tool/benchmark_dux_reading.dart
+      - run: dart format --page-width=100 packages/folio_import/lib/src/alto.dart tool/build_latin_readings.dart packages/folio_import/lib/latin_reading.dart packages/folio_import/test/latin_reading_test.dart app/lib/pages/reader_page.dart app/lib/pages/reader/body.dart tool/benchmark_dux_reading.dart
       - run: git diff --unified=0
       - run: dart run tool/benchmark_dux_reading.dart
+        env:
+          DUX_READING_OUTPUT: dux-readings
       - run: dart test packages/folio_import/test/latin_reading_test.dart -r expanded
       - if: always()
-        run: dart analyze tool/build_latin_readings.dart packages/folio_import/lib/latin_reading.dart packages/folio_import/test/latin_reading_test.dart tool/benchmark_dux_reading.dart
+        run: dart analyze packages/folio_import/lib/src/alto.dart tool/build_latin_readings.dart packages/folio_import/lib/latin_reading.dart packages/folio_import/test/latin_reading_test.dart tool/benchmark_dux_reading.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dux-reading-pilot
+          path: dux-readings/*.folio
+          if-no-files-found: error
+          retention-days: 30
