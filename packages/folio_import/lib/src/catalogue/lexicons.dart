@@ -219,7 +219,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'la',
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
-  CatalogueEntry.made(
+  CatalogueEntry(
     4,
     () => PackInfo(
       id: 'elementary-lewis',
@@ -231,7 +231,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       attribution:
           'Charlton T. Lewis, An Elementary Latin Dictionary (New York 1890). Text provided by '
           'Perseus Digital Library, http://www.perseus.tufts.edu, CC BY-SA 4.0. Converted for '
-          'CrispFolio: one line for each meaning, other spellings lead to their article',
+          'CrispFolio. Corrections: https://github.com/PerseusDL/lexica',
       source: 'https://github.com/PerseusDL/lexica',
       revision: '1c34cdf756c63cf37db61bd366d733431dbd7aa0',
       references: 'lexicon',
@@ -240,6 +240,17 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
         'Digitised from the printed book, with some errors in numbers and capitals.',
       ],
     ),
+    (info, fetch) async {
+      final bytes = await fetch.bytes(raw('PerseusDL/lexica/${info.revision}/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml'));
+      if (bytes.length != 14537285 || sha256.convert(bytes).toString() !=
+          'f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e') {
+        throw FormatException('Dictionary verification failed: ${info.id}');
+      }
+      final result = importElementaryLewis(utf8.decode(bytes), info);
+      if (result.pack.passageCount != 17582) throw FormatException('Incomplete dictionary: ${info.id}');
+      return result;
+    },
+    alsoMade: true,
     madeAt: _elementaryLewisPacks,
   ),
   _elyot,

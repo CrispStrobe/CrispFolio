@@ -20,6 +20,7 @@ import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
 import 'ocp.dart';
+import 'perseus_lexicon.dart';
 import 'ramminger.dart';
 import 'report.dart';
 import 'sefaria.dart';

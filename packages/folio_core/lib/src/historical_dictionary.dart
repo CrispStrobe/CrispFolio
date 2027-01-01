@@ -201,7 +201,22 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
         'Charlton T. Lewis, An Elementary Latin Dictionary (1890). Perseus Digital Library, http://www.perseus.tufts.edu/.',
     sourceUrl:
         'https://github.com/PerseusDL/lexica/blob/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml',
-    aliases: ['Lewis 1890'],
+    aliases: ['Lewis 1890', 'Elementary Lewis', 'elementary-lewis'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'elyot-1538',
+    title: 'The Dictionary of Syr Thomas Eliot Knyght',
+    author: 'Sir Thomas Elyot',
+    edition: 'London: Thomas Berthelet, 1538 (EEBO-TCP Phase 1 TEI)',
+    publicationYear: '1538',
+    sourceLanguage: 'la',
+    targetLanguage: 'en',
+    licence: 'CC0-1.0',
+    attribution:
+        'Sir Thomas Elyot (1538; STC 7659 / ESTC S111493), keyed TEI by EEBO-TCP Phase 1 (DLPS A21313), CC0 1.0 Universal.',
+    sourceUrl:
+        'https://github.com/textcreationpartnership/A21313/blob/689a801203c938ac3384beca6c745b5fbbdf1fe5/A21313.xml',
+    aliases: ['Elyot 1538', 'Eliot 1538', 'Elyot'],
   ),
   HistoricalDictionaryEdition(
     id: 'lsj',

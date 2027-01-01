@@ -349,6 +349,8 @@ final Map<String, CatalogueEntry> _catalogueById = () {
   for (final e in catalogue) {
     out.putIfAbsent(e.info().id, () => e);
   }
+  // The XML importer and the prebuilt download used opposite ticket orders.
+  if (out['elementary-lewis'] case final entry?) out['lewis-elementary'] = entry;
   return out;
 }();
 

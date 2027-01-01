@@ -120,8 +120,8 @@ void main() {
       </list></div></body></text></TEI>''', _info('elyot-1538', 'la'));
     final pack = Pack.open(result.pack.build());
     expect(pack.passageCount, 2);
-    expect(pack.layer('lemma')!.value(pack.start(0)), 'Abatis,');
-    expect(pack.passageText(0), contains('caſe.'));
+    expect(pack.layer('lemma')!.value(pack.start(0)), 'Abatis');
+    expect(pack.passageText(0), contains('Abatis, two wordes made of a, and a caſe.'));
     expect(pack.layer('section')!.value(pack.start(1)), 'addition');
   });
 
@@ -173,7 +173,7 @@ void main() {
     ('hebrew-strong', 8674, 'H0001', 'אָב'),
     ('abbott-smith', 5896, 'G3056', 'λόγος'),
     ('thayer-grc', 5927, 'G3056', 'λόγος'),
-    ('elyot-1538', 26338, 'Abatis,', 'Abatis,'),
+    ('elyot-1538', 26338, 'Abatis', 'Abatis'),
     ('ramminger-nlw', 21396, 'l_93133', 'cathedrarius'),
     ('autenrieth', 9824, 'ἀάατος', 'ἀάατος'),
     ('sophocles', 46916, 'A', 'A'),
