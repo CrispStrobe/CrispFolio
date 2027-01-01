@@ -1,5 +1,8 @@
 # Reproducible corpus studies
 
+See the [independent validation report (2027-01-01)](research/validation-report.md)
+for executed independent comparisons, historical scale measurements, and their limitations.
+
 Use **Statistics → Research recipes** to assemble an analysis, or supply its JSON to
 `folio research`. Both interfaces call the same read-only command. The editor accepts data
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
