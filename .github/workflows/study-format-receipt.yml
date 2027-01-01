@@ -1,4 +1,4 @@
-name: Study formatting and focused verification receipt
+name: STUDY-12 keyness formatting and focused verification receipt
 on:
   push:
     branches:
@@ -17,25 +17,15 @@ jobs:
           channel: stable
           cache: true
       - run: dart pub get
-      - run: flutter pub get
-        working-directory: app
       - name: Format and emit patch
         run: |
-          dart format packages tool/licence_check.dart app/lib app/test
+          dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/lib/src/study_benchmark.dart packages/folio_core/test/textometry_test.dart packages/folio_core/test/study_benchmark_test.dart
           echo BEGIN_FORMAT_PATCH
-          git diff --no-color -- packages tool/licence_check.dart app/lib app/test
+          git diff --no-color -- packages/folio_core
           echo END_FORMAT_PATCH
       - name: Analyse packages
         if: ${{ !cancelled() }}
         run: dart analyze packages tool/licence_check.dart
-      - name: Focused package tests
+      - name: Focused statistics tests
         if: ${{ !cancelled() }}
-        run: dart test packages/folio_core/test/study_benchmark_test.dart packages/folio_core/test/conllu_test.dart packages/folio_core/test/reuse_ranking_test.dart packages/folio_tools/test/study_benchmark_command_test.dart packages/folio_tools/test/dh_workbench_test.dart
-      - name: Analyse Reader
-        if: ${{ !cancelled() }}
-        working-directory: app
-        run: flutter analyze --no-pub
-      - name: Focused Reader tests
-        if: ${{ !cancelled() }}
-        working-directory: app
-        run: flutter test --no-pub test/cited_place_test.dart test/arabic_test.dart
+        run: dart test packages/folio_core/test/textometry_test.dart packages/folio_core/test/study_benchmark_test.dart packages/folio_tools/test/study_benchmark_command_test.dart

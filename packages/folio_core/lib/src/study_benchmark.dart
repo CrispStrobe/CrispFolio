@@ -2247,18 +2247,47 @@ StudyBenchmarkReport runBuiltinStudyBenchmark({
     minTotalCount: 1,
   );
   final inRow = keyness.items.where((k) => k.term == 'in').firstOrNull;
-  assertions.add(
-    BenchmarkAssertion.atLeast(
+  // Independent 2×2 contingency table: target in=2, other=15;
+  // reference in=1, other=7. Both cells of each row contribute to G².
+  assertions.addAll([
+    BenchmarkAssertion.equal(
       'keyness_dunning_g2',
       'keyness',
-      'AntConc / quanteda',
-      'keyness_rows_computed',
-      1,
-      keyness.items.length,
+      'Uncorrected 2×2 likelihood-ratio formula',
+      'in_signed_g2',
+      -0.0027680409272292372,
+      inRow?.logLikelihood ?? 0,
+      absTolerance: 1e-8,
       stratum: 'la',
-      note: inRow == null ? '' : 'in G2=${inRow.logLikelihood.toStringAsFixed(3)}',
+      note: inRow == null ? 'Missing term in' : 'target=2/17, reference=1/8',
     ),
-  );
+    BenchmarkAssertion.equal(
+      'keyness_log_ratio',
+      'keyness',
+      'Hardie log ratio formula',
+      'in_log_ratio',
+      -0.08746284125033943,
+      inRow?.logRatio ?? 0,
+      absTolerance: 1e-8,
+      stratum: 'la',
+    ),
+    for (final (name, expected, observed) in [
+      ('target_tokens', 17, keyness.targetTokens),
+      ('reference_tokens', 8, keyness.referenceTokens),
+      ('target_in_count', 2, inRow?.targetCount ?? -1),
+      ('reference_in_count', 1, inRow?.referenceCount ?? -1),
+    ])
+      BenchmarkAssertion.equal(
+        'keyness_$name',
+        'keyness',
+        'Hand-counted synthetic fixture',
+        name,
+        expected,
+        observed,
+        absTolerance: 0,
+        stratum: 'la',
+      ),
+  ]);
 
   final dfm = buildDocumentFeatureMatrix(
     [latAnnotated, latPlain],

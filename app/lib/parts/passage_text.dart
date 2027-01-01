@@ -601,8 +601,8 @@ class _PassageTextState extends State<PassageText> {
         LearningStatus.mastered => Colors.green.withValues(alpha: .18),
         LearningStatus.declared => Colors.blue.withValues(alpha: .18),
         LearningStatus.learning => Colors.amber.withValues(alpha: .25),
-        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
-        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+        LearningStatus.unknown => Colors.grey.withValues(alpha: .20),
+        LearningStatus.unanalysed => null,
       };
     }
 

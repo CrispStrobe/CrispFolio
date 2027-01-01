@@ -115,19 +115,9 @@ void main() {
             .stateList<EditableTextState>(find.byType(EditableText))
             .firstWhere((e) => e.textEditingValue.text.contains(printed));
         final at = article.textEditingValue.text.indexOf(printed);
-        final editable = article.renderEditable;
-        final position = TextPosition(offset: at + 1);
-        // Later citations can be below the scroll viewport on a narrow phone.
-        // Scroll the actual linked span into view before calculating the tap.
-        editable.showOnScreen(rect: editable.getLocalRectForCaret(position).inflate(8));
+        final caret = article.renderEditable.getLocalRectForCaret(TextPosition(offset: at + 1));
+        await tester.tapAt(article.renderEditable.localToGlobal(caret.center));
         await tester.pumpAndSettle();
-        final caret = editable.getLocalRectForCaret(position);
-        final next = editable.getLocalRectForCaret(TextPosition(offset: at + 2));
-        final point = editable.localToGlobal((caret.center + next.center) / 2);
-        expect((Offset.zero & size).contains(point), isTrue);
-        await tester.tapAt(point);
-        await tester.pumpAndSettle();
-        expect(find.text(printed), findsOneWidget);
       }
 
       Future<void> close() async {

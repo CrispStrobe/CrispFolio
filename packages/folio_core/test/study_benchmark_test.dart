@@ -16,6 +16,19 @@ void main() {
     expect(report.allPassed, isTrue, reason: report.failuresJson());
     expect(report.failedAssertions, 0);
     expect(report.totalAssertions, greaterThanOrEqualTo(15));
+    final keyness = report.assertions.singleWhere((a) => a.caseId == 'keyness_dunning_g2');
+    expect(keyness.observed, closeTo(-0.0027680409272292372, 1e-8));
+    final reversedSign = BenchmarkAssertion.equal(
+      keyness.caseId,
+      keyness.category,
+      keyness.referenceTool,
+      keyness.metric,
+      keyness.expected,
+      -keyness.observed,
+      absTolerance: keyness.absTolerance,
+    );
+    expect(reversedSign.passed, isFalse);
+    expect(reversedSign.statusCode, 'failed_comparison');
     expect(report.udReport, isNotNull);
     expect(report.udReport!.uposAccuracy, closeTo(0.80, 1e-4));
     expect(report.udReport!.uas, closeTo(1.00, 1e-4));

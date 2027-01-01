@@ -1886,7 +1886,7 @@ class KeynessResult {
 }
 
 /// Computes AntConc / `#LancsBox` / R `quanteda`-style **dispersion-aware Keyness**
-/// between [target] and [reference] subcorpora using signed Dunning Log-Likelihood ($G^2$),
+/// between [target] and [reference] subcorpora using signed uncorrected 2×2 Log-Likelihood ($G^2$),
 /// Hardie's Log Ratio ($\log_2(f_1 / f_2)$), %DIFF, BIC, document/segment range %,
 /// Gries's $DP$, and document-level Welch's $t$-test across any [FeatureUnit] (DH-36).
 KeynessResult corpusKeyness(
@@ -1976,10 +1976,15 @@ KeynessResult corpusKeyness(
 
     final e1 = n1 * (a + b) / totalN;
     final e2 = n2 * (a + b) / totalN;
-    final g2Raw =
-        2.0 *
-        ((a > 0 && e1 > 0 ? a * math.log(a / e1) : 0.0) +
-            (b > 0 && e2 > 0 ? b * math.log(b / e2) : 0.0));
+    // The full uncorrected 2×2 likelihood ratio includes the non-occurrence
+    // cells. This is quanteda textstat_keyness(measure: lr, correction: none),
+    // not the historical occurrence-only approximation.
+    double cell(int observed, double expected) =>
+        observed > 0 && expected > 0 ? observed * math.log(observed / expected) : 0.0;
+    final g2Raw = math.max(
+      0.0,
+      2.0 * (cell(a, e1) + cell(n1 - a, n1 - e1) + cell(b, e2) + cell(n2 - b, n2 - e2)),
+    );
     final rel1 = a / n1;
     final rel2 = b / n2;
     final signedG2 = rel1 >= rel2 ? g2Raw : -g2Raw;

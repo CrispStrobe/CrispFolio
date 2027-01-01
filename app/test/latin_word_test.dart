@@ -93,7 +93,7 @@ void main() {
       'Usage in this edition',
       'Build word search',
       'Find all forms in this text',
-      'Add a reading of a witness…',
+      'Editing tools',
     ]) {
       expect(y(action), closeTo(y('Word study'), 1));
     }
