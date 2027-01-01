@@ -598,12 +598,13 @@ class Shelf extends ChangeNotifier
     list.sort((a, b) {
       final byRank = rank[a.id]!.compareTo(rank[b.id]!);
       if (byRank != 0) return byRank;
-      if (a.id == 'lane-ar' || b.id == 'lane-ar')
+      if (a.id == 'lane-ar' || b.id == 'lane-ar') {
         return a.id == b.id
             ? 0
             : a.id == 'lane-ar'
             ? -1
             : 1;
+      }
       final name = a.title.compareTo(b.title);
       return name == 0 ? a.id.compareTo(b.id) : name;
     });

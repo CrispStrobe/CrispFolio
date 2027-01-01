@@ -1858,7 +1858,7 @@ class _WordDetailsState extends State<_WordDetails> {
                           builder: (_) => FutureBuilder(
                             future: hits,
                             builder: (context, result) {
-                              if (!result.hasData)
+                              if (!result.hasData) {
                                 return Scaffold(
                                   appBar: AppBar(title: Text(label)),
                                   body: Center(
@@ -1867,6 +1867,7 @@ class _WordDetailsState extends State<_WordDetails> {
                                         : const CircularProgressIndicator(),
                                   ),
                                 );
+                              }
                               return _Concordance(
                                 book,
                                 label,

@@ -12,8 +12,9 @@ void main(List<String> args) {
       if ((p == 'noun' || p == 'verb') &&
           s is String &&
           RegExp(r'^[؀-ۿ]+$').hasMatch(s) &&
-          camelRoot(c['root']) != null)
+          camelRoot(c['root']) != null) {
         keys.add('$p $s');
+      }
     }
   }
   print(keys.join('\n'));
