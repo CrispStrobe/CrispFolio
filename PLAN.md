@@ -171,6 +171,11 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 
 Start with **STUDY-08** so another researcher can reproduce the published example from an empty library. Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests.
 
+#### Active Claims
+| Lane | Status | Scope / Owner | Target Files |
+|---|---|---|---|
+| **STUDY-08** | In progress | Align `docs/benchmarks/study_benchmark_v1.json` with `docs/RESEARCH.md` (`lab-target` / `lab-reference`, 3 verb hits, zero-count check, `A.1`↔`R.1` positive reuse & `B.1` negative check, passage-derived split records); add passage-level discrepancy evidence, supplied-file replay commands, and nonzero CLI `--format=verify` exit; enable local manifest loading, missing-input disclosure, and passage evidence in `BenchmarkPage`; verify CLI/MCP/Reader parity and deliberate failure tests | `docs/benchmarks/study_benchmark_v1.json`, `packages/folio_core/lib/src/study_benchmark.dart`, `packages/folio_tools/lib/src/commands/benchmark_commands.dart`, `packages/folio_tools/lib/src/cli.dart`, `app/lib/pages/benchmark_page.dart`, tests, user-facing `docs/` |
+
 #### P0 — Make the results trustworthy
 
 - [ ] **STUDY-08 · Replay the published Latin example end to end.** Align the [starter manifest](docs/benchmarks/study_benchmark_v1.json) with the [documented imports](docs/RESEARCH.md#try-a-complete-study). The guide installs `lab-target` and `lab-reference`. The manifest asks for `research-target` and expects four verbs. The [target](docs/research/target.conllu) tags only *Amatur*, *narrat* and *tacet* as verbs. Derive split records from the actual passages.
