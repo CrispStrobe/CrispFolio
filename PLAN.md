@@ -25,6 +25,10 @@ Active, scoped work ahead for CrispFolio.
 
 Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](https://github.com/CrispStrobe/CrispFolio/tree/357f1123abb1c31d02801ddc6af686e3ed1d1951). These are gaps in the documented workflows and inspected code. Corpus counts alone do not establish coverage. Both readers already support offline study, interlinear reading, lemma search, variants and personal notes. See [CrispFolio capabilities](README.md#highlights) and the [Codex navigation and verse controls][ca-ui].
 
+### Unmarked parallels and validation
+
+- [ ] **CA-08** Search installed passages for repeated wording, paraphrase candidates and thematic overlaps. Use historical dictionary quotations and the existing terminology registry. Show evidence and source references separately from verified citations. Test negative controls, repeated formulas, self-matches and multilingual cases. Measure retrieval on real texts before claiming accuracy.
+
 ### First steps in the reader
 
 - [x] **CA-01 · Find a council by date and name.** Codex has a dedicated Councils collection. Our [church catalogue](packages/folio_import/lib/src/catalogue/church.dart) already includes all seven in one English volume alongside other synods. Open `church.npnf2-14` and choose **Menu → Seven ecumenical councils** to jump to a creed, decree, definition or sentence. The [guide](app/lib/pages/council_dialog.dart) uses the [pinned XML](https://github.com/kyle-mirich/church-fathers-schaff-set/blob/7297825d520102f640c86b5798282e7570456c68/ccel_fathers_complete/downloads/NPNF2_14/NPNF2_14.xml) paragraph IDs preserved by the [Schaff importer](packages/folio_import/lib/src/church.dart). See [widget tests](app/test/council_dialog_test.dart) and [CCEL's volume description](https://www.ccel.org/ccel/schaff/npnf214.html). Follow up under ECC-02 with multilingual parallels and reviewed canon numbering.
