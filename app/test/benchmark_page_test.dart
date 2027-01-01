@@ -231,7 +231,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bench-open-manifest')));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('realEvaluation'), findsOneWidget);
+      expect(find.textContaining('syntheticRegression'), findsOneWidget);
       expect(find.textContaining('43/43 passed'), findsOneWidget);
       final scrollable = find.byType(Scrollable).first;
       await tester.scrollUntilVisible(
