@@ -78,6 +78,34 @@ Future<void> openAquinas(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('a displayed citation leads to another citing work and a wording match', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      ..._citationLibrary(),
+      _packFromPassages(
+        id: 'other-la',
+        title: 'Second witness',
+        language: 'la',
+        references: 'plain',
+        passages: const [
+          ('8', 'Ut dicit Apostolus Rom. 5, 12 et Philosophus Arist. Metaph. IV 2 et Gen. 99, 1.'),
+        ],
+      ),
+    ]);
+    await show(tester, shelf, desktop);
+    await openAquinas(tester);
+    await tapVisible(tester, find.text('Cited by · Rom. 5, 12'));
+    expect(find.text('Second witness'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Possible parallels'));
+    expect(find.textContaining('Shared wording · Second witness'), findsOneWidget);
+    await tapVisible(tester, find.textContaining('Shared wording · Second witness'));
+    expect(find.text('Second witness'), findsAtLeastNWidgets(1));
+  });
+
   testWidgets('verified inline citations are underlined and jump to target passage on tap', (
     tester,
   ) async {
