@@ -59,6 +59,22 @@ void main() {
     }
   });
 
+  test('new work subjects apply to exact titles and not neighbouring works', () {
+    final index = CataloguePilotIndex(forStore: true);
+    for (final (author, title, path) in [
+      ('al-Bīrūnī', 'Taḥqīq mā li-l-Hind', 'religion'),
+      ('Rashi', 'Rashi on Amos', 'religion'),
+      ('Galen', 'On the Natural Faculties', 'science/medicine'),
+      ('Bede', 'Historia ecclesiastica gentis Anglorum', 'history'),
+      ('Plato', 'Theaetetus', 'philosophy/epistemology'),
+    ]) {
+      final claims = index.claimsFor(_info(title, author, title));
+      expect(claims.where((c) => c.primary).single.path, path);
+    }
+    expect(index.claimsFor(_info('different', 'Rashi', 'Rashi on Job')), isEmpty);
+    expect(index.claimsFor(_info('other', 'Plato', 'On the Natural Faculties')), isEmpty);
+  });
+
   for (final store in [false, true]) {
     test('reviewed work tags apply across translations, not homonymous works ($store)', () {
       final index = CataloguePilotIndex(forStore: store);
