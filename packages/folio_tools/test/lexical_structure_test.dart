@@ -39,6 +39,20 @@ void main() {
     expect(define.show(response), contains('2. leader'));
   });
 
+  test('Perseus XML entries carry explicit sense records', () {
+    const xml = '''<entryFree id="n1" key="creo">
+      <orth>creo</orth><sense n="1">to bring forth, produce</sense>
+      <sense n="2">to elect, appoint</sense></entryFree>''';
+    final result = importElementaryLewis(xml, _info('perseus-sample', 'la', 'lexicon'));
+    final pack = Pack.open(result.pack.build());
+    final record = lexicalEntryRecord(pack, 0);
+    expect(record.structure, 'explicit');
+    expect(record.senses.map((s) => s.definition), [
+      'to bring forth, produce',
+      'to elect, appoint',
+    ]);
+  });
+
   test('legacy teiSense lines provide a conservative structured fallback', () {
     final builder = PackBuilder(_info('legacy', 'la', 'lexicon'))
       ..passage('ratio')
