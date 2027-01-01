@@ -290,9 +290,10 @@ Open any installed edition in the Reader, tap the **edition title / info** butto
    - **Click any feature value chip**—or **click any edge feature row**—to jump straight to the Structural Query tab with a ready-to-run query for that value or directed edge.
 2. **Structural Query:**
    - Click verified recipe chips or write multi-line `GraphQuery` templates directly.
-   - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant inline aggregations, and when a corpus defines multiple `otext` templates, choose a **Format…** (such as transliterated, unpointed, or lemma-only rendering) for match cards, the Node Inspector, and TSV exports.
-   - Use **Copy TSV** or **Copy counts TSV** to copy provenance-stamped tables to your clipboard.
-   - Click any match to inspect it in the **Node Inspector**, step backward/forward across siblings with the **Previous / Next** buttons, walk up/down (`levUp`/`levDown`) or along edges (`Edges out`/`Edges in`) by tapping node chips, or tap the open icon to jump directly to that passage in the Reader.
+   - Use the **Result columns** menu to show selected feature values directly on every match card and include them as extra columns in **Copy TSV** exports.
+   - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant 1D aggregations, and optionally pick **Cross by…** (with per-atom selectors on multi-atom queries) to display an inline 2D contingency table with **Copy counts TSV** and **Copy counts CSV** buttons.
+   - When a corpus defines multiple `otext` templates, choose a **Format…** (such as transliterated, unpointed, or lemma-only rendering) for match cards, the Node Inspector, and TSV exports.
+   - Click any match card—or tap any per-atom chip (`clause#12`, `word#2`) on a multi-atom match—to inspect that node in the **Node Inspector**, step backward/forward across siblings with the **Previous / Next** buttons, walk up/down (`levUp`/`levDown`) or along edges (`Edges out`/`Edges in`) by tapping node chips, or tap the open icon to jump directly to that passage in the Reader.
 3. **Corpus Docs:**
    - Read and copy the complete Markdown documentation (**Copy Markdown**).
    - If you have configured an AI service in Settings (and the edition's licence allows it), tap **Enrich with AI docs** to generate verified AI explanations and add any verified AI query recipes directly to the Structural Query tab.
