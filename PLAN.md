@@ -161,9 +161,21 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 - [ ] **DH-07** Qualify distilled CrispNLP models for Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German and Middle French against held-out treebanks. Defer Old Church Slavonic.
 - [ ] **GRAPH-08** Measure lazy graph paging and memory use on physical iOS and Android devices, including a large pack with attached layers.
 
-### Corpus Linguistics, Text Reuse & Scripting Workbench
+### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-52`–`DH-54`)
 
-All `DH-33`–`DH-44` Corpus Linguistics, Text Reuse, Sidecar Indexing, Local R/Python Bridge, and Scripting Workbench lanes are complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01); user guides and command references live in [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) and [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md).
+All `DH-33`–`DH-44` lanes are complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01) (and Wave 12 `DH-49`–`DH-51` is open in PR #423). Wave 13 closes the remaining SOTA gaps in multivariate corpus modeling (`quanteda`/`stylo` PCA, K-Means/Ward clustering, rolling stylometry, OLS + Pettitt/CUSUM change-points), Tesserae v5 literary allusion & intertextual heatmaps + `folio eval-reuse`, and Reader App sidecar index management + `folio reuse --use_index`.
+
+#### Active Claims
+| Lane | Status | Scope / Owner | Target Files |
+|---|---|---|---|
+| **DH-52** | In progress | Multivariate corpus modeling (PCA + loadings, K-Means++ with Silhouette, Hierarchical Ward/Average/Complete + Newick), R `stylo`-style rolling stylometry (`folio rolling-style`), and OLS + Pettitt/CUSUM change-point analysis in `folio trends` & `StatisticsPage` | `packages/folio_core/lib/src/multivariate.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart`, tests, user-facing `docs/` |
+| **DH-53** | In progress | Tesserae v5 distance-penalized inverse-frequency + phonetic + philosophical-concept allusion scorer (`--mode=tesserae`), section-by-section intertextual heatmap (`--heatmap=csv\|svg` + GUI tab), and offline reuse gold-pair evaluation (`folio eval-reuse`) | `packages/folio_core/lib/src/reuse_eval.dart`, `packages/folio_core/lib/src/text_reuse.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/reuse_page.dart`, tests, user-facing `docs/` |
+| **DH-54** | In progress | Live GUI Sidecar Index Manager dialog (`.folio-cidx` / `.folio-ridx` / `.folio-ann` status, background build, `feat.*` query, clear), `folio reuse --use_index=yes`, and user-facing `docs/` sync (including `folio research`) | `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/reuse_page.dart`, `app/lib/pages/statistics_page.dart`, `docs/DH_WORKBENCH.md`, `docs/CLI_REFERENCE.md`, `README.md`, tests |
+
+#### Open Lanes
+- [ ] **DH-52 (P1) Multivariate Corpus Modeling, Rolling Stylometry & Diachronic Change-Points:** Add pure-Dart DFM PCA (coordinates, explained variance, PC1/PC2 feature loadings), K-Means++ (with Silhouette score) & Hierarchical Agglomerative Clustering (`ward`/`average`/`complete` + Newick) via `folio cluster`, sliding-window authorship attribution via `folio rolling-style`, and OLS slope/$R^2$ + Pettitt/CUSUM change-points in `folio trends` and `StatisticsPage`.
+- [ ] **DH-53 (P1) Tesserae v5 Allusion Scoring, Intertextual Heatmaps & `folio eval-reuse`:** Add distance-penalized inverse-frequency + sound-echo + philosophical-concept-bridge Tesserae scoring (`--mode=tesserae`), 2D section borrowing heatmaps (CSV/SVG + `ReusePage` Heatmap view), and an offline gold-pair precision/recall/F1/MRR evaluation command (`folio eval-reuse` / MCP `evaluate_text_reuse`).
+- [ ] **DH-54 (P1) Reader App Sidecar Index Manager & Reuse Sidecar Integration:** Expose persistent `.folio-cidx`/`.folio-ridx`/`.folio-ann` management and interactive `feat.*` queries directly inside the Reader App (backed by background workers), add `--use_index=yes` sidecar reporting to `folio reuse`, and synchronize all user-facing documentation in how-to / API-doc style.
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
