@@ -11,6 +11,7 @@ import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'phrases_page.dart';
+import 'research_page.dart';
 import 'reuse_page.dart';
 import 'search_page.dart';
 import 'word_sketch_page.dart';
@@ -350,6 +351,21 @@ class _StatisticsPageState extends State<StatisticsPage> {
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            tooltip: 'Research recipes',
+            icon: const Icon(Icons.terminal),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ResearchPage(
+                    pack: _pack,
+                    query: widget.query,
+                    structure: _structureTag,
+                  ),
+                ),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: 'Word Sketch',
             icon: const Icon(Icons.hub_outlined),

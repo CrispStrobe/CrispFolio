@@ -99,9 +99,23 @@ class ReuseMatch {
   /// Share of aligned tokens that match (verbatim or under spelling/OCR tolerance), in `[0, 1]`.
   final double identity;
 
-  /// `verbatim`, `fuzzy`, or `allusion`.
+  /// `verbatim`, `fuzzy`, `allusion`, or `paraphrase`.
   final String tier;
   final int alignedTokens;
+
+  /// Scores can tie, especially for exact quotations. Apply the same ordering
+  /// when truncating one target or the full result across several targets.
+  static int byScore(ReuseMatch a, ReuseMatch b) {
+    var order = b.score.compareTo(a.score);
+    if (order == 0) order = a.targetId.compareTo(b.targetId);
+    if (order == 0) order = a.targetStart.compareTo(b.targetStart);
+    if (order == 0) order = a.targetEnd.compareTo(b.targetEnd);
+    if (order == 0) order = a.sourceId.compareTo(b.sourceId);
+    if (order == 0) order = a.sourceStart.compareTo(b.sourceStart);
+    if (order == 0) order = a.sourceEnd.compareTo(b.sourceEnd);
+    if (order == 0) order = a.tier.compareTo(b.tier);
+    return order;
+  }
 }
 
 /// A Passim-style reuse cluster grouping every passage across the corpus that
@@ -245,33 +259,33 @@ class ReuseIndex {
 
   int get indexedShingles => _postings.length;
 
-  /// Scans [target] against all indexed [packs] using [recipe].
-  List<ReuseMatch> scan(Pack target, {bool excludeSelf = true}) {
+  /// Scans [target] against all indexed [packs] using [recipe]. Applies [accept]
+  /// before removing overlaps and taking the requested number of matches.
+  List<ReuseMatch> scan(
+    Pack target, {
+    bool excludeSelf = true,
+    bool Function(ReuseMatch)? accept,
+  }) {
     final results = <ReuseMatch>[];
     if (recipe.mode == ReuseMode.verbatim || recipe.mode == ReuseMode.hybrid) {
-      results.addAll(_scanShingles(target, excludeSelf: excludeSelf));
+      final hits = _scanShingles(target, excludeSelf: excludeSelf);
+      results.addAll(accept == null ? hits : hits.where(accept));
     }
     if (recipe.mode == ReuseMode.allusion || recipe.mode == ReuseMode.hybrid) {
-      results.addAll(_scanAllusions(target, excludeSelf: excludeSelf));
+      final hits = _scanAllusions(target, excludeSelf: excludeSelf);
+      results.addAll(accept == null ? hits : hits.where(accept));
     }
-    final deduped = _deduplicate(results);
-    deduped.sort((a, b) => b.score.compareTo(a.score));
-    return deduped.take(recipe.maxResults).toList();
+    return _deduplicate(results);
   }
 
   /// Scans every ordered pair `(packs[i], packs[j])` with `i < j` across the index.
   List<ReuseMatch> scanAll() {
     final all = <ReuseMatch>[];
-    for (var i = 0; i < packs.length; i++) {
-      final matches = scan(packs[i], excludeSelf: true);
-      for (final m in matches) {
-        // Keep canonical pair ordering so each undirected reuse appears once.
-        if (m.targetId.compareTo(m.sourceId) < 0) all.add(m);
-      }
+    for (final pack in packs) {
+      // Canonical pairs must be selected before truncating each target's hits.
+      all.addAll(scan(pack, accept: (m) => m.targetId.compareTo(m.sourceId) < 0));
     }
-    final deduped = _deduplicate(all);
-    deduped.sort((a, b) => b.score.compareTo(a.score));
-    return deduped.take(recipe.maxResults).toList();
+    return _deduplicate(all);
   }
 
   List<ReuseMatch> _scanShingles(Pack target, {required bool excludeSelf}) {
@@ -323,12 +337,17 @@ class ReuseIndex {
           final tWinStart = math.max(0, tMin - pad);
           final tWinEnd = math.min(targetTokens.length, tMax + pad);
           final winKey = '$pIdx:${sWinStart ~/ 8}:${tWinStart ~/ 8}';
-          if (seenWindows.add(winKey) &&
-              (sWinEnd - sWinStart) <= 300 &&
-              (tWinEnd - tWinStart) <= 300) {
+          // A long diagonal used to be discarded entirely. Split it into
+          // adjacent local alignments, keeping each matrix at most 301².
+          final sWidth = sWinEnd - sWinStart, tWidth = tWinEnd - tWinStart;
+          final pieces = (math.max(sWidth, tWidth) + 299) ~/ 300;
+          final fresh = seenWindows.add(winKey);
+          for (var i = 0; fresh && i < pieces; i++) {
+            final sOffset = sWinStart + sWidth * i ~/ pieces;
+            final tOffset = tWinStart + tWidth * i ~/ pieces;
             final aligned = smithWatermanTokens(
-              sourceTokens.sublist(sWinStart, sWinEnd),
-              targetTokens.sublist(tWinStart, tWinEnd),
+              sourceTokens.sublist(sOffset, sWinStart + sWidth * (i + 1) ~/ pieces),
+              targetTokens.sublist(tOffset, tWinStart + tWidth * (i + 1) ~/ pieces),
               ocrErrors: recipe.ocrTolerance,
             );
             if (aligned != null && aligned.matched >= recipe.minAlignedTokens) {
@@ -336,10 +355,10 @@ class ReuseIndex {
                   ? 0.0
                   : aligned.matched / aligned.alignedLength;
               if (identity >= recipe.minIdentity) {
-                final sStart = sWinStart + aligned.aStart;
-                final sEnd = sWinStart + aligned.aEnd;
-                final tStart = tWinStart + aligned.bStart;
-                final tEnd = tWinStart + aligned.bEnd;
+                final sStart = sOffset + aligned.aStart;
+                final sEnd = sOffset + aligned.aEnd;
+                final tStart = tOffset + aligned.bStart;
+                final tEnd = tOffset + aligned.bEnd;
                 final tier = identity >= 0.9 ? 'verbatim' : 'fuzzy';
                 matches.add(
                   ReuseMatch(
@@ -369,42 +388,38 @@ class ReuseIndex {
     return matches;
   }
 
-  List<ReuseMatch> _scanAllusions(Pack target, {required bool excludeSelf}) {
+  Iterable<ReuseMatch> _scanAllusions(Pack target, {required bool excludeSelf}) sync* {
     final mode = switch (recipe.feature) {
       ReuseFeature.surface => ParallelMode.exact,
       ReuseFeature.spelling => ParallelMode.spelling,
       ReuseFeature.lemma => ParallelMode.lemma,
       ReuseFeature.auto || ReuseFeature.domain => ParallelMode.auto,
     };
-    final out = <ReuseMatch>[];
     for (final source in packs) {
       if (excludeSelf && source.info.id == target.info.id) continue;
       final finder = ParallelFinder(target, source, mode: mode);
       for (final _ in finder.run()) {}
-      for (final p in finder.found.take(recipe.maxResults)) {
+      for (final p in finder.found) {
         final len = math.max(p.end - p.start, p.otherEnd - p.otherStart);
         final identity = len == 0 ? 0.0 : (p.shared.length / len).clamp(0.0, 1.0);
-        out.add(
-          ReuseMatch(
-            sourceId: source.info.id,
-            targetId: target.info.id,
-            sourceStart: p.otherStart,
-            sourceEnd: p.otherEnd,
-            targetStart: p.start,
-            targetEnd: p.end,
-            sourceRef: source.refs[source.passageOf(p.otherStart)],
-            targetRef: target.refs[target.passageOf(p.start)],
-            sourceText: _spanText(source, p.otherStart, p.otherEnd),
-            targetText: _spanText(target, p.start, p.end),
-            score: p.score,
-            identity: identity,
-            tier: 'allusion',
-            alignedTokens: p.shared.length,
-          ),
+        yield ReuseMatch(
+          sourceId: source.info.id,
+          targetId: target.info.id,
+          sourceStart: p.otherStart,
+          sourceEnd: p.otherEnd,
+          targetStart: p.start,
+          targetEnd: p.end,
+          sourceRef: source.refs[source.passageOf(p.otherStart)],
+          targetRef: target.refs[target.passageOf(p.start)],
+          sourceText: _spanText(source, p.otherStart, p.otherEnd),
+          targetText: _spanText(target, p.start, p.end),
+          score: p.score,
+          identity: identity,
+          tier: 'allusion',
+          alignedTokens: p.shared.length,
         );
       }
     }
-    return out;
   }
 
   static List<String> _extractTokens(Pack pack, ReuseFeature feature) {
@@ -438,6 +453,9 @@ class ReuseIndex {
   /// Schleimer–Wilkerson–Aiken winnowing over token n-gram FNV-1a hashes.
   static List<({int hash, int pos})> _winnowShingles(List<String> tokens, int k, int w) {
     if (tokens.length < k || k <= 0) return const [];
+    // Split the multiplier 0x01000193 to keep every intermediate exact when
+    // compiled to JavaScript. Identical shingles must be selected on the CLI.
+    int step(int h) => ((h << 24) + h * 0x193) & 0x7fffffff;
     final hashes = <int>[];
     for (var i = 0; i <= tokens.length - k; i++) {
       var h = 0x811c9dc5;
@@ -449,11 +467,9 @@ class ReuseIndex {
           break;
         }
         for (var c = 0; c < s.length; c++) {
-          h ^= s.codeUnitAt(c);
-          h = (h * 0x01000193) & 0x7fffffff;
+          h = step(h ^ s.codeUnitAt(c));
         }
-        h ^= 0x1f;
-        h = (h * 0x01000193) & 0x7fffffff;
+        h = step(h ^ 0x1f);
       }
       hashes.add(empty ? -1 : h);
     }
@@ -486,10 +502,11 @@ class ReuseIndex {
     return out;
   }
 
-  static List<ReuseMatch> _deduplicate(List<ReuseMatch> raw) {
-    final sorted = [...raw]..sort((a, b) => b.score.compareTo(a.score));
+  List<ReuseMatch> _deduplicate(List<ReuseMatch> raw) {
+    raw.sort(ReuseMatch.byScore);
     final kept = <ReuseMatch>[];
-    for (final m in sorted) {
+    for (final m in raw) {
+      if (kept.length >= recipe.maxResults) break;
       final overlaps = kept.any(
         (k) =>
             k.sourceId == m.sourceId &&
