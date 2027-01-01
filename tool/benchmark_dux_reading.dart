@@ -13,7 +13,7 @@ Future<void> main(List<String> args) async {
   final cache = args.isEmpty ? Directory.systemTemp.createTempSync('dux-') : Directory(args.first);
   final client = HttpClient()..autoUncompress = false;
   try {
-    var count = 0;
+    final packs = <Pack>[];
     for (final w in (manifest['witnesses'] as List<Object?>).cast<Map<String, dynamic>>()) {
       if (w['kind'] != 'print') continue;
       final path = w['pack_path'] as String;
@@ -31,26 +31,31 @@ Future<void> main(List<String> args) async {
       final bytes = file.readAsBytesSync();
       if (sha256.convert(bytes).toString() != w['pack_sha256']) throw StateError(path);
       final pack = Pack.open(Uint8List.fromList(gzip.decode(bytes)));
-      final reading = compare(pack);
+      packs.add(pack);
+    }
+    if (packs.length != 4) throw StateError('Expected four Dux prints');
+    for (final pack in packs) {
+      final reading = compare(pack, packs);
       final output = Platform.environment['DUX_READING_OUTPUT'];
       if (output != null) {
         final file = File('$output/${reading.info.id}.folio');
         file.createSync(recursive: true, exclusive: true);
         file.writeAsBytesSync(reading.bytes);
       }
-      count++;
     }
-    if (count != 4) throw StateError('Expected four Dux prints');
   } finally {
     client.close();
     if (args.isEmpty) cache.deleteSync(recursive: true);
   }
 }
 
-Pack compare(Pack pack) {
+Pack compare(Pack pack, List<Pack> copies) {
   final lines = List.generate(pack.passageCount, pack.passageText);
-  final reading = Pack.open(buildLatinReading(pack));
+  final reading = Pack.open(buildLatinReading(pack, copies: copies));
   final links = reading.annotations.where((a) => a.type == 'source-line').toList();
+  final supported = links.where((a) => a.data.containsKey('witness')).length;
+  final paragraphs = links.where((a) => a.data.containsKey('paragraph')).length;
+  print('EVIDENCE ${pack.info.id} supported=$supported geometry=$paragraphs');
   final counts = <String, int>{};
   final joined = <String>{};
   if (links.length != lines.length) throw StateError('Lost lines');

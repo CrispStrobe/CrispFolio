@@ -87,18 +87,123 @@ bool hasLatinLines(Pack source) =>
     source.info.language == 'la' &&
     source.annotations.any((a) => a.type == 'line' && a.data['region'] == 'MainZone');
 
-String latinReadingId(Pack source) =>
-    '${source.info.id}-reading-v1-${sha256.convert(source.bytes).toString().substring(0, 16)}';
+Uint8List latinReadingWithCopies(List<Uint8List> bytes) =>
+    buildLatinReading(Pack.open(bytes.first), copies: bytes.skip(1).map(Pack.open));
+
+String latinReadingId(Pack source, {Iterable<Pack> copies = const []}) {
+  final signature = [source, ..._peers(source, copies)].map((p) => sha256.convert(p.bytes)).join('/');
+  final key = sha256.convert(signature.codeUnits).toString().substring(0, 16);
+  return '${source.info.id}-reading-v2-$key';
+}
+
+typedef _Box = ({int x, int y, int w, int h});
+
+_Box? _box(Annotation? a) {
+  final fields = a?.data['bbox']?.split(',');
+  if (fields == null || fields.length != 4) return null;
+  final v = fields.map(int.tryParse).whereType<int>().toList();
+  if (v.length != 4 || v[2] <= 0 || v[3] <= 0) return null;
+  return (x: v[0], y: v[1], w: v[2], h: v[3]);
+}
+
+/// Estimate a column's ordinary left margin, measure and line height robustly.
+class _Column {
+  final boxes = <_Box>[];
+
+  int _median(Iterable<int> values) => (values.toList()..sort())[boxes.length ~/ 2];
+  late final left = _median(boxes.map((b) => b.x));
+  late final width = _median(boxes.map((b) => b.w));
+  late final height = _median(boxes.map((b) => b.h));
+
+  bool paragraph(_Box? a, _Box? b, String before, String after) {
+    if (boxes.length < 6 || a == null || b == null || b.y <= a.y) return false;
+    final short = a.x + a.w < left + .82 * width;
+    final indent = b.x > left + .035 * width && b.x < left + .24 * width;
+    final gap = b.y - a.y - a.h > 1.15 * height;
+    final stop = RegExp(r'[.!?]$').hasMatch(before);
+    final capital = RegExp(r'^\p{Lu}', unicode: true).hasMatch(after);
+    return (indent && (short || stop || gap)) || ((short || gap) && stop && capital);
+  }
+}
+
+bool _adjacent(String before, String after) {
+  final a = _ref.firstMatch(before);
+  final b = _ref.firstMatch(after);
+  return a != null && b != null && a[1] == b[1] && a[2] == b[2] &&
+      int.parse(a[3]!) + 1 == int.parse(b[3]!);
+}
+
+String? _context(String left, String right) {
+  final a = _left.firstMatch(left);
+  final b = _right.firstMatch(right);
+  if (a == null || b == null) return null;
+  String letters(String s) => _key(s).replaceAll(RegExp(r'[^a-z]'), '');
+  final x = letters(left);
+  final y = letters(right);
+  if (x.length < 10 || y.length < 10) return null;
+  return '${_key(a[1]!)}:${_key(b[1]!)}:${x.substring(x.length - 10)}:${y.substring(0, 10)}';
+}
+
+/// Index only explicit division signs. Never import letters, page order or
+/// decisions inferred by another reading pass. Discard ambiguous repetitions.
+class _Divisions {
+  final _sources = <String, String?>{};
+
+  void add(Pack peer) {
+    final local = <String, String?>{};
+    final main = _mainLines(peer);
+    for (final p in main.keys) {
+      if (!main.containsKey(p+1) || !_adjacent(peer.refs[p], peer.refs[p+1])) continue;
+      final left = peer.passageText(p).trim();
+      if (!left.endsWith('¬') && !left.endsWith('⸗')) continue;
+      final key = _context(left, peer.passageText(p+1).trim());
+      if (key == null) continue;
+      local[key] = local.containsKey(key) ? null : '${peer.info.id}@${peer.refs[p]}';
+    }
+    for (final entry in local.entries) {
+      if (entry.value != null) _sources.putIfAbsent(entry.key, () => entry.value);
+    }
+  }
+
+  String? support(String left, String right) => _sources.isEmpty ? null : _sources[_context(left, right)];
+}
+
+Map<int, Annotation> _mainLines(Pack source) {
+  final main = <int, Annotation>{};
+  for (final a in source.annotations) {
+    if (a.type != 'line' || a.start >= a.end || a.data['region'] != 'MainZone') continue;
+    final p = source.passageOf(a.start);
+    if (source.start(p) == a.start && source.end(p) == a.end) main[p] = a;
+  }
+  return main;
+}
+
+List<Pack> _peers(Pack source, Iterable<Pack> copies) {
+  if (!duxPrints.containsKey(source.info.id)) return [];
+  final unique = <String, Pack>{};
+  for (final p in copies) {
+    if (p.info.id != source.info.id && duxPrints.containsKey(p.info.id) && hasLatinLines(p)) {
+      unique[p.info.id] = p;
+    }
+  }
+  return [for (final id in duxPrints.keys) if (unique[id] case final p?) p];
+}
+
 
 /// A distinct edition. References are the first source line of each reading block.
 /// Each line annotation stores its UTF-16 offset, removal and source reference.
-Uint8List buildLatinReading(Pack source) {
+Uint8List buildLatinReading(Pack source, {Iterable<Pack> copies = const []}) {
   if (!hasLatinLines(source)) throw ArgumentError('Expected Latin OCR line annotations');
   final info = source.info;
+  final peers = _peers(source, copies);
+  final divisions = _Divisions();
+  for (final peer in peers) {
+    divisions.add(peer);
+  }
   final pack = PackBuilder(
     PackInfo.fromJson({
       ...info.toJson(),
-      'id': latinReadingId(source),
+      'id': latinReadingId(source, copies: peers),
       'title': '${info.title} (continuous OCR)',
       'notes': [
         ...info.notes,
@@ -108,11 +213,15 @@ Uint8List buildLatinReading(Pack source) {
   );
   final lines = List.generate(source.passageCount, (i) => source.passageText(i).trim());
   final evidence = LatinEvidence(lines);
-  final main = <int, Annotation>{};
-  for (final a in source.annotations) {
-    if (a.type != 'line' || a.start >= a.end || a.data['region'] != 'MainZone') continue;
-    final p = source.passageOf(a.start);
-    if (source.start(p) == a.start && source.end(p) == a.end) main[p] = a;
+  final main = _mainLines(source);
+  final columns = <String, _Column>{};
+  final support = <int, String>{};
+  final paragraphs = <int>{};
+  String column(int p) => source.refs[p].split('.').first;
+  for (final p in main.keys) {
+    if (_box(main[p]) case final box?) {
+      columns.putIfAbsent(column(p), _Column.new).boxes.add(box);
+    }
   }
   final range = duxPrints[info.id];
   bool explicitJoin(int i) {
@@ -125,16 +234,8 @@ Uint8List buildLatinReading(Pack source) {
 
   bool follows(int i) {
     if (!main.containsKey(i - 1) || !main.containsKey(i)) return false;
-    final a = _ref.firstMatch(source.refs[i - 1]);
-    final b = _ref.firstMatch(source.refs[i]);
-    if (a == null ||
-        b == null ||
-        a[1] != b[1] ||
-        a[2] != b[2] ||
-        int.parse(a[3]!) + 1 != int.parse(b[3]!)) {
-      return false;
-    }
-    final page = int.parse(b[1]!);
+    if (!_adjacent(source.refs[i-1], source.refs[i])) return false;
+    final page = int.parse(_ref.firstMatch(source.refs[i])![1]!);
     if (range != null && (page < range.$1 || page > range.$2)) return false;
     if (explicitJoin(i)) return true;
     final left = lines[i - 1];
@@ -143,6 +244,14 @@ Uint8List buildLatinReading(Pack source) {
         right.length < 10 ||
         _heading.hasMatch(left) ||
         _heading.hasMatch(right)) {
+      return false;
+    }
+    final other = divisions.support(left, right);
+    if (other != null) {
+      support[i] = other;
+    } else if (columns[column(i)]?.paragraph(_box(main[i-1]), _box(main[i]), left, right) == true &&
+        evidence.decide(left, right) == LatinBoundary.space) {
+      paragraphs.add(i);
       return false;
     }
     return true;
@@ -154,7 +263,7 @@ Uint8List buildLatinReading(Pack source) {
     final offsets = [0];
     final decisions = [LatinBoundary.space];
     while (end < lines.length && follows(end)) {
-      final decision = explicitJoin(end)
+      final decision = explicitJoin(end) || support.containsKey(end)
           ? (_left.firstMatch(lines[end - 1])![2]!.isEmpty
                 ? LatinBoundary.inferred
                 : LatinBoundary.division)
@@ -184,6 +293,8 @@ Uint8List buildLatinReading(Pack source) {
           {
             'source': info.id,
             if (j > 0 && explicitJoin(p)) 'evidence': 'ALTO',
+            'witness': ?support[p],
+            if (paragraphs.contains(p)) 'paragraph': 'geometry',
             'ref': source.refs[p],
             'offset': '${offsets[j]}',
             'boundary': j == 0 ? 'block' : decision.name,
