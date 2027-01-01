@@ -128,8 +128,11 @@ void main() {
       (widget) => widget is ExpansionTile && widget.key == const ValueKey('lisan-ar'),
     );
     expect(lisan, findsOneWidget);
-    await tester.ensureVisible(lisan);
-    await tester.tap(lisan);
+    final header = find.descendant(of: lisan, matching: find.byType(ListTile)).first;
+    await tester.ensureVisible(header);
+    await tester.pumpAndSettle();
+    expect(header.hitTestable(), findsOneWidget);
+    await tester.tap(header);
     await tester.pumpAndSettle();
     expect(find.textContaining('الرحمة الرقة', findRichText: true), findsOneWidget);
     expect(tester.takeException(), isNull);
