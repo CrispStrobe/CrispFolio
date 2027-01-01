@@ -9,6 +9,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Active Intellect',
     domain: 'Noetics / Aristotelian-Peripatetic philosophy',
     sense: 'The agent intellect actualizing potential intelligibles (De anima III.5 tradition)',
+    loci: [
+      'Aristotle, De anima III.5 430a10',
+      'Al-Fārābī, On the Intellect',
+      'Ibn Sīnā, Shifāʾ Nafs V.5',
+      'Maimonides, Guide II.4',
+      'Thomas Aquinas, ST I q. 79 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -60,6 +67,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Potential / Material Intellect',
     domain: 'Noetics / Aristotelian-Peripatetic philosophy',
     sense: 'The receptive intellect prior to actualizing intelligible forms',
+    loci: [
+      'Aristotle, De anima III.4 429a10',
+      'Ibn Rushd, Long Commentary on De anima III',
+      'Thomas Aquinas, ST I q. 79 a. 2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -119,6 +131,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'First Cause',
     domain: 'Metaphysics / Kalām',
     sense: 'Uncaused primary principle of being',
+    loci: [
+      'Aristotle, Metaph. Λ.7 1072a25',
+      'Al-Kindī, On First Philosophy',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VIII.1',
+      'Maimonides, Guide II.1',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -168,6 +187,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Necessary Existent',
     domain: 'Metaphysics / Avicennan tradition',
     sense: 'That whose existence is necessary through itself (Ibn Sīnā, Ilāhiyyāt I.6–7)',
+    loci: [
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.6–7',
+      'Ibn Sīnā, Najāt II.1',
+      'Maimonides, Guide II.1',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -219,6 +244,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Contingent / Possible Existent',
     domain: 'Metaphysics / Avicennan tradition',
     sense: 'That which in itself is possible of existence and requires a cause (Ibn Sīnā I.6)',
+    loci: [
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.6',
+      'Maimonides, Guide II Intro.',
+      'Thomas Aquinas, De ente et essentia 4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -266,6 +296,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Being / Existence',
     domain: 'Metaphysics / Ontology',
     sense: 'Being or actual existence (esse / wuğūd / meṣiʾut / sat)',
+    loci: [
+      'Aristotle, Metaph. Γ.1 1003a21',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.5',
+      'Thomas Aquinas, De ente et essentia 1',
+      'Mullā Ṣadrā, Asfār I',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -316,6 +352,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Essence / Quiddity',
     domain: 'Metaphysics / Ontology',
     sense: 'What a thing is in itself, distinct from its existence (māhiyya / quidditas / svarūpa)',
+    loci: [
+      'Aristotle, Metaph. Ζ.4 1029b13',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt V.1',
+      'Thomas Aquinas, De ente et essentia 1–4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -374,6 +415,7 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Substance',
     domain: 'Categories / Metaphysics',
     sense: 'Primary or secondary self-subsisting subject of predication (οὐσία / ǧawhar / dravya)',
+    loci: ['Aristotle, Cat. 5 2a11', 'Aristotle, Metaph. Ζ.1 1028a10', 'Spinoza, Ethica I def. 3'],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -419,6 +461,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Categories / Metaphysics',
     sense:
         'Attribute inhering in a subject rather than subsisting independently (συμβεβηκός / ʿaraḍ)',
+    loci: [
+      'Aristotle, Metaph. Δ.30 1025a14',
+      'Porphyry, Isagoge 5',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt II.1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -463,6 +510,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Prime Matter',
     domain: 'Natural Philosophy / Hylomorphism',
     sense: 'Underlying pure potentiality devoid of form (πρώτη ὕλη / al-hayūlā al-ūlā / prakṛti)',
+    loci: [
+      'Aristotle, Phys. I.9 192a31',
+      'Aristotle, Metaph. Ζ.3 1029a20',
+      'Solomon ibn Gabirol, Fons vitae I',
+      'Thomas Aquinas, ST I q. 66 a. 1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -522,6 +575,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Unity / Oneness',
     domain: 'Metaphysics / Transcendentals',
     sense: 'Indivisibility and metaphysical unity convertible with being (ἑνότης / waḥda / unitas)',
+    loci: [
+      'Plato, Parm. 137c',
+      'Aristotle, Metaph. Δ.6 1015b16',
+      'Plotinus, Enn. VI.9',
+      'Al-Kindī, On First Philosophy III–IV',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -571,6 +630,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'First Philosophy / Metaphysics',
     domain: 'Metaphysics / Classification of Sciences',
     sense: 'The highest theoretical science investigating being qua being and first causes',
+    loci: [
+      'Aristotle, Metaph. Ε.1 1026a10',
+      'Al-Kindī, On First Philosophy I',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.1–2',
+      'Descartes, Meditationes I',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -629,6 +694,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Metaphysics / Natural Philosophy',
     sense:
         'The intelligible, determining principle of a hylomorphic composite as opposed to matter',
+    loci: [
+      'Aristotle, Phys. II.1 193a30',
+      'Aristotle, Metaph. Ζ.7 1032b1',
+      'Thomas Aquinas, De ente et essentia 2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -678,6 +748,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Actuality / Perfection',
     domain: 'Metaphysics',
     sense: 'Realized being or activity as opposed to mere capacity or potentiality',
+    loci: [
+      'Aristotle, Metaph. Θ.6 1048a25',
+      'Aristotle, De anima II.1 412a27',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IV.2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -733,6 +808,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Potentiality / Power',
     domain: 'Metaphysics',
     sense: 'Capacity to become or undergo change prior to actualization',
+    loci: [
+      'Aristotle, Metaph. Θ.1 1045b35',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IV.2',
+      'Thomas Aquinas, ST I q. 25 a. 1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -787,6 +867,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Final Cause / End',
     domain: 'Metaphysics / Causality',
     sense: 'That for the sake of which a thing exists or an action occurs',
+    loci: [
+      'Aristotle, Phys. II.3 194b32',
+      'Aristotle, Metaph. Δ.2 1013a32',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VI.5',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -842,6 +927,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Efficient Cause / Agent',
     domain: 'Metaphysics / Causality',
     sense: 'The primary source of motion, rest, or coming-to-be',
+    loci: [
+      'Aristotle, Phys. II.3 194b29',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VI.1–2',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -897,6 +987,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Logic / Epistemology',
     sense:
         'Scientific syllogism from true, primary, and necessary premises producing certain knowledge',
+    loci: [
+      'Aristotle, An. Post. I.2 71b17',
+      'Ibn Sīnā, Shifāʾ al-Burhān I.1',
+      'Maimonides, Millot ha-Higgayon 8',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -951,6 +1046,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Syllogism',
     domain: 'Logic',
     sense: 'Deductive argument in which a conclusion follows necessarily from stated premises',
+    loci: [
+      'Aristotle, An. Pr. I.1 24b18',
+      'Ibn Sīnā, Shifāʾ Qiyās I.6',
+      'Maimonides, Millot ha-Higgayon 7',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1002,6 +1102,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Psychology / Natural Philosophy',
     sense:
         'First actuality of a natural body having life potentially (ψυχή / anima / nafs / ātman)',
+    loci: [
+      'Plato, Phaedo 64c',
+      'Aristotle, De anima II.1 412a19',
+      'Ibn Sīnā, Shifāʾ Nafs I.1',
+      'Śaṅkara, BSB I.1.4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1052,6 +1158,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Rational Soul',
     domain: 'Psychology / Noetics',
     sense: 'The intellectual faculty of the human soul capable of grasping universals',
+    loci: [
+      'Aristotle, De anima III.4 429a10',
+      'Ibn Sīnā, Shifāʾ Nafs V.1–2',
+      'Maimonides, Guide I.72',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1105,6 +1216,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Emanation / Overflow',
     domain: 'Neoplatonic & Medieval Cosmology',
     sense: 'Non-temporal derivation of intellects and forms from the First Principle',
+    loci: [
+      'Plotinus, Enn. V.1.6',
+      'Al-Fārābī, Virtuous City I.2',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IX.4',
+      'Maimonides, Guide II.12',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1154,6 +1271,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Eternity of the World',
     domain: 'Cosmology / Kalām / Scholasticism',
     sense: 'Debate over whether the cosmos is pre-eternal or created after non-existence',
+    loci: [
+      'Aristotle, Phys. VIII.1 250b11',
+      'Aristotle, De caelo I.10 279b4',
+      'Al-Ghazālī, Tahāfut al-falāsifa I',
+      'Ibn Rushd, Tahāfut al-tahāfut I',
+      'Maimonides, Guide II.13–25',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1207,6 +1331,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Divine Attributes',
     domain: 'Theology / Kalām / Metaphysics',
     sense: 'Predicates attributed to God (essential, relational, or via negation)',
+    loci: [
+      'Saadia Gaon, Amānāt II',
+      'Al-Ghazālī, Tahāfut al-falāsifa VI',
+      'Maimonides, Guide I.50–60',
+      'Thomas Aquinas, ST I qq. 3–13',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1262,6 +1392,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Epistemology / Transcendentals',
     sense:
         'Correspondence of intellect and reality, or ontological truth (ἀλήθεια / veritas / ḥaqq / satya)',
+    loci: [
+      'Aristotle, Metaph. Γ.7 1011b25',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.8',
+      'Thomas Aquinas, ST I q. 16',
+      'Kant, KrV A58/B82',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1317,6 +1453,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Epistemology',
     sense:
         'Demonstrative, reasoned knowledge of causes and universals (ἐπιστήμη / scientia / ʿilm / jñāna)',
+    loci: [
+      'Plato, Theaet. 201c',
+      'Aristotle, An. Post. I.2 71b9',
+      'Dharmakīrti, Pramāṇavārttika II',
+      'Locke, Essay IV.1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1368,6 +1510,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics',
     sense:
         'Stable disposition of character or intellect choosing the mean (ἀρετή / virtus / faḍīla)',
+    loci: [
+      'Plato, Meno 71e',
+      'Aristotle, EN II.6 1106b36',
+      'Maimonides, Mishneh Torah Hilkhot Deʿot 1',
+      'Thomas Aquinas, ST I-II q. 55',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1418,6 +1566,7 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics / Political Philosophy',
     sense:
         'Giving each their due and ordering soul and city harmoniously (δικαιοσύνη / iustitia / ʿadl)',
+    loci: ['Plato, Resp. IV 433a', 'Aristotle, EN V.1 1129a1', 'Thomas Aquinas, ST II-II q. 58'],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1477,6 +1626,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics',
     sense:
         'Ultimate human flourishing and contemplation of the highest good (εὐδαιμονία / beatitudo / saʿāda)',
+    loci: [
+      'Aristotle, EN I.7 1097b22',
+      'Al-Fārābī, Virtuous City V',
+      'Maimonides, Guide III.54',
+      'Thomas Aquinas, ST I-II qq. 1–5',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1531,6 +1686,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics / Theology',
     sense:
         'Rational capacity for deliberate choice and moral agency (προαίρεσις / liberum arbitrium / iḫtiyār)',
+    loci: [
+      'Aristotle, EN III.2 1111b4',
+      'Augustine, Conf. VII.3',
+      'Maimonides, Mishneh Torah Hilkhot Teshuvah 5',
+      'Kant, KpV AA V.29',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
