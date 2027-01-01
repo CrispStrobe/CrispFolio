@@ -99,6 +99,7 @@ See [Scholarly Tools & Terminology](SCHOLARLY_TOOLS.md) for detailed workflows a
 | `folio diplomatic` | `diplomatic_sync` | Return page-synchronized diplomatic & normalized text with verified character offsets | `text*`, `--ref`, `--folio`, `--scan`, `--limit=5`, `--rules=early-print\|medieval`, `--summary=no`, `--format=text\|tsv\|markdown\|json` |
 | `folio historical-dict` | `historical_dictionary` | Search the 37-dictionary register, query installed lexicons, or resolve inline citations to canonical work IDs | `[query]`, `--text`, `--language`, `--target_language`, `--citations`, `--limit=20`, `--format=text\|tsv\|markdown\|json` |
 | `folio reception` | `trace_reception` | Query reviewed translation, commentary, and reception links, trace downstream chains, map concepts, export Gephi/Graphviz networks, and save scopes | `[query]`, `--trace=no`, `--reviewed=no`, `--direction`, `--relation`, `--save_scope`, `--terms`, `--format=text\|tsv\|graphml\|dot\|json` |
+| `folio guide-links` | `guide_commentary_links` | Resolve positional chapter links between Maimonides’ *Guide* (Ibn Tibbon) and its five Hebrew commentaries (Efodi, Crescas, Abarbanel, Shem Tov, Narboni) in both directions with explicit export gaps, honest unreviewed labels, review overlays, and live incipit attestation | `--ref`, `--from=guide\|efodi\|crescas\|abarbanel\|shem-tov\|narboni`, `--part=1\|2\|3`, `--gaps_only=no`, `--reviews` (`@file`), `--attest=yes`, `--format=text\|markdown\|tsv\|json` |
 
 ---
 
