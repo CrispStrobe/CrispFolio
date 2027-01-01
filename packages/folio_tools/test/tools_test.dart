@@ -1331,6 +1331,7 @@ void main() {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
+      'editions': {'text': 'maimonides-guide-weiss', 'published': 'no'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
