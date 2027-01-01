@@ -1,8 +1,10 @@
 import 'package:crispfolio/data/corpus.dart';
+import 'package:crispfolio/data/routes.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/collections_page.dart';
 import 'package:crispfolio/parts/offers.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -325,6 +327,25 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('most editions follows the distinct text counts shown on author tiles', (
+    tester,
+  ) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Sort'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Most editions'));
+    await tester.pumpAndSettle();
+    final counts = tester
+        .widgetList<AuthorTile>(find.byType(AuthorTile))
+        .map((tile) => tile.author.variantCount)
+        .toList();
+    expect(counts.length, greaterThan(1));
+    expect(counts, [...counts]..sort((a, b) => b.compareTo(a)));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('CAT-01/CAT-03 By work grouping and Copy filter link work with initialFilter', (
     tester,
   ) async {
@@ -358,6 +379,42 @@ void main() {
     expect(find.text('Catalogue facets (1)'), findsOneWidget);
     expect(find.byKey(const ValueKey('copy-catalogue-filter-link')), findsOneWidget);
     expect(find.byType(WorkTile), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('copying a collection-specific catalogue link retains its source', (tester) async {
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    final collection = collectionsHere.first;
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: CollectionsPage(collection: collection)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        clipboard = (call.arguments as Map<Object?, Object?>)['text'] as String;
+      }
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tapVisible(tester, find.byKey(const ValueKey('copy-catalogue-filter-link')));
+    final parsed = parseFolioRoute(Uri.parse(clipboard!).fragment) as CatalogueRoute;
+    expect(parsed.filter.collectionId, collection.id);
     expect(tester.takeException(), isNull);
   });
 }

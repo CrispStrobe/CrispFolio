@@ -1,6 +1,54 @@
 import 'catalogue_chronology.dart';
 import 'catalogue_facets.dart';
 
+/// Serializable Arabic coverage criteria. The import package supplies the
+/// measured values; core only carries the selection across catalogue links.
+class CatalogueArabicCoverage {
+  const CatalogueArabicCoverage({
+    this.metric = 'words',
+    this.min = 0,
+    this.max = 100,
+    this.unknown = false,
+    this.tierA = false,
+    this.excludeOcr = false,
+  }) : assert(min >= 0 && min <= max && max <= 100);
+
+  final String metric;
+  final int min, max;
+  final bool unknown, tierA, excludeOcr;
+
+  static const _metrics = {'words', 'letters', 'finalMarks', 'everyLetter'};
+
+  void _encodeInto(Map<String, String> params) {
+    params['am'] = metric;
+    if (unknown) {
+      params['au'] = '1';
+    } else {
+      if (min != 0) params['amin'] = '$min';
+      if (max != 100) params['amax'] = '$max';
+    }
+    if (tierA) params['atier'] = '1';
+    if (excludeOcr) params['aocr'] = '1';
+  }
+
+  static CatalogueArabicCoverage? _decode(Map<String, String> params) {
+    final metric = params['am'];
+    if (metric == null || !_metrics.contains(metric)) return null;
+    final unknown = params['au'] == '1';
+    final min = unknown ? 0 : int.tryParse(params['amin'] ?? '0');
+    final max = unknown ? 100 : int.tryParse(params['amax'] ?? '100');
+    if (min == null || max == null || min < 0 || max > 100 || min > max) return null;
+    return CatalogueArabicCoverage(
+      metric: metric,
+      min: min,
+      max: max,
+      unknown: unknown,
+      tierA: params['atier'] == '1',
+      excludeOcr: params['aocr'] == '1',
+    );
+  }
+}
+
 /// Deterministic, shareable catalogue filter and grouping state (`CAT-01` / `CAT-03`).
 ///
 /// Serializes cleanly to compact URL query parameters and parses untrusted
@@ -10,6 +58,7 @@ class CatalogueFilterState {
     this.query = '',
     this.collectionId,
     this.language,
+    this.arabicCoverage,
     this.licence = 'all',
     this.sort = 'defaultOrder',
     this.groupBy = 'source',
@@ -25,6 +74,7 @@ class CatalogueFilterState {
   final String query;
   final String? collectionId;
   final String? language;
+  final CatalogueArabicCoverage? arabicCoverage;
   final String licence;
   final String sort;
 
@@ -44,6 +94,7 @@ class CatalogueFilterState {
       query.trim().isEmpty &&
       collectionId == null &&
       language == null &&
+      arabicCoverage == null &&
       licence == 'all' &&
       sort == 'defaultOrder' &&
       groupBy == 'source' &&
@@ -61,7 +112,7 @@ class CatalogueFilterState {
     final parts = raw.split(':');
     if (parts.length != 2) return null;
     final year = int.tryParse(parts[0]);
-    if (year == null || year <= 0) return null;
+    if (year == null || year < 1 || year > 100000) return null;
     for (final era in HistoricalDateEra.values) {
       if (era.name == parts[1]) return HistoricalYear(year, era);
     }
@@ -75,6 +126,7 @@ class CatalogueFilterState {
     if (q.isNotEmpty) params['q'] = q;
     if (collectionId != null && collectionId!.isNotEmpty) params['col'] = collectionId!;
     if (language != null && language!.isNotEmpty) params['lang'] = language!;
+    arabicCoverage?._encodeInto(params);
     if (licence != 'all') params['lic'] = licence;
     if (sort != 'defaultOrder') params['sort'] = sort;
     if (groupBy != 'source') params['group'] = groupBy;
@@ -180,18 +232,29 @@ class CatalogueFilterState {
     final dateOrder = const {'source', 'oldest', 'newest'}.contains(rawDateOrd)
         ? rawDateOrd!
         : 'source';
-    final from = dateCov != HistoricalDateCoverage.any ? null : _decodeYear(params['df']);
-    final through = dateCov != HistoricalDateCoverage.any ? null : _decodeYear(params['dt']);
+    var from = dateCov == HistoricalDateCoverage.unknown ? null : _decodeYear(params['df']);
+    var through = dateCov == HistoricalDateCoverage.unknown ? null : _decodeYear(params['dt']);
+    try {
+      HistoricalDateBounds.fromYears(from: from, through: through);
+    } on FormatException {
+      // Reversed bounds cannot be used. Keep the event, coverage and ordering.
+      from = null;
+      through = null;
+    }
 
     final rawGroup = params['group'];
     final groupBy = const {'source', 'author', 'work'}.contains(rawGroup) ? rawGroup! : 'source';
     final rawLetter = params['letter']?.trim().toUpperCase();
-    final letter = (rawLetter != null && RegExp(r'^[A-Z]$').hasMatch(rawLetter)) ? rawLetter : null;
+    final letter =
+        groupBy != 'source' && rawLetter != null && RegExp(r'^[A-Z]$').hasMatch(rawLetter)
+        ? rawLetter
+        : null;
 
     return CatalogueFilterState(
       query: params['q']?.trim() ?? '',
       collectionId: params['col']?.trim().isEmpty ?? true ? null : params['col']!.trim(),
       language: params['lang']?.trim().isEmpty ?? true ? null : params['lang']!.trim(),
+      arabicCoverage: CatalogueArabicCoverage._decode(params),
       licence: params['lic']?.trim().isEmpty ?? true ? 'all' : params['lic']!.trim(),
       sort: params['sort']?.trim().isEmpty ?? true ? 'defaultOrder' : params['sort']!.trim(),
       groupBy: groupBy,
@@ -205,6 +268,11 @@ class CatalogueFilterState {
     );
   }
 
-  factory CatalogueFilterState.fromUri(Uri uri) =>
-      CatalogueFilterState.fromQueryParameters(uri.queryParameters);
+  factory CatalogueFilterState.fromUri(Uri uri) {
+    try {
+      return CatalogueFilterState.fromQueryParameters(uri.queryParameters);
+    } on FormatException {
+      return const CatalogueFilterState();
+    }
+  }
 }

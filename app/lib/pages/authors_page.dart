@@ -120,6 +120,13 @@ typedef _IndexedWork = ({CorpusWork work, List<String> names});
 
 class _AuthorPageState extends State<AuthorPage> {
   String _query = '';
+  final _queryField = TextEditingController();
+  @override
+  void dispose() {
+    _queryField.dispose();
+    super.dispose();
+  }
+
   (AuthorGroup<CorpusText>, String, List<_IndexedWork>)? _indexCache;
 
   List<_IndexedWork> _indexedWorks() {
@@ -184,34 +191,49 @@ class _AuthorPageState extends State<AuthorPage> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (authorRecord != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: _ScholarlyAuthorityStrip(
-                            canonicalId: authorRecord.id,
-                            floruit: dateClaims.isEmpty ? authorRecord.floruit : '',
-                            variantsLabel: tr('Script variants'),
-                            variants: authorRecord.scriptVariants,
-                          ),
-                        ),
-                      CatalogueAuthorDateEvidence(dateClaims),
-                      _AuthorDossierCard(
-                        authorName: widget.author.author,
-                        editions: [
-                          for (final w in works)
-                            for (final t in w.variants) t.info,
-                        ],
-                        forStore: storeBuild || (ShelfScope.maybeOf(context)?.forStore ?? false),
-                      ),
                       if (works.length > 12)
                         TextField(
+                          controller: _queryField,
                           onChanged: (text) => setState(() => _query = text),
                           textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
                             labelText: tr('Title or translator'),
                             prefixIcon: const Icon(Icons.search),
+                            suffixIcon: _query.isEmpty
+                                ? null
+                                : IconButton(
+                                    tooltip: tr('Clear'),
+                                    icon: const Icon(Icons.clear),
+                                    onPressed: () {
+                                      _queryField.clear();
+                                      setState(() => _query = '');
+                                    },
+                                  ),
                           ),
                         ),
+                      // Keep the search and results together on narrow screens.
+                      // Clearing the search restores the full author evidence.
+                      if (trimmedQuery.isEmpty) ...[
+                        if (authorRecord != null)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: _ScholarlyAuthorityStrip(
+                              canonicalId: authorRecord.id,
+                              floruit: dateClaims.isEmpty ? authorRecord.floruit : '',
+                              variantsLabel: tr('Script variants'),
+                              variants: authorRecord.scriptVariants,
+                            ),
+                          ),
+                        CatalogueAuthorDateEvidence(dateClaims),
+                        _AuthorDossierCard(
+                          authorName: widget.author.author,
+                          editions: [
+                            for (final w in works)
+                              for (final t in w.variants) t.info,
+                          ],
+                          forStore: storeBuild || (ShelfScope.maybeOf(context)?.forStore ?? false),
+                        ),
+                      ],
                       if (found.isEmpty)
                         Message(tr('Nothing found'), icon: Icons.search_off)
                       else

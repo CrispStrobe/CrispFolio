@@ -11,6 +11,7 @@ import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
 import 'pages/marks_page.dart';
+import 'pages/collections_page.dart';
 import 'pages/reader_page.dart';
 import 'pages/sessions_page.dart';
 import 'parts/status_bar.dart';
@@ -158,6 +159,10 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
             query: query,
           ),
         ),
+      CatalogueRoute(:final filter) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: filter.toShareUri().toString()),
+        builder: (_) => CollectionsPage(initialFilter: filter),
+      ),
       MarksRoute() => MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/marks'),
         builder: (_) => const MarksPage(),
@@ -173,7 +178,7 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
     final parsed = parseFolioRoute(initialRouteName);
     return switch (parsed) {
       HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
-      ReadRoute() || MarksRoute() || SessionsRoute() => [
+      ReadRoute() || MarksRoute() || SessionsRoute() || CatalogueRoute() => [
         MaterialPageRoute<void>(
           settings: const RouteSettings(name: '/'),
           builder: (_) => const HomePage(),

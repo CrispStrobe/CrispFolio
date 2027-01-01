@@ -87,3 +87,4 @@ The existing Rashi on Amos, Galen On the Natural Faculties, and Bede's
 Ecclesiastical History catalogue offers use explicit title authority matches;
 other commentaries, continuations and similarly titled works are not
 automatically classified.
+Shared catalogue links use the app's `/catalogue` route. They preserve the source, grouping, sorts, facets, Arabic coverage metric and constraints, and known-date bounds. Unknown-date coverage has no bounds. Malformed or out-of-range individual years are ignored; reversed ranges are dropped rather than throwing during navigation. The copied URL contains the active search query and selections, so share it only with intended recipients.

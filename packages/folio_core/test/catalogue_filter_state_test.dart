@@ -72,5 +72,91 @@ void main() {
     expect(decoded.groupBy, 'source');
     expect(decoded.letter, isNull);
     expect(decoded.isEmpty, isTrue);
+    expect(CatalogueFilterState.fromUri(Uri.parse('/catalogue?q=%FF')).isEmpty, isTrue);
+  });
+  test('known date coverage retains inclusive bounds and unknown dates ignore them', () {
+    final original = CatalogueFilterState(
+      dateKind: HistoricalDateKind.death,
+      dateCoverage: HistoricalDateCoverage.known,
+      dateFrom: HistoricalYear(400, HistoricalDateEra.bce),
+      dateThrough: HistoricalYear(300, HistoricalDateEra.bce),
+      dateOrder: 'newest',
+    );
+    final decoded = CatalogueFilterState.fromUri(original.toShareUri());
+    expect(decoded.toQueryParameters(), original.toQueryParameters());
+    expect(decoded.dateFrom?.year, 400);
+    expect(decoded.dateThrough?.year, 300);
+
+    final unknown = CatalogueFilterState.fromQueryParameters({
+      ...original.toQueryParameters(),
+      'dcov': 'unknown',
+    });
+    expect(unknown.dateFrom, isNull);
+    expect(unknown.dateThrough, isNull);
+    expect(unknown.dateCoverage, HistoricalDateCoverage.unknown);
+    expect(unknown.dateOrder, 'newest');
+  });
+
+  test('malformed bounds cannot crash a catalogue link', () {
+    for (final params in [
+      {'df': '100001:ce'},
+      {'df': '0:ah'},
+      {'df': '-1:bce'},
+      {'df': '2:ce', 'dt': '1:ce'},
+      {'df': '300:bce', 'dt': '400:bce'},
+      {'df': '20:ah', 'dt': '19:ah'},
+    ]) {
+      final state = CatalogueFilterState.fromQueryParameters({
+        ...params,
+        'dcov': 'known',
+        'dk': 'birth',
+        'q': 'Plato',
+      });
+      expect(state.dateFrom, isNull, reason: '$params');
+      expect(state.dateThrough, isNull, reason: '$params');
+      expect(state.dateCoverage, HistoricalDateCoverage.known);
+      expect(state.dateKind, HistoricalDateKind.birth);
+      expect(state.query, 'Plato');
+    }
+    expect(CatalogueFilterState.fromQueryParameters({'letter': 'P'}).letter, isNull);
+    expect(CatalogueFilterState.fromQueryParameters({'group': 'work', 'letter': 'P'}).letter, 'P');
+  });
+
+  test('Arabic coverage metrics, limits, and edition constraints survive sharing', () {
+    for (final metric in ['words', 'letters', 'finalMarks', 'everyLetter']) {
+      final original = CatalogueFilterState(
+        arabicCoverage: CatalogueArabicCoverage(
+          metric: metric,
+          min: 15,
+          max: 80,
+          tierA: true,
+          excludeOcr: true,
+        ),
+      );
+      expect(original.isEmpty, isFalse);
+      final decoded = CatalogueFilterState.fromUri(original.toShareUri());
+      expect(decoded.toQueryParameters(), original.toQueryParameters());
+      expect(decoded.arabicCoverage?.metric, metric);
+      expect(decoded.arabicCoverage?.min, 15);
+      expect(decoded.arabicCoverage?.max, 80);
+      expect(decoded.arabicCoverage?.tierA, isTrue);
+      expect(decoded.arabicCoverage?.excludeOcr, isTrue);
+    }
+    const unknown = CatalogueFilterState(
+      arabicCoverage: CatalogueArabicCoverage(metric: 'letters', unknown: true, excludeOcr: true),
+    );
+    final decoded = CatalogueFilterState.fromUri(unknown.toShareUri());
+    expect(decoded.toQueryParameters(), unknown.toQueryParameters());
+    expect(decoded.arabicCoverage?.unknown, isTrue);
+    expect(decoded.arabicCoverage?.excludeOcr, isTrue);
+    for (final params in [
+      {'am': 'invented'},
+      {'am': 'words', 'amin': '90', 'amax': '10'},
+      {'am': 'words', 'amin': '-1'},
+      {'am': 'words', 'amax': '101'},
+      {'am': 'words', 'amax': 'bad'},
+    ]) {
+      expect(CatalogueFilterState.fromQueryParameters(params).arabicCoverage, isNull);
+    }
   });
 }

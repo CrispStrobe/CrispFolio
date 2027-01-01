@@ -199,8 +199,11 @@ void main() {
         findsNothing,
         reason: 'an author has works, not files; only a single text stands there itself',
       );
-      await tester.tap(find.widgetWithText(WorkTile, 'Euthyphro'));
-      await tester.pumpAndSettle();
+      // A filtered work is immediately reachable after the author search,
+      // even with an on-screen keyboard on a narrow phone.
+      final euthyphro = find.widgetWithText(WorkTile, 'Euthyphro');
+      expect(euthyphro.hitTestable(), findsOneWidget);
+      await tapVisible(tester, euthyphro);
       expect(find.byType(WorkPage), findsOneWidget);
       expect(find.text(trLanguage('grc')), findsOneWidget);
       // Schleiermacher's volume with nine other dialogues comes after the German Euthyphro.
