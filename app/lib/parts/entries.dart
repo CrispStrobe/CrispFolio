@@ -186,7 +186,7 @@ class _EntryState extends State<_Entry> {
     final info = shelf.packById(id)!;
     final text = _text;
     final long = text.length > 420;
-    final arabicBody = id == 'lisan-ar' || id == 'qamus-ar';
+    final arabicBody = id == 'lisan-ar' || id == 'qamus-ar' || id == 'qamus-ilc-pilot';
     final style = readingStyle(context, arabicBody ? 'ar' : 'en', shelf.textSize * 0.88);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
@@ -200,7 +200,9 @@ class _EntryState extends State<_Entry> {
           ),
           SourceCredit(
             info,
-            name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
+            name: e['possibleMatch'] == true
+                ? tr('Possible match · {0}', [info.dictionaryCredit])
+                : info.dictionaryCredit,
           ),
           if (_historicalDictionaryProvenance(context, info, _places.length)
               case final histProvenance?)
