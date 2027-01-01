@@ -65,7 +65,7 @@ void main() {
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
       if (call.method == 'Clipboard.setData') {
-        copied = (call.arguments as Map)['text'] as String;
+        copied = (call.arguments as Map<String, Object?>)['text'] as String;
       }
       return null;
     });
@@ -85,7 +85,7 @@ void main() {
     }
     Future<void> compareJson() async {
       await tap('bench-copy-json');
-      final gui = jsonDecode(copied!) as Map;
+      final gui = jsonDecode(copied!) as Map<String, Object?>;
       final command = commands.firstWhere((c) => c.name == 'study-benchmark');
       final cli = await command(shelf, {
         'manifest': raw, 'manifest_path': path, 'format': 'json',

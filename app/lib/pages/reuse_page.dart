@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:file_selector/file_selector.dart' show openFile;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart'
@@ -34,6 +35,9 @@ class _ReusePageState extends State<ReusePage> {
   bool _initialized = false;
   bool _crossLingual = false;
   bool _unattributedOnly = false;
+  bool _directed = false;
+  ReuseRecipe? _completedRecipe;
+  List<String> _missingVectorIndexes = const [];
   ReuseMode _mode = ReuseMode.hybrid;
   ReuseFeature _feature = ReuseFeature.auto;
   int _minTokens = 4;
@@ -150,6 +154,64 @@ class _ReusePageState extends State<ReusePage> {
     shelf.notices.say('Copied ${_matches.length} reuse matches as CSV');
   }
 
+  SavedReuseRanking? _savedRanking() {
+    final recipe = _completedRecipe;
+    if (recipe == null) return null;
+    return SavedReuseRanking.capture(
+      _matches,
+      _scannedPacks,
+      mode: recipe.mode.name,
+      directed: recipe.directed,
+      missingVectorIndexes: _missingVectorIndexes,
+    );
+  }
+
+  void _copyRanking(Shelf shelf) {
+    final ranking = _savedRanking();
+    if (ranking == null) return;
+    final json = const JsonEncoder.withIndent('  ').convert(ranking.toJson());
+    unawaited(Clipboard.setData(ClipboardData(text: json)));
+    shelf.notices.say('Copied ranked candidates (no passage text or review notes)');
+  }
+
+  Future<void> _evaluateRanking(Shelf shelf) async {
+    final ranking = _savedRanking();
+    if (ranking == null) return;
+    try {
+      final file = await openFile();
+      if (file == null || !mounted) return;
+      final raw = await file.readAsString();
+      final report = evaluateSavedReuseRanking(ranking, raw, installedPacks: _scannedPacks);
+      if (!mounted) return;
+      final json = const JsonEncoder.withIndent('  ').convert(report);
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Held-out ranked reuse evaluation'),
+          content: SizedBox(
+            width: 560,
+            child: SingleChildScrollView(child: SelectableText(json)),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                unawaited(Clipboard.setData(ClipboardData(text: json)));
+                shelf.notices.say('Copied evaluation JSON');
+              },
+              child: const Text('Copy JSON'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
   void _copyCitationGraphMl(Shelf shelf) {
     final graph = _citationGraph;
     if (graph == null) return;
@@ -168,6 +230,7 @@ class _ReusePageState extends State<ReusePage> {
       'feature=${_feature.name}',
       'min_tokens=$_minTokens',
       if (_unattributedOnly) 'unattributed=yes',
+      if (_directed) 'directed=yes',
       if (_commonSourceIds.isNotEmpty) 'common_source=${_commonSourceIds.join(',')}',
     ];
     return parts.join(' ');
@@ -217,6 +280,7 @@ class _ReusePageState extends State<ReusePage> {
     maxResults: 120,
     unattributedOnly: _unattributedOnly,
     commonSourceIds: _commonSourceIds.toList(),
+    directed: _directed,
   );
 
   Future<void> _scan(Shelf shelf) async {
@@ -231,6 +295,8 @@ class _ReusePageState extends State<ReusePage> {
         _clusters = const [];
         _citationGraph = null;
         _scannedPacks = const {};
+        _completedRecipe = null;
+        _missingVectorIndexes = const [];
         _indexedShingles = 0;
         _semanticPacksIndexed = 0;
         _progress = null;
@@ -259,7 +325,7 @@ class _ReusePageState extends State<ReusePage> {
       List<ReuseCluster>? bgClusters;
       IntertextualGraph? bgGraph;
 
-      if (_mode != ReuseMode.paraphrase) {
+      if (recipe.mode != ReuseMode.paraphrase) {
         final inWidgetTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
         final job = startReuseJob(
           [for (final p in packs) p.bytes],
@@ -275,14 +341,15 @@ class _ReusePageState extends State<ReusePage> {
         if (!mounted || !identical(_activeJob, job)) return;
         shingles = bg.indexedShingles;
         combined.addAll(bg.matches);
-        if (_mode != ReuseMode.all) {
+        if (recipe.mode != ReuseMode.all) {
           bgClusters = bg.clusters;
           bgGraph = bg.citationGraph;
         }
       }
 
       var semPacks = 0;
-      if (_mode == ReuseMode.paraphrase || _mode == ReuseMode.all) {
+      final missing = <String>[];
+      if (recipe.mode == ReuseMode.paraphrase || recipe.mode == ReuseMode.all) {
         if (mounted) {
           setState(
             () => _progress = const DhTaskProgress(
@@ -295,14 +362,19 @@ class _ReusePageState extends State<ReusePage> {
         for (final p in packs) {
           final idx = await openMeaning(shelf, p);
           if (idx != null && idx.done > 0) {
-            vectors[p.info.id] = idx.pieceVectors();
-            semPacks++;
+            final pieces = idx.pieceVectors();
+            if (pieces.isNotEmpty) {
+              vectors[p.info.id] = pieces;
+              semPacks++;
+            }
           }
+          if (!vectors.containsKey(p.info.id)) missing.add(p.info.id);
         }
         for (var i = 0; i < packs.length; i++) {
           final va = vectors[packs[i].info.id];
           if (va == null || va.isEmpty) continue;
-          for (var j = i + 1; j < packs.length; j++) {
+          for (var j = recipe.directed ? 0 : i + 1; j < packs.length; j++) {
+            if (i == j) continue;
             final vb = vectors[packs[j].info.id];
             if (vb == null || vb.isEmpty) continue;
             combined.addAll(
@@ -323,7 +395,7 @@ class _ReusePageState extends State<ReusePage> {
       if (_commonSourceIds.isNotEmpty) {
         matches = annotateCommonSources(matches, _commonSourceIds);
       }
-      matches.sort((a, b) => b.score.compareTo(a.score));
+      matches.sort(ReuseMatch.byScore);
       matches = matches.take(recipe.maxResults).toList();
 
       final packYears = <String, int>{for (final p in packs) p.info.id: ?inferPackYear(p.info)};
@@ -337,6 +409,8 @@ class _ReusePageState extends State<ReusePage> {
         _clusters = clusters;
         _citationGraph = graph;
         _scannedPacks = {for (final p in packs) p.info.id: p};
+        _completedRecipe = recipe;
+        _missingVectorIndexes = missing;
       });
     } on CancelledException {
       // User cancelled or widget disposed cleanly.
@@ -475,8 +549,32 @@ class _ReusePageState extends State<ReusePage> {
                     selected: _unattributedOnly,
                     onSelected: (on) => setState(() => _unattributedOnly = on),
                   ),
+                  FilterChip(
+                    key: const ValueKey('reuse-directed'),
+                    label: const Text('Directed ranking'),
+                    selected: _directed,
+                    onSelected: _working ? null : (on) => setState(() => _directed = on),
+                  ),
                 ],
               ),
+              if (_completedRecipe != null && !_working)
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    OutlinedButton(
+                      key: const ValueKey('reuse-copy-ranking'),
+                      onPressed: () => _copyRanking(shelf),
+                      child: const Text('Copy ranking JSON'),
+                    ),
+                    OutlinedButton(
+                      key: const ValueKey('reuse-evaluate-ranking'),
+                      onPressed: _completedRecipe!.directed ? () => _evaluateRanking(shelf) : null,
+                      child: const Text('Evaluate test gold JSON'),
+                    ),
+                    if (_missingVectorIndexes.isNotEmpty)
+                      Text('Missing vector indexes: ${_missingVectorIndexes.join(', ')}'),
+                  ],
+                ),
               const SizedBox(height: 6),
               if (cands.length < 2)
                 const Message(
@@ -1690,6 +1788,15 @@ class _AdjudicateDialogState extends State<_AdjudicateDialog> {
     });
   }
 
+  void _copyGoldJson() {
+    final cur = _merged;
+    if (cur == null) return;
+    final gold = buildAdjudicatedGoldSet(cur, packsById: widget.packsById);
+    final text = const JsonEncoder.withIndent('  ').convert(gold.toJson());
+    unawaited(Clipboard.setData(ClipboardData(text: text)));
+    widget.shelf.notices.say('Copied versioned gold JSON with judgments and splits');
+  }
+
   void _copyGoldCsv() {
     final cur = _merged;
     if (cur == null) return;
@@ -1757,6 +1864,12 @@ class _AdjudicateDialogState extends State<_AdjudicateDialog> {
                       onPressed: _copyGoldCsv,
                       icon: const Icon(Icons.verified_outlined, size: 16),
                       label: const Text('Copy Gold CSV'),
+                    ),
+                  if (_merged != null)
+                    OutlinedButton(
+                      key: const ValueKey('adjudicate-copy-gold-json-btn'),
+                      onPressed: _copyGoldJson,
+                      child: const Text('Copy Gold JSON'),
                     ),
                 ],
               ),

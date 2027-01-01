@@ -88,7 +88,7 @@ void main() {
     };
     final res = await cmd(lib, args);
     expect(res['summary'], containsPair('all_passed', true), reason: cmd.show(res));
-    final assertions = (res['assertions'] as List).cast<Map>();
+    final assertions = (res['assertions'] as List).cast<Map<String, Object?>>();
     final observed = {for (final a in assertions) a['case_id']: a['observed']};
     expect(observed, {
       'latin_starter_verbs': 3,

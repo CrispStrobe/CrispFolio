@@ -564,6 +564,8 @@ const _reuseCommand = Command(
   [
     Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
     Param('against', 'Optional target text IDs to scan against (default: all-pairs across text)'),
+    Param('directed', 'yes: retain both pair directions for ranking evaluation', fallback: 'no'),
+    Param('ranking', 'yes: include a digest-pinned saved ranking in JSON', fallback: 'no'),
     Param('mode', 'verbatim, allusion, paraphrase, hybrid, or all', fallback: 'hybrid'),
     Param('feature', 'auto, char, surface, spelling, lemma, or domain', fallback: 'auto'),
     Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
@@ -688,6 +690,7 @@ Future<Json> _reuse(Library library, Json a) async {
     unattributedOnly: unattributedOnly,
     minCosine: minCosine,
     commonSourceIds: commonSourceIds,
+    directed: a['directed'] == 'yes',
   );
 
   final combined = <ReuseMatch>[];
@@ -706,12 +709,16 @@ Future<Json> _reuse(Library library, Json a) async {
 
   final runSemantic = mode == ReuseMode.paraphrase || mode == ReuseMode.all;
   var semanticPacksIndexed = 0;
+  final missingVectors = runSemantic ? packById.keys.toSet() : <String>{};
   if (runSemantic && library is MeaningLibrary) {
     final vectors = <String, List<EmbeddedPiece>>{};
     for (final entry in packById.entries) {
       final idx = await openMeaning(library, entry.value);
       if (idx != null && idx.done > 0) {
-        vectors[entry.key] = idx.pieceVectors();
+        final pieces = idx.pieceVectors();
+        if (pieces.isEmpty) continue;
+        vectors[entry.key] = pieces;
+        missingVectors.remove(entry.key);
         semanticPacksIndexed++;
       }
     }
@@ -720,7 +727,8 @@ Future<Json> _reuse(Library library, Json a) async {
       for (var i = 0; i < list.length; i++) {
         final va = vectors[list[i].info.id];
         if (va == null || va.isEmpty) continue;
-        for (var j = i + 1; j < list.length; j++) {
+        for (var j = recipe.directed ? 0 : i + 1; j < list.length; j++) {
+          if (i == j) continue;
           final vb = vectors[list[j].info.id];
           if (vb == null || vb.isEmpty) continue;
           combined.addAll(
@@ -764,7 +772,7 @@ Future<Json> _reuse(Library library, Json a) async {
   if (commonSourceIds.isNotEmpty) {
     matches = annotateCommonSources(matches, commonSourceIds.toSet());
   }
-  matches.sort((x, y) => y.score.compareTo(x.score));
+  matches.sort(ReuseMatch.byScore);
   matches = matches.take(limit).toList();
 
   var promotedCount = 0;
@@ -812,6 +820,15 @@ Future<Json> _reuse(Library library, Json a) async {
 
   return {
     'recipe': recipe.toJson(),
+    if (runSemantic) 'missing_vector_indexes': missingVectors.toList()..sort(),
+    if (a['ranking'] == 'yes')
+      'ranking': SavedReuseRanking.capture(
+        matches,
+        packById,
+        mode: mode.name,
+        directed: recipe.directed || againstPacks != null,
+        missingVectorIndexes: missingVectors.toList()..sort(),
+      ).toJson(),
     if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
     'sidecar': ?sidecarReport,
     if (heatmap != null) 'heatmap': heatmap.toJson(),
@@ -2197,8 +2214,9 @@ const _evalUdCommand = Command(
   [
     Param('predicted', 'Predicted installed text ID (or omit when passing predicted_conllu)'),
     Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
-    Param('predicted_conllu', 'Optional raw predicted CoNLL-U text'),
-    Param('gold_conllu', 'Optional raw gold CoNLL-U text'),
+    Param('predicted_conllu', 'Optional raw predicted CoNLL-U text', table: true),
+    Param('gold_conllu', 'Optional raw gold CoNLL-U text', table: true),
+    Param('alignment', 'pretokenized (strict) or raw_text (character-range coverage)', fallback: 'pretokenized'),
     Param(
       'max_mismatches',
       'Maximum token mismatches to include (0..200)',
@@ -2217,6 +2235,10 @@ Future<Json> _evalUd(Library library, Json a) async {
   final predRaw = (a['predicted_conllu'] as String?)?.trim() ?? '';
   final goldRaw = (a['gold_conllu'] as String?)?.trim() ?? '';
   final maxMis = a['max_mismatches'] as int;
+  final alignment = a['alignment'] as String;
+  if (!const {'pretokenized', 'raw_text'}.contains(alignment)) {
+    throw UserError('Unknown alignment mode "$alignment"');
+  }
   final format = (a['format'] as String).trim().toLowerCase();
   if (maxMis < 0 || maxMis > 200) throw UserError('max_mismatches must be between 0 and 200');
   if (!const {'text', 'json', 'markdown'}.contains(format)) {
@@ -2253,7 +2275,12 @@ Future<Json> _evalUd(Library library, Json a) async {
     throw UserError('Provide either gold text ID or gold_conllu');
   }
 
-  final report = evaluateUdPacks(predPack, goldPack, maxMismatches: maxMis);
+  final report = evaluateUdPacks(
+    predPack,
+    goldPack,
+    maxMismatches: maxMis,
+    rawText: alignment == 'raw_text',
+  );
   return {
     ...report.toJson(),
     'format': format,
@@ -2265,10 +2292,12 @@ Future<Json> _evalUd(Library library, Json a) async {
 String _showEvalUd(Json r) {
   if (r['output'] case final String out) return out;
   final m = (r['metrics_pct'] as Map).cast<String, Object?>();
+  String metric(String key) => m[key] == null ? 'unavailable' : '${m[key]}%';
   final lines = <String>[
     'UD Evaluation (${r['evaluated_tokens']} tokens): '
-        'UPOS ${m['upos']}% · UFeats ${m['feats']}% · Lemma ${m['lemma']}% · '
-        'UAS ${m['uas']}% · LAS ${m['las']}%',
+        'UPOS ${metric('upos')} · UFeats ${metric('feats')} · Lemma ${metric('lemma')} · '
+        'UAS ${metric('uas')} · LAS ${metric('las')} · Morph F1 ${metric('morph_f1')}',
+    '  Alignment: ${r['alignment']}',
   ];
   final confs = _list(r, 'upos_confusions');
   if (confs.isNotEmpty) {
@@ -2885,10 +2914,12 @@ const _evalReuseCommand = Command(
   'Evaluate a CrispFolio text-reuse configuration (precision, recall, F1, MRR, missed gold pairs) '
       'against a gold-standard list of attested passage pairs (CSV, TSV, or JSON).',
   [
-    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param('text', 'Installed text IDs (required when no saved ranking is supplied)'),
+    Param('rankings', 'Saved directed ranking JSON (@file)', table: true),
+    Param('split', 'Versioned gold subset: test, held_out, dev or train', fallback: 'test'),
     Param(
       'gold',
-      'Gold reuse pairs as CSV/TSV (source_id,source_ref,target_id,target_ref) or JSON array (@file supported)',
+      'Versioned STUDY-06 gold JSON for saved rankings, or legacy CSV/TSV/JSON array (@file)',
       required: true,
       table: true,
     ),
@@ -2916,6 +2947,31 @@ const _evalReuseCommand = Command(
 );
 
 Future<Json> _evalReuse(Library library, Json a) async {
+  if (a['rankings'] case final String raw) {
+    final format = a['format'] as String;
+    if (!const {'text', 'json', 'markdown'}.contains(format)) {
+      throw UserError('Unknown format "$format"');
+    }
+    try {
+      final ranking = SavedReuseRanking.parse(raw);
+      final text = a['text'] as String?;
+      final packs = text == null ? null : await _resolveTextPacks(library, text);
+      final report = evaluateSavedReuseRanking(
+        ranking,
+        a['gold'] as String,
+        split: a['split'] as String,
+        globalBudget: a['limit'] as int,
+        installedPacks: packs == null ? null : {for (final p in packs) p.info.id: p},
+      );
+      return {...report, 'format': format};
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+  if (a['text'] == null) throw UserError('Provide text IDs or --rankings=@file.json');
+  if (const {'paraphrase', 'all'}.contains(a['mode'])) {
+    throw UserError('Save a ranking from reuse or Reader for semantic evaluation; no lexical-only substitute');
+  }
   final mode = ReuseMode.values
       .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
       .firstOrNull;
@@ -2954,6 +3010,7 @@ Future<Json> _evalReuse(Library library, Json a) async {
     feature: feature,
     minAlignedTokens: minTokens < 2 ? 2 : minTokens,
     maxResults: limit,
+    directed: directed,
   );
   final idx = ReuseIndex.build(packs, recipe: recipe);
   final predicted = idx.scanAll();
@@ -2971,6 +3028,9 @@ Future<Json> _evalReuse(Library library, Json a) async {
 
 String _showEvalReuse(Json r) {
   if (r['output'] case final String out) return out;
+  if (r['query_count'] != null) {
+    return const JsonEncoder.withIndent('  ').convert(r);
+  }
   final p = ((r['precision'] as num) * 100).toStringAsFixed(1);
   final rec = ((r['recall'] as num) * 100).toStringAsFixed(1);
   final f1 = ((r['f1'] as num) * 100).toStringAsFixed(1);
