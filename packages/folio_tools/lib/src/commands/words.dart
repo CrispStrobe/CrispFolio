@@ -422,6 +422,42 @@ List<Json> decodeArabicCandidates(String raw) {
   );
 }
 
+/// Only segment an analyzer-selected function word. A spelling such as
+/// ولم can also represent a lexical word with a real three-letter root.
+typedef ArabicParticle = ({String? prefix, String lemma, String pos, String? mood});
+
+ArabicParticle? arabicParticle(Json? reading) {
+  final pos = reading?['pos'];
+  final lex = reading?['lex'], form = reading?['diac'];
+  if (pos is! String ||
+      lex is! String ||
+      form is! String ||
+      !(pos.startsWith('part_') || const {'part', 'prep', 'conj', 'conj_sub'}.contains(pos))) {
+    return null;
+  }
+  final stem = fold(lex, 'ar');
+  if (stem.isEmpty) return null;
+  final prefix = form.startsWith('وَ')
+      ? 'وَ'
+      : form.startsWith('فَ')
+      ? 'فَ'
+      : null;
+  final bare = fold(form, 'ar');
+  if (bare != stem && (prefix == null || bare != '${prefix[0]}$stem')) return null;
+  return (
+    prefix: bare == stem ? null : prefix,
+    lemma: lex,
+    pos: pos,
+    mood: pos != 'part_neg'
+        ? null
+        : switch (stem) {
+            'لم' => 'jussive',
+            'لن' => 'subjunctive',
+            _ => null,
+          },
+  );
+}
+
 /// CAMeL's i also occurs on perfect forms in existing packs. Only
 /// display moods with unambiguous labels in the stored feature subset.
 String? arabicVerbMood(Json reading) => reading['pos'] != 'verb'
@@ -1102,6 +1138,13 @@ Json _analysis(Pack pack, int token, String? order) {
   final named = namedBy(pack, token);
   return {
     if (ranked != null) ...{
+      if (arabicParticle(_firstArabicReading(values['text']!, ranked.candidates, ranked.chosen))
+          case final particle?)
+        'segments': [
+          if (particle.prefix case final prefix?)
+            {'form': prefix, 'pos': 'conj', 'gloss': prefix == 'وَ' ? 'and' : 'so'},
+          {'form': particle.lemma, 'pos': particle.pos, 'governs': ?particle.mood},
+        ],
       'readingOrder': ranked.canRank ? order : 'stored',
       'chosenReading': ?ranked.chosen,
       'camelCandidates': ranked.candidates,
