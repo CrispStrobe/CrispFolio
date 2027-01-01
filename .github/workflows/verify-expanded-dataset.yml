@@ -1,12 +1,18 @@
 name: Verify expanded dataset parser coverage
 on:
+  push:
+    branches: [codex/source-native-etext-index-20270101]
+    paths:
+      - 'tool/build_dataset_index.py'
+      - 'tool/verify_source_native_tei.dart'
+      - '.github/workflows/verify-expanded-dataset.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,7 +75,12 @@ jobs:
         run: |
           dart format tool/benchmark_dataset_search.dart
           dart run tool/benchmark_dataset_search.dart index-check/assets/reader-index.tsv.gz
+      - name: Replay every admitted source-native TEI and historical provider OCR
+        run: |
+          dart format tool/verify_source_native_tei.dart
+          dart run tool/verify_source_native_tei.dart index-check/assets/reader-index.tsv.gz
       - uses: actions/upload-artifact@v4
         with:
           name: expanded-dataset-index
           path: index-check
+
