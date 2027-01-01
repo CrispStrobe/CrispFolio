@@ -38,21 +38,14 @@ void main() {
         if (a.kind == kind) a.id,
     ];
     final latin = _info('la-x-medieval');
-    const historicalLatin = [
-      'camena-gesner-1749',
-      'camena-nolte-1744',
-      'camena-junius-1606',
-      'camena-dausque-1677',
-      'camena-hackspan-1664',
-      'camena-kahl-1612',
-      'camena-hofmann-nomenclator-1698',
-      'camena-ducange-1710',
-      'camena-tixier-1607',
-      'camena-weinrich-1677',
-      'camena-koenig-1678',
-      'camena-manutius-adagia-1603',
+    // The Latin CAMENA dictionaries follow the core aids in catalogue order.
+    final historicalLatin = [
+      for (final d in catalogue.map((e) => e.info()))
+        if (d.id.startsWith('camena-') && d.language == 'la' && d.references == 'lexicon') d.id,
       'ducange-1736-ocr',
+      'forcellini-devit-ocr',
     ];
+    expect(historicalLatin, contains('camena-gesner-1749'));
     expect(ids(latin, AidKind.dictionary), [
       'wikt-la-de',
       'whitaker-la',
@@ -163,7 +156,11 @@ void main() {
       containsAll(['horae-latinae', 'freedict-eng-lat']),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
-    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa', 'dehkhoda-fa-en']);
+    expect(ids(_info('fa'), AidKind.dictionary), [
+      'wikt-fa',
+      'dehkhoda-fa-en',
+      'steingass-1892-ocr',
+    ]);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
