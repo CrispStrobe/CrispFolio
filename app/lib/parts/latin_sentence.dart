@@ -455,11 +455,15 @@ class _LatinSentenceState extends State<_LatinSentence> {
           LatinBert(
             span.text,
             targets,
+            selectedPosition: widget.source.selectedToken == null
+                ? null
+                : widget.source.selectedToken! - span.from + 1,
             dictionaryMenu: _sourceMenu(ShelfScope.of(context), fallback: true),
             key: ValueKey((
               article,
               ShelfScope.of(context).packById('latin-wordnet'),
               span.from,
+              widget.source.selectedToken,
               span.text,
               jsonEncode(targets),
             )),

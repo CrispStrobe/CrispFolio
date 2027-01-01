@@ -152,11 +152,13 @@ List<GeorgesHint> georgesHints(List<Json> tokens, Json response) {
 Future<List<GeorgesHint>> queryGeorges(String text, List<Json> tokens) async =>
     georgesHints(tokens, await _ask(text, tokens, 'georges'));
 
+typedef _WordNetAlternatives = ({String label, List<String> readings});
+
 enum _Source { georges, lewis, compare }
 
 // Each index can abstain or be unavailable independently. Keep the two
 // rankings distinct and never use a translation to manufacture agreement.
-Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens) async {
+Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens, int? position) async {
   final lines = <Object>[];
   try {
     final hints = await queryGeorges(text, tokens);
@@ -166,17 +168,17 @@ Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens) async
   } catch (_) {
     lines.add(tr('Check the local Georges citation index and Latin BERT helper.'));
   }
+  Pack? wordnet;
+  if (shelf.has('latin-wordnet')) {
+    try {
+      wordnet = await shelf.openTransient('latin-wordnet');
+    } catch (_) {
+      lines.add('Latin WordNet · ${tr('Could not open the selected dictionary.')}');
+    }
+  }
   try {
     final response = await _ask(text, tokens, 'latin-senses');
     final dictionary = await shelf.openTransient('lewis-short');
-    Pack? wordnet;
-    if (shelf.has('latin-wordnet')) {
-      try {
-        wordnet = await shelf.openTransient('latin-wordnet');
-      } catch (_) {
-        lines.add('Latin WordNet · ${tr('Could not open the selected dictionary.')}');
-      }
-    }
     final hints = latinBertHints(dictionary, tokens, response, wordnet: wordnet);
     lines.add(tr('Latin BERT suggestions · Lewis & Short'));
     lines.addAll(hints);
@@ -184,12 +186,34 @@ Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens) async
   } catch (_) {
     lines.add(tr('Check the local Latin BERT helper and Lewis & Short dictionary.'));
   }
+  // Keep the installed dictionary usable when either helper abstains.
+  final selected = tokens.where((t) => t['position'] == position).singleOrNull;
+  if (wordnet != null && selected != null && selected['lemma'] is String) {
+    final pos = (selected['pos'] as String?)?.toLowerCase();
+    if (const {'noun', 'verb', 'adj', 'adv'}.contains(pos)) {
+      final lemma = selected['lemma'] as String;
+      final definitions = {
+        for (final entry in latinDictionaryArticles(wordnet, [lemma]))
+          for (final line in entry.lines)
+            if (line.definition)
+              for (final s in latinSynsets(line.text))
+                if (s.startsWith('[$pos]') || s.startsWith('[$pos [')) s,
+      };
+      if (definitions.isNotEmpty) {
+        lines.add((
+          label: 'WordNet · $lemma · ${definitions.length}',
+          readings: definitions.toList(),
+        ));
+      }
+    }
+  }
   return lines;
 }
 
 class LatinBert extends StatefulWidget {
-  const LatinBert(this.text, this.tokens, {this.dictionaryMenu, super.key});
+  const LatinBert(this.text, this.tokens, {this.dictionaryMenu, this.selectedPosition, super.key});
   final Widget? dictionaryMenu;
+  final int? selectedPosition;
   final String text;
   final List<Json> tokens;
   @override
@@ -215,7 +239,7 @@ class _LatinBertState extends State<LatinBert> {
     void run(_Source source) => setState(() {
       _source = source;
       _future = switch (source) {
-        _Source.compare => _compare(shelf, widget.text, widget.tokens),
+        _Source.compare => _compare(shelf, widget.text, widget.tokens, widget.selectedPosition),
         _Source.georges => queryGeorges(widget.text, widget.tokens),
         _Source.lewis => queryLatinBert(
           widget.text,
@@ -278,7 +302,13 @@ class _LatinBertState extends State<LatinBert> {
               ] else if (snapshot.data!.isEmpty)
                 Text(tr('No clear section match.')),
               for (final line in snapshot.data!)
-                if (line is GeorgesHint) ...[
+                if (line is _WordNetAlternatives)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(line.label),
+                    children: [for (final reading in line.readings) SelectableText(reading)],
+                  )
+                else if (line is GeorgesHint) ...[
                   SelectableText('${line.word} · ${line.definition}'),
                   if (!line.reviewed) Text(tr('Unverified OCR')),
                   if (line.alternatives.isNotEmpty)

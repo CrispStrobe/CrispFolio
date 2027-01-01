@@ -249,6 +249,7 @@ void main() {
             findsOneWidget,
           );
           expect(find.textContaining('creavit (#3) · Possible'), findsNothing);
+          expect(find.text('WordNet · creo · 2'), findsOneWidget);
           await tapVisible(tester, find.byTooltip('Choose a dictionary'));
           await tapVisible(
             tester,
