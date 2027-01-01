@@ -213,6 +213,66 @@ void main() {
   );
 
   testWidgets(
+    'LookupPage deduplicates WordNet POS badges, resets form mode on hit tap, and highlights jumped synset',
+    (tester) async {
+      const wnTei = '''
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+<entry xml:id="lwn2-000001" n="lwn2-000001">
+  <form><orth xml:lang="la">creo</orth></form>
+  <sense><def>[noun] a king
+[verb] create or produce
+[verb] elect</def></sense>
+  <note>POS: noun, verb · Latin WordNet 2.0, CC BY-SA 4.0</note>
+</entry>
+</body></text></TEI>
+''';
+      final imported = importTeiDictionary(
+        wnTei,
+        PackInfo(
+          id: 'latin-wordnet',
+          title: 'Latin WordNet 2.0',
+          language: 'la',
+          licence: Licence.parse('CC-BY-SA-4.0'),
+          attribution: 'Latin WordNet 2.0',
+          source: 'https://github.com/ThomasK81/latinwordnet2',
+          references: 'lexicon',
+        ),
+      );
+      final shelf = await shelfWith([imported]);
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: LookupPage(dictionary: 'latin-wordnet')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enable "Find dictionary forms" in Entry mode first, then switch to Senses mode.
+      await tester.tap(find.text('Find dictionary forms'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Senses'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('lookup-pos-verb')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'elect');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('creo · lwn2-000001'), findsOneWidget);
+      expect(find.textContaining('verb · verb'), findsNothing);
+
+      // Tapping the sense hit resets form mode, opens creo, and highlights synset 3.
+      await tester.tap(find.text('creo · lwn2-000001'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('highlighted-sense-lwn2-000001.s1.3')), findsOneWidget);
+      expect(find.textContaining('[verb] elect'), findsWidgets);
+    },
+  );
+
+  testWidgets(
     'SCH-05: PassageDetails distinguishes Reviewed explicit quote annotations from unreviewed Candidate quotation matches',
     (tester) async {
       final src = PackBuilder(
