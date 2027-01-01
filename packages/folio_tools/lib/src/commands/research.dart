@@ -464,6 +464,114 @@ Future<List<Json>> _runAnalysis(
         limit: limit(),
         marking: marking(),
       );
+    case 'graph_search':
+      final parsed = GraphQuery.parse(args.string('query'));
+      final reqFeatures = _parseGraphFeatures(args.optional('features'));
+      final textFmt = args.optional('fmt');
+      final offset = args.number('offset', 0, 0, 1000000);
+      final maxRows = args.number('limit', 100, 1, 10000);
+      final rows = <Json>[];
+      for (final pack in targets) {
+        final overlays = await _overlaysOf(library, pack.info.id);
+        final g = CorpusGraph.of(pack, overlays: overlays);
+        if (textFmt != null && !g.textFormats.containsKey(textFmt)) {
+          throw FormatException(
+            '${pack.info.id}: Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}',
+          );
+        }
+        if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
+          throw FormatException('${pack.info.id}: $featErr');
+        }
+        parsed.validate(g);
+        final total = parsed.count(g, isCancelled: isRequestCancelled);
+        final overlaySummary = overlays.isEmpty
+            ? null
+            : overlays.map((o) => '${o.info.id}[${o.info.licence.id}]').join('; ');
+        for (final m in parsed.run(
+          g,
+          offset: offset,
+          limit: maxRows,
+          isCancelled: isRequestCancelled,
+        )) {
+          rows.add({
+            'pack': pack.info.id,
+            'licence': pack.info.licence.id,
+            'overlays': ?overlaySummary,
+            'ref': g.passageRefOf(m.nodes.first) ?? '',
+            'node_ids': m.nodes.join(','),
+            'node_types': [for (final n in m.nodes) g.nodeType(n)].join(','),
+            'text': [for (final n in m.nodes) g.formatText(n, fmt: textFmt)].join(' | '),
+            for (final f in reqFeatures)
+              f: [for (final n in m.nodes) g.featureValue(f, n) ?? ''].join(' | '),
+            'total_matches': total,
+          });
+        }
+      }
+      return rows;
+    case 'graph_aggregate':
+      final parsed = GraphQuery.parse(args.string('query'));
+      final groupBy = args.string('group_by');
+      final crossBy = args.optional('cross_by');
+      final nodeIndex = args.number('node_index', 0, 0, parsed.atomCount - 1);
+      final crossNodeIndex = crossBy == null
+          ? null
+          : args.number('cross_node_index', nodeIndex, 0, parsed.atomCount - 1);
+      final rows = <Json>[];
+      for (final pack in targets) {
+        final overlays = await _overlaysOf(library, pack.info.id);
+        final g = CorpusGraph.of(pack, overlays: overlays);
+        parsed.validate(g);
+        final agg = parsed.aggregate(
+          g,
+          groupBy: groupBy,
+          crossBy: crossBy,
+          nodeIndex: nodeIndex,
+          crossNodeIndex: crossNodeIndex,
+          isCancelled: isRequestCancelled,
+        );
+        final overlaySummary = overlays.isEmpty
+            ? null
+            : overlays.map((o) => '${o.info.id}[${o.info.licence.id}]').join('; ');
+        final sorted = agg.counts.entries.toList()
+          ..sort(
+            (a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key),
+          );
+        if (crossBy != null && agg.matrix != null) {
+          for (final entry in sorted) {
+            final rowCells = (agg.matrix![entry.key] ?? const <String, int>{}).entries.toList()
+              ..sort(
+                (a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key),
+              );
+            for (final cell in rowCells) {
+              rows.add({
+                'pack': pack.info.id,
+                'licence': pack.info.licence.id,
+                'overlays': ?overlaySummary,
+                'group_by': groupBy,
+                'value': entry.key,
+                'cross_by': crossBy,
+                'cross_value': cell.key,
+                'count': cell.value,
+                'row_total': entry.value,
+                'total_matches': agg.totalMatches,
+              });
+            }
+          }
+        } else {
+          for (final entry in sorted) {
+            rows.add({
+              'pack': pack.info.id,
+              'licence': pack.info.licence.id,
+              'overlays': ?overlaySummary,
+              'group_by': groupBy,
+              'value': entry.key,
+              'count': entry.value,
+              'total_matches': agg.totalMatches,
+            });
+          }
+        }
+      }
+      return rows;
     default:
       throw FormatException('Unknown analysis "$op"');
   }

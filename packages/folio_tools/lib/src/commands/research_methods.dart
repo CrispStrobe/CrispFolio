@@ -125,6 +125,14 @@ String researchMethods(Json result) {
           }
           lines.add('$field · ${jsonEncode(counts)}');
         }
+      case 'graph_search':
+        lines.add(
+          'Structural GraphQuery matches across native or projected corpus graphs (including attached overlays).',
+        );
+      case 'graph_aggregate':
+        lines.add(
+          'Exact in-engine frequency counts or 2D cross-tabulations over structural GraphQuery matches.',
+        );
     }
   }
   final unmatched = result['unmatched_reviews'] as List<Object?>;

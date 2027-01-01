@@ -406,4 +406,123 @@ void main() {
     expect(fresh['status'], 'candidate');
     expect(fresh['note'], isEmpty);
   });
+
+  test(
+    'graph_search and graph_aggregate work in reproducible research recipes, checks, methods, and study jobs',
+    () async {
+      final pb = PackBuilder(
+        PackInfo(
+          id: 'bhsa-study',
+          title: 'Genesis Study Sample',
+          language: 'hbo',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test Corpus',
+          source: 'local',
+        ),
+      );
+      pb.passage('GEN.1.1');
+      pb.token('בָּרָא', after: ' ', layers: {'lemma': 'ברא', 'sp': 'verb'});
+      pb.token('אֱלֹהִים', after: '.', layers: {'lemma': 'אלהים', 'sp': 'subs'});
+      final gb = CorpusGraphBuilder(
+        slotCount: pb.tokenCount,
+        slotType: 'word',
+        config: const {'fmt:text-orig-full': '{text}{after}', 'fmt:lex-orig-plain': '{lemma} '},
+      );
+      final c = gb.addContiguousNode('clause', 0, 2);
+      gb.setNodeFeature('typ', c, 'WayX');
+      gb.writeTo(pb);
+      final graphPack = Pack.open(pb.build());
+      final lib = MemoryLibrary([graphPack]);
+
+      // Attach a separately licensed stand-off overlay to verify overlay provenance in recipes
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'discourse-ov',
+          title: 'Discourse Overlay',
+          language: 'hbo',
+          licence: Licence.parse('CC-BY-SA-4.0'),
+          attribution: 'Overlay Team',
+          source: 'local',
+        ),
+        baseId: 'bhsa-study',
+        tokenCount: graphPack.tokenCount,
+      );
+      ob.graph.setNodeFeature('role', 0, 'predicate');
+      await lib.saveOverlay('bhsa-study', ob.build());
+
+      final recipe = <String, Object?>{
+        'version': 1,
+        'text': 'bhsa-study',
+        'steps': [
+          {
+            'id': 'verbs',
+            'op': 'graph_search',
+            'query': 'c:clause\n  w:word role=predicate',
+            'features': 'typ,lemma,role',
+            'fmt': 'lex-orig-plain',
+          },
+          {
+            'id': 'clause_x_sp',
+            'op': 'graph_aggregate',
+            'query': 'c:clause\n  w:word',
+            'group_by': 'typ',
+            'cross_by': 'sp',
+            'node_index': 0,
+            'cross_node_index': 1,
+          },
+        ],
+        'checks': [
+          {
+            'id': 'verb-hit-count',
+            'table': 'verbs',
+            'where': {'pack': 'bhsa-study'},
+            'column': 'total_matches',
+            'equals': 1,
+          },
+          {
+            'id': 'wayx-verb-cell',
+            'table': 'clause_x_sp',
+            'where': {'value': 'WayX', 'cross_value': 'verb'},
+            'column': 'count',
+            'equals': 1,
+          },
+        ],
+      };
+
+      final report = await researchCommand(lib, {'recipe': jsonEncode(recipe)});
+      expect(report['check_summary'], {'total': 2, 'passed': 2});
+
+      final verbRow = _rows(report, 'verbs').single;
+      expect(verbRow['overlays'], 'discourse-ov[CC-BY-SA-4.0]');
+      expect(verbRow['text'], 'ברא אלהים | ברא');
+      expect(verbRow['lemma'], ' | ברא');
+      expect(verbRow['role'], ' | predicate');
+
+      final crossRows = _rows(report, 'clause_x_sp');
+      expect(crossRows, hasLength(2));
+      expect(crossRows.singleWhere((r) => r['cross_value'] == 'verb')['row_total'], 2);
+
+      // Verify --format=verify succeeds and --format=methods describes both graph ops
+      final verified = await researchCommand(lib, {
+        'recipe': jsonEncode(recipe),
+        'format': 'verify',
+      });
+      expect(verified['check_summary'], {'total': 2, 'passed': 2});
+      final methods = researchCommand.show(
+        await researchCommand(lib, {'recipe': jsonEncode(recipe), 'format': 'methods'}),
+      );
+      expect(methods, contains('Structural GraphQuery matches'));
+      expect(methods, contains('2D cross-tabulations over structural GraphQuery matches'));
+
+      // Verify studyJobCommand runs pack-separable graph_search / graph_aggregate steps cleanly
+      final jobOut = await studyJobCommand(lib, {'action': 'run', 'recipe': jsonEncode(recipe)});
+      expect(jobOut['status'], 'completed');
+      final jobResult = await studyJobCommand(lib, {
+        'action': 'result',
+        'job_id': jobOut['job_id'],
+      });
+      expect(_rows(jobResult, 'verbs'), hasLength(1));
+      expect(_rows(jobResult, 'clause_x_sp'), hasLength(2));
+    },
+  );
 }
