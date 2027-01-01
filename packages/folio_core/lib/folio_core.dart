@@ -7,6 +7,7 @@ export 'package:crisp_language/latin_senses.dart'
 export 'src/abbreviations.dart'
     show abbreviationNote, hasAbbreviations, wordsWrittenOut, writeOutAbbreviations;
 export 'src/align.dart';
+export 'src/alignment_forms.dart' show alignmentForms;
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
 export 'src/arabic_concordance.dart';

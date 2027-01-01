@@ -13,6 +13,19 @@ notice; the project explicitly applies CC BY 4.0 in the absence of exceptions.
 The publisher's export and exact edition are the evidence. No scans,
 modern restricted apparatus or third-party PDF files are copied.
 
+## Salamanca individual editions, 2027-01-01
+
+The [verified publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/53192267130)
+added Suárez, [De legibus](https://www.salamanca.school/data/W0012/W0012.xml) (1612),
+and Barbosa, [Iuris ecclesiastici universi libri tres](https://www.salamanca.school/data/W0027/W0027.xml)
+(1650, two volumes). The individual publisher downloads declare complete,
+approved digital editions under CC BY 4.0. They are absent from the bulk ZIP.
+The three new reader volumes use [HF revision f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc).
+Barbosa’s unsplit original is preserved alongside both volumes. The combined
+non-whitespace text of the volumes matches the original. The collection now
+has 66 editions and 116 reader volumes. The [facsimile queue](../PLAN.md#school-of-salamanca-facsimiles)
+tracks the remaining 30 placeholders.
+
 ## First acquisition batch
 
 * **openMGH**: [official rights and access](https://www.mgh.de/en/digital-mgh/openmgh),
@@ -91,7 +104,7 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 | Task | Next action |
 |---|---|
 | MED-17 | 153/153 advertised editions published; independently verified incremental revision and pinned reader. Refine individual work and language metadata. |
-| MED-18 | 64/64 available TEI documents published; W0004 independently verified and reader pinned. Continue large-volume reader coverage. |
+| MED-18 | 64 bulk and 2 individual TEI editions published, including W0004. Continue large-volume reader coverage. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |
 | MED-21 | Corpus Corporum: import only individually cleared original-source variants; compare SCTA (existing separate NC-SA collection), ALIM (ND examples excluded), DARE, Richard Rufus, Textor, PaLaFra, ITTB, Vetera Novis and Logic Museum. |

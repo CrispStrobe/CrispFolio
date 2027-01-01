@@ -1070,7 +1070,13 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
-  final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
+  // These editions are distributed separately from Salamanca's original bulk archive.
+  final revision = switch (work.id) {
+    'salamanca.w0012' ||
+    'salamanca.w0027-v01' ||
+    'salamanca.w0027-v02' => 'f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc',
+    _ => work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit,
+  };
   var document = 0;
   return importTei(
     await _medievalSource(work, fetch, revision),

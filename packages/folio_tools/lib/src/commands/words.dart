@@ -1477,8 +1477,18 @@ Future<Json> _align(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
+  final morphology = a['morphology'];
+  if (morphology != null &&
+      (morphology != 'latin-german' ||
+          !{
+            familyOf(source.info.language),
+            familyOf(translation.info.language),
+          }.containsAll({'latin', 'german'}))) {
+    throw UserError('Use morphology latin-german with a Latin and a German text');
+  }
   final helpers = await alignmentHelpers(library, source, translation);
-  final alignment = TranslationLinks(source, translation, helpers: helpers);
+  final alignment = TranslationLinks(source, translation, helpers: helpers)
+    ..morphology = morphology != null;
   MeaningSearchModel? reader;
   if (alignment.matcher case final matcher?) {
     final anchors = a['anchors'] as String?;
@@ -1520,6 +1530,7 @@ Future<Json> _align(Library library, Json a) async {
   return {
     'text': source.info.id,
     'translation': stored.info.id,
+    'morphology': ?morphology,
     'matched_sentences': ?alignment.matcher?.trust.name,
     if (alignment.matcher case final m?) ...{
       'source_found': (m.covered * 100).round(),

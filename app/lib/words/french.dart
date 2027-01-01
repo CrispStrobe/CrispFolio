@@ -1626,6 +1626,9 @@ const french = {
   'Latin BERT suggestions · Georges 1843': 'Suggestions de Latin BERT · Georges 1843',
   'Other meanings · {0}': 'Autres sens · {0}',
   'Unverified OCR': 'Reconnaissance de texte non vérifiée',
+  'Why this meaning?': 'Pourquoi ce sens ?',
+  'Closest Latin examples for this sense. Model inputs may expand dictionary fragments. Similarity is not a probability.': 'Exemples latins les plus proches pour ce sens. Certains fragments du dictionnaire ont pu être complétés pour le modèle. La similarité ne représente pas une probabilité.',
+  'Cosine similarity · {0}': 'Similarité cosinus · {0}',
   'Cosine margin · {0}': 'Écart des cosinus · {0}',
   'Check the local Georges citation index and Latin BERT helper.':
       'Vérifiez l’index local des citations de Georges et le service Latin BERT.',
@@ -1856,6 +1859,9 @@ const french = {
   'Distribution': 'Répartition',
   'Choose word aligner…': 'Choisir l’aligneur de mots…',
   'Choose word aligner': 'Choisir l’aligneur de mots',
+  'Latin–German morphology': 'Morphologie latin–allemand',
+  'Experimental · Groups Latin lemmas and German word forms offline.':
+      'Expérimental · Regroupe hors ligne les lemmes latins et les formes allemandes.',
   'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
   'Co-occurrence alignment from the texts alone':
       'Alignement par cooccurrence à partir des textes seuls',

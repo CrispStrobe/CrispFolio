@@ -26,6 +26,7 @@ import 'sessions.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
+import 'word_alignment.dart';
 import 'study_preset.dart';
 
 ({ParallelSuggestions result, Uint8List? replacement}) _comparePacks(
@@ -2290,6 +2291,7 @@ class Shelf extends ChangeNotifier
     String translation, {
     WordLinkModel? model,
     MeaningSearchModel? semantic,
+    bool morphology = false,
     bool autoSemantic = true,
     bool reuse = true,
   }) async {
@@ -2301,15 +2303,22 @@ class Shelf extends ChangeNotifier
     notifyListeners();
     try {
       final texts = (await open(source), await open(translation));
+      if (morphology &&
+          (model != null ||
+              semantic != null ||
+              !supportsMorphology(texts.$1.info.language, texts.$2.info.language))) {
+        throw ArgumentError('Morphology requires offline Latin–German alignment.');
+      }
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation], sourceVersion = _versions[source];
       final reader =
           semantic ??
-          (autoSemantic
+          (autoSemantic && !morphology
               ? alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast)
               : null);
       var job = (
+        morphology: morphology,
         directions: null as SentenceDirections?,
         source: await _bytes(source),
         translation: await _bytes(translation),
@@ -2325,6 +2334,7 @@ class Shelf extends ChangeNotifier
         job.helpers,
         model,
         reader,
+        morphology: morphology,
       );
       final cached = _alignmentCache[key];
       if (reuse &&
@@ -2362,6 +2372,7 @@ class Shelf extends ChangeNotifier
         job = (
           source: job.source,
           translation: job.translation,
+          morphology: morphology,
           helpers: job.helpers,
           directions: directions,
         );
@@ -2395,7 +2406,14 @@ class Shelf extends ChangeNotifier
         if (signature != null && unchanged) {
           // For equal divisions the newly linked edition replaces the input.
           final next = id == translation
-              ? alignmentFingerprint(job.source, done, job.helpers, model, reader)!
+              ? alignmentFingerprint(
+                  job.source,
+                  done,
+                  job.helpers,
+                  model,
+                  reader,
+                  morphology: morphology,
+                )!
               : signature;
           _alignmentCache[key] = (next, id, alignmentOutputHash(done));
           if (_alignmentCache.length > 128) _alignmentCache.remove(_alignmentCache.keys.first);

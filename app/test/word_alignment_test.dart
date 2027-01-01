@@ -88,6 +88,25 @@ void main() {
     );
   });
 
+  testWidgets('Latin–German morphology is available offline and persists', (tester) async {
+    final shelf = await shelfWith([
+      verse('la', 'la', 'In principio creavit Deus'),
+      verse('de', 'de', 'Am Anfang schuf Gott'),
+    ]);
+    shelf
+      ..linkAlone = false
+      ..beside['la'] = 'de';
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of la'));
+    await tapVisible(tester, find.byTooltip('Reading view'));
+    await tapVisible(tester, find.text('Word by word').last);
+    await tapVisible(tester, find.byTooltip('Choose word aligner'));
+    await tapVisible(tester, find.text('Latin–German morphology'));
+    final active = ActiveAlignment.of(await shelf.open('la'), await shelf.open('de'));
+    expect(active.source, AlignmentSource.morphology);
+    expect(ActiveAlignment.fromSaved(active.saved).source, AlignmentSource.morphology);
+  });
+
   testWidgets('alignment evidence is only shown on request and does not change links', (
     tester,
   ) async {
@@ -100,6 +119,7 @@ void main() {
     await tapVisible(tester, find.byTooltip('Reading view'));
     await tapVisible(tester, find.text('Word by word').last);
     await tapVisible(tester, find.byTooltip('Choose word aligner'));
+    expect(find.text('Latin–German morphology'), findsNothing);
     expect(find.text('2629 / 7434'), findsNothing);
     await tapVisible(tester, find.byTooltip('Statistical alignment details'));
     expect(find.text('2629 / 7434'), findsOneWidget);
