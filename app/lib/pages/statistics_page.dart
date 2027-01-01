@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -50,6 +51,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
   String? _part, _other;
   Object? _error;
   late List<WordCount> _telling, _frequent;
+  final _lexicalFilterController = TextEditingController();
+  List<String> _lexicalTerms = const [];
+  int _keynessGeneration = 0;
+  int _topicGeneration = 0;
+
+  bool _isLexical(FeatureUnit unit) =>
+      const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit);
+  List<String> _termsFor(FeatureUnit unit) => _isLexical(unit) ? _lexicalTerms : const [];
   late final _spread = spread(_pack, widget.hits!);
   late final _dispersion = widget.hits == null ? null : computeDispersion(_pack, widget.hits!);
   late final _teiTags = StructureIndex.of(_pack).tags;
@@ -102,6 +111,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   int _topicCount = 3;
   bool _topicsLoading = false;
   TopicModelResult? _topicResult;
+  bool _topicDefaults = true;
+  final _topicStopsController = TextEditingController();
+  Set<String> _topicStops = const {};
   bool _showAuthorship = false;
   String _authorshipMode = 'zeta'; // 'zeta' | 'impostors' | 'consensus'
   AuthorshipMetric _authorshipMetric = AuthorshipMetric.cosineDelta;
@@ -126,6 +138,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
   FeatureUnit _matrixUnit = FeatureUnit.auto;
   DfmWeighting _matrixWeighting = DfmWeighting.raw;
   bool _matrixByPart = false;
+  final _matrixMinDocsController = TextEditingController(text: '1');
+  final _matrixMaxDocsController = TextEditingController();
+  int _matrixMinDocs = 1;
+  int? _matrixMaxDocs;
   DocumentFeatureMatrix? _matrix;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
@@ -137,6 +153,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   @override
   void dispose() {
+    _lexicalFilterController.dispose();
+    _topicStopsController.dispose();
+    _matrixMinDocsController.dispose();
+    _matrixMaxDocsController.dispose();
     _trendsController.dispose();
     _ngramFilterController.dispose();
     _diachronicController.dispose();
@@ -188,7 +208,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _teiCrossTab = null;
     }
     if (widget.hits case final hits?) {
-      _telling = _statistics.near(hits);
+      _telling = _statistics.near(hits, excludeTerms: _lexicalTerms);
       if (widget.query case final q? when q.trim().isNotEmpty) {
         try {
           _metricCollocs = collocationsFor(
@@ -197,6 +217,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
             sortBy: _collocMetric,
             minFreq: 1,
             limit: 25,
+            excludeTerms: _lexicalTerms,
           );
         } catch (_) {
           _metricCollocs = const [];
@@ -205,8 +226,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
-    _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40);
-    _frequent = _statistics.frequent(passages: passages, limit: 40);
+    _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40, excludeTerms: _lexicalTerms);
+    _frequent = _statistics.frequent(passages: passages, limit: 40, excludeTerms: _lexicalTerms);
   }
 
   void _computeCa() {
@@ -283,7 +304,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   });
 
   Future<void> _computeKeyness(Shelf shelf, String refSpec) async {
+    final generation = ++_keynessGeneration;
     setState(() {
+      _keyness = null;
       _keynessRefId = refSpec;
       _keynessLoading = true;
       _error = null;
@@ -308,7 +331,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         refLabel = pack.info.shownTitle;
         refPacks.add(pack);
       }
-      if (!mounted || _keynessRefId != refSpec) return;
+      if (!mounted || generation != _keynessGeneration) return;
       final targetSc = Subcorpus(_pack.info.shownTitle, [
         SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag),
       ]);
@@ -319,13 +342,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
         unit: _keynessUnit,
         sortBy: _keynessSort,
         limit: 25,
+        excludeTerms: _termsFor(_keynessUnit),
       );
       setState(() {
         _keyness = res;
         _keynessLoading = false;
       });
     } catch (e) {
-      if (mounted) {
+      if (mounted && generation == _keynessGeneration) {
         setState(() {
           _error = e;
           _keynessLoading = false;
@@ -342,6 +366,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
       byPart: _matrixByPart,
       structure: _structureTag,
       maxFeatures: 250,
+      minDocs: _matrixMinDocs,
+      maxDocs: _matrixMaxDocs,
+      excludeTerms: _termsFor(_matrixUnit),
     );
   }
 
@@ -353,6 +380,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
       contains: _ngramFilterController.text.trim(),
       minFreq: 1,
       limit: 25,
+      excludeTerms: _lexicalTerms,
     );
   }
 
@@ -479,7 +507,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   }
 
   Future<void> _computeTopics(Shelf shelf, List<PackInfo> others) async {
+    final generation = ++_topicGeneration;
     setState(() {
+      _topicResult = null;
       _topicsLoading = true;
       _error = null;
     });
@@ -488,12 +518,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
       for (final info in others.take(16)) {
         packs[info.id] = await shelf.openTransient(info.id);
       }
-      if (!mounted) return;
+      if (!mounted || generation != _topicGeneration) return;
       final res = fitTopicModel(
         packs,
         algorithm: _topicAlgorithm,
         topicCount: _topicCount,
         unit: _topicUnit,
+        removeStopwords: _topicDefaults,
+        stopwords: _topicStops,
         iterations: 60,
         seed: 42,
       );
@@ -502,7 +534,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         _topicsLoading = false;
       });
     } catch (e) {
-      if (mounted) {
+      if (mounted && generation == _topicGeneration) {
         setState(() {
           _error = e;
           _topicsLoading = false;
@@ -669,9 +701,29 @@ class _StatisticsPageState extends State<StatisticsPage> {
     try {
       final other = await ShelfScope.of(context).open(id);
       if (!mounted || _other != id) return;
-      setState(() => _telling = WordStatistics.characteristic(_pack, [other], limit: 40));
+      setState(() => _telling = WordStatistics.characteristic(_pack, [other], limit: 40, excludeTerms: _lexicalTerms));
     } catch (e) {
       if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _applyLexicalFilter() {
+    try {
+      final terms = parseLexicalExclusionTerms(_lexicalFilterController.text);
+      final shelf = ShelfScope.of(context);
+      setState(() {
+        _lexicalTerms = terms;
+        _error = null;
+        _count();
+        if (_showNgrams) _computeNgrams();
+        if (_showMatrix) _computeMatrix();
+      });
+      if (_other != null) unawaited(_compare(_other));
+      if (_showKeyness && _keynessRefId != null) {
+        unawaited(_computeKeyness(shelf, _keynessRefId!));
+      }
+    } on FormatException catch (e) {
+      ShelfScope.of(context).notices.say(e.message);
     }
   }
 
@@ -734,11 +786,20 @@ class _StatisticsPageState extends State<StatisticsPage> {
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
             onPressed: () {
-              final cmd = _showMatrix
+              var cmd = _showMatrix
                   ? 'matrix ${_pack.info.id} unit=${_matrixUnit.name} weighting=${_matrixWeighting.name} format=csv'
                   : (_showKeyness && _keynessRefId != null)
                   ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
                   : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
+              final terms = _showMatrix ? _termsFor(_matrixUnit) :
+                  (_showKeyness && _keynessRefId != null) ? _termsFor(_keynessUnit) :
+                  widget.query != null ? _lexicalTerms : const <String>[];
+              if (terms.isNotEmpty) cmd += ' exclude_terms=${jsonEncode(terms.join(','))}';
+              if (_showMatrix) {
+                if (_matrixByPart) cmd += ' by_part=yes';
+                if (_matrixMinDocs != 1) cmd += ' min_docs=$_matrixMinDocs';
+                if (_matrixMaxDocs != null) cmd += ' max_docs=$_matrixMaxDocs';
+              }
               unawaited(
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -793,6 +854,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     TextButton(onPressed: openBenchmark, child: const Text('Benchmark suite')),
                   ],
                 ),
+              _buildLexicalFilter(),
+              const SizedBox(height: 12),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),
@@ -1342,6 +1405,50 @@ class _StatisticsPageState extends State<StatisticsPage> {
     );
   }
 
+  Widget _buildLexicalFilter() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      TextField(
+        key: const ValueKey('stats-lexical-exclusions'),
+        controller: _lexicalFilterController,
+        decoration: const InputDecoration(
+          labelText: 'Exclude words (optional)',
+          hintText: 'Comma-separated words or lemmas',
+        ),
+        onSubmitted: (_) => _applyLexicalFilter(),
+      ),
+      Wrap(
+        spacing: 8,
+        children: [
+          if (commonFunctionWordsV1(_pack.info.language).isNotEmpty)
+            TextButton(
+              onPressed: () {
+                _lexicalFilterController.text = commonFunctionWordsV1(_pack.info.language).join(', ');
+                _applyLexicalFilter();
+              },
+              child: const Text('Use common function words'),
+            ),
+          TextButton(onPressed: _applyLexicalFilter, child: const Text('Apply exclusions')),
+          if (_lexicalTerms.isNotEmpty)
+            TextButton(
+              onPressed: () {
+                _lexicalFilterController.clear();
+                _applyLexicalFilter();
+              },
+              child: const Text('Clear exclusions'),
+            ),
+        ],
+      ),
+      Text(
+        _lexicalTerms.isEmpty
+            ? 'All lexical candidates included. Optional exclusions do not change counts or positions.'
+            : 'Excluded candidates: ${_lexicalTerms.join(', ')}. Nonlexical layers, stylometry and grammar remain unfiltered.',
+        key: const ValueKey('stats-applied-exclusions'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
+  );
+
   Widget _buildBrushPanel(BuildContext context, PackInfo info, String term) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -1523,6 +1630,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 'vs ${res.referenceName} (${res.referenceTokens} tok)',
                 style: theme.textTheme.bodySmall,
               ),
+              if (_termsFor(_keynessUnit).isNotEmpty)
+                TextButton(
+                  onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode({
+                    ...res.toJson(), 'exclude_terms': _termsFor(_keynessUnit),
+                  })))),
+                  child: const Text('Copy keyness JSON receipt'),
+                ),
               if (res.items.length >= 2) ...[
                 const SizedBox(height: 8),
                 SizedBox(
@@ -1574,6 +1688,22 @@ class _StatisticsPageState extends State<StatisticsPage> {
         ),
       ),
     );
+  }
+
+  void _applyMatrixDocumentFrequency(Shelf shelf) {
+    final minRaw = _matrixMinDocsController.text.trim();
+    final maxRaw = _matrixMaxDocsController.text.trim();
+    final min = int.tryParse(minRaw);
+    final max = int.tryParse(maxRaw);
+    if (min == null || min < 1 || (maxRaw.isNotEmpty && (max == null || max < min))) {
+      shelf.notices.say('Use a minimum of at least one document, and an optional maximum not below it.');
+      return;
+    }
+    setState(() {
+      _matrixMinDocs = min;
+      _matrixMaxDocs = max;
+      _computeMatrix();
+    });
   }
 
   Widget _buildMatrixCard(BuildContext context, Shelf shelf) {
@@ -1635,6 +1765,34 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
               ],
             ),
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SizedBox(
+                  width: 130,
+                  child: TextField(
+                    controller: _matrixMinDocsController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Min documents'),
+                    onSubmitted: (_) => _applyMatrixDocumentFrequency(shelf),
+                  ),
+                ),
+                SizedBox(
+                  width: 130,
+                  child: TextField(
+                    controller: _matrixMaxDocsController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Max documents'),
+                    onSubmitted: (_) => _applyMatrixDocumentFrequency(shelf),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => _applyMatrixDocumentFrequency(shelf),
+                  child: const Text('Apply document frequency'),
+                ),
+              ],
+            ),
             if (dfm != null) ...[
               const SizedBox(height: 10),
               Text(
@@ -1651,6 +1809,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     icon: const Icon(Icons.table_chart_outlined, size: 16),
                     label: const Text('Copy DFM CSV'),
                     onPressed: () => copy('DFM CSV', dfm.toCsv()),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => copy('DFM JSON receipt', jsonEncode(dfm.toJson())),
+                    child: const Text('Copy DFM JSON receipt'),
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.grid_on_outlined, size: 16),
@@ -1738,6 +1900,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       unawaited(Clipboard.setData(ClipboardData(text: res.toCsv())));
                       shelf.notices.say('Copied ${res.entries.length} n-grams as CSV');
                     },
+                  ),
+                if (res != null)
+                  TextButton(
+                    onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode({
+                      ...res.toJson(), 'exclude_terms': _lexicalTerms,
+                    })))),
+                    child: const Text('Copy n-gram JSON receipt'),
                   ),
               ],
             ),
@@ -2222,6 +2391,16 @@ class _StatisticsPageState extends State<StatisticsPage> {
     );
   }
 
+  void _applyTopicStops(Shelf shelf, List<PackInfo> others) {
+    try {
+      final terms = parseLexicalExclusionTerms(_topicStopsController.text).toSet();
+      setState(() => _topicStops = terms);
+      unawaited(_computeTopics(shelf, others));
+    } on FormatException catch (e) {
+      shelf.notices.say(e.message);
+    }
+  }
+
   Widget _buildTopicsCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -2304,6 +2483,29 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
               ],
             ),
+            FilterChip(
+              label: const Text('Language-specific default stopwords'),
+              selected: _topicDefaults,
+              onSelected: (v) {
+                setState(() => _topicDefaults = v);
+                unawaited(_computeTopics(shelf, others));
+              },
+            ),
+            TextField(
+              key: const ValueKey('stats-topic-custom-stopwords'),
+              controller: _topicStopsController,
+              decoration: const InputDecoration(labelText: 'Additional topic stopwords'),
+              onSubmitted: (_) => _applyTopicStops(shelf, others),
+            ),
+            TextButton(
+              onPressed: () => _applyTopicStops(shelf, others),
+              child: const Text('Apply topic stopwords'),
+            ),
+            if (res != null)
+              TextButton(
+                onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson())))),
+                child: const Text('Copy topic JSON receipt'),
+              ),
             const SizedBox(height: 10),
             if (_topicsLoading)
               const Padding(

@@ -346,6 +346,14 @@ String _showSketchDiff(Json r) {
   return lines.join('\n');
 }
 
+List<String> _lexicalExcludeTerms(Json a) {
+  try {
+    return parseLexicalExclusionTerms((a['exclude_terms'] as String?) ?? '');
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+}
+
 const _textometryCommand = Command(
   'textometry',
   'corpus_textometry',
@@ -355,6 +363,7 @@ const _textometryCommand = Command(
   [
     Param('text', 'Comma-separated installed text IDs or all', required: true),
     Param('query', 'Optional query for collocation and dispersion analysis'),
+    Param('exclude_terms', 'Comma-separated words or lemmas to hide from collocation candidates'),
     Param('structure', 'Optional TEI structural subcorpus selector (e.g. quote or -quote)'),
     Param(
       'graph_node',
@@ -420,6 +429,10 @@ Future<Json> _textometry(Library library, Json a) async {
   };
 
   final rawQuery = (a['query'] as String?)?.trim();
+  final excludeTerms = _lexicalExcludeTerms(a);
+  if (excludeTerms.isNotEmpty && (rawQuery == null || rawQuery.isEmpty)) {
+    throw UserError('exclude_terms in textometry requires a collocation query');
+  }
   if (rawQuery != null && rawQuery.isNotEmpty) {
     final Query q;
     try {
@@ -427,7 +440,10 @@ Future<Json> _textometry(Library library, Json a) async {
     } on FormatException catch (e) {
       throw UserError(e.message);
     }
-    final colls = collocationsFor(packs, q, window: window, sortBy: metric, limit: limit);
+    final colls = collocationsFor(
+      packs, q, window: window, sortBy: metric, limit: limit, excludeTerms: excludeTerms,
+    );
+    if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
     out['metric'] = metricName;
     out['collocations'] = [
@@ -1230,6 +1246,7 @@ const _keynessCommand = Command(
       'Optional CorpusGraph node/feature filter on target (e.g. clause[typ=WayX])',
     ),
     Param('sort', 'Ranking metric: ll, logratio, pctdiff, or welcht', fallback: 'll'),
+    Param('exclude_terms', 'Comma-separated words or lemmas to hide from keyness candidates'),
     Param('limit', 'Maximum keyword rows to return (up to 100)', type: 'integer', fallback: 30),
   ],
   _keyness,
@@ -1279,9 +1296,11 @@ Future<Json> _keyness(Library library, Json a) async {
     graphNode: graphNode,
   );
   final refSc = Subcorpus.ofPacks(refSpec, effectiveRef);
-  final res = corpusKeyness(targetSc, refSc, unit: unit, sortBy: sortBy, limit: limit);
+  final excludeTerms = _lexicalExcludeTerms(a);
+  final res = corpusKeyness(targetSc, refSc, unit: unit, sortBy: sortBy, limit: limit, excludeTerms: excludeTerms);
   return {
     ...res.toJson(),
+    if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
     'graph_node': ?(graphNode != null && graphNode.isNotEmpty ? graphNode : null),
     'sources': [for (final p in targetPacks) _source(p.info)],
@@ -1349,6 +1368,9 @@ const _matrixCommand = Command(
     Param('structure', 'Optional TEI structural filter (e.g. quote, -quote)'),
     Param('graph_node', 'Optional CorpusGraph node filter (e.g. clause[typ=WayX])'),
     Param('queries', 'Optional semicolon-separated CQL queries to count as matrix columns'),
+    Param('exclude_terms', 'Comma-separated words or lemmas to hide from matrix columns'),
+    Param('min_docs', 'Minimum number of documents containing a feature', type: 'integer', fallback: 1),
+    Param('max_docs', 'Optional maximum number of documents containing a feature', type: 'integer'),
     Param(
       'format',
       'Output format: summary, csv, tsv, mtx, docvars, r, or python',
@@ -1401,6 +1423,9 @@ Future<Json> _matrix(Library library, Json a) async {
     structure: (a['structure'] as String?)?.trim(),
     graphNode: (a['graph_node'] as String?)?.trim(),
     customQueries: customQueries,
+    excludeTerms: _lexicalExcludeTerms(a),
+    minDocs: a['min_docs'] as int,
+    maxDocs: a['max_docs'] as int?,
   );
 
   final output = switch (format) {
@@ -1676,6 +1701,7 @@ const _ngramsCommand = Command(
     Param('skip', 'Maximum skipped tokens per n-gram (0..3)', type: 'integer', fallback: 0),
     Param('contains', 'Optional word/lemma that must appear inside the n-gram'),
     Param('starts_with', 'Optional word/lemma that must start the n-gram'),
+    Param('exclude_terms', 'Hide n-grams made entirely of these comma-separated terms'),
     Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
     Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
     Param('min_freq', 'Minimum frequency threshold', type: 'integer', fallback: 2),
@@ -1701,6 +1727,7 @@ Future<Json> _ngrams(Library library, Json a) async {
     throw UserError('Unknown format "$format": use text, json, or csv');
   }
   final packs = await _resolveTextPacks(library, a['text'] as String);
+  final excludeTerms = _lexicalExcludeTerms(a);
   final res = corpusNgrams(
     packs,
     n: n,
@@ -1712,9 +1739,11 @@ Future<Json> _ngrams(Library library, Json a) async {
     minFreq: minFreq,
     minRange: minRange,
     limit: limit,
+    excludeTerms: excludeTerms,
   );
   return {
     ...res.toJson(),
+    if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
     'format': format,
     'output': ?(format == 'csv' ? res.toCsv() : null),
     'sources': [for (final p in packs) _source(p.info)],
@@ -4067,7 +4096,7 @@ const _topicModelCommand = Command(
     ),
     Param('max_df_ratio', 'Maximum document frequency fraction (0.1..1.0)', fallback: '0.85'),
     Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
-    Param('stopwords', 'Remove built-in multilingual stopwords: yes or no', fallback: 'yes'),
+    Param('stopwords', 'Remove language-specific default stopwords: yes or no', fallback: 'yes'),
     Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
     Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
     Param(
@@ -4140,11 +4169,10 @@ Future<Json> _topicModel(Library library, Json a) async {
   }
 
   final topicCount = (a['topics'] as int).clamp(2, 50);
-  final removeStopwords = (a['stopwords'] as String).trim().toLowerCase() != 'no';
-  final extraStops = {
-    for (final s in ((a['extra_stopwords'] as String?) ?? '').split(','))
-      if (s.trim().isNotEmpty) s.trim(),
-  };
+  final stopwordMode = (a['stopwords'] as String).trim().toLowerCase();
+  if (!const {'yes', 'no'}.contains(stopwordMode)) throw UserError('stopwords must be yes or no');
+  final removeStopwords = stopwordMode == 'yes';
+  final extraStops = _lexicalExcludeTerms({'exclude_terms': a['extra_stopwords']}).toSet();
   final posFilter = [
     for (final p in ((a['pos'] as String?) ?? '').split(','))
       if (p.trim().isNotEmpty) p.trim().toUpperCase(),

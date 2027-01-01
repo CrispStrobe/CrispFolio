@@ -1,0 +1,45 @@
+name: Lexical selection targeted verification (temporary)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lexical-selection-verify.yml'
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/lib/src/topic_model.dart'
+      - 'packages/folio_core/lib/src/textometry.dart'
+      - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
+      - 'app/lib/pages/statistics_page.dart'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Format core and CLI
+        run: dart format packages/folio_core/lib/src/lexical_exclusions.dart packages/folio_core/lib/src/textometry.dart packages/folio_core/lib/src/topic_model.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_core/test/lexical_selection_pipeline_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
+      - name: Resolve app packages
+        working-directory: app
+        run: flutter pub get
+      - name: Format app
+        working-directory: app
+        run: dart format lib/pages/statistics_page.dart test/lexical_selection_statistics_test.dart
+      - name: Archive formatted sources
+        run: |
+          mkdir -p lexical-selection-format
+          cp --parents packages/folio_core/lib/src/lexical_exclusions.dart packages/folio_core/lib/src/textometry.dart packages/folio_core/lib/src/topic_model.dart packages/folio_tools/lib/src/commands/dh_commands.dart app/lib/pages/statistics_page.dart packages/folio_core/test/lexical_selection_pipeline_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart app/test/lexical_selection_statistics_test.dart lexical-selection-format/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexical-selection-format
+          path: lexical-selection-format/
+      - name: Core and CLI targeted regressions
+        run: dart test packages/folio_core/test/lexical_exclusions_test.dart packages/folio_core/test/lexical_selection_pipeline_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart packages/folio_tools/test/research_command_test.dart
+      - name: Flutter recipe and statistics regression
+        working-directory: app
+        run: flutter test --no-pub test/lexical_exclusions_recipe_test.dart test/lexical_selection_statistics_test.dart

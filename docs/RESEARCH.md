@@ -38,6 +38,40 @@ and positional versus feature selection in
 an exploratory convenience, not a historically validated stoplist. Review
 it for genre, era and language, especially negation and technical terms.
 
+### Standalone Statistics, CLI and MCP
+
+The standalone Statistics page has the same optional editable exclusion list.
+Apply it to frequency/characteristic/near-word results, keyword and collocation
+candidates, n-grams, and word/lemma matrix columns. Nonlexical matrix/keyness
+units, richness, grammar, stylometry and concordances are not filtered.
+Copy the JSON receipt alongside CSV data for the exact settings.
+
+```sh
+folio keyness demo --reference=reference --unit=word --exclude_terms=the,and
+folio textometry demo --query=wisdom --exclude_terms=the,and
+folio ngrams demo --n=3 --exclude_terms=the,and
+folio matrix demo --unit=word --exclude_terms=the,and --min_docs=2 --max_docs=8
+```
+
+Matrix document-frequency bounds count distinct matrix rows containing a
+feature, not occurrences. They are inclusive; with `by_part=yes`, parts
+are rows. Removing columns leaves empty rows, document lengths, retained
+raw counts, per-10k rates and TF-IDF cells intact. JSON receipts give the
+requested bounds, document count, selected vocabulary and exact exclusion
+list when filtering is in use. No automatic stoplist is inferred from
+judgments or held-out corpora.
+
+Topic modelling is a different operation: it *does* select modelling
+vocabulary. Language-scoped default lists and independently editable custom
+terms are folded per pack language. The JSON preprocessing receipt records
+effective terms per language, unsupported defaults, requested/effective
+document-frequency bounds and tokens before/after preprocessing. The
+conservative defaults retain negators as stopwords are concerned, but
+length, POS and document-frequency conditions still apply. The model
+vocabulary intentionally changes relative to the prior multilingual union;
+the old union is not a comparable scientific baseline. Use the same
+parameters, inputs and model version for reproducibility.
+
 ## Try a complete study
 
 The [target](research/target.conllu) and [reference](research/reference.conllu) contain four

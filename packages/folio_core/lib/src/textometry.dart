@@ -4143,6 +4143,9 @@ class DocumentFeatureMatrix {
     required this.docFreq,
     required this.unit,
     required this.weighting,
+    this.excludeTerms = const [],
+    this.minDocs = 1,
+    this.maxDocs,
   });
 
   final List<DocumentMeta> documents;
@@ -4155,6 +4158,9 @@ class DocumentFeatureMatrix {
   final List<int> docFreq;
   final FeatureUnit unit;
   final DfmWeighting weighting;
+  final List<String> excludeTerms;
+  final int minDocs;
+  final int? maxDocs;
 
   int get nonZeroCount => rows.fold(0, (s, r) => s + r.length);
 
@@ -4313,6 +4319,14 @@ if X.shape[0] >= 2 and X.shape[1] >= 2:
     'document_count': documents.length,
     'feature_count': features.length,
     'non_zero': nonZeroCount,
+    if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
+    if (excludeTerms.isNotEmpty || maxDocs != null || minDocs != 1)
+      'feature_selection': {
+        'semantics': 'column_selection_preserve_document_lengths',
+        'min_docs': minDocs,
+        'max_docs': maxDocs,
+        'population': documents.length,
+      },
     'documents': [for (final d in documents) d.toJson()],
     'features': features,
   };
@@ -4328,11 +4342,23 @@ DocumentFeatureMatrix buildDocumentFeatureMatrix(
   bool byPart = false,
   int minFreq = 1,
   int minDocs = 1,
+  int? maxDocs,
   int maxFeatures = 500,
   String? structure,
   String? graphNode,
   List<String> customQueries = const [],
+  List<String> excludeTerms = const [],
 }) {
+  final terms = parseLexicalExclusionTerms(excludeTerms.join(','));
+  if (terms.isNotEmpty &&
+      (!const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit) ||
+          customQueries.any((q) => q.trim().isNotEmpty))) {
+    throw const FormatException('Lexical exclusions require word or lemma matrix columns');
+  }
+  if (maxDocs != null && (maxDocs < minDocs || maxDocs < 0)) {
+    throw const FormatException('maxDocs must be at least minDocs and non-negative');
+  }
+  final exclusions = LexicalExclusions.forLanguages(terms, packs.map((p) => p.info.language));
   final trimmedStruct = structure?.trim() ?? '';
   final negStruct = trimmedStruct.startsWith('-');
   final structSel = trimmedStruct.isEmpty
@@ -4443,7 +4469,11 @@ DocumentFeatureMatrix buildDocumentFeatureMatrix(
   final kept =
       <String>[
         for (final e in totalFreq.entries)
-          if (e.value >= minFreq && (docFreqMap[e.key] ?? 0) >= minDocs) e.key,
+          if (e.value >= minFreq &&
+              (docFreqMap[e.key] ?? 0) >= minDocs &&
+              (maxDocs == null || (docFreqMap[e.key] ?? 0) <= maxDocs) &&
+              !exclusions.matches(e.key))
+            e.key,
       ]..sort((a, b) {
         final c = (totalFreq[b] ?? 0).compareTo(totalFreq[a] ?? 0);
         return c != 0 ? c : a.compareTo(b);
@@ -4468,6 +4498,9 @@ DocumentFeatureMatrix buildDocumentFeatureMatrix(
     docFreq: docFreq,
     unit: unit,
     weighting: weighting,
+    excludeTerms: List.unmodifiable(terms),
+    minDocs: minDocs,
+    maxDocs: maxDocs,
   );
 }
 

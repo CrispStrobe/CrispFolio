@@ -49,3 +49,16 @@ List<String> commonFunctionWordsV1(String language) {
   };
   return words.isEmpty ? const [] : words.split(' ');
 }
+
+/// Parses editable comma-separated, individual lexical terms.
+/// Accepts literal spellings (including diacritics); never interprets patterns.
+List<String> parseLexicalExclusionTerms(String text) {
+  final terms = {
+    for (final term in text.split(','))
+      if (term.trim().isNotEmpty) term.trim(),
+  }.toList()..sort();
+  if (terms.length > 1000 || terms.any((term) => RegExp(r'\s').hasMatch(term))) {
+    throw const FormatException('Use up to 1000 comma-separated individual words or lemmas');
+  }
+  return terms;
+}
