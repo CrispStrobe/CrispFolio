@@ -443,5 +443,53 @@ void main() {
       expect(CorpusGraph.of(teiPack).isNative, isTrue);
       expect(CorpusGraph.of(teiPack).nodeTypes, contains('page'));
     });
+
+    test(
+      'graph-search and graph-aggregate support TSV and 2D CSV exports with provenance',
+      () async {
+        final searchRes = await _rpc(server, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {'text': 'bhsa-demo', 'query': 'clause\n  word sp=verb', 'format': 'tsv'},
+        });
+        final searchBody = (searchRes['result']! as Json)['structuredContent']! as Json;
+        final tsv = searchBody['tsv']! as String;
+        expect(tsv, contains('# edition=bhsa-demo\tlicence=CC0-1.0'));
+        expect(tsv, contains('edition\tref\tnode_ids\tnode_types\ttext'));
+        expect(tsv, contains('clause,word'));
+
+        final agg2dRes = await _rpc(server, 'tools/call', {
+          'name': 'aggregate_graph',
+          'arguments': {
+            'text': 'bhsa-demo',
+            'query': 'clause\n  word',
+            'group_by': 'typ',
+            'cross_by': 'sp',
+            'node_index': 0,
+            'cross_node_index': 1,
+            'format': 'csv',
+          },
+        });
+        final aggBody = (agg2dRes['result']! as Json)['structuredContent']! as Json;
+        final csv = aggBody['csv']! as String;
+        expect(csv, contains(r'typ\sp'));
+        expect(csv, contains('WayX'));
+        expect(csv, contains(',total'));
+
+        final aggCmd = commands.singleWhere((c) => c.name == 'graph-aggregate');
+        final text2d = aggCmd.show(
+          await aggCmd.run(MemoryLibrary([pack]), {
+            'text': 'bhsa-demo',
+            'query': 'clause\n  word',
+            'group_by': 'typ',
+            'cross_by': 'sp',
+            'node_index': 0,
+            'cross_node_index': 1,
+            'format': 'text',
+          }),
+        );
+        expect(text2d, contains('grouped by typ × sp'));
+        expect(text2d, contains('WayX'));
+      },
+    );
   });
 }
