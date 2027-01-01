@@ -36,4 +36,29 @@ void main() {
       isNull,
     );
   });
+  test(
+    'normalize full POS labels and match synset prefixes case-insensitively',
+    () {
+      expect(latinWordNetPos('adjective'), 'adj');
+      expect(latinWordNetPos('ADVERB'), 'adv');
+      expect(latinWordNetPos('n'), 'noun');
+      expect(latinWordNetPos('v'), 'verb');
+      expect(latinWordNetPos('PROPN'), isNull);
+      expect(latinWordNetPos('name'), isNull);
+
+      const mixed =
+          '[Adj [12]] luminous shining bright [ADV] brightly clearly [Verb] shine brightly';
+      expect(latinSynsetsForPos('adjective', [mixed]).toList(), [
+        '[Adj [12]] luminous shining bright',
+      ]);
+      expect(latinSynsetsForPos('ADVERB', [mixed]).toList(), [
+        '[ADV] brightly clearly',
+      ]);
+      expect(latinSynsetsForPos('PROPN', [mixed]).toList(), isEmpty);
+      expect(
+        relatedLatinSynset('adjective', 'I. luminous shining', [mixed]),
+        '[Adj [12]] luminous shining bright',
+      );
+    },
+  );
 }

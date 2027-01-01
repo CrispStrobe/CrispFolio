@@ -211,6 +211,10 @@ Future<Json> _define(Library library, Json a) async {
             );
           }
         }
+        final evidence = _lexicalEvidence(pack, start, text);
+        if (!evidence.containsKey('pos') && (lexical.partOfSpeech ?? '').isNotEmpty) {
+          evidence['pos'] = lexical.partOfSpeech!;
+        }
         rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
@@ -218,7 +222,7 @@ Future<Json> _define(Library library, Json a) async {
           if (articleLabel.isNotEmpty) 'articleLabel': articleLabel,
           'gloss': ?_firstMeanings(pack, p),
           'text': text,
-          ..._lexicalEvidence(pack, start, text),
+          ...evidence,
           if (sensesJson.isNotEmpty) 'senses': sensesJson,
           if (sensesJson.isNotEmpty) 'senseCount': sensesJson.length,
           if (unreviewed) 'unreviewed': true,
@@ -1625,7 +1629,7 @@ List<LatinArticle> latinDictionaryArticles(Pack pack, Iterable<String> lemmas) {
   final text = pack.layer('text');
   if (pack.info.references != 'lexicon' ||
       familyOf(pack.info.language) != 'latin' ||
-      pack.layer('lemma~') == null ||
+      (pack.layer('lemma~') == null && pack.layer('lemma') == null) ||
       text == null) {
     return [];
   }
@@ -1647,13 +1651,36 @@ List<LatinArticle> latinDictionaryArticles(Pack pack, Iterable<String> lemmas) {
           .firstOrNull
           ?.data['articleLabel'];
       final lines = <({String text, bool definition})>[];
-      for (var i = start + 1; i < pack.end(p); i++) {
-        final line = text.value(i);
-        lines.add((
-          text: line,
-          definition:
-              senses?.value(i) == '1' || (legacySample && RegExp(r'^\d+\.\s+').hasMatch(line)),
-        ));
+      if (senses == null && !legacySample) {
+        final record = lexicalEntryRecord(pack, p);
+        if (record.structure == 'explicit' && record.senses.isNotEmpty) {
+          for (final note in record.notes) {
+            final clean = note.trim();
+            if (clean.isNotEmpty) lines.add((text: clean, definition: false));
+          }
+          for (final s in record.senses) {
+            final def = s.definition.trim();
+            if (def.isEmpty) continue;
+            final shown = hasLeadingSenseMarker(def) || record.senses.length == 1
+                ? def
+                : '${s.order}. $def';
+            lines.add((text: shown, definition: true));
+            for (final ex in s.examples) {
+              final cleanEx = ex.trim();
+              if (cleanEx.isNotEmpty) lines.add((text: '· $cleanEx', definition: false));
+            }
+          }
+        }
+      }
+      if (lines.isEmpty) {
+        for (var i = start + 1; i < pack.end(p); i++) {
+          final line = text.value(i);
+          lines.add((
+            text: line,
+            definition:
+                senses?.value(i) == '1' || (legacySample && RegExp(r'^\d+\.\s+').hasMatch(line)),
+          ));
+        }
       }
       if (lines.isNotEmpty) {
         articles.add((head: label ?? text.value(start), passage: p, lines: lines));

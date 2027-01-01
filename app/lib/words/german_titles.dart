@@ -4,7 +4,8 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
   "Hebrew WordNet": "Hebräisches WordNet",
-  "Modern Hebrew definitions and synonyms from Open Multilingual WordNet": "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
+  "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
+      "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
   if (!storeBuild) ...{
     'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
         'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',

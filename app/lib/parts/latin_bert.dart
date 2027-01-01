@@ -188,23 +188,22 @@ Future<List<Object>> _compare(Shelf shelf, String text, List<Json> tokens, int? 
   }
   // Keep the installed dictionary usable when either helper abstains.
   final selected = tokens.where((t) => t['position'] == position).singleOrNull;
-  if (wordnet != null && selected != null && selected['lemma'] is String) {
-    final pos = (selected['pos'] as String?)?.toLowerCase();
-    if (const {'noun', 'verb', 'adj', 'adv'}.contains(pos)) {
-      final lemma = selected['lemma'] as String;
-      final definitions = {
-        for (final entry in latinDictionaryArticles(wordnet, [lemma]))
-          for (final line in entry.lines)
-            if (line.definition)
-              for (final s in latinSynsets(line.text))
-                if (s.startsWith('[$pos]') || s.startsWith('[$pos [')) s,
-      };
-      if (definitions.isNotEmpty) {
-        lines.add((
-          label: 'WordNet · $lemma · ${definitions.length}',
-          readings: definitions.toList(),
-        ));
-      }
+  if (wordnet != null &&
+      selected != null &&
+      selected['lemma'] is String &&
+      selected['pos'] is String) {
+    final lemma = selected['lemma'] as String;
+    final definitions = latinSynsetsForPos(
+      selected['pos'] as String,
+      latinDictionaryArticles(wordnet, [
+        lemma,
+      ]).expand((entry) => entry.lines).where((line) => line.definition).map((line) => line.text),
+    ).toSet();
+    if (definitions.isNotEmpty) {
+      lines.add((
+        label: 'WordNet · $lemma · ${definitions.length}',
+        readings: definitions.toList(),
+      ));
     }
   }
   return lines;

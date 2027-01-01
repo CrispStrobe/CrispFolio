@@ -1,0 +1,27 @@
+name: Eckhart & Cusa Corpus Publish (EC-01/EC-03)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-vetera-library-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0
+      - name: Run unit tests
+        run: python -m unittest tool.test_segment_eckhart_cusa tool.test_acquire_eckhart_cusa tool.test_iiif_manuscript_fetch -v
+      - name: Acquire, verify, and publish append-only to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: PYTHONPATH=. python tool/acquire_eckhart_cusa.py --publish

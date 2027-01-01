@@ -88,8 +88,8 @@ List<List<String>> arabicReferenceNoun(String root, String lemma, String? pos) {
   if (stems == null) return const [];
   final (s, d, p) = stems;
   return [
-    ['${s}ٌ', '${d}َانِ', '${p}ٌ'],
-    ['${s}ً', '${d}َيْنِ', '${p}ًا'],
-    ['${s}ٍ', '${d}َيْنِ', '${p}ٍ'],
+    ['$sٌ', '$dَانِ', '$pٌ'],
+    ['$sً', '$dَيْنِ', '$pًا'],
+    ['$sٍ', '$dَيْنِ', '$pٍ'],
   ];
 }

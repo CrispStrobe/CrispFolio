@@ -1,0 +1,21 @@
+# sent_id = la-dev-1
+1	Consul	consul	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	exercitum	exercitus	NOUN	_	Case=Acc|Number=Sing	3	obj	_	_
+3	duxit	duco	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	trans	trans	ADP	_	_	5	case	_	_
+5	flumen	flumen	NOUN	_	Case=Acc|Number=Sing	3	obl	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = la-dev-2
+1	Milites	miles	NOUN	_	Case=Nom|Number=Plur	4	nsubj	_	_
+2	castra	castra	NOUN	_	Case=Acc|Number=Plur	4	obj	_	_
+3	celeriter	celeriter	ADV	_	_	4	advmod	_	_
+4	muniverunt	munio	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = la-dev-3
+1	Nuntius	nuntius	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+2	epistulam	epistula	NOUN	_	Case=Acc|Number=Sing	4	obj	_	_
+3	regi	rex	NOUN	_	Case=Dat|Number=Sing	4	obl	_	_
+4	tradidit	trado	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_
