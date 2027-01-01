@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _number = RegExp(r'^H([1-9][0-9]{0,3})$');
@@ -63,9 +64,10 @@ ImportResult importHebrewStrong(String source, PackInfo info) {
       if (notes.isNotEmpty) 'editorial-note': notes,
       if (links.isNotEmpty) 'strong-links': links.join(' '),
     };
-    pack.passage(id);
+    final start = pack.tokenCount;
+    final ref = pack.passage(id);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': head,
         'translit': ?layers['translit'],
         'morph': ?layers['morph'],
@@ -76,6 +78,24 @@ ImportResult importHebrewStrong(String source, PackInfo info) {
     for (final line in lines) {
       pack.token(line, after: '\n');
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      partOfSpeech: layers['morph'],
+      senses: [
+        LexicalSenseRecord(
+          id: '$id.s1',
+          order: 1,
+          definition: meaning.isNotEmpty ? meaning : usage,
+          labels: [
+            if (usage.isNotEmpty && meaning.isNotEmpty) 'usage: $usage',
+            if (origin.isNotEmpty) 'origin: $origin',
+          ],
+        ),
+      ],
+    );
   }
   if (ids.isEmpty) throw const FormatException('Invalid HebrewStrong identifier');
   return ImportResult(pack);

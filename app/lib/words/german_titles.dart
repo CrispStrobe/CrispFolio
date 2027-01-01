@@ -722,4 +722,17 @@ const germanTitles = {
       'Wahrmund Deutsch-Neuarabisches Handwörterbuch · 1870 (Spalten-OCR, ungeprüft)',
   'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
       'Gießen 1870 (Bd. II, de→ar) · IA PDM 1.0 frk+deu+ara Spalten-OCR, 2.921 Kandidateneinträge',
+
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)': 'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries': 'Gießen 1887 · Internet Archive OCR, 28.412 Kandidateneinträge',
+
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Smith und Hall umfassendes kritisches englisch-lateinisches Wörterbuch (OCR, Prüfung nötig)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · Internet Archive OCR, 11.298 Kandidateneinträge',
+
+  'Sen Persian–English Dictionary (OCR, needs review)': 'Sens persisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Kalkutta 1841 · Internet Archive OCR, 6.581 Kandidateneinträge',
+
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)': 'Forcellinis Totius Latinitatis Lexicon (OCR, Prüfung nötig)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries': 'London 1828 · Internet Archive OCR, 35.832 Kandidateneinträge',
+
 };

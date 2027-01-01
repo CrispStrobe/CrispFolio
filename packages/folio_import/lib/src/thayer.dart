@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false);
@@ -151,9 +152,10 @@ ImportResult importThayerJsonl(String source, PackInfo info) {
       if (pages.isNotEmpty) 'source-page': pages.join(', '),
       if (translit.isNotEmpty) 'translit': translit,
     };
-    pack.passage(id);
+    final start = pack.tokenCount;
+    final ref = pack.passage(id);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': head,
         'gloss': gloss,
         'strong': ?strong,
@@ -167,6 +169,22 @@ ImportResult importThayerJsonl(String source, PackInfo info) {
       }
       pack.append('\n');
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      senses: [
+        LexicalSenseRecord(
+          id: '$id.s1',
+          order: 1,
+          definition: bodies.join('\n'),
+          labels: [if (grammar.isNotEmpty) grammar],
+          provisional: review == 'needs_review',
+        ),
+      ],
+      provisional: review == 'needs_review',
+    );
   }
   return ImportResult(pack);
 }

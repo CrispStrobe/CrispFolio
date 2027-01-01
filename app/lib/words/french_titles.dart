@@ -733,4 +733,17 @@ const frenchTitles = {
       'Dictionnaire allemand-arabe de Wahrmund · 1870 (OCR en colonnes, à réviser)',
   'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
       'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
+
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)': 'Dictionnaire arabe-allemand de Wahrmund (OCR, à vérifier)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries': 'Giessen 1887 · OCR Internet Archive, 28 412 entrées candidates',
+
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Dictionnaire anglais-latin copieux et critique de Smith et Hall (OCR, à vérifier)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · OCR Internet Archive, 11 298 entrées candidates',
+
+  'Sen Persian–English Dictionary (OCR, needs review)': 'Dictionnaire persan-anglais de Sen (OCR, à vérifier)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Calcutta 1841 · OCR Internet Archive, 6 581 entrées candidates',
+
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)': 'Lexique latin de Forcellini, Totius Latinitatis Lexicon (OCR, à vérifier)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries': 'Londres 1828 · OCR Internet Archive, 35 832 entrées candidates',
+
 };

@@ -13,10 +13,14 @@ const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
+const _senPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/74276c493e7ed7b627622f65de3c489646977eab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
+const _wahrmundPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/974cba0a3b8d1774f137d644032c31cfdac6d35c/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
@@ -27,6 +31,10 @@ const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
+const _smithHallPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
+const _forcellini1828Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/db753dd211791d4b714b9a3522a3a5955360b4e0/packs';
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
 const _doederleinFrPacks =
@@ -254,6 +262,63 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _smithHallEnLa = CatalogueEntry.made(
+  2.6,
+  () => PackInfo(
+    id: 'smith-hall-en-la',
+    title: 'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)',
+    author: 'William Smith and Theophilus D. Hall',
+    edition: 'New York 1871 · Internet Archive OCR, 11,298 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'William Smith and Theophilus D. Hall, A Copious and Critical English-Latin '
+        'Dictionary (New York, Cincinnati, Chicago: American Book Company, 1871). '
+        'Public domain. OCR from Internet Archive item eng-lat-smith-hall; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/eng-lat-smith-hall',
+    revision: 'OCR SHA-256 fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1871 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'English headwords with Latin equivalents and citations; OCR column interleaving, continuation fragments and OCR substitutions remain. This is an English→Latin reference, not a Latin→English dictionary.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/smith-hall-en-la/.',
+    ],
+  ),
+  madeAt: _smithHallPacks,
+  madeSha256: 'e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7',
+);
+
+final _forcellini1828 = CatalogueEntry.made(
+  14.0,
+  () => PackInfo(
+    id: 'forcellini-1828',
+    title: 'Forcellini Totius Latinitatis Lexicon (OCR, needs review)',
+    author: 'Aegidius Forcellini and Jacobus Facciolati; James Bailey edition',
+    edition: 'London 1828 · Internet Archive OCR, 35,832 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Aegidius Forcellini and Jacobus Facciolati, Totius Latinitatis Lexicon: '
+        'The Universal Latin Lexicon of Facciolatus and Forcellinus, new edition '
+        'by James Bailey (London, 1828), 2 vols. Public domain. OCR from Internet '
+        'Archive items totiuslatinitati01forc and totiuslatinitati02forc; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/totiuslatinitati01forc',
+    revision:
+        'OCR vols SHA-256 864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0 and '
+        '66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1828 edition; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Latin–Latin dictionary with Latin definitions, citations and Greek cognates; OCR substitutions, running heads, column scraps and continuation fragments remain. Use for candidate lookups and check the print scans before quoting.',
+      'Raw OCR volumes 1 and 2, gzip candidate JSONL and generated TEI are mirrored under lexicons/a/forcellini-1828/.',
+    ],
+  ),
+  madeAt: _forcellini1828Packs,
+  madeSha256: 'dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e',
 );
 
 final _horaeLatinae = CatalogueEntry.made(
@@ -616,6 +681,64 @@ final _redhouseOtaEn = CatalogueEntry.made(
   ),
   madeAt: _redhousePacks,
   madeSha256: '5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945',
+);
+
+final _wahrmundArDe = CatalogueEntry.made(
+  4.2,
+  () => PackInfo(
+    id: 'wahrmund-ar-de',
+    title: 'Wahrmund Arabic–German Dictionary (OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition: 'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache '
+        '(Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung). Public domain. '
+        'OCR from Internet Archive items handwrterbuch01wahr and handwrterbuch02wahr; '
+        'heuristic candidate extraction by CrispFolio, needs_review; not independently '
+        'collated.',
+    source: 'https://archive.org/details/handwrterbuch01wahr',
+    revision:
+        'OCR parts SHA-256 d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540 and '
+        'f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1887 print; OCR is preserved and the heuristic segmentation is marked needs_review, not gold.',
+      'Arabic-script headwords are often garbled by OCR; entries use romanized transliteration candidates and retain German OCR errors, column fragments and continuation fragments.',
+      'Raw OCR part 1 and part 2, candidate JSONL and generated TEI are mirrored under lexicons/a/wahrmund-ar-de/.',
+    ],
+  ),
+  madeAt: _wahrmundPacks,
+  madeSha256: '88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d',
+);
+
+final _senFaEn = CatalogueEntry.made(
+  0.8,
+  () => PackInfo(
+    id: 'sen-fa-en',
+    title: 'Sen Persian–English Dictionary (OCR, needs review)',
+    author: 'Ramdhun Sen',
+    edition: 'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ramdhun Sen, A Dictionary in Persian and English, with the Pronunciation '
+        'of Persian Words in the Roman Character (Calcutta: Baptist Mission Press, '
+        '1841; second edition completed by Madhub Chunder Sen). Public domain. OCR '
+        'from Internet Archive item dictionaryinper00ramduoft; heuristic candidate '
+        'extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/dictionaryinper00ramduoft',
+    revision: 'OCR SHA-256 0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1841 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Persian-script glyphs are often garbled by OCR; entries use the Roman-character headword candidate and retain OCR errors, continuation fragments and cross-reference stubs.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/sen-fa-en/.',
+    ],
+  ),
+  madeAt: _senPacks,
+  madeSha256: '6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 import 'package:xml/xml_events.dart';
@@ -135,7 +137,29 @@ class PerseusLexicon {
     }
     _heads.add(fold(headword, _language));
     final gloss = _gloss(senses, translations);
-    _write(headword, lines, gloss.isEmpty ? _gloss(senses, others) : gloss, entryId: entryId);
+    final lexicalSenses = <LexicalSenseRecord>[];
+    var order = 0;
+    for (final sense in senses) {
+      if (sense.level == 0) continue;
+      final definition = _cited(_line(sense.text.toString()), places).$1.trim();
+      if (definition.isEmpty) continue;
+      order++;
+      lexicalSenses.add(
+        LexicalSenseRecord(
+          id: entryId != null && entryId.isNotEmpty ? '$entryId.s$order' : '$headword.s$order',
+          order: order,
+          definition: definition,
+          labels: [if (sense.label.trim().isNotEmpty) sense.label.trim()],
+        ),
+      );
+    }
+    _write(
+      headword,
+      lines,
+      gloss.isEmpty ? _gloss(senses, others) : gloss,
+      entryId: entryId,
+      senses: lexicalSenses,
+    );
     for (final s in spellings.skip(1)) {
       if (_spelling(s, headword) case final other?) _others.add((other, headword));
     }
@@ -146,10 +170,13 @@ class PerseusLexicon {
     List<(String, List<CitedPlace>)> lines,
     String gloss, {
     String? entryId,
+    List<LexicalSenseRecord> senses = const [],
   }) {
-    final pack = result.pack..passage(headword.replaceAll(' ', '_'));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(headword.replaceAll(' ', '_'));
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': headword,
         if (entryId != null && entryId.isNotEmpty) 'entryId': entryId,
       }),
@@ -165,6 +192,18 @@ class PerseusLexicon {
     );
     for (final (text, places) in lines) {
       pack.token(text, after: '\n', layers: {placesLayer: writePlaces(places)});
+    }
+    if (senses.isNotEmpty) {
+      final record = LexicalEntryRecord(
+        id: ref,
+        headword: headword,
+        language: pack.info.language,
+        senses: senses,
+        structure: 'explicit',
+      );
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {'json': jsonEncode(record.toJson())}),
+      );
     }
   }
 

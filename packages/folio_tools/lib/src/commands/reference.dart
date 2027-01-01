@@ -48,6 +48,10 @@ Future<Json> _works(Library library, Json a) async {
 
 Future<Json> _define(Library library, Json a) async {
   final fallbacks = a['fallbacks'] as String?;
+  final field = ((a['field'] as String?) ?? 'auto').trim().toLowerCase();
+  if (!const {'auto', 'headword', 'lemma', 'form', 'strong'}.contains(field)) {
+    throw UserError('Unknown field "$field": use auto, headword, lemma, form or strong');
+  }
   final words = {
     (a['word'] as String).trim(),
     if (fallbacks != null)
@@ -65,7 +69,20 @@ Future<Json> _define(Library library, Json a) async {
   if (dictionaries.isEmpty) {
     throw UserError('No such dictionary installed. See: folio aids <text>');
   }
-  final entries = {for (final word in words) word: <Json>[]};
+  final formCandidates = <String, List<LexicalFormRecord>>{};
+  if (field == 'form') {
+    final languages = <String>{?language, for (final d in dictionaries) d.language};
+    for (final lang in languages) {
+      for (final candidate in await lexicalFormLemmas(library, lang, words.first)) {
+        final lemma = candidate.lemma;
+        if (lemma == null || lemma.isEmpty) continue;
+        (formCandidates[lemma] ??= []).add(candidate);
+      }
+    }
+  }
+  final entries = {
+    for (final word in {...words, ...formCandidates.keys}) word: <Json>[],
+  };
   // A text with its own lemmatization supplies an explicit fallback order.
   // For a standalone Latin lookup, preserve homographs and mark inferred keys.
   late final readings = latinStudyReadings(words.first);
@@ -76,8 +93,8 @@ Future<Json> _define(Library library, Json a) async {
   }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    final infer = fallbacks == null && familyOf(info.language) == 'latin';
-    final keys = {...words, if (infer) ...latin};
+    final infer = field != 'form' && fallbacks == null && familyOf(info.language) == 'latin';
+    final keys = {...words, if (infer) ...latin, if (field == 'form') ...formCandidates.keys};
     if (infer) {
       // Prefer the spelling used by each dictionary. An inflected
       // assum- form has adsumo as its WORDS key.
@@ -158,6 +175,24 @@ Future<Json> _define(Library library, Json a) async {
         final sensesJson = wnSenses.isNotEmpty
             ? wnSenses
             : [for (final s in articleSenses) s.toJson()];
+        final viaForm = field == 'form' && word != words.first && formCandidates.containsKey(word);
+        var lexical = lexicalEntryRecord(pack, p);
+        if (lexical.forms.isEmpty) {
+          final forms = await lexicalFormsForLemma(library, info.language, lexical.headword);
+          if (forms.isNotEmpty) {
+            lexical = LexicalEntryRecord(
+              id: lexical.id,
+              headword: lexical.headword,
+              language: lexical.language,
+              partOfSpeech: lexical.partOfSpeech,
+              senses: lexical.senses,
+              forms: forms,
+              structure: lexical.structure,
+              provisional: lexical.provisional,
+              notes: lexical.notes,
+            );
+          }
+        }
         rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
@@ -170,8 +205,13 @@ Future<Json> _define(Library library, Json a) async {
           if (sensesJson.isNotEmpty) 'senseCount': sensesJson.length,
           if (unreviewed) 'unreviewed': true,
           if (reviewStatus.isNotEmpty) 'reviewStatus': reviewStatus,
-          if (fallbacks != null || !words.contains(word)) 'matched': word,
-          if (!words.contains(word)) 'possibleMatch': true,
+          if (viaForm) ...{
+            'matchedForm': words.first,
+            'formCandidates': [for (final c in formCandidates[word]!) c.toJson()],
+          } else if (fallbacks != null || !words.contains(word))
+            'matched': word,
+          if (!viaForm && !words.contains(word)) 'possibleMatch': true,
+          if (lexical.senses.isNotEmpty || lexical.forms.isNotEmpty) 'lexical': lexical.toJson(),
           if (info.id == 'whitaker-la')
             'frequency': pack.layer('words-frequency')?.value(start) ?? '',
           if (a['places'] == 'yes') 'places': _placesOf(pack, p),
@@ -201,7 +241,14 @@ Future<Json> _define(Library library, Json a) async {
       if (!infer) break;
     }
   }
-  return {'entries': entries.values.expand((e) => e).toList()};
+  final found = entries.values.expand((e) => e).toList();
+  // Keep direct headword lookup first. Only when nothing was found, try
+  // installed form/inflection tables with the same query.
+  if (found.isEmpty && field == 'auto') {
+    final fallback = await _define(library, {...a, 'field': 'form'});
+    if ((fallback['entries'] as List).isNotEmpty) return fallback;
+  }
+  return {'entries': found};
 }
 
 typedef LatinGloss = ({String lemma, String text, bool words});

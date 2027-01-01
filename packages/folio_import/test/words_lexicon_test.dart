@@ -54,7 +54,7 @@ void main() {
     );
     expect(p.passageText(0), 'puella girl; maiden');
     expect(p.token(0), allOf(containsPair('lemma', 'puella'), containsPair('pos', 'N')));
-    final head = p.annotationsOf(0).single;
+    final head = p.annotationsOf(0).singleWhere((a) => a.type == 'head');
     expect(head.type, 'head');
     expect(head.data, {'text': 'puella', 'morph': 'N 1 F', 'gloss': 'girl; maiden'});
   });

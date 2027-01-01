@@ -1,6 +1,6 @@
 {
-  "revision": "d30f43314af77d4527f38c9c94bbdef135816a6e",
-  "parent": "48864fb10e05851059da411ab5425f8bbc377f0f",
+  "revision": "56a4acf446599f81453622da519cc2a0d46c5824",
+  "parent": "30ae2b3beb2eb3860aa028b79563978b75840578",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -62,6 +62,26 @@
     "lexicons/a/elyot-1538/metadata.json": {
       "bytes": 664,
       "sha256": "a6abadf45ccf7d08c73d470e7e26ecb6a09a84f34380e25adefc2023184125c7"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-candidates.jsonl.gz": {
+      "bytes": 10618461,
+      "sha256": "00443bbdb473dadd328b95100ddd42faf26e5a2a585871bf3259b60bd6428acb"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-vol1-ocr.txt": {
+      "bytes": 24407124,
+      "sha256": "864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-vol2-ocr.txt": {
+      "bytes": 23897148,
+      "sha256": "66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828.xml.gz": {
+      "bytes": 10862727,
+      "sha256": "0558da94ad76b2189ccecda72943a8274710bc7c2688cdcd88f6c4257d1bc8b5"
+    },
+    "lexicons/a/forcellini-1828/metadata.json": {
+      "bytes": 2179,
+      "sha256": "0c246780de202938e95e9271aea5aec8a1c1bf4b1841e768cd0a25745f6c3290"
     },
     "lexicons/a/fuerst-1867/CITATION.cff": {
       "bytes": 556,
@@ -267,6 +287,38 @@
       "bytes": 19595275,
       "sha256": "b254aa52c98d44c18a26c775bda498baf12f72d218ad13ce6196145e276b7dfb"
     },
+    "lexicons/a/sen-fa-en/metadata.json": {
+      "bytes": 1756,
+      "sha256": "83b37280eedf9abe248aaa6d0c2d7fb3367ca08664a6897d90f00908e8576f16"
+    },
+    "lexicons/a/sen-fa-en/sen-1841-ocr.txt": {
+      "bytes": 711724,
+      "sha256": "0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c"
+    },
+    "lexicons/a/sen-fa-en/sen-fa-en.xml": {
+      "bytes": 1380866,
+      "sha256": "89fbf5f6fbfe158f99c492e998f34b29c3ec33e0d2c591356ccd1e21ec39bb14"
+    },
+    "lexicons/a/sen-fa-en/sen-ocr-candidates.jsonl": {
+      "bytes": 1351567,
+      "sha256": "0660092a842e914271a31b7e450dce3d730f5ed830d6248f06e721f6198802e0"
+    },
+    "lexicons/a/smith-hall-en-la/metadata.json": {
+      "bytes": 1805,
+      "sha256": "de37e1f445327257d2a7698029f97dcd8a3d9da30c4907cb7988e5a16cc7154d"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-1871-ocr.txt": {
+      "bytes": 11080167,
+      "sha256": "fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-en-la.xml": {
+      "bytes": 5032633,
+      "sha256": "f7ed7152943bae8ffaca5ac2258406ac673f0376880186222da0469daab096b3"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-ocr-candidates.jsonl": {
+      "bytes": 7096109,
+      "sha256": "f5e29ad8e667dfb82606152396f52c37de671df498fcaac2fbec38f4b5afd49a"
+    },
     "lexicons/a/sophocles/README.md": {
       "bytes": 4272,
       "sha256": "54dae96a330d77cf1fc3adbfb1e9748157883723efad2bf6dd7c562a670110df"
@@ -314,6 +366,26 @@
     "lexicons/a/thayer-grc/thayer_review.json": {
       "bytes": 5373,
       "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
+    },
+    "lexicons/a/wahrmund-ar-de/metadata.json": {
+      "bytes": 2123,
+      "sha256": "870861a57fa679fb455420c4d0e257d72543148aff78e564194995df22918c57"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-1887-part1.txt": {
+      "bytes": 2901116,
+      "sha256": "d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-1887-part2.txt": {
+      "bytes": 3466228,
+      "sha256": "f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-ar-de.xml": {
+      "bytes": 8064473,
+      "sha256": "50d3be76781473197e15d2ba6096566e78e6508ade0e3771943ab608fb4169ad"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-ocr-candidates.jsonl": {
+      "bytes": 9010889,
+      "sha256": "b9d1fc56c95f02feb05190ee31d59518f798d6739d937707f25693d073bc2e41"
     },
     "lexicons/b/autenrieth/metadata.json": {
       "bytes": 936,

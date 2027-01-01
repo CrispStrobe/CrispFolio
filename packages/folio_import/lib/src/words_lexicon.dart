@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// The stem fields of a dictionary line of Whitaker's WORDS.
@@ -21,9 +22,10 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
     String meaning, [
     String frequency = '',
   ]) {
-    pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
+    final start = pack.tokenCount;
+    final ref = pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': headword,
         'morph': [
           pos,
@@ -45,6 +47,14 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(meaning)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      partOfSpeech: pos,
+      senses: [LexicalSenseRecord(id: '$headword.s1', order: 1, definition: meaning)],
+    );
   }
 
   final ordinals = <String>{};
