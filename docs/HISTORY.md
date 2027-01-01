@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt 14 multi-script/classical OCR lexicon packs with unified structured-lexical import (HF `8c1a55b203db664e3f7bb044af966771b8e2abfe`).**
+  - Rebuilt `forcellini-devit-ocr`, `steingass-1892-ocr`, `payne-smith-1903-ocr`, `smith-hall-1871-ocr`, `steingass-1884-ocr`, `kazimirski-1860-ocr`, `sen-1841-ocr`, `barb-1886-ocr`, `wahrmund-1870-ocr`, `freytag-1837-ocr`, `wahrmund-1887-ar-de-ocr`, `zenker-1866-ocr`, `vullers-1855-ocr` and `vullers-1864-vol2-ocr` from their preserved TEI; updated all six OCR pack pins, sizes, hashes and publication receipts. `sedra-syriac` was skipped because it has no mirrored standalone XML.
+
 - **Rebuilt Elementary Lewis pack with unified Perseus structured-lexical import (HF `443344e24bcd844c3385c53c80ffa0c16099b994`).**
   - Regenerated `elementary-lewis` (17,582 articles, 4,944,083 bytes, SHA-256 `fd1ae841…`), updated its catalogue pin/size and source-audit receipt, and verified index/file read-back.
 

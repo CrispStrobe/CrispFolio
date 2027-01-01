@@ -46,11 +46,11 @@ const _strongsGreekPacks =
 const _camenaDuCangePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _classicalLexicaPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _camenaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _classicalLexicaWave2Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _camenaWave3Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _camenaWave4Packs =
@@ -60,13 +60,13 @@ const _camenaWave5Packs =
 const _camenaWave6Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _multiscriptOcrPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch2Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch3Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch4Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d9eb9332433ce72fc165207429c2eb0d217fb776/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1403,7 +1403,7 @@ final _duCange1736Ocr = CatalogueEntry.made(
 );
 
 final _forcelliniDeVitOcr = CatalogueEntry.made(
-  44.7,
+  49.3,
   () => PackInfo(
     id: 'forcellini-devit-ocr',
     title: 'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)',
@@ -1427,11 +1427,11 @@ final _forcelliniDeVitOcr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: '3f35cf0b1ea48edf788009c1ad748b3ea72bb78cc83f98f0cc01999d5a4d65f6',
+  madeSha256: 'cefcd09f696bdadf4dd9231098b47c934b79b30f88a55b181b80e37c581cde16',
 );
 
 final _steingass1892Ocr = CatalogueEntry.made(
-  17.5,
+  21.4,
   () => PackInfo(
     id: 'steingass-1892-ocr',
     title: 'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)',
@@ -1456,11 +1456,11 @@ final _steingass1892Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: 'd9ca45f362a8976749e9252890ed12b1b20ca7b2177e40375fcbede1ccdb337e',
+  madeSha256: '95bafc8f38c605a687bdea20e5137c5367f28cf3fcea173ae1460a4896e8d86a',
 );
 
 final _payneSmith1903Ocr = CatalogueEntry.made(
-  7.4,
+  8.9,
   () => PackInfo(
     id: 'payne-smith-1903-ocr',
     title: 'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)',
@@ -1485,7 +1485,7 @@ final _payneSmith1903Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: '2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c',
+  madeSha256: '1c32ee6d7d37e6b79991f9d3ef7a3c6ce62c506669c02ff502c4f93a56f6e5a1',
 );
 
 final _camenaTixier1607 = CatalogueEntry.made(
@@ -1598,7 +1598,7 @@ final _camenaManutiusAdagia1603 = CatalogueEntry.made(
 );
 
 final _smithHall1871Ocr = CatalogueEntry.made(
-  13.8,
+  15.6,
   () => PackInfo(
     id: 'smith-hall-1871-ocr',
     title: 'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)',
@@ -1622,11 +1622,11 @@ final _smithHall1871Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: 'e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16',
+  madeSha256: '624b89f7167496bd2f0f64f6ade39b2b2062d57ea7e7ea6d034671d46f80a058',
 );
 
 final _steingass1884Ocr = CatalogueEntry.made(
-  8.1,
+  10.2,
   () => PackInfo(
     id: 'steingass-1884-ocr',
     title: 'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)',
@@ -1650,11 +1650,11 @@ final _steingass1884Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: 'd26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a',
+  madeSha256: '222aa766c2dc6b9e1f57aa69c8d2ce68731f694043ab44c05ba2faccae3493c8',
 );
 
 final _kazimirski1860Ocr = CatalogueEntry.made(
-  8.0,
+  10.0,
   () => PackInfo(
     id: 'kazimirski-1860-ocr',
     title: 'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)',
@@ -1678,7 +1678,7 @@ final _kazimirski1860Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: '0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2',
+  madeSha256: 'd1b2c9f728d54ed68d352aafdf342003d4f671622945be42c597efcc66bd2410',
 );
 
 final _camenaTeissier1686 = CatalogueEntry.made(
@@ -2118,7 +2118,7 @@ final _camenaReusner1719 = CatalogueEntry.made(
 );
 
 final _sen1841Ocr = CatalogueEntry.made(
-  2.2,
+  2.7,
   () => PackInfo(
     id: 'sen-1841-ocr',
     title: 'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)',
@@ -2141,11 +2141,11 @@ final _sen1841Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: 'acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6',
+  madeSha256: '0f1e95f40ec257707cfc98341aba524263736223edb06916b0f9ee42ee4048f0',
 );
 
 final _barb1886Ocr = CatalogueEntry.made(
-  0.55,
+  0.7,
   () => PackInfo(
     id: 'barb-1886-ocr',
     title: 'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)',
@@ -2169,11 +2169,11 @@ final _barb1886Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: '2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930',
+  madeSha256: 'f49b7cd436fadb7ff25f89b86e1a167226364443563f5b505776bb32af7e07f2',
 );
 
 final _wahrmund1870Ocr = CatalogueEntry.made(
-  3.1,
+  3.7,
   () => PackInfo(
     id: 'wahrmund-1870-ocr',
     title: 'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)',
@@ -2198,7 +2198,7 @@ final _wahrmund1870Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: '725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e',
+  madeSha256: 'd032785b58d026de995a0c01dd63ca9fb9b0d558d04bc0c75a6ef3d426f4571b',
 );
 
 final _camenaJuniusAppendix1606 = CatalogueEntry.made(
@@ -2394,7 +2394,7 @@ final _camenaZwinger1724 = CatalogueEntry.made(
 );
 
 final _freytag1837Ocr = CatalogueEntry.made(
-  6.0,
+  7.0,
   () => PackInfo(
     id: 'freytag-1837-ocr',
     title: 'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)',
@@ -2418,11 +2418,11 @@ final _freytag1837Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch2Packs,
-  madeSha256: '5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a',
+  madeSha256: '4864b76be4b333f6e95cf07d0cffac184f805323a92a69cfa75b4937797a5226',
 );
 
 final _wahrmund1887ArDeOcr = CatalogueEntry.made(
-  9.0,
+  11.2,
   () => PackInfo(
     id: 'wahrmund-1887-ar-de-ocr',
     title:
@@ -2448,11 +2448,11 @@ final _wahrmund1887ArDeOcr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch2Packs,
-  madeSha256: '8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a',
+  madeSha256: '2d7ee5e2112155ebcd4f3d3670dda855623905f61f542a9525bfb14f4abb3dc0',
 );
 
 final _zenker1866Ocr = CatalogueEntry.made(
-  26.2,
+  26.9,
   () => PackInfo(
     id: 'zenker-1866-ocr',
     title:
@@ -2479,11 +2479,11 @@ final _zenker1866Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch3Packs,
-  madeSha256: 'fe887fbf0e88c517ba981ade5212d791196bea9e6abfa3e5a5d3d44768df668c',
+  madeSha256: 'ccfc954307cab9550952f55d8804c8c6073cd11f6bd6499a535b552cd86bd631',
 );
 
 final _vullers1855Ocr = CatalogueEntry.made(
-  14.3,
+  14.9,
   () => PackInfo(
     id: 'vullers-1855-ocr',
     title:
@@ -2510,7 +2510,7 @@ final _vullers1855Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch3Packs,
-  madeSha256: '3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50',
+  madeSha256: '6b01d849e20ebde9e100975d77b9a9a22415d09edd91ee51c8e1eb5f3e732bde',
 );
 
 final _vullers1864Vol2Ocr = CatalogueEntry.made(
@@ -2542,5 +2542,5 @@ final _vullers1864Vol2Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch4Packs,
-  madeSha256: '9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742',
+  madeSha256: '6a7311ad98b706da31ea4148101dd95eecc4c249ab27bdf0392ac3bf7429ae16',
 );

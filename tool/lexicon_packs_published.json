@@ -605,6 +605,82 @@
           "sha256": "fd1ae841274aab7b1699118c8ab27e09f195307bc80a7e2c0e888a338e6299fa"
         }
       ]
+    },
+    {
+      "revision": "8c1a55b203db664e3f7bb044af966771b8e2abfe",
+      "note": "Rebuilt 14 published multi-script/classical OCR lexica packs with unified structured lexical importer; index and file read-back verified.",
+      "files": [
+        {
+          "path": "packs/barb-1886-ocr.folio.gz",
+          "bytes": 727989,
+          "sha256": "f49b7cd436fadb7ff25f89b86e1a167226364443563f5b505776bb32af7e07f2"
+        },
+        {
+          "path": "packs/forcellini-devit-ocr.folio.gz",
+          "bytes": 49320366,
+          "sha256": "cefcd09f696bdadf4dd9231098b47c934b79b30f88a55b181b80e37c581cde16"
+        },
+        {
+          "path": "packs/freytag-1837-ocr.folio.gz",
+          "bytes": 7036809,
+          "sha256": "4864b76be4b333f6e95cf07d0cffac184f805323a92a69cfa75b4937797a5226"
+        },
+        {
+          "path": "packs/kazimirski-1860-ocr.folio.gz",
+          "bytes": 9989892,
+          "sha256": "d1b2c9f728d54ed68d352aafdf342003d4f671622945be42c597efcc66bd2410"
+        },
+        {
+          "path": "packs/payne-smith-1903-ocr.folio.gz",
+          "bytes": 8898112,
+          "sha256": "1c32ee6d7d37e6b79991f9d3ef7a3c6ce62c506669c02ff502c4f93a56f6e5a1"
+        },
+        {
+          "path": "packs/sen-1841-ocr.folio.gz",
+          "bytes": 2708742,
+          "sha256": "0f1e95f40ec257707cfc98341aba524263736223edb06916b0f9ee42ee4048f0"
+        },
+        {
+          "path": "packs/smith-hall-1871-ocr.folio.gz",
+          "bytes": 15582315,
+          "sha256": "624b89f7167496bd2f0f64f6ade39b2b2062d57ea7e7ea6d034671d46f80a058"
+        },
+        {
+          "path": "packs/steingass-1884-ocr.folio.gz",
+          "bytes": 10228376,
+          "sha256": "222aa766c2dc6b9e1f57aa69c8d2ce68731f694043ab44c05ba2faccae3493c8"
+        },
+        {
+          "path": "packs/steingass-1892-ocr.folio.gz",
+          "bytes": 21385546,
+          "sha256": "95bafc8f38c605a687bdea20e5137c5367f28cf3fcea173ae1460a4896e8d86a"
+        },
+        {
+          "path": "packs/vullers-1855-ocr.folio.gz",
+          "bytes": 14877291,
+          "sha256": "6b01d849e20ebde9e100975d77b9a9a22415d09edd91ee51c8e1eb5f3e732bde"
+        },
+        {
+          "path": "packs/vullers-1864-vol2-ocr.folio.gz",
+          "bytes": 22798604,
+          "sha256": "6a7311ad98b706da31ea4148101dd95eecc4c249ab27bdf0392ac3bf7429ae16"
+        },
+        {
+          "path": "packs/wahrmund-1870-ocr.folio.gz",
+          "bytes": 3704350,
+          "sha256": "d032785b58d026de995a0c01dd63ca9fb9b0d558d04bc0c75a6ef3d426f4571b"
+        },
+        {
+          "path": "packs/wahrmund-1887-ar-de-ocr.folio.gz",
+          "bytes": 11192136,
+          "sha256": "2d7ee5e2112155ebcd4f3d3670dda855623905f61f542a9525bfb14f4abb3dc0"
+        },
+        {
+          "path": "packs/zenker-1866-ocr.folio.gz",
+          "bytes": 26949332,
+          "sha256": "ccfc954307cab9550952f55d8804c8c6073cd11f6bd6499a535b552cd86bd631"
+        }
+      ]
     }
   ]
 }
