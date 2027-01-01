@@ -61,7 +61,7 @@ def _entry(title, word, body, language):
     return ET.tostring(entry, encoding="unicode")
 
 
-def write_tei(output, language, entries):
+def write_tei(output, language, entries, *, render=_entry):
     """Write (source title, lookup word, plain body) triples and return the count."""
     if not re.fullmatch(r"[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*", language):
         raise ValueError("Expected a language tag such as la or grc")
@@ -76,7 +76,7 @@ def write_tei(output, language, entries):
             count = 0
             for count, (title, word, body) in enumerate(entries, 1):
                 try:
-                    out.write(_entry(title, word, body, language) + "\n")
+                    out.write(render(title, word, body, language) + "\n")
                 except ValueError as exc:
                     raise ValueError(f"Entry {count}: {exc}") from exc
             out.write("</body></text></TEI>\n")

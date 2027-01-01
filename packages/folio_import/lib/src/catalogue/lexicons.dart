@@ -265,6 +265,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     madeAt: CatalogueEntry.arabicPacks,
     alsoMade: true,
   ),
+  CatalogueEntry.made(
+    4.2,
+    qamusInfo,
+    madeAt: '${CatalogueEntry.readingPacks}/qamus-1',
+    madeSha256: '16c78352d756bd7ef14d1a915f3590de90798f9b5f8e60362b032018917e0b72',
+  ),
   CatalogueEntry(
     31,
     () => PackInfo(
@@ -814,4 +820,20 @@ CatalogueEntry _aquifer(
     }
     return result;
   },
+);
+
+/// Optional attributed excerpts, distributed separately under share-alike.
+PackInfo qamusInfo() => PackInfo(
+  id: 'qamus-ar',
+  title: 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  edition: 'ILC4CLARIN · selected Arabic articles from 26 sections',
+  language: 'ar',
+  licence: Licence.parse('CC-BY-SA-4.0'),
+  attribution:
+      'Al-Fīrūzābādī. Digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. '
+      'ILC4CLARIN ILC-98, ILC-101 and ILC-105 through ILC-128. Selected Arabic articles '
+      'reformatted by CrispFolio, without the automatic translation links. '
+      'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
+  source: 'https://hdl.handle.net/20.500.11752/ILC-97',
+  references: 'lexicon',
 );

@@ -468,10 +468,27 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
     }
     final definitions = <int>{};
     final body = _article(e, form, definitions);
-    out.add(form.innerText, body, definitions: definitions, label: e.getAttribute('n'));
+    final roots = _named(e, {'gramGrp'})
+        .expand((group) => _named(group, {'gram'}))
+        .where((g) => g.getAttribute('type') == 'root')
+        .map((g) => g.innerText.replaceAll(_spaces, ''))
+        .toSet();
+    out.add(
+      form.innerText,
+      body,
+      layers: {
+        if (info.language == 'ar' && roots.length == 1 && _arabicRoot.hasMatch(roots.single))
+          'root': roots.single,
+      },
+      definitions: definitions,
+      label: e.getAttribute('n'),
+    );
   }
   return out.result;
 }
+
+// Preserve unusual or competing source readings in the article alone.
+final _arabicRoot = RegExp(r'^[ء-غف-ي]{3,4}$');
 
 Iterable<XmlElement> _named(XmlElement e, Set<String> names) =>
     e.childElements.where((c) => names.contains(c.localName));
