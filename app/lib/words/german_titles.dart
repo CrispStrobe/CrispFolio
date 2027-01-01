@@ -477,4 +477,7 @@ const germanTitles = {
   'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Smith und Hall umfassendes kritisches englisch-lateinisches Wörterbuch (OCR, Prüfung nötig)',
   'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · Internet Archive OCR, 11.298 Kandidateneinträge',
 
+  'Sen Persian–English Dictionary (OCR, needs review)': 'Sens persisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Kalkutta 1841 · Internet Archive OCR, 6.581 Kandidateneinträge',
+
 };

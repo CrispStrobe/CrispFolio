@@ -13,6 +13,8 @@ const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
+const _senPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/74276c493e7ed7b627622f65de3c489646977eab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 const _redhousePacks =
@@ -697,6 +699,34 @@ final _wahrmundArDe = CatalogueEntry.made(
   ),
   madeAt: _wahrmundPacks,
   madeSha256: '88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d',
+);
+
+final _senFaEn = CatalogueEntry.made(
+  0.8,
+  () => PackInfo(
+    id: 'sen-fa-en',
+    title: 'Sen Persian–English Dictionary (OCR, needs review)',
+    author: 'Ramdhun Sen',
+    edition: 'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ramdhun Sen, A Dictionary in Persian and English, with the Pronunciation '
+        'of Persian Words in the Roman Character (Calcutta: Baptist Mission Press, '
+        '1841; second edition completed by Madhub Chunder Sen). Public domain. OCR '
+        'from Internet Archive item dictionaryinper00ramduoft; heuristic candidate '
+        'extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/dictionaryinper00ramduoft',
+    revision: 'OCR SHA-256 0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1841 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Persian-script glyphs are often garbled by OCR; entries use the Roman-character headword candidate and retain OCR errors, continuation fragments and cross-reference stubs.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/sen-fa-en/.',
+    ],
+  ),
+  madeAt: _senPacks,
+  madeSha256: '6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(

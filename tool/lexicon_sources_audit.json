@@ -1525,6 +1525,29 @@
       "pack_sha256": "e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7",
       "catalogue_id": "smith-hall-en-la",
       "articles": 11298
+    },
+    {
+      "id": "sen-fa-en",
+      "direction": "fa->en",
+      "format": "Internet Archive OCR plain text + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/dictionaryinper00ramduoft",
+      "ocr_url": "https://archive.org/details/dictionaryinper00ramduoft",
+      "bytes_gzip": 711724,
+      "sha256": "0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c",
+      "records": 6581,
+      "entries": 6581,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Ramdhun Sen, A Dictionary in Persian and English, with the Pronunciation of Persian Words in the Roman Character (Calcutta: Baptist Mission Press, 1841; second edition completed by Madhub Chunder Sen), public domain. Internet Archive OCR mirrored verbatim; tool/sen.py extracts 6,581 heuristic candidate entries marked needs_review (Persian-script glyphs often garbled; Roman-character headword candidates; English glosses retain OCR errors and continuation fragments). Not independently collated. Pack packs/sen-fa-en.folio.gz built by tool/sen_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "70e85ad0344240a4708801c92380d5225a46689f",
+      "hf_path": "lexicons/a/sen-fa-en/",
+      "pack_revision": "74276c493e7ed7b627622f65de3c489646977eab",
+      "pack_path": "packs/sen-fa-en.folio.gz",
+      "pack_bytes": 813702,
+      "pack_sha256": "6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245",
+      "catalogue_id": "sen-fa-en",
+      "articles": 6581
     }
   ],
   "held_or_unclear": [

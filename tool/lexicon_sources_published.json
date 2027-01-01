@@ -1,6 +1,6 @@
 {
-  "revision": "78772c067157932b574fa0efbc23bf600ce7a289",
-  "parent": "f91ce3f4ad740b1142921d465c77ea2a58b6abf0",
+  "revision": "70e85ad0344240a4708801c92380d5225a46689f",
+  "parent": "669a72be701f5075d639e066f088f615af782c8e",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -266,6 +266,22 @@
     "lexicons/a/redhouse-ota-en/redhouse-ota-en.xml": {
       "bytes": 19595275,
       "sha256": "b254aa52c98d44c18a26c775bda498baf12f72d218ad13ce6196145e276b7dfb"
+    },
+    "lexicons/a/sen-fa-en/metadata.json": {
+      "bytes": 1756,
+      "sha256": "83b37280eedf9abe248aaa6d0c2d7fb3367ca08664a6897d90f00908e8576f16"
+    },
+    "lexicons/a/sen-fa-en/sen-1841-ocr.txt": {
+      "bytes": 711724,
+      "sha256": "0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c"
+    },
+    "lexicons/a/sen-fa-en/sen-fa-en.xml": {
+      "bytes": 1380866,
+      "sha256": "89fbf5f6fbfe158f99c492e998f34b29c3ec33e0d2c591356ccd1e21ec39bb14"
+    },
+    "lexicons/a/sen-fa-en/sen-ocr-candidates.jsonl": {
+      "bytes": 1351567,
+      "sha256": "0660092a842e914271a31b7e450dce3d730f5ed830d6248f06e721f6198802e0"
     },
     "lexicons/a/smith-hall-en-la/metadata.json": {
       "bytes": 1805,

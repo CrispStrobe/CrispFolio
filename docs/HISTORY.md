@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Sen 1841 Persian–English Dictionary (`sen-fa-en`, Tier A public domain OCR candidate).**
+  - Integrated the Internet Archive OCR of Ramdhun Sen, *A Dictionary in Persian and English, with the Pronunciation of Persian Words in the Roman Character* (Calcutta: Baptist Mission Press, 1841; second edition completed by Madhub Chunder Sen; 711,724 bytes, SHA-256 `0df559ca…`).
+  - Added `tool/sen.py` (**6,581 heuristic candidate entries** preserving OCR lines, all marked `needs_review`; Persian-script glyphs are often garbled, so entries use the Roman-character headword candidate and retain OCR errors/continuation fragments) and `tool/sen_pack.dart` (813,702-byte gzip pack, SHA-256 `6c63e033…`).
+  - Raw OCR, candidate JSONL and TEI mirrored at `lexicons/a/sen-fa-en/` (HF `70e85ad0`); pack `packs/sen-fa-en.folio.gz` at HF `74276c49`. Added catalogue entry `sen-fa-en` (language `fa`), aid test, DE/FR titles, matrix/source/plan/audit updates. Not independently collated against the printed dictionary.
+
+- **Automated OCL EEBO-TCP intake, title-excluded remaining batch 7.** Added `ocl-title-excluded-remaining-b07.json` with **132 further CC0 EEBO-TCP works** (15.3 MB), all Puritan, from Other 102, Hymns/poetry 23 and Literature and philosophy 7, including Cotton Mather and others. `early-modern-thought` now has **9,393 works** (35 Project Gutenberg + 9,358 EEBO-TCP, 3,500.4 MB). Published at `669a72be701f5075d639e066f088f615af782c8e` (132 new files, 15.3 MB); citation pins updated to `669a72be701f5075d639e066f088f615af782c8e`.
+
 - **Smith & Hall 1871 English–Latin Dictionary (`smith-hall-en-la`, Tier A public domain OCR candidate).**
   - Integrated the Internet Archive OCR of William Smith and Theophilus D. Hall, *A Copious and Critical English-Latin Dictionary* (New York, Cincinnati, Chicago: American Book Company, 1871; 11,080,167 bytes, SHA-256 `fa734c32…`).
   - Added `tool/smith_hall.py` (**11,298 heuristic candidate entries** preserving OCR lines, all marked `needs_review`; English headwords with Latin equivalents/citations; OCR column interleaving, substitutions and continuation fragments remain) and `tool/smith_hall_pack.dart` (2,583,302-byte gzip pack, SHA-256 `e7ce8c40…`).

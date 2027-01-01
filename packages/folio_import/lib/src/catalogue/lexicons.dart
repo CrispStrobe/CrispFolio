@@ -416,6 +416,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wahrmundArDe,
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _dehkhodaFaEn,
+  _senFaEn,
   _freeDictTurEng,
   _freeDictTurDeu,
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),

@@ -482,4 +482,7 @@ const frenchTitles = {
   'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Dictionnaire anglais-latin copieux et critique de Smith et Hall (OCR, à vérifier)',
   'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · OCR Internet Archive, 11 298 entrées candidates',
 
+  'Sen Persian–English Dictionary (OCR, needs review)': 'Dictionnaire persan-anglais de Sen (OCR, à vérifier)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Calcutta 1841 · OCR Internet Archive, 6 581 entrées candidates',
+
 };
