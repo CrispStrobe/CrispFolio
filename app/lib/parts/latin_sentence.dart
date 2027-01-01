@@ -112,7 +112,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     if (oldWidget.source.selectedToken != widget.source.selectedToken) _page = null;
   }
 
-  Widget _sourceMenu(Shelf shelf) {
+  Widget _sourceMenu(Shelf shelf, {bool fallback = false}) {
     final sources = [
       for (final p in shelf.packs)
         if (p.references == 'lexicon' && p.id != 'whitaker-la' && familyOf(p.language) == 'latin')
@@ -122,7 +122,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: PopupMenuButton<int>(
-        tooltip: tr('Sentence dictionary'),
+        tooltip: fallback ? tr('Choose a dictionary') : tr('Sentence dictionary'),
         onSelected: (i) => setState(() => _source = i < 0 ? null : sources[i]),
         itemBuilder: (_) => [
           CheckedPopupMenuItem(
@@ -142,7 +142,9 @@ class _LatinSentenceState extends State<_LatinSentence> {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  _source?.shownTitle ?? tr('Default glosses'),
+                  fallback
+                      ? tr('Choose a dictionary')
+                      : _source?.shownTitle ?? tr('Default glosses'),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -448,7 +450,12 @@ class _LatinSentenceState extends State<_LatinSentence> {
       }
       if (targets.isNotEmpty) {
         rows.add(
-          LatinBert(span.text, targets, key: ValueKey((article, span.from, jsonEncode(targets)))),
+          LatinBert(
+            span.text,
+            targets,
+            dictionaryMenu: _sourceMenu(ShelfScope.of(context), fallback: true),
+            key: ValueKey((article, span.from, jsonEncode(targets))),
+          ),
         );
       }
     }

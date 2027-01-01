@@ -24,6 +24,10 @@ to choose the analysis before asking for a contextual meaning. For example,
 Folio can use a matching word class to narrow the request to a single lemma.
 Hiding syntax removes that evidence. An explicit reading takes priority.
 
+If Georges reports no clear meaning, **Choose a dictionary** opens the
+installed Latin lexicons. Choose one and tap the book beside the word
+to read its article. This does not send the sentence again.
+
 Lookup works offline. The optional model skips manually glossed targets.
 It can still receive the surrounding sentence when you request analysis.
 Edition glosses stay read-only. Reimport a private TEI dictionary to enable

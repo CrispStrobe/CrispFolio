@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -208,6 +210,46 @@ void main() {
     expect(hits().single['pos'], 'VERB');
     await tapVisible(tester, find.text('Hide syntax'));
     expect(hits(), isEmpty);
+  });
+
+  testWidgets('Georges abstention opens a local dictionary without another request', (
+    tester,
+  ) async {
+    var requests = 0;
+    await http.runWithClient(
+      () async {
+        await _open(
+          tester,
+          _Offline(),
+          'Pompeius amat nos.',
+          1,
+          dictionary: importTeiDictionary(
+            '<TEI><entry><form><orth>amo</orth></form><sense><def>lieben</def></sense></entry></TEI>',
+            info('private', 'la', 'lexicon'),
+          ),
+        );
+        await tapVisible(tester, find.text('Glosses'));
+        await tapVisible(tester, find.textContaining('Send this sentence to local Latin BERT'));
+        expect(find.text('No clear meaning found in Georges.'), findsOneWidget);
+        await tapVisible(tester, find.byTooltip('Choose a dictionary'));
+        await tapVisible(
+          tester,
+          find.widgetWithText(CheckedPopupMenuItem<int>, 'Title of private'),
+        );
+        await tapVisible(tester, find.byTooltip('Look up amat in Title of private'));
+        await tapVisible(tester, find.text('lieben'));
+        expect(find.text('Title of private · amo · lieben'), findsOneWidget);
+        expect(requests, 1);
+      },
+      () => MockClient((request) async {
+        requests++;
+        expect(request.url.path, '/v1/georges');
+        return http.Response(
+          jsonEncode({'model': 'georges-1843-v1', 'source': 'georges-1843', 'results': <Json>[]}),
+          200,
+        );
+      }),
+    );
   });
 
   Future<void> openPrivate(WidgetTester tester, {String? editionGloss}) async {
