@@ -129,6 +129,7 @@ class Shelf extends ChangeNotifier
         GraphOverlayLibrary,
         SidecarIndexLibrary,
         StudyJobLibrary,
+        StandoffAlignmentLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -157,6 +158,53 @@ class Shelf extends ChangeNotifier
 
   @override
   late final StudyJobStore studyJobStore = _StorageStudyJobStore(_storage);
+
+  @override
+  late final StandoffAlignmentStore standoffAlignmentStore = _StorageStandoffAlignmentStore(
+    _storage,
+  );
+
+  /// Hydrates any persisted stand-off alignment between [source] and [target]
+  /// onto both packs in memory. Safe to call repeatedly.
+  Future<StandoffAlignment?> hydrateStandoff(
+    Pack source,
+    Pack target, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) => hydrateStandoffAlignment(this, source, target, sureThreshold: sureThreshold);
+
+  /// Persists a stand-off [AlignmentExchangeDocument] and immediately hydrates
+  /// it onto live cached [Pack] instances if both editions are open.
+  Future<bool> importStandoffAlignment(
+    AlignmentExchangeDocument doc, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) async {
+    await standoffAlignmentStore.writeAlignment(doc);
+    final src = _lately[doc.provenance.sourceEditionId]?.target;
+    final tgt = _lately[doc.provenance.targetEditionId]?.target;
+    final hydrated = src != null && tgt != null
+        ? StandoffAlignment.register(src, tgt, doc, sureThreshold: sureThreshold)
+        : false;
+    notifyListeners();
+    return hydrated;
+  }
+
+  /// Removes a persisted stand-off alignment for ([editionA], [editionB]) and
+  /// unregisters it from live cached [Pack] instances if open.
+  Future<bool> removeStandoffAlignment(String editionA, String editionB) async {
+    final removed = await standoffAlignmentStore.deleteAlignment(editionA, editionB);
+    final a = _lately[editionA]?.target;
+    final b = _lately[editionB]?.target;
+    if (a != null && b != null) {
+      StandoffAlignment.unregister(a, b);
+    }
+    notifyListeners();
+    return removed;
+  }
+
+  /// Lists all persisted stand-off alignments, optionally filtered to
+  /// [editionId].
+  Future<List<AlignmentExchangeDocument>> listStandoffAlignments({String? editionId}) =>
+      standoffAlignmentStore.listAlignments(editionId: editionId);
 
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;
@@ -2929,6 +2977,90 @@ class _StorageStudyJobStore implements StudyJobStore {
       }
     }
     out.sort((a, b) => b.updatedAtIso.compareTo(a.updatedAtIso));
+    return out;
+  }
+}
+
+/// Cross-platform [StandoffAlignmentStore] backed by [Storage] (local files on
+/// desktop/mobile, IndexedDB on web) storing compact gzipped `.align.json.gz`
+/// bytes so stand-off alignments survive restarts everywhere (`PAIR-05`).
+class _StorageStandoffAlignmentStore implements StandoffAlignmentStore {
+  _StorageStandoffAlignmentStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'standoff_align.index.json';
+  static String _pairSlot(String pairKey) => 'standoff_align.$pairKey.gz';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidStandoffPairKey(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> keys) async {
+    final sorted = keys.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<AlignmentExchangeDocument?> readAlignment(String editionA, String editionB) async {
+    final key = standoffPairKey(editionA, editionB);
+    final raw = await _storage.read(_pairSlot(key));
+    if (raw == null) return null;
+    return decodeStandoffAlignmentBytes(raw);
+  }
+
+  @override
+  Future<void> writeAlignment(AlignmentExchangeDocument doc) async {
+    final key = standoffPairKey(doc.provenance.sourceEditionId, doc.provenance.targetEditionId);
+    final bytes = encodeStandoffAlignmentGzip(doc);
+    await _storage.write(_pairSlot(key), bytes);
+    final keys = await _readIndex();
+    if (keys.add(key)) {
+      await _writeIndex(keys);
+    }
+  }
+
+  @override
+  Future<bool> deleteAlignment(String editionA, String editionB) async {
+    final key = standoffPairKey(editionA, editionB);
+    final keys = await _readIndex();
+    final existed = keys.remove(key) || await _storage.read(_pairSlot(key)) != null;
+    await _storage.delete(_pairSlot(key));
+    await _writeIndex(keys);
+    return existed;
+  }
+
+  @override
+  Future<List<AlignmentExchangeDocument>> listAlignments({String? editionId}) async {
+    final filter = editionId?.trim() ?? '';
+    final keys = (await _readIndex()).toList()..sort();
+    final out = <AlignmentExchangeDocument>[];
+    for (final key in keys) {
+      final raw = await _storage.read(_pairSlot(key));
+      if (raw == null) continue;
+      try {
+        final doc = decodeStandoffAlignmentBytes(raw);
+        if (filter.isEmpty ||
+            doc.provenance.sourceEditionId == filter ||
+            doc.provenance.targetEditionId == filter) {
+          out.add(doc);
+        }
+      } on FormatException {
+        // Skip corrupt alignment entries cleanly.
+      }
+    }
     return out;
   }
 }

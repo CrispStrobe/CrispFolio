@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **360-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **380-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -44,7 +44,7 @@ You can search in any native script or scholarly transliteration (DIN 31635, IJM
 | `--matrix` | `no` | `yes`: build an edition × concept frequency matrix across multiple editions |
 | `--per_thousand` | `no` | `yes`: normalize `--matrix=yes` counts per 1,000 passages |
 | `--similar` | `no` | `yes`: rank edition pairs by language-independent conceptual cosine similarity |
-| `--format` | `text` | Output format: `text`, `tsv`, `csv`, `json`, `anki`, `graphml`, or `dot` |
+| `--format` | `text` | Output format: `text`, `tsv`, `csv`, `markdown`, `json`, `anki`, `graphml`, or `dot` |
 
 ### Common Recipes
 
@@ -53,8 +53,9 @@ You can search in any native script or scholarly transliteration (DIN 31635, IJM
 folio terms "active intellect"
 folio terms "العقل الفعال" --domain=Noetics
 
-# 2. Profile one treatise, its conceptual progression, and its co-occurrence network
+# 2. Profile one treatise (TSV or Markdown report), its conceptual progression, and its co-occurrence network
 folio terms --text=arist-met --format=tsv > arist_met_concepts.tsv
+folio terms --text=arist-met --format=markdown > arist_met_profile.md
 folio terms --text=arist-met --progression=yes --bins=8 --format=tsv > progression.tsv
 folio terms --text=arist-met --format=dot > arist_met_network.dot
 
@@ -78,7 +79,7 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **88 canonical authors and 125 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **95 canonical authors and 135 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
@@ -160,7 +161,7 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **100 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
+Explore **110 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
 Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links, copy **TSV** or **GraphML** reception networks in one tap, and click **Philosophical terms** concept chips across the chain.
@@ -223,7 +224,7 @@ folio attested arist-met 1028a --dictionary=lsj
 ## 6. Manuscript Shelfmarks & Diplomatic Sync (`folio shelfmarks`, `folio diplomatic`, `folio expand`, `folio screen`)
 
 ### Reconcile manuscript shelfmarks & early-print bibliographies (`folio shelfmarks` / MCP `reconcile_shelfmarks`)
-Normalizes repository, fonds, and shelfmark strings across European, Islamic, Oriental, and Judaica collections (BSB, BnF, ÖNB, BAV, BL, Bodleian, Cambridge/Geniza `CUL T-S`, Leiden, Süleymaniye, Escorial, NLI, JTS, NLR/Firkovich, RSL/Günzburg, etc.) and print bibliographies (`GW`, `ISTC`, `VD16`–`18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), reporting aggregate match counts alongside explicit metadata conflicts.
+Normalizes repository, fonds, and shelfmark strings across European, Austrian monastic (`manuscripta.at`: Klosterneuburg `CCl`, Melk, Admont, Kremsmünster, Heiligenkreuz, Zwettl, Vorau, Göttweig, St. Florian, UB Graz, ULB Tirol, Salzburg St. Peter), Swiss (`e-codices`: St. Gallen, Einsiedeln, Engelberg, Bern, Zürich), Islamic, Oriental, and Judaica collections (BSB, BnF, ÖNB, BAV `Vat. lat.`/`Vat. gr.`/`Pal. lat.`/`Reg. lat.`/`Urb. lat.`, BL, Bodleian `Laud`/`Digby`/`Canon.`, KBR, UB Leipzig, SUB Göttingen, SLUB Dresden, Cambridge/Geniza `CUL T-S`, Leiden, Süleymaniye, Escorial, NLI, JTS, NLR/Firkovich, RSL/Günzburg, etc.) and print bibliographies (`GW`, `ISTC`, `VD16`–`18`, `USTC`, `ESTC`, `EDIT16`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `CSCO`, `GCS`, `MGH`, `SC`, `PO`, `PL`, `PG`, `BT`, `OCT`, `Hain`), reporting aggregate match counts alongside explicit metadata conflicts.
 
 ```sh
 # Normalize one reference per line, or pipe-separated catalogue rows:
@@ -233,7 +234,7 @@ folio shelfmarks --references=@witnesses.tsv --conflicts_only=yes --format=markd
 ```
 
 ### Diplomatic transcription QA, expansion & page sync (`folio screen`, `folio expand`, `folio diplomatic`)
-CrispFolio **never overwrites your diplomatic transcription**. Instead, `folio expand` creates a separate, provenance-tagged `edition` layer (or linked expanded pack) while `folio diplomatic` keeps reversible character offsets synced to ALTO/PAGE or IIIF scan regions and exports verified side-by-side reports in `text`, `tsv`, `markdown`, or `json`.
+CrispFolio **never overwrites your diplomatic transcription**. Instead, `folio expand` creates a separate, provenance-tagged `edition` layer (or linked expanded pack) while `folio diplomatic` keeps reversible character offsets synced to ALTO/PAGE or IIIF scan regions (with built-in early-print long-s, typographic ligatures, and German superscript-e umlaut rules under `--rules=early-print`, plus extended Cappelli medieval Latin contractions under `--rules=medieval`) and exports verified side-by-side reports in `text`, `tsv`, `markdown`, or `json`.
 
 ```sh
 # 1. Screen a diplomatic text for long-s, ligatures, abbreviations, stray scripts, and spelling variants

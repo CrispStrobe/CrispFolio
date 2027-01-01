@@ -594,7 +594,8 @@ double? _positiveDouble(String? raw) {
 }
 
 /// Reviewed conservative early-print typographic normalization rules (long-s,
-/// standard typographic ligatures, and Latin diphthongs) (`SCH-07`).
+/// standard typographic ligatures, Latin diphthongs, and early-modern German
+/// superscript-e umlauts) (`SCH-07`).
 List<AbbreviationRule> reviewedEarlyPrintExpansionRules() => [
   AbbreviationRule(pattern: 'ſ', expansion: 's', note: 'long-s'),
   AbbreviationRule(pattern: 'ﬀ', expansion: 'ff', note: 'ligature ff'),
@@ -602,9 +603,15 @@ List<AbbreviationRule> reviewedEarlyPrintExpansionRules() => [
   AbbreviationRule(pattern: 'ﬂ', expansion: 'fl', note: 'ligature fl'),
   AbbreviationRule(pattern: 'ﬃ', expansion: 'ffi', note: 'ligature ffi'),
   AbbreviationRule(pattern: 'ﬄ', expansion: 'ffl', note: 'ligature ffl'),
-  AbbreviationRule(pattern: 'ﬅ', expansion: 'st', note: 'ligature st'),
+  AbbreviationRule(pattern: 'ﬅ', expansion: 'st', note: 'ligature long-s t'),
+  AbbreviationRule(pattern: 'ﬆ', expansion: 'st', note: 'ligature st'),
   AbbreviationRule(pattern: 'æ', expansion: 'ae', note: 'ligature ae'),
   AbbreviationRule(pattern: 'œ', expansion: 'oe', note: 'ligature oe'),
+  AbbreviationRule(pattern: 'Æ', expansion: 'Ae', note: 'ligature AE'),
+  AbbreviationRule(pattern: 'Œ', expansion: 'Oe', note: 'ligature OE'),
+  AbbreviationRule(pattern: 'aͤ', expansion: 'ä', note: 'early-print superscript-e umlaut ä'),
+  AbbreviationRule(pattern: 'oͤ', expansion: 'ö', note: 'early-print superscript-e umlaut ö'),
+  AbbreviationRule(pattern: 'uͤ', expansion: 'ü', note: 'early-print superscript-e umlaut ü'),
   AbbreviationRule(pattern: '&', expansion: 'et', kind: AbbreviationKind.token, note: 'ampersand'),
 ];
 
@@ -615,6 +622,8 @@ List<AbbreviationRule> reviewedMedievalExpansionRules() => [
   ...reviewedEarlyPrintExpansionRules(),
   AbbreviationRule(pattern: 'ꝑ', expansion: 'per', note: 'barred p (per)'),
   AbbreviationRule(pattern: 'ꝓ', expansion: 'pro', note: 'hooked p (pro)'),
+  AbbreviationRule(pattern: 'ꝯ', expansion: 'con', note: 'con- prefix sign'),
+  AbbreviationRule(pattern: 'ꝝ', expansion: 'rum', note: 'crossed r (-rum)'),
   AbbreviationRule(
     pattern: 'ꝙ',
     expansion: 'quod',
@@ -646,10 +655,64 @@ List<AbbreviationRule> reviewedMedievalExpansionRules() => [
     note: 'q-tilde (quae)',
   ),
   AbbreviationRule(
+    pattern: 'q̄',
+    expansion: 'quae',
+    kind: AbbreviationKind.token,
+    note: 'q-macron (quae)',
+  ),
+  AbbreviationRule(
     pattern: 'ē',
     expansion: 'est',
     kind: AbbreviationKind.token,
     note: 'macron e (est)',
+  ),
+  AbbreviationRule(
+    pattern: 'ēē',
+    expansion: 'esse',
+    kind: AbbreviationKind.token,
+    note: 'double macron e (esse)',
+  ),
+  AbbreviationRule(
+    pattern: 'ñ',
+    expansion: 'non',
+    kind: AbbreviationKind.token,
+    note: 'n-tilde (non)',
+  ),
+  AbbreviationRule(
+    pattern: 'cũ',
+    expansion: 'cum',
+    kind: AbbreviationKind.token,
+    note: 'c-u-tilde (cum)',
+  ),
+  AbbreviationRule(
+    pattern: 'vñ',
+    expansion: 'unde',
+    kind: AbbreviationKind.token,
+    note: 'v-n-tilde (unde)',
+  ),
+  AbbreviationRule(
+    pattern: 'sʒ',
+    expansion: 'sed',
+    kind: AbbreviationKind.token,
+    note: 'sed contraction',
+  ),
+  AbbreviationRule(
+    pattern: 'p̃',
+    expansion: 'prae',
+    kind: AbbreviationKind.token,
+    note: 'p-tilde (prae)',
+  ),
+  AbbreviationRule(
+    pattern: 'g°',
+    expansion: 'ergo',
+    kind: AbbreviationKind.token,
+    note: 'g-ring (ergo)',
+  ),
+  AbbreviationRule(
+    pattern: 'igʳ',
+    expansion: 'igitur',
+    kind: AbbreviationKind.token,
+    note: 'igitur contraction',
   ),
   AbbreviationRule(
     pattern: 'tñ',
@@ -680,6 +743,12 @@ List<AbbreviationRule> reviewedMedievalExpansionRules() => [
     expansion: 'scilicet',
     kind: AbbreviationKind.token,
     note: 'scilicet contraction',
+  ),
+  AbbreviationRule(
+    pattern: r'ā$',
+    expansion: 'am',
+    kind: AbbreviationKind.regex,
+    note: 'final nasal a-macron',
   ),
   AbbreviationRule(
     pattern: r'ũ$',

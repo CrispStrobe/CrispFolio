@@ -248,4 +248,40 @@ Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimon
       expect(md, contains('date: DARE=13th c. vs OpenITI=1289'));
     },
   );
+
+  test(
+    'SCH-06: normalizes Austrian manuscripta.at abbeys, Swiss e-codices, KBR/BAV/Bodl fonds, and EDIT16/SC/GCS/OCT series',
+    () {
+      expect(
+        normalizeShelfmark('Klosterneuburg, Stiftsbibliothek, CCl 291').key,
+        normalizeShelfmark('CCl 291').key,
+      );
+      expect(normalizeShelfmark('CCl 291').key, 'ms:klosterneuburg:ccl:291');
+      expect(
+        normalizeShelfmark('Melk, Stiftsbibliothek, Cod. 59').key,
+        normalizeShelfmark('StiB Melk Cod. 59').key,
+      );
+      expect(normalizeShelfmark('Admont, Stiftsbibliothek, Cod. 367').key, 'ms:admont:cod:367');
+      expect(
+        normalizeShelfmark('Kremsmünster, Stiftsbibliothek, CC 14').repository,
+        'Kremsmünster',
+      );
+      expect(
+        normalizeShelfmark('Graz, Universitätsbibliothek, Ms. 756').key,
+        normalizeShelfmark('UB Graz Ms. 756').key,
+      );
+      expect(
+        normalizeShelfmark('Einsiedeln, Stiftsbibliothek, Cod. 121').key,
+        'ms:einsiedeln:cod:121',
+      );
+      expect(normalizeShelfmark('Bruxelles, KBR, Ms. 9242').repository, 'KBR');
+      expect(normalizeShelfmark('Vat. gr. 1209').key, 'ms:bav:vatgr:1209');
+      expect(normalizeShelfmark('Pal. lat. 834').key, 'ms:bav:pallat:834');
+      expect(normalizeShelfmark('Laud Misc. 636').key, 'ms:bodl:laud:636');
+      expect(normalizeShelfmark('EDIT16 CNCE 12345').kind, WitnessRefKind.printReference);
+      expect(normalizeShelfmark('SC 293').key, 'print:sc:293');
+      expect(normalizeShelfmark('GCS 22').key, 'print:gcs:22');
+      expect(normalizeShelfmark('OCT 1965').key, 'print:oct:1965');
+    },
+  );
 }

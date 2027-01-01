@@ -36,9 +36,10 @@ Every `folio` command below shares its implementation with the Reader app and th
 
 | Command | MCP Tool | Purpose | Key Parameters (`*` = required) |
 |---|---|---|---|
-| `folio read` | `read_passage` | Read a passage or chapter, optionally side-by-side with a translation | `text*`, `ref*`, `--with`, `--view=columns\|lines`, `--marks=no`, `--case_endings=yes`, `--limit=50` |
+| `folio read` | `read_passage` | Read a passage or chapter, optionally side-by-side with a translation (automatically uses any stored stand-off alignment) | `text*`, `ref*`, `--with`, `--view=columns\|lines`, `--marks=no`, `--case_endings=yes`, `--limit=50` |
 | `folio compare` | `compare_editions` | Display the same biblical passage across all installed editions (aligning differing versifications) | `ref*`, `--numbering=original\|eng\|lxx\|vul` |
-| `folio interlinear` | `read_interlinear` | Show a passage word-by-word with transliteration, gloss, and aligned translation | `text*`, `ref*`, `--with`, `--marks=no`, `--case_endings=yes`, `--limit=10` |
+| `folio interlinear` | `read_interlinear` | Show a passage word-by-word with transliteration, gloss, and aligned translation (including stored stand-off word links) | `text*`, `ref*`, `--with`, `--marks=no`, `--case_endings=yes`, `--limit=10` |
+| `folio standoff-align` | `manage_standoff_alignments` | Import, list, inspect, export, or remove persistent stand-off alignment files (`.align.json` or `.align.json.gz`) linking two editions across paragraph, sentence, and word levels without altering original `.folio` files | `--action=list\|import\|inspect\|export\|remove`, `--alignment` (`@file`), `--source`, `--target`, `--sure_threshold=0.65` |
 | `folio notes` | `read_commentary` | Read study notes on a Bible verse or commentaries on a Talmudic line | `ref*`, `--text`, `--numbering=original`, `--sources` |
 | `folio crossrefs` | `find_cross_references` | List cross-referenced Bible passages ranked by votes (requires `cross-references` pack) | `text*`, `ref*`, `--votes=1`, `--limit=20` |
 | `folio define` | `look_up_lexicon` | Look up a headword, inflected Latin form, or Strong’s number (`G3056`, `H430`) in installed dictionaries | `word*`, `--fallbacks`, `--dictionary`, `--language`, `--places=no` |
@@ -86,7 +87,7 @@ See [Scholarly Tools & Terminology](SCHOLARLY_TOOLS.md) for detailed workflows a
 
 | Command | MCP Tool | Purpose | Key Parameters (`*` = required) |
 |---|---|---|---|
-| `folio terms` | `terminology_concordance` | 11-language Philosophical Terminology Registry: lookup, whole-work & subcorpus profiling, conceptual progression, edition × concept matrices, cross-language cosine similarity, co-occurrence networks, aligned audits, and Anki decks | `[query]`, `--domain`, `--language`, `--text`, `--ref`, `--with`, `--profile_with`, `--glossary` (`@file`), `--progression=yes`, `--bins=8`, `--matrix=yes`, `--per_thousand=no`, `--similar=no`, `--format=text\|tsv\|csv\|json\|anki\|graphml\|dot` |
+| `folio terms` | `terminology_concordance` | 11-language Philosophical Terminology Registry: lookup, whole-work & subcorpus profiling, conceptual progression, edition × concept matrices, cross-language cosine similarity, co-occurrence networks, aligned audits, and Anki decks | `[query]`, `--domain`, `--language`, `--text`, `--ref`, `--with`, `--profile_with`, `--glossary` (`@file`), `--progression=yes`, `--bins=8`, `--matrix=yes`, `--per_thousand=no`, `--similar=no`, `--format=text\|tsv\|csv\|markdown\|json\|anki\|graphml\|dot` |
 | `folio identity` | `scholarly_identity` | Resolve four-level canonical scholarly IDs (`author → work → translation → edition`) with multilingual aliases, ambiguity guards, and TSV/JSON export | `--text`, `[query]`, `--kind=works\|authors`, `--format=text\|tsv\|json` |
 | `folio arabic-names` | `search_arabic_names` | Structured Arabic personal-name search across kunya, ism, nasab, laqab, nisba, alias, and reviewed death dates | `[query]`, `--kunya`, `--ism`, `--nasab`, `--laqab`, `--nisba`, `--alias`, `--mode=loose\|strict`, `--death_from`, `--death_through`, `--era=ce\|ah`, `--text` |
 | `folio quotations` | `find_quotation_candidates` | Detect verbatim quotation candidates from a source edition inside a citing edition with summary counts | `text*`, `source*`, `--min_tokens=4`, `--limit=50`, `--proclitics=no`, `--format=text\|tsv\|markdown\|json` |
@@ -247,4 +248,4 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 | `folio run` | Execute a `.folio` workbench script file, stdin (`-`), or inline `--expr` pipeline | `<script.folio \| ->` or `--expr "<script>"`, `--json` |
 | `folio shell` | Start an interactive offline workbench REPL (same language as the GUI Console) | *(none — supports `help`, `texts`, `vars`, `clear`, `exit`)* |
 | `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
-| `folio mcp` | Serve all 131 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
+| `folio mcp` | Serve all 132 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |

@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'sidecar_manager.dart';
+import 'standoff_alignment_store.dart';
 import 'study_job_store.dart';
 
 /// The packs a user has. The app, the command line and the web each provide
@@ -93,18 +94,21 @@ class MemoryLibrary
         SearchScopeLibrary,
         GraphOverlayLibrary,
         SidecarIndexLibrary,
-        StudyJobLibrary {
+        StudyJobLibrary,
+        StandoffAlignmentLibrary {
   MemoryLibrary(
     Iterable<Pack> packs, {
     SearchScopeStore? searchScopes,
     Map<String, List<GraphOverlay>> overlays = const {},
     SidecarStore? sidecarStore,
     StudyJobStore? studyJobStore,
+    StandoffAlignmentStore? standoffAlignmentStore,
   }) : _packs = {for (final p in packs) p.info.id: p},
        searchScopes = searchScopes ?? SearchScopeStore(),
        _overlays = {for (final e in overlays.entries) e.key: List<GraphOverlay>.of(e.value)},
        sidecarStore = sidecarStore ?? MemorySidecarStore(),
-       studyJobStore = studyJobStore ?? MemoryStudyJobStore();
+       studyJobStore = studyJobStore ?? MemoryStudyJobStore(),
+       standoffAlignmentStore = standoffAlignmentStore ?? MemoryStandoffAlignmentStore();
 
   final Map<String, Pack> _packs;
   final Map<String, List<GraphOverlay>> _overlays;
@@ -114,6 +118,9 @@ class MemoryLibrary
 
   @override
   final StudyJobStore studyJobStore;
+
+  @override
+  final StandoffAlignmentStore standoffAlignmentStore;
 
   @override
   final SearchScopeStore searchScopes;

@@ -1187,6 +1187,7 @@ Future<Json> _interlinear(Library library, Json a) async {
 Future<Pack?> _linkedTo(Library library, Pack pack, String? id) async {
   if (id != null) {
     final other = await library.open(id);
+    await hydrateStandoffAlignment(library, pack, other);
     if (linked(pack, other)) return other;
     throw UserError(
       'The words of "$id" are not linked to "${pack.info.id}" yet. '
@@ -1200,6 +1201,19 @@ Future<Pack?> _linkedTo(Library library, Pack pack, String? id) async {
     final other = await library.open(p.id);
     if (linkLayerBetween(pack, other) != null || volume.contains(p.id) && linked(pack, other)) {
       return other;
+    }
+  }
+  if (library is StandoffAlignmentLibrary) {
+    final installed = {for (final p in library.packs) p.id};
+    final stored = await library.standoffAlignmentStore.listAlignments(editionId: pack.info.id);
+    for (final doc in stored) {
+      final partnerId = doc.provenance.sourceEditionId == pack.info.id
+          ? doc.provenance.targetEditionId
+          : doc.provenance.sourceEditionId;
+      if (!installed.contains(partnerId)) continue;
+      final other = await library.open(partnerId);
+      await hydrateStandoffAlignment(library, pack, other);
+      if (linked(pack, other)) return other;
     }
   }
   return null;

@@ -32,6 +32,7 @@ import 'analysis.dart';
 import 'cancel.dart';
 import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
+import 'standoff_alignment_store.dart';
 import 'study_job_store.dart';
 import 'version.dart';
 import 'columns.dart';
@@ -67,6 +68,7 @@ part 'commands/reading.dart';
 part 'commands/research.dart';
 part 'commands/research_checks.dart';
 part 'commands/research_methods.dart';
+part 'commands/standoff_alignment_commands.dart';
 part 'commands/study_job_commands.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
@@ -214,6 +216,7 @@ const _markModelParam = Param(
 
 final List<Command> commands = [
   ..._textCommands,
+  standoffAlignmentCommand,
   researchCommand,
   studyJobCommand,
   ..._studyCommands,

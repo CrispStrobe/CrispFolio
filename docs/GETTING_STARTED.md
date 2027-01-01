@@ -153,6 +153,30 @@ folio export my-ed --format=web-edition --out=edition.html
 
 ---
 
+### Parallel reading with stand-off alignments
+When two editions of the same work use different chapter, section, or paragraph numbers, you can align them without modifying either `.folio` file by importing a stand-off alignment file (`.align.json` or `.align.json.gz`):
+
+```sh
+# 1. Import a stand-off alignment (plain JSON or gzipped .align.json.gz)
+folio standoff-align --action=import --alignment=@monadologie_de_en.align.json.gz
+
+# 2. Inspect provenance (editorial vs. automatic), model ID, and unit counts
+folio standoff-align --action=inspect --source=monad-de --target=monad-en
+
+# 3. Read side-by-side or word-by-word — stored stand-off alignments load automatically
+folio read monad-de "Abs.1" --with=monad-en --view=columns
+folio interlinear monad-de "Abs.1" --with=monad-en
+
+# 4. List, export, or remove stored stand-off alignments
+folio standoff-align --action=list
+folio standoff-align --action=export --source=monad-de --target=monad-en > backup.align.json
+folio standoff-align --action=remove --source=monad-de --target=monad-en
+```
+
+In the Reader app, open **Choose word aligner** while comparing two texts to import a `.align.json` or `.align.json.gz` file, check whether the active alignment is editorial or automatic (unverified), or remove it.
+
+---
+
 ## 5. Connecting Translation Services & AI Assistants (MCP)
 
 ### Configure optional translation or LLM services
@@ -179,7 +203,7 @@ Add `folio mcp` to your MCP client configuration:
 }
 ```
 
-MCP exposes all 130 library, search, terminology, corpus-linguistics, graph, benchmark, background-study, notebook, hypothesis, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
+MCP exposes all 131 library, search, terminology, corpus-linguistics, graph, benchmark, background-study, notebook, hypothesis, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
 
 ---
 
@@ -187,7 +211,7 @@ MCP exposes all 130 library, search, terminology, corpus-linguistics, graph, ben
 
 | Variable | Purpose |
 |---|---|
-| `FOLIO_HOME` | Directory where CrispFolio stores packs, overlays, sidecar indexes, models, and settings (default: `~/.crispfolio`) |
+| `FOLIO_HOME` | Directory where CrispFolio stores packs, overlays, stand-off alignments, sidecar indexes, models, and settings (default: `~/.crispfolio`) |
 | `FOLIO_DATA_TOKEN` | Optional bearer token for the local R/Python loopback bridge (`folio serve-data`) |
 | `CRISPASR_LIBRARY` | Path to optional native CrispASR shared library (accelerates on-device MADLAD translation) |
 | `CRISPEMBED_LIBRARY` | Path to optional native CrispEmbed shared library (accelerates semantic search, vocalization, and local HTR/OCR) |
