@@ -181,5 +181,47 @@ void main() {
       // Base pack remains completely unmodified.
       expect(CorpusGraph.of(base).nodeTypes, isNot(contains('discourse_unit')));
     });
+
+    test('supports L.n/L.p sibling navigation (nextNodes/prevNodes) and nodesAtRef', () {
+      final pb = PackBuilder(_info('sib-test'));
+      pb.passage('GEN.1.1');
+      pb.token('In', after: ' ');
+      pb.token('the', after: ' ');
+      pb.token('beginning', after: ' ');
+      pb.passage('GEN.1.2');
+      pb.token('God', after: ' ');
+      pb.token('created', after: ' ');
+      pb.passage('GEN.1.3');
+      pb.token('light', after: '.');
+
+      final gb = CorpusGraphBuilder(slotCount: pb.tokenCount, slotType: 'word');
+      final v1 = gb.addContiguousNode('verse', 0, 3);
+      final v2 = gb.addContiguousNode('verse', 3, 5);
+      final v3 = gb.addContiguousNode('verse', 5, 6);
+      final c1 = gb.addContiguousNode('clause', 0, 2);
+      final c2 = gb.addContiguousNode('clause', 2, 5);
+      final c3 = gb.addContiguousNode('clause', 5, 6);
+      gb.writeTo(pb);
+
+      final g = CorpusGraph.of(Pack.open(pb.build()));
+      // Slot sibling navigation
+      expect(g.nextNodes(0, limit: 2), [1, 2]);
+      expect(g.prevNodes(3, limit: 2), [2, 1]);
+      expect(g.prevNodes(0), isEmpty);
+      expect(g.nextNodes(5), isEmpty);
+
+      // Non-slot same-type & cross-type sibling navigation
+      expect(g.nextNodes(v1, limit: 2), [v2, v3]);
+      expect(g.prevNodes(v3, limit: 2), [v2, v1]);
+      expect(g.nextNodes(c1, limit: 2), [c2, c3]);
+      expect(g.prevNodes(c3, type: 'verse', limit: 2), [v2, v1]);
+
+      // Passage-ref and slot-range lookup
+      expect(g.nodesAtRef('GEN.1.2', type: 'word'), [3, 4]);
+      expect(g.nodesAtRef('GEN.1.2', type: 'verse'), [v2]);
+      expect(g.nodesAtRef('GEN.1.2', type: 'clause'), [c2]);
+      expect(g.nodesAtSlotRange(1, 4, type: 'clause'), [c1, c2]);
+      expect(g.nodesAtRef('NONEXISTENT.99.99'), isEmpty);
+    });
   });
 }

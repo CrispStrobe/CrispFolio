@@ -95,4 +95,81 @@ void main() {
       expect(csv, contains('"A",100.0,100.0,0.0,0.0'));
     },
   );
+
+  test(
+    'outgroup/midpoint rooting, Robinson-Foulds, PAUP* CI/RI diagnostics & vector SVG (DH-50)',
+    () {
+      const clean = CharacterMatrix(
+        witnesses: ['A', 'B', 'C', 'D'],
+        sites: ['s1', 's2', 's3', 's4', 's5', 's6'],
+        states: [
+          [0, 0, 0, 0, 1, 0],
+          [0, 0, 0, 0, 0, 1],
+          [1, 1, 1, 1, 0, 0],
+          [1, 1, 1, 1, 0, 0],
+        ],
+      );
+      final nj = neighborJoining(clean);
+      final up = upgma(clean);
+
+      // Outgroup rooting places outgroup directly under the root node.
+      final outRooted = rootTreeAtOutgroup(nj, 'D');
+      expect(outRooted.children, hasLength(2));
+      expect(outRooted.children.any((c) => c.isLeaf && c.label == 'D'), isTrue);
+      expect(fitchParsimonyScore(outRooted, clean), 6);
+
+      // Midpoint rooting produces a binary root and preserves unrooted topology (RF == 0).
+      final midRooted = midpointRoot(nj);
+      expect(midRooted.children, hasLength(2));
+      final rfSame = robinsonFouldsDistance(midRooted, up);
+      expect(rfSame.distance, 0);
+      expect(rfSame.normalized, closeTo(0.0, 1e-6));
+
+      // Distinct topology ((A,C),(B,D)) has RF > 0 against ((A,B),(C,D)).
+      final altTree = PhyloNode.parseNewick('((A:0.1,C:0.1):0.2,(B:0.1,D:0.1):0.2);');
+      final rfDiff = robinsonFouldsDistance(midRooted, altTree);
+      expect(rfDiff.distance, 2);
+      expect(rfDiff.normalized, closeTo(1.0, 1e-6));
+
+      // Clean tree has CI == 1.0, RI == 1.0, and 0 homoplastic sites.
+      final cleanDiag = evaluateSiteDiagnostics(midRooted, clean);
+      expect(cleanDiag.ensembleCi, closeTo(1.0, 1e-6));
+      expect(cleanDiag.ensembleRi, closeTo(1.0, 1e-6));
+      expect(cleanDiag.homoplasticSites, 0);
+      expect(cleanDiag.informativeSites, 4);
+      expect(cleanDiag.toCsv(), contains('site,distinct_states,min_steps,observed_steps'));
+
+      // Contaminated matrix exhibits homoplastic sites with CI < 1.0.
+      const contaminated = CharacterMatrix(
+        witnesses: ['A', 'B', 'C', 'D'],
+        sites: ['s1', 's2', 's3', 's4', 's5', 's6'],
+        states: [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 1, 1, 1],
+          [1, 1, 1, 0, 0, 0],
+          [1, 1, 1, 1, 1, 1],
+        ],
+      );
+      final contTree = midpointRoot(neighborJoining(contaminated));
+      final contDiag = evaluateSiteDiagnostics(contTree, contaminated);
+      expect(contDiag.ensembleCi, lessThan(1.0));
+      expect(contDiag.homoplasticSites, greaterThan(0));
+
+      // Vector SVG includes witnesses, diagnostics subtitle, and bootstrap clade badges.
+      final boot = bootstrapSupport(clean, replicates: 30, seed: 7);
+      final svg = renderTreeSvg(
+        midRooted,
+        bootstrap: boot,
+        diagnostics: cleanDiag,
+        title: 'Clean Tradition',
+      );
+      expect(svg, contains('<svg '));
+      expect(svg, contains('Clean Tradition'));
+      expect(svg, contains('CI=1.00'));
+      expect(svg, contains('RI=1.00'));
+      expect(svg, contains('>A</text>'));
+      expect(svg, contains('100%</text>'));
+      expect(svg, contains('</svg>'));
+    },
+  );
 }

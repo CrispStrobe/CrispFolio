@@ -148,6 +148,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Node #1 · word'), findsOneWidget);
 
+    // Sibling stepping via Next / Previous buttons in Node Inspector
+    await tester.tap(find.byTooltip('Next word'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Node #2 · word'), findsOneWidget);
+    await tester.tap(find.byTooltip('Previous word'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Node #1 · word'), findsOneWidget);
+
     await tester.scrollUntilVisible(
       find.byIcon(Icons.open_in_new).first,
       200,

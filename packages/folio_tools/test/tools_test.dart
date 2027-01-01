@@ -1318,6 +1318,9 @@ void main() {
       },
       'eval-ud': {'predicted': 'gnt', 'gold': 'gnt'},
       'matrix': {'text': 'gnt'},
+      'tei-extract': {'text': 'gnt', 'selector': 'cit'},
+      'tei-network': {'text': 'gnt'},
+      'stemma-diagnostics': {'text': 'apparatus'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1406,6 +1409,7 @@ void main() {
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
       'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
       'lexicon-search': {'query': 'ἀρχ*'},
+      'lexicon-senses': {'query': 'beginning'},
       'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},
       'rolling-style': {'target': 'gnt', 'references': 'gnt-de', 'window': 10, 'step': 10},
       'eval-reuse': {

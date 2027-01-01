@@ -61,6 +61,7 @@ import 'whole_texts.dart';
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/research.dart';
+part 'commands/research_checks.dart';
 part 'commands/research_methods.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
@@ -79,6 +80,7 @@ part 'commands/study_commands.dart';
 part 'commands/learning_commands.dart';
 part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
+part 'commands/philology_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -211,6 +213,7 @@ final List<Command> commands = [
   ..._learningCommands,
   ..._dhCommands,
   ..._graphCommands,
+  ..._philologyCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

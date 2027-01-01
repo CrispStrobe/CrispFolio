@@ -78,13 +78,16 @@ void main() {
       expect(tex, contains(r'\Cfootnote{'));
       expect(tex, contains(r'\Dfootnote{'));
 
-      // Interactive standalone Web Edition HTML contains embedded JSON, toggles, and stemma.
+      // Interactive standalone Web Edition HTML contains embedded JSON, toggles, witness switcher, and vector SVG stemma (DH-51).
       final html = exportWebEdition(edition);
       expect(html, contains('<!DOCTYPE html>'));
       expect(html, contains('Genesis 1:1 Critical Edition'));
       expect(html, contains('value="criticus"'));
       expect(html, contains('value="fontium"'));
-      expect(html, contains('Stemma (Neighbor-Joining)'));
+      expect(html, contains('id="wit"'));
+      expect(html, contains('<svg '));
+      expect(html, contains('CI='));
+      expect(html, contains('fecit'));
     },
   );
 

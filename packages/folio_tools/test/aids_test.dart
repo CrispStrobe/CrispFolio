@@ -52,6 +52,20 @@ void main() {
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
       'latin-wordnet',
+      'camena-gesner-1749',
+      'camena-nolte-1744',
+      'camena-junius-1606',
+      'camena-dausque-1677',
+      'camena-hackspan-1664',
+      'camena-kahl-1612',
+      'camena-hofmann-nomenclator-1698',
+      'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
+      'ducange-1736-ocr',
+      'forcellini-devit-ocr',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -67,6 +81,20 @@ void main() {
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
       'latin-wordnet',
+      'camena-gesner-1749',
+      'camena-nolte-1744',
+      'camena-junius-1606',
+      'camena-dausque-1677',
+      'camena-hackspan-1664',
+      'camena-kahl-1612',
+      'camena-hofmann-nomenclator-1698',
+      'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
+      'ducange-1736-ocr',
+      'forcellini-devit-ocr',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
@@ -146,7 +174,11 @@ void main() {
       containsAll(['horae-latinae', 'freedict-eng-lat']),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
-    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa', 'dehkhoda-fa-en']);
+    expect(ids(_info('fa'), AidKind.dictionary), [
+      'wikt-fa',
+      'dehkhoda-fa-en',
+      'steingass-1892-ocr',
+    ]);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);

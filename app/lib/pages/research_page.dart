@@ -140,6 +140,47 @@ class _ResearchPageState extends State<ResearchPage> {
 
   bool get _needsReference => const {'reuse', 'semantic', 'keyness'}.contains(_op);
 
+  Future<void> _addRowCheck(String table) async {
+    final doc = jsonDecode(_editor.text) as Json;
+    final checks = doc['checks'] as List<Object?>? ?? <Object?>[];
+    final ids = {for (final item in checks.whereType<Json>()) item['id']};
+    var id = '${table}_rows';
+    for (var i = 2; ids.contains(id); i++) {
+      id = '${table}_rows_$i';
+    }
+    int? count;
+    final expected = await showDialog<int>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text('${trMessage('Expected rows')} · $table'),
+          content: TextField(
+            key: const ValueKey('expected-rows'),
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(labelText: trMessage('Count after filters and limits')),
+            onChanged: (v) => update(() => count = int.tryParse(v)),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: count == null ? null : () => Navigator.pop(context, count),
+              child: Text(trMessage('Add check')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || expected == null) return;
+    checks.add({'id': id, 'table': table, 'rows': expected});
+    doc['checks'] = checks;
+    setState(() {
+      _invalidate();
+      _editor.text = _pretty.convert(doc);
+    });
+  }
+
   void _append() {
     try {
       final Object? doc = jsonDecode(_editor.text);
@@ -407,25 +448,48 @@ class _ResearchPageState extends State<ResearchPage> {
     return DataCell(SelectableText(value));
   }
 
+  void _selectTable(String table) {
+    _table = table;
+    _start = 0;
+  }
+
+  Widget _checkRow(Json row) {
+    final passed = row['passed'] == true;
+    final table = row['table'] as String;
+    final field = row['column'] ?? 'rows';
+    final limit = row['tolerance'];
+    final actual = switch (row['reason']) {
+      'expected_one_row' => trMessage('Matched ${row['matches']} rows, expected one'),
+      'empty_table' => trMessage('Cannot filter an empty table'),
+      _ => jsonEncode(row['actual']),
+    };
+    final details = [
+      '$table · $field',
+      '${trMessage('Expected')} ${jsonEncode(row['expected'])}${limit == null ? '' : ' ± $limit'}',
+      '${trMessage('Observed')} $actual',
+    ];
+    return ListTile(
+      leading: Icon(passed ? Icons.check_circle_outline : Icons.error_outline),
+      title: Text('${trMessage(passed ? 'Passed' : 'Failed')} · ${row['id']}'),
+      subtitle: Text(details.join('\n')),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => setState(() => _selectTable(table)),
+    );
+  }
+
   List<Widget> _results() {
     final name = _table!;
     final rows = _tables[name]!;
     final page = rows.skip(_start).take(_pageSize).toList();
     final pending = _result!['unmatched_reviews'] as List<String>;
+    final summary = _result!['check_summary'] as Json?;
     return [
       const SectionTitle('Results'),
-      _choices(
-        'Table',
-        name,
-        {
-          for (final entry in _tables.entries)
-            entry.key: '${entry.key} · ${entry.value.length} rows',
-        },
-        (v) {
-          _table = v;
-          _start = 0;
-        },
-      ),
+      if (summary != null)
+        Text(trMessage('Research checks passed · ${summary['passed']}/${summary['total']}')),
+      _choices('Table', name, {
+        for (final entry in _tables.entries) entry.key: '${entry.key} · ${entry.value.length} rows',
+      }, _selectTable),
       Wrap(
         spacing: 8,
         children: [
@@ -455,11 +519,25 @@ class _ResearchPageState extends State<ResearchPage> {
             onPressed: () => _console(researchScript(_result!, name)),
             child: const Text('Open in Console'),
           ),
+          if (summary != null && name != 'checks')
+            TextButton(
+              onPressed: () => setState(() => _selectTable('checks')),
+              child: Text(trMessage('View checks')),
+            ),
+          if (!_tables.containsKey('checks') || (summary != null && name != 'checks'))
+            TextButton(
+              onPressed: _busy || summary?['total'] == 256
+                  ? null
+                  : () => unawaited(_addRowCheck(name)),
+              child: Text(trMessage('Add row check')),
+            ),
         ],
       ),
       if (pending.isNotEmpty)
         Message('${pending.length} saved reviews did not match a returned passage pair.'),
-      if (rows.isEmpty)
+      if (name == 'checks' && summary != null)
+        ...page.map(_checkRow)
+      else if (rows.isEmpty)
         const Message('No rows returned. Check coverage, filters and thresholds.')
       else if (rows.first.containsKey('review_key')) ...[
         const Message(

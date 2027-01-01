@@ -208,4 +208,56 @@ void main() {
       expect(ct.toContingencyMap()['JHN.1.1'], isNotEmpty);
     },
   );
+
+  test(
+    'extractTeiElements extracts nested children, enclosing <said @who>, regex filter & exports (DH-49)',
+    () {
+      final info = PackInfo(
+        id: 'aug.said',
+        title: 'Augustine Dialogue',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'none',
+      );
+      final b = PackBuilder(info);
+      b.passage('1.1');
+      // 0:In 1:principio 2:Ioan 3:1 4:ait 5:Augustinus 6:cum 7:Plato
+      for (final w in ['In', 'principio', 'Ioan', '1', 'ait', 'Augustinus', 'cum', 'Plato']) {
+        b.token(w, after: ' ');
+      }
+      b.annotations.addAll([
+        Annotation(teiStructureType, 0, 2, {'tag': 'quote'}),
+        Annotation(teiStructureType, 2, 4, {'tag': 'bibl', 'corresp': 'JHN.1.1'}),
+        Annotation(teiStructureType, 0, 4, {'tag': 'cit', 'type': 'biblical'}),
+        Annotation(teiStructureType, 0, 6, {'tag': 'said', 'who': '#aug'}),
+        Annotation(teiStructureType, 5, 6, {'tag': 'persName', 'ref': '#aug'}),
+        Annotation(teiStructureType, 7, 8, {'tag': 'persName', 'ref': '#plato'}),
+      ]);
+      final dialogue = Pack.open(b.build());
+
+      final extracted = extractTeiElements(
+        [dialogue, pack],
+        'cit',
+        childTags: const ['quote', 'bibl'],
+        whereAttr: 'bibl/@corresp',
+        wherePattern: 'JHN',
+      );
+      expect(extracted.totalMatched, 3);
+      expect(extracted.rows.first.speaker, '#aug');
+      expect(extracted.rows.first.children['quote'], 'In principio');
+      expect(extracted.rows.first.childAttributes['bibl']?['corresp'], 'JHN.1.1');
+      expect(extracted.toCsv(), contains('pack,ref,tag,speaker,text'));
+      expect(extracted.toTsv(), contains('\t'));
+      expect(extracted.toMarkdown(), contains('JHN.1.1'));
+
+      final graph = buildTeiCooccurrenceGraph([dialogue, pack], tag: 'persName');
+      expect(graph.nodes.map((n) => n.id), containsAll(['aug', 'plato']));
+      expect(graph.edges, hasLength(1));
+      expect(graph.edges.single.weight, 1);
+      expect(graph.toGraphMl(), contains('<graphml'));
+      expect(graph.toDot(), contains('graph TeiCooccurrence'));
+      expect(graph.toCsv(), contains('source,target,weight,sample_refs'));
+    },
+  );
 }
