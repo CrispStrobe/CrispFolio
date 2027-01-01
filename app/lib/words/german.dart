@@ -3,8 +3,10 @@ const german = {
   "Reference texts": "Referenztexte",
   "and · conjunction": "und · Konjunktion",
   "so · conjunction": "also · Konjunktion",
-  "did not · negative particle · governs the jussive": "nicht · Negationspartikel · regiert den Jussiv",
-  "will not · negative particle · governs the subjunctive": "nicht (zukünftig) · Negationspartikel · regiert den Subjunktiv",
+  "did not · negative particle · governs the jussive":
+      "nicht · Negationspartikel · regiert den Jussiv",
+  "will not · negative particle · governs the subjunctive":
+      "nicht (zukünftig) · Negationspartikel · regiert den Subjunktiv",
   "Vowel selection uses spelling frequencies weighted by the preceding and following words. The score is a relative weight among recorded spellings.": "Die Häufigkeit jeder Vokalisierung wird nach dem vorhergehenden und folgenden Wort gewichtet. Der Wert gibt ihren relativen Anteil unter den erfassten Varianten an.",
   "Same morphology": "Gleiche Morphologie",
   "Dictionary order": "Reihenfolge der Wörterbücher",
