@@ -305,12 +305,14 @@ class _ReusePageState extends State<ReusePage> {
     if (recipe == null || recipe.mode != ReuseMode.tesserae || languages.length != 1) {
       return;
     }
-    final profile = recipe.tesseraeAnchorProfile ?? TesseraeAnchorProfile(
-      language: languages.single,
-      stopwordCount: recipe.tesseraeStopwordCount,
-      excludeTerms: recipe.tesseraeExcludeTerms,
-      maxSourceDfRatio: recipe.tesseraeMaxSourceDfRatio,
-    );
+    final profile =
+        recipe.tesseraeAnchorProfile ??
+        TesseraeAnchorProfile(
+          language: languages.single,
+          stopwordCount: recipe.tesseraeStopwordCount,
+          excludeTerms: recipe.tesseraeExcludeTerms,
+          maxSourceDfRatio: recipe.tesseraeMaxSourceDfRatio,
+        );
     unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile.toJson()))));
     shelf.notices.say('Copied Tesserae anchor profile');
   }

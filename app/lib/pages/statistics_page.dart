@@ -2574,10 +2574,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
               spacing: 8,
               children: [
                 TextButton(
-                  onPressed: _topicsLoading ? null : () => unawaited(_pasteTopicProfile(shelf, others)),
+                  onPressed: _topicsLoading
+                      ? null
+                      : () => unawaited(_pasteTopicProfile(shelf, others)),
                   child: const Text('Paste vocabulary profile'),
                 ),
-                if (res?.preprocessing['vocabulary_profile'] case final Map<String, Object?> profile)
+                if (res?.preprocessing['vocabulary_profile']
+                    case final Map<String, Object?> profile)
                   TextButton(
                     onPressed: () {
                       unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile))));
