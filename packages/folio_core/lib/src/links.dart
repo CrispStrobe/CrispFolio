@@ -6,6 +6,7 @@ import 'fold.dart';
 import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
+import 'standoff_alignment.dart';
 
 /// A word of a translation and the word of the source it renders, as token
 /// positions. [sure] is false where a program was in doubt.
@@ -57,18 +58,28 @@ String? linkLayerBetween(Pack source, Pack translation) {
 /// not a program.
 bool linkedByPeople(Pack source, Pack translation) =>
     switch (linkLayerBetween(source, translation)) {
-      null => false,
+      null => StandoffAlignment.of(source, translation)?.isEditorial ?? false,
       final layer => layer != linkLayer(source.info.id),
     };
 
 /// Whether words of these two texts can be shown side by side.
-bool linked(Pack a, Pack b) => hasLinks(a, b) || (FacingColumns.of(a, b)?.linksWords ?? false);
+bool linked(Pack a, Pack b) =>
+    hasLinks(a, b) ||
+    (StandoffAlignment.of(a, b)?.hasWordLinks ?? false) ||
+    (FacingColumns.of(a, b)?.linksWords ?? false);
 
 /// Whether one of these texts has links to the other in it, which can be corrected.
 bool hasLinks(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
 
 final _linksOfCache = Expando<Expando<Map<int, List<TextLink>>>>();
 const _linksOfCacheMax = 256;
+
+/// Clears cached [linksOf] results between [a] and [b] in both directions when
+/// a stand-off alignment is registered or unregistered.
+void clearLinksCacheFor(Pack a, Pack b) {
+  _linksOfCache[a]?[b]?.clear();
+  _linksOfCache[b]?[a]?.clear();
+}
 
 /// Links between the words of [passage] of [source] and those of
 /// [translation], in the order of the translation.
@@ -88,7 +99,13 @@ List<TextLink> linksOf(Pack source, int passage, Pack translation) {
 List<TextLink> _computeLinksOf(Pack source, int passage, Pack translation) {
   final name = linkLayerBetween(source, translation);
   if (name == null) {
-    if (linkLayerBetween(translation, source) == null) return _facing(source, passage, translation);
+    if (linkLayerBetween(translation, source) == null) {
+      if (StandoffAlignment.of(source, translation)?.wordLinksFor(source, passage, translation)
+          case final standoff?) {
+        return standoff;
+      }
+      return _facing(source, passage, translation);
+    }
     return [
       for (final l in _stored(translation, source, passage))
         (source: l.word, word: l.source, sure: l.sure),

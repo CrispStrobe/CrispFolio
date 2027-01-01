@@ -109,6 +109,7 @@ export 'src/thematic_dossier.dart';
 export 'src/passage_provider.dart';
 export 'src/read_along.dart';
 export 'src/alignment_exchange.dart';
+export 'src/standoff_alignment.dart';
 export 'src/diplomatic_sync.dart';
 export 'src/hexapla.dart';
 export 'src/historical_dictionary.dart';
