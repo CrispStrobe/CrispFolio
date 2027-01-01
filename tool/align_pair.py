@@ -225,12 +225,17 @@ class DenseEncoder:
     def enabled(self) -> bool:
         return self.model is not None
 
-    def encode(self, texts: list[str]) -> list[list[float]] | None:
+    def encode(self, texts: list[str], batch_size: int = 64) -> list[list[float]] | None:
         if not self.enabled or not texts:
             return None
         prefix = "passage: " if "e5" in self.model_id.lower() else ""
-        inputs = [prefix + t[:1000] for t in texts]
-        vecs = self.model.encode(inputs, normalize_embeddings=True, show_progress_bar=False)
+        inputs = [prefix + t[:320] for t in texts]
+        vecs = self.model.encode(
+            inputs,
+            batch_size=batch_size,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
         return [v.tolist() for v in vecs]
 
 
@@ -712,42 +717,16 @@ def align_packs(
     omitted_s_count = 0
     terminology_hits = 0
 
-    # Emit paragraph units + run Stage 3 sentence alignment inside every aligned paragraph bead
-    for sa, sb, p_conf in p_beads:
-        p_seq += 1
-        src_spans = [{"ref": src_passages[i]["ref"]} for i in sa]
-        tgt_spans = [{"ref": tgt_passages[j]["ref"]} for j in sb]
-        p_unit: dict[str, Any] = {
-            "id": f"p{p_seq}",
-            "granularity": "paragraph",
-            "source": src_spans,
-            "target": tgt_spans,
-            "origin": "automatic",
-        }
-        if sa and sb:
-            p_unit["confidence"] = p_conf
-            aligned_p_count += 1
-        else:
-            omitted_p_count += 1
-        units.append(p_unit)
+    # Pre-segment all aligned paragraph beads so sentence embeddings run in ONE batch per side
+    bead_sents: dict[int, tuple[list[dict[str, Any]], list[dict[str, Any]]]] = {}
+    all_src_sent_texts: list[str] = []
+    all_tgt_sent_texts: list[str] = []
+    src_sent_slices: dict[int, tuple[int, int]] = {}
+    tgt_sent_slices: dict[int, tuple[int, int]] = {}
 
+    for b_idx, (sa, sb, _p_conf) in enumerate(p_beads):
         if not sa or not sb:
-            # Also emit 1:0 / 0:1 sentence units for omitted passages so alignedLines stays honest
-            for i in sa:
-                p = src_passages[i]
-                for st, en in segment_sentences(p["tokens"], p["after"]):
-                    s_seq += 1
-                    omitted_s_count += 1
-                    units.append({
-                        "id": f"s{s_seq}",
-                        "granularity": "sentence",
-                        "source": [{"ref": p["ref"], "startToken": st, "endToken": en}],
-                        "target": [],
-                        "origin": "automatic",
-                    })
             continue
-
-        # Collect sentences across the passages in this paragraph bead
         src_sents: list[dict[str, Any]] = []
         for i in sa:
             p = src_passages[i]
@@ -786,8 +765,62 @@ def align_packs(
                     "text": " ".join(toks),
                 })
 
-        sv_a = encoder.encode([x["text"] for x in src_sents]) if encoder.enabled and len(src_sents) > 1 and len(tgt_sents) > 1 else None
-        sv_b = encoder.encode([x["text"] for x in tgt_sents]) if encoder.enabled and len(src_sents) > 1 and len(tgt_sents) > 1 else None
+        bead_sents[b_idx] = (src_sents, tgt_sents)
+        if encoder.enabled and len(src_sents) > 1 and len(tgt_sents) > 1:
+            s0 = len(all_src_sent_texts)
+            all_src_sent_texts.extend(x["text"] for x in src_sents)
+            src_sent_slices[b_idx] = (s0, len(all_src_sent_texts))
+            t0 = len(all_tgt_sent_texts)
+            all_tgt_sent_texts.extend(x["text"] for x in tgt_sents)
+            tgt_sent_slices[b_idx] = (t0, len(all_tgt_sent_texts))
+
+    all_src_sent_vecs = encoder.encode(all_src_sent_texts) if all_src_sent_texts else None
+    all_tgt_sent_vecs = encoder.encode(all_tgt_sent_texts) if all_tgt_sent_texts else None
+
+    # Emit paragraph units + run Stage 3 sentence alignment inside every aligned paragraph bead
+    for b_idx, (sa, sb, p_conf) in enumerate(p_beads):
+        p_seq += 1
+        src_spans = [{"ref": src_passages[i]["ref"]} for i in sa]
+        tgt_spans = [{"ref": tgt_passages[j]["ref"]} for j in sb]
+        p_unit: dict[str, Any] = {
+            "id": f"p{p_seq}",
+            "granularity": "paragraph",
+            "source": src_spans,
+            "target": tgt_spans,
+            "origin": "automatic",
+        }
+        if sa and sb:
+            p_unit["confidence"] = p_conf
+            aligned_p_count += 1
+        else:
+            omitted_p_count += 1
+        units.append(p_unit)
+
+        if not sa or not sb:
+            # Also emit 1:0 / 0:1 sentence units for omitted passages so alignedLines stays honest
+            for i in sa:
+                p = src_passages[i]
+                for st, en in segment_sentences(p["tokens"], p["after"]):
+                    s_seq += 1
+                    omitted_s_count += 1
+                    units.append({
+                        "id": f"s{s_seq}",
+                        "granularity": "sentence",
+                        "source": [{"ref": p["ref"], "startToken": st, "endToken": en}],
+                        "target": [],
+                        "origin": "automatic",
+                    })
+            continue
+
+        src_sents, tgt_sents = bead_sents[b_idx]
+        if all_src_sent_vecs is not None and b_idx in src_sent_slices:
+            s0, s1 = src_sent_slices[b_idx]
+            t0, t1 = tgt_sent_slices[b_idx]
+            sv_a = all_src_sent_vecs[s0:s1]
+            sv_b = all_tgt_sent_vecs[t0:t1] if all_tgt_sent_vecs is not None else None
+        else:
+            sv_a = None
+            sv_b = None
 
         s_beads = monotone_bead_dp(
             src_sents,
