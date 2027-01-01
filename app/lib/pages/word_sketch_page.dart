@@ -33,9 +33,11 @@ class _WordSketchPageState extends State<WordSketchPage> {
   AssociationMetric _metric = AssociationMetric.logDice;
   int _window = 5;
   bool _showNetwork = false;
+  bool _showThesaurus = false;
   WordSketchResult? _sketch;
   SketchDiffResult? _diff;
   CollocationNetwork? _network;
+  ThesaurusResult? _thesaurus;
   List<CollocationScore> _collocations = const [];
   String? _queryError;
 
@@ -62,6 +64,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
         _sketch = null;
         _diff = null;
         _network = null;
+        _thesaurus = null;
         _collocations = const [];
         _queryError = null;
       });
@@ -91,10 +94,14 @@ class _WordSketchPageState extends State<WordSketchPage> {
               minFreq: 1,
             )
           : null;
+      final thes = _showThesaurus
+          ? distributionalThesaurus([widget.pack], raw, window: _window, limit: 15)
+          : null;
       setState(() {
         _sketch = sketch;
         _diff = diff;
         _network = net;
+        _thesaurus = thes;
         _collocations = collocs;
         _queryError = null;
       });
@@ -139,6 +146,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
     final sketch = _sketch;
     final diff = _diff;
     final net = _network;
+    final thes = _thesaurus;
 
     return Scaffold(
       appBar: AppBar(
@@ -184,7 +192,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
                     ),
                   ),
                   FilledButton(onPressed: _run, child: const Text('Sketch')),
-                  if (sketch != null)
+                  if (sketch != null) ...[
                     FilterChip(
                       label: const Text('Collocation Network'),
                       selected: _showNetwork,
@@ -193,6 +201,15 @@ class _WordSketchPageState extends State<WordSketchPage> {
                         _run();
                       },
                     ),
+                    FilterChip(
+                      label: const Text('Thesaurus'),
+                      selected: _showThesaurus,
+                      onSelected: (v) {
+                        setState(() => _showThesaurus = v);
+                        _run();
+                      },
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 12),
@@ -201,7 +218,8 @@ class _WordSketchPageState extends State<WordSketchPage> {
               else if (sketch == null)
                 const Message(
                   'Enter any word or lemma above to inspect its grammatical partners (Universal Dependencies), '
-                  'compare two words with Sketch Diff, or render a 2-hop Collocation Network.',
+                  'compare two words with Sketch Diff, find distributionally similar words (Thesaurus), '
+                  'or render a 2-hop Collocation Network.',
                 )
               else ...[
                 Text(
@@ -209,6 +227,79 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   '${sketch.hasSyntax ? 'dependency syntax' : 'positional context (no syntax layer)'}',
                   style: theme.textTheme.bodySmall,
                 ),
+                if (_showThesaurus && thes != null) ...[
+                  const SizedBox(height: 16),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Distributional Thesaurus · ${thes.word} '
+                            '(${thes.usedSyntax ? 'dependency similarity' : 'collocate similarity'})',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          if (thes.entries.isEmpty)
+                            const Text('No distributionally similar words found in this text.')
+                          else
+                            for (final e in thes.entries)
+                              InkWell(
+                                onTap: () {
+                                  _controller.text = e.word;
+                                  _run();
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 5),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              e.word,
+                                              style: readingStyle(
+                                                context,
+                                                info.language,
+                                                16,
+                                              ).copyWith(height: 1.2),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                          Text(
+                                            '${(e.similarity * 100).toStringAsFixed(0)}% · freq ${e.frequency}',
+                                            style: theme.textTheme.bodySmall,
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 3),
+                                      LinearProgressIndicator(
+                                        value: e.similarity.clamp(0.0, 1.0),
+                                        minHeight: 4,
+                                      ),
+                                      if (e.sharedFeatures.isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.only(top: 2),
+                                          child: Text(
+                                            'Shared: ${e.sharedFeatures.take(4).join(', ')}',
+                                            style: theme.textTheme.bodySmall?.copyWith(
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 if (diff != null) ...[
                   const SizedBox(height: 16),
                   Text(

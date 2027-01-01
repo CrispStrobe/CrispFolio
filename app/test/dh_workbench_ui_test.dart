@@ -8,6 +8,7 @@ import 'package:crispfolio/pages/family_page.dart';
 import 'package:crispfolio/pages/reuse_page.dart';
 import 'package:crispfolio/pages/statistics_page.dart';
 import 'package:crispfolio/pages/word_sketch_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -334,6 +335,140 @@ void main() {
     await tester.pumpAndSettle();
     expect(savedName, endsWith('.html'));
     expect(utf8.decode(savedBytes!), contains('<!DOCTYPE html>'));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-24: WordSketchPage renders Distributional Thesaurus and pivots on tap', (
+    tester,
+  ) async {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'thes-ui',
+        title: 'Thesaurus UI',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      ),
+    );
+    b
+      ..passage('1.1')
+      ..token('creavit')
+      ..token('mundum')
+      ..token('bonum')
+      ..passage('1.2')
+      ..token('creavit')
+      ..token('caelum')
+      ..token('bonum');
+    b.layer('lemma', ['creo', 'mundus', 'bonus', 'creo', 'caelum', 'bonus']);
+    b.layer('head', ['', '0', '1', '', '3', '4']);
+    b.layer('relation', ['root', 'obj', 'amod', 'root', 'obj', 'amod']);
+    final shelf = await shelfWith([ImportResult(b)]);
+    final pack = await shelf.open('thes-ui');
+
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'mundus'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Thesaurus'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Distributional Thesaurus · mundus'), findsOneWidget);
+    expect(find.text('caelum'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-24: StatisticsPage renders Word Trends chart and Keywords (G²) panel', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('stat-t', 'Target Sermon', const [
+        ('1.1', ['gratia', 'gratia', 'fides', 'deus', 'gratia']),
+        ('2.1', ['gratia', 'fides', 'caritas', 'deus', 'gratia']),
+      ]),
+      _richLatinPack('stat-r', 'Reference Chronicle', const [
+        ('1.1', ['bellum', 'bellum', 'gladius', 'rex', 'bellum']),
+        ('2.1', ['bellum', 'miles', 'exercitus', 'rex', 'bellum']),
+      ]),
+    ]);
+    await shelf.upsertSearchScope(
+      SearchScope(id: 'chron-scope', name: 'Chronicles', editionIds: const {'stat-r'}),
+    );
+    final pack = await shelf.open('stat-t');
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Word trends'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Word Trends (relative frequency'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Keywords (G²)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Keywords & Specificities'), findsOneWidget);
+    expect(find.text('Scope: Chronicles'), findsOneWidget);
+    expect(find.textContaining('G² +'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-22: CollationPage multi-witness mode supports variant reclassification and Run stemma',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('ms-a', 'Codex A', const [
+          ('1.1', ['in', 'principio', 'erat', 'verbum']),
+        ]),
+        _richLatinPack('ms-b', 'Codex B', const [
+          ('1.1', ['in', 'principio', 'erat', 'sermo']),
+        ]),
+        _richLatinPack('ms-c', 'Codex C', const [
+          ('1.1', ['in', 'principio', 'fuit', 'verbum']),
+        ]),
+      ]);
+      final packA = await shelf.open('ms-a');
+      await _pumpPage(tester, shelf, CollationPage(pack: packA));
+
+      await tester.tap(find.text('Multi-witness'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilterChip, 'Codex C'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Run stemma'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Multi-witness Stemma (3 witnesses'), findsOneWidget);
+      expect(find.text('Copy Newick'), findsOneWidget);
+      expect(find.text('Copy NEXUS'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-23: WordDetails Edit UD treebank dialog persists token corrections to Shelf', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('ud-edit', 'Treebank Text', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('ud-edit');
+    await _pumpPage(
+      tester,
+      shelf,
+      Scaffold(
+        body: DetailView(detail: Detail.word(pack, 1), onSearch: (_) {}),
+      ),
+    );
+
+    final editBtn = find.byKey(const ValueKey('edit-ud-treebank'));
+    await tester.ensureVisible(editBtn);
+    await tester.tap(editBtn);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const ValueKey('ud-lemma-field')), 'dominus');
+    await tester.enterText(find.byKey(const ValueKey('ud-pos-field')), 'PROPN');
+    await tester.enterText(find.byKey(const ValueKey('ud-relation-field')), 'nsubj');
+    await tester.tap(find.byKey(const ValueKey('ud-save-button')));
+    await tester.pumpAndSettle();
+
+    final reloaded = await shelf.open('ud-edit');
+    expect(reloaded.layer('lemma')?.value(1), 'dominus');
+    expect(reloaded.layer('pos')?.value(1), 'PROPN');
+    expect(reloaded.layer('relation')?.value(1), 'nsubj');
     expect(tester.takeException(), isNull);
   });
 }
