@@ -421,6 +421,21 @@ class _Help extends StatelessWidget {
       ('$a~', tr('Other spellings of scribes and early printers too.')),
       ('$a~1', tr('Also with one wrong letter, as in scanned texts.')),
       if (lemma != null && lemma.isNotEmpty) ('lemma:$lemma', tr('All forms of a word.')),
+      if (layers.contains('pos'))
+        (
+          '([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]',
+          tr('Token sequences with grouping and alternation.'),
+        ),
+      if (layers.contains('pos') && layers.contains('morph'))
+        (
+          'a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case within s',
+          tr('Labeled morphological agreement within a sentence.'),
+        ),
+      if (layers.contains('pos') && (pack.hasLayer('head') || pack.hasGraph))
+        (
+          'v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj")',
+          tr('Syntactic dependency linked through the corpus graph.'),
+        ),
     ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),

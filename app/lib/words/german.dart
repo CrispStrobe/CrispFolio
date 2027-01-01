@@ -2518,4 +2518,9 @@ const german = {
   'Keep reader beside results': 'Lesebereich neben Ergebnissen behalten',
   'Side-by-side reader': 'Lesebereich daneben',
   'Open in full reader': 'Im vollständigen Lesebereich öffnen',
+  'Token sequences with grouping and alternation.': 'Tokenfolgen mit Gruppierung und Alternation.',
+  'Labeled morphological agreement within a sentence.':
+      'Markierte morphologische Kongruenz innerhalb eines Satzes.',
+  'Syntactic dependency linked through the corpus graph.':
+      'Syntaktische Abhängigkeit über den Korpusgraphen verknüpft.',
 };
