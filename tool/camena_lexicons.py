@@ -330,6 +330,76 @@ DICTIONARIES: dict[str, dict] = {
             "Complete 14-part Renaissance dictionary of classical Latin and Greek proverbs and idioms; embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.",
         ],
     },
+    "camena-teissier-1686": {
+        "title": "Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)",
+        "author": "Antoine Teissier",
+        "edition": "Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Antoine Teissier, Catalogus Auctorum qui Librorum Catalogos, Indices, Bibliothecas, "
+            "Virorum Litteratorum Elogia, Vitas, aut Orationes Funebres scriptis consignarunt "
+            "(Geneva: Samuel De Tournes, 1686–1705). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/teissier.html",
+        "parser": "term_grouped",
+        "files": [
+            "camena/thesaurus/Teissier_catalogus_1.xml",
+            "camena/thesaurus/Teissier_catalogus_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Complete A–Z early modern bibliographical lexicon of cataloguers, biographers, and library indices.",
+        ],
+    },
+    "camena-alegambe-1643": {
+        "title": "Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)",
+        "author": "Philippe Alegambe SJ",
+        "edition": "Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Philippe Alegambe SJ, Bibliotheca Scriptorum Societatis Iesu (Antwerp: Joannes "
+            "Meursius, 1643). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/alegambe.html",
+        "parser": "term_grouped",
+        "files": [
+            "camena/thesaurus/Alegambe_bibliotheca_1.xml",
+            "camena/thesaurus/Alegambe_bibliotheca_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z bio-bibliographical lexicon of Jesuit theologians, philosophers, scientists, and humanist writers.",
+        ],
+    },
+    "camena-lycosthenes-1602": {
+        "title": "Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)",
+        "author": "Conrad Lycosthenes (Konrad Wolffhart)",
+        "edition": "Geneva 1602 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Conrad Lycosthenes, Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus "
+            "(Geneva: Iacobus Stoer, 1602). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/lycosthenes.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Lycosthenes_apophthegmata_1.xml",
+            "camena/thesaurus/Lycosthenes_apophthegmata_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Complete A–Z topical encyclopedia of classical Greek and Latin apophthegms (loci communes); embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.",
+        ],
+    },
 }
 
 # --- CAMENA TLG Greek Beta Code decoder ---
@@ -608,6 +678,10 @@ def parse_term_grouped(root: ET.Element, filename: str) -> list[dict]:
         work_tag = "Dausque 1677"
     elif "Koenig" in filename:
         work_tag = "König 1678"
+    elif "Teissier" in filename:
+        work_tag = "Teissier 1686"
+    elif "Alegambe" in filename:
+        work_tag = "Alegambe 1643"
     else:
         work_tag = "Hackspan 1664"
     for sec, page, p in iter_body_paragraphs(root):
@@ -743,7 +817,12 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
     body = root.find(".//body")
     if body is None:
         return entries
-    work_tag = "Tixier 1607" if "Tixier" in filename else "Erasmus / Manuzio 1603"
+    if "Tixier" in filename:
+        work_tag = "Tixier 1607"
+    elif "Lycosthenes" in filename:
+        work_tag = "Lycosthenes 1602"
+    else:
+        work_tag = "Erasmus / Manuzio 1603"
     page = ""
     for el in body.iter():
         tag = el.tag.split("}")[-1]
