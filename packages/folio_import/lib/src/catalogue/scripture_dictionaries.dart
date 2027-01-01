@@ -24,9 +24,9 @@ const _wahrmundPacks =
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/560ff04527d9c01af7d32f43b4676914f31955e7/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _geseniusFullPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _horaePacks =
@@ -36,7 +36,7 @@ const _smithHallPacks =
 const _forcellini1828Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/db753dd211791d4b714b9a3522a3a5955360b4e0/packs';
 const _geseniusIndexPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _doederleinFrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
 const _latinWordnetPacks =
@@ -444,7 +444,7 @@ final _doederleinSynonymes = CatalogueEntry.made(
 );
 
 final _geseniusBuhlIndexDe = CatalogueEntry.made(
-  0.6,
+  1.4,
   () => PackInfo(
     id: 'gesenius-buhl-index-de',
     title: 'Gesenius–Buhl 1915 German–Hebrew and Aramaic Index',
@@ -472,7 +472,7 @@ final _geseniusBuhlIndexDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusIndexPacks,
-  madeSha256: 'f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c',
+  madeSha256: '6e9cc160c4bf69541d633f8be794d98e502c3a97cdd8f2f3dfb73faac872bfcd',
 );
 
 final _bdbUnabridged = CatalogueEntry.made(
@@ -508,7 +508,7 @@ final _bdbUnabridged = CatalogueEntry.made(
 );
 
 final _geseniusHebrewEn = CatalogueEntry.made(
-  2.2,
+  6.4,
   () => PackInfo(
     id: 'gesenius-hebrew-en',
     title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)',
@@ -537,7 +537,7 @@ final _geseniusHebrewEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusFullPacks,
-  madeSha256: '199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f',
+  madeSha256: '6de02920ba50ddcf6c866e83dca1c1ea5be9f3416e260d080d5a9e5b630d5832',
 );
 
 final _strongsGreek = CatalogueEntry.made(
@@ -570,7 +570,7 @@ final _strongsGreek = CatalogueEntry.made(
 );
 
 final _fuerstEn = CatalogueEntry.made(
-  3.3,
+  9.0,
   () => PackInfo(
     id: 'fuerst-1867-en',
     title: 'Fürst Hebrew and Chaldee Lexicon (1867) · English',
@@ -594,11 +594,11 @@ final _fuerstEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _rbtHebrewPacks,
-  madeSha256: '5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd',
+  madeSha256: '2c839dadfef1d7c1f76ae9eaa3a8de7f08b5afb119e1d14e58837351a2935ef0',
 );
 
 final _geseniusTregellesEn = CatalogueEntry.made(
-  1.0,
+  2.2,
   () => PackInfo(
     id: 'gesenius-tregelles-en',
     title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)',
@@ -623,7 +623,7 @@ final _geseniusTregellesEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _rbtHebrewPacks,
-  madeSha256: '434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6',
+  madeSha256: '6a821bf9b928b294dcc45278c4ff5c3798821fa108768eaff0073da20616b91f',
 );
 
 final _ingerslevDe = CatalogueEntry.made(

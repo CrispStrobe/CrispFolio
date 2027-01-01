@@ -4,6 +4,20 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
   if (!storeBuild) ...{
+    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
+        'فصول أبقراط · Aphorismes (extraits arabes, 1883)',
+    'فصول أبقراط · Aphorisms (Arabic, 1832)': 'فصول أبقراط · Aphorismes (arabe, 1832)',
+    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)':
+        'رسالة حنين في كتب جالينوس · Lettre sur Galien (1925)',
+    'المخروطات · Conics, Book V (Arabic, 1889)': 'المخروطات · Coniques, livre V (arabe, 1889)',
+    'العبارة · On Interpretation (Arabic, 1913)': 'العبارة · De l’interprétation (arabe, 1913)',
+    'المقولات · Categories (Arabic, 1846)': 'المقولات · Catégories (arabe, 1846)',
+    'شرح أصول إقليدس · Elements commentary, Book I (1897)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre I (1897)',
+    'شرح أصول إقليدس · Elements commentary, Book II (1900)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre II (1900)',
+    'شرح أصول إقليدس · Elements commentary, Book III (1905)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre III (1905)',
     'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poétique (arabe, 1887)',
     'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Al-Šifāʾ, Poétique (1887)',
     'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':

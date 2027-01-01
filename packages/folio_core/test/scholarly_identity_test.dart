@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(95));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(135));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(100));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(145));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -206,6 +206,11 @@ void main() {
       expect(lookupScholarlyAuthor('Jean Pic de la Mirandole')?.id, 'author:pico-della-mirandola');
       expect(lookupScholarlyAuthor('غوتلوب فريغه')?.id, 'author:gottlob-frege');
       expect(lookupScholarlyAuthor('Hans-Georg Gadamer')?.id, 'author:hans-georg-gadamer');
+      expect(lookupScholarlyAuthor('Robertus Lincolniensis')?.id, 'author:robert-grosseteste');
+      expect(lookupScholarlyAuthor('لودفيغ فيتغنشتاين')?.id, 'author:ludwig-wittgenstein');
+      expect(lookupScholarlyAuthor('مارتن هايدغر')?.id, 'author:martin-heidegger');
+      expect(lookupScholarlyAuthor('קרל פופר')?.id, 'author:karl-popper');
+      expect(lookupScholarlyAuthor('ג׳ון רולס')?.id, 'author:john-rawls');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -250,6 +255,19 @@ void main() {
         lookupScholarlyWork('Grundlinien der Philosophie des Rechts')?.id,
         'work:hegel/philosophy-of-right',
       );
+      expect(lookupScholarlyWork('De luce')?.id, 'work:robert-grosseteste/de-luce');
+      expect(lookupScholarlyWork('Sic et Non')?.id, 'work:peter-abelard/sic-et-non');
+      expect(lookupScholarlyWork('تدبير المتوحد')?.id, 'work:ibn-bajja/tadbir-al-mutawahhid');
+      expect(
+        lookupScholarlyWork('Philosophical Investigations')?.id,
+        'work:ludwig-wittgenstein/philosophical-investigations',
+      );
+      expect(lookupScholarlyWork('Sein und Zeit')?.id, 'work:martin-heidegger/sein-und-zeit');
+      expect(
+        lookupScholarlyWork('Wahrheit und Methode')?.id,
+        'work:hans-georg-gadamer/wahrheit-und-methode',
+      );
+      expect(lookupScholarlyWork('A Theory of Justice')?.id, 'work:john-rawls/a-theory-of-justice');
 
       final authorsTsv = exportScholarlyAuthorsTsv(canonicalScholarlyAuthors);
       expect(
@@ -258,6 +276,7 @@ void main() {
       );
       expect(authorsTsv, contains('author:john-scottus-eriugena\tJohn Scottus Eriugena\t'));
       expect(authorsTsv, contains('author:gottlob-frege\tGottlob Frege\t'));
+      expect(authorsTsv, contains('author:robert-grosseteste\tRobert Grosseteste\t'));
 
       final worksTsv = exportScholarlyWorksTsv(canonicalScholarlyWorks);
       expect(
@@ -266,6 +285,7 @@ void main() {
       );
       expect(worksTsv, contains('work:bhartrhari/vakyapadiya\tauthor:bhartrhari\t'));
       expect(worksTsv, contains('work:alcinous/didaskalikos\tauthor:alcinous\t'));
+      expect(worksTsv, contains('work:martin-heidegger/sein-und-zeit\tauthor:martin-heidegger\t'));
     },
   );
 }

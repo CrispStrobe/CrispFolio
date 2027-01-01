@@ -1828,6 +1828,168 @@ const List<ReceptionLink> pilotReceptionLinks = [
     citation:
         'Gottlob Frege, “Über Sinn und Bedeutung”, Zeitschrift für Philosophie und philosophische Kritik 100 (1892), 25–50',
   ),
+  ReceptionLink(
+    id: 'al-farabi-virtuous-city->ibn-bajja-tadbir-reception',
+    sourceWorkId: 'work:al-farabi/virtuous-city',
+    targetWorkId: 'work:ibn-bajja/tadbir-al-mutawahhid',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    agent: 'Ibn Bājja (Avempace)',
+    date: 'c. 1118–1138',
+    sourceRef: 'Ārāʾ ahl al-madīna al-fāḍila V',
+    targetRef: 'Tadbīr al-mutawaḥḥid I–VIII',
+    evidence:
+        'Ibn Bājja adapts al-Fārābī’s political psychology of the virtuous city to the solitary philosopher (“weeds”, nawābit) living in imperfect regimes.',
+    citation: 'Ibn Bājja, Tadbīr al-mutawaḥḥid, ed. M. Asín Palacios (Madrid, 1946)',
+  ),
+  ReceptionLink(
+    id: 'ibn-bajja-tadbir->ibn-tufayl-hayy-reception',
+    sourceWorkId: 'work:ibn-bajja/tadbir-al-mutawahhid',
+    targetWorkId: 'work:ibn-tufayl/hayy-ibn-yaqzan',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    agent: 'Ibn Ṭufayl',
+    date: 'c. 1160–1185',
+    sourceRef: 'Tadbīr al-mutawaḥḥid',
+    targetRef: 'Ḥayy ibn Yaqẓān, Introduction',
+    evidence:
+        'Ibn Ṭufayl explicitly reviews and critiques Ibn Bājja’s account of intellectual conjunction (ittiṣāl) in the preface to Ḥayy ibn Yaqẓān.',
+    citation: 'Ibn Ṭufayl, Ḥayy ibn Yaqẓān, ed. L. Gauthier (Beirut, 1936)',
+  ),
+  ReceptionLink(
+    id: 'pseudo-dionysius-dn->grosseteste-de-luce-reception',
+    sourceWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    targetWorkId: 'work:robert-grosseteste/de-luce',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Robert Grosseteste',
+    date: 'c. 1225',
+    sourceRef: 'De div. nom. IV.4–6',
+    targetRef: 'De luce seu de inchoatione formarum',
+    evidence:
+        'Grosseteste fuses Dionysian light-metaphysics (which he translated and commented on) with Aristotelian cosmology to make lux the first corporeal form.',
+    citation: 'Robert Grosseteste, De luce, ed. L. Baur (BGPhMA 9, Münster, 1912)',
+  ),
+  ReceptionLink(
+    id: 'augustine-de-trinitate->abelard-sic-et-non-reception',
+    sourceWorkId: 'work:augustine/de-trinitate',
+    targetWorkId: 'work:peter-abelard/sic-et-non',
+    relation: ReceptionRelationKind.quotation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Peter Abelard',
+    date: 'c. 1121–1126',
+    sourceRef: 'De trinitate I–XV',
+    targetRef: 'Sic et Non, Prologus & qq. 1–30',
+    evidence:
+        'Abelard juxtaposes apparently conflicting patristic passages from Augustine’s De trinitate to establish dialectical rules of scholastic disputation.',
+    citation: 'Peter Abailard, Sic et Non, ed. B. B. Boyer & R. McKeon (Chicago, 1976–1977)',
+  ),
+  ReceptionLink(
+    id: 'pseudo-dionysius-dn->eckhart-deutsche-predigten-reception',
+    sourceWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    targetWorkId: 'work:meister-eckhart/deutsche-predigten',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'de',
+    agent: 'Meister Eckhart',
+    date: 'c. 1300–1328',
+    sourceRef: 'De div. nom. I, VII',
+    targetRef: 'Deutsche Predigten (DW I–III)',
+    evidence:
+        'Eckhart repeatedly cites “Dionysius” in his Middle High German sermons on divine darkness, apophatic naming, and the ground of the soul.',
+    citation: 'Meister Eckhart, Die deutschen Werke, ed. J. Quint & G. Steer (Kohlhammer, 1958–)',
+  ),
+  ReceptionLink(
+    id: 'descartes-meditationes->malebranche-recherche-reception',
+    sourceWorkId: 'work:descartes/meditationes',
+    targetWorkId: 'work:malebranche/de-la-recherche-de-la-verite',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'fr',
+    agent: 'Nicolas Malebranche',
+    date: '1674–1675',
+    sourceRef: 'Meditationes III, VI',
+    targetRef: 'De la recherche de la vérité III.2, VI.2.3',
+    evidence:
+        'Malebranche radicalizes Cartesian mind–body dualism into occasionalism and vision of all ideas in God.',
+    citation:
+        'Nicolas Malebranche, De la recherche de la vérité, Œuvres complètes I–III (Vrin, 1962)',
+  ),
+  ReceptionLink(
+    id: 'husserl-ideen->heidegger-sein-und-zeit-reception',
+    sourceWorkId: 'work:edmund-husserl/ideen',
+    targetWorkId: 'work:martin-heidegger/sein-und-zeit',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    agent: 'Martin Heidegger',
+    date: '1927',
+    sourceRef: 'Ideen I §§27–32',
+    targetRef: 'Sein und Zeit §§7, 12–13',
+    evidence:
+        'Dedicated to Husserl, Sein und Zeit transforms transcendental phenomenology into hermeneutic fundamental ontology of Dasein’s being-in-the-world.',
+    citation: 'Martin Heidegger, Sein und Zeit (Niemeyer, Halle, 1927)',
+  ),
+  ReceptionLink(
+    id: 'heidegger-sein-und-zeit->gadamer-wahrheit-und-methode-reception',
+    sourceWorkId: 'work:martin-heidegger/sein-und-zeit',
+    targetWorkId: 'work:hans-georg-gadamer/wahrheit-und-methode',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    agent: 'Hans-Georg Gadamer',
+    date: '1960',
+    sourceRef: 'Sein und Zeit §§31–32',
+    targetRef: 'Wahrheit und Methode II.2.1',
+    evidence:
+        'Gadamer develops Heidegger’s ontological fore-structure of understanding into philosophical hermeneutics, effective history, and fusion of horizons.',
+    citation: 'Hans-Georg Gadamer, Wahrheit und Methode (Mohr Siebeck, Tübingen, 1960)',
+  ),
+  ReceptionLink(
+    id: 'frege-sinn-und-bedeutung->wittgenstein-investigations-reception',
+    sourceWorkId: 'work:gottlob-frege/uber-sinn-und-bedeutung',
+    targetWorkId: 'work:ludwig-wittgenstein/philosophical-investigations',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    agent: 'Ludwig Wittgenstein',
+    date: '1953',
+    sourceRef: 'Über Sinn und Bedeutung',
+    targetRef: 'Philosophische Untersuchungen §§40–79',
+    evidence:
+        'Wittgenstein critically revisits Frege’s strict determinacy of sense and reference, introducing meaning-as-use, language-games, and family resemblance.',
+    citation:
+        'Ludwig Wittgenstein, Philosophische Untersuchungen / Philosophical Investigations (Blackwell, 1953)',
+  ),
+  ReceptionLink(
+    id: 'kant-grundlegung->rawls-theory-of-justice-reception',
+    sourceWorkId: 'work:kant/grundlegung',
+    targetWorkId: 'work:john-rawls/a-theory-of-justice',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'en',
+    agent: 'John Rawls',
+    date: '1971',
+    sourceRef: 'Grundlegung II (AA IV.421–433)',
+    targetRef: 'A Theory of Justice §40 (“The Kantian Interpretation”)',
+    evidence:
+        'Rawls explicitly constructs the original position and veil of ignorance as a procedural Kantian interpretation of autonomy and the categorical imperative.',
+    citation: 'John Rawls, A Theory of Justice §40 (Harvard University Press, 1971)',
+  ),
 ];
 
 /// Terminological bridge across the languages of a work’s reception chain
@@ -2290,6 +2452,58 @@ class WorkRelationView {
 }
 
 final List<(RegExp, String)> _locusWorkPatterns = [
+  (
+    RegExp(r'\bGrosseteste,\s*De\s+luce\b', caseSensitive: false),
+    'work:robert-grosseteste/de-luce',
+  ),
+  (RegExp(r'\bSic\s+et\s+Non\b', caseSensitive: false), 'work:peter-abelard/sic-et-non'),
+  (
+    RegExp(
+      r'\bDeutsche\s+Predigten\b|\bMeister\s+Eckhart,\s*(?:Pr\.|DW|Serm)',
+      caseSensitive: false,
+    ),
+    'work:meister-eckhart/deutsche-predigten',
+  ),
+  (
+    RegExp(r'\bTadb[īi]r\s+al-mutawa[ḥh]{1,2}id\b', caseSensitive: false),
+    'work:ibn-bajja/tadbir-al-mutawahhid',
+  ),
+  (
+    RegExp(
+      r'\bRecherche\s+de\s+la\s+v[ée]rit[ée]\b|\bSearch\s+after\s+Truth\b',
+      caseSensitive: false,
+    ),
+    'work:malebranche/de-la-recherche-de-la-verite',
+  ),
+  (
+    RegExp(
+      r'\bPhilosophische\s+Untersuchungen\b|\bPhilosophical\s+Investigations\b|\bWittgenstein,\s*PI\b',
+      caseSensitive: false,
+    ),
+    'work:ludwig-wittgenstein/philosophical-investigations',
+  ),
+  (
+    RegExp(
+      r'\bSein\s+und\s+Zeit\b|\bBeing\s+and\s+Time\b|\bHeidegger,\s*SZ\b',
+      caseSensitive: false,
+    ),
+    'work:martin-heidegger/sein-und-zeit',
+  ),
+  (
+    RegExp(r'\bWahrheit\s+und\s+Methode\b|\bTruth\s+and\s+Method\b', caseSensitive: false),
+    'work:hans-georg-gadamer/wahrheit-und-methode',
+  ),
+  (
+    RegExp(
+      r'\bLogik\s+der\s+Forschung\b|\bLogic\s+of\s+Scientific\s+Discovery\b',
+      caseSensitive: false,
+    ),
+    'work:karl-popper/logik-der-forschung',
+  ),
+  (
+    RegExp(r'\bA\s+Theory\s+of\s+Justice\b|\bRawls,\s*TJ\b', caseSensitive: false),
+    'work:john-rawls/a-theory-of-justice',
+  ),
   (
     RegExp(r'\bEpistulae\s+morales\b|\bSeneca,\s*Ep\.', caseSensitive: false),
     'work:seneca/epistulae-morales',

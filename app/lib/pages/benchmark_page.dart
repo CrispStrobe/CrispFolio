@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:file_selector/file_selector.dart' show openFile;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show runInstalledStudyBenchmark;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -15,9 +17,10 @@ import '../parts/status_bar.dart';
 /// reuse Recall@K & hard-negative FP rates, split-hygiene leakage audit,
 /// cold/warm timing receipts, and machine-readable failure exports.
 class BenchmarkPage extends StatefulWidget {
-  const BenchmarkPage({super.key, this.includeTimings = true});
+  const BenchmarkPage({super.key, this.includeTimings = true, this.selectManifest});
 
   final bool includeTimings;
+  final Future<({String path, String json})?> Function()? selectManifest;
 
   @override
   State<BenchmarkPage> createState() => _BenchmarkPageState();
@@ -26,6 +29,14 @@ class BenchmarkPage extends StatefulWidget {
 class _BenchmarkPageState extends State<BenchmarkPage> {
   late bool _includeTimings = widget.includeTimings;
   late StudyBenchmarkReport _report;
+  ({String path, String json})? _manifest;
+  String? _error;
+  bool _busy = false;
+  static const _environment = BenchmarkEnvironment(
+    surface: 'reader-gui',
+    platform: 'flutter',
+    cpuCount: 1,
+  );
 
   @override
   void initState() {
@@ -34,14 +45,42 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
   }
 
   void _run() {
-    _report = runBuiltinStudyBenchmark(
-      environment: const BenchmarkEnvironment(
-        surface: 'reader-gui',
-        platform: 'flutter',
-        cpuCount: 1,
-      ),
-      includeTimings: _includeTimings,
-    );
+    _report = runBuiltinStudyBenchmark(environment: _environment, includeTimings: _includeTimings);
+  }
+
+  Future<({String path, String json})?> _chooseManifest() async {
+    final selector = widget.selectManifest;
+    if (selector != null) return selector();
+    final file = await openFile();
+    if (file == null) return null;
+    return (path: file.path.isEmpty ? file.name : file.path, json: await file.readAsString());
+  }
+
+  Future<void> _runManifest({required bool choose}) async {
+    final shelf = ShelfScope.read(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final selected = choose ? await _chooseManifest() : _manifest;
+      if (selected == null || !mounted) return;
+      final report = await runInstalledStudyBenchmark(
+        shelf,
+        selected.json,
+        environment: _environment,
+        manifestPath: selected.path,
+      );
+      if (!mounted) return;
+      setState(() {
+        _manifest = selected;
+        _report = report;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = 'Cannot run manifest: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   void _copy(String label, String text) {
@@ -69,7 +108,15 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
             key: const ValueKey('bench-rerun'),
             tooltip: 'Re-run suite',
             icon: const Icon(Icons.refresh),
-            onPressed: () => setState(_run),
+            onPressed: _busy
+                ? null
+                : () {
+                    if (_manifest == null) {
+                      setState(_run);
+                    } else {
+                      unawaited(_runManifest(choose: false));
+                    }
+                  },
           ),
         ],
       ),
@@ -81,6 +128,33 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    key: const ValueKey('bench-open-manifest'),
+                    icon: const Icon(Icons.folder_open),
+                    label: const Text('Open benchmark JSON'),
+                    onPressed: _busy ? null : () => _runManifest(choose: true),
+                  ),
+                  if (_manifest != null)
+                    OutlinedButton(
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() {
+                              _manifest = null;
+                              _error = null;
+                              _run();
+                            }),
+                      child: const Text('Use built-in suite'),
+                    ),
+                ],
+              ),
+              if (_busy) const LinearProgressIndicator(),
+              if (_error != null)
+                Text('$_error — showing previous report', style: TextStyle(color: colors.error)),
+              if (_manifest != null) SelectableText('Manifest: ${_manifest!.path}'),
               // Strict synthetic-vs-real evidence disclosure banner.
               Card(
                 key: const ValueKey('bench-disclosure-banner'),
@@ -132,14 +206,15 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                       '(95% CI ${(ci.low * 100).toStringAsFixed(0)}–${(ci.high * 100).toStringAsFixed(0)}%)',
                     ),
                   ),
-                  FilterChip(
-                    label: const Text('Cold/warm timings'),
-                    selected: _includeTimings,
-                    onSelected: (v) => setState(() {
-                      _includeTimings = v;
-                      _run();
-                    }),
-                  ),
+                  if (_manifest == null)
+                    FilterChip(
+                      label: const Text('Cold/warm timings'),
+                      selected: _includeTimings,
+                      onSelected: (v) => setState(() {
+                        _includeTimings = v;
+                        _run();
+                      }),
+                    ),
                 ],
               ),
               const SizedBox(height: 10),

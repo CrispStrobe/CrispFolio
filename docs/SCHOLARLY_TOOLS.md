@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **380-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **400-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -22,7 +22,7 @@ You can search in any native script or scholarly transliteration (DIN 31635, IJM
 2. **Study Pane:** Open the passage study pane to see every concept detected in the current passage (**Passage details**) or matching the tapped word (**Word details**).
 3. **Concepts in this text / Terminology page:** From the reader menu choose **Concepts in this text** (or open **Terminology** from the main navigation):
    - **Browse tab:** Search in any of the 11 languages; filter by philosophical domain, language chip, saved search scope, or review status (`Reviewed equivalent`, `Editorial glossary`, `Automatic suggestion`); tap **Canonical loci** chips to jump directly into installed primary works; inspect **Translation and reception** chips; copy any selected concept’s 11-language entry as **TSV** in one tap; mark attestations as reviewed; or add custom concepts.
-   - **Concepts in this text / Subcorpus profiler:** Choose a single edition, **All**, or a saved search scope (`Scope: …`). View concepts ranked by frequency, filter by domain, inspect clickable **Co-occurring concept pairs**, view clickable inline **Concept progression** mini-bars, tap **Conceptually similar editions** chips to jump straight into a cross-language comparison, or copy **TSV**, **Matrix CSV**, or **GraphML** network exports in one click.
+   - **Concepts in this text / Subcorpus profiler:** Choose a single edition, **All**, or a saved search scope (`Scope: …`). View concepts ranked by frequency, filter by domain, inspect clickable **Co-occurring concept pairs**, view clickable inline **Concept progression** mini-bars, tap **Conceptually similar editions** chips to jump straight into a cross-language comparison, or copy **TSV**, **Markdown**, **Matrix CSV**, or **GraphML** network exports in one click.
    - **Compare editions tab:** Audit terminology consistency across aligned editions, or compare shared philosophical vocabulary across any two unaligned works in different languages (Jaccard overlap, shared/distinct concept chips, and one-tap **Copy TSV**).
    - **Study terms tab:** Drill 11-language flashcards with flip reveal, RTL rendering, source-passage jumps, and **Copy Anki TSV**.
    - **Import / Export Glossary:** Import or export custom UTF-8 TSV or JSON glossaries losslessly.
@@ -79,7 +79,7 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **95 canonical authors and 135 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **100 canonical authors and 145 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
@@ -161,7 +161,7 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **110 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
+Explore **120 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
 Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links, copy **TSV** or **GraphML** reception networks in one tap, and click **Philosophical terms** concept chips across the chain.

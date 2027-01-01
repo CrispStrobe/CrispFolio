@@ -682,6 +682,54 @@ void main() {
       concordance.lookup('injustice épistémique').map((c) => c.id),
       contains('epistemic-injustice'),
     );
+    expect(concordance.concepts.length, greaterThanOrEqualTo(400));
+    expect(
+      concordance.lookup('Seelenfünklein').map((c) => c.id),
+      contains('spark-of-the-soul-seelenfunklein'),
+    );
+    expect(
+      concordance.lookup('Gelassenheit').map((c) => c.id),
+      contains('detachment-gelassenheit'),
+    );
+    expect(
+      concordance.lookup('oratio mentalis').map((c) => c.id),
+      contains('mental-language-oratio-mentalis'),
+    );
+    expect(
+      concordance.lookup('lex parsimoniae').map((c) => c.id),
+      contains('parsimony-ockhams-razor'),
+    );
+    expect(
+      concordance.lookup('المعقولات الثانية').map((c) => c.id),
+      contains('second-intentions-maqulat-thaniya'),
+    );
+    expect(
+      concordance.lookup('العلم الحضوري').map((c) => c.id),
+      contains('presential-knowledge-ilm-huduri'),
+    );
+    expect(concordance.lookup('सत्यद्वय').map((c) => c.id), contains('two-truths-satyadvaya'));
+    expect(
+      concordance.lookup('petitio principii').map((c) => c.id),
+      contains('begging-the-question-petitio-principii'),
+    );
+    expect(
+      concordance.lookup('ὁ ψευδόμενος').map((c) => c.id),
+      contains('liar-paradox-pseudomenos'),
+    );
+    expect(concordance.lookup('σωρείτης').map((c) => c.id), contains('sorites-paradox-heap'));
+    expect(concordance.lookup('الخلاء').map((c) => c.id), contains('void-vacuum-khala'));
+    expect(
+      concordance.lookup('Familienähnlichkeit').map((c) => c.id),
+      contains('family-resemblance-familienahnlichkeit'),
+    );
+    expect(
+      concordance.lookup('מסך הבערות').map((c) => c.id),
+      contains('veil-of-ignorance-original-position'),
+    );
+    expect(
+      concordance.lookup('Falsifizierbarkeit').map((c) => c.id),
+      contains('falsifiability-refutability'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -699,7 +747,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'epistemic-injustice');
+    expect(fromJson.last.id, 'falsifiability-refutability');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

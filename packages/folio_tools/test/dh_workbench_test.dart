@@ -1489,4 +1489,68 @@ $r | select tier,score,aligned_tokens | csv
       expect(cons['output'] as String, contains('AuthorA'));
     },
   );
+
+  test(
+    'DH-57: folio grammar-profile computes UPOS/morph entropy, MDD/NDD, valency frames & comparative syntactic keyness',
+    () async {
+      PackInfo mkInfo(String id, String title) => PackInfo(
+        id: id,
+        title: title,
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      );
+      const schol = '''
+# sent_id = 1.1
+1\tRatio\tratio\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t2\tnsubj:pass\t_\t_
+2\tdicitur\tdico\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t0\troot\t_\t_
+3\tquod\tquod\tSCONJ\t_\t_\t5\tmark\t_\t_
+4\tveritas\tveritas\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t5\tnsubj:pass\t_\t_
+5\tcognoscitur\tcognosco\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t2\tccomp\t_\t_
+''';
+      const classLat = '''
+# sent_id = 1.1
+1\tRex\trex\tNOUN\t_\tCase=Nom|Gender=Masc|Number=Sing\t3\tnsubj\t_\t_
+2\turbem\turbs\tNOUN\t_\tCase=Acc|Gender=Fem|Number=Sing\t3\tobj\t_\t_
+3\tvidit\tvideo\tVERB\t_\tMood=Ind|Tense=Past|VerbForm=Fin|Voice=Act\t0\troot\t_\t_
+''';
+      final bPlain = PackBuilder(mkInfo('plain', 'Plain'));
+      bPlain.passage('1.1');
+      bPlain.token('verbum', after: '');
+
+      final lib = MemoryLibrary([
+        Pack.open(parseConllu(schol, mkInfo('schol', 'Scholastic')).build()),
+        Pack.open(parseConllu(classLat, mkInfo('class', 'Classical')).build()),
+        Pack.open(bPlain.build()),
+      ]);
+
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{
+          for (final p in c.params)
+            if (args.containsKey(p.name))
+              p.name: args[p.name]
+            else if (p.fallback != null)
+              p.name: p.fallback,
+        };
+        return c.call(lib, filled);
+      }
+
+      final prof = await run('grammar-profile', {
+        'text': 'schol',
+        'reference': 'class',
+        'format': 'markdown',
+      });
+      final syn = prof['syntax'] as Map<Object?, Object?>;
+      expect(syn['mdd'], closeTo(1.75, 1e-4));
+      expect((prof['valency_frames'] as List), isNotEmpty);
+      expect((prof['contrasts'] as List), isNotEmpty);
+      expect(prof['output'] as String, contains('Comparative Syntactic Keyness'));
+
+      final plainRes = await run('grammar-profile', {'text': 'plain'});
+      expect(plainRes['syntax'], isNull);
+      expect((plainRes['warnings'] as List), isNotEmpty);
+    },
+  );
 }
