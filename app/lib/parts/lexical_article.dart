@@ -34,6 +34,7 @@ class LexicalArticleView extends StatelessWidget {
     return sense.id == target ||
         '${sense.order}' == target ||
         sense.id.endsWith('.$target') ||
+        sense.id.endsWith('.s$target') ||
         sense.id.endsWith('-$target');
   }
 
@@ -63,10 +64,12 @@ class LexicalArticleView extends StatelessWidget {
                   entry.senses.length > 1 &&
                   entry.structure != 'numbered' &&
                   !hasLeadingSenseMarker(sense.definition);
+              final synsetPos = latinSynsetPos(sense.definition);
               final labels = [
                 for (final label in sense.labels)
                   if (label.trim().isNotEmpty &&
                       (!hideWordnetIds || !_isWordnetIdLabel(label.trim())) &&
+                      (synsetPos == null || !matchesLexiconPos(label.trim(), synsetPos)) &&
                       (!needsOrdinal ||
                           (label.trim().toLowerCase() != 'sense ${sense.order}' &&
                               label.trim() != '${sense.order}')))

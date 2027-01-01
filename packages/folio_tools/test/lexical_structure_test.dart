@@ -737,6 +737,9 @@ void main() {
       final defEntry = (defRes['entries'] as List).cast<Json>().single;
       expect(defEntry['pos'], 'noun, verb');
       expect(defEntry['senseCount'], 3);
+      final defText = define.show(defRes);
+      expect(defText, contains('3. [verb] elect'));
+      expect(defText, isNot(contains('[verb] elect [verb]')));
 
       final searchRes = await search(lib, {'query': 'cre*', 'pos': 'verb'});
       expect(searchRes['total'], 1);
@@ -754,6 +757,27 @@ void main() {
       final nounHit = await searchSenses(lib, {'query': 'king', 'pos': 'noun'});
       expect(nounHit['total'], 1);
       expect(((nounHit['hits'] as List).cast<Json>().single)['pos'], 'noun');
+
+      // CLI show() on OCR homograph entries must surface [articleLabel] and [needs_review].
+      const ocrHomograph = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="h1" n="1. RATIO">
+          <form><orth xml:lang="la">ratio</orth></form>
+          <gramGrp><pos>noun</pos></gramGrp>
+          <sense n="I"><def>reckoning, calculation</def></sense>
+          <note type="review">needs_review</note>
+        </entry>
+      </body></text></TEI>''';
+      final ocrLib = MemoryLibrary([
+        Pack.open(
+          importTeiDictionary(ocrHomograph, _info('ocr-test', 'la', 'lexicon')).pack.build(),
+        ),
+      ]);
+      final searchCli = search.show(await search(ocrLib, {'query': 'rat*'}));
+      expect(searchCli, contains('[1. RATIO]'));
+      expect(searchCli, contains('[needs_review]'));
+      final senseCli = searchSenses.show(await searchSenses(ocrLib, {'query': 'reckoning'}));
+      expect(senseCli, contains('[1. RATIO]'));
+      expect(senseCli, contains('[needs_review]'));
     },
   );
 
