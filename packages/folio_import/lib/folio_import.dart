@@ -68,8 +68,9 @@ export 'src/scanned_columns.dart'
         illegibleLines,
         ScannedBox;
 export 'src/migne_greek.dart';
+export 'src/elyot.dart';
 export 'src/ocr.dart' hide brokenWords;
-export 'src/perseus_lexicon.dart' show PerseusLexicon;
+export 'src/perseus_lexicon.dart' show PerseusLexicon, importElementaryLewis;
 export 'src/persian.dart';
 export 'src/plato.dart';
 export 'src/report.dart';

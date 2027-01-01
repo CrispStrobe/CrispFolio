@@ -6,6 +6,7 @@ library;
 
 import 'fold.dart';
 import 'pack.dart';
+import 'reception_links.dart';
 import 'scholarly_identity.dart';
 import 'unicode.dart';
 
@@ -200,7 +201,22 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
         'Charlton T. Lewis, An Elementary Latin Dictionary (1890). Perseus Digital Library, http://www.perseus.tufts.edu/.',
     sourceUrl:
         'https://github.com/PerseusDL/lexica/blob/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml',
-    aliases: ['Lewis 1890'],
+    aliases: ['Lewis 1890', 'Elementary Lewis'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'elyot-1538',
+    title: 'The Dictionary of Syr Thomas Eliot Knyght',
+    author: 'Sir Thomas Elyot',
+    edition: 'London: Thomas Berthelet, 1538 (EEBO-TCP Phase 1 TEI)',
+    publicationYear: '1538',
+    sourceLanguage: 'la',
+    targetLanguage: 'en',
+    licence: 'CC0-1.0',
+    attribution:
+        'Sir Thomas Elyot (1538; STC 7659 / ESTC S111493), keyed TEI by EEBO-TCP Phase 1 (DLPS A21313), CC0 1.0 Universal.',
+    sourceUrl:
+        'https://github.com/textcreationpartnership/A21313/blob/689a801203c938ac3384beca6c745b5fbbdf1fe5/A21313.xml',
+    aliases: ['Elyot 1538', 'Eliot 1538', 'Elyot'],
   ),
   HistoricalDictionaryEdition(
     id: 'lsj',
@@ -254,6 +270,20 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
         'Edward William Lane (1863–1893), digitized by Perseus at Tufts and corrected by the Alpheios Project.',
     sourceUrl: 'https://github.com/alpheios-project/lan',
     aliases: ['lane-ar', 'Lane', "Lane's Lexicon", 'Lane’s Arabic–English Lexicon'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'qamus-ar',
+    title: 'al-Qāmūs al-muḥīṭ',
+    author: 'Al-Fīrūzābādī',
+    edition: 'ILC4CLARIN, selected Arabic articles from 26 sections',
+    publicationYear: '2019',
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    licence: 'CC-BY-SA-4.0',
+    attribution:
+        'Al-Fīrūzābādī, digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi',
+    sourceUrl: 'https://hdl.handle.net/20.500.11752/ILC-97',
+    aliases: ['al-Qamus al-Muhit', 'Qamus', 'القاموس المحيط'],
   ),
   HistoricalDictionaryEdition(
     id: 'lisan-ar',
@@ -822,12 +852,23 @@ const Map<String, String> _citationWorkAbbreviations = {
   'arist. an. pr.': 'work:aristotle/prior-analytics',
   'arist. an. post.': 'work:aristotle/posterior-analytics',
   'arist. de int.': 'work:aristotle/de-interpretatione',
+  'arist. poet.': 'work:aristotle/poetics',
+  'arist. rhet.': 'work:aristotle/rhetoric',
+  'arist. top.': 'work:aristotle/topics',
+  'arist. cael.': 'work:aristotle/de-caelo',
+  'arist. gc': 'work:aristotle/de-generatione-et-corruptione',
   'plat. resp.': 'work:plato/republic',
   'pl. resp.': 'work:plato/republic',
   'plat. tim.': 'work:plato/timaeus',
   'pl. tim.': 'work:plato/timaeus',
   'plat. phd.': 'work:plato/phaedo',
   'pl. phd.': 'work:plato/phaedo',
+  'plat. phdr.': 'work:plato/phaedrus',
+  'pl. phdr.': 'work:plato/phaedrus',
+  'plat. soph.': 'work:plato/sophist',
+  'pl. soph.': 'work:plato/sophist',
+  'plat. men.': 'work:plato/meno',
+  'pl. men.': 'work:plato/meno',
   'plat. symp.': 'work:plato/symposium',
   'pl. symp.': 'work:plato/symposium',
   'plat. parm.': 'work:plato/parmenides',
@@ -848,15 +889,20 @@ const Map<String, String> _citationWorkAbbreviations = {
   'thom. scg': 'work:thomas-aquinas/summa-contra-gentiles',
   'scg': 'work:thomas-aquinas/summa-contra-gentiles',
   'avic. shifa': 'work:ibn-sina/kitab-al-shifa',
+  'avic. najat': 'work:ibn-sina/kitab-al-najat',
   'avic. isharat': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
   'ghaz. tahafut': 'work:al-ghazali/tahafut-al-falasifa',
   'averr. tt': 'work:ibn-rushd/tahafut-al-tahafut',
   'maim. guide': 'work:maimonides/guide-for-the-perplexed',
   'maim. mt': 'work:maimonides/mishneh-torah',
+  'maim. millot': 'work:maimonides/millot-ha-higgayon',
   'ys': 'work:patanjali/yogasutra',
   'bsb': 'work:shankara/brahmasutrabhashya',
   'mmk': 'work:nagarjuna/mulamadhyamakakarika',
   'krv': 'work:kant/kritik-der-reinen-vernunft',
+  'kpv': 'work:kant/kritik-der-praktischen-vernunft',
+  'ku': 'work:kant/kritik-der-urteilskraft',
+  'wdl': 'work:hegel/wissenschaft-der-logik',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
@@ -871,7 +917,7 @@ String? resolveCitationWorkId(HistoricalDictionaryCitation citation) {
   if (direct != null) {
     return lookupScholarlyWork(direct)?.id;
   }
-  return lookupScholarlyWork(raw)?.id;
+  return lookupScholarlyWork(raw)?.id ?? resolveLocusWorkId(raw);
 }
 
 /// Extracts candidate primary-source citations embedded inside raw historical

@@ -61,6 +61,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   bool _indexLoading = false;
   WorkTermProfile? _workProfile;
   CorpusTermProfile? _corpusProfile;
+  ConceptProgression? _workProgression;
   String? _indexLoadedKey;
   int _indexGeneration = 0;
 
@@ -822,6 +823,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
       _indexLoading = true;
       _workProfile = null;
       _corpusProfile = null;
+      _workProgression = null;
     });
     final isCorpus = workId == _allCorpusIndexId || workId.startsWith('scope:');
     if (isCorpus) {
@@ -857,16 +859,22 @@ class _TerminologyPageState extends State<TerminologyPage> {
       return;
     }
     WorkTermProfile? profile;
+    ConceptProgression? progression;
     try {
       final pack = await shelf.openTransient(workId);
       if (!mounted || _indexGeneration != generation) return;
       profile = concordance.profileWork(pack, maxRefsPerConcept: 8);
+      if (pack.passageCount >= 3) {
+        progression = concordance.conceptProgression(pack, bins: 6, maxConcepts: 5);
+      }
     } catch (_) {
       profile = null;
+      progression = null;
     }
     if (!mounted || _indexGeneration != generation) return;
     setState(() {
       _workProfile = profile;
+      _workProgression = progression;
       _indexLoading = false;
     });
   }
@@ -1168,19 +1176,20 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 ),
               )
             else ...[
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      isCorpus
-                          ? '${corpus!.entries.length} · ${corpus.editionIds.length} · '
-                                '${corpus.passagesWithTerms}/${corpus.totalPassages}'
-                                '${corpus.languages.isEmpty ? '' : ' · ${corpus.languages.join(', ')}'}'
-                          : '${profile!.entries.length} · '
-                                '${profile.passagesWithTerms}/${profile.totalPassages}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                  Text(
+                    isCorpus
+                        ? '${corpus!.entries.length} · ${corpus.editionIds.length} · '
+                              '${corpus.passagesWithTerms}/${corpus.totalPassages}'
+                              '${corpus.languages.isEmpty ? '' : ' · ${corpus.languages.join(', ')}'}'
+                        : '${profile!.entries.length} · '
+                              '${profile.passagesWithTerms}/${profile.totalPassages}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                   TextButton.icon(
@@ -1197,6 +1206,22 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
+                  if (coOccurrences.isNotEmpty)
+                    TextButton.icon(
+                      key: const ValueKey('index-copy-graphml'),
+                      icon: const Icon(Icons.hub_outlined, size: 16),
+                      label: const Text('GraphML'),
+                      onPressed: () => unawaited(
+                        Clipboard.setData(
+                          ClipboardData(
+                            text: exportConceptNetworkGraphMl(
+                              coOccurrences,
+                              title: isCorpus ? workId : profile!.editionTitle,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               ),
               if (domainEntries.length > 1) ...[
@@ -1250,6 +1275,107 @@ class _TerminologyPageState extends State<TerminologyPage> {
                         ),
                       ],
                     ],
+                  ),
+                ),
+              ],
+              if (!isCorpus &&
+                  _workProgression != null &&
+                  _workProgression!.series.isNotEmpty &&
+                  _workProgression!.binLabels.length >= 2) ...[
+                const SizedBox(height: 8),
+                Card(
+                  key: const ValueKey('index-progression-card'),
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${_workProgression!.binLabels.first} → ${_workProgression!.binLabels.last}',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            IconButton(
+                              key: const ValueKey('index-progression-copy-tsv'),
+                              visualDensity: VisualDensity.compact,
+                              tooltip: tr('Copy TSV'),
+                              icon: const Icon(Icons.copy, size: 15),
+                              onPressed: () => unawaited(
+                                Clipboard.setData(
+                                  ClipboardData(
+                                    text: exportConceptProgressionTsv(_workProgression!),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        for (final s in _workProgression!.series) ...[
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: 120,
+                                child: Text(
+                                  s.label,
+                                  style: theme.textTheme.bodySmall,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    for (final count in s.binCounts) ...[
+                                      Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 1),
+                                          child: Builder(
+                                            builder: (context) {
+                                              final peak = s.binCounts.fold<int>(
+                                                1,
+                                                (a, b) => a > b ? a : b,
+                                              );
+                                              final h = count == 0
+                                                  ? 2.0
+                                                  : 4.0 + (12.0 * (count / peak));
+                                              return Container(
+                                                height: h,
+                                                decoration: BoxDecoration(
+                                                  color: count == 0
+                                                      ? theme.colorScheme.surfaceContainerHighest
+                                                      : theme.colorScheme.primary,
+                                                  borderRadius: BorderRadius.circular(2),
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                '${s.totalPassages}×',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ],

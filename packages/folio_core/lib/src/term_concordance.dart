@@ -810,6 +810,93 @@ class TerminologyConcordance {
     );
   }
 
+  /// Tracks how philosophical concepts rise and fall across [bins] contiguous
+  /// passage slices of [pack] (`SCH-03 × DH`).
+  ///
+  /// When [conceptIds] is omitted, automatically selects the top [maxConcepts]
+  /// most frequent philosophical concepts in [pack].
+  ConceptProgression conceptProgression(
+    Pack pack, {
+    int bins = 8,
+    int maxConcepts = 8,
+    List<String>? conceptIds,
+  }) {
+    final total = pack.passageCount;
+    if (total == 0) {
+      return ConceptProgression(
+        editionId: pack.info.id,
+        editionTitle: pack.info.title,
+        language: pack.info.language,
+        totalPassages: 0,
+        binLabels: const [],
+        binSizes: const [],
+        series: const [],
+      );
+    }
+    final binCount = bins.clamp(1, total);
+    final binLabels = <String>[];
+    final binSizes = <int>[];
+    final binOfPassage = List<int>.filled(total, 0);
+    for (var b = 0; b < binCount; b++) {
+      final start = (b * total) ~/ binCount;
+      final end = ((b + 1) * total) ~/ binCount;
+      final size = end - start;
+      binSizes.add(size);
+      final firstRef = pack.refs[start];
+      final lastRef = size > 1 ? pack.refs[end - 1] : firstRef;
+      binLabels.add(firstRef == lastRef ? firstRef : '$firstRef–$lastRef');
+      for (var p = start; p < end; p++) {
+        binOfPassage[p] = b;
+      }
+    }
+
+    final countsByConcept = <String, List<int>>{};
+    final totalByConcept = <String, int>{};
+    final metaByConcept = <String, TermConcept>{};
+    final allowed = conceptIds == null || conceptIds.isEmpty ? null : conceptIds.toSet();
+    for (var p = 0; p < total; p++) {
+      final b = binOfPassage[p];
+      final seen = <String>{};
+      for (final hit in conceptsInPassage(pack, p)) {
+        final cid = hit.concept.id;
+        if (allowed != null && !allowed.contains(cid)) continue;
+        if (!seen.add(cid)) continue;
+        metaByConcept[cid] = hit.concept;
+        final arr = countsByConcept.putIfAbsent(cid, () => List<int>.filled(binCount, 0));
+        arr[b]++;
+        totalByConcept[cid] = (totalByConcept[cid] ?? 0) + 1;
+      }
+    }
+
+    final orderedIds = totalByConcept.keys.toList()
+      ..sort((a, b) {
+        final cmp = totalByConcept[b]!.compareTo(totalByConcept[a]!);
+        return cmp != 0 ? cmp : metaByConcept[a]!.label.compareTo(metaByConcept[b]!.label);
+      });
+    final selectedIds = allowed != null ? orderedIds : orderedIds.take(maxConcepts).toList();
+
+    final series = <ConceptProgressionSeries>[
+      for (final cid in selectedIds)
+        ConceptProgressionSeries(
+          conceptId: cid,
+          label: metaByConcept[cid]!.label,
+          domain: metaByConcept[cid]!.primaryDomain,
+          totalPassages: totalByConcept[cid]!,
+          binCounts: List<int>.unmodifiable(countsByConcept[cid]!),
+        ),
+    ];
+
+    return ConceptProgression(
+      editionId: pack.info.id,
+      editionTitle: pack.info.title,
+      language: pack.info.language,
+      totalPassages: total,
+      binLabels: List<String>.unmodifiable(binLabels),
+      binSizes: List<int>.unmodifiable(binSizes),
+      series: List<ConceptProgressionSeries>.unmodifiable(series),
+    );
+  }
+
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
   List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
@@ -1798,5 +1885,160 @@ String exportTerminologyAnkiTsv(List<TermFlashcard> cards) {
       ].join('\t'),
     );
   }
+  return out.toString();
+}
+
+/// One philosophical concept’s binned occurrence trajectory across a work
+/// (`SCH-03 × DH`).
+class ConceptProgressionSeries {
+  const ConceptProgressionSeries({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.totalPassages,
+    required this.binCounts,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final int totalPassages;
+  final List<int> binCounts;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    'totalPassages': totalPassages,
+    'binCounts': binCounts,
+  };
+}
+
+/// Binned conceptual progression across a single work (`SCH-03 × DH`).
+class ConceptProgression {
+  const ConceptProgression({
+    required this.editionId,
+    required this.editionTitle,
+    required this.language,
+    required this.totalPassages,
+    required this.binLabels,
+    required this.binSizes,
+    required this.series,
+  });
+
+  final String editionId;
+  final String editionTitle;
+  final String language;
+  final int totalPassages;
+  final List<String> binLabels;
+  final List<int> binSizes;
+  final List<ConceptProgressionSeries> series;
+
+  Map<String, Object?> toJson() => {
+    'editionId': editionId,
+    'editionTitle': editionTitle,
+    'language': language,
+    'totalPassages': totalPassages,
+    'binLabels': binLabels,
+    'binSizes': binSizes,
+    'series': [for (final s in series) s.toJson()],
+  };
+}
+
+/// Serializes a [ConceptProgression] matrix to UTF-8 TSV (`SCH-03 × DH`).
+String exportConceptProgressionTsv(ConceptProgression progression) {
+  final header = [
+    'concept_id',
+    'label',
+    'domain',
+    'total_passages',
+    for (final b in progression.binLabels) _tsvCell(b),
+  ].join('\t');
+  final out = StringBuffer('$header\n');
+  for (final s in progression.series) {
+    out.writeln(
+      [
+        _tsvCell(s.conceptId),
+        _tsvCell(s.label),
+        _tsvCell(s.domain),
+        '${s.totalPassages}',
+        for (final c in s.binCounts) '$c',
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+String _xmlEscape(String s) => s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+
+String _dotEscape(String s) => s.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+
+/// Exports philosophical concept co-occurrence pairs from a single work or
+/// multilingual subcorpus to standard GraphML XML for Gephi / Cytoscape / yEd
+/// (`SCH-03 × DH`).
+String exportConceptNetworkGraphMl(List<ConceptCoOccurrence> coOccurrences, {String title = ''}) {
+  final nodes = <String, String>{};
+  for (final co in coOccurrences) {
+    nodes[co.firstConceptId] = co.firstLabel;
+    nodes[co.secondConceptId] = co.secondLabel;
+  }
+  final out = StringBuffer()
+    ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+    ..writeln('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">')
+    ..writeln('  <key id="label" for="node" attr.name="label" attr.type="string"/>')
+    ..writeln('  <key id="weight" for="edge" attr.name="weight" attr.type="int"/>')
+    ..writeln('  <key id="refs" for="edge" attr.name="refs" attr.type="string"/>')
+    ..writeln(
+      '  <graph id="${_xmlEscape(title.isEmpty ? 'concept_network' : title)}" edgedefault="undirected">',
+    );
+  final sortedNodeIds = nodes.keys.toList()..sort();
+  for (final id in sortedNodeIds) {
+    out
+      ..writeln('    <node id="${_xmlEscape(id)}">')
+      ..writeln('      <data key="label">${_xmlEscape(nodes[id]!)}</data>')
+      ..writeln('    </node>');
+  }
+  for (var i = 0; i < coOccurrences.length; i++) {
+    final co = coOccurrences[i];
+    out
+      ..writeln(
+        '    <edge id="e$i" source="${_xmlEscape(co.firstConceptId)}" target="${_xmlEscape(co.secondConceptId)}">',
+      )
+      ..writeln('      <data key="weight">${co.sharedPassageCount}</data>')
+      ..writeln('      <data key="refs">${_xmlEscape(co.sampleRefs.join('; '))}</data>')
+      ..writeln('    </edge>');
+  }
+  out
+    ..writeln('  </graph>')
+    ..writeln('</graphml>');
+  return out.toString();
+}
+
+/// Exports philosophical concept co-occurrence pairs to Graphviz DOT
+/// (`SCH-03 × DH`).
+String exportConceptNetworkDot(List<ConceptCoOccurrence> coOccurrences, {String title = ''}) {
+  final nodes = <String, String>{};
+  for (final co in coOccurrences) {
+    nodes[co.firstConceptId] = co.firstLabel;
+    nodes[co.secondConceptId] = co.secondLabel;
+  }
+  final out = StringBuffer()
+    ..writeln('graph "${_dotEscape(title.isEmpty ? 'concept_network' : title)}" {');
+  final sortedNodeIds = nodes.keys.toList()..sort();
+  for (final id in sortedNodeIds) {
+    out.writeln('  "${_dotEscape(id)}" [label="${_dotEscape(nodes[id]!)}"];');
+  }
+  for (final co in coOccurrences) {
+    out.writeln(
+      '  "${_dotEscape(co.firstConceptId)}" -- "${_dotEscape(co.secondConceptId)}" '
+      '[weight=${co.sharedPassageCount}, label="${co.sharedPassageCount}"];',
+    );
+  }
+  out.writeln('}');
   return out.toString();
 }
