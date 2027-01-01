@@ -735,8 +735,9 @@ class _CollationPageState extends State<CollationPage> {
   }
 
   MultiCollation? _computeMultiCollation(bool isSelf) {
-    var result = _importedGraphMl ?? _collateSelectedWitnesses(isSelf);
-    if (result == null) return null;
+    final base = _importedGraphMl ?? _collateSelectedWitnesses(isSelf);
+    if (base == null) return null;
+    MultiCollation result = base;
     for (final MapEntry(key: segIdx, value: cat) in _multiCategoryOverrides.entries) {
       if (segIdx >= 0 && segIdx < result.segments.length) {
         result = result.withSegmentCategory(segIdx, cat);
