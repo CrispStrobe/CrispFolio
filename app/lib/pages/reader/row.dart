@@ -930,7 +930,13 @@ class _RowState extends State<_Row> {
           )
         : verseRow;
 
+    final shared = {
+      for (final c in widget.citations)
+        if (c.targetPassages.isNotEmpty)
+          (c.targetPackId, c.targetRef, c.targetPassages.last): c,
+    };
     final hasExtras =
+        shared.isNotEmpty ||
         startsSection ||
         onlyPassages.before.isNotEmpty ||
         onlyPassages.after.isNotEmpty ||
@@ -968,6 +974,22 @@ class _RowState extends State<_Row> {
                   ),
                 ),
               mainRow,
+              if (shared.isNotEmpty)
+                inset(
+                  SelectionContainer.disabled(
+                    child: Wrap(
+                      children: [
+                        for (final c in shared.values)
+                          TextButton(
+                            onPressed: () => unawaited(
+                              _showSharedCitations(context, shelf, pack, widget.passage, c),
+                            ),
+                            child: Text('${tr('Cited by')} · ${c.citation.display}'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               for (final q in onlyPassages.after) inset(only(q)),
             ],
           );
