@@ -5,17 +5,30 @@ typedef _CorpusWork = WorkGroup<_CorpusItem>;
 
 /// The lists of the collections are long, and an assistant asks again and again.
 List<CorpusText>? _offered;
-(String, Corpus<_CorpusItem>)? _corpusMade;
+(String, List<Work>, Corpus<_CorpusItem>)? _corpusMade;
 
-Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
+Future<({Corpus<_CorpusItem> corpus, bool datasetUnavailable})> _corpusWith(Library library) async {
   final forStore = isMcpStoreMode();
   final own = [
     for (final p in library.packs)
       if (const {'bible', 'plain'}.contains(p.references) && (!forStore || p.licence.storeSafe)) p,
   ];
   final key = [forStore, for (final p in own) jsonEncode(p.toJson())].join('\n');
-  if (_corpusMade case (final made, final corpus) when made == key) return corpus;
-  final offered = _offered ??= await corpusTexts(collections);
+  List<Work> dataset;
+  var datasetUnavailable = false;
+  try {
+    dataset = await datasetReaderWorks();
+  } on Exception {
+    dataset = const [];
+    datasetUnavailable = true;
+  }
+  if (_corpusMade case (final made, final rows, final corpus) when made == key && rows == dataset) {
+    return (corpus: corpus, datasetUnavailable: datasetUnavailable);
+  }
+  final offered = [
+    ...(_offered ??= await corpusTexts(collections)),
+    for (final work in dataset) CorpusText.of(datasetEtextCollection, work),
+  ];
   final installed = {for (final p in own) p.id: p};
   final corpus = Corpus.of(
     [
@@ -28,15 +41,16 @@ Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
     translatorOf: (t) => t.offered?.translator ?? (t.own == null ? null : translatorOfPack(t.own!)),
     within: volumeContents(offered),
   );
-  _corpusMade = (key, corpus);
-  return corpus;
+  _corpusMade = (key, dataset, corpus);
+  return (corpus: corpus, datasetUnavailable: datasetUnavailable);
 }
 
 _CorpusWork? _workForEdition(Corpus<_CorpusItem> corpus, String id) =>
     corpus.workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
 
 Future<Json> _corpus(Library library, Json a) async {
-  final corpus = await _corpusWith(library);
+  final (:corpus, :datasetUnavailable) = await _corpusWith(library);
+  final availability = {if (datasetUnavailable) 'published_editions_unavailable': true};
   final language = a['language'] as String?, limit = a['limit'] as int;
   final words = plainName(a['query'] as String? ?? '').split(' ')..removeWhere((w) => w.isEmpty);
 
@@ -64,22 +78,28 @@ Future<Json> _corpus(Library library, Json a) async {
     };
   }
 
-  if (words.isEmpty) return authors(corpus.authors);
+  if (words.isEmpty) return {...authors(corpus.authors), ...availability};
   if (_workForEdition(corpus, (a['query'] as String).trim()) case final work?) {
-    return _listed(library, [work], texts, limit, open: true);
+    return {
+      ..._listed(library, [work], texts, limit, open: true),
+      ...availability,
+    };
   }
   final found = _lookUp(corpus, words);
-  if (found.titled) return _listed(library, found.works, texts, limit, open: true);
-  if (found.authors.length > 1) return authors(found.authors);
+  if (found.titled)
+    return {..._listed(library, found.works, texts, limit, open: true), ...availability};
+  if (found.authors.length > 1) return {...authors(found.authors), ...availability};
   return {
     ..._listed(library, found.works, texts, limit),
     if (found.others.isNotEmpty) 'other_authors': found.others.take(limit).toList(),
+    ...availability,
   };
 }
 
 Future<Json> _findEditions(Library library, Json a) async {
-  final query = (a['text'] as String).trim(), corpus = await _corpusWith(library);
+  final query = (a['text'] as String).trim();
   if (query.isEmpty) throw UserError('Enter an edition ID or a work title.');
+  final (:corpus, :datasetUnavailable) = await _corpusWith(library);
   final language = (a['language'] as String?)?.trim().toLowerCase();
   final installedOnly = a['installed'] == 'yes';
   final work = _workForEdition(corpus, query);
@@ -101,6 +121,7 @@ Future<Json> _findEditions(Library library, Json a) async {
     works.length,
     open: true,
   );
+  if (datasetUnavailable) listed['published_editions_unavailable'] = true;
   if (editionId == null) return listed;
   final docs = library is StandoffAlignmentLibrary
       ? await library.standoffAlignmentStore.listAlignments(editionId: editionId)
@@ -206,7 +227,7 @@ Future<List<String>> _installedTexts(Library library, String wanted) async {
   final words = plainName(wanted).split(' ')..removeWhere((w) => w.isEmpty);
   if (words.isEmpty) return [wanted];
   final found = <String>{}, volumes = <String>{};
-  for (final w in _lookUp(await _corpusWith(library), words).works) {
+  for (final w in _lookUp((await _corpusWith(library)).corpus, words).works) {
     for (final t in w.variants) {
       if (t.own case final own?) (w.holdsMore(own.id) ? volumes : found).add(own.id);
     }
@@ -357,4 +378,5 @@ String showCorpus(Json r) => [
   ],
   if (r['more'] != null) '… ${r['more']} more',
   if (r['other_authors'] case final List<Object?> others) 'Also: ${others.join('; ')}',
+  if (r['published_editions_unavailable'] == true) 'Published reader catalogue unavailable.',
 ].join('\n');
