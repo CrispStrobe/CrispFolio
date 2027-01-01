@@ -39,7 +39,8 @@ void main(List<String> args) {
     }
   }
   final sources = [for (final e in groups.entries) _pack(e.key, e.value)];
-  final targets = [for (final row in queries) _pack(row['id'] as String, [row])];
+  // Pack IDs have a restricted alphabet; preserve the frozen window ID as the passage reference.
+  final targets = [for (var i = 0; i < queries.length; i++) _pack('query-$i', [queries[i]])];
   final policies = <String, ({int legacy, List<String> explicit, double? maxDf})>{
     'no_exclusions': (legacy: 0, explicit: const <String>[], maxDf: null),
     'legacy_top10': (legacy: 10, explicit: const <String>[], maxDf: null),
@@ -91,8 +92,8 @@ void main(List<String> args) {
           final score = b.value.compareTo(a.value);
           return score != 0 ? score : a.key.compareTo(b.key);
         });
-      rankings[target.info.id] = [for (final item in sorted.take(10)) item.key];
-      counts[target.info.id] = best.length;
+      rankings[target.refs[0]] = [for (final item in sorted.take(10)) item.key];
+      counts[target.refs[0]] = best.length;
     }
     runs[entry.key] = {
       'rankings': rankings,

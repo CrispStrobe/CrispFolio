@@ -275,14 +275,18 @@ def main():
     elif args.command == "pool":
         pool(args.out)
     elif args.command == "evidence":
-        panel, _, _ = validated_panel(read(args.out / "ranking-receipt.json"))
+        receipt = read(args.out / "ranking-receipt.json")
+        panel, _, _ = validated_panel(receipt)
         manifest = read(args.out / "manifest.json")
-        if manifest["manifest_sha256"] != panel["manifest_sha256"]:
+        if manifest != receipt["manifest"]:
             raise ValueError("Evidence manifest does not match panel")
-        rows = {r["id"]: r for r in read(args.out / "private-input.json")}
+        raw_rows = read(args.out / "private-input.json")
+        rows = {r["id"]: r for r in raw_rows}
         expected = {r["id"]: r for r in manifest["windows"]}
+        if len(rows) != len(raw_rows) or set(rows) != set(expected):
+            raise ValueError("Evidence window universe mismatch")
         for rid, row in rows.items():
-            if (rid not in expected or
+            if ({k: v for k, v in row.items() if k != "tokens"} != expected[rid] or
                     canonical_digest(row["tokens"]) != expected[rid]["token_sha256"]):
                 raise ValueError("Evidence digest mismatch")
         works = {w["work"]: w for w in manifest["works"]}
