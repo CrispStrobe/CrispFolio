@@ -4,6 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01 · Word study and web updates
 
+- Published reader `f83162b21` on Pages. Verified the production shell and worker version, JavaScript controls, both WordNet checksums and both Greek web models on Luke 24. Verified the vowel input controls and declension with a downloaded Munqidh pack in Flutter.
 - Added dictionary ordering per source language and translation language priorities in the study pane. A morphology filter opens the concordance for the selected grammatical form across lemmas.
 - Built 4,172 Arabic reference paradigms from the selected vocabulary and Munqidh candidates. The pinned CAMeL Morph MSA database reanalysed 86,206 forms. This checks internal consistency. Edition evidence stays separate. Reproduction commands are in `tool/generate_arabic_paradigms.py`.
 - Matched exact Arabic and Hebrew WordNet senses to installed English and German synsets through the Collaborative Interlingual Index in the reader and CLI. Re-download earlier OdeNet and Open English WordNet packs for the index. The versioned [pack notice](https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1/NOTICE.txt) records both sources and licences.

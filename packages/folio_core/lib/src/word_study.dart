@@ -422,8 +422,9 @@ Future<List<StudySample>> sameParseOccurrences(Pack pack, int anchor) async {
     if (morph.id(t) != parse ||
         pos?.id(t) != type ||
         language(t) != target ||
-        text.value(t).isEmpty)
+        text.value(t).isEmpty) {
       continue;
+    }
     hits.add((
       token: t,
       ref: pack.refs[pack.passageOf(t)],
