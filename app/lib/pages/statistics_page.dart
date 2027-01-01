@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'console_page.dart';
 import 'phrases_page.dart';
+import 'reader_page.dart';
 import 'reuse_page.dart';
 import 'search_page.dart';
 import 'word_sketch_page.dart';
@@ -33,6 +34,9 @@ class StatisticsPage extends StatefulWidget {
 class _StatisticsPageState extends State<StatisticsPage> {
   Pack get _pack => widget.pack;
   late final _statistics = WordStatistics(_pack);
+  late final CorpusOcrWarning _ocrWarning = assessCorpusOcrShare([_pack]);
+  String? _brushedTerm;
+  KwicConcordanceResult? _brushedKwic;
 
   /// The main parts, if the text has a sensible number of them.
   late final List<String> _parts = () {
@@ -221,6 +225,29 @@ class _StatisticsPageState extends State<StatisticsPage> {
       steps: 20,
     );
   }
+
+  void _brushTerm(String rawTerm) {
+    final term = rawTerm.trim();
+    if (term.isEmpty) return;
+    KwicConcordanceResult? kwic;
+    try {
+      final hits = Query.parse(term).run(_pack);
+      if (hits.isNotEmpty) {
+        kwic = kwicFromHits(_pack, hits, sortBy: KwicSortKey.gdex, limit: 8);
+      }
+    } catch (_) {
+      kwic = null;
+    }
+    setState(() {
+      _brushedTerm = term;
+      _brushedKwic = kwic;
+    });
+  }
+
+  void _clearBrush() => setState(() {
+    _brushedTerm = null;
+    _brushedKwic = null;
+  });
 
   Future<void> _computeKeyness(Shelf shelf, String refSpec) async {
     setState(() {
@@ -553,6 +580,42 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     ),
                 ],
               ] else ...[
+                if (_ocrWarning.hasWarning) ...[
+                  Container(
+                    key: const ValueKey('stats-ocr-warning'),
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.45),
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.error.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          size: 18,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _ocrWarning.message,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: Theme.of(context).colorScheme.onErrorContainer),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (_brushedTerm case final term?) ...[
+                  _buildBrushPanel(context, info, term),
+                  const SizedBox(height: 12),
+                ],
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
@@ -701,7 +764,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   if (_showCa && _ca != null && _ca!.rowCoords.length >= 2) ...[
                     const SizedBox(height: 16),
-                    _CaScatterCard(ca: _ca!),
+                    _CaScatterCard(ca: _ca!, selectedTerm: _brushedTerm, onSelectTerm: _brushTerm),
                   ],
                 ],
                 if (others.isNotEmpty) ...[
@@ -812,7 +875,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ],
                 if (_showWordCloud && _frequent.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  _WordCloudCard(words: _frequent.take(36).toList(), info: info, onTap: _search),
+                  _WordCloudCard(words: _frequent.take(36).toList(), info: info, onTap: _brushTerm),
                 ],
                 if (_showVocabGrowth && _vocabGrowth != null) ...[
                   const SizedBox(height: 12),
@@ -847,6 +910,100 @@ class _StatisticsPageState extends State<StatisticsPage> {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBrushPanel(BuildContext context, PackInfo info, String term) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final kwic = _brushedKwic;
+    return Card(
+      key: const ValueKey('visual-brush-panel'),
+      color: colors.primaryContainer.withValues(alpha: 0.25),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Icon(Icons.brush_outlined, size: 18, color: colors.primary),
+                Text(
+                  'Brushed: $term',
+                  style: theme.textTheme.titleSmall?.copyWith(color: colors.primary),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.hub_outlined, size: 16),
+                  label: const Text('Word Sketch'),
+                  onPressed: () => unawaited(
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => WordSketchPage(pack: _pack, initialWord: term),
+                      ),
+                    ),
+                  ),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.show_chart, size: 16),
+                  label: const Text('Trends'),
+                  onPressed: () => setState(() {
+                    _trendsController.text = term;
+                    _showTrends = true;
+                    _computeTrends();
+                  }),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.search, size: 16),
+                  label: const Text('Full search'),
+                  onPressed: () => _search(term),
+                ),
+                IconButton(
+                  tooltip: 'Clear brush',
+                  icon: const Icon(Icons.close, size: 18),
+                  onPressed: _clearBrush,
+                ),
+              ],
+            ),
+            if (kwic != null && kwic.lines.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                'GDEX KWIC (${kwic.totalHits} total · tap any line to open in Reader):',
+                style: theme.textTheme.labelSmall,
+              ),
+              const SizedBox(height: 4),
+              for (final line in kwic.lines.take(5))
+                InkWell(
+                  onTap: () => unawaited(openReader(context, _pack.info.id, ref: line.ref)),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Text.rich(
+                      TextSpan(
+                        style: theme.textTheme.bodySmall,
+                        children: [
+                          TextSpan(
+                            text: '${line.ref}  ',
+                            style: TextStyle(color: colors.onSurfaceVariant),
+                          ),
+                          TextSpan(text: '${line.leftTokens.join(' ')} '),
+                          TextSpan(
+                            text: line.nodeTokens.join(' '),
+                            style: TextStyle(fontWeight: FontWeight.w700, color: colors.primary),
+                          ),
+                          TextSpan(text: ' ${line.rightTokens.join(' ')}'),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+            ],
+          ],
         ),
       ),
     );
@@ -960,7 +1117,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               else
                 for (final item in res.items.take(15))
                   InkWell(
-                    onTap: () => _search(item.term),
+                    onTap: () => _brushTerm(item.term),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
@@ -1297,9 +1454,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
 }
 
 class _CaScatterCard extends StatelessWidget {
-  const _CaScatterCard({required this.ca});
+  const _CaScatterCard({required this.ca, this.selectedTerm, this.onSelectTerm});
 
   final CorrespondenceAnalysisResult ca;
+  final String? selectedTerm;
+  final ValueChanged<String>? onSelectTerm;
 
   @override
   Widget build(BuildContext context) {
@@ -1331,6 +1490,26 @@ class _CaScatterCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (onSelectTerm != null && ca.colCoords.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Brush CA terms (links to GDEX KWIC, Word Sketch, Trends & Reader):',
+                style: theme.textTheme.labelSmall,
+              ),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final term in ca.colCoords.keys.take(18))
+                    ChoiceChip(
+                      label: Text(term),
+                      selected: selectedTerm == term,
+                      onSelected: (_) => onSelectTerm!(term),
+                    ),
+                ],
+              ),
+            ],
           ],
         ),
       ),

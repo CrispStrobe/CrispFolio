@@ -1401,6 +1401,8 @@ void main() {
       'doc': {'text': 'gnt'},
       'overlays': {'text': 'gnt'},
       'apparatus': {'text': 'apparatus'},
+      'appendix': {'text': 'gnt', 'format': 'markdown'},
+      'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

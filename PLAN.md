@@ -161,22 +161,17 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 - [ ] **DH-07** Qualify distilled CrispNLP models for Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German and Middle French against held-out treebanks. Defer Old Church Slavonic.
 - [ ] **GRAPH-08** Measure lazy graph paging and memory use on physical iOS and Android devices, including a large pack with attached layers.
 
-### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-40`, `DH-42`–`DH-44`)
+### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-40`)
 
-Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch Engine / AntConc / CWB-CQP / Stanza·UDPipe·COMBO / R `quanteda`·`stylo`), unattributed citation & text-reuse detection (Passim / Text-PAIR / TRACER / Tesserae / cross-lingual paraphrase embeddings), and reproducible scripted workflows. *(Wave 8 `DH-33`–`DH-37`, `DH-38` Full CQP NFA Query Extensions, and Wave 9 `DH-39` & `DH-41` — declarative Word Sketch grammars/GDEX/diachronic sketches, non-destructive `.folio-layer` NLP overlays & KWIC thinning/breakdown/coding — completed and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).)*
+Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch Engine / AntConc / CWB-CQP / Stanza·UDPipe·COMBO / R `quanteda`·`stylo`), unattributed citation & text-reuse detection (Passim / Text-PAIR / TRACER / Tesserae / cross-lingual paraphrase embeddings), and reproducible scripted workflows. *(Wave 8 `DH-33`–`DH-37`, `DH-38` Full CQP NFA Query Extensions, Wave 9 `DH-39` & `DH-41`, and Wave 10 `DH-42`–`DH-44` — Passim multi-sequence cluster consensus alignment & guarded AI triage, local loopback `folio serve-data` R/Python bridge & Zenodo-ready Methods Appendix, cross-linked visual brushing, OCR uncertainty warnings & hexameter/arūḍ prosody CQL overlays — completed and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).)*
 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| **DH-42** | In progress | Passim multi-sequence cluster alignment, overlap-density community clustering, chronological ordering & guarded AI triage (`forbidsAiDocumentation`) | `packages/folio_core/lib/src/text_reuse.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/reuse_page.dart`, tests |
-| **DH-43** | In progress | Loopback-only `folio serve-data` R/Python live data bridge (`crispfolio.R`/`crispfolio.py`) & Zenodo-ready Methods Appendix exporter (`folio appendix` / GUI) | `packages/folio_core/lib/src/methods_appendix.dart`, `packages/folio_tools/lib/src/data_server_io.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `packages/folio_tools/lib/src/cli.dart`, `app/lib/pages/console_page.dart`, `app/lib/pages/statistics_page.dart`, tests |
-| **DH-44** | In progress | Cross-linked visual brushing (CA/keywords → Word Sketch/KWIC/Reader), OCR-share uncertainty warnings, & hexameter/arūḍ prosody `.folio-layer` CQL overlays | `packages/folio_core/lib/src/textometry.dart`, `packages/folio_core/lib/src/scansion.dart`, `packages/folio_core/lib/src/arabic_arud.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart`, `app/lib/pages/reuse_page.dart`, tests |
+| *(none currently claimed — open lane below)* | — | — | — |
 
 #### Open Lanes
 - [ ] **DH-40 (P1) Persistent Multi-Pack Sidecar Indexes & Background Worker Execution:** Add incremental disk/mmap sidecar indexes (`.folio-cidx` inverted postings with decomposed UD `feat.*` columns, `.folio-ridx` character & word winnowing shingles, `.folio-ann` HNSW vectors) managed by `LibraryIndexManager`; move heavy DH computations off the Flutter UI thread into `worker.dart` with streaming progress and cancellation.
-- [ ] **DH-42 (P2) Passim Multi-Sequence Cluster Alignment, Common-Source Disambiguation & LLM Triage:** Replace union-find single-linkage clustering with overlap-density / community clustering, render Passim-style multi-sequence consensus alignment across all cluster witnesses ordered chronologically, and wire optional AI verification of paraphrase/cross-lingual candidates behind explicit user opt-in and `forbidsAiDocumentation` guards.
-- [ ] **DH-43 (P2) Desktop R / Python Live Data Bridge & Reproducible Methods Appendix:** Add local-only `folio serve-data` loopback/socket endpoint + thin R/Python helper modules, plus a one-click Zenodo-ready **Methods Appendix** exporter (pack SHA-256s, licences, `.folio` script, recipes, SVGs, CSVs).
-- [ ] **DH-44 (P2) Cross-Linked Visual Brushing, OCR Uncertainty Warnings & Prosody-Layer CQL:** Link CA scatter → keywords → Word Sketch → GDEX KWIC → Reader/facsimile; display OCR-share sensitivity warnings when subcorpora include provisional OCR; expose hexameter (`folio metre`) and Arabic *arūḍ* (`folio arud`) prosody positions as queryable CQL/`CorpusGraph` layers.
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
