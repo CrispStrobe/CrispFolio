@@ -131,3 +131,4 @@ export 'src/phylogeny.dart';
 export 'src/critical_edition.dart';
 export 'src/arabic_names.dart';
 export 'src/search_export.dart';
+export 'src/variant_passage_researcher.dart';

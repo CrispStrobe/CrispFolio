@@ -1355,6 +1355,7 @@ void main() {
       'scopes': {'action': 'list'},
       'arabic-names': {'nasab': 'ibn Rushd'},
       'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
+      'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3563,6 +3564,47 @@ void main() {
       expect(xlsxRes['truncated'], isFalse);
       final bytes = base64Decode(xlsxRes['xlsxBase64']! as String);
       expect(bytes.sublist(0, 4), [0x50, 0x4B, 0x03, 0x04]);
+    },
+  );
+
+  test(
+    'CAT-10 variant-passages CLI/MCP ranks synonym/clitic retrieval candidates with exact spans and non-dependence notice',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ghazali-var-cli',
+                title: 'Tahafut al-Falasifa',
+                author: 'Al-Ghazali',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('4.2')
+            ..token('الضروري', after: ' ')
+            ..token('بالوجود', after: ' ')
+            ..token('واحد', after: ' ')
+            ..token('بذاته', after: '');
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'variant-passages');
+      expect(cmd.tool, 'research_variant_passages');
+
+      final res = await cmd(lib, {
+        'text': 'all',
+        'required': 'واجب|ضروري;وجود',
+        'optional': 'واحد;شريك',
+        'min_coverage': 50,
+        'window': 10,
+      });
+      final hits = (res['candidates']! as List).cast<Json>();
+      expect(hits, hasLength(1));
+      expect(hits.single['editionId'], 'ghazali-var-cli');
+      expect(hits.single['ref'], '4.2');
+      expect(hits.single['status'], 'candidate');
+      expect(cmd.show(res), contains('not a proven textual variant'));
     },
   );
 }
