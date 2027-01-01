@@ -47,6 +47,7 @@ def run(root, scans, size, device):
         meta, files = prepare(root, scan)
         dest = out / f'{scan:05d}.json'
         pins = dict(witness=BOOK, scan=scan, canvas=meta['canvas'], image_url=meta['url'],
+                    local_image=meta['supplied'],
                     source_url=f'https://gallica.bnf.fr/{ARK}/f{scan}.item',
                     image_sha256=meta['sha256'], model_sha256=digest, model_revision=MODELS[size],
                     model_name=f'Kraken PP-OCRv6 {size}', layout_mode='adaptive',

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 from urllib.error import HTTPError
@@ -53,21 +54,41 @@ def acquire(root, scans):
         url = service.rstrip('/') + '/full/max/0/default.jpg'
         out = folder / f'{scan:05d}.jpg'
         meta = out.with_suffix('.json')
+        highres = f'https://gallica.bnf.fr/{ARK}/f{scan}.highres'
+        supplied = root / 'supplied' / out.name
+        if os.environ.get('DUX_GALLICA_JPEG') == '1' and not supplied.exists() and not out.exists():
+            url = highres
         if not out.exists():
             time.sleep(3)
             tmp = out.with_suffix('.part')
-            tmp.write_bytes(get(url))
+            if supplied.exists():
+                url = highres
+                tmp.write_bytes(supplied.read_bytes())
+            else:
+                try:
+                    tmp.write_bytes(get(url))
+                except (HTTPError, TimeoutError) as exc:
+                    if url == highres or (isinstance(exc, HTTPError) and exc.code not in (502, 503, 504)):
+                        raise
+                    print('IIIF gateway unavailable, trying Gallica JPEG', flush=True)
+                    url = highres
+                    tmp.write_bytes(get(url))
             with Image.open(tmp) as im:
                 im.verify()
             tmp.replace(out)
             time.sleep(out.stat().st_size / 180000)
         elif not meta.exists():
             raise ValueError(f'Unverified cached image {out}')
+        if meta.exists() and json.loads(meta.read_bytes())['url'] == highres:
+            url = highres
+        if supplied.exists() and supplied.read_bytes() != out.read_bytes():
+            raise ValueError(f'Local scan differs from cache {scan}')
         with Image.open(out) as im:
             im.load()
             if im.format != 'JPEG' or min(im.size) < 600:
                 raise ValueError(f'Check image {scan}')
             record = dict(scan=scan, canvas=canvas['id'], url=url, size=im.size,
+                          supplied=supplied.exists(),
                           sha256=hashlib.sha256(out.read_bytes()).hexdigest())
         if meta.exists() and json.loads(meta.read_bytes()) != json.loads(json.dumps(record)):
             raise ValueError(f'Changed canvas {scan}')
