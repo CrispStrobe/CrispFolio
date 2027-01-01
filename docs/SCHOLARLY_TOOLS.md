@@ -59,11 +59,12 @@ folio terms --glossary=custom_terms.tsv --format=json     # merge a custom TSV/J
 
 ## 2. Canonical Scholarly Identity (`SCH-04`)
 
-Four-level stable identifiers (`author:<slug> → work:<author>/<work> → translation:<...> → edition`) unify **54 reviewed canonical authors and 77 canonical works** across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, English, German, and French (including Porphyry, Plotinus, Proclus, Pseudo-Dionysius, Bar Hebraeus, al-Kindī, al-Fārābī, Ibn Sīnā, al-Ġazālī, Ibn Gabirol, Ibn Ṭufayl, Ibn Rušd, Suhrawardī, Ibn ʿArabī, Ibn Khaldūn, Mullā Ṣadrā, Saadia Gaon, Judah Halevi, Maimonides, Gersonides, Hasdai Crescas, Augustine, Boethius, Anselm, Aquinas, Bonaventure, Scotus, Ockham, Meister Eckhart, Nicholas of Cusa, Nāgārjuna, Dharmakīrti, Śaṅkara, Descartes, Spinoza, Leibniz, Kant, and Hegel) while strictly refusing to auto-merge ambiguous bare short names (`Gregory`, `John`, `Dionysius`, `Nicholas`, `Ibn Ezra`, `Ibn Tibbon`, etc.).
+Four-level stable identifiers (`author:<slug> → work:<author>/<work> → translation:<...> → edition`) unify **68 reviewed canonical authors and 101 canonical works** across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, Danish, English, German, and French (including Plato’s *Sophist*/*Phaedrus*/*Meno*, Aristotle’s *Poetics*/*Rhetoric*/*Topics*/*De caelo*/*De generatione et corruptione*, Porphyry, Plotinus, Proclus, Pseudo-Dionysius, Origen, Bar Hebraeus, al-Kindī, al-Fārābī, Ibn Sīnā’s *Shifāʾ*/*Najāt*/*Ishārāt*, al-Ġazālī, Ibn Gabirol, Ibn Ṭufayl, Ibn Rušd, Suhrawardī, Ibn ʿArabī, Ibn Khaldūn, Mullā Ṣadrā, Saadia Gaon, Judah Halevi, Maimonides’s *Guide*/*Mishneh Torah*/*Millot ha-Higgayon*, Gersonides, Hasdai Crescas, Augustine, Boethius, Anselm, Aquinas, Bonaventure, Scotus, Ockham, Meister Eckhart, Nicholas of Cusa, Nāgārjuna, Dharmakīrti, Śaṅkara, Descartes, Hobbes, Pascal, Spinoza, Locke, Leibniz’s *Monadologie*/*Théodicée*, Hume, Rousseau, Kant’s three *Critiques* & *Grundlegung*, Hegel’s *Phänomenologie* & *Wissenschaft der Logik*, Schopenhauer, Kierkegaard, and Nietzsche) while strictly refusing to auto-merge ambiguous bare short names (`Gregory`, `John`, `Dionysius`, `Nicholas`, `Ibn Ezra`, `Ibn Tibbon`, etc.).
 
 ```sh
 folio identity "Moreh Nevukhim"
 folio identity "ܐܝܣܐܓܘܓܐ"
+folio identity "מלות ההגיון"
 folio identity "Maimonides"
 ```
 
@@ -128,7 +129,7 @@ folio witness <text>
 
 ## 8. Translation & Reception Graph (`SCH-10` × `SCH-03`)
 
-Maintains **62 reviewed, citable translation, commentary, abridgement, refutation, and reception links** anchored to canonical `SCH-04` `work:` IDs across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Latin, Sanskrit, German, and French traditions — including Porphyry’s *Isagoge* (`grc → syc → ar → he → la`), Plotinus/Proclus/Pseudo-Dionysius → al-Kindī/Aquinas/Cusanus, Avicenna → Bar Hebraeus (Syriac), Suhrawardī → Mullā Ṣadrā, Maimonides → Gersonides → Crescas → Spinoza, Anselm → Descartes → Kant, and Nāgārjuna → Śaṅkara.
+Maintains **72 reviewed, citable translation, commentary, abridgement, refutation, and reception links** anchored to canonical `SCH-04` `work:` IDs across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Latin, Sanskrit, German, and French traditions — including Porphyry’s *Isagoge* (`grc → syc → ar → he → la`), Aristotle’s *Poetics*/*Rhetoric*/*De caelo*/*De generatione et corruptione* (`grc → syc → ar → la`), Plato’s *Sophist* → Plotinus’s *Enneads*, Plotinus/Proclus/Pseudo-Dionysius → al-Kindī/Aquinas/Cusanus, Avicenna → Bar Hebraeus (Syriac), Suhrawardī → Mullā Ṣadrā, Maimonides’s *Guide* & *Millot ha-Higgayon* → Moses ibn Tibbon / Gersonides → Crescas → Spinoza, Anselm → Descartes → Leibniz’s *Théodicée* → Kant → Hegel’s *Wissenschaft der Logik*, and Nāgārjuna → Śaṅkara.
 
 `ReceptionGraph.traceTerminology` bridges any work’s multi-hop reception chain directly into the `SCH-03` Philosophical Terminology Registry — available via `folio reception --terms` and directly inside `WorkPage` / `AuthorsPage` as clickable concept chips showing how philosophical terms travel across every language hop (`grc → syc → ar → jrb → he → la → fr`).
 

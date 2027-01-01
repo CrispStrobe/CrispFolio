@@ -1745,6 +1745,36 @@ final List<Command> _studyCommands = [
       return lines.isEmpty ? 'No matching dossier.' : lines.join('\n');
     },
   ),
+  Command(
+    'reconcile-corpus',
+    'reconcile_arabic_corpus',
+    'Reconciles an external corpus JSON manifest against installed packs with exact and '
+        'normalized work overlap, independent text/annotation/metadata licence checks (marking '
+        'CC-BY-SA annotations and CC-BY-NC-SA OpenITI texts as Tier B only), discovery-only '
+        'reference blocking (never treating kashshaf.com or author death as an ingestion grant), '
+        'and formula-safe TSV/JSON reporting (CAT-11).',
+    const [
+      Param(
+        'manifest_json',
+        'JSON array of external candidate objects (id, sourceName, sourceId, author, title, '
+            'language, textLicence, annotationLicence, metadataLicence, attribution, sourceVersion, '
+            'sha256, discoveryReferenceOnly, authorDeathYear)',
+        required: true,
+      ),
+      Param('for_store', 'yes: enforce strict Tier A store-build eligibility', fallback: 'no'),
+      Param('format', 'json (default) or tsv', fallback: 'json'),
+    ],
+    _reconcileCorpus,
+    (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      final s = r['summary']! as Json;
+      return 'Reconciled ${s['totalCandidates']} candidate(s) against ${r['heldCount']} held pack(s): '
+          '${s['exactOverlaps']} exact, ${s['normalizedOverlaps']} normalized work overlap, '
+          '${s['newCandidates']} new, ${s['discoveryReferences']} discovery-only, '
+          '${s['rightsBlocked']} rights-blocked '
+          '(Tier A: ${s['tierAEligible']}, Tier B: ${s['tierBOnly']}).';
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -3018,4 +3048,137 @@ Future<Json> _dossier(Library library, Json a) async {
     if (editionDossier != null) 'editionDossier': editionDossier.toJson(),
     if (authorDossier != null) 'authorDossier': authorDossier.toJson(),
   };
+}
+
+Future<Json> _reconcileCorpus(Library library, Json a) async {
+  final rawJson = (a['manifest_json'] as String? ?? '').trim();
+  if (rawJson.isEmpty) {
+    throw UserError('Specify "manifest_json" with a JSON array of candidate records.');
+  }
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(rawJson);
+  } on FormatException catch (e) {
+    throw UserError('Invalid manifest_json: ${e.message}');
+  }
+  if (decoded is! List) {
+    throw UserError('manifest_json must be a JSON array of candidate objects.');
+  }
+
+  final forStoreRaw = (a['for_store'] as String? ?? 'no').trim().toLowerCase();
+  if (!const {'yes', 'no'}.contains(forStoreRaw)) {
+    throw UserError('Unknown for_store "$forStoreRaw": use yes or no');
+  }
+  final forStore = forStoreRaw == 'yes' || isMcpStoreMode();
+
+  final format = (a['format'] as String? ?? 'json').trim().toLowerCase();
+  if (!const {'json', 'tsv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use json or tsv');
+  }
+
+  String? str(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is String) {
+      final t = v.trim();
+      return t.isEmpty ? null : t;
+    }
+    return null;
+  }
+
+  bool? flag(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is bool) return v;
+    if (v is String) {
+      final lower = v.trim().toLowerCase();
+      if (lower == 'true' || lower == 'yes') return true;
+      if (lower == 'false' || lower == 'no') return false;
+    }
+    return null;
+  }
+
+  int? whole(Map<String, Object?> m, String aKey, [String? bKey]) {
+    final v = m[aKey] ?? (bKey != null ? m[bKey] : null);
+    if (v is int) return v;
+    if (v is num) return v.toInt();
+    if (v is String) return int.tryParse(v.trim());
+    return null;
+  }
+
+  final candidates = <CorpusCandidateRecord>[];
+  for (var i = 0; i < decoded.length; i++) {
+    final item = decoded[i];
+    if (item is! Map) {
+      throw UserError('manifest_json[$i] must be a JSON object.');
+    }
+    final map = Map<String, Object?>.from(item);
+    final rightsMap = map['rights'] is Map ? Map<String, Object?>.from(map['rights']! as Map) : map;
+    final id = str(map, 'id') ?? 'candidate-${i + 1}';
+    final sourceName = str(map, 'sourceName', 'source_name') ?? 'external';
+    final title = str(map, 'title');
+    if (title == null) {
+      throw UserError('manifest_json[$i] is missing required "title".');
+    }
+    final language = str(map, 'language') ?? 'ar';
+    final kindRaw = (str(map, 'kind') ?? 'original').toLowerCase();
+    final kind =
+        CorpusWitnessKind.values.where((k) => k.name.toLowerCase() == kindRaw).firstOrNull ??
+        CorpusWitnessKind.original;
+    final compRaw = (str(map, 'completeness') ?? 'unknown').toLowerCase();
+    final completeness =
+        CorpusCompleteness.values.where((c) => c.name.toLowerCase() == compRaw).firstOrNull ??
+        CorpusCompleteness.unknown;
+
+    candidates.add(
+      CorpusCandidateRecord(
+        id: id,
+        sourceName: sourceName,
+        title: title,
+        language: language,
+        author: str(map, 'author'),
+        sourceId: str(map, 'sourceId', 'source_id'),
+        url: str(map, 'url'),
+        kind: kind,
+        completeness: completeness,
+        qualityNote: str(map, 'qualityNote', 'quality_note') ?? '',
+        rights: CorpusRightsAudit(
+          textLicence: str(rightsMap, 'textLicence', 'text_licence'),
+          annotationLicence: str(rightsMap, 'annotationLicence', 'annotation_licence'),
+          metadataLicence: str(rightsMap, 'metadataLicence', 'metadata_licence'),
+          attribution: str(rightsMap, 'attribution') ?? '',
+          sourceVersion: str(rightsMap, 'sourceVersion', 'source_version') ?? '',
+          sha256: str(rightsMap, 'sha256') ?? str(map, 'sha256'),
+          authorDeathYear: whole(rightsMap, 'authorDeathYear', 'author_death_year'),
+          discoveryReferenceOnly:
+              flag(rightsMap, 'discoveryReferenceOnly', 'discovery_reference_only') ?? false,
+          hasIndependentEditionClearance:
+              flag(
+                rightsMap,
+                'hasIndependentEditionClearance',
+                'has_independent_edition_clearance',
+              ) ??
+              true,
+        ),
+      ),
+    );
+  }
+
+  final held = <CorpusHeldRecord>[
+    for (final info in _permittedPacks(library))
+      CorpusHeldRecord(
+        id: info.id,
+        inventory: 'installed',
+        title: info.title,
+        language: info.language,
+        author: info.author,
+        sourceId: extractVerifiedSourceIds(info).firstOrNull?.value,
+        url: _isLocalFilesystemPath(info.source) ? null : info.source,
+        sha256: (info.revision?.startsWith('sha256:') ?? false)
+            ? info.revision!.substring(7)
+            : null,
+        licence: info.licence.id,
+      ),
+  ];
+
+  final report = reconcileCorpusManifest(candidates, held, forStore: forStore);
+  return {...report.toJson(), if (format == 'tsv') 'tsv': report.exportTsv()};
 }
