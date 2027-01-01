@@ -1429,6 +1429,8 @@ void main() {
       'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
       'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
       'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
+      'topic-model': {'text': 'gnt,gnt-de', 'topics': 2, 'iterations': 15},
+      'authorship': {'mode': 'zeta', 'target': 'gnt', 'candidates': 'gnt-de', 'slice_tokens': 10},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

@@ -123,7 +123,6 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
 | `limit` | integer | no | `25` | Maximum matches per edition (1–500) |
 | `format` | string | no | `"text"` | `"text"`, `"tsv"`, or `"json"` |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
-| `features` | string | no | *(none)* | Optional comma-separated feature names to project onto every matched node (and add as TSV columns) |
 
 **Example JSON-RPC tool call:**
 
@@ -137,7 +136,6 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
     "arguments": {
       "text": "n1904",
       "query": "v:verse\nc:clause discontinuous=true\n  w:word sp=verb tense=aorist\nc <> v",
-      "features": "typ,lemma,tense,voice,mood",
       "count_only": "no",
       "limit": 10
     }
@@ -157,7 +155,6 @@ Returns full details for a single zero-based node ID (including `prev`/`next` si
 | `limit` | integer | no | `50` | Maximum nodes to return when inspecting by `ref` (1–500) |
 | `context` | string | no | `"yes"` | `"yes"` to include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
-| `features` | string | no | *(all features)* | Optional comma-separated feature names to project instead of returning every feature |
 
 ### `traverse_graph`
 Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named edges from a starting node.
@@ -171,7 +168,6 @@ Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named e
 | `type` | string | no | *(all)* | Optional target node-type filter (defaults to same type for `next`/`prev`) |
 | `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
 | `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
-| `features` | string | no | *(none)* | Optional comma-separated feature names to include on each returned neighbor node |
 
 ### `aggregate_graph`
 Computes exact 1D frequency tables or 2D cross-tabulation matrices over `GraphQuery` matches without transferring every match over the wire.
@@ -241,10 +237,10 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 
 ## 7. Other Tool Families
 
-Beyond Corpus Graph tools, `folio mcp` exposes the full **132-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
+Beyond Corpus Graph tools, `folio mcp` exposes the full **134-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
 
 - **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `read_interlinear`, `manage_standoff_alignments`, `read_commentary`, `find_works`, `browse_corpus`, `author_edition_dossier`, `format_citation`
-- **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `extract_tei_elements`, `tei_cooccurrence_network`, `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_cluster`, `corpus_rolling_stylometry`, `word_trends`, `corpus_diachronic`, `corpus_text_reuse`, `evaluate_text_reuse`, `adjudicate_annotations`, `corpus_intertext_network`, `suggest_research_hypotheses`, `corpus_citation_graph`, `search_by_meaning`
+- **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `extract_tei_elements`, `tei_cooccurrence_network`, `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_cluster`, `corpus_rolling_stylometry`, `corpus_topic_model`, `corpus_authorship`, `word_trends`, `corpus_diachronic`, `corpus_text_reuse`, `evaluate_text_reuse`, `adjudicate_annotations`, `corpus_intertext_network`, `suggest_research_hypotheses`, `corpus_citation_graph`, `search_by_meaning`
 - **Reproducible Studies, Benchmarks, Background Jobs, Notebooks, Sidecar Indexes & Prosody:** `corpus_research` (versioned JSON study recipes & verification checks), `run_study_benchmark` (reproducible benchmark suite with expected-vs-observed parity, Wilson 95% CIs, split hygiene & timings), `manage_study_jobs` (checkpointed background study jobs with shared IDs, cancellation, retry, resume & staleness invalidation), `research_notebook` (ordered narrative/command/passage notebooks with headless replay & sanitized public bundles), `manage_corpus_indexes` (persistent `.folio-cidx` / `.folio-ridx` / `.folio-ann` sidecars), `methods_appendix` (Zenodo-ready methods bundles), `prosody_overlay` (hexameter & Arabic *arūḍ* overlays)
 - **Lexicons & Philosophical Terminology:** `look_up_lexicon`, `search_lexicon_lemmas`, `search_lexicon_senses`, `look_up_compact_lexicon`, `historical_dictionary`, `terminology_concordance`, `trace_reception`, `scholarly_identity`, `search_arabic_names`
 - **Textual Criticism & Publishing:** `critical_apparatus`, `edit_critical_apparatus`, `collate_witnesses`, `collate_multiple_witnesses`, `witness_stemma`, `stemma_diagnostics`, `witness_family`, `reconcile_shelfmarks`, `diplomatic_sync`, `publish_critical_edition`
