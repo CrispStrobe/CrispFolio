@@ -1406,6 +1406,13 @@ void main() {
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
       'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
       'lexicon-search': {'query': 'ἀρχ*'},
+      'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},
+      'rolling-style': {'target': 'gnt', 'references': 'gnt-de', 'window': 10, 'step': 10},
+      'eval-reuse': {
+        'text': 'gnt,gnt-de',
+        'gold': 'gnt,JHN 1:1,gnt-de,JHN 1:1',
+        'mode': 'verbatim',
+      },
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

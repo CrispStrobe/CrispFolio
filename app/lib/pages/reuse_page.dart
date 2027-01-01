@@ -3,7 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart' show CancelledException, openMeaning;
+import 'package:folio_tools/folio_tools.dart'
+    show CancelledException, LibraryIndexManager, openMeaning;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/dh_worker.dart';
@@ -36,7 +37,7 @@ class _ReusePageState extends State<ReusePage> {
   ReuseMode _mode = ReuseMode.hybrid;
   ReuseFeature _feature = ReuseFeature.auto;
   int _minTokens = 4;
-  bool _showClusters = false;
+  int _viewTab = 0; // 0 = Matches, 1 = Clusters, 2 = Heatmap
   bool _working = false;
   Object? _error;
   DhBackgroundJob<DhReuseTaskResult>? _activeJob;
@@ -416,6 +417,12 @@ class _ReusePageState extends State<ReusePage> {
               onPressed: () => _copyCsv(shelf),
             ),
           IconButton(
+            key: const ValueKey('reuse-indexes-btn'),
+            tooltip: 'Corpus Sidecar Indexes (.folio-cidx / .folio-ridx)',
+            icon: const Icon(Icons.storage_outlined),
+            onPressed: () => unawaited(_showSidecarIndexDialog(context, shelf)),
+          ),
+          IconButton(
             tooltip: 'Copy recipe JSON',
             icon: const Icon(Icons.code),
             onPressed: () => _copyRecipe(shelf),
@@ -431,7 +438,7 @@ class _ReusePageState extends State<ReusePage> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
               Text(
-                'Detect verbatim, character-k-gram OCR-fuzzy, lemma-allusion, and cross-lingual semantic paraphrase reuse across texts; mask explicit citations and tag shared common sources.',
+                'Detect verbatim, character-k-gram OCR-fuzzy, Tesserae literary/conceptual allusions, and cross-lingual semantic paraphrase reuse across texts; mask explicit citations and tag shared common sources.',
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
@@ -448,7 +455,10 @@ class _ReusePageState extends State<ReusePage> {
                     avatar: const Icon(Icons.translate, size: 16),
                     label: const Text('All languages'),
                     selected:
-                        _crossLingual || _mode == ReuseMode.paraphrase || _mode == ReuseMode.all,
+                        _crossLingual ||
+                        _mode == ReuseMode.paraphrase ||
+                        _mode == ReuseMode.all ||
+                        _mode == ReuseMode.tesserae,
                     onSelected: (on) => setState(() => _crossLingual = on),
                   ),
                   FilterChip(
@@ -553,7 +563,9 @@ class _ReusePageState extends State<ReusePage> {
                         selected: _mode == m,
                         onSelected: (_) => setState(() {
                           _mode = m;
-                          if (m == ReuseMode.paraphrase || m == ReuseMode.all) {
+                          if (m == ReuseMode.paraphrase ||
+                              m == ReuseMode.all ||
+                              m == ReuseMode.tesserae) {
                             _crossLingual = true;
                           }
                         }),
@@ -662,13 +674,19 @@ class _ReusePageState extends State<ReusePage> {
                       ),
                       ChoiceChip(
                         label: Text('Matches (${_matches.length})'),
-                        selected: !_showClusters,
-                        onSelected: (_) => setState(() => _showClusters = false),
+                        selected: _viewTab == 0,
+                        onSelected: (_) => setState(() => _viewTab = 0),
                       ),
                       ChoiceChip(
                         label: Text('Clusters (${_clusters.length})'),
-                        selected: _showClusters,
-                        onSelected: (_) => setState(() => _showClusters = true),
+                        selected: _viewTab == 1,
+                        onSelected: (_) => setState(() => _viewTab = 1),
+                      ),
+                      ChoiceChip(
+                        key: const ValueKey('reuse-heatmap-tab'),
+                        label: const Text('Heatmap'),
+                        selected: _viewTab == 2,
+                        onSelected: (_) => setState(() => _viewTab = 2),
                       ),
                     ],
                   ),
@@ -679,7 +697,19 @@ class _ReusePageState extends State<ReusePage> {
                           ? 'Prepare semantic meaning indexes for at least two selected texts (Search by meaning) to detect paraphrases.'
                           : 'No shared passages found under this recipe.',
                     )
-                  else if (!_showClusters)
+                  else if (_viewTab == 2)
+                    _HeatmapCard(
+                      heatmap: buildReuseHeatmap(_matches),
+                      onCopySvg: (svg) {
+                        unawaited(Clipboard.setData(ClipboardData(text: svg)));
+                        shelf.notices.say('Copied intertextual reuse heatmap SVG');
+                      },
+                      onCopyCsv: (csv) {
+                        unawaited(Clipboard.setData(ClipboardData(text: csv)));
+                        shelf.notices.say('Copied intertextual reuse heatmap CSV');
+                      },
+                    )
+                  else if (_viewTab == 0)
                     for (final m in _matches)
                       Card(
                         margin: const EdgeInsets.only(bottom: 10),
@@ -901,6 +931,13 @@ class _ReusePageState extends State<ReusePage> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _showSidecarIndexDialog(BuildContext context, Shelf shelf) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => _SidecarIndexDialog(shelf: shelf),
     );
   }
 }
@@ -1187,6 +1224,324 @@ class _ClusterConsensusView extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _HeatmapCard extends StatelessWidget {
+  const _HeatmapCard({required this.heatmap, required this.onCopySvg, required this.onCopyCsv});
+
+  final ReuseHeatmap heatmap;
+  final ValueChanged<String> onCopySvg;
+  final ValueChanged<String> onCopyCsv;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    if (heatmap.rows.isEmpty || heatmap.columns.isEmpty) {
+      return const Message('No section overlaps to plot.');
+    }
+    return Card(
+      key: const ValueKey('reuse-heatmap-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Intertextual Borrowing Heatmap (${heatmap.rows.length} × ${heatmap.columns.length} sections)',
+                  style: theme.textTheme.titleSmall,
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.image_outlined, size: 16),
+                  label: const Text('Copy Heatmap SVG'),
+                  onPressed: () => onCopySvg(heatmap.toSvg()),
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.table_chart_outlined, size: 16),
+                  label: const Text('Copy Heatmap CSV'),
+                  onPressed: () => onCopyCsv(heatmap.toCsv()),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: DataTable(
+                columnSpacing: 12,
+                dataRowMinHeight: 32,
+                dataRowMaxHeight: 36,
+                columns: [
+                  const DataColumn(label: Text('Source \\ Target')),
+                  for (final col in heatmap.columns.take(12))
+                    DataColumn(label: Text(col, overflow: TextOverflow.ellipsis)),
+                ],
+                rows: [
+                  for (final row in heatmap.rows.take(15))
+                    DataRow(
+                      cells: [
+                        DataCell(Text(row, style: theme.textTheme.labelSmall)),
+                        for (final col in heatmap.columns.take(12))
+                          () {
+                            final cell = heatmap.cellAt(row, col);
+                            final count = cell?.matchCount ?? 0;
+                            final alpha = heatmap.maxCount > 0
+                                ? (0.12 + 0.68 * (count / heatmap.maxCount)).clamp(0.0, 0.8)
+                                : 0.0;
+                            return DataCell(
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: count > 0
+                                      ? colors.primary.withValues(alpha: alpha)
+                                      : colors.surfaceContainerHighest.withValues(alpha: 0.3),
+                                  borderRadius: const BorderRadius.all(Radius.circular(4)),
+                                ),
+                                child: Text(
+                                  count > 0 ? '$count' : '·',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: count > 0 && alpha > 0.45
+                                        ? colors.onPrimary
+                                        : colors.onSurface,
+                                    fontWeight: count > 0 ? FontWeight.w600 : FontWeight.normal,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }(),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SidecarIndexDialog extends StatefulWidget {
+  const _SidecarIndexDialog({required this.shelf});
+
+  final Shelf shelf;
+
+  @override
+  State<_SidecarIndexDialog> createState() => _SidecarIndexDialogState();
+}
+
+class _SidecarIndexDialogState extends State<_SidecarIndexDialog> {
+  final TextEditingController _queryController = TextEditingController(
+    text: 'pos=VERB & feat.Voice=Pass',
+  );
+  Map<String, Object?>? _status;
+  List<String> _hits = const [];
+  String? _message;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_refresh());
+  }
+
+  @override
+  void dispose() {
+    _queryController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    final mgr = LibraryIndexManager(widget.shelf);
+    final st = await mgr.status();
+    if (mounted) setState(() => _status = st);
+  }
+
+  Future<void> _buildIndexes() async {
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      final packs = <Pack>[];
+      for (final item in widget.shelf.items) {
+        if (!isText(item.info)) continue;
+        packs.add(await widget.shelf.openTransient(item.info.id));
+      }
+      final mgr = LibraryIndexManager(widget.shelf);
+      final cidx = await mgr.buildCorpusIndex(packs);
+      final ridx = await mgr.buildReuseIndex(packs);
+      await _refresh();
+      if (mounted) {
+        setState(() {
+          _message =
+              'Built .folio-cidx (${cidx.stats.indexedPacks} indexed, ${cidx.stats.reusedPacks} reused) '
+              'and .folio-ridx (${ridx.stats.indexedPacks} indexed, ${ridx.stats.reusedPacks} reused).';
+        });
+      }
+    } catch (e) {
+      if (mounted) setState(() => _message = explain(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _runQuery() async {
+    final expr = _queryController.text.trim();
+    if (expr.isEmpty) return;
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      final mgr = LibraryIndexManager(widget.shelf);
+      var cidx = await mgr.openCorpusIndex();
+      final packs = <String, Pack>{};
+      for (final item in widget.shelf.items) {
+        if (!isText(item.info)) continue;
+        packs[item.info.id] = await widget.shelf.openTransient(item.info.id);
+      }
+      if (cidx == null) {
+        final built = await mgr.buildCorpusIndex(packs.values.toList());
+        cidx = built.index;
+        await _refresh();
+      }
+      final postings = cidx.parseAndQuery(expr, limit: 25);
+      final lines = <String>[];
+      for (final h in postings) {
+        final p = packs[h.packId];
+        final ref = p == null ? '' : p.refs[p.passageOf(h.token)];
+        final word = p == null ? '' : (p.layer('text')?.value(h.token) ?? '');
+        lines.add('${h.packId} $ref [tok ${h.token}]: $word');
+      }
+      if (mounted) {
+        setState(() {
+          _hits = lines;
+          _message = '${postings.length} hit(s) for "$expr"';
+        });
+      }
+    } catch (e) {
+      if (mounted) setState(() => _message = explain(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _clearIndexes() async {
+    setState(() => _busy = true);
+    try {
+      final mgr = LibraryIndexManager(widget.shelf);
+      final removed = await mgr.clear();
+      await _refresh();
+      if (mounted) {
+        setState(() {
+          _hits = const [];
+          _message = 'Cleared $removed sidecar index file(s).';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final files = ((_status?['files'] as List?) ?? const []).cast<Map<Object?, Object?>>();
+    final cidx = _status?['cidx'] as Map<Object?, Object?>?;
+    return AlertDialog(
+      key: const ValueKey('sidecar-index-dialog'),
+      title: const Text('Corpus Sidecar Indexes'),
+      content: SizedBox(
+        width: 520,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Incremental SHA-256 sidecars (.folio-cidx with decomposed UD feat.* columns and .folio-ridx winnowing shingles).',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 10),
+              if (files.isEmpty)
+                const Text('No sidecar indexes built yet.')
+              else ...[
+                Text(
+                  '${files.length} file(s) · ${_status?['total_bytes'] ?? 0} bytes',
+                  style: theme.textTheme.labelMedium,
+                ),
+                for (final f in files)
+                  Text('• ${f['name']} (${f['bytes']} B)', style: theme.textTheme.bodySmall),
+                if (cidx != null)
+                  Text(
+                    'Columns: ${((cidx['columns'] as List?) ?? const []).take(12).join(', ')}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+              ],
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  FilledButton.icon(
+                    key: const ValueKey('sidecar-build-btn'),
+                    onPressed: _busy ? null : _buildIndexes,
+                    icon: const Icon(Icons.build_outlined, size: 16),
+                    label: const Text('Build / Update'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _busy ? null : _clearIndexes,
+                    icon: const Icon(Icons.delete_outline, size: 16),
+                    label: const Text('Clear'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('sidecar-query-field'),
+                      controller: _queryController,
+                      decoration: const InputDecoration(
+                        labelText: 'Quick UD feat.* query',
+                        isDense: true,
+                      ),
+                      onSubmitted: (_) => unawaited(_runQuery()),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonal(
+                    key: const ValueKey('sidecar-query-btn'),
+                    onPressed: _busy ? null : _runQuery,
+                    child: const Text('Query'),
+                  ),
+                ],
+              ),
+              if (_busy) ...[const SizedBox(height: 8), const LinearProgressIndicator()],
+              if (_message case final msg?) ...[
+                const SizedBox(height: 8),
+                Text(msg, style: theme.textTheme.bodySmall),
+              ],
+              for (final line in _hits.take(12))
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Text(line, style: theme.textTheme.bodySmall),
+                ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+      ],
     );
   }
 }

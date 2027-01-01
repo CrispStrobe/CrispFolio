@@ -105,7 +105,7 @@ folio textometry scope:patristics --structure=quote --query='lemma:deus' --metri
 # Cumulative Vocabulary Growth Curve V(N), hapax V1(N), Heaps's Law (K, β) & Zipf α
 folio vocab-growth scope:patristics --steps=20 --format=csv > growth.csv
 
-# Multi-word frequency trajectories with Mann–Kendall τ and Spearman ρ trend tests
+# Multi-word frequency trajectories with Mann–Kendall τ, Spearman ρ, OLS slope/R², and Pettitt change-point shift
 folio trends aug deus,gratia,fides --segments=10
 
 # Contiguous n-grams and k-skip lexical bundles
@@ -113,6 +113,25 @@ folio ngrams scope:patristics --n=3 --skip=1 --min_freq=3 --format=csv > bundles
 
 # Burrows's Delta authorship attribution (cosine, classic, or quadratic) + Newick tree
 folio stylometry scope:patristics --target=aug --metric=cosine --mfw=100 --format=newick
+```
+
+### PCA, Document Clustering & Rolling Stylometry (`folio cluster`, `folio rolling-style`)
+Run multivariate modeling directly on any corpus Document-Feature Matrix without leaving CrispFolio:
+
+| Command | Key Parameters | What It Computes |
+|---|---|---|
+| `folio cluster` | `text*`, `--method=ward\|average\|complete\|kmeans\|pca`, `--k=3`, `--unit=auto`, `--weighting=tfidf`, `--by_part=no`, `--max_features=250`, `--seed=42`, `--format=text\|json\|csv\|newick` | Principal Component Analysis (coordinates, explained variance %, top positive/negative feature loadings), K-Means++ or hierarchical clustering (`ward`, `average`, `complete`), Silhouette quality score, distinctive features per cluster, and Newick dendrogram |
+| `folio rolling-style` | `target*`, `--references*`, `--window=500`, `--step=250`, `--mfw=100`, `--metric=cosine\|classic\|quadratic`, `--format=text\|json\|csv` | R `stylo`-style sliding-window authorship attribution across a long target text, reporting per-window closest reference, runner-up margin, attribution share %, and detected stylistic/authorship shift breakpoints |
+
+```sh
+# Hierarchical Ward clustering + Silhouette score + Newick dendrogram
+folio cluster scope:patristics --method=ward --k=3 --weighting=tfidf --format=newick
+
+# PCA coordinates & feature loadings for plotting
+folio cluster scope:patristics --method=pca --format=csv > pca_coords.csv
+
+# Sliding-window rolling attribution to detect composite sections or interpolations
+folio rolling-style pseudo_aristotle --references=aristotle,alexander,proclus --window=400 --step=200 --format=csv > rolling.csv
 ```
 
 ### Document-Feature Matrix & R / Python Export (`folio matrix`)
@@ -136,13 +155,13 @@ folio matrix scope:patristics --queries='[pos="VERB" & morph="*Pass*"];in:quote 
 ```
 
 ### Using Statistics & Word Sketch in the Reader App
-Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart, **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **N-grams & bundles**, **Stylometry (Delta)** with Newick copy, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, or the **Workbench Console** (`</>`).
+Open **Statistics** from the main navigation to access all charts interactively: TTR/MATTR summary, TEI tag & 2D cross-tabulation explorer, **Correspondence Analysis** scatter plot, **Word trends** line chart (with OLS slope/$R^2$ and Pettitt change-point shift badges), **Keywords** table with interactive **Volcano plot**, **Document-Feature Matrix & R / Python Export** card, **PCA & Document Clustering** card (with clickable PC1 feature-loading chips that brush straight into KWIC), **N-grams & bundles**, **Stylometry (Delta)** with **Rolling Stylometry** window strip and Newick/CSV export, clickable **Word cloud**, **Vocabulary growth** chart, and visual **Dispersion barcode + sortable KWIC**. Use the top toolbar shortcuts to jump straight to **Word Sketch**, **Text reuse**, **Research recipes**, or the **Workbench Console** (`</>`).
 
 ---
 
-## 3. Text Reuse, Unattributed Citations & Citation Networks (`folio reuse`, `folio citation-graph`)
+## 3. Text Reuse, Unattributed Citations, Heatmaps & Evaluation (`folio reuse`, `folio eval-reuse`, `folio citation-graph`)
 
-Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions, and cross-lingual semantic paraphrases (across texts prepared with `folio prepare`). Overlap-density community clustering prevents single-linkage transitive drift across unrelated spans, orders cluster witnesses chronologically, and optionally produces Passim-style multi-sequence consensus alignments and licence-screened AI triage prompts.
+Find verbatim borrowings, OCR-noisy character-level matches, rare-word and **Tesserae** literary/conceptual allusions (distance-penalized inverse-frequency + phonetic trigram echo + cross-lingual philosophical concept bridge), and dense semantic paraphrases (across texts prepared with `folio prepare`). Overlap-density community clustering prevents single-linkage transitive drift across unrelated spans, orders cluster witnesses chronologically, and optionally produces Passim-style multi-sequence consensus alignments, section-by-section borrowing heatmaps (CSV/SVG), and licence-screened AI triage prompts.
 
 ### Parameters (`folio reuse` / MCP `corpus_text_reuse`)
 
@@ -150,7 +169,7 @@ Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions
 |---|---|---|
 | `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
 | `--against` | *(all pairs)* | Optional target text ID(s) to compare against |
-| `--mode` | `hybrid` | `verbatim`, `allusion`, `paraphrase`, `hybrid`, or `all` |
+| `--mode` | `hybrid` | `verbatim`, `allusion`, `tesserae` (distance-penalized rare-word + phonetic + concept-bridge), `paraphrase`, `hybrid`, or `all` |
 | `--feature` | `auto` | `auto`, `char` (OCR/clitic-resilient character $k$-grams), `surface`, `spelling`, `lemma`, or `domain` |
 | `--min_tokens` | `4` | Minimum aligned tokens per match |
 | `--unattributed` | `no` | `yes`: hide matches already marked inside TEI `<quote>`/`<cit>` or *apparatus fontium* |
@@ -162,20 +181,38 @@ Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions
 | `--verify_ai` | `no` | `yes`: emit licence-screened AI triage prompts (blocks ND / no-AI sources; outputs marked `ai-generated / unreviewed`) |
 | `--align` | `no` | `yes`: include word-by-word alignment diff (`exact`, `fuzzy`, `substitute`, `insert`, `delete`) |
 | `--promote` | `no` | `yes`: batch-promote matches into target packs’ *apparatus fontium* |
+| `--heatmap` | `no` | Section-by-section borrowing heatmap export: `no`, `csv`, or `svg` |
+| `--use_index` | `no` | `yes`: incrementally build/reuse persistent `.folio-ridx` sidecar index and include reuse stats |
 | `--limit` | `30` | Maximum matches (`1`–`200`) |
+
+### Evaluating Reuse Pipelines Against Gold Pairs (`folio eval-reuse`)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
+| `--gold` *(required, `@file`)* | — | Gold-standard pairs as CSV/TSV (`source_id,source_ref,target_id,target_ref`) or JSON array |
+| `--mode` / `--feature` | `hybrid` / `auto` | Reuse detector mode (`verbatim`, `allusion`, `tesserae`, `hybrid`, `all`) and feature level |
+| `--min_tokens` / `--directed` | `4` / `no` | Minimum aligned tokens and whether to require exact source → target direction |
+| `--limit` / `--format` | `100` / `text` | Maximum ranked predictions to evaluate (`1`–`500`) and output format (`text`, `json`, `markdown`) |
 
 ```sh
 # Find unattributed, OCR-tolerant reuse with Passim cluster consensus alignment & guarded AI triage
 folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common_source=vul --min_overlap=0.35 --cluster_align=yes --verify_ai=yes
 
+# Tesserae literary & cross-lingual conceptual allusions + SVG borrowing heatmap
+folio reuse aristotle,aquinas --mode=tesserae --heatmap=svg > borrowing_heatmap.svg
+
 # Cross-lingual semantic paraphrase + lexical fusion
 folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min_cosine=0.72
+
+# Evaluate detector Precision, Recall, F1, and MRR against gold pairs
+folio eval-reuse virgil,lucan --gold=@gold_allusions.csv --mode=tesserae --format=markdown > eval.md
 
 # Export combined explicit TEI citations + detected reuse network for Gephi
 folio citation-graph scope:patristics --include_reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
+In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
 
 ---
 
@@ -383,14 +420,16 @@ folio index --action=build --kind=cidx
 # 4. Query decomposed UD morphological features across the entire library
 folio index --action=query --query='pos=VERB & feat.Voice=Pass' --limit=50
 
-# 5. Build a character k-gram reuse index for OCR-noisy historical corpora
+# 5. Build a character k-gram reuse index for OCR-noisy historical corpora (or run reuse with --use_index=yes)
 folio index --action=build --kind=ridx --feature=char
+folio reuse vul,aug --mode=tesserae --use_index=yes
 
 # 6. Remove cached sidecar files (base .folio packs are never modified)
 folio index --action=clear --kind=all
 ```
 
-### Background processing & cancellation in the Reader App
-Long-running workbench operations — such as corpus-wide **Text reuse** scans — run off the main UI thread (using native background isolates on desktop/mobile and cooperative chunked scheduling on Web/Wasm). While a scan is running, the Reader App displays a live progress bar with the current stage and percentage together with a **Cancel** button that terminates the background worker immediately.
+### Managing sidecar indexes & background workers in the Reader App
+- **Corpus Sidecar Indexes dialog:** In **Text reuse**, tap the storage icon in the top toolbar to inspect `.folio-cidx` / `.folio-ridx` status and indexed UD `feat.*` columns, trigger an incremental **Build / Update**, run interactive `feat.*` queries (such as `pos=VERB & feat.Voice=Pass`), or **Clear** cached sidecars.
+- **Background workers & cancellation:** Long-running workbench operations — such as corpus-wide **Text reuse** scans — run off the main UI thread (using native background isolates on desktop/mobile and cooperative chunked scheduling on Web/Wasm). While a scan is running, the Reader App displays a live progress bar with the current stage and percentage together with a **Cancel** button that terminates the background worker immediately.
 
 
