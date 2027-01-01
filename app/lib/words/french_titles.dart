@@ -731,8 +731,7 @@ const frenchTitles = {
       'Vienne 1886 · IA PDM 1.0 OCR deu+frk en colonnes, 2 139 entrées candidates',
   'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)':
       'Dictionnaire allemand-arabe de Wahrmund · 1870 (OCR en colonnes, à réviser)',
-  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
-      'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
+  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries': 'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
   'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
       'Nomenclator · Appendice thématique grec-latin (Junius, 1606)',
   'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':

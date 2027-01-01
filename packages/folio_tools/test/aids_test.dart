@@ -51,6 +51,13 @@ void main() {
       'camena-lotichius-1625',
       'camena-beze-1580',
       'camena-reusner-1719',
+      'camena-junius-appendix-1606',
+      'camena-kahl-appendix-1612',
+      'camena-jonston-1650',
+      'camena-sj-privilegia-1615',
+      'camena-bartholin-1660',
+      'camena-pexenfelder-apparatus-1670',
+      'camena-zwinger-1724',
     ];
     expect(ids(latin, AidKind.dictionary), [
       'wikt-la-de',
