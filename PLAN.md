@@ -39,8 +39,13 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 - [ ] Prioritize the two Marburg Pape volumes and both 1887 Arabic–German Wahrmund parts. Locate column boundaries, segment Greek, Arabic and Fraktur, and measure headword and sense accuracy against independent samples.
 - [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.
-- [ ] Apply the scan workflow to Sen 1841 Persian–English, Steingass 1884 Arabic–English and Ingerslev Latin–German. Verify complete volume sets and seek a documented Persian–German source.
-- [ ] Find edition-level reuse evidence for Gesenius, Fürst, Schleusner, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell. Record each witness, language direction and licence in the source audit.
+- [x] Apply the OCR candidate workflow to **Ingerslev Latin–German** (ETH PDM OCR, `ingerslev-de`, 21,169 `needs_review` entries) — see `docs/HISTORY.md`.
+- [ ] Apply the scan workflow to Sen 1841 Persian–English and Steingass 1884 Arabic–English. Verify complete volume sets and seek a documented Persian–German source.
+- [x] Integrate **Döderlein’s Hand-book of Latin Synonymes** from Project Gutenberg #33197 as `doederlein-synonymes` (3,535 entries; see `docs/HISTORY.md`).
+- [x] Integrate full **Gesenius–Tregelles 1857** from yesudas/bible-dictionary-app as `gesenius-hebrew-en` (8,641 entries; see `docs/HISTORY.md` and the source comparison in `docs/LEXICON_SOURCES.md`).
+- [x] Integrate **Horae Latinae** (1901) Internet Archive OCR as `horae-latinae` (462 English-headword Latin usage articles, `needs_review`; see `docs/HISTORY.md`).
+- [ ] Pursue independently cleared OCR/transcription of requested public-domain Latin works (Smith & Hall, Forcellini, Du Cange scans) where useful; holdings/rights audit in `docs/LEXICON_SOURCES.md`. Modern Blaise/Firminus/Souter/Montepessulanus editions and the ND Du Cange XML remain held.
+- [ ] Find edition-level reuse evidence for remaining witnesses (Schleusner, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell); RBT Fürst/Gesenius–Buhl/Gesenius–Tregelles CC BY 4.0 editions are recorded and integrated in the source audit.
 - [ ] Add stable edition, entry and sense IDs, morphology, source-page links and citation anchors. Evaluate CrispNLP and CrispEmbed sense ranking separately from reviewed equivalences.
 - [ ] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν. Preserve surface forms, lemmas, chosen editions, alignment methods and passage evidence. Check each link against its verse and avoid automatic transitive glosses.
 
