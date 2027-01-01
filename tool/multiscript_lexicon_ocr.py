@@ -193,15 +193,15 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         ia_djvu_baseline_note="Zenker 1866-76 Turkish-Arabic-Persian -> German/French (Vol. I PDM 1.0; Vol. II bub_gb_6wxFAAAAYAAJ PDM 1.0) closes the Persian->German gap.",
     ),
     PilotTarget(
-        lexicon_id="wahrmund-1886-fa-de",
+        lexicon_id="barb-1886-fa-de",
         item_id="bub_gb_2PlBAAAAYAAJ",
         leaf=40,
         tier="A",
         licence="PDM-1.0",
         tesseract_langs="fas+frk+deu",
         columns=1,
-        primary_script="arabic",
-        ia_djvu_baseline_note="Wahrmund 1886 Persisch-deutsches Glossar (PDM 1.0); dedicated Persian->German Tier A witness.",
+        primary_script="latin",
+        ia_djvu_baseline_note="Heinrich Alfred Barb 1886 Persisch-deutsches Glossar zum Transcriptions-Lesebuch der persischen Sprache (PDM 1.0); dedicated romanized Persian->German Tier A witness.",
     ),
     PilotTarget(
         lexicon_id="smith-hall-1871-en-la",

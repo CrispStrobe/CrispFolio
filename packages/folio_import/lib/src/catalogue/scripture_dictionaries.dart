@@ -41,6 +41,8 @@ const _classicalLexicaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
 const _camenaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/98f6c9b1e367be88e8a5a930058cccc734e78f3e/packs';
+const _classicalLexicaWave2Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1454,4 +1456,88 @@ final _camenaManutiusAdagia1603 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave2Packs,
   madeSha256: '207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c',
+);
+
+final _smithHall1871Ocr = CatalogueEntry.made(
+  13.8,
+  () => PackInfo(
+    id: 'smith-hall-1871-ocr',
+    title: 'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)',
+    author: 'William Smith; Theophilus D. Hall',
+    edition: 'New York 1871 · IA Public Domain OCR, 9,765 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'William Smith & Theophilus D. Hall, A Copious and Critical English-Latin Dictionary '
+        '(New York: Harper & Brothers, 1871). Internet Archive item copiouscriticale00smit '
+        '(NOT_IN_COPYRIGHT). Heuristic OCR candidate TEI extraction by CrispFolio, marked '
+        'needs_review.',
+    source: 'https://archive.org/details/copiouscriticale00smit',
+    revision:
+        'New York 1871 IA Public Domain TEI SHA-256 fb3cc6f890e9e8f73647ae9c4cef0e24d4efa84e6744e408d3b60d63426bd7c8',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain English–Latin lexicon (1,044 pp., IA NOT_IN_COPYRIGHT), complementing Latin→English Lewis & Short and Forcellini.',
+      '9,765 candidate entries with 28,882 segmented senses (7,648 multi-sense articles); every entry is marked needs_review and retains its OCR line number.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/smith-hall-1871-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: 'e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16',
+);
+
+final _steingass1884Ocr = CatalogueEntry.made(
+  8.1,
+  () => PackInfo(
+    id: 'steingass-1884-ocr',
+    title: 'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)',
+    author: 'Francis Joseph Steingass',
+    edition: 'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Francis Joseph Steingass, The Student’s Arabic-English Dictionary '
+        '(London: W. H. Allen, 1884). Internet Archive item '
+        'steingass-the-students-arabic-english-dictionary (Public Domain Mark 1.0). '
+        'Heuristic Arabic+English OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/steingass-the-students-arabic-english-dictionary',
+    revision:
+        'London 1884 IA PDM 1.0 TEI SHA-256 2041b888417f0e30c3f91179f2d36f6a06acad409078ddee4c9b8879bf826f74',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 scan witness preserving Arabic-script headwords alongside transliterations, verbal stems (II–X), and English glosses.',
+      '20,526 Arabic-script candidate entries with 44,842 segmented senses (10,944 multi-sense articles); every entry is marked needs_review and retains its OCR line number.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/steingass-1884-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: 'd26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a',
+);
+
+final _kazimirski1860Ocr = CatalogueEntry.made(
+  8.0,
+  () => PackInfo(
+    id: 'kazimirski-1860-ocr',
+    title: 'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)',
+    author: 'Albert de Biberstein-Kazimirski',
+    edition: 'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Albert de Biberstein-Kazimirski, Dictionnaire arabe-français '
+        '(Paris: Maisonneuve, 1860, Vols. I–II). Internet Archive items '
+        'dictionnairearab01bibeuoft and dictionnairearab02bibeuoft (NOT_IN_COPYRIGHT). '
+        'Heuristic Arabic+French OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/dictionnairearab01bibeuoft',
+    revision:
+        'Paris 1860 2-vol IA Public Domain TEI SHA-256 e1cf25aec07133985a62f58a5176d6168c135c1a7334f73060452490269e0c9b',
+    references: 'lexicon',
+    notes: const [
+      'Tier A complete 2-volume public-domain Arabic–French lexicon (IA NOT_IN_COPYRIGHT), independent of BnF Gallica commercial terms and BSB MDZ NoC-NC.',
+      '20,012 Arabic-script candidate entries with 35,106 segmented senses (6,849 multi-sense articles, numbered French senses and verb forms); paragraphs lacking Arabic script in IA DjVu await dedicated column OCR. Every entry is marked needs_review.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/kazimirski-1860-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaWave2Packs,
+  madeSha256: '0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2',
 );

@@ -151,6 +151,9 @@ void main() {
       'forcellini-devit-ocr',
       'steingass-1892-ocr',
       'payne-smith-1903-ocr',
+      'smith-hall-1871-ocr',
+      'steingass-1884-ocr',
+      'kazimirski-1860-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');
