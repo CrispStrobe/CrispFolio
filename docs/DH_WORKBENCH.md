@@ -356,6 +356,8 @@ folio prosody-overlay qasida --arud_json=@arud.json --attach=yes --materialize=y
 folio graph-search qasida 'verse_line arud_meter=al-tawil'
 ```
 
+For Arabic news review, import one blank CoNLL-U pack per contributor partition and reviewer. The CrispEmbed token index maps Reader and CLI written POS edits to original UTF-8 byte ranges. Record clitic components in the matching review JSON. Export the edited pack as CoNLL-U and use the collector to recover written tags and component annotations for adjudication. This flow uses a CrispFolio build with `correct-token`. [Arabic review workflow and Colab verification](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-joint-review/README.md#written-pos-review-in-crispfolio)
+
 ---
 
 ## 5. Multi-Witness Collation, Stemmatology & Critical Publishing
