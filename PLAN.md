@@ -1,6 +1,8 @@
 # Roadmap
 
 Active, scoped work ahead for CrispFolio.
+- Expand Arabic reference tables using pinned CAMeL generation data. Require exact lexeme and part-of-speech matches, round-trip each generated feature bundle through the analyser, and test weak roots, broken plurals, clitics and diptotes against reviewed forms.
+- Map OMW 3.0 synset identifiers to the Collaborative Interlingual Index for OdeNet links. Keep partial Hebrew mappings separate and test polysemous headwords across all installed languages.
 - Extend read-aloud to native CrispASR sessions and verify additional voice and dictionary pairs against language-specific samples.
 
 

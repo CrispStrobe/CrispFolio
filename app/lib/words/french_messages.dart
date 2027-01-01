@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '« {0} » ne peut pas être vide.',
   'Use an array of reference IDs for common_source_ids':

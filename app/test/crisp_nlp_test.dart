@@ -116,10 +116,60 @@ void main() {
     expect(shelf.liveArabicReading(pack, 0, 0), isNull);
     expect(shelf.liveArabicReading(pack, 0, 1), isNotNull);
     expect(find.text('الحَقِّ'), findsOneWidget);
-    await tapVisible(tester, find.text('Hide syntax'));
+    await tapVisible(tester, find.byTooltip('Hide syntax'));
     await tester.pumpAndSettle();
     expect(shelf.liveArabicReading(pack, 0, 1), isNull);
     expect(find.text('الحَقِّ'), findsNothing);
+  });
+
+  testWidgets('syntax uses the selected sentence, matching only that occurrence and its rankings', (
+    tester,
+  ) async {
+    final layer = {
+      'camelCandidates': jsonEncode([
+        {'diac': 'الحَقُّ', 'pos': 'noun', 'cas': 'n'},
+        {'diac': 'الحَقِّ', 'pos': 'noun', 'cas': 'g'},
+      ]),
+    };
+    final pack = Pack.open(
+      (PackBuilder(info('context', 'ar', 'plain'))
+            ..passage('1.6')
+            ..token('الحق', after: '؟ ', layers: layer)
+            ..token('الحق', after: ' ', layers: layer)
+            ..token('الحق', after: '', layers: layer))
+          .build(),
+    );
+    final shelf = await shelfWith([], models: _RankedArabic());
+    Future<void> select(int token) async {
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(child: PassageNlp(pack, 0, selectedToken: token)),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await select(2);
+    await tapVisible(tester, find.textContaining('Download CrispNLP v3'));
+    final doc = shelf.arabicPrediction(pack, 0, shelf.passageModel('ar')!.id)!;
+    expect(doc['text'], 'الحق الحق');
+    expect(doc['sentenceByteStart'], utf8.encode('الحق؟ ').length);
+    expect(shelf.liveArabicReading(pack, 0, 0), isNull);
+    expect(shelf.liveArabicReading(pack, 0, 1), isNull);
+    expect(shelf.liveArabicReading(pack, 0, 2), isNotNull);
+    expect(find.textContaining('→ 1. الحق'), findsOneWidget);
+    await select(1);
+    expect(find.byTooltip('Hide syntax'), findsOneWidget);
+    expect(find.textContaining('→ 1. الحق'), findsNothing);
+    await select(0);
+    expect(find.byTooltip('Show syntax'), findsOneWidget);
+    await select(2);
+    expect(find.textContaining('→ 1. الحق'), findsOneWidget);
   });
 
   testWidgets('the ranked reading of منها shows both parts despite competing nouns', (
@@ -330,11 +380,11 @@ void main() {
       await show(original, 1);
       expect(find.textContaining('→ 1. الحق'), findsOneWidget);
       await show(book(), 1);
-      expect(find.text('Show syntax'), findsOneWidget);
+      expect(find.byTooltip('Show syntax'), findsOneWidget);
       await show(original, 0);
-      await tapVisible(tester, find.text('Hide syntax'));
+      await tapVisible(tester, find.byTooltip('Hide syntax'));
       await show(original, 1);
-      expect(find.text('Show syntax'), findsOneWidget);
+      expect(find.byTooltip('Show syntax'), findsOneWidget);
     },
   );
 
@@ -580,7 +630,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Predict without vowel marks'));
+    await tester.tap(find.byTooltip('Input without vowel marks'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, isEmpty);
     await tester.tap(find.textContaining('Download CrispNLP v3'));
@@ -588,7 +638,7 @@ void main() {
     await tester.tap(find.text('Compare with edition tags'));
     await tester.pumpAndSettle();
     expect(find.textContaining('أَحَدٌ   Edition · PN   CrispNLP · NOUN'), findsOneWidget);
-    await tester.tap(find.text('Predict without vowel marks'));
+    await tester.tap(find.byTooltip('Input with vowel marks'));
     await tester.pumpAndSettle();
     expect(find.text('Compare with edition tags'), findsNothing);
     expect(book.passageText(0), 'أَحَدٌ');

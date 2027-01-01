@@ -32,7 +32,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../data/arabic_study.dart' show arabicStudyTerm;
+import '../data/arabic_study.dart' show arabicStudyTerm, arabicStudyAssets, ArabicReading;
 import '../data/arabic_letters.dart' show isArabic;
 import '../data/bible_editions.dart';
 import '../data/daf.dart' show Daf, knownDafWord;
@@ -55,6 +55,7 @@ import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
 import 'arabic_dictionary.dart';
+import 'arabic_root_summary.dart';
 import 'bible_downloads.dart';
 import 'edit_reading.dart';
 import 'citations.dart';
@@ -85,6 +86,7 @@ part 'details/sentence.dart';
 part 'details/similar.dart';
 part 'details/study_export.dart';
 part 'details/word_details.dart';
+part 'details/word_tools.dart';
 part 'details/wroot_sources.dart';
 
 /// What the reader selected: a word, a single passage, or a cited range.

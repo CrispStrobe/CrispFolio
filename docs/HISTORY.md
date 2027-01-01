@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- Added Hebrew WordNet to the dictionary catalogue and CLI with the complete source notice, definitions, synonyms, synset IDs and approximate mapping markers. The live import produced 6,524 articles.
+- Grouped Arabic readings by vocalization, lemma and root. Added copy actions, direct lemma and root concordances, DMG root labels, source-linked family examples, edition form tables, optional ChainBank principal forms and an indefinite declension for حِيلَة. Linked translation now comes first in the automatic Arabic layout. Syntax uses the selected sentence with passage-relative offsets for the reader.
+
 - The reader now groups grammar, model details and sentence trees under Word analysis. The section follows the saved study layout. Removing a downloaded analysis model preserves the edition’s stored annotations. Vocabulary colours replace the status row, duplicate head links and identical lemmas are suppressed, and a single editing menu contains treebank, apparatus and witness actions.
 
 - **Scholarly Infrastructure Wave 23 (`SCH-03` 460-concept registry + universal `exportTermsMarkdown` & single-concept GUI Markdown copy, `SCH-08` 43-dictionary register sync + 14 Wave 22 citation abbreviations, `SCH-10` GUI `AuthorsPage` Markdown reception copy).**

@@ -18,6 +18,54 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Arabic copy, declension and direct root concordance', (tester) async {
+    final text = PackBuilder(info('munqidh', 'ar', 'plain'))
+      ..passage('1.7')
+      ..token('باختياري', after: ' ')
+      ..token(
+        'وحيلتي',
+        after: '، ',
+        layers: {
+          'camelCandidates': jsonEncode([
+            for (final cas in ['g', 'n', 'a'])
+              {
+                'lex': 'حِيلَة',
+                'root': 'ح.و.ل',
+                'pos': 'noun',
+                'diac': 'وَحِيلَتِي',
+                'gen': 'f',
+                'num': 's',
+                'cas': cas,
+              },
+          ]),
+        },
+      )
+      ..token('وحتى', after: '.');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/munqidh/1.7');
+    await tapWord(tester, 'وحيلتي');
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') copied = call.arguments['text'] as String;
+      return null;
+    });
+    await tapVisible(tester, find.byTooltip('Copy word'));
+    expect(copied, 'وحيلتي');
+    await tapVisible(tester, find.byTooltip('Copy phrase'));
+    await tapVisible(tester, find.byTooltip('Extend').first);
+    await tapVisible(tester, find.byTooltip('Extend').last);
+    await tapVisible(tester, find.text('Copy'));
+    expect(copied, 'باختياري وحيلتي، وحتى');
+    expect(find.textContaining('genitive / nominative / accusative'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Declension'));
+    expect(find.byType(DataTable), findsNWidgets(2));
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.byTooltip('Root concordance · حول'));
+    expect(find.text('Root concordance · حول'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('Gegenstand shows one dependency and a collapsible spaCy analysis', (tester) async {
     final edition = info('weiss', 'de', 'plain');
     final model = analysisFor(edition).single;
@@ -362,21 +410,19 @@ void main() {
 
     expect(find.text('النُّبُوَّةُ'), findsOneWidget);
     expect(find.text('an-nubuwwatu'), findsOneWidget);
-    expect(find.text('Possible lemma (CAMeL Morph)'), findsOneWidget);
     expect(find.text('ن ب و'), findsOneWidget);
-    final candidates = find.text('CAMeL Morph readings');
-    await tester.ensureVisible(candidates);
-    await tester.tap(candidates);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('ن.ب.و'), findsOneWidget);
-    expect(find.text('النُّبُوَّةِ'), findsNothing);
-    final more = find.text('More readings');
+    final more = find.byTooltip('Other readings');
     await tester.ensureVisible(more);
     await tester.pumpAndSettle();
     await tester.tap(more);
     await tester.pumpAndSettle();
+    expect(find.textContaining('ن.ب.و'), findsOneWidget);
     expect(find.text('النُّبُوَّةِ'), findsOneWidget);
     expect(find.text('genitive'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byTooltip('Rank readings'));
+    await tester.pumpAndSettle();
     final contextual = find.text('CAMeLBERT-CA suggestion (experimental)');
     await tester.ensureVisible(contextual);
     await tester.pumpAndSettle();
@@ -384,11 +430,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('an-nubuwwati'), findsOneWidget);
     expect(find.text('an-nubuwwatu'), findsNothing);
-    await tester.ensureVisible(candidates);
-    await tester.pumpAndSettle();
-    await tester.tap(candidates);
-    await tester.pumpAndSettle();
-
     final study = find.byTooltip('Word study');
     await tester.ensureVisible(study);
     await tester.tap(study);
