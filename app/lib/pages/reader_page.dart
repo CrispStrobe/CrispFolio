@@ -94,6 +94,7 @@ import 'thematic_dossier_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
+part 'reader/echoes.dart';
 part 'reader/counterpart.dart';
 part 'reader/parallel_panes.dart';
 part 'reader/menu.dart';
