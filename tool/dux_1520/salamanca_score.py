@@ -14,6 +14,22 @@ def nfc(text):
     return unicodedata.normalize("NFC", text)
 
 
+def edit_distance(reference, prediction):
+    previous = list(range(len(prediction) + 1))
+    for i, expected in enumerate(reference, 1):
+        current = [i]
+        for j, actual in enumerate(prediction, 1):
+            current.append(
+                min(
+                    previous[j] + 1,
+                    current[j - 1] + 1,
+                    previous[j - 1] + (actual != expected),
+                )
+            )
+        previous = current
+    return previous[-1]
+
+
 def project(start, end, opcodes, prediction):
     symbols = []
     for op, a, b, c, d in opcodes:
@@ -40,6 +56,7 @@ def score_expansions(panel, predictions):
             a=source, b=prediction, autojunk=False
         ).get_opcodes()
         marked = []
+        targets = []
         result = []
         for span in row["spans"]:
             a, b = (len(nfc(row["text"][: span[k]])) for k in ("start", "end"))
@@ -53,7 +70,13 @@ def score_expansions(panel, predictions):
                 else "incorrect"
             )
             total[state] += 1
+            if actual is not None:
+                total["span_reference_characters"] += len(expected)
+                total["span_edits"] += edit_distance(expected, actual)
+            else:
+                total["unprojectable_spans"] += 1
             marked.append((a, b))
+            targets.append((a, b, expected))
             result.append(
                 dict(
                     source=span["abbr"],
@@ -80,6 +103,11 @@ def score_expansions(panel, predictions):
                 ordinary.append(dict(text=word.group(), prediction=actual))
         if outside:
             total["lines_with_outside_edits"] += 1
+        reference = source
+        for a, b, expected in reversed(targets):
+            reference = reference[:a] + expected + reference[b:]
+        total["line_reference_characters"] += len(reference)
+        total["line_edits"] += edit_distance(reference, prediction)
         total["lines"] += 1
         details.append(
             dict(
@@ -89,7 +117,12 @@ def score_expansions(panel, predictions):
                 ordinary_token_changes=ordinary,
             )
         )
-    return dict(counts=dict(total), details=details)
+    cer = {
+        scope: total[f"{scope}_edits"] / total[f"{scope}_reference_characters"]
+        for scope in ("span", "line")
+        if total[f"{scope}_reference_characters"]
+    }
+    return dict(counts=dict(total), cer=cer, details=details)
 
 
 def score_boundaries(rows, predicted):

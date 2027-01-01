@@ -9,6 +9,8 @@ The [frozen panel](benchmarks/dux-salamanca-development.json) uses the Bamberg s
 | Test | Result |
 |---|---:|
 | ByT5 exact abbreviation spans | 25/27 (92.6%) |
+| ByT5 CER within annotated spans | 3/174 edits (1.72%) |
+| ByT5 CER across the selected input lines | 4/1,769 edits (0.23%) |
 | ByT5 changed tokens outside the annotated spans | 1/258 |
 | Printed mark alone | 15/28 true joins, 0 false joins |
 | CrispFolio reading v2, from its four-copy boundary map | 23/28 true joins, 0 false joins |

@@ -30,11 +30,19 @@
     "expansions": {
       "counts": {
         "exact": 25,
+        "span_reference_characters": 174,
+        "span_edits": 3,
         "ordinary_tokens": 258,
+        "line_reference_characters": 1769,
+        "line_edits": 4,
         "lines": 21,
         "incorrect": 2,
         "ordinary_tokens_changed": 1,
         "lines_with_outside_edits": 1
+      },
+      "cer": {
+        "span": 0.017241379310344827,
+        "line": 0.0022611644997173543
       },
       "details": [
         {
