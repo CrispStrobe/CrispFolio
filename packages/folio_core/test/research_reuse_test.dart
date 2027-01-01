@@ -193,7 +193,9 @@ void main() {
 
   test('a bridge between communities is still available for review', () {
     final a = _pack('a', _first), b = _pack('b', _first);
-    final sources = [for (final id in ['w', 'x', 'y', 'z']) _pack(id, _first)];
+    final sources = [
+      for (final id in ['w', 'x', 'y', 'z']) _pack(id, _first),
+    ];
     ReuseMatch pair(Pack target, int index, double score) {
       final scan = ReuseIndex.build([sources[index]], recipe: _top);
       return scan.scan(target).single.copyWith(score: score);

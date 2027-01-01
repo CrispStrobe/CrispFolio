@@ -55,7 +55,6 @@ import 'parallels.dart';
 import 'research_semantic.dart';
 import 'services.dart';
 import 'translation.dart';
-import 'version.dart';
 import 'whole_texts.dart';
 
 part 'commands/inspect.dart';
