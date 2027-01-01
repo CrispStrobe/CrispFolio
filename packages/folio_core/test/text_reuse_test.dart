@@ -110,4 +110,188 @@ void main() {
       expect(csv, contains('p.src,1,p.tgt,1,paraphrase'));
     },
   );
+
+  test(
+    'banded affine-gap Smith-Waterman handles gloss insertions and 350+ token quotes (DH-33)',
+    () {
+      // Gloss insertion inside a quotation.
+      final a = ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram', 'omnia'];
+      final b = [
+        'in',
+        'principio',
+        'creavit',
+        'scilicet',
+        'ex',
+        'nihilo',
+        'deus',
+        'caelum',
+        'et',
+        'terram',
+        'omnia',
+      ];
+      final aligned = smithWatermanTokens(a, b, gapPenalty: -2, gapExtend: -1);
+      expect(aligned, isNotNull);
+      expect(aligned!.matched, 8);
+      expect(aligned.ops.any((op) => op.kind == AlignmentKind.insertTarget), isTrue);
+
+      // Long block quote > 350 tokens (previously silently dropped at 300).
+      final block = [for (var i = 0; i < 360; i++) 'verbum$i'];
+      final longAligned = smithWatermanTokens(block, block, bandWidth: 24);
+      expect(longAligned, isNotNull);
+      expect(longAligned!.matched, 360);
+      expect(longAligned.ops, hasLength(360));
+    },
+  );
+
+  test('character k-gram winnowing detects OCR word-split/merged reuse (DH-33)', () {
+    final src = _pack('ocr.src', [
+      ('1', 'in principio creavit deus caelum et terram terra autem erat inanis'),
+    ]);
+    final tgt = _pack('ocr.tgt', [
+      ('1', 'inprincipio creavit deus caelum et terram terraautem erat inanis'),
+    ]);
+    final index = ReuseIndex.build(
+      [src, tgt],
+      recipe: const ReuseRecipe(
+        mode: ReuseMode.verbatim,
+        feature: ReuseFeature.char,
+        charShingleSize: 5,
+        minAlignedTokens: 4,
+      ),
+    );
+    final matches = index.scanAll();
+    expect(matches, isNotEmpty);
+    expect(matches.first.alignment, isNotEmpty);
+    expect(matches.first.significance, greaterThan(0));
+  });
+
+  test('unattributedOnly masks TEI <quote> and fontes annotations (DH-33)', () {
+    final vul = _pack('vul', [
+      ('GEN.1.1', 'In principio creavit Deus caelum et terram'),
+      ('GEN.1.3', 'Dixitque Deus fiat lux et facta est lux'),
+    ]);
+    final info = PackInfo(
+      id: 'comm',
+      title: 'Commentary',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final b = PackBuilder(info);
+    // Passage 1: explicitly marked inside TEI <quote>
+    b.passage('1.1');
+    final w1 = 'In principio creavit Deus caelum et terram'.split(' ');
+    for (var i = 0; i < w1.length; i++) {
+      b.token(w1[i], after: i + 1 == w1.length ? '' : ' ');
+    }
+    b.annotations.add(Annotation('tei', 0, w1.length, const {'tag': 'quote'}));
+    // Intervening commentary so the two quotes are distinct spans.
+    b.passage('1.1b');
+    final filler =
+        'Hic auctor exponit ordinem rerum naturalium per longam disputationem philosophicam sine ulla repetitione verborum antiquorum'
+            .split(' ');
+    for (var i = 0; i < filler.length; i++) {
+      b.token(filler[i], after: i + 1 == filler.length ? '' : ' ');
+    }
+    // Passage 2: unattributed borrowing
+    b.passage('1.2');
+    final w2 = 'Dixitque Deus fiat lux et facta est lux'.split(' ');
+    for (var i = 0; i < w2.length; i++) {
+      b.token(w2[i], after: i + 1 == w2.length ? '' : ' ');
+    }
+    final comm = Pack.open(b.build());
+
+    final allIdx = ReuseIndex.build([
+      vul,
+    ], recipe: const ReuseRecipe(mode: ReuseMode.verbatim, minAlignedTokens: 4));
+    final allMatches = allIdx.scan(comm);
+    expect(allMatches.length, 2);
+    expect(allMatches.where((m) => m.isAttributed), hasLength(1));
+    expect(allMatches.where((m) => !m.isAttributed), hasLength(1));
+
+    final unattrIdx = ReuseIndex.build(
+      [vul],
+      recipe: const ReuseRecipe(
+        mode: ReuseMode.verbatim,
+        minAlignedTokens: 4,
+        unattributedOnly: true,
+      ),
+    );
+    final unattrMatches = unattrIdx.scan(comm);
+    expect(unattrMatches, hasLength(1));
+    expect(unattrMatches.single.targetRef, '1.2');
+    expect(unattrMatches.single.isAttributed, isFalse);
+  });
+
+  test('commonSourceIds tags shared canonical source across secondary works (DH-33)', () {
+    final vul = _pack('vul', [('GEN.1.1', 'In principio creavit Deus caelum et terram')]);
+    final aug = _pack('aug', [
+      ('1.1', 'Quaerimus quomodo in principio creavit Deus caelum et terram'),
+    ]);
+    final thom = _pack('thom', [
+      ('q1', 'Respondeo quod in principio creavit Deus caelum et terram'),
+    ]);
+    final idx = ReuseIndex.build(
+      [vul, aug, thom],
+      recipe: const ReuseRecipe(
+        mode: ReuseMode.verbatim,
+        minAlignedTokens: 4,
+        commonSourceIds: ['vul'],
+      ),
+    );
+    final matches = idx.scanAll();
+    final betweenSecondary = matches.where(
+      (m) =>
+          (m.sourceId == 'aug' && m.targetId == 'thom') ||
+          (m.sourceId == 'thom' && m.targetId == 'aug'),
+    );
+    expect(betweenSecondary, isNotEmpty);
+    expect(betweenSecondary.first.commonSource, contains('vul'));
+
+    final clusters = clusterReuses(matches);
+    expect(clusters.single.commonSource, contains('vul'));
+  });
+
+  test('ReuseTriageRecord JSONL round-trip and standoff annotation persistence (DH-33)', () {
+    final rec = ReuseTriageRecord(
+      sourceId: 'vul',
+      sourceStart: 0,
+      sourceEnd: 5,
+      targetId: 'aug',
+      targetStart: 2,
+      targetEnd: 7,
+      verdict: ReuseVerdict.sharedSource,
+      commonSource: 'vul GEN.1.1',
+      note: 'Both cite Genesis',
+    );
+    final parsed = ReuseTriageRecord.parseJsonl('${rec.toJsonLine()}\n');
+    expect(parsed, hasLength(1));
+    expect(parsed.single.verdict, ReuseVerdict.sharedSource);
+    expect(parsed.single.commonSource, 'vul GEN.1.1');
+
+    final aug = _pack('aug', [('1.1', 'in principio creavit deus caelum et terram')]);
+    final b = PackBuilder.from(aug);
+    const match = ReuseMatch(
+      sourceId: 'vul',
+      targetId: 'aug',
+      sourceStart: 0,
+      sourceEnd: 5,
+      targetStart: 0,
+      targetEnd: 5,
+      sourceRef: 'GEN.1.1',
+      targetRef: '1.1',
+      sourceText: 'in principio creavit deus caelum',
+      targetText: 'in principio creavit deus caelum',
+      score: 10,
+      identity: 1.0,
+      tier: 'verbatim',
+      alignedTokens: 5,
+    );
+    addReuseTriageAnnotation(b, match, ReuseVerdict.falsePositive, note: 'boilerplate');
+    final saved = Pack.open(b.build());
+    final triageAnns = saved.annotations.where((a) => a.type == 'reuse_triage').toList();
+    expect(triageAnns, hasLength(1));
+    expect(triageAnns.single.data['verdict'], 'falsePositive');
+  });
 }

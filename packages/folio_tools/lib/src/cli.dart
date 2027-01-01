@@ -33,6 +33,7 @@ import 'library.dart';
 import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
+import 'script_runner.dart';
 import 'services.dart';
 import 'transcribe.dart';
 import 'version.dart';
@@ -179,6 +180,10 @@ Future<int> runCli(
           return await _export(shelf, rest);
         case 'tag-external':
           return await _tagExternal(shelf, rest);
+        case 'run':
+          return await _runScript(shelf, rest);
+        case 'shell':
+          return await _runShell(shelf, rest);
         case 'services':
           return await _setUpServices(shelf, rest);
       }
@@ -238,6 +243,18 @@ final _own = {
         'Exports <text> as Universal Dependencies CoNLL-U to stdin of the selected external NLP\n'
         'process and merges the returned lemma, POS, morphology, head, and relation layers back\n'
         'into the pack with provenance.',
+  ),
+  'run': (
+    'Executes a reproducible CrispFolio workbench script or pipeline expression',
+    'folio run <script.folio | -> [--json]\n'
+        'folio run --expr "<statement; ...>" [--json]\n\n'
+        'Supports \$var assignments, every folio command, and pipe operators:\n'
+        '  | filter <field><op><val> | sort <field> [asc|desc] | take <n> | count [by=<field>] | select <cols> | csv | tsv | json',
+  ),
+  'shell': (
+    'Starts an interactive CrispFolio workbench REPL (same language as the GUI Console)',
+    'folio shell\n\n'
+        'Type commands, \$var assignments, and pipes interactively. Enter "help", "texts", "vars", or "exit".',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -1304,6 +1321,69 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
     stdout.writeln(
       'Tagged $id (${result.tokenCount} tokens) via ${result.backend} and saved pack.',
     );
+  }
+  return 0;
+}
+
+Future<int> _runScript(Library library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('expr', abbr: 'e')
+    ..addFlag('json', negatable: false);
+  final parsed = parser.parse(arguments);
+  final expr = parsed.option('expr');
+  final String source;
+  if (expr != null) {
+    source = expr;
+  } else if (parsed.rest.length == 1) {
+    final target = parsed.rest.single;
+    source = target == '-'
+        ? await stdin.transform(utf8.decoder).join()
+        : await File(target).readAsString();
+  } else {
+    throw UserError(_help('run'));
+  }
+
+  final session = FolioScriptSession(library);
+  final results = await session.run(source);
+  final asJson = parsed.flag('json');
+  if (asJson) {
+    stdout.writeln(
+      const JsonEncoder.withIndent('  ').convert([for (final r in results) r.toJson()]),
+    );
+  } else {
+    for (final r in results) {
+      if (!r.ok) {
+        stderr.writeln('Error (${r.commandName}): ${r.error}');
+        return 2;
+      }
+      if (r.text.isNotEmpty) stdout.writeln(r.text);
+    }
+  }
+  return results.any((r) => !r.ok) ? 2 : 0;
+}
+
+Future<int> _runShell(Library library, List<String> arguments) async {
+  if (arguments.isNotEmpty) throw UserError(_help('shell'));
+  final session = FolioScriptSession(library);
+  final interactive = stdin.hasTerminal;
+  if (interactive) {
+    stdout.writeln('CrispFolio Workbench Shell — type "help", "texts", "vars", or "exit".');
+    stdout.write('folio> ');
+  }
+  await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
+    final trimmed = line.trim();
+    if (trimmed == 'exit' || trimmed == 'quit') break;
+    if (trimmed.isNotEmpty) {
+      final results = await session.run(trimmed);
+      for (final r in results) {
+        if (!r.ok) {
+          stderr.writeln('Error: ${r.error}');
+        } else if (r.text.isNotEmpty) {
+          stdout.writeln(r.text);
+        }
+      }
+    }
+    if (interactive) stdout.write('folio> ');
   }
   return 0;
 }
