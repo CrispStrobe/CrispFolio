@@ -10,6 +10,19 @@ import 'citations.dart';
 import 'word_score.dart';
 import 'token_reveal.dart';
 
+/// Wraps an inline editorial or footnote marker with Unicode Left-to-Right
+/// Isolate (`U+2066` … `U+2069`) when embedded inside RTL scripts (Arabic,
+/// Hebrew, Persian) so brackets, digits, and signs never flip or reorder.
+String isolateBidiMarker(String marker, {required bool rtl}) =>
+    rtl ? '\u2066$marker\u2069' : marker;
+
+String? _footnoteMarkerLabel(Annotation a) {
+  if (a.type != 'footnote' && a.type != 'note') return null;
+  final raw = (a.data['marker'] ?? a.data['n'])?.trim();
+  if (raw != null && raw.isNotEmpty) return raw;
+  return a.type == 'footnote' ? '*' : null;
+}
+
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
 /// inline citations can be tapped.
 class PassageText extends StatefulWidget {
@@ -465,7 +478,7 @@ class _PassageTextState extends State<PassageText> {
     final doubted = widget.points && pack.hasLayer(marksLayer);
     var hasSpecialAnnotation = false;
     for (final a in annotations) {
-      if (a.type == stateMark || isStruckOut(a)) {
+      if (a.type == stateMark || isStruckOut(a) || _footnoteMarkerLabel(a) != null) {
         hasSpecialAnnotation = true;
         break;
       }
@@ -903,6 +916,16 @@ class _PassageTextState extends State<PassageText> {
         ranges.add((_offsets.last, length, score));
       }
       final gapColor = next != null && t + 1 < widget.to && colorOf(t + 1) == next ? next : null;
+      if (annotations.isNotEmpty) {
+        for (final a in annotations) {
+          final label = _footnoteMarkerLabel(a);
+          if (label == null) continue;
+          final anchorToken = a.end > a.start ? a.end - 1 : a.start;
+          if (anchorToken == t) {
+            writePlain(isolateBidiMarker('[$label]', rtl: pack.info.rightToLeft), null, true, null);
+          }
+        }
+      }
       final rawGap = after.value(t);
       var gap = rawGap;
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
@@ -910,13 +933,23 @@ class _PassageTextState extends State<PassageText> {
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
     }
     if (hasWithout && widget.to == end && without[end] != null) {
-      writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
+      writePlain(
+        ' ${isolateBidiMarker(without[end]!, rtl: pack.info.rightToLeft)}',
+        colors.tertiaryContainer,
+        false,
+        null,
+      );
     }
     if (widget.to == end) {
       if (pointNotes?[end] case final notesAtEnd?) {
         for (final a in notesAtEnd) {
           if (a.type == 'gap') {
-            writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+            writePlain(
+              ' ${isolateBidiMarker(formatLeidenGap(a.data), rtl: pack.info.rightToLeft)}',
+              null,
+              true,
+              null,
+            );
           }
         }
       }

@@ -2422,4 +2422,18 @@ const french = {
   'Imprint': 'Notice bibliographique',
   'Tokens': 'Tokens',
   'Passages': 'Passages',
+  'Result text size': 'Taille du texte des résultats',
+  'Result text size {0}': 'Taille du texte des résultats {0}',
+  'Offline-only': 'Hors ligne uniquement',
+  'Online': 'En ligne',
+  'Online access enabled': 'Accès en ligne activé',
+  'Switch to online mode': 'Passer en mode en ligne',
+  'Switch to offline-only mode': 'Passer en mode hors ligne uniquement',
+  'Independent scroll': 'Défilement indépendant',
+  'Linked scrolling paused temporarily — each pane scrolls independently.':
+      'Défilement synchronisé mis en pause temporairement — chaque volet défile indépendamment.',
+  'Resize side panel': 'Redimensionner le panneau latéral',
+  'Keep reader beside results': 'Garder le lecteur à côté des résultats',
+  'Side-by-side reader': 'Lecteur côte à côte',
+  'Open in full reader': 'Ouvrir dans le lecteur complet',
 };

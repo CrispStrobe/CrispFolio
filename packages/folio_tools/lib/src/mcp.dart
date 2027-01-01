@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:folio_core/folio_core.dart' show storeBuild;
+
 import 'cancel.dart';
 import 'commands.dart';
 import 'library.dart';
@@ -15,15 +17,30 @@ const mcpServerVersion = folioVersion;
 final _contextKey = Object();
 
 class _RequestContext {
-  _RequestContext(this.progress);
+  _RequestContext(this.progress, {required this.forStore, required this.allowPrivateHistory});
 
   final void Function(num progress, {num? total, String? message})? progress;
+  final bool forStore;
+  final bool allowPrivateHistory;
   final token = CancellationToken();
 }
 
 /// The cancellation token for the current MCP request or CLI run, if any.
 CancellationToken? currentCancellationToken() =>
     (Zone.current[_contextKey] as _RequestContext?)?.token ?? CancellationToken.current;
+
+/// Whether the current command invocation originates from [McpServer].
+bool isMcpRequest() => Zone.current[_contextKey] is _RequestContext;
+
+/// Whether corpus-licence store gating applies to the current call.
+bool isMcpStoreMode() =>
+    storeBuild || ((Zone.current[_contextKey] as _RequestContext?)?.forStore ?? false);
+
+/// Whether private local search history may be exposed in the current call.
+/// CLI invocations default to true; MCP invocations default to false unless
+/// opted in on [McpServer].
+bool isMcpPrivateHistoryAllowed() =>
+    (Zone.current[_contextKey] as _RequestContext?)?.allowPrivateHistory ?? true;
 
 /// Whether the current MCP request has been cancelled by the client.
 bool isRequestCancelled() => currentCancellationToken()?.isCancelled ?? false;
@@ -42,10 +59,17 @@ void reportProgress(num progress, {num? total, String? message}) =>
 
 /// Serves the commands as tools of the Model Context Protocol.
 class McpServer {
-  McpServer(this._library, {this.notify});
+  McpServer(
+    this._library, {
+    this.notify,
+    this.forStore = storeBuild,
+    this.allowPrivateHistory = false,
+  });
 
   final Library _library;
   final void Function(String line)? notify;
+  final bool forStore;
+  final bool allowPrivateHistory;
   final _active = <Object?, _RequestContext>{};
   Future<void> _stored = Future.value();
 
@@ -129,6 +153,8 @@ class McpServer {
                     },
                   }),
                 ),
+          forStore: forStore,
+          allowPrivateHistory: allowPrivateHistory,
         );
         _active[id] = context;
         try {

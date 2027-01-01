@@ -83,6 +83,27 @@ class SettingsPage extends StatelessWidget {
           textAlign: TextAlign.left,
           style: readingStyle(context, 'fa', shelf.textSize),
         ),
+        SectionTitle(tr('Result text size')),
+        Slider(
+          key: const ValueKey('settings-result-text-size'),
+          value: shelf.resultTextSize.clamp(13, 28),
+          min: 13,
+          max: 28,
+          divisions: 15,
+          label: '${shelf.resultTextSize.round()}',
+          semanticFormatterCallback: (v) => tr('Result text size {0}', [v.round()]),
+          onChanged: shelf.previewResultTextSize,
+          onChangeEnd: (v) {
+            shelf.resultTextSize = v.clamp(13, 28);
+            shelf.saveSettings();
+          },
+        ),
+        Text(
+          'العقل والبرهان · Ἐν ἀρχῇ',
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.left,
+          style: readingStyle(context, 'ar', shelf.resultTextSize),
+        ),
         SectionTitle(tr('Crisp Diacritics fonts')),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,

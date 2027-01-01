@@ -3692,6 +3692,136 @@ void main() {
       expect(cmd.show(res), contains('1 distinct work(s)'));
     },
   );
+
+  test(
+    'CAT-12 MCP exposes only permitted scope and citation metadata, redacts local paths, and blocks private history by default',
+    () async {
+      final permitted =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-open-pack',
+                author: 'Al-Farabi',
+                title: 'Kitab al-Huruf',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Open Arabic Corpus',
+                source: 'file:///home/private/user/local-copy.txt',
+              ),
+            )
+            ..passage('1.1')
+            ..token('الحرف');
+
+      final tierB =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-tierb-pack',
+                author: 'Ibn Rushd',
+                title: 'Tahafut (NC witness)',
+                language: 'ar',
+                licence: Licence.parse('CC-BY-NC-SA-4.0'),
+                attribution: 'OpenITI NC',
+                source: 'https://openiti.org/example',
+              ),
+            )
+            ..passage('1.1')
+            ..token('التهافت');
+
+      final lib = MemoryLibrary([Pack.open(permitted.build()), Pack.open(tierB.build())]);
+      lib.searchScopes.saveStarredQuery(query: 'private draft', scopeId: 'all');
+
+      final mcp = McpServer(lib, forStore: true);
+
+      // 1. Permitted edition citation succeeds and strips local file:// source path.
+      final okResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 1,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-open-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final okResult = okResp['result']! as Json;
+      expect(okResult['isError'], isNot(true));
+      final okStructured = okResult['structuredContent']! as Json;
+      expect(okStructured['editionId'], 'cat12-open-pack');
+      expect(okStructured.containsKey('source'), isFalse);
+
+      // 2. Non-permitted Tier B edition citation is rejected in store/MCP mode.
+      final blockedResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 2,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-tierb-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final blockedResult = blockedResp['result']! as Json;
+      expect(blockedResult['isError'], isTrue);
+      expect(
+        ((blockedResult['content']! as List).first as Json)['text'],
+        contains('not permitted'),
+      );
+
+      // 3. Scope preview over MCP filters out non-permitted Tier B packs.
+      final scopeResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 3,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'preview', 'languages': 'ar'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final scopeStructured = (scopeResp['result']! as Json)['structuredContent']! as Json;
+      final matched = ((scopeStructured['resolved']! as Json)['matchedIds']! as List)
+          .cast<String>();
+      expect(matched, ['cat12-open-pack']);
+      expect(matched, isNot(contains('cat12-tierb-pack')));
+
+      // 4. Private local search history is blocked over MCP by default.
+      final histResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 4,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'history'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final histResult = histResp['result']! as Json;
+      expect(histResult['isError'], isTrue);
+      expect(
+        ((histResult['content']! as List).first as Json)['text'],
+        contains('Private local search history is not exposed over MCP'),
+      );
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

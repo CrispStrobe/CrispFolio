@@ -1190,8 +1190,35 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  /// Width of the pane beside the text in wide windows.
-  static const _aside = 400.0;
+  /// Adjustable width of the side/study pane beside the text in wide windows.
+  double get _aside {
+    final shelf = ShelfScope.of(context);
+    return math.min(shelf.panelWidth.clamp(280.0, 620.0), MediaQuery.sizeOf(context).width * 0.52);
+  }
+
+  Widget _panelResizer(Shelf shelf) => Semantics(
+    label: tr('Resize side panel'),
+    child: Tooltip(
+      message: tr('Resize side panel'),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.resizeColumn,
+        child: GestureDetector(
+          key: const ValueKey('reader-panel-resizer'),
+          behavior: HitTestBehavior.opaque,
+          onHorizontalDragUpdate: (details) {
+            final dir = Directionality.of(context) == TextDirection.rtl ? 1.0 : -1.0;
+            shelf.previewPanelWidth(shelf.panelWidth + details.delta.dx * dir);
+          },
+          onHorizontalDragEnd: (_) => unawaited(shelf.saveSettings()),
+          onDoubleTap: () {
+            shelf.previewPanelWidth(400);
+            unawaited(shelf.saveSettings());
+          },
+          child: const SizedBox(width: 10, child: VerticalDivider(width: 10)),
+        ),
+      ),
+    ),
+  );
 
   /// Whether the text has room for two columns and more.
   bool get _roomy => MediaQuery.sizeOf(context).width - (_wide ? _aside : 0) >= 640;
@@ -1309,6 +1336,8 @@ class _ReaderState extends State<_Reader> {
     SingleActivator(LogicalKeyboardKey.keyB, meta: true): _BookmarkIntent(),
     SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): _JumpBackIntent(),
     SingleActivator(LogicalKeyboardKey.arrowRight, alt: true): _JumpForwardIntent(),
+    SingleActivator(LogicalKeyboardKey.bracketLeft, alt: true): _NarrowPanelIntent(),
+    SingleActivator(LogicalKeyboardKey.bracketRight, alt: true): _WidenPanelIntent(),
     SingleActivator(LogicalKeyboardKey.escape): _CloseDetailIntent(),
   };
 
@@ -1909,6 +1938,20 @@ class _ReaderState extends State<_Reader> {
               return null;
             },
           ),
+          _NarrowPanelIntent: CallbackAction<_NarrowPanelIntent>(
+            onInvoke: (_) {
+              shelf.previewPanelWidth(shelf.panelWidth - 40);
+              unawaited(shelf.saveSettings());
+              return null;
+            },
+          ),
+          _WidenPanelIntent: CallbackAction<_WidenPanelIntent>(
+            onInvoke: (_) {
+              shelf.previewPanelWidth(shelf.panelWidth + 40);
+              unawaited(shelf.saveSettings());
+              return null;
+            },
+          ),
           _CloseDetailIntent: _CloseDetailAction(
             isOpen: () => controller.detail != null,
             close: controller.clearDetail,
@@ -2047,7 +2090,7 @@ class _ReaderState extends State<_Reader> {
                     if (scan != null) ...[Expanded(flex: 5, child: scan), const VerticalDivider()],
                     Expanded(flex: 5, child: page),
                     if (alwaysRight) ...[
-                      const VerticalDivider(),
+                      _panelResizer(shelf),
                       RepaintBoundary(
                         child: SizedBox(
                           width: _aside,
@@ -2066,7 +2109,7 @@ class _ReaderState extends State<_Reader> {
                           return Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const VerticalDivider(),
+                              _panelResizer(shelf),
                               RepaintBoundary(
                                 child: SizedBox(width: _aside, child: detailPane(currentDetail)),
                               ),
@@ -2604,4 +2647,12 @@ class _ChapterNotesWatcherState extends State<_ChapterNotesWatcher> {
 
   @override
   Widget build(BuildContext context) => ChapterNotes(widget.pack, _passage);
+}
+
+class _NarrowPanelIntent extends Intent {
+  const _NarrowPanelIntent();
+}
+
+class _WidenPanelIntent extends Intent {
+  const _WidenPanelIntent();
 }

@@ -380,6 +380,8 @@ class Shelf extends ChangeNotifier
 
   ThemeMode theme = ThemeMode.system;
   double textSize = 19;
+  double resultTextSize = 16;
+  double panelWidth = 400;
 
   /// Last place read, by text.
   Map<String, String> places = {};
@@ -1164,6 +1166,11 @@ class Shelf extends ChangeNotifier
       final settings = s;
       theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
       textSize = (settings['textSize'] as num?)?.toDouble() ?? textSize;
+      resultTextSize = ((settings['resultTextSize'] as num?)?.toDouble() ?? resultTextSize).clamp(
+        13,
+        28,
+      );
+      panelWidth = ((settings['panelWidth'] as num?)?.toDouble() ?? panelWidth).clamp(280, 620);
       Set<String> installed(String key) =>
           (settings[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
       final readable = {
@@ -1785,12 +1792,28 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Updates [resultTextSize] in memory for live preview without writing to storage.
+  void previewResultTextSize(double size) {
+    resultTextSize = size.clamp(13, 28);
+    notifyListeners();
+  }
+
+  /// Updates [panelWidth] in memory for live side/contents panel resizing.
+  void previewPanelWidth(double width) {
+    final clamped = width.clamp(280.0, 620.0);
+    if (panelWidth == clamped) return;
+    panelWidth = clamped;
+    notifyListeners();
+  }
+
   Future<void> saveSettings({bool quiet = false}) {
     appearance.update(theme, languageReady(activeLanguage) ? activeLanguage : appLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
       'textSize': textSize,
+      'resultTextSize': resultTextSize,
+      'panelWidth': panelWidth,
       'places': places,
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
