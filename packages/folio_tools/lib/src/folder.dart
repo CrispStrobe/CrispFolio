@@ -30,6 +30,7 @@ class FolderLibrary
     implements
         WritableLibrary,
         SearchScopeLibrary,
+        GraphOverlayLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -238,6 +239,49 @@ class FolderLibrary
     part.renameSync(target.path);
     _stored[id] = (_stored[id] ?? 0) + 1;
     _open.remove(id);
+  }
+
+  Directory _overlaysDir(String textId) {
+    _checkId(textId);
+    return Directory('${folder.path}/overlays/$textId');
+  }
+
+  File _overlayFile(String textId, String overlayId) {
+    _checkId(textId);
+    _checkId(overlayId);
+    return File('${folder.path}/overlays/$textId/$overlayId.folio-layer');
+  }
+
+  @override
+  Future<List<GraphOverlay>> overlaysOf(String textId) async {
+    final dir = _overlaysDir(textId);
+    if (!dir.existsSync()) return const [];
+    final sorted =
+        dir.listSync().whereType<File>().where((f) => f.path.endsWith('.folio-layer')).toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    final out = <GraphOverlay>[];
+    for (final f in sorted) {
+      final mapped = useMmap ? mmapReadOnlyFile(f.path) : null;
+      out.add(GraphOverlay.open(mapped ?? await f.readAsBytes()));
+    }
+    return out;
+  }
+
+  @override
+  Future<void> saveOverlay(String textId, Uint8List bytes) async {
+    final overlay = GraphOverlay.open(bytes);
+    final target = _overlayFile(textId, overlay.info.id);
+    target.parent.createSync(recursive: true);
+    final part = File('${target.path}.part')..writeAsBytesSync(bytes, flush: true);
+    part.renameSync(target.path);
+  }
+
+  @override
+  Future<bool> deleteOverlay(String textId, String overlayId) async {
+    final target = _overlayFile(textId, overlayId);
+    if (!target.existsSync()) return false;
+    target.deleteSync();
+    return true;
   }
 
   /// Where the model [id] is or would be.

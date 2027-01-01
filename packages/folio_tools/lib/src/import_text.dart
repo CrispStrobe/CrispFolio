@@ -52,6 +52,33 @@ ImportResult importTextFabricZip(List<int> zipBytes, PackInfo info) {
   return result;
 }
 
+/// Imports a ZIP archive of external Text-Fabric `.tf` module files (`mod=` parity)
+/// as a stand-off [GraphOverlay] (`.folio-layer`) anchored to [basePack].
+({Uint8List bytes, GraphOverlay overlay, List<String> warnings}) importTextFabricOverlayZip(
+  List<int> zipBytes, {
+  required Pack basePack,
+  required PackInfo overlayInfo,
+  String? baseSha256,
+}) {
+  final archive = ZipDecoder().decodeBytes(zipBytes);
+  final files = <String, String>{};
+  for (final entry in archive) {
+    if (!entry.isFile || !entry.name.endsWith('.tf')) continue;
+    final base = entry.name.split('/').last;
+    if (base.isEmpty || base.startsWith('.')) continue;
+    files[base] = utf8.decode(entry.content as List<int>);
+  }
+  if (files.isEmpty) {
+    throw UserError('Text-Fabric overlay archive contains no .tf files');
+  }
+  return importTextFabricOverlay(
+    files,
+    basePack: basePack,
+    overlayInfo: overlayInfo,
+    baseSha256: baseSha256,
+  );
+}
+
 /// The content of a user's file as text. TUSTEP's own files become the exchange
 /// format, and spreadsheets a table with tabs; everything else must be UTF-8.
 String readText(String name, List<int> bytes) {

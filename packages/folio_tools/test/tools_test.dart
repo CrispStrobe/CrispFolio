@@ -1389,6 +1389,7 @@ void main() {
       'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
       'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
       'doc': {'text': 'gnt'},
+      'overlays': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

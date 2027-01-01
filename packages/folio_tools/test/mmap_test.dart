@@ -98,5 +98,44 @@ void main() {
       }
       expect(sink, isA<int>());
     });
+
+    test('FolderLibrary persists and loads mmap-backed stand-off GraphOverlays', () async {
+      final dir = Directory.systemTemp.createTempSync('folio_overlay_mmap_test_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+
+      final pb = PackBuilder(_info('ov-base'));
+      pb.passage('1.1');
+      pb.token('alpha', after: ' ');
+      pb.token('beta', after: ' ');
+      final lib = FolderLibrary(dir, useMmap: true);
+      lib.save('ov-base', pb.build());
+
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'ov-layer',
+          title: 'External Layer',
+          language: 'grc',
+          licence: Licence.parse('CC-BY-SA-4.0'),
+          attribution: 'Overlay Author',
+          source: 'local',
+        ),
+        baseId: 'ov-base',
+        tokenCount: 2,
+      );
+      ob.graph.setNodeFeature('topic', 0, 'opening');
+      await lib.saveOverlay('ov-base', ob.build());
+
+      final loaded = await lib.overlaysOf('ov-base');
+      expect(loaded, hasLength(1));
+      expect(loaded.single.info.id, 'ov-layer');
+      expect(loaded.single.info.licence.id, 'CC-BY-SA-4.0');
+
+      final pack = await lib.open('ov-base');
+      final g = CorpusGraph.of(pack, overlays: loaded);
+      expect(g.featureValue('topic', 0), 'opening');
+
+      expect(await lib.deleteOverlay('ov-base', 'ov-layer'), isTrue);
+      expect(await lib.overlaysOf('ov-base'), isEmpty);
+    });
   });
 }

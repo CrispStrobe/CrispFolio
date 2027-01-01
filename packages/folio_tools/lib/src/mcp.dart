@@ -356,8 +356,9 @@ class McpServer {
     final packId = segs[0];
     final kind = segs[1];
     final pack = await _library.open(packId);
+    final overlays = await overlaysFor(_library, packId);
     if (kind == 'schema' && segs.length == 2) {
-      final profile = CorpusProfile.of(pack);
+      final profile = CorpusProfile.of(pack, overlays: overlays);
       return {
         'uri': uri,
         'mimeType': 'application/json',
@@ -365,12 +366,12 @@ class McpServer {
       };
     }
     if (kind == 'docs' && segs.length == 2) {
-      final profile = CorpusProfile.of(pack);
+      final profile = CorpusProfile.of(pack, overlays: overlays);
       return {'uri': uri, 'mimeType': 'text/markdown', 'text': profile.toMarkdown()};
     }
     if (kind == 'features' && segs.length == 3) {
       final feat = segs[2];
-      final g = CorpusGraph.of(pack);
+      final g = CorpusGraph.of(pack, overlays: overlays);
       if (!g.nodeFeatureNames.contains(feat)) {
         throw UserError(
           'Unknown feature "$feat" in "$packId". Available: ${g.nodeFeatureNames.join(', ')}',
@@ -386,6 +387,16 @@ class McpServer {
           'licence': pack.info.licence.id,
           'attribution': pack.info.attribution,
         },
+        if (overlays.isNotEmpty)
+          'overlays': [
+            for (final o in overlays)
+              {
+                'id': o.info.id,
+                'title': o.info.title,
+                'licence': o.info.licence.id,
+                'attribution': o.info.attribution,
+              },
+          ],
         'feature': feat,
         'distinctCount': counts.length,
         'values': [
