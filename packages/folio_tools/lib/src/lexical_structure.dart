@@ -30,15 +30,16 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
       if (decoded is Map) {
         final record = LexicalEntryRecord.fromJson(decoded.cast<String, Object?>());
         if (record.senses.isNotEmpty || record.forms.isNotEmpty) {
+          final expandedSenses = _expandLatinWordNetLexicalSenses(record.senses);
           final needsPos = (record.partOfSpeech ?? '').isEmpty && detectedPos.isNotEmpty;
           final needsProvisional = provisional && !record.provisional;
-          if (needsPos || needsProvisional) {
+          if (needsPos || needsProvisional || !identical(expandedSenses, record.senses)) {
             return LexicalEntryRecord(
               id: record.id,
               headword: record.headword,
               language: record.language,
               partOfSpeech: needsPos ? detectedPos : record.partOfSpeech,
-              senses: record.senses,
+              senses: expandedSenses,
               forms: record.forms,
               structure: record.structure,
               provisional: record.provisional || provisional,
@@ -227,7 +228,7 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
     headword: headword,
     language: info.language,
     partOfSpeech: detectedPos.isNotEmpty ? detectedPos : null,
-    senses: senses,
+    senses: _expandLatinWordNetLexicalSenses(senses),
     structure: hasExplicitSense
         ? 'explicit'
         : hasTeiSenses
@@ -239,6 +240,49 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
         : 'fallback',
     provisional: provisional,
   );
+}
+
+List<LexicalSenseRecord> _expandLatinWordNetLexicalSenses(List<LexicalSenseRecord> senses) {
+  if (!senses.any((s) => latinSynsetPos(s.definition) != null)) return senses;
+  final out = <LexicalSenseRecord>[];
+  var order = 0;
+  for (final s in senses) {
+    if (latinSynsetPos(s.definition) == null) {
+      order++;
+      out.add(
+        LexicalSenseRecord(
+          id: s.id,
+          order: order,
+          definition: s.definition,
+          labels: s.labels,
+          examples: s.examples,
+          provisional: s.provisional,
+        ),
+      );
+      continue;
+    }
+    final parts = latinSynsets(s.definition).toList(growable: false);
+    for (var j = 0; j < parts.length; j++) {
+      final syn = parts[j];
+      final posTag = latinSynsetPos(syn);
+      final normPos = posTag == null ? '' : normalizeLexiconPos(posTag);
+      order++;
+      out.add(
+        LexicalSenseRecord(
+          id: parts.length == 1 ? s.id : '${s.id}.${j + 1}',
+          order: order,
+          definition: syn,
+          labels: [
+            if (normPos.isNotEmpty && !s.labels.any((l) => matchesLexiconPos(l, normPos))) normPos,
+            ...s.labels,
+          ],
+          examples: s.examples,
+          provisional: s.provisional,
+        ),
+      );
+    }
+  }
+  return out;
 }
 
 void _addSense(

@@ -74,6 +74,35 @@ Set<String> _terms(String text) => RegExp('[a-z]{4,}')
     .where((w) => !_general.contains(w))
     .toSet();
 
+/// Normalizes a grammatical part-of-speech tag (UPOS, English name, or WordNet
+/// code) to a Latin WordNet synset label (`noun`, `verb`, `adj`, `adv`), or
+/// returns `null` for unsupported classes including proper nouns.
+String? latinWordNetPos(String pos) => switch (pos.trim().toLowerCase()) {
+  'noun' || 'n' || 'subst' || 'substantive' => 'noun',
+  'verb' || 'v' => 'verb',
+  'adj' || 'adjective' || 'a' || 's' => 'adj',
+  'adv' || 'adverb' || 'r' => 'adv',
+  _ => null,
+};
+
+/// Returns the lowercase POS label (`noun`, `verb`, `adj`, `adv`) of a single
+/// labelled Latin WordNet synset, or `null` if unlabelled.
+String? latinSynsetPos(String synset) =>
+    _label.matchAsPrefix(synset)?[1]?.toLowerCase();
+
+/// Returns all labelled synsets in [definitions] whose POS matches [pos],
+/// matching labels case-insensitively.
+Iterable<String> latinSynsetsForPos(
+  String pos,
+  Iterable<String> definitions,
+) sync* {
+  final tag = latinWordNetPos(pos);
+  if (tag == null) return;
+  for (final s in definitions.expand(latinSynsets)) {
+    if (latinSynsetPos(s) == tag) yield s;
+  }
+}
+
 /// A lexical lead for review, never a cross-dictionary identity. Require
 /// an explicit part of speech and two discriminating content words shared
 /// with the English gloss of the independently selected contextual reading.
@@ -82,8 +111,8 @@ String? relatedLatinSynset(
   String english,
   Iterable<String> definitions,
 ) {
-  final tag = pos.toLowerCase();
-  if (!const {'noun', 'verb', 'adj', 'adv'}.contains(tag)) return null;
+  final tag = latinWordNetPos(pos);
+  if (tag == null) return null;
   final terms = _terms(english);
   final candidates = <String, Set<String>>{};
   for (final s in definitions.expand(latinSynsets)) {

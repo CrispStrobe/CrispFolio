@@ -175,6 +175,46 @@ cases with `case_id` and `is_hard_negative`. For each scored case,
 `receipt` (a reproducible reference-output identifier), and numeric `expected`.
 For a reuse expectation use 0 (negative) or 1 (positive).
 
+For each query check, you can optionally add `expected_spans` (an array of
+`{"ref": "<passage_ref>", "start": <int>, "end": <int>}` objects using
+pack-global half-open `[start, end)` token offsets) with length equal to
+`expected_hits`. When present, the verifier checks both the hit count and exact
+passage/offset parity, emitting a separate `<case_id>:spans` failure if any hit
+shifts even when total hits remain unchanged.
+
+You can also add declarative `stat_checks` and `ud_checks` arrays inside a
+benchmark manifest:
+
+- **`stat_checks`**: verifies corpus statistics against pinned external values
+  within `abs_tolerance` across four kinds:
+  - `frequency` (`pack_ids`, `unit`: `word|lemma`, `term`, metrics
+    `total_tokens`, `term_count`, `relative_per_10k`, `type_count`)
+  - `collocation` (`pack_ids`, `query`, `term`, `window`, `unit`: `word|lemma`,
+    metrics `node_freq`, `cooccurrence`, `collocate_freq`, `log_dice`, `mi`,
+    `mi3`, `t_score`, `log_likelihood`)
+  - `keyness` (`target_pack_ids`, `reference_pack_ids`, `unit`: `word|lemma`,
+    `term`, metrics `target_tokens`, `reference_tokens`, `row_count`,
+    `target_count`, `reference_count`, `signed_g2`, `log_ratio`, `pct_diff`,
+    `bic` — `signed_g2` uses the full 2×2 uncorrected likelihood ratio matching
+    `quanteda::textstat_keyness(measure = "lr", correction = "none")` and
+    preserves direction sign)
+  - `dfm_cell` (`pack_ids`, `pack_id`, `term`, `unit`: `word|lemma`,
+    `weighting`: `raw|per10k|tfidf`, metrics `cell_value`, `doc_tokens`,
+    `feature_count`, `non_zero`)
+- **`ud_checks`**: verifies per-treebank Universal Dependencies grammar metrics
+  (`treebank`, `language`, `predicted_pack_id`, `gold_pack_id`, `alignment`:
+  `pretokenized|raw_text`, `metric`: `token_alignment_f1`,
+  `sentence_alignment_f1`, `upos`, `lemma`, `feats`, `morph_f1`, `uas`, `las`,
+  `evaluated_tokens`, `gold_tokens`, `morph_gold_features`,
+  `morph_predicted_features`, `morph_correct_features`).
+
+> **Token-denominator convention (`word` vs. `lemma`):** When importing CoNLL-U
+> files, `unit: "word"` excludes punctuation tokens (equivalent to `quanteda`
+> with `remove_punct = TRUE`), whereas `unit: "lemma"` retains CoNLL-U `PUNCT`
+> lemmas (equivalent to `quanteda` with `remove_punct = FALSE`). Record the
+> chosen unit and preprocessing rule in `preprocessing` so external scripts use
+> identical denominators.
+
 Before scoring, v2 checks checksums and licences against installed packs,
 checks the record text and language against the actual passage, requires complete
 coverage and verifies case links and reference expectations. `realEvaluation`
@@ -183,7 +223,27 @@ held-out work, author, edition and character-5-gram audit, and exclusively
 held-out scored records. Curators still need to attest canonical work identities,
 reference-output origin and external model independence; matching a receipt does
 not independently authenticate the external reference run. Invalid inputs are
-rejected rather than reported as zero observations.
+rejected rather than reported as zero observations, and unsupported `kind` or
+`metric` names report `unsupported_operation`.
+
+#### Replay the frozen Latin and Ancient Greek baseline
+
+The repository ships a rights-cleared CC0 Latin and Ancient Greek v2 baseline
+manifest (`docs/benchmarks/study12_latin_greek_baseline_v2.json`), seven frozen
+CoNLL-U files under `docs/benchmarks/study12/`, and an independent pure-Python
+reference verifier (`tool/verify_study12_baseline.py`):
+
+```sh
+# 1. Independently verify all manifest spans, statistics, and UD metrics in Python (zero Dart runtime)
+python3 tool/verify_study12_baseline.py --check docs/benchmarks/study12_latin_greek_baseline_v2.json
+
+# 2. Replay the full corpus + grammar baseline in CrispFolio CLI (exits 0 on pass, 2 on failure)
+folio study-benchmark --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
+
+# 3. Replay only the multi-treebank grammar checks (Latin + Ancient Greek) via eval-ud
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=markdown
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
+```
 
 ### Measure scale, cancellation parity & compare pinned runs (`STUDY-14`)
 
@@ -246,6 +306,7 @@ evaluation remains a diagnostic, not equivalent to the adjudicated protocol.
 ```sh
 folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=pretokenized --json
 folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=raw_text --json
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
 ```
 
 Pretokenized mode rejects the first differing sentence boundary or form. Raw-text
@@ -256,10 +317,13 @@ official CoNLL-2018 multiword-token scorer. Missing gold annotations are not sco
 missing predictions for scored gold count as errors, and root HEAD is distinguished
 from missing HEAD in new CoNLL-U imports. UAS/LAS denominators and morphology
 feature-level micro-F1 counts are exported, with unavailable metrics marked null.
+When passed `--manifest=@file.json`, `folio eval-ud` validates v2 provenance and
+evaluates every treebank declared under `ud_checks`, returning exit code `0` when
+all assertions pass or `2` when any assertion fails under `--format=verify`.
 
-For the external Latin and Sanskrit pretokenized comparison, see the
-[STUDY-12 independent grammar pilot](research/study12-ud.md), pinned sample
-manifest, replay workflow and scorer-comparison receipts.
+For the external Latin and Sanskrit pretokenized Stanza comparison against the
+official CoNLL-2018 scorer, see the [independent grammar pilot](research/study12-ud.md),
+pinned sample manifest, replay workflow and scorer-comparison receipts.
 
 ## Take a table into the Workbench Console
 

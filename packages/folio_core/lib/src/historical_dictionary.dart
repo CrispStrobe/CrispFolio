@@ -6,6 +6,8 @@ library;
 
 import 'dart:convert';
 
+import 'package:crisp_language/latin_senses.dart' show latinSynsetPos, latinSynsets;
+
 import 'fold.dart';
 import 'lexical_structure.dart';
 import 'pack.dart';
@@ -1561,7 +1563,22 @@ String entryPosOf(Pack dictionary, int passage) {
   if (fromLexical != null) return fromLexical;
   if (fromSenseOrWn != null) return fromSenseOrWn;
   if (fromHead != null) return fromHead;
-  return (dictionary.layer('morph')?.value(start) ?? '').trim();
+  final morph = (dictionary.layer('morph')?.value(start) ?? '').trim();
+  if (morph.isNotEmpty) return morph;
+  final textLayer = dictionary.layer('text');
+  if (textLayer != null && start + 1 < dictionary.end(passage)) {
+    final synsetPos = <String>{};
+    for (var t = start + 1; t < dictionary.end(passage); t++) {
+      final line = textLayer.value(t).trim();
+      if (latinSynsetPos(line) == null) continue;
+      for (final s in latinSynsets(line)) {
+        final p = latinSynsetPos(s);
+        if (p != null) synsetPos.add(normalizeLexiconPos(p));
+      }
+    }
+    if (synsetPos.isNotEmpty) return synsetPos.join(', ');
+  }
+  return '';
 }
 
 /// Returns the editorial/OCR review status for [passage] in [dictionary],
@@ -1585,6 +1602,50 @@ String entryReviewStatusOf(Pack dictionary, int passage, {Annotation? headAnn}) 
     return 'needs_review';
   }
   return '';
+}
+
+final _latinSynsetPrefixRe = RegExp(
+  r'^\[(?:noun|verb|adj|adv)(?: \[\d+\])?\]\s+',
+  caseSensitive: false,
+);
+
+List<HistoricalDictionarySense> _expandLatinWordNetSenses(
+  List<HistoricalDictionarySense> raw, {
+  required String edition,
+  required bool extractCitations,
+}) {
+  if (!raw.any((s) => latinSynsetPos(s.definition) != null)) return raw;
+  final expanded = <HistoricalDictionarySense>[];
+  for (final s in raw) {
+    if (latinSynsetPos(s.definition) == null) {
+      expanded.add(s);
+      continue;
+    }
+    final parts = latinSynsets(s.definition).toList(growable: false);
+    for (var j = 0; j < parts.length; j++) {
+      final syn = parts[j];
+      final posTag = latinSynsetPos(syn);
+      final normPos = posTag == null ? '' : normalizeLexiconPos(posTag);
+      final body = syn.replaceFirst(_latinSynsetPrefixRe, '').trim();
+      final domain = [
+        if (s.domain.isNotEmpty) s.domain,
+        if (normPos.isNotEmpty && !matchesLexiconPos(s.domain, normPos)) normPos,
+      ].join(', ');
+      expanded.add(
+        HistoricalDictionarySense(
+          id: parts.length == 1 ? s.id : '${s.id}.${j + 1}',
+          definition: syn,
+          gloss: _conciseGloss(body.isNotEmpty ? body : syn),
+          domain: domain,
+          citations: extractCitations
+              ? extractInlineDictionaryCitations(syn, edition: edition)
+              : const <HistoricalDictionaryCitation>[],
+          status: s.status,
+        ),
+      );
+    }
+  }
+  return expanded;
 }
 
 String _conciseGloss(String text) {
@@ -1641,7 +1702,9 @@ List<HistoricalDictionarySense> extractArticleSenses(
       ),
     );
   }
-  if (senses.isNotEmpty) return senses;
+  if (senses.isNotEmpty) {
+    return _expandLatinWordNetSenses(senses, edition: edition, extractCitations: extractCitations);
+  }
 
   // 2. Explicit `lexical` annotation (LexicalEntryRecord JSON).
   for (final a in anns) {
@@ -1670,7 +1733,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
           ),
         );
       }
-      if (senses.isNotEmpty) return senses;
+      if (senses.isNotEmpty) {
+        return _expandLatinWordNetSenses(
+          senses,
+          edition: edition,
+          extractCitations: extractCitations,
+        );
+      }
     } on FormatException {
       // Malformed JSON must not hide fallbacks.
     }
@@ -1708,7 +1777,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
         ),
       );
     }
-    if (senses.isNotEmpty) return senses;
+    if (senses.isNotEmpty) {
+      return _expandLatinWordNetSenses(
+        senses,
+        edition: edition,
+        extractCitations: extractCitations,
+      );
+    }
   }
 
   // 4. Fallback for older Abbott-Smith packs using the `sensePath` layer.
@@ -1736,7 +1811,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
         ),
       );
     }
-    if (senses.isNotEmpty) return senses;
+    if (senses.isNotEmpty) {
+      return _expandLatinWordNetSenses(
+        senses,
+        edition: edition,
+        extractCitations: extractCitations,
+      );
+    }
   }
 
   // 5. Fallback for legacy TEI packs that marked definition lines via `teiSense`.
@@ -1763,7 +1844,7 @@ List<HistoricalDictionarySense> extractArticleSenses(
       );
     }
   }
-  return senses;
+  return _expandLatinWordNetSenses(senses, edition: edition, extractCitations: extractCitations);
 }
 
 /// One matched headword/lemma entry from [searchLexiconLemmas], preserving
@@ -2192,6 +2273,10 @@ LexiconSenseSearchPage searchLexiconSenses(
     final root = (rootLayer?.value(start) ?? '').trim();
 
     for (final s in senses) {
+      final sensePos = latinSynsetPos(s.definition);
+      if (wantPos.isNotEmpty && sensePos != null && !matchesLexiconPos(sensePos, wantPos)) {
+        continue;
+      }
       final glossLower = s.gloss.toLowerCase();
       final defLower = s.definition.toLowerCase();
       final domainLower = s.domain.toLowerCase();
@@ -2233,7 +2318,7 @@ LexiconSenseSearchPage searchLexiconSenses(
           lemma: lemma,
           language: lang,
           articleLabel: articleLabel,
-          partOfSpeech: entryPos,
+          partOfSpeech: sensePos != null ? normalizeLexiconPos(sensePos) : entryPos,
           root: root,
           reviewStatus: reviewStatus,
           sense: s,

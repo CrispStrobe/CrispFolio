@@ -155,7 +155,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '8',
     pfeifferPages: '42,17-47,7',
     evans: '8',
-    latinLemma: 'Intravit Iesus in quoddam castellum et mulier quaedam, Martha nomine, excepit illum in domum suam. Lucae II.',
+    latinLemma:
+        'Intravit Iesus in quoddam castellum et mulier quaedam, Martha nomine, excepit illum in domum suam. Lucae II.',
     bibleRef: '',
     authenticity: 'DW Abt. 1 (attested in Responsio)',
   ),
@@ -191,7 +192,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     dw: '5a',
     dwVolume: '',
     dwEditor: 'Quint',
-    latinLemma: 'In hoc apparuit caritas dei in nobis, quoniam filium suum unigenitum misit deus in mundum ut vivamus per eum.',
+    latinLemma:
+        'In hoc apparuit caritas dei in nobis, quoniam filium suum unigenitum misit deus in mundum ut vivamus per eum.',
     bibleRef: '1 Joh. 4,9',
     authenticity: 'DW Abt. 1 (attested in Responsio)',
   ),
@@ -258,7 +260,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeifferPages: '267,21-272,16',
     evans: '84',
     paradisus: 33,
-    latinLemma: 'Quasi stella matutina in medio nebulae et quasi luna plena in diebus suis lucet et quasi sol refulgens, sic iste refulsit in templo dei.',
+    latinLemma:
+        'Quasi stella matutina in medio nebulae et quasi luna plena in diebus suis lucet et quasi sol refulgens, sic iste refulsit in templo dei.',
     bibleRef: '',
     authenticity: 'DW Abt. 1 (attested in Responsio)',
   ),
@@ -466,7 +469,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     dwVolume: 'DW 1',
     dwEditor: 'Quint',
     jostes: 28,
-    latinLemma: '\'Jêsus hiez sîne jüngern ûfgân in ein schiffelîn und hiez sie varn über die wuot\'.',
+    latinLemma:
+        '\'Jêsus hiez sîne jüngern ûfgân in ein schiffelîn und hiez sie varn über die wuot\'.',
     bibleRef: 'Matth. 14,22',
     authenticity: 'DW Abt. 2 (paralleled in Latin Opus sermonum)',
   ),
@@ -505,7 +509,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '11',
     pfeifferPages: '57,14-60,23',
     evans: '11',
-    latinLemma: 'Mulier, venit hora et nunc est, quando veri adoratores adorabunt patrem in spiritu et veritate.',
+    latinLemma:
+        'Mulier, venit hora et nunc est, quando veri adoratores adorabunt patrem in spiritu et veritate.',
     bibleRef: 'Joh. 4,23',
     authenticity: 'DW Abt. 3 (linked to DW 1/5 and LW)',
   ),
@@ -1008,7 +1013,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '58',
     pfeifferPages: '184,20-188,39',
     evans: '58',
-    latinLemma: 'Euge serve bone et fidelis, quia super pauca fuisti fidelis, intra in gaudium domini tui',
+    latinLemma:
+        'Euge serve bone et fidelis, quia super pauca fuisti fidelis, intra in gaudium domini tui',
     bibleRef: 'Matth. 25,21',
     authenticity: 'DW Abt. 4 (cross-referenced / stylistically attested)',
   ),
@@ -1018,7 +1024,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     dw: '67',
     dwVolume: 'DW 3',
     dwEditor: 'Quint',
-    latinLemma: '\'Got ist diu minne, und der in der minne wonet, der wonet in gote und got in im\'',
+    latinLemma:
+        '\'Got ist diu minne, und der in der minne wonet, der wonet in gote und got in im\'',
     bibleRef: '1 Joh. 4,16',
     authenticity: 'DW Abt. 4 (cross-referenced / stylistically attested)',
   ),
@@ -1099,7 +1106,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '73',
     pfeifferPages: '228,22-231,22',
     evans: '73',
-    latinLemma: 'Dilectus deo et hominibus, cuius memoria in benedictione est. Similem illum fecit in gloria sanctorum',
+    latinLemma:
+        'Dilectus deo et hominibus, cuius memoria in benedictione est. Similem illum fecit in gloria sanctorum',
     bibleRef: '',
     authenticity: 'DW Abt. 4 (cross-referenced / stylistically attested)',
   ),
@@ -1112,7 +1120,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '86',
     pfeifferPages: '275,27-279,40',
     evans: '86',
-    latinLemma: 'Dilectus deo et hominibus, cuius memoria in benedictione est. Similem eum fecit in gloria sanctorum',
+    latinLemma:
+        'Dilectus deo et hominibus, cuius memoria in benedictione est. Similem eum fecit in gloria sanctorum',
     bibleRef: '',
     authenticity: 'DW Abt. 4 (cross-referenced / stylistically attested)',
   ),
@@ -1204,7 +1213,8 @@ const EckhartConcordance eckhartConcordance = EckhartConcordance(<EckhartConcord
     pfeiffer: '64',
     pfeifferPages: '200,1-202,15',
     evans: '64',
-    latinLemma: 'Fluminis impetus laetificat civitatem Dei: sanctificavit tabernaculum suum Altissimus',
+    latinLemma:
+        'Fluminis impetus laetificat civitatem Dei: sanctificavit tabernaculum suum Altissimus',
     bibleRef: 'Ps. 45,5',
     authenticity: 'DW Abt. 4 (cross-referenced / stylistically attested)',
   ),

@@ -8,12 +8,8 @@ void main() {
       final dwSermons = eckhartConcordance.entries
           .where((e) => e.kind == 'sermon' && e.dw != null)
           .length;
-      final treatises = eckhartConcordance.entries
-          .where((e) => e.kind == 'treatise')
-          .length;
-      final paradisus = eckhartConcordance.entries
-          .where((e) => e.paradisus != null)
-          .length;
+      final treatises = eckhartConcordance.entries.where((e) => e.kind == 'treatise').length;
+      final paradisus = eckhartConcordance.entries.where((e) => e.paradisus != null).length;
       expect(dwSermons, greaterThanOrEqualTo(120));
       expect(treatises, equals(4));
       expect(paradisus, equals(32));

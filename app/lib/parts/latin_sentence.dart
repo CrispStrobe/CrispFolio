@@ -366,10 +366,15 @@ class _LatinSentenceState extends State<_LatinSentence> {
       const {
         'verb': 'VERB',
         'noun': 'NOUN',
+        'subst': 'NOUN',
         'adj': 'ADJ',
+        'adjective': 'ADJ',
         'adv': 'ADV',
+        'adverb': 'ADV',
         'name': 'PROPN',
+        'proper noun': 'PROPN',
         'prep': 'ADP',
+        'preposition': 'ADP',
       }[pos.toLowerCase()] ??
       pos.toUpperCase();
 
