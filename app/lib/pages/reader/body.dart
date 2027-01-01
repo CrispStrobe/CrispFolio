@@ -573,6 +573,11 @@ class _ReaderState extends State<_Reader> {
     columns[index] = next;
     final base = columns.first;
     final others = columns.skip(1);
+    if (!identical(base, _pack)) await shelf.prepareStandoff(_pack, base);
+    for (final other in others) {
+      await shelf.prepareStandoff(base, other);
+    }
+    if (!mounted || controller != _controller) return;
     final incompatible = others
         .where(
           (p) =>

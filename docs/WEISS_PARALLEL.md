@@ -19,11 +19,11 @@ The Weiss chapter I.33 starts on printed p. 96, PDF p. 424. Its counterpart in t
 
 The reader lists Weiss together with the other editions of the *Guide*. From Weiss, open **Translation** and select Munk’s Judeo-Arabic edition. It can be downloaded from that menu. When the editions use distinct references, the reader checks for a published alignment before offering local matching.
 
-At `1.intro.23`, the released paragraph group connects the discussion of parables and flashes of insight to Munk’s `Prefatory Remarks.9`–`13`. The release covers four groups in the opening, including Weiss `1.intro.17`–`24`. [Weiss reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss/1.intro.23) · [Parallel reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss,otzar-etext-a.guide-munk-1856-jrb/1.intro.23) · [Alignment data](../tool/weiss_munk_preface.align.json)
+At `1.intro.23`, the released paragraph group connects the discussion of parables and flashes of insight to spans in Munk’s `Prefatory Remarks.9`–`12`. The release covers six groups in the opening, including Weiss `1.intro.17`–`24`. [Weiss reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss/1.intro.23) · [Parallel reader](https://crispstrobe.github.io/CrispFolio/#/read/maimonides-guide-weiss,otzar-etext-a.guide-munk-1856-jrb/1.intro.23) · [Alignment data](../tool/weiss_munk_preface.align.json)
 
 ```sh
 folio get maimonides-guide-weiss otzar-etext-a.guide-munk-1856-jrb
-folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=1295fd9a5cbc949641121c63c7039b1da887302c
+folio standoff-align --action=fetch --pair=guide-weiss-munk-preface --revision=d05714ed8b445f53814b080290907ac5f7b8106c
 folio read maimonides-guide-weiss 1.intro.23 --with=otzar-etext-a.guide-munk-1856-jrb --view=columns
 ```
 
