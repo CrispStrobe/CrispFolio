@@ -1087,8 +1087,9 @@ RollingStylometryResult rollingStylometry(
 
   final targetToks = _styloTokens(target);
   final nTok = targetToks.length;
-  final effWin = windowTokens.clamp(10, nTok);
-  final effStep = stepTokens.clamp(5, effWin);
+  // A short excerpt still has one window, even below the usual minimum.
+  final effWin = math.min(nTok, math.max(10, windowTokens));
+  final effStep = math.min(effWin, math.max(5, stepTokens));
 
   final windows = <RollingWindowScore>[];
   var winIdx = 0;
