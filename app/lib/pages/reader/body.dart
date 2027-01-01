@@ -780,22 +780,26 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  Future<void> _openIndependent(Pack other) async {
+  Future<void> _openIndependent(Pack other, {String? column}) async {
     if (!mounted || other.passageCount == 0) return;
     final here = _controller!.current.value;
-    final linked = partBeside(_pack, here, other).firstOrNull;
-    final saved = _shelf!.places[other.info.id];
-    final there = linked != null
-        ? other.passageOf(linked.from)
-        : saved == null
-        ? 0
-        : other.find(saved).firstOrNull ?? 0;
+    final replaceLeft = column == _info.id && _controller!.beside != null;
+    final source = replaceLeft ? other : _pack;
+    final target = replaceLeft ? _controller!.beside! : other;
+    int position(Pack pack) {
+      if (identical(pack, _pack)) return here;
+      final linked = partBeside(_pack, here, pack).firstOrNull;
+      if (linked != null) return pack.passageOf(linked.from);
+      final saved = _shelf!.places[pack.info.id];
+      return saved == null ? 0 : pack.find(saved).firstOrNull ?? 0;
+    }
+
     await openReader(
       context,
-      _pack.info.id,
-      compared: [other.info.id],
-      ref: _pack.refs[here],
-      parallelRef: other.refs[there],
+      source.info.id,
+      compared: [target.info.id],
+      ref: source.refs[position(source)],
+      parallelRef: target.refs[position(target)],
     );
   }
 
@@ -906,7 +910,7 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (!mounted) return;
-    if (match == 'independent') return _openIndependent(candidate);
+    if (match == 'independent') return _openIndependent(candidate, column: column);
     if (match != 'match') return;
     try {
       final model = withModel ? selected : null;
