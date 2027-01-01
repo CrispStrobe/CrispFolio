@@ -93,7 +93,13 @@ void main() {
   });
 
   test('a common-source hint and an explicit quote leave the verdict to the reviewer', () {
-    final target = _pack('t', _first, notes: [Annotation('tei', 0, 7, {'tag': 'quote'})]);
+    final target = _pack(
+      't',
+      _first,
+      notes: [
+        Annotation('tei', 0, 7, {'tag': 'quote'}),
+      ],
+    );
     final source = _pack('s', _first);
     final match = ReuseIndex.build([source], recipe: _top).scan(target).single;
     final rows = researchReuseRows(
@@ -194,7 +200,13 @@ void main() {
   });
 
   test('semantic candidates share the evidence filter without pretending to align tokens', () {
-    final target = _pack('t', _first, notes: [Annotation('tei', 0, 3, {'tag': 'quote'})]);
+    final target = _pack(
+      't',
+      _first,
+      notes: [
+        Annotation('tei', 0, 3, {'tag': 'quote'}),
+      ],
+    );
     final source = _pack('s', _second);
     ReuseMatch hit(int start, int end, double score) => ReuseMatch(
       sourceId: 's',

@@ -14,6 +14,43 @@ String researchScript(Json result, String table) {
   return "research --recipe='$json' --table=$table";
 }
 
+/// Inspect a grammatical count in its original edition and subcorpus.
+/// Only emit simple UD tags that can be represented literally in a query.
+String? researchExamples(Json result, String table, Json row, String column) {
+  if (column != 'count' && column != 'reference_count') return null;
+  if (row['unit'] != 'pack' || row[column] == 0) return null;
+  final layer = row['layer'], value = row['value'];
+  if (layer is! String || value is! String || !RegExp(r'^[\w:-]+$').hasMatch(value)) return null;
+  final String query;
+  if (const {'pos', 'xpos', 'relation'}.contains(layer)) {
+    query = '[$layer="$value"]';
+  } else if (RegExp(r'^morph:[A-Za-z][A-Za-z0-9]*$').hasMatch(layer)) {
+    query = '[morph="${layer.substring(6)}=$value"]';
+  } else {
+    return null;
+  }
+  final recipe = result['recipe'] as Json;
+  final step = _list(recipe, 'steps').singleWhere((s) => s['id'] == table);
+  final prefix = column == 'count' ? '' : 'reference_';
+  final text = row['${prefix}pack'] as String;
+  final pins = recipe['pins'] as Json;
+  final examples = {
+    'version': 1,
+    'text': text,
+    'pins': {for (final id in text.split(',')) id: pins[id]},
+    'steps': [
+      {
+        'op': 'kwic',
+        'query': query,
+        'limit': 100,
+        'structure': ?step['${prefix}structure'],
+        'graph_node': ?step['${prefix}graph_node'],
+      },
+    ],
+  };
+  return researchScript({'recipe': examples}, 'kwic');
+}
+
 /// A plain-text methods appendix without quotation snippets or private notes.
 /// Reproduce the selections with the pinned recipe in the full JSON run.
 String researchMethods(Json result) {

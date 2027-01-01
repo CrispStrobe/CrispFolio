@@ -5,7 +5,14 @@ import 'package:file_selector/file_selector.dart' show openFile;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart'
-    show Json, researchCommand, researchCsv, researchMethods, researchScript, researchStatuses;
+    show
+        Json,
+        researchCommand,
+        researchCsv,
+        researchExamples,
+        researchMethods,
+        researchScript,
+        researchStatuses;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -89,7 +96,7 @@ class _ResearchPageState extends State<ResearchPage> {
     try {
       await work();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = e is FormatException ? e.message : '$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -362,13 +369,43 @@ class _ResearchPageState extends State<ResearchPage> {
         ),
         const SelectableText('folio research --recipe=@study.json'),
         if (_busy) const LinearProgressIndicator(),
-        if (_error case final error?) Message(error, icon: Icons.error_outline),
+        if (_error case final error?) Message(trMessage(error), icon: Icons.error_outline),
         if (_result != null && _table != null) ..._results(),
       ],
     );
   }
 
   String _value(Object? v) => v is double ? v.toStringAsFixed(4) : v?.toString() ?? '—';
+
+  void _console(String script, {bool run = false}) {
+    final page = ConsolePage(pack: widget.pack, initialScript: script, autoRun: run);
+    unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)));
+  }
+
+  DataCell _cell(String name, Json row, String field) {
+    final value = _value(row[field]);
+    final script = researchExamples(_result!, name, row, field);
+    if (script != null) {
+      return DataCell(
+        Tooltip(
+          message: 'Inspect up to 100 matches in the Console',
+          child: TextButton(onPressed: () => _console(script, run: true), child: Text(value)),
+        ),
+      );
+    }
+    if (field == 'ref') {
+      final id = row['pack_id'] ?? (row['unit'] == 'passage' ? row['pack'] : null);
+      if (id is String) {
+        return DataCell(
+          TextButton(
+            onPressed: () => unawaited(openReader(context, id, ref: value)),
+            child: Text(value),
+          ),
+        );
+      }
+    }
+    return DataCell(SelectableText(value));
+  }
 
   List<Widget> _results() {
     final name = _table!;
@@ -415,16 +452,7 @@ class _ResearchPageState extends State<ResearchPage> {
             child: const Text('Save pinned recipe'),
           ),
           TextButton(
-            onPressed: () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => ConsolePage(
-                    pack: widget.pack,
-                    initialScript: researchScript(_result!, name),
-                  ),
-                ),
-              ),
-            ),
+            onPressed: () => _console(researchScript(_result!, name)),
             child: const Text('Open in Console'),
           ),
         ],
@@ -446,23 +474,7 @@ class _ResearchPageState extends State<ResearchPage> {
             columns: [for (final k in rows.first.keys) DataColumn(label: Text(k))],
             rows: [
               for (final row in page)
-                DataRow(
-                  cells: [
-                    for (final k in rows.first.keys)
-                      DataCell(
-                        SelectableText(_value(row[k])),
-                        onTap: k == 'ref' && row['pack_id'] != null
-                            ? () => unawaited(
-                                openReader(
-                                  context,
-                                  row['pack_id'] as String,
-                                  ref: row[k] as String,
-                                ),
-                              )
-                            : null,
-                      ),
-                  ],
-                ),
+                DataRow(cells: [for (final k in rows.first.keys) _cell(name, row, k)]),
             ],
           ),
         ),

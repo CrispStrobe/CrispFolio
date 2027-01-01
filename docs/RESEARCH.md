@@ -42,6 +42,14 @@ add a note, then save the run. Opening that run in the editor loads its recipe a
 A rerun joins each decision back to the same pair of spans. A decision is a human judgment.
 In this example we constructed the overlap ourselves.
 
+Try a second route through the same evidence. In `keyness`, select the count of **1**
+next to **Pass**. The Console runs a pinned concordance for `[morph="Voice=Pass"]`
+in the target. Select the passage link for A.1 to read the sentence. The same shortcut
+on a reference count uses the reference editions and their filters. These links cover
+nonzero whole-text counts for simple POS, XPOS, dependency and UD attribute values.
+Edit the generated command to change the 100-hit preview limit. In tables grouped by
+passage, select the reference to read the passage directly.
+
 ## Take a table into the Workbench Console
 
 Select **Open in Console** under Results. Review the generated command, then run it.
@@ -115,7 +123,11 @@ The second command **writes the working pack**. It runs outside recipes. The exi
 bridge has a five-minute timeout. For large jobs, run the adapter on files and import the
 output. It rejects changed tokenization, multiword-token ranges, empty nodes and malformed
 basic trees. Enhanced dependencies and MISC remain as supplied and may need separate review.
-The Flutter app can import the result without access to Python.
+The Flutter app can import the result without access to Python. To check a model on
+held-out, independently annotated text, import the predictions and gold data as separate
+editions with matching tokenization and run `folio eval-ud --predicted=pred --gold=gold`.
+Report token mismatches alongside the accuracy and attachment scores. The four demo
+sentences only exercise the workflow.
 
 ## Recipe reference
 
@@ -338,8 +350,7 @@ general-purpose shell execution, a full CQP grammar, or calibrated attribution d
 | Cross-language search | Prepared multilingual vectors and a bounded target scan with separate cosine results. | Compare approximate retrieval against exact top-k on held-out language pairs before making it the default. Measure lost positives and false friends. |
 | Stata-style repeatability | The form writes the editable recipe. The CLI, GUI and MCP run it. A saved run pins input packs. | Round-trip every interactive filter into the same recipe. Reproduce tables, reviews and reader jumps from a clean installation. |
 
-The most useful interface extension would be to select an unusual grammatical feature, jump
-to the corresponding concordance, inspect both sides of a candidate and send the selected
+The next step after opening the concordance or reviewing a pair would be to send selected
 passages back as a named subcorpus. A history of edits and a visible count of excluded
 passages would make each transition auditable. For long tasks, a cancellable background job
 with a reusable disk index should precede any claim about million-document performance.

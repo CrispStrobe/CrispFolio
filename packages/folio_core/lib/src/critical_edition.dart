@@ -72,6 +72,34 @@ void addFontiumAnnotation(PackBuilder builder, ReuseMatch match, {String? note})
   );
 }
 
+/// Batch-promotes all [matches] targeting [target] (at or above [minScore] and
+/// optional [tier]) into persistent `fontes` standoff annotations on a cloned
+/// [PackBuilder], deduplicating against already-recorded entries (`DH-36`).
+({PackBuilder builder, int added}) promoteReuseMatchesToFontium(
+  Pack target,
+  List<ReuseMatch> matches, {
+  double minScore = 0.0,
+  String? tier,
+}) {
+  final builder = PackBuilder.from(target);
+  final existing = <String>{
+    for (final a in target.annotations)
+      if (a.type == 'fontes')
+        '${a.start}:${a.end}:${a.data['source'] ?? ''}:${a.data['source_ref'] ?? ''}',
+  };
+  var added = 0;
+  for (final m in matches) {
+    if (m.targetId != target.info.id) continue;
+    if (m.score < minScore) continue;
+    if (tier != null && tier.isNotEmpty && m.tier != tier) continue;
+    final key = '${m.targetStart}:${m.targetEnd}:${m.sourceId}:${m.sourceRef}';
+    if (!existing.add(key)) continue;
+    addFontiumAnnotation(builder, m);
+    added++;
+  }
+  return (builder: builder, added: added);
+}
+
 /// Adds a testimonium / indirect-tradition reception entry onto [builder].
 void addTestimoniumAnnotation(
   PackBuilder builder, {

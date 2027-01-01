@@ -68,4 +68,31 @@ void main() {
     expect(net.incompatiblePairs, greaterThan(0));
     expect(net.reticulationRatio, closeTo(1.0, 1e-6));
   });
+
+  test(
+    'bootstrapSupport scores robust clades and witnessAgreementCsv exports percentages (DH-35)',
+    () {
+      // Clean tree with 6 concordant sites grouping {A,B} vs {C,D}.
+      const clean = CharacterMatrix(
+        witnesses: ['A', 'B', 'C', 'D'],
+        sites: ['s1', 's2', 's3', 's4', 's5', 's6'],
+        states: [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [1, 1, 1, 1, 1, 1],
+          [1, 1, 1, 1, 1, 1],
+        ],
+      );
+      final boot = bootstrapSupport(clean, replicates: 50, seed: 7);
+      expect(boot.replicates, 50);
+      expect(boot.meanSupport, closeTo(1.0, 1e-6));
+      expect(boot.clades, isNotEmpty);
+      expect(boot.clades.first.support, closeTo(1.0, 1e-6));
+      expect(boot.annotatedNewick, endsWith(';'));
+
+      final csv = witnessAgreementCsv(clean);
+      expect(csv, contains('witness,"A","B","C","D"'));
+      expect(csv, contains('"A",100.0,100.0,0.0,0.0'));
+    },
+  );
 }

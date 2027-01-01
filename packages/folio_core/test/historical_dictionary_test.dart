@@ -153,9 +153,15 @@ void main() {
       final aristCite = sense.citations.firstWhere((c) => c.work == 'Arist. Metaph.');
       expect(resolveCitationWorkId(aristCite), 'work:aristotle/metaphysics');
 
-      // Language filtering on the 25-dictionary register.
+      // Language filtering on the 33-dictionary register.
+      expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(33));
       final laToDe = lookupHistoricalDictionaries(sourceLanguage: 'la', targetLanguage: 'de');
-      expect(laToDe.map((d) => d.id), containsAll(['georges', 'georges-1843']));
+      expect(
+        laToDe.map((d) => d.id),
+        containsAll(['georges', 'georges-1843', 'ingerslev-la-de', 'doederlein-la']),
+      );
+      expect(lookupHistoricalDictionary('Redhouse')?.id, 'redhouse-ota-en');
+      expect(lookupHistoricalDictionary('Strongs Greek')?.id, 'strongs-greek');
       final heDicts = lookupHistoricalDictionaries(sourceLanguage: 'he');
       expect(heDicts.map((d) => d.id), containsAll(['gesenius-buhl', 'jastrow']));
 
@@ -177,6 +183,12 @@ void main() {
         ('Pl. Soph.', 'work:plato/sophist'),
         ('Maim. Millot', 'work:maimonides/millot-ha-higgayon'),
         ('Leibniz, Théodicée', 'work:leibniz/theodicee'),
+        ('Gal. Nat. Fac.', 'work:galen/on-the-natural-faculties'),
+        ('Biruni Ind.', 'work:al-biruni/india'),
+        ('Suhr. Ishraq', 'work:suhrawardi/hikmat-al-ishraq'),
+        ('Sadra Asfar', 'work:mulla-sadra/al-asfar-al-arbaa'),
+        ('Spinoza Eth.', 'work:spinoza/ethica'),
+        ('Hume Tr.', 'work:david-hume/treatise-of-human-nature'),
       ]) {
         expect(
           resolveCitationWorkId(HistoricalDictionaryCitation(work: work, ref: '1')),
@@ -184,6 +196,16 @@ void main() {
           reason: work,
         );
       }
+
+      // TSV exports for registered dictionaries and resolved primary citations.
+      final dictsTsv = exportHistoricalDictionariesTsv(laToDe);
+      expect(dictsTsv, startsWith('id\ttitle\tauthor\tyear\tsource_language\t'));
+      expect(dictsTsv, contains('ingerslev-la-de\t'));
+      final citesTsv = exportResolvedCitationsTsv([
+        const HistoricalDictionaryCitation(work: 'Gal. Nat. Fac.', ref: 'I.2'),
+      ]);
+      expect(citesTsv, startsWith('work\tref\tresolved_work_id\tquote\tedition\n'));
+      expect(citesTsv, contains('Gal. Nat. Fac.\tI.2\twork:galen/on-the-natural-faculties\t'));
     },
   );
 }

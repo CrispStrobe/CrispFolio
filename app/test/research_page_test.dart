@@ -51,7 +51,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tap(find.text('Research recipes'));
+    await tap(find.byTooltip('Research recipes'));
     final editor = find.byKey(const ValueKey('research-editor'));
     String recipe() => tester.widget<TextField>(editor).controller!.text;
     await tap(find.text('Add step'));
@@ -76,8 +76,11 @@ void main() {
     await tap(find.text('Run recipe'));
     expect(find.textContaining('Possible source · earlier'), findsOneWidget);
     await tap(find.text('shared source'));
-    final result = await researchCommand(shelf, {'recipe': recipe()});
-    final rows = (result['tables'] as Map<String, List<Json>>)['reuse']!;
+    final saved = recipe();
+    // The command yields to the event loop between steps. Run this independent
+    // replay on a real clock, outside the widget test's simulated timers.
+    final result = await tester.runAsync(() => researchCommand(shelf, {'recipe': saved}));
+    final rows = (result!['tables'] as Map<String, List<Json>>)['reuse']!;
     expect(rows.single['status'], 'shared_source');
     expect(rows.single['target_id'], 'later');
     expect(rows.single['source_id'], 'earlier');

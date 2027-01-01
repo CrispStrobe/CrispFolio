@@ -95,7 +95,10 @@ void main() {
         {..._reuse, 'marking': 'certain'},
         {..._reuse, 'mode': 'paraphrase'},
         {..._reuse, 'band_width': 0},
-        {..._reuse, 'common_source_ids': ['missing']},
+        {
+          ..._reuse,
+          'common_source_ids': ['missing'],
+        },
       ])
         {
           ..._study,
@@ -184,6 +187,25 @@ void main() {
       'name,note,empty\r\n"λόγος, ""word""","first\r\nsecond",',
     );
     expect(researchCsv([]), isEmpty);
+  });
+
+  test('a grammar count opens a pinned concordance on the selected side', () async {
+    final result = await run({
+      ..._study,
+      'steps': [
+        {'op': 'keyness', 'layer': 'morph:Voice'},
+      ],
+    });
+    final row = _rows(result, 'keyness').singleWhere((r) => r['value'] == 'Pass');
+    final session = FolioScriptSession(library);
+    for (final field in ['count', 'reference_count']) {
+      final script = researchExamples(result, 'keyness', row, field)!;
+      final step = (await session.run(script)).single;
+      expect(step.error, isNull);
+      expect(step.rows.single['node'], 'Amatur');
+      expect(step.passageLinks.single.textId, field == 'count' ? 'a' : 'b');
+    }
+    expect(researchExamples(result, 'keyness', row, 'log2_ratio'), isNull);
   });
 
   test('pinned tables can be piped and reviewed from the Workbench Console', () async {

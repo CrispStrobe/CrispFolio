@@ -12,6 +12,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'fold.dart';
@@ -19,6 +20,7 @@ import 'judaeo_arabic.dart';
 import 'pack.dart';
 
 part 'term_concordance_terms.dart';
+part 'term_concordance_terms_extended.dart';
 
 /// Review status of a terminology attestation or cross-language correspondence.
 enum TermReviewStatus {
@@ -2226,6 +2228,124 @@ String exportConceptMatrixCsv(ConceptMatrix matrix, {bool perThousand = false}) 
         for (var j = 0; j < r.counts.length; j++)
           perThousand ? r.ratePerThousand(j).toStringAsFixed(2) : '${r.counts[j]}',
       ].join(','),
+    );
+  }
+  return out.toString();
+}
+
+/// Pairwise language-independent conceptual similarity between two editions
+/// computed from their [ConceptMatrix] rows (`SCH-03 × DH`).
+class ConceptMatrixSimilarity {
+  const ConceptMatrixSimilarity({
+    required this.firstEditionId,
+    required this.firstTitle,
+    required this.firstLanguage,
+    required this.secondEditionId,
+    required this.secondTitle,
+    required this.secondLanguage,
+    required this.cosineSimilarity,
+    required this.sharedConceptCount,
+    required this.topSharedLabels,
+  });
+
+  final String firstEditionId;
+  final String firstTitle;
+  final String firstLanguage;
+  final String secondEditionId;
+  final String secondTitle;
+  final String secondLanguage;
+  final double cosineSimilarity;
+  final int sharedConceptCount;
+  final List<String> topSharedLabels;
+
+  Map<String, Object?> toJson() => {
+    'firstEditionId': firstEditionId,
+    'firstTitle': firstTitle,
+    'firstLanguage': firstLanguage,
+    'secondEditionId': secondEditionId,
+    'secondTitle': secondTitle,
+    'secondLanguage': secondLanguage,
+    'cosineSimilarity': double.parse(cosineSimilarity.toStringAsFixed(4)),
+    'sharedConceptCount': sharedConceptCount,
+    'topSharedLabels': topSharedLabels,
+  };
+}
+
+/// Computes pairwise cosine similarity across all edition rows of [matrix]
+/// using per-1,000-passage concept vectors, ranking pairs from most to least
+/// conceptually similar even across different languages (`SCH-03 × DH`).
+List<ConceptMatrixSimilarity> compareConceptMatrixRows(
+  ConceptMatrix matrix, {
+  int topSharedLimit = 5,
+}) {
+  final rows = matrix.rows;
+  final cols = matrix.conceptIds.length;
+  if (rows.length < 2 || cols == 0) return const [];
+
+  final vecs = <List<double>>[
+    for (final r in rows) [for (var j = 0; j < cols; j++) r.ratePerThousand(j)],
+  ];
+  final norms = <double>[for (final v in vecs) math.sqrt(v.fold<double>(0.0, (s, x) => s + x * x))];
+
+  final out = <ConceptMatrixSimilarity>[];
+  for (var i = 0; i < rows.length; i++) {
+    for (var k = i + 1; k < rows.length; k++) {
+      var dot = 0.0;
+      final shared = <(double weight, String label)>[];
+      for (var j = 0; j < cols; j++) {
+        final a = vecs[i][j];
+        final b = vecs[k][j];
+        if (a > 0 && b > 0) {
+          final prod = a * b;
+          dot += prod;
+          shared.add((prod, matrix.conceptLabels[j]));
+        }
+      }
+      final denom = norms[i] * norms[k];
+      final cos = denom <= 0 ? 0.0 : (dot / denom).clamp(0.0, 1.0);
+      shared.sort((x, y) => y.$1.compareTo(x.$1));
+      out.add(
+        ConceptMatrixSimilarity(
+          firstEditionId: rows[i].editionId,
+          firstTitle: rows[i].editionTitle,
+          firstLanguage: rows[i].language,
+          secondEditionId: rows[k].editionId,
+          secondTitle: rows[k].editionTitle,
+          secondLanguage: rows[k].language,
+          cosineSimilarity: cos,
+          sharedConceptCount: shared.length,
+          topSharedLabels: List<String>.unmodifiable([
+            for (final s in shared.take(topSharedLimit)) s.$2,
+          ]),
+        ),
+      );
+    }
+  }
+  out.sort((a, b) {
+    final c = b.cosineSimilarity.compareTo(a.cosineSimilarity);
+    return c != 0 ? c : b.sharedConceptCount.compareTo(a.sharedConceptCount);
+  });
+  return out;
+}
+
+/// Serializes pairwise [ConceptMatrixSimilarity] scores to UTF-8 TSV
+/// (`SCH-03 × DH`).
+String exportConceptSimilarityTsv(List<ConceptMatrixSimilarity> pairs) {
+  final out = StringBuffer(
+    'first_edition\tfirst_language\tsecond_edition\tsecond_language\t'
+    'cosine_similarity\tshared_concepts\ttop_shared_labels\n',
+  );
+  for (final p in pairs) {
+    out.writeln(
+      [
+        _tsvCell(p.firstEditionId),
+        _tsvCell(p.firstLanguage),
+        _tsvCell(p.secondEditionId),
+        _tsvCell(p.secondLanguage),
+        p.cosineSimilarity.toStringAsFixed(4),
+        '${p.sharedConceptCount}',
+        _tsvCell(p.topSharedLabels.join('; ')),
+      ].join('\t'),
     );
   }
   return out.toString();

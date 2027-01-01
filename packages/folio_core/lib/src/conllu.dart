@@ -1,3 +1,4 @@
+import 'licence.dart';
 import 'pack.dart';
 
 /// Canonical Universal Dependencies layer names inside a CrispFolio [Pack].
@@ -340,4 +341,339 @@ PackBuilder correctTokenAnnotation(
     );
   }
   return builder;
+}
+
+// ---------------------------------------------------------------------------
+// Universal Dependencies / CoNLL-U Treebank Evaluator (DH-33 / DH-07 harness)
+// ---------------------------------------------------------------------------
+
+/// One token-level disagreement discovered by [evaluateUdPacks].
+typedef UdEvalMismatch = ({
+  int token,
+  String ref,
+  String form,
+  String field,
+  String gold,
+  String predicted,
+});
+
+/// Precision / recall / F1 breakdown for a single UPOS or dependency relation.
+typedef UdLabelStats = ({
+  String label,
+  int goldCount,
+  int predictedCount,
+  int correct,
+  double precision,
+  double recall,
+  double f1,
+});
+
+/// CoNLL-2018-style evaluation report comparing predicted UD layers against
+/// a held-out gold treebank (`DH-33` / `DH-07` qualification harness).
+class UdEvalReport {
+  const UdEvalReport({
+    required this.evaluatedTokens,
+    required this.goldTokens,
+    required this.predictedTokens,
+    required this.uposAccuracy,
+    required this.xposAccuracy,
+    required this.featsAccuracy,
+    required this.lemmaAccuracy,
+    required this.allTagsAccuracy,
+    required this.uas,
+    required this.las,
+    required this.uposScored,
+    required this.xposScored,
+    required this.featsScored,
+    required this.lemmaScored,
+    required this.syntaxScored,
+    required this.perDeprel,
+    required this.uposConfusions,
+    required this.mismatches,
+  });
+
+  final int evaluatedTokens;
+  final int goldTokens;
+  final int predictedTokens;
+  final double uposAccuracy;
+  final double xposAccuracy;
+  final double featsAccuracy;
+  final double lemmaAccuracy;
+  final double allTagsAccuracy;
+  final double uas;
+  final double las;
+  final int uposScored;
+  final int xposScored;
+  final int featsScored;
+  final int lemmaScored;
+  final int syntaxScored;
+  final List<UdLabelStats> perDeprel;
+
+  /// Top `gold -> predicted` UPOS confusion pairs sorted by frequency.
+  final List<({String gold, String predicted, int count})> uposConfusions;
+  final List<UdEvalMismatch> mismatches;
+
+  static double _pct(double v) => double.parse((v * 100.0).toStringAsFixed(2));
+
+  Map<String, Object?> toJson() => {
+    'evaluated_tokens': evaluatedTokens,
+    'gold_tokens': goldTokens,
+    'predicted_tokens': predictedTokens,
+    'metrics_pct': {
+      'upos': _pct(uposAccuracy),
+      'xpos': _pct(xposAccuracy),
+      'feats': _pct(featsAccuracy),
+      'lemma': _pct(lemmaAccuracy),
+      'all_tags': _pct(allTagsAccuracy),
+      'uas': _pct(uas),
+      'las': _pct(las),
+    },
+    'scored_counts': {
+      'upos': uposScored,
+      'xpos': xposScored,
+      'feats': featsScored,
+      'lemma': lemmaScored,
+      'syntax': syntaxScored,
+    },
+    'per_deprel': [
+      for (final d in perDeprel)
+        {
+          'label': d.label,
+          'gold': d.goldCount,
+          'predicted': d.predictedCount,
+          'correct': d.correct,
+          'precision_pct': _pct(d.precision),
+          'recall_pct': _pct(d.recall),
+          'f1_pct': _pct(d.f1),
+        },
+    ],
+    'upos_confusions': [
+      for (final c in uposConfusions) {'gold': c.gold, 'predicted': c.predicted, 'count': c.count},
+    ],
+    'mismatches': [
+      for (final m in mismatches)
+        {
+          'token': m.token,
+          'ref': m.ref,
+          'form': m.form,
+          'field': m.field,
+          'gold': m.gold,
+          'predicted': m.predicted,
+        },
+    ],
+  };
+
+  String toMarkdown() {
+    final out = StringBuffer()
+      ..writeln('| Metric | Accuracy (%) | Scored tokens |')
+      ..writeln('|---|---:|---:|')
+      ..writeln('| UPOS | ${_pct(uposAccuracy).toStringAsFixed(2)} | $uposScored |')
+      ..writeln('| XPOS | ${_pct(xposAccuracy).toStringAsFixed(2)} | $xposScored |')
+      ..writeln('| UFeats | ${_pct(featsAccuracy).toStringAsFixed(2)} | $featsScored |')
+      ..writeln('| Lemma | ${_pct(lemmaAccuracy).toStringAsFixed(2)} | $lemmaScored |')
+      ..writeln('| AllTags | ${_pct(allTagsAccuracy).toStringAsFixed(2)} | $uposScored |')
+      ..writeln('| UAS | ${_pct(uas).toStringAsFixed(2)} | $syntaxScored |')
+      ..writeln('| LAS | ${_pct(las).toStringAsFixed(2)} | $syntaxScored |');
+    if (perDeprel.isNotEmpty) {
+      out
+        ..writeln()
+        ..writeln('| DEPREL | Gold | Pred | Correct | F1 (%) |')
+        ..writeln('|---|---:|---:|---:|---:|');
+      for (final d in perDeprel.take(15)) {
+        out.writeln(
+          '| ${d.label} | ${d.goldCount} | ${d.predictedCount} | ${d.correct} | '
+          '${_pct(d.f1).toStringAsFixed(2)} |',
+        );
+      }
+    }
+    return out.toString();
+  }
+}
+
+String _normFeats(String raw) {
+  final t = raw.trim();
+  if (t.isEmpty || t == '_') return '';
+  final parts = t.split('|').map((s) => s.trim()).where((s) => s.isNotEmpty).toList()..sort();
+  return parts.join('|');
+}
+
+String _baseDeprel(String raw) {
+  final t = raw.trim();
+  if (t.isEmpty || t == '_') return '';
+  final colon = t.indexOf(':');
+  return (colon < 0 ? t : t.substring(0, colon)).toLowerCase();
+}
+
+/// Evaluates Universal Dependencies predictions in [predicted] against a held-out
+/// gold-annotated [gold] pack (token-aligned up to `min(predicted, gold)`).
+UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}) {
+  final n = predicted.tokenCount < gold.tokenCount ? predicted.tokenCount : gold.tokenCount;
+  var uposScored = 0, uposOk = 0;
+  var xposScored = 0, xposOk = 0;
+  var featsScored = 0, featsOk = 0;
+  var lemmaScored = 0, lemmaOk = 0;
+  var allTagsOk = 0;
+  var syntaxScored = 0, uasOk = 0, lasOk = 0;
+
+  final deprelGold = <String, int>{};
+  final deprelPred = <String, int>{};
+  final deprelOk = <String, int>{};
+  final confusions = <String, int>{};
+  final mismatches = <UdEvalMismatch>[];
+
+  void addMismatch(int t, String ref, String form, String field, String g, String p) {
+    if (mismatches.length >= maxMismatches) return;
+    mismatches.add((token: t, ref: ref, form: form, field: field, gold: g, predicted: p));
+  }
+
+  for (var t = 0; t < n; t++) {
+    final g = udTokenAt(gold, t);
+    final p = udTokenAt(predicted, t);
+    final ref = gold.passageCount == 0 ? '$t' : gold.refs[gold.passageOf(t)];
+
+    final gPos = g.pos.trim().toUpperCase();
+    final pPos = p.pos.trim().toUpperCase();
+    var posMatch = true;
+    if (gPos.isNotEmpty) {
+      uposScored++;
+      posMatch = gPos == pPos;
+      if (posMatch) {
+        uposOk++;
+      } else {
+        final key = '$gPos\u0000${pPos.isEmpty ? '_' : pPos}';
+        confusions[key] = (confusions[key] ?? 0) + 1;
+        addMismatch(t, ref, g.text, 'upos', gPos, pPos);
+      }
+    }
+
+    final gXpos = g.xpos.trim();
+    final pXpos = p.xpos.trim();
+    var xposMatch = true;
+    if (gXpos.isNotEmpty) {
+      xposScored++;
+      xposMatch = gXpos == pXpos;
+      if (xposMatch) xposOk++;
+    }
+
+    final gFeats = _normFeats(g.morph);
+    final pFeats = _normFeats(p.morph);
+    var featsMatch = true;
+    if (gFeats.isNotEmpty) {
+      featsScored++;
+      featsMatch = gFeats == pFeats;
+      if (featsMatch) {
+        featsOk++;
+      } else {
+        addMismatch(t, ref, g.text, 'feats', gFeats, pFeats);
+      }
+    }
+
+    if (gPos.isNotEmpty && posMatch && xposMatch && featsMatch) {
+      allTagsOk++;
+    }
+
+    final gLemma = g.lemma.trim().toLowerCase();
+    final pLemma = p.lemma.trim().toLowerCase();
+    if (gLemma.isNotEmpty) {
+      lemmaScored++;
+      if (gLemma == pLemma) {
+        lemmaOk++;
+      } else {
+        addMismatch(t, ref, g.text, 'lemma', g.lemma, p.lemma);
+      }
+    }
+
+    final gRel = _baseDeprel(g.relation);
+    final pRel = _baseDeprel(p.relation);
+    if (gRel.isNotEmpty || g.head != null) {
+      syntaxScored++;
+      if (gRel.isNotEmpty) deprelGold[gRel] = (deprelGold[gRel] ?? 0) + 1;
+      if (pRel.isNotEmpty) deprelPred[pRel] = (deprelPred[pRel] ?? 0) + 1;
+      final headMatch = g.head == p.head;
+      if (headMatch) {
+        uasOk++;
+        if (gRel == pRel) {
+          lasOk++;
+          if (gRel.isNotEmpty) deprelOk[gRel] = (deprelOk[gRel] ?? 0) + 1;
+        } else {
+          addMismatch(t, ref, g.text, 'deprel', gRel, pRel);
+        }
+      } else {
+        addMismatch(t, ref, g.text, 'head', '${g.head ?? 'root'}', '${p.head ?? 'root'}');
+      }
+    }
+  }
+
+  double ratio(int num, int den) => den == 0 ? 0.0 : num / den;
+
+  final labels = {...deprelGold.keys, ...deprelPred.keys}.toList()..sort();
+  final perDeprel = <UdLabelStats>[
+    for (final lbl in labels)
+      () {
+        final gc = deprelGold[lbl] ?? 0;
+        final pc = deprelPred[lbl] ?? 0;
+        final ok = deprelOk[lbl] ?? 0;
+        final prec = ratio(ok, pc);
+        final rec = ratio(ok, gc);
+        final f1 = (prec + rec) == 0 ? 0.0 : (2 * prec * rec) / (prec + rec);
+        return (
+          label: lbl,
+          goldCount: gc,
+          predictedCount: pc,
+          correct: ok,
+          precision: prec,
+          recall: rec,
+          f1: f1,
+        );
+      }(),
+  ]..sort((a, b) => b.goldCount.compareTo(a.goldCount));
+
+  final confList = [
+    for (final e in confusions.entries)
+      () {
+        final parts = e.key.split('\u0000');
+        return (gold: parts[0], predicted: parts[1], count: e.value);
+      }(),
+  ]..sort((a, b) => b.count.compareTo(a.count));
+
+  return UdEvalReport(
+    evaluatedTokens: n,
+    goldTokens: gold.tokenCount,
+    predictedTokens: predicted.tokenCount,
+    uposAccuracy: ratio(uposOk, uposScored),
+    xposAccuracy: ratio(xposOk, xposScored),
+    featsAccuracy: ratio(featsOk, featsScored),
+    lemmaAccuracy: ratio(lemmaOk, lemmaScored),
+    allTagsAccuracy: ratio(allTagsOk, uposScored),
+    uas: ratio(uasOk, syntaxScored),
+    las: ratio(lasOk, syntaxScored),
+    uposScored: uposScored,
+    xposScored: xposScored,
+    featsScored: featsScored,
+    lemmaScored: lemmaScored,
+    syntaxScored: syntaxScored,
+    perDeprel: perDeprel,
+    uposConfusions: confList.take(20).toList(),
+    mismatches: mismatches,
+  );
+}
+
+/// Evaluates raw CoNLL-U text [predictedConllu] directly against [goldConllu].
+UdEvalReport evaluateConllu(
+  String predictedConllu,
+  String goldConllu, {
+  String language = 'und',
+  int maxMismatches = 50,
+}) {
+  final info = PackInfo(
+    id: 'eval.tmp',
+    title: 'UD Eval',
+    language: language,
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'Evaluation',
+    source: 'memory',
+  );
+  final predPack = Pack.open(parseConllu(predictedConllu, info).build());
+  final goldPack = Pack.open(parseConllu(goldConllu, info).build());
+  return evaluateUdPacks(predPack, goldPack, maxMismatches: maxMismatches);
 }

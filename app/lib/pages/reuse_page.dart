@@ -45,8 +45,10 @@ class _ReusePageState extends State<ReusePage> {
   List<ReuseCluster> _clusters = const [];
   IntertextualGraph? _citationGraph;
   Map<String, PackInfo> _infoById = const {};
+  Map<String, Pack> _scannedPacks = const {};
   final Set<String> _recorded = {};
   final Map<String, ReuseVerdict> _triage = {};
+  final Set<String> _expandedDiffs = {};
 
   String _matchKey(ReuseMatch m) =>
       '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
@@ -81,6 +83,35 @@ class _ReusePageState extends State<ReusePage> {
       if (!mounted) return;
       setState(() => _triage[_matchKey(m)] = verdict);
       shelf.notices.say('Marked ${verdict.name} on ${_titleFor(m.targetId)} ${m.targetRef}');
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  Future<void> _recordAllFontium(Shelf shelf) async {
+    if (_matches.isEmpty) return;
+    try {
+      var totalAdded = 0;
+      final targetIds = {for (final m in _matches) m.targetId};
+      for (final tid in targetIds) {
+        final targetPack = tid == widget.pack.info.id ? widget.pack : await shelf.open(tid);
+        final res = promoteReuseMatchesToFontium(targetPack, _matches);
+        if (res.added > 0) {
+          await shelf.add(res.builder.build());
+          totalAdded += res.added;
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        for (final m in _matches) {
+          _recorded.add(_matchKey(m));
+        }
+      });
+      shelf.notices.say(
+        totalAdded > 0
+            ? 'Recorded $totalAdded apparatus fontium entries'
+            : 'All matches already recorded in apparatus fontium',
+      );
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -166,6 +197,7 @@ class _ReusePageState extends State<ReusePage> {
         _matches = const [];
         _clusters = const [];
         _citationGraph = null;
+        _scannedPacks = const {};
         _indexedShingles = 0;
         _semanticPacksIndexed = 0;
         _error = null;
@@ -240,6 +272,7 @@ class _ReusePageState extends State<ReusePage> {
         _matches = matches;
         _clusters = clusters;
         _citationGraph = graph;
+        _scannedPacks = {for (final p in packs) p.info.id: p};
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -292,6 +325,13 @@ class _ReusePageState extends State<ReusePage> {
             icon: const Icon(Icons.content_copy_outlined),
             onPressed: () => _copyCommand(shelf),
           ),
+          if (_matches.isNotEmpty)
+            IconButton(
+              key: const ValueKey('record-all-fontium'),
+              tooltip: 'Record all fontium',
+              icon: const Icon(Icons.bookmarks_outlined),
+              onPressed: () => unawaited(_recordAllFontium(shelf)),
+            ),
           if (_citationGraph != null && _citationGraph!.edges.isNotEmpty)
             IconButton(
               tooltip: 'Copy Citation GraphML',
@@ -570,8 +610,39 @@ class _ReusePageState extends State<ReusePage> {
                                     ),
                                     child: const Text('False positive'),
                                   ),
+                                  if (_scannedPacks.containsKey(m.sourceId) &&
+                                      _scannedPacks.containsKey(m.targetId))
+                                    TextButton.icon(
+                                      icon: Icon(
+                                        _expandedDiffs.contains(_matchKey(m))
+                                            ? Icons.compare_arrows
+                                            : Icons.difference_outlined,
+                                        size: 16,
+                                      ),
+                                      label: Text(
+                                        _expandedDiffs.contains(_matchKey(m))
+                                            ? 'Hide diff'
+                                            : 'Align diff',
+                                      ),
+                                      onPressed: () => setState(() {
+                                        final k = _matchKey(m);
+                                        if (!_expandedDiffs.remove(k)) _expandedDiffs.add(k);
+                                      }),
+                                    ),
                                 ],
                               ),
+                              if (_expandedDiffs.contains(_matchKey(m)) &&
+                                  _scannedPacks.containsKey(m.sourceId) &&
+                                  _scannedPacks.containsKey(m.targetId)) ...[
+                                const SizedBox(height: 8),
+                                _ReuseDiffStrip(
+                                  tokens: alignReuseMatch(
+                                    m,
+                                    _scannedPacks[m.sourceId]!,
+                                    _scannedPacks[m.targetId]!,
+                                  ),
+                                ),
+                              ],
                               const SizedBox(height: 8),
                               _SnippetRow(
                                 label: '${_titleFor(m.sourceId)} · ${m.sourceRef}',
@@ -755,6 +826,71 @@ class _SnippetRow extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ],
+    );
+  }
+}
+
+class _ReuseDiffStrip extends StatelessWidget {
+  const _ReuseDiffStrip({required this.tokens});
+
+  final List<AlignedReuseToken> tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
+      child: Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        children: [
+          for (final tok in tokens)
+            Builder(
+              builder: (context) {
+                final (label, bg, fg) = switch (tok.kind) {
+                  ReuseAlignmentKind.exact => (
+                    tok.sourceToken,
+                    colors.primaryContainer.withValues(alpha: 0.45),
+                    colors.onSurface,
+                  ),
+                  ReuseAlignmentKind.normalized => (
+                    '${tok.sourceToken}≈${tok.targetToken}',
+                    colors.secondaryContainer,
+                    colors.onSecondaryContainer,
+                  ),
+                  ReuseAlignmentKind.substitution => (
+                    '${tok.sourceToken}→${tok.targetToken}',
+                    colors.tertiaryContainer,
+                    colors.onTertiaryContainer,
+                  ),
+                  ReuseAlignmentKind.deletion => (
+                    '-${tok.sourceToken}',
+                    colors.errorContainer.withValues(alpha: 0.7),
+                    colors.onErrorContainer,
+                  ),
+                  ReuseAlignmentKind.insertion => (
+                    '+${tok.targetToken}',
+                    colors.errorContainer.withValues(alpha: 0.7),
+                    colors.onErrorContainer,
+                  ),
+                };
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  ),
+                  child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 }
