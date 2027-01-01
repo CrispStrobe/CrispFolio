@@ -181,5 +181,46 @@ Pack compare(Pack pack, List<Pack> copies) {
       'CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}',
     );
   }
+  if (id.endsWith('bamberg')) {
+    final old = jsonDecode(File('docs/benchmarks/dux-reading-v1/boundaries.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final baseline = (old['witnesses'] as List<Object?>).cast<Map<String,dynamic>>()
+        .singleWhere((w) => w['id'] == id)['boundaries'] as String;
+    final solo = Pack.open(buildLatinReading(pack));
+    final soloMap = solo.annotations.map((a) => a.data['boundary']![0]).join();
+    independent(pack, {'published': 'b' * map.length, 'v1':baseline, 'solo':soloMap, 'joint':map});
+  }
   return reading;
 }
+
+void independent(Pack pack, Map<String,String> maps) {
+  final sample = jsonDecode(File('docs/benchmarks/dux-reading-v2/bamberg.json').readAsStringSync()) as Map<String,dynamic>;
+  final pages = (sample['pages'] as Map<String,dynamic>).cast<String,Map<String,dynamic>>();
+  for (final entry in maps.entries) {
+    final tp = <String>[], fp = <String>[], missed = <String>[];
+    final blocks = <String>[], extra = <String>[], absent = <String>[];
+    for (final page in pages.entries) {
+      final labels = page.value;
+      bool has(String key, int line) => (labels[key] as List<Object?>).contains(line);
+      for (var line = 1; line < (labels['lines'] as int); line++) {
+        if (has('ignore',line)) continue;
+        final ref = '${page.key}.$line';
+        final position = pack.findExact('${page.key}.${line+1}')!;
+        if (pack.refs[position-1] != ref) throw StateError('Alignment changed $ref');
+        final k = entry.value[position];
+        if ('dhi'.contains(k)) {
+          (has('join',line) ? tp : fp).add(ref);
+        } else if (has('join',line)) {
+          missed.add(ref);
+        }
+        if (k == 'b') {
+          (has('block',line) ? blocks : extra).add(ref);
+        } else if (has('block',line)) {
+          absent.add(ref);
+        }
+      }
+    }
+    print('HELD ${entry.key} joins=${tp.length} false=$fp missed=${missed.length} blocks=${blocks.length} extra=${extra.length} absent=$absent');
+  }
+}
+
