@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "publications": [
     {
       "revision": "31f83ebec7f959656216eeb7b14fe757b373f994",
@@ -28,6 +28,57 @@
           "path": "packs/elementary-lewis.folio.gz",
           "bytes": 4169473,
           "sha256": "5f0548547972d1773dcbb8cb2c7b372d2aabda7b9b1ef4f972f956911148b5ad"
+        }
+      ]
+    },
+    {
+      "revision": "885068444b8330722ba93ce80a83bdb19bd1e509",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53131102300",
+      "files": [
+        {
+          "path": "packs/camena-gesner-1749.folio.gz",
+          "bytes": 7702482,
+          "sha256": "05905eb3dc64ff3127977dbebf8242e08a9afcf78fec66a5554ee9fc57ff3c03"
+        },
+        {
+          "path": "packs/camena-nolte-1744.folio.gz",
+          "bytes": 1993794,
+          "sha256": "6100e23930d7c2544563a62af435550fbc04e0729830a5f5821fd8b3fe0195fa"
+        },
+        {
+          "path": "packs/camena-junius-1606.folio.gz",
+          "bytes": 1944009,
+          "sha256": "c5444a870e265f0b083bcf27418d79cd8f693f1cf8ac87b3bc3ec928960420a7"
+        },
+        {
+          "path": "packs/camena-dausque-1677.folio.gz",
+          "bytes": 869711,
+          "sha256": "4166fd33e871e898172c3ab0aaa184b87b9f5d8fb085d59f4ec952e0119fd018"
+        },
+        {
+          "path": "packs/camena-hackspan-1664.folio.gz",
+          "bytes": 458621,
+          "sha256": "01b63ab643d3907882256f9688931bcd0372614993219a7fd2a5839b1faf725e"
+        },
+        {
+          "path": "packs/camena-kahl-1612.folio.gz",
+          "bytes": 2285011,
+          "sha256": "6612d33e652a24c2bb002bc2c7b80d32246828598481de8065394dd9459f6c91"
+        },
+        {
+          "path": "packs/camena-hofmann-nomenclator-1698.folio.gz",
+          "bytes": 2019391,
+          "sha256": "62ad8b9dc31c75c31f90eb83d343a60240797c5a320066c6986013d12f9752cb"
+        },
+        {
+          "path": "packs/camena-ducange-1710.folio.gz",
+          "bytes": 2994609,
+          "sha256": "b1e8ca80130996e3d34c99745de948c163fe83452323ba439546f7252d7da3e2"
+        },
+        {
+          "path": "packs/ducange-1736-ocr.folio.gz",
+          "bytes": 16374723,
+          "sha256": "ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7"
         }
       ]
     }
