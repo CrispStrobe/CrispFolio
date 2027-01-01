@@ -1707,7 +1707,6 @@ const german = {
   'One passage could not be translated: {1}': 'Eine Stelle ließ sich nicht übersetzen: {1}',
   '{0} passages could not be translated: {1}': '{0} Stellen ließen sich nicht übersetzen: {1}',
   'The work ended early.': 'Die Arbeit wurde vorzeitig beendet.',
-  'No model that runs here is good enough for this text. In a browser only Arabic can be translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command line offers a larger model for other texts. You can also set up a service with your own key in the settings.': 'Kein Modell, das hier läuft, ist gut genug für diesen Text. Im Browser lässt sich nur Arabisch übersetzen; die App kann auch Latein sowie das Griechische und Hebräische der Bibel. Die Kommandozeile bietet ein größeres Modell für andere Texte. In den Einstellungen können Sie auch einen Dienst mit eigenem Schlüssel einrichten.',
   'A machine translation can be wrong in any place and still sound right. Use it to find your way in the original, not to quote.': 'Eine maschinelle Übersetzung kann an jeder Stelle falsch sein und trotzdem richtig klingen. Sie hilft, sich im Original zurechtzufinden, taugt aber nicht zum Zitieren.',
   'Into': 'Zielsprache',
   '{0} of {1} passages are translated.': '{0} von {1} Stellen sind übersetzt.',

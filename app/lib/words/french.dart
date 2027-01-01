@@ -1704,7 +1704,6 @@ const french = {
   'One passage could not be translated: {1}': 'Un passage n’a pas pu être traduit : {1}',
   '{0} passages could not be translated: {1}': '{0} passages n’ont pas pu être traduits : {1}',
   'The work ended early.': 'Le travail s’est arrêté avant la fin.',
-  'No model that runs here is good enough for this text. In a browser only Arabic can be translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command line offers a larger model for other texts. You can also set up a service with your own key in the settings.': 'Aucun modèle exécuté localement n’est assez fiable pour ce texte. Dans un navigateur, seul l’arabe peut être traduit ; l’application connaît aussi le latin, ainsi que le grec et l’hébreu bibliques. La ligne de commande offre un modèle plus grand pour d’autres textes. Vous pouvez aussi configurer un service avec votre propre clé dans les paramètres.',
   'A machine translation can be wrong in any place and still sound right. Use it to find your way in the original, not to quote.': 'Une traduction automatique peut se tromper n’importe où tout en paraissant naturelle. Servez-vous-en pour vous repérer dans l’original, non pour citer.',
   'Into': 'Vers',
   '{0} of {1} passages are translated.': '{0} passages sur {1} sont traduits.',
