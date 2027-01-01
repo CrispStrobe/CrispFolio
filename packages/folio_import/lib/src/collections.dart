@@ -1072,8 +1072,9 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
   }
   // These editions are distributed separately from Salamanca's original bulk archive.
   final revision = switch (work.id) {
-    'salamanca.w0012' || 'salamanca.w0027-v01' || 'salamanca.w0027-v02' =>
-      'f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc',
+    'salamanca.w0012' ||
+    'salamanca.w0027-v01' ||
+    'salamanca.w0027-v02' => 'f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc',
     _ => work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit,
   };
   var document = 0;
