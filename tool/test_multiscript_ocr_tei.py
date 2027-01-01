@@ -6,8 +6,10 @@ from pathlib import Path
 from tool.multiscript_ocr_tei import (
     OCR_SPECS,
     parse_barb_1886_ocr,
+    parse_freytag_1837_ocr,
     parse_sen_1841_ocr,
     parse_wahrmund_1870_ocr,
+    parse_wahrmund_1887_ar_ocr,
     write_ocr_tei,
 )
 
@@ -102,6 +104,48 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
                 xml_entries[0].findtext(".//tei:note[@type='review']", namespaces=ns),
                 "needs_review",
             )
+
+    def test_freytag_1837_and_wahrmund_1887_extract_edge_arabic_headwords_and_senses(self) -> None:
+        freytag_pages = [
+            {
+                "page": 120,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "\u200fحَشّى\u200e Viscera ventris.",
+                            "Stratum farctum : ut lectus.\u200f حشية",
+                            "II. Limbo munivit vestem. V. Excepit ab aliorum numero c. من r.",
+                            "\u200fحاشية\u200e Pl. \u200fحواشى\u200e Ora vestis; Domestici, asseclae; Tractus.",
+                        ],
+                    }
+                ],
+            }
+        ]
+        fr = parse_freytag_1837_ocr(freytag_pages)
+        self.assertEqual([e["headword"] for e in fr], ["حشى", "حشية", "حاشية"])
+        self.assertEqual(fr[0]["printed_headword"], "حَشّى")
+        self.assertGreaterEqual(len(fr[1]["senses"]), 3)
+        self.assertEqual(fr[2]["pos"], "noun")
+
+        wahr_pages = [
+            {
+                "page": 120,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "afränse Frankreich ; europäisch.\u200f أفرنسة",
+                            "ifdal Ueberlegenheit ; afdal pl v. فضل.\u200f أفضال",
+                        ],
+                    }
+                ],
+            }
+        ]
+        wh = parse_wahrmund_1887_ar_ocr(wahr_pages)
+        self.assertEqual([e["headword"] for e in wh], ["أفرنسة", "أفضال"])
+        self.assertEqual(len(wh[0]["senses"]), 2)
+        self.assertEqual(wh[1]["pos"], "noun")
 
 
 if __name__ == "__main__":

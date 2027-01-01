@@ -273,6 +273,47 @@
           "sha256": "725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e"
         }
       ]
+    },
+    {
+      "revision": "d350bb484934eb20c9278900fa68684ec364dc89",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53143514910",
+      "files": [
+        {
+          "path": "packs/camena-junius-appendix-1606.folio.gz",
+          "bytes": 469865,
+          "sha256": "50f2621d9e0e980b6bd05de18c0384e1bbe62155cf3ae5cb0178c69f92dd6437"
+        },
+        {
+          "path": "packs/camena-kahl-appendix-1612.folio.gz",
+          "bytes": 684367,
+          "sha256": "69577ee5ed0b3602fa1c6766c47dfb57e84329bac90aa5071e2edebb7162c3f8"
+        },
+        {
+          "path": "packs/camena-jonston-1650.folio.gz",
+          "bytes": 4729220,
+          "sha256": "3be3e98ef09b14b0a167e3ab4ddb66c0598d679b2bc4b1dfb8ac08ca2ddfeb22"
+        },
+        {
+          "path": "packs/camena-sj-privilegia-1615.folio.gz",
+          "bytes": 190580,
+          "sha256": "2d34e443603643d0420fe0d0be7369451fe14d2321754147c2faadfa046e4add"
+        },
+        {
+          "path": "packs/camena-bartholin-1660.folio.gz",
+          "bytes": 806758,
+          "sha256": "b95d0cb8d3bbe1157ed6d79ff63decc19525d6ee704648e1e73491a508988d01"
+        },
+        {
+          "path": "packs/camena-pexenfelder-apparatus-1670.folio.gz",
+          "bytes": 1710170,
+          "sha256": "249ed88b313dcdffe57dc4746dd75a70a589dc70f14c199d02429e5021cfbdc4"
+        },
+        {
+          "path": "packs/camena-zwinger-1724.folio.gz",
+          "bytes": 1811893,
+          "sha256": "189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d"
+        }
+      ]
     }
   ]
 }
