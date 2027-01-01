@@ -3,6 +3,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/corpus_graph_page.dart';
 
 Pack _samplePack() {
@@ -35,6 +37,41 @@ Pack _samplePack() {
 }
 
 void main() {
+  testWidgets('a saved annotation layer can be reopened and detached from the schema', (tester) async {
+    final pack = _samplePack();
+    final storage = MemoryStorage();
+    final original = Shelf(storage, forStore: false);
+    await original.store(pack.bytes);
+    final builder = GraphOverlayBuilder(
+      info: PackInfo(
+        id: 'notes',
+        title: 'Discourse Notes',
+        language: 'hbo',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Editor',
+        source: 'local',
+      ),
+      baseId: pack.info.id,
+      tokenCount: pack.tokenCount,
+    );
+    builder.graph.setNodeFeature('discourse', 2, 'peak');
+    await attachGraphOverlay(original, builder.build());
+    original.dispose();
+    final shelf = Shelf(storage, forStore: false);
+    addTearDown(shelf.dispose);
+    await tester.pumpWidget(MaterialApp(home: CorpusGraphPage(pack: pack, library: shelf)));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Attach annotation layer (.folio-layer)'), findsOneWidget);
+    expect(find.text('Discourse Notes'), findsOneWidget);
+    await tester.tap(find.byTooltip('Remove Discourse Notes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+    expect(find.text('Discourse Notes'), findsNothing);
+    expect(await shelf.overlaysOf(pack.info.id), isEmpty);
+    expect(await storage.read('${pack.info.id}.folio'), orderedEquals(pack.bytes));
+  });
+
   testWidgets('CorpusGraphPage shows schema, runs structural query, and shows docs', (
     tester,
   ) async {

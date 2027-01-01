@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Attach annotation layer (.folio-layer)': 'Annotationsebene hinzufügen (.folio-layer)',
+  'Detach {0}?': '{0} lösen?',
   "Date event": "Datumsereignis",
   "Birth year": "Geburtsjahr",
   "Death year": "Todesjahr",

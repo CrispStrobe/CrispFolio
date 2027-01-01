@@ -179,8 +179,9 @@ void main() {
     expect(ids(_info('wlm'), AidKind.dictionary), ['wikt-wlm']);
     expect(ids(_info('nci'), AidKind.dictionary), ['wikt-nci']);
     if (!storeBuild) {
-      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
+      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(4), [
         'lane-ar',
+        'qamus-ar',
         'lisan-ar',
         'arabic-chainbank',
       ]);

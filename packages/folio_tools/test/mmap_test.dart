@@ -2,7 +2,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/src/folder.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/io.dart';
 import 'package:folio_tools/src/mmap.dart';
 import 'package:test/test.dart';
 
@@ -123,7 +124,20 @@ void main() {
         tokenCount: 2,
       );
       ob.graph.setNodeFeature('topic', 0, 'opening');
-      await lib.saveOverlay('ov-base', ob.build());
+      final file = File('${dir.path}/notes.folio-layer')..writeAsBytesSync(ob.build());
+      expect(await runCli(['import', file.path], library: lib), 0);
+      await expectLater(attachGraphOverlay(lib, ob.build()), throwsA(isA<UserError>()));
+      final other = GraphOverlayBuilder(
+        info: _info('wrong'),
+        baseId: 'ov-base',
+        tokenCount: 2,
+        baseSha256: '0' * 64,
+      );
+      await expectLater(attachGraphOverlay(lib, other.build()), throwsA(isA<UserError>()));
+      await expectLater(
+        attachGraphOverlay(lib, ob.build(), expectedText: 'other'),
+        throwsA(isA<UserError>()),
+      );
 
       final loaded = await lib.overlaysOf('ov-base');
       expect(loaded, hasLength(1));

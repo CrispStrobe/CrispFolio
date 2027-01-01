@@ -1,7 +1,11 @@
+import 'package:file_selector/file_selector.dart' show openFile;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart' show explain;
+import '../words/words.dart';
 
 /// Interactive Corpus Graph Schema, Structural Query & Auto-Documentation view
 /// (`GRAPH-08`, surfacing `GRAPH-04`, `GRAPH-06`, and `GRAPH-07`).
@@ -10,11 +14,13 @@ class CorpusGraphPage extends StatefulWidget {
     super.key,
     required this.pack,
     this.overlays = const [],
+    this.library,
     this.doc,
     this.onOpenRef,
   });
 
   final Pack pack;
+  final GraphOverlayLibrary? library;
 
   /// Optional stand-off `.folio-layer` overlays attached to [pack].
   final List<GraphOverlay> overlays;
@@ -31,8 +37,10 @@ class CorpusGraphPage extends StatefulWidget {
 
 class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProviderStateMixin {
   late final TabController _tabs;
-  late final CorpusGraph _graph;
-  late final CorpusProfile _profile;
+  late CorpusGraph _graph;
+  late CorpusProfile _profile;
+  bool _busy = false;
+  List<GraphOverlay> _stored = const [];
   late final TextEditingController _queryController;
 
   GraphQuery? _parsedQuery;
@@ -54,6 +62,55 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
     _queryController = TextEditingController(text: initialQuery);
     _runQuery();
+    if (widget.library != null) _changeLayers();
+  }
+
+  Future<void> _changeLayers({bool attach = false, PackInfo? remove}) async {
+    final library = widget.library!;
+    final id = widget.pack.info.id;
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      if (attach) {
+        final file = await openFile();
+        if (file == null || !mounted) return;
+        final bytes = await file.readAsBytes();
+        checkOverlayAnchor(widget.pack, GraphOverlay.open(bytes));
+        await attachGraphOverlay(library, bytes, expectedText: id);
+      } else if (remove != null) {
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr('Detach {0}?', [remove.title])),
+            content: Text('${remove.licence.id} · ${remove.attribution}'),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+              TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
+            ],
+          ),
+        );
+        if (confirmed != true || !mounted) return;
+        await library.deleteOverlay(id, remove.id);
+      }
+      final layers = await library.overlaysOf(id);
+      if (!mounted) return;
+      _stored = layers;
+      if (layers.isEmpty && !attach && remove == null) return;
+      for (final layer in layers) {
+        checkOverlayAnchor(widget.pack, layer);
+      }
+      final graph = CorpusGraph.of(widget.pack, overlays: layers);
+      final profile = CorpusProfile.of(widget.pack, overlays: layers);
+      _graph = graph;
+      _profile = profile;
+      _groupBy = null;
+      _inspectedNode = null;
+      _runQuery();
+    } on Object catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -162,6 +219,14 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     return Scaffold(
       appBar: AppBar(
         title: Text('${widget.pack.info.title} — Schema & Graph'),
+        actions: [
+          if (widget.library != null)
+            IconButton(
+              tooltip: tr('Attach annotation layer (.folio-layer)'),
+              icon: const Icon(Icons.attach_file),
+              onPressed: _busy ? null : () => _changeLayers(attach: true),
+            ),
+        ],
         bottom: TabBar(
           controller: _tabs,
           tabs: const [
@@ -201,7 +266,19 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                   'Licence: ${_profile.info.licence.id} · ${_profile.info.attribution}',
                   style: textTheme.bodySmall,
                 ),
-                if (_profile.overlays.isNotEmpty) ...[
+                if (widget.library != null)
+                  for (final layer in _stored)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(layer.info.title),
+                      subtitle: Text('${layer.info.licence.id} · ${layer.info.attribution}'),
+                      trailing: IconButton(
+                        tooltip: tr('Remove {0}', [layer.info.title]),
+                        icon: const Icon(Icons.link_off),
+                        onPressed: _busy ? null : () => _changeLayers(remove: layer.info),
+                      ),
+                    )
+                else if (_profile.overlays.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 6,

@@ -242,6 +242,7 @@ final _own = {
   'import': (
     'Takes in your own files, one or whole folders',
     'folio import [<format>] <file, folder or zip>… [--language=…]\n\n'
+        'folio import <file.folio-layer> [--again]  attach annotations to their installed edition\n'
         'Formats: ${_formats.map((f) => '$f (${importFormats[f]})').join(', ')}.\n'
         'Without a format, each file shows its own. A table names its columns: ref, text, note, or\n'
         'languages such as la and de, which gives a text and its translations.\n'
@@ -573,6 +574,13 @@ Future<int> _import(
     final file => readText(file, _bytes(file)),
   };
 
+  if (format == 'auto' && rest.length == 1 && rest.single.toLowerCase().endsWith('.folio-layer')) {
+    final bytes = await File(rest.single).readAsBytes();
+    cancel.throwIfCancelled();
+    final layer = await attachGraphOverlay(library, bytes, replace: parsed.flag('again'));
+    stdout.writeln('${layer.baseId} · ${layer.info.id} · ${layer.info.licence.id}');
+    return 0;
+  }
   final work = CorpusImport(
     library,
     format: format,

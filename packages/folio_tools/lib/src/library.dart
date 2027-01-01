@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 /// The packs a user has. The app, the command line and the web each provide
@@ -28,6 +29,37 @@ abstract interface class GraphOverlayLibrary implements Library {
   Future<List<GraphOverlay>> overlaysOf(String textId);
   Future<void> saveOverlay(String textId, Uint8List bytes);
   Future<bool> deleteOverlay(String textId, String overlayId);
+}
+
+/// Validate against the exact edition before changing any stored annotations.
+Future<GraphOverlay> attachGraphOverlay(
+  GraphOverlayLibrary library,
+  Uint8List bytes, {
+  String? expectedText,
+  bool replace = false,
+}) async {
+  final layer = GraphOverlay.open(bytes);
+  if (expectedText != null && layer.baseId != expectedText) {
+    throw UserError('This layer belongs to a different edition.');
+  }
+  final pack = await library.open(layer.baseId);
+  checkOverlayAnchor(pack, layer);
+  final existing = await library.overlaysOf(layer.baseId);
+  final others = existing.where((o) => o.info.id != layer.info.id).toList();
+  if (!replace && others.length != existing.length) {
+    throw UserError('This annotation layer is already attached.');
+  }
+  // Also reject malformed graph sections before saving the file.
+  CorpusGraph.of(pack, overlays: [...others, layer]);
+  await library.saveOverlay(layer.baseId, bytes);
+  return layer;
+}
+
+void checkOverlayAnchor(Pack pack, GraphOverlay layer) {
+  if (layer.baseId != pack.info.id || layer.tokenCount != pack.tokenCount ||
+      (layer.baseSha256 != null && sha256.convert(pack.bytes).toString() != layer.baseSha256)) {
+    throw UserError('This layer belongs to a different edition.');
+  }
 }
 
 /// Returns all installed stand-off [GraphOverlay]s for [textId], or empty if

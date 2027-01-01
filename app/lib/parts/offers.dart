@@ -352,7 +352,8 @@ Future<void> showAbout(
   Pack? pack,
   void Function(String ref)? onOpenRef,
 }) {
-  final forStore = storeBuild || (ShelfScope.maybeRead(context)?.forStore ?? false);
+  final shelf = ShelfScope.maybeRead(context);
+  final forStore = storeBuild || (shelf?.forStore ?? false);
   final claims = catalogueEvidenceFor([info], forStore: forStore);
   final chronology = CatalogueAuthorChronology(forStore: forStore);
   final dateClaims = chronology.claimsFor(chronology.authorIdFor(info));
@@ -493,6 +494,7 @@ Future<void> showAbout(
                   MaterialPageRoute<void>(
                     builder: (_) => CorpusGraphPage(
                       pack: pack,
+                      library: shelf?.has(pack.info.id) == true ? shelf : null,
                       onOpenRef: onOpenRef == null
                           ? null
                           : (ref) {

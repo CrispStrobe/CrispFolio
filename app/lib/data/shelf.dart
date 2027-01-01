@@ -126,6 +126,7 @@ class Shelf extends ChangeNotifier
     implements
         WritableLibrary,
         SearchScopeLibrary,
+        GraphOverlayLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -2710,6 +2711,54 @@ class Shelf extends ChangeNotifier
     await _saveMarks();
   }
 
+  // A single atomic storage write keeps the ordered layers and their IDs
+  // together on both IndexedDB and disk. Each layer retains its own header.
+  @override
+  Future<List<GraphOverlay>> overlaysOf(String textId) async {
+    final data = await _storage.read('$textId.layers');
+    if (data == null) return const [];
+    final bytes = ByteData.sublistView(data);
+    final layers = <GraphOverlay>[];
+    for (var start = 0; start < data.length;) {
+      final length = bytes.getUint32(start, Endian.little);
+      start += 4;
+      layers.add(GraphOverlay.open(Uint8List.sublistView(data, start, start + length)));
+      start += length;
+    }
+    return layers;
+  }
+
+  Future<void> _writeLayers(String id, List<GraphOverlay> layers) async {
+    if (layers.isEmpty) return _storage.delete('$id.layers');
+    final data = BytesBuilder(copy: false);
+    for (final layer in layers) {
+      final size = ByteData(4)..setUint32(0, layer.bytes.length, Endian.little);
+      data.add(size.buffer.asUint8List());
+      data.add(layer.bytes);
+    }
+    await _storage.write('$id.layers', data.takeBytes());
+  }
+
+  @override
+  Future<void> saveOverlay(String textId, Uint8List bytes) async {
+    final layer = GraphOverlay.open(bytes);
+    checkOverlayAnchor(await open(textId), layer);
+    final layers = await overlaysOf(textId);
+    await _writeLayers(textId, [
+      for (final o in layers) if (o.info.id != layer.info.id) o,
+      layer,
+    ]);
+  }
+
+  @override
+  Future<bool> deleteOverlay(String textId, String overlayId) async {
+    final layers = await overlaysOf(textId);
+    final keep = layers.where((o) => o.info.id != overlayId).toList();
+    if (keep.length == layers.length) return false;
+    await _writeLayers(textId, keep);
+    return true;
+  }
+
   Future<void> remove(String id) async {
     items = [
       for (final i in items)
@@ -2729,6 +2778,7 @@ class Shelf extends ChangeNotifier
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
+    await _storage.delete('$id.layers');
     final base = LocalScans.base(id);
     if (base != null && !has(base) && !has('$base-reading')) await scans.delete(base);
     await _dropPrepared(id);

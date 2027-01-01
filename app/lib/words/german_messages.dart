@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'This layer belongs to a different edition.': 'Diese Ebene gehört zu einer anderen Ausgabe.',
+  'This annotation layer is already attached.': 'Diese Annotationsebene ist bereits verknüpft.',
   "Incomplete reader index": "Unvollständiger Textindex",
   "Different reader index revision": "Abweichende Version des Textindex",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":

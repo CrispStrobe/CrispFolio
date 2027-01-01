@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'This layer belongs to a different edition.': 'Cette couche appartient à une autre édition.',
+  'This annotation layer is already attached.': 'Cette couche d’annotations est déjà jointe.',
   "Incomplete reader index": "Index de lecture incomplet",
   "Different reader index revision": "Version différente de l’index de lecture",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
