@@ -413,6 +413,20 @@ class ReaderController extends ChangeNotifier {
   bool _fitsBeside(Pack other) =>
       explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
+  Future<void> _prepareBeside(Pack other) async {
+    await shelf.hydrateStandoff(_pack, other);
+    if (_closed || _fitsBeside(other) || shelf.offlineOnly) return;
+    try {
+      await shelf
+          .downloadPublishedStandoffAlignment(info.id, other.info.id)
+          .timeout(const Duration(seconds: 8));
+    } on Exception {
+      // The reader can still offer local matching when a published pair is unavailable.
+    } on StateError {
+      // Offline mode may have changed while opening the edition.
+    }
+  }
+
   /// Read at menu-open time because scrolling can cross into another book
   /// without rebuilding the reader.
   List<CatalogueEntry> get suggestedBibles =>
@@ -462,7 +476,7 @@ class ReaderController extends ChangeNotifier {
     }
     // Whoever chooses a text wants to see it.
     if (save && viewFor(roomy: roomy) == ReadingView.text) shelf.views.remove(info.id);
-    await shelf.hydrateStandoff(_pack, other);
+    await _prepareBeside(other);
     if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       shelf.beside.remove(info.id);
@@ -568,7 +582,7 @@ class ReaderController extends ChangeNotifier {
           (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
       } else {
-        await shelf.hydrateStandoff(_pack, other);
+        await _prepareBeside(other);
         if (_fitsBeside(other)) {
           others.add(other);
         } else {
@@ -646,7 +660,7 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
-    await shelf.hydrateStandoff(_pack, other);
+    await _prepareBeside(other);
     if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       return info.references != 'bible'
