@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(120));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(130));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -341,6 +341,11 @@ void main() {
           'husserl-ideen->heidegger-sein-und-zeit-reception',
           'heidegger-sein-und-zeit->gadamer-wahrheit-und-methode-reception',
           'kant-grundlegung->rawls-theory-of-justice-reception',
+          'dionysius-dn->maximus-ambigua-commentary',
+          'maximus-ambigua->eriugena-periphyseon-translation',
+          'erasmus-libero-arbitrio->luther-servo-arbitrio-refutation',
+          'heidegger-sz->sartre-etre-et-neant-reception',
+          'heidegger-sz->derrida-grammatologie-reception',
         ]),
       );
       expect(
@@ -387,15 +392,28 @@ void main() {
         resolveLocusWorkId('Karl Popper, Logik der Forschung I'),
         'work:karl-popper/logik-der-forschung',
       );
+      expect(
+        resolveLocusWorkId('Maximus the Confessor, Ambigua 7'),
+        'work:maximus-confessor/ambigua',
+      );
+      expect(resolveLocusWorkId('Sartre, L’Être et le Néant I.2'), 'work:sartre/etre-et-neant');
+      expect(
+        resolveLocusWorkId('Habermas, Theorie des kommunikativen Handelns'),
+        'work:habermas/theorie-des-kommunikativen-handelns',
+      );
+      expect(
+        resolveLocusWorkId('Derrida, De la grammatologie'),
+        'work:derrida/de-la-grammatologie',
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(385));
+      expect(resolvedConcepts, greaterThanOrEqualTo(425));
     },
   );
 
-  test('SCH-10 exports reception links to TSV, GraphML, and Graphviz DOT', () {
+  test('SCH-10 exports reception links to TSV, Markdown, GraphML, and Graphviz DOT', () {
     final graph = ReceptionGraph();
     final chain = graph.traceFrom('work:aristotle/de-anima', onlyReviewed: true);
     expect(chain, isNotEmpty);
@@ -406,6 +424,11 @@ void main() {
       startsWith('id\tsource_work_id\tsource_language\trelation\tstatus\ttarget_work_id\t'),
     );
     expect(tsv, contains('work:aristotle/de-anima'));
+
+    final md = exportReceptionMarkdown(chain, title: 'De anima');
+    expect(md, contains('# Translation & Reception: De anima'));
+    expect(md, contains('| Source | Relation | Target | Agent / Date | Status | Citation |'));
+    expect(md, contains('De anima (`grc`)'));
 
     final gml = exportReceptionGraphMl(chain);
     expect(gml, startsWith('<?xml version="1.0" encoding="UTF-8"?>'));

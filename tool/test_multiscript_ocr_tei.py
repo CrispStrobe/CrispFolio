@@ -1,15 +1,22 @@
+import argparse
+import gzip
+import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from tool.batch_ocr_lexicon import run_merge
 from tool.multiscript_ocr_tei import (
     OCR_SPECS,
+    load_pages_jsonl,
     parse_barb_1886_ocr,
     parse_freytag_1837_ocr,
     parse_sen_1841_ocr,
+    parse_vullers_1855_ocr,
     parse_wahrmund_1870_ocr,
     parse_wahrmund_1887_ar_ocr,
+    parse_zenker_1866_ocr,
     write_ocr_tei,
 )
 
@@ -146,6 +153,100 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
         self.assertEqual([e["headword"] for e in wh], ["أفرنسة", "أفضال"])
         self.assertEqual(len(wh[0]["senses"]), 2)
         self.assertEqual(wh[1]["pos"], "noun")
+
+    def test_zenker_1866_and_vullers_1855_multivolume_parsers_and_merge(self) -> None:
+        zenker_pages = [
+            {
+                "volume": "1",
+                "volume_order": 1,
+                "page": 15,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "Sbst. lieu cultivé | bewohnter Ort; Stadt.\u200f آباد",
+                        ],
+                    }
+                ],
+            },
+            {
+                "volume": "2",
+                "volume_order": 2,
+                "page": 100,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "\u200fساغر\u200e Sbst. verre à boire | Trinkglas; Becher.",
+                            "\u200fساغره\u200e Adj. sourd. | taub.",
+                        ],
+                    }
+                ],
+            },
+        ]
+        zk = parse_zenker_1866_ocr(zenker_pages)
+        self.assertEqual([e["headword"] for e in zk], ["آباد", "ساغر", "ساغره"])
+        self.assertEqual(zk[0]["volume"], "1")
+        self.assertEqual(zk[1]["volume"], "2")
+        self.assertEqual(zk[1]["pos"], "noun")
+        self.assertEqual(zk[2]["pos"], "adj")
+        self.assertGreaterEqual(len(zk[1]["senses"]), 3)
+
+        vullers_pages = [
+            {
+                "volume": "1",
+                "volume_order": 1,
+                "page": 25,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "11 اسپ",
+                            "(ignis fumi expers) met. sol; 2) ira; 3) vinum rubrum.\u200f آتش",
+                        ],
+                    }
+                ],
+            },
+            {
+                "volume": "suppl",
+                "volume_order": 2,
+                "page": 40,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "\u200fآزتریدن\u200e clamorem, strepitum edere; 2) parare, apparare; 3) certiorem facere.",
+                        ],
+                    }
+                ],
+            },
+        ]
+        vu = parse_vullers_1855_ocr(vullers_pages)
+        self.assertEqual([e["headword"] for e in vu], ["آتش", "آزتریدن"])
+        self.assertEqual(len(vu[0]["senses"]), 3)
+        self.assertEqual(vu[1]["pos"], "verb")
+        self.assertEqual(vu[1]["volume"], "suppl")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            s1 = tmp_dir / "vullers-1855-ocr.shard_0.jsonl"
+            s2 = tmp_dir / "vullers-1855-ocr.shard_1.jsonl"
+            s1.write_text(
+                json.dumps({**vullers_pages[0], "pdf_sha256": "1" * 64, "pdf_bytes": 100, "pdf_total_pages": 976, "script_counts": {"latin": 10, "arabic": 5}}) + "\n",
+                encoding="utf-8",
+            )
+            s2.write_text(
+                json.dumps({**vullers_pages[1], "pdf_sha256": "2" * 64, "pdf_bytes": 50, "pdf_total_pages": 154, "script_counts": {"latin": 20, "arabic": 8}}) + "\n",
+                encoding="utf-8",
+            )
+            out_gz = tmp_dir / "merged.pages.jsonl.gz"
+            meta_json = tmp_dir / "meta.json"
+            run_merge(argparse.Namespace(inputs=[s2, s1], out=out_gz, meta_out=meta_json))
+            merged = load_pages_jsonl(out_gz)
+            self.assertEqual([(p["volume"], p["page"]) for p in merged], [("1", 25), ("suppl", 40)])
+            meta = json.loads(meta_json.read_text(encoding="utf-8"))
+            self.assertEqual(meta["pdf_total_pages"], 1130)
+            self.assertEqual(len(meta["volumes"]), 2)
 
 
 if __name__ == "__main__":

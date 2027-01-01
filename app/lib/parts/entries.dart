@@ -21,12 +21,15 @@ typedef ArticlePlace = ({String dictionary, String ref, int start});
 
 /// Dictionary articles; long ones open on request.
 class Entries extends StatelessWidget {
-  const Entries(this.entries, {super.key, this.place});
+  const Entries(this.entries, {super.key, this.place, this.highlightSenseId});
 
   final List<Json> entries;
 
   /// The citation to begin at. Its article is shown as a whole.
   final ArticlePlace? place;
+
+  /// Optional sense ID jumped to from reverse sense search.
+  final String? highlightSenseId;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +59,7 @@ class Entries extends StatelessWidget {
                         at: e['dictionary'] == place?.dictionary && e['ref'] == place?.ref
                             ? place?.start
                             : null,
+                        highlightSenseId: highlightSenseId,
                       ),
                   ],
                 ),
@@ -68,19 +72,22 @@ class Entries extends StatelessWidget {
 }
 
 class _Entry extends StatefulWidget {
-  const _Entry(this.entry, {super.key, this.at});
+  const _Entry(this.entry, {super.key, this.at, this.highlightSenseId});
 
   final Json entry;
 
   /// Where the citation begins that this article was opened for.
   final int? at;
 
+  /// Optional sense ID highlighted when jumping from sense search.
+  final String? highlightSenseId;
+
   @override
   State<_Entry> createState() => _EntryState();
 }
 
 class _EntryState extends State<_Entry> {
-  late bool _open = widget.at != null;
+  late bool _open = widget.at != null || (widget.highlightSenseId?.trim().isNotEmpty ?? false);
   final _article = GlobalKey();
 
   @override
@@ -278,11 +285,38 @@ class _EntryState extends State<_Entry> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final s in _open ? structuredSenses : structuredSenses.take(4))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 2),
-                      child: Text(
+                    () {
+                      final isMatch =
+                          widget.highlightSenseId != null &&
+                          widget.highlightSenseId!.isNotEmpty &&
+                          s.id == widget.highlightSenseId;
+                      final textWidget = Text(
                         '${s.id}. ${s.domain.isEmpty ? '' : '(${s.domain}) '}${s.summary}',
                         style: style.copyWith(fontWeight: FontWeight.w500),
+                      );
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 2),
+                        child: isMatch
+                            ? Container(
+                                key: ValueKey('highlighted-sense-${s.id}'),
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.secondaryContainer
+                                      .withValues(alpha: 0.45),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: textWidget,
+                              )
+                            : textWidget,
+                      );
+                    }(),
+                  if (!_open && structuredSenses.length > 4)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        tr('{0} more', ['${structuredSenses.length - 4}']),
+                        style: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ),
                 ],
@@ -301,12 +335,27 @@ class _EntryState extends State<_Entry> {
             ),
           const SizedBox(height: 6),
           if (structured) ...[
-            LexicalArticleView(record, expanded: _open),
+            LexicalArticleView(
+              record,
+              expanded: _open,
+              highlightSenseId: widget.highlightSenseId,
+              hideWordnetIds: _wordnetProvenance(e) != null,
+              textDirection: arabicBody
+                  ? TextDirection.rtl
+                  : id == 'lane-ar'
+                  ? TextDirection.ltr
+                  : null,
+            ),
             if (_open) ...[
               const SizedBox(height: 4),
               SelectableText.rich(
+                key: _article,
                 _linked(text.length, style),
-                textDirection: arabicBody ? TextDirection.rtl : null,
+                textDirection: arabicBody
+                    ? TextDirection.rtl
+                    : id == 'lane-ar'
+                    ? TextDirection.ltr
+                    : null,
               ),
             ],
           ] else ...[
@@ -343,7 +392,15 @@ class _EntryState extends State<_Entry> {
                 return QuickTranslation(pack, at);
               },
             ),
-          if (long || structured || (widget.at == null && (record?.forms.length ?? 0) > 5))
+          if (long ||
+              (!structured && structuredSenses.length > 4) ||
+              (structured &&
+                  (record.senses.length > 4 ||
+                      record.forms.length > 5 ||
+                      record.notes.length > 2 ||
+                      _places.isNotEmpty ||
+                      record.senses.map((s) => s.definition).join('\n').trim() != text.trim())) ||
+              (widget.at == null && (record?.forms.length ?? 0) > 5))
             TextButton(
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),

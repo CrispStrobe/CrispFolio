@@ -1,0 +1,590 @@
+[
+  {
+    "id": "eckhart-sermons-field-en",
+    "author": "meister-eckhart",
+    "work": "sermons-field-1909",
+    "title": "Meister Eckhart's Sermons",
+    "source_slug": "en-wikisource-field-1909",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Meister Eckhart's Sermons (tr. Claud Field, London: H. R. Allenson, 1909)",
+    "translator": "Claud Field",
+    "credit": "Meister Eckhart, Sermons, tr. Claud Field (1909), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Sermons_(Meister_Eckhart)",
+    "rights_basis": "Meister Eckhart (d. 1328); translator Claud Field (1863-1941), worldwide PD (US pre-1931 + EU/UK life+70 expired 2012); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Sermons (Meister Eckhart)/The Attractive Power of God",
+        "revid": 3748695
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/The Nearness of the Kingdom",
+        "revid": 3748696
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/Outward and Inward Morality",
+        "revid": 3748701
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/True Hearing",
+        "revid": 3748698
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/Sanctification",
+        "revid": 3748700
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/The Angel's Greeting",
+        "revid": 3748697
+      },
+      {
+        "title": "Sermons (Meister Eckhart)/The Self-Communication of God",
+        "revid": 3748699
+      }
+    ],
+    "clean_bytes": 62165,
+    "clean_sha256": "c359c53821dbe3ddc181c585aa26993e979837eafb4a1b50490e60e6afdbd44b"
+  },
+  {
+    "id": "ghazali-alchemy-of-happiness-field-en",
+    "author": "al-ghazali",
+    "work": "kimiya-yi-saadat",
+    "title": "The Alchemy of Happiness (Kīmiyā-yi saʿādat)",
+    "source_slug": "en-wikisource-field-1909",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "The Alchemy of Happiness (tr. Claud Field, Wisdom of the East, 1909)",
+    "translator": "Claud Field",
+    "credit": "al-Ghazālī, The Alchemy of Happiness, tr. Claud Field (1909), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/The_Alchemy_of_Happiness_(Field)",
+    "rights_basis": "al-Ghazālī (d. 1111); translator Claud Field (1863-1941), worldwide PD (US pre-1931 + EU/UK life+70 expired 2012); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "The Alchemy of Happiness (Field)/Introduction",
+        "revid": 4551171
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter I",
+        "revid": 4551172
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter II",
+        "revid": 4551173
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter III",
+        "revid": 4551175
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter IV",
+        "revid": 4551177
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter V",
+        "revid": 4551178
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter VI",
+        "revid": 4551180
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter VII",
+        "revid": 4551181
+      },
+      {
+        "title": "The Alchemy of Happiness (Field)/Chapter VIII",
+        "revid": 6163981
+      }
+    ],
+    "clean_bytes": 125768,
+    "clean_sha256": "9892de4682f95bf980f3ba00b3fc34b15074059de088bbfc3dc33a3b8be66f6a"
+  },
+  {
+    "id": "leibniz-monadologie-nolen-fr",
+    "author": "gottfried-wilhelm-leibniz",
+    "work": "monadology",
+    "title": "La Monadologie",
+    "source_slug": "fr-wikisource-nolen-1881",
+    "variant_slug": "fr-wikisource",
+    "language": "fr",
+    "role": "original",
+    "edition": "La Monadologie (éd. Désiré Nolen, Paris: Germer Baillière, 1881)",
+    "translator": null,
+    "credit": "G. W. Leibniz, La Monadologie, éd. Désiré Nolen (1881), French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/Monadologie/%C3%89dition_Nolen_1881",
+    "rights_basis": "G. W. Leibniz (d. 1716); editor Désiré Nolen (1838-1904), worldwide PD; Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Monadologie/Édition Nolen 1881",
+        "revid": 12047966
+      }
+    ],
+    "clean_bytes": 36336,
+    "clean_sha256": "48f8cf946a03175eff84ba0f2dba2dcfb8efe897984e2da4b72a630ed2d011cb"
+  },
+  {
+    "id": "spinoza-ethica-la",
+    "author": "spinoza",
+    "work": "ethics",
+    "title": "Ethica ordine geometrico demonstrata",
+    "source_slug": "la-wikisource-ethica",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Ethica ordine geometrico demonstrata (Opera Posthuma, 1677)",
+    "translator": null,
+    "credit": "Baruch Spinoza, Ethica (1677), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/Ethica",
+    "rights_basis": "Baruch Spinoza (d. 1677), worldwide PD; Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "Ethica/Pars prima - De Deo",
+        "revid": 248479
+      },
+      {
+        "title": "Ethica/Pars secunda - De natura et origine mentis",
+        "revid": 248480
+      },
+      {
+        "title": "Ethica/Pars tertia - De origine et natura affectuum",
+        "revid": 248481
+      },
+      {
+        "title": "Ethica/Pars quarta - De servitute humana seu de affectuum viribus",
+        "revid": 248482
+      },
+      {
+        "title": "Ethica/Pars quinta - De potentia intellectus seu de libertate humana",
+        "revid": 248483
+      }
+    ],
+    "clean_bytes": 452179,
+    "clean_sha256": "897487c452d9a7233d82e08fb34062a0b82cd83306a76c0a8eed80326791a164"
+  },
+  {
+    "id": "spinoza-tie-la",
+    "author": "spinoza",
+    "work": "tractatus-de-intellectus-emendatione",
+    "title": "Tractatus de intellectus emendatione",
+    "source_slug": "la-wikisource-tie",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Tractatus de intellectus emendatione (Opera Posthuma, 1677)",
+    "translator": null,
+    "credit": "Baruch Spinoza, Tractatus de intellectus emendatione (1677), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/Tractatus_de_intellectus_emendatione,_et_de_via_qua_optime_in_veram_rerum_cognitionem_dirigitur",
+    "rights_basis": "Baruch Spinoza (d. 1677), worldwide PD; Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "Tractatus de intellectus emendatione, et de via qua optime in veram rerum cognitionem dirigitur",
+        "revid": 133821
+      }
+    ],
+    "clean_bytes": 77267,
+    "clean_sha256": "46e92ffce049f6fed77f880b5b17856f040853b8ae8456375a73f17688ddc095"
+  },
+  {
+    "id": "descartes-meditationes-at-la",
+    "author": "rene-descartes",
+    "work": "meditations-on-first-philosophy",
+    "title": "Meditationes de prima philosophia",
+    "source_slug": "la-wikisource-adam-tannery",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Meditationes de prima philosophia (ed. C. Adam & P. Tannery, 1904)",
+    "translator": null,
+    "credit": "René Descartes, Meditationes de prima philosophia (Adam & Tannery), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/Meditationes_de_prima_philosophia_(Adam_et_Tannery)",
+    "rights_basis": "René Descartes (d. 1650); editors Charles Adam (d. 1940) & Paul Tannery (d. 1904), worldwide PD; Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Epistola",
+        "revid": 88280
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Praefatio ad Lectorem",
+        "revid": 88281
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Synopsis Sex Sequentium Meditationum",
+        "revid": 83386
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio I",
+        "revid": 83387
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio II",
+        "revid": 87716
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio III",
+        "revid": 87717
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio IV",
+        "revid": 87718
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio V",
+        "revid": 87719
+      },
+      {
+        "title": "Meditationes de prima philosophia (Adam et Tannery)/Meditatio VI",
+        "revid": 87720
+      }
+    ],
+    "clean_bytes": 127778,
+    "clean_sha256": "03fda5f52515494f9ab7e156ff6351afbc9777990937ecbdccb42f9471c1bb0d"
+  },
+  {
+    "id": "duns-scotus-quaestiones-metaphysicen-la",
+    "author": "john-duns-scotus",
+    "work": "quaestiones-subtilissimae-in-metaphysicen",
+    "title": "Quaestiones subtilissimae in Metaphysicen Aristotelis",
+    "source_slug": "la-wikisource-metaphysicen",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Quaestiones subtilissimae in Metaphysicen Aristotelis (Prologus, Libri I-III, V-IX, XI)",
+    "translator": null,
+    "credit": "John Duns Scotus, Quaestiones subtilissimae in Metaphysicen, Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/Quaestiones_subtilissimae_in_Metaphysicen",
+    "rights_basis": "John Duns Scotus (d. 1308), worldwide PD; Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/pro",
+        "revid": 170139
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/1",
+        "revid": 170141
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/2",
+        "revid": 170142
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/3",
+        "revid": 170144
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/5",
+        "revid": 170121
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/6",
+        "revid": 170145
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/7",
+        "revid": 170147
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/8",
+        "revid": 170148
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/9",
+        "revid": 170150
+      },
+      {
+        "title": "Quaestiones subtilissimae in Metaphysicen/11",
+        "revid": 170114
+      }
+    ],
+    "clean_bytes": 2440114,
+    "clean_sha256": "62f73162dd434f70c26d764d5fdfc98119cb55948a1f99bba02aa50d580beb03"
+  },
+  {
+    "id": "plotinus-ennead-1-mackenna-en",
+    "author": "plotinus",
+    "work": "ennead-1",
+    "title": "Enneads — The First Ennead",
+    "source_slug": "en-wikisource-mackenna-1917",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Plotinus: The Ethical/Psychic/Divine Treatises — The First Ennead (tr. Stephen MacKenna, 1917)",
+    "translator": "Stephen MacKenna",
+    "credit": "Plotinus, The First Ennead, tr. Stephen MacKenna (1917), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Plotinus_(MacKenna)/Volume_1",
+    "rights_basis": "Plotinus (d. 270); sole translator Stephen MacKenna (1872-1934), published 1917, worldwide PD (US pre-1931 + EU/UK life+70 expired 2005); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.1",
+        "revid": 14886060
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.2",
+        "revid": 14886063
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.3",
+        "revid": 14886065
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.4",
+        "revid": 14886066
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.5",
+        "revid": 14886067
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.6",
+        "revid": 14886068
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.7",
+        "revid": 14886069
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.8",
+        "revid": 14886070
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 1/Ennead 1.9",
+        "revid": 14886071
+      }
+    ],
+    "clean_bytes": 161923,
+    "clean_sha256": "0bf97e1027672cd69efb87105d0945004ba0d6cfd622a54a9c3fce8cc2ffb8aa"
+  },
+  {
+    "id": "plotinus-ennead-2-mackenna-en",
+    "author": "plotinus",
+    "work": "ennead-2",
+    "title": "Enneads — The Second Ennead",
+    "source_slug": "en-wikisource-mackenna-1921",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Plotinus: The Ethical/Psychic/Divine Treatises — The Second Ennead (tr. Stephen MacKenna, 1921)",
+    "translator": "Stephen MacKenna",
+    "credit": "Plotinus, The Second Ennead, tr. Stephen MacKenna (1921), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Plotinus_(MacKenna)/Volume_2",
+    "rights_basis": "Plotinus (d. 270); sole translator Stephen MacKenna (1872-1934), published 1921, worldwide PD (US pre-1931 + EU/UK life+70 expired 2005); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.1",
+        "revid": 14886139
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.2",
+        "revid": 14886140
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.3",
+        "revid": 14886146
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.4",
+        "revid": 14886150
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.5",
+        "revid": 14886152
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.6",
+        "revid": 14886154
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.7",
+        "revid": 14886156
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.8",
+        "revid": 14886157
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 2.9",
+        "revid": 14886170
+      }
+    ],
+    "clean_bytes": 206496,
+    "clean_sha256": "49aa4c50da4cddf276f4a4dd8d28b46376866729596eace52dd1dea741002e09"
+  },
+  {
+    "id": "plotinus-ennead-3-mackenna-en",
+    "author": "plotinus",
+    "work": "ennead-3",
+    "title": "Enneads — The Third Ennead",
+    "source_slug": "en-wikisource-mackenna-1921",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Plotinus: The Ethical/Psychic/Divine Treatises — The Third Ennead (tr. Stephen MacKenna, 1921)",
+    "translator": "Stephen MacKenna",
+    "credit": "Plotinus, The Third Ennead, tr. Stephen MacKenna (1921), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Plotinus_(MacKenna)/Volume_2",
+    "rights_basis": "Plotinus (d. 270); sole translator Stephen MacKenna (1872-1934), published 1921, worldwide PD (US pre-1931 + EU/UK life+70 expired 2005); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.1",
+        "revid": 14886128
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.2",
+        "revid": 14886129
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.3",
+        "revid": 14886131
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.4",
+        "revid": 14886132
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.5",
+        "revid": 14886133
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.6",
+        "revid": 14886134
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.7",
+        "revid": 14886135
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.8",
+        "revid": 14886136
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 2/Ennead 3.9",
+        "revid": 14886137
+      }
+    ],
+    "clean_bytes": 295272,
+    "clean_sha256": "21435c9385c10c6d5f336ac046e5623dfbd6b9902b76f2d25a578550a33c84ba"
+  },
+  {
+    "id": "plotinus-ennead-4-mackenna-en",
+    "author": "plotinus",
+    "work": "ennead-4",
+    "title": "Enneads — The Fourth Ennead",
+    "source_slug": "en-wikisource-mackenna-1924",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Plotinus: The Ethical/Psychic/Divine Treatises — The Fourth Ennead (tr. Stephen MacKenna, 1924)",
+    "translator": "Stephen MacKenna",
+    "credit": "Plotinus, The Fourth Ennead, tr. Stephen MacKenna (1924), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Plotinus_(MacKenna)/Volume_3",
+    "rights_basis": "Plotinus (d. 270); sole translator Stephen MacKenna (1872-1934), published 1924, worldwide PD (US pre-1931 + EU/UK life+70 expired 2005); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.1",
+        "revid": 14887511
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.2",
+        "revid": 14887512
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.3",
+        "revid": 14887513
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.4",
+        "revid": 14887514
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.5",
+        "revid": 14887515
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.6",
+        "revid": 14887516
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.7",
+        "revid": 14887517
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.8",
+        "revid": 14887519
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 3/Ennead 4.9",
+        "revid": 14887520
+      }
+    ],
+    "clean_bytes": 333303,
+    "clean_sha256": "436402fa87950e094642b60c0be436564720f43f11c995ca0c6c1a31fb6514f8"
+  },
+  {
+    "id": "plotinus-ennead-5-mackenna-en",
+    "author": "plotinus",
+    "work": "ennead-5",
+    "title": "Enneads — The Fifth Ennead",
+    "source_slug": "en-wikisource-mackenna-1926",
+    "variant_slug": "en-wikisource",
+    "language": "en",
+    "role": "translation",
+    "edition": "Plotinus: The Ethical/Psychic/Divine Treatises — The Fifth Ennead (tr. Stephen MacKenna, 1926)",
+    "translator": "Stephen MacKenna",
+    "credit": "Plotinus, The Fifth Ennead, tr. Stephen MacKenna (1926), English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/Plotinus_(MacKenna)/Volume_4",
+    "rights_basis": "Plotinus (d. 270); sole translator Stephen MacKenna (1872-1934), published 1926, worldwide PD (US pre-1931 + EU/UK life+70 expired 2005); Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.1",
+        "revid": 14887531
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.2",
+        "revid": 14887532
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.3",
+        "revid": 14887533
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.4",
+        "revid": 14887534
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.5",
+        "revid": 14887535
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.6",
+        "revid": 14887536
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.7",
+        "revid": 14887537
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.8",
+        "revid": 14887592
+      },
+      {
+        "title": "Plotinus (MacKenna)/Volume 4/Ennead 5.9",
+        "revid": 14887594
+      }
+    ],
+    "clean_bytes": 212851,
+    "clean_sha256": "793be06065b70a3f73af56c674c6ebe2e0c245fc371dcaceb9dba7117a3df82d"
+  }
+]

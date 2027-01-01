@@ -245,6 +245,56 @@ def cosine_sim(a: list[float] | None, b: list[float] | None) -> float:
     return sum(x * y for x, y in zip(a, b))
 
 
+def compute_csls_matrix(
+    vecs_a: list[list[float]],
+    vecs_b: list[list[float]],
+    k: int = 8,
+) -> tuple[list[list[float]], list[list[float]]]:
+    """Return (raw_cosine_matrix, z_scaled_csls_matrix) eliminating embedding anisotropy.
+
+    CSLS(i, j) = 2 * cos(i, j) - r_k(i) - c_k(j), where r_k(i) is the mean of
+    the top-k cosines in row i and c_k(j) is the mean of the top-k cosines in
+    column j, then z-scored across the matrix so true matches stand sharply
+    positive while anisotropic off-diagonal pairs stay <= 0.
+    """
+    n, m = len(vecs_a), len(vecs_b)
+    if n == 0 or m == 0:
+        return [], []
+    try:
+        import numpy as np  # type: ignore
+
+        mat = np.asarray(vecs_a, dtype=np.float32) @ np.asarray(vecs_b, dtype=np.float32).T
+        kr = min(k, m)
+        kc = min(k, n)
+        r_k = np.sort(mat, axis=1)[:, -kr:].mean(axis=1, keepdims=True)
+        c_k = np.sort(mat, axis=0)[-kc:, :].mean(axis=0, keepdims=True)
+        csls = 2.0 * mat - r_k - c_k
+        std = float(csls.std())
+        if std > 1e-6:
+            csls = (csls - float(csls.mean())) / std
+        return mat.tolist(), csls.tolist()
+    except Exception:
+        mat_py = [[cosine_sim(va, vb) for vb in vecs_b] for va in vecs_a]
+        kr = min(k, m)
+        kc = min(k, n)
+        r_k = [sum(sorted(row)[-kr:]) / kr for row in mat_py]
+        c_k = [
+            sum(sorted(mat_py[i][j] for i in range(n))[-kc:]) / kc
+            for j in range(m)
+        ]
+        csls_py = [
+            [2.0 * mat_py[i][j] - r_k[i] - c_k[j] for j in range(m)]
+            for i in range(n)
+        ]
+        flat = [v for row in csls_py for v in row]
+        mean = sum(flat) / len(flat)
+        var = sum((v - mean) ** 2 for v in flat) / len(flat)
+        std = math.sqrt(var)
+        if std > 1e-6:
+            csls_py = [[(v - mean) / std for v in row] for row in csls_py]
+        return mat_py, csls_py
+
+
 # ---------- Sentence Segmentation (exact [startToken, endToken) spans) ----------
 
 def segment_sentences(tokens: list[str], after: list[str]) -> list[tuple[int, int]]:
@@ -352,16 +402,11 @@ def monotone_bead_dp(
     # Effective band bounded strictly so DP stays O(N) even on asymmetric texts
     eff_band = min(48, max(band_radius, abs(n - m) + 12))
 
-    # Precompute pairwise cosine similarity matrix once (O(1) lookup inside DP)
+    # Precompute CSLS-centered similarity matrix (eliminates E5/LaBSE anisotropy hubness)
     sim_matrix: list[list[float]] | None = None
+    csls_matrix: list[list[float]] | None = None
     if vecs_a is not None and vecs_b is not None:
-        try:
-            import numpy as np  # type: ignore
-
-            mat = np.asarray(vecs_a, dtype=np.float32) @ np.asarray(vecs_b, dtype=np.float32).T
-            sim_matrix = mat.tolist()
-        except Exception:
-            sim_matrix = [[cosine_sim(va, vb) for vb in vecs_b] for va in vecs_a]
+        sim_matrix, csls_matrix = compute_csls_matrix(vecs_a, vecs_b)
 
     def bead_cost(i0: int, i1: int, j0: int, j1: int) -> tuple[float, float]:
         da, db = i1 - i0, j1 - j0
@@ -400,19 +445,25 @@ def monotone_bead_dp(
             wb.update(items_b[k]["norms"])
         cog_bonus = 1.6 * _cognate_overlap(wa, wb)
 
-        # Optional multilingual embedding cosine bonus (O(1) via precomputed matrix)
-        emb_sim = 0.0
-        if sim_matrix is not None:
-            total = 0.0
+        # CSLS-centered multilingual embedding contrast (sharply distinguishes true matches from anisotropy)
+        raw_sim = 0.0
+        emb_bonus = 0.0
+        if csls_matrix is not None and sim_matrix is not None:
+            csls_sum = 0.0
+            raw_sum = 0.0
             for ia in range(i0, i1):
-                row = sim_matrix[ia]
+                c_row = csls_matrix[ia]
+                r_row = sim_matrix[ia]
                 for jb in range(j0, j1):
-                    total += row[jb]
-            emb_sim = max(0.0, total / (da * db))
-        emb_bonus = 4.5 * emb_sim
+                    csls_sum += c_row[jb]
+                    raw_sum += r_row[jb]
+            csls_val = csls_sum / (da * db)
+            raw_sim = max(0.0, raw_sum / (da * db))
+            # Positive CSLS z-score rewards strong matches; negative CSLS penalizes off-diagonal pairs
+            emb_bonus = max(-2.5, min(6.0, 2.2 * csls_val))
 
         cost = prior + l_cost - concept_bonus - num_bonus - cog_bonus - emb_bonus
-        raw_conf = 0.55 + 0.12 * min(2, shared_concepts) + 0.08 * min(2, len(na & nb)) + 0.35 * emb_sim - 0.08 * l_cost
+        raw_conf = 0.55 + 0.12 * min(2, shared_concepts) + 0.08 * min(2, len(na & nb)) + 0.35 * raw_sim - 0.08 * l_cost
         conf = round(max(0.35, min(0.98, raw_conf)), 4)
         return cost, conf
 
@@ -920,11 +971,12 @@ def align_packs(
             "targetLanguage": tgt_lang,
             "sourceRevision": src_info.get("revision", ""),
             "targetRevision": tgt_info.get("revision", ""),
-            "modelId": f"pair04-hierarchical:{encoder.model_id}",
+            "modelId": f"pair04-hierarchical-csls:{encoder.model_id}",
             "modelRevision": "2027-01-01",
             "segmentation": "token",
             "settings": {
                 "encoder": encoder.model_id,
+                "similarity": "csls-zscore",
                 "terminologyConcepts": len(terms.by_lang.get(src_lang, {})),
                 "bandRadius": band_radius,
                 "sureThreshold": 0.65,

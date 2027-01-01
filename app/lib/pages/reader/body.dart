@@ -1000,6 +1000,11 @@ class _ReaderState extends State<_Reader> {
     if (beside == null) return;
     final shelf = _shelf!;
     await shelf.hydrateStandoff(_pack, beside);
+    final RemoteStandoffAlignmentEntry? publishedStandoff = shelf.offlineOnly
+        ? null
+        : await shelf
+              .findPublishedStandoffAlignment(_info.id, beside.info.id)
+              .catchError((Object _) => null);
     if (!mounted) return;
     final shared = [_pack, beside].every((p) => p.layerNames.contains('strong'));
     final standoff = StandoffAlignment.of(_pack, beside);
@@ -1058,6 +1063,26 @@ class _ReaderState extends State<_Reader> {
                         icon: const Icon(Icons.delete_outline, size: 18),
                         onPressed: () => Navigator.pop(context, 'standoff:remove'),
                       ),
+                    ),
+                  if (publishedStandoff != null)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.cloud_download_outlined, size: 20),
+                      title: Text(
+                        standoff == null
+                            ? tr('Download published stand-off alignment')
+                            : tr('Refresh published stand-off alignment'),
+                      ),
+                      subtitle: Text(
+                        [
+                          if (publishedStandoff.encoder.isNotEmpty) publishedStandoff.encoder,
+                          '${publishedStandoff.paragraphUnitsAligned} ${tr('Passages')}',
+                          '${publishedStandoff.sentenceUnitsAligned} ${tr('Sentences')}',
+                          '${publishedStandoff.wordLinksTotal} ${tr('Words')}',
+                          '${(publishedStandoff.bytes / 1024).ceil()} KB',
+                        ].join(' · '),
+                      ),
+                      onTap: () => Navigator.pop(context, 'standoff:download'),
                     ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -1151,6 +1176,10 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (choice == null || !mounted || !_controller!.compared.contains(beside)) return;
+    if (choice == 'standoff:download') {
+      await _downloadPublishedStandoffAlignment(beside);
+      return;
+    }
     if (choice == 'standoff:import') {
       await _importStandoffAlignment(beside);
       return;
@@ -1168,6 +1197,26 @@ class _ReaderState extends State<_Reader> {
           : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
       beside,
     );
+  }
+
+  Future<void> _downloadPublishedStandoffAlignment(Pack beside) async {
+    final shelf = _shelf!;
+    try {
+      final result = await shelf.downloadPublishedStandoffAlignment(_info.id, beside.info.id);
+      if (!mounted) return;
+      if (result == null) {
+        shelf.notices.say(tr('No published stand-off alignment found for this pair.'));
+        return;
+      }
+      if (result.hydrated) {
+        _controller!.refreshStandoff();
+        shelf.notices.say(tr('Published stand-off alignment downloaded and active.'));
+      } else {
+        shelf.notices.say(tr('Stand-off alignment saved, but edition revisions do not match.'));
+      }
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
   }
 
   Future<void> _importStandoffAlignment(Pack beside) async {

@@ -1322,7 +1322,7 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
-      'guide-links': {'ref': 'Part 2.1.1'},
+      'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -2975,6 +2975,12 @@ void main() {
       final worksTsv = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'tsv'});
       expect(cmd.show(worksTsv), startsWith('work_id\tauthor_id\tpreferred_title\t'));
       expect(cmd.show(worksTsv), contains('work:john-scottus-eriugena/periphyseon'));
+      final authorsMd = await cmd.run(lib, {'kind': 'authors', 'format': 'markdown'});
+      expect(cmd.show(authorsMd), contains('# Canonical Scholarly Authors ('));
+      expect(cmd.show(authorsMd), contains('`author:maximus-confessor`'));
+      final worksMd = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'markdown'});
+      expect(cmd.show(worksMd), contains('# Canonical Scholarly Works ('));
+      expect(cmd.show(worksMd), contains('`work:john-scottus-eriugena/periphyseon`'));
     },
   );
 
@@ -3078,6 +3084,13 @@ void main() {
     expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
     expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
     expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
+    final profileCmpMd = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'profile_with': 'ethics-de',
+      'format': 'markdown',
+    });
+    expect(cmd.show(profileCmpMd), contains('# Cross-Work Concept Comparison:'));
+    expect(cmd.show(profileCmpMd), contains('`virtue-arete`'));
 
     // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
     final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
@@ -3089,6 +3102,9 @@ void main() {
       startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
     );
     expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+    final corpusMd = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'markdown'});
+    expect(cmd.show(corpusMd), contains('# Subcorpus Concept Profile:'));
+    expect(cmd.show(corpusMd), contains('`virtue-arete`'));
 
     final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
     final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
@@ -3199,6 +3215,13 @@ void main() {
     });
     expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
     expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
+    final appAgreeMd = await appCmd.run(appLib, {
+      'text': 'wit-base,wit-b',
+      'agreement': 'yes',
+      'format': 'markdown',
+    });
+    expect(appCmd.show(appAgreeMd), contains('# Witness Agreement Matrix'));
+    expect(appCmd.show(appAgreeMd), contains('| `wit-base` | `wit-b` |'));
 
     // SCH-05: folio quotations --proclitics=yes --format=tsv matches Syriac proclitic quotations.
     final quoteCmd = commands.firstWhere((c) => c.name == 'quotations');
@@ -3748,6 +3771,15 @@ void main() {
       // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
       final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
       expect((searchRes['texts']! as List), hasLength(2));
+
+      // Export reception chain as Markdown table.
+      final recMd = await recCmd(lib, {
+        'query': 'work:aristotle/de-anima',
+        'trace': 'yes',
+        'format': 'markdown',
+      });
+      expect(recCmd.show(recMd), contains('# Translation & Reception: De anima'));
+      expect(recCmd.show(recMd), contains('| Source | Relation | Target |'));
     },
   );
 

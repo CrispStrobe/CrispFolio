@@ -5,7 +5,7 @@ import 'licence.dart';
 import 'pack.dart';
 
 /// Canonical Universal Dependencies layer names inside a CrispFolio [Pack].
-const udLayers = ['lemma', 'pos', 'xpos', 'morph', 'head', 'relation', 'ner'];
+const udLayers = ['lemma', 'pos', 'xpos', 'morph', 'head', 'relation', 'ner', 'ud_head_status'];
 
 /// Parses Universal Dependencies CoNLL-U text into a [PackBuilder].
 ///
@@ -94,10 +94,11 @@ PackBuilder parseConllu(String source, PackInfo info) {
         if (deprel.isNotEmpty) 'relation': deprel,
         if (ner.isNotEmpty && ner != 'O') 'ner': ner,
       };
-      builder.token(form, after: after, layers: layers);
-
       final resolvedHead = headRaw == '0' || headRaw.isEmpty ? null : idToToken[headRaw];
-      allHeads.add(resolvedHead == null || resolvedHead == sentStart + i ? '' : '$resolvedHead');
+      final validHead = resolvedHead != null && resolvedHead != sentStart + i;
+      layers['ud_head_status'] = headRaw == '0' ? 'root' : (validHead ? 'head' : 'missing');
+      builder.token(form, after: after, layers: layers);
+      allHeads.add(validHead ? '$resolvedHead' : '');
     }
   }
 
@@ -118,6 +119,7 @@ String exportConllu(Pack pack, {Iterable<int>? passages}) {
   final xpos = pack.layer('xpos');
   final morph = pack.layer('morph');
   final head = pack.layer('head');
+  final headStatus = pack.layer('ud_head_status');
   final rel = pack.layer('relation') ?? pack.layer('deprel');
   final ner = pack.layer('ner');
 
@@ -137,18 +139,22 @@ String exportConllu(Pack pack, {Iterable<int>? passages}) {
       }
 
       var headStr = '_';
-      if (head != null) {
+      if (headStatus?.value(t) == 'root') {
+        headStr = '0';
+      } else if (headStatus?.value(t) != 'missing' && head != null) {
         final raw = head.value(t).trim();
         if (raw.isEmpty) {
-          headStr = (rel != null && rel.value(t).trim().isNotEmpty) ? '0' : '_';
+          headStr = rel?.value(t).trim() == 'root' ? '0' : '_';
         } else {
           final absHead = int.tryParse(raw);
           if (absHead != null && absHead >= pStart && absHead < pEnd && absHead != t) {
             headStr = '${absHead - pStart + 1}';
           } else {
-            headStr = '0';
+            headStr = '_';
           }
         }
+      } else if (headStatus == null && rel?.value(t).trim() == 'root') {
+        headStr = '0';
       }
 
       final miscParts = <String>[];
@@ -331,7 +337,12 @@ PackBuilder correctTokenAnnotation(
   if (pos != null) patchLayer('pos', pos);
   if (xpos != null) patchLayer('xpos', xpos);
   if (morph != null) patchLayer('morph', morph);
-  if (head != null) patchLayer('head', head < 0 ? '' : '$head');
+  if (head != null) {
+    patchLayer('head', head < 0 ? '' : '$head');
+    if (pack.layer('ud_head_status') != null) {
+      patchLayer('ud_head_status', head < 0 ? 'root' : 'head');
+    }
+  }
   if (relation != null) patchLayer('relation', relation);
   if (ner != null) patchLayer('ner', ner);
 
@@ -393,7 +404,30 @@ class UdEvalReport {
     required this.perDeprel,
     required this.uposConfusions,
     required this.mismatches,
+    required this.lasScored,
+    required this.alignmentMode,
+    required this.textMatches,
+    required this.goldSentences,
+    required this.predictedSentences,
+    required this.alignedSentences,
+    required this.morphGoldFeatures,
+    required this.morphPredictedFeatures,
+    required this.morphCorrectFeatures,
   });
+
+  final int lasScored;
+  final String alignmentMode;
+  final bool textMatches;
+  final int goldSentences;
+  final int predictedSentences;
+  final int alignedSentences;
+  final int morphGoldFeatures;
+  final int morphPredictedFeatures;
+  final int morphCorrectFeatures;
+
+  double? get morphF1 => morphGoldFeatures + morphPredictedFeatures == 0
+      ? null
+      : 2 * morphCorrectFeatures / (morphGoldFeatures + morphPredictedFeatures);
 
   final int evaluatedTokens;
   final int goldTokens;
@@ -417,19 +451,35 @@ class UdEvalReport {
   final List<UdEvalMismatch> mismatches;
 
   static double _pct(double v) => double.parse((v * 100.0).toStringAsFixed(2));
+  static double? _scoredPct(double v, int count) => count == 0 ? null : _pct(v);
+  static double? _coverage(int n, int d) => d == 0 ? null : _pct(n / d);
+  static String _metric(double v, int n) => n == 0 ? 'unavailable' : _pct(v).toStringAsFixed(2);
 
   Map<String, Object?> toJson() => {
     'evaluated_tokens': evaluatedTokens,
     'gold_tokens': goldTokens,
     'predicted_tokens': predictedTokens,
+    'alignment': {
+      'mode': alignmentMode,
+      'text_matches': textMatches,
+      'aligned_tokens': evaluatedTokens,
+      'gold_token_coverage_pct': _coverage(evaluatedTokens, goldTokens),
+      'predicted_token_coverage_pct': _coverage(evaluatedTokens, predictedTokens),
+      'tokenization_f1_pct': _coverage(2 * evaluatedTokens, goldTokens + predictedTokens),
+      'gold_sentences': goldSentences,
+      'predicted_sentences': predictedSentences,
+      'aligned_sentences': alignedSentences,
+      'sentence_f1_pct': _coverage(2 * alignedSentences, goldSentences + predictedSentences),
+    },
     'metrics_pct': {
-      'upos': _pct(uposAccuracy),
-      'xpos': _pct(xposAccuracy),
-      'feats': _pct(featsAccuracy),
-      'lemma': _pct(lemmaAccuracy),
-      'all_tags': _pct(allTagsAccuracy),
-      'uas': _pct(uas),
-      'las': _pct(las),
+      'upos': _scoredPct(uposAccuracy, uposScored),
+      'xpos': _scoredPct(xposAccuracy, xposScored),
+      'feats': _scoredPct(featsAccuracy, featsScored),
+      'lemma': _scoredPct(lemmaAccuracy, lemmaScored),
+      'all_tags': _scoredPct(allTagsAccuracy, uposScored),
+      'uas': _scoredPct(uas, syntaxScored),
+      'las': _scoredPct(las, lasScored),
+      'morph_f1': morphF1 == null ? null : _pct(morphF1!),
     },
     'scored_counts': {
       'upos': uposScored,
@@ -437,6 +487,12 @@ class UdEvalReport {
       'feats': featsScored,
       'lemma': lemmaScored,
       'syntax': syntaxScored,
+      'uas': syntaxScored,
+      'las': lasScored,
+      'all_tags': uposScored,
+      'morph_gold_features': morphGoldFeatures,
+      'morph_predicted_features': morphPredictedFeatures,
+      'morph_correct_features': morphCorrectFeatures,
     },
     'per_deprel': [
       for (final d in perDeprel)
@@ -468,15 +524,25 @@ class UdEvalReport {
 
   String toMarkdown() {
     final out = StringBuffer()
+      ..writeln(
+        'Alignment: $alignmentMode; $evaluatedTokens/$goldTokens gold tokens '
+        'and $evaluatedTokens/$predictedTokens predicted tokens; '
+        '$alignedSentences/$goldSentences gold sentences; text matches: $textMatches.',
+      )
+      ..writeln()
       ..writeln('| Metric | Accuracy (%) | Scored tokens |')
       ..writeln('|---|---:|---:|')
-      ..writeln('| UPOS | ${_pct(uposAccuracy).toStringAsFixed(2)} | $uposScored |')
-      ..writeln('| XPOS | ${_pct(xposAccuracy).toStringAsFixed(2)} | $xposScored |')
-      ..writeln('| UFeats | ${_pct(featsAccuracy).toStringAsFixed(2)} | $featsScored |')
-      ..writeln('| Lemma | ${_pct(lemmaAccuracy).toStringAsFixed(2)} | $lemmaScored |')
-      ..writeln('| AllTags | ${_pct(allTagsAccuracy).toStringAsFixed(2)} | $uposScored |')
-      ..writeln('| UAS | ${_pct(uas).toStringAsFixed(2)} | $syntaxScored |')
-      ..writeln('| LAS | ${_pct(las).toStringAsFixed(2)} | $syntaxScored |');
+      ..writeln('| UPOS | ${_metric(uposAccuracy, uposScored)} | $uposScored |')
+      ..writeln('| XPOS | ${_metric(xposAccuracy, xposScored)} | $xposScored |')
+      ..writeln('| UFeats | ${_metric(featsAccuracy, featsScored)} | $featsScored |')
+      ..writeln('| Lemma | ${_metric(lemmaAccuracy, lemmaScored)} | $lemmaScored |')
+      ..writeln('| AllTags | ${_metric(allTagsAccuracy, uposScored)} | $uposScored |')
+      ..writeln('| UAS | ${_metric(uas, syntaxScored)} | $syntaxScored |')
+      ..writeln('| LAS | ${_metric(las, lasScored)} | $lasScored |');
+    out.writeln(
+      'Morphology micro-F1: ${morphF1 == null ? 'unavailable' : _pct(morphF1!)}% '
+      '($morphCorrectFeatures correct / $morphGoldFeatures gold / $morphPredictedFeatures predicted features).',
+    );
     if (perDeprel.isNotEmpty) {
       out
         ..writeln()
@@ -510,49 +576,101 @@ String _baseDeprel(String raw) {
 /// Evaluates Universal Dependencies predictions in [predicted] against a held-out
 /// gold-annotated [gold] pack. Pretokenized evaluation requires the same
 /// sentence boundaries and token forms; never score only a matching prefix.
-UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}) {
+UdEvalReport evaluateUdPacks(
+  Pack predicted,
+  Pack gold, {
+  int maxMismatches = 50,
+  bool rawText = false,
+}) {
+  if (gold.tokenCount == 0 || predicted.tokenCount == 0) {
+    throw const FormatException('UD evaluation requires nonempty inputs');
+  }
   final goldText = gold.layer('text')!;
   final predictedText = predicted.layer('text')!;
-  final sentences = gold.passageCount < predicted.passageCount
-      ? gold.passageCount
-      : predicted.passageCount;
-  for (var p = 0; p < sentences; p++) {
-    final gs = gold.start(p), ps = predicted.start(p);
-    final gn = gold.end(p) - gs, pn = predicted.end(p) - ps;
-    final common = gn < pn ? gn : pn;
-    for (var t = 0; t < common; t++) {
-      final g = goldText.value(gs + t);
-      final v = predictedText.value(ps + t);
-      if (g != v) {
+  final aligned = <int, int>{};
+  var textMatches = true;
+  var alignedSentences = 0;
+  if (rawText) {
+    // Compare concatenated basic token forms, then align exact character
+    // ranges. No grammar score is reported for different character streams.
+    // Multiword-token surface ranges are not retained in packs; this is not
+    // the official CoNLL-2018 MWT alignment algorithm.
+    final gSpans = <(int, int)>[];
+    final pSpans = <(int, int)>[];
+    String ranges(Pack pack, Layer layer, List<(int, int)> spans) {
+      final buffer = StringBuffer();
+      var offset = 0;
+      for (var t = 0; t < pack.tokenCount; t++) {
+        final form = layer.value(t);
+        spans.add((offset, offset + form.length));
+        offset += form.length;
+        buffer.write(form);
+      }
+      return buffer.toString();
+    }
+
+    textMatches = ranges(gold, goldText, gSpans) == ranges(predicted, predictedText, pSpans);
+    if (textMatches) {
+      final predictedBySpan = {for (final (i, span) in pSpans.indexed) span: i};
+      for (final (i, span) in gSpans.indexed) {
+        if (predictedBySpan[span] case final int p) aligned[i] = p;
+      }
+      Set<(int, int)> boundaries(Pack pack, List<(int, int)> spans) => {
+        for (var i = 0; i < pack.passageCount; i++)
+          if (pack.start(i) < pack.end(i)) (spans[pack.start(i)].$1, spans[pack.end(i) - 1].$2),
+      };
+      alignedSentences = boundaries(
+        gold,
+        gSpans,
+      ).intersection(boundaries(predicted, pSpans)).length;
+    }
+  } else {
+    final sentences = gold.passageCount < predicted.passageCount
+        ? gold.passageCount
+        : predicted.passageCount;
+    for (var p = 0; p < sentences; p++) {
+      final gs = gold.start(p), ps = predicted.start(p);
+      final gn = gold.end(p) - gs, pn = predicted.end(p) - ps;
+      final common = gn < pn ? gn : pn;
+      for (var t = 0; t < common; t++) {
+        final g = goldText.value(gs + t);
+        final v = predictedText.value(ps + t);
+        if (g != v) {
+          throw FormatException(
+            'UD alignment mismatch at sentence ${p + 1} (${gold.refs[p]}), '
+            'token ${t + 1}: expected "$g", observed "$v"',
+          );
+        }
+      }
+      if (gn != pn) {
         throw FormatException(
           'UD alignment mismatch at sentence ${p + 1} (${gold.refs[p]}), '
-          'token ${t + 1}: expected "$g", observed "$v"',
+          'token ${common + 1}: gold has $gn tokens, prediction has $pn',
         );
       }
     }
-    if (gn != pn) {
+    if (gold.passageCount != predicted.passageCount) {
       throw FormatException(
-        'UD alignment mismatch at sentence ${p + 1} (${gold.refs[p]}), '
-        'token ${common + 1}: gold has $gn tokens, prediction has $pn',
+        'UD alignment mismatch at sentence ${sentences + 1}: '
+        'gold has ${gold.passageCount} sentences, prediction has ${predicted.passageCount}',
       );
     }
+    if (gold.tokenCount == 0 || predicted.tokenCount != gold.tokenCount) {
+      throw const FormatException('UD evaluation requires nonempty aligned sentence tokens');
+    }
+    alignedSentences = gold.passageCount;
+    for (var t = 0; t < gold.tokenCount; t++) {
+      aligned[t] = t;
+    }
   }
-  if (gold.passageCount != predicted.passageCount) {
-    throw FormatException(
-      'UD alignment mismatch at sentence ${sentences + 1}: '
-      'gold has ${gold.passageCount} sentences, prediction has ${predicted.passageCount}',
-    );
-  }
-  if (gold.tokenCount == 0 || predicted.tokenCount != gold.tokenCount) {
-    throw const FormatException('UD evaluation requires nonempty aligned sentence tokens');
-  }
-  final n = gold.tokenCount;
+  final n = aligned.length;
   var uposScored = 0, uposOk = 0;
   var xposScored = 0, xposOk = 0;
   var featsScored = 0, featsOk = 0;
   var lemmaScored = 0, lemmaOk = 0;
   var allTagsOk = 0;
-  var syntaxScored = 0, uasOk = 0, lasOk = 0;
+  var syntaxScored = 0, lasScored = 0, uasOk = 0, lasOk = 0;
+  var morphGold = 0, morphPred = 0, morphCorrect = 0;
 
   final deprelGold = <String, int>{};
   final deprelPred = <String, int>{};
@@ -565,9 +683,20 @@ UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}
     mismatches.add((token: t, ref: ref, form: form, field: field, gold: g, predicted: p));
   }
 
-  for (var t = 0; t < n; t++) {
+  bool knownHead(Pack pack, int t, UdTokenAnnotation annotation) {
+    final status = pack.layer('ud_head_status')?.value(t);
+    if (status != null && status.isNotEmpty) {
+      return status == 'root' || (status == 'head' && annotation.head != null);
+    }
+    // Older packs stored both root and missing HEAD as empty. Only an
+    // explicit root relation is sufficient evidence of a legacy root.
+    return annotation.head != null || _baseDeprel(annotation.relation) == 'root';
+  }
+
+  for (final entry in aligned.entries) {
+    final t = entry.key, pt = entry.value;
     final g = udTokenAt(gold, t);
-    final p = udTokenAt(predicted, t);
+    final p = udTokenAt(predicted, pt);
     final ref = gold.passageCount == 0 ? '$t' : gold.refs[gold.passageOf(t)];
 
     final gPos = g.pos.trim().toUpperCase();
@@ -591,11 +720,22 @@ UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}
     if (gXpos.isNotEmpty) {
       xposScored++;
       xposMatch = gXpos == pXpos;
-      if (xposMatch) xposOk++;
+      if (xposMatch) {
+        xposOk++;
+      } else {
+        addMismatch(t, ref, g.text, 'xpos', gXpos, pXpos);
+      }
     }
 
     final gFeats = _normFeats(g.morph);
     final pFeats = _normFeats(p.morph);
+    if (gold.layer('morph') != null) {
+      final gf = gFeats.isEmpty ? <String>{} : gFeats.split('|').toSet();
+      final pf = pFeats.isEmpty ? <String>{} : pFeats.split('|').toSet();
+      morphGold += gf.length;
+      morphPred += pf.length;
+      morphCorrect += gf.intersection(pf).length;
+    }
     var featsMatch = true;
     if (gFeats.isNotEmpty) {
       featsScored++;
@@ -611,8 +751,8 @@ UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}
       allTagsOk++;
     }
 
-    final gLemma = g.lemma.trim().toLowerCase();
-    final pLemma = p.lemma.trim().toLowerCase();
+    final gLemma = g.lemma.trim();
+    final pLemma = p.lemma.trim();
     if (gLemma.isNotEmpty) {
       lemmaScored++;
       if (gLemma == pLemma) {
@@ -624,21 +764,35 @@ UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}
 
     final gRel = _baseDeprel(g.relation);
     final pRel = _baseDeprel(p.relation);
-    if (gRel.isNotEmpty || g.head != null) {
+    if (knownHead(gold, t, g)) {
       syntaxScored++;
-      if (gRel.isNotEmpty) deprelGold[gRel] = (deprelGold[gRel] ?? 0) + 1;
-      if (pRel.isNotEmpty) deprelPred[pRel] = (deprelPred[pRel] ?? 0) + 1;
-      final headMatch = g.head == p.head;
+      if (gRel.isNotEmpty) {
+        lasScored++;
+        deprelGold[gRel] = (deprelGold[gRel] ?? 0) + 1;
+        if (pRel.isNotEmpty) deprelPred[pRel] = (deprelPred[pRel] ?? 0) + 1;
+      }
+      final headMatch =
+          knownHead(predicted, pt, p) &&
+          (g.head == null
+              ? p.head == null
+              : aligned.containsKey(g.head) && aligned[g.head] == p.head);
       if (headMatch) {
         uasOk++;
-        if (gRel == pRel) {
+        if (gRel.isNotEmpty && gRel == pRel) {
           lasOk++;
           if (gRel.isNotEmpty) deprelOk[gRel] = (deprelOk[gRel] ?? 0) + 1;
-        } else {
+        } else if (gRel.isNotEmpty) {
           addMismatch(t, ref, g.text, 'deprel', gRel, pRel);
         }
       } else {
-        addMismatch(t, ref, g.text, 'head', '${g.head ?? 'root'}', '${p.head ?? 'root'}');
+        addMismatch(
+          t,
+          ref,
+          g.text,
+          'head',
+          '${g.head ?? 'root'}',
+          knownHead(predicted, pt, p) ? '${p.head ?? 'root'}' : 'missing',
+        );
       }
     }
   }
@@ -685,12 +839,21 @@ UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}
     lemmaAccuracy: ratio(lemmaOk, lemmaScored),
     allTagsAccuracy: ratio(allTagsOk, uposScored),
     uas: ratio(uasOk, syntaxScored),
-    las: ratio(lasOk, syntaxScored),
+    las: ratio(lasOk, lasScored),
     uposScored: uposScored,
     xposScored: xposScored,
     featsScored: featsScored,
     lemmaScored: lemmaScored,
     syntaxScored: syntaxScored,
+    lasScored: lasScored,
+    alignmentMode: rawText ? 'raw_text' : 'pretokenized',
+    textMatches: textMatches,
+    goldSentences: gold.passageCount,
+    predictedSentences: predicted.passageCount,
+    alignedSentences: alignedSentences,
+    morphGoldFeatures: morphGold,
+    morphPredictedFeatures: morphPred,
+    morphCorrectFeatures: morphCorrect,
     perDeprel: perDeprel,
     uposConfusions: confList.take(20).toList(),
     mismatches: mismatches,
@@ -703,6 +866,7 @@ UdEvalReport evaluateConllu(
   String goldConllu, {
   String language = 'und',
   int maxMismatches = 50,
+  bool rawText = false,
 }) {
   final info = PackInfo(
     id: 'eval.tmp',
@@ -714,7 +878,7 @@ UdEvalReport evaluateConllu(
   );
   final predPack = Pack.open(parseConllu(predictedConllu, info).build());
   final goldPack = Pack.open(parseConllu(goldConllu, info).build());
-  return evaluateUdPacks(predPack, goldPack, maxMismatches: maxMismatches);
+  return evaluateUdPacks(predPack, goldPack, maxMismatches: maxMismatches, rawText: rawText);
 }
 
 /// Builds a non-destructive stand-off `.folio-layer` [GraphOverlay] binary from

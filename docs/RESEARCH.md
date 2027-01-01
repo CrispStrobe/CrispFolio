@@ -153,9 +153,77 @@ AntConc, Sketch Engine, `quanteda`, CoNLL-2018 UD evaluation, stratified reuse
 Recall@K / token-span IoU / hard-negative FP rates, HNSW ANN vs. exact cosine
 parity, split-hygiene leakage detection, and cold/warm `1x` vs. `4x` timings)
 so synthetic regression checks remain strictly separate from real held-out
-empirical accuracy claims. Custom synthetic manifests remain supported. Independent
-`realEvaluation` manifests are temporarily refused until provenance and actual-text
-split verification are implemented (STUDY-09).
+empirical accuracy claims. Custom v1 synthetic manifests remain replayable; v1 cannot claim independent
+evaluation.
+
+### Pin a v2 evaluation manifest
+
+Set `schema_version: 2` and an explicit suite/version. Add `pack_sha256` (full
+lowercase SHA-256 keyed by every installed scored and development pack ID),
+`licences` keyed by those same IDs, `preprocessing` (nonempty string array),
+optional `model_sha256` (full digests of applicable external models), and
+`thresholds: {"reuse_min_tokens":3,"near_duplicate_jaccard":0.70}`.
+The v2 runner supports only these pinned thresholds; it does not run external
+models. For every passage of every pinned pack, supply a split record with
+`pack_id`, `passage_ref`, `sample_text` (exact installed passage text),
+`work_id`, `author`, `edition_id`, `language`, and the usual stratum fields.
+Choose `train`, `dev`, `test`, or `held_out`; a whole work stays in one split.
+For each query case, `case_splits` maps its case ID to all its pack's passage
+record IDs; for a reuse case it maps to both passage IDs. Explicitly label reuse
+cases with `case_id` and `is_hard_negative`. For each scored case,
+`reference_outputs` maps its ID to an object containing `tool`, `version`,
+`receipt` (a reproducible reference-output identifier), and numeric `expected`.
+For a reuse expectation use 0 (negative) or 1 (positive).
+
+Before scoring, v2 checks checksums and licences against installed packs,
+checks the record text and language against the actual passage, requires complete
+coverage and verifies case links and reference expectations. `realEvaluation`
+additionally requires installed author/edition metadata, a clean train/dev versus
+held-out work, author, edition and character-5-gram audit, and exclusively
+held-out scored records. Curators still need to attest canonical work identities,
+reference-output origin and external model independence; matching a receipt does
+not independently authenticate the external reference run. Invalid inputs are
+rejected rather than reported as zero observations.
+
+### Evaluate the same ranked reuse candidates
+
+Select **Directed ranking** in the Text reuse Reader, run the scan, and choose
+**Copy ranking JSON**. Use **Copy Gold JSON** in the adjudication dialog for the
+versioned adjudication bundle (private notes are excluded). Choose **Evaluate test gold
+JSON** to score the saved visible ordering, or replay the identical ranking in CLI:
+
+```sh
+folio reuse source,target --directed=yes --ranking=yes --mode=all --json > rankings.json
+folio eval-reuse --rankings=@rankings.json --gold=@gold.json --split=test --format=json
+```
+
+Saving a Reader ranking omits passage text. Direction, pack digests, ranking order,
+token offsets and missing semantic-index IDs are retained. The evaluator selects
+the explicit judgment split, rejects edition drift and train/dev work reuse, and
+treats confirmed, allusion and paraphrase as positive; falsePositive and rejected
+as explicit negatives; shared-source or other ambiguous labels are excluded.
+Unjudged candidate rows remain separate, not false positives. Macro recall at
+1/5/10 and reciprocal rank are calculated per target passage. The global review
+budget is reported separately. Span IoU averages the best overlap per matched
+annotated span, includes zero overlap, and is unavailable without offsets on both
+sides. Missing semantic vectors make a ranking incomplete. Legacy gold CSV
+evaluation remains a diagnostic, not equivalent to the adjudicated protocol.
+
+### Evaluate grammar alignment
+
+```sh
+folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=pretokenized --json
+folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=raw_text --json
+```
+
+Pretokenized mode rejects the first differing sentence boundary or form. Raw-text
+mode compares concatenated basic token forms and aligns exact character ranges,
+reporting token/sentence coverage separately from annotation scores. If character
+streams differ, grammar scores are unavailable. This limited alignment is not the
+official CoNLL-2018 multiword-token scorer. Missing gold annotations are not scored;
+missing predictions for scored gold count as errors, and root HEAD is distinguished
+from missing HEAD in new CoNLL-U imports. UAS/LAS denominators and morphology
+feature-level micro-F1 counts are exported, with unavailable metrics marked null.
 
 ## Take a table into the Workbench Console
 

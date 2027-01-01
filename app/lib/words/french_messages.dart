@@ -1112,6 +1112,38 @@ const frenchMessages = {
   'Invalid stand-off alignment payload: expected JSON or gzipped .align.json.gz bytes.': 'Données d’alignement externe invalides : JSON ou données compressées .align.json.gz attendues.',
   'Stand-off alignment JSON must be an object.': 'Le JSON d’alignement externe doit être un objet.',
   'Stand-off alignment provenance must name two distinct valid edition IDs (got "{0}" and "{1}").': 'La provenance de l’alignement externe doit indiquer deux identifiants d’édition distincts et valides (reçu « {0} » et « {1} »).',
+  'Stand-off catalog revision must be an immutable 40-character hex commit SHA (got "{0}").': 'La révision du catalogue d’alignements externes doit être un SHA hexadécimal immuable de 40 caractères (reçu « {0} »).',
+  'Remote stand-off alignment entry is missing "id".':
+      'L’entrée du catalogue d’alignements externes ne contient pas « id ».',
+  'Remote stand-off alignment "{0}" has invalid edition pair ("{1}", "{2}").':
+      'L’alignement externe « {0} » contient une paire d’éditions invalide (« {1} », « {2} »).',
+  'Remote stand-off alignment "{0}" has unsafe path "{1}".':
+      'L’alignement externe « {0} » contient un chemin non sécurisé « {1} ».',
+  'Remote stand-off alignment "{0}" has invalid sha256 "{1}".':
+      'L’alignement externe « {0} » contient une empreinte SHA-256 invalide « {1} ».',
+  'Remote stand-off alignment "{0}" has invalid byte size {1}.':
+      'L’alignement externe « {0} » indique une taille invalide ({1} octets).',
+  'Unsupported stand-off alignment index schemaVersion: {0}':
+      'Version de schéma non prise en charge pour l’index des alignements externes : {0}',
+  'Stand-off alignment index is missing "alignments" list.':
+      'La liste « alignments » est absente de l’index des alignements externes.',
+  'Each entry in "alignments" must be a JSON object.':
+      'Chaque entrée de « alignments » doit être un objet JSON.',
+  'Failed to download stand-off alignment index ({0}): HTTP {1}.':
+      'Impossible de télécharger l’index des alignements externes ({0}) : HTTP {1}.',
+  'Stand-off alignment index must be a JSON object.':
+      'L’index des alignements externes doit être un objet JSON.',
+  'Failed to download stand-off alignment "{0}" ({1}): HTTP {2}.':
+      'Impossible de télécharger l’alignement externe « {0} » ({1}) : HTTP {2}.',
+  'Byte-length mismatch for stand-off alignment "{0}": expected {1} bytes, got {2}.':
+      'Taille inattendue pour l’alignement externe « {0} » : {1} octets attendus, {2} reçus.',
+  'SHA-256 mismatch for stand-off alignment "{0}": expected {1}, got {2}.':
+      'Empreinte SHA-256 incorrecte pour l’alignement externe « {0} » : {1} attendue, {2} reçue.',
+  'Stand-off alignment "{0}" provenance pair ({1} <-> {2}) does not match catalog entry ({3} <-> {4}).': 'La paire de provenance de l’alignement externe « {0} » ({1} <-> {2}) ne correspond pas au catalogue ({3} <-> {4}).',
+  'This library does not support persistent stand-off alignments.':
+      'Cette bibliothèque ne prend pas en charge les alignements externes persistants.',
+  'Cannot download published stand-off alignments in offline mode.':
+      'Impossible de télécharger des alignements externes publiés en mode hors ligne.',
   '{0} is an archive of a kind we do not know': '{0} est une archive d’un format inconnu',
   "Unsupported scan: {0}": "Format de scan non pris en charge : {0}",
   "Too many pages": "Trop de pages",
@@ -1400,6 +1432,9 @@ const frenchMessages = {
   'Invalid study job id "{0}"': 'Identifiant de tâche d’étude non valide « {0} »',
   'Provide --recipe or an existing --job_id': 'Fournissez --recipe ou un --job_id existant',
   'Stale': 'Obsolète',
+  'Commentary map input is empty.': 'Les données de la carte de commentaires sont vides.',
+  'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Carte de commentaires invalide : données JSON ou .commentary-map.json.gz compressées avec gzip attendues.',
+  'Unsafe commentary map id "{0}"': 'Identifiant de carte de commentaires non sûr « {0} »',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

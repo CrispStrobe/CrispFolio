@@ -182,6 +182,8 @@ void main() {
       'wahrmund-1870-ocr',
       'freytag-1837-ocr',
       'wahrmund-1887-ar-de-ocr',
+      'zenker-1866-ocr',
+      'vullers-1855-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');

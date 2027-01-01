@@ -63,6 +63,8 @@ const _multiscriptOcrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
 const _multiscriptOcrBatch2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
+const _multiscriptOcrBatch3Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -2445,4 +2447,66 @@ final _wahrmund1887ArDeOcr = CatalogueEntry.made(
   ),
   madeAt: _multiscriptOcrBatch2Packs,
   madeSha256: '8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a',
+);
+
+final _zenker1866Ocr = CatalogueEntry.made(
+  26.2,
+  () => PackInfo(
+    id: 'zenker-1866-ocr',
+    title:
+        'Zenker Türkisch–Arabisch–Persisches Handwörterbuch · 1866–1876 (column OCR, needs review)',
+    author: 'Julius Theodor Zenker',
+    edition:
+        'Leipzig 1866–1876 (Vols. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra column OCR, 29,563 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Julius Theodor Zenker, Türkisch-arabisch-persisches Handwörterbuch / Dictionnaire '
+        'turc-arabe-persan (Leipzig: Wilhelm Engelmann, 1866–1876, Vols. I–II). Internet '
+        'Archive items bub_gb_6wxFAAAAYAAJ (Vol. I) and bub_gb_lw1FAAAAYAAJ (Vol. II), both '
+        'Public Domain Mark 1.0. 3-column Tesseract fas+deu+fra OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_6wxFAAAAYAAJ',
+    revision:
+        'Leipzig 1866-1876 2-vol 1009-pp IA PDM 1.0 column OCR TEI SHA-256 5e8f7392d9cc662b76fd32d6c17875857484473535b09d26cd00b941d3c42fca',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete 2-volume Ottoman Turkish / Arabic / Persian -> German & French dictionary recovered via sharded 3-column Tesseract fas+deu+fra OCR (568,374 Persian/Arabic + 4,423,812 Latin/German/French chars across 1,009 pages).',
+      '29,563 candidate entries with 114,077 segmented bilingual French/German senses (21,778 multi-sense articles); every entry is marked needs_review and retains exact volume, PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/zenker-1866-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch3Packs,
+  madeSha256: 'fe887fbf0e88c517ba981ade5212d791196bea9e6abfa3e5a5d3d44768df668c',
+);
+
+final _vullers1855Ocr = CatalogueEntry.made(
+  14.3,
+  () => PackInfo(
+    id: 'vullers-1855-ocr',
+    title:
+        'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)',
+    author: 'Johann August Vullers',
+    edition:
+        'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Johann August Vullers, Lexicon Persico-Latinum Etymologicum, Vol. I (Bonn: Adolph '
+        'Marcus, 1855; IA bub_gb_jJQA79bq2EEC, Public Domain Mark 1.0) and Supplementum: '
+        'Verborum linguae persicae radices (Bonn 1867; IA verborumlinguaep00vull, Library of '
+        'Congress: unaware of copyright restrictions). 2-column Tesseract fas+lat OCR candidate '
+        'TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_jJQA79bq2EEC',
+    revision:
+        'Bonn 1855 Vol. I & 1867 Suppl 1128-pp IA PD column OCR TEI SHA-256 8d89a09a64756a65d3066824ca2aa5232083fe86254cf1c8b0f3903178ccb9f1',
+    references: 'lexicon',
+    notes: const [
+      'Tier A Public Domain Persian -> Latin etymological lexicon covering Vol. I (آ–د, 976 pp.) plus the complete 1867 Verbal Roots Supplement (152 pp.) recovered via sharded 2-column Tesseract fas+lat OCR (589,041 Persian + 1,488,477 Latin chars across 1,128 pages).',
+      '27,961 candidate entries with 41,570 segmented Latin senses (10,291 multi-sense articles); Vol. II (ذ–ي, 1864) is tracked separately via BSB MDZ NoC-NC 1.0 (Tier B). Every entry is marked needs_review and retains exact volume, PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/vullers-1855-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch3Packs,
+  madeSha256: '3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50',
 );

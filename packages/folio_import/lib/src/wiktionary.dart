@@ -54,6 +54,9 @@ class WiktionaryImport {
       body.add(parent == null ? '${++number}. $text' : '– $text');
     }
 
+    final rawPos = (e['pos'] as String? ?? '').trim();
+    final normPos = normalizeLexiconPos(rawPos.isNotEmpty ? rawPos : kind);
+    final notes = <String>[];
     for (final MapEntry(key: field, value: name) in _names.entries) {
       final byMeaning = <String, List<String>>{};
       for (final from in [e, ...senses]) {
@@ -66,9 +69,10 @@ class WiktionaryImport {
         }
       }
       if (byMeaning.isEmpty) continue;
-      body.add(
-        '$name: ${[for (final m in byMeaning.entries) '${m.key.isEmpty || number < 2 ? '' : '[${m.key}] '}${m.value.join(', ')}'].join('; ')}',
-      );
+      final noteLine =
+          '$name: ${[for (final m in byMeaning.entries) '${m.key.isEmpty || number < 2 ? '' : '[${m.key}] '}${m.value.join(', ')}'].join('; ')}';
+      body.add(noteLine);
+      notes.add(noteLine);
     }
     final etymology =
         e['etymology_text'] as String? ??
@@ -76,14 +80,16 @@ class WiktionaryImport {
           for (final t in _strings(e['etymology_texts'])) t.replaceAll(RegExp(r' ?\^\(.*?\)'), ''),
         ].join(' ');
     if (etymology.isNotEmpty) {
-      body.add('${definitions == 'de' ? 'Herkunft' : 'Etymology'}: ${_line(etymology)}');
+      final etymLine = '${definitions == 'de' ? 'Herkunft' : 'Etymology'}: ${_line(etymology)}';
+      body.add(etymLine);
+      notes.add(etymLine);
     }
 
     final pack = result.pack;
     final start = pack.tokenCount;
     final ref = pack.passage(word.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', start, start, {'text': word}));
-    pack.token(word, after: '\n', layers: {'lemma': word});
+    pack.token(word, after: '\n', layers: {'lemma': word, if (normPos.isNotEmpty) 'pos': normPos});
     for (final text in body) {
       pack.token(text, after: '\n');
     }
@@ -113,7 +119,9 @@ class WiktionaryImport {
               id: ref,
               headword: word,
               language: pack.info.language,
+              partOfSpeech: kind.isNotEmpty ? kind : (normPos.isNotEmpty ? normPos : null),
               senses: records,
+              notes: notes,
               structure: 'explicit',
             ).toJson(),
           ),

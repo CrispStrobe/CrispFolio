@@ -153,6 +153,7 @@ class ReuseRecipe {
     this.unattributedOnly = false,
     this.minCosine = 0.72,
     this.commonSourceIds = const [],
+    this.directed = false,
   });
 
   final ReuseMode mode;
@@ -170,6 +171,7 @@ class ReuseRecipe {
   final bool unattributedOnly;
   final double minCosine;
   final List<String> commonSourceIds;
+  final bool directed;
 
   Map<String, Object?> toJson() => {
     'mode': mode.name,
@@ -187,6 +189,7 @@ class ReuseRecipe {
     'unattributed_only': unattributedOnly,
     'min_cosine': minCosine,
     if (commonSourceIds.isNotEmpty) 'common_source_ids': commonSourceIds,
+    if (directed) 'directed': true,
   };
 
   factory ReuseRecipe.fromJson(Map<String, Object?> j) => ReuseRecipe(
@@ -207,6 +210,7 @@ class ReuseRecipe {
     maxResults: (j['max_results'] as int?) ?? 100,
     unattributedOnly: (j['unattributed_only'] as bool?) ?? false,
     minCosine: (j['min_cosine'] as num?)?.toDouble() ?? 0.72,
+    directed: j['directed'] == true,
     commonSourceIds: [
       for (final id in (j['common_source_ids'] as List?) ?? const [])
         if (id is String && id.trim().isNotEmpty) id.trim(),
@@ -682,7 +686,7 @@ class ReuseIndex {
       final matches = scan(packs[i], excludeSelf: true);
       for (final m in matches) {
         // Keep canonical pair ordering so each undirected reuse appears once.
-        if (m.targetId.compareTo(m.sourceId) < 0) all.add(m);
+        if (recipe.directed || m.targetId.compareTo(m.sourceId) < 0) all.add(m);
       }
     }
     var deduped = _deduplicate(all);

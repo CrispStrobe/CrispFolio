@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **400-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **440-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -23,7 +23,7 @@ You can search in any native script or scholarly transliteration (DIN 31635, IJM
 3. **Concepts in this text / Terminology page:** From the reader menu choose **Concepts in this text** (or open **Terminology** from the main navigation):
    - **Browse tab:** Search in any of the 11 languages; filter by philosophical domain, language chip, saved search scope, or review status (`Reviewed equivalent`, `Editorial glossary`, `Automatic suggestion`); tap **Canonical loci** chips to jump directly into installed primary works; inspect **Translation and reception** chips; copy any selected concept’s 11-language entry as **TSV** in one tap; mark attestations as reviewed; or add custom concepts.
    - **Concepts in this text / Subcorpus profiler:** Choose a single edition, **All**, or a saved search scope (`Scope: …`). View concepts ranked by frequency, filter by domain, inspect clickable **Co-occurring concept pairs**, view clickable inline **Concept progression** mini-bars, tap **Conceptually similar editions** chips to jump straight into a cross-language comparison, or copy **TSV**, **Markdown**, **Matrix CSV**, or **GraphML** network exports in one click.
-   - **Compare editions tab:** Audit terminology consistency across aligned editions, or compare shared philosophical vocabulary across any two unaligned works in different languages (Jaccard overlap, shared/distinct concept chips, and one-tap **Copy TSV**).
+   - **Compare editions tab:** Audit terminology consistency across aligned editions, or compare shared philosophical vocabulary across any two unaligned works in different languages (Jaccard overlap, shared/distinct concept chips, and one-tap **Copy TSV** / **Markdown**).
    - **Study terms tab:** Drill 11-language flashcards with flip reveal, RTL rendering, source-passage jumps, and **Copy Anki TSV**.
    - **Import / Export Glossary:** Import or export custom UTF-8 TSV or JSON glossaries losslessly.
 
@@ -59,13 +59,15 @@ folio terms --text=arist-met --format=markdown > arist_met_profile.md
 folio terms --text=arist-met --progression=yes --bins=8 --format=tsv > progression.tsv
 folio terms --text=arist-met --format=dot > arist_met_network.dot
 
-# 3. Profile a multilingual subcorpus, export an R/Python matrix, and rank conceptual neighbors
+# 3. Profile a multilingual subcorpus (TSV, Markdown, R/Python matrix, GraphML), and rank conceptual neighbors
+folio terms --text=scope:lang:ar,he,la --format=markdown > subcorpus_profile.md
 folio terms --text=scope:lang:ar,he,la --matrix=yes --per_thousand=yes --format=csv > concept_matrix.csv
 folio terms --text=all --similar=yes --format=tsv > similar_editions.tsv
 folio terms --text=scope:lang:ar,he --format=graphml > subcorpus_concepts.graphml
 
-# 4. Compare two works across different languages, or audit an aligned translation
+# 4. Compare two works across different languages (TSV or Markdown), or audit an aligned translation
 folio terms --text=arist-met --profile_with=kant-krv --format=tsv
+folio terms --text=arist-met --profile_with=kant-krv --format=markdown > arist_vs_kant.md
 folio terms --text=phys-grc --with=phys-de --format=tsv
 
 # 5. Generate an Anki flashcard deck for Greek and Arabic ethics terms
@@ -79,7 +81,7 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **100 canonical authors and 145 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **105 canonical authors and 155 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
@@ -87,14 +89,14 @@ CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<aut
 |---|---|---|
 | `query` | *(list register)* | Author or work name in any script, or a canonical `author:` / `work:` ID |
 | `--text` | *(none)* | Resolve the four-level scholarly identity of an installed edition |
-| `--kind` | `works` | When exporting TSV without a query: `works` or `authors` |
-| `--format` | `text` | Output format: `text`, `tsv`, or `json` |
+| `--kind` | `works` | When exporting TSV or Markdown without a query: `works` or `authors` |
+| `--format` | `text` | Output format: `text`, `tsv`, `markdown`, or `json` |
 
 ```sh
 folio identity "Moreh Nevukhim"
 folio identity "ܐܝܣܐܓܘܓܐ"
 folio identity "Periphyseon" --format=tsv
-folio identity --kind=authors --format=tsv > canonical_authors.tsv
+folio identity --kind=authors --format=markdown > canonical_authors.md
 folio identity --text=maimonides-guide
 ```
 
@@ -161,7 +163,7 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **120 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
+Explore **130 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Markdown, TSV, or Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
 Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links, copy **TSV** or **GraphML** reception networks in one tap, and click **Philosophical terms** concept chips across the chain.
@@ -177,11 +179,12 @@ Open **Authors** or a work’s **Dossier** to view incoming and outgoing recepti
 | `--relation` | *(all)* | `translation`, `commentary`, `gloss`, `abridgement`, `verseAdaptation`, `continuation`, `quotation`, `refutation`, or `reception` |
 | `--terms` | *(none)* | Philosophical concept query (or `yes`) to display equivalents across every language in the chain |
 | `--save_scope` | *(none)* | Save matching installed editions as a reusable named search scope |
-| `--format` | `text` | Output format: `text`, `tsv`, `graphml` (Gephi/Cytoscape), `dot` (Graphviz), or `json` |
+| `--format` | `text` | Output format: `text`, `tsv`, `markdown`, `graphml` (Gephi/Cytoscape), `dot` (Graphviz), or `json` |
 
 ```sh
 folio reception "Moreh Nevukhim"
 folio reception "work:aristotle/de-anima" --trace=yes --reviewed=yes --terms="active intellect"
+folio reception "work:aristotle/de-anima" --trace=yes --format=markdown > de_anima_reception.md
 folio reception "work:aristotle/de-anima" --trace=yes --format=graphml > de_anima_reception.graphml
 folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-tradition
 ```
@@ -190,7 +193,7 @@ folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-traditi
 
 ## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-CrispFolio maintains a structured register of **37 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Eriug. Periph. I.441`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
+CrispFolio maintains a structured register of **41 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic (including Lane, Freytag 1837, Kazimirski 1860, Wahrmund 1870, Steingass), Ottoman Turkish (Redhouse 1890), Persian (including Ramdhun Sen 1841 and Barb 1886), Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Cic. Rep. I.25`, `Porph. Isag. 2.15`, `Eriug. Periph. I.441`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, `Wittg. PU 66`, or `BSB II.2.31`) directly to canonical work IDs.
 
 ### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
 
@@ -272,6 +275,7 @@ Inspect, filter, and export structured critical apparatus entries (substantive, 
 folio apparatus ms-pack --witness=A,B --kind=substantive --format=tsv > app.tsv
 folio apparatus ms-pack --overlapping=yes --format=markdown
 folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=tsv
+folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=markdown > witness_agreement.md
 folio states ms-pack --state=A --ref=1.1
 ```
 

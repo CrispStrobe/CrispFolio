@@ -526,7 +526,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       Clipboard.setData(ClipboardData(text: exportComparisonTsv(visible))),
                     ),
                   )
-                else if (_compareProfile != null && _compareProfile!.shared.isNotEmpty)
+                else if (_compareProfile != null && _compareProfile!.shared.isNotEmpty) ...[
                   ActionChip(
                     key: const ValueKey('compare-profile-copy-tsv'),
                     visualDensity: VisualDensity.compact,
@@ -538,6 +538,18 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
+                  ActionChip(
+                    key: const ValueKey('compare-profile-copy-markdown'),
+                    visualDensity: VisualDensity.compact,
+                    avatar: const Icon(Icons.article_outlined, size: 14),
+                    label: const Text('Markdown'),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(
+                        ClipboardData(text: exportWorkComparisonMarkdown(_compareProfile!)),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
             const SizedBox(height: 12),
@@ -1214,13 +1226,19 @@ class _TerminologyPageState extends State<TerminologyPage> {
                       ),
                     ),
                   ),
-                  if (!isCorpus && profile != null)
+                  if ((isCorpus && corpus != null) || (!isCorpus && profile != null))
                     TextButton.icon(
                       key: const ValueKey('index-copy-markdown'),
                       icon: const Icon(Icons.description_outlined, size: 16),
                       label: const Text('Markdown'),
                       onPressed: () => unawaited(
-                        Clipboard.setData(ClipboardData(text: exportWorkProfileMarkdown(profile))),
+                        Clipboard.setData(
+                          ClipboardData(
+                            text: isCorpus
+                                ? exportCorpusProfileMarkdown(corpus!, title: workId)
+                                : exportWorkProfileMarkdown(profile!),
+                          ),
+                        ),
                       ),
                     ),
                   if (isCorpus && _corpusMatrix != null && _corpusMatrix!.conceptIds.isNotEmpty)

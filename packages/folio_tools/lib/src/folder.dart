@@ -23,6 +23,8 @@ import 'meaning.dart';
 import 'mmap.dart';
 import 'models.dart';
 import 'services.dart';
+import 'commentary_map_store.dart';
+import 'commentary_map_store_io.dart';
 import 'sidecar_manager.dart';
 import 'sidecar_manager_io.dart';
 import 'standoff_alignment_store.dart';
@@ -40,6 +42,7 @@ class FolderLibrary
         SidecarIndexLibrary,
         StudyJobLibrary,
         StandoffAlignmentLibrary,
+        CommentaryMapLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -53,7 +56,8 @@ class FolderLibrary
     : _open = PackCache<Pack>(maxBytes: cacheBytes),
       sidecarStore = FolderSidecarStore(folder),
       studyJobStore = FolderStudyJobStore(folder),
-      standoffAlignmentStore = FolderStandoffAlignmentStore(folder);
+      standoffAlignmentStore = FolderStandoffAlignmentStore(folder),
+      commentaryMapStore = FolderCommentaryMapStore(folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -74,6 +78,9 @@ class FolderLibrary
 
   @override
   final StandoffAlignmentStore standoffAlignmentStore;
+
+  @override
+  final CommentaryMapStore commentaryMapStore;
 
   SearchScopeStore? _searchScopes;
 

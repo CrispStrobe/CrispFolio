@@ -273,16 +273,46 @@ final List<Command> _studyCommands = [
               const {'explicit', 'teiSense', 'wordnet', 'numbered'}.contains(lexical['structure']);
           final headline =
               '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']}${e['articleLabel'] != null && e['articleLabel'] != e['headword'] ? ' [${e['articleLabel']}]' : ''} (${e['dictionary']}, ${e['ref']})${e['reviewStatus'] == null ? '' : ' [${e['reviewStatus']}]'}${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
+          final notes = lexical is Map
+              ? ((lexical['notes'] as List<Object?>?) ?? const <Object?>[])
+              : const <Object?>[];
+          final forms = lexical is Map
+              ? ((lexical['forms'] as List<Object?>?) ?? const <Object?>[])
+              : const <Object?>[];
           final body = structured
               ? [
                   for (final raw in senses)
                     if (raw is Map)
-                      '${lexical['structure'] == 'numbered' ? '' : "${raw['order']}. "}${raw['definition']}'
-                          '${raw['examples'] is List && (raw['examples'] as List).isNotEmpty ? '\n   Examples: ${(raw['examples'] as List).join('; ')}' : ''}',
+                      () {
+                        final def = '${raw['definition'] ?? ''}';
+                        final order = raw['order'];
+                        final needsNum =
+                            lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
+                        final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
+                            .map((l) => '$l'.trim())
+                            .where(
+                              (l) =>
+                                  l.isNotEmpty &&
+                                  l.toLowerCase() != 'sense $order' &&
+                                  l != '$order',
+                            )
+                            .toList();
+                        final labelSuffix = labels.isEmpty ? '' : ' [${labels.join(', ')}]';
+                        final examples =
+                            raw['examples'] is List && (raw['examples'] as List).isNotEmpty
+                            ? '\n   Examples: ${(raw['examples'] as List).join('; ')}'
+                            : '';
+                        return '${needsNum ? "$order. " : ''}$def$labelSuffix$examples';
+                      }(),
+                  for (final note in notes) 'Note: $note',
                 ].join('\n')
               : '${e['text']}';
+          final formsLine = forms.isEmpty
+              ? ''
+              : 'Forms: ${[for (final f in forms.take(8))
+                  if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
           final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
-          return '$headline\n$match$body\n'
+          return '$headline\n$match$body\n$formsLine'
               '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
               '[${e['licence']}] ${e['attribution']}\n';
         }(),
@@ -1182,14 +1212,15 @@ final List<Command> _studyCommands = [
       Param('query', 'Author or work name in any script, or canonical author:/work: ID'),
       Param(
         'kind',
-        'When exporting TSV without a query: works (default) or authors',
+        'When exporting TSV/Markdown without a query: works (default) or authors',
         fallback: 'works',
       ),
-      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _identity,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['jsonText'] case final String jt) return jt;
       final lines = <String>[];
       if (r['ambiguous'] == true) {
@@ -1345,13 +1376,14 @@ final List<Command> _studyCommands = [
       ),
       Param(
         'format',
-        'Output format: text (default), tsv, graphml, dot, or json',
+        'Output format: text (default), tsv, markdown, graphml, dot, or json',
         fallback: 'text',
       ),
     ],
     _reception,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['graphml'] case final String gml) return gml.trimRight();
       if (r['dot'] case final String dot) return dot.trimRight();
       if (r['jsonText'] case final String jt) return jt;
@@ -2137,6 +2169,7 @@ Future<Json> _terms(Library library, Json a) async {
     return {
       'profileComparison': cmp.toJson(),
       if (format == 'tsv') 'tsv': exportWorkComparisonTsv(cmp),
+      if (format == 'markdown') 'markdown': exportWorkComparisonMarkdown(cmp),
       if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(cmp.toJson()),
     };
   }
@@ -2355,15 +2388,18 @@ Future<Json> _terms(Library library, Json a) async {
           : exportProfileTsv
           ? exportWorkProfileTsv(profile)
           : exportTermsTsv(filteredForExport),
-    if (format == 'markdown' && profile != null) 'markdown': exportWorkProfileMarkdown(profile),
+    if (format == 'markdown' && (corpusProfile != null || profile != null))
+      'markdown': corpusProfile != null
+          ? exportCorpusProfileMarkdown(corpusProfile, title: resolvedScope?.scope.name ?? textId)
+          : exportWorkProfileMarkdown(profile!),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
 
 Future<Json> _identity(Library library, Json a) async {
   final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  if (!const {'text', 'tsv', 'json'}.contains(fmt)) {
-    throw UserError('Unknown format "$fmt": use text, tsv, or json');
+  if (!const {'text', 'tsv', 'markdown', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, or json');
   }
   final kind = (a['kind'] as String? ?? 'works').trim().toLowerCase();
   if (!const {'works', 'authors'}.contains(kind)) {
@@ -2384,6 +2420,12 @@ Future<Json> _identity(Library library, Json a) async {
       out['tsv'] = kind == 'authors'
           ? exportScholarlyAuthorsTsv([if (identity.authorRecord != null) identity.authorRecord!])
           : exportScholarlyWorksTsv([if (identity.workRecord != null) identity.workRecord!]);
+    } else if (fmt == 'markdown') {
+      out['markdown'] = kind == 'authors'
+          ? exportScholarlyAuthorsMarkdown([
+              if (identity.authorRecord != null) identity.authorRecord!,
+            ])
+          : exportScholarlyWorksMarkdown([if (identity.workRecord != null) identity.workRecord!]);
     } else if (fmt == 'json') {
       out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
     }
@@ -2422,15 +2464,23 @@ Future<Json> _identity(Library library, Json a) async {
       if (authorWorks.isNotEmpty) 'works': [for (final w in authorWorks) w.toJson()],
       if (editions.isNotEmpty) 'editions': editions,
     };
-    if (fmt == 'tsv') {
-      if (kind == 'authors' || (work == null && authorWorks.isEmpty && author != null)) {
-        out['tsv'] = exportScholarlyAuthorsTsv([?author]);
+    if (fmt == 'tsv' || fmt == 'markdown') {
+      final useAuthors =
+          kind == 'authors' || (work == null && authorWorks.isEmpty && author != null);
+      if (useAuthors) {
+        final list = [?author];
+        out[fmt] = fmt == 'tsv'
+            ? exportScholarlyAuthorsTsv(list)
+            : exportScholarlyAuthorsMarkdown(list);
       } else {
-        out['tsv'] = exportScholarlyWorksTsv([
+        final list = [
           ?work,
           for (final w in authorWorks)
             if (w.id != work?.id) w,
-        ]);
+        ];
+        out[fmt] = fmt == 'tsv'
+            ? exportScholarlyWorksTsv(list)
+            : exportScholarlyWorksMarkdown(list);
       }
     } else if (fmt == 'json') {
       out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
@@ -2449,6 +2499,10 @@ Future<Json> _identity(Library library, Json a) async {
     out['tsv'] = kind == 'authors'
         ? exportScholarlyAuthorsTsv(canonicalScholarlyAuthors)
         : exportScholarlyWorksTsv(canonicalScholarlyWorks);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = kind == 'authors'
+        ? exportScholarlyAuthorsMarkdown(canonicalScholarlyAuthors)
+        : exportScholarlyWorksMarkdown(canonicalScholarlyWorks);
   } else if (fmt == 'json') {
     out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
   }
@@ -2559,8 +2613,8 @@ Future<Json> _reception(Library library, Json a) async {
     throw UserError('Unknown direction "$direction": use all, base, derivatives, or translations');
   }
   final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  if (!const {'text', 'tsv', 'graphml', 'dot', 'json'}.contains(fmt)) {
-    throw UserError('Unknown format "$fmt": use text, tsv, graphml, dot, or json');
+  if (!const {'text', 'tsv', 'markdown', 'graphml', 'dot', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, graphml, dot, or json');
   }
   final relationRaw = (a['relation'] as String? ?? '').trim();
   Set<ReceptionRelationKind>? relationFilter;
@@ -2593,6 +2647,8 @@ Future<Json> _reception(Library library, Json a) async {
     };
     if (fmt == 'tsv') {
       out['tsv'] = exportReceptionTsv(links);
+    } else if (fmt == 'markdown') {
+      out['markdown'] = exportReceptionMarkdown(links);
     } else if (fmt == 'graphml') {
       out['graphml'] = exportReceptionGraphMl(links);
     } else if (fmt == 'dot') {
@@ -2669,6 +2725,8 @@ Future<Json> _reception(Library library, Json a) async {
   };
   if (fmt == 'tsv') {
     out['tsv'] = exportReceptionTsv(links);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = exportReceptionMarkdown(links, title: found.work?.preferredTitle ?? query);
   } else if (fmt == 'graphml') {
     out['graphml'] = exportReceptionGraphMl(links);
   } else if (fmt == 'dot') {
@@ -2782,18 +2840,10 @@ Future<Json> _apparatus(Library library, Json a) async {
       'agreement': [for (final p in pairs) p.toJson()],
     };
     if (format == 'tsv') {
-      final buf = StringBuffer(
-        'witness_a\twitness_b\tshared_passages\texact\torthographic_only\t'
-        'substantive_divergences\tsubstantive_agreement\n',
-      );
-      for (final p in pairs) {
-        buf.writeln(
-          '${p.witnessA}\t${p.witnessB}\t${p.sharedPassages}\t${p.exactMatches}\t'
-          '${p.orthographicOnlyMatches}\t${p.substantiveDivergences}\t'
-          '${p.substantiveAgreement.toStringAsFixed(4)}',
-        );
-      }
-      return {...payload, 'tsv': buf.toString()};
+      return {...payload, 'tsv': exportWitnessAgreementTsv(pairs)};
+    }
+    if (format == 'markdown') {
+      return {...payload, 'markdown': exportWitnessAgreementMarkdown(pairs)};
     }
     if (format == 'json') {
       return {...payload, 'json': const JsonEncoder.withIndent('  ').convert(payload)};

@@ -808,4 +808,9 @@ const frenchTitles = {
       'Halle 1837 (ar→la) · IA PDM 1.0 OCR ara+lat en colonnes, 7 836 entrées candidates',
   'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)': 'Dictionnaire arabe-allemand de Wahrmund · 1887, 1re partie : أ–ش (OCR en colonnes, à réviser)',
   'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Giessen 1887 (1re partie : أ–ش, ar→de) · IA domaine public OCR ara+frk+deu en colonnes, 19 151 entrées candidates',
+  'Zenker Türkisch–Arabisch–Persisches Handwörterbuch · 1866–1876 (column OCR, needs review)':
+      'Dictionnaire turc-arabe-persan de Zenker · 1866–1876 (OCR en colonnes, à réviser)',
+  'Leipzig 1866–1876 (Vols. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra column OCR, 29,563 candidate entries': 'Leipzig 1866–1876 (t. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 OCR fas+deu+fra en colonnes, 29 563 entrées candidates',
+  'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)': 'Vullers Lexicon Persico-Latinum · t. I (آ–د) et Supplément 1867 (OCR en colonnes, à réviser)',
+  'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries': 'Bonn 1855 et 1867 (t. I آ–د + Verborum radices, fa→la) · IA domaine public OCR fas+lat en colonnes, 27 961 entrées candidates',
 };

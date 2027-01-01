@@ -1,0 +1,271 @@
+name: Sharded multi-script column-OCR Batch 3 (Zenker 1866–1876, Vullers 1855–1867)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-multiscript-ocr-batch3
+  cancel-in-progress: false
+jobs:
+  ocr_shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Zenker 1866 Vol. I (ا–ح, 416 pp., PDM 1.0, 3 cols) - 4 shards
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_6wxFAAAAYAAJ/bub_gb_6wxFAAAAYAAJ.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+deu+fra
+            columns: 3
+            shard: 0
+            start: 1
+            end: 105
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_6wxFAAAAYAAJ/bub_gb_6wxFAAAAYAAJ.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+deu+fra
+            columns: 3
+            shard: 1
+            start: 106
+            end: 210
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_6wxFAAAAYAAJ/bub_gb_6wxFAAAAYAAJ.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+deu+fra
+            columns: 3
+            shard: 2
+            start: 211
+            end: 315
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_6wxFAAAAYAAJ/bub_gb_6wxFAAAAYAAJ.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+deu+fra
+            columns: 3
+            shard: 3
+            start: 316
+            end: 430
+          # Zenker 1876 Vol. II (خ–ي, 594 pp., PDM 1.0, 3 cols) - 6 shards
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 4
+            start: 1
+            end: 100
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 5
+            start: 101
+            end: 200
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 6
+            start: 201
+            end: 300
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 7
+            start: 301
+            end: 400
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 8
+            start: 401
+            end: 500
+          - lexicon_id: zenker-1866-ocr
+            pdf_url: https://archive.org/download/bub_gb_lw1FAAAAYAAJ/bub_gb_lw1FAAAAYAAJ.pdf
+            volume: '2'
+            volume_order: 2
+            langs: fas+deu+fra
+            columns: 3
+            shard: 9
+            start: 501
+            end: 610
+          # Vullers 1855 Vol. I (آ–د, 976 pp., PDM 1.0, 2 cols) - 9 shards
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 0
+            start: 1
+            end: 110
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 1
+            start: 111
+            end: 220
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 2
+            start: 221
+            end: 330
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 3
+            start: 331
+            end: 440
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 4
+            start: 441
+            end: 550
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 5
+            start: 551
+            end: 660
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 6
+            start: 661
+            end: 770
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 7
+            start: 771
+            end: 880
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/bub_gb_jJQA79bq2EEC/bub_gb_jJQA79bq2EEC.pdf
+            volume: '1'
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 8
+            start: 881
+            end: 990
+          # Vullers 1867 Verbal Roots Supplement (154 pp., US PD, 2 cols) - 1 shard
+          - lexicon_id: vullers-1855-ocr
+            pdf_url: https://archive.org/download/verborumlinguaep00vull/verborumlinguaep00vull.pdf
+            volume: suppl
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 9
+            start: 1
+            end: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Poppler, Tesseract multi-script packs, and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-fas tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-lat
+          python3 -m pip install -q Pillow
+      - name: Run column-OCR shard ${{ matrix.lexicon_id }} vol=${{ matrix.volume }} #${{ matrix.shard }}
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: >-
+          python3 -m tool.batch_ocr_lexicon shard
+          --lexicon-id "${{ matrix.lexicon_id }}"
+          --pdf-url "${{ matrix.pdf_url }}"
+          --volume "${{ matrix.volume }}"
+          --volume-order "${{ matrix.volume_order }}"
+          --langs "${{ matrix.langs }}"
+          --columns "${{ matrix.columns }}"
+          --dpi 200
+          --start-page "${{ matrix.start }}"
+          --end-page "${{ matrix.end }}"
+          --out "$RUNNER_TEMP/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr3-${{ matrix.lexicon_id }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl
+          retention-days: 1
+
+  assemble_and_publish:
+    needs: ocr_shard
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and huggingface_hub
+        run: python3 -m pip install -q Pillow 'huggingface_hub==0.36.0'
+      - name: Run Python OCR TEI unit tests
+        run: python3 -m unittest tool/test_multiscript_ocr_tei.py tool/test_multiscript_lexicon_ocr.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr3-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Assemble TEI, build & smoke-verify packs, and publish to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_multiscript_ocr_batch3.py
+          --shards-dir "$RUNNER_TEMP/shards"
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

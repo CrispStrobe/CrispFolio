@@ -30,8 +30,10 @@ import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'cancel.dart';
+import 'commentary_map_store.dart';
 import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
+import 'standoff_alignment_remote.dart';
 import 'standoff_alignment_store.dart';
 import 'study_job_store.dart';
 import 'version.dart';
@@ -90,7 +92,7 @@ part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
 part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
-part 'commands/guide_commentaries_commands.dart';
+part 'commands/commentary_map_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -227,7 +229,7 @@ final List<Command> commands = [
   ..._graphCommands,
   ..._philologyCommands,
   ..._benchmarkCommands,
-  ..._guideCommentariesCommands,
+  ..._commentaryMapCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

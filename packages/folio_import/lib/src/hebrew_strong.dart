@@ -53,13 +53,16 @@ ImportResult importHebrewStrong(String source, PackInfo info) {
       if (origin.isNotEmpty) origin,
     ];
     if (lines.isEmpty) throw FormatException('Invalid HebrewStrong entry: $id');
+    final rawPos = word.getAttribute('pos') ?? '';
+    final normPos = normalizeLexiconPos(rawPos);
     final layers = {
       'lemma': head,
       'strong': id,
       'gloss': glosses.isEmpty ? (meaning.isEmpty ? usage : meaning) : glosses.join(', '),
       'translit': ?word.getAttribute('xlit'),
       'pron': ?word.getAttribute('pron'),
-      'morph': ?word.getAttribute('pos'),
+      if (rawPos.isNotEmpty) 'morph': rawPos,
+      if (normPos.isNotEmpty) 'pos': normPos,
       'source-lang': ?word.getAttribute('xml:lang'),
       if (notes.isNotEmpty) 'editorial-note': notes,
       if (links.isNotEmpty) 'strong-links': links.join(' '),
