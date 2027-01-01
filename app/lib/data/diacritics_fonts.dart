@@ -15,7 +15,7 @@ import 'storage.dart';
 /// is on the device already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
     'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-    'a79c07211b857743b3bc3d32905ed752d8b94f67/dist';
+    '99a963cc849822d9a228ff65b3052ebc09eaf75d/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -33,10 +33,10 @@ enum HebrewLetters {
   /// Modern Hebrew niqqud live in the font shaping layer.
   niqqud(
     'Niqqud Noto',
-    '2.009',
+    '2.010',
     'NiqqudNoto.ttf',
     '$crispDiacriticsBaseUrl/NiqqudNoto.ttf',
-    '02ec713bc7b85b961cf927a835dc85314fe28fddb6033fac979aea4779737fc9',
+    '4c6c4fea99e490c9726c2e6f61e7ba83a1030ff4859972ea3e1f2257e981356f',
   );
 
   const HebrewLetters(this.family, this.version, this.fileName, this.downloadUrl, this.sha256);
