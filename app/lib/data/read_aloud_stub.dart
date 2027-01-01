@@ -6,3 +6,5 @@ Future<bool> readText(
   void Function(String) report,
 ) async => false;
 void stopReading() {}
+
+Future<Set<String>> nativeSpeechBackends() async => <String>{};

@@ -10,10 +10,9 @@ Active, scoped work ahead for CrispFolio.
 - Verify installed and fresh web readers on Munqidh 1.5, Genesis 1 and Luke 24. Check shell, worker and executable build identity and recovery without removing books or annotations.
 - Extend Arabic tables beyond the Munqidh candidates with separately reviewed classical forms and passive paradigms. Check new cells against independent examples.
 - Check stored WordNet versions in Downloads and offer an in-place upgrade for older packs without a sense index.
-- Extend read-aloud to native CrispASR sessions and verify additional voice and dictionary pairs against language-specific samples.
-  - Measure Chatterbox T3 and S3Gen separately on the native backend. Require audio within the playback timeout before enabling the model for reading.
-  - Benchmark native MOSS-TTS v1.5 with its codec for Arabic, Hebrew and Persian. Measure peak memory and first audio latency.
-  - Test Qwen3 CustomVoice with its matching codec and named speakers in supported languages.
+- Verify signed desktop playback on macOS and Linux, including cancellation during model loading and cached replay without a network.
+  - Check MOSS 1.5 and MOSS Local memory and latency on Arabic, Hebrew and Persian passages before recommending a hardware profile.
+  - Review Ancient Greek speech with a Greek reader and an appropriate historical-language recognizer. Test imported voices on the first helper release that includes `mms-grc`.
   - Verify a conversion of Audio8 Realistic Air with Arabic samples before listing it separately from the earlier 11-language model.
 
 

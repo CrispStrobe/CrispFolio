@@ -16,7 +16,12 @@ Future<List<(String, String)>> localVoices(String language) async {
     return [
       for (final voice in voices ?? const [])
         if (voice is Map && voice['id'] is String && voice['label'] is String)
-          (voice['id'] as String, voice['label'] as String),
+          (
+            voice['id'] as String,
+            _voiceLanguage(language) == language.split('-').first
+                ? voice['label'] as String
+                : "${voice['label']} · ${_voiceLanguage(language)}",
+          ),
     ];
   } on PlatformException {
     return const [];

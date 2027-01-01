@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/asset_store.dart';
+import '../data/grc_voice.dart';
+import '../data/read_aloud.dart';
 import '../data/speech_assets.dart';
 import '../parts/common.dart';
 import '../parts/model_language.dart';
@@ -50,6 +52,8 @@ String _task(String kind) => switch (kind) {
 
 class _AssetManagerPageState extends State<AssetManagerPage> {
   SpeechAssets? catalog;
+  bool canPlayGreek = false, hasGreek = false;
+  Map<String, ReaderVoice> voices = {};
   Set<String> installed = {};
   late String? language = widget.language;
   late bool readerOnly = widget.readerOnly;
@@ -84,10 +88,47 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
     try {
       catalog = await SpeechAssets.load();
       installed = await installedAssets();
+      final backends = await nativeSpeechBackends().catchError((_) => <String>{});
+      voices = kIsWeb ? catalog!.voices : catalog!.nativeFor(backends);
+      canPlayGreek = backends.contains('mms-grc');
+      hasGreek = !kIsWeb && !storeBuild && await greekVoicePath() != null;
     } catch (e) {
       error = e;
     }
     if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> changeGreek() async {
+    if (hasGreek) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(tr('Remove')),
+          content: const Text(greekVoiceName),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
+          ],
+        ),
+      );
+      if (!mounted || ok != true) return;
+    }
+    setState(() => loading = true);
+    try {
+      if (hasGreek) {
+        await removeGreekVoice();
+      } else {
+        await importGreekVoice();
+      }
+      if (mounted) await load();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          loading = false;
+          error = e is FormatException ? tr('Invalid Greek voice file') : e;
+        });
+      }
+    }
   }
 
   void filter(VoidCallback change) {
@@ -126,9 +167,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
   }
 
   Future<void> remove(SpeechAsset row) async {
-    final affected = catalog!.voices.values.where(
-      (v) => v.files.contains(row) && v.missing(installed) == 0,
-    );
+    final affected = voices.values.where((v) => v.files.contains(row) && v.missing(installed) == 0);
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -210,7 +249,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
   }
 
   Widget row(SpeechAsset item) {
-    final voice = kIsWeb ? catalog!.voices[item.url] : null;
+    final voice = voices[item.url];
     final present = installed.contains(item.url);
     final missing = (voice?.files ?? [item]).where((f) => !installed.contains(f.url)).toList();
     final ready = missing.isEmpty;
@@ -258,7 +297,19 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
   Widget build(BuildContext context) {
     FolioWords.of(context);
     final all = catalog?.all ?? const <SpeechAsset>[];
-    final languages = {?language, for (final f in all) ...f.languages}.toList()
+    final greek = canPlayGreek || hasGreek;
+    final query = search.trim().toLowerCase();
+    final showGreek =
+        greek &&
+        (language == null || language == 'grc') &&
+        (!readerOnly || canPlayGreek) &&
+        (!installedOnly || hasGreek) &&
+        !gguf &&
+        (kind == null || kind == 'tts') &&
+        query
+            .split(RegExp(r'\s+'))
+            .every(('mms grc ancient greek cfvoice ${tr('Ancient Greek')}'.toLowerCase()).contains);
+    final languages = {?language, if (greek) 'grc', for (final f in all) ...f.languages}.toList()
       ..sort((a, b) => _name(a).compareTo(_name(b)));
     final tasks = all.map((f) => f.kind).toSet().toList()
       ..sort((a, b) => _task(a).compareTo(_task(b)));
@@ -269,13 +320,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
           query: search,
           gguf: gguf,
           playable: readerOnly,
+          availableVoices: voices,
           downloaded: installed,
           installed: installedOnly ? installed : null,
         ) ??
         const <SpeechAsset>[];
-    final used = all
-        .where((item) => installed.contains(item.url))
-        .fold<int>(0, (n, f) => n + f.bytes);
+    final used =
+        (hasGreek ? greekVoiceBytes : 0) +
+        all.where((item) => installed.contains(item.url)).fold<int>(0, (n, f) => n + f.bytes);
     return Scaffold(
       appBar: AppBar(
         title: Text(tr('Asset manager')),
@@ -372,7 +424,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                                     }
                                   }),
                                 ),
-                                if (kIsWeb)
+                                if (supportsReading && !storeBuild)
                                   FilterChip(
                                     label: Text(tr('Read aloud')),
                                     selected: readerOnly,
@@ -395,8 +447,23 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              'CrispASR · ${rows.length} / ${all.length}     ${tr('Installed')} · ${assetSize(used)}',
+                              'CrispASR · ${rows.length + (showGreek ? 1 : 0)} / ${all.length + (greek ? 1 : 0)}     ${tr('Installed')} · ${assetSize(used)}',
                             ),
+                            if (showGreek)
+                              ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: Text('MMS · ${tr('Ancient Greek')}'),
+                                subtitle: Text(
+                                  'CFVOICE1 · $greekVoiceLicense · ${assetSize(greekVoiceBytes)}${hasGreek ? ' · ${tr('Installed')}' : ''}',
+                                ),
+                                trailing: IconButton(
+                                  onPressed: busy != null || loading ? null : changeGreek,
+                                  tooltip: hasGreek ? tr('Remove') : tr('Import'),
+                                  icon: Icon(
+                                    hasGreek ? Icons.delete_outline : Icons.file_open_outlined,
+                                  ),
+                                ),
+                              ),
                             if (readerOnly)
                               TextButton(
                                 onPressed: () => filter(() {
@@ -407,8 +474,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                               ),
                             if (loading)
                               const LinearProgressIndicator()
-                            else if (rows.isEmpty)
-                              Message(tr('No matching models')),
+                            else if (rows.isEmpty && !showGreek)
+                              Message(
+                                tr(
+                                  readerOnly && !kIsWeb && voices.isEmpty
+                                      ? 'CrispASR playback unavailable on this device'
+                                      : 'No matching models',
+                                ),
+                              ),
                           ],
                         ),
                       ),

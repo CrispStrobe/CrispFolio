@@ -2285,6 +2285,8 @@ const german = {
   "Female voice": "Weibliche Stimme",
   "Device": "Gerät",
   "Download and play": "Laden und abspielen",
+  "CrispASR playback unavailable on this device": "CrispASR-Wiedergabe auf diesem Gerät nicht verfügbar",
+  "Invalid Greek voice file": "Ungültige griechische Stimmdatei",
   "All speech synthesis models": "Alle Sprachsynthesemodelle",
   "Device pronunciation": "Geräteaussprache",
   "No matching offline device voice is available.":

@@ -19,9 +19,9 @@ class SpeechManifestTest(unittest.TestCase):
         # These counts cover the complete pinned registry and catalogue union.
         rows = self.rows
         urls = [url for r in rows for url in (r['url'], *r.get('mirrors', []))]
-        self.assertEqual(len(urls), 704)
+        self.assertEqual(len(urls), 784)
         self.assertEqual(len(set(urls)), len(urls))
-        self.assertEqual(len(rows), 686)
+        self.assertEqual(len(rows), 764)
         self.assertEqual(len({r['sha256'] for r in rows}), len(rows))
         for url in urls:
             self.assertRegex(url, r'^https://(?:huggingface.co/.+/resolve|raw.githubusercontent.com/CrispStrobe/CrispASR)/[a-f0-9]{40}/')
@@ -43,9 +43,56 @@ class SpeechManifestTest(unittest.TestCase):
         self.assertTrue({'ar', 'fa', 'he'} <= set(moss['languages']))
         self.assertEqual(resolve(dict(moss, languages=[]), {})['languages'], moss['languages'])
         for row in rows:
-            if '/qwen3-tts-1.7b-customvoice-GGUF/' in row['url']:
+            self.assertTrue(row['languages'] and row['license'], row['url'])
+
+    def test_synthesis_families_and_companions(self):
+        def family(repo):
+            rows = [r for r in self.rows if f'/{repo}/' in r['url']]
+            self.assertTrue(rows, repo)
+            return rows
+
+        local = family('moss-tts-local-v1.5-GGUF')
+        self.assertEqual({r['kind'] for r in local}, {'tts', 'codec'})
+        for row in local:
+            self.assertEqual(len(row['languages']), 31)
+            self.assertTrue({'ar', 'he', 'fa'} <= set(row['languages']))
+        for repo in ('qwen3-tts-1.7b-customvoice-GGUF', 'qwen3-tts-0.6b-customvoice-GGUF',
+                     'qwen3-tts-voices-GGUF'):
+            for row in family(repo):
+                if row['kind'] == 'documentation':
+                    continue
                 self.assertIn('ru', row['languages'])
                 self.assertNotIn('ar', row['languages'])
+        for row in family('fireredtts3-GGUF'):
+            self.assertEqual(len(row['languages']), 24)
+            self.assertIn('ar', row['languages'])
+        for row in family('chatterbox-GGUF'):
+            if 's3gen' in row['url']:
+                self.assertEqual(row['kind'], 'codec')
+        for row in family('bananamind-tts-GGUF'):
+            self.assertEqual(row['languages'], ['de'] if '-de-' in row['url'] else ['en'])
+        prompts = [r for r in family('miotts-0.6b-GGUF') if r['kind'] == 'voice']
+        self.assertEqual(len(prompts), 4)
+        for row in prompts:
+            self.assertEqual(row['languages'], ['ja'] if '/jp_' in row['url'] else ['en'])
+
+    def test_refresh_uses_same_revision_and_only_reviewed_variants(self):
+        repo = 'cstr/Audio8-TTS-Realistic-0.6b-GGUF'
+        row = dict(url=HF+repo+'/resolve/main/arktts-q4_k.gguf', backend='arktts', kind='tts',
+                   bytes=0, sha256='', languages=['zh', 'en'], license='MIT')
+        files = [dict(rfilename=f'arktts-{quant}.gguf', size=123, lfs=dict(sha256=str(i)*64))
+                 for i, quant in enumerate(('q4_k', 'q8_0', 'experiment', 'f16'))]
+        repos = {(None, repo, 'main'): dict(sha='b'*40, siblings=files)}
+        with tempfile.TemporaryDirectory() as folder:
+            entries = combine([row], repos, Path(folder))
+            self.assertEqual({r['sha256'] for r in entries}, {c*64 for c in '013'})
+            for entry in entries:
+                self.assertIn('/resolve/'+'b'*40+'/', entry['url'])
+                self.assertEqual(entry['languages'], ['en', 'zh'])
+                self.assertEqual(entry['bytes'], 123)
+            files.pop()
+            with self.assertRaisesRegex(ValueError, 'No matching pinned file'):
+                combine([row], repos, Path(folder))
 
     def test_piper_exact_reviewed_payloads(self):
         rows = {r['url'].rsplit('/', 1)[-1]: r for r in self.rows if r['backend'] == 'piper'}

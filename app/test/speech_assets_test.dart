@@ -1,10 +1,16 @@
 import 'dart:io';
 
+import 'package:crispfolio/data/asset_store.dart';
 import 'package:crispfolio/data/speech_assets.dart';
 import 'package:crispfolio/words/words.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final catalog = SpeechAssets.decode(File('assets/crispasr.json').readAsStringSync());
   test('files have immutable URLs and unique digests', () {
     expect(catalog.all.length, greaterThan(600));
@@ -67,5 +73,152 @@ void main() {
     installed.remove(eva.files.first.url);
     expect(eva.missing(installed), eva.files.first.bytes);
     expect(voices.expand((v) => v.languages).toSet(), {'en', 'de', 'es', 'fr'});
+  });
+
+  test('native editions use only compiled engines with complete playback bundles', () {
+    expect(catalog.nativeFor({}), isEmpty);
+    expect(catalog.nativeFor({'kokoro'}), isEmpty);
+    expect(catalog.nativeFor({'arktts'}), hasLength(3));
+    expect(catalog.nativeFor({'piper'}), hasLength(3));
+    expect(catalog.nativeFor({'tiny-voca', 'pokka-tts'}), hasLength(9));
+    for (final MapEntry(key: url, value: voice) in catalog.nativeVoices.entries) {
+      expect(url, voice.voice.url);
+      expect(voice.files.first, voice.voice);
+      expect(voice.files.every((f) => f.verified), isTrue);
+      for (final (key, _) in voice.options({})) {
+        expect(catalog.nativeChoice(voice.languages.first, key)?.voice, voice);
+      }
+    }
+    final moss = catalog.nativeFor({'moss-tts', 'moss-tts-local'});
+    final models = catalog.select(language: 'ar-EG', playable: true, availableVoices: moss);
+    expect(models, hasLength(8));
+    for (final item in models) {
+      final voice = moss[item.url]!;
+      expect(voice.files.last.file, '${item.backend}-v1.5-codec.gguf');
+      expect(voice.supports('he'), isTrue);
+      expect(voice.missing({item.url}), voice.files.last.bytes);
+    }
+    final first = moss[models.first.url]!;
+    final urls = {first.voice.url};
+    List<SpeechAsset> ready() =>
+        catalog.select(playable: true, availableVoices: moss, installed: urls);
+    expect(ready(), isEmpty);
+    urls.add(first.files.last.url);
+    expect(ready(), [models.first]);
+    expect(catalog.select(playable: true, availableVoices: {}), isEmpty);
+  });
+
+  test('native speaker choices validate the language and complete key', () {
+    final qwen = catalog.nativeFor({'qwen3-tts'});
+    expect(qwen, hasLength(3));
+    for (final voice in qwen.values) {
+      expect(voice.voice.file, contains('customvoice'));
+      expect(voice.files.last.file, 'qwen3-tts-tokenizer-12hz.gguf');
+      expect(voice.options({}), hasLength(9));
+      final key = voice.key;
+      expect(catalog.nativeChoice('en-US', '$key:ono_anna')?.speaker, 'ono_anna');
+      expect(catalog.nativeChoice('ru', '$key:vivian')?.speaker, 'vivian');
+      expect(catalog.nativeChoice('ar', '$key:vivian'), isNull);
+      for (final rejected in [key, '$key:other', '$key:vivian:unknown', '$key:arcs_male']) {
+        expect(catalog.nativeChoice('de', rejected), isNull);
+      }
+    }
+    final tiny = catalog.nativeFor({'tiny-voca'}).values.first.key;
+    expect(catalog.nativeChoice('ar_EG', '$tiny:arcs_female')?.speaker, 'arcs_female');
+    final piper = catalog.nativeFor({'piper'}).values.firstWhere((v) => v.supports('de'));
+    expect(catalog.nativeChoice('de', piper.key)?.voice, piper);
+    expect(catalog.nativeChoice('de', '${piper.key}:vivian'), isNull);
+  });
+
+  test('Chatterbox requires the matching S3Gen from its own repository and revision', () {
+    final voices = catalog.nativeFor({'chatterbox'}).values;
+    expect(voices, hasLength(6));
+    for (final voice in voices) {
+      expect(voice.voice.url, contains('/cstr/chatterbox-GGUF/'));
+      expect(voice.files.last.url, voice.voice.url.replaceFirst('-t3-', '-s3gen-'));
+    }
+    final f16 = voices.singleWhere((v) => v.voice.file == 'chatterbox-t3-f16.gguf');
+    final lahgtna = catalog.all.singleWhere(
+      (f) => f.file == f16.voice.file && f.url.contains('/lahgtna-chatterbox-v1-GGUF/'),
+    );
+    final codec = f16.files.last;
+    expect(SpeechAssets([lahgtna, codec]).nativeVoices, isEmpty);
+    expect(SpeechAssets([f16.voice, lahgtna]).nativeVoices, isEmpty);
+    SpeechAsset alternate(String url, String kind) => SpeechAsset({
+      'url': url,
+      'sha256': codec.digest,
+      'bytes': codec.bytes,
+      'backend': 'chatterbox',
+      'license': codec.licence,
+      'title': codec.title,
+      'kind': kind,
+      'languages': ['ar'],
+    });
+    for (final wrong in [
+      alternate(codec.url.replaceFirst('chatterbox-GGUF', 'unrelated'), 'codec'),
+      alternate(
+        codec.url.replaceFirst(RegExp(r'/resolve/[^/]+/'), '/resolve/${'a' * 40}/'),
+        'codec',
+      ),
+      alternate(codec.url, 'tts'),
+    ]) {
+      expect(SpeechAssets([f16.voice, wrong]).nativeVoices, isEmpty);
+    }
+  });
+
+  test('prepareVoice weights progress by bytes, rechecks cached files and cancels', () async {
+    const channel = MethodChannel('plugins.flutter.io/path_provider');
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final root = await Directory.systemTemp.createTemp('folio-voice-bundle-');
+    messenger.setMockMethodCallHandler(channel, (_) async => root.path);
+    addTearDown(() async {
+      messenger.setMockMethodCallHandler(channel, null);
+      await root.delete(recursive: true);
+    });
+    final data = {
+      'model': [1, 2, 3],
+      'codec': [4],
+    };
+    final files = [
+      for (final entry in data.entries)
+        SpeechAsset({
+          'url': 'https://huggingface.co/cstr/example/resolve/${'a' * 40}/${entry.key}',
+          'title': entry.key,
+          'kind': entry.key,
+          'backend': 'example',
+          'license': 'MIT',
+          'languages': ['en'],
+          'bytes': entry.value.length,
+          'sha256': sha256.convert(entry.value).toString(),
+        }),
+    ];
+    final voice = ReaderVoice({'en'}, 'Example', files.first, files);
+    final requests = <String>[];
+    final progress = <double>[];
+    Future<bool> prepare({double stop = 2}) => http.runWithClient(
+      () => prepareVoice(voice, (value) {
+        progress.add(value);
+        return value < stop;
+      }),
+      () => MockClient((request) async {
+        final file = request.url.pathSegments.last;
+        requests.add(file);
+        return http.Response.bytes(data[file]!, 200);
+      }),
+    );
+    expect(await prepare(stop: 0.75), isFalse);
+    expect(requests, ['model']);
+    expect(await installedAssets(), isEmpty);
+    requests.clear();
+    progress.clear();
+    expect(await prepare(), isTrue);
+    expect(progress, containsAllInOrder([0.0, 0.75, 1.0]));
+    expect(requests, ['model', 'codec']);
+    requests.clear();
+    expect(await prepare(), isTrue);
+    expect(requests, isEmpty);
+    await File(assetLocation(files.last.url)!).writeAsBytes([9]);
+    expect(await prepare(), isTrue);
+    expect(requests, ['codec']);
   });
 }
