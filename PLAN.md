@@ -199,7 +199,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none active)* | — | Claim a lane below and push to `origin/main` before starting work | — |
+| **PAIR-07 (Wave 3)** | In progress | Add structural exact-ref anchor locking to `tool/align_pair.py` (preserving CSLS E5 sentence/word alignment inside every passage while locking 100% onto shared section IDs), expand `tool/standoff_alignment_pairs.json` with 14 length-verified Wave 3 speculative philosophy pairs (Aquinas *Super librum de causis*, *Peri hermeneias*, *De generatione*, Porphyry *Isagoge*, Boethius *Consolation*, Anselm *Cur Deus Homo*, Pseudo-Dionysius *Divine Names* `grc-la`, Leibniz *Monadologie* `fr-en`, Spinoza *TIE* `la-en`, Descartes *Meditationes* `la-en`, John of Damascus, Philo ×3), publish to `cstr/crispfolio-sources` via GitHub Actions (`secrets.HF_TOKEN`), verify decoded quality, and update `defaultStandoffCatalogRevision` | `tool/align_pair.py`, `tool/test_align_pair.py`, `tool/standoff_alignment_pairs.json`, `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
