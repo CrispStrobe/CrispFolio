@@ -1,6 +1,8 @@
 /// Texts, references, folding, packs and search. Pure Dart, no `dart:io`.
 library;
 
+export 'package:crisp_language/latin_senses.dart' show latinSynsets, relatedLatinSynset;
+
 export 'src/abbreviations.dart'
     show abbreviationNote, hasAbbreviations, wordsWrittenOut, writeOutAbbreviations;
 export 'src/align.dart';
@@ -157,7 +159,9 @@ export 'src/notebook.dart';
 export 'src/intertext_network.dart';
 export 'src/hypotheses.dart';
 export 'src/study_benchmark.dart';
+export 'src/study_scale_diff.dart';
 export 'src/commentary_map.dart';
 export 'src/topic_model.dart';
 export 'src/authorship.dart';
 export 'src/grammar_profile.dart';
+export 'src/eckhart_concordance.dart';

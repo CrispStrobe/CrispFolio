@@ -2,12 +2,70 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:folio_tools/folio_tools.dart' show parallelMapName;
 
 import 'support.dart';
 
 void main() {
+  testWidgets('either Guide column can select another edition and source pages stay visible', (
+    tester,
+  ) async {
+    ImportResult edition(String id, String title, String lang, String ref, String word) {
+      final builder = PackBuilder(
+        PackInfo.fromJson({
+          ...info(id, lang, 'plain').toJson(),
+          'title': title,
+          'author': 'Moses Maimonides',
+        }),
+      );
+      builder
+        ..passage(ref)
+        ..token(word);
+      if (lang == 'de') {
+        builder.annotations.add(Annotation('page', 0, 0, {'n': '1 p. 7'}));
+      }
+      return ImportResult(builder);
+    }
+
+    final shelf = await shelfWith([
+      edition('weiss-de', 'Führer der Unschlüssigen', 'de', '1.intro.23', 'Gleichnisse'),
+      edition('dux-la', 'Dux neutrorum', 'la', 'scan.23.1', 'similitudines'),
+      edition(
+        'guide-ar',
+        'Guide for the Perplexed (Arabic-script draft)',
+        'ar',
+        'preface.9',
+        'أمثال',
+      ),
+    ]);
+    await shelf.setOfflineOnly(true);
+    final weiss = await shelf.open('weiss-de'), latin = await shelf.open('dux-la');
+    await show(tester, shelf, desktop);
+    final context = tester.element(find.byType(Scaffold).first);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ParallelPanesPage(source: weiss, target: latin, sourcePassage: 0, targetPassage: 0),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('1.intro.23 · 1 p. 7'), findsOneWidget);
+    Finder offer(String id) =>
+        find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<String> && w.value == id);
+    await tapVisible(tester, find.byKey(const ValueKey('column-dux-la')));
+    await tapVisible(tester, offer('guide-ar'));
+    expect(find.text('أمثال'), findsOneWidget);
+    expect(find.text('Gleichnisse'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('column-weiss-de')));
+    await tapVisible(tester, offer('dux-la'));
+    expect(find.text('similitudines'), findsOneWidget);
+    expect(find.text('أمثال'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('a reopened shelf reuses both directions and keeps explicit links independent', () async {
     final storage = MemoryStorage();
     final shelf = await shelfWith([

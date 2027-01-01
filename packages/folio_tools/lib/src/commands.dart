@@ -74,6 +74,7 @@ part 'commands/research_methods.dart';
 part 'commands/standoff_alignment_commands.dart';
 part 'commands/study_job_commands.dart';
 part 'commands/words.dart';
+part 'commands/arabic_inflection.dart';
 part 'commands/arabic_adverbs.dart';
 part 'commands/arabic_clauses.dart';
 part 'commands/arabic_demonstratives.dart';

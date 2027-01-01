@@ -9,6 +9,7 @@ cross-treebank sample and the external tool/model inputs before inference.
 |---|---:|---|
 | Latin LLCT | 32 sentences, 1,027 basic words | Latin ITTB (v1.10.0) |
 | Sanskrit UFAL | 24 sentences, 143 basic words | Sanskrit Vedic (v1.10.0) |
+| Ancient Greek PTNK | 32 sentences, 863 basic words | Ancient Greek Perseus (v1.10.0) |
 
 These are different named training and gold treebanks; training-data overlap
 has not been exhaustively audited. The Sanskrit pilot addresses a DH-07
@@ -25,13 +26,26 @@ representative, or statistically powered sample.
   test split, CC BY-SA 4.0. Panchatantra data and UD annotations by
   Puneet Dwivedi, Daniel Zeman, Erica Biagetti and contributors; see
   the pinned upstream README for text sources and annotation credits.
+* **Ancient Greek:** [UD Ancient Greek PTNK](https://github.com/UniversalDependencies/UD_Ancient_Greek-PTNK/tree/df0b550c9c6b52a568a0184bfcf190279ffe501a),
+  test split, CC BY-SA 4.0. Septuagint Genesis, Codex Alexandrinus, treebank
+  by Daniel Swanson and contributors, with morphological annotations
+  credited to John Barach and initial syntactic relations projected from
+  parallel Hebrew; see the pinned upstream README. The frozen 32 eligible
+  verse-sized units are Genesis 19:1–32 (863 basic words), from a test
+  split of Genesis 19–30. Unlike the differently licensed Perseus and
+  PROIEL gold treebanks, this sample is distributable under CC BY-SA 4.0.
+  It is a projected/edited annotation baseline, not a fully independent
+  manual adjudication. Perseus training sources are classical literary
+  texts rather than Septuagint Genesis; the complete pretraining and model
+  training provenance has not been exhaustively audited.
 * The source and derived gold/prediction files are distributed under their
   respective [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
   terms. The repository does not need to vendor the full treebanks.
 * **Reference scorer:** [UFAL CoNLL-2018 evaluator](https://github.com/ufal/conll2018/blob/f2bc4dd16326d149d68bb53b427d3266fbe6a00a/evaluation_script/conll18_ud_eval.py),
   MPL-2.0; use the upstream file without local modifications.
 * **External models:** [Stanza Latin](https://huggingface.co/stanfordnlp/stanza-la/tree/3047a913665d621be10f53ea66e89c4287b5f68b)
-  and [Stanza Sanskrit](https://huggingface.co/stanfordnlp/stanza-sa/tree/5bec5f27b4c99cebfc8b9efad273786fd5e3fde3),
+  [Stanza Sanskrit](https://huggingface.co/stanfordnlp/stanza-sa/tree/5bec5f27b4c99cebfc8b9efad273786fd5e3fde3)
+  and [Stanza Ancient Greek](https://huggingface.co/stanfordnlp/stanza-grc/tree/8ba93e62a79b67636fe8cd6a2ddd296dc19444b9),
   upstream model-card licence Apache-2.0; the model files are not redistributed
   in the receipts.
 
@@ -77,6 +91,7 @@ python -m pip install stanza==1.10.1 numpy==1.26.4
 python -m unittest discover -s tool -p test_study12_ud_baseline.py
 python tool/study12_ud_baseline.py --language la --output /tmp/study12/la
 python tool/study12_ud_baseline.py --language sa --output /tmp/study12/sa
+python tool/study12_ud_baseline.py --language grc --output /tmp/study12/grc
 ```
 
 The runner emits the gold and masked CoNLL-U, predicted CoNLL-U, official
@@ -98,6 +113,7 @@ in the [Latin artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/5
 |---|---:|---:|---:|---:|---:|---:|
 | Latin LLCT / ITTB | 1,027 | 80.14% | 72.54% | 69.88% | 58.03% | 45.28% |
 | Sanskrit UFAL / Vedic | 143 | 10.49% | 12.59% | 19.31% | 16.78% | 6.29% |
+| Ancient Greek PTNK / Perseus | 863 | 87.02% | 87.95% | 79.45% | 70.57% | 56.89% |
 
 All basic words and sentences aligned under the forced pretokenization
 protocol. Latin reference morphology counts: 2,808 gold feature pairs,
@@ -107,6 +123,22 @@ The low Sanskrit transfer scores are observed model performance on this
 small cross-treebank sample, not a harness failure. These measures assess
 agreement of evaluators on external predictions, not the general accuracy
 of a CrispFolio-trained model.
+
+## Ancient Greek extension
+
+The Greek input pins, released source Git blob and deterministic sample
+were independently verified before inference (405 eligible of 410 test
+units; five nonbasic-row exclusions). The official scorer's self-alignment
+recognized all 863 basic words. [Workflow run 53163903071](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071)
+executed the Greek Stanza Perseus predictions and all 23 independent
+comparison checks passed, including 863 aligned words and 32 aligned
+verse-sized units. Greek feature-pair morphology counts: 2,476 gold,
+2,025 predicted, 1,788 correct. The [machine-readable Greek summary](study12-ud-grc-results.json)
+records all observed and expected values, with the
+[full artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071/artifacts/18411507988) containing the frozen gold,
+masked input, predictions, reports and receipts. These are external model
+scores on a small projected/edited gold sample under forced tokenization,
+not the accuracy of CrispFolio's own Greek models or its raw-text tokenizer.
 
 ## What remains
 

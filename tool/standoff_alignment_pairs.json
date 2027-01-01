@@ -264,5 +264,82 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg008.1st1k-grc1",
     "targetId": "tlg0018.tlg008.1st1k-eng1"
+  },
+  {
+    "id": "aquinas-meteorologica-la-en",
+    "work": "In libros Meteorologicorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-meteorologicorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-meteorologicorum-expositio-en"
+  },
+  {
+    "id": "aquinas-ephesians-la-en",
+    "work": "Super Epistolam ad Ephesios lectura",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.super-epistolam-ad-ephesios-la-section-view",
+    "targetId": "vetera-library-a.super-epistolam-ad-ephesios-en"
+  },
+  {
+    "id": "cajetan-in-de-ente-et-essentia-la-en",
+    "work": "In De ente et essentia D. Thomae Aquinatis commentaria",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.cajetan-in-de-ente-et-essentia-la-section-view",
+    "targetId": "vetera-library-a.cajetan-in-de-ente-et-essentia-en"
+  },
+  {
+    "id": "cajetan-peri-hermeneias-la-en",
+    "work": "Commentaria in reliquum libri secundi Peri hermeneias",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-la-section-view",
+    "targetId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-en"
+  },
+  {
+    "id": "philo-de-sacrificiis-grc-en",
+    "work": "De Sacrificiis Abelis Et Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg004.1st1k-grc1",
+    "targetId": "tlg0018.tlg004.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-deterius-grc-en",
+    "work": "Quod Deterius Potiori Insidiari Soleat",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg005.1st1k-grc1",
+    "targetId": "tlg0018.tlg005.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-posteritate-caini-grc-en",
+    "work": "De Posteritate Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg006.1st1k-grc1",
+    "targetId": "tlg0018.tlg006.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-agricultura-grc-en",
+    "work": "De Agricultura",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg009.1st1k-grc1",
+    "targetId": "tlg0018.tlg009.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-plantatione-grc-en",
+    "work": "De Plantatione",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg010.1st1k-grc1",
+    "targetId": "tlg0018.tlg010.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-ebrietate-grc-en",
+    "work": "De Ebrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg011.1st1k-grc1",
+    "targetId": "tlg0018.tlg011.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-sobrietate-grc-en",
+    "work": "De Sobrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg012.1st1k-grc1",
+    "targetId": "tlg0018.tlg012.1st1k-eng1"
   }
 ]

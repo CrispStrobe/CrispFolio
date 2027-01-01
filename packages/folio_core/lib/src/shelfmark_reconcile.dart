@@ -954,6 +954,71 @@ final List<(RegExp, String)> _repoAliases = [
     ),
     'SLUB',
   ),
+  (
+    RegExp(
+      r'(?:Bernkastel-?Kues[,\s]+)?(?:St\.?-?\s*Nikolaus-?Hospital|Bibliothek\s+des\s+St\.?-?\s*Nikolaus-?Hospitals|Cusanusstift)\b',
+      caseSensitive: false,
+    ),
+    'Kues',
+  ),
+  (
+    RegExp(
+      r'(?:Wolfenb[üu]ttel[,\s]+)?(?:Herzog\s+August\s+Bibliothek(?:\s+Wolfenb[üu]ttel)?|\bHAB(?:\s+Wolfenb[üu]ttel)?\b)',
+      caseSensitive: false,
+    ),
+    'HAB',
+  ),
+  (
+    RegExp(
+      r'(?:Erfurt[,\s]+)?(?:Universit[äa]tsbibliothek\s+Erfurt|UB\s+Erfurt|Wissenschaftliche\s+Allgemeinbibliothek\s+Erfurt)|Erfurt[,\s]+(?:Universit[äa]tsbibliothek|UB)\b',
+      caseSensitive: false,
+    ),
+    'Erfurt',
+  ),
+  (
+    RegExp(
+      r'(?:Stuttgart[,\s]+)?(?:W[üu]rttembergische\s+Landesbibliothek|\bWLB(?:\s+Stuttgart)?\b)',
+      caseSensitive: false,
+    ),
+    'WLB',
+  ),
+  (
+    RegExp(
+      r'(?:Karlsruhe[,\s]+)?(?:Badische\s+Landesbibliothek|\bBLB(?:\s+Karlsruhe)?\b)',
+      caseSensitive: false,
+    ),
+    'BLB',
+  ),
+  (
+    RegExp(
+      r'(?:Mainz[,\s]+)?(?:Wissenschaftliche\s+)?Stadtbibliothek\s+Mainz|Mainz[,\s]+(?:Wissenschaftliche\s+)?Stadt(?:bibliothek|bibl\.?)\b',
+      caseSensitive: false,
+    ),
+    'Mainz',
+  ),
+  (
+    RegExp(
+      r'(?:Trier[,\s]+)?(?:Wissenschaftliche\s+)?Stadtbibliothek\s+Trier|Trier[,\s]+(?:Wissenschaftliche\s+)?Stadt(?:bibliothek|bibl\.?)\b',
+      caseSensitive: false,
+    ),
+    'Trier',
+  ),
+  (
+    RegExp(
+      r'(?:N[üu]rnberg[,\s]+)?Stadtbibliothek\s+N[üu]rnberg|N[üu]rnberg[,\s]+Stadt(?:bibliothek|bibl\.?)\b',
+      caseSensitive: false,
+    ),
+    'Nürnberg',
+  ),
+  (
+    RegExp(
+      r'(?:K[öo]ln[,\s]+)?(?:Historisches\s+Archiv\s+der\s+Stadt\s+K[öo]ln|\bHAStK\b)',
+      caseSensitive: false,
+    ),
+    'HAStK',
+  ),
+  (RegExp(r'\bBernkastel-?Kues\b|\bKues\b', caseSensitive: false), 'Kues'),
+  (RegExp(r'\bWolfenb[üu]ttel\b', caseSensitive: false), 'HAB'),
   (RegExp(r'\bM[üu]nchen\b|\bMunich\b', caseSensitive: false), 'BSB'),
   (RegExp(r'\bWien\b|\bVienna\b', caseSensitive: false), 'ÖNB'),
   (RegExp(r'\bParis\b', caseSensitive: false), 'BnF'),
@@ -990,7 +1055,12 @@ final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Reg\.?\s*lat\.?\s*', caseSensitive: false), 'Reg. lat.', 'BAV'),
   (RegExp(r'^Pal\.?\s*lat\.?\s*', caseSensitive: false), 'Pal. lat.', 'BAV'),
   (RegExp(r'^Cod\.?\s*Cus\.?\s*', caseSensitive: false), 'Cod. Cus.', 'Kues'),
-  (RegExp(r'^Amplon\.?\s*', caseSensitive: false), 'Amplon.', 'Erfurt'),
+  (RegExp(r'^Cod\.?\s*Guelf\.?\s*', caseSensitive: false), 'Cod. Guelf.', 'HAB'),
+  (
+    RegExp(r'^(?:Dep\.?\s*Erf\.?\s*)?(?:Amplon\.?|CA)\s+', caseSensitive: false),
+    'Amplon.',
+    'Erfurt',
+  ),
   (RegExp(r'^De\s+Rossi\.?\s*', caseSensitive: false), 'De Rossi', 'Parma'),
   (RegExp(r'^Ayasofya\.?\s*', caseSensitive: false), 'Ayasofya', 'Süleymaniye'),
   (RegExp(r'^Carullah\.?\s*', caseSensitive: false), 'Carullah', 'Süleymaniye'),

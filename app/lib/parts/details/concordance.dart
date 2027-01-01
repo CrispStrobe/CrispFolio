@@ -15,7 +15,7 @@ class _Concordance extends StatefulWidget {
   });
   final WordStudy? candidates;
   final bool multipleLemmas;
-  final ({ArabicKey key, String label, bool estimated, List<StudySample> hits})? arabic;
+  final ({ArabicKey key, bool camel, String label, bool estimated, List<StudySample> hits})? arabic;
   final Pack pack;
   final String target;
   final bool byForm;
@@ -81,7 +81,7 @@ class _ConcordanceState extends State<_Concordance> {
             'edition': pack.info.toJson(),
             'query': widget.target,
             if (widget.arabic case final match?) ...{
-              'layer': match.key.layer,
+              'layer': match.camel ? 'camelCandidates' : match.key.layer,
               'method': match.key.name,
               'estimated': match.estimated,
             } else
@@ -128,7 +128,7 @@ class _ConcordanceState extends State<_Concordance> {
                 builder: (_) => LibraryConcordancePage(
                   sourceLanguage: pack.info.language,
                   targetLanguage: besideLang == pack.info.language ? null : besideLang,
-                  initialQuery: query,
+                  initialQuery: widget.arabic == null ? query : widget.target,
                   autoSearch: true,
                 ),
               ),
@@ -166,7 +166,12 @@ class _ConcordanceState extends State<_Concordance> {
                         analysisInfo(
                           context,
                           [
-                            tr('Found by a program, not checked'),
+                            if (widget.arabic?.camel == true)
+                              tr(
+                                'CAMeL Morph matches the selected root or lemma in spelling-compatible readings. Each word counts once. Saved vowel choices take priority.',
+                              )
+                            else
+                              tr('Found by a program, not checked'),
                             if (widget.arabic?.key == ArabicKey.possibleRoot)
                               tr(
                                 'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',

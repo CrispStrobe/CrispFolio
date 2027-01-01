@@ -60,7 +60,14 @@ const studyJobCommand = Command(
 
 /// Pack-separable analysis operations whose rows concatenate losslessly and in
 /// exact order across contiguous batches of target packs.
-const _packSeparableStudyOps = {'coverage', 'features', 'richness', 'sketch'};
+const _packSeparableStudyOps = {
+  'coverage',
+  'features',
+  'richness',
+  'sketch',
+  'graph_search',
+  'graph_aggregate',
+};
 
 /// Shared background study job execution engine used by CLI, MCP, Console, and
 /// the Flutter Reader (STUDY-02).

@@ -391,6 +391,17 @@ def monotone_bead_dp(
     if m == 0:
         return [([i], [], 0.0) for i in range(n)]
 
+    # A steep diagonal can jump over the entire search band in one row.
+    # Run along the longer axis in that case, preserving omissions and scores.
+    if m > 48 * n:
+        return [
+            (a, b, conf)
+            for b, a, conf in monotone_bead_dp(
+                items_b, items_a, 1 / ratio if ratio > 0 else 1.0,
+                band_radius, allow_3_1, vecs_b, vecs_a,
+            )
+        ]
+
     moves = [(1, 1), (1, 0), (0, 1), (1, 2), (2, 1), (2, 2)]
     if allow_3_1:
         moves.extend([(1, 3), (3, 1)])
@@ -488,9 +499,9 @@ def monotone_bead_dp(
                     dp[(ni, nj)] = cand
                     back[(ni, nj)] = (da, db, conf)
 
-    # Backtrack from (n, m); if unreachable (extreme aspect mismatch), connect greedily
+    # Never discard passages or invent a link for an unreachable end state.
     if (n, m) not in back:
-        return [([i], [min(m - 1, int(i * m / max(1, n)))], 0.45) for i in range(n)]
+        return [([i], [], 0.0) for i in range(n)] + [([], [j], 0.0) for j in range(m)]
 
     beads: list[tuple[list[int], list[int], float]] = []
     ci, cj = n, m

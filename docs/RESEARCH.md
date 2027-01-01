@@ -245,6 +245,38 @@ folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json -
 folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
 ```
 
+### Measure scale, cancellation parity & compare pinned runs (`STUDY-14`)
+
+Run the multi-scale benchmark across distinct works (default `10k` and `100k`, or
+`100k` and `1M` tokens, or `--scales=installed`) to record cold/warm indexing,
+index size, Dart VM peak RSS, separate **first-visible-hit** vs. **full-query**
+median and 95th-percentile latencies, hardware/sample counts, and mid-flight
+cancellation + clean restart parity for tables and review keys:
+
+```sh
+folio study-scale --scales=100000,1000000 --samples=9 --seed=42 --check_cancel=yes --format=markdown
+folio study-scale --scales=installed --text=all --samples=9 --format=json > installed_scale.json
+```
+
+Baseline receipt measured on `linux` (4 CPUs, Dart 3.14.0, 9 samples, `pos=VERB & feat.Tense=Past`,
+seed 42; saved in [`docs/benchmarks/study14_scale_baseline.json`](benchmarks/study14_scale_baseline.json)):
+
+| Scale | Distinct works | Cold idx (ms) | Warm idx (ms) | First hit p50/p95 (ms) | Full query p50/p95 (ms) | Hits | Index (B) | Peak RSS (MiB) | Cancel/restart parity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 100k tokens | 6 (verified) | 564.47 | 196.35 | 1.83 / 29.38 | 4.64 / 38.11 | 9,700 | 501,961 | 1,025.5 | PASS (3,233/9,700 cancelled) |
+| 1M tokens | 10 (verified) | 4,212.44 | 1,894.04 | 22.26 / 138.90 | 54.91 / 218.69 | 96,260 | 4,912,819 | 1,201.9 | PASS (32,086/96,260 cancelled) |
+
+Compare any two pinned `study-benchmark`, `study-scale`, or `corpus_research`
+JSON runs in the CLI, MCP (`study_diff`), or **Statistics → Benchmark suite → Compare runs**
+in the Reader App. Diffs inspect regressions, improvements, metric shifts, timing
+deltas, and `review_key` status changes while strictly stripping private notes and
+restricted passage text (recording a `sanitization` proof count in every export):
+
+```sh
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --changed_only=yes --format=markdown
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --format=verify   # exit code 2 on regressions
+```
+
 ### Evaluate the same ranked reuse candidates
 
 Select **Directed ranking** in the Text reuse Reader, run the scan, and choose
@@ -408,6 +440,8 @@ a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named o
 | `ngrams` | `n` 2–6, default 3. `skip` 0–3, default 0. `min_freq` defaults to 2. Includes range and joint PMI. |
 | `reuse` | Directed lexical candidates from a reference. Options below. |
 | `semantic` | One target and one or more sources, using existing compatible meaning indexes. Options below. |
+| `graph_search` | Required `query` (`GraphQuery` template). Optional `features` (comma-separated columns), `fmt` (`otext` display format), `offset` (default 0), and `limit` (1–10,000, default 100). Automatically merges attached `.folio-layer` overlays and includes `total_matches`. |
+| `graph_aggregate` | Required `query` and `group_by` (feature name, `@ref`, `@section`, or `@type`). Optional `cross_by` for tidy 2D cross-tabulations, `node_index` (default 0), and `cross_node_index` (defaults to `node_index`). |
 
 `coverage`, `features`, `examples`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
 `quote` or `-quote` and a `graph_node` selector for embedded graphs. KWIC retains spans
@@ -594,13 +628,13 @@ folio study-job --action=result --job_id=study-a1b2c3d4e5f6 --format=methods
 | `--table` | — | Print one named result table as UTF-8 CSV when returning results. |
 | `--format` | `run` | Output format for completed results: `run` (full JSON), `recipe` (pinned recipe), `methods` (plain-text report), or `verify` (fail if any recipe check fails). |
 | `--memory_budget_mb` | `128` | Soft working-set memory budget in MB (`16–4096`) used to size pack batches automatically. |
-| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`). `0` selects automatically from `--memory_budget_mb`. |
+| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`). `0` selects automatically from `--memory_budget_mb`. |
 | `--max_steps` | `0` | Pause cleanly after completing at most N steps (`0` runs to completion). |
 | `--force_restart` | `no` | Set `yes` to discard prior or stale checkpoints and restart from step 1. |
 
 ### Reliability guarantees
 
-- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
+- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
 - **Exact parity across interruptions:** Resuming a paused, cancelled, or restarted job reproduces the exact same tables, `review_key` identifiers, `unmatched_reviews`, and check summaries as an uninterrupted `folio research` run.
 - **Automatic stale-result invalidation:** Whenever an installed edition’s bytes, recorded NLP/model provenance, recipe steps, or execution options change, `status` flags the job `stale` with explicit reasons (such as `input_changed:<id>` or `model_changed:<id>`) and `result` refuses to return outdated tables until you run `--action=retry` or `--force_restart=yes`.
 - **In the Reader:** Open **Statistics → Research recipes**, pick a memory budget (`64–512 MB`), and click **Run in background** to track live phase progress, copy the shared CLI job ID, **Cancel** cleanly without losing finished checkpoints, or open **Background jobs** to resume, retry, inspect, or delete saved runs.

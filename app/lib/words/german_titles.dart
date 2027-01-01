@@ -3,6 +3,9 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  "Hebrew WordNet": "Hebräisches WordNet",
+  "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
+      "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
   if (!storeBuild) ...{
     'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
         'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
@@ -27,6 +30,9 @@ const germanTitles = {
         'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
   },
   'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Guide for the Perplexed': 'Führer der Unschlüssigen',
+  'دلالة الحائرين · Arabic-script machine draft from Munk':
+      'دلالة الحائرين · Arabische Schriftfassung nach Munk (maschineller Entwurf)',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
       'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',

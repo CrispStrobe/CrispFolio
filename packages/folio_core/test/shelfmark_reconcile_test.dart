@@ -282,6 +282,29 @@ Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimon
       expect(normalizeShelfmark('SC 293').key, 'print:sc:293');
       expect(normalizeShelfmark('GCS 22').key, 'print:gcs:22');
       expect(normalizeShelfmark('OCT 1965').key, 'print:oct:1965');
+      expect(
+        normalizeShelfmark('Bernkastel-Kues, St.-Nikolaus-Hospital, Cod. Cus. 21').key,
+        normalizeShelfmark('Cod. Cus. 21').key,
+      );
+      expect(normalizeShelfmark('Cod. Cus. 21').key, 'ms:kues:codcus:21');
+      expect(
+        normalizeShelfmark('Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 331 Helmst.').key,
+        normalizeShelfmark('HAB Cod. Guelf. 331 Helmst.').key,
+      );
+      expect(
+        normalizeShelfmark('Erfurt, Universitätsbibliothek, Dep. Erf. CA 2° 181').key,
+        normalizeShelfmark('Amplon. 2° 181').key,
+      );
+      expect(
+        normalizeShelfmark(
+          'Stuttgart, Württembergische Landesbibliothek, Cod. theol. 2° 283',
+        ).repository,
+        'WLB',
+      );
+      expect(
+        normalizeShelfmark('Köln, Historisches Archiv der Stadt Köln, Best. 7004').repository,
+        'HAStK',
+      );
     },
   );
 }

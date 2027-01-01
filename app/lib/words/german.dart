@@ -1,5 +1,31 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Copy translation": "Übersetzung kopieren",
+  "Copy word": "Wort kopieren",
+  "Copy reading": "Lesart kopieren",
+  "Copy phrase": "Wortgruppe kopieren",
+  "Copied": "Kopiert",
+  "Shorten": "Verkürzen",
+  "Extend": "Erweitern",
+  "Preceding words": "Vorherige Wörter",
+  "Following words": "Folgende Wörter",
+  "Declension": "Deklination",
+  "Conjugation": "Konjugation",
+  "Indefinite · generated": "Unbestimmt · generiert",
+  "CAMeL Morph · forms in this edition": "CAMeL Morph · Formen in dieser Ausgabe",
+  "No matches": "Keine Treffer",
+  "Forms include attached particles and pronouns. Each compatible analysis has its own cell.": "Die Formen enthalten angehängte Partikeln und Pronomen. Jede passende Analyse hat eine eigene Zelle.",
+  "Other readings": "Andere Lesarten",
+  "Modern Arabic": "Modernes Arabisch",
+  "Rank readings": "Lesarten ordnen",
+  "Ranking · {0}": "Rangfolge · {0}",
+  "Classical ranking uses the sentence model or stored context and case rules. Modern ranking sorts by nativeRank, then modernOrder. Neither changes the text.": "Klassisch nutzt das Satzmodell oder gespeicherte Kontextwerte und Kasusregeln. Modern sortiert nach nativeRank, dann modernOrder. Der Text bleibt unverändert.",
+  "CAMeL Morph matches the selected root or lemma in spelling-compatible readings. Each word counts once. Saved vowel choices take priority.": "CAMeL Morph sucht die Wurzel oder das Lemma in Lesarten mit passender Schreibung. Jede Wortstelle zählt einmal. Gespeicherte Vokalisierungen haben Vorrang.",
+  "Input with vowel marks": "Eingabe mit Vokalzeichen",
+  "The model analyses the selected sentence. Offsets count UTF-8 bytes from the start of the sentence.":
+      "Das Modell analysiert den ausgewählten Satz. Positionen zählen UTF-8-Bytes ab Satzanfang.",
+  "to change, to shift": "sich ändern, wechseln",
+  "stratagem, expedient": "List, Kunstgriff",
   'Result columns': 'Ergebnisspalten',
   "1 matching edition": "1 passende Ausgabe",
   "{0} matching editions": "{0} passende Ausgaben",
@@ -646,7 +672,6 @@ const german = {
   "Unvocalized": "Unvokalisiert",
   "Choose analysis model": "Analysemodell wählen",
   "Downloaded": "Heruntergeladen",
-  "Predict without vowel marks": "Ohne Vokalzeichen vorhersagen",
   "Compare with edition tags": "Mit den Wortarten der Ausgabe vergleichen",
   "Bible dictionaries": "Bibellexika",
   "All dictionaries": "Alle Wörterbücher",
@@ -1119,8 +1144,6 @@ const german = {
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} Lesezeichen, {1} Lesestellen und {2} gewählte Lesungen übernommen',
   'by the model': 'laut Modell',
-  'This word was never seen with points or accents':
-      'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
   'Points and accents added by a program, doubtful ({0})':
       'Vokalzeichen und Akzente von einem Programm ergänzt, zweifelhaft ({0})',
   'Points and accents added by a program ({0})':
@@ -1381,6 +1404,7 @@ const german = {
   'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.': 'Wählen Sie ein Wort für Morphologie, Glossen und Wörterbücher oder eine Stellenangabe für Anmerkungen, Varianten, Zitate und Parallelausgaben.',
   'Transliteration': 'Umschrift',
   'Below each word of the original': 'Unter jedem Wort des Originals',
+  'Possible WordNet sense': 'Mögliche WordNet-Bedeutung',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
   'Link words automatically': 'Wörter automatisch verknüpfen',

@@ -669,7 +669,7 @@ const _sharedWords = {
   'packages/crisp_language/lib/src/words_stems2.dart':
       'afd95c6714dd68b0ff1fc05a0051894fa1c2409ba960393c5c1728d8dc904c49',
   'packages/crisp_language/tool/words_NOTICE.md':
-      '4da0b2dda6634b0a16297bdca6d4fb9c0e342f36df03a54b35977b6eb12e3887',
+      '14516cb5bb1207cd0b02f5299eb4f4ef1c7d08d25858815123bc087b728dda79',
 };
 
 // Single-thread CrispASR build cd2f7810, artifact 18283155361, with the

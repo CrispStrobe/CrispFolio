@@ -102,6 +102,30 @@ void main() {
     expect(verbPack.text(0, verbPack.end(0)), contains('فعَل يفعُل · transitive'));
   });
 
+  test('Hebrew WordNet retains distinct senses, definitions and qualified links', () {
+    final pack = Pack.open(
+      importHebrewWordNet(
+        [
+          '00002684-n\theb:lemma\t!חֵפֶץ',
+          '00002684-n\theb:lemma\tאוֹבְּיֶקְט',
+          '00002684-n\theb:def\t0\tדבר',
+          '00002685-n\theb:lemma\tחֵפֶץ',
+          '00002685-n\theb:def\t0\tרצון',
+          '00002686-v\theb:lemma\tGAP!',
+          '00002687-a\theb:lemma\tPSEUDOGAP!',
+        ].join('\n'),
+        _info('he'),
+      ).pack.build(),
+    );
+    expect(pack.refs, hasLength(3));
+    expect(pack.layer('lemma')!.value(0), 'חֵפֶץ');
+    expect(pack.layer('synonyms')!.value(0), 'אוֹבְּיֶקְט');
+    expect(pack.layer('approximateMapping')!.value(0), '1');
+    expect(pack.passageText(0), contains('דבר'));
+    expect(pack.passageText(2), contains('רצון'));
+    expect(pack.passageText(2), isNot(contains('≈')));
+  });
+
   test('Lane preserves vocalized headwords, root headings, and sense divisions', () async {
     final result = await importLane(
       Stream.fromIterable([

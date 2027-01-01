@@ -1251,6 +1251,48 @@ void main() {
     expect(showCorpus(none), contains('only in: '));
   });
 
+  test('Guide edition discovery agrees across browsing, CLI and MCP in both directions', () async {
+    Set<String> ids(Json row) => {
+      for (final l in (row['languages']! as List).cast<Json>())
+        for (final t in (l['texts']! as List).cast<Json>()) t['id']! as String,
+    };
+    const weiss = 'maimonides-guide-weiss';
+    const latin = 'maimonides-dux-munich-clm-7936b';
+    final germanResult = await run('editions', {'text': weiss, 'published': 'no'});
+    final latinResult = await run('editions', {'text': latin, 'published': 'no'});
+    expect(ids(germanResult), ids(latinResult));
+    expect(ids(germanResult), ids(await run('corpus', {'query': weiss})));
+    expect(
+      ids(germanResult),
+      containsAll([
+        weiss,
+        latin,
+        'otzar-etext-a.guide-munk-1856-jrb',
+        'guide-arabic-munk-draft',
+        'sefaria-classics.guide-for-the-perplexed',
+        'judaica-etext-a.sefaria-tc-b3d4934366b6-fr',
+      ]),
+    );
+    final response =
+        jsonDecode(
+              (await McpServer(_library).handle(
+                jsonEncode({
+                  'jsonrpc': '2.0',
+                  'id': 42,
+                  'method': 'tools/call',
+                  'params': {
+                    'name': 'find_editions',
+                    'arguments': {'text': weiss, 'published': 'no'},
+                  },
+                }),
+              ))!,
+            )
+            as Json;
+    expect((response['result'] as Json)['structuredContent'], germanResult);
+    final french = await run('editions', {'text': latin, 'language': 'fr', 'published': 'no'});
+    expect(ids(french), {'judaica-etext-a.sefaria-tc-b3d4934366b6-fr'});
+  });
+
   test('a search takes all installed books of a work', () async {
     Pack book(String id, String title, String words) => Pack.open(
       (PackBuilder(
@@ -1289,6 +1331,7 @@ void main() {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
+      'editions': {'text': 'maimonides-guide-weiss', 'published': 'no'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
@@ -1322,6 +1365,11 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
+      'study-scale': {'scales': '1000', 'samples': 3, 'check_cancel': 'yes'},
+      'study-diff': {
+        'baseline': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+        'candidate': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+      },
       'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},

@@ -202,6 +202,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('missing vowel data leaves the word pane uncluttered', (tester) async {
+    final text = PackBuilder(info('unmarked', 'ar', 'plain'))
+      ..passage('1.5')
+      ..token('كتاب')
+      ..layer(markedLayer, ['كتاب'])
+      ..layer(marksLayer, ['?']);
+    await show(tester, await shelfWith([ImportResult(text)]), desktop, route: '/read/unmarked/1.5');
+    await tapWord(tester, 'كتاب');
+    expect(find.byTooltip('Copy word'), findsOneWidget);
+    expect(find.textContaining('never seen with points'), findsNothing);
+    expect(find.textContaining('Vowel marks via'), findsNothing);
+    expect(find.textContaining('Review next vocalization'), findsNothing);
+  });
+
   testWidgets('one choice serves all doubtful places with the word', (tester) async {
     final b =
         PackBuilder(
@@ -245,7 +259,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(_shown(tester), [other, noun, noun]);
 
-    // On to the next doubt, and from the last one back to the first.
+    // Review is only exposed when explicitly editing.
+    expect(find.textContaining('Review next vocalization'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Editing tools'));
     await tapVisible(tester, find.byTooltip(RegExp('automatic vowel or accent score below 90%')));
     expect(find.textContaining('Next match · '), findsOneWidget);
     expect(_shown(tester), [other, noun, noun]);
@@ -254,9 +270,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
     await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (70 %)'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
     await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
@@ -276,10 +294,13 @@ void main() {
     expect(_shown(tester), [other, other, other]);
     expect(find.textContaining('Read it like this'), findsNothing);
 
+    await tapVisible(tester, find.byTooltip('Editing tools'));
     expect(find.textContaining('Review next vocalization'), findsNothing);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
 
     // The way back.
-    await tester.tap(find.text(noun));
+    await tapVisible(tester, find.text(noun));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Read it like this at the 2 other places that you changed'));
     await tester.pumpAndSettle();

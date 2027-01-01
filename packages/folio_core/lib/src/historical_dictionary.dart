@@ -998,7 +998,8 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Pal|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr|Lev)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
+  r'|(?:Cusa|Bruno)\s+[A-Z][a-zA-Z]+\.?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
   r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ|TKH)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
@@ -1079,6 +1080,7 @@ const Map<String, String> _citationWorkAbbreviations = {
   'sen. vb': 'work:seneca/de-vita-beata',
   'alcin. did.': 'work:alcinous/didaskalikos',
   'max. amb.': 'work:maximus-confessor/ambigua',
+  'pal. triads': 'work:gregory-palamas/triads',
   'boeth. cons.': 'work:boethius/consolatio-philosophiae',
   'aug. civ.': 'work:augustine/de-civitate-dei',
   'aug. conf.': 'work:augustine/confessiones',
@@ -1126,6 +1128,8 @@ const Map<String, String> _citationWorkAbbreviations = {
   'grosset. luce': 'work:robert-grosseteste/de-luce',
   'abel. sn': 'work:peter-abelard/sic-et-non',
   'eckh. pr.': 'work:meister-eckhart/deutsche-predigten',
+  'eckh. bgt': 'work:meister-eckhart/buch-der-goettlichen-troestung',
+  'eckh. op.': 'work:meister-eckhart/opus-tripartitum',
   'ficino tp': 'work:marsilio-ficino/theologia-platonica',
   'pico oratio': 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
   'erasm. la': 'work:erasmus/de-libero-arbitrio',
@@ -1144,6 +1148,14 @@ const Map<String, String> _citationWorkAbbreviations = {
   'scotus ord.': 'work:john-duns-scotus/ordinatio',
   'ockham sl': 'work:william-of-ockham/summa-logicae',
   'cusa doct. ign.': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'cusa di': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'cusa coni.': 'work:nicholas-of-cusa/de-coniecturis',
+  'cusa vd': 'work:nicholas-of-cusa/de-visione-dei',
+  'cusa id.': 'work:nicholas-of-cusa/idiota-de-mente',
+  'cusa poss.': 'work:nicholas-of-cusa/trialogus-de-possest',
+  'cusa na': 'work:nicholas-of-cusa/de-li-non-aliud',
+  'cusa apol.': 'work:nicholas-of-cusa/apologia-doctae-ignorantiae',
+  'bruno causa': 'work:giordano-bruno/de-la-causa',
   'malebr. rv': 'work:malebranche/de-la-recherche-de-la-verite',
   'spinoza eth.': 'work:spinoza/ethica',
   'spinoza ttp': 'work:spinoza/tractatus-theologico-politicus',
@@ -1172,6 +1184,7 @@ const Map<String, String> _citationWorkAbbreviations = {
   'haberm. tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
   'tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
   'derr. gram.': 'work:derrida/de-la-grammatologie',
+  'lev. ti': 'work:emmanuel-levinas/totalite-et-infini',
   'popper lf': 'work:karl-popper/logik-der-forschung',
   'rawls tj': 'work:john-rawls/a-theory-of-justice',
   'tj': 'work:john-rawls/a-theory-of-justice',
@@ -1299,6 +1312,80 @@ String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citati
       '| ${_dictMdCell(c.work)} | ${_dictMdCell(c.ref)} | '
       '${wid == null ? '—' : '`${_dictMdCell(wid)}`'} |',
     );
+  }
+  return out.toString();
+}
+
+/// Exports matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as formula-safe UTF-8 TSV (`SCH-08`).
+String exportHistoricalDictionaryEntriesTsv(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer(
+    'dictionary_id\tedition\tlemma\theadword\tlanguage\tpos\tref\tsense_id\tstatus\tdefinition\tlicence\n',
+  );
+  for (final e in entries) {
+    if (e.senses.isEmpty) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          '',
+          '',
+          _dictTsvCell(e.excerpt),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+      continue;
+    }
+    for (final s in e.senses) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          _dictTsvCell(s.id),
+          _dictTsvCell(s.status.name),
+          _dictTsvCell(s.definition),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+    }
+  }
+  return out.toString();
+}
+
+/// Formats matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as Markdown (`SCH-08`).
+String exportHistoricalDictionaryEntriesMarkdown(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer()
+    ..writeln('# Historical Dictionary Entries (${entries.length})')
+    ..writeln();
+  if (entries.isEmpty) {
+    out.writeln('_No matching historical dictionary entries._');
+    return out.toString();
+  }
+  for (final e in entries) {
+    final posPart = e.partOfSpeech.isEmpty ? '' : ' · *${_dictMdCell(e.partOfSpeech)}*';
+    out.writeln(
+      '## ${_dictMdCell(e.headword)} (`${_dictMdCell(e.dictionaryId)}` · ${_dictMdCell(e.edition)})$posPart',
+    );
+    out.writeln();
+    for (final s in e.senses) {
+      final def = _dictMdCell(s.definition);
+      final prefix = hasLeadingSenseMarker(def) ? '' : '**${_dictMdCell(s.id)}.** ';
+      out.writeln('- $prefix$def _(${s.status.name})_');
+    }
+    out.writeln();
+    out.writeln('_Licence: `${_dictMdCell(e.licence)}` · ${_dictMdCell(e.attribution)}_');
+    out.writeln();
   }
   return out.toString();
 }

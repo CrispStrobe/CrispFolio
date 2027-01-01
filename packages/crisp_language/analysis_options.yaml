@@ -5,4 +5,4 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
 formatter:
-  page_width: 100
+  page_width: 80

@@ -215,6 +215,64 @@ void main() {
       expect(revCols.last.translationText(arabic), 'الأخ');
     });
 
+    test('accepts a cleanup revision only when declared alignment spans retain their text', () {
+      final revised = _pack(arabic.info.id, 'ar', {
+        '1.1': ['الحمد', 'لله'],
+      }, revision: 'rev-ar-clean');
+      final changed = _pack(arabic.info.id, 'ar', {
+        '1.1': ['الحمد', 'رب'],
+      }, revision: 'rev-ar-clean');
+      final exchange = AlignmentExchangeDocument(
+        provenance: AlignmentExchangeProvenance(
+          sourceEditionId: arabic.info.id,
+          targetEditionId: english.info.id,
+          sourceRevision: 'rev-ar-1',
+          targetRevision: 'rev-en-1',
+          settings: const {'revalidateSourceSpans': true},
+        ),
+        units: const [
+          AlignmentUnit(
+            id: 'para',
+            granularity: AlignmentGranularity.paragraph,
+            sourceSpans: [AlignmentSpan(ref: '1.1', text: 'الحمد لله')],
+            targetSpans: [AlignmentSpan(ref: 'ch1.p1')],
+          ),
+        ],
+      );
+      expect(StandoffAlignment.register(english, revised, exchange), isTrue);
+      expect(StandoffAlignment.register(english, changed, exchange), isFalse);
+    });
+
+    test('accepts the declared revision of an alternate pack build', () {
+      final installed = _pack(arabic.info.id, 'ar', {
+        '1.1': ['الحمد', 'لله'],
+      }, revision: 'download-revision');
+      final unrelated = _pack(arabic.info.id, 'ar', {
+        '1.1': ['الحمد', 'لله'],
+      }, revision: 'unlisted-revision');
+      final exchange = AlignmentExchangeDocument(
+        provenance: AlignmentExchangeProvenance(
+          sourceEditionId: arabic.info.id,
+          targetEditionId: english.info.id,
+          sourceRevision: 'repository-revision',
+          targetRevision: 'rev-en-1',
+          settings: const {
+            'sourceCompatibleRevisions': ['download-revision'],
+          },
+        ),
+        units: const [
+          AlignmentUnit(
+            id: 'para',
+            granularity: AlignmentGranularity.paragraph,
+            sourceSpans: [AlignmentSpan(ref: '1.1')],
+            targetSpans: [AlignmentSpan(ref: 'ch1.p1')],
+          ),
+        ],
+      );
+      expect(StandoffAlignment.register(english, installed, exchange), isTrue);
+      expect(StandoffAlignment.register(english, unrelated, exchange), isFalse);
+    });
+
     test('rejects stale revision or mismatched edition IDs safely', () {
       final staleArabic = _pack('arabic-wikisource.ghazali-munqidh', 'ar', {
         '1.1': ['الحمد'],

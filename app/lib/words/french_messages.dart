@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "{0}: Unknown text format \"{1}\". Available: {2}":
+      "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
+  "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
+  "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '« {0} » ne peut pas être vide.',
   'Use an array of reference IDs for common_source_ids':
