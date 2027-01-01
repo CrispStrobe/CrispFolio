@@ -331,6 +331,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
     );
   }
 
+  Future<void> _showVariantResearchDialog(BuildContext context, int first, int last) async {
+    final chosen = await showDialog<VariantPassageCandidate>(
+      context: context,
+      builder: (_) =>
+          _VariantPassageResearchDialog(shelf: _shelf, pack: _pack, first: first, last: last),
+    );
+    if (chosen == null || !context.mounted) return;
+    await openReader(
+      context,
+      chosen.editionId,
+      ref: chosen.ref,
+      endRef: chosen.crossesPassages ? chosen.endRef : null,
+    );
+  }
+
   Widget _vnReaderButton(
     String id,
     String ref,
@@ -467,6 +482,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
         tr('Cite passage'),
         Icons.format_quote_outlined,
         () => _showCitationDialog(context, passage, lastPassage),
+      ),
+      (
+        tr('Research variants'),
+        Icons.find_replace_outlined,
+        () => _showVariantResearchDialog(context, passage, lastPassage),
       ),
       if (widget.onCopyLink case final copy?) (tr('Copy link'), Icons.link, copy),
       if (canShareText)
@@ -2187,6 +2207,388 @@ class PassagePlaces extends StatelessWidget {
         for (final entry in entries)
           Padding(padding: const EdgeInsets.only(bottom: 8), child: SelectableText(entry)),
       ],
+    );
+  }
+}
+
+class _VariantTermDraft {
+  _VariantTermDraft({required String text, required this.requirement})
+    : controller = TextEditingController(text: text);
+
+  final TextEditingController controller;
+  VariantTermRequirement requirement;
+}
+
+class _VariantPassageResearchDialog extends StatefulWidget {
+  const _VariantPassageResearchDialog({
+    required this.shelf,
+    required this.pack,
+    required this.first,
+    required this.last,
+  });
+
+  final Shelf shelf;
+  final Pack pack;
+  final int first;
+  final int last;
+
+  @override
+  State<_VariantPassageResearchDialog> createState() => _VariantPassageResearchDialogState();
+}
+
+class _VariantPassageResearchDialogState extends State<_VariantPassageResearchDialog> {
+  final List<_VariantTermDraft> _drafts = [];
+  VariantTermLayer _layer = VariantTermLayer.surface;
+  VariantOrderConstraint _order = VariantOrderConstraint.unordered;
+  double _minCoverage = 0.5;
+  int _windowTokens = 25;
+  bool _allowCrossPassage = false;
+  bool _cliticAware = true;
+  bool _searching = false;
+  VariantSearchReport? _report;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final seeded = VariantPassageQuery.fromSelection(
+      widget.pack,
+      widget.pack.start(widget.first),
+      widget.pack.end(widget.last),
+      maxTerms: 6,
+      requiredCount: 2,
+      minCoverage: _minCoverage,
+      windowTokens: _windowTokens,
+      cliticAware: _cliticAware,
+    );
+    if (seeded.terms.isEmpty) {
+      _drafts.add(_VariantTermDraft(text: '', requirement: VariantTermRequirement.required));
+    } else {
+      for (final term in seeded.terms) {
+        _drafts.add(
+          _VariantTermDraft(text: term.alternatives.join(', '), requirement: term.requirement),
+        );
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final draft in _drafts) {
+      draft.controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void _addTerm() {
+    setState(() {
+      _drafts.add(_VariantTermDraft(text: '', requirement: VariantTermRequirement.optional));
+    });
+  }
+
+  void _removeTerm(int index) {
+    if (_drafts.length <= 1) return;
+    final removed = _drafts.removeAt(index);
+    removed.controller.dispose();
+    setState(() {});
+  }
+
+  Future<void> _runSearch() async {
+    final terms = <VariantQueryTerm>[];
+    for (final draft in _drafts) {
+      final alts = draft.controller.text
+          .split(RegExp(r'[,|;]'))
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+      if (alts.isEmpty) continue;
+      terms.add(
+        VariantQueryTerm(
+          alternatives: alts,
+          layer: _layer,
+          requirement: draft.requirement,
+          cliticAware: _cliticAware && _layer == VariantTermLayer.surface,
+        ),
+      );
+    }
+    if (terms.isEmpty) return;
+
+    setState(() {
+      _searching = true;
+      _error = null;
+    });
+    try {
+      final packs = <Pack>[];
+      for (final info in widget.shelf.packs) {
+        try {
+          final opened = info.id == widget.pack.info.id
+              ? widget.pack
+              : await widget.shelf.open(info.id);
+          if (opened.layer('text') != null && opened.passageCount > 0) {
+            packs.add(opened);
+          }
+        } catch (_) {
+          // Skip unreadable or non-text packs without blocking research.
+        }
+      }
+      final query = VariantPassageQuery(
+        terms: terms,
+        minCoverage: _minCoverage,
+        windowTokens: _windowTokens,
+        order: _order,
+        allowCrossPassage: _allowCrossPassage,
+        limit: 25,
+      );
+      final report = searchVariantPassages(packs, query);
+      if (!mounted) return;
+      setState(() {
+        _report = report;
+        _searching = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = explain(error);
+        _searching = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final report = _report;
+    return AlertDialog(
+      title: Text(tr('Variant passage researcher')),
+      content: SizedBox(
+        width: 580,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < _drafts.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: [
+                      FilterChip(
+                        key: ValueKey('variant-term-req-$i'),
+                        label: Text(
+                          _drafts[i].requirement == VariantTermRequirement.required
+                              ? tr('Required')
+                              : tr('Optional'),
+                        ),
+                        selected: _drafts[i].requirement == VariantTermRequirement.required,
+                        onSelected: (req) => setState(() {
+                          _drafts[i].requirement = req
+                              ? VariantTermRequirement.required
+                              : VariantTermRequirement.optional;
+                        }),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          key: ValueKey('variant-term-input-$i'),
+                          controller: _drafts[i].controller,
+                          decoration: InputDecoration(
+                            isDense: true,
+                            hintText: tr('Alternatives (comma-separated)'),
+                          ),
+                        ),
+                      ),
+                      if (_drafts.length > 1)
+                        IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: () => _removeTerm(i),
+                        ),
+                    ],
+                  ),
+                ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const ValueKey('variant-add-term'),
+                  onPressed: _addTerm,
+                  icon: const Icon(Icons.add, size: 16),
+                  label: Text(tr('Add term')),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final (layer, label) in [
+                    (VariantTermLayer.surface, tr('Surface')),
+                    (VariantTermLayer.lemma, tr('Lemma')),
+                    (VariantTermLayer.root, tr('Root')),
+                  ])
+                    ChoiceChip(
+                      key: ValueKey('variant-layer-${layer.name}'),
+                      label: Text(label),
+                      selected: _layer == layer,
+                      onSelected: (_) => setState(() => _layer = layer),
+                    ),
+                  for (final (order, label) in [
+                    (VariantOrderConstraint.unordered, tr('Unordered')),
+                    (VariantOrderConstraint.ordered, tr('Ordered')),
+                  ])
+                    ChoiceChip(
+                      key: ValueKey('variant-order-${order.name}'),
+                      label: Text(label),
+                      selected: _order == order,
+                      onSelected: (_) => setState(() => _order = order),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final cov in [0.5, 0.75, 1.0])
+                    ChoiceChip(
+                      key: ValueKey('variant-cov-${(cov * 100).round()}'),
+                      label: Text('${tr('Min coverage')} ${(cov * 100).round()}%'),
+                      selected: _minCoverage == cov,
+                      onSelected: (_) => setState(() => _minCoverage = cov),
+                    ),
+                  for (final win in [10, 25, 50])
+                    ChoiceChip(
+                      key: ValueKey('variant-win-$win'),
+                      label: Text('${tr('Window')} $win'),
+                      selected: _windowTokens == win,
+                      onSelected: (_) => setState(() => _windowTokens = win),
+                    ),
+                  FilterChip(
+                    key: const ValueKey('variant-cross-passage'),
+                    label: Text(tr('Cross-passage')),
+                    selected: _allowCrossPassage,
+                    onSelected: (v) => setState(() => _allowCrossPassage = v),
+                  ),
+                  FilterChip(
+                    key: const ValueKey('variant-clitic-aware'),
+                    label: Text(tr('Clitic-aware')),
+                    selected: _cliticAware,
+                    onSelected: (v) => setState(() => _cliticAware = v),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FilledButton.icon(
+                  key: const ValueKey('variant-run-search'),
+                  onPressed: _searching ? null : _runSearch,
+                  icon: _searching
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.search, size: 18),
+                  label: Text(tr('Search variants')),
+                ),
+              ),
+              if (_error case final String err) ...[
+                const SizedBox(height: 8),
+                Text(err, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+              if (report != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  key: const ValueKey('variant-candidate-notice'),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    tr(
+                      'Retrieval candidates (unreviewed) — not proven textual variants or dependence.',
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                for (final warning in report.warnings)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      warning,
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                    ),
+                  ),
+                if (report.candidates.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(
+                      tr('No matching candidate passages.'),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  )
+                else
+                  for (var i = 0; i < report.candidates.length; i++) ...[
+                    const SizedBox(height: 10),
+                    _buildCandidateCard(context, report.candidates[i], i),
+                  ],
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close')))],
+    );
+  }
+
+  Widget _buildCandidateCard(BuildContext context, VariantPassageCandidate hit, int index) {
+    final theme = Theme.of(context);
+    final refLabel = hit.crossesPassages ? '${hit.ref}–${hit.endRef}' : hit.ref;
+    return Card(
+      key: ValueKey('variant-candidate-$index'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${hit.editionTitle} · $refLabel',
+                    style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Chip(
+                  label: Text('${tr('Candidate')} · ${(hit.score * 100).round()}%'),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              hit.excerpt,
+              textDirection: isArabic(hit.language) ? TextDirection.rtl : TextDirection.ltr,
+              style: readingStyle(context, hit.language, widget.shelf.textSize * 0.9),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${hit.explanation} · [${hit.startToken}..${hit.endToken})',
+              style: theme.textTheme.bodySmall,
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                key: ValueKey('variant-open-$index'),
+                onPressed: () => Navigator.of(context).pop(hit),
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: Text(tr('Open passage')),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

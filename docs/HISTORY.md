@@ -4,6 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-10 Variant passage researcher (structured retrieval candidates & benchmarks).**
+  - Added [`variant_passage_researcher.dart`](../packages/folio_core/lib/src/variant_passage_researcher.dart)
+    (`VariantPassageQuery`, `VariantPassageQuery.fromSelection`, `VariantQueryTerm`,
+    `VariantPassageCandidate`, `VariantSearchReport`, `searchVariantPassages`,
+    `evaluateVariantResearcher`) supporting required/optional term slots, synonym/reading
+    alternatives, `surface`/`lemma`/`root` layers with explicit missing-layer warnings, Arabic
+    clitic-aware matching, minimum term coverage, token window width, `unordered`/`ordered`
+    constraints, and optional cross-passage spans, linking exact `[startToken, endToken)` source
+    spans and tagging every hit as an unreviewed retrieval candidate (`QuotationReviewStatus.candidate`)
+    with transparent score breakdowns (benchmarked for precision/recall and boundary behavior on
+    independent Arabic quotation and historical-translation fixtures in
+    [`variant_passage_researcher_test.dart`](../packages/folio_core/test/variant_passage_researcher_test.dart)).
+  - Registered `variant-passages` / `research_variant_passages` (supporting `scope:<name|facet-expr>`)
+    in [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart)
+    (tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    selection-seeded `Research variants` dialog (`_VariantPassageResearchDialog`) to
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **CAT-09 Guided structured query builder and formula-safe search-result TSV/XLSX export.**
   - Added [`search_export.dart`](../packages/folio_core/lib/src/search_export.dart)
     (`GuidedQuerySpec`, `GuidedQueryTerm`, `expandArabicClitics`, `QueryLayerAudit`,

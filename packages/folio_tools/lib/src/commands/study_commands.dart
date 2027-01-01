@@ -1620,6 +1620,46 @@ final List<Command> _studyCommands = [
           '(${r['format']}${r['truncated'] == true ? ', truncated' : ''}).';
     },
   ),
+  Command(
+    'variant-passages',
+    'research_variant_passages',
+    'Variant passage researcher: retrieves ranked unreviewed passage candidates across installed '
+        'editions or a CAT-07 scope:<name> using required/optional terms, pipe-separated synonyms, '
+        'surface/lemma/root layers, minimum coverage, window width, and ordered/unordered matching '
+        '(CAT-10). Every hit is labelled as an unreviewed retrieval candidate with exact source spans.',
+    const [
+      Param('text', 'Installed edition ID(s), all, or scope:<name|facet-expr>', required: true),
+      Param(
+        'required',
+        'Semicolon-separated required term slots (use | for synonyms/alternatives)',
+      ),
+      Param(
+        'optional',
+        'Semicolon-separated optional term slots (use | for synonyms/alternatives)',
+      ),
+      Param('layer', 'surface (default), lemma, or root', fallback: 'surface'),
+      Param('min_coverage', 'Minimum term coverage percent (0–100)', type: 'integer', fallback: 60),
+      Param('window', 'Maximum candidate token window width', type: 'integer', fallback: 25),
+      Param('order', 'unordered (default) or ordered', fallback: 'unordered'),
+      Param('clitic_aware', 'yes: expand Arabic surface terms with proclitics', fallback: 'yes'),
+      Param('cross_passage', 'yes: allow windows across consecutive passages', fallback: 'no'),
+      Param('limit', 'Maximum ranked candidates to return', type: 'integer', fallback: 20),
+    ],
+    _variantPassages,
+    (r) {
+      final hits = _list(r, 'candidates');
+      if (hits.isEmpty) return 'No variant passage retrieval candidates found.';
+      return [
+        for (final h in hits) ...[
+          '${h['editionId']} ${h['ref']}${h['endRef'] != null ? '–${h['endRef']}' : ''} '
+              '[${h['startToken']}..${h['endToken']}] (score ${h['score']}, ${h['status']})',
+          '  "${h['excerpt']}"',
+          '  ${h['explanation']}',
+        ],
+        VariantPassageCandidate.candidateNotice,
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2645,4 +2685,91 @@ Future<Json> _searchExport(Library library, Json a) async {
     if (format == 'tsv') 'tsv': exportSearchResultsTsv(bundle),
     if (format == 'xlsx_base64') 'xlsxBase64': base64Encode(exportSearchResultsXlsx(bundle)),
   };
+}
+
+List<VariantQueryTerm> _parseVariantSlots(
+  String raw, {
+  required VariantTermLayer layer,
+  required VariantTermRequirement requirement,
+  required bool cliticAware,
+}) => [
+  for (final slot in raw.split(';'))
+    if (slot.trim().isNotEmpty)
+      VariantQueryTerm(
+        alternatives: [
+          for (final alt in slot.split('|'))
+            if (alt.trim().isNotEmpty) alt.trim(),
+        ],
+        layer: layer,
+        requirement: requirement,
+        cliticAware: cliticAware,
+      ),
+];
+
+Future<Json> _variantPassages(Library library, Json a) async {
+  final rawText = (a['text'] as String).trim();
+  final reqRaw = (a['required'] as String? ?? '').trim();
+  final optRaw = (a['optional'] as String? ?? '').trim();
+  if (reqRaw.isEmpty && optRaw.isEmpty) {
+    throw UserError('Specify at least one term in "required" or "optional"');
+  }
+  final layerRaw = (a['layer'] as String? ?? 'surface').trim().toLowerCase();
+  final layer = switch (layerRaw) {
+    '' || 'surface' => VariantTermLayer.surface,
+    'lemma' => VariantTermLayer.lemma,
+    'root' => VariantTermLayer.root,
+    _ => throw UserError('Unknown layer "$layerRaw": use surface, lemma, or root'),
+  };
+  final orderRaw = (a['order'] as String? ?? 'unordered').trim().toLowerCase();
+  final order = switch (orderRaw) {
+    '' || 'unordered' => VariantOrderConstraint.unordered,
+    'ordered' => VariantOrderConstraint.ordered,
+    _ => throw UserError('Unknown order "$orderRaw": use unordered or ordered'),
+  };
+  final minCovPct = (a['min_coverage'] as int? ?? 60).clamp(0, 100);
+  final window = (a['window'] as int? ?? 25).clamp(1, 200);
+  final limit = (a['limit'] as int? ?? 20).clamp(1, 200);
+  final cliticAware = (a['clitic_aware'] as String? ?? 'yes').trim().toLowerCase() == 'yes';
+  final crossPassage = (a['cross_passage'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+
+  final terms = [
+    ..._parseVariantSlots(
+      reqRaw,
+      layer: layer,
+      requirement: VariantTermRequirement.required,
+      cliticAware: cliticAware,
+    ),
+    ..._parseVariantSlots(
+      optRaw,
+      layer: layer,
+      requirement: VariantTermRequirement.optional,
+      cliticAware: cliticAware,
+    ),
+  ];
+  if (terms.isEmpty) {
+    throw UserError('Specify at least one non-empty term in "required" or "optional"');
+  }
+
+  final List<String> ids;
+  if (rawText.startsWith('scope:')) {
+    ids = _resolveScopeSpec(library, rawText).matchedIds;
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    ids = wanted.contains('all')
+        ? _readable(library)
+        : [for (final w in wanted) ...await _installedTexts(library, w)];
+  }
+  final packs = <Pack>[for (final id in ids) await openOnce(library, id)];
+  final report = searchVariantPassages(
+    packs,
+    VariantPassageQuery(
+      terms: terms,
+      minCoverage: minCovPct / 100.0,
+      windowTokens: window,
+      order: order,
+      allowCrossPassage: crossPassage,
+      limit: limit,
+    ),
+  );
+  return report.toJson();
 }
