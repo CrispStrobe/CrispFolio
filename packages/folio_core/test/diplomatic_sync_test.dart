@@ -241,4 +241,64 @@ dꝫ\tdebet\ttoken\tenclitic -et glyph
       expect(md, contains('scientia est perfectio quod dominus verum.'));
     },
   );
+
+  test(
+    'SCH-07: expands early-print German superscript-e umlauts and extended Cappelli contractions with verified offsets',
+    () {
+      final deBuilder = PackBuilder(
+        PackInfo(
+          id: 'fraktur-1580',
+          title: 'Tractat (1580)',
+          language: 'de',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      deBuilder
+        ..passage('1')
+        ..token('koͤnnen', after: ' ')
+        ..token('uͤber', after: ' ')
+        ..token('waͤre', after: ' ')
+        ..token('ﬆehen', after: '.');
+      deBuilder.annotations.add(Annotation('page', 0, 4, const {'n': '1r', 'image': '1r.png'}));
+      final dePages = synchronizeDiplomaticPages(
+        Pack.open(deBuilder.build()),
+        reviewedRules: reviewedEarlyPrintExpansionRules(),
+        expansionSource: 'CrispFolio reviewed early-print register',
+      );
+      expect(dePages.single.normalizedText, 'können über wäre stehen.');
+      expect(verifyDiplomaticOffsets(dePages.single), isEmpty);
+
+      final laBuilder = PackBuilder(
+        PackInfo(
+          id: 'schol-1490',
+          title: 'Quaestiones disputatae',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      laBuilder
+        ..passage('1')
+        ..token('ꝯclusio', after: ' ')
+        ..token('ñ', after: ' ')
+        ..token('ēē', after: ' ')
+        ..token('eoꝝ', after: ' ')
+        ..token('sʒ', after: ' ')
+        ..token('g°', after: ' ')
+        ..token('naturā', after: '.');
+      laBuilder.annotations.add(Annotation('page', 0, 7, const {'n': '2r', 'image': '2r.png'}));
+      final laPages = synchronizeDiplomaticPages(
+        Pack.open(laBuilder.build()),
+        reviewedRules: reviewedMedievalExpansionRules(),
+        expansionSource: 'CrispFolio reviewed medieval Latin register',
+      );
+      expect(laPages.single.normalizedText, 'conclusio non esse eorum sed ergo naturam.');
+      expect(verifyDiplomaticOffsets(laPages.single), isEmpty);
+    },
+  );
 }

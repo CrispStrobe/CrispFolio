@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(100));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(110));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -332,6 +332,10 @@ void main() {
           'rec-shankara-ramanuja-sribhashya',
           'rec-descartes-husserl-ideen',
           'rec-maimonides-guide-weiss-german',
+          'plato-timaeus->alcinous-didaskalikos-compendium',
+          'plotinus-enneads->ficino-theologia-platonica-reception',
+          'cusanus-docta-ignorantia->pico-oratio-reception',
+          'aristotle-de-int->frege-sinn-und-bedeutung-reception',
         ]),
       );
       expect(
@@ -348,11 +352,21 @@ void main() {
       expect(resolveLocusWorkId('Rāmānuja, Śrībhāṣya I.1.1'), 'work:ramanuja/sribhashya');
       expect(resolveLocusWorkId('Husserl, Ideas I §31'), 'work:edmund-husserl/ideen');
       expect(resolveLocusWorkId('Al-Ghazālī, Mustaṣfā I'), 'work:al-ghazali/al-mustasfa');
+      expect(
+        resolveLocusWorkId('Frege, Über Sinn und Bedeutung'),
+        'work:gottlob-frege/uber-sinn-und-bedeutung',
+      );
+      expect(resolveLocusWorkId('Alcinous, Didaskalikos 10'), 'work:alcinous/didaskalikos');
+      expect(resolveLocusWorkId('Seneca, De vita beata 4'), 'work:seneca/de-vita-beata');
+      expect(
+        resolveLocusWorkId('Hegel, Grundlinien der Philosophie des Rechts §27'),
+        'work:hegel/philosophy-of-right',
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(345));
+      expect(resolvedConcepts, greaterThanOrEqualTo(365));
     },
   );
 

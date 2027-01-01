@@ -3060,6 +3060,9 @@ void main() {
     expect(cmd.show(profiled), contains('Co-occurring concepts:'));
     final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
     expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+    final profileMd = await cmd.run(lib, {'text': 'ethics-de', 'format': 'markdown'});
+    expect(cmd.show(profileMd), contains('# Philosophical Concept Profile:'));
+    expect(cmd.show(profileMd), contains('`virtue-arete`'));
 
     // Cross-work concept profile comparison across Persian & German via --profile_with.
     final profileCmp = await cmd.run(lib, {

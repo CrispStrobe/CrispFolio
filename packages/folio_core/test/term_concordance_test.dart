@@ -637,6 +637,51 @@ void main() {
       concordance.lookup('ontological commitment').map((c) => c.id),
       contains('ontological-commitment'),
     );
+    expect(concordance.concepts.length, greaterThanOrEqualTo(380));
+    expect(
+      concordance.lookup('ἀποκατάστασις').map((c) => c.id),
+      contains('apokatastasis-universal-restoration'),
+    );
+    expect(
+      concordance.lookup('unitas intellectus').map((c) => c.id),
+      contains('unity-of-intellect-monopsychism'),
+    );
+    expect(
+      concordance.lookup('pluralitas formarum').map((c) => c.id),
+      contains('plurality-of-substantial-forms'),
+    );
+    expect(
+      concordance.lookup('illuminatio divina').map((c) => c.id),
+      contains('divine-illumination-illuminatio'),
+    );
+    expect(concordance.lookup('צלם אלהים').map((c) => c.id), contains('image-of-god-imago-dei'));
+    expect(
+      concordance.lookup('القضاء والقدر').map((c) => c.id),
+      contains('divine-decree-predestination-qadar'),
+    );
+    expect(concordance.lookup('التوكل').map((c) => c.id), contains('trust-in-god-tawakkul'));
+    expect(concordance.lookup('लीला').map((c) => c.id), contains('divine-play-lila'));
+    expect(
+      concordance.lookup('स्याद्वाद').map((c) => c.id),
+      contains('conditional-predication-syadvada'),
+    );
+    expect(
+      concordance.lookup('das radikale Böse').map((c) => c.id),
+      contains('radical-evil-malum-radicale'),
+    );
+    expect(
+      concordance.lookup('praeter intentionem').map((c) => c.id),
+      contains('double-effect-praeter-intentionem'),
+    );
+    expect(
+      concordance.lookup('διανοητικὴ ἀρετή').map((c) => c.id),
+      contains('intellectual-virtue-dianoetic'),
+    );
+    expect(concordance.lookup('starrer Designator').map((c) => c.id), contains('rigid-designator'));
+    expect(
+      concordance.lookup('injustice épistémique').map((c) => c.id),
+      contains('epistemic-injustice'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -654,7 +699,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'ontological-commitment');
+    expect(fromJson.last.id, 'epistemic-injustice');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -720,6 +765,11 @@ void main() {
     final profileTsv = exportWorkProfileTsv(profile);
     expect(profileTsv, startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
     expect(profileTsv, contains('virtue-arete\t'));
+    final profileMd = exportWorkProfileMarkdown(profile);
+    expect(profileMd, contains('# Philosophical Concept Profile: Ethica'));
+    expect(profileMd, contains('| Concept | Domain | Passages | Matched Forms | Sample Refs |'));
+    expect(profileMd, contains('`virtue-arete`'));
+    expect(profileMd, contains('## Top Concept Co-Occurrences'));
 
     // Cross-work philosophical profile comparison across German vs Greek.
     final grcWorkBuilder =
