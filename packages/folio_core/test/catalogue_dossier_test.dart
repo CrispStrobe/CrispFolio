@@ -78,7 +78,19 @@ void main() {
       }),
     );
     final manuscript = Pack.open(builder.build());
-    final manuscriptDossier = buildEditionDossier(info, pack: manuscript)!;
+    final localInfo = PackInfo.fromJson({...info.toJson(), 'licence': 'LicenseRef-Unknown'});
+    expect(buildEditionDossier(localInfo, pack: manuscript), isNull);
+    expect(buildEditionDossier(localInfo, includeLocalPack: true), isNull);
+    expect(
+      buildEditionDossier(localInfo, pack: manuscript, includeLocalPack: true, forStore: true),
+      isNull,
+    );
+    final manuscriptDossier = buildEditionDossier(
+      localInfo,
+      pack: manuscript,
+      includeLocalPack: true,
+    )!;
+    expect(manuscriptDossier.licence, 'LicenseRef-Unknown');
     expect(manuscriptDossier.metrics.indexedPageCount, 1);
     expect(manuscriptDossier.metrics.printedPageCount, isNull);
     expect(manuscriptDossier.metrics.pageEvidenceKind, CitationLocationKind.scanImage);

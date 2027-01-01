@@ -2970,12 +2970,18 @@ Future<Json> _dossier(Library library, Json a) async {
     throw UserError('Specify "text" and/or "author": folio dossier --text=<id> --author=<name>');
   }
 
+  final forStore = isMcpStoreMode();
   EditionDossier? editionDossier;
   String? resolvedAuthor = authorQuery.isEmpty ? null : authorQuery;
 
   if (textId.isNotEmpty) {
     final pack = await openOnce(library, textId);
-    editionDossier = buildEditionDossier(pack.info, pack: pack);
+    editionDossier = buildEditionDossier(
+      pack.info,
+      pack: pack,
+      forStore: forStore,
+      includeLocalPack: !isMcpRequest(),
+    );
     if (resolvedAuthor == null && (pack.info.author?.trim().isNotEmpty ?? false)) {
       resolvedAuthor = pack.info.author!.trim();
     }
@@ -3004,6 +3010,7 @@ Future<Json> _dossier(Library library, Json a) async {
       authorName: resolvedAuthor,
       editions: matchingInfos,
       installedPacks: opened,
+      forStore: forStore,
     );
   }
 

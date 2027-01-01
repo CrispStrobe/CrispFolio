@@ -660,15 +660,18 @@ EditionDossierMetrics _measureEditionMetrics(PackInfo info, Pack? pack) {
 /// strictly when [pack] is installed and never fabricating external IDs or
 /// printed pagination (`CAT-04`).
 ///
-/// Returns `null` when [forStore] is `true` and [info] is not permitted in the
-/// store build (Tier B exclusion).
+/// Applies catalogue licence eligibility by default. Local inspection of an
+/// explicitly selected installed pack can opt in with [includeLocalPack].
+/// Store eligibility takes precedence.
 EditionDossier? buildEditionDossier(
   PackInfo info, {
   Pack? pack,
   Iterable<VerifiedSourceId> extraSourceIds = const [],
   bool forStore = false,
+  bool includeLocalPack = false,
 }) {
-  if (!info.licence.availableInCorpus(forStore: forStore)) return null;
+  final localInspection = includeLocalPack && pack != null && !forStore;
+  if (!localInspection && !info.licence.availableInCorpus(forStore: forStore)) return null;
   final canonicalIds = ScholarlyIdentity.fromPackInfo(info);
   final workRecord =
       canonicalIds.workRecord ?? lookupScholarlyWork(info.title, author: info.author);
