@@ -188,6 +188,47 @@ class _WordDetailsState extends State<_WordDetails> {
     _shelf.notices.say('Saved UD annotation for "${snap.text}"');
   }
 
+  Future<void> _openApparatusEditor(BuildContext context, int start, int end) async {
+    final lemma = _pack.text(start, end).trim();
+    final edited =
+        await showDialog<
+          ({
+            ApparatusStream stream,
+            String body,
+            String witnesses,
+            String sourceRef,
+            String category,
+          })
+        >(
+          context: context,
+          builder: (_) => _CriticalApparatusEditorDialog(lemma: lemma, start: start, end: end),
+        );
+    if (edited == null || !mounted) return;
+    if (edited.stream != ApparatusStream.criticus && edited.body.trim().isEmpty) {
+      _shelf.notices.say('Apparatus entry text cannot be empty', kind: NoticeKind.error);
+      return;
+    }
+    final bytes = updatePackWithApparatus(
+      _pack,
+      stream: edited.stream,
+      start: start,
+      end: end,
+      text: edited.body.trim(),
+      witnesses: edited.witnesses.trim(),
+      sourceRef: edited.sourceRef.trim(),
+      category: edited.category.trim(),
+    ).build();
+    await _shelf.add(bytes);
+    final updated = Pack.open(bytes);
+    if (!mounted) return;
+    setState(() {
+      _pack = updated;
+      _loadWord();
+    });
+    widget.onChanged(updated);
+    _shelf.notices.say('Saved ${edited.stream.name} apparatus entry for "$lemma"');
+  }
+
   @override
   void initState() {
     super.initState();
@@ -700,11 +741,23 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('edit-ud-treebank'),
-                  icon: const Icon(Icons.edit_note, size: 18),
-                  label: const Text('Edit UD treebank'),
-                  onPressed: () => _openTreebankEditor(context, word.$2),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    OutlinedButton.icon(
+                      key: const ValueKey('edit-ud-treebank'),
+                      icon: const Icon(Icons.edit_note, size: 18),
+                      label: const Text('Edit UD treebank'),
+                      onPressed: () => _openTreebankEditor(context, word.$2),
+                    ),
+                    OutlinedButton.icon(
+                      key: const ValueKey('add-apparatus-entry'),
+                      icon: const Icon(Icons.library_add, size: 18),
+                      label: const Text('Add apparatus entry'),
+                      onPressed: () => _openApparatusEditor(context, word.$2, word.$3),
+                    ),
+                  ],
                 ),
               ),
             ]),
@@ -2538,6 +2591,138 @@ class _UdTreebankEditorDialogState extends State<_UdTreebankEditorDialog> {
           head: _headCtrl.text,
           relation: _relCtrl.text,
           ner: _nerCtrl.text,
+        )),
+        child: Text(tr('Save')),
+      ),
+    ],
+  );
+}
+
+class _CriticalApparatusEditorDialog extends StatefulWidget {
+  const _CriticalApparatusEditorDialog({
+    required this.lemma,
+    required this.start,
+    required this.end,
+  });
+
+  final String lemma;
+  final int start;
+  final int end;
+
+  @override
+  State<_CriticalApparatusEditorDialog> createState() => _CriticalApparatusEditorDialogState();
+}
+
+class _CriticalApparatusEditorDialogState extends State<_CriticalApparatusEditorDialog> {
+  ApparatusStream _stream = ApparatusStream.criticus;
+  final _bodyCtrl = TextEditingController();
+  final _witsCtrl = TextEditingController();
+  final _sourceCtrl = TextEditingController();
+  final _catCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _bodyCtrl.dispose();
+    _witsCtrl.dispose();
+    _sourceCtrl.dispose();
+    _catCtrl.dispose();
+    super.dispose();
+  }
+
+  static String _streamLabel(ApparatusStream s) => switch (s) {
+    ApparatusStream.criticus => 'Criticus',
+    ApparatusStream.fontium => 'Fontium',
+    ApparatusStream.testimoniorum => 'Testimoniorum',
+    ApparatusStream.commentary => 'Commentary',
+  };
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text('Add apparatus entry · ${widget.lemma} (#${widget.start})'),
+    content: SizedBox(
+      width: 400,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final s in ApparatusStream.values)
+                  ChoiceChip(
+                    key: ValueKey('apparatus-stream-${s.name}'),
+                    label: Text(_streamLabel(s)),
+                    selected: _stream == s,
+                    onSelected: (_) => setState(() => _stream = s),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              key: const ValueKey('apparatus-body-field'),
+              controller: _bodyCtrl,
+              maxLines: 2,
+              decoration: InputDecoration(
+                labelText: switch (_stream) {
+                  ApparatusStream.criticus => 'Variant reading (empty for omission)',
+                  ApparatusStream.fontium => 'Source citation / parallel',
+                  ApparatusStream.testimoniorum => 'Testimonium / indirect witness',
+                  ApparatusStream.commentary => 'Commentary note',
+                },
+                isDense: true,
+              ),
+            ),
+            if (_stream != ApparatusStream.commentary) ...[
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('apparatus-witnesses-field'),
+                controller: _witsCtrl,
+                decoration: InputDecoration(
+                  labelText: _stream == ApparatusStream.criticus
+                      ? 'Witness sigla (e.g. B C)'
+                      : 'Authority / witness (optional)',
+                  isDense: true,
+                ),
+              ),
+            ],
+            if (_stream != ApparatusStream.criticus) ...[
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('apparatus-source-ref-field'),
+                controller: _sourceCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Canonical source ref (e.g. GEN.1.1)',
+                  isDense: true,
+                ),
+              ),
+            ],
+            if (_stream == ApparatusStream.criticus) ...[
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('apparatus-category-field'),
+                controller: _catCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Category (e.g. lexical, orthographic, omission)',
+                  isDense: true,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+      FilledButton(
+        key: const ValueKey('apparatus-save-button'),
+        onPressed: () => Navigator.of(context).pop((
+          stream: _stream,
+          body: _bodyCtrl.text,
+          witnesses: _witsCtrl.text,
+          sourceRef: _sourceCtrl.text,
+          category: _catCtrl.text,
         )),
         child: Text(tr('Save')),
       ),

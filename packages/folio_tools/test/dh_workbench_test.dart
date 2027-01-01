@@ -271,6 +271,79 @@ void main() {
     });
     expect((stemFromGml['witnesses'] as List), hasLength(3));
     expect(stemFromGml['newick'], isNotEmpty);
+
+    // DH-29: Sortable KWIC concordance + dispersion barcode + CSV/TSV export.
+    final kw = await cmd('concordance')(folder, {
+      'text': 'scope:latin-wits',
+      'query': 'deus',
+      'sort': 'left1',
+      'format': 'csv',
+    });
+    expect(kw['total_hits'], greaterThanOrEqualTo(3));
+    expect(kw['output'], contains('pack_id,ref,position,left,node,right'));
+    expect((kw['dispersion'] as List), hasLength(3));
+
+    // DH-31: Vocabulary growth curve + Heaps/Zipf + CSV.
+    final vg = await cmd('vocab-growth')(folder, {
+      'text': 'scope:latin-wits',
+      'steps': 4,
+      'format': 'csv',
+    });
+    expect(vg['total_tokens'], greaterThan(5));
+    expect(vg['output'], contains('tokens,types,hapax'));
+
+    // DH-30: Multi-layer critical apparatus editor persisted to FolderLibrary.
+    final appRes = await cmd('annotate-apparatus')(folder, {
+      'text': 'wit.a',
+      'stream': 'criticus',
+      'body': 'dominus',
+      'witnesses': 'D E',
+      'token': 2,
+    });
+    expect(appRes['persisted'], isTrue);
+    expect(appRes['stream'], 'criticus');
+    final reloadedApp = await folder.open('wit.a');
+    final edAfter = CriticalEdition.fromPack(reloadedApp);
+    expect(edAfter.stream(ApparatusStream.criticus).any((e) => e.body.contains('dominus')), isTrue);
+
+    // DH-32: CorpusGraph node/feature slicing across textometry & concordance.
+    final gInfo = PackInfo(
+      id: 'graph.wit',
+      title: 'Graph Witness',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final gb = PackBuilder(gInfo)
+      ..passage('1.1')
+      ..token('deus')
+      ..token('creavit')
+      ..token('caelum')
+      ..passage('1.2')
+      ..token('rex')
+      ..token('dixit')
+      ..token('verbum');
+    final gBuilder = CorpusGraphBuilder(slotCount: 6);
+    final cNarr = gBuilder.addContiguousNode('clause', 0, 3);
+    final cSpch = gBuilder.addContiguousNode('clause', 3, 6);
+    gBuilder.setNodeFeature('typ', cNarr, 'narrative');
+    gBuilder.setNodeFeature('typ', cSpch, 'speech');
+    gBuilder.writeTo(gb);
+    await folder.store(gb.build());
+
+    final texGraph = await cmd('textometry')(folder, {
+      'text': 'graph.wit',
+      'graph_node': 'clause[typ=narrative]',
+    });
+    expect((texGraph['richness'] as Map)['tokens'], 3);
+    final kwGraph = await cmd('concordance')(folder, {
+      'text': 'graph.wit',
+      'query': 'deus',
+      'graph_node': 'clause[typ=speech]',
+    });
+    expect(kwGraph['total_hits'], 0);
+
     await folder.close();
   });
 }

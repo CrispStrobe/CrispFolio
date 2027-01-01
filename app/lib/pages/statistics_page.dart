@@ -73,6 +73,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _styloByPart = false;
   bool _styloLoading = false;
   StylometryResult? _stylometry;
+  bool _showKwic = false;
+  KwicSortKey _kwicSort = KwicSortKey.right1;
+  late final KwicConcordanceResult? _kwicBase = widget.hits == null
+      ? null
+      : kwicFromHits(_pack, widget.hits!, sortBy: KwicSortKey.document, limit: 120);
+  bool _showWordCloud = false;
+  bool _showVocabGrowth = false;
+  VocabGrowthResult? _vocabGrowth;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
   @override
@@ -183,6 +191,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
       queries,
       segments: 8,
       byPart: _trendsByPart && _parts.length >= 2,
+    );
+  }
+
+  void _computeVocabGrowth() {
+    _vocabGrowth = vocabularyGrowth(
+      Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
+      steps: 20,
     );
   }
 
@@ -380,17 +395,40 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   info: info,
                   onTap: _search,
                 ),
-                if (_metricCollocs.isNotEmpty) ...[
+                if (_metricCollocs.isNotEmpty ||
+                    (_kwicBase != null && _kwicBase.totalHits > 0)) ...[
                   const SizedBox(height: 16),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FilterChip(
-                      label: const Text('Association metrics'),
-                      selected: _showMetricCollocs,
-                      onSelected: (v) => setState(() => _showMetricCollocs = v),
-                    ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      if (_metricCollocs.isNotEmpty)
+                        FilterChip(
+                          label: const Text('Association metrics'),
+                          selected: _showMetricCollocs,
+                          onSelected: (v) => setState(() => _showMetricCollocs = v),
+                        ),
+                      if (_kwicBase != null && _kwicBase.totalHits > 0)
+                        FilterChip(
+                          label: const Text('KWIC & dispersion'),
+                          selected: _showKwic,
+                          onSelected: (v) => setState(() => _showKwic = v),
+                        ),
+                    ],
                   ),
-                  if (_showMetricCollocs) ...[
+                  if (_showKwic && _kwicBase != null) ...[
+                    const SizedBox(height: 12),
+                    _KwicDispersionCard(
+                      baseResult: _kwicBase,
+                      sortKey: _kwicSort,
+                      onSortChanged: (k) => setState(() => _kwicSort = k),
+                      onCopyCsv: (csv) {
+                        unawaited(Clipboard.setData(ClipboardData(text: csv)));
+                        ShelfScope.of(context).notices.say('Copied KWIC concordance CSV');
+                      },
+                    ),
+                  ],
+                  if (_showMetricCollocs && _metricCollocs.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     _Heading(
                       'Collocation association metrics',
@@ -633,6 +671,19 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           }
                         },
                       ),
+                    FilterChip(
+                      label: const Text('Word cloud'),
+                      selected: _showWordCloud,
+                      onSelected: (v) => setState(() => _showWordCloud = v),
+                    ),
+                    FilterChip(
+                      label: const Text('Vocabulary growth'),
+                      selected: _showVocabGrowth,
+                      onSelected: (v) => setState(() {
+                        _showVocabGrowth = v;
+                        if (v) _computeVocabGrowth();
+                      }),
+                    ),
                   ],
                 ),
                 if (_showTrends) ...[
@@ -660,6 +711,20 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_showStylometry) ...[
                   const SizedBox(height: 12),
                   _buildStylometryCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showWordCloud && _frequent.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  _WordCloudCard(words: _frequent.take(36).toList(), info: info, onTap: _search),
+                ],
+                if (_showVocabGrowth && _vocabGrowth != null) ...[
+                  const SizedBox(height: 12),
+                  _VocabGrowthCard(
+                    result: _vocabGrowth!,
+                    onCopyCsv: (csv) {
+                      unawaited(Clipboard.setData(ClipboardData(text: csv)));
+                      ShelfScope.of(context).notices.say('Copied vocabulary growth CSV');
+                    },
+                  ),
                 ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
@@ -1397,4 +1462,421 @@ class _WordTrendsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WordTrendsPainter old) => old.result != result;
+}
+
+class _KwicDispersionCard extends StatelessWidget {
+  const _KwicDispersionCard({
+    required this.baseResult,
+    required this.sortKey,
+    required this.onSortChanged,
+    required this.onCopyCsv,
+  });
+
+  final KwicConcordanceResult baseResult;
+  final KwicSortKey sortKey;
+  final ValueChanged<KwicSortKey> onSortChanged;
+  final ValueChanged<String> onCopyCsv;
+
+  static const _sortChoices = [
+    (KwicSortKey.left2, 'L2'),
+    (KwicSortKey.left1, 'L1'),
+    (KwicSortKey.node, 'Node'),
+    (KwicSortKey.right1, 'R1'),
+    (KwicSortKey.right2, 'R2'),
+    (KwicSortKey.document, 'Ref'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final sorted = baseResult.sortedBy(sortKey);
+    final disp = sorted.dispersion.firstOrNull;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'KWIC concordance & dispersion (${sorted.totalHits} hits)',
+                  style: theme.textTheme.titleSmall,
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: const Text('Copy KWIC CSV'),
+                  onPressed: () => onCopyCsv(sorted.toCsv()),
+                ),
+              ],
+            ),
+            if (disp != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Dispersion plot · Juilland D ${disp.juillandD.toStringAsFixed(2)} · '
+                'Gries DP ${disp.griesDp.toStringAsFixed(2)}',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 36,
+                child: CustomPaint(
+                  painter: _DispersionBarcodePainter(
+                    positions: disp.positions,
+                    tickColor: colors.primary,
+                    trackColor: colors.surfaceContainerHighest,
+                    borderColor: colors.outlineVariant,
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final (key, label) in _sortChoices)
+                  ChoiceChip(
+                    label: Text('Sort $label'),
+                    selected: sortKey == key,
+                    onSelected: (_) => onSortChanged(key),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            for (final line in sorted.lines.take(30))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    SizedBox(
+                      width: 68,
+                      child: Text(
+                        line.ref,
+                        style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        line.leftText,
+                        textAlign: TextAlign.end,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Text(
+                        line.nodeText,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        line.rightText,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DispersionBarcodePainter extends CustomPainter {
+  const _DispersionBarcodePainter({
+    required this.positions,
+    required this.tickColor,
+    required this.trackColor,
+    required this.borderColor,
+  });
+
+  final List<double> positions;
+  final Color tickColor;
+  final Color trackColor;
+  final Color borderColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6));
+    canvas.drawRRect(rect, Paint()..color = trackColor);
+    canvas.drawRRect(
+      rect,
+      Paint()
+        ..color = borderColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+    final tickPaint = Paint()
+      ..color = tickColor
+      ..strokeWidth = 2.0;
+    const pad = 4.0;
+    final w = math.max(1.0, size.width - pad * 2);
+    for (final p in positions) {
+      final x = pad + p.clamp(0.0, 1.0) * w;
+      canvas.drawLine(Offset(x, 4), Offset(x, size.height - 4), tickPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DispersionBarcodePainter old) =>
+      old.positions != positions || old.tickColor != tickColor;
+}
+
+class _WordCloudCard extends StatelessWidget {
+  const _WordCloudCard({required this.words, required this.info, required this.onTap});
+
+  final List<WordCount> words;
+  final PackInfo info;
+  final void Function(String word) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final counts = [for (final w in words) w.count];
+    final maxC = counts.isEmpty ? 1 : counts.reduce(math.max);
+    final minC = counts.isEmpty ? 1 : counts.reduce(math.min);
+    final logMin = math.log(math.max(1, minC));
+    final logMax = math.log(math.max(1, maxC));
+    final span = math.max(1e-6, logMax - logMin);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Word cloud (top ${words.length} terms)', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 4),
+            Text('Tap any term to search it in context.', style: theme.textTheme.bodySmall),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 10,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (var i = 0; i < words.length; i++)
+                  Builder(
+                    builder: (context) {
+                      final w = words[i];
+                      final norm = maxC == minC
+                          ? 0.5
+                          : ((math.log(math.max(1, w.count)) - logMin) / span).clamp(0.0, 1.0);
+                      final fontSize = 13.0 + norm * 15.0;
+                      final color = norm > 0.66
+                          ? colors.primary
+                          : norm > 0.33
+                          ? colors.secondary
+                          : colors.onSurfaceVariant;
+                      return Tooltip(
+                        message: '${w.word}: ${w.count}',
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(6),
+                          onTap: () => onTap(w.word),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                            child: Text(
+                              w.word,
+                              style: readingStyle(context, info.language, fontSize).copyWith(
+                                color: color,
+                                fontWeight: norm > 0.5 ? FontWeight.w600 : FontWeight.w400,
+                                height: 1.2,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VocabGrowthCard extends StatelessWidget {
+  const _VocabGrowthCard({required this.result, required this.onCopyCsv});
+
+  final VocabGrowthResult result;
+  final ValueChanged<String> onCopyCsv;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('Vocabulary growth curve (Heaps / Zipf)', style: theme.textTheme.titleSmall),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: const Text('Copy CSV'),
+                  onPressed: () => onCopyCsv(result.toCsv()),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'N=${grouped(result.totalTokens)} · V=${grouped(result.totalTypes)} · '
+              'V₁=${grouped(result.totalHapax)} · '
+              'Heaps K=${result.heapsK.toStringAsFixed(2)}, β=${result.heapsBeta.toStringAsFixed(3)} · '
+              'Zipf α=${result.zipfAlpha.toStringAsFixed(3)}',
+              style: theme.textTheme.bodySmall,
+            ),
+            if (result.points.length >= 2) ...[
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 180,
+                child: CustomPaint(
+                  painter: _VocabGrowthPainter(
+                    result: result,
+                    typesColor: colors.primary,
+                    hapaxColor: colors.tertiary,
+                    axisColor: colors.outlineVariant,
+                    textColor: colors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 14,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(width: 10, height: 10, color: colors.primary),
+                      const SizedBox(width: 4),
+                      Text('Types V(N)', style: theme.textTheme.labelSmall),
+                    ],
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(width: 10, height: 10, color: colors.tertiary),
+                      const SizedBox(width: 4),
+                      Text('Hapax V₁(N)', style: theme.textTheme.labelSmall),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VocabGrowthPainter extends CustomPainter {
+  const _VocabGrowthPainter({
+    required this.result,
+    required this.typesColor,
+    required this.hapaxColor,
+    required this.axisColor,
+    required this.textColor,
+  });
+
+  final VocabGrowthResult result;
+  final Color typesColor;
+  final Color hapaxColor;
+  final Color axisColor;
+  final Color textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pts = result.points;
+    if (pts.length < 2) return;
+    const leftPad = 36.0;
+    const rightPad = 12.0;
+    const topPad = 10.0;
+    const bottomPad = 24.0;
+    final plotW = math.max(1.0, size.width - leftPad - rightPad);
+    final plotH = math.max(1.0, size.height - topPad - bottomPad);
+
+    final axisPaint = Paint()
+      ..color = axisColor
+      ..strokeWidth = 1;
+    canvas.drawLine(
+      Offset(leftPad, topPad + plotH),
+      Offset(leftPad + plotW, topPad + plotH),
+      axisPaint,
+    );
+    canvas.drawLine(Offset(leftPad, topPad), Offset(leftPad, topPad + plotH), axisPaint);
+
+    final maxX = math.max(1, result.totalTokens).toDouble();
+    final maxY = math.max(1, result.totalTypes).toDouble();
+    double xAt(int n) => leftPad + (n / maxX) * plotW;
+    double yAt(int v) => topPad + plotH - (v / maxY) * plotH;
+
+    final maxTp = TextPainter(
+      text: TextSpan(
+        text: '${result.totalTypes}',
+        style: TextStyle(color: textColor, fontSize: 10),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    maxTp.paint(canvas, Offset(2, topPad - 4));
+
+    final endTp = TextPainter(
+      text: TextSpan(
+        text: 'N=${result.totalTokens}',
+        style: TextStyle(color: textColor, fontSize: 10),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    endTp.paint(canvas, Offset(leftPad + plotW - endTp.width, topPad + plotH + 4));
+
+    void drawSeries(List<Offset> offsets, Color color) {
+      final line = Paint()
+        ..color = color
+        ..strokeWidth = 2.0
+        ..style = PaintingStyle.stroke;
+      final dot = Paint()..color = color;
+      final path = Path();
+      for (var i = 0; i < offsets.length; i++) {
+        if (i == 0) {
+          path.moveTo(offsets[i].dx, offsets[i].dy);
+        } else {
+          path.lineTo(offsets[i].dx, offsets[i].dy);
+        }
+        canvas.drawCircle(offsets[i], 2.5, dot);
+      }
+      canvas.drawPath(path, line);
+    }
+
+    drawSeries([for (final p in pts) Offset(xAt(p.tokens), yAt(p.types))], typesColor);
+    drawSeries([for (final p in pts) Offset(xAt(p.tokens), yAt(p.hapax))], hapaxColor);
+  }
+
+  @override
+  bool shouldRepaint(covariant _VocabGrowthPainter old) => old.result != result;
 }

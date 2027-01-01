@@ -276,4 +276,95 @@ void main() {
     final classic = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.classic);
     expect(classic.nearestFor('authA_1').first.sample, 'authA_2');
   });
+
+  test('kwicConcordance sorts by L1/R1/node and emits dispersion barcode & CSV (DH-29)', () {
+    final kwic = kwicConcordance(
+      [pack],
+      Query.parse('deus'),
+      window: 3,
+      sortBy: KwicSortKey.right1,
+    );
+    expect(kwic.totalHits, greaterThanOrEqualTo(2));
+    expect(kwic.lines, hasLength(kwic.totalHits));
+    expect(kwic.dispersion, hasLength(1));
+    expect(kwic.dispersion.first.positions, hasLength(kwic.totalHits));
+    expect(kwic.dispersion.first.asciiBarcode(width: 16), startsWith('['));
+    expect(kwic.toCsv(), contains('pack_id,ref,position,left,node,right'));
+    expect(kwic.toTsv(), contains('pack_id\tref\tposition\tleft\tnode\tright'));
+
+    // Re-sorting by L1 vs R1 preserves all hits and orders by context keys.
+    final byL1 = kwic.sortedBy(KwicSortKey.left1);
+    expect(byL1.lines, hasLength(kwic.lines.length));
+    for (var i = 1; i < byL1.lines.length; i++) {
+      final prev = byL1.lines[i - 1].leftSortKeys.firstOrNull ?? '';
+      final curr = byL1.lines[i].leftSortKeys.firstOrNull ?? '';
+      expect(prev.compareTo(curr), lessThanOrEqualTo(0));
+    }
+  });
+
+  test('vocabularyGrowth computes V(N), V1(N), Heaps beta, Zipf alpha and CSV (DH-31)', () {
+    final vg = vocabularyGrowth(Subcorpus.ofPacks('all', [pack]), steps: 5);
+    expect(vg.totalTokens, greaterThan(5));
+    expect(vg.totalTypes, greaterThan(2));
+    expect(vg.points, isNotEmpty);
+    expect(vg.points.last.tokens, vg.totalTokens);
+    expect(vg.points.last.types, vg.totalTypes);
+    expect(vg.heapsK, greaterThan(0));
+    expect(vg.heapsBeta, greaterThanOrEqualTo(0));
+    expect(vg.zipfAlpha, greaterThanOrEqualTo(0));
+    expect(vg.toCsv(), contains('tokens,types,hapax'));
+  });
+
+  test('SubcorpusSlice slices CorpusGraph packs by node type and feature predicates (DH-32)', () {
+    final gInfo = PackInfo(
+      id: 'graph.dh',
+      title: 'Graph Subcorpus Test',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final gb = PackBuilder(gInfo)
+      ..passage('1.1')
+      ..token('deus')
+      ..token('creavit')
+      ..token('caelum')
+      ..passage('1.2')
+      ..token('rex')
+      ..token('dixit')
+      ..token('verbum');
+    final graphBuilder = CorpusGraphBuilder(slotCount: 6);
+    final c1 = graphBuilder.addContiguousNode('clause', 0, 3);
+    final c2 = graphBuilder.addContiguousNode('clause', 3, 6);
+    graphBuilder.setNodeFeature('typ', c1, 'narrative');
+    graphBuilder.setNodeFeature('typ', c2, 'speech');
+    graphBuilder.writeTo(gb);
+    final gPack = Pack.open(gb.build());
+
+    final narrative = Subcorpus.ofPacks('narr', [gPack], graphNode: 'clause[typ=narrative]');
+    expect(narrative.slices.single.tokens(), [0, 1, 2]);
+    final nonNarrative = Subcorpus.ofPacks('non', [gPack], graphNode: '-clause[typ=narrative]');
+    expect(nonNarrative.slices.single.tokens(), [3, 4, 5]);
+
+    final rich = lexicalRichness(narrative);
+    expect(rich.tokens, 3);
+    expect(rich.types, 3);
+
+    final ng = corpusNgrams([gPack], n: 2, minFreq: 1, graphNode: 'clause[typ=speech]');
+    expect(ng.entries.any((e) => e.ngram.contains('rex')), isTrue);
+    expect(ng.entries.any((e) => e.ngram.contains('deus')), isFalse);
+
+    final kwicSpeech = kwicConcordance(
+      [gPack],
+      Query.parse('deus'),
+      graphNode: 'clause[typ=speech]',
+    );
+    expect(kwicSpeech.totalHits, 0);
+    final kwicNarr = kwicConcordance(
+      [gPack],
+      Query.parse('deus'),
+      graphNode: 'clause[typ=narrative]',
+    );
+    expect(kwicNarr.totalHits, 1);
+  });
 }

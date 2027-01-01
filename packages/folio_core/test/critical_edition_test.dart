@@ -149,4 +149,77 @@ void main() {
     expect(graph.toDot(), contains('digraph CitationNetwork'));
     expect(graph.toCsv(), contains('source,target,kind,weight,sample_refs'));
   });
+
+  test('updatePackWithApparatus persists all 4 streams into CriticalEdition (DH-30)', () {
+    final info = PackInfo(
+      id: 'cte.edit',
+      title: 'CTE Interactive Edit',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final b = PackBuilder(info)
+      ..passage('1.1')
+      ..token('In')
+      ..token('principio')
+      ..token('creavit')
+      ..token('Deus');
+    var pack = Pack.open(b.build());
+
+    pack = Pack.open(
+      updatePackWithApparatus(
+        pack,
+        stream: ApparatusStream.criticus,
+        start: 2,
+        end: 3,
+        text: 'fecit',
+        witnesses: 'B C',
+        category: 'lexical',
+      ).build(),
+    );
+    pack = Pack.open(
+      updatePackWithApparatus(
+        pack,
+        stream: ApparatusStream.fontium,
+        start: 0,
+        end: 2,
+        text: 'Gen 1:1',
+        sourceRef: 'GEN.1.1',
+      ).build(),
+    );
+    pack = Pack.open(
+      updatePackWithApparatus(
+        pack,
+        stream: ApparatusStream.testimoniorum,
+        start: 0,
+        end: 4,
+        text: 'Aug. Conf. XI.3',
+        witnesses: 'Aug.',
+      ).build(),
+    );
+    pack = Pack.open(
+      updatePackWithApparatus(
+        pack,
+        stream: ApparatusStream.commentary,
+        start: 3,
+        end: 4,
+        text: 'Subject in emphatic final position.',
+      ).build(),
+    );
+
+    final ed = CriticalEdition.fromPack(pack);
+    expect(ed.stream(ApparatusStream.criticus).any((e) => e.body.contains('fecit')), isTrue);
+    expect(ed.stream(ApparatusStream.fontium).any((e) => e.body.contains('Gen 1:1')), isTrue);
+    expect(
+      ed.stream(ApparatusStream.testimoniorum).any((e) => e.body.contains('Aug. Conf. XI.3')),
+      isTrue,
+    );
+    expect(
+      ed.stream(ApparatusStream.commentary).any((e) => e.body.contains('emphatic final')),
+      isTrue,
+    );
+    expect(exportReledmacCritical(ed), contains(r'\Afootnote'));
+    expect(exportReledmacCritical(ed), contains(r'\Dfootnote'));
+  });
 }

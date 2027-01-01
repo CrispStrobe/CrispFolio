@@ -551,4 +551,82 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('DH-29: StatisticsPage renders sortable KWIC concordance and dispersion barcode', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('kwic-ui', 'KWIC Sermon', const [
+        ('1.1', ['in', 'principio', 'deus', 'creavit', 'caelum']),
+        ('2.1', ['et', 'dixit', 'deus', 'fiat', 'lux']),
+      ]),
+    ]);
+    final pack = await shelf.open('kwic-ui');
+    final hits = Query.parse('deus').run(pack);
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack, query: 'deus', hits: hits));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'KWIC & dispersion'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('KWIC concordance & dispersion (2 hits)'), findsOneWidget);
+    expect(find.text('Copy KWIC CSV'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Sort L1'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Dispersion plot'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-31: StatisticsPage renders Word cloud and Vocabulary growth curve', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('vg-ui', 'Growth Text', const [
+        ('1.1', ['in', 'principio', 'deus', 'creavit', 'caelum', 'et', 'terram', 'deus']),
+        ('2.1', ['lux', 'in', 'tenebris', 'lucet', 'et', 'verbum', 'erat', 'apud', 'deus']),
+      ]),
+    ]);
+    final pack = await shelf.open('vg-ui');
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Word cloud'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Word cloud (top'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Vocabulary growth'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vocabulary growth curve (Heaps / Zipf)'), findsOneWidget);
+    expect(find.textContaining('Heaps K='), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-30: WordDetails Add apparatus entry dialog persists to Shelf', (tester) async {
+    final shelf = await shelfWith([
+      _richLatinPack('app-ui', 'Apparatus Text', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('app-ui');
+    await _pumpPage(
+      tester,
+      shelf,
+      Scaffold(
+        body: DetailView(detail: Detail.word(pack, 0), onSearch: (_) {}),
+      ),
+    );
+
+    final addBtn = find.byKey(const ValueKey('add-apparatus-entry'));
+    await tester.ensureVisible(addBtn);
+    await tester.tap(addBtn);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const ValueKey('apparatus-body-field')), 'fecit');
+    await tester.enterText(find.byKey(const ValueKey('apparatus-witnesses-field')), 'B C');
+    await tester.tap(find.byKey(const ValueKey('apparatus-save-button')));
+    await tester.pumpAndSettle();
+
+    final reloaded = await shelf.open('app-ui');
+    final ed = CriticalEdition.fromPack(reloaded);
+    expect(ed.stream(ApparatusStream.criticus).any((e) => e.body.contains('fecit')), isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }
