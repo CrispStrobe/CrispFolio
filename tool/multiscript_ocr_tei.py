@@ -104,6 +104,36 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "zenker-1866": OcrLexiconSpec(
+        kind="zenker-1866",
+        pack_id="zenker-1866-ocr",
+        title="Zenker Türkisch-arabisch-persisches Handwörterbuch · 2 vols. (1866–1876, column OCR candidates)",
+        lang="fa",
+        item_id="bub_gb_6wxFAAAAYAAJ+bub_gb_lw1FAAAAYAAJ",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Julius Theodor Zenker, Türkisch-arabisch-persisches Handwörterbuch / Dictionnaire "
+            "turc-arabe-persan (Leipzig: Wilhelm Engelmann, 1866–1876, Vols. I–II). Internet "
+            "Archive items bub_gb_6wxFAAAAYAAJ (Vol. I) and bub_gb_lw1FAAAAYAAJ (Vol. II), both "
+            "Public Domain Mark 1.0. 3-column Tesseract fas+deu+fra OCR candidate extraction by "
+            "CrispFolio, marked needs_review."
+        ),
+    ),
+    "vullers-1855": OcrLexiconSpec(
+        kind="vullers-1855",
+        pack_id="vullers-1855-ocr",
+        title="Vullers Lexicon Persico-Latinum Etymologicum · Vol. I (آ–د) & 1867 Verbal Roots Supplement (column OCR candidates)",
+        lang="fa",
+        item_id="bub_gb_jJQA79bq2EEC+verborumlinguaep00vull",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Johann August Vullers, Lexicon Persico-Latinum Etymologicum, Vol. I (Bonn: Adolph "
+            "Marcus, 1855; IA bub_gb_jJQA79bq2EEC, Public Domain Mark 1.0) and Supplementum: "
+            "Verborum linguae persicae radices (Bonn 1867; IA verborumlinguaep00vull, Library of "
+            "Congress: unaware of copyright restrictions). 2-column Tesseract fas+lat OCR candidate "
+            "extraction by CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -510,12 +540,189 @@ def parse_wahrmund_1887_ar_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+def _iter_vol_column_lines(pages: list[dict]):
+    for rec in pages:
+        vol = str(rec.get("volume", "1") or "1")
+        page_num = int(rec["page"])
+        for col in rec.get("columns", []):
+            col_num = int(col.get("column", 1))
+            for line_idx, raw in enumerate(col.get("lines", []), 1):
+                s = _clean(raw)
+                if s:
+                    yield vol, page_num, col_num, line_idx, s
+
+
+_PERSIAN_ARABIC_STOP = _ARABIC_STOP_TOKENS | {
+    "از", "در", "به", "با", "که", "را", "یا", "بر", "تا", "آن", "این", "است", "شد", "بود",
+}
+
+
+def _is_persian_arabic_letter(ch: str) -> bool:
+    return ("\u0621" <= ch <= "\u064A") or ch in "\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC"
+
+
+def _pick_edge_persian_headword(line: str) -> tuple[str, str] | None:
+    """Return `(normalized_persian_lemma, printed_token)` when a Persian/Ottoman/Arabic
+    headword sits at the start or end of a mixed BiDi OCR line."""
+    tokens = [t for t in _PERSIAN_ARABIC_SEQ.findall(line) if len(_normalize_persian(t)) >= 2]
+    if not tokens:
+        return None
+    left = line.lstrip(" \t([«\"'0-9.°٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹+*-•|")
+    right = line.rstrip(" \t)]»\"'.,;:!?+*-•|")
+    chosen: str | None = None
+    if left and _is_persian_arabic_letter(left[0]):
+        chosen = tokens[0]
+    elif right and _is_persian_arabic_letter(right[-1]):
+        chosen = tokens[-1]
+    else:
+        return None
+    norm = _normalize_persian(chosen)
+    if len(norm) < 2 or norm in _PERSIAN_ARABIC_STOP:
+        return None
+    return norm, chosen
+
+
+def _extract_zenker_senses(body: str, *, max_senses: int = 12) -> list[dict[str, str]]:
+    """Split Zenker's bilingual French `|` German entries and `;`/numbered senses."""
+    raw_parts = re.split(r"\s*(?:\||;|\b[2-9]\.\s+)\s*", body)
+    parts = [p.strip(" ,;:|") for p in raw_parts if len(re.findall(r"[A-Za-zÄÖÜäöüßÀ-ÿ]", p)) >= 3]
+    if len(parts) <= 1:
+        return [{"n": "1", "text": body}]
+    if len(parts) > max_senses:
+        parts = parts[: max_senses - 1] + ["; ".join(parts[max_senses - 1 :])]
+    return [{"n": str(i), "text": p} for i, p in enumerate(parts, 1)]
+
+
+def _extract_vullers_senses(body: str, *, max_senses: int = 12) -> list[dict[str, str]]:
+    """Split Vullers' numbered Latin senses `2)`, `3)`, `4)` or fallback `;` glosses."""
+    numbered = re.split(r"(?<!\d)(?=[2-9]\)\s+)", body)
+    if len(numbered) >= 2:
+        senses: list[dict[str, str]] = []
+        for idx, chunk in enumerate(numbered, 1):
+            c = chunk.strip(" ;,")
+            if len(c) < 3:
+                continue
+            m = re.match(r"^([2-9])\)\s+(.*)$", c)
+            if m:
+                senses.append({"n": m.group(1), "text": m.group(2).strip()})
+            else:
+                senses.append({"n": str(idx), "text": c})
+        if len(senses) >= 2:
+            if len(senses) > max_senses:
+                tail = "; ".join(s["text"] for s in senses[max_senses - 1 :])
+                senses = senses[: max_senses - 1] + [{"n": str(max_senses), "text": tail}]
+            return senses
+    return _split_semicolon_senses(body, max_senses=max_senses)
+
+
+def parse_zenker_1866_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for vol, page, col, lno, s in _iter_vol_column_lines(pages):
+        if (vol == "1" and page < 12) or (vol == "2" and page < 6):
+            continue
+        if re.fullmatch(r"[\d\s.\-–—|]+", s):
+            continue
+        picked = _pick_edge_persian_headword(s)
+        latin_count = len(re.findall(r"[A-Za-zÄÖÜäöüßÀ-ÿ]", s))
+        if picked is not None and latin_count >= 3:
+            norm, printed = picked
+            current = {
+                "id": f"zenker-v{vol}-p{page}-c{col}-l{lno}",
+                "volume": vol,
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 30:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-zÄÖÜäöüßÀ-ÿ]", body)) < 5:
+            continue
+        lead = body[:110]
+        if re.search(r"\b(?:Vb\.?|Partic\.?|Inf\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:Sbst\.?|Subst\.?|Pl\.|Fem\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\b(?:Adj\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:Adv\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:Präp\.?|Praep\.?|Conj\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "prep"
+        e["body"] = body
+        e["senses"] = _extract_zenker_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+def parse_vullers_1855_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for vol, page, col, lno, s in _iter_vol_column_lines(pages):
+        if (vol == "1" and page < 14) or (vol == "suppl" and page < 15):
+            continue
+        if re.fullmatch(r"[\d\s.\-–—|]+", s):
+            continue
+        picked = _pick_edge_persian_headword(s)
+        latin_count = len(re.findall(r"[A-Za-z]", s))
+        if picked is not None and latin_count >= 4:
+            norm, printed = picked
+            current = {
+                "id": f"vullers-v{vol}-p{page}-c{col}-l{lno}",
+                "volume": vol,
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 35:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100]
+        if e.get("volume") == "suppl" or re.search(r"\b(?:v\.|verb\.|Verb\.|inf\.|part\.)(?=\s|,|;|$)", lead) or e["headword"].endswith(("دن", "تن")):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:n\.\s*[cp]\.|subst\.|s\.\s*[mf]\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\b(?:adj\.|Adj\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|Adv\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:praep\.|Praep\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "prep"
+        e["body"] = body
+        e["senses"] = _extract_vullers_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
     "wahrmund-1870": parse_wahrmund_1870_ocr,
     "freytag-1837": parse_freytag_1837_ocr,
     "wahrmund-1887-ar": parse_wahrmund_1887_ar_ocr,
+    "zenker-1866": parse_zenker_1866_ocr,
+    "vullers-1855": parse_vullers_1855_ocr,
 }
 
 
@@ -527,7 +734,7 @@ def load_pages_jsonl(path: Path) -> list[dict]:
             s = line.strip()
             if s:
                 pages.append(json.loads(s))
-    pages.sort(key=lambda r: int(r["page"]))
+    pages.sort(key=lambda r: (int(r.get("volume_order", 1)), int(r["page"])))
     return pages
 
 
@@ -557,8 +764,9 @@ def write_ocr_tei(
         for e in entries:
             printed = e.get("printed_headword", e["headword"])
             label_attr = printed if printed != e["headword"] else e["id"]
+            vol_prefix = f"vol. {e['volume']} " if e.get("volume") else ""
             note = (
-                f"{spec.kind} ({spec.item_id}), p. {e['page']} col. {e['column']} line {e['line']}, "
+                f"{spec.kind} ({spec.item_id}), {vol_prefix}p. {e['page']} col. {e['column']} line {e['line']}, "
                 f"printed headword {printed}, needs_review"
             )
             variant_orth = (
