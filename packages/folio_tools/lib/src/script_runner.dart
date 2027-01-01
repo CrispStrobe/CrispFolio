@@ -275,6 +275,10 @@ class FolioScriptSession {
     }
 
     final result = await command(library, args);
+    if (command.name == 'research' && result['selected'] is String) {
+      final tables = result['tables'] as Json;
+      return (tables[result['selected']], command.show(result));
+    }
     return (result, command.show(result));
   }
 
@@ -439,6 +443,10 @@ class FolioScriptSession {
       final ref = (r['ref'] as String?) ?? (r['sample_ref'] as String?);
       if (textId != null && ref != null) {
         addLink(textId, ref, '$textId $ref');
+      }
+      for (final role in ['source', 'target']) {
+        final id = r['${role}_id'], at = r['${role}_ref'];
+        if (id is String && at is String) addLink(id, at, '$id $at');
       }
       if (r['source'] is Map) {
         final s = (r['source'] as Map).cast<String, Object?>();

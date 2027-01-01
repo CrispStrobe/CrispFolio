@@ -13,6 +13,7 @@ import '../words/words.dart';
 import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reader_page.dart';
+import 'research_page.dart';
 import 'reuse_page.dart';
 import 'search_page.dart';
 import 'word_sketch_page.dart';
@@ -406,6 +407,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final info = _pack.info, hits = widget.hits;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    void openResearch() {
+      final page = ResearchPage(pack: _pack, query: widget.query, structure: _structureTag);
+      unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)));
+    }
+
     final others = _othersFor(ShelfScope.of(context).items);
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     final maxRate = hits != null && _spread.isNotEmpty
@@ -415,6 +422,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
+          if (!compact)
+            IconButton(
+              tooltip: 'Research recipes',
+              icon: const Icon(Icons.science_outlined),
+              onPressed: openResearch,
+            ),
           IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -470,6 +483,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
+              if (compact)
+                TextButton(onPressed: openResearch, child: const Text('Research recipes')),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),

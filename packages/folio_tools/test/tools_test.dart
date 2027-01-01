@@ -1303,6 +1303,7 @@ void main() {
       'stylometry': {'text': 'gnt', 'by_part': 'yes', 'mfw': 10},
       'concordance': {'text': 'gnt', 'query': 'λόγος', 'sort': 'right1'},
       'vocab-growth': {'text': 'gnt', 'steps': 4},
+      'research': {'recipe': '{"version":1,"text":"gnt","steps":[{"op":"coverage"}]}'},
       'reuse': {'text': 'gnt'},
       'citation-graph': {'text': 'gnt'},
       'collate-multi': {'text': 'gnt,gnt'},

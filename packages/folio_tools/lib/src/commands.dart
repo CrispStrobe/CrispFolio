@@ -53,12 +53,15 @@ import 'meaning.dart';
 import 'models.dart';
 import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
+import 'research_semantic.dart';
 import 'services.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
 
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
+part 'commands/research.dart';
+part 'commands/research_methods.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
 part 'commands/arabic_clauses.dart';
@@ -202,6 +205,7 @@ const _markModelParam = Param(
 
 final List<Command> commands = [
   ..._textCommands,
+  researchCommand,
   ..._studyCommands,
   ..._inspectionCommands,
   ..._learningCommands,

@@ -230,6 +230,24 @@ const frenchTitles = {
       'Brève introduction à l’étude de la théologie · 1819 · Transcription diplomatique',
   'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern':
       'Tübingen, Heinrich Laupp, 1819 · Harvard et Berne',
+  'Dux neutrorum': 'Dux neutrorum',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.':
+        'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.':
+        'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.':
+        'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.',
+  if (!storeBuild) 'Paris, Josse Bade, 1520. BnF, A-588.': 'Paris, Josse Bade, 1520. BnF, A-588.',
+  'Munich, Clm 7936 b': 'Munich, Clm 7936 b',
+  'Sorbonne MS 601': 'Sorbonne MS 601',
+  if (!storeBuild) 'Saint-Omer, Ms. 0608': 'Saint-Omer, Ms. 0608',
+  'Graz, MS II 482': 'Graz, MS II 482',
+  if (!storeBuild) 'Oxford, MS. Bodl. 437': 'Oxford, MS. Bodl. 437',
+  'I.30 §2, image-checked apparatus sample': 'I.30 §2, échantillon d’apparat vérifié sur image',
+  if (!storeBuild) 'Cambridge, Trinity College, O.8.37': 'Cambridge, Trinity College, O.8.37',
   'Lane’s Arabic–English Lexicon': 'Dictionnaire arabe-anglais de Lane',
   'Alpheios TEI edition, articles by headword': 'Édition TEI d’Alpheios, articles par entrée',
   'al-Qāmūs al-muḥīṭ · القاموس المحيط': 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
