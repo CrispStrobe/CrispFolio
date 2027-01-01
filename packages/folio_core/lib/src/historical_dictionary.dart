@@ -1303,6 +1303,80 @@ String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citati
   return out.toString();
 }
 
+/// Exports matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as formula-safe UTF-8 TSV (`SCH-08`).
+String exportHistoricalDictionaryEntriesTsv(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer(
+    'dictionary_id\tedition\tlemma\theadword\tlanguage\tpos\tref\tsense_id\tstatus\tdefinition\tlicence\n',
+  );
+  for (final e in entries) {
+    if (e.senses.isEmpty) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          '',
+          '',
+          _dictTsvCell(e.excerpt),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+      continue;
+    }
+    for (final s in e.senses) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          _dictTsvCell(s.id),
+          _dictTsvCell(s.status.name),
+          _dictTsvCell(s.definition),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+    }
+  }
+  return out.toString();
+}
+
+/// Formats matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as Markdown (`SCH-08`).
+String exportHistoricalDictionaryEntriesMarkdown(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer()
+    ..writeln('# Historical Dictionary Entries (${entries.length})')
+    ..writeln();
+  if (entries.isEmpty) {
+    out.writeln('_No matching historical dictionary entries._');
+    return out.toString();
+  }
+  for (final e in entries) {
+    final posPart = e.partOfSpeech.isEmpty ? '' : ' · *${_dictMdCell(e.partOfSpeech)}*';
+    out.writeln(
+      '## ${_dictMdCell(e.headword)} (`${_dictMdCell(e.dictionaryId)}` · ${_dictMdCell(e.edition)})$posPart',
+    );
+    out.writeln();
+    for (final s in e.senses) {
+      final def = _dictMdCell(s.definition);
+      final prefix = hasLeadingSenseMarker(def) ? '' : '**${_dictMdCell(s.id)}.** ';
+      out.writeln('- $prefix$def _(${s.status.name})_');
+    }
+    out.writeln();
+    out.writeln('_Licence: `${_dictMdCell(e.licence)}` · ${_dictMdCell(e.attribution)}_');
+    out.writeln();
+  }
+  return out.toString();
+}
+
 /// Normalizes heterogeneous dictionary POS/morph tags (WORDS `V`/`N`/`ADJ`,
 /// WordNet `v`/`n`/`a`/`s`/`r`, STEPBible `V-PAI-3S`/`N-NSM`, HebrewStrong
 /// `n-m`/`v`, Wiktionary `Substantiv`/`Adjektiv`/`verbe`, etc.) to canonical

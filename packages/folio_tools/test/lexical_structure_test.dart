@@ -660,4 +660,47 @@ void main() {
       }
     },
   );
+
+  test(
+    'historical-dict respects --language across installed packs and exports matched entries in TSV and Markdown',
+    () async {
+      const latinTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="la1"><form><orth xml:lang="la">ratio</orth></form>
+          <gramGrp><pos>noun</pos></gramGrp>
+          <sense n="1"><def>reckoning, account</def></sense>
+          <sense n="2"><def>reason, faculty of thought</def></sense>
+        </entry></body></text></TEI>''';
+      const greekTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="gr1"><form><orth xml:lang="grc">ratio</orth></form>
+          <sense n="1"><def>transliterated entry</def></sense>
+        </entry></body></text></TEI>''';
+      final laPack = Pack.open(
+        importTeiDictionary(latinTei, _info('lewis-short', 'la', 'lexicon')).pack.build(),
+      );
+      final grPack = Pack.open(
+        importTeiDictionary(greekTei, _info('lsj', 'grc', 'lexicon')).pack.build(),
+      );
+      final lib = MemoryLibrary([laPack, grPack]);
+      final hd = commands.singleWhere((c) => c.name == 'historical-dict');
+
+      final filtered = await hd(lib, {'query': 'ratio', 'language': 'la'});
+      final entries = (filtered['entries'] as List).cast<Json>();
+      expect(entries, hasLength(1));
+      expect(entries.single['dictionaryId'], 'lewis-short');
+      expect(entries.single['partOfSpeech'], 'noun');
+
+      final tsvRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'tsv'});
+      final tsv = hd.show(tsvRes);
+      expect(tsv, startsWith('dictionary_id\tedition\tlemma\theadword\t'));
+      expect(tsv, contains('lewis-short\t'));
+      expect(tsv, contains('reckoning, account'));
+      expect(tsv, contains('reason, faculty of thought'));
+
+      final mdRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'markdown'});
+      final md = hd.show(mdRes);
+      expect(md, contains('# Historical Dictionary Entries (1)'));
+      expect(md, contains('## ratio (`lewis-short`'));
+      expect(md, contains('reason, faculty of thought'));
+    },
+  );
 }
