@@ -1118,10 +1118,10 @@
       "hf_derived": [
         "lexicons/a/fuerst-1867-en/fuerst-1867.xml"
       ],
-      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/fuerst-1867-en.folio.gz",
-      "pack_bytes": 3257135,
-      "pack_sha256": "5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd",
+      "pack_bytes": 8955438,
+      "pack_sha256": "2c839dadfef1d7c1f76ae9eaa3a8de7f08b5afb119e1d14e58837351a2935ef0",
       "catalogue_id": "fuerst-1867-en",
       "articles": 12293
     },
@@ -1142,10 +1142,10 @@
       "hf_derived": [
         "lexicons/a/gesenius-tregelles-en/gesenius-tregelles-1857.xml"
       ],
-      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-tregelles-en.folio.gz",
-      "pack_bytes": 960787,
-      "pack_sha256": "434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6",
+      "pack_bytes": 2173311,
+      "pack_sha256": "6a821bf9b928b294dcc45278c4ff5c3798821fa108768eaff0073da20616b91f",
       "catalogue_id": "gesenius-tregelles-en",
       "articles": 7506
     },
@@ -1170,10 +1170,10 @@
         "lexicons/a/gesenius-hebrew-en/LICENSE",
         "lexicons/a/gesenius-hebrew-en/README.md"
       ],
-      "pack_revision": "1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-hebrew-en.folio.gz",
-      "pack_bytes": 2234932,
-      "pack_sha256": "199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f",
+      "pack_bytes": 6354797,
+      "pack_sha256": "6de02920ba50ddcf6c866e83dca1c1ea5be9f3416e260d080d5a9e5b630d5832",
       "catalogue_id": "gesenius-hebrew-en",
       "articles": 8641
     },
@@ -1249,10 +1249,10 @@
       "hf_derived": [
         "lexicons/a/gesenius-buhl-index-de/gesenius-index-de.xml"
       ],
-      "pack_revision": "ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-buhl-index-de.folio.gz",
-      "pack_bytes": 641083,
-      "pack_sha256": "f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c",
+      "pack_bytes": 1425977,
+      "pack_sha256": "6e9cc160c4bf69541d633f8be794d98e502c3a97cdd8f2f3dfb73faac872bfcd",
       "catalogue_id": "gesenius-buhl-index-de",
       "articles": 7071
     },
