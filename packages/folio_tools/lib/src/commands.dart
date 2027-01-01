@@ -61,6 +61,7 @@ import 'whole_texts.dart';
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/research.dart';
+part 'commands/research_checks.dart';
 part 'commands/research_methods.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
