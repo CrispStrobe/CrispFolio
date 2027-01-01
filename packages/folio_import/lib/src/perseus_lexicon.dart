@@ -60,6 +60,8 @@ class PerseusLexicon {
     final entryId = _attribute(first, 'id')?.trim();
     final senses = <_Sense>[_Sense('', 0)];
     final spellings = <String>[];
+    String? rawPos;
+    var hasGen = false;
     // With the meaning that they belong to.
     final translations = <(int, String)>[], others = <(int, String)>[];
     // Which elements are open, and whether what they hold is Greek in Beta Code.
@@ -95,7 +97,7 @@ class PerseusLexicon {
             ),
           );
         }
-        if (name == 'orth' || _translation(name)) said.clear();
+        if (name == 'orth' || name == 'pos' || name == 'gen' || _translation(name)) said.clear();
         final language = _attribute(event, 'lang');
         open.add((
           name,
@@ -109,6 +111,10 @@ class PerseusLexicon {
         if (_hidden.contains(name)) hidden--;
         final text = _line('$said');
         if (name == 'orth') spellings.add(text);
+        if (name == 'pos' && rawPos == null && senses.length == 1 && text.isNotEmpty) {
+          rawPos = text;
+        }
+        if (name == 'gen' && senses.length == 1 && text.isNotEmpty) hasGen = true;
         if (cited case (final number, final address) when name == 'bibl' && hidden == 0) {
           places[number] = _places.place(address, _line('$printed'));
           senses.last.text.write(_closes);
@@ -137,6 +143,9 @@ class PerseusLexicon {
     }
     _heads.add(fold(headword, _language));
     final gloss = _gloss(senses, translations);
+    final posSource = rawPos ?? (hasGen ? 'noun' : '');
+    final pos = normalizeLexiconPos(posSource);
+    final preamble = _cited(_line(senses.first.text.toString()), places).$1.trim();
     final lexicalSenses = <LexicalSenseRecord>[];
     var order = 0;
     for (final sense in senses) {
@@ -153,12 +162,18 @@ class PerseusLexicon {
         ),
       );
     }
+    final notes = <String>[
+      if (lexicalSenses.isNotEmpty && preamble.isNotEmpty && preamble != headword) preamble,
+    ];
     _write(
       headword,
       lines,
       gloss.isEmpty ? _gloss(senses, others) : gloss,
       entryId: entryId,
+      pos: pos,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawPos?.isNotEmpty == true ? rawPos : null),
       senses: lexicalSenses,
+      notes: notes,
     );
     for (final s in spellings.skip(1)) {
       if (_spelling(s, headword) case final other?) _others.add((other, headword));
@@ -170,7 +185,10 @@ class PerseusLexicon {
     List<(String, List<CitedPlace>)> lines,
     String gloss, {
     String? entryId,
+    String pos = '',
+    String? partOfSpeech,
     List<LexicalSenseRecord> senses = const [],
+    List<String> notes = const [],
   }) {
     final pack = result.pack;
     final start = pack.tokenCount;
@@ -186,6 +204,7 @@ class PerseusLexicon {
       after: '\n',
       layers: {
         'lemma': headword,
+        if (pos.isNotEmpty) 'pos': pos,
         if (gloss.isNotEmpty) 'gloss': gloss,
         if (entryId != null && entryId.isNotEmpty) 'entry-id': entryId,
       },
@@ -198,7 +217,9 @@ class PerseusLexicon {
         id: ref,
         headword: headword,
         language: pack.info.language,
+        partOfSpeech: partOfSpeech,
         senses: senses,
+        notes: notes,
         structure: 'explicit',
       );
       pack.annotations.add(
