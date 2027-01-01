@@ -1,0 +1,34 @@
+name: STUDY-12 quanteda keyness reference
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study12_quanteda_keyness.R'
+      - '.github/workflows/study12-quanteda-keyness.yml'
+permissions:
+  contents: read
+jobs:
+  quanteda-keyness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - name: Install system headers
+        run: sudo apt-get update && sudo apt-get install -y libicu-dev libtbb-dev libcurl4-openssl-dev libssl-dev libxml2-dev
+      - name: Install exact quanteda source revisions
+        run: |
+          Rscript -e 'install.packages("pak")'
+          Rscript -e 'pak::pkg_install(c("github::quanteda/quanteda@dbcdd921e38b2157644f7423ad12e307ef54a5f0", "github::quanteda/quanteda.textstats@9fc27080decb093d45aeb018255c1528da9780a4"), ask = FALSE)'
+      - name: Evaluate both orientations of the frozen contingency table
+        run: Rscript tool/study12_quanteda_keyness.R study12-quanteda-output
+      - name: Archive independent reference outputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study12-quanteda-keyness
+          path: study12-quanteda-output/
+          if-no-files-found: warn

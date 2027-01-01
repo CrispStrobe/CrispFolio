@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "workflow_run_id": 53158656015,
+  "workflow_run_url": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015",
+  "pr_head": "72e98024d56d4cef8445d202185a2c08557a7663",
+  "base_commit": "516e19b5d93725bba15d77a22527cb619782c05f",
+  "tested_merge_commit_short": "b1a2aee",
+  "protocol": "pretokenized cross-treebank Stanza predictions, UFAL CoNLL-2018 scorer and independent feature-pair counts versus CrispFolio eval-ud",
+  "tolerance_percentage_points": 0.0051,
+  "source": "Published CI log PASS lines; full prediction and scorer receipts are linked artifacts",
+  "languages": {
+    "la": {
+      "artifact_id": 18409795622,
+      "artifact_url": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015/artifacts/18409795622",
+      "checks": [
+        {
+          "check": "gold_words",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "predicted_words",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "aligned_words",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "aligned_words_report",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "same_character_stream",
+          "expected": "True",
+          "observed": "True"
+        },
+        {
+          "check": "alignment_mode",
+          "expected": "pretokenized",
+          "observed": "pretokenized"
+        },
+        {
+          "check": "gold_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "predicted_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "aligned_sentences",
+          "expected": 32,
+          "observed": 32
+        },
+        {
+          "check": "sentence_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "tokenization_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "upos_denominator",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "upos_pct",
+          "expected": 80.13631937682571,
+          "observed": 80.14
+        },
+        {
+          "check": "lemma_denominator",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "lemma_pct",
+          "expected": 72.54138266796495,
+          "observed": 72.54
+        },
+        {
+          "check": "uas_denominator",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "uas_pct",
+          "expected": 58.03310613437196,
+          "observed": 58.03
+        },
+        {
+          "check": "las_denominator",
+          "expected": 1027,
+          "observed": 1027
+        },
+        {
+          "check": "las_pct",
+          "expected": 45.277507302823764,
+          "observed": 45.28
+        },
+        {
+          "check": "morph_gold_features",
+          "expected": 2808,
+          "observed": 2808
+        },
+        {
+          "check": "morph_predicted_features",
+          "expected": 3643,
+          "observed": 3643
+        },
+        {
+          "check": "morph_correct_features",
+          "expected": 2254,
+          "observed": 2254
+        },
+        {
+          "check": "morph_f1_pct",
+          "expected": 69.88063866067276,
+          "observed": 69.88
+        }
+      ]
+    },
+    "sa": {
+      "artifact_id": 18410180039,
+      "artifact_url": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015/artifacts/18410180039",
+      "checks": [
+        {
+          "check": "gold_words",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "predicted_words",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "aligned_words",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "aligned_words_report",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "same_character_stream",
+          "expected": "True",
+          "observed": "True"
+        },
+        {
+          "check": "alignment_mode",
+          "expected": "pretokenized",
+          "observed": "pretokenized"
+        },
+        {
+          "check": "gold_sentences",
+          "expected": 24,
+          "observed": 24
+        },
+        {
+          "check": "predicted_sentences",
+          "expected": 24,
+          "observed": 24
+        },
+        {
+          "check": "aligned_sentences",
+          "expected": 24,
+          "observed": 24
+        },
+        {
+          "check": "sentence_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "tokenization_f1_pct",
+          "expected": 100,
+          "observed": 100
+        },
+        {
+          "check": "upos_denominator",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "upos_pct",
+          "expected": 10.48951048951049,
+          "observed": 10.49
+        },
+        {
+          "check": "lemma_denominator",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "lemma_pct",
+          "expected": 12.587412587412588,
+          "observed": 12.59
+        },
+        {
+          "check": "uas_denominator",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "uas_pct",
+          "expected": 16.783216783216783,
+          "observed": 16.78
+        },
+        {
+          "check": "las_denominator",
+          "expected": 143,
+          "observed": 143
+        },
+        {
+          "check": "las_pct",
+          "expected": 6.293706293706294,
+          "observed": 6.29
+        },
+        {
+          "check": "morph_gold_features",
+          "expected": 395,
+          "observed": 395
+        },
+        {
+          "check": "morph_predicted_features",
+          "expected": 247,
+          "observed": 247
+        },
+        {
+          "check": "morph_correct_features",
+          "expected": 62,
+          "observed": 62
+        },
+        {
+          "check": "morph_f1_pct",
+          "expected": 19.314641744548286,
+          "observed": 19.31
+        }
+      ]
+    }
+  }
+}
