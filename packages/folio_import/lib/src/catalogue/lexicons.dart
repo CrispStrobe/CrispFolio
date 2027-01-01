@@ -241,6 +241,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
   _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  if (!storeBuild) _elementaryLewis,
+  _elyot1538,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),

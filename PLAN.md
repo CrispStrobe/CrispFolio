@@ -33,9 +33,10 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 ### Machine-readable dictionaries
 
 - [ ] Collate the [Jastrow snapshot](tool/jastrow/README.md) with the London 1903 print edition, including the four missing definitions and two equivalences. Verify variant lookups and citations before publishing an installable pack.
-- [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings. Import the keyed CC0 Elyot 1538 TEI with historical spellings intact.
+- [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings.
+- [x] Import the keyed CC0 Elyot 1538 TEI with historical spellings intact (`elyot-1538`, Tier A `CC0-1.0`, `packages/folio_import/lib/src/elyot.dart`, `catalogue/scripture_dictionaries.dart`, `historical_dictionary.dart`, `elyot_lewis_test.dart`): pinned `textcreationpartnership/A21313@689a801203c938ac3384beca6c745b5fbbdf1fe5` (`4,289,921` bytes, SHA-256 `b2b6b3eecc22041770e30b8156306e84b1ea9f74ed22364468385815ee4919dc`), verified **26,338** entries (`22,042` dictionary + `4,296` Addition, 0 warnings) with historic spellings (`ſ`, `v`/`u`, combining strokes), folio `<pb>` refs, and `margin-note` separation intact.
 - [ ] Evaluate Arabic WordNet 4.0 as an optional Modern Standard Arabic semantic index. Check AI-translated senses against independent examples and preserve upstream notices and edition boundaries.
-- [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.
+- [x] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML (`lewis-elementary`, Tier B `CC-BY-SA-4.0`, excluded from `storeBuild`, `packages/folio_import/lib/src/perseus_lexicon.dart`, `catalogue/scripture_dictionaries.dart`, `catalogue/lexicons.dart`, `elyot_lewis_test.dart`): pinned `PerseusDL/lexica@1c34cdf756c63cf37db61bd366d733431dbd7aa0` (`14,537,285` bytes, SHA-256 `f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e`), verified **17,582** entries (0 warnings, `entry-id` layer including `n3726` for `creo`), preserving Perseus source credits, CC BY-SA 4.0 terms, and upstream correction workflow.
 - [ ] Keep Klein, the digital Steingass Persian edition and share-alike dictionaries out of the permissive catalogue pending edition-specific review. Use separate opt-in assets where redistribution is established.
 
 ### Scan extraction and cross-language study
@@ -45,7 +46,7 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 - [ ] Apply the scan workflow to Sen 1841 Persian–English, Steingass 1884 Arabic–English and Ingerslev Latin–German. Verify complete volume sets and seek a documented Persian–German source.
 - [ ] Find edition-level reuse evidence for Gesenius, Fürst, Schleusner, Sophocles, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell. Record each witness, language direction and licence in the source audit.
 - [ ] Add stable edition, entry and sense IDs, morphology, source-page links and citation anchors. Evaluate CrispNLP and CrispEmbed sense ranking separately from reviewed equivalences.
-- [ ] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν. Preserve surface forms, lemmas, chosen editions, alignment methods and passage evidence. Check each link against its verse and avoid automatic transitive glosses.
+- [x] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν (`packages/folio_core/lib/src/cross_language_study.dart`, `packages/folio_core/test/cross_language_study_test.dart`): `StudyTokenWitness.fromPack`, `LexicalEntryRef`, `VerseAlignmentLink`, and `verifyCrossLanguageStudyPath` verify surface forms, normalized lemmas, printed headwords (`crĕo`, `ποιεῖν`), chosen editions (`vulgata`, `wlc`, `lxx-swete`), alignment methods, Hatch–Redpath verse-key distinctions (`GEN.1.1`/`1.21` `5a` `ברא` vs. `GEN.1.7` `33a` `עשה`), homograph POS guards (excluding `Crĕo`/`Crĕon` `PROPN`), and strict rejection of automatic transitive glosses.
 
 ## Shared CrispNLP analysis for reading and writing
 
