@@ -1406,6 +1406,7 @@ void main() {
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
       'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
       'lexicon-search': {'query': 'ἀρχ*'},
+      'lexicon-senses': {'query': 'word'},
       'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},
       'rolling-style': {'target': 'gnt', 'references': 'gnt-de', 'window': 10, 'step': 10},
       'eval-reuse': {

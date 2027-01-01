@@ -294,12 +294,10 @@ const frenchMessages = {
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Speculative Philosophy & Theology (Public Domain)":
       "Philosophie et théologie spéculatives (Domaine public)",
-  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).":
-      "Témoins parallèles du domaine public de Maïmonide, Philon, Pseudo-Denys, Origène, Leibniz, Ibn Sīnā, Ibn Ṭufayl et Ibn Rushd (catégorie A).",
+  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).": "Témoins parallèles du domaine public de Maïmonide, Philon, Pseudo-Denys, Origène, Leibniz, Ibn Sīnā, Ibn Ṭufayl et Ibn Rushd (catégorie A).",
   "Speculative Philosophy & Theology (Open Licences)":
       "Philosophie et théologie spéculatives (Licences ouvertes)",
-  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).":
-      "Témoins parallèles sous CC BY-SA et CC BY-NC-SA de Plotin (Kiefer 1905), Kant (BBAW latin–allemand) et Ibn Rushd (catégorie B).",
+  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).": "Témoins parallèles sous CC BY-SA et CC BY-NC-SA de Plotin (Kiefer 1905), Kant (BBAW latin–allemand) et Ibn Rushd (catégorie B).",
   "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.":
       "Chaque édition est vérifiée par empreinte par rapport à sa version figée dans cstr/crispfolio-sources.",
   "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.":
