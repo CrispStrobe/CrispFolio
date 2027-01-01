@@ -37,6 +37,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('the'), findsOneWidget);
+    await tester.tap(find.byTooltip('Lexical exclusions'));
+    await tester.pumpAndSettle();
     final input = find.byKey(const ValueKey('stats-lexical-exclusions'));
     await tester.enterText(input, 'the, and');
     await tester.tap(find.text('Apply exclusions'));
@@ -55,6 +57,8 @@ void main() {
     );
     expect(matrix!['features'], ['light', 'truth']);
     expect((matrix['output'] as String).contains('target,5,1,1'), isTrue);
+    await tester.tap(find.byTooltip('Lexical exclusions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Clear exclusions'));
     await tester.pumpAndSettle();
     expect(find.text('the'), findsOneWidget);
