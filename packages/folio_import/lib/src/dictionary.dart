@@ -11,6 +11,7 @@ import 'csv_row.dart';
 import 'dictan.dart';
 import 'dictunifier.dart';
 import 'documents.dart' show About;
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Makes a dictionary of a user, article by article. One token is one line,
@@ -101,7 +102,21 @@ Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
         }
         if (_line(sense.toString()).isNotEmpty) body.add(sense.toString());
         if (body.isEmpty) continue;
-        out.add(word, body, layers: {if (root != null) 'root': _line(root)});
+        final clean = [for (final text in body) _line(text)].where((t) => t.isNotEmpty).toList();
+        if (clean.isEmpty) continue;
+        out.add(
+          word,
+          clean,
+          layers: {if (root != null) 'root': _line(root)},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
       }
     }
   }
@@ -126,7 +141,22 @@ ImportResult importLisanOpenIti(Iterable<String> lines, PackInfo info) {
   void finishArticle() {
     finishParagraph();
     if (root case final word?) {
-      out.add(word, paragraphs, layers: {'root': word});
+      final clean = [for (final p in paragraphs) _line(p)].where((p) => p.isNotEmpty).toList();
+      if (clean.isNotEmpty) {
+        out.add(
+          word,
+          clean,
+          layers: {'root': word},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
+      }
     }
     paragraphs.clear();
     root = null;
@@ -670,12 +700,29 @@ class _BibleArticles {
       return;
     }
     final head = name.trim();
-    final pack = result.pack..passage(key);
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(key);
+    pack.annotations.add(Annotation('head', start, start, {'text': head}));
     pack.token(head, after: '\n', layers: {'lemma': head});
-    for (final m in _words.allMatches(body.trim())) {
+    final cleanBody = body.trim();
+    for (final m in _words.allMatches(cleanBody)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    final definitions = [
+      for (final line in cleanBody.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      senses: [
+        for (final (i, definition) in definitions.indexed)
+          LexicalSenseRecord(id: '$ref.s${i + 1}', order: i + 1, definition: definition),
+      ],
+    );
   }
 
   ImportResult finish(int expected, int empty) {

@@ -107,6 +107,8 @@ void main() {
     expect(hit['headword'], 'λυω');
     expect(hit['matchedForm'], 'ἔλυσα');
     expect((hit['formCandidates'] as List), hasLength(1));
+    final lexical = hit['lexical'] as Json;
+    expect((lexical['forms'] as List), isNotEmpty);
     expect(define.show(response), contains('matched form: ἔλυσα'));
     final automatic = await define(library, {'word': 'ἔλυσα', 'language': 'grc'});
     final automaticHit = (automatic['entries'] as List).single as Json;

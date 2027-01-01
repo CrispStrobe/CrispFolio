@@ -270,3 +270,66 @@ Future<List<LexicalFormRecord>> lexicalFormLemmas(
 }
 
 final _formCache = Expando<Map<String, List<LexicalFormRecord>>>('lexicalForms');
+
+/// Forms of a dictionary lemma from installed form lists and Wiktionary
+/// inflection tables. Unlike [lexicalFormLemmas], this walks from the lemma to
+/// its recorded forms for display beside a dictionary article.
+Future<List<LexicalFormRecord>> lexicalFormsForLemma(
+  Library library,
+  String language,
+  String lemma, {
+  int limit = 100,
+}) async {
+  final wantedLanguage = language.split('-').first;
+  final wanted = fold(lemma.trim(), wantedLanguage);
+  if (wanted.isEmpty || limit <= 0) return const [];
+  final found = <String, LexicalFormRecord>{};
+  for (final info in library.packs) {
+    if (info.language.split('-').first != wantedLanguage) continue;
+    if (info.references != 'forms' && !info.id.startsWith('inflection-')) continue;
+    final pack = await library.open(info.id);
+    final cache = _lemmaFormCache[pack] ??= {};
+    final key = wanted;
+    var rows = cache[key];
+    if (rows == null) {
+      final passages = <int>[];
+      for (var passage = 0; passage < pack.passageCount; passage++) {
+        final ref = cleanRef(pack.refs[passage]);
+        if (fold(ref, wantedLanguage) == wanted) passages.add(passage);
+      }
+      final text = pack.layer('text'), weights = pack.layer('n');
+      rows = [];
+      for (final passage in passages) {
+        final ref = pack.refs[passage];
+        final seen = <String>{};
+        for (var t = pack.start(passage); t < pack.end(passage); t++) {
+          final form = text?.value(t).trim() ?? '';
+          if (form.isEmpty || !seen.add(form)) continue;
+          rows.add(
+            LexicalFormRecord(
+              form: form,
+              lemma: cleanRef(ref),
+              source: info.id,
+              weight: double.tryParse(weights?.value(t) ?? '') ?? 1,
+            ),
+          );
+        }
+      }
+      rows.sort((a, b) => (b.weight ?? 0).compareTo(a.weight ?? 0));
+      cache[key] = rows;
+    }
+    for (final row in rows) {
+      final keyForm = row.form.toLowerCase();
+      final existing = found[keyForm];
+      if (existing == null || (row.weight ?? 0) > (existing.weight ?? 0)) {
+        found[keyForm] = row;
+      }
+    }
+  }
+  final ranked = found.values.toList()..sort((a, b) => (b.weight ?? 0).compareTo(a.weight ?? 0));
+  return ranked.take(limit).toList(growable: false);
+}
+
+String cleanRef(String ref) => ref.replaceFirst(RegExp(r'~\d+$'), '');
+
+final _lemmaFormCache = Expando<Map<String, List<LexicalFormRecord>>>('lemmaForms');

@@ -12,6 +12,8 @@ Completed plan items and lanes, newest first.
   - Extended conservative structured extraction to numbered older articles (`numbered`) and optimised form lookup through indexed `form` layers. `define` now falls back automatically to installed form/inflection tables when direct headword lookup returns nothing; tests cover numbered senses and automatic Greek form lookup (91 tools tests passed).
   - Extended explicit lexical-record emission to Perseus P4 lexicons (`lewis-short`, `lsj-full`, `elementary-lewis`), preserving parsed sense definitions and labels during future pack rebuilds; generated state and numbered fallback continue to cover existing packs.
   - Extended explicit lexical-record emission to Strong’s Hebrew (`importHebrewStrong`), Abbott-Smith, Thayer, Autenrieth and Sophocles importers, with shared `addLexicalAnnotation` helper; existing packs still gain conservative fallback extraction where no annotation was written.
+  - Extended explicit records to Lane (`importLane`), Lisān (`importLisanOpenIti`) and NEUU Bible dictionaries (`_BibleArticles`), splitting source paragraphs/definitions into ordered senses. Added `lexicalFormsForLemma` so dictionary entries can show forms from installed form/inflection tables in `lexical.forms` (and the GUI Forms section).
+
 
 
 

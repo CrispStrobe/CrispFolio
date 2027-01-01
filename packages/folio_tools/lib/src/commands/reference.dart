@@ -162,7 +162,23 @@ Future<Json> _define(Library library, Json a) async {
         ];
         final unreviewed = wnSenses.any((s) => s['definition_status'] == 'unreviewed');
         final viaForm = field == 'form' && word != words.first && formCandidates.containsKey(word);
-        final lexical = lexicalEntryRecord(pack, p);
+        var lexical = lexicalEntryRecord(pack, p);
+        if (lexical.forms.isEmpty) {
+          final forms = await lexicalFormsForLemma(library, info.language, lexical.headword);
+          if (forms.isNotEmpty) {
+            lexical = LexicalEntryRecord(
+              id: lexical.id,
+              headword: lexical.headword,
+              language: lexical.language,
+              partOfSpeech: lexical.partOfSpeech,
+              senses: lexical.senses,
+              forms: forms,
+              structure: lexical.structure,
+              provisional: lexical.provisional,
+              notes: lexical.notes,
+            );
+          }
+        }
         rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
