@@ -37,6 +37,10 @@ ImportResult importAbbottSmith(String source, PackInfo info) {
     }
     article.flush();
     if (article.lines.isEmpty) throw _invalid;
+    final rawPos = _plain(entry.findAllElements('pos').firstOrNull?.innerText ?? '') != ''
+        ? _plain(entry.findAllElements('pos').first.innerText)
+        : (entry.findAllElements('gen').isNotEmpty ? 'noun' : '');
+    final pos = normalizeLexiconPos(rawPos);
     final start = pack.tokenCount;
     final ref = pack.passage(numbers.firstOrNull ?? parts.first.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', start, start, {'text': lemma}));
@@ -47,6 +51,7 @@ ImportResult importAbbottSmith(String source, PackInfo info) {
         'lemma': lemma,
         'n': label,
         'strong': numbers.join(' '),
+        if (pos.isNotEmpty) 'pos': pos,
         'gloss': article.gloss,
         'occurrencesNT': article.count,
       },
@@ -59,22 +64,37 @@ ImportResult importAbbottSmith(String source, PackInfo info) {
       final path = layers['sensePath'] ?? '';
       (bySense[path] ??= []).add(text);
     }
+    final hasNamedSenses = bySense.keys.any((k) => k.isNotEmpty);
+    final notes = <String>[];
     final senses = <LexicalSenseRecord>[];
     var order = 0;
     for (final MapEntry(key: path, value: lines) in bySense.entries) {
       final definition = lines.join('\n').trim();
       if (definition.isEmpty) continue;
+      if (hasNamedSenses && path.isEmpty) {
+        notes.add(definition);
+        continue;
+      }
       order++;
+      final seg = path.isEmpty ? 's$order' : path.replaceAll(' ', '.');
       senses.add(
         LexicalSenseRecord(
-          id: '$ref.s$order',
+          id: '$ref.$seg',
           order: order,
           definition: definition,
-          labels: [if (path.isNotEmpty) 'sense $path'],
+          labels: [if (path.isNotEmpty) path],
         ),
       );
     }
-    addLexicalAnnotation(pack, start: start, ref: ref, headword: lemma, senses: senses);
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: lemma,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawPos.isNotEmpty ? rawPos : null),
+      senses: senses,
+      notes: notes,
+    );
   }
   if (pack.passageCount == 0) throw _invalid;
   return ImportResult(pack);

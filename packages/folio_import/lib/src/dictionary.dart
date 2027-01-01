@@ -569,23 +569,62 @@ List<String> _marked(String source) {
   return out;
 }
 
-List<LexicalSenseRecord> _teiSenses(XmlElement entry, String articleId) {
+const _teiTranslationCitTypes = {'trans', 'translation', 'translationEquivalent'};
+
+List<LexicalSenseRecord> _teiSenses(
+  XmlElement entry,
+  String articleId, {
+  bool provisional = false,
+}) {
   final out = <LexicalSenseRecord>[];
   var order = 0;
   for (final sense in entry.descendantElements.where((e) => e.localName == 'sense')) {
-    final defs = sense.childElements.where((e) => e.localName == 'def');
-    final definition = defs.map((d) => _line(d.innerText)).where((s) => s.isNotEmpty).join(' ');
+    final defParts = <String>[];
+    for (final child in sense.childElements) {
+      if (child.localName == 'def') {
+        final t = _line(child.innerText);
+        if (t.isNotEmpty) defParts.add(t);
+      } else if (child.localName == 'cit' &&
+          _teiTranslationCitTypes.contains(child.getAttribute('type'))) {
+        final trans = {
+          for (final q in child.descendantElements.where(
+            (q) => const {'quote', 'orth'}.contains(q.localName),
+          ))
+            _line(q.innerText),
+        }.where((s) => s.isNotEmpty).join(', ');
+        if (trans.isNotEmpty) defParts.add(trans);
+      }
+    }
+    if (defParts.isEmpty && sense.childElements.isEmpty) {
+      final plain = _line(sense.innerText);
+      if (plain.isNotEmpty) defParts.add(plain);
+    }
+    final definition = defParts.join('; ');
     if (definition.isEmpty) continue;
     order++;
     final examples = <String>[];
-    for (final quote in sense.descendantElements.where((e) => e.localName == 'quote')) {
-      final text = _line(quote.innerText);
-      if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+    for (final child in sense.childElements) {
+      if (child.localName == 'sense') continue;
+      if (child.localName == 'cit' &&
+          _teiTranslationCitTypes.contains(child.getAttribute('type'))) {
+        continue;
+      }
+      if (child.localName == 'quote') {
+        final text = _line(child.innerText);
+        if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+      } else {
+        for (final quote in child.descendantElements.where((e) => e.localName == 'quote')) {
+          final text = _line(quote.innerText);
+          if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+        }
+      }
     }
     final labels = <String>[];
     final n = sense.getAttribute('n')?.trim() ?? '';
     if (n.isNotEmpty) labels.add('sense $n');
-    for (final usg in sense.childElements.where((e) => e.localName == 'usg')) {
+    for (final usg in sense.childElements.where(
+      (e) => e.localName == 'usg' || e.localName == 'lbl',
+    )) {
       final text = _line(usg.innerText);
       if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
     }
@@ -597,6 +636,7 @@ List<LexicalSenseRecord> _teiSenses(XmlElement entry, String articleId) {
         definition: definition,
         examples: examples,
         labels: labels,
+        provisional: provisional,
       ),
     );
   }
@@ -630,20 +670,33 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
     final definitions = <int>{};
     final senseMeta = <int, ({String id, String? label})>{};
     final body = _article(e, form, definitions, senseMeta);
-    final roots = _named(e, {'gramGrp'})
+    final gramGroups = _named(e, {
+      'gramGrp',
+    }).followedBy(_named(e, {'form'}).expand((f) => _named(f, {'gramGrp'}))).toList();
+    final roots = gramGroups
         .expand((group) => _named(group, {'gram'}))
         .where((g) => g.getAttribute('type') == 'root')
         .map((g) => g.innerText.replaceAll(_spaces, ''))
         .toSet();
-    final pos = _named(e, {'gramGrp'})
-        .followedBy(_named(e, {'form'}).expand((f) => _named(f, {'gramGrp'})))
-        .expand((group) => _named(group, {'pos'}))
+    final pos = gramGroups
+        .expand(
+          (group) => _named(group, {
+            'pos',
+          }).followedBy(_named(group, {'gram'}).where((g) => g.getAttribute('type') == 'pos')),
+        )
         .map((p) => _line(p.innerText))
         .firstWhere((p) => p.isNotEmpty, orElse: () => '');
     final reviewStatus = _named(e, {'note'})
         .where((n) => n.getAttribute('type') == 'review')
         .map((n) => _line(n.innerText))
         .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    final entryNotes = <String>[
+      for (final etym in _named(e, {'etym'}))
+        if (_line(etym.innerText) case final t when t.isNotEmpty) t,
+      for (final note in _named(e, {'note'}))
+        if (note.getAttribute('type') != 'review')
+          if (_line(note.innerText) case final t when t.isNotEmpty) t,
+    ];
     String? primaryGloss;
     if (definitions.isNotEmpty) {
       final firstIdx = definitions.reduce((a, b) => a < b ? a : b);
@@ -662,7 +715,11 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
         e.getAttribute('xml:id') ??
         e.getAttribute('n') ??
         'entry-${out.result.pack.passageCount + 1}';
-    final senses = _teiSenses(e, entryId);
+    final senses = _teiSenses(
+      e,
+      entryId,
+      provisional: reviewStatus.toLowerCase() == 'needs_review',
+    );
     out.add(
       form.innerText,
       body,
@@ -677,6 +734,7 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       label: e.getAttribute('n'),
       reviewStatus: reviewStatus.isEmpty ? null : reviewStatus,
       senses: senses,
+      notes: entryNotes,
       partOfSpeech: pos.isEmpty ? null : pos,
     );
   }

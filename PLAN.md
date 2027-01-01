@@ -169,22 +169,7 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 
 ### Independent validation of corpus research
 
-Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests.
-
-#### Active Claims
-| Lane | Status | Scope / Owner | Target Files |
-|---|---|---|---|
-| **STUDY-09** | In progress | Version benchmark manifests (`schema_version: 2` while preserving v1 replay); reject empty suites, duplicate cases, absent query layers, missing reuse packs, and changed input digests; record full SHA-256 pack/model digests, licences, preprocessing, thresholds, and reference outputs; link every scored case to its split and audit actual pack texts for work, author, edition, and near-duplicate leakage; gate `realEvaluation` on passing provenance & split verification; distinguish `passed`, `legitimate_zero`, `failed_comparison`, `invalid_input`, and `unsupported_operation` across text/Markdown/CSV/JSON/failures/verify exports and `BenchmarkPage`; add comprehensive negative tests across core, CLI/MCP, and Reader | `packages/folio_core/lib/src/study_benchmark.dart`, `packages/folio_tools/lib/src/commands/benchmark_commands.dart`, `app/lib/pages/benchmark_page.dart`, tests, user-facing `docs/` |
-
-#### P0 — Make the results trustworthy
-
-- [ ] **STUDY-09 · Validate evidence before scoring.** Version the manifest and preserve v1 replay. Reject empty suites, duplicate cases, absent query layers, missing reuse packs and changed inputs. Record full pack and applicable model digests, licences, preprocessing, thresholds and reference outputs. Link each scored case to its split and audit the actual texts for work, author, edition and near-duplicate leakage.
-  - Allow `realEvaluation` only after provenance and split checks pass. Distinguish invalid inputs, unsupported operations, legitimate zero results and failed comparisons in every export. Prove these cases with negative tests.
-
-- [ ] **STUDY-10 · Detect misaligned grammar predictions.** The [UD scorer](packages/folio_core/lib/src/conllu.dart) compares only the shorter token sequence. A correct prefix can hide a missing sentence. In pretokenized mode require identical sentence boundaries, token counts and forms. Reject truncated, reordered and substituted inputs with the first mismatch location. In raw-text mode measure alignment and tokenization errors separately. Test missing annotations and report the denominator for each metric.
-
-- [ ] **STUDY-11 · Score the same candidates shown to reviewers.** Feed saved directed lexical, allusive and semantic rankings into `folio eval-reuse` and the Reader. Import the versioned STUDY-06 judgments, select the held-out split and keep unjudged pairs separate from explicit negatives. Preserve direction when IDs sort differently. Flag missing vector indexes.
-  - Compute Recall@K and reciprocal rank per query, separately from a global review budget. Test two queries whose correct sources both rank first, an ID rename and a semantic-only match. One exact and one disjoint annotated match must average 0.5 span overlap. If either side lacks offsets, report overlap as unavailable and disclose how many cases were scored.
+Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests. All P0 validation foundations (`STUDY-08`–`STUDY-11`) are shipped and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).
 
 #### P1 — Publish independent comparisons
 
@@ -211,6 +196,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 |---|---|---|---|
 | **PAIR-07 (Wave 2)** | In progress | Add CSLS mean-centering to `tool/align_pair.py` to eliminate E5 cosine anisotropy drift (verified on live `ghazali-munqidh-ar-en`), expand `tool/standoff_alignment_pairs.json` with Wave 2 speculative philosophy pairs (Maimonides, Pseudo-Dionysius, Cusa, Anselm, Ibn Ṭufayl, Philo, Aquinas, Plotinus), and publish verified 4-level stand-off alignments via GitHub Actions (`secrets.HF_TOKEN`) to `cstr/crispfolio-sources` | `tool/align_pair.py`, `tool/test_align_pair.py`, `tool/standoff_alignment_pairs.json`, `PLAN.md` |
 | **PAIR-05B** | In progress | Add digest-verified remote stand-off alignment catalog fetcher (`alignments/index.json` pinned to immutable `cstr/crispfolio-sources` commit, strict SHA-256 + byte-length verification before decode), wire CLI/MCP `standoff-align --action=catalog|fetch`, and add explicit one-tap Reader UI download (`Shelf` + `body.dart`, respecting `offlineOnly`) with full negative & end-to-end tests | `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `packages/folio_tools/lib/src/commands/standoff_alignment_commands.dart`, `packages/folio_tools/lib/folio_tools.dart`, `app/lib/data/shelf.dart`, `app/lib/pages/reader/body.dart`, `packages/folio_tools/test/standoff_alignment_remote_test.dart`, `PLAN.md` |
+| **PAIR-03 (Wave 3B)** | In progress | Audit worldwide PD / CC-BY-SA-4.0 rights and text quality for missing speculative philosophy & theology witnesses (Meister Eckhart Claud Field 1909 `en` Sermons, al-Ghazālī Claud Field 1909 `en` *Alchemy of Happiness* & Hammer-Purgstall 1838 `de` *Ayyuhā l-walad*, clean French Leibniz *Monadologie* Nolen/Bertrand, Nicholas of Cusa Scharpff 1862 `de`, John Duns Scotus *Quodlibetales* `la`, Proclus *In Timaeum* Diehl 1903 `grc` & *In Parmenidem* Cousin `grc`/`la`, Boethius *Consolation* James 1897 `en`), publish append-only to `cstr/crispfolio-sources` via GitHub Actions (`secrets.HF_TOKEN`), and wire into `speculative_philosophy_a/b.g.dart` | `tool/speculative_wave3b.json`, `tool/publish_speculative_wave3b.py`, `tool/test_speculative_wave3b.py`, `.github/workflows/speculative-philosophy-wave3b-publish.yml`, `packages/folio_import/lib/src/works/speculative_philosophy_{a,b}.g.dart`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:

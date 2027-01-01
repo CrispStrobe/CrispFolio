@@ -1400,6 +1400,9 @@ const frenchMessages = {
   'Invalid study job id "{0}"': 'Identifiant de tâche d’étude non valide « {0} »',
   'Provide --recipe or an existing --job_id': 'Fournissez --recipe ou un --job_id existant',
   'Stale': 'Obsolète',
+  'Commentary map input is empty.': 'Les données de la carte de commentaires sont vides.',
+  'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Carte de commentaires invalide : données JSON ou .commentary-map.json.gz compressées avec gzip attendues.',
+  'Unsafe commentary map id "{0}"': 'Identifiant de carte de commentaires non sûr « {0} »',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

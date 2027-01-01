@@ -355,7 +355,7 @@ Map<String, Object?> evaluateSavedReuseRanking(
     'queries': queryReports,
     'mean_span_iou': bestIou.isEmpty
         ? null
-        : bestIou.values.fold(0.0, (a, b) => a + b) / bestIou.length,
+        : bestIou.values.fold<double>(0.0, (a, b) => a + b) / bestIou.length,
     'span_overlap_scored': bestIou.length,
     'annotated_gold_spans': goldSpans.values.fold<int>(0, (n, spans) => n + spans.length),
     'global_review_budget': {

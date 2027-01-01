@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _eolLineBreak = RegExp(r'[ \t]*\r?\n[ \t]*');
@@ -144,9 +145,10 @@ ImportResult importElyot1538(String source, PackInfo info) {
         final gloss = _extractGloss(bodyText.isEmpty ? displayLabel : bodyText);
         final page = itemPage ?? currentPage;
 
-        pack.passage(lookupLemma.replaceAll(' ', '_'));
+        final start = pack.tokenCount;
+        final ref = pack.passage(lookupLemma.replaceAll(' ', '_'));
         pack.annotations.add(
-          Annotation('head', pack.tokenCount, pack.tokenCount, {
+          Annotation('head', start, start, {
             'text': displayLabel,
             'section': section,
             'page': ?page,
@@ -164,6 +166,20 @@ ImportResult importElyot1538(String source, PackInfo info) {
           },
         );
         pack.token(fullLine, after: '\n');
+        addLexicalAnnotation(
+          pack,
+          start: start,
+          ref: ref,
+          headword: displayHead,
+          senses: [
+            LexicalSenseRecord(
+              id: '$ref.s1',
+              order: 1,
+              definition: bodyText.isNotEmpty ? bodyText : displayLabel,
+            ),
+          ],
+          notes: [if (page != null) 'Page: $page', ...marginNotes],
+        );
         count++;
       }
     }

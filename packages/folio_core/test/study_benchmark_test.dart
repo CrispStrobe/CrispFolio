@@ -260,7 +260,6 @@ void main() {
     expect(unsupported.passed, isFalse);
     expect(unsupported.toJson()['status'], 'unsupported_operation');
   });
-
   test('STUDY-09 v2 pins complete evidence before real evaluation', () {
     Pack fixture(String id, String author, String word) => Pack.open(
       (PackBuilder(
