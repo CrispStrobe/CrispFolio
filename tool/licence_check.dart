@@ -795,10 +795,10 @@ void main(List<String> arguments) {
         problems.add('$path: review changed excerpt benchmark metadata');
       }
     } else if (path == 'docs/benchmarks/window-expansion-development.json') {
-      // Frozen development scores and audit metadata only. Qualification
-      // reports reference these exact bytes in test_semantic_window_expansion.py.
+      // Pin the reviewed compact file. test_semantic_window_expansion.py
+      // also checks the historical digest after restoring the original indentation.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
-          '9c09d419d11adbd1aa518bafe6e46ca7421f949ce359d911d5085bc596702758') {
+          'bd36f00a192e46f99df0e95c22ebcb3aa498fd385448b03d301c70f3ce186316') {
         problems.add('$path: review changed window expansion benchmark metadata');
       }
     } else if (path == 'tool/scholarly_etext_ren-first_receipt.json') {
