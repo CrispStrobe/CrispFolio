@@ -223,5 +223,69 @@ void main() {
       expect(g.nodesAtSlotRange(1, 4, type: 'clause'), [c1, c2]);
       expect(g.nodesAtRef('NONEXISTENT.99.99'), isEmpty);
     });
+
+    test('renders Text-Fabric otext formats (formatText) and counts edge labels', () {
+      final pb = PackBuilder(_info('fmt-test'));
+      pb.passage('1.1');
+      pb.token('בְּ', after: '', layers: {'lemma': 'ב', 'trans': 'in'});
+      pb.token('רֵאשִׁית', after: ' ', layers: {'lemma': 'ראשית', 'trans': 'beginning'});
+      pb.token('בָּרָא', after: ' ', layers: {'lemma': 'ברא'});
+      pb.token('אֱלֹהִים', after: '.', layers: {'lemma': 'אלהים', 'trans': 'God'});
+
+      final gb = CorpusGraphBuilder(
+        slotCount: pb.tokenCount,
+        slotType: 'word',
+        config: const {
+          'fmt:text-orig-full': '{text}{after}',
+          'fmt:lex-orig-plain': '{lemma} ',
+          'fmt:gloss-fallback': '{trans/lemma} ',
+          'fmt:gloss-default': '{trans:?} ',
+        },
+      );
+      final discont = gb.addNode('clause', [0, 1, 3]);
+      gb.addEdge('dep', 3, 2, value: 'subj');
+      gb.addEdge('dep', 1, 2, value: 'adv');
+      gb.addEdge('dep', 0, 1, value: 'adv');
+      gb.addEdge('mother', discont, 2);
+      gb.writeTo(pb);
+
+      final pack = Pack.open(pb.build());
+      final g = CorpusGraph.of(pack);
+      expect(
+        g.textFormats.keys,
+        containsAll(['text-orig-full', 'lex-orig-plain', 'gloss-fallback', 'gloss-default']),
+      );
+      expect(g.formatText(2, fmt: 'lex-orig-plain'), 'ברא');
+      expect(g.formatText(2, fmt: 'gloss-fallback'), 'ברא');
+      expect(g.formatText(2, fmt: 'gloss-default'), '?');
+      expect(g.formatText(discont, fmt: 'lex-orig-plain'), 'ב ראשית … אלהים');
+      expect(g.formatText(discont, fmt: 'gloss-fallback', gap: ' / '), 'in beginning / God');
+      expect(() => g.formatText(0, fmt: 'no-such-fmt'), throwsFormatException);
+
+      // Edge label frequency counts (labelled and unlabelled)
+      expect(g.edgeValueCounts('dep'), {'adv': 2, 'subj': 1});
+      expect(g.edgeValueCounts('mother'), {'(unlabelled)': 1});
+
+      // Overlay otext config merges cleanly into textFormats
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'fmt-overlay',
+          title: 'Translit Overlay',
+          language: 'hbo',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+        baseId: 'fmt-test',
+        tokenCount: pack.tokenCount,
+        config: const {'fmt:translit-plain': '{tr} '},
+      );
+      ob.graph.setNodeFeature('tr', 0, 'be');
+      ob.graph.setNodeFeature('tr', 1, 'reshit');
+      ob.graph.setNodeFeature('tr', 3, 'elohim');
+      final merged = CorpusGraph.of(pack, overlays: [GraphOverlay.open(ob.build())]);
+      expect(merged.textFormats['translit-plain'], '{tr} ');
+      expect(merged.formatText(discont, fmt: 'translit-plain'), 'be reshit … elohim');
+    });
   });
 }

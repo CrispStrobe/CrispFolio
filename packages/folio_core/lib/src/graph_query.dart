@@ -14,7 +14,7 @@ class GraphMatch {
   /// Convenience access by alias or zero-based atom index.
   int operator [](int index) => nodes[index];
 
-  Map<String, Object?> toJson(CorpusGraph g, {bool includeText = true}) {
+  Map<String, Object?> toJson(CorpusGraph g, {bool includeText = true, String? fmt}) {
     final primary = nodes.first;
     return {
       'ref': g.passageRefOf(primary),
@@ -26,7 +26,7 @@ class GraphMatch {
             'firstSlot': g.firstSlot(n),
             'lastSlot': g.lastSlot(n),
             if (g.isDiscontinuous(n)) 'discontinuous': true,
-            if (includeText) 'text': g.textOf(n),
+            if (includeText) 'text': g.formatText(n, fmt: fmt),
           },
       ],
       if (aliases.isNotEmpty) 'aliases': aliases,

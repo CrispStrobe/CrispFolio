@@ -270,6 +270,7 @@ void main() {
     test('importTextFabricOverlay layers external .tf modules with separate licences', () {
       final base = Pack.open(importTextFabric(_bhsaFixture, _info('bhsa-base')).pack.build());
       final moduleFiles = <String, String>{
+        'otext.tf': '@config\n@fmt:sem-gloss={semantic_domain:word} \n',
         'otype.tf': '@node\n@valueType=str\n\n1-7\tword\n8\tpericope\n',
         'oslots.tf': '@edge\n@valueType=str\n\n8\t1-7\n',
         'semantic_domain.tf':
@@ -295,6 +296,9 @@ void main() {
       expect(merged.nodeTypes, contains('pericope'));
       expect(merged.featureValue('semantic_domain', 2), 'creation');
       expect(merged.featureValue('semantic_domain', 3), 'deity');
+      expect(merged.textFormats['sem-gloss'], '{semantic_domain:word} ');
+      expect(merged.formatText(2, fmt: 'sem-gloss'), 'creation');
+      expect(merged.formatText(0, fmt: 'sem-gloss'), 'word');
       final peri = merged.nodesOfType('pericope').single;
       expect(merged.featureValue('pericope_title', peri), 'Creation Prologue');
       expect(merged.edgesOut('thematic_link', 3).single.value, 'agent');

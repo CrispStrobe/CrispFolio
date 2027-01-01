@@ -583,10 +583,18 @@ class CorpusGraph {
       }
     }
     final base = CorpusGraph.of(pack);
+    final overlayStores = [
+      for (final overlay in overlays)
+        _GraphStore.fromSections(pack.tokenCount, overlay.rawSection, sourceLabel: overlay.info.id),
+    ];
+    final mergedConfig = <String, String>{
+      ...base.config,
+      for (final oStore in overlayStores) ...oStore.config,
+    };
     final builder = CorpusGraphBuilder(
       slotCount: base.slotCount,
       slotType: base.slotType,
-      config: base.config,
+      config: mergedConfig,
     );
     // Copy existing base non-slot nodes and features.
     final baseNodeMap = <int, int>{for (var s = 0; s < base.slotCount; s++) s: s};
@@ -628,12 +636,7 @@ class CorpusGraph {
       }
     }
     // Layer each overlay on top.
-    for (final overlay in overlays) {
-      final oStore = _GraphStore.fromSections(
-        pack.tokenCount,
-        overlay.rawSection,
-        sourceLabel: overlay.info.id,
-      );
+    for (final oStore in overlayStores) {
       final oMap = <int, int>{for (var s = 0; s < pack.tokenCount; s++) s: s};
       for (final type in oStore.types) {
         if (type == oStore.slotType) continue;
@@ -987,6 +990,98 @@ class CorpusGraph {
       }
     }
     return buf.toString().trim();
+  }
+
+  /// Declared Text-Fabric `otext` display formats (`@fmt:<name>=<template>`).
+  /// Always includes at least `text-orig-full`.
+  late final Map<String, String> textFormats = Map.unmodifiable(() {
+    final out = <String, String>{};
+    for (final e in config.entries) {
+      if (e.key.startsWith('fmt:') && e.key.length > 4) {
+        out[e.key.substring(4)] = e.value;
+      }
+    }
+    if (out.isEmpty) out['text-orig-full'] = '{text}{after}';
+    return out;
+  }());
+
+  static final _fmtPlaceholder = RegExp(r'\{([^}]+)\}');
+
+  /// Renders [node] using a named Text-Fabric `otext` display format (Text-Fabric
+  /// `T.text(node, fmt=...)` parity), inserting [gap] across discontinuities.
+  ///
+  /// Supports `{feat}`, fallback chains `{feat1/feat2}`, and default literals
+  /// `{feat:default}` (e.g. `{g_cons_utf8}{trailer: }`). When [fmt] is null or
+  /// empty, returns the immutable surface text via [textOf].
+  String formatText(int node, {String? fmt, String gap = ' … '}) {
+    if (fmt == null || fmt.isEmpty) {
+      return gap == ' … ' ? textOf(node) : textOf(node).replaceAll(' … ', gap);
+    }
+    final template = textFormats[fmt];
+    if (template == null) {
+      throw FormatException(
+        'Unknown text format "$fmt". Available: ${textFormats.keys.join(', ')}',
+      );
+    }
+    final slots = slotsOf(node);
+    if (slots.isEmpty) return '';
+    final textLayer = pack.layer('text');
+    final afterLayer = pack.layer('after');
+    final parts = <({String? literal, List<String> names, String fallback})>[];
+    var pos = 0;
+    for (final m in _fmtPlaceholder.allMatches(template)) {
+      if (m.start > pos) {
+        parts.add((literal: template.substring(pos, m.start), names: const [], fallback: ''));
+      }
+      final raw = m.group(1)!;
+      final colon = raw.indexOf(':');
+      final namesPart = colon < 0 ? raw : raw.substring(0, colon);
+      final fallback = colon < 0 ? '' : raw.substring(colon + 1);
+      final names = namesPart.split('/').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+      parts.add((literal: null, names: names, fallback: fallback));
+      pos = m.end;
+    }
+    if (pos < template.length) {
+      parts.add((literal: template.substring(pos), names: const [], fallback: ''));
+    }
+
+    String resolveSlotFeature(String name, int slot) {
+      if (featureValue(name, slot) case final v? when v.isNotEmpty) return v;
+      if ((name == 'text' || name == 'surface') && textLayer != null) {
+        return textLayer.value(slot);
+      }
+      if ((name == 'after' || name == 'trailer') && afterLayer != null) {
+        return afterLayer.value(slot);
+      }
+      return '';
+    }
+
+    final runs = <String>[];
+    var buf = StringBuffer();
+    for (var i = 0; i < slots.length; i++) {
+      final s = slots[i];
+      if (i > 0 && s != slots[i - 1] + 1) {
+        runs.add(buf.toString().trim());
+        buf = StringBuffer();
+      }
+      for (final p in parts) {
+        if (p.literal != null) {
+          buf.write(p.literal);
+          continue;
+        }
+        var picked = '';
+        for (final name in p.names) {
+          final v = resolveSlotFeature(name, s);
+          if (v.isNotEmpty) {
+            picked = v;
+            break;
+          }
+        }
+        buf.write(picked.isNotEmpty ? picked : p.fallback);
+      }
+    }
+    runs.add(buf.toString().trim());
+    return runs.join(gap).trim();
   }
 
   /// Canonical passage reference at the start of [node], if the pack has passages.
@@ -1398,6 +1493,27 @@ class CorpusGraph {
 
   /// Total number of directed edges in edge feature [edge].
   int edgeCount(String edge) => _store.edgeFeatures[edge]?.fwdTargets.length ?? 0;
+
+  /// Exact frequency table of edge labels for directed edge feature [edge].
+  /// Unlabelled edges are counted under `'(unlabelled)'`.
+  Map<String, int> edgeValueCounts(String edge) {
+    final ef = _store.edgeFeatures[edge];
+    if (ef == null) return const {};
+    final total = ef.fwdTargets.length;
+    if (total == 0) return const {};
+    final valIds = ef.fwdValIds;
+    final strings = ef.values;
+    if (valIds == null || strings == null) {
+      return {'(unlabelled)': total};
+    }
+    final out = <String, int>{};
+    for (var i = 0; i < total; i++) {
+      final raw = strings[valIds[i]];
+      final label = raw.isEmpty ? '(unlabelled)' : raw;
+      out[label] = (out[label] ?? 0) + 1;
+    }
+    return out;
+  }
 
   /// All outgoing edges from [from], grouped by edge feature name.
   Map<String, List<GraphEdge>> allEdgesOut(int from) => {
@@ -1817,7 +1933,8 @@ class GraphOverlayBuilder {
     required int tokenCount,
     this.baseSha256,
     String slotType = 'word',
-  }) : graph = CorpusGraphBuilder(slotCount: tokenCount, slotType: slotType);
+    Map<String, String> config = const {},
+  }) : graph = CorpusGraphBuilder(slotCount: tokenCount, slotType: slotType, config: config);
 
   final PackInfo info;
   final String baseId;
