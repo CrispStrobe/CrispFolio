@@ -13228,7 +13228,7 @@ for(;;)switch(s){case 0:s=3
 return A.p($.nA().m_("reader-index.tsv.gz"),$async$cYn)
 case 3:d=b
 c=B.be.a3(B.J.bz(new A.tb().ja(J.fo(B.cC.ga9(d),d.byteOffset,d.byteLength))))
-if(c.length===0||B.a.gA(c)!=="crispfolio-reader-index-v2\t0c8051168cbaffe22730367e819a6c304a588418\t01e3363db1646713203c26949b5e4e14e721634d")throw A.r(B.aA4)
+if(c.length===0||B.a.gA(c)!=="crispfolio-reader-index-v2\t907b6f3df403d0f9e2bc3b2453ee20537f36f731\t2ea717e2df22c582349ee4aa2cc2c8a3323a382f")throw A.r(B.aA4)
 p=t.N
 o=t.eP
 n=A.n(p,o)
@@ -14415,7 +14415,7 @@ for(;;)switch(s){case 0:p=B.a.gJ(a.split("."))
 o=t.v
 m=A
 s=4
-return A.p(A.hG(import(A.vU().af("scan_document.mjs?v=0c8051168").v(0)),o),$async$aUs)
+return A.p(A.hG(import(A.vU().af("scan_document.mjs?v=907b6f3df").v(0)),o),$async$aUs)
 case 4:s=3
 return A.p(m.hG(d.openScan(p.toLowerCase(),b),o),$async$aUs)
 case 3:n=d
@@ -15273,8 +15273,8 @@ c0p:function c0p(a){this.a=a},
 c0o:function c0o(a){this.a=a},
 aRc:function aRc(){},
 e0E(a){return A.ar(a,!1).bA(A.c1(new A.don(),null,t.H))},
-e1v(){var s=B.b.cv(B.b.cv("2027-01-01T08:33:41Z","T"," "),"Z"," UTC")
-return s.length===0?"Version 0.3.0+3 (gh 0c8051168)":"Version 0.3.0+3 (gh 0c8051168) \xb7 "+s},
+e1v(){var s=B.b.cv(B.b.cv("2027-01-01T08:44:56Z","T"," "),"Z"," UTC")
+return s.length===0?"Version 0.3.0+3 (gh 907b6f3df)":"Version 0.3.0+3 (gh 907b6f3df) \xb7 "+s},
 agV(a,b){return A.eTo(a,b)},
 eTo(a,b){var s=0,r=A.E(t.H),q,p=2,o=[],n,m,l,k,j,i,h,g
 var $async$agV=A.A(function(c,d){if(c===1){o.push(d)
@@ -139970,7 +139970,7 @@ QO(a,b,c,d,e,f){return this.bMG(a,b,c,d,e,f)},
 bMG(a,b,c,d,e,f){var s=0,r=A.E(t.oG),q,p,o,n,m
 var $async$QO=A.A(function(g,h){if(g===1)return A.B(h,r)
 for(;;)switch(s){case 0:s=3
-return A.p(A.hG(import(A.vU().af("ocr_browser.mjs?v=0c8051168").v(0)),t.v),$async$QO)
+return A.p(A.hG(import(A.vU().af("ocr_browser.mjs?v=907b6f3df").v(0)),t.v),$async$QO)
 case 3:p=h
 o=A
 n=t.f
@@ -142356,7 +142356,7 @@ A.mk.prototype={
 btZ(){var s,r,q,p=this,o=new A.cT(new A.bi($.be,t.Ks),t.Qr)
 p.c=o
 s=o
-try{r=new v.G.Worker("worker.js?v=0c8051168")
+try{r=new v.G.Worker("worker.js?v=907b6f3df")
 r.onmessage=A.iP(new A.b1Y(p,r,s))
 r.onerror=A.iP(new A.b1Z(p,s,r))
 p.b=r}catch(q){p.d=!0
@@ -142368,7 +142368,7 @@ if(!q.gaJ2())q.kO(a)}},
 bfx(a,b,c){var s,r,q,p,o=this,n=null
 if(c.length===1){if((b.a.a&30)!==0)return
 s=A.a1(B.a.gaz(c))
-if(s!=="ready:0c8051168cbaffe22730367e819a6c304a588418"){a.terminate()
+if(s!=="ready:907b6f3df403d0f9e2bc3b2453ee20537f36f731"){a.terminate()
 o.b=null
 o.d=!0
 b.hI(n)
@@ -147545,7 +147545,7 @@ $1(a){return B.akf},
 $S:1910}
 A.Oi.prototype={
 P(a){var s=null,r=A.X(a).ok,q=new A.aVo(r),p=A.f($.h).l("About CrispFolio",B.d),o=A.dyG(s,s,new A.Yg("assets/icon.png",s,s),!1),n=r.Q,m=t.p,l=A.a([A.o("CrispFolio",s,s,s,s,s,s,r.r,s,s,s),A.o(A.e1v(),s,s,s,s,s,s,n,s,s,s)],m)
-l.push(A.o("Dataset "+B.b.L("01e3363db1646713203c26949b5e4e14e721634d",0,12),s,s,s,s,s,s,n,s,s,s))
+l.push(A.o("Dataset "+B.b.L("2ea717e2df22c582349ee4aa2cc2c8a3323a382f",0,12),s,s,s,s,s,s,n,s,s,s))
 l.push(A.o(A.f($.h).l("Read, search and compare classical texts",B.d),s,s,s,s,s,s,s,s,s,s))
 o=A.a([A.b9(A.a([new A.Dg(o,s,s,56,56,s,!0,s),B.hpX,A.bx(A.as(l,B.R,s,B.k,B.l,0),1)],m),B.q,B.k,B.l,0,s,s)],m)
 o.push(new A.bT(B.Z,s,s,A.hl(B.D7,s,A.o(A.f($.h).l("Hard reload",B.d),s,s,s,s,s,s,s,s,s,s),new A.aVm(a)),s))
@@ -147564,7 +147564,7 @@ o.push(new A.Bo(A.f($.h).l("Privacy policy",B.d),"https://crispstrobe.github.io/
 o.push(new A.e9(A.f($.h).l("Licence",B.d),s))
 o.push(q.$1(A.f($.h).l('CrispFolio is free software under GNU AGPLv3 with a Section 7 app marketplace exception. It comes "as is", without warranty of any kind.\n\nTexts, dictionaries and models have licences of their own. Each is named under Texts, in the menu beside it.',B.d)))
 q=A.f($.h).l("Source code",B.d)
-o.push(new A.Bo(q,"https://github.com/CrispStrobe/CrispFolio/tree/0c8051168cbaffe22730367e819a6c304a588418",s))
+o.push(new A.Bo(q,"https://github.com/CrispStrobe/CrispFolio/tree/907b6f3df403d0f9e2bc3b2453ee20537f36f731",s))
 q=A.iz(s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,B.r,s,s,s,s,s,s,s,s)
 o.push(new A.bT(B.cd,s,s,A.bc(!1,A.o(A.f($.h).l("Software and font licences",B.d),s,s,s,s,s,s,s,s,s,s),s,s,!0,s,s,s,new A.aVn(a),s,q),s))
 return new A.iv(p,o,s,s)}}
@@ -345757,7 +345757,7 @@ for(q=$.lR(),p=q.length,o=0;o<q.length;q.length===p||(0,A.j)(q),++o){n=q[o]
 m=A.h7(n)
 if(m.z==="bible")l.j(0,m.a,n)}return l})
 s($,"f45","e9j",()=>A.et("catalogueEntryInfo"))
-s($,"feS","aV8",()=>{var q,p,o,n=A.a([],t.WR),m=B.b.gaY("0c8051168cbaffe22730367e819a6c304a588418")
+s($,"feS","aV8",()=>{var q,p,o,n=A.a([],t.WR),m=B.b.gaY("907b6f3df403d0f9e2bc3b2453ee20537f36f731")
 if(m)n.push($.aV9())
 for(m=$.rP(),q=m.length,p=0;p<m.length;m.length===q||(0,A.j)(m),++p){o=m[p]
 if(!o.x||o.y)n.push(o)}return n})
