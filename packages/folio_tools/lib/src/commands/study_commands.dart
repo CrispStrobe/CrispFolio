@@ -1211,15 +1211,28 @@ final List<Command> _studyCommands = [
         'references',
         'One shelfmark/print reference per line, or authority|reference|workId|author|folioRange|date',
         required: true,
+        table: true,
       ),
-      Param('format', 'Output format: text (default) or tsv', fallback: 'text'),
+      Param(
+        'conflicts_only',
+        'yes: show only witnesses with conflicting authority claims',
+        fallback: 'no',
+      ),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _shelfmarks,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
+      if (r['jsonText'] case final String jt) return jt;
       final witnesses = _list(r, 'witnesses');
       if (witnesses.isEmpty) return 'No shelfmarks to reconcile.';
+      final summary = r['summary'] as Json?;
       return [
+        if (summary != null)
+          '${summary['totalClaims']} claims · ${summary['uniqueWitnesses']} witnesses · '
+              '${summary['reconciledMultiAuthorityWitnesses']} multi-authority · '
+              '${summary['conflictingWitnesses']} with conflicts',
         for (final w in witnesses) ...[
           '${(w['canonical'] as Json)['key']}  (${(w['canonical'] as Json)['kind']})${w['hasConflicts'] == true ? '  [CONFLICTS]' : ''}',
           '  variants: ${(w['referenceVariants'] as List).join(' · ')}',
@@ -2373,9 +2386,29 @@ Future<Json> _shelfmarks(Library library, Json a) async {
     }
   }
   final report = reconcileCatalogueExports(claims);
-  final out = report.toJson();
-  if ((a['format'] as String? ?? 'text').trim().toLowerCase() == 'tsv') {
-    out['tsv'] = exportReconciliationTsv(report);
+  final summary = summarizeReconciliation(report);
+  final conflictsOnly = (a['conflicts_only'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+  final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
+  if (!const {'text', 'tsv', 'markdown', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, or json');
+  }
+  final filtered = conflictsOnly
+      ? ShelfmarkReconciliationReport(
+          witnesses: [
+            for (final w in report.witnesses)
+              if (w.hasConflicts) w,
+          ],
+          claimsByAuthority: report.claimsByAuthority,
+          totalClaims: report.totalClaims,
+        )
+      : report;
+  final out = <String, Object?>{...filtered.toJson(), 'summary': summary.toJson()};
+  if (fmt == 'tsv') {
+    out['tsv'] = exportReconciliationTsv(filtered);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = exportReconciliationMarkdown(report, conflictsOnly: conflictsOnly);
+  } else if (fmt == 'json') {
+    out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
   }
   return out;
 }
