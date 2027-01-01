@@ -1,0 +1,40 @@
+# CrispFolio Documentation
+
+Welcome to CrispFolio — an offline-first reading, research, and analysis workbench for classical, biblical, Islamic, Judaic, Sanskrit, and historical texts across Web/PWA, Desktop, Mobile, CLI (`folio`), and AI assistants (`folio mcp`).
+
+Every guide below focuses on **how to use the tools, parameters, and workflows**. Release history, past milestones, and archived development notes live in [HISTORY.md](HISTORY.md).
+
+---
+
+## Start Here
+
+| Guide | What You Will Learn |
+|---|---|
+| **[Getting Started](GETTING_STARTED.md)** | Install texts and dictionaries, read in parallel columns, search across scripts, import your own files, export documents, and connect an AI assistant via MCP |
+| **[CLI & MCP Reference](CLI_REFERENCE.md)** | Complete parameter-by-parameter reference for every `folio` command, flag, output format, environment variable, and MCP tool |
+
+---
+
+## Core User Guides
+
+| Area | Guide | Covers |
+|---|---|---|
+| **Scholarly Research & Terminology** | **[Scholarly Tools & Terminology](SCHOLARLY_TOOLS.md)** | 11-language Philosophical Terminology Registry, canonical author/work identity, quotation detection, manuscript shelfmarks, diplomatic/normalized sync, historical dictionaries, multi-witness apparatus, and translation & reception chains |
+| **Corpus Linguistics & Critical Editions** | **[Digital Humanities Workbench](DH_WORKBENCH.md)** | TEI structural search & CQP queries, sortable KWIC concordances, Word Sketches & Sketch Diff, dispersion-aware keyness & Volcano plots, Document-Feature Matrices (R/Python), n-grams, Burrows’s Delta stylometry, text reuse & citation graphs, multi-witness collation, phylogenetic stemmatology, critical edition publishing (Web/Typst/LaTeX `reledmac`), and the offline scripting console (`folio run` / `folio shell`) |
+| **Annotated Corpus Graphs** | **[Corpus Graphs & Overlays](CORPUS_GRAPH.md)** | Text-Fabric (`.tf`) import/export, stand-off `.folio-layer` annotation overlays, structural & topological `GraphQuery` syntax, node traversal, schema profiling, auto-generated corpus documentation, and Dart APIs |
+| **AI Assistants (MCP)** | **[MCP Server Guide](MCP_SERVER.md)** | Connect Claude Desktop, Cursor, VS Code, or custom MCP clients to your local library (`folio mcp`), Corpus Graph tools, `folio://corpus/…` resources, guided prompts, and privacy/licence guarantees |
+| **Language & Vocabulary Learning** | **[Corpus-Based Learning](LEARNING.md)** | Frequency-ranked vocabulary decks, coverage tracking, guided practice, spaced repetition, grammar & syntax drills, reader overlays, [Anki export & sync](LEARNING-ANKI.md), and [offline speech](LEARNING-SPEECH.md) |
+| **Reading Plans & Comparative Study** | **[Reading Plans & Topics](SCRIPTURE_PARITY.md)** | Multi-day reading plans, cross-device progress transfer, comparative Bible/Quran topics, and licence usage screening |
+| **NLP, Morphology & Vocalization** | **[Offline NLP & Diacritics](crispnlp.md)** | On-device POS/lemma/dependency parsing (`CrispNLP` & external UDPipe/Stanza/spaCy/CLTK/TreeTagger bridges), Arabic/Hebrew/Greek vocalization (`folio marks`), Arabic metre (`folio arud`), and hexameter scansion (`folio metre`) |
+| **OCR & Manuscript Proofreading** | **[Local OCR & Transcription](LOCAL_OCR.md)** · **[Browser OCR](WEB_OCR.md)** | Offline print & manuscript transcription (PaddleOCR-VL, Lector, Qari, Eynollah, Kraken, Tesseract), browser Wasm OCR, side-by-side scan proofreading, baseline editing, and TEI/ALTO/PAGE export |
+| **Licences & Editions** | **[Licence Tiers & Rights](CORPUS_LICENCE_TIERS.md)** | How Tier A (store-safe) vs. Tier B (open opt-in) licensing works, private imports, and how to check edition rights |
+
+---
+
+## Reference & Background Material
+
+- **[Roadmap](../PLAN.md)** — Active upcoming work.
+- **[Manual Verification Checklists](PLAN.md)** — Device and browser QA checklists.
+- **[Change History](HISTORY.md)** — Completed milestones, past benchmarks, and archived notes.
+- **[Architecture & Design](DESIGN.md)** — Pack format, storage, and internal design choices.
+- **[Sources & Provenance](SOURCES.md)** — Editions, dictionaries, attribution, and licences (see also [ARABIC-LEXICAL-SOURCES.md](ARABIC-LEXICAL-SOURCES.md), [LEXICON_SOURCES.md](LEXICON_SOURCES.md), [BIBLICAL_COVERAGE.md](BIBLICAL_COVERAGE.md), and [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md)).

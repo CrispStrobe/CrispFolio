@@ -521,6 +521,7 @@ class _ResearchPageState extends State<ResearchPage> {
 
     final left = passage('target', 'Target'), right = passage('source', 'Possible source');
     final score = row['tier'] == 'paraphrase' ? 'Cosine' : 'Score';
+    final cluster = row['cluster'] == null ? 'Unclustered' : 'Cluster ${row['cluster']}';
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -528,7 +529,7 @@ class _ResearchPageState extends State<ResearchPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Cluster ${row['cluster']} · ${row['tier']} · $score ${_value(row['score'])} · ${row['marking']}',
+              '$cluster · ${row['tier']} · $score ${_value(row['score'])} · ${row['marking']}',
               style: Theme.of(context).textTheme.titleSmall,
             ),
             Text(row['evidence'] as String),

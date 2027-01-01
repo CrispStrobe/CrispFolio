@@ -499,7 +499,7 @@ void main() {
       contains('recognition-anerkennung'),
     );
     expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
-    expect(concordance.concepts.length, greaterThanOrEqualTo(280));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(300));
     expect(concordance.lookup('ratio sufficiens').map((c) => c.id), contains('sufficient-reason'));
     expect(concordance.lookup('γνῶθι σεαυτόν').map((c) => c.id), contains('self-knowledge'));
     expect(concordance.lookup('Lebenswelt').map((c) => c.id), contains('lifeworld-lebenswelt'));
@@ -547,6 +547,17 @@ void main() {
       contains('intellectual-love-of-god'),
     );
     expect(concordance.lookup('δεῖξις').map((c) => c.id), contains('ostensive-definition'));
+    expect(concordance.lookup('intentio secunda').map((c) => c.id), contains('second-intention'));
+    expect(concordance.lookup('ens qua ens').map((c) => c.id), contains('being-qua-being'));
+    expect(concordance.lookup('برهان الصديقين').map((c) => c.id), contains('ontological-argument'));
+    expect(concordance.lookup('العقل المستفاد').map((c) => c.id), contains('acquired-intellect'));
+    expect(concordance.lookup('العقل الهيولاني').map((c) => c.id), contains('material-intellect'));
+    expect(concordance.lookup('المصداق').map((c) => c.id), contains('semantic-reference'));
+    expect(
+      concordance.lookup('प्रत्यक्ष').map((c) => c.id),
+      contains('direct-perception-pratyaksha'),
+    );
+    expect(concordance.lookup('स्वसंवेदन').map((c) => c.id), contains('self-reflexive-awareness'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -564,7 +575,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'ostensive-definition');
+    expect(fromJson.last.id, 'self-reflexive-awareness');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

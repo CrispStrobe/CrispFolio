@@ -1,141 +1,674 @@
-# Annotated Corpus Graph, Memory-Mapped Runtime & Auto-Documentation (`GRAPH-01`–`08`)
+# Corpus Graph, Text-Fabric & Auto-Documentation Guide
 
-CrispFolio unifies the capabilities of **Text-Fabric** (stand-off graph data model and `.tf` ecosystem), **Context-Fabric** (zero-copy memory-mapped runtime and `cfabric-mcp` AI/MCP interface), and **Doc4CF** (automated schema profiling and verified query documentation) directly inside its pure-Dart engine (`folio_core`, `folio_import`, `folio_tools`, and the Flutter app) with optional POSIX `mmap` acceleration and **zero Python dependency**.
+CrispFolio includes a native **annotated corpus graph** engine built in pure Dart (with optional POSIX `mmap` acceleration on desktop and **no Python dependency**). It lets scholars, digital humanists, and developers:
 
-Every answer, query match, overlay, and generated document retains explicit edition, licence, and attribution provenance, preserving CrispFolio's Tier A (store-safe) vs. Tier B (opt-in open) licence boundaries and no-AI-use source restrictions.
+- **Import and export Text-Fabric (`.tf`) corpora** and layer external `.tf` annotation modules without touching the base edition.
+- **Query overlapping hierarchies and discontinuous spans**—such as clauses crossing verse boundaries, or logical paragraphs crossing physical manuscript pages and lines—using a concise structural query language (`GraphQuery`).
+- **Aggregate structural patterns** into exact frequency tables and 2D cross-tabulations (TSV, CSV, JSON).
+- **Generate human- and AI-readable corpus documentation** automatically from measured feature inventories, with optional opt-in LLM explanations where every proposed query is execution-verified locally.
+- **Explore everything interactively** in the CrispFolio Reader (**Schema & Graph**), from the terminal (`folio`), or through an AI assistant via the [MCP Server](MCP_SERVER.md).
+
+Every result, export, overlay, and generated document retains explicit **edition, licence, and attribution** provenance.
 
 ---
 
-## 1. Architecture & Binary Formats (`GRAPH-01`, `GRAPH-03`)
+## Contents
 
-### Native `FOLIO1` Graph Sections (`graph.*`)
-A `FOLIO1` pack stores immutable printed tokens (`text` + `after`) and optional columnar token layers (`lemma`, `pos`, `morph`, `gloss`, `strong`, etc.). Native annotated corpus graphs extend `FOLIO1` with backward-compatible, 4-byte-aligned `graph.*` sections (`packages/folio_core/lib/src/corpus_graph.dart`):
+1. [Core Concepts](#1-core-concepts)
+2. [How-To Workflows](#2-how-to-workflows)
+   - [Import a Text-Fabric (`.tf`) corpus](#21-import-a-text-fabric-tf-corpus)
+   - [Import TEI, ALTO, or PAGE XML with overlapping layers](#22-import-tei-alto-or-page-xml-with-overlapping-layers)
+   - [Explore an unfamiliar corpus from scratch](#23-explore-an-unfamiliar-corpus-from-scratch)
+   - [Run structural queries and export TSV / 2D CSV tables](#24-run-structural-queries-and-export-tsv--2d-csv-tables)
+   - [Attach external annotation overlays (`.tf` modules & `.folio-layer`)](#25-attach-external-annotation-overlays-tf-modules--folio-layer)
+   - [Export a corpus back to Text-Fabric (`.tf.zip`)](#26-export-a-corpus-back-to-text-fabric-tfzip)
+   - [Generate offline and opt-in AI corpus documentation](#27-generate-offline-and-opt-in-ai-corpus-documentation)
+   - [Explore visually in the CrispFolio Reader](#28-explore-visually-in-the-crispfolio-reader)
+3. [`GraphQuery` Language Reference](#3-graphquery-language-reference)
+4. [CLI Command Reference](#4-cli-command-reference)
+5. [Dart API Reference](#5-dart-api-reference)
+6. [Storage, Memory & Performance](#6-storage-memory--performance)
 
-| Section | Purpose |
-| --- | --- |
-| `graph.meta` | JSON header: `slotType`, `nodeCount`, ordered `types`, half-open `typeRanges`, node/edge feature metadata, and `@config` (`otext`) metadata |
-| `graph.spans` | `Uint32List` `[firstSlot, endSlot \| discontBit]` per non-slot node (`O(1)` span lookup) |
-| `graph.discont.o`, `graph.discont.s` | CSR slot lists for discontinuous nodes (`discontBit = 0x80000000`) |
-| `graph.slot_nodes.o`, `graph.slot_nodes.d` | Reverse slot → enclosing non-slot node index (`O(1)` `nodesAtSlot`, `levUp`, `overlapping`) |
-| `graph.nf.<name>.*` | Domain-compact string (`o`/`s`/`c`/`n`/`p`/`d` with varint-delta inverted lists) or 32-bit integer (`i`) node features |
-| `graph.ef.<name>.*` | Forward and reverse CSR adjacency (`fo`/`ft`/`ro`/`rs`) with optional edge-value string tables (`o`/`s`/`fv`/`rv`) |
+---
 
-Legacy packs without `graph.*` sections are projected automatically on open (`CorpusGraph.of(pack)`), exposing passages, dotted sections, annotations, and `wordLayers` (`head`, `refers`, `subject`, `frame`) through the exact same API.
+## 1. Core Concepts
 
-### Stand-Off Feature Overlays (`FOLIOL1`, `.folio-layer`)
+Traditional XML editions (such as TEI) nest annotations inside a single tree, which makes overlapping structures—like a syntactic clause that spans two biblical verses, or a poetic stanza that crosses a manuscript folio break—hard to represent and query.
 
-Install the base edition first. In the reader, open the edition information, choose **Schema & graph** and use **Attach annotation layer**. Remove a layer from the schema to detach it without changing the base text.
+CrispFolio's corpus graph separates the immutable text from its structural layers:
+
+- **Slots (`0 .. slotCount - 1`):** Every word/token in the edition is a zero-based slot. The printed surface text (`text` + `after`) is immutable and is never altered by annotations.
+- **Nodes (`0 .. nodeCount - 1`):** Slots themselves are nodes (`word` by default). Higher-level units (`phrase`, `clause`, `sentence`, `verse`, `chapter`, `page`, `line`, `speaker_turn`, etc.) are numbered nodes mapped to either a contiguous slot range `[firstSlot, endSlot)` or an arbitrary sorted list of slots (**discontinuous nodes**).
+- **Features:** Key–value attributes attached to slots (token layers such as `lemma`, `pos`, `sp`, `morph`) or to non-slot nodes (node features such as `typ`, `function`, `book`, `speaker`, `verse_no`), stored as string or 32-bit integer values.
+- **Directed Edges:** Named links between nodes (for example `parent`, `mother`, `dep`, `refers`, `subject`), optionally carrying an edge label (such as `dep[subj]`).
+- **Stand-Off Overlays (`.folio-layer`):** Independent annotation packs anchored to an installed base edition by edition ID, exact token count, and optional SHA-256 digest. Overlays carry their own licence and attribution and are merged dynamically at query time without modifying the base `.folio` file.
+
+> **Legacy packs work automatically.** Any existing CrispFolio `.folio` pack—even one built without explicit graph sections—projects its passages, dotted sections, markup annotations, and word-level link layers through the exact same `CorpusGraph` API, CLI commands, and Reader UI.
+
+---
+
+## 2. How-To Workflows
+
+### 2.1 Import a Text-Fabric (`.tf`) corpus
+
+You can import either a **directory of `.tf` files** (containing `otype.tf`, `oslots.tf`, optional `otext.tf`, and any number of feature `.tf` files) or a **`.zip` archive** containing them.
+
+**From the CLI:**
 
 ```sh
-folio import notes.folio-layer
-folio overlays my-edition
-folio import notes.folio-layer --again
+# Import a local folder of .tf files (derives edition ID from the folder name)
+folio import path/to/N1904/tf/1.0.0 \
+  --id=n1904 \
+  --title="Nestle 1904 Greek New Testament (MACULA)" \
+  --language=grc \
+  --licence=CC-BY-4.0 \
+  --attribution="CenterBLC / MACULA"
+
+# Import a .tf.zip archive directly (format is detected automatically)
+folio import my-corpus.tf.zip --language=hbo --licence=CC0-1.0
 ```
 
-The first command reads the edition ID from the file. The last replaces a layer with the same ID. Both check the base token count and the SHA-256 digest when supplied. The reader also checks that the file belongs to the edition on screen. Store builds accept only store-safe layers.
+**In the Reader app:**
 
-Text-Fabric's external feature modules (`mod=...`) map directly to CrispFolio's stand-off `GraphOverlay` format (`FOLIOL1\n\n`). Overlays are stored separately under `<library>/overlays/<textId>/<overlayId>.folio-layer`, never mutate the base `.folio` pack, and carry their own `PackInfo` (ID, title, licence, attribution, source). For example, a `CC-BY-SA-4.0` syntactic or discourse annotation module can be layered over a `CC0-1.0` or Public Domain base edition at query time while keeping licences strictly separated.
+1. Open **Import** in the library.
+2. Select a `.tf.zip` archive—or select all `.tf` files in a corpus folder (`otype.tf`, `oslots.tf`, and feature files) together. CrispFolio automatically bundles sibling `*.tf` files around `otype.tf`.
+3. Confirm title, language, and licence, then import.
 
-### Zero-Copy `mmap` & Lazy Section Paging (`GRAPH-03`)
-- **Desktop / CLI (`FolderLibrary`):** `mmapReadOnlyFile` (`packages/folio_tools/lib/src/mmap_io.dart`) maps `.folio` and `.folio-layer` files read-only via POSIX `dart:ffi` (`mmap`/`munmap` with GC finalization on the backing `Uint8List`), falling back automatically to `File.readAsBytes()` where `mmap` is unavailable (e.g., Web/Wasm).
-- **HTTP / Cloud / Web (`LazyPackReader`):** `packages/folio_core/lib/src/lazy_pack.dart` fetches only the `FOLIO1` section directory and requested byte ranges on demand with an LRU section cache.
-
----
-
-## 2. Bidirectional Text-Fabric (`.tf`) & Archival Ingestion (`GRAPH-02`)
-
-- **Full corpus import & export:** `importTextFabric` / `exportTextFabric` (`packages/folio_import/lib/src/text_fabric.dart`) and `.tf` ZIP archive helpers (`importTextFabricZip`, `exportText(pack, 'tf')` in `folio_tools`) preserve:
-  - `otype.tf`, `oslots.tf` (compact contiguous ranges + discontinuous slot lists), `otext.tf` (`@config` metadata and `{before}{text}{after}` / `{text}{trailer}` format patterns),
-  - sequential blank-line cursor alignment in sparse `@node` / `@edge` files,
-  - `@valueType=int` vs. `@valueType=str`, `@description`, and `@edgeValues`.
-  - Both the CLI (`folio import <tf-folder-or-zip>`) and the Reader `ImportPage` auto-detect `.tf.zip` archives and automatically bundle sibling `*.tf` files around `otype.tf`.
-- **External `.tf` feature modules (`mod=` parity):** `importTextFabricOverlay` and `importTextFabricOverlayZip` compile slot-level or new-node-type `.tf` modules into stand-off `.folio-layer` overlays anchored to an installed base pack. From the CLI, run `folio import-overlay <base-text> <file.tf, folder or zip> --licence=… --attribution=…` to compile and attach directly (or pass `--out=<file.folio-layer>` to package a shareable overlay file), or `folio import <file.folio-layer>` to attach an existing overlay.
-- **Graph-preserving TEI & PAGE XML:** `importTeiWithGraph` and `importPagesWithGraph` (available on the CLI via `folio import --graph <file.xml>`) materialize overlapping logical hierarchies (`section`, `passage`, `speaker_turn`) alongside physical layout hierarchies (`page`, `region`, `line`) without XML nesting conflicts.
+> **What is preserved:** `otype.tf`, contiguous ranges and discontinuous slot sets in `oslots.tf`, `otext.tf` `@config` metadata and `{before}{text}{after}` / `{text}{trailer}` text formats, sparse blank-line node/edge indexing, `@valueType=int` vs. `@valueType=str`, `@description`, and `@edgeValues`.
 
 ---
 
-## 3. Structural & Topological `GraphQuery` Engine (`GRAPH-04`)
+### 2.2 Import TEI, ALTO, or PAGE XML with overlapping layers
 
-`GraphQuery` (`packages/folio_core/lib/src/graph_query.dart`) parses indented Text-Fabric-style templates, compiles a cost-based join plan over inverted feature postings and topological indexes, and streams paginated matches or exact in-engine aggregations.
+Pass `--graph` to `folio import` when importing TEI-XML, ALTO XML, or PAGE XML to materialize both **logical hierarchies** (`section`, `passage`, `speaker_turn`, notes, apparatus spans) and **physical layout hierarchies** (`page`, `region`, `line`) into native graph sections:
 
-### Predicates
-- Exact & alternation: `pos=verb`, `typ=WayX|NmCl`
-- Folded / wildcard / regex: `text~λογος`, `lemma=בר*`, `text~/^ב/`
-- Numeric & range (on integer features): `verse_no>1`, `verse_no=1..5`
-- Presence / absence / discontinuity: `gloss*`, `!gloss`, `discontinuous=true`
+```sh
+folio import --graph docs/witnesses/anatoli-munich-32v.xml \
+  --id=anatoli-32v \
+  --title="Averroes Middle Commentary (Munich Cod. hebr. 106, f. 32v)" \
+  --language=he \
+  --licence=CC0-1.0
+```
 
-### Topological Relations
-| Operator | Meaning |
-| --- | --- |
-| `[[` (default indentation) | `a` embeds / contains all slots of `b` |
-| `]]` | `a` is embedded in `b` |
-| `&&` | `a` and `b` share at least one slot |
-| `<>` | `a` and `b` cross boundaries (overlap without containment) |
-| `==` | `a` and `b` occupy the exact same slot set |
-| `\|\|` | `a` and `b` are disjoint |
-| `<:` / `:>` | `a` immediately precedes / follows `b` (adjacent slots) |
-| `<<` / `>>` | `a` strictly precedes / follows `b` |
-| `=:` / `:=` / `::` | same first slot / same last slot / same outer bounds |
+Once imported, you can query logical units crossing physical page/line breaks—for example, `passage <> page` or `page n=32v` containing specific Hebrew words.
 
-### Directed Edges & Quantifiers
-- Edges: `-parent>`, `<parent-`, `-dep[subj|obj]>`, `-mother*1..3>` (bounded transitive hops)
-- Quantifiers: `/without/ ... /-/`, `/with/ ... /-/`, `/or/ ... || ... /-/`
+---
+
+### 2.3 Explore an unfamiliar corpus from scratch
+
+Before writing structural queries against a new corpus, inspect its schema and exact tag spellings offline:
+
+```sh
+# 1. Print a complete offline schema overview (node types, overlap matrix, top values, verified recipes)
+folio profile n1904 --format=markdown
+
+# 2. List all features, filtered by kind (all, token, node, or edge)
+folio features n1904
+folio features n1904 --kind=edge
+
+# 3. Inspect exact value frequencies and tagset glosses for a feature
+folio values n1904 sp --limit=20
+folio values n1904 typ --type=clause --limit=30
+```
+
+`folio values` automatically decodes common scholarly tagsets (Universal Dependencies, ETCBC/BHSA, MACULA/Robinson Greek, CAMeL/Quranic Arabic, and Strong's numbers) into plain-language glosses alongside exact corpus counts.
+
+---
+
+### 2.4 Run structural queries and export TSV / 2D CSV tables
+
+Use `folio graph-search` for structural matching and `folio graph-aggregate` for exact counts and 2D cross-tabulations:
+
+```sh
+# Dry-run count first (fast, no match formatting)
+folio graph-search n1904 'v:verse
+c:clause
+c <> v' --count_only=yes
+
+# Inspect paginated matches
+folio graph-search n1904 'c:clause discontinuous=true
+  w:word sp=verb tense=aorist' --limit=20 --offset=0
+
+# Export matches directly as provenance-stamped TSV
+folio graph-search n1904 'w:word sp=verb mood=indicative
+g:wg
+w -parent> g' --limit=100 --format=tsv > indicative_parents.tsv
+
+# Search across all installed texts or a saved named search scope
+folio graph-search all 'clause
+  word sp=verb' --count_only=yes
+folio graph-search scope:greek-nt 'clause <> verse' --count_only=yes
+```
+
+**Inspect a single node and walk its graph neighborhood:**
+
+```sh
+# Show span, text, all features, edges in/out, and enclosing/embedded nodes
+folio node n1904 142
+
+# Walk upward (levUp), downward (levDown), overlapping, crossing, or along any named edge
+folio traverse n1904 142 levUp --type=clause
+folio traverse n1904 142 parent --direction=out
+folio traverse n1904 142 crossing --type=verse
+```
+
+**Aggregate counts and 2D cross-tabulations:**
+
+```sh
+# 1D frequency table (group by any feature, @ref, @section, or @type)
+folio graph-aggregate n1904 'c:clause
+  w:word sp=verb' tense --node_index=1
+
+# 2D cross-tabulation exported straight to CSV (e.g. for R, Python/pandas, or spreadsheets)
+folio graph-aggregate n1904 'c:clause
+  w:word sp=verb' typ --cross_by=tense --node_index=0 --cross_node_index=1 --format=csv > clause_x_tense.csv
+```
+
+> All TSV and CSV exports include provenance metadata (`# edition=… licence=…` on TSV) and neutralize spreadsheet formula prefixes (`=`, `+`, `-`, `@`).
+
+---
+
+### 2.5 Attach external annotation overlays (`.tf` modules & `.folio-layer`)
+
+Text-Fabric external feature modules (`mod=...`)—such as a separately licensed phonology, discourse, or semantic-domain layer—can be compiled into stand-off `.folio-layer` overlays anchored to an installed base edition. Overlays **never mutate** the base `.folio` file and retain their own licence and attribution.
+
+**Compile and attach directly from `.tf` files, a folder, or a `.zip`:**
+
+```sh
+folio import-overlay bhsa-genesis path/to/phono_module/ \
+  --id=etcbc-phono \
+  --title="ETCBC Phonetic Transcription" \
+  --licence=CC-BY-SA-4.0 \
+  --attribution="ETCBC Phonology Team" \
+  --source="https://example.org/etcbc-phono"
+```
+
+**Package a shareable `.folio-layer` file without installing it yet:**
+
+```sh
+folio import-overlay bhsa-genesis path/to/phono_module.zip \
+  --id=etcbc-phono \
+  --title="ETCBC Phonetic Transcription" \
+  --licence=CC-BY-SA-4.0 \
+  --attribution="ETCBC Phonology Team" \
+  --out=etcbc-phono.folio-layer
+```
+
+**Install, list, replace, or detach `.folio-layer` overlays:**
+
+```sh
+# Attach an existing .folio-layer file (reads base edition ID from header & verifies anchor)
+folio import etcbc-phono.folio-layer
+
+# Replace an already-attached overlay with the same ID
+folio import etcbc-phono.folio-layer --again
+
+# List attached overlays and their licences
+folio overlays bhsa-genesis
+
+# Detach an overlay (base edition remains untouched)
+folio overlays bhsa-genesis --remove=etcbc-phono
+```
+
+Once attached, every graph command (`profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`) and the MCP server automatically merge the overlay's features/edges at query time and cite both the base edition's licence and each overlay's licence separately. App-store builds enforce store-safe licence filtering on overlays automatically.
+
+---
+
+### 2.6 Export a corpus back to Text-Fabric (`.tf.zip`)
+
+Any CrispFolio pack—including packs imported from TEI, CoNLL-U, or `.tf`—can be exported as a standard Text-Fabric `.tf.zip` archive compatible with Text-Fabric and Context-Fabric tools:
+
+```sh
+folio export n1904 --format=tf --out=n1904.tf.zip
+```
+
+In the Reader app, open **Export** for any installed text and choose **Text-Fabric corpus (.tf.zip)**.
+
+---
+
+### 2.7 Generate offline and opt-in AI corpus documentation
+
+`folio doc` builds structured documentation (in the style of Doc4CF) that explains a corpus's node types, overlapping hierarchies, feature meanings, tag distributions, and ready-to-run query recipes.
+
+**100% offline (deterministic, zero LLM):**
+
+```sh
+folio doc n1904 > n1904-docs.md
+folio doc n1904 --format=json > n1904-docs.json
+```
+
+**Opt-in LLM enrichment (reuses your configured `folio services`):**
+
+```sh
+# Configure a local (e.g. Ollama) or remote AI service once
+folio services add local-llm --provider=ollama --model=qwen2.5:14b
+
+# Generate enriched Markdown documentation
+folio doc n1904 --service=local-llm > n1904-guide.md
+```
+
+**Built-in accuracy & rights safeguards:**
+
+1. **Compact schema only:** CrispFolio sends only the measured schema profile JSON—never the full corpus text.
+2. **Execution-verified recipes:** Every query proposed by the LLM is executed against your local pack via `GraphQuery`. Working recipes receive exact measured hit counts and sample references; broken or hallucinated queries are explicitly listed as rejected with their validation error.
+3. **Clear provenance separation:** Measured tables are always separated from AI-written prose, which is explicitly tagged `ai-generated / unreviewed`.
+4. **Licence enforcement:** Editions whose licence or source terms forbid generative-AI processing (such as SuttaCentral/Bilara editions) automatically block LLM enrichment and remain offline-only.
+
+---
+
+### 2.8 Explore visually in the CrispFolio Reader
+
+Open any installed edition in the Reader, tap the **edition title / info** button, and choose **Schema & graph** to open the three-tab interactive explorer:
+
+1. **Schema & Features:**
+   - View edition and attached overlay licence badges.
+   - Attach a `.folio-layer` file (toolbar paperclip icon) or detach an existing overlay without touching the base text.
+   - Browse node-type slot statistics (`min` / `median` / `max` / discontinuous counts), the empirical hierarchy overlap table, and expandable feature distributions.
+   - **Click any feature value chip** to jump straight to the Structural Query tab with a ready-to-run query for that value.
+2. **Structural Query:**
+   - Click verified recipe chips or write multi-line `GraphQuery` templates directly.
+   - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant inline aggregations.
+   - Use **Copy TSV** or **Copy counts TSV** to copy provenance-stamped tables to your clipboard.
+   - Click any match to inspect it in the **Node Inspector**, walk up/down (`levUp`/`levDown`) or along edges (`Edges out`/`Edges in`) by tapping node chips, or tap the open icon to jump directly to that passage in the Reader.
+3. **Corpus Docs:**
+   - Read and copy the complete Markdown documentation (**Copy Markdown**).
+   - If you have configured an AI service in Settings (and the edition's licence allows it), tap **Enrich with AI docs** to generate verified AI explanations and add any verified AI query recipes directly to the Structural Query tab.
+
+---
+
+## 3. `GraphQuery` Language Reference
+
+`GraphQuery` templates follow Text-Fabric's readable indented style: each non-empty line declares either a **node atom** (with optional predicates) or an **explicit relation** between labeled atoms.
+
+### 3.1 Node Atoms & Aliases
 
 ```text
+# Match any clause containing a verb
+clause
+  word sp=verb
+
+# Label atoms with aliases (c:, w:) to reference them in explicit relations
 v:verse
-c:clause discontinuous=true
-  w:word sp=verb tense=aorist
+c:clause typ=WayX
+  w:word sp=verb
 c <> v
+
+# Wildcard node type (*) matches any node type carrying the feature
+* gloss*
+```
+
+- **Indentation = containment (`[[`):** Indenting a line under an earlier atom adds an implicit containment constraint (`parent [[ child`, meaning every slot of the child is contained in the parent).
+- **Comments:** Lines starting with `#` are ignored.
+
+### 3.2 Feature Predicates
+
+Combine multiple predicates on one atom line separated by spaces. Quote values containing spaces or quotes (`lemma="to be"`).
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `feat=val` | Exact match | `sp=verb` |
+| `feat=a\|b\|c` | Exact alternation (OR) | `typ=WayX\|NmCl\|WQt0` |
+| `feat=pre*` / `*suf` | Glob wildcard match (`*`, `?`) | `lemma=בר*` |
+| `feat!=val` | Negated exact match | `case!=nominative` |
+| `feat~val` | Accent/diacritic/case-folded match | `text~λογος` |
+| `feat~/regex/` | Regular expression match | `text~/^ב/` |
+| `feat>n`, `>=n`, `<n`, `<=n` | Numeric comparison (integer features) | `verse_no>=10` |
+| `feat=a..b` | Inclusive numeric range | `verse_no=1..5` |
+| `feat*` | Feature is present (populated) on node | `gloss*` |
+| `!feat` | Feature is absent on node | `!gloss` |
+| `discontinuous=true` / `false` | Matches discontinuous (split-span) vs. contiguous nodes | `clause discontinuous=true` |
+
+### 3.3 Topological Relations
+
+Place an explicit relation line (`aliasA <op> aliasB`) after declaring both aliases:
+
+| Operator | Meaning | Typical Use |
+| --- | --- | --- |
+| `a [[ b` | `a` embeds / contains every slot of `b` | Clause containing a phrase (also default for indentation) |
+| `a ]] b` | `a` is embedded in `b` | Reverse containment |
+| `a && b` | `a` and `b` share at least one slot | Any overlap |
+| `a <> b` | `a` and `b` **cross boundaries** (overlap, neither embeds the other) | Clause crossing a verse break; sentence crossing a folio break |
+| `a == b` | `a` and `b` occupy the exact same slot set | Co-extensive nodes across two layers |
+| `a \|\| b` | `a` and `b` are disjoint (share no slots) | Non-overlapping spans |
+| `a <: b` | `a` immediately precedes `b` (`lastSlot(a) + 1 == firstSlot(b)`) | Adjacent words or phrases |
+| `a :> b` | `a` immediately follows `b` | Reverse adjacency |
+| `a << b` | `a` strictly precedes `b` (`lastSlot(a) < firstSlot(b)`) | Ordered constituents anywhere in context |
+| `a >> b` | `a` strictly follows `b` | Reverse strict precedence |
+| `a =: b` | Same first slot | Clause-initial word (`c =: w`) |
+| `a := b` | Same last slot | Clause-final word (`c := w`) |
+| `a :: b` | Same first **and** last slot (same outer bounds) | Outer boundary alignment |
+
+### 3.4 Directed, Valued & Transitive Edges
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `a -edge> b` | Direct outgoing edge from `a` to `b` | `w -parent> g` |
+| `a <edge- b` | Direct incoming edge (`b` to `a`) | `g <parent- w` |
+| `a -edge[val]> b` | Outgoing edge whose label matches `val` (supports `a\|b`) | `w -dep[subj\|obj]> v` |
+| `a -edge*m..n> b` | Bounded transitive path of length `m` to `n` hops | `c -mother*1..3> root` |
+
+### 3.5 Quantifiers (`/without/`, `/with/`, `/or/`)
+
+Quantifiers attach conditions to the immediately preceding parent atom and end with `/-/`:
+
+```text
+# Clauses that contain a verb but do NOT contain an explicit subject phrase
+clause
+  word sp=verb
+  /without/
+  phrase function=Subj
+  /-/
+
+# Clauses that contain EITHER a negated particle OR an imperative verb
+clause
+  /or/
+  word sp=nega
+  ||
+  word mood=imperative
+  /-/
+
+# Verses that have at least one discontinuous clause overlapping them
+v:verse
+  /with/
+  c:clause discontinuous=true
+  c && v
+  /-/
 ```
 
 ---
 
-## 4. CLI & AI-Ready MCP Server (`GRAPH-05`, `cfabric-mcp` Parity)
+## 4. CLI Command Reference
 
-All corpus-graph capabilities are registered once in `packages/folio_tools/lib/src/commands/graph_commands.dart` and exposed through both the `folio` CLI and `McpServer` (`packages/folio_tools/lib/src/mcp.dart`), automatically loading any attached `.folio-layer` overlays and reporting their separate licences:
+All commands work with the compiled `folio` binary (or `dart run packages/folio_tools/bin/folio.dart`). Run `folio help <command>` at any time for inline help.
 
-| CLI Command | MCP Tool | Purpose |
+### Import, Export & Overlays
+
+#### `folio import`
+Imports texts, `.tf` folders/ZIPs, TEI/ALTO/PAGE XML, or pre-built `.folio-layer` files.
+
+```sh
+folio import [<format>] <file, folder or zip>… [options]
+folio import <file.folio-layer> [--again]
+```
+
+| Flag / Option | Default | Description |
 | --- | --- | --- |
-| `folio profile <text>` | `describe_corpus` | Offline schema summary, overlap matrix, feature stats, verified recipes |
-| `folio features <text>` | `list_features` | Inventory of token layers, node features, and edge features |
-| `folio values <text> <feat>` | `feature_values` | Exact frequency distribution and scholarly tagset glosses |
-| `folio graph-search <text> <q>` | `search_graph` | Structural query (`count_only`, pagination, `all`, and `CAT-07` `scope:<name\|facet>`) |
-| `folio node <text> <id>` | `inspect_node` | Node span, features, `edgesOut`/`edgesIn`, `levUp`/`levDown` |
-| `folio traverse <text> <id> <rel>` | `traverse_graph` | Walk `levUp`, `levDown`, `overlapping`, `crossing`, or any edge |
-| `folio graph-aggregate <text> <q> <by>` | `aggregate_graph` | Exact 1D counts or 2D cross-tabulations (`@ref`, `@section`, `@type`, or feature) |
-| `folio doc <text>` | `document_corpus` | Offline or opt-in LLM-enriched Doc4CF documentation (`markdown` / `json`) |
-| `folio overlays <text>` | `list_graph_overlays` | List attached `.folio-layer` overlays with licences, or detach via `remove=<id>` |
+| `--id=<id>` | derived from filename/folder | Edition ID (`a-z`, `0-9`, `-`, `_`, `.`) |
+| `--title`, `--author`, `--edition` | from source metadata | Bibliographic metadata |
+| `--language=<code>` | auto-detected | ISO language code (e.g. `grc`, `hbo`, `he`, `ar`, `la`, `en`) |
+| `--licence=<spdx>` | from source / `LicenseRef-Unknown` | SPDX licence ID (e.g. `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`) |
+| `--attribution=<text>` | filename | Credit line printed with every result |
+| `--source=<url-or-path>` | input path | Provenance URI or file reference |
+| `--graph` | off | Also write native `graph.*` sections for TEI, ALTO, and PAGE XML |
+| `--again` | off | Re-import even if unchanged, or replace an existing `.folio-layer` |
 
-### MCP Resources & Prompts
-- **Resources:** `folio://corpus/{id}/schema` (JSON), `folio://corpus/{id}/docs` (Markdown), `folio://corpus/{id}/features/{feature}` (JSON).
-- **Prompts:** `explore_corpus` (guided schema-first exploration without extrapolating counts) and `graph_query_guide` (compact `GraphQuery` template reference).
+#### `folio import-overlay`
+Compiles external Text-Fabric (`.tf`) module files into a stand-off `.folio-layer` overlay anchored to an installed base edition.
+
+```sh
+folio import-overlay <base-text> <file.tf, folder or zip>… [options]
+```
+
+| Flag / Option | Default | Description |
+| --- | --- | --- |
+| `<base-text>` *(positional 1)* | required | ID of the installed base edition to anchor against |
+| `<inputs…>` *(positional 2+)* | required | One or more `.tf` files, a directory of `.tf` files, or a `.zip` archive |
+| `--id=<id>` | derived from input name | Overlay identifier |
+| `--title=<title>` | input name | Human-readable overlay title |
+| `--language=<code>` | base edition language | Language code for overlay annotations |
+| `--licence=<spdx>` | `LicenseRef-Unknown` | Independent SPDX licence for this overlay |
+| `--attribution=<text>` | input name | Overlay creator/project attribution |
+| `--source=<url>` | input path | Provenance source URL or path |
+| `--out=<path.folio-layer>` | *(attach to library)* | Write a shareable `.folio-layer` file instead of installing it |
+| `--again` | off | Replace an existing overlay with the same ID (or overwrite `--out`) |
+
+#### `folio overlays`
+Lists attached `.folio-layer` overlays for an edition (with their licences and attributions), or detaches one.
+
+```sh
+folio overlays <text> [--remove=<overlay-id>]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `--remove` | string | — | Overlay ID to detach (leaves base edition untouched) |
+
+#### `folio export --format=tf`
+Exports an installed edition (and its graph structure) to a Text-Fabric `.tf.zip` archive.
+
+```sh
+folio export <text> --format=tf [--out=<file.tf.zip>]
+```
 
 ---
 
-## 5. Offline Schema Profiler & Doc4CF Auto-Documentation (`GRAPH-06`, `GRAPH-07`)
+### Schema Discovery & Auto-Documentation
 
-- **Deterministic offline foundation (`CorpusProfile`):** Computes node-type span/discontinuity tables, empirical hierarchy overlap matrices (distinguishing `nests`, `nested_in`, `identical`, `mutually_nested`, `overlaps_crossing`, and `disjoint`), feature/edge distributions, built-in scholarly tagset decoders (UD, ETCBC/BHSA, Macula/Robinson, CAMeL/Quranic, Strong's), attested samples, and execution-verified deterministic query recipes.
-- **Opt-in LLM enrichment (`generateCorpusDoc`):** Reuses configured `folio services` (`TranslationService.completePrompt`), enforces `forbidsAiDocumentation` no-AI-use guards (blocking e.g. `BUD-01` SuttaCentral/Bilara sources), executes **every** LLM-proposed query against the local pack via `GraphQuery` (rejecting hallucinated features/types with explicit diagnostics), and visibly separates measured tables from `ai-generated / unreviewed` prose.
+#### `folio profile` *(MCP: `describe_corpus`)*
+Generates an offline schema summary: node types with slot statistics, empirical hierarchy overlap matrix, feature/edge inventories, sample attested nodes, and verified query recipes.
+
+```sh
+folio profile <text> [--top=10] [--samples=3] [--format=json|markdown]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `--top` | integer (1–100) | `10` | Most frequent values per feature |
+| `--samples` | integer (0–20) | `3` | Attested sample nodes per node type |
+| `--format` | `json` \| `markdown` | `json` | Output format |
+
+#### `folio features` *(MCP: `list_features`)*
+Lists all token layers, node features, and edge features with value types, coverage, distinct counts, and descriptions.
+
+```sh
+folio features <text> [--kind=all|token|node|edge]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `--kind` | `all` \| `token` \| `node` \| `edge` | `all` | Filter by feature kind |
+
+#### `folio values` *(MCP: `feature_values`)*
+Returns exact value frequency counts and known scholarly tagset glosses for one feature.
+
+```sh
+folio values <text> <feature> [--type=<node-type>] [--limit=30]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `feature` *(required)* | string | — | Feature name (from `folio features`) |
+| `--type` | string | *(all types)* | Restrict counts to one node type (e.g. `clause`, `word`) |
+| `--limit` | integer (1–500) | `30` | Maximum distinct values to return |
+
+#### `folio doc` *(MCP: `document_corpus`)*
+Generates structured offline or opt-in LLM-enriched corpus documentation.
+
+```sh
+folio doc <text> [--service=<service-name>] [--format=markdown|json]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `--service` | string | *(offline)* | Configured service name from `folio services` (omit for offline docs) |
+| `--format` | `markdown` \| `json` | `markdown` | Output format |
 
 ---
 
-## 6. Reader UI (`GRAPH-08`)
+### Structural Querying, Inspection & Aggregation
 
-`CorpusGraphPage` (`app/lib/pages/corpus_graph_page.dart`, launched from the Reader edition dossier in `app/lib/parts/offers.dart` with EN/FR/DE localization) provides three tabs:
-1. **Schema & Features:** Edition and overlay licence badges (with one-tap `.folio-layer` attach/detach respecting store-build licence rules), `otype` span tables, hierarchy overlap summary, and expandable feature distributions with clickable value chips that drill straight into a pre-filled `GraphQuery`.
-2. **Structural Query:** Verified deterministic and AI-proposed recipe chips, multi-line `GraphQuery` editor, inline `Group by` aggregation (`@section`, `@ref`, `@type`, or any feature), provenance-stamped **Copy TSV** / **Copy counts TSV** export, interactive Node Inspector with clickable `levUp`/`levDown`/`edgesOut`/`edgesIn` graph walking, and direct jump-to-passage in `ReaderPage`.
-3. **Corpus Docs:** Full rendered Markdown documentation with provenance badge (`Measured offline schema` vs. `ai-generated / unreviewed`), an opt-in **Enrich with AI docs** action when a user AI service is configured (disabled automatically when `forbidsAiDocumentation` applies), and **Copy Markdown**.
+#### `folio graph-search` *(MCP: `search_graph`)*
+Runs a `GraphQuery` template across one edition, a comma-separated list of editions, `all`, or a saved search scope (`scope:<name|facet-expr>`).
+
+```sh
+folio graph-search <text|ids|all|scope:...> <query> [options]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Edition ID, comma-separated IDs, `all`, or `scope:<name\|facet-expr>` |
+| `query` *(required)* | string | — | `GraphQuery` template |
+| `--count_only` | `yes` \| `no` | `no` | Return exact match counts without listing matches |
+| `--offset` | integer | `0` | Number of matches to skip (pagination) |
+| `--limit` | integer (1–500) | `25` | Maximum matches returned per edition |
+| `--format` | `text` \| `tsv` \| `json` | `text` | Output format (`tsv` includes `# edition=… licence=…` header) |
+
+#### `folio node` *(MCP: `inspect_node`)*
+Inspects one node by zero-based ID: type, slot range, discontinuity flag, surface text, all features, incoming/outgoing edges, and enclosing/embedded contexts.
+
+```sh
+folio node <text> <node-id> [--context=yes|no]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `node` *(required)* | integer | — | Zero-based node ID |
+| `--context` | `yes` \| `no` | `yes` | Include `levUp` and `levDown` node summaries |
+
+#### `folio traverse` *(MCP: `traverse_graph`)*
+Walks structural or edge relationships from a starting node.
+
+```sh
+folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `node` *(required)* | integer | — | Zero-based starting node ID |
+| `relation` *(required)* | string | — | `levUp`, `levDown`, `overlapping`, `crossing`, or any edge feature name |
+| `--direction` | `out` \| `in` | `out` | Direction when `relation` is an edge feature |
+| `--type` | string | *(all types)* | Filter returned nodes by node type |
+| `--limit` | integer (1–500) | `50` | Maximum related nodes to return |
+
+#### `folio graph-aggregate` *(MCP: `aggregate_graph`)*
+Computes exact 1D frequency tables or 2D cross-tabulations over `GraphQuery` matches.
+
+```sh
+folio graph-aggregate <text> <query> <group_by> [options]
+```
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` *(required)* | string | — | Installed edition ID |
+| `query` *(required)* | string | — | `GraphQuery` template |
+| `group_by` *(required)* | string | — | Feature name, `@ref`, `@section`, or `@type` |
+| `--cross_by` | string | *(1D)* | Optional second feature for a 2D cross-tabulation matrix |
+| `--node_index` | integer | `0` | Zero-based query atom index for `group_by` |
+| `--cross_node_index` | integer | `node_index` | Zero-based query atom index for `cross_by` |
+| `--format` | `text` \| `tsv` \| `csv` \| `json` | `text` | Output format (`tsv` and `csv` support both 1D and 2D tables) |
 
 ---
 
-## 7. Measured Benchmarks & Qualification Receipts
+## 5. Dart API Reference
 
-1. **Synthetic 200k-slot benchmark (`dart run tool/graph_benchmark.dart`, Linux):**
-   - 200,000 slots / 305,237 nodes / 10.70 MB `FOLIO1`: heap open+query **68 ms / +6,732 kB RSS** vs. `mmap` **13 ms / +476 kB RSS** (**5.2× faster, 92.9% RSS reduction**; warm query p50 **3.08 ms**, p95 **5.07 ms**).
-2. **Archival TEI & overlay qualification (`dart run tool/qualify_graph_stack.dart`):**
-   - Munich BSB Cod. hebr. 106, f. 32v (Averroes / Anatoli, PDM 1.0): 69 Hebrew tokens, 74 nodes, `LazyPackReader` 2,333 / 7,224 bytes, exact `.tf` ZIP round-trip, MCP `search_graph` `הענינים` on `f. 32v` = 3 hits; plus BHSA-format `.tf` + Tier B `GraphOverlay` round-trip.
-3. **Full external production `.tf` corpus (`CenterBLC/N1904` 1.0.0, Nestle 1904 Greek NT PD / MACULA CC BY 4.0 / CenterBLC MIT, Linux):**
-   - 61 `.tf` files (84.04 MB raw → 101.62 MB `FOLIO1`), **137,779 words**, **497,525 nodes**, 10 node types, 57 features, 3 edge features, **0 warnings**.
-   - `LazyPackReader` header + `graph.meta`: **21,433 / 106,556,860 bytes (0.02%)**.
-   - Heap vs. `mmap` open: **134 ms / +105,972 kB RSS** vs. **51 ms / ~0 kB RSS delta** (**2.6× faster, >95% open RSS savings**; **75.4% lower peak RSS** after 4 full-NT queries).
-   - Full-NT query latencies (`mmap`): `clause <> verse` = **2,628 hits (181 ms)**; `discontinuous clause + aorist verb` = **8,247 hits (134 ms)**; `indicative verb -parent> wg` = **15,617 hits (102 ms)**; `discontinuous phrase` word aggregation = **7,299 hits (31 ms)**.
+CrispFolio's graph APIs are split cleanly by dependency boundary: `folio_core` has zero external dependencies and no `dart:io` (runs identically on VM, mobile, and Web/Wasm).
+
+### Opening, Querying & Profiling (`package:folio_core/folio_core.dart`)
+
+```dart
+import 'package:folio_core/folio_core.dart';
+
+// Open a pack and optional stand-off overlays
+final pack = Pack.open(packBytes);
+final overlay = GraphOverlay.open(overlayBytes);
+final graph = CorpusGraph.of(pack, overlays: [overlay]);
+
+// Inspect schema offline
+final profile = CorpusProfile.of(pack, overlays: [overlay]);
+print(profile.toMarkdown());
+
+// Parse, validate, execute, and aggregate a structural query
+final query = GraphQuery.parse('''
+v:verse
+c:clause discontinuous=true
+  w:word sp=verb
+c <> v
+''')..validate(graph);
+
+final total = query.count(graph);
+for (final match in query.run(graph, limit: 25)) {
+  final clauseNode = match.nodes[1];
+  print('${graph.passageRefOf(clauseNode)}: ${graph.textOf(clauseNode)}');
+}
+
+final table = query.aggregate(
+  graph,
+  groupBy: 'typ',
+  crossBy: 'tense',
+  nodeIndex: 1,
+  crossNodeIndex: 2,
+);
+```
+
+**Key `folio_core` classes:**
+
+| Class | Role |
+| --- | --- |
+| `CorpusGraph` | Read-only graph interface (`nodeType`, `slotsOf`, `firstSlot`, `lastSlot`, `isDiscontinuous`, `featureValue`, `featureValueCounts`, `levUp`, `levDown`, `overlapping`, `crossesBoundary`, `edgesOut`, `edgesIn`, `passageRefOf`, `textOf`) |
+| `CorpusGraphBuilder` | Builds native `FOLIO1` `graph.*` sections (`addContiguousNode`, `addDiscontinuousNode`, `setNodeFeature`, `setIntNodeFeature`, `addEdge`, `writeTo`) |
+| `GraphOverlay` / `GraphOverlayBuilder` | Opens and builds standalone `FOLIOL1` `.folio-layer` overlay files anchored to a base edition |
+| `GraphQuery` / `GraphMatch` / `GraphAggregation` | Parses, validates, plans, counts, streams, and aggregates structural queries |
+| `CorpusProfile` | Offline schema profiler (node-type stats, empirical hierarchy overlap matrix, tagset gloss decoders, verified recipes, JSON & Markdown export) |
+| `LazyPackReader` | Section-level random-access reader with LRU cache for reading headers, metadata, or individual sections over HTTP range requests or local files |
+
+### Text-Fabric & Archival Import/Export (`package:folio_import/folio_import.dart`)
+
+| Function | Signature / Purpose |
+| --- | --- |
+| `importTextFabric(Map<String, String> files, PackInfo info)` | Imports `.tf` feature files (`otype.tf`, `oslots.tf`, `otext.tf`, `*.tf`) into an `ImportResult` with native `graph.*` sections |
+| `exportTextFabric(Pack pack, {List<GraphOverlay> overlays})` | Exports a pack (and optional overlays) back into a map of standard `.tf` file contents |
+| `importTextFabricOverlay(Map<String, String> files, {required Pack basePack, required PackInfo overlayInfo, String? baseSha256})` | Compiles external `.tf` module files into a stand-off `.folio-layer` overlay |
+| `importTeiWithGraph(String xml, PackInfo info, ...)` | Imports TEI-XML preserving overlapping logical & physical graph hierarchies |
+| `importPagesWithGraph(List<Page> pages, PackInfo info)` | Imports ALTO/PAGE manuscript pages preserving `page` / `region` / `line` graph hierarchies |
+
+### Library Storage, `mmap`, ZIP & Doc4CF (`package:folio_tools/folio_tools.dart`)
+
+| Symbol | Purpose |
+| --- | --- |
+| `importTextFabricZip` / `importTextFabricOverlayZip` | ZIP archive wrappers around `importTextFabric` and `importTextFabricOverlay` |
+| `exportText(pack, 'tf')` | Exports a pack to a `.tf.zip` byte buffer |
+| `GraphOverlayLibrary` (`FolderLibrary`, `MemoryLibrary`, `Shelf`) | Persists, lists, and deletes stand-off overlays under `overlays/<textId>/<overlayId>.folio-layer` |
+| `attachGraphOverlay(library, bytes, {expectedText, forStore, replace})` | Verifies anchor ID, token count, optional SHA-256 digest, and store licence rules before saving an overlay |
+| `generateCorpusDoc(pack, {overlays, service, llmCall})` | Generates deterministic + optional opt-in LLM-enriched `CorpusDoc` with execution-verified recipes and `forbidsAiDocumentation` enforcement |
+| `mmapReadOnlyFile(path)` | Read-only POSIX `mmap` helper used automatically by `FolderLibrary` on desktop/CLI (with transparent fallback to `File.readAsBytes()`) |
+
+---
+
+## 6. Storage, Memory & Performance
+
+### Binary Format Overview
+- **Native `FOLIO1` graph sections (`graph.*`):** 4-byte-aligned sections inside standard `.folio` packs—`graph.meta` (JSON schema), `graph.spans` (`Uint32List` for $O(1)$ span lookup), `graph.discont.*` (CSR slot lists for discontinuous nodes), `graph.slot_nodes.*` (reverse slot-to-node index for $O(1)$ `levUp`/`overlapping`), `graph.nf.<name>.*` (dictionary-coded strings with varint-delta inverted postings or 32-bit integer columns), and `graph.ef.<name>.*` (forward + reverse CSR edge adjacency).
+- **Stand-off `.folio-layer` (`FOLIOL1\n\n`):** Same compact graph section encoding, prefixed with overlay `PackInfo`, `baseId`, `tokenCount`, and optional `baseSha256`.
+
+### Zero-Copy `mmap` vs. Lazy Section Reading
+- **Desktop & CLI (`FolderLibrary`):** Maps `.folio` and `.folio-layer` files read-only via POSIX `mmap` (with GC-safe `munmap` finalization), avoiding heap duplication of untouched feature sections. Where `mmap` is unavailable (Web/Wasm), it falls back transparently to standard byte reads.
+- **HTTP / Web / Remote (`LazyPackReader`):** Reads only the `FOLIO1` section directory and requested byte ranges on demand with an LRU section cache.
+
+### Real-World Benchmark Reference
+Measured on the full production **CenterBLC/N1904 1.0.0** Greek New Testament `.tf` corpus (61 `.tf` files, 84.0 MB raw → 101.6 MB `.folio`, 137,779 words, 497,525 nodes, 10 node types, 57 features, 3 edge types, Linux x86\_64):
+
+| Operation | Measured Result |
+| --- | --- |
+| `LazyPackReader` header + `graph.meta` read | **21.4 KB** of 106.6 MB (**0.02%**) |
+| Cold open (`mmap` vs. full heap read) | **51 ms / ~0 KB RSS delta** vs. 134 ms / +106 MB RSS (**75.4% lower peak RSS** after 4 full-NT queries) |
+| `clause <> verse` (clauses crossing verse boundaries) | **2,628 matches** in **181 ms** |
+| `discontinuous clause` containing `aorist verb` | **8,247 matches** in **134 ms** |
+| `indicative verb -parent> wg` (syntax edge traversal) | **15,617 matches** in **102 ms** |
+| Aggregation over `discontinuous phrase` words | **7,299 matches** in **31 ms** |
+
+---
+
+## See Also
+
+- **[Getting Started](GETTING_STARTED.md)** — Installing editions, parallel reading, search basics, and first CLI steps.
+- **[CLI & MCP Reference](CLI_REFERENCE.md)** — Parameter-by-parameter reference for every `folio` command.
+- **[MCP Server Guide & API Reference](MCP_SERVER.md)** — Connect Claude Desktop, Cursor, VS Code, or custom MCP clients to query your local library and corpus graphs in natural language.
+- **[Digital Humanities Workbench](DH_WORKBENCH.md)** — CQP queries, textometry, Word Sketches, text reuse, multi-witness collation, and critical edition publishing.
+- **[Scholarly Tools](SCHOLARLY_TOOLS.md)** — Multilingual philosophical terminology registry, reception chains, shelfmarks, and historical dictionaries.

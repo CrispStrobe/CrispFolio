@@ -5,6 +5,7 @@ export 'src/analyse_io.dart';
 export 'src/arud_io.dart';
 export 'src/cli.dart';
 export 'src/crisp_nlp_io.dart';
+export 'src/data_server_io.dart';
 export 'src/expand.dart';
 export 'src/external_nlp_io.dart';
 export 'src/folder.dart';

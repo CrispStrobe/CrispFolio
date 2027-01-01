@@ -116,10 +116,12 @@ class _Review {
       for (final cluster in clusterReuses(selected))
         for (final m in cluster.edges) m: cluster,
     };
-    return [for (final m in selected) _row(m, clusters[m]!)];
+    // A weak link between two dense communities can lie outside both.
+    // Keep the passage for review even when the clusterer omits the edge.
+    return [for (final m in selected) _row(m, clusters[m])];
   }
 
-  Map<String, Object?> _row(ReuseMatch m, ReuseCluster cluster) {
+  Map<String, Object?> _row(ReuseMatch m, ReuseCluster? cluster) {
     final target = targets[m.targetId]!, source = sources[m.sourceId]!;
     final marks = _marks(target, m);
     final coverage = _coverage(target, marks);
@@ -143,8 +145,9 @@ class _Review {
     return {
       'review_key': '$targetKey->$sourceKey',
       'status': 'candidate',
-      'cluster': cluster.id,
-      'cluster_size': cluster.members.length,
+      'cluster': cluster?.id,
+      'cluster_size': cluster?.members.length,
+      'cluster_density': cluster?.density,
       'tier': tier,
       'score': m.score,
       // Only alignment matches carry inverse-frequency distinctiveness.
@@ -155,7 +158,7 @@ class _Review {
       'marking': coverage,
       'is_attributed': coverage == 'unknown' ? null : attributed,
       'common_source': m.commonSource,
-      'cluster_common_source': cluster.commonSource,
+      'cluster_common_source': cluster?.commonSource,
       'evidence': switch (coverage) {
         'unknown' => 'No citation or quotation markup found in the target edition',
         'unmarked' => 'No overlapping citation or quotation markup in the target span',

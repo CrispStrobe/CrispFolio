@@ -251,8 +251,10 @@ differ between editions. Prefer a shared explicit setting when testing a hypothe
 
 Local alignment is order-sensitive. Heavy reordering and corruption can defeat seeding.
 The banded affine-gap alignment caps windows at 4,000 tokens per side. Inspect longer
-parallels in the reader. The returned cluster numbers describe connected spans among
-the retained hits. Use the stable review key for joins across runs. Hybrid rank combines
+parallels in the reader. The cluster numbers describe groups of overlapping spans among
+the retained hits. `cluster_density` is the proportion of possible links present in the
+group. A weak link between groups can remain unclustered and is still available for
+review. Use the stable review key for joins across runs. Hybrid rank combines
 different scoring heuristics. Scores and OCR-tolerant identity are unsuitable as probabilities.
 `idf_distinctiveness` summarizes the inverse frequency of aligned wording. It is not a
 significance test. A `common_source` hint can come from overlap on just one side of the

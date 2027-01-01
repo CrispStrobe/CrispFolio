@@ -35,6 +35,8 @@ const _latinWordnetPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
 const _strongsGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3b56e8c79e91deccfacc1f45e48b1f78594e13d6/packs';
+const _camenaDuCangePacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/885068444b8330722ba93ce80a83bdb19bd1e509/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1004,4 +1006,253 @@ final _ramminger = _scriptureDictionary(
     'Tier B, download-only, omitted from store builds. RDF dct:license gives CC BY-NC-SA 4.0 (Wikidata Q42553662); README has conflicting badge/link text, so the stricter CC BY-NC-SA 4.0 is recorded.',
     'Derived nlw.jsonl and raw NLW.ttl are mirrored in cstr/crispfolio-sources at lexicons/b/ramminger-nlw/.',
   ],
+);
+
+final _camenaGesner1749 = CatalogueEntry.made(
+  7.7,
+  () => PackInfo(
+    id: 'camena-gesner-1749',
+    title: 'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)',
+    author: 'Robert Estienne; Johann Matthias Gesner',
+    edition: 'Leipzig 1749 · CAMENA TEI (CC BY-SA 4.0) · 56,650 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Robert Estienne and Johann Matthias Gesner, Novus Linguae et Eruditionis '
+        'Romanae Thesaurus (Leipzig: Caspar Fritsch Witwe & Bernhard Chr. Breitkopf, 1749). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive '
+        'by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/gesner.html',
+    revision: 'CAMENA TEI SHA-256 f428589b768a83bc3c83797d235522f868e3ea71ed0562a68a398df692cc5fad',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Arranged etymologically as in the 1749 print; CAMENA notes that some secondary headwords lack <emph> markup and Greek Beta Code has been converted to Unicode.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-gesner-1749/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '05905eb3dc64ff3127977dbebf8242e08a9afcf78fec66a5554ee9fc57ff3c03',
+);
+
+final _camenaNolte1744 = CatalogueEntry.made(
+  2.0,
+  () => PackInfo(
+    id: 'camena-nolte-1744',
+    title: 'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)',
+    author: 'Johann Friedrich Nolte',
+    edition: 'Leipzig & Helmstedt 1744 · CAMENA TEI (CC BY-SA 4.0) · 7,440 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johann Friedrich Nolte, Lexicon Latinae Linguae Antibarbarum Quadripartitum '
+        '(Leipzig & Helmstedt: Weygand, 1744). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/nolte.html',
+    revision: 'CAMENA TEI SHA-256 5c7165639e98afacae99e54b70b13743c429f5b751258f03ec4903d18b0853f2',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Covers all four alphabetical parts (Orthographica, Prosodica, Etymologica, Syntactica) with early modern Latin–German style notes.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-nolte-1744/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '6100e23930d7c2544563a62af435550fbc04e0729830a5f5821fd8b3fe0195fa',
+);
+
+final _camenaJunius1606 = CatalogueEntry.made(
+  1.9,
+  () => PackInfo(
+    id: 'camena-junius-1606',
+    title: 'Nomenclator octilinguis (Hadrianus Junius, 1606)',
+    author: 'Hadrianus Junius',
+    edition: 'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 12,009 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Hadrianus Junius, Nomenclator octilinguis: omnium rerum propria nomina continens '
+        '(Paris, 1606). Digitized by CAMENA (Heidelberg University / University of Mannheim), '
+        'XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/junus.html',
+    revision: 'CAMENA TEI SHA-256 10ee322c3acc1fa6376ad14416f9010ba3dee020c35b55183d489cde2cf283f5',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Topical 8-language vocabulary (Latin headwords with Greek, German AL., Dutch B., French G., Italian I., Spanish H., English A. glosses); chapter headings kept in notes.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-junius-1606/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: 'c5444a870e265f0b083bcf27418d79cd8f693f1cf8ac87b3bc3ec928960420a7',
+);
+
+final _camenaDausque1677 = CatalogueEntry.made(
+  0.9,
+  () => PackInfo(
+    id: 'camena-dausque-1677',
+    title: 'Orthographia Latini Sermonis Vetus et Nova · Vol. 2 (Dausque, 1677)',
+    author: 'Claude Dausque',
+    edition: 'Paris 1677 · CAMENA TEI (CC BY-SA 4.0) · 3,500 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Claude Dausque, Orthographia Latini Sermonis Vetus et Nova, Tom. 2 '
+        '(Paris: Fredericus Leonard, 1677). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/dausque.html',
+    revision: 'CAMENA TEI SHA-256 1c88e58b0a821d62e3686d87491c3624608b38aa8110c415015cfa69d3b56220',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Alphabetical Latin orthographical lexicon (Volume 2 of Dausque 1677); Volume 1 treatise remains in the CAMENA reader collection.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-dausque-1677/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '4166fd33e871e898172c3ab0aaa184b87b9f5d8fb085d59f4ec952e0119fd018',
+);
+
+final _camenaHackspan1664 = CatalogueEntry.made(
+  0.5,
+  () => PackInfo(
+    id: 'camena-hackspan-1664',
+    title: 'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)',
+    author: 'Theodor Hackspan',
+    edition: 'Altdorf 1664 · CAMENA TEI (CC BY-SA 4.0) · 744 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Theodor Hackspan, Termini, Distinctiones et Divisiones Philosophico-Theologicae '
+        '(Altdorf, 1664). Digitized by CAMENA (Heidelberg University / University of Mannheim), '
+        'XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/hackspan.html',
+    revision: 'CAMENA TEI SHA-256 e429c7c27c5a69653a371e32d3dd3ccdc19e3bc06601d50d04579310c3c5740a',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Early modern scholastic philosophical and theological terminology and distinctions.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-hackspan-1664/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '01b63ab643d3907882256f9688931bcd0372614993219a7fd2a5839b1faf725e',
+);
+
+final _camenaKahl1612 = CatalogueEntry.made(
+  2.3,
+  () => PackInfo(
+    id: 'camena-kahl-1612',
+    title: 'Lexicon Iuridicum Iuris Caesarei simul et Canonici · A–T excerpts (Kahl, 1612)',
+    author: 'Johann Kahl (Johannes Calvinus)',
+    edition: 'Geneva 1612 · CAMENA TEI A–T excerpts (CC BY-SA 4.0) · 25,856 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johann Kahl (Johannes Calvinus), Lexicon Iuridicum Iuris Caesarei simul et Canonici '
+        '(Geneva: Matthaeus Berjon, 1612). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/kahl.html',
+    revision: 'CAMENA TEI SHA-256 4d000044ac7861fd7d84b75880549e23716530f36bff9d75b9736ebdf90a25f5',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Covers letters A–T only (U–Z are absent from the CAMENA XML archive), and entries preserve CAMENA’s abbreviated legal headword/citation excerpts.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-kahl-1612/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '6612d33e652a24c2bb002bc2c7b80d32246828598481de8065394dd9459f6c91',
+);
+
+final _camenaHofmannNomenclator1698 = CatalogueEntry.made(
+  2.0,
+  () => PackInfo(
+    id: 'camena-hofmann-nomenclator-1698',
+    title: 'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)',
+    author: 'Johann Jacob Hofmann',
+    edition: 'Leiden 1698 · Nomenclator index only, CAMENA TEI (CC BY-SA 4.0) · 18,148 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johann Jacob Hofmann, Lexicon Universale — Nomenclator Mixoglottos (Leiden, 1698). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive '
+        'by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/hofmann.html',
+    revision: 'CAMENA TEI SHA-256 54858e4b4a45bd263eab7f2533e5a54cd84afedb02682b268b4a9baebf8745ab',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Multilingual vernacular-to-Latin proper-name, place-name and topical index (Nomenclator) from Tom. IV only; does not include the 4-volume main Lexicon Universale body.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-hofmann-nomenclator-1698/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: '62ad8b9dc31c75c31f90eb83d343a60240797c5a320066c6986013d12f9752cb',
+);
+
+final _camenaDuCange1710 = CatalogueEntry.made(
+  3.0,
+  () => PackInfo(
+    id: 'camena-ducange-1710',
+    title: 'Glossarium Mediae et Infimae Latinitatis · 1710 partial excerpts (Du Cange / CAMENA)',
+    author: 'Charles du Fresne, Sieur du Cange',
+    edition: 'Frankfurt 1710 · CAMENA TEI partial excerpts (CC BY-SA 4.0) · 21,416 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Charles du Fresne, Sieur du Cange, Glossarium ad Scriptores Mediae et Infimae '
+        'Latinitatis (Frankfurt am Main: Zunner / Jung, 1710). Digitized by CAMENA '
+        '(Heidelberg University / University of Mannheim), XML archive by Neven Jovanović, '
+        'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary '
+        'conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/ducange.html',
+    revision: 'CAMENA TEI SHA-256 ad4fd2ab7f8a72c17ef6b0891554329216f321b2bffc42033c42cb982ce77d43',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'CAMENA 1710 transcription is partial: short articles marked "#" are complete, whereas longer articles marked "+" include only the opening excerpt. Consult the full 1710 print or Tier A OCR edition before citing.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-ducange-1710/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: 'b1e8ca80130996e3d34c99745de948c163fe83452323ba439546f7252d7da3e2',
+);
+
+final _duCange1736Ocr = CatalogueEntry.made(
+  16.4,
+  () => PackInfo(
+    id: 'ducange-1736-ocr',
+    title: 'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, needs review)',
+    author: 'Charles du Fresne, Sieur du Cange; Monachi Ordinis S. Benedicti',
+    edition: 'Venice 1736–1740 (6 vols., A–Z) · IA PDM 1.0 OCR, 19,429 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Charles du Fresne, Sieur du Cange, Glossarium ad Scriptores Mediae et Infimae '
+        'Latinitatis, Editio nova locupletior et auctior opera et studio Monachorum Ordinis '
+        'S. Benedicti e Congregatione S. Mauri (Venice: Sebastianus Coleti, 1736–1740, 6 vols., A–Z). '
+        'Internet Archive / Google Books Italian National Library scans (bub_gb_Jc3BYN5IZ30C, '
+        'bub_gb_6nJe69AlKR8C, bub_gb_ZfH3-3lB4p0C, bub_gb_FVdwaKVd0jYC, bub_gb_iSFDXCKdSvkC, '
+        'bub_gb_K25KOd95SBsC), all Public Domain Mark 1.0 (PDM 1.0). Heuristic candidate '
+        'extraction from raw IA DjVu OCR by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_Jc3BYN5IZ30C',
+    revision:
+        'Venice 1736–1740 6-vol IA PDM 1.0 TEI SHA-256 56eb5b90ef7b00388d9e6f6d156aa4e6bb9995e57ede9d0d87a968a50ea304e4',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 6-volume Venice 1736–1740 Benedictine edition (A–Z), sourced exclusively from institutional Google Books / Italian National Library PDM 1.0 scans (independent of BnF Gallica and of the CC BY-NC-ND École des chartes XML).',
+      'Heuristic candidate extraction from unproofread IA DjVu OCR of 18th-century typography (contains long-s "f" substitutions and column artifacts); every entry is marked needs_review and retains its exact volume ID and OCR line number.',
+      'Generated TEI, candidate JSONL, and per-volume SHA-256 provenance metadata are mirrored under lexicons/a/ducange-1736-ocr/.',
+    ],
+  ),
+  madeAt: _camenaDuCangePacks,
+  madeSha256: 'ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7',
 );

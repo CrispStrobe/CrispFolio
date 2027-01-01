@@ -478,6 +478,120 @@ String exportReconciliationTsv(ShelfmarkReconciliationReport report) {
   return out.toString();
 }
 
+/// Aggregate summary statistics for a [ShelfmarkReconciliationReport] (`SCH-06`).
+class ReconciliationSummary {
+  const ReconciliationSummary({
+    required this.totalClaims,
+    required this.uniqueWitnesses,
+    required this.reconciledMultiAuthorityWitnesses,
+    required this.conflictingWitnesses,
+    required this.totalConflicts,
+    required this.repositories,
+    required this.authorities,
+  });
+
+  final int totalClaims;
+  final int uniqueWitnesses;
+  final int reconciledMultiAuthorityWitnesses;
+  final int conflictingWitnesses;
+  final int totalConflicts;
+  final Map<String, int> repositories;
+  final Map<String, int> authorities;
+
+  Map<String, Object?> toJson() => {
+    'totalClaims': totalClaims,
+    'uniqueWitnesses': uniqueWitnesses,
+    'reconciledMultiAuthorityWitnesses': reconciledMultiAuthorityWitnesses,
+    'conflictingWitnesses': conflictingWitnesses,
+    'totalConflicts': totalConflicts,
+    'repositories': repositories,
+    'authorities': authorities,
+  };
+}
+
+/// Computes aggregate statistics across a [ShelfmarkReconciliationReport] (`SCH-06`).
+ReconciliationSummary summarizeReconciliation(ShelfmarkReconciliationReport report) {
+  var totalClaims = 0;
+  var multiAuthority = 0;
+  var conflictingWitnesses = 0;
+  var totalConflicts = 0;
+  final repos = <String, int>{};
+  final auths = <String, int>{};
+
+  for (final w in report.witnesses) {
+    totalClaims += w.claims.length;
+    final distinctAuths = {
+      for (final c in w.claims)
+        if (c.authority.trim().isNotEmpty) c.authority.trim(),
+    };
+    if (distinctAuths.length >= 2) multiAuthority++;
+    if (w.hasConflicts) {
+      conflictingWitnesses++;
+      totalConflicts += w.conflicts.length;
+    }
+    final repo = w.canonical.repository.isEmpty ? '(unresolved)' : w.canonical.repository;
+    repos[repo] = (repos[repo] ?? 0) + 1;
+    for (final c in w.claims) {
+      final a = c.authority.trim().isEmpty ? '(unspecified)' : c.authority.trim();
+      auths[a] = (auths[a] ?? 0) + 1;
+    }
+  }
+  return ReconciliationSummary(
+    totalClaims: totalClaims,
+    uniqueWitnesses: report.witnesses.length,
+    reconciledMultiAuthorityWitnesses: multiAuthority,
+    conflictingWitnesses: conflictingWitnesses,
+    totalConflicts: totalConflicts,
+    repositories: repos,
+    authorities: auths,
+  );
+}
+
+/// Formats a [ShelfmarkReconciliationReport] as a human-readable Markdown table
+/// with summary counts and explicit authority conflict listings (`SCH-06`).
+String exportReconciliationMarkdown(
+  ShelfmarkReconciliationReport report, {
+  bool conflictsOnly = false,
+}) {
+  String esc(String s) => s.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  final summary = summarizeReconciliation(report);
+  final rows = [
+    for (final w in report.witnesses)
+      if (!conflictsOnly || w.hasConflicts) w,
+  ];
+  final out = StringBuffer()
+    ..writeln('# Shelfmark Reconciliation Report')
+    ..writeln()
+    ..writeln(
+      '- Claims: **${summary.totalClaims}** · Unique witnesses: **${summary.uniqueWitnesses}** · '
+      'Multi-authority matches: **${summary.reconciledMultiAuthorityWitnesses}** · '
+      'Witnesses with conflicts: **${summary.conflictingWitnesses}** (${summary.totalConflicts} conflicts)',
+    )
+    ..writeln();
+  if (rows.isEmpty) {
+    out.writeln('_No matching witnesses._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Canonical Key | Kind | Claims | Variants | Conflicts |')
+    ..writeln('|---|---|---:|---|---|');
+  for (final w in rows) {
+    final conflicts = w.conflicts.isEmpty
+        ? '—'
+        : w.conflicts
+              .map(
+                (c) =>
+                    '${c.field}: ${c.valuesByAuthority.entries.map((e) => '${e.key}=${e.value}').join(' vs ')}',
+              )
+              .join('; ');
+    out.writeln(
+      '| `${esc(w.canonical.key)}` | ${esc(w.canonical.kind.name)} | ${w.claims.length} | '
+      '${esc(w.referenceVariants.join(' · '))} | ${esc(conflicts)} |',
+    );
+  }
+  return out.toString();
+}
+
 final List<(RegExp, String)> _repoAliases = [
   (
     RegExp(

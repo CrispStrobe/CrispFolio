@@ -12,8 +12,8 @@ An offline-first toolkit for classical, biblical, Islamic, Judaic, and historica
 |---|---|
 | **Read & Compare** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`); sentence, line-by-line, and word-by-word interlinear views; sentence trees; folio scans; bookmarks, notes, reading plans, and comparative topics; `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Crisp Tashkeel Prose`, `Poetry Kitab`, `Crisp Arud`, `Niqqud Noto`, `Polytonic Gentium`) |
 | **Offline-First Storage** | Installable PWA and local device storage with favorites, resumable downloads, usage/licence screening (`folio usage`), and private local backups |
-| **Study & Lexicons** | [Latin word and sentence analysis](docs/LATIN_WORDS.md), Synchronized passage study pane (**Words**, **Compare**, **Notes**, **Readings**, **Related passages**); full concordance (`folio study`, `folio kwic`); 280-concept 11-language **Philosophical Terminology Registry** (`folio terms`, opt-in inline reader highlights, clickable canonical loci & reception chains, Work & Subcorpus Concept Index with co-occurring concepts, clickable conceptual progression sparklines, edition × concept CSV/TSV matrices, language-independent cross-edition conceptual similarity ranking `--similar=yes` & clickable neighbor chips, GraphML/DOT network export, cross-work & `scope:` subcorpus profiling, cross-edition audit, TSV export, and 11-language flashcards/Anki export — [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md)); structured multi-witness critical apparatus extraction, overlap filtering, TSV/Markdown export & witness agreement matrices (`folio apparatus`); 33 classical, biblical, Arabic, Ottoman Turkish, Hebrew, Syriac, Persian, and Sanskrit historical dictionaries (LSJ, Pape, Strong’s, BDB, Gesenius–Buhl, Jastrow, Lane, Qāmūs, Lisān al-ʿArab, Redhouse, Ingerslev, Döderlein, Steingass, Wahrmund, Payne Smith, Monier-Williams, Grimm, etc.) with citation-to-work resolution & TSV/JSON export (`folio historical-dict`); corpus-based vocabulary learning & Anki export ([`docs/LEARNING.md`](docs/LEARNING.md)) |
-| **Textual Criticism & Reception** | Critical apparatus & witness reconstruction (`folio apparatus`, `folio states`, `folio manuscripts`, `folio family`, `folio reading`, `folio witness`); interactive 4-stream apparatus editing (`folio annotate-apparatus` & study-pane dialog); multi-witness variant-graph collation (`folio collate-multi` → TEI, GraphML, DOT, CSV); CBGM + phylogenetic stemmatology (`folio stemma`: Neighbor-Joining, UPGMA, Fitch parsimony, Felsenstein bootstrap clade support, witness agreement CSV, Split Decomposition contamination networks, NEXUS/Newick, direct CollateX/Stemmaweb GraphML import); diplomatic vs. normalised EpiDoc/TEI switching (`folio expand`, `folio diplomatic`); canonical 4-level scholarly identity (72 authors, 105 works — `folio identity`), manuscript shelfmark reconciliation (`folio shelfmarks`), 80-link translation & reception chains (`folio reception --trace --terms`), MT ↔ LXX Septuagint correspondence (`folio lxx`), historical commentaries & Talmudic supercommentaries; Greek/Latin hexameter & Arabic arūḍ scanning |
+| **Study & Lexicons** | [Latin word and sentence analysis](docs/LATIN_WORDS.md), Synchronized passage study pane (**Words**, **Compare**, **Notes**, **Readings**, **Related passages**); full concordance (`folio study`, `folio kwic`); 300-concept 11-language **Philosophical Terminology Registry** (`folio terms`, opt-in inline reader highlights, clickable canonical loci & reception chains, Work & Subcorpus Concept Index with co-occurring concepts, clickable conceptual progression sparklines, edition × concept CSV/TSV matrices, language-independent cross-edition conceptual similarity ranking `--similar=yes` & clickable neighbor chips, GraphML/DOT network export, cross-work & `scope:` subcorpus profiling, cross-edition audit, TSV export, and 11-language flashcards/Anki export — [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md)); structured multi-witness critical apparatus extraction, overlap filtering, TSV/Markdown export & witness agreement matrices (`folio apparatus`); 33 classical, biblical, Arabic, Ottoman Turkish, Hebrew, Syriac, Persian, and Sanskrit historical dictionaries (LSJ, Pape, Strong’s, BDB, Gesenius–Buhl, Jastrow, Lane, Qāmūs, Lisān al-ʿArab, Redhouse, Ingerslev, Döderlein, Steingass, Wahrmund, Payne Smith, Monier-Williams, Grimm, etc.) with citation-to-work resolution & TSV/JSON export (`folio historical-dict`); corpus-based vocabulary learning & Anki export ([`docs/LEARNING.md`](docs/LEARNING.md)) |
+| **Textual Criticism & Reception** | Critical apparatus & witness reconstruction (`folio apparatus`, `folio states`, `folio manuscripts`, `folio family`, `folio reading`, `folio witness`); interactive 4-stream apparatus editing (`folio annotate-apparatus` & study-pane dialog); multi-witness variant-graph collation (`folio collate-multi` → TEI, GraphML, DOT, CSV); CBGM + phylogenetic stemmatology (`folio stemma`: Neighbor-Joining, UPGMA, Fitch parsimony, Felsenstein bootstrap clade support, witness agreement CSV, Split Decomposition contamination networks, NEXUS/Newick, direct CollateX/Stemmaweb GraphML import); diplomatic vs. normalised EpiDoc/TEI switching (`folio expand`, `folio diplomatic`); canonical 4-level scholarly identity (80 authors, 115 works — `folio identity`), manuscript shelfmark reconciliation with conflict filtering & Markdown/TSV/JSON reports (`folio shelfmarks`), 90-link translation & reception chains (`folio reception --trace --terms`), MT ↔ LXX Septuagint correspondence (`folio lxx`), historical commentaries & Talmudic supercommentaries; Greek/Latin hexameter & Arabic arūḍ scanning |
 | **Search & Corpus Lab** | Exact, folded, lemma, morphology, Strong’s numbers, proximity (`NEAR/n`), fuzzy/OCR-tolerant (`~`), Arabic Latin-script input (`mar7aba`), TEI structural scoping (`in:quote`, `in:cit[type=biblical]`, `-in:quote`), full NFA CQP queries (`/regex/`, grouped alternation `([pos="ADJ"]|[pos="DET"])+`, labeled agreement `a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case`, `within s|clause|<tag>`, and `dep(a,b,rel)` `CorpusGraph` bridge), `CorpusGraph` node/feature slicing (`--graph-node=clause[typ=WayX]`), structured tag/citation counting & 2D $\chi^2$/Cramér’s $V$ cross-tabulation (`folio aggregate --col-by`), sortable KWIC concordances with GDEX ranking, deterministic `--sample`/`--seed` thinning, `L3..R3` breakdowns, scholarly coding & AntConc dispersion barcode plots (`folio concordance`), vocabulary growth curves & word clouds (`folio vocab-growth`: Heaps’s Law, Zipf α), textometry, dispersion-aware keyness/specificities with Welch’s $t$ & Volcano plots (`folio keyness`), Document-Feature Matrices & R (`quanteda`) / Python (`pandas`) bundles (`folio matrix`), declarative Word Sketches (2-hop `obl`/`nmod`+`case`, active/passive split, symmetric `conj`, GDEX examples, `--over_time` diachronic shifts), distributional thesaurus, word trends with Mann–Kendall $\tau$ / Spearman $\rho$, N-grams/skip-grams & Burrows’s Delta stylometry (`folio textometry`, `folio sketch`, `folio sketch-diff`, `folio thesaurus`, `folio trends`, `folio ngrams`, `folio stylometry`: MATTR, Juilland’s D, Gries’s DP, LogDice/MI/G², Log Ratio, Correspondence Analysis, Cosine Delta), Passim/Text-PAIR/TRACER-style corpus reuse with character $k$-grams, banded affine-gap & word-by-word diff alignment, `--unattributed` masking, `--common-source` tagging, batch *apparatus fontium* promotion, cross-lingual `MeaningIndex` paraphrase matching & Gephi citation networks (`folio reuse`, `folio citation-graph`), unified offline scripting DSL (`folio run`, `folio shell`, and GUI `ConsolePage`), recurrent phrases, unmarked parallels, quotation & paraphrase dependence checks (`folio quote`, `folio dependence`), and cross-lingual semantic search (`folio meaning`) |
 | **Analyse & Vocalize** | Pure-Dart spaCy pipelines (`odyCy`, `LatinCy`, `spaCy`, plus `greCy` in full open builds), `DictaBERT`, offline Arabic clitic/root inspection (`folio inspect`), optional desktop `CrispNLP` (`folio nlp`), lossless Universal Dependencies CoNLL-U & TEI `<w>` round-trip, offline UD treebank evaluation (`folio eval-ud`: UPOS/UFeats/Lemma/UAS/LAS), interactive UD treebank correction (`folio correct-token` & study-pane editor), stdio external-NLP bridge with non-destructive `.folio-layer` overlay emission & UPOS/lemma/UAS/LAS tagger agreement reports (`folio tag-external`: `combo`, `udpipe`, `stanza`, `spacy`, `cltk`, `treetagger`, `--as-overlay`), and diacritics/vocalization transfer (`folio marks`, `folio marks-evidence` via corpus transfer, rules, Ichkil, Nakdimon, rabbinic/Greek models, and experimental `CrispTashkeel`) |
 | **OCR & Proofreading** | Local native OCR (`CrispEmbed` / `Lector`), browser Wasm OCR, side-by-side scan proofreading, and ALTO/PAGE XML support ([`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md), [`docs/WEB_OCR.md`](docs/WEB_OCR.md)) |
@@ -83,6 +83,8 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio stemma apparatus --method=splits
 ./folio terms "active intellect"        # 11-language philosophical terminology lookup & attestations
 ./folio reception "work:aristotle/de-anima" --trace=yes --terms="active intellect"
+./folio profile n1904 --format=markdown # offline corpus graph schema & verified query recipes
+./folio graph-search n1904 'clause <> verse' --count_only=yes
 ./folio help                            # list all commands (use `folio help <cmd>` for details)
 ```
 
@@ -93,22 +95,23 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
 | **Search, Textometry, Reuse & Terminology** | `search`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
-| **Workbench Scripting & Assistant** | `run`, `shell`, `mcp` |
-| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
+| **Corpus Graph & Text-Fabric** | `profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`, `overlays`, `import-overlay` |
+| **Workbench Scripting, Bridge & Assistant** | `run`, `shell`, `appendix`, `serve-data`, `mcp` |
+| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `prosody-overlay`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
 | **Textual Criticism, Reception & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `annotate-apparatus`, `collate`, `collate-multi`, `family`, `stemma`, `arose`, `shelfmarks`, `reception`, `publish` |
-| **Import, Translate & Export** | `import`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
+| **Import, Translate & Export** | `import`, `import-overlay`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
 
-For detailed command recipes (GLAUx morphology transfer, TUSTEP/SWORD/collocation imports, TAGNT variant filtering, CAMeL Morph pre-ranking, local Quran morphology & `*.tafsir.json` imports, and benchmark scripts), run `./folio help <command>`, read [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md), or see the archived reference walkthroughs in [`docs/HISTORY.md`](docs/HISTORY.md#archived-development-notes-and-reference-walkthroughs-moved-from-readmemd-and-planmd).
+For detailed command recipes and workflows, run `./folio help <command>` or read [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md), [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md), [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md), and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md).
 
 ### MCP Server (AI Assistants)
 
-Expose CrispFolio’s local library and tools over Model Context Protocol:
+Expose CrispFolio’s local library, corpus graphs, resources, and tools over Model Context Protocol:
 
 ```json
 { "mcpServers": { "crispfolio": { "command": "/path/to/folio", "args": ["mcp"] } } }
 ```
 
-An assistant can use translation services configured via `folio services`, without being able to view your API keys or add external endpoints.
+An assistant can query installed editions, inspect schemas (`folio://corpus/{id}/schema`, `docs`, `features/{feature}`), and use services configured via `folio services`, without being able to view your API keys or add external endpoints. See the full [MCP Server Guide & API Reference](docs/MCP_SERVER.md).
 
 ---
 
@@ -116,8 +119,8 @@ An assistant can use translation services configured via `folio services`, witho
 
 | Path | Role |
 |---|---|
-| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search (CQL + TEI structural scoping), quotation checks, word alignment, parallels & text reuse, multi-witness collation, apparatus/CBGM/phylogenetic stemmatology, philosophical terminology, reception graph, CoNLL-U, critical edition publishing, learning, and textometry. Zero dependencies; no `dart:io`. |
-| [`packages/folio_import`](packages/folio_import) | Format importers (TEI, TUSTEP, OpenITI, DOCX, EPUB, SWORD, ALTO/PAGE, StarDict, Lex-0, etc.), source catalogue (`CatalogueEntry`), and collection index. |
+| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search (CQL + TEI structural scoping), annotated corpus graph (`CorpusGraph`, `GraphQuery`, `CorpusProfile`, `LazyPackReader`), quotation checks, word alignment, parallels & text reuse, multi-witness collation, apparatus/CBGM/phylogenetic stemmatology, philosophical terminology, reception graph, CoNLL-U, critical edition publishing, learning, and textometry. Zero dependencies; no `dart:io`. |
+| [`packages/folio_import`](packages/folio_import) | Format importers (Text-Fabric `.tf` & overlays, TEI, TUSTEP, OpenITI, DOCX, EPUB, SWORD, ALTO/PAGE, StarDict, Lex-0, etc.), source catalogue (`CatalogueEntry`), and collection index. |
 | [`packages/folio_translate`](packages/folio_translate) | Translation engines, cross-lingual semantic search, Hebrew analysis, and vocalization/diacritics models. |
 | [`packages/folio_analysis`](packages/folio_analysis) | Lemma, POS, morphology, NER, and dependency syntax via pure-Dart spaCy and transformer pipelines. |
 | [`packages/folio_tools`](packages/folio_tools) | Unified command registry backing the CLI, MCP server, and app; API services, corpus helpers, and exporters. |
@@ -150,27 +153,30 @@ CrispFolio works in pure Dart out of the box (using a small Wasm math module in 
 
 ## Documentation Map
 
+Start with [`docs/README.md`](docs/README.md) for the full documentation hub.
+
+### User Guides
 | Document | Contents |
 |---|---|
-| [`PLAN.md`](PLAN.md) | Active, actionable roadmap items ahead |
-| [`docs/PLAN.md`](docs/PLAN.md) | Manual device, browser, and field verification checklists |
-| [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | Digital Humanities & Corpus Linguistics Workbench (TEI structure, CQL, textometry, Word Sketches, text reuse, CoNLL-U, multi-witness collation, phylogenetic stemmatology, Typst/`reledmac`/web editions) |
-| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | Annotated Corpus Graph (`GRAPH-01`–`08`): Text-Fabric `.tf` I/O & modular `.folio-layer` overlays, zero-copy `mmap` runtime, `GraphQuery`, `cfabric-mcp` tools/resources/prompts, Doc4CF docs & `CorpusGraphPage` |
-| [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | `SCH-03`–`SCH-10` reference: 11-language Philosophical Terminology Registry, reception chains, quotations, shelfmarks, diplomatic sync, historical dictionaries, and apparatus |
-| [`docs/HISTORY.md`](docs/HISTORY.md) | Changelog, completed milestones, and archived development notes & walkthroughs |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, design decisions, and accuracy measurements |
-| [`docs/SOURCES.md`](docs/SOURCES.md) | Corpora, editions, provenance, and licences |
-| [`docs/CORPUS_LICENCE_TIERS.md`](docs/CORPUS_LICENCE_TIERS.md) | Tier A (store-safe) vs. Tier B (open opt-in) licensing rules |
-| [`docs/LEARNING.md`](docs/LEARNING.md) | Corpus-based vocabulary learning, [`LEARNING-ANKI.md`](docs/LEARNING-ANKI.md), and [`LEARNING-SPEECH.md`](docs/LEARNING-SPEECH.md) |
-| [`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md) | Native scan OCR and proofreading (see also [`WEB_OCR.md`](docs/WEB_OCR.md), [`OCR_BENCHMARK.md`](docs/OCR_BENCHMARK.md), [`LECTOR.md`](docs/LECTOR.md)) |
-| [`docs/READING_BENCHMARKS.md`](docs/READING_BENCHMARKS.md) | Parallel search, word usage, and Quran root benchmarks |
-| [`docs/ALIGNMENT_BENCHMARKS.md`](docs/ALIGNMENT_BENCHMARKS.md) | Word alignment evaluation benchmarks |
-| [`docs/HEXAMETER.md`](docs/HEXAMETER.md) | Greek and Latin hexameter scansion evaluation |
-| [`docs/crispnlp.md`](docs/crispnlp.md) | CrispNLP model setup, accuracy tables, and Biblical Hebrew / Qurʾanic Arabic options |
-| [`docs/ARABIC-LEXICAL-SOURCES.md`](docs/ARABIC-LEXICAL-SOURCES.md) | Offline Arabic dictionaries (Lane, Lisān, ChainBank, WordNet, Tatoeba) and licences |
-| [`docs/SCRIPTURE_PARITY.md`](docs/SCRIPTURE_PARITY.md) | Reading plans, comparative topics, and usage screening |
-| [`docs/BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md) | Biblical editions, dictionaries, commentaries, and TAGNT apparatus coverage |
-| [`docs/MEDIEVAL_SOURCES.md`](docs/MEDIEVAL_SOURCES.md) | Medieval Latin editions, manuscript witnesses, and [`MEDIEVAL_ACQUISITION.md`](docs/MEDIEVAL_ACQUISITION.md) |
+| [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | New-user walkthrough: installing texts & dictionaries, parallel reading, search syntax, importing/exporting files, and setting up MCP |
+| [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md) | Complete reference for all `folio` CLI commands, parameters, defaults, output formats, and MCP tools |
+| [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | 11-language Philosophical Terminology Registry, canonical identity, Arabic names, quotations, shelfmarks, diplomatic sync, historical dictionaries, apparatus, and reception chains |
+| [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | TEI structural search & CQP queries, sortable KWIC, Word Sketches, keyness & Volcano plots, Document-Feature Matrices (R/Python), n-grams, stylometry, text reuse, citation graphs, UD treebanking, multi-witness collation, stemmatology, critical publishing, and the Workbench Console |
+| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | How-to guide & API reference for Text-Fabric (`.tf`) import/export, stand-off `.folio-layer` overlays, `GraphQuery` syntax, node traversal, auto-documentation, and Dart APIs |
+| [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md) | Setup guide & API reference for connecting AI assistants via `folio mcp` (tools, `folio://corpus/…` resources, guided prompts, privacy & licence rules) |
+| [`docs/LEARNING.md`](docs/LEARNING.md) | Corpus-based vocabulary & grammar learning, [Anki sync](docs/LEARNING-ANKI.md), and [pronunciation & read-aloud](docs/LEARNING-SPEECH.md) |
+| [`docs/SCRIPTURE_PARITY.md`](docs/SCRIPTURE_PARITY.md) | Multi-day reading plans, cross-device progress transfer, comparative topics, and usage screening |
+| [`docs/crispnlp.md`](docs/crispnlp.md) | Offline NLP (CrispNLP & external CoNLL-U taggers), Arabic/Hebrew/Greek vocalization, and verse scansion |
+| [`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md) | Native offline OCR/HTR and scan proofreading (see also [`docs/WEB_OCR.md`](docs/WEB_OCR.md)) |
+| [`docs/CORPUS_LICENCE_TIERS.md`](docs/CORPUS_LICENCE_TIERS.md) | Tier A (store-safe) vs. Tier B (open opt-in) licensing policy and private imports |
+
+### Roadmap, Architecture & Provenance
+| Document | Contents |
+|---|---|
+| [`PLAN.md`](PLAN.md) | Active roadmap ahead ([manual device checklists](docs/PLAN.md)) |
+| [`docs/HISTORY.md`](docs/HISTORY.md) | Completed milestones, past benchmarks, and archived development notes |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, pack format, and design decisions |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Corpora, editions, provenance, and licences (see also [`ARABIC-LEXICAL-SOURCES.md`](docs/ARABIC-LEXICAL-SOURCES.md), [`LEXICON_SOURCES.md`](docs/LEXICON_SOURCES.md), [`BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md), [`MEDIEVAL_SOURCES.md`](docs/MEDIEVAL_SOURCES.md)) |
 
 ---
 

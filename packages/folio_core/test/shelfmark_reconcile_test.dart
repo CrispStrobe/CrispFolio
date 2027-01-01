@@ -233,6 +233,19 @@ Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimon
       expect(tsv, contains('ms:suleymaniye:ayasofya:2457'));
       expect(tsv, contains('\tyes\t'));
       expect(tsv, contains('date: DARE=13th c. vs OpenITI=1289'));
+
+      final summary = summarizeReconciliation(report);
+      expect(summary.totalClaims, 2);
+      expect(summary.uniqueWitnesses, 1);
+      expect(summary.reconciledMultiAuthorityWitnesses, 1);
+      expect(summary.conflictingWitnesses, 1);
+      expect(summary.totalConflicts, 1);
+      expect(summary.repositories['Süleymaniye'], 1);
+
+      final md = exportReconciliationMarkdown(report, conflictsOnly: true);
+      expect(md, contains('# Shelfmark Reconciliation Report'));
+      expect(md, contains('| `ms:suleymaniye:ayasofya:2457` |'));
+      expect(md, contains('date: DARE=13th c. vs OpenITI=1289'));
     },
   );
 }

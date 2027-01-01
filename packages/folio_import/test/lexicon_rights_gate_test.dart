@@ -59,16 +59,15 @@ void main() {
         isNot(contains('ducange.enc.sorbonne.fr')),
         reason: 'École des chartes Du Cange XML (CC BY-NC-ND 2.0 FR) must stay excluded.',
       );
-      expect(
-        info.source.toLowerCase(),
-        isNot(contains('api.digitale-sammlungen.de')),
-        reason: 'MDZ IIIF manifests (NoC-NC 1.0) must stay external links only.',
-      );
-
       if (info.licence.availableInCorpus(forStore: true)) {
         expect(info.licence.corpusTier, CorpusTier.a);
         expect(info.licence.shareAlike, isFalse, reason: '${info.id} is share-alike');
         expect(info.licence.nonCommercial, isFalse, reason: '${info.id} is non-commercial');
+        expect(
+          info.source.toLowerCase(),
+          isNot(contains('api.digitale-sammlungen.de')),
+          reason: 'MDZ NoC-NC 1.0 manifests may never enter Tier A store builds.',
+        );
       } else {
         expect(info.licence.corpusTier, CorpusTier.b);
         expect(
@@ -78,6 +77,14 @@ void main() {
         );
       }
     }
+
+    // RightsStatements NoC-NC 1.0 (e.g. BSB MDZ Google PPP scans) is strictly Tier B.
+    final nocNc = Licence.parse('LicenseRef-NoC-NC-1.0');
+    expect(nocNc.corpusTier, CorpusTier.b);
+    expect(nocNc.nonCommercial, isTrue);
+    expect(nocNc.noDerivatives, isFalse);
+    expect(nocNc.availableInCorpus(forStore: true), isFalse);
+    expect(nocNc.availableInCorpus(forStore: false), isTrue);
 
     // Verify key Tier B share-alike/NC/GPL lexicons stay excluded from store builds.
     for (final tierBId in const [
@@ -97,6 +104,14 @@ void main() {
       'ubs-greek',
       'ubs-hebrew',
       'sedra-syriac',
+      'camena-gesner-1749',
+      'camena-nolte-1744',
+      'camena-junius-1606',
+      'camena-dausque-1677',
+      'camena-hackspan-1664',
+      'camena-kahl-1612',
+      'camena-hofmann-nomenclator-1698',
+      'camena-ducange-1710',
     ]) {
       final info = byId[tierBId];
       expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');
@@ -128,6 +143,7 @@ void main() {
       'thayer-grc',
       'ingerslev-de',
       'doederlein-synonymes',
+      'ducange-1736-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');

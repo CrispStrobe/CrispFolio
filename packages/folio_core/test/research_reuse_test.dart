@@ -191,6 +191,22 @@ void main() {
     expect(newer.single['review_key'], isNot(one['review_key']));
   });
 
+  test('a bridge between communities is still available for review', () {
+    final a = _pack('a', _first), b = _pack('b', _first);
+    final sources = [for (final id in ['w', 'x', 'y', 'z']) _pack(id, _first)];
+    ReuseMatch pair(Pack target, int index, double score) {
+      final scan = ReuseIndex.build([sources[index]], recipe: _top);
+      return scan.scan(target).single.copyWith(score: score);
+    }
+
+    final pairs = [pair(a, 0, 10), pair(a, 1, 10), pair(b, 2, 10), pair(b, 3, 10), pair(a, 2, 1)];
+    final rows = researchReuseRows([a, b], sources, pairs, marking: 'all', limit: 10);
+    expect(rows, hasLength(5));
+    expect(rows.first['cluster_density'], closeTo(2 / 3, 1e-8));
+    expect(rows.last['cluster'], isNull);
+    expect(rows.last['status'], 'candidate');
+  });
+
   test('an OCR substitution is not reported as an exact quotation', () {
     final target = _pack('a', _first.replaceFirst('caelum', 'celum'));
     const recipe = ReuseRecipe(mode: ReuseMode.verbatim, feature: ReuseFeature.surface);
