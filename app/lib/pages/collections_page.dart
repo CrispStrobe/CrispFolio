@@ -919,8 +919,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
           );
         }
         var at = i - 1;
-        if (at < authors.length)
+        if (at < authors.length) {
           return AuthorTile(authors[at], matchingEditions: authorCount(authors[at]));
+        }
         at -= authors.length;
         if (at < parts.length) {
           final part = parts[at];
