@@ -231,11 +231,12 @@ void main() {
     );
     expect(networkCalls, 0);
 
-    // Online explicit download verifies SHA-256, persists, and hydrates live packs.
+    // Choosing an independently numbered edition fetches its published alignment.
     await shelf.setOfflineOnly(false);
-    final result = await shelf.downloadPublishedStandoffAlignment('monad-de', 'monad-en');
-    expect(result, isNotNull);
-    expect(result!.hydrated, isTrue);
+    final controller = ReaderController(shelf: shelf, pack: de);
+    addTearDown(controller.dispose);
+    expect(await controller.setBeside('monad-en', roomy: true), isA<BesideShown>());
+    expect(networkCalls, 2);
     expect(standTogether(de, en), isTrue);
     expect(ActiveAlignment.of(de, en).source, AlignmentSource.standoffAutomatic);
     expect(await shelf.listStandoffAlignments(), hasLength(1));

@@ -294,6 +294,104 @@ def run_merge(args: argparse.Namespace) -> None:
     print(json.dumps(meta, ensure_ascii=False), flush=True)
 
 
+def run_iiif_shard(args: argparse.Namespace) -> None:
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+    req = urllib.request.Request(
+        args.manifest_url,
+        headers={"User-Agent": "CrispFolio-BatchOCR/1.0 (+https://github.com/CrispStrobe/CrispFolio)"},
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        manifest_bytes = resp.read()
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
+    canvases = manifest["sequences"][0]["canvases"]
+    total_pages = len(canvases)
+
+    start = max(1, args.start_page)
+    end = min(total_pages, args.end_page) if args.end_page > 0 else total_pages
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if start > end:
+        args.out.write_text("", encoding="utf-8")
+        print(f"Empty IIIF shard {start}..{end} (manifest has {total_pages} canvases)", flush=True)
+        return
+
+    workers = args.workers or 2
+    t0 = time.monotonic()
+    results: list[dict] = []
+
+    with tempfile.TemporaryDirectory(prefix=f"iiif_{args.lexicon_id}_") as tmp:
+        tmp_dir = Path(tmp)
+
+        def _work(page_num: int) -> dict:
+            canvas = canvases[page_num - 1]
+            raw_url = canvas["images"][0]["resource"]["@id"]
+            img_url = raw_url.replace("/full/full/", f"/full/{args.width},/") if args.width > 0 else raw_url
+            img_path = tmp_dir / f"canvas-{page_num:05d}.jpg"
+            subprocess.run(
+                [
+                    "curl",
+                    "-fsSL",
+                    "--retry",
+                    "4",
+                    "--retry-delay",
+                    "3",
+                    "--connect-timeout",
+                    "30",
+                    "--max-time",
+                    "90",
+                    "-A",
+                    "CrispFolio-BatchOCR/1.0 (+https://github.com/CrispStrobe/CrispFolio)",
+                    "-o",
+                    str(img_path),
+                    img_url,
+                ],
+                check=True,
+            )
+            rec = ocr_single_rendered_page(
+                page_num,
+                img_path,
+                langs=args.langs,
+                columns=args.columns,
+                psm=args.psm,
+            )
+            img_path.unlink(missing_ok=True)
+            rec["lexicon_id"] = args.lexicon_id
+            if args.volume:
+                rec["volume"] = args.volume
+                rec["volume_order"] = args.volume_order
+            rec["pdf_sha256"] = manifest_sha
+            rec["pdf_bytes"] = len(manifest_bytes)
+            rec["pdf_total_pages"] = total_pages
+            rec["manifest_url"] = args.manifest_url
+            rec["canvas_label"] = str(canvas.get("label", ""))
+            rec["canvas_url"] = raw_url
+            rec["tesseract_langs"] = args.langs
+            rec["width"] = args.width
+            return rec
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = [ex.submit(_work, pnum) for pnum in range(start, end + 1)]
+            for fut in concurrent.futures.as_completed(futures):
+                results.append(fut.result())
+
+    results.sort(key=lambda r: r["page"])
+    with args.out.open("w", encoding="utf-8") as f:
+        for rec in results:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    elapsed = time.monotonic() - t0
+    agg = {"latin": 0, "arabic": 0, "syriac": 0, "hebrew": 0, "greek": 0}
+    for r in results:
+        for k, v in r["script_counts"].items():
+            agg[k] += v
+    vol_tag = f" vol={args.volume}" if args.volume else ""
+    print(
+        f"{args.lexicon_id}{vol_tag} IIIF shard {start}..{end}/{total_pages}: "
+        f"{len(results)} canvases in {elapsed:.1f}s (workers={workers}) scripts={agg}",
+        flush=True,
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -313,6 +411,20 @@ def main() -> int:
     p_shard.add_argument("--workers", type=int, default=0)
     p_shard.add_argument("--out", type=Path, required=True)
 
+    p_iiif = sub.add_parser("iiif-shard", help="OCR a canvas range from a IIIF v2 manifest into one shard JSONL")
+    p_iiif.add_argument("--lexicon-id", required=True)
+    p_iiif.add_argument("--manifest-url", required=True)
+    p_iiif.add_argument("--volume", default="")
+    p_iiif.add_argument("--volume-order", type=int, default=1)
+    p_iiif.add_argument("--langs", required=True)
+    p_iiif.add_argument("--columns", type=int, default=2)
+    p_iiif.add_argument("--width", type=int, default=1600)
+    p_iiif.add_argument("--psm", type=int, default=6)
+    p_iiif.add_argument("--start-page", type=int, required=True)
+    p_iiif.add_argument("--end-page", type=int, required=True)
+    p_iiif.add_argument("--workers", type=int, default=2)
+    p_iiif.add_argument("--out", type=Path, required=True)
+
     p_merge = sub.add_parser("merge", help="Merge shard JSONLs into ordered gzipped JSONL")
     p_merge.add_argument("--inputs", type=Path, nargs="+", required=True)
     p_merge.add_argument("--out", type=Path, required=True)
@@ -321,6 +433,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "shard":
         run_shard(args)
+    elif args.cmd == "iiif-shard":
+        run_iiif_shard(args)
     else:
         run_merge(args)
     return 0

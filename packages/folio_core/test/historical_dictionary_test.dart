@@ -256,14 +256,17 @@ void main() {
   });
 
   test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(41));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(43));
     expect(lookupHistoricalDictionaries(query: 'freytag'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'sen 1841'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'barb 1886'), isNotEmpty);
+    expect(lookupHistoricalDictionaries(query: 'zenker'), isNotEmpty);
+    expect(lookupHistoricalDictionaries(query: 'vullers'), isNotEmpty);
     final prose =
         'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
         'Ghaz. Mustasfa I; TIE 12; Sen. Ep. 95; Alcin. Did. 10; Grosset. Luce 1; '
-        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Rawls TJ 40.';
+        'Max. Amb. 7; Luth. SA 18; Berk. Princ. 3; Montesq. EL XI.6; Nietz. Z II; '
+        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Haberm. TKH I; Derr. Gram. I; Rawls TJ 40.';
     final cites = extractInlineDictionaryCitations(prose);
     final resolvedIds = [for (final c in cites) resolveCitationWorkId(c)];
     expect(
@@ -279,9 +282,16 @@ void main() {
         'work:seneca/epistulae-morales',
         'work:alcinous/didaskalikos',
         'work:robert-grosseteste/de-luce',
+        'work:maximus-confessor/ambigua',
+        'work:martin-luther/de-servo-arbitrio',
+        'work:george-berkeley/principles-of-human-knowledge',
+        'work:montesquieu/esprit-des-lois',
+        'work:nietzsche/zarathustra',
         'work:ludwig-wittgenstein/philosophical-investigations',
         'work:martin-heidegger/sein-und-zeit',
         'work:hans-georg-gadamer/wahrheit-und-methode',
+        'work:habermas/theorie-des-kommunikativen-handelns',
+        'work:derrida/de-la-grammatologie',
         'work:john-rawls/a-theory-of-justice',
       ]),
     );

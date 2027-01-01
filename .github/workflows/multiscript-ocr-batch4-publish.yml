@@ -1,0 +1,234 @@
+name: Sharded multi-script column-OCR Batch 4 (Vullers 1864 Vol. II Tier B MDZ NoC-NC 1.0)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-multiscript-ocr-batch4
+  cancel-in-progress: false
+jobs:
+  ocr_shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Vullers 1864 Vol. II Part 1 (bsb10522330, pp. 1–756, 768 canvases, Tier B NoC-NC 1.0) - 8 shards
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 0
+            start: 1
+            end: 96
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 1
+            start: 97
+            end: 192
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 2
+            start: 193
+            end: 288
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 3
+            start: 289
+            end: 384
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 4
+            start: 385
+            end: 480
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 5
+            start: 481
+            end: 576
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 6
+            start: 577
+            end: 672
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest
+            volume: bsb10522330
+            volume_order: 1
+            langs: fas+lat
+            columns: 2
+            shard: 7
+            start: 673
+            end: 780
+          # Vullers 1864 Vol. II Part 2 (bsb11451720, pp. 757–1566, 836 canvases, Tier B NoC-NC 1.0) - 8 shards
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 8
+            start: 1
+            end: 105
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 9
+            start: 106
+            end: 210
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 10
+            start: 211
+            end: 315
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 11
+            start: 316
+            end: 420
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 12
+            start: 421
+            end: 525
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 13
+            start: 526
+            end: 630
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 14
+            start: 631
+            end: 735
+          - lexicon_id: vullers-1864-vol2-ocr
+            manifest_url: https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11451720/manifest
+            volume: bsb11451720
+            volume_order: 2
+            langs: fas+lat
+            columns: 2
+            shard: 15
+            start: 736
+            end: 850
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Tesseract Persian+Latin packs and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fas tesseract-ocr-lat
+          python3 -m pip install -q Pillow
+      - name: Run IIIF column-OCR shard ${{ matrix.lexicon_id }} vol=${{ matrix.volume }} #${{ matrix.shard }}
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: >-
+          python3 -m tool.batch_ocr_lexicon iiif-shard
+          --lexicon-id "${{ matrix.lexicon_id }}"
+          --manifest-url "${{ matrix.manifest_url }}"
+          --volume "${{ matrix.volume }}"
+          --volume-order "${{ matrix.volume_order }}"
+          --langs "${{ matrix.langs }}"
+          --columns "${{ matrix.columns }}"
+          --width 1600
+          --workers 2
+          --start-page "${{ matrix.start }}"
+          --end-page "${{ matrix.end }}"
+          --out "$RUNNER_TEMP/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr4-${{ matrix.lexicon_id }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl
+          retention-days: 1
+
+  assemble_and_publish:
+    needs: ocr_shard
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and huggingface_hub
+        run: python3 -m pip install -q Pillow 'huggingface_hub==0.36.0'
+      - name: Run Python OCR TEI unit tests
+        run: python3 -m unittest tool/test_multiscript_ocr_tei.py tool/test_multiscript_lexicon_ocr.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr4-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Assemble TEI, build & smoke-verify Tier B pack, and publish to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_multiscript_ocr_batch4.py
+          --shards-dir "$RUNNER_TEMP/shards"
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

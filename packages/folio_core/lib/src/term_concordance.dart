@@ -2523,3 +2523,47 @@ String exportConceptSimilarityTsv(List<ConceptMatrixSimilarity> pairs) {
   }
   return out.toString();
 }
+
+/// Formats one or more [TermConcept] entries (`SCH-03`) as a publication-ready
+/// Markdown report preserving domains, definitions, canonical primary-source
+/// loci, and all multilingual script/transliteration equivalents.
+String exportTermsMarkdown(List<TermConcept> concepts, {String title = ''}) {
+  final heading = title.trim().isNotEmpty
+      ? '# ${_termMdEsc(title)}'
+      : concepts.length == 1
+      ? '# ${_termMdEsc(concepts.single.label)} (`${concepts.single.id}`)'
+      : '# Philosophical Terminology Registry (${concepts.length})';
+  final out = StringBuffer()..writeln(heading);
+  if (concepts.isEmpty) {
+    out
+      ..writeln()
+      ..writeln('_No matching philosophical concepts._');
+    return out.toString();
+  }
+  for (final c in concepts) {
+    out.writeln();
+    if (concepts.length > 1 || title.trim().isNotEmpty) {
+      out.writeln('## ${_termMdEsc(c.label)} (`${c.id}`)');
+      out.writeln();
+    }
+    out.writeln('- **Domain:** ${_termMdEsc(c.domain)}');
+    if (c.sense.isNotEmpty) {
+      out.writeln('- **Sense:** ${_termMdEsc(c.sense)}');
+    }
+    if (c.loci.isNotEmpty) {
+      out.writeln('- **Canonical loci:** ${c.loci.map(_termMdEsc).join('; ')}');
+    }
+    out
+      ..writeln()
+      ..writeln('| Language | Form | Transliteration | Variants |')
+      ..writeln('|---|---|---|---|');
+    for (final e in c.expressions) {
+      final langTag = e.script.isNotEmpty ? '${e.language}-${e.script}' : e.language;
+      out.writeln(
+        '| ${_termMdEsc(langTag)} | ${_termMdEsc(e.form)} | '
+        '${_termMdEsc(e.transliteration)} | ${_termMdEsc(e.variants.join(', '))} |',
+      );
+    }
+  }
+  return out.toString();
+}

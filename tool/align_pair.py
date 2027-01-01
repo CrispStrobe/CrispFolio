@@ -697,6 +697,76 @@ def _detect_front_matter_offset(feats: list[dict[str, Any]], lang: str) -> int:
     return offset
 
 
+def _is_structural_ref(ref: str) -> bool:
+    """True for structural edition refs (section-4153, 1.1, I.2), False for plain 1..N integers."""
+    return bool(re.search(r"[^0-9]", ref))
+
+
+def _align_by_structural_refs(
+    src_feats: list[dict[str, Any]],
+    tgt_feats: list[dict[str, Any]],
+) -> list[tuple[list[int], list[int], float]] | None:
+    """Lock directly onto unique, monotone structural ref anchors when >=75% match."""
+    n, m = len(src_feats), len(tgt_feats)
+    if n == 0 or m == 0:
+        return None
+    src_refs = [f["ref"] for f in src_feats]
+    tgt_refs = [f["ref"] for f in tgt_feats]
+    # Require unique refs on each side
+    if len(set(src_refs)) != n or len(set(tgt_refs)) != m:
+        return None
+    tgt_pos = {ref: j for j, ref in enumerate(tgt_refs)}
+    # Collect matched pairs in source order and keep monotone anchors
+    anchors: list[tuple[int, int]] = []
+    last_j = -1
+    structural_hits = 0
+    for i, ref in enumerate(src_refs):
+        j = tgt_pos.get(ref)
+        if j is not None and j > last_j:
+            anchors.append((i, j))
+            last_j = j
+            if _is_structural_ref(ref):
+                structural_hits += 1
+    min_len = min(n, m)
+    if len(anchors) < max(3, int(0.75 * min_len)):
+        return None
+    if structural_hits < int(0.75 * len(anchors)):
+        return None
+
+    beads: list[tuple[list[int], list[int], float]] = []
+    prev_i, prev_j = 0, 0
+    for ai, aj in anchors:
+        # Handle any unmatched gap before this anchor
+        gap_a = list(range(prev_i, ai))
+        gap_b = list(range(prev_j, aj))
+        if gap_a and gap_b:
+            ga_chars = max(1, sum(src_feats[k]["chars"] for k in gap_a))
+            gb_chars = max(1, sum(tgt_feats[k]["chars"] for k in gap_b))
+            sub = monotone_bead_dp(
+                [src_feats[k] for k in gap_a],
+                [tgt_feats[k] for k in gap_b],
+                ratio=gb_chars / ga_chars,
+                band_radius=12,
+                allow_3_1=True,
+            )
+            for sa, sb, conf in sub:
+                beads.append(([gap_a[k] for k in sa], [gap_b[k] for k in sb], conf))
+        else:
+            for k in gap_a:
+                beads.append(([k], [], 0.0))
+            for k in gap_b:
+                beads.append(([], [k], 0.0))
+        beads.append(([ai], [aj], 0.99))
+        prev_i, prev_j = ai + 1, aj + 1
+
+    # Trailing gap after last anchor
+    for k in range(prev_i, n):
+        beads.append(([k], [], 0.0))
+    for k in range(prev_j, m):
+        beads.append(([], [k], 0.0))
+    return beads
+
+
 def align_packs(
     src_data: dict[str, Any],
     tgt_data: dict[str, Any],
@@ -716,41 +786,54 @@ def align_packs(
     src_feats = _build_passage_features(src_passages, src_lang, terms)
     tgt_feats = _build_passage_features(tgt_passages, tgt_lang, terms)
 
-    # Quarantine unmatched editorial front matter if one side has an obvious translator preface
-    src_off = _detect_front_matter_offset(src_feats, src_lang) if quarantine_front_matter else 0
-    tgt_off = _detect_front_matter_offset(tgt_feats, tgt_lang) if quarantine_front_matter else 0
-    # Only quarantine if there is genuine asymmetry (don't strip both if both start with Preface)
-    if src_off > 0 and tgt_off > 0:
+    # Fast path: when >=75% of passages share unique, monotone *structural* refs
+    # (e.g. TEI section-XXXX or book.section IDs, never plain auto-numbered 1..N
+    # paragraphs from independent plain-text splits), lock directly onto those
+    # anchors and only run local DP on unmatched gaps.
+    structural_beads = _align_by_structural_refs(src_feats, tgt_feats)
+    if structural_beads is not None:
         src_off = 0
         tgt_off = 0
+        src_total_chars = max(1, sum(f["chars"] for f in src_feats))
+        tgt_total_chars = max(1, sum(f["chars"] for f in tgt_feats))
+        char_ratio = tgt_total_chars / src_total_chars
+        p_beads = structural_beads
+    else:
+        # Quarantine unmatched editorial front matter if one side has an obvious translator preface
+        src_off = _detect_front_matter_offset(src_feats, src_lang) if quarantine_front_matter else 0
+        tgt_off = _detect_front_matter_offset(tgt_feats, tgt_lang) if quarantine_front_matter else 0
+        # Only quarantine if there is genuine asymmetry (don't strip both if both start with Preface)
+        if src_off > 0 and tgt_off > 0:
+            src_off = 0
+            tgt_off = 0
 
-    src_body_feats = src_feats[src_off:]
-    tgt_body_feats = tgt_feats[tgt_off:]
+        src_body_feats = src_feats[src_off:]
+        tgt_body_feats = tgt_feats[tgt_off:]
 
-    src_total_chars = max(1, sum(f["chars"] for f in src_body_feats))
-    tgt_total_chars = max(1, sum(f["chars"] for f in tgt_body_feats))
-    char_ratio = tgt_total_chars / src_total_chars
+        src_total_chars = max(1, sum(f["chars"] for f in src_body_feats))
+        tgt_total_chars = max(1, sum(f["chars"] for f in tgt_body_feats))
+        char_ratio = tgt_total_chars / src_total_chars
 
-    vecs_a = encoder.encode([f["text"] for f in src_body_feats]) if encoder.enabled else None
-    vecs_b = encoder.encode([f["text"] for f in tgt_body_feats]) if encoder.enabled else None
+        vecs_a = encoder.encode([f["text"] for f in src_body_feats]) if encoder.enabled else None
+        vecs_b = encoder.encode([f["text"] for f in tgt_body_feats]) if encoder.enabled else None
 
-    # Stage 2: Passage alignment (paragraph granularity)
-    raw_p_beads = monotone_bead_dp(
-        src_body_feats,
-        tgt_body_feats,
-        ratio=char_ratio,
-        band_radius=band_radius,
-        allow_3_1=True,
-        vecs_a=vecs_a,
-        vecs_b=vecs_b,
-    )
-    p_beads: list[tuple[list[int], list[int], float]] = []
-    for i in range(src_off):
-        p_beads.append(([i], [], 0.0))
-    for j in range(tgt_off):
-        p_beads.append(([], [j], 0.0))
-    for sa, sb, conf in raw_p_beads:
-        p_beads.append(([i + src_off for i in sa], [j + tgt_off for j in sb], conf))
+        # Stage 2: Passage alignment (paragraph granularity)
+        raw_p_beads = monotone_bead_dp(
+            src_body_feats,
+            tgt_body_feats,
+            ratio=char_ratio,
+            band_radius=band_radius,
+            allow_3_1=True,
+            vecs_a=vecs_a,
+            vecs_b=vecs_b,
+        )
+        p_beads = []
+        for i in range(src_off):
+            p_beads.append(([i], [], 0.0))
+        for j in range(tgt_off):
+            p_beads.append(([], [j], 0.0))
+        for sa, sb, conf in raw_p_beads:
+            p_beads.append(([i + src_off for i in sa], [j + tgt_off for j in sb], conf))
 
     units: list[dict[str, Any]] = []
     p_seq = 0

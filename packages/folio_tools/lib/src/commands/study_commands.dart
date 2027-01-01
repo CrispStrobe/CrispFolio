@@ -2388,10 +2388,12 @@ Future<Json> _terms(Library library, Json a) async {
           : exportProfileTsv
           ? exportWorkProfileTsv(profile)
           : exportTermsTsv(filteredForExport),
-    if (format == 'markdown' && (corpusProfile != null || profile != null))
+    if (format == 'markdown')
       'markdown': corpusProfile != null
           ? exportCorpusProfileMarkdown(corpusProfile, title: resolvedScope?.scope.name ?? textId)
-          : exportWorkProfileMarkdown(profile!),
+          : profile != null
+          ? exportWorkProfileMarkdown(profile)
+          : exportTermsMarkdown(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }

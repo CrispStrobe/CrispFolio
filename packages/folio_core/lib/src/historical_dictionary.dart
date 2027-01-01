@@ -983,9 +983,9 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Eriug|Grosset|Abel|Eckh|Erasm|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Wittg|Heid|Gad)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
-  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ)'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ|TKH)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
 );
 
@@ -1063,6 +1063,7 @@ const Map<String, String> _citationWorkAbbreviations = {
   'sen. ep.': 'work:seneca/epistulae-morales',
   'sen. vb': 'work:seneca/de-vita-beata',
   'alcin. did.': 'work:alcinous/didaskalikos',
+  'max. amb.': 'work:maximus-confessor/ambigua',
   'boeth. cons.': 'work:boethius/consolatio-philosophiae',
   'aug. civ.': 'work:augustine/de-civitate-dei',
   'aug. conf.': 'work:augustine/confessiones',
@@ -1113,6 +1114,8 @@ const Map<String, String> _citationWorkAbbreviations = {
   'ficino tp': 'work:marsilio-ficino/theologia-platonica',
   'pico oratio': 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
   'erasm. la': 'work:erasmus/de-libero-arbitrio',
+  'luth. sa': 'work:martin-luther/de-servo-arbitrio',
+  'bacon no': 'work:francis-bacon/novum-organum',
   'biruni ind.': 'work:al-biruni/india',
   'ashari luma': 'work:al-ashari/kitab-al-luma',
   'misk. tahdhib': 'work:miskawayh/tahdhib-al-akhlaq',
@@ -1135,8 +1138,11 @@ const Map<String, String> _citationWorkAbbreviations = {
   'leibniz theod.': 'work:leibniz/theodicee',
   'hobbes lev.': 'work:thomas-hobbes/leviathan',
   'locke ess.': 'work:john-locke/essay-concerning-human-understanding',
+  'berk. princ.': 'work:george-berkeley/principles-of-human-knowledge',
   'hume tr.': 'work:david-hume/treatise-of-human-nature',
+  'montesq. el': 'work:montesquieu/esprit-des-lois',
   'rousseau cs': 'work:rousseau/social-contract',
+  'nietz. z': 'work:nietzsche/zarathustra',
   'husserl ideen': 'work:edmund-husserl/ideen',
   'frege sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
   'sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
@@ -1144,8 +1150,13 @@ const Map<String, String> _citationWorkAbbreviations = {
   'pu': 'work:ludwig-wittgenstein/philosophical-investigations',
   'heid. sz': 'work:martin-heidegger/sein-und-zeit',
   'sz': 'work:martin-heidegger/sein-und-zeit',
+  'sartre en': 'work:sartre/etre-et-neant',
+  'arendt hc': 'work:arendt/human-condition',
   'gad. wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
   'wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
+  'haberm. tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
+  'tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
+  'derr. gram.': 'work:derrida/de-la-grammatologie',
   'popper lf': 'work:karl-popper/logik-der-forschung',
   'rawls tj': 'work:john-rawls/a-theory-of-justice',
   'tj': 'work:john-rawls/a-theory-of-justice',

@@ -3073,6 +3073,9 @@ void main() {
     final profileMd = await cmd.run(lib, {'text': 'ethics-de', 'format': 'markdown'});
     expect(cmd.show(profileMd), contains('# Philosophical Concept Profile:'));
     expect(cmd.show(profileMd), contains('`virtue-arete`'));
+    final queryMd = await cmd.run(lib, {'query': 'active intellect', 'format': 'markdown'});
+    expect(cmd.show(queryMd), contains('# Active Intellect (`active-intellect`)'));
+    expect(cmd.show(queryMd), contains('| Language | Form | Transliteration | Variants |'));
 
     // Cross-work concept profile comparison across Persian & German via --profile_with.
     final profileCmp = await cmd.run(lib, {

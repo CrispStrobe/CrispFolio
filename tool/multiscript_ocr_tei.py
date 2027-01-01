@@ -134,6 +134,22 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "vullers-1864-vol2": OcrLexiconSpec(
+        kind="vullers-1864-vol2",
+        pack_id="vullers-1864-vol2-ocr",
+        title="Vullers Lexicon Persico-Latinum Etymologicum · Vol. II (ر–ي, 1864, Tier B MDZ column OCR candidates)",
+        lang="fa",
+        item_id="bsb10522330+bsb11451720",
+        licence="LicenseRef-NoC-NC-1.0",
+        credit=(
+            "Johann August Vullers, Lexicon Persico-Latinum Etymologicum, Vol. II (Bonn: Adolph "
+            "Marcus, 1864; 1,566 pp.). München, Bayerische Staatsbibliothek, call numbers "
+            "Hbor/Or.isl.p. 270-2,1 (urn:nbn:de:bvb:12-bsb10522330-4) and Hbor/Or.isl.p. 270-2,2 "
+            "(urn:nbn:de:bvb:12-bsb11451720-9), digitized by Google, RightsStatements.org NoC-NC 1.0 "
+            "(non-commercial use only). 2-column Tesseract fas+lat OCR candidate extraction by "
+            "CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -715,6 +731,63 @@ def parse_vullers_1855_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+def parse_vullers_1864_vol2_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for rec in pages:
+        vol = str(rec.get("volume", "bsb10522330") or "bsb10522330")
+        page = int(rec["page"])
+        canvas_label = str(rec.get("canvas_label", "")).strip()
+        if (vol == "bsb10522330" and page < 11) or (vol == "bsb11451720" and page < 9):
+            continue
+        for col_obj in rec.get("columns", []):
+            col = int(col_obj.get("column", 1))
+            for lno, raw in enumerate(col_obj.get("lines", []), 1):
+                s = _clean(raw)
+                if not s or re.fullmatch(r"[\d\s.\-–—|]+", s):
+                    continue
+                picked = _pick_edge_persian_headword(s)
+                latin_count = len(re.findall(r"[A-Za-z]", s))
+                if picked is not None and latin_count >= 4:
+                    norm, printed = picked
+                    current = {
+                        "id": f"vullers2-{vol}-p{page}-c{col}-l{lno}",
+                        "volume": f"{vol} (scan {canvas_label})" if canvas_label else vol,
+                        "page": page,
+                        "column": col,
+                        "line": lno,
+                        "headword": norm,
+                        "printed_headword": printed,
+                        "parts": [s],
+                    }
+                    entries.append(current)
+                    continue
+                if current is not None and len(current["parts"]) < 35:
+                    current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100]
+        if re.search(r"\b(?:v\.|verb\.|Verb\.|inf\.|part\.)(?=\s|,|;|$)", lead) or e["headword"].endswith(("دن", "تن")):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:n\.\s*[cp]\.|subst\.|s\.\s*[mf]\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\b(?:adj\.|Adj\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|Adv\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:praep\.|Praep\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "prep"
+        e["body"] = body
+        e["senses"] = _extract_vullers_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
@@ -723,6 +796,7 @@ OCR_PARSERS = {
     "wahrmund-1887-ar": parse_wahrmund_1887_ar_ocr,
     "zenker-1866": parse_zenker_1866_ocr,
     "vullers-1855": parse_vullers_1855_ocr,
+    "vullers-1864-vol2": parse_vullers_1864_vol2_ocr,
 }
 
 
