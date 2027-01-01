@@ -956,9 +956,9 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Eriug|Dign|Bhartr|Avic|Ghaz|Averr|Maim)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Eriug|Grosset|Abel|Eckh|Erasm|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Wittg|Heid|Gad)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
-  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE)'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
 );
 
@@ -1032,6 +1032,10 @@ const Map<String, String> _citationWorkAbbreviations = {
   'procl. et': 'work:proclus/elements-of-theology',
   'cic. tusc.': 'work:cicero/tusculanae-disputationes',
   'cic. off.': 'work:cicero/de-officiis',
+  'cic. rep.': 'work:cicero/de-re-publica',
+  'sen. ep.': 'work:seneca/epistulae-morales',
+  'sen. vb': 'work:seneca/de-vita-beata',
+  'alcin. did.': 'work:alcinous/didaskalikos',
   'boeth. cons.': 'work:boethius/consolatio-philosophiae',
   'aug. civ.': 'work:augustine/de-civitate-dei',
   'aug. conf.': 'work:augustine/confessiones',
@@ -1062,7 +1066,10 @@ const Map<String, String> _citationWorkAbbreviations = {
   'krv': 'work:kant/kritik-der-reinen-vernunft',
   'kpv': 'work:kant/kritik-der-praktischen-vernunft',
   'ku': 'work:kant/kritik-der-urteilskraft',
+  'kant rel.': 'work:kant/religion-within-boundaries',
   'wdl': 'work:hegel/wissenschaft-der-logik',
+  'hegel rph': 'work:hegel/philosophy-of-right',
+  'rph': 'work:hegel/philosophy-of-right',
   'gal. nat. fac.': 'work:galen/on-the-natural-faculties',
   'alex. da': 'work:alexander-of-aphrodisias/de-anima',
   'philop. in phys.': 'work:john-philoponus/in-physica',
@@ -1073,6 +1080,12 @@ const Map<String, String> _citationWorkAbbreviations = {
   'lucr. drn': 'work:lucretius/de-rerum-natura',
   'drn': 'work:lucretius/de-rerum-natura',
   'eriug. periph.': 'work:john-scottus-eriugena/periphyseon',
+  'grosset. luce': 'work:robert-grosseteste/de-luce',
+  'abel. sn': 'work:peter-abelard/sic-et-non',
+  'eckh. pr.': 'work:meister-eckhart/deutsche-predigten',
+  'ficino tp': 'work:marsilio-ficino/theologia-platonica',
+  'pico oratio': 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
+  'erasm. la': 'work:erasmus/de-libero-arbitrio',
   'biruni ind.': 'work:al-biruni/india',
   'ashari luma': 'work:al-ashari/kitab-al-luma',
   'misk. tahdhib': 'work:miskawayh/tahdhib-al-akhlaq',
@@ -1081,10 +1094,12 @@ const Map<String, String> _citationWorkAbbreviations = {
   'suhr. ishraq': 'work:suhrawardi/hikmat-al-ishraq',
   'sadra asfar': 'work:mulla-sadra/al-asfar-al-arbaa',
   'ibn arabi fusus': 'work:ibn-arabi/fusus-al-hikam',
+  'ibn bajja tadbir': 'work:ibn-bajja/tadbir-al-mutawahhid',
   'khaldun muq.': 'work:ibn-khaldun/muqaddima',
   'scotus ord.': 'work:john-duns-scotus/ordinatio',
   'ockham sl': 'work:william-of-ockham/summa-logicae',
   'cusa doct. ign.': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'malebr. rv': 'work:malebranche/de-la-recherche-de-la-verite',
   'spinoza eth.': 'work:spinoza/ethica',
   'spinoza ttp': 'work:spinoza/tractatus-theologico-politicus',
   'spinoza tie': 'work:spinoza/tractatus-de-intellectus-emendatione',
@@ -1096,6 +1111,17 @@ const Map<String, String> _citationWorkAbbreviations = {
   'hume tr.': 'work:david-hume/treatise-of-human-nature',
   'rousseau cs': 'work:rousseau/social-contract',
   'husserl ideen': 'work:edmund-husserl/ideen',
+  'frege sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
+  'sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
+  'wittg. pu': 'work:ludwig-wittgenstein/philosophical-investigations',
+  'pu': 'work:ludwig-wittgenstein/philosophical-investigations',
+  'heid. sz': 'work:martin-heidegger/sein-und-zeit',
+  'sz': 'work:martin-heidegger/sein-und-zeit',
+  'gad. wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
+  'wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
+  'popper lf': 'work:karl-popper/logik-der-forschung',
+  'rawls tj': 'work:john-rawls/a-theory-of-justice',
+  'tj': 'work:john-rawls/a-theory-of-justice',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,

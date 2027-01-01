@@ -97,7 +97,7 @@ See [Scholarly Tools & Terminology](SCHOLARLY_TOOLS.md) for detailed workflows a
 | `folio parallels` | `find_parallel_passages` | Find unmarked quotations, borrowed phrases, and parallel accounts by rare shared vocabulary | `text*`, `--ref`, `--with`, `--mode=auto\|exact\|spelling\|lemma`, `--limit=20` |
 | `folio shelfmarks` | `reconcile_shelfmarks` | Normalize manuscript shelfmarks & print references (GW, ISTC, VD16–18, USTC, PL/PG) and reconcile catalogue exports with summary counts | `references*` (`@file`), `--conflicts_only=no`, `--format=text\|tsv\|markdown\|json` |
 | `folio diplomatic` | `diplomatic_sync` | Return page-synchronized diplomatic & normalized text with verified character offsets | `text*`, `--ref`, `--folio`, `--scan`, `--limit=5`, `--rules=early-print\|medieval`, `--summary=no`, `--format=text\|tsv\|markdown\|json` |
-| `folio historical-dict` | `historical_dictionary` | Search the 37-dictionary register, query installed lexicons, or resolve inline citations to canonical work IDs | `[query]`, `--text`, `--language`, `--target_language`, `--citations`, `--limit=20`, `--format=text\|tsv\|markdown\|json` |
+| `folio historical-dict` | `historical_dictionary` | Search the 41-dictionary register, query installed lexicons, or resolve inline citations to canonical work IDs | `[query]`, `--text`, `--language`, `--target_language`, `--citations`, `--limit=20`, `--format=text\|tsv\|markdown\|json` |
 | `folio reception` | `trace_reception` | Query reviewed translation, commentary, and reception links, trace downstream chains, map concepts, export Gephi/Graphviz networks, and save scopes | `[query]`, `--trace=no`, `--reviewed=no`, `--direction`, `--relation`, `--save_scope`, `--terms`, `--format=text\|tsv\|graphml\|dot\|json` |
 
 ---

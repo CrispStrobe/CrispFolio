@@ -2167,6 +2167,7 @@ Future<Json> _terms(Library library, Json a) async {
     return {
       'profileComparison': cmp.toJson(),
       if (format == 'tsv') 'tsv': exportWorkComparisonTsv(cmp),
+      if (format == 'markdown') 'markdown': exportWorkComparisonMarkdown(cmp),
       if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(cmp.toJson()),
     };
   }
@@ -2385,7 +2386,10 @@ Future<Json> _terms(Library library, Json a) async {
           : exportProfileTsv
           ? exportWorkProfileTsv(profile)
           : exportTermsTsv(filteredForExport),
-    if (format == 'markdown' && profile != null) 'markdown': exportWorkProfileMarkdown(profile),
+    if (format == 'markdown' && (corpusProfile != null || profile != null))
+      'markdown': corpusProfile != null
+          ? exportCorpusProfileMarkdown(corpusProfile, title: resolvedScope?.scope.name ?? textId)
+          : exportWorkProfileMarkdown(profile!),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
@@ -2812,18 +2816,10 @@ Future<Json> _apparatus(Library library, Json a) async {
       'agreement': [for (final p in pairs) p.toJson()],
     };
     if (format == 'tsv') {
-      final buf = StringBuffer(
-        'witness_a\twitness_b\tshared_passages\texact\torthographic_only\t'
-        'substantive_divergences\tsubstantive_agreement\n',
-      );
-      for (final p in pairs) {
-        buf.writeln(
-          '${p.witnessA}\t${p.witnessB}\t${p.sharedPassages}\t${p.exactMatches}\t'
-          '${p.orthographicOnlyMatches}\t${p.substantiveDivergences}\t'
-          '${p.substantiveAgreement.toStringAsFixed(4)}',
-        );
-      }
-      return {...payload, 'tsv': buf.toString()};
+      return {...payload, 'tsv': exportWitnessAgreementTsv(pairs)};
+    }
+    if (format == 'markdown') {
+      return {...payload, 'markdown': exportWitnessAgreementMarkdown(pairs)};
     }
     if (format == 'json') {
       return {...payload, 'json': const JsonEncoder.withIndent('  ').convert(payload)};

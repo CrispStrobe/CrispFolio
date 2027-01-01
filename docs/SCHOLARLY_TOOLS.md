@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **400-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **420-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -59,13 +59,15 @@ folio terms --text=arist-met --format=markdown > arist_met_profile.md
 folio terms --text=arist-met --progression=yes --bins=8 --format=tsv > progression.tsv
 folio terms --text=arist-met --format=dot > arist_met_network.dot
 
-# 3. Profile a multilingual subcorpus, export an R/Python matrix, and rank conceptual neighbors
+# 3. Profile a multilingual subcorpus (TSV, Markdown, R/Python matrix, GraphML), and rank conceptual neighbors
+folio terms --text=scope:lang:ar,he,la --format=markdown > subcorpus_profile.md
 folio terms --text=scope:lang:ar,he,la --matrix=yes --per_thousand=yes --format=csv > concept_matrix.csv
 folio terms --text=all --similar=yes --format=tsv > similar_editions.tsv
 folio terms --text=scope:lang:ar,he --format=graphml > subcorpus_concepts.graphml
 
-# 4. Compare two works across different languages, or audit an aligned translation
+# 4. Compare two works across different languages (TSV or Markdown), or audit an aligned translation
 folio terms --text=arist-met --profile_with=kant-krv --format=tsv
+folio terms --text=arist-met --profile_with=kant-krv --format=markdown > arist_vs_kant.md
 folio terms --text=phys-grc --with=phys-de --format=tsv
 
 # 5. Generate an Anki flashcard deck for Greek and Arabic ethics terms
@@ -190,7 +192,7 @@ folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-traditi
 
 ## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-CrispFolio maintains a structured register of **37 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Eriug. Periph. I.441`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
+CrispFolio maintains a structured register of **41 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic (including Lane, Freytag 1837, Kazimirski 1860, Wahrmund 1870, Steingass), Ottoman Turkish (Redhouse 1890), Persian (including Ramdhun Sen 1841 and Barb 1886), Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Cic. Rep. I.25`, `Porph. Isag. 2.15`, `Eriug. Periph. I.441`, `Ghaz. Mustasfa I`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, `Wittg. PU 66`, or `BSB II.2.31`) directly to canonical work IDs.
 
 ### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
 
@@ -272,6 +274,7 @@ Inspect, filter, and export structured critical apparatus entries (substantive, 
 folio apparatus ms-pack --witness=A,B --kind=substantive --format=tsv > app.tsv
 folio apparatus ms-pack --overlapping=yes --format=markdown
 folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=tsv
+folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=markdown > witness_agreement.md
 folio states ms-pack --state=A --ref=1.1
 ```
 

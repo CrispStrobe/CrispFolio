@@ -1886,6 +1886,66 @@ String exportWorkComparisonTsv(WorkTermProfileComparison cmp) {
   return out.toString();
 }
 
+/// Formats a cross-work [WorkTermProfileComparison] as a scholarly Markdown
+/// report showing Jaccard overlap, shared concepts across languages, and
+/// concepts distinctive to each work (`SCH-03`).
+String exportWorkComparisonMarkdown(WorkTermProfileComparison cmp, {int? limit}) {
+  final out = StringBuffer()
+    ..writeln(
+      '# Cross-Work Concept Comparison: ${_termMdEsc(cmp.firstTitle)} ↔ ${_termMdEsc(cmp.secondTitle)}',
+    )
+    ..writeln()
+    ..writeln(
+      '- First: `${cmp.firstEditionId}` (${cmp.firstLanguage}) · '
+      'Second: `${cmp.secondEditionId}` (${cmp.secondLanguage}) · '
+      'Jaccard overlap: **${(cmp.jaccardSimilarity * 100).toStringAsFixed(1)}%** · '
+      'Shared: **${cmp.shared.length}** · '
+      'Only in first: **${cmp.onlyInFirst.length}** · '
+      'Only in second: **${cmp.onlyInSecond.length}**',
+    )
+    ..writeln();
+  final sharedRows = limit != null && limit > 0
+      ? cmp.shared.take(limit).toList(growable: false)
+      : cmp.shared;
+  if (sharedRows.isNotEmpty) {
+    out
+      ..writeln('## Shared Concepts')
+      ..writeln()
+      ..writeln(
+        '| Concept | Domain | ${cmp.firstLanguage} Passages | ${cmp.secondLanguage} Passages | '
+        '${cmp.firstLanguage} Forms | ${cmp.secondLanguage} Forms |',
+      )
+      ..writeln('|---|---|---:|---:|---|---|');
+    for (final s in sharedRows) {
+      out.writeln(
+        '| ${_termMdEsc(s.label)} (`${_termMdEsc(s.conceptId)}`) | ${_termMdEsc(s.domain)} | '
+        '${s.firstPassageCount} | ${s.secondPassageCount} | '
+        '${_termMdEsc(s.firstForms.join(', '))} | ${_termMdEsc(s.secondForms.join(', '))} |',
+      );
+    }
+    out.writeln();
+  }
+  if (cmp.onlyInFirst.isNotEmpty) {
+    final firstRows = limit != null && limit > 0
+        ? cmp.onlyInFirst.take(limit).toList(growable: false)
+        : cmp.onlyInFirst;
+    out.writeln(
+      '- **Distinct to `${cmp.firstEditionId}`:** '
+      '${firstRows.map((e) => '${_termMdEsc(e.label)} (${e.passageCount})').join(', ')}',
+    );
+  }
+  if (cmp.onlyInSecond.isNotEmpty) {
+    final secondRows = limit != null && limit > 0
+        ? cmp.onlyInSecond.take(limit).toList(growable: false)
+        : cmp.onlyInSecond;
+    out.writeln(
+      '- **Distinct to `${cmp.secondEditionId}`:** '
+      '${secondRows.map((e) => '${_termMdEsc(e.label)} (${e.passageCount})').join(', ')}',
+    );
+  }
+  return out.toString();
+}
+
 /// Aggregated statistics for one philosophical concept across a multilingual
 /// subcorpus (`SCH-03 × CAT-07`).
 class CorpusTermProfileEntry {
@@ -1976,6 +2036,63 @@ String exportCorpusProfileTsv(CorpusTermProfile profile) {
         _tsvCell(byLang),
       ].join('\t'),
     );
+  }
+  return out.toString();
+}
+
+/// Formats a multilingual subcorpus [CorpusTermProfile] as a readable Markdown
+/// report with domain distribution, cross-language attested forms, and top
+/// co-occurring concepts (`SCH-03 × CAT-07`).
+String exportCorpusProfileMarkdown(CorpusTermProfile profile, {String title = '', int? limit}) {
+  final heading = title.trim().isEmpty
+      ? 'Multilingual Subcorpus Concept Profile'
+      : 'Subcorpus Concept Profile: ${_termMdEsc(title)}';
+  final out = StringBuffer()
+    ..writeln('# $heading')
+    ..writeln()
+    ..writeln(
+      '- Editions: **${profile.editionIds.length}** (${profile.languages.join(', ')}) · '
+      'Passages with terms: **${profile.passagesWithTerms}/${profile.totalPassages}** · '
+      'Concepts attested: **${profile.entries.length}**',
+    );
+  if (profile.domainCounts.isNotEmpty) {
+    final sortedDomains = profile.domainCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    out.writeln('- Domains: ${sortedDomains.map((e) => '${e.key} (${e.value})').join(' · ')}');
+  }
+  out.writeln();
+  final rows = limit != null && limit > 0
+      ? profile.entries.take(limit).toList(growable: false)
+      : profile.entries;
+  if (rows.isEmpty) {
+    out.writeln('_No attested philosophical concepts found across this subcorpus._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Concept | Domain | Works | Passages | Languages | Attested Forms |')
+    ..writeln('|---|---|---:|---:|---|---|');
+  for (final e in rows) {
+    final forms = e.formsByLanguage.entries
+        .map((kv) => '${kv.key}: ${kv.value.join(', ')}')
+        .join('; ');
+    out.writeln(
+      '| ${_termMdEsc(e.label)} (`${_termMdEsc(e.conceptId)}`) | ${_termMdEsc(e.domain)} | '
+      '${e.workCount} | ${e.totalPassageCount} | ${_termMdEsc(e.languages.join(', '))} | '
+      '${_termMdEsc(forms)} |',
+    );
+  }
+  if (profile.coOccurrences.isNotEmpty) {
+    out
+      ..writeln()
+      ..writeln('## Top Co-Occurring Concepts')
+      ..writeln()
+      ..writeln('| Concept A | Concept B | Shared Passages |')
+      ..writeln('|---|---|---:|');
+    for (final c in profile.coOccurrences.take(15)) {
+      out.writeln(
+        '| ${_termMdEsc(c.firstLabel)} | ${_termMdEsc(c.secondLabel)} | ${c.sharedPassageCount} |',
+      );
+    }
   }
   return out.toString();
 }

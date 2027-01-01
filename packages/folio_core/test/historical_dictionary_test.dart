@@ -254,10 +254,14 @@ void main() {
   });
 
   test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(37));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(41));
+    expect(lookupHistoricalDictionaries(query: 'freytag'), isNotEmpty);
+    expect(lookupHistoricalDictionaries(query: 'sen 1841'), isNotEmpty);
+    expect(lookupHistoricalDictionaries(query: 'barb 1886'), isNotEmpty);
     final prose =
         'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
-        'Ghaz. Mustasfa I; TIE 12.';
+        'Ghaz. Mustasfa I; TIE 12; Sen. Ep. 95; Alcin. Did. 10; Grosset. Luce 1; '
+        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Rawls TJ 40.';
     final cites = extractInlineDictionaryCitations(prose);
     final resolvedIds = [for (final c in cites) resolveCitationWorkId(c)];
     expect(
@@ -270,6 +274,13 @@ void main() {
         'work:bhartrhari/vakyapadiya',
         'work:al-ghazali/al-mustasfa',
         'work:spinoza/tractatus-de-intellectus-emendatione',
+        'work:seneca/epistulae-morales',
+        'work:alcinous/didaskalikos',
+        'work:robert-grosseteste/de-luce',
+        'work:ludwig-wittgenstein/philosophical-investigations',
+        'work:martin-heidegger/sein-und-zeit',
+        'work:hans-georg-gadamer/wahrheit-und-methode',
+        'work:john-rawls/a-theory-of-justice',
       ]),
     );
 
@@ -282,5 +293,6 @@ void main() {
     final citeMd = exportResolvedCitationsMarkdown(cites);
     expect(citeMd, contains('# Resolved Historical Dictionary Citations'));
     expect(citeMd, contains('`work:john-scottus-eriugena/periphyseon`'));
+    expect(citeMd, contains('`work:martin-heidegger/sein-und-zeit`'));
   });
 }
