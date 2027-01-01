@@ -29,14 +29,14 @@ void main() {
       edition('republic-a', 'Republic', 'en'),
       edition('republic-b', 'Πολιτεία', 'grc'),
     ], forStore: true);
-    expect(claims.length, 2);
+    expect(claims.length, 4);
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: CatalogueFacetEvidence(claims))));
     expect(find.text('Classification evidence'), findsOneWidget);
     expect(find.textContaining('Philosophy › Political philosophy'), findsOneWidget);
-    expect(find.textContaining('Work-level classification'), findsNWidgets(2));
-    expect(find.textContaining('work:plato/republic'), findsNWidgets(2));
+    expect(find.textContaining('Work-level classification'), findsNWidgets(4));
+    expect(find.textContaining('work:plato/republic'), findsNWidgets(4));
     expect(find.textContaining('Republic II–IV'), findsOneWidget);
-    expect(find.textContaining('LicenseRef-Public-Domain'), findsNWidgets(2));
+    expect(find.textContaining('LicenseRef-Public-Domain'), findsNWidgets(4));
     expect(find.textContaining('CC-BY-4.0'), findsNothing);
     expect(tester.takeException(), isNull);
   });
