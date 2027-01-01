@@ -15,7 +15,7 @@ const researchCommand = Command(
       table: true,
     ),
     Param('table', 'Print one named result table as UTF-8 CSV'),
-    Param('format', 'run (JSON), recipe (pinned JSON), or methods (text)', fallback: 'run'),
+    Param('format', 'run, recipe, methods or verify (fail on unmet checks)', fallback: 'run'),
   ],
   _research,
   _showResearch,
@@ -92,8 +92,8 @@ class _ResearchOptions {
 Future<Json> _research(Library library, Json arguments) async {
   try {
     final format = arguments['format'] as String;
-    if (!const {'run', 'recipe', 'methods'}.contains(format)) {
-      throw const FormatException('Choose run, recipe or methods');
+    if (!const {'run', 'recipe', 'methods', 'verify'}.contains(format)) {
+      throw const FormatException('Choose run, recipe, methods or verify');
     }
     if (format != 'run' && arguments.containsKey('table')) {
       throw const FormatException('Choose either a table or a report format');
@@ -109,6 +109,7 @@ Future<Json> _research(Library library, Json arguments) async {
     final options = _ResearchOptions(
       {...raw}
         ..remove('steps')
+        ..remove('checks')
         ..remove('version'),
     );
     final text = options.string('text');
@@ -192,6 +193,18 @@ Future<Json> _research(Library library, Json arguments) async {
         throw FormatException('Step ${i + 1}: ${e.message}');
       }
     }
+    Json? summary;
+    if (raw.containsKey('checks')) {
+      final checks = _researchChecks(raw['checks'], tables);
+      tables['checks'] = checks;
+      final failures = [for (final row in checks) if (row['passed'] == false) row['id']];
+      summary = {'total': checks.length, 'passed': checks.length - failures.length};
+      if (format == 'verify' && failures.isNotEmpty) {
+        throw UserError('Failed research checks: ${failures.join(', ')}');
+      }
+    } else if (format == 'verify') {
+      throw const FormatException('Add checks to the recipe before verification');
+    }
     final selected = arguments['table'] as String?;
     if (selected != null && !tables.containsKey(selected)) {
       throw UserError('Choose a table from ${tables.keys.join(', ')}');
@@ -209,6 +222,7 @@ Future<Json> _research(Library library, Json arguments) async {
       'inputs': inputs,
       'unmatched_reviews': pending.toList(),
       'tables': tables,
+      'check_summary': ?summary,
       'selected': ?selected,
     };
   } on FormatException catch (e) {
@@ -237,6 +251,7 @@ String _showResearch(Json result) {
   final tables = result['tables'] as Map<String, List<Json>>;
   if (result['selected'] case final String name) return researchCsv(tables[name]!);
   const pretty = JsonEncoder.withIndent('  ');
+  if (result['format'] == 'verify') return pretty.convert(result['check_summary']);
   if (result['format'] == 'methods') return researchMethods(result);
   if (result['format'] == 'recipe') return pretty.convert(result['recipe']);
   return pretty.convert(result);

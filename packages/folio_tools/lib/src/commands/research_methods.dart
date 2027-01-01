@@ -77,6 +77,11 @@ String researchMethods(Json result) {
       '',
     ]);
   }
+  if (result['check_summary'] case final Json summary) {
+    lines.add('Research checks passed · ${summary['passed']}/${summary['total']}');
+    lines.add('Checks apply to the returned rows after filtering and limits.');
+    lines.add('');
+  }
   lines.add('ANALYSES');
   for (final step in _list(recipe, 'steps')) {
     final name = step['id'] as String;

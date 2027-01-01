@@ -10,7 +10,23 @@ const germanMessages = {
   'Expected "{0}" between 0 and 1': 'Für „{0}“ einen Wert zwischen 0 und 1 eingeben.',
   'Expected an object for "{0}"': 'Für „{0}“ wird ein Objekt erwartet.',
   'Unknown option "{0}"': 'Unbekannte Option „{0}“',
-  'Choose run, recipe or methods': 'run, recipe oder methods wählen.',
+  'Choose run, recipe, methods or verify': 'run, recipe, methods oder verify wählen.',
+  'Expected 1 to 256 research checks': '1 bis 256 Prüfungen angeben.',
+  'Rename the analysis table "checks" to use research checks':
+      'Für Prüfungen die Tabelle „checks“ umbenennen.',
+  'Expected an object at check {0}': 'Für Prüfung {0} ein Objekt angeben.',
+  'Give check {0} a unique simple id': 'Prüfung {0} braucht eine eindeutige einfache ID.',
+  'Unknown result table "{0}"': 'Unbekannte Ergebnistabelle „{0}“.',
+  'Expected a nonnegative row count for "{0}"': 'Die Zeilenzahl für „{0}“ darf nicht negativ sein.',
+  'Expected a scalar "equals" value for "{0}"':
+      'Für „{0}“ einen skalaren Wert unter „equals“ angeben.',
+  'Invalid numeric tolerance for "{0}"': 'Ungültige Toleranz für „{0}“.',
+  'Invalid check field "{0}" in "{1}"': 'Ungültiges Prüffeld „{0}“ in „{1}“.',
+  'Add checks to the recipe before verification':
+      'Vor der Überprüfung Prüfungen zum Rezept hinzufügen.',
+  'Failed research checks: {0}': 'Fehlgeschlagene Prüfungen: {0}',
+  'Research checks passed · {0}/{1}': 'Prüfungen bestanden · {0}/{1}',
+  'View checks': 'Prüfungen ansehen',
   'Choose either a table or a report format':
       'Entweder eine Tabelle oder ein Berichtsformat wählen.',
   'Expected a version 1 research recipe': 'Ein Analyserezept der Version 1 wird erwartet.',

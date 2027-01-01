@@ -10,7 +10,25 @@ const frenchMessages = {
   'Expected "{0}" between 0 and 1': 'Pour « {0} », saisir une valeur entre 0 et 1.',
   'Expected an object for "{0}"': 'Un objet est attendu pour « {0} ».',
   'Unknown option "{0}"': 'Option « {0} » inconnue',
-  'Choose run, recipe or methods': 'Choisir run, recipe ou methods.',
+  'Choose run, recipe, methods or verify': 'Choisir run, recipe, methods ou verify.',
+  'Expected 1 to 256 research checks': 'Indiquer entre 1 et 256 vérifications.',
+  'Rename the analysis table "checks" to use research checks':
+      'Renommer le tableau « checks » avant de vérifier.',
+  'Expected an object at check {0}': 'Objet attendu pour la vérification {0}.',
+  'Give check {0} a unique simple id':
+      'Donner un identifiant simple et unique à la vérification {0}.',
+  'Unknown result table "{0}"': 'Tableau de résultats inconnu « {0} ».',
+  'Expected a nonnegative row count for "{0}"':
+      'Le nombre de lignes pour « {0} » doit être positif ou nul.',
+  'Expected a scalar "equals" value for "{0}"':
+      'Valeur scalaire attendue dans « equals » pour « {0} ».',
+  'Invalid numeric tolerance for "{0}"': 'Tolérance numérique invalide pour « {0} ».',
+  'Invalid check field "{0}" in "{1}"': 'Champ de vérification « {0} » invalide dans « {1} ».',
+  'Add checks to the recipe before verification':
+      'Ajouter des vérifications à la recette pour la valider.',
+  'Failed research checks: {0}': 'Échec des vérifications: {0}',
+  'Research checks passed · {0}/{1}': 'Vérifications réussies · {0}/{1}',
+  'View checks': 'Voir les vérifications',
   'Choose either a table or a report format': 'Choisir soit un tableau, soit un format de rapport.',
   'Expected a version 1 research recipe': 'Une recette d’analyse de version 1 est attendue.',
   'Expected 1 to 32 analysis steps': 'Indiquer de 1 à 32 étapes d’analyse.',
