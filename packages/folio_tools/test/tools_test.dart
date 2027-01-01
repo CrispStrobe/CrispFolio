@@ -1322,6 +1322,7 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
+      'guide-links': {'ref': 'Part 2.1.1'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1428,6 +1429,9 @@ void main() {
       'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
       'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
       'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
+      'topic-model': {'text': 'gnt,gnt-de', 'topics': 2, 'iterations': 15},
+      'authorship': {'mode': 'zeta', 'target': 'gnt', 'candidates': 'gnt-de', 'slice_tokens': 10},
+      'grammar-profile': {'text': 'tree'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

@@ -453,6 +453,9 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   for (final p in command.params) {
     if (!parsed.wasParsed(p.name)) continue;
     final value = parsed.option(p.name)!;
+    if (command.name == 'study-benchmark' && p.name == 'manifest' && value.startsWith('@')) {
+      values['manifest_path'] = value.substring(1);
+    }
     values[p.name] = p.table && value.startsWith('@')
         ? readText(value, _bytes(value.substring(1)))
         : value;
@@ -461,6 +464,9 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   stdout.writeln(
     parsed.flag('json') ? const JsonEncoder.withIndent('  ').convert(result) : command.show(result),
   );
+  if (command.name == 'study-benchmark' && result['format'] == 'verify') {
+    return (result['summary'] as Map)['all_passed'] == true ? 0 : 2;
+  }
   return 0;
 }
 

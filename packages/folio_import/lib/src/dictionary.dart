@@ -11,6 +11,7 @@ import 'csv_row.dart';
 import 'dictan.dart';
 import 'dictunifier.dart';
 import 'documents.dart' show About;
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Makes a dictionary of a user, article by article. One token is one line,
@@ -31,12 +32,18 @@ class _Articles {
     Map<int, ({String id, String? label})> senseMeta = const {},
     String? label,
     String? reviewStatus,
+    List<LexicalSenseRecord> senses = const [],
+    List<LexicalFormRecord> forms = const [],
+    String structure = 'explicit',
+    String? partOfSpeech,
   }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
-    final pack = result.pack..passage(head.replaceAll(' ', '_'));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(head.replaceAll(' ', '_'));
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': head,
         if (label != null && label.isNotEmpty) 'articleLabel': label,
         if (reviewStatus != null && reviewStatus.isNotEmpty) 'review': reviewStatus,
@@ -66,6 +73,21 @@ class _Articles {
           }),
         );
       }
+    }
+    if (senses.isNotEmpty || forms.isNotEmpty) {
+      final record = LexicalEntryRecord(
+        id: ref,
+        headword: head,
+        language: pack.info.language,
+        partOfSpeech: partOfSpeech,
+        senses: senses,
+        forms: forms,
+        structure: structure,
+        provisional: senses.any((s) => s.provisional) || forms.any((f) => f.provisional),
+      );
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {'json': jsonEncode(record.toJson())}),
+      );
     }
   }
 }
@@ -104,7 +126,21 @@ Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
         }
         if (_line(sense.toString()).isNotEmpty) body.add(sense.toString());
         if (body.isEmpty) continue;
-        out.add(word, body, layers: {if (root != null) 'root': _line(root)});
+        final clean = [for (final text in body) _line(text)].where((t) => t.isNotEmpty).toList();
+        if (clean.isEmpty) continue;
+        out.add(
+          word,
+          clean,
+          layers: {if (root != null) 'root': _line(root)},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
       }
     }
   }
@@ -129,7 +165,22 @@ ImportResult importLisanOpenIti(Iterable<String> lines, PackInfo info) {
   void finishArticle() {
     finishParagraph();
     if (root case final word?) {
-      out.add(word, paragraphs, layers: {'root': word});
+      final clean = [for (final p in paragraphs) _line(p)].where((p) => p.isNotEmpty).toList();
+      if (clean.isNotEmpty) {
+        out.add(
+          word,
+          clean,
+          layers: {'root': word},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
+      }
     }
     paragraphs.clear();
     root = null;
@@ -205,15 +256,24 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
           !line.startsWith('Derivative: '),
       orElse: () => '',
     );
+    final clean = article.toList();
     out.add(
       word,
-      article,
+      clean,
       layers: {
         if (roots[root] case final letters?) 'root': letters.replaceAll(' ', ''),
         if (pos.isNotEmpty) 'pos': pos,
         if (gloss.isNotEmpty) 'gloss': gloss,
         if (related.isNotEmpty) 'related': related.join('|'),
       },
+      senses: [
+        for (final (i, line) in clean.indexed)
+          LexicalSenseRecord(
+            id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+          ),
+      ],
     );
   }
   return out.result;
@@ -234,13 +294,22 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
   for (final MapEntry(key: sense, value: words) in senses.entries) {
     for (final word in words) {
       final synonyms = words.where((w) => w != word).toList();
+      final lines = [
+        if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
+        'Princeton WordNet 3.0 synset: $sense',
+      ];
       out.add(
         word,
-        [
-          if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
-          'Princeton WordNet 3.0 synset: $sense',
-        ],
+        lines,
         layers: {if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|')},
+        senses: [
+          for (final (i, line) in lines.indexed)
+            LexicalSenseRecord(
+              id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+              order: i + 1,
+              definition: line,
+            ),
+        ],
       );
     }
   }
@@ -266,7 +335,19 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
   }
   if (entries.isEmpty) throw const FormatException('No Arabic verb patterns');
   for (final MapEntry(key: root, value: patterns) in entries.entries) {
-    out.add(root, patterns);
+    final lines = patterns.toList();
+    out.add(
+      root,
+      lines,
+      senses: [
+        for (final (i, line) in lines.indexed)
+          LexicalSenseRecord(
+            id: '${root.replaceAll(' ', '_')}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+          ),
+      ],
+    );
   }
   return out.result;
 }
@@ -466,6 +547,40 @@ List<String> _marked(String source) {
   return out;
 }
 
+List<LexicalSenseRecord> _teiSenses(XmlElement entry, String articleId) {
+  final out = <LexicalSenseRecord>[];
+  var order = 0;
+  for (final sense in entry.descendantElements.where((e) => e.localName == 'sense')) {
+    final defs = sense.childElements.where((e) => e.localName == 'def');
+    final definition = defs.map((d) => _line(d.innerText)).where((s) => s.isNotEmpty).join(' ');
+    if (definition.isEmpty) continue;
+    order++;
+    final examples = <String>[];
+    for (final quote in sense.descendantElements.where((e) => e.localName == 'quote')) {
+      final text = _line(quote.innerText);
+      if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+    }
+    final labels = <String>[];
+    final n = sense.getAttribute('n')?.trim() ?? '';
+    if (n.isNotEmpty) labels.add('sense $n');
+    for (final usg in sense.childElements.where((e) => e.localName == 'usg')) {
+      final text = _line(usg.innerText);
+      if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
+    }
+    final id = sense.getAttribute('xml:id')?.trim();
+    out.add(
+      LexicalSenseRecord(
+        id: id != null && id.isNotEmpty ? id : '$articleId.s$order',
+        order: order,
+        definition: definition,
+        examples: examples,
+        labels: labels,
+      ),
+    );
+  }
+  return out;
+}
+
 /// Whether a file in TEI holds the articles of a dictionary.
 bool isTeiDictionary(String source) => RegExp(r'<(entry|entryFree)[\s>]').hasMatch(source);
 
@@ -521,6 +636,11 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
         }
       }
     }
+    final entryId =
+        e.getAttribute('xml:id') ??
+        e.getAttribute('n') ??
+        'entry-${out.result.pack.passageCount + 1}';
+    final senses = _teiSenses(e, entryId);
     out.add(
       form.innerText,
       body,
@@ -534,6 +654,8 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       senseMeta: senseMeta,
       label: e.getAttribute('n'),
       reviewStatus: reviewStatus.isEmpty ? null : reviewStatus,
+      senses: senses,
+      partOfSpeech: pos.isEmpty ? null : pos,
     );
   }
   return out.result;
@@ -699,12 +821,29 @@ class _BibleArticles {
       return;
     }
     final head = name.trim();
-    final pack = result.pack..passage(key);
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(key);
+    pack.annotations.add(Annotation('head', start, start, {'text': head}));
     pack.token(head, after: '\n', layers: {'lemma': head});
-    for (final m in _words.allMatches(body.trim())) {
+    final cleanBody = body.trim();
+    for (final m in _words.allMatches(cleanBody)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    final definitions = [
+      for (final line in cleanBody.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      senses: [
+        for (final (i, definition) in definitions.indexed)
+          LexicalSenseRecord(id: '$ref.s${i + 1}', order: i + 1, definition: definition),
+      ],
+    );
   }
 
   ImportResult finish(int expected, int empty) {

@@ -58,6 +58,9 @@ void main() {
             if (info.notes.isEmpty) expect(info.edition, endsWith(file));
           } else {
             expect(uri.host, 'raw.githubusercontent.com');
+            if (entry.ticket == 'openiti-shifa-shir-margoliouth') {
+              expect(uri.pathSegments.last, '0428IbnSina.ShifaShicr.GRAR000034-ara1.mARkdown');
+            }
             expect(uri.pathSegments[2], matches(RegExp(r'^[a-f0-9]{40}$')));
             final [owner, repo, revision, ...filePath] = uri.pathSegments;
             expect(

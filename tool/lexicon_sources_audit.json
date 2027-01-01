@@ -840,14 +840,14 @@
         "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
         "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml"
       ],
-      "pack_revision": "436e49e58574ab8a89a611fb3887e177a4f60d12",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "articles": 10237,
       "id": "gesenius-buhl-de",
       "derived_xml": "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
       "derived_xml_sha256": "83e44c6552c1dab473c9fa5157bab49dc9a47fca2e8571c1720c24cb7747fcb6",
       "pack_path": "packs/gesenius-buhl-de.folio.gz",
-      "pack_bytes": 2779389,
-      "pack_sha256": "b4cb3c166341876bd6b42a4210df29c3116faa4560ab10c18c8c3f6d5110213d",
+      "pack_bytes": 7660461,
+      "pack_sha256": "d6ac5d5342e967db32d0e4832687351c046be238124f6d665729cb5ae908a7fc",
       "catalogue_id": "gesenius-buhl-de"
     },
     {
@@ -871,14 +871,14 @@
         "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
         "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml"
       ],
-      "pack_revision": "436e49e58574ab8a89a611fb3887e177a4f60d12",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "articles": 10237,
       "id": "gesenius-buhl-en",
       "derived_xml": "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml",
       "derived_xml_sha256": "b0a547ccc9be6c06fc7ad0202d605601f1133ce5bab84ebe2c0eb59a5e025529",
       "pack_path": "packs/gesenius-buhl-en.folio.gz",
-      "pack_bytes": 2821836,
-      "pack_sha256": "212d43a4d368d8dd7884221b42b57437cc4ae5c8e9c0dfa5742e47d56fdc3d18",
+      "pack_bytes": 7773318,
+      "pack_sha256": "20b87ef4d36fd7773f3039ab602c95834812d9a93e2c8ef01239735893f01485",
       "catalogue_id": "gesenius-buhl-en"
     },
     {
@@ -1118,10 +1118,10 @@
       "hf_derived": [
         "lexicons/a/fuerst-1867-en/fuerst-1867.xml"
       ],
-      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/fuerst-1867-en.folio.gz",
-      "pack_bytes": 3257135,
-      "pack_sha256": "5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd",
+      "pack_bytes": 8955438,
+      "pack_sha256": "2c839dadfef1d7c1f76ae9eaa3a8de7f08b5afb119e1d14e58837351a2935ef0",
       "catalogue_id": "fuerst-1867-en",
       "articles": 12293
     },
@@ -1142,10 +1142,10 @@
       "hf_derived": [
         "lexicons/a/gesenius-tregelles-en/gesenius-tregelles-1857.xml"
       ],
-      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-tregelles-en.folio.gz",
-      "pack_bytes": 960787,
-      "pack_sha256": "434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6",
+      "pack_bytes": 2173311,
+      "pack_sha256": "6a821bf9b928b294dcc45278c4ff5c3798821fa108768eaff0073da20616b91f",
       "catalogue_id": "gesenius-tregelles-en",
       "articles": 7506
     },
@@ -1170,10 +1170,10 @@
         "lexicons/a/gesenius-hebrew-en/LICENSE",
         "lexicons/a/gesenius-hebrew-en/README.md"
       ],
-      "pack_revision": "1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-hebrew-en.folio.gz",
-      "pack_bytes": 2234932,
-      "pack_sha256": "199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f",
+      "pack_bytes": 6354797,
+      "pack_sha256": "6de02920ba50ddcf6c866e83dca1c1ea5be9f3416e260d080d5a9e5b630d5832",
       "catalogue_id": "gesenius-hebrew-en",
       "articles": 8641
     },
@@ -1198,10 +1198,10 @@
         "lexicons/a/bdb-unabridged/README.md",
         "lexicons/a/bdb-unabridged/bdb-unabridged.xml"
       ],
-      "pack_revision": "9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "pack_path": "packs/bdb-unabridged.folio.gz",
-      "pack_bytes": 3598195,
-      "pack_sha256": "8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d",
+      "pack_bytes": 10032264,
+      "pack_sha256": "be63fdbc4394f80e874abf5edda16b031b2e3f8bac584e4cb6e49da2a480afcd",
       "catalogue_id": "bdb-unabridged",
       "articles": 10022
     },
@@ -1249,10 +1249,10 @@
       "hf_derived": [
         "lexicons/a/gesenius-buhl-index-de/gesenius-index-de.xml"
       ],
-      "pack_revision": "ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd",
+      "pack_revision": "febd46ba0bdbdab990ef0fe69e95f3d073e09e19",
       "pack_path": "packs/gesenius-buhl-index-de.folio.gz",
-      "pack_bytes": 641083,
-      "pack_sha256": "f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c",
+      "pack_bytes": 1425977,
+      "pack_sha256": "6e9cc160c4bf69541d633f8be794d98e502c3a97cdd8f2f3dfb73faac872bfcd",
       "catalogue_id": "gesenius-buhl-index-de",
       "articles": 7071
     },
@@ -1421,10 +1421,10 @@
       "hf_derived": [
         "lexicons/a/strongs-greek/strongs-greek.xml"
       ],
-      "pack_revision": "3b56e8c79e91deccfacc1f45e48b1f78594e13d6",
+      "pack_revision": "5a5a4075bf0ec298d38c802696fdcb8658fac823",
       "pack_path": "packs/strongs-greek.folio.gz",
-      "pack_bytes": 743539,
-      "pack_sha256": "8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86",
+      "pack_bytes": 1539635,
+      "pack_sha256": "662e4faba7a5d9887d39e660160223a2971ba1ee49e1a4b3741d1971f318f5a4",
       "catalogue_id": "strongs-greek",
       "articles": 5624
     },
@@ -1474,6 +1474,108 @@
       "pack_sha256": "5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945",
       "catalogue_id": "redhouse-ota-en",
       "articles": 53906
+    },
+    {
+      "id": "wahrmund-ar-de",
+      "direction": "ar->de",
+      "format": "Internet Archive OCR plain text (two parts) + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/handwrterbuch01wahr",
+      "ocr_urls": [
+        "https://archive.org/details/handwrterbuch01wahr",
+        "https://archive.org/details/handwrterbuch02wahr"
+      ],
+      "bytes_part1": 2901116,
+      "sha256_part1": "d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540",
+      "bytes_part2": 3466228,
+      "sha256_part2": "f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524",
+      "records": 28412,
+      "entries": 28412,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache (Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung), public domain; Internet Archive OCR parts preserved verbatim and mirrored with candidate JSONL/TEI under lexicons/a/wahrmund-ar-de/. tool/wahrmund.py extracts 28,412 heuristic candidate entries marked needs_review; Arabic-script headwords are often garbled and entries use romanized transliteration candidates; OCR errors, column fragments and continuation fragments remain. Not independently collated. Pack packs/wahrmund-ar-de.folio.gz built by tool/wahrmund_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "d1b2bcce7b38cc5a66337ae135235e4480886ce9",
+      "hf_path": "lexicons/a/wahrmund-ar-de/",
+      "pack_revision": "974cba0a3b8d1774f137d644032c31cfdac6d35c",
+      "pack_path": "packs/wahrmund-ar-de.folio.gz",
+      "pack_bytes": 4204349,
+      "pack_sha256": "88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d",
+      "catalogue_id": "wahrmund-ar-de",
+      "articles": 28412
+    },
+    {
+      "id": "smith-hall-en-la",
+      "direction": "en->la (English-Latin reference)",
+      "format": "Internet Archive OCR plain text + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/eng-lat-smith-hall",
+      "ocr_url": "https://archive.org/details/eng-lat-smith-hall",
+      "bytes_gzip": 11080167,
+      "sha256": "fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94",
+      "records": 11298,
+      "entries": 11298,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "William Smith and Theophilus D. Hall, A Copious and Critical English-Latin Dictionary (New York, Cincinnati, Chicago: American Book Company, 1871), public domain. Internet Archive OCR mirrored verbatim; tool/smith_hall.py extracts 11,298 heuristic candidate entries marked needs_review (English headwords, Latin equivalents/citations; column interleaving, OCR errors and continuation fragments remain). Not independently collated. Pack packs/smith-hall-en-la.folio.gz built by tool/smith_hall_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "78772c067157932b574fa0efbc23bf600ce7a289",
+      "hf_path": "lexicons/a/smith-hall-en-la/",
+      "pack_revision": "40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e",
+      "pack_path": "packs/smith-hall-en-la.folio.gz",
+      "pack_bytes": 2583302,
+      "pack_sha256": "e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7",
+      "catalogue_id": "smith-hall-en-la",
+      "articles": 11298
+    },
+    {
+      "id": "sen-fa-en",
+      "direction": "fa->en",
+      "format": "Internet Archive OCR plain text + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/dictionaryinper00ramduoft",
+      "ocr_url": "https://archive.org/details/dictionaryinper00ramduoft",
+      "bytes_gzip": 711724,
+      "sha256": "0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c",
+      "records": 6581,
+      "entries": 6581,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Ramdhun Sen, A Dictionary in Persian and English, with the Pronunciation of Persian Words in the Roman Character (Calcutta: Baptist Mission Press, 1841; second edition completed by Madhub Chunder Sen), public domain. Internet Archive OCR mirrored verbatim; tool/sen.py extracts 6,581 heuristic candidate entries marked needs_review (Persian-script glyphs often garbled; Roman-character headword candidates; English glosses retain OCR errors and continuation fragments). Not independently collated. Pack packs/sen-fa-en.folio.gz built by tool/sen_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "70e85ad0344240a4708801c92380d5225a46689f",
+      "hf_path": "lexicons/a/sen-fa-en/",
+      "pack_revision": "74276c493e7ed7b627622f65de3c489646977eab",
+      "pack_path": "packs/sen-fa-en.folio.gz",
+      "pack_bytes": 813702,
+      "pack_sha256": "6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245",
+      "catalogue_id": "sen-fa-en",
+      "articles": 6581
+    },
+    {
+      "id": "forcellini-1828",
+      "direction": "la->la",
+      "format": "Internet Archive OCR plain text (two vols) + gzip candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/totiuslatinitati01forc",
+      "ocr_urls": [
+        "https://archive.org/details/totiuslatinitati01forc",
+        "https://archive.org/details/totiuslatinitati02forc"
+      ],
+      "bytes_vol1": 24407124,
+      "sha256_vol1": "864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0",
+      "bytes_vol2": 23897148,
+      "sha256_vol2": "66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491",
+      "records": 35832,
+      "entries": 35832,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Aegidius Forcellini and Jacobus Facciolati, Totius Latinitatis Lexicon: The Universal Latin Lexicon of Facciolatus and Forcellinus, new edition by James Bailey (London, 1828), 2 vols, public domain; both Internet Archive OCR volumes preserved verbatim and mirrored with gzip candidate JSONL/TEI under lexicons/a/forcellini-1828/. tool/forcellini.py extracts 35,832 heuristic Latin-Latin candidate entries marked needs_review; OCR substitutions, running heads, column scraps and continuation fragments remain. Not independently collated. Pack packs/forcellini-1828.folio.gz built by tool/forcellini_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "56a4acf446599f81453622da519cc2a0d46c5824",
+      "hf_path": "lexicons/a/forcellini-1828/",
+      "pack_revision": "db753dd211791d4b714b9a3522a3a5955360b4e0",
+      "pack_path": "packs/forcellini-1828.folio.gz",
+      "pack_bytes": 14011264,
+      "pack_sha256": "dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e",
+      "catalogue_id": "forcellini-1828",
+      "articles": 35832
     }
   ],
   "held_or_unclear": [
@@ -1544,6 +1646,12 @@
       "direction": "ar->de / de->ar",
       "evidence": "IA handwrterbuchde00wahrgoog (1898 ar->de, NOT_IN_COPYRIGHT), bub_gb_-xJRAAAAcAAJ (1870 de->ar vol. 2, PDM 1.0), handwrterbuchd00wahruoft (NOT_IN_COPYRIGHT); 1887 handwrterbuch01wahr omits IA rights tag",
       "action": "2-column ara+frk+deu and frk+deu+ara OCR pilots verified in tool/multiscript_lexicon_ocr.py; verify full volume coverage before batch extraction."
+    },
+    {
+      "source": "Wahrmund (1887) Arabic-German OCR candidate integrated as wahrmund-ar-de",
+      "direction": "ar->de",
+      "evidence": "Public-domain scans",
+      "action": "Review OCR candidates against print; optionally extract other volumes"
     },
     {
       "source": "Ingerslev, Latin-German (ETH Rar 43608 vol. I) and Göttingen Georges 1870 (German->Latin, K-Z only)",

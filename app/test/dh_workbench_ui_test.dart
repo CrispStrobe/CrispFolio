@@ -408,6 +408,8 @@ void main() {
 
     await tester.tap(find.widgetWithText(FilterChip, 'Keywords (G²)'));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -180));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Keywords & Specificities'), findsOneWidget);
     expect(find.text('Scope: Chronicles'), findsOneWidget);
     expect(find.textContaining('G² +'), findsWidgets);
@@ -1337,6 +1339,148 @@ void main() {
       await tester.tap(find.text('Confirm').first);
       await tester.pumpAndSettle();
       expect(find.text('confirmedByHuman'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-55 & DH-56: StatisticsPage renders Topic Modeling (LDA/NMF) and Authorship (Zeta/Impostors/Consensus) cards',
+    (tester) async {
+      PackBuilder mk(String id, String author, String edition, List<String> lines) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: '$id ($edition)',
+            author: author,
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        for (var p = 0; p < lines.length; p++) {
+          b.passage('1.${p + 1}');
+          final ws = lines[p].split(' ');
+          for (var i = 0; i < ws.length; i++) {
+            b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+          }
+        }
+        return b;
+      }
+
+      final shelf = await shelfWith([
+        ImportResult(
+          mk('tm_meta', 'Author A', '1250', [
+            'igitur quoniam essentia substantia forma materia actus potentia causa',
+            'igitur quoniam forma substantia materia actus potentia essentia causa',
+            'igitur quoniam actus potentia essentia substantia forma materia causa',
+          ]),
+        ),
+        ImportResult(
+          mk('tm_eth', 'Author B', '1450', [
+            'namque quippe virtus iustitia prudentia temperantia fortitudo civitas lex',
+            'namque quippe iustitia lex civitas virtus prudentia temperantia fortitudo',
+            'namque quippe prudentia fortitudo virtus iustitia civitas lex temperantia',
+          ]),
+        ),
+        ImportResult(
+          mk('tm_ast', 'Author C', '1460', [
+            'sane porro stella planeta sphaera motus caelum orbis luna',
+            'sane porro sphaera caelum planeta motus stella orbis luna',
+            'sane porro orbis luna stella caelum planeta motus sphaera',
+          ]),
+        ),
+      ]);
+
+      final pack = await shelf.open('tm_meta');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      // Open Topics (LDA/NMF) card
+      final topicsChip = find.byKey(const ValueKey('stats-topics-chip'));
+      await tester.ensureVisible(topicsChip);
+      await tester.tap(topicsChip);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-topics-card')), findsOneWidget);
+      expect(find.textContaining('mean NPMI'), findsOneWidget);
+
+      // Switch to NMF
+      await tester.tap(find.byKey(const ValueKey('stats-topics-alg-nmf')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('frobenius_error'), findsOneWidget);
+
+      // Open Authorship & Zeta card
+      final authChip = find.byKey(const ValueKey('stats-authorship-chip'));
+      await tester.ensureVisible(authChip);
+      await tester.tap(authChip);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-authorship-card')), findsOneWidget);
+      expect(find.textContaining('Preferred (+Zeta):'), findsOneWidget);
+
+      // Switch to General Impostors
+      final impBtn = find.byKey(const ValueKey('stats-authorship-mode-impostors'));
+      await tester.ensureVisible(impBtn);
+      await tester.tap(impBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Impostor pool:'), findsOneWidget);
+
+      // Switch to Bootstrap Consensus
+      final consBtn = find.byKey(const ValueKey('stats-authorship-mode-consensus'));
+      await tester.ensureVisible(consBtn);
+      await tester.tap(consBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Stability across MFW bands'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-57: StatisticsPage renders Grammar Profiler with MDD/NDD, valency frames & comparative syntactic keyness',
+    (tester) async {
+      PackInfo mkInfo(String id, String title) => PackInfo(
+        id: id,
+        title: title,
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      );
+      const scholConllu = '''
+# sent_id = 1.1
+1\tRatio\tratio\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t2\tnsubj:pass\t_\t_
+2\tdicitur\tdico\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t0\troot\t_\t_
+3\tquod\tquod\tSCONJ\t_\t_\t5\tmark\t_\t_
+4\tveritas\tveritas\tNOUN\t_\tCase=Nom|Gender=Fem|Number=Sing\t5\tnsubj:pass\t_\t_
+5\tcognoscitur\tcognosco\tVERB\t_\tMood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass\t2\tccomp\t_\t_
+''';
+      const classConllu = '''
+# sent_id = 1.1
+1\tRex\trex\tNOUN\t_\tCase=Nom|Gender=Masc|Number=Sing\t3\tnsubj\t_\t_
+2\turbem\turbs\tNOUN\t_\tCase=Acc|Gender=Fem|Number=Sing\t3\tobj\t_\t_
+3\tvidit\tvideo\tVERB\t_\tMood=Ind|Tense=Past|VerbForm=Fin|Voice=Act\t0\troot\t_\t_
+''';
+      final shelf = await shelfWith([
+        ImportResult(parseConllu(scholConllu, mkInfo('gp_schol', 'Scholastic'))),
+        ImportResult(parseConllu(classConllu, mkInfo('gp_class', 'Classical'))),
+      ]);
+      final pack = await shelf.open('gp_schol');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      final chip = find.byKey(const ValueKey('stats-grammar-chip'));
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('stats-grammar-card')), findsOneWidget);
+      expect(find.textContaining('MDD 1.75'), findsOneWidget);
+      expect(find.textContaining('Top Verb Valency Frames'), findsOneWidget);
+      expect(find.textContaining('ccomp + nsubj:pass'), findsOneWidget);
+
+      final refChip = find.byKey(const ValueKey('stats-grammar-ref-gp_class'));
+      await tester.ensureVisible(refChip);
+      await tester.tap(refChip);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Comparative Syntactic Keyness'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

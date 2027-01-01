@@ -91,6 +91,7 @@ void main() {
       ...encyclopedias,
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
+      'forcellini-1828',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -124,6 +125,7 @@ void main() {
       ...encyclopedias,
       'ducange-1736-ocr',
       'forcellini-devit-ocr',
+      'forcellini-1828',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
@@ -206,7 +208,7 @@ void main() {
     );
     expect(
       ids(_info('en'), AidKind.dictionary),
-      containsAll(['horae-latinae', 'freedict-eng-lat', 'smith-hall-1871-ocr']),
+      containsAll(['horae-latinae', 'freedict-eng-lat', 'smith-hall-1871-ocr', 'smith-hall-en-la']),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), [
@@ -215,6 +217,7 @@ void main() {
       'steingass-1892-ocr',
       'sen-1841-ocr',
       'barb-1886-ocr',
+      'sen-fa-en',
     ]);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
@@ -262,8 +265,18 @@ void main() {
         'arabic-chainbank',
       ]);
       expect(ids(_info('ar'), AidKind.dictionary), contains('qamus-ilc-pilot'));
+      expect(ids(_info('ar'), AidKind.dictionary), contains('wahrmund-ar-de'));
       expect(ids(_info('ar'), AidKind.dictionary), contains('freedict-ara-eng'));
     }
+    expect(
+      ids(_info('ar'), AidKind.dictionary),
+      containsAll([
+        'steingass-1884-ocr',
+        'kazimirski-1860-ocr',
+        'freytag-1837-ocr',
+        'wahrmund-1887-ar-de-ocr',
+      ]),
+    );
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.
     expect(ids(_info('hbo'), AidKind.points), [

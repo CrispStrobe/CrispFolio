@@ -41,6 +41,7 @@ import 'corpus_doc.dart';
 import 'corrections.dart';
 import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
+import 'lexical_structure.dart';
 import 'meanings.dart';
 import 'library.dart';
 import 'link_models.dart';
@@ -89,6 +90,7 @@ part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
 part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
+part 'commands/guide_commentaries_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -225,6 +227,7 @@ final List<Command> commands = [
   ..._graphCommands,
   ..._philologyCommands,
   ..._benchmarkCommands,
+  ..._guideCommentariesCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

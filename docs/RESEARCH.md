@@ -129,16 +129,33 @@ folio study-benchmark                                               # built-in s
 folio study-benchmark --format=markdown > benchmark_report.md       # full Markdown table + timings
 folio study-benchmark --format=failures > failures.json             # machine-readable failures only
 folio study-benchmark --manifest=@docs/benchmarks/study_benchmark_v1.json --format=json
+folio study-benchmark --manifest=@docs/benchmarks/study_benchmark_v1.json --format=verify
 ```
+
+After importing both `lab-target` and `lab-reference` above, the starter must show
+six passing checks: three verb hits (A.1 twice, B.1 once), zero absent-lemma hits,
+A.1 ↔ R.1 present, B.1 ↔ R.1 and B.1 ↔ R.2 absent, and a clean synthetic split
+audit. In the Reader choose **Statistics → Benchmark suite → Open benchmark JSON**
+and select the same manifest. Installed IDs must match the manifest; edit the IDs
+in a local copy if your imports were assigned different ones. MCP accepts the
+manifest JSON as the `manifest` argument of `run_study_benchmark`.
+
+The CLI verification format prints the full JSON and returns 2 if a check fails.
+To exercise a failure, change `latin_starter_verbs`'s `expected_hits` to 4 in a
+copy, then open that copy in the Reader or pass its path to the CLI. The expected
+and observed values, case ID and passage references should agree. For inline MCP
+JSON, save the supplied manifest as `manifest.json` before using its replay command
+(or supply `manifest_path`). These are constructed development passages, not
+independent held-out evidence.
 
 The built-in suite is explicitly flagged `syntheticRegression` (verifying CQP,
 AntConc, Sketch Engine, `quanteda`, CoNLL-2018 UD evaluation, stratified reuse
 Recall@K / token-span IoU / hard-negative FP rates, HNSW ANN vs. exact cosine
 parity, split-hygiene leakage detection, and cold/warm `1x` vs. `4x` timings)
 so synthetic regression checks remain strictly separate from real held-out
-empirical accuracy claims. Supply a versioned `--manifest=@file.json` with
-`"evidence_kind": "realEvaluation"` and `split_records` to evaluate your own
-held-out corpora with automated work/author/edition/near-duplicate leakage checks.
+empirical accuracy claims. Custom synthetic manifests remain supported. Independent
+`realEvaluation` manifests are temporarily refused until provenance and actual-text
+split verification are implemented (STUDY-09).
 
 ## Take a table into the Workbench Console
 

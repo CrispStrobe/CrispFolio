@@ -8,33 +8,41 @@ const _jastrowPacks =
 const _qamusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27e90e5c2628a778fc85f3719012f1c5c176fbd5/packs';
 const _geseniusBuhlPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
+const _senPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/74276c493e7ed7b627622f65de3c489646977eab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
+const _wahrmundPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/974cba0a3b8d1774f137d644032c31cfdac6d35c/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/560ff04527d9c01af7d32f43b4676914f31955e7/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _geseniusFullPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _bdbUnabridgedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
+const _smithHallPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
+const _forcellini1828Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/db753dd211791d4b714b9a3522a3a5955360b4e0/packs';
 const _geseniusIndexPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _doederleinFrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
 const _latinWordnetPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
 const _strongsGreekPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3b56e8c79e91deccfacc1f45e48b1f78594e13d6/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5a5a4075bf0ec298d38c802696fdcb8658fac823/packs';
 const _camenaDuCangePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/885068444b8330722ba93ce80a83bdb19bd1e509/packs';
 const _classicalLexicaPacks =
@@ -53,6 +61,8 @@ const _camenaWave6Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d350bb484934eb20c9278900fa68684ec364dc89/packs';
 const _multiscriptOcrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
+const _multiscriptOcrBatch2Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -258,6 +268,63 @@ final _sophocles = _scriptureDictionary(
   ],
 );
 
+final _smithHallEnLa = CatalogueEntry.made(
+  2.6,
+  () => PackInfo(
+    id: 'smith-hall-en-la',
+    title: 'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)',
+    author: 'William Smith and Theophilus D. Hall',
+    edition: 'New York 1871 · Internet Archive OCR, 11,298 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'William Smith and Theophilus D. Hall, A Copious and Critical English-Latin '
+        'Dictionary (New York, Cincinnati, Chicago: American Book Company, 1871). '
+        'Public domain. OCR from Internet Archive item eng-lat-smith-hall; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/eng-lat-smith-hall',
+    revision: 'OCR SHA-256 fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1871 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'English headwords with Latin equivalents and citations; OCR column interleaving, continuation fragments and OCR substitutions remain. This is an English→Latin reference, not a Latin→English dictionary.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/smith-hall-en-la/.',
+    ],
+  ),
+  madeAt: _smithHallPacks,
+  madeSha256: 'e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7',
+);
+
+final _forcellini1828 = CatalogueEntry.made(
+  14.0,
+  () => PackInfo(
+    id: 'forcellini-1828',
+    title: 'Forcellini Totius Latinitatis Lexicon (OCR, needs review)',
+    author: 'Aegidius Forcellini and Jacobus Facciolati; James Bailey edition',
+    edition: 'London 1828 · Internet Archive OCR, 35,832 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Aegidius Forcellini and Jacobus Facciolati, Totius Latinitatis Lexicon: '
+        'The Universal Latin Lexicon of Facciolatus and Forcellinus, new edition '
+        'by James Bailey (London, 1828), 2 vols. Public domain. OCR from Internet '
+        'Archive items totiuslatinitati01forc and totiuslatinitati02forc; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/totiuslatinitati01forc',
+    revision:
+        'OCR vols SHA-256 864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0 and '
+        '66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1828 edition; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Latin–Latin dictionary with Latin definitions, citations and Greek cognates; OCR substitutions, running heads, column scraps and continuation fragments remain. Use for candidate lookups and check the print scans before quoting.',
+      'Raw OCR volumes 1 and 2, gzip candidate JSONL and generated TEI are mirrored under lexicons/a/forcellini-1828/.',
+    ],
+  ),
+  madeAt: _forcellini1828Packs,
+  madeSha256: 'dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e',
+);
+
 final _horaeLatinae = CatalogueEntry.made(
   0.4,
   () => PackInfo(
@@ -377,7 +444,7 @@ final _doederleinSynonymes = CatalogueEntry.made(
 );
 
 final _geseniusBuhlIndexDe = CatalogueEntry.made(
-  0.6,
+  1.4,
   () => PackInfo(
     id: 'gesenius-buhl-index-de',
     title: 'Gesenius–Buhl 1915 German–Hebrew and Aramaic Index',
@@ -405,11 +472,11 @@ final _geseniusBuhlIndexDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusIndexPacks,
-  madeSha256: 'f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c',
+  madeSha256: '6e9cc160c4bf69541d633f8be794d98e502c3a97cdd8f2f3dfb73faac872bfcd',
 );
 
 final _bdbUnabridged = CatalogueEntry.made(
-  3.6,
+  10.0,
   () => PackInfo(
     id: 'bdb-unabridged',
     title: 'Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)',
@@ -437,11 +504,11 @@ final _bdbUnabridged = CatalogueEntry.made(
     ],
   ),
   madeAt: _bdbUnabridgedPacks,
-  madeSha256: '8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d',
+  madeSha256: 'be63fdbc4394f80e874abf5edda16b031b2e3f8bac584e4cb6e49da2a480afcd',
 );
 
 final _geseniusHebrewEn = CatalogueEntry.made(
-  2.2,
+  6.4,
   () => PackInfo(
     id: 'gesenius-hebrew-en',
     title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)',
@@ -470,11 +537,11 @@ final _geseniusHebrewEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusFullPacks,
-  madeSha256: '199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f',
+  madeSha256: '6de02920ba50ddcf6c866e83dca1c1ea5be9f3416e260d080d5a9e5b630d5832',
 );
 
 final _strongsGreek = CatalogueEntry.made(
-  0.7,
+  1.5,
   () => PackInfo(
     id: 'strongs-greek',
     title: 'Strong’s Greek Dictionary',
@@ -499,11 +566,11 @@ final _strongsGreek = CatalogueEntry.made(
     ],
   ),
   madeAt: _strongsGreekPacks,
-  madeSha256: '8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86',
+  madeSha256: '662e4faba7a5d9887d39e660160223a2971ba1ee49e1a4b3741d1971f318f5a4',
 );
 
 final _fuerstEn = CatalogueEntry.made(
-  3.3,
+  9.0,
   () => PackInfo(
     id: 'fuerst-1867-en',
     title: 'Fürst Hebrew and Chaldee Lexicon (1867) · English',
@@ -527,11 +594,11 @@ final _fuerstEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _rbtHebrewPacks,
-  madeSha256: '5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd',
+  madeSha256: '2c839dadfef1d7c1f76ae9eaa3a8de7f08b5afb119e1d14e58837351a2935ef0',
 );
 
 final _geseniusTregellesEn = CatalogueEntry.made(
-  1.0,
+  2.2,
   () => PackInfo(
     id: 'gesenius-tregelles-en',
     title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)',
@@ -556,7 +623,7 @@ final _geseniusTregellesEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _rbtHebrewPacks,
-  madeSha256: '434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6',
+  madeSha256: '6a821bf9b928b294dcc45278c4ff5c3798821fa108768eaff0073da20616b91f',
 );
 
 final _ingerslevDe = CatalogueEntry.made(
@@ -618,6 +685,64 @@ final _redhouseOtaEn = CatalogueEntry.made(
   ),
   madeAt: _redhousePacks,
   madeSha256: '5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945',
+);
+
+final _wahrmundArDe = CatalogueEntry.made(
+  4.2,
+  () => PackInfo(
+    id: 'wahrmund-ar-de',
+    title: 'Wahrmund Arabic–German Dictionary (OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition: 'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache '
+        '(Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung). Public domain. '
+        'OCR from Internet Archive items handwrterbuch01wahr and handwrterbuch02wahr; '
+        'heuristic candidate extraction by CrispFolio, needs_review; not independently '
+        'collated.',
+    source: 'https://archive.org/details/handwrterbuch01wahr',
+    revision:
+        'OCR parts SHA-256 d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540 and '
+        'f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1887 print; OCR is preserved and the heuristic segmentation is marked needs_review, not gold.',
+      'Arabic-script headwords are often garbled by OCR; entries use romanized transliteration candidates and retain German OCR errors, column fragments and continuation fragments.',
+      'Raw OCR part 1 and part 2, candidate JSONL and generated TEI are mirrored under lexicons/a/wahrmund-ar-de/.',
+    ],
+  ),
+  madeAt: _wahrmundPacks,
+  madeSha256: '88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d',
+);
+
+final _senFaEn = CatalogueEntry.made(
+  0.8,
+  () => PackInfo(
+    id: 'sen-fa-en',
+    title: 'Sen Persian–English Dictionary (OCR, needs review)',
+    author: 'Ramdhun Sen',
+    edition: 'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ramdhun Sen, A Dictionary in Persian and English, with the Pronunciation '
+        'of Persian Words in the Roman Character (Calcutta: Baptist Mission Press, '
+        '1841; second edition completed by Madhub Chunder Sen). Public domain. OCR '
+        'from Internet Archive item dictionaryinper00ramduoft; heuristic candidate '
+        'extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/dictionaryinper00ramduoft',
+    revision: 'OCR SHA-256 0df559caff7aa8e7579734ed200458b66d622dcae78c3b53f4bac9ac17f2269c',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1841 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Persian-script glyphs are often garbled by OCR; entries use the Roman-character headword candidate and retain OCR errors, continuation fragments and cross-reference stubs.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/sen-fa-en/.',
+    ],
+  ),
+  madeAt: _senPacks,
+  madeSha256: '6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(
@@ -915,7 +1040,7 @@ final _freeDictLatEng = CatalogueEntry.made(
 );
 
 final _geseniusBuhlDe = CatalogueEntry.made(
-  2.8,
+  7.7,
   () => PackInfo(
     id: 'gesenius-buhl-de',
     title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · German',
@@ -944,11 +1069,11 @@ final _geseniusBuhlDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusBuhlPacks,
-  madeSha256: 'b4cb3c166341876bd6b42a4210df29c3116faa4560ab10c18c8c3f6d5110213d',
+  madeSha256: 'd6ac5d5342e967db32d0e4832687351c046be238124f6d665729cb5ae908a7fc',
 );
 
 final _geseniusBuhlEn = CatalogueEntry.made(
-  2.8,
+  7.8,
   () => PackInfo(
     id: 'gesenius-buhl-en',
     title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)',
@@ -978,7 +1103,7 @@ final _geseniusBuhlEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusBuhlPacks,
-  madeSha256: '212d43a4d368d8dd7884221b42b57437cc4ae5c8e9c0dfa5742e47d56fdc3d18',
+  madeSha256: '20b87ef4d36fd7773f3039ab602c95834812d9a93e2c8ef01239735893f01485',
 );
 
 final _qamus = CatalogueEntry.made(
@@ -2262,4 +2387,62 @@ final _camenaZwinger1724 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave6Packs,
   madeSha256: '189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d',
+);
+
+final _freytag1837Ocr = CatalogueEntry.made(
+  6.0,
+  () => PackInfo(
+    id: 'freytag-1837-ocr',
+    title: 'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)',
+    author: 'Georg Wilhelm Freytag',
+    edition: 'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Georg Wilhelm Freytag, Lexicon Arabico-Latinum ex opere suo maiore in usum tironum '
+        'excerptum (Halle: C. A. Schwetschke, 1837). Internet Archive item bub_gb_4QRaHXuTzAUC '
+        '(Public Domain Mark 1.0). 2-column Tesseract ara+lat OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_4QRaHXuTzAUC',
+    revision:
+        'Halle 1837 707-pp IA PDM 1.0 column OCR TEI SHA-256 8c321836af923130c7b6f3c0341429b26be0e449a5be84c47538d9a3dbbcfa7a',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete 1-volume abridged Arabic -> Latin lexicon recovered via sharded 2-column Tesseract ara+lat OCR (97,142 Arabic + 1,450,404 Latin chars across 707 pages).',
+      '7,836 Arabic-script candidate entries with 19,947 segmented senses (5,161 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/freytag-1837-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch2Packs,
+  madeSha256: '5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a',
+);
+
+final _wahrmund1887ArDeOcr = CatalogueEntry.made(
+  9.0,
+  () => PackInfo(
+    id: 'wahrmund-1887-ar-de-ocr',
+    title:
+        'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition:
+        'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache, Erste '
+        'Abtheilung: أ–ش (2nd ed., Giessen: J. Ricker, 1887). Internet Archive item '
+        'handwrterbuchde00wahrgoog (NOT_IN_COPYRIGHT, public domain). 2-column Tesseract '
+        'ara+frk+deu OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/handwrterbuchde00wahrgoog',
+    revision:
+        'Giessen 1887 Part 1 1053-pp IA PD column OCR TEI SHA-256 b295505de118c92897c213fa456e33e2563ad95b08919a9436e215cfc1735079',
+    references: 'lexicon',
+    notes: const [
+      'Tier A Public Domain (NOT_IN_COPYRIGHT) Arabic -> German dictionary covering Part 1 (Erste Abtheilung: أ–ش) recovered via sharded 2-column Tesseract ara+frk+deu OCR (227,943 Arabic + 1,205,464 German/Latin chars across 1,053 pages).',
+      '19,151 Arabic-script candidate entries with 48,822 segmented senses (10,837 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance. Part 2 (ص–ي) awaits a rights-cleared scan.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/wahrmund-1887-ar-de-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch2Packs,
+  madeSha256: '8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a',
 );

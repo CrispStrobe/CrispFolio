@@ -3,6 +3,29 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  if (!storeBuild) ...{
+    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
+        'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
+    'فصول أبقراط · Aphorisms (Arabic, 1832)': 'فصول أبقراط · Aphorismen (Arabisch, 1832)',
+    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)':
+        'رسالة حنين في كتب جالينوس · Brief über Galen (1925)',
+    'المخروطات · Conics, Book V (Arabic, 1889)':
+        'المخروطات · Kegelschnitte, Buch V (Arabisch, 1889)',
+    'العبارة · On Interpretation (Arabic, 1913)': 'العبارة · Über die Auslegung (Arabisch, 1913)',
+    'المقولات · Categories (Arabic, 1846)': 'المقولات · Kategorien (Arabisch, 1846)',
+    'شرح أصول إقليدس · Elements commentary, Book I (1897)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch I (1897)',
+    'شرح أصول إقليدس · Elements commentary, Book II (1900)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch II (1900)',
+    'شرح أصول إقليدس · Elements commentary, Book III (1905)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch III (1905)',
+    'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poetik (Arabisch, 1887)',
+    'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Aš-Šifāʾ, Poetik (1887)',
+    'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':
+        'تقدمة المعرفة · Prognostikon (arabische Auszüge, 1886)',
+    'عهد أبقراط · Hippocratic Oath (Arabic, 1882)':
+        'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
+  },
   'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
@@ -722,6 +745,26 @@ const germanTitles = {
       'Wahrmund Deutsch-Neuarabisches Handwörterbuch · 1870 (Spalten-OCR, ungeprüft)',
   'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
       'Gießen 1870 (Bd. II, de→ar) · IA PDM 1.0 frk+deu+ara Spalten-OCR, 2.921 Kandidateneinträge',
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)':
+      'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries':
+      'Gießen 1887 · Internet Archive OCR, 28.412 Kandidateneinträge',
+
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)':
+      'Smith und Hall umfassendes kritisches englisch-lateinisches Wörterbuch (OCR, Prüfung nötig)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries':
+      'New York 1871 · Internet Archive OCR, 11.298 Kandidateneinträge',
+
+  'Sen Persian–English Dictionary (OCR, needs review)':
+      'Sens persisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries':
+      'Kalkutta 1841 · Internet Archive OCR, 6.581 Kandidateneinträge',
+
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)':
+      'Forcellinis Totius Latinitatis Lexicon (OCR, Prüfung nötig)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries':
+      'London 1828 · Internet Archive OCR, 35.832 Kandidateneinträge',
+
   'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
       'Nomenclator · Griechisch-lateinischer Themenanhang (Junius, 1606)',
   'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':
@@ -750,4 +793,11 @@ const germanTitles = {
       'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
   'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
       'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 Einträge',
+  'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)':
+      'Freytag Lexicon Arabico-Latinum · 1837 (Spalten-OCR, ungeprüft)',
+  'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries':
+      'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat Spalten-OCR, 7.836 Kandidateneinträge',
+  'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)':
+      'Wahrmund Neuarabisch-Deutsches Handwörterbuch · 1887, Teil 1: أ–ش (Spalten-OCR, ungeprüft)',
+  'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Gießen 1887 (Teil 1: أ–ش, ar→de) · IA Gemeinfrei ara+frk+deu Spalten-OCR, 19.151 Kandidateneinträge',
 };

@@ -19,7 +19,34 @@ String _graphCsvCell(String value) {
   return safe;
 }
 
-String _formatGraphMatchesTsv(Json result) {
+List<String> _parseGraphFeatures(Object? raw) {
+  if (raw is! String || raw.trim().isEmpty) return const [];
+  final out = <String>[];
+  final seen = <String>{};
+  for (final part in raw.split(',')) {
+    final name = part.trim();
+    if (name.isNotEmpty && seen.add(name)) out.add(name);
+  }
+  return out;
+}
+
+String? _validateGraphFeatures(CorpusGraph g, List<String> features) {
+  if (features.isEmpty) return null;
+  final valid = g.nodeFeatureNames.toSet();
+  final bad = [
+    for (final f in features)
+      if (!valid.contains(f)) f,
+  ];
+  if (bad.isEmpty) return null;
+  return 'Unknown feature${bad.length == 1 ? '' : 's'} ${bad.map((f) => '"$f"').join(', ')}. '
+      'Available: ${g.nodeFeatureNames.join(', ')}';
+}
+
+Map<String, String> _projectGraphFeatures(CorpusGraph g, int node, List<String> features) => {
+  for (final f in features) f: ?g.featureValue(f, node),
+};
+
+String formatGraphMatchesTsv(Json result) {
   final buf = StringBuffer();
   void writeItem(Json item) {
     final src = item['source'] as Json? ?? const <String, Object?>{};
@@ -27,19 +54,42 @@ String _formatGraphMatchesTsv(Json result) {
     final licence = _graphSanitizeCell('${src['licence'] ?? ''}');
     final attribution = _graphSanitizeCell('${src['attribution'] ?? ''}');
     buf.writeln('# edition=$edition\tlicence=$licence\tattribution=$attribution');
+    if (item['overlays'] is List) {
+      for (final overlay in _list(item, 'overlays')) {
+        buf.writeln(
+          '# layer=${_graphSanitizeCell("${overlay['id']}")}\tlicence=${_graphSanitizeCell("${overlay['licence']}")}\tattribution=${_graphSanitizeCell("${overlay['attribution']}")}',
+        );
+      }
+    }
     if (item['totalMatches'] != null) {
       buf.writeln('edition\ttotal_matches');
       buf.writeln('$edition\t${item['totalMatches']}');
       return;
     }
-    buf.writeln('edition\tref\tnode_ids\tnode_types\ttext');
+    final featCols = (item['features'] as List?)?.cast<String>() ?? const <String>[];
+    buf.writeln(
+      [
+        'edition',
+        'ref',
+        'node_ids',
+        'node_types',
+        'text',
+        for (final f in featCols) _graphSanitizeCell(f),
+      ].join('\t'),
+    );
     for (final m in _list(item, 'matches')) {
       final nodes = _list(m, 'nodes');
       final ref = _graphSanitizeCell('${m['ref'] ?? ''}');
       final ids = [for (final n in nodes) '${n['id']}'].join(',');
       final types = [for (final n in nodes) '${n['type']}'].join(',');
       final text = _graphSanitizeCell([for (final n in nodes) '${n['text'] ?? ''}'].join(' | '));
-      buf.writeln('$edition\t$ref\t$ids\t$types\t$text');
+      final extra = [
+        for (final f in featCols)
+          _graphSanitizeCell(
+            [for (final n in nodes) ((n['features'] as Map?)?[f] ?? '').toString()].join(' | '),
+          ),
+      ];
+      buf.writeln([edition, ref, ids, types, text, ...extra].join('\t'));
     }
   }
 
@@ -50,7 +100,7 @@ String _formatGraphMatchesTsv(Json result) {
   } else {
     writeItem(result);
   }
-  return buf.toString().trimRight();
+  return buf.toString().replaceFirst(RegExp(r'\n$'), '');
 }
 
 String _formatGraphAggregationDelimited(Json result, {required bool csv}) {
@@ -252,6 +302,10 @@ final List<Command> _graphCommands = [
       Param('limit', 'Maximum matches to return per text', type: 'integer', fallback: 25),
       Param('format', 'text, tsv, or json', fallback: 'text'),
       Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
+      Param(
+        'features',
+        'Optional comma-separated feature names to include per matched node (e.g. typ,lemma,sp)',
+      ),
     ],
     (library, a) async {
       final fmt = (a['format'] as String).toLowerCase();
@@ -259,6 +313,7 @@ final List<Command> _graphCommands = [
         throw UserError('Unknown format "$fmt". Use text, tsv, or json');
       }
       final textFmt = (a['fmt'] as String?)?.trim();
+      final reqFeatures = _parseGraphFeatures(a['features']);
       final rawQuery = a['query'] as String;
       final GraphQuery parsed;
       try {
@@ -296,6 +351,11 @@ final List<Command> _graphCommands = [
           skipped[id] = msg;
           continue;
         }
+        if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
+          if (singleExplicit) throw UserError('${pack.info.id}: $featErr');
+          skipped[id] = featErr;
+          continue;
+        }
         try {
           parsed.validate(g);
         } on FormatException catch (e) {
@@ -320,12 +380,17 @@ final List<Command> _graphCommands = [
             'source': _source(pack.info),
             if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
             if (textFmt != null && textFmt.isNotEmpty) 'fmt': textFmt,
+            if (reqFeatures.isNotEmpty) 'features': reqFeatures,
             'returned': page.length,
             'offset': offset,
             'hasMore': hasMore,
             'matches': [
               for (final m in page)
-                m.toJson(g, fmt: textFmt == null || textFmt.isEmpty ? null : textFmt),
+                m.toJson(
+                  g,
+                  fmt: textFmt == null || textFmt.isEmpty ? null : textFmt,
+                  features: reqFeatures,
+                ),
             ],
           });
         }
@@ -338,7 +403,7 @@ final List<Command> _graphCommands = [
               if (skipped.isNotEmpty) 'skipped': skipped,
               if (resolvedScope != null) 'scope': resolvedScope.toJson(),
             };
-      if (fmt == 'tsv') return {...payload, 'tsv': _formatGraphMatchesTsv(payload)};
+      if (fmt == 'tsv') return {...payload, 'tsv': formatGraphMatchesTsv(payload)};
       if (fmt == 'json') return {...payload, 'format': 'json'};
       return payload;
     },
@@ -356,7 +421,14 @@ final List<Command> _graphCommands = [
         for (final m in _list(item, 'matches')) {
           final nodes = _list(m, 'nodes');
           final summary = [
-            for (final n in nodes) '${n['type']}#${n['id']} "${n['text']}"',
+            for (final n in nodes)
+              () {
+                final feats = n['features'] as Map<Object?, Object?>?;
+                final featStr = feats == null || feats.isEmpty
+                    ? ''
+                    : ' [${[for (final e in feats.entries) '${e.key}=${e.value}'].join(', ')}]';
+                return '${n['type']}#${n['id']} "${n['text']}"$featStr';
+              }(),
           ].join('  ->  ');
           lines.add('${m['ref'] ?? '-'}  $summary');
         }
@@ -396,6 +468,10 @@ final List<Command> _graphCommands = [
         fallback: 50,
       ),
       Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
+      Param(
+        'features',
+        'Optional comma-separated feature names to project (omit for all features)',
+      ),
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
@@ -408,6 +484,12 @@ final List<Command> _graphCommands = [
           'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}',
         );
       }
+      final reqFeatures = _parseGraphFeatures(a['features']);
+      if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
+        throw UserError('${pack.info.id}: $featErr');
+      }
+      Map<String, String> featuresOf(int n) =>
+          reqFeatures.isEmpty ? g.nodeFeaturesOf(n) : _projectGraphFeatures(g, n, reqFeatures);
       final node = a['node'] as int?;
       final ref = (a['ref'] as String?)?.trim();
       if (node == null && (ref == null || ref.isEmpty)) {
@@ -429,6 +511,7 @@ final List<Command> _graphCommands = [
           'source': _source(pack.info),
           if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
           'fmt': ?textFmt,
+          if (reqFeatures.isNotEmpty) 'features': reqFeatures,
           'ref': ref,
           'passages': [for (final p in passages) pack.refs[p]],
           'type': ?wantType,
@@ -443,7 +526,7 @@ final List<Command> _graphCommands = [
                 'lastSlot': g.lastSlot(n),
                 'discontinuous': g.isDiscontinuous(n),
                 'text': g.formatText(n, fmt: textFmt),
-                'features': g.nodeFeaturesOf(n),
+                'features': featuresOf(n),
               },
           ],
         };
@@ -457,6 +540,7 @@ final List<Command> _graphCommands = [
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
         'fmt': ?textFmt,
+        if (reqFeatures.isNotEmpty) 'features': reqFeatures,
         'node': {
           'id': id,
           'type': g.nodeType(id),
@@ -467,7 +551,7 @@ final List<Command> _graphCommands = [
           'discontinuous': g.isDiscontinuous(id),
           if (g.slotCountOf(id) <= 64) 'slots': g.slotsOf(id),
           'text': g.formatText(id, fmt: textFmt),
-          'features': g.nodeFeaturesOf(id),
+          'features': featuresOf(id),
           'edgesOut': {
             for (final e in g.allEdgesOut(id).entries)
               e.key: [
@@ -524,6 +608,10 @@ final List<Command> _graphCommands = [
       Param('type', 'Optional target node type filter'),
       Param('limit', 'Maximum related nodes to return', type: 'integer', fallback: 50),
       Param('fmt', 'Optional Text-Fabric text format (from profile/describe_corpus)'),
+      Param(
+        'features',
+        'Optional comma-separated feature names to include per returned node (e.g. typ,lemma,sp)',
+      ),
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
@@ -536,6 +624,18 @@ final List<Command> _graphCommands = [
           'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}',
         );
       }
+      final reqFeatures = _parseGraphFeatures(a['features']);
+      if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
+        throw UserError('${pack.info.id}: $featErr');
+      }
+      Json nodeItem(int n, {String? edgeValue}) => {
+        'id': n,
+        'type': g.nodeType(n),
+        'ref': g.passageRefOf(n),
+        'edgeValue': ?edgeValue,
+        'text': g.formatText(n, fmt: textFmt),
+        if (reqFeatures.isNotEmpty) 'features': _projectGraphFeatures(g, n, reqFeatures),
+      };
       final node = a['node'] as int;
       if (node < 0 || node >= g.nodeCount) {
         throw UserError('Node $node out of range 0..${g.nodeCount - 1}');
@@ -549,59 +649,29 @@ final List<Command> _graphCommands = [
       switch (rel) {
         case 'levUp':
           for (final n in g.levUp(node, type: wantType).take(limit)) {
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
           }
         case 'levDown':
           for (final n in g.levDown(node, type: wantType).take(limit)) {
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
           }
         case 'overlapping':
           for (final n in g.overlapping(node, type: wantType).take(limit)) {
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
           }
         case 'crossing':
           for (final n in g.overlapping(node, type: wantType)) {
             if (!g.crossesBoundary(node, n)) continue;
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
             if (items.length >= limit) break;
           }
         case 'next':
           for (final n in g.nextNodes(node, type: wantType, limit: limit)) {
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
           }
         case 'prev':
           for (final n in g.prevNodes(node, type: wantType, limit: limit)) {
-            items.add({
-              'id': n,
-              'type': g.nodeType(n),
-              'ref': g.passageRefOf(n),
-              'text': g.formatText(n, fmt: textFmt),
-            });
+            items.add(nodeItem(n));
           }
         default:
           if (!g.edgeFeatureNames.contains(rel)) {
@@ -614,13 +684,7 @@ final List<Command> _graphCommands = [
           for (final e in edges) {
             final target = dir == 'in' ? e.from : e.to;
             if (wantType != null && g.nodeType(target) != wantType) continue;
-            items.add({
-              'id': target,
-              'type': g.nodeType(target),
-              'ref': g.passageRefOf(target),
-              if (e.value != null) 'edgeValue': e.value,
-              'text': g.formatText(target, fmt: textFmt),
-            });
+            items.add(nodeItem(target, edgeValue: e.value));
             if (items.length >= limit) break;
           }
       }
@@ -628,6 +692,7 @@ final List<Command> _graphCommands = [
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
         'fmt': ?textFmt,
+        if (reqFeatures.isNotEmpty) 'features': reqFeatures,
         'from': {'id': node, 'type': g.nodeType(node)},
         'relation': rel,
         'count': items.length,

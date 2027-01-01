@@ -62,6 +62,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   int? _inspectedNode;
   String? _groupBy;
   String? _textFormat;
+  final _columns = <String>{};
   GraphAggregation? _aggregation;
 
   List<GraphOverlay> get _activeOverlays => widget.library != null
@@ -164,6 +165,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       _profile = profile;
       _doc = null;
       _groupBy = null;
+      _columns.retainAll(graph.nodeFeatureNames);
       if (_textFormat != null && !graph.textFormats.containsKey(_textFormat)) {
         _textFormat = null;
       }
@@ -253,22 +255,20 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   }
 
   String _matchesTsv() {
-    String clean(String s) => s.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
-    final info = widget.pack.info;
-    final buf = StringBuffer()
-      ..writeln(
-        '# edition=${info.id}\tlicence=${info.licence.id}\tattribution=${clean(info.attribution)}',
-      )
-      ..writeln('ref\tnode_ids\tnode_types\ttext');
-    for (final m in _matches) {
-      final ref = _graph.passageRefOf(m.nodes.first) ?? 'slot:${_graph.firstSlot(m.nodes.first)}';
-      final ids = m.nodes.join(',');
-      final types = [for (final n in m.nodes) _graph.nodeType(n)].join(',');
-      final text = [for (final n in m.nodes) clean(_graph.formatText(n, fmt: _textFormat))]
-          .join(' | ');
-      buf.writeln('${clean(ref)}\t$ids\t$types\t$text');
-    }
-    return buf.toString();
+    final features = _columns.toList();
+    Json source(PackInfo info) => {
+      'id': info.id,
+      'licence': info.licence.id,
+      'attribution': info.attribution,
+    };
+    return formatGraphMatchesTsv({
+      'source': source(widget.pack.info),
+      'overlays': [for (final overlay in _activeOverlays) source(overlay.info)],
+      'features': features,
+      'matches': [
+        for (final match in _matches) match.toJson(_graph, fmt: _textFormat, features: features),
+      ],
+    });
   }
 
   String _aggregationTsv(GraphAggregation agg) {
@@ -514,6 +514,24 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                 icon: const Icon(Icons.table_chart_outlined),
                 label: const Text('Copy TSV'),
               ),
+            if (_graph.nodeFeatureNames.isNotEmpty)
+              PopupMenuButton<String>(
+                tooltip: tr('Result columns'),
+                icon: const Icon(Icons.view_column_outlined),
+                onSelected: (name) => setState(() {
+                  if (!_columns.add(name)) _columns.remove(name);
+                }),
+                itemBuilder: (_) => [
+                  for (final feature in _graph.nodeFeatureNames)
+                    CheckedPopupMenuItem(
+                      value: feature,
+                      checked: _columns.contains(feature),
+                      child: Text(feature),
+                    ),
+                ],
+              ),
+            for (final name in _columns)
+              InputChip(label: Text(name), onDeleted: () => setState(() => _columns.remove(name))),
             if (_parsedQuery != null)
               DropdownButton<String?>(
                 value: _groupBy,
@@ -588,7 +606,11 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
               title: Text(
                 [
                   for (final n in m.nodes)
-                    '${_graph.nodeType(n)}#$n "${_graph.formatText(n, fmt: _textFormat)}"',
+                    [
+                      '${_graph.nodeType(n)}#$n "${_graph.formatText(n, fmt: _textFormat)}"',
+                      for (final name in _columns)
+                        if (_graph.featureValue(name, n) case final value?) '$name=$value',
+                    ].join(' · '),
                 ].join('  →  '),
               ),
               subtitle: Text(

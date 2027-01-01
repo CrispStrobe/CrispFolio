@@ -8,6 +8,51 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('a structured article previews senses once and expands to its source', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([latin()]);
+    final entry = <String, Object?>{
+      'dictionary': 'vulgate',
+      'headword': 'caput',
+      'text': 'Original article',
+      'senses': [
+        for (var i = 1; i <= 6; i++) {'id': '$i', 'gloss': 'Summary $i'},
+      ],
+      'lexical': {
+        'headword': 'caput',
+        'structure': 'explicit',
+        'senses': [
+          for (var i = 1; i <= 6; i++)
+            {'id': 'caput-$i', 'order': i, 'definition': 'Definition $i', 'provisional': true},
+        ],
+        'forms': [
+          for (var i = 1; i <= 7; i++) {'form': 'variant $i', 'source': 'table'},
+        ],
+      },
+    };
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ShelfScope(shelf: shelf, child: Entries([entry])),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Definition 1'), findsOneWidget);
+    expect(find.text('Definition 5'), findsNothing);
+    expect(find.text('1. Summary 1'), findsNothing);
+    expect(find.text('variant 6'), findsNothing);
+    expect(find.text('Unreviewed AI-assisted definition'), findsNothing);
+    await tester.tap(find.text('Show the whole article'));
+    await tester.pumpAndSettle();
+    expect(find.text('Definition 6'), findsOneWidget);
+    expect(find.text('variant 7'), findsOneWidget);
+    expect(find.textContaining('Original article', findRichText: true), findsWidgets);
+  });
+
   testWidgets('dictionary columns respond to width and enlarged text', (tester) async {
     final shelf = await shelfWith([
       greek(),

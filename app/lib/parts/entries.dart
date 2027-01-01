@@ -8,6 +8,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'cited_place.dart';
 import 'offers.dart';
+import 'lexical_article.dart';
 import 'quick_translation.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
@@ -194,6 +195,13 @@ class _EntryState extends State<_Entry> {
         ? '$headword · $articleLabel'
         : headword;
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
+    final raw = e['lexical'];
+    final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
+    final structured =
+        widget.at == null &&
+        record != null &&
+        record.senses.isNotEmpty &&
+        record.structure != 'fallback';
     final structuredSenses = _structuredSenses(e);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
@@ -205,6 +213,15 @@ class _EntryState extends State<_Entry> {
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
             textDirection: info.rightToLeft ? TextDirection.rtl : null,
           ),
+          if (e['matchedForm'] case final String form)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                '${tr('Form')}: $form',
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
           SourceCredit(
             info,
             name: e['possibleMatch'] == true
@@ -254,7 +271,7 @@ class _EntryState extends State<_Entry> {
                 ),
               ),
             ),
-          if (structuredSenses.length >= 2)
+          if (!structured && structuredSenses.length >= 2)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Column(
@@ -272,7 +289,7 @@ class _EntryState extends State<_Entry> {
               ),
             )
           // A long article begins with forms and places. This says first what the word means.
-          else if (long && e['gloss'] != null)
+          else if (!structured && long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: SelectionArea(
@@ -283,27 +300,39 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          if (widget.at != null || _places.isNotEmpty)
-            SelectableText.rich(
-              key: _article,
-              _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-              textDirection: arabicBody
-                  ? TextDirection.rtl
-                  : id == 'lane-ar'
-                  ? TextDirection.ltr
-                  : null,
-            )
-          else
-            SelectionArea(
-              child: Text.rich(
-                _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-                textDirection: arabicBody
-                    ? TextDirection.rtl
-                    : id == 'lane-ar'
-                    ? TextDirection.ltr
-                    : null,
+          if (structured) ...[
+            LexicalArticleView(record, expanded: _open),
+            if (_open) ...[
+              const SizedBox(height: 4),
+              SelectableText.rich(
+                _linked(text.length, style),
+                textDirection: arabicBody ? TextDirection.rtl : null,
               ),
-            ),
+            ],
+          ] else ...[
+            if (widget.at == null && record != null && record.forms.isNotEmpty)
+              LexicalArticleView(record, expanded: _open, formsOnly: true),
+            widget.at != null || _places.isNotEmpty
+                ? SelectableText.rich(
+                    key: _article,
+                    _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                    textDirection: arabicBody
+                        ? TextDirection.rtl
+                        : id == 'lane-ar'
+                        ? TextDirection.ltr
+                        : null,
+                  )
+                : SelectionArea(
+                    child: Text.rich(
+                      _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                      textDirection: arabicBody
+                          ? TextDirection.rtl
+                          : id == 'lane-ar'
+                          ? TextDirection.ltr
+                          : null,
+                    ),
+                  ),
+          ],
           if (arabicBody)
             FutureBuilder(
               future: shelf.open(id),
@@ -314,7 +343,7 @@ class _EntryState extends State<_Entry> {
                 return QuickTranslation(pack, at);
               },
             ),
-          if (long)
+          if (long || structured || (widget.at == null && (record?.forms.length ?? 0) > 5))
             TextButton(
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),

@@ -314,6 +314,22 @@
           "sha256": "189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d"
         }
       ]
+    },
+    {
+      "revision": "6ca1e086f3030cc1d7d4fe0df33c5256a8572108",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53143583634",
+      "files": [
+        {
+          "path": "packs/freytag-1837-ocr.folio.gz",
+          "bytes": 5985227,
+          "sha256": "5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a"
+        },
+        {
+          "path": "packs/wahrmund-1887-ar-de-ocr.folio.gz",
+          "bytes": 9044058,
+          "sha256": "8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a"
+        }
+      ]
     }
   ]
 }

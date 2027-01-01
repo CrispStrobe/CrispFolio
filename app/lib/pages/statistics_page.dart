@@ -96,6 +96,24 @@ class _StatisticsPageState extends State<StatisticsPage> {
   final TextEditingController _diachronicController = TextEditingController();
   DiachronicCorpusResult? _diachronicResult;
   String? _expandedDiachronicKey;
+  bool _showTopics = false;
+  TopicAlgorithm _topicAlgorithm = TopicAlgorithm.lda;
+  TopicUnit _topicUnit = TopicUnit.auto;
+  int _topicCount = 3;
+  bool _topicsLoading = false;
+  TopicModelResult? _topicResult;
+  bool _showAuthorship = false;
+  String _authorshipMode = 'zeta'; // 'zeta' | 'impostors' | 'consensus'
+  AuthorshipMetric _authorshipMetric = AuthorshipMetric.cosineDelta;
+  String? _authorshipCandidateId;
+  bool _authorshipLoading = false;
+  CraigsZetaResult? _zetaResult;
+  ImpostorsResult? _impostorsResult;
+  BootstrapConsensusResult? _consensusResult;
+  bool _showGrammar = false;
+  String? _grammarRefId;
+  bool _grammarLoading = false;
+  GrammarProfileResult? _grammarResult;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
   late final KwicConcordanceResult? _kwicBase = widget.hits == null
@@ -455,6 +473,170 @@ class _StatisticsPageState extends State<StatisticsPage> {
         setState(() {
           _error = e;
           _diachronicLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeTopics(Shelf shelf, List<PackInfo> others) async {
+    setState(() {
+      _topicsLoading = true;
+      _error = null;
+    });
+    try {
+      final packs = <String, Pack>{_pack.info.id: _pack};
+      for (final info in others.take(16)) {
+        packs[info.id] = await shelf.openTransient(info.id);
+      }
+      if (!mounted) return;
+      final res = fitTopicModel(
+        packs,
+        algorithm: _topicAlgorithm,
+        topicCount: _topicCount,
+        unit: _topicUnit,
+        iterations: 60,
+        seed: 42,
+      );
+      setState(() {
+        _topicResult = res;
+        _topicsLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _topicsLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeAuthorship(Shelf shelf, List<PackInfo> others) async {
+    if (others.isEmpty) {
+      setState(() {
+        _zetaResult = null;
+        _impostorsResult = null;
+        _consensusResult = null;
+      });
+      return;
+    }
+    setState(() {
+      _authorshipLoading = true;
+      _error = null;
+    });
+    try {
+      final candidateId =
+          _authorshipCandidateId != null && others.any((o) => o.id == _authorshipCandidateId)
+          ? _authorshipCandidateId!
+          : others.first.id;
+      _authorshipCandidateId = candidateId;
+
+      final opened = <String, Pack>{};
+      for (final info in others.take(16)) {
+        opened[info.id] = await shelf.openTransient(info.id);
+      }
+      if (!mounted) return;
+
+      if (_authorshipMode == 'zeta') {
+        final candPack = opened[candidateId]!;
+        final res = computeCraigsZeta(
+          primaryPacks: {_pack.info.id: _pack},
+          secondaryPacks: {candidateId: candPack},
+          primaryLabel: _pack.info.title,
+          secondaryLabel: candPack.info.title,
+          sliceTokens: 150,
+          limit: 15,
+        );
+        setState(() {
+          _zetaResult = res;
+          _authorshipLoading = false;
+        });
+      } else if (_authorshipMode == 'impostors') {
+        final candPack = opened[candidateId]!;
+        final impPacks = <String, Pack>{
+          for (final e in opened.entries)
+            if (e.key != candidateId) e.key: e.value,
+        };
+        if (impPacks.isEmpty) {
+          setState(() {
+            _impostorsResult = null;
+            _authorshipLoading = false;
+          });
+          return;
+        }
+        final res = verifyAuthorshipImpostors(
+          disputedId: _pack.info.id,
+          disputedPack: _pack,
+          candidatePacks: {candidateId: candPack},
+          impostorPacks: impPacks,
+          metric: _authorshipMetric,
+          iterations: 60,
+          mfw: 150,
+          seed: 42,
+        );
+        setState(() {
+          _impostorsResult = res;
+          _authorshipLoading = false;
+        });
+      } else {
+        final grouped = <String, Map<String, Pack>>{};
+        for (final e in opened.entries) {
+          final a = e.value.info.author?.trim();
+          final label = (a != null && a.isNotEmpty) ? a : e.key;
+          grouped.putIfAbsent(label, () => {})[e.key] = e.value;
+        }
+        if (grouped.length < 2) {
+          setState(() {
+            _consensusResult = null;
+            _authorshipLoading = false;
+          });
+          return;
+        }
+        final res = bootstrapConsensusStylometry(
+          disputedId: _pack.info.id,
+          disputedPack: _pack,
+          candidateAuthors: grouped,
+          metric: _authorshipMetric,
+          mfwBands: const [50, 100, 150, 200],
+          bootstrapSamples: 30,
+          seed: 42,
+        );
+        setState(() {
+          _consensusResult = res;
+          _authorshipLoading = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _authorshipLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeGrammar(Shelf shelf, List<PackInfo> others) async {
+    setState(() {
+      _grammarLoading = true;
+      _error = null;
+    });
+    try {
+      final refPacks = <Pack>[];
+      if (_grammarRefId != null && others.any((o) => o.id == _grammarRefId)) {
+        refPacks.add(await shelf.openTransient(_grammarRefId!));
+      }
+      if (!mounted) return;
+      final res = profileCorpusGrammar([_pack], referencePacks: refPacks);
+      setState(() {
+        _grammarResult = res;
+        _grammarLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _grammarLoading = false;
         });
       }
     }
@@ -929,6 +1111,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   children: [
                     FilterChip(
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('Word trends'),
                       selected: _showTrends,
                       onSelected: (v) => setState(() {
@@ -939,6 +1122,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     if (others.isNotEmpty || ShelfScope.of(context).searchScopes.scopes.isNotEmpty)
                       FilterChip(
                         visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         label: const Text('Keywords (G²)'),
                         selected: _showKeyness,
                         onSelected: (v) {
@@ -950,6 +1134,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                     FilterChip(
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('N-grams & bundles'),
                       selected: _showNgrams,
                       onSelected: (v) => setState(() {
@@ -960,6 +1145,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     if (others.isNotEmpty || _parts.length >= 2)
                       FilterChip(
                         visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         label: const Text('Stylometry (Delta)'),
                         selected: _showStylometry,
                         onSelected: (v) {
@@ -971,12 +1157,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                     FilterChip(
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('Word cloud'),
                       selected: _showWordCloud,
                       onSelected: (v) => setState(() => _showWordCloud = v),
                     ),
                     FilterChip(
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('Vocabulary growth'),
                       selected: _showVocabGrowth,
                       onSelected: (v) => setState(() {
@@ -986,6 +1174,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     ),
                     FilterChip(
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('Matrix / R & Python'),
                       selected: _showMatrix,
                       onSelected: (v) => setState(() {
@@ -997,6 +1186,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       FilterChip(
                         key: const ValueKey('stats-cluster-chip'),
                         visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         label: const Text('PCA & Cluster'),
                         selected: _showCluster,
                         onSelected: (v) {
@@ -1009,12 +1199,56 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     FilterChip(
                       key: const ValueKey('stats-diachronic-chip'),
                       visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       label: const Text('Diachronic'),
                       selected: _showDiachronic,
                       onSelected: (v) {
                         setState(() => _showDiachronic = v);
                         if (v && _diachronicResult == null) {
                           unawaited(_computeDiachronic(ShelfScope.of(context), others));
+                        }
+                      },
+                    ),
+                    FilterChip(
+                      key: const ValueKey('stats-topics-chip'),
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      label: const Text('Topics'),
+                      selected: _showTopics,
+                      onSelected: (v) {
+                        setState(() => _showTopics = v);
+                        if (v && _topicResult == null) {
+                          unawaited(_computeTopics(ShelfScope.of(context), others));
+                        }
+                      },
+                    ),
+                    if (others.isNotEmpty)
+                      FilterChip(
+                        key: const ValueKey('stats-authorship-chip'),
+                        visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        label: const Text('Authorship'),
+                        selected: _showAuthorship,
+                        onSelected: (v) {
+                          setState(() => _showAuthorship = v);
+                          if (v &&
+                              _zetaResult == null &&
+                              _impostorsResult == null &&
+                              _consensusResult == null) {
+                            unawaited(_computeAuthorship(ShelfScope.of(context), others));
+                          }
+                        },
+                      ),
+                    FilterChip(
+                      key: const ValueKey('stats-grammar-chip'),
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      label: const Text('Grammar'),
+                      selected: _showGrammar,
+                      onSelected: (v) {
+                        setState(() => _showGrammar = v);
+                        if (v && _grammarResult == null) {
+                          unawaited(_computeGrammar(ShelfScope.of(context), others));
                         }
                       },
                     ),
@@ -1071,6 +1305,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_showDiachronic) ...[
                   const SizedBox(height: 12),
                   _buildDiachronicCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showTopics) ...[
+                  const SizedBox(height: 12),
+                  _buildTopicsCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showAuthorship) ...[
+                  const SizedBox(height: 12),
+                  _buildAuthorshipCard(context, ShelfScope.of(context), others),
+                ],
+                if (_showGrammar) ...[
+                  const SizedBox(height: 12),
+                  _buildGrammarCard(context, ShelfScope.of(context), others),
                 ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
@@ -1968,6 +2214,568 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                   ],
                 ],
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopicsCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final res = _topicResult;
+    return Card(
+      key: const ValueKey('stats-topics-card'),
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Topic Modeling (LDA / NMF)',
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                if (res != null && res.topics.isNotEmpty) ...[
+                  TextButton.icon(
+                    key: const ValueKey('stats-topics-copy-csv'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.topicsToCsv())));
+                      shelf.notices.say('Copied topics CSV');
+                    },
+                    icon: const Icon(Icons.copy_rounded, size: 15),
+                    label: const Text('CSV'),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('stats-topics-copy-r'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toRScript())));
+                      shelf.notices.say('Copied R topic-model script');
+                    },
+                    icon: const Icon(Icons.code_rounded, size: 15),
+                    label: const Text('R'),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final alg in TopicAlgorithm.values)
+                  ChoiceChip(
+                    key: ValueKey('stats-topics-alg-${alg.name}'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(alg.name.toUpperCase()),
+                    selected: _topicAlgorithm == alg,
+                    onSelected: (_) {
+                      setState(() => _topicAlgorithm = alg);
+                      unawaited(_computeTopics(shelf, others));
+                    },
+                  ),
+                for (final k in const [2, 3, 5, 8])
+                  ChoiceChip(
+                    key: ValueKey('stats-topics-k-$k'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text('K=$k'),
+                    selected: _topicCount == k,
+                    onSelected: (_) {
+                      setState(() => _topicCount = k);
+                      unawaited(_computeTopics(shelf, others));
+                    },
+                  ),
+                for (final u in TopicUnit.values)
+                  ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text(u.name),
+                    selected: _topicUnit == u,
+                    onSelected: (_) {
+                      setState(() => _topicUnit = u);
+                      unawaited(_computeTopics(shelf, others));
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (_topicsLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: LinearProgressIndicator(),
+              )
+            else if (res == null || res.topics.isEmpty)
+              Text(
+                'No eligible vocabulary for topic modeling in the current selection.',
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              )
+            else ...[
+              Text(
+                '${res.algorithm.name.toUpperCase()} · ${res.documentCount} docs · '
+                '${res.vocabularySize} vocab · mean NPMI ${res.meanNpmiCoherence.toStringAsFixed(3)} · '
+                '${res.fitMetricName} ${res.fitMetricValue.toStringAsFixed(2)}',
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              if (res.warnings.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    res.warnings.join(' '),
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.tertiary),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              for (final t in res.topics) ...[
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            'T${t.topicId} · ${(t.corpusShare * 100).toStringAsFixed(1)}%',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'FREX: ${t.label}',
+                              style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Text(
+                            'NPMI ${t.npmiCoherence.toStringAsFixed(2)}',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      LinearProgressIndicator(
+                        value: t.corpusShare.clamp(0.0, 1.0),
+                        minHeight: 4,
+                        backgroundColor: colors.surfaceContainerHighest,
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        t.topTerms.take(8).map((e) => e.term).join(' · '),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      if (t.topDocuments.isNotEmpty)
+                        InkWell(
+                          onTap: () => unawaited(
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => ReaderPage(
+                                  id: t.topDocuments.first.packId,
+                                  ref: t.topDocuments.first.ref,
+                                ),
+                              ),
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              'Top passage: ${t.topDocuments.first.packId} ${t.topDocuments.first.ref} '
+                              '(${(t.topDocuments.first.proportion * 100).toStringAsFixed(0)}%) — '
+                              '${t.topDocuments.first.snippet}',
+                              style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+              if (res.diachronicBins.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  'Diachronic topic bins (${res.diachronicBins.length}): '
+                  '${res.diachronicBins.map((b) => '${b.binLabel} (n=${b.docCount})').join(' · ')}',
+                  style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAuthorshipCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final candidateId =
+        _authorshipCandidateId != null && others.any((o) => o.id == _authorshipCandidateId)
+        ? _authorshipCandidateId!
+        : (others.isNotEmpty ? others.first.id : null);
+
+    return Card(
+      key: const ValueKey('stats-authorship-card'),
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Authorship Verification & Craig’s Zeta',
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                TextButton.icon(
+                  key: const ValueKey('stats-authorship-copy-md'),
+                  onPressed: () {
+                    final md = _authorshipMode == 'zeta'
+                        ? _zetaResult?.toMarkdown()
+                        : _authorshipMode == 'impostors'
+                        ? _impostorsResult?.toMarkdown()
+                        : _consensusResult?.toMarkdown();
+                    if (md != null) {
+                      unawaited(Clipboard.setData(ClipboardData(text: md)));
+                      shelf.notices.say('Copied authorship Markdown report');
+                    }
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 15),
+                  label: const Text('Markdown'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final entry in const [
+                  ('zeta', 'Craig’s Zeta'),
+                  ('impostors', 'General Impostors'),
+                  ('consensus', 'Bootstrap Consensus'),
+                ])
+                  ChoiceChip(
+                    key: ValueKey('stats-authorship-mode-${entry.$1}'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(entry.$2),
+                    selected: _authorshipMode == entry.$1,
+                    onSelected: (_) {
+                      setState(() => _authorshipMode = entry.$1);
+                      unawaited(_computeAuthorship(shelf, others));
+                    },
+                  ),
+                if (_authorshipMode != 'zeta')
+                  for (final m in AuthorshipMetric.values)
+                    ChoiceChip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text(m.name),
+                      selected: _authorshipMetric == m,
+                      onSelected: (_) {
+                        setState(() => _authorshipMetric = m);
+                        unawaited(_computeAuthorship(shelf, others));
+                      },
+                    ),
+              ],
+            ),
+            if (others.isNotEmpty && _authorshipMode != 'consensus') ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    _authorshipMode == 'zeta' ? 'Contrast with:' : 'Candidate text:',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  for (final o in others.take(8))
+                    ChoiceChip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text(o.title, overflow: TextOverflow.ellipsis),
+                      selected: candidateId == o.id,
+                      onSelected: (_) {
+                        setState(() => _authorshipCandidateId = o.id);
+                        unawaited(_computeAuthorship(shelf, others));
+                      },
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 10),
+            if (_authorshipLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: LinearProgressIndicator(),
+              )
+            else if (_authorshipMode == 'zeta' && _zetaResult != null) ...[
+              Text(
+                'Slice size ${_zetaResult!.sliceTokens} tokens · '
+                '${_zetaResult!.primarySliceCount} vs. ${_zetaResult!.secondarySliceCount} slices',
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Preferred (+Zeta): ${_zetaResult!.preferred.take(8).map((t) => '${t.term} (+${t.zeta.toStringAsFixed(2)})').join(', ')}',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Avoided (-Zeta): ${_zetaResult!.avoided.take(8).map((t) => '${t.term} (${t.zeta.toStringAsFixed(2)})').join(', ')}',
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ] else if (_authorshipMode == 'impostors') ...[
+              if (_impostorsResult == null)
+                Text(
+                  'Install at least 2 other texts (1 candidate + 1+ impostors) to run General Impostors.',
+                  style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                )
+              else ...[
+                Text(
+                  'Score ${_impostorsResult!.score.toStringAsFixed(3)} '
+                  '(${_impostorsResult!.candidateWins}/${_impostorsResult!.iterations}) · '
+                  '${_impostorsResult!.verdictLabel}',
+                  style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  'Impostor pool: ${_impostorsResult!.impostorIds.join(', ')}',
+                  style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                ),
+                if (_impostorsResult!.discriminatingFeatures.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      'Key markers: ${_impostorsResult!.discriminatingFeatures.take(6).map((f) => '${f.feature} (${f.candidateAffinity >= 0 ? '+' : ''}${f.candidateAffinity.toStringAsFixed(2)})').join(', ')}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+              ],
+            ] else if (_authorshipMode == 'consensus') ...[
+              if (_consensusResult == null)
+                Text(
+                  'Install at least 2 distinct reference authors to run Bootstrap Consensus.',
+                  style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                )
+              else ...[
+                Text(
+                  'Stability across MFW bands (${_consensusResult!.mfwBands.join(', ')}): '
+                  '${_consensusResult!.stableAcrossBands ? 'STABLE' : 'MIXED'}',
+                  style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 6),
+                for (final c in _consensusResult!.candidates.take(6))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      '${c.author}: ${c.supportPercent.toStringAsFixed(1)}% '
+                      '(${c.wins}/${c.totalTrials}, mean dist ${c.meanDistance.toStringAsFixed(3)})',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGrammarCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final res = _grammarResult;
+    return Card(
+      key: const ValueKey('stats-grammar-card'),
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Morphosyntactic & Dependency Grammar Profile',
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                if (res != null) ...[
+                  TextButton.icon(
+                    key: const ValueKey('stats-grammar-copy-csv'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toCsv())));
+                      shelf.notices.say('Copied grammar profile CSV');
+                    },
+                    icon: const Icon(Icons.copy_rounded, size: 15),
+                    label: const Text('CSV'),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('stats-grammar-copy-md'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toMarkdown())));
+                      shelf.notices.say('Copied grammar profile Markdown');
+                    },
+                    icon: const Icon(Icons.description_outlined, size: 15),
+                    label: const Text('Markdown'),
+                  ),
+                ],
+              ],
+            ),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Contrast syntax with:',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    label: const Text('None'),
+                    selected: _grammarRefId == null,
+                    onSelected: (_) {
+                      setState(() => _grammarRefId = null);
+                      unawaited(_computeGrammar(shelf, others));
+                    },
+                  ),
+                  for (final o in others.take(6))
+                    ChoiceChip(
+                      key: ValueKey('stats-grammar-ref-${o.id}'),
+                      visualDensity: VisualDensity.compact,
+                      label: Text(o.title, overflow: TextOverflow.ellipsis),
+                      selected: _grammarRefId == o.id,
+                      onSelected: (_) {
+                        setState(() => _grammarRefId = o.id);
+                        unawaited(_computeGrammar(shelf, others));
+                      },
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 10),
+            if (_grammarLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: LinearProgressIndicator(),
+              )
+            else if (res != null) ...[
+              Text(
+                'Coverage (${res.coverage.totalTokens} tokens): '
+                'POS ${(res.coverage.posCoverage * 100).toStringAsFixed(0)}% · '
+                'Morph ${(res.coverage.morphCoverage * 100).toStringAsFixed(0)}% · '
+                'Syntax ${(res.coverage.syntaxCoverage * 100).toStringAsFixed(0)}% · '
+                'Lemma ${(res.coverage.lemmaCoverage * 100).toStringAsFixed(0)}%',
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              if (res.warnings.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    res.warnings.join(' '),
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.tertiary),
+                  ),
+                ),
+              if (res.uposEntropyBits != null || res.morphBundleEntropyBits != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'H(UPOS) ${res.uposEntropyBits?.toStringAsFixed(2) ?? 'n/a'} bits · '
+                  'H(Morph) ${res.morphBundleEntropyBits?.toStringAsFixed(2) ?? 'n/a'} bits · '
+                  'Lexical density ${res.lexicalDensity != null ? '${(res.lexicalDensity! * 100).toStringAsFixed(1)}%' : 'n/a'} · '
+                  'Passive ${res.passiveVoiceRatio != null ? '${(res.passiveVoiceRatio! * 100).toStringAsFixed(1)}%' : 'n/a'}',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+              if (res.syntax case final syn?) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Dependency syntax (${syn.sentenceCount} sents, ${syn.arcCount} arcs): '
+                  'MDD ${syn.meanDependencyDistance.toStringAsFixed(2)} · '
+                  'NDD ${syn.normalizedDependencyDistance.toStringAsFixed(2)} · '
+                  'Depth ${syn.meanTreeDepth.toStringAsFixed(1)}/${syn.maxTreeDepth} · '
+                  'Head-initial ${(syn.headInitialRatio * 100).toStringAsFixed(0)}% · '
+                  'Subordination ${(syn.subordinationRatio * 100).toStringAsFixed(0)}%',
+                  style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                ),
+              ],
+              if (res.upos.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'UPOS: ${res.upos.take(8).map((u) => '${u.label} ${u.percent.toStringAsFixed(0)}%').join(' · ')}',
+                  style: theme.textTheme.labelSmall,
+                ),
+              ],
+              if (res.valencyFrames.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  'Top Verb Valency Frames',
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                for (final f in res.valencyFrames.take(6))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '[${f.frame}] · ${f.count} (${f.percentOfVerbs.toStringAsFixed(0)}%) — '
+                          '${f.topVerbs.take(4).map((v) => '${v.lemma}(${v.count})').join(', ')}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        if (f.examples.isNotEmpty)
+                          InkWell(
+                            onTap: () => unawaited(
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ReaderPage(
+                                    id: f.examples.first.packId,
+                                    ref: f.examples.first.ref,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              '${f.examples.first.packId} ${f.examples.first.ref}: ${f.examples.first.snippet}',
+                              style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+              if (res.contrasts.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  'Comparative Syntactic Keyness (vs. ${res.referencePackIds.join(', ')})',
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                for (final c in res.contrasts.take(6))
+                  Text(
+                    '[${c.channel}] ${c.feature}: G² ${c.logLikelihood >= 0 ? '+' : ''}${c.logLikelihood.toStringAsFixed(2)} · '
+                    'LogRatio ${c.logRatio.toStringAsFixed(2)} (${c.targetPer1000.toStringAsFixed(0)} vs. ${c.referencePer1000.toStringAsFixed(0)} /1k)',
+                    style: theme.textTheme.labelSmall,
+                  ),
               ],
             ],
           ],

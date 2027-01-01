@@ -21,6 +21,7 @@ import 'pack.dart';
 
 part 'term_concordance_terms.dart';
 part 'term_concordance_terms_extended.dart';
+part 'term_concordance_terms_part3.dart';
 
 /// Review status of a terminology attestation or cross-language correspondence.
 enum TermReviewStatus {

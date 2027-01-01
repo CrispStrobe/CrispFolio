@@ -833,6 +833,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Concepts in this text'), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-copy-markdown')), findsOneWidget);
       expect(find.text('Moral Duty / Appropriate Action'), findsOneWidget);
       expect(find.text('2×'), findsOneWidget);
       expect(find.byKey(const ValueKey('index-ref-duty-kathekon-1')), findsOneWidget);

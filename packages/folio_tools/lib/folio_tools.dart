@@ -30,6 +30,7 @@ export 'src/historical_ocr.dart';
 export 'src/iiif_fetch.dart';
 export 'src/import_text.dart';
 export 'src/lemmas.dart';
+export 'src/lexical_structure.dart';
 export 'src/meanings.dart';
 export 'src/library.dart';
 export 'src/link_models.dart';

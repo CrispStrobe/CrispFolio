@@ -3,6 +3,28 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  if (!storeBuild) ...{
+    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
+        'فصول أبقراط · Aphorismes (extraits arabes, 1883)',
+    'فصول أبقراط · Aphorisms (Arabic, 1832)': 'فصول أبقراط · Aphorismes (arabe, 1832)',
+    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)':
+        'رسالة حنين في كتب جالينوس · Lettre sur Galien (1925)',
+    'المخروطات · Conics, Book V (Arabic, 1889)': 'المخروطات · Coniques, livre V (arabe, 1889)',
+    'العبارة · On Interpretation (Arabic, 1913)': 'العبارة · De l’interprétation (arabe, 1913)',
+    'المقولات · Categories (Arabic, 1846)': 'المقولات · Catégories (arabe, 1846)',
+    'شرح أصول إقليدس · Elements commentary, Book I (1897)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre I (1897)',
+    'شرح أصول إقليدس · Elements commentary, Book II (1900)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre II (1900)',
+    'شرح أصول إقليدس · Elements commentary, Book III (1905)':
+        'شرح أصول إقليدس · Commentaire des Éléments d’Euclide, livre III (1905)',
+    'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poétique (arabe, 1887)',
+    'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Al-Šifāʾ, Poétique (1887)',
+    'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':
+        'تقدمة المعرفة · Pronostic (extraits arabes, 1886)',
+    'عهد أبقراط · Hippocratic Oath (Arabic, 1882)':
+        'عهد أبقراط · Serment d’Hippocrate (arabe, 1882)',
+  },
   'Führer der Unschlüssigen': 'Le Guide des égarés',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, trois livres',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
@@ -731,8 +753,27 @@ const frenchTitles = {
       'Vienne 1886 · IA PDM 1.0 OCR deu+frk en colonnes, 2 139 entrées candidates',
   'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)':
       'Dictionnaire allemand-arabe de Wahrmund · 1870 (OCR en colonnes, à réviser)',
-  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
-      'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
+  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries': 'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)':
+      'Dictionnaire arabe-allemand de Wahrmund (OCR, à vérifier)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries':
+      'Giessen 1887 · OCR Internet Archive, 28 412 entrées candidates',
+
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)':
+      'Dictionnaire anglais-latin copieux et critique de Smith et Hall (OCR, à vérifier)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries':
+      'New York 1871 · OCR Internet Archive, 11 298 entrées candidates',
+
+  'Sen Persian–English Dictionary (OCR, needs review)':
+      'Dictionnaire persan-anglais de Sen (OCR, à vérifier)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries':
+      'Calcutta 1841 · OCR Internet Archive, 6 581 entrées candidates',
+
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)':
+      'Lexique latin de Forcellini, Totius Latinitatis Lexicon (OCR, à vérifier)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries':
+      'Londres 1828 · OCR Internet Archive, 35 832 entrées candidates',
+
   'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
       'Nomenclator · Appendice thématique grec-latin (Junius, 1606)',
   'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':
@@ -761,4 +802,10 @@ const frenchTitles = {
       'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
   'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
       'Bâle 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entrées',
+  'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)':
+      'Freytag Lexicon Arabico-Latinum · 1837 (OCR en colonnes, à réviser)',
+  'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries':
+      'Halle 1837 (ar→la) · IA PDM 1.0 OCR ara+lat en colonnes, 7 836 entrées candidates',
+  'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)': 'Dictionnaire arabe-allemand de Wahrmund · 1887, 1re partie : أ–ش (OCR en colonnes, à réviser)',
+  'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Giessen 1887 (1re partie : أ–ش, ar→de) · IA domaine public OCR ara+frk+deu en colonnes, 19 151 entrées candidates',
 };

@@ -349,22 +349,19 @@ def monotone_bead_dp(
     dp: dict[tuple[int, int], float] = {(0, 0): 0.0}
     back: dict[tuple[int, int], tuple[int, int, float]] = {}
 
-    # Effective band scales gently with sequence length difference
-    eff_band = max(band_radius, abs(n - m) + 12)
+    # Effective band bounded strictly so DP stays O(N) even on asymmetric texts
+    eff_band = min(48, max(band_radius, abs(n - m) + 12))
 
-    def combine_vecs(vecs: list[list[float]] | None, idxs: list[int]) -> list[float] | None:
-        if vecs is None or not idxs:
-            return None
-        if len(idxs) == 1:
-            return vecs[idxs[0]]
-        dim = len(vecs[idxs[0]])
-        acc = [0.0] * dim
-        for k in idxs:
-            v = vecs[k]
-            for d in range(dim):
-                acc[d] += v[d]
-        norm = math.sqrt(sum(x * x for x in acc)) or 1.0
-        return [x / norm for x in acc]
+    # Precompute pairwise cosine similarity matrix once (O(1) lookup inside DP)
+    sim_matrix: list[list[float]] | None = None
+    if vecs_a is not None and vecs_b is not None:
+        try:
+            import numpy as np  # type: ignore
+
+            mat = np.asarray(vecs_a, dtype=np.float32) @ np.asarray(vecs_b, dtype=np.float32).T
+            sim_matrix = mat.tolist()
+        except Exception:
+            sim_matrix = [[cosine_sim(va, vb) for vb in vecs_b] for va in vecs_a]
 
     def bead_cost(i0: int, i1: int, j0: int, j1: int) -> tuple[float, float]:
         da, db = i1 - i0, j1 - j0
@@ -403,16 +400,18 @@ def monotone_bead_dp(
             wb.update(items_b[k]["norms"])
         cog_bonus = 1.6 * _cognate_overlap(wa, wb)
 
-        # Optional multilingual embedding cosine bonus
+        # Optional multilingual embedding cosine bonus (O(1) via precomputed matrix)
         emb_sim = 0.0
-        if vecs_a is not None and vecs_b is not None:
-            va = combine_vecs(vecs_a, list(range(i0, i1)))
-            vb = combine_vecs(vecs_b, list(range(j0, j1)))
-            emb_sim = max(0.0, cosine_sim(va, vb))
+        if sim_matrix is not None:
+            total = 0.0
+            for ia in range(i0, i1):
+                row = sim_matrix[ia]
+                for jb in range(j0, j1):
+                    total += row[jb]
+            emb_sim = max(0.0, total / (da * db))
         emb_bonus = 4.5 * emb_sim
 
         cost = prior + l_cost - concept_bonus - num_bonus - cog_bonus - emb_bonus
-        # Convert alignment quality into calibrated confidence [0.35, 0.98]
         raw_conf = 0.55 + 0.12 * min(2, shared_concepts) + 0.08 * min(2, len(na & nb)) + 0.35 * emb_sim - 0.08 * l_cost
         conf = round(max(0.35, min(0.98, raw_conf)), 4)
         return cost, conf
