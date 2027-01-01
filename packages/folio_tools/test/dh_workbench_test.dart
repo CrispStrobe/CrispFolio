@@ -714,4 +714,85 @@ $r | select tier,score,aligned_tokens | csv
       expect(Query.parse('[metre_kind="dactyl"]').run(enrichedAeneid), isNotEmpty);
     },
   );
+
+  test(
+    'DH-40: LibraryIndexManager persists .folio-cidx/.folio-ridx on disk with incremental updates & folio index CLI/MCP',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('folio_sidecar_test_');
+      addTearDown(() => dir.delete(recursive: true));
+      final folder = FolderLibrary(dir);
+      try {
+        final p1 = _pack('la1', [
+          (
+            '1.1',
+            [
+              ('Deus', {'lemma': 'deus', 'pos': 'NOUN', 'morph': 'Case=Nom|Number=Sing'}),
+              ('creatur', {'lemma': 'creo', 'pos': 'VERB', 'morph': 'Tense=Pres|Voice=Pass'}),
+              ('caelum', {'lemma': 'caelum', 'pos': 'NOUN', 'morph': 'Case=Nom|Number=Sing'}),
+            ],
+          ),
+        ]);
+        final p2 = _pack('la2', [
+          (
+            '1.1',
+            [
+              ('Deus', {'lemma': 'deus', 'pos': 'NOUN', 'morph': 'Case=Nom|Number=Sing'}),
+              ('creavit', {'lemma': 'creo', 'pos': 'VERB', 'morph': 'Tense=Past|Voice=Act'}),
+              ('caelum', {'lemma': 'caelum', 'pos': 'NOUN', 'morph': 'Case=Acc|Number=Sing'}),
+            ],
+          ),
+        ]);
+        await folder.store(p1.bytes);
+        await folder.store(p2.bytes);
+
+        Future<Json> run(String name, Json args) async {
+          final c = commands.firstWhere((x) => x.name == name);
+          final filled = <String, Object?>{};
+          for (final p in c.params) {
+            if (args.containsKey(p.name)) {
+              filled[p.name] = args[p.name];
+            } else if (p.fallback != null) {
+              filled[p.name] = p.fallback;
+            }
+          }
+          return c.call(folder, filled);
+        }
+
+        final build1 = await run('index', {'action': 'build', 'kind': 'all', 'text': 'all'});
+        final built1 = (build1['built'] as Map).cast<String, Object?>();
+        expect(((built1['cidx'] as Map)['update'] as Map)['indexed_packs'], 2);
+        expect(((built1['ridx'] as Map)['update'] as Map)['indexed_packs'], 2);
+
+        // Verify files actually exist on disk under <folder>/indexes/
+        final idxDir = Directory('${dir.path}/indexes');
+        expect(await File('${idxDir.path}/corpus.folio-cidx').exists(), isTrue);
+        expect(await File('${idxDir.path}/reuse_auto.folio-ridx').exists(), isTrue);
+
+        // Second incremental build reuses both packs without re-indexing
+        final build2 = await run('index', {'action': 'build', 'kind': 'cidx', 'text': 'all'});
+        final cidx2 = ((build2['built'] as Map)['cidx'] as Map)['update'] as Map;
+        expect(cidx2['reused_packs'], 2);
+        expect(cidx2['indexed_packs'], 0);
+
+        // Fast decomposed UD feat.* query via folio index --action=query
+        final qRes = await run('index', {
+          'action': 'query',
+          'query': 'pos=VERB & feat.Voice=Pass',
+          'text': 'all',
+        });
+        expect(qRes['hit_count'], 1);
+        final hit = (qRes['hits'] as List).single as Map;
+        expect(hit['text'], 'la1');
+        expect(hit['word'], 'creatur');
+
+        final status = await run('index', {'action': 'status'});
+        expect((status['files'] as List).length, greaterThanOrEqualTo(2));
+
+        final cleared = await run('index', {'action': 'clear', 'kind': 'all'});
+        expect(cleared['removed_files'] as int, greaterThanOrEqualTo(2));
+      } finally {
+        await folder.close();
+      }
+    },
+  );
 }

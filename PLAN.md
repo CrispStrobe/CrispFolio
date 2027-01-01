@@ -161,17 +161,9 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 - [ ] **DH-07** Qualify distilled CrispNLP models for Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German and Middle French against held-out treebanks. Defer Old Church Slavonic.
 - [ ] **GRAPH-08** Measure lazy graph paging and memory use on physical iOS and Android devices, including a large pack with attached layers.
 
-### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-40`)
+### Corpus Linguistics, Text Reuse & Scripting Workbench
 
-Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch Engine / AntConc / CWB-CQP / Stanza·UDPipe·COMBO / R `quanteda`·`stylo`), unattributed citation & text-reuse detection (Passim / Text-PAIR / TRACER / Tesserae / cross-lingual paraphrase embeddings), and reproducible scripted workflows. *(Wave 8 `DH-33`–`DH-37`, `DH-38` Full CQP NFA Query Extensions, Wave 9 `DH-39` & `DH-41`, and Wave 10 `DH-42`–`DH-44` — Passim multi-sequence cluster consensus alignment & guarded AI triage, local loopback `folio serve-data` R/Python bridge & Zenodo-ready Methods Appendix, cross-linked visual brushing, OCR uncertainty warnings & hexameter/arūḍ prosody CQL overlays — completed and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).)*
-
-#### Active Claims
-| Lane | Status | Scope / Owner | Target Files |
-|---|---|---|---|
-| **DH-40** | In progress | Persistent multi-pack sidecar indexes (`.folio-cidx` with decomposed UD `feat.*`, `.folio-ridx` winnowing shingles, `.folio-ann` HNSW vectors), `LibraryIndexManager` + `folio index` CLI/MCP, and off-UI-thread `worker.dart` execution with streaming progress & cancellation | `packages/folio_core/lib/src/sidecar_index.dart`, `packages/folio_tools/lib/src/sidecar_manager.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/data/worker.dart`, `app/lib/pages/reuse_page.dart`, `app/lib/pages/statistics_page.dart`, tests, user-facing `docs/` |
-
-#### Open Lanes
-- [ ] **DH-40 (P1) Persistent Multi-Pack Sidecar Indexes & Background Worker Execution:** Add incremental disk/mmap sidecar indexes (`.folio-cidx` inverted postings with decomposed UD `feat.*` columns, `.folio-ridx` character & word winnowing shingles, `.folio-ann` HNSW vectors) managed by `LibraryIndexManager`; move heavy DH computations off the Flutter UI thread into `worker.dart` with streaming progress and cancellation.
+All `DH-33`–`DH-44` Corpus Linguistics, Text Reuse, Sidecar Indexing, Local R/Python Bridge, and Scripting Workbench lanes are complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01); user guides and command references live in [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) and [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md).
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 

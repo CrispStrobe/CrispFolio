@@ -1277,6 +1277,7 @@ const frenchMessages = {
       'La réponse du modèle de langue ne contenait pas d’objet JSON',
   'Expected JSON object from LLM': 'Objet JSON attendu du modèle de langue',
   'Expected JSON array': 'Tableau JSON attendu',
+  'Unsafe sidecar filename "{0}"': 'Nom de fichier d’index auxiliaire non sûr « {0} »',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

@@ -3,9 +3,10 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart' show openMeaning;
+import 'package:folio_tools/folio_tools.dart' show CancelledException, openMeaning;
 import 'package:material_ui/material_ui.dart';
 
+import '../data/dh_worker.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -38,6 +39,29 @@ class _ReusePageState extends State<ReusePage> {
   bool _showClusters = false;
   bool _working = false;
   Object? _error;
+  DhBackgroundJob<DhReuseTaskResult>? _activeJob;
+  StreamSubscription<DhTaskProgress>? _progressSub;
+  DhTaskProgress? _progress;
+
+  @override
+  void dispose() {
+    _activeJob?.cancel();
+    unawaited(_progressSub?.cancel());
+    super.dispose();
+  }
+
+  void _cancelScan() {
+    _activeJob?.cancel();
+    unawaited(_progressSub?.cancel());
+    _activeJob = null;
+    _progressSub = null;
+    if (mounted) {
+      setState(() {
+        _working = false;
+        _progress = null;
+      });
+    }
+  }
 
   int _indexedShingles = 0;
   int _semanticPacksIndexed = 0;
@@ -193,6 +217,11 @@ class _ReusePageState extends State<ReusePage> {
   );
 
   Future<void> _scan(Shelf shelf) async {
+    _activeJob?.cancel();
+    unawaited(_progressSub?.cancel());
+    _activeJob = null;
+    _progressSub = null;
+
     if (_selectedIds.length < 2) {
       setState(() {
         _matches = const [];
@@ -201,12 +230,14 @@ class _ReusePageState extends State<ReusePage> {
         _scannedPacks = const {};
         _indexedShingles = 0;
         _semanticPacksIndexed = 0;
+        _progress = null;
         _error = null;
       });
       return;
     }
     setState(() {
       _working = true;
+      _progress = const DhTaskProgress(fraction: 0.05, stage: 'Preparing selected texts…');
       _error = null;
     });
     try {
@@ -222,13 +253,41 @@ class _ReusePageState extends State<ReusePage> {
       final recipe = _buildRecipe();
       final combined = <ReuseMatch>[];
       var shingles = 0;
+      List<ReuseCluster>? bgClusters;
+      IntertextualGraph? bgGraph;
+
       if (_mode != ReuseMode.paraphrase) {
-        final index = ReuseIndex.build(packs, recipe: recipe);
-        shingles = index.indexedShingles;
-        combined.addAll(index.scanAll());
+        final inWidgetTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+        final job = startReuseJob(
+          [for (final p in packs) p.bytes],
+          recipe,
+          commonSourceIds: _commonSourceIds,
+          forceCooperative: inWidgetTest,
+        );
+        _activeJob = job;
+        _progressSub = job.progress.listen((p) {
+          if (mounted && identical(_activeJob, job)) setState(() => _progress = p);
+        });
+        final bg = await job.result;
+        if (!mounted || !identical(_activeJob, job)) return;
+        shingles = bg.indexedShingles;
+        combined.addAll(bg.matches);
+        if (_mode != ReuseMode.all) {
+          bgClusters = bg.clusters;
+          bgGraph = bg.citationGraph;
+        }
       }
+
       var semPacks = 0;
       if (_mode == ReuseMode.paraphrase || _mode == ReuseMode.all) {
+        if (mounted) {
+          setState(
+            () => _progress = const DhTaskProgress(
+              fraction: 0.78,
+              stage: 'Matching cross-lingual semantic vectors…',
+            ),
+          );
+        }
         final vectors = <String, List<EmbeddedPiece>>{};
         for (final p in packs) {
           final idx = await openMeaning(shelf, p);
@@ -265,8 +324,8 @@ class _ReusePageState extends State<ReusePage> {
       matches = matches.take(recipe.maxResults).toList();
 
       final packYears = <String, int>{for (final p in packs) p.info.id: ?inferPackYear(p.info)};
-      final clusters = clusterReuses(matches, packYears: packYears);
-      final graph = buildCitationGraph(packs, reuseMatches: matches);
+      final clusters = bgClusters ?? clusterReuses(matches, packYears: packYears);
+      final graph = bgGraph ?? buildCitationGraph(packs, reuseMatches: matches);
       if (!mounted) return;
       setState(() {
         _indexedShingles = shingles;
@@ -276,10 +335,20 @@ class _ReusePageState extends State<ReusePage> {
         _citationGraph = graph;
         _scannedPacks = {for (final p in packs) p.info.id: p};
       });
+    } on CancelledException {
+      // User cancelled or widget disposed cleanly.
     } catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
-      if (mounted) setState(() => _working = false);
+      _activeJob = null;
+      unawaited(_progressSub?.cancel());
+      _progressSub = null;
+      if (mounted) {
+        setState(() {
+          _working = false;
+          _progress = null;
+        });
+      }
     }
   }
 
@@ -521,10 +590,27 @@ class _ReusePageState extends State<ReusePage> {
                       icon: const Icon(Icons.search, size: 18),
                       label: Text(_working ? 'Scanning…' : 'Scan'),
                     ),
+                    if (_working)
+                      OutlinedButton.icon(
+                        key: const ValueKey('reuse-cancel-btn'),
+                        onPressed: _cancelScan,
+                        icon: const Icon(Icons.cancel_outlined, size: 18),
+                        label: const Text('Cancel'),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                if (_working) const LinearProgressIndicator(),
+                if (_working) ...[
+                  LinearProgressIndicator(value: _progress?.fraction),
+                  if (_progress case final p?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        '${p.stage} (${(p.fraction * 100).round()}%)',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                ],
                 if (_error case final e?)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),

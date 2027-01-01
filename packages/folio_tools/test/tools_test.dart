@@ -1403,6 +1403,7 @@ void main() {
       'apparatus': {'text': 'apparatus'},
       'appendix': {'text': 'gnt', 'format': 'markdown'},
       'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
+      'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

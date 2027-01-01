@@ -28,6 +28,7 @@ import 'package:http/http.dart' as http;
 import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
+import 'sidecar_manager.dart';
 import 'version.dart';
 import 'columns.dart';
 import 'compact_lexical_assets.dart';

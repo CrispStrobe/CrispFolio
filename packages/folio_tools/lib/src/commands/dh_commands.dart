@@ -22,6 +22,7 @@ final List<Command> _dhCommands = [
   _evalUdCommand,
   _appendixCommand,
   _prosodyOverlayCommand,
+  _indexCommand,
 ];
 
 const _sketchCommand = Command(
@@ -2421,5 +2422,188 @@ String _showProsodyOverlay(Json r) {
   }
   final gq = (r['example_graph_queries'] as List?)?.cast<String>() ?? const [];
   if (gq.isNotEmpty) lines.add('  Graph queries: ${gq.join(' · ')}');
+  return lines.join('\n');
+}
+
+const _indexCommand = Command(
+  'index',
+  'manage_corpus_indexes',
+  'Builds, inspects, queries, or clears persistent multi-pack sidecar indexes (.folio-cidx '
+      'inverted postings with decomposed UD feat.* columns, .folio-ridx winnowing shingles, '
+      'and .folio-ann HNSW semantic vectors) with SHA-256 incremental updates.',
+  [
+    Param('action', 'Operation: status, build, rebuild, query, or clear', fallback: 'status'),
+    Param('kind', 'Sidecar kind: all, cidx, ridx, or ann', fallback: 'all'),
+    Param(
+      'text',
+      'Comma-separated installed text IDs, all, or scope:<name> (for build/rebuild/query)',
+      fallback: 'all',
+    ),
+    Param(
+      'query',
+      'Conjunction query against .folio-cidx (e.g. "pos=VERB & feat.Voice=Pass" or "lemma=creo")',
+    ),
+    Param(
+      'feature',
+      'Shingle feature for .folio-ridx: auto, char, spelling, lemma, or surface',
+      fallback: 'auto',
+    ),
+    Param(
+      'limit',
+      'Maximum hits to return for action=query (1..500)',
+      type: 'integer',
+      fallback: 50,
+    ),
+  ],
+  _indexManage,
+  _showIndexManage,
+  stores: true,
+);
+
+Future<Json> _indexManage(Library library, Json a) async {
+  final action = (a['action'] as String).trim().toLowerCase();
+  if (!const {'status', 'build', 'rebuild', 'query', 'clear'}.contains(action)) {
+    throw UserError('Unknown action "$action": use status, build, rebuild, query, or clear');
+  }
+  final kind = (a['kind'] as String).trim().toLowerCase();
+  if (!const {'all', 'cidx', 'ridx', 'ann'}.contains(kind)) {
+    throw UserError('Unknown kind "$kind": use all, cidx, ridx, or ann');
+  }
+  final featName = (a['feature'] as String).trim().toLowerCase();
+  final feature = ReuseFeature.values.where((f) => f.name == featName).firstOrNull;
+  if (feature == null) {
+    throw UserError('Unknown feature "$featName": use auto, char, spelling, lemma, or surface');
+  }
+  final limit = a['limit'] as int;
+  if (limit < 1 || limit > 500) throw UserError('limit must be between 1 and 500');
+
+  final manager = LibraryIndexManager(library);
+
+  if (action == 'status') {
+    return {'action': 'status', ...await manager.status()};
+  }
+
+  if (action == 'clear') {
+    final removed = await manager.clear(kind: kind);
+    return {'action': 'clear', 'kind': kind, 'removed_files': removed};
+  }
+
+  if (action == 'query') {
+    final expr = (a['query'] as String?)?.trim() ?? '';
+    if (expr.isEmpty) {
+      throw UserError('Provide --query (e.g. "pos=VERB & feat.Voice=Pass") for action=query');
+    }
+    var cidx = await manager.openCorpusIndex();
+    final packs = await _resolveTextPacks(library, a['text'] as String);
+    if (cidx == null) {
+      final built = await manager.buildCorpusIndex(packs);
+      cidx = built.index;
+    }
+    final packMap = {for (final p in packs) p.info.id: p};
+    final packIds = packMap.keys.toSet();
+    final List<CorpusPosting> hits;
+    try {
+      hits = cidx.parseAndQuery(expr, packIds: packIds, limit: limit);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    return {
+      'action': 'query',
+      'query': expr,
+      'hit_count': hits.length,
+      'hits': [
+        for (final h in hits)
+          () {
+            final p = packMap[h.packId];
+            final ref = p == null ? '' : p.refs[p.passageOf(h.token)];
+            final word = p == null ? '' : (p.layer('text')?.value(h.token) ?? '');
+            final lemma = p == null ? '' : (p.layer('lemma')?.value(h.token) ?? '');
+            final pos = p == null ? '' : (p.layer('pos')?.value(h.token) ?? '');
+            return {
+              'text': h.packId,
+              'ref': ref,
+              'token': h.token,
+              'word': word,
+              if (lemma.isNotEmpty) 'lemma': lemma,
+              if (pos.isNotEmpty) 'pos': pos,
+            };
+          }(),
+      ],
+    };
+  }
+
+  // build or rebuild
+  final rebuild = action == 'rebuild';
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final built = <String, Object?>{};
+  if (kind == 'all' || kind == 'cidx') {
+    final res = await manager.buildCorpusIndex(packs, rebuild: rebuild);
+    built['cidx'] = {...res.index.summaryJson(), 'bytes': res.bytes, 'update': res.stats.toJson()};
+  }
+  if (kind == 'all' || kind == 'ridx') {
+    final res = await manager.buildReuseIndex(
+      packs,
+      recipe: ReuseRecipe(feature: feature),
+      rebuild: rebuild,
+    );
+    built['ridx'] = {...res.index.summaryJson(), 'bytes': res.bytes, 'update': res.stats.toJson()};
+  }
+  if (kind == 'all' || kind == 'ann') {
+    final res = await manager.buildAnnIndex(packs, rebuild: rebuild);
+    built['ann'] = {...res.index.summaryJson(), 'bytes': res.bytes, 'update': res.stats.toJson()};
+  }
+  return {
+    'action': action,
+    'kind': kind,
+    'built': built,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showIndexManage(Json r) {
+  final action = r['action'] as String? ?? 'status';
+  if (action == 'clear') {
+    return 'Cleared ${r['removed_files']} sidecar index file(s) (kind=${r['kind']}).';
+  }
+  if (action == 'query') {
+    final hits = _list(r, 'hits');
+    final lines = <String>['Sidecar query "${r['query']}": ${hits.length} hit(s)'];
+    for (final h in hits.take(30)) {
+      lines.add(
+        '  ${h['text']} ${h['ref']} [tok ${h['token']}]: ${h['word']}'
+        '${h['lemma'] != null ? ' (${h['lemma']})' : ''}'
+        '${h['pos'] != null ? ' [${h['pos']}]' : ''}',
+      );
+    }
+    return lines.join('\n');
+  }
+  if (action == 'status') {
+    final files = _list(r, 'files');
+    if (files.isEmpty) {
+      return 'No persistent sidecar indexes built yet. Run: folio index --action=build';
+    }
+    final lines = <String>[
+      'Sidecar indexes (${files.length} file(s), ${r['total_bytes']} bytes total):',
+      for (final f in files) '  ${f['name']} (${f['bytes']} bytes)',
+    ];
+    if (r['cidx'] case final Json cidx) {
+      final cols = (cidx['columns'] as List).cast<String>();
+      lines.add(
+        '  .folio-cidx: ${cidx['packs']} packs, ${cidx['total_tokens']} tokens, '
+        '${cols.length} columns (${cols.take(10).join(', ')})',
+      );
+    }
+    return lines.join('\n');
+  }
+  final built = (r['built'] as Map<Object?, Object?>?) ?? const {};
+  final lines = <String>['Sidecar index $action complete (kind=${r['kind']}):'];
+  for (final e in built.entries) {
+    final m = (e.value as Map<Object?, Object?>).cast<String, Object?>();
+    final upd = (m['update'] as Map<Object?, Object?>?)?.cast<String, Object?>();
+    lines.add(
+      '  ${e.key}: ${m['packs']} packs · ${m['bytes']} bytes'
+      '${upd != null ? ' (indexed ${upd['indexed_packs']}, reused ${upd['reused_packs']}, removed ${upd['removed_packs']})' : ''}',
+    );
+  }
   return lines.join('\n');
 }

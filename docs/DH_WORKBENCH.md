@@ -184,7 +184,16 @@ CrispFolio round-trips Universal Dependencies CoNLL-U (`FORM`, `LEMMA`, `UPOS`, 
 - **Tag with external pipelines:** Pipe any pack through **UDPipe**, **Stanza**, **spaCy**, **CLTK**, **TreeTagger**, **COMBO**, or any custom CoNLL-U command (`--cmd`). Add `--as-overlay` to store predictions as a non-destructive `.folio-layer` overlay (reporting UPOS/lemma/UAS/LAS agreement against existing tags) instead of modifying the base pack.
 - **Correct tokens interactively:** Use `folio correct-token` or **Edit UD treebank** inside the reader’s **Word details** pane.
 - **Evaluate tagger accuracy offline:** Use `folio eval-ud` to score UPOS, XPOS, UFeats, Lemma, AllTags, UAS, LAS, per-deprel F1, and UPOS confusion pairs against a gold treebank pack or CoNLL-U file.
-- **Prosody overlays & CQP queries (`folio prosody-overlay`):** Compile Greek/Latin hexameter scansion or Arabic *arūḍ* JSON reports (`--arud_json=...`) into non-destructive `.folio-layer` `CorpusGraph` overlays (`verse_line metre=hexameter`, `verse_line arud_meter=al-tawil`), and optionally pass `--materialize=yes` to add queryable CQP token layers (`[metre_kind="dactyl"]`, `[metre_foot="5" & metre_caesura="yes"]`, `[arud_hemistich="first"]`).
+- **Prosody overlays & CQP queries (`folio prosody-overlay`):** Compile Greek/Latin hexameter scansion or Arabic *arūḍ* JSON reports (`--arud_json=@arud.json`) into non-destructive `.folio-layer` `CorpusGraph` overlays (`verse_line metre=hexameter`, `verse_line arud_meter=al-tawil`), and optionally pass `--materialize=yes` to add queryable CQP token layers (`[metre_kind="dactyl"]`, `[metre_foot="5" & metre_caesura="yes"]`, `[arud_hemistich="first"]`).
+
+| Parameter (`folio prosody-overlay`) | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Installed text ID to scan (Ancient Greek `grc` or Latin `la` for hexameter, or Arabic with `--arud_json`) |
+| `--overlay_id` | `<text>.prosody` / `<text>.arud` | Custom stand-off overlay ID |
+| `--mixed` | `no` | `yes`: apply stricter prose filtering when scanning mixed prose/verse texts |
+| `--arud_json` | *(none)* | JSON array or JSONL output from `folio arud` (`@file` supported) |
+| `--attach` | `yes` | Attach the built `.folio-layer` overlay to your library without modifying base pack bytes |
+| `--materialize` | `no` | `yes`: also write queryable CQP token layers (`metre_foot`, `metre_kind`, `metre_caesura`, `arud_meter`, `arud_hemistich`) onto the pack |
 
 ```sh
 folio import treebank.conllu --id=my-tb --title="Latin Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
@@ -193,6 +202,16 @@ folio correct-token my-tb --token=1 --lemma=optimus --pos=ADJ --relation=amod
 folio eval-ud --predicted=my-tb --gold=gold-tb --format=markdown
 folio export my-tb --format=conllu --out=corrected.conllu
 folio export my-tb --format=tei-ling --out=annotated.xml
+
+# Compile hexameter scansion into a stand-off overlay + queryable CQP layers
+folio prosody-overlay aeneid --attach=yes --materialize=yes
+folio graph-search aeneid 'verse_line metre=hexameter'
+folio search aeneid '[metre_foot="5" & metre_kind="dactyl"]'
+
+# Compile Arabic arūḍ scansion reports into a stand-off overlay
+folio arud < qasida.txt > arud.json
+folio prosody-overlay qasida --arud_json=@arud.json --attach=yes --materialize=yes
+folio graph-search qasida 'verse_line arud_meter=al-tawil'
 ```
 
 ---
@@ -267,10 +286,6 @@ folio run --expr '
 # Run a saved .folio script file or start the interactive REPL
 folio run study.folio
 folio shell
-folio appendix vul,aug,thom --title="Patristic Reuse Study" --format=markdown > METHODS.md
-folio serve-data --port=7420 --token=local-secret
-folio prosody-overlay aeneid --attach=yes --materialize=yes
-folio search aeneid '[metre_kind="dactyl"]'
 ```
 
 ---
@@ -278,27 +293,87 @@ folio search aeneid '[metre_kind="dactyl"]'
 ## 7. Local R / Python Data Bridge, Zenodo Methods Appendix & Visual Brushing (`folio serve-data`, `folio appendix`)
 
 ### Live loopback data bridge (`folio serve-data`)
-Start a strictly local-only (`127.0.0.1`), read-only HTTP server so R or Python notebooks can query your installed library without exporting intermediate CSV files:
+Start a strictly local-only (`127.0.0.1`), read-only HTTP server so R or Python notebooks can query your installed library directly without exporting intermediate CSV files:
 
 ```sh
 folio serve-data --port=7420 --token=local-secret
 ```
 
-Available endpoints: `/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, plus ready-to-source helper clients at `/client.R` (`folio_quanteda_dfm()`, `folio_keyness()`, `folio_reuse()`) and `/client.py` (`FolioClient.dfm_dataframe()`, `FolioClient.keyness()`).
+| Option / Endpoint | Details |
+|---|---|
+| `--port` *(default `7420`)* | Local TCP port (`127.0.0.1` loopback only — never binds to external network interfaces) |
+| `--token` *(or `FOLIO_DATA_TOKEN`)* | Optional bearer token checked via `Authorization: Bearer <token>` or `?token=...` |
+| `/health`, `/texts` | Server health check and installed corpus inventory |
+| `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix` | Read-only JSON/CSV endpoints mirroring the corresponding `folio` commands |
+| `/client.R`, `/client.py` | Ready-to-source helper clients (`folio_quanteda_dfm()`, `folio_keyness()`, `folio_reuse()` in R; `FolioClient.dfm_dataframe()`, `FolioClient.keyness()` in Python) |
 
 ### Zenodo-ready Methods Appendix (`folio appendix`)
 Generate a self-contained publication bundle recording every pack’s exact SHA-256 digest, licence/tier, attribution, provisional OCR notices, and `.folio` pipeline script:
 
+| Parameter (`folio appendix`) | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
+| `--title` | `CrispFolio Reproducible Methods Appendix` | Heading for the generated appendix |
+| `--script` | *(none)* | Optional `.folio` pipeline script to embed verbatim (`@file` supported) |
+| `--format` | `markdown` | `markdown`, `zenodo` (Zenodo metadata JSON), `json`, `r-client`, or `python-client` |
+| `--base_url` | `http://127.0.0.1:7420` | Base loopback URL embedded when generating `r-client` or `python-client` |
+
 ```sh
-folio appendix vul,aug,thom --title="Patristic Reuse Study" --format=markdown > METHODS.md
+folio appendix vul,aug,thom --title="Patristic Reuse Study" --script=@study.folio --format=markdown > METHODS.md
 folio appendix vul,aug,thom --format=zenodo > zenodo.json
 folio appendix vul,aug,thom --format=r-client > crispfolio.R
 folio appendix vul,aug,thom --format=python-client > crispfolio.py
 ```
 
-In the Reader App, tap the **Methods Appendix** button in **Workbench Console** (`ConsolePage`) to copy the full Markdown appendix in one tap.
+In the Reader App, tap the **Methods Appendix** button in **Workbench Console** (`</>`) to copy the full Markdown appendix in one tap.
 
 ### Cross-linked visual brushing & OCR uncertainty warnings
-- **Cross-linked brushing:** In **Statistics**, tapping any term in **Correspondence Analysis (2D)**, **Keywords (G²)**, or **Word cloud** opens the **Brushed** term bar linking directly to inline **GDEX KWIC** (tap any line to jump straight into the **Reader**), **Word Sketch**, **Trends**, and **Full search**.
+- **Cross-linked brushing:** In **Statistics**, tapping any term in **Correspondence Analysis (2D)**, **Keywords ($G^2$)**, or **Word cloud** opens the **Brushed** term bar linking directly to inline **GDEX KWIC** (tap any line to jump straight into the **Reader**), **Word Sketch**, **Trends**, and **Full search**.
 - **OCR uncertainty warnings:** Whenever an analyzed subcorpus includes provisional or flagged OCR packs, `folio textometry`, `folio keyness`, `folio matrix`, and `folio reuse` emit an `ocr_warning` summary, and **Statistics** and **Text reuse** display an inline caution banner.
+
+---
+
+## 8. Persistent Multi-Pack Sidecar Indexes & Background Workers (`folio index`)
+
+For large libraries with dozens or hundreds of installed texts, CrispFolio can persist compact binary sidecar indexes under `<FOLIO_HOME>/indexes/` instead of re-scanning every `.folio` pack on every query. Each sidecar records every indexed pack’s **SHA-256 digest**, so subsequent runs incrementally index only new or modified packs and reuse unchanged ones automatically.
+
+### Sidecar index formats
+- **`corpus.folio-cidx` (Corpus Inverted Postings):** Delta-varint compressed multi-pack inverted postings across `lemma`, `word`, `pos`, `relation`, and **decomposed Universal Dependencies `feat.*` columns** (for example `feat.Case`, `feat.Voice`, `feat.Tense`, `feat.Number`, `feat.Gender`, `feat.Mood`). Enables fast conjunction queries such as `pos=VERB & feat.Voice=Pass` across your entire library.
+- **`reuse_<feature>.folio-ridx` (Winnowing Shingles):** Persistent character $k$-gram (`--feature=char`) or token-shingle (`auto`, `spelling`, `lemma`, `surface`) index for fast text-reuse candidate retrieval.
+- **`semantic.folio-ann` (HNSW Vector Index):** Pure-Dart Hierarchical Navigable Small World (HNSW) approximate nearest-neighbor graph over texts prepared with `folio prepare`, enabling sub-quadratic cross-lingual paraphrase matching.
+
+### Parameters (`folio index` / MCP `manage_corpus_indexes`)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `--action` | `status` | `status` (inspect files, sizes, pack counts, and columns), `build` (incremental update), `rebuild` (force full refresh), `query` (conjunction search against `.folio-cidx`), or `clear` (delete sidecars) |
+| `--kind` | `all` | Target sidecar(s): `all`, `cidx`, `ridx`, or `ann` |
+| `--text` | `all` | Text ID(s), `all`, or `scope:<name>` (used by `build`, `rebuild`, and `query`) |
+| `--query` | *(none)* | Conjunction query for `--action=query`, e.g. `pos=VERB & feat.Voice=Pass` or `lemma=creo & feat.Tense=Pres` |
+| `--feature` | `auto` | Shingle feature for `.folio-ridx`: `auto`, `char`, `spelling`, `lemma`, or `surface` |
+| `--limit` | `50` | Maximum hits returned by `--action=query` (`1`–`500`) |
+
+```sh
+# 1. Build all persistent sidecar indexes for your library
+folio index --action=build --kind=all
+
+# 2. Inspect sidecar status, sizes, and indexed UD feat.* columns
+folio index --action=status
+
+# 3. After adding a new text, update incrementally (unchanged packs are reused automatically)
+folio index --action=build --kind=cidx
+
+# 4. Query decomposed UD morphological features across the entire library
+folio index --action=query --query='pos=VERB & feat.Voice=Pass' --limit=50
+
+# 5. Build a character k-gram reuse index for OCR-noisy historical corpora
+folio index --action=build --kind=ridx --feature=char
+
+# 6. Remove cached sidecar files (base .folio packs are never modified)
+folio index --action=clear --kind=all
+```
+
+### Background processing & cancellation in the Reader App
+Long-running workbench operations — such as corpus-wide **Text reuse** scans — run off the main UI thread (using native background isolates on desktop/mobile and cooperative chunked scheduling on Web/Wasm). While a scan is running, the Reader App displays a live progress bar with the current stage and percentage together with a **Cancel** button that terminates the background worker immediately.
+
 

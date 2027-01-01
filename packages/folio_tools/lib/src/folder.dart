@@ -23,6 +23,8 @@ import 'meaning.dart';
 import 'mmap.dart';
 import 'models.dart';
 import 'services.dart';
+import 'sidecar_manager.dart';
+import 'sidecar_manager_io.dart';
 import 'whole_texts.dart' show Listener;
 
 /// Packs stored as `<id>.folio` in one folder.
@@ -31,6 +33,7 @@ class FolderLibrary
         WritableLibrary,
         SearchScopeLibrary,
         GraphOverlayLibrary,
+        SidecarIndexLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -41,7 +44,8 @@ class FolderLibrary
         Listener,
         Closeable {
   FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024, this.useMmap = true})
-    : _open = PackCache<Pack>(maxBytes: cacheBytes);
+    : _open = PackCache<Pack>(maxBytes: cacheBytes),
+      sidecarStore = FolderSidecarStore(folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -53,6 +57,10 @@ class FolderLibrary
   final Directory folder;
   final bool useMmap;
   final PackCache<Pack> _open;
+
+  @override
+  final SidecarStore sidecarStore;
+
   SearchScopeStore? _searchScopes;
 
   File get _searchScopesFile => File('${folder.path}/search_scopes.json');

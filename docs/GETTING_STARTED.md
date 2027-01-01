@@ -177,7 +177,7 @@ Add `folio mcp` to your MCP client configuration:
 }
 ```
 
-MCP exposes all 111 library, search, terminology, corpus-linguistics, graph, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
+MCP exposes all 114 library, search, terminology, corpus-linguistics, graph, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
 
 ---
 
@@ -185,7 +185,8 @@ MCP exposes all 111 library, search, terminology, corpus-linguistics, graph, and
 
 | Variable | Purpose |
 |---|---|
-| `FOLIO_HOME` | Directory where CrispFolio stores packs, overlays, models, and settings (default: `~/.crispfolio`) |
+| `FOLIO_HOME` | Directory where CrispFolio stores packs, overlays, sidecar indexes, models, and settings (default: `~/.crispfolio`) |
+| `FOLIO_DATA_TOKEN` | Optional bearer token for the local R/Python loopback bridge (`folio serve-data`) |
 | `CRISPASR_LIBRARY` | Path to optional native CrispASR shared library (accelerates on-device MADLAD translation) |
 | `CRISPEMBED_LIBRARY` | Path to optional native CrispEmbed shared library (accelerates semantic search, vocalization, and local HTR/OCR) |
 | `CRISPNLP_EXECUTABLE` | Path to optional `crisp-ar` / CrispNLP helper binary for `folio nlp` |

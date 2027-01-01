@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crispfolio/data/dh_worker.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/console_page.dart';
@@ -13,6 +14,7 @@ import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show CancelledException;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -920,4 +922,44 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('DH-40: Background isolate DH workers stream progress and honor cancellation', (
+    tester,
+  ) async {
+    final p1 = Pack.open(
+      _richLatinPack('iso-a', 'Iso A', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], withSyntax: true).pack.build(),
+    );
+    final p2 = Pack.open(
+      _richLatinPack('iso-b', 'Iso B', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], withSyntax: true).pack.build(),
+    );
+
+    await tester.runAsync(() async {
+      // 1. Real native Isolate.spawn reuse job streams progress and completes cleanly.
+      final progressEvents = <DhTaskProgress>[];
+      final job = startReuseJob([p1.bytes, p2.bytes], const ReuseRecipe(minAlignedTokens: 4));
+      final sub = job.progress.listen(progressEvents.add);
+      final res = await job.result;
+      await sub.cancel();
+      expect(res.matches, isNotEmpty);
+      expect(progressEvents, isNotEmpty);
+      expect(progressEvents.last.fraction, closeTo(1.0, 1e-6));
+
+      // 2. Real native Isolate.spawn sidecar build job produces valid .cidx & .ridx bytes.
+      final sidecarJob = startSidecarBuildJob([p1.bytes, p2.bytes]);
+      final sidecar = await sidecarJob.result;
+      expect(sidecar.cidxBytes, isNotNull);
+      expect(sidecar.ridxBytes, isNotNull);
+      expect(CorpusSidecarIndex.open(sidecar.cidxBytes!).packs, hasLength(2));
+
+      // 3. Cancellation immediately completes with CancelledException.
+      final cancelledJob = startMatrixJob([p1.bytes, p2.bytes]);
+      cancelledJob.cancel();
+      expect(cancelledJob.isCancelled, isTrue);
+      await expectLater(cancelledJob.result, throwsA(isA<CancelledException>()));
+    });
+  });
 }

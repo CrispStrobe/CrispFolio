@@ -1278,6 +1278,7 @@ const germanMessages = {
       'Die Antwort des Sprachmodells enthielt kein JSON-Objekt',
   'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
   'Expected JSON array': 'JSON-Liste erwartet',
+  'Unsafe sidecar filename "{0}"': 'Unsicherer Sidecar-Dateiname „{0}“',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
