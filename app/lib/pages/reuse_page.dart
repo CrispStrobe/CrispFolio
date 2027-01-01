@@ -17,6 +17,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'console_page.dart';
 import 'reader_page.dart';
+import 'reuse_budget_page.dart';
 
 /// Interactive Passim / Text-PAIR / TRACER / Tesserae + cross-lingual paraphrase
 /// text-reuse explorer across installed corpus packs (DH-18, DH-33, DH-34).
@@ -493,6 +494,15 @@ class _ReusePageState extends State<ReusePage> {
             tooltip: 'Blinded Review & Multi-Reviewer Adjudication',
             icon: const Icon(Icons.fact_check_outlined),
             onPressed: () => unawaited(_showAdjudicateDialog(context, shelf)),
+          ),
+          IconButton(
+            key: const ValueKey('reuse-budget-eval-btn'),
+            tooltip: 'Fixed-Budget Reuse Evaluation (STUDY-13)',
+            icon: const Icon(Icons.analytics_outlined),
+            onPressed: () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ReuseBudgetPage())),
+            ),
           ),
           IconButton(
             key: const ValueKey('reuse-indexes-btn'),
