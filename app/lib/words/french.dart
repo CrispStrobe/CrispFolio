@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Pages": "Pages",
   'Attach annotation layer (.folio-layer)': 'Joindre une couche d’annotations (.folio-layer)',
   'Detach {0}?': 'Détacher {0} ?',
   "Date event": "Événement daté",
