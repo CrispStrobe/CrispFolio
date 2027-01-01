@@ -5,6 +5,10 @@ const germanMessages = {
   "{0}: Unknown text format \"{1}\". Available: {2}":
       "{0} · Unbekanntes Textformat „{1}“. Verfügbar sind {2}",
   "Graph query for {0}: {1}": "Graphabfrage für {0} · {1}",
+  "exclude_terms conflicts with lexical_profile":
+      "exclude_terms und lexical_profile schließen sich aus",
+  "Clipboard has no lexical profile JSON":
+      "Die Zwischenablage enthält kein lexikalisches Profil im JSON-Format",
   "No Hebrew WordNet lemmas": "Keine Lemmata im hebräischen WordNet",
   "exclude_terms must be an array of up to 1000 individual words":
       "exclude_terms muss eine Liste mit höchstens 1000 einzelnen Wörtern sein",

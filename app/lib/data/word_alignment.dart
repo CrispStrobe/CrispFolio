@@ -1,9 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 
-bool supportsMorphology(String a, String b) =>
-    {familyOf(a), familyOf(b)}.containsAll({'latin', 'german'});
-
 enum AlignmentSource {
   none,
   supplied,

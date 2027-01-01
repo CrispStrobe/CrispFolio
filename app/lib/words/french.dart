@@ -268,6 +268,8 @@ const french = {
       "Remplacer ce plan en reprenant {0} jours de lecture terminés sur {1} ?",
   "Seven ecumenical councils": "Sept conciles œcuméniques",
   "No matching passages in this edition.": "Aucun passage correspondant dans cette édition.",
+  "Nicaea": "Nicée",
+  "Constantinople": "Constantinople",
   "Nicaea I": "Nicée I",
   "Constantinople I": "Constantinople I",
   "Ephesus": "Éphèse",

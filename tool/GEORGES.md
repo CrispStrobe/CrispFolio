@@ -232,8 +232,10 @@ Each record identifies the translated reference. A non-null span gives the uniqu
 To store experimental statistical word links in a translation using the ordinary Folio alignment command, use a Latin and German pack already in your library. The command writes links to the translation. Omit the morphology option to keep the default behaviour.
 
 ```sh
-folio align vulgata luther --model=none --morphology=latin-german
+folio align vulgata luther --morphology=latin-german
 ```
+
+In the reader, open **Word by word**, choose **Choose word aligner**, then select **Latin–German morphology**. The reader and CLI both skip automatic word and sentence model selection for this method. The CLI accepts `--model=none` and `--semantic=none`. To select a specific model, omit `--morphology`.
 
 The mode works in either direction. It groups a Latin form only when the direct WORDS readings agree on one folded lemma. German keys use inflection families with a visible base and at least three observed forms. Ambiguous forms retain the usual prefix key. German families are spelling heuristics and can group unrelated words. Supplied token lemmas still take precedence. These keys affect alignment only.
 

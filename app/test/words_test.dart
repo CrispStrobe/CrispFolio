@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:crispfolio/data/model_catalogue.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/pages/council_dialog.dart';
 import 'package:crispfolio/words/french.dart';
 import 'package:crispfolio/words/french_messages.dart';
 import 'package:crispfolio/words/french_titles.dart';
@@ -127,6 +128,7 @@ void main() {
   test('all words of the app are there in German and French, and no others', () {
     final told = {
       for (final code in _code('lib')) ..._told(code),
+      ...councilTranslationKeys,
       // The catalogue is also exported by the command-line inventory tool,
       // so it supplies keys for tr() at runtime, without importing Flutter.
       for (final entry in modelCatalogue) ...[

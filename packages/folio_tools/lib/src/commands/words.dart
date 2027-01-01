@@ -1478,13 +1478,16 @@ Future<Json> _align(Library library, Json a) async {
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
   final morphology = a['morphology'];
-  if (morphology != null &&
-      (morphology != 'latin-german' ||
-          !{
-            familyOf(source.info.language),
-            familyOf(translation.info.language),
-          }.containsAll({'latin', 'german'}))) {
-    throw UserError('Use morphology latin-german with a Latin and a German text');
+  if (morphology != null) {
+    if (morphology != 'latin-german' ||
+        !supportsMorphology(source.info.language, translation.info.language)) {
+      throw UserError('Use morphology latin-german with a Latin and a German text');
+    }
+    for (final option in ['model', 'semantic']) {
+      if (a[option] != null && a[option] != 'none') {
+        throw UserError('Offline morphology cannot be combined with a $option model');
+      }
+    }
   }
   final helpers = await alignmentHelpers(library, source, translation);
   final alignment = TranslationLinks(source, translation, helpers: helpers)
@@ -1497,20 +1500,24 @@ Future<Json> _align(Library library, Json a) async {
     } else if (anchors != null) {
       matcher.anchors = _anchors(source, translation, anchors);
     }
-    reader = _semanticModel(library, a['semantic'] as String?, source, translation);
+    if (morphology == null) {
+      reader = _semanticModel(library, a['semantic'] as String?, source, translation);
+    }
     if (reader != null) {
       final encoder = await (library as MeaningLibrary).encoder(reader);
       matcher.similarity = await alignmentSemantics(encoder, reader, matcher);
       currentCancellationToken()?.throwIfCancelled();
     }
-  } else if (a['anchors'] != null || a['semantic'] != null) {
+  } else if (a['anchors'] != null || (a['semantic'] != null && a['semantic'] != 'none')) {
     throw UserError(
       '"${source.info.id}" and "${translation.info.id}" are divided alike: there are no sentences '
       'to match, so "anchors" and "semantic" have nothing to do',
     );
   }
   alignment.learn().forEach((_) {});
-  final model = _linkModel(library, a['model'] as String?, source, translation);
+  final model = morphology == null
+      ? _linkModel(library, a['model'] as String?, source, translation)
+      : null;
   final pairs = model == null ? const <SentencePair>[] : alignment.sentences;
   alignment.finish(
     model,

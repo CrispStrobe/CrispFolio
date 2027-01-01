@@ -225,7 +225,7 @@ The optional lexical candidate filters from [#467](https://github.com/CrispStrob
 | STUDY-16 | P0 | Integrated — [#474](https://github.com/CrispStrobe/CrispFolio/pull/474): language-scoped defaults, custom terms and receipts; broader acceptance pending |
 | STUDY-17 | P1 | Integrated — [#474](https://github.com/CrispStrobe/CrispFolio/pull/474), [#475](https://github.com/CrispStrobe/CrispFolio/pull/475): optional DF bounds and independent Latin parity |
 | STUDY-18 | P1 | Integrated — [#476](https://github.com/CrispStrobe/CrispFolio/pull/476): historical equal-budget ablation passed; preserve optional policies |
-| STUDY-19 | P1 | In progress — [#475](https://github.com/CrispStrobe/CrispFolio/pull/475), [#476](https://github.com/CrispStrobe/CrispFolio/pull/476): quanteda and retrieval evidence; CQP and adjudicated precision remain |
+| STUDY-19 | P1 | In progress — [#475](https://github.com/CrispStrobe/CrispFolio/pull/475), [#476](https://github.com/CrispStrobe/CrispFolio/pull/476): quanteda, retrieval and CQP checks integrated. Adjudicated precision remains open |
 | STUDY-20 | P2 | Integrated — [#478](https://github.com/CrispStrobe/CrispFolio/pull/478): v1 candidate-only profiles; modelling/retrieval profile integration remains |
 
 **Evidence checkpoint (2027-01-01)** [quanteda run 53190856363](https://github.com/CrispStrobe/CrispFolio/actions/runs/53190856363): 32 historical Latin LLCT sentences, 893 eligible ASCII FORM tokens (CC-BY-SA-4.0, digest-pinned). All four policies passed comparison of raw/per-10k/TF-IDF cells (CrispFolio smoothing independently calculated from quanteda counts, not quanteda's default TF-IDF) and signed keyness against quanteda 4.5.1 / quanteda.textstats 0.97.3. Features: 286 unfiltered, 272 preset, 153 DF 2–16, 142 combined. Total 81,888 matrix cells and 853 keyness rows. This narrow pilot does not establish parity for other languages or tokenization.
@@ -1044,3 +1044,5 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 
 - The reader selector, saved method, reverse direction, cache separation and native worker passed targeted tests. Shared Chromium ran the compiled worker with both settings and a helper pair. The resulting packs retained the expected method. Morphology remains experimental until evaluated on independent gold alignments.
 - [CrispOffice 479ad6850](https://github.com/CrispStrobe/CrispOffice/commit/479ad6850) passed eight Georges CLI tests and five review widget tests. The live helper chose *erschaffen* for *Deus creavit caelum et terram* and *erwählen* for *Consulem creavit*. These two cases check the integration. They do not measure general sense accuracy.
+
+- [Independent CQP check](https://github.com/CrispStrobe/CrispFolio/actions/runs/53195427413) passed on 32,724 Latin and 20,136 Ancient Greek concordance windows, with 6,359 and 1,931 context score rows respectively. This verifies window selection and scoring against the frozen inputs.

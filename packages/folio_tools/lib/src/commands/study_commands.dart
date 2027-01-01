@@ -28,7 +28,8 @@ final List<Command> _studyCommands = [
       ),
       Param(
         'morphology',
-        'Experimental Latin–German alignment keys: latin-german. Default: folded forms and supplied source lemmas.',
+        'Use latin-german for experimental offline Latin–German alignment without models. '
+            'The default uses folded forms and supplied source lemmas.',
       ),
       Param(
         'anchors',
