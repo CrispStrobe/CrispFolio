@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'align.dart';
+import 'alignment_forms.dart';
 import 'fold.dart';
 import 'numbering.dart';
 import 'links.dart';
@@ -26,7 +27,13 @@ class TextAligner {
   /// A short text teaches too little about its words. [helpers] are other texts
   /// in the same two languages to learn from, such as a Latin and a German Bible
   /// for a treatise in Latin.
-  TextAligner(this.source, this.translation, {this.helpers = const [], this.useNumbers = true}) {
+  TextAligner(
+    this.source,
+    this.translation, {
+    this.helpers = const [],
+    this.useNumbers = true,
+    this.morphology = false,
+  }) {
     var words = 0;
     for (var p = 0; p < translation.passageCount && words == 0; p++) {
       words += _tokens(source, translation, p).length;
@@ -68,6 +75,9 @@ class TextAligner {
   late final _lemmas = hasLemmas(source);
   late final _known = lemmasByForm(source);
   final bool useNumbers;
+
+  /// Opt in to corpus-supported Latin and German keys on either side.
+  final bool morphology;
   bool get _numbered =>
       useNumbers && [source, translation].every((p) => p.layerNames.contains('strong'));
   final _sourceWords = <String, int>{}, _targetWords = <String, int>{};
@@ -100,8 +110,18 @@ class TextAligner {
 
   void _add(TextPair texts, {required bool helper}) {
     final (:source, :translation) = texts;
-    final from = WordNumbers(source, _sourceWords, lemmas: _lemmas, known: _known);
-    final to = WordNumbers(translation, _targetWords, lemmas: false);
+    final from = WordNumbers(
+      source,
+      _sourceWords,
+      lemmas: _lemmas || morphology,
+      known: morphology ? {...alignmentForms(source), ..._known} : _known,
+    );
+    final to = WordNumbers(
+      translation,
+      _targetWords,
+      lemmas: morphology,
+      known: morphology ? alignmentForms(translation) : const {},
+    );
     void pair(List<int> tokens, int start, int end) {
       if (!helper) _parts.add((tokens, start));
       _pairs.add((

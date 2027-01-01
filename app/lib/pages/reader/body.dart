@@ -1131,6 +1131,16 @@ class _ReaderState extends State<_Reader> {
                           ),
                     onTap: () => Navigator.pop(context, 'statistical'),
                   ),
+                  if (supportsMorphology(_info.language, beside.info.language))
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      selected: active.source == AlignmentSource.morphology,
+                      title: Text(tr('Latin–German morphology')),
+                      subtitle: Text(
+                        tr('Experimental · Groups Latin lemmas and German word forms offline.'),
+                      ),
+                      onTap: () => Navigator.pop(context, 'morphology'),
+                    ),
                   ChoiceMenu<WordMatching>(
                     label: tr('Matching method'),
                     value: method,
@@ -1207,10 +1217,11 @@ class _ReaderState extends State<_Reader> {
       return;
     }
     await _linkWords(
-      choice == 'statistical'
+      choice == 'statistical' || choice == 'morphology'
           ? null
           : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
       beside,
+      choice == 'morphology',
     );
   }
 
@@ -1268,7 +1279,7 @@ class _ReaderState extends State<_Reader> {
   }
 
   /// Links the words of the translation beside, better with a [model].
-  Future<void> _linkWords([WordLinkModel? model, Pack? target]) async {
+  Future<void> _linkWords([WordLinkModel? model, Pack? target, bool morphology = false]) async {
     final column = target ?? _controller!.beside;
     if (column == null) return;
     final shelf = _shelf!, other = column.info;
@@ -1276,7 +1287,12 @@ class _ReaderState extends State<_Reader> {
     if (!mounted || !_controller!.compared.contains(column)) return;
     try {
       if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
-      final linkedId = await shelf.linkWords(_info.id, other.id, model: model);
+      final linkedId = await shelf.linkWords(
+        _info.id,
+        other.id,
+        model: model,
+        morphology: morphology,
+      );
       if (!mounted || !_controller!.compared.contains(column)) return;
       if (linkedId != other.id && identical(column, _controller!.beside)) {
         await _showBeside(linkedId);

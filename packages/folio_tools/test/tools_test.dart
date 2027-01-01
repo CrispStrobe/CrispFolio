@@ -2099,6 +2099,19 @@ void main() {
     final words = ((shown['passages'] as List).single as Json)['words'] as List;
     expect([for (final w in words) (w as Json)['translation']], ['Mensch', 'sprach']);
     expect(showInterlinear(shown), contains('= Mensch sprach'));
+    expect(done.containsKey('morphology'), isFalse);
+    await expectLater(
+      call('align', {'text': 'la', 'translation': 'de', 'morphology': 'unknown'}),
+      throwsA(isA<UserError>()),
+    );
+    final normalized = await call('align', {
+      'text': 'la',
+      'translation': 'de',
+      'morphology': 'latin-german',
+    });
+    expect(normalized['morphology'], 'latin-german');
+    expect(normalized['linked'], 8);
+    expect(showInterlinear(await call('interlinear', place)), contains('= Mensch sprach'));
   });
 
   test('texts divided differently are matched with a model for meaning and known places', () async {

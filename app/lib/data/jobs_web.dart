@@ -222,7 +222,8 @@ class Jobs {
       directions: given[2] == null
           ? null
           : (source: numbers(2), translation: numbers(3), width: (given[4] as JSNumber).toDartInt),
-      helpers: [for (var i = 5; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
+      morphology: (given[5] as JSBoolean).toDart,
+      helpers: [for (var i = 6; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
     );
   }
 

@@ -36,6 +36,21 @@ Pack pack(PackInfo info, Map<String, String> passages, {Map<int, Map<String, Str
 }
 
 void main() {
+  test('alignment forms group only supported Latin and German readings', () {
+    final la = pack(info('la', 'la'), {'1': 'creavit creaverunt ignotissimumxyz'});
+    final de = pack(info('de', 'de'), {'1': 'lieben liebt liebte geliebt fragen fragst frei'});
+    final keys = alignmentForms(la);
+    expect(keys['creauit'], 'creo');
+    expect(keys['creauerunt'], 'creo');
+    expect(keys.containsKey('ignotissimumxyz'), isFalse);
+    final forms = alignmentForms(de);
+    expect(forms['geliebt'], 'lieben');
+    expect(forms['liebt'], 'lieben');
+    expect(forms.containsKey('fragst'), isFalse);
+    expect(alignmentForms(pack(info('en', 'en'), {'1': 'lieben liebt liebte'})), isEmpty);
+    expect(la.passageText(0), contains('creavit'));
+  });
+
   group('verse numbering', () {
     final hebrew = info('h', 'hbo'), english = info('e', 'en', numbering: 'eng');
     final greek = info('g', 'grc', numbering: 'lxx');
