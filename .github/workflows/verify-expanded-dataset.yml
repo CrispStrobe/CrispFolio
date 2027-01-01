@@ -29,6 +29,11 @@ jobs:
           python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
           cat index-check/dataset-index/summary.json
           python3 - <<'PY'
+          import json
+          s=json.load(open('index-check/dataset-index/summary.json'))
+          print('EEBO FORMAT RECOVERY',s['correctedFormatReaders'],'/',s['correctedFormatVariants'])
+          PY
+          python3 - <<'PY'
           import json, collections
           rows=[json.loads(line) for line in open('index-check/dataset-index/reader-gaps.jsonl')]
           print('GAPS BY FORMAT / REASON',dict(collections.Counter((r['format'],r['status']) for r in rows)))

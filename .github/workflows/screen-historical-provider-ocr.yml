@@ -1,10 +1,5 @@
 name: Screen historical Dieterici and related provider OCR
 on:
-  push:
-    branches: [codex/historical-provider-ocr]
-    paths:
-      - 'tool/screen_historical_provider_ocr.py'
-      - '.github/workflows/screen-historical-provider-ocr.yml'
   workflow_dispatch:
 permissions:
   contents: read
