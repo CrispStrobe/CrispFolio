@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
@@ -865,4 +867,135 @@ void attachGraphFromPackBuilder(PackBuilder pack, {String sourceFormat = 'folio'
   }
 
   gb.writeTo(pack);
+}
+
+/// Imports a Text-Fabric external feature module (`mod=` parity: one or more
+/// `.tf` `@node`/`@edge` files, optionally with its own `otype.tf` + `oslots.tf`
+/// defining additional node types) as a stand-off [GraphOverlay] (`.folio-layer`)
+/// anchored to [basePack] without mutating [basePack] or mixing licences.
+({Uint8List bytes, GraphOverlay overlay, List<String> warnings}) importTextFabricOverlay(
+  Map<String, String> files, {
+  required Pack basePack,
+  required PackInfo overlayInfo,
+  String? baseSha256,
+}) {
+  final warnings = <String>[];
+  final baseGraph = CorpusGraph.of(basePack);
+  final slotCount = baseGraph.slotCount;
+  final parsed = <String, TfFile>{};
+  Map<int, List<(int start, int end)>>? oslotsRanges;
+  for (final e in files.entries) {
+    final name = _featureBaseName(e.key);
+    if (name.isEmpty) continue;
+    if (name == 'oslots') {
+      oslotsRanges = _parseOslotsRanges(e.value);
+      continue;
+    }
+    parsed[name] = parseTfFile(name, e.value);
+  }
+
+  final builder = GraphOverlayBuilder(
+    info: overlayInfo,
+    baseId: basePack.info.id,
+    tokenCount: slotCount,
+    baseSha256: baseSha256,
+    slotType: baseGraph.slotType,
+  );
+  final gb = builder.graph;
+  final tfToBuilder = <int, int>{for (var s = 0; s < slotCount; s++) s + 1: s};
+
+  // Optional module-defined non-slot node types (`otype.tf` + `oslots.tf`).
+  final otype = parsed['otype'];
+  if (otype != null) {
+    if (otype.kind != TfFileKind.node) {
+      throw const FormatException('Text-Fabric corpus requires otype.tf (@node)');
+    }
+    if (oslotsRanges == null) {
+      throw const FormatException('Text-Fabric corpus requires oslots.tf (@edge)');
+    }
+    final nonSlotIds = [
+      for (final e in otype.nodeValues.entries)
+        if (e.key > slotCount) e.key,
+    ]..sort();
+    for (final tfNode in nonSlotIds) {
+      final type = otype.nodeValues[tfNode]!;
+      final ranges = oslotsRanges[tfNode];
+      if (ranges == null || ranges.isEmpty) {
+        warnings.add('Skipped overlay TF node $tfNode ($type) with empty oslots');
+        continue;
+      }
+      if (ranges.length == 1) {
+        final (ra, rb) = ranges.first;
+        final start = ra < 1 ? 0 : ra - 1;
+        final end = rb > slotCount ? slotCount : rb;
+        if (end <= start) {
+          warnings.add('Skipped overlay TF node $tfNode ($type) out of slot range');
+          continue;
+        }
+        tfToBuilder[tfNode] = gb.addContiguousNode(type, start, end);
+      } else {
+        final rawSlots = <int>[];
+        for (final (ra, rb) in ranges) {
+          final start = ra < 1 ? 0 : ra - 1;
+          final end = rb > slotCount ? slotCount : rb;
+          for (var s = start; s < end; s++) {
+            rawSlots.add(s);
+          }
+        }
+        if (rawSlots.isEmpty) {
+          warnings.add('Skipped overlay TF node $tfNode ($type) out of slot range');
+          continue;
+        }
+        tfToBuilder[tfNode] = gb.addNode(type, rawSlots);
+      }
+    }
+  }
+
+  for (final MapEntry(key: name, value: file) in parsed.entries) {
+    if (name == 'otype' || name == 'oslots' || name == 'otext') continue;
+    if (file.kind == TfFileKind.node) {
+      var skipped = 0;
+      for (final e in file.nodeValues.entries) {
+        final bId = tfToBuilder[e.key];
+        if (bId == null) {
+          skipped++;
+          continue;
+        }
+        if (file.isInt) {
+          final iv = int.tryParse(e.value);
+          if (iv != null) {
+            gb.setIntNodeFeature(name, bId, iv, description: file.description);
+            continue;
+          }
+        }
+        gb.setNodeFeature(name, bId, e.value, description: file.description);
+      }
+      if (skipped > 0) {
+        warnings.add('Feature "$name": skipped $skipped node(s) outside overlay node domain');
+      }
+    } else if (file.kind == TfFileKind.edge) {
+      var skipped = 0;
+      for (final e in file.edgeValues.entries) {
+        final from = tfToBuilder[e.key];
+        if (from == null) {
+          skipped += e.value.length;
+          continue;
+        }
+        for (final target in e.value) {
+          final to = tfToBuilder[target.to];
+          if (to == null) {
+            skipped++;
+            continue;
+          }
+          gb.addEdge(name, from, to, value: target.value, description: file.description);
+        }
+      }
+      if (skipped > 0) {
+        warnings.add('Edge "$name": skipped $skipped edge(s) outside overlay node domain');
+      }
+    }
+  }
+
+  final bytes = builder.build();
+  return (bytes: bytes, overlay: GraphOverlay.open(bytes), warnings: warnings);
 }
