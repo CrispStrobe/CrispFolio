@@ -1,6 +1,6 @@
 {
-  "revision": "fc692b677d9c3dbaaba62c9635485c661bb25562",
-  "parent": "c9f9fda8c91905e822dd54057ed633471d3d2431",
+  "revision": "917629c412e0796f39edfdb781c986ab0a79d47b",
+  "parent": "26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -331,6 +331,30 @@
       "bytes": 1891,
       "sha256": "7062390992b4fa4fd21d1965eeea20f2acab4c3397e58399eb3355d93902d547"
     },
+    "lexicons/b/freedict-deu-lat/COPYING": {
+      "bytes": 22459,
+      "sha256": "41a8f57655bae359bea4a7e99c7a2aed171687d3dfb49614214538ba6dcbe75b"
+    },
+    "lexicons/b/freedict-deu-lat/ChangeLog": {
+      "bytes": 138,
+      "sha256": "fccb808ae60e676c17f40e6333cbe8ef62d38d4455bdd74da4d0bf12d6f78f9d"
+    },
+    "lexicons/b/freedict-deu-lat/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-deu-lat/deu-lat.tei": {
+      "bytes": 6209389,
+      "sha256": "b7cd56460cebd37af4fc511f1f474aaa76679650efaa5981378de652acdcc073"
+    },
+    "lexicons/b/freedict-deu-lat/freedict-deu-lat-2026.12.07.src.tar.xz": {
+      "bytes": 699744,
+      "sha256": "92b7e52f40610eacdb57ca847e337f5f6a02a070d20e515a7d48dd7029c65775"
+    },
+    "lexicons/b/freedict-deu-lat/metadata.json": {
+      "bytes": 1869,
+      "sha256": "df88357e6e43d1057989a84e0e8a9107b8b579623b4fd565a4ee8397eb10964c"
+    },
     "lexicons/b/freedict-ell-deu/COPYING": {
       "bytes": 22459,
       "sha256": "41a8f57655bae359bea4a7e99c7a2aed171687d3dfb49614214538ba6dcbe75b"
@@ -402,6 +426,22 @@
     "lexicons/b/freedict-ell-lat/metadata.json": {
       "bytes": 1796,
       "sha256": "e1e666627129c260e6aba53713f4d5cc68afc4a927629106f4312e2a70f8c449"
+    },
+    "lexicons/b/freedict-eng-lat/COPYING": {
+      "bytes": 17982,
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad"
+    },
+    "lexicons/b/freedict-eng-lat/eng-lat.tei": {
+      "bytes": 1038913,
+      "sha256": "7d702736a2d79fecf2d135e4b604979173420dffe2c25b6bcc1182b74821cc94"
+    },
+    "lexicons/b/freedict-eng-lat/freedict-eng-lat-0.1.2.src.tar.xz": {
+      "bytes": 102636,
+      "sha256": "b0db480a3984c6fdd3919103bd851aea618bf5d49a861d6d68aa0940dac48bc8"
+    },
+    "lexicons/b/freedict-eng-lat/metadata.json": {
+      "bytes": 1504,
+      "sha256": "4a8c0622c51005141e1801405561d6cc151185337206b2c50d78d8e719e35468"
     },
     "lexicons/b/freedict-lat-deu/AUTHORS": {
       "bytes": 51,

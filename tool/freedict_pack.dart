@@ -203,6 +203,49 @@ const _specs = <String, _Spec>{
           'not Ancient Greek (grc).',
     ],
   ),
+  'deu-lat': _Spec(
+    id: 'freedict-deu-lat',
+    title: 'German–Latin FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 11,906 headwords',
+    language: 'de',
+    licence: 'CC-BY-SA-4.0',
+    attribution:
+        'German–Latin FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    pair: 'deu-lat',
+    version: '2026.12.07',
+    sha256: 'b7cd56460cebd37af4fc511f1f474aaa76679650efaa5981378de652acdcc073',
+    articles: 11906,
+    notes: [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'German (de) → Latin, generated from Wiktionary via DBnary; reverse direction '
+          'from the Latin→German target matrix.',
+    ],
+  ),
+  'eng-lat': _Spec(
+    id: 'freedict-eng-lat',
+    title: 'English–Latin FreeDict Dictionary',
+    author: 'FreeDict / Ergane project',
+    edition: 'FreeDict 0.1.2 · 3,026 headwords',
+    language: 'en',
+    licence: 'GPL-2.0-or-later',
+    attribution:
+        'English–Latin FreeDict Dictionary converted from the Ergane dictionaries and '
+        'maintained by FreeDict contributors, GPL-2.0-or-later. Copyright (C) 1999–2017 '
+        'authors in AUTHORS/ChangeLog; source and licence files mirrored.',
+    pair: 'eng-lat',
+    version: '0.1.2',
+    sha256: '7d702736a2d79fecf2d135e4b604979173420dffe2c25b6bcc1182b74821cc94',
+    articles: 3026,
+    notes: [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Small legacy Ergane/FreeDict English–Latin wordlist (3,026 headwords); '
+          'reverse direction from the Latin→English target matrix.',
+    ],
+  ),
 };
 
 void main(List<String> args) {

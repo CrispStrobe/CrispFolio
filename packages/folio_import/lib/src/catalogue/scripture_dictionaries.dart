@@ -10,7 +10,7 @@ const _qamusPacks =
 const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
 const _freeDictPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9f9fda8c91905e822dd54057ed633471d3d2431/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
 const _ingerslevPacks =
@@ -638,6 +638,59 @@ final _freeDictEllEng = CatalogueEntry.made(
   ),
   madeAt: _freeDictPacks,
   madeSha256: '63ecfe28e882e77e25fa2ab676135dac89f0bccda58b6f6cd1c24df1c6cc919d',
+);
+
+final _freeDictDeuLat = CatalogueEntry.made(
+  1.7,
+  () => PackInfo(
+    id: 'freedict-deu-lat',
+    title: 'German–Latin FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 11,906 headwords',
+    language: 'de',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'German–Latin FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    source: 'https://download.freedict.org/dictionaries/deu-lat/2026.12.07/',
+    revision:
+        '2026.12.07 · TEI SHA-256 b7cd56460cebd37af4fc511f1f474aaa76679650efaa5981378de652acdcc073',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'German (de) → Latin, generated from Wiktionary via DBnary; reverse direction from the Latin→German target matrix.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '4289db1911b29db4af0b57a8f748b0c5fd4b72ea6f2a5c536308f08fa3a2ca74',
+);
+
+final _freeDictEngLat = CatalogueEntry.made(
+  0.3,
+  () => PackInfo(
+    id: 'freedict-eng-lat',
+    title: 'English–Latin FreeDict Dictionary',
+    author: 'FreeDict / Ergane project',
+    edition: 'FreeDict 0.1.2 · 3,026 headwords',
+    language: 'en',
+    licence: Licence.parse('GPL-2.0-or-later'),
+    attribution:
+        'English–Latin FreeDict Dictionary converted from the Ergane dictionaries and '
+        'maintained by FreeDict contributors, GPL-2.0-or-later. Copyright (C) 1999–2017 '
+        'authors in AUTHORS/ChangeLog; source and licence files mirrored.',
+    source: 'https://download.freedict.org/dictionaries/eng-lat/0.1.2/',
+    revision:
+        '0.1.2 · TEI SHA-256 7d702736a2d79fecf2d135e4b604979173420dffe2c25b6bcc1182b74821cc94',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Small legacy Ergane/FreeDict English–Latin wordlist (3,026 headwords); reverse direction.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: 'c7811c204da3fe9a31c4186d2f0ae0ec97f7e8cfa6381dbc10b51fd2fd302812',
 );
 
 final _freeDictEllLat = CatalogueEntry.made(

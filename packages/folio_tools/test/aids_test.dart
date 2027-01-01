@@ -134,9 +134,12 @@ void main() {
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(
       ids(_info('de'), AidKind.dictionary),
-      containsAll(['wikt-de', 'odenet', 'gesenius-buhl-index-de']),
+      containsAll(['wikt-de', 'odenet', 'gesenius-buhl-index-de', 'freedict-deu-lat']),
     );
-    expect(ids(_info('en'), AidKind.dictionary), contains('horae-latinae'));
+    expect(
+      ids(_info('en'), AidKind.dictionary),
+      containsAll(['horae-latinae', 'freedict-eng-lat']),
+    );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa', 'dehkhoda-fa-en']);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);

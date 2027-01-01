@@ -440,6 +440,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictEllLat,
   _freeDictEllDeu,
   _freeDictEllEng,
+  _freeDictDeuLat,
+  _freeDictEngLat,
   _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
   _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
