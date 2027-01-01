@@ -133,7 +133,9 @@ def evaluate(records,cs,gp,rp):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('source','alibi','e5','minilm','cache','guard','rescue'):p.add_argument(k,type=Path)
-    p.add_argument('--threads',type=int,default=4);a=p.parse_args()
+    p.add_argument('--threads',type=int,default=4)
+    p.add_argument('--baseline-veto-audit',type=Path,metavar='PRIOR_RECEIPT',help='separate reject-only replay; require exact prior report before auditing')
+    a=p.parse_args()
     raw=a.guard.read_bytes();rr=a.rescue.read_bytes();guard=json.loads(raw);res=json.loads(rr)
     require(guard['stage']=='development' and res['stage']=='development' and res['guardSha256']==digest(raw) and guard['e5Pins']==MODEL_PINS and guard['minilmPins']==MINILM_PINS,'Wrong frozen receipts')
     gp=guard['selected']['neural'];rp=res['selected'];require(gp is not None and rp is not None,'No frozen policy')
@@ -143,7 +145,13 @@ def main():
     dev=all_views({w:load_leaves(a.alibi,w) for w in DEVELOPMENT});seen={norm(t) for g in dev.values() for chunk in g.values() for side in chunk for t in side[0]}
     cs=list(cases(records,plan,views,e5,seen))
     for c in cs:c['guard']=features(c,views,e5,mini,set());c['rescue']=rescue_features(c,views,e5,mini,gp)
-    print(json.dumps(dict(revision=REVISION,sourcePins={w:r['pins'] for w,r in records.items()},coverage={w:r['counts'] for w,r in records.items()},windowWidth=WIDTH,samplePeriod=PERIOD,guardSha256=digest(raw),rescueSha256=digest(rr),guardPolicy=gp,rescuePolicy=rp,originalPolicy=ORIGINAL,encodings=dict(e5=ea,minilm=ma,contextViewsShortened=short,overlengthE5Unique=len(overlong),overlengthRule='zero vectors in both E5 views; retain indices and explicit gold denominator; no truncation'),report=evaluate(records,cs,gp,rp),readerPromotion=False),indent=2))
+    result=dict(revision=REVISION,sourcePins={w:r['pins'] for w,r in records.items()},coverage={w:r['counts'] for w,r in records.items()},windowWidth=WIDTH,samplePeriod=PERIOD,guardSha256=digest(raw),rescueSha256=digest(rr),guardPolicy=gp,rescuePolicy=rp,originalPolicy=ORIGINAL,encodings=dict(e5=ea,minilm=ma,contextViewsShortened=short,overlengthE5Unique=len(overlong),overlengthRule='zero vectors in both E5 views; retain indices and explicit gold denominator; no truncation'),report=evaluate(records,cs,gp,rp),readerPromotion=False)
+    if a.baseline_veto_audit:
+        from benchmark_ces_baseline_veto import audit, verify_replay
+        prior=a.baseline_veto_audit.read_bytes()
+        verify_replay(result,json.loads(prior))
+        result=dict(priorReceiptSha256=digest(prior),revision=REVISION,sourcePins=result['sourcePins'],guardSha256=result['guardSha256'],rescueSha256=result['rescueSha256'],encodings=result['encodings'],audit=audit(records,cs,views,e5,mini),readerPromotion=False)
+    print(json.dumps(result,indent=2))
 
 
 if __name__=='__main__':main()
