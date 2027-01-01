@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Preparing continuous OCR…": "OCR-Fließtext wird vorbereitet…",
+  "Open continuous OCR (local copy)": "OCR-Fließtext öffnen (lokale Kopie)",
+  "Open original lines": "Originalzeilen öffnen",
   "Copy translation": "Übersetzung kopieren",
   "Copy word": "Wort kopieren",
   "Copy reading": "Lesart kopieren",

@@ -350,6 +350,7 @@ Future<void> showAbout(
   PackInfo info, {
   int? words,
   Pack? pack,
+  String? currentRef,
   void Function(String ref)? onOpenRef,
 }) {
   final shelf = ShelfScope.maybeRead(context);
@@ -499,6 +500,7 @@ Future<void> showAbout(
                       service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
                           ? shelf?.service
                           : null,
+                      initialRef: currentRef,
                       onOpenRef: onOpenRef == null
                           ? null
                           : (ref) {

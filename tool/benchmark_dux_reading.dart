@@ -1,0 +1,180 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/latin_reading.dart';
+
+Future<void> main(List<String> args) async {
+  final manifest =
+      jsonDecode(File('tool/dux_witnesses_published.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final cache = args.isEmpty ? Directory.systemTemp.createTempSync('dux-') : Directory(args.first);
+  final client = HttpClient()..autoUncompress = false;
+  try {
+    var count = 0;
+    for (final w in (manifest['witnesses'] as List<Object?>).cast<Map<String, dynamic>>()) {
+      if (w['kind'] != 'print') continue;
+      final path = w['pack_path'] as String;
+      final file = File('${cache.path}/$path');
+      if (!file.existsSync() && args.isEmpty) {
+        final uri = Uri.https(
+          'huggingface.co',
+          '/datasets/${manifest['dataset']}/resolve/${manifest['revision']}/$path',
+        );
+        final response = await (await client.getUrl(uri)).close();
+        if (response.statusCode != 200) throw HttpException('${response.statusCode} $path');
+        file.parent.createSync(recursive: true);
+        await response.pipe(file.openWrite());
+      }
+      final bytes = file.readAsBytesSync();
+      if (sha256.convert(bytes).toString() != w['pack_sha256']) throw StateError(path);
+      final pack = Pack.open(Uint8List.fromList(gzip.decode(bytes)));
+      final reading = compare(pack);
+      final output = Platform.environment['DUX_READING_OUTPUT'];
+      if (output != null) {
+        final file = File('$output/${reading.info.id}.folio');
+        file.createSync(recursive: true, exclusive: true);
+        file.writeAsBytesSync(reading.bytes);
+      }
+      count++;
+    }
+    if (count != 4) throw StateError('Expected four Dux prints');
+  } finally {
+    client.close();
+    if (args.isEmpty) cache.deleteSync(recursive: true);
+  }
+}
+
+Pack compare(Pack pack) {
+  final lines = List.generate(pack.passageCount, pack.passageText);
+  final reading = Pack.open(buildLatinReading(pack));
+  final links = reading.annotations.where((a) => a.type == 'source-line').toList();
+  final counts = <String, int>{};
+  final joined = <String>{};
+  if (links.length != lines.length) throw StateError('Lost lines');
+  for (final (i, a) in links.indexed) {
+    final kind = a.data['boundary']!;
+    final ref = a.data['ref']!;
+    if (ref != pack.refs[i]) throw StateError('Lost $ref');
+    counts.update(kind, (v) => v + 1, ifAbsent: () => 1);
+    if (kind != 'space' && kind != 'block') joined.add(ref);
+  }
+  // Replay every recorded decision and check the complete text of each block.
+  var block = -1;
+  var current = '';
+  for (final (i, a) in links.indexed) {
+    final kind = a.data['boundary'];
+    if (kind == 'block') {
+      if (block >= 0 && current != reading.passageText(block)) throw StateError('Block $block');
+      current = '';
+      block++;
+    } else if (kind == 'space') {
+      current += ' ';
+    } else if (a.data['removed'] case final mark?) {
+      if (!current.endsWith(mark)) throw StateError('Missing $mark');
+      current = current.substring(0, current.length - 1);
+    }
+    if (current.length.toString() != a.data['offset']) throw StateError('Bad offset $i');
+    current += lines[i].trim();
+  }
+  if (block + 1 != reading.passageCount || current != reading.passageText(block)) {
+    throw StateError('Last block');
+  }
+  final signs = lines.where((s) => RegExp(r'[¬⸗‐\u00ad-]$').hasMatch(s.trim())).length;
+  final id = pack.info.id;
+  print(
+    'RESULT $id ${lines.length} -> ${reading.passageCount} tokens=${pack.tokenCount} -> ${reading.tokenCount} signs=$signs $counts',
+  );
+  // A compact, text-free map can be distributed alongside the pinned pack.
+  final map = links.map((a) => a.data['boundary']![0]).join();
+  print('MAPHASH $id ${sha256.convert(utf8.encode(map))}');
+  for (var i = 0; i < map.length; i += 1000) {
+    final end = i + 1000 > map.length ? map.length : i + 1000;
+    print('MAP $id $i ${map.substring(i, end)}');
+  }
+  // Withhold every fifth line from frequency estimation. Internal words and
+  // spaces provide noisy proxy labels independent of our one-page check.
+  final evidence = LatinEvidence([
+    for (final (i, line) in lines.indexed)
+      if (i % 5 != 0) line,
+  ]);
+  var synthetic = 0, recovered = 0, marked = 0;
+  final clean = RegExp(r'^\p{Ll}{5,20}$', unicode: true);
+  var negatives = 0, merged = 0;
+  for (final (i, line) in lines.indexed) {
+    if (i % 5 != 0) continue;
+    final parts = line.split(' ');
+    for (var j = 1; j < parts.length - 2; j++) {
+      final word = parts[j];
+      if (clean.hasMatch(word)) {
+        final cut = word.length ~/ 2;
+        final left = word.substring(0, cut);
+        final right = word.substring(cut);
+        synthetic++;
+        if (evidence.decide(left, right) == LatinBoundary.inferred) recovered++;
+        if (evidence.decide('$left-', right) == LatinBoundary.hyphen) marked++;
+      }
+      negatives++;
+      if (evidence.decide(parts[j], parts[j + 1]) == LatinBoundary.inferred) merged++;
+    }
+  }
+  print('SPLITS $id unmarked=$recovered hyphen=$marked total=$synthetic');
+  print('CONTROL interior spaces merged=$merged/$negatives');
+  final scan = {
+    'bamberg': 214,
+    'munich': 216,
+    'regensburg': 218,
+    'paris': 222,
+  }[id.split('-').last]!;
+  final page = [
+    for (var i = 0; i < lines.length; i++)
+      if (RegExp('^$scan[a-z]*[.]').hasMatch(pack.refs[i])) i,
+  ];
+  // Regensburg starts at body line 2. Paris has 26 extra detections before the body.
+  final skip = scan == 222 ? 26 : 0;
+  final missing = scan == 218 ? 1 : 0;
+  if (page.length != 48 + skip - missing) throw StateError('Check alignment $scan');
+  {
+    // One-based body lines whose final word continues on the next line.
+    const expected = {
+      3,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      22,
+      23,
+      25,
+      26,
+      28,
+      30,
+      31,
+      32,
+      34,
+      35,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+    };
+    final predicted = {
+      for (var j = 1; j < page.length; j++)
+        if (j > skip && joined.contains(pack.refs[page[j]])) j - skip + missing,
+    };
+    print(
+      'CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}',
+    );
+  }
+  return reading;
+}
