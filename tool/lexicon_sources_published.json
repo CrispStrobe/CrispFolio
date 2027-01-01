@@ -1,6 +1,6 @@
 {
-  "revision": "a8e00031f20b32b3e025a56f9e4e2454498e4e0e",
-  "parent": "c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b",
+  "revision": "5dea02478c0e6de3979363cb6ec3456e1b5a3943",
+  "parent": "3de481dcc67dbd9b4d6534153045498ae99a81b6",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -582,6 +582,18 @@
     "lexicons/b/freedict-tur-eng/tur-eng.tei": {
       "bytes": 317831,
       "sha256": "a9cc5988fe83bdb25721696cd321b1fe70d72b7cfa472318419608050338e6f1"
+    },
+    "lexicons/b/latin-wordnet/latin-wordnet-en.xml.gz": {
+      "bytes": 18529746,
+      "sha256": "3f4255ef88a2d9058f09d80eb4c24d1a1051209a37a277474cf1c37cd2b0943a"
+    },
+    "lexicons/b/latin-wordnet/lwn2-data.tar.gz": {
+      "bytes": 6323069,
+      "sha256": "eaf63af0affe649bbe36ddb9cbda2444a5605f73e649c7914a6314b1173d75d5"
+    },
+    "lexicons/b/latin-wordnet/metadata.json": {
+      "bytes": 1382,
+      "sha256": "013d7e71ac03cfed23e1b88bc577895c182b7deb7010c014e7b04ef1248daef2"
     },
     "lexicons/b/qamus-ilc-pilot/metadata.json": {
       "bytes": 1953,
