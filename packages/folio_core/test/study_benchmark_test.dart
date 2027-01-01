@@ -229,6 +229,36 @@ void main() {
     expect(invalid.allPassed, isFalse);
     expect(invalid.failures.single.note, contains('no "pos"'));
     expect(invalid.failures.single.observed, -1);
+    expect(invalid.failures.single.statusCode, 'invalid_input');
+    expect(invalid.failuresJson(), contains('invalid_input'));
+
+    final zero = run({
+      'query_checks': [
+        {...check, 'query': 'nonexistent'},
+      ],
+    });
+    expect(zero.allPassed, isTrue);
+    expect(zero.assertions.single.statusCode, 'legitimate_zero');
+    expect(zero.toCsv(), contains('legitimate_zero'));
+    expect(zero.toMarkdown(), contains('legitimate_zero'));
+    expect(zero.toJson()['assertions'], [zero.assertions.single.toJson()]);
+    final mismatch = run({
+      'query_checks': [
+        {...check, 'query': 'nonexistent', 'expected_hits': 1},
+      ],
+    });
+    expect(mismatch.failures.single.statusCode, 'failed_comparison');
+    final unsupported = BenchmarkAssertion.equal(
+      'unsupported',
+      'corpus_query',
+      'reference',
+      'hit_count',
+      0,
+      0,
+      inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+    );
+    expect(unsupported.passed, isFalse);
+    expect(unsupported.toJson()['status'], 'unsupported_operation');
   });
 
   test('STUDY-09 v2 pins complete evidence before real evaluation', () {

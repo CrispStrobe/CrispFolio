@@ -741,7 +741,13 @@ StratifiedReuseReport evaluateStratifiedReuse(
 // Expected-vs-Observed Benchmark Assertions, Timings & Report
 // ---------------------------------------------------------------------------
 
-enum BenchmarkCaseStatus { passed, failedComparison, invalidInput, unsupported }
+enum BenchmarkCaseStatus {
+  passed,
+  legitimateZero,
+  failedComparison,
+  invalidInput,
+  unsupportedOperation,
+}
 
 /// One independently specified expected-vs-observed benchmark assertion.
 class BenchmarkAssertion {
@@ -762,7 +768,20 @@ class BenchmarkAssertion {
 
   final BenchmarkCaseStatus? inputStatus;
   BenchmarkCaseStatus get status =>
-      inputStatus ?? (passed ? BenchmarkCaseStatus.passed : BenchmarkCaseStatus.failedComparison);
+      inputStatus ??
+      (!passed
+          ? BenchmarkCaseStatus.failedComparison
+          : expected == 0 && observed == 0
+          ? BenchmarkCaseStatus.legitimateZero
+          : BenchmarkCaseStatus.passed);
+
+  String get statusCode => switch (status) {
+    BenchmarkCaseStatus.passed => 'passed',
+    BenchmarkCaseStatus.legitimateZero => 'legitimate_zero',
+    BenchmarkCaseStatus.failedComparison => 'failed_comparison',
+    BenchmarkCaseStatus.invalidInput => 'invalid_input',
+    BenchmarkCaseStatus.unsupportedOperation => 'unsupported_operation',
+  };
 
   final String caseId;
   final String category;
@@ -876,7 +895,7 @@ class BenchmarkAssertion {
     'delta': _round4(delta),
     'abs_tolerance': absTolerance,
     'passed': passed,
-    'status': status.name,
+    'status': statusCode,
     if (unit.isNotEmpty) 'unit': unit,
     if (stratum.isNotEmpty) 'stratum': stratum,
     if (note.isNotEmpty) 'note': note,
@@ -1000,7 +1019,7 @@ class StudyBenchmarkReport {
           a.passed.toString(),
           a.stratum,
           a.note,
-          a.status.name,
+          a.statusCode,
         ].map(_csvCell).join(','),
       );
     }
@@ -1036,7 +1055,7 @@ class StudyBenchmarkReport {
       b.writeln(
         '| `${a.caseId}` | ${a.referenceTool} | `${a.metric}` | '
         '${_round4(a.expected)} | ${_round4(a.observed)} | ${_round4(a.delta)} | '
-        '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.status.name} |',
+        '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.statusCode} |',
       );
     }
     if (reuseReport != null) {
@@ -1565,6 +1584,22 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       final query = Query.parse(q.query);
       query.checkLayers(pack);
       hits = query.run(pack);
+    } on UnsupportedError catch (e) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: q.caseId,
+          category: 'corpus_query',
+          referenceTool: q.referenceTool,
+          metric: 'hit_count',
+          expected: q.expectedHits.toDouble(),
+          observed: -1,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+          stratum: q.stratum,
+          note: 'Unsupported query operation: ${e.message}',
+        ),
+      );
+      continue;
     } on FormatException catch (e) {
       assertions.add(
         BenchmarkAssertion(

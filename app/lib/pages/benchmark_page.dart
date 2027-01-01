@@ -285,7 +285,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                                       ),
                                     ),
                                     Text(
-                                      '${a.status.name} · ${a.metric}: expected ${a.expected.toStringAsFixed(3)} · '
+                                      '${a.statusCode} · ${a.metric}: expected ${a.expected.toStringAsFixed(3)} · '
                                       'observed ${a.observed.toStringAsFixed(3)} '
                                       '(Δ ${a.delta.toStringAsFixed(3)})'
                                       '${a.note.isEmpty ? '' : ' — ${a.note}'}',
