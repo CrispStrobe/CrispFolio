@@ -81,4 +81,4 @@ for key in sorted(links):
         values = [json.dumps(v, ensure_ascii=False).replace('$', r'\$') for v in record]
         print('    (' + ', '.join(values) + '),')
     print('  ],')
-print('}')
+print('};')
