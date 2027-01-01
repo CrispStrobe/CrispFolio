@@ -42,7 +42,7 @@ const _doederleinFrPacks =
 const _latinWordnetPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
 const _strongsGreekPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3b56e8c79e91deccfacc1f45e48b1f78594e13d6/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5a5a4075bf0ec298d38c802696fdcb8658fac823/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -557,7 +557,7 @@ final _geseniusHebrewEn = CatalogueEntry.made(
 );
 
 final _strongsGreek = CatalogueEntry.made(
-  0.7,
+  1.5,
   () => PackInfo(
     id: 'strongs-greek',
     title: 'Strong’s Greek Dictionary',
@@ -582,7 +582,7 @@ final _strongsGreek = CatalogueEntry.made(
     ],
   ),
   madeAt: _strongsGreekPacks,
-  madeSha256: '8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86',
+  madeSha256: '662e4faba7a5d9887d39e660160223a2971ba1ee49e1a4b3741d1971f318f5a4',
 );
 
 final _fuerstEn = CatalogueEntry.made(

@@ -14,6 +14,8 @@ Completed plan items and lanes, newest first.
   - Extended explicit lexical-record emission to Strong’s Hebrew (`importHebrewStrong`), Abbott-Smith, Thayer, Autenrieth and Sophocles importers, with shared `addLexicalAnnotation` helper; existing packs still gain conservative fallback extraction where no annotation was written.
   - Extended explicit records to Lane (`importLane`), Lisān (`importLisanOpenIti`) and NEUU Bible dictionaries (`_BibleArticles`), splitting source paragraphs/definitions into ordered senses. Added `lexicalFormsForLemma` so dictionary entries can show forms from installed form/inflection tables in `lexical.forms` (and the GUI Forms section).
   - Extended explicit records to STEPBible lexicons (`importStepLexicon`), old Open Scriptures BDB (`importBdb`), Whitaker’s WORDS (`importWordsLexicon`), Arabic ChainBank, Arabic WordNet and Arabic verb-table importers. Updated the WORDS annotation test for the new lexical annotation.
+  - Rebuilt and published **Strong’s Greek** (`strongs-greek`) pack with explicit lexical records: `packs/strongs-greek.folio.gz` is now 1,539,635 bytes, SHA-256 `662e4fab…`, pinned at HF `5a5a4075bf0ec298d38c802696fdcb8658fac823`; catalogue/audit pins updated.
+
 
 
 

@@ -1421,10 +1421,10 @@
       "hf_derived": [
         "lexicons/a/strongs-greek/strongs-greek.xml"
       ],
-      "pack_revision": "3b56e8c79e91deccfacc1f45e48b1f78594e13d6",
+      "pack_revision": "5a5a4075bf0ec298d38c802696fdcb8658fac823",
       "pack_path": "packs/strongs-greek.folio.gz",
-      "pack_bytes": 743539,
-      "pack_sha256": "8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86",
+      "pack_bytes": 1539635,
+      "pack_sha256": "662e4faba7a5d9887d39e660160223a2971ba1ee49e1a4b3741d1971f318f5a4",
       "catalogue_id": "strongs-greek",
       "articles": 5624
     },
