@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _spaces = RegExp(r'\s+');
@@ -27,8 +28,12 @@ ImportResult importRammingerJsonl(String source, PackInfo info) {
     if (id.isEmpty || head.isEmpty || senses is! List || senses.isEmpty) {
       throw FormatException('Invalid Ramminger entry: $id');
     }
+    final rawPos = _line(raw['pos'] as String? ?? '');
+    final pos = normalizeLexiconPos(rawPos);
     final body = <String>[];
+    final lexicalSenses = <LexicalSenseRecord>[];
     String? gloss;
+    var order = 0;
     for (final (i, rawSense) in senses.indexed) {
       if (rawSense is! Map<String, Object?>) {
         throw FormatException('Invalid Ramminger entry: $id');
@@ -46,22 +51,41 @@ ImportResult importRammingerJsonl(String source, PackInfo info) {
         '${i + 1}. $definition'
         '${citations.isEmpty ? '' : ' [${citations.join('; ')}]'}',
       );
+      final examples = <String>[];
       final attestations = rawSense['attestations'];
       if (attestations is List) {
         for (final a in attestations) {
-          if (a is String && a.trim().isNotEmpty) body.add('· ${_line(a)}');
+          if (a is String && a.trim().isNotEmpty) {
+            final cleanAtt = _line(a);
+            body.add('· $cleanAtt');
+            examples.add(cleanAtt);
+          }
         }
       }
+      order++;
+      lexicalSenses.add(
+        LexicalSenseRecord(
+          id: '$id.s$order',
+          order: order,
+          definition: definition,
+          labels: [if (label.isNotEmpty && label != definition) label, ...citations],
+          examples: examples,
+        ),
+      );
     }
     if (body.isEmpty) throw FormatException('Invalid Ramminger entry: $id');
-    pack.passage(id);
-    pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head, 'gloss': ?gloss}),
-    );
+    final start = pack.tokenCount;
+    final ref = pack.passage(id);
+    pack.annotations.add(Annotation('head', start, start, {'text': head, 'gloss': ?gloss}));
     pack.token(
       head,
       after: '\n',
-      layers: {'lemma': head, 'gloss': ?gloss, 'senses': '${senses.length}'},
+      layers: {
+        'lemma': head,
+        if (pos.isNotEmpty) 'pos': pos,
+        'gloss': ?gloss,
+        'senses': '${senses.length}',
+      },
     );
     for (final text in body) {
       for (final m in _words.allMatches(text)) {
@@ -69,6 +93,14 @@ ImportResult importRammingerJsonl(String source, PackInfo info) {
       }
       pack.append('\n');
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawPos.isNotEmpty ? rawPos : null),
+      senses: lexicalSenses,
+    );
     count++;
   }
   if (count == 0) throw const FormatException('Invalid Ramminger file');
