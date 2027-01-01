@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt OCR candidate packs with unified structured lexical records (HF `4a7585ad42452204f2f6668f675c083b25b489ab`).**
+  - Regenerated and published five OCR packs through the corrected unified TEI/structured lexical pipeline: `sen-fa-en` (1,902,020 bytes, SHA-256 `fafc3a34…`), `smith-hall-en-la` (7,695,557 bytes, `76503e0d…`), `wahrmund-ar-de` (11,717,519 bytes, `b47853b7…`), `redhouse-ota-en` (26,350,440 bytes, `9c96cf08…`) and `forcellini-1828` (44,637,142 bytes, `2537681f…`).
+  - Updated catalogue pins/sizes/`madeSha256` values and `tool/lexicon_sources_audit.json`; verified index read-back against the published hashes.
+
 - **Independent Corpus Validation Foundations (`STUDY-09`–`STUDY-11`) — Core, CLI, MCP & Flutter Reader (PR #439 + CI audit fixes).**
   - **`STUDY-09` (Pinned Evidence Manifests):** Added `schema_version: 2` validation (preserving v1 replay) with full SHA-256 `pack_sha256` / `model_sha256` digests, licences, preprocessing, thresholds, `case_splits`, `reference_outputs`, actual-text split audits, gated `realEvaluation`, and explicit `BenchmarkCaseStatus` (`passed`, `zeroResult`, `failedComparison`, `invalidInput`, `unsupportedOperation`) in [`study_benchmark.dart`](../packages/folio_core/lib/src/study_benchmark.dart) and [`benchmark_page.dart`](../app/lib/pages/benchmark_page.dart).
   - **`STUDY-10` (Grammar Alignment & Denominators):** Extended [`conllu.dart`](../packages/folio_core/lib/src/conllu.dart) and `folio eval-ud --alignment=pretokenized|raw_text` ([`dh_commands.dart`](../packages/folio_tools/lib/src/commands/dh_commands.dart)) to reject truncated/reordered/substituted pretokenized inputs with first-mismatch coordinates, separate raw-text tokenization/sentence coverage from annotation accuracy, and report per-metric denominators and morphology F1 with unavailable metrics marked `null`.

@@ -14,13 +14,13 @@ const _freeDictPacks =
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _senPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/74276c493e7ed7b627622f65de3c489646977eab/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _redhousePacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _wahrmundPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/974cba0a3b8d1774f137d644032c31cfdac6d35c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _rbtHebrewPacks =
@@ -32,9 +32,9 @@ const _bdbUnabridgedPacks =
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _smithHallPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _forcellini1828Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/db753dd211791d4b714b9a3522a3a5955360b4e0/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _doederleinFrPacks =
@@ -269,7 +269,7 @@ final _sophocles = _scriptureDictionary(
 );
 
 final _smithHallEnLa = CatalogueEntry.made(
-  2.6,
+  7.7,
   () => PackInfo(
     id: 'smith-hall-en-la',
     title: 'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)',
@@ -292,11 +292,11 @@ final _smithHallEnLa = CatalogueEntry.made(
     ],
   ),
   madeAt: _smithHallPacks,
-  madeSha256: 'e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7',
+  madeSha256: '76503e0d52c4d71966cd981ad65bc9fe5f24758804858c71c2e251c0129842e3',
 );
 
 final _forcellini1828 = CatalogueEntry.made(
-  14.0,
+  44.6,
   () => PackInfo(
     id: 'forcellini-1828',
     title: 'Forcellini Totius Latinitatis Lexicon (OCR, needs review)',
@@ -322,7 +322,7 @@ final _forcellini1828 = CatalogueEntry.made(
     ],
   ),
   madeAt: _forcellini1828Packs,
-  madeSha256: 'dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e',
+  madeSha256: '2537681f7a153574892f966c5016444fc4f3387d3daa1bd897ca2428aa9bea0f',
 );
 
 final _horaeLatinae = CatalogueEntry.made(
@@ -658,7 +658,7 @@ final _ingerslevDe = CatalogueEntry.made(
 );
 
 final _redhouseOtaEn = CatalogueEntry.made(
-  9.4,
+  26.4,
   () => PackInfo(
     id: 'redhouse-ota-en',
     title: 'Redhouse Turkish and English Lexicon (OCR, needs review)',
@@ -684,11 +684,11 @@ final _redhouseOtaEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _redhousePacks,
-  madeSha256: '5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945',
+  madeSha256: '9c96cf084b5248df4413d560534616e8d634ee4fed1b7a356b2e99b3952048a3',
 );
 
 final _wahrmundArDe = CatalogueEntry.made(
-  4.2,
+  11.7,
   () => PackInfo(
     id: 'wahrmund-ar-de',
     title: 'Wahrmund Arabic–German Dictionary (OCR, needs review)',
@@ -714,11 +714,11 @@ final _wahrmundArDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _wahrmundPacks,
-  madeSha256: '88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d',
+  madeSha256: 'b47853b780b38b75691d1260f5f36f493a4f88d8d9d969a5b1a78b36edfce7b6',
 );
 
 final _senFaEn = CatalogueEntry.made(
-  0.8,
+  1.9,
   () => PackInfo(
     id: 'sen-fa-en',
     title: 'Sen Persian–English Dictionary (OCR, needs review)',
@@ -742,7 +742,7 @@ final _senFaEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _senPacks,
-  madeSha256: '6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245',
+  madeSha256: 'fafc3a34448d2d46945873e0c8249d85ac60906bcb706490e35abe52011ae625',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(
