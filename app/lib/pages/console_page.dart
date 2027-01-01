@@ -10,6 +10,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
+import 'hypotheses_page.dart';
 import 'reader_page.dart';
 
 /// Interactive CrispFolio Workbench Scripting Console & Pipeline Notebook (DH-37).
@@ -274,6 +275,16 @@ class _ConsolePageState extends State<ConsolePage> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          if (widget.pack case final p?)
+            IconButton(
+              key: const ValueKey('console-hypotheses-btn'),
+              tooltip: 'Suggest research hypotheses',
+              icon: const Icon(Icons.lightbulb_outline),
+              onPressed: () => unawaited(
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => HypothesesPage(pack: p))),
+              ),
+            ),
           IconButton(
             key: const ValueKey('console-notebook-toggle'),
             tooltip: _notebookMode ? 'Switch to Console mode' : 'Switch to Research Notebook mode',

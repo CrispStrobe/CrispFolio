@@ -30,6 +30,7 @@ final List<Command> _dhCommands = [
   _adjudicateCommand,
   _notebookCommand,
   _intertextNetworkCommand,
+  _hypothesesCommand,
 ];
 
 const _sketchCommand = Command(
@@ -3663,6 +3664,165 @@ String _showIntertextNetwork(Json r) {
   for (final u in _list(r, 'unmatched_bridges').take(5)) {
     lines.add(
       '  [unmatched] ${u['source_id']} ${u['source_ref']} -> ${u['cited_target']} (${u['reason']})',
+    );
+  }
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Assisted Discovery & Research Hypotheses (STUDY-07)
+// ---------------------------------------------------------------------------
+
+const _hypothesesCommand = Command(
+  'hypotheses',
+  'suggest_research_hypotheses',
+  'Rank unusual constructions, diachronic shifts, and possible literary allusions against an '
+      'explicit reference corpus with effect sizes, 95% confidence intervals, Benjamini-Hochberg '
+      'FDR & Bonferroni multiple-testing controls, alternative explanations, corpus-permission-checked '
+      'optional model assistance, strict human-review gating, and Precision@K budget evaluation.',
+  [
+    Param('text', 'Target text ID(s), all, or scope:<name>', required: true),
+    Param(
+      'reference',
+      'Explicit reference corpus text ID(s), all, or scope:<name>',
+      required: true,
+    ),
+    Param('kinds', 'Comma-separated kinds: all, construction, shift, or allusion', fallback: 'all'),
+    Param('fdr_alpha', 'Benjamini-Hochberg FDR threshold (0..1)', fallback: '0.05'),
+    Param('budget', 'Maximum ranked suggestions to return (1..100)', type: 'integer', fallback: 20),
+    Param('bin_years', 'Diachronic bin width in years (1..1000)', type: 'integer', fallback: 100),
+    Param('common_source', 'Optional comma-separated canonical anchor IDs'),
+    Param(
+      'assistant_model',
+      'Optional AI assistant model version string (subject to fail-closed corpus permission checks)',
+    ),
+    Param(
+      'gold_keys',
+      'Optional comma- or newline-separated unseen gold hypothesis keys for Precision@K evaluation (@file supported)',
+      table: true,
+    ),
+    Param('format', 'Output format: text, json, markdown, or csv', fallback: 'text'),
+  ],
+  _hypotheses,
+  _showHypotheses,
+);
+
+Future<Json> _hypotheses(Library library, Json a) async {
+  final targets = await _resolveTextPacks(library, a['text'] as String);
+  final references = await _resolveTextPacks(library, a['reference'] as String);
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'markdown', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, markdown, or csv');
+  }
+  final fdrAlpha = double.tryParse((a['fdr_alpha'] as String).trim());
+  if (fdrAlpha == null || fdrAlpha <= 0 || fdrAlpha > 1) {
+    throw UserError('fdr_alpha must be between 0 and 1');
+  }
+  final budget = (a['budget'] as int).clamp(1, 100);
+  final binYears = (a['bin_years'] as int).clamp(1, 1000);
+
+  final rawKinds = (a['kinds'] as String).trim().toLowerCase();
+  var incConstructions = true;
+  var incShifts = true;
+  var incAllusions = true;
+  if (rawKinds.isNotEmpty && rawKinds != 'all') {
+    incConstructions = false;
+    incShifts = false;
+    incAllusions = false;
+    for (final part in rawKinds.split(',')) {
+      final k = part.trim();
+      if (k.isEmpty) continue;
+      if (k == 'construction' || k == 'unusualconstruction') {
+        incConstructions = true;
+      } else if (k == 'shift' || k == 'diachronicshift') {
+        incShifts = true;
+      } else if (k == 'allusion' || k == 'possibleallusion') {
+        incAllusions = true;
+      } else {
+        throw UserError('Unknown kind "$part": use all, construction, shift, or allusion');
+      }
+    }
+  }
+
+  final commonSources = {
+    for (final s in ((a['common_source'] as String?) ?? '').split(','))
+      if (s.trim().isNotEmpty) s.trim(),
+  };
+  final modelVer = (a['assistant_model'] as String?)?.trim();
+
+  final report = suggestResearchHypotheses(
+    targets,
+    references,
+    maxSuggestions: budget,
+    fdrAlpha: fdrAlpha,
+    binYears: binYears,
+    includeConstructions: incConstructions,
+    includeShifts: incShifts,
+    includeAllusions: incAllusions,
+    commonSourceIds: commonSources,
+    assistantModelVersion: modelVer != null && modelVer.isNotEmpty ? modelVer : null,
+  );
+
+  HypothesisBudgetEval? budgetEval;
+  final rawGold = (a['gold_keys'] as String?)?.trim() ?? '';
+  if (rawGold.isNotEmpty) {
+    final keys = {
+      for (final token in rawGold.split(RegExp(r'[\n,]')))
+        if (token.trim().isNotEmpty) token.trim(),
+    };
+    if (keys.isNotEmpty) {
+      budgetEval = evaluateHypothesesAtBudget(
+        report.hypotheses,
+        keys,
+        budgets: [5, 10, budget].toSet().toList()..sort(),
+      );
+    }
+  }
+
+  final output = switch (format) {
+    'markdown' =>
+      budgetEval == null
+          ? report.toMarkdown()
+          : '${report.toMarkdown()}\n${budgetEval.toMarkdown()}',
+    'csv' => report.toCsv(),
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...report.toJson(),
+    if (budgetEval != null) 'budget_evaluation': budgetEval.toJson(),
+    'output': ?output,
+    'sources': [
+      for (final p in {...targets, ...references}) _source(p.info),
+    ],
+  };
+}
+
+String _showHypotheses(Json r) {
+  if (r['output'] case final String out) return out;
+  final lines = <String>[
+    'Research Hypotheses [unreviewed — human review required]: '
+        '${_list(r, 'hypotheses').length} shown / ${r['total_tests_run']} tested '
+        '(${r['fdr_significant_count']} pass BH-FDR α=${r['fdr_alpha']})',
+  ];
+  if (r['model_assistance'] case final Map<Object?, Object?> ai) {
+    lines.add(
+      ai['permitted'] == true
+          ? '  Model assistance (${ai['model_version']}): permitted — ${ai['disclaimer']}'
+          : '  Model assistance (${ai['model_version']}): BLOCKED — ${ai['blocked_reason']}',
+    );
+  }
+  for (final h in _list(r, 'hypotheses').take(10)) {
+    final alts = (h['alternative_explanations'] as List?) ?? const [];
+    lines.add(
+      '  [${h['kind']}] ${h['title']} · ${h['effect_metric']}=${h['effect_size']} · '
+      'p=${h['p_value']} · q=${h['fdr_q_value']}${h['passes_fdr'] == true ? '*' : ''} '
+      '(alt: ${alts.isNotEmpty ? alts.first : 'none'})',
+    );
+  }
+  if (r['budget_evaluation'] case final Map<Object?, Object?> ev) {
+    lines.add(
+      '  Unseen-work MAP=${ev['map']} (${(ev['matched_keys'] as List?)?.length ?? 0}/${ev['gold_count']} matched)',
     );
   }
   return lines.join('\n');

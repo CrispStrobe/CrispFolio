@@ -1425,6 +1425,7 @@ void main() {
       },
       'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
       'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
+      'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

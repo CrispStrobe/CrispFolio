@@ -438,6 +438,34 @@ folio notebook --action=subcorpus --text=vul,aug,thom --notebook=@study.folio --
 
 In the Reader App, open **Workbench Console** (`</>`) and tap the **Research Notebook** icon in the toolbar to compose ordered narrative, command, and private-note cells, tap **Replay All** to re-execute every command cell with recorded history, and copy sanitized **Public Markdown**, **`.folio` Script**, or **Public Bundle JSON** in one tap (with private notes and restricted texts automatically withheld).
 
+### Assisted Discovery & Research Hypotheses (`folio hypotheses`)
+Surface candidate unusual constructions, diachronic shifts, and possible literary allusions by comparing target texts against an **explicit reference corpus**, with statistical multiple-testing controls, alternative explanations, and a strict human-review gate:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Target text ID(s), `all`, or `scope:<name>` |
+| `--reference` *(required)* | — | Explicit reference corpus text ID(s), `all`, or `scope:<name>` |
+| `--kinds` | `all` | Comma-separated suggestion kinds: `all`, `construction`, `shift`, `allusion` |
+| `--fdr_alpha` | `0.05` | Benjamini–Hochberg FDR threshold (`0`–`1`; Bonferroni $p$ is also reported) |
+| `--budget` | `20` | Maximum ranked suggestions to return (`1`–`100`) |
+| `--bin_years` | `100` | Chronological bin width in years for diachronic shift checks |
+| `--common_source` | *(none)* | Optional comma-separated canonical anchor IDs flagged in allusion counter-hypotheses |
+| `--assistant_model` | *(none)* | Optional model version tag for permission-checked verification prompts (automatically blocked fail-closed on NC, ND, no-AI, or private/restricted editions) |
+| `--gold_keys` | *(none)* | Optional unseen gold hypothesis keys (`@file` supported) to compute Precision@K, Recall@K, FDR@K, and MAP at fixed human review budgets |
+| `--format` | `text` | `text`, `json`, `markdown`, or `csv` |
+
+> **Human review required:** Every generated item is labeled `unreviewedSuggestion` and is never promoted automatically to a scholarly attribution. Always inspect the linked primary-source passages and alternative explanations (dispersion skew, chronological gaps, provisional OCR, or shared common sources) before confirming a hypothesis.
+
+```sh
+# Rank unusual constructions, chronological shifts, and possible allusions with BH-FDR control
+folio hypotheses schol_treatise --reference=scope:patristics --fdr_alpha=0.05 --budget=20 --format=markdown > hypotheses.md
+
+# Evaluate Precision@K and MAP on held-out unseen gold keys
+folio hypotheses schol_treatise --reference=scope:patristics --gold_keys=@unseen_gold.txt --format=json
+```
+
+In the Reader App, tap the **Suggest research hypotheses** lightbulb icon in **Workbench Console** (`</>`) to pick an explicit reference corpus, inspect effect sizes, 95% confidence intervals, BH-FDR $q$-values, and alternative explanations, jump straight into the **Reader** for any cited passage, manually **Confirm / Defer / Reject** suggestions, and copy Markdown or CSV reports.
+
 ---
 
 ## 7. Local R / Python Data Bridge, Zenodo Methods Appendix & Visual Brushing (`folio serve-data`, `folio appendix`)

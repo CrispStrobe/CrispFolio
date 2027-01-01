@@ -7,6 +7,7 @@ import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/console_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/family_page.dart';
+import 'package:crispfolio/pages/hypotheses_page.dart';
 import 'package:crispfolio/pages/reuse_page.dart';
 import 'package:crispfolio/pages/statistics_page.dart';
 import 'package:crispfolio/pages/word_sketch_page.dart';
@@ -1281,6 +1282,61 @@ void main() {
       expect(find.textContaining('lost_work:4.2'), findsWidgets);
       expect(find.byKey(const ValueKey('network-copy-csv-btn')), findsOneWidget);
       expect(find.byKey(const ValueKey('network-copy-graphml-btn')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'STUDY-07: HypothesesPage shows human-review banner, BH-FDR stats, alternative explanations & manual triage',
+    (tester) async {
+      PackBuilder mk(String id, String edition, String text) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        b.passage('1.1');
+        final ws = text.split(' ');
+        for (var i = 0; i < ws.length; i++) {
+          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+        }
+        return b;
+      }
+
+      final shelf = await shelfWith([
+        ImportResult(
+          mk(
+            'h_target',
+            '1320',
+            'ratio ratio ratio ratio ratio intellectus gratia fides spiritus caritas pax',
+          ),
+        ),
+        ImportResult(
+          mk(
+            'h_ref',
+            '410',
+            'deus deus deus deus gratia fides spiritus caritas pax bellum gladius',
+          ),
+        ),
+      ]);
+      final pack = await shelf.open('h_target');
+      await _pumpPage(tester, shelf, HypothesesPage(pack: pack));
+
+      expect(find.byKey(const ValueKey('hypotheses-review-banner')), findsOneWidget);
+      expect(find.textContaining('Suggestions only — human review required'), findsOneWidget);
+      expect(find.textContaining('pass BH-FDR'), findsOneWidget);
+      expect(find.textContaining('Alternative explanations:'), findsWidgets);
+      expect(find.text('unreviewedSuggestion'), findsWidgets);
+
+      await tester.tap(find.text('Confirm').first);
+      await tester.pumpAndSettle();
+      expect(find.text('confirmedByHuman'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );

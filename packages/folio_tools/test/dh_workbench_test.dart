@@ -1257,4 +1257,78 @@ $r | select tier,score,aligned_tokens | csv
       expect(csvText, isNot(contains(',lexical,')));
     },
   );
+
+  test(
+    'STUDY-07: folio hypotheses ranks suggestions with BH-FDR, blocks restricted AI assistance & evaluates Precision@K',
+    () async {
+      Pack mk(String id, String text, {String? edition, String licence = 'CC0-1.0'}) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse(licence),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        b.passage('1.1');
+        final ws = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+        for (var i = 0; i < ws.length; i++) {
+          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+        }
+        return Pack.open(b.build());
+      }
+
+      final lib = MemoryLibrary([
+        mk(
+          'schol',
+          'ratio ratio ratio ratio ratio intellectus gratia fides spiritus caritas pax',
+          edition: '1320',
+        ),
+        mk(
+          'patr',
+          'deus deus deus deus gratia fides spiritus caritas pax bellum gladius',
+          edition: '410',
+        ),
+        mk('nc_ref', 'deus deus deus pax bellum gladius', edition: '450', licence: 'CC-BY-NC-4.0'),
+      ]);
+
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{};
+        for (final p in c.params) {
+          if (args.containsKey(p.name)) {
+            filled[p.name] = args[p.name];
+          } else if (p.fallback != null) {
+            filled[p.name] = p.fallback;
+          }
+        }
+        return c.call(lib, filled);
+      }
+
+      final res = await run('hypotheses', {
+        'text': 'schol',
+        'reference': 'patr',
+        'fdr_alpha': '0.10',
+        'assistant_model': 'audit-v1',
+        'gold_keys': 'construction:auto:ratio',
+        'format': 'markdown',
+      });
+      expect(res['human_review_required'], isTrue);
+      expect((res['model_assistance'] as Map<Object?, Object?>)['permitted'], isTrue);
+      expect((res['budget_evaluation'] as Map<Object?, Object?>)['map'] as num, greaterThan(0));
+      expect(res['output'] as String, contains('Human Review Required'));
+      expect(res['output'] as String, contains('Hypothesis Review-Budget Evaluation'));
+
+      // Fail-closed on restricted NC reference pack
+      final blocked = await run('hypotheses', {
+        'text': 'schol',
+        'reference': 'nc_ref',
+        'assistant_model': 'audit-v1',
+      });
+      expect((blocked['model_assistance'] as Map<Object?, Object?>)['permitted'], isFalse);
+    },
+  );
 }
