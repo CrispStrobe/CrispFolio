@@ -89,12 +89,23 @@ def resize_layout(layout, reduced_size, original_size):
     return dataclasses.replace(layout, lines=lines, regions=regions)
 
 
-def repair_kraken_layout(segment, image):
+def layout_geometry_error(error):
+    from shapely.errors import GEOSException
+
+    return isinstance(error, GEOSException) or str(error).startswith((
+        'Invalid bounding polygon computed:',
+        'Multi-part geometries do not provide a coordinate sequence',
+        'Sub-geometries may have coordinate sequences, but multi-part geometries do not',
+    ))
+
+
+def repair_kraken_layout(segment, image, *, allow_baseline_envelopes=False):
     from kraken.lib import segmentation
     from shapely import make_valid
     from shapely.errors import GEOSException
 
     union = segmentation.unary_union
+    extract_patch = segmentation._extract_patch
     repairs = 0
 
     def checked_union(shapes):
@@ -110,12 +121,40 @@ def repair_kraken_layout(segment, image):
             repairs += 1
             return fixed
 
+    def checked_patch(env_up, env_bottom, baseline, offset_baseline, end_points,
+                      direction, topline, offset, features, bounds):
+        nonlocal repairs
+        try:
+            return extract_patch(env_up, env_bottom, baseline, offset_baseline, end_points,
+                                 direction, topline, offset, features, bounds)
+        except Exception as error:
+            if not layout_geometry_error(error):
+                raise
+            import numpy as np
+            from shapely.geometry import LineString, box
+
+            # Use a narrow strip along the detected baseline. Keep the line in
+            # its original order, and leave this approximate crop for review.
+            clearance = np.median(np.linalg.norm(env_up - env_bottom, axis=1))
+            half_height = float(np.clip(clearance / 4, 3, 12))
+            shift = 0 if topline is None else (-0.6 if topline else 0.6) * half_height
+            center = baseline + np.array((direction[1], -direction[0])) * shift
+            strip = LineString(center).buffer(half_height, cap_style='flat')
+            strip = strip.intersection(box(0, 0, *bounds))
+            if strip.geom_type != 'Polygon' or strip.is_empty:
+                raise
+            repairs += 1
+            return np.rint(np.asarray(strip.exterior.coords)).astype(int)
+
     # This worker performs layout sequentially. Limit the Kraken hook to one call.
     segmentation.unary_union = checked_union
+    if allow_baseline_envelopes:
+        segmentation._extract_patch = checked_patch
     try:
         return segment(image), repairs
     finally:
         segmentation.unary_union = union
+        segmentation._extract_patch = extract_patch
 
 
 class Kraken:
@@ -183,24 +222,28 @@ class Kraken:
                 try:
                     layout = self.segment(derivative)
                 except Exception as error:
-                    invalid_geometry = isinstance(error, GEOSException) or str(error).startswith(
-                        'Invalid bounding polygon computed:',
-                    )
-                    if not invalid_geometry:
+                    if not layout_geometry_error(error):
                         raise
-                    if factor == 1 and isinstance(error, GEOSException):
+                    if isinstance(error, GEOSException):
                         try:
-                            layout, repairs = repair_kraken_layout(self.segment, im)
-                        except GEOSException:
-                            pass
+                            layout, repairs = repair_kraken_layout(self.segment, derivative)
+                        except Exception as retry_error:
+                            if not layout_geometry_error(retry_error):
+                                raise
                         else:
                             if layout.lines and repairs:
                                 geometry_repairs = repairs
                                 print(f'{filename}: repaired {repairs} line envelopes', flush=True)
-                                break
-                    if factor == factors[-1]:
-                        raise
-                    continue
+                    if not geometry_repairs:
+                        if factor != factors[-1]:
+                            continue
+                        layout, geometry_repairs = repair_kraken_layout(
+                            self.segment, derivative, allow_baseline_envelopes=True,
+                        )
+                        if not geometry_repairs:
+                            raise
+                        print(f'{filename}: recovered {geometry_repairs} line envelopes for review',
+                              flush=True)
                 if layout.lines and factor != 1:
                     layout = resize_layout(layout, derivative.size, im.size)
                     print(f'{filename}: layout recovered at {derivative.width}×{derivative.height}', flush=True)
