@@ -60,3 +60,54 @@ The converter takes the noun, adjective and verb XML files once, retaining the s
 - [Sarf](https://github.com/alsaydi/sarf) declares MIT but identifies [an earlier GPLv2 project](https://sourceforge.net/projects/sarf/) as its source. Resolve the chain of permissions before copying code or tables.
 - [MAQAM](https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus#license) declares CC BY 4.0 for data and annotations, MIT for code. [Tanzil](https://tanzil.net/docs/Text_License) includes a verbatim-copy condition. Review separable annotation fields, underlying text, model assets and databases individually before including them.
 - [CAMEO dictionaries](https://github.com/openeventdata/arabic_dictionaries) and [Comparable Text Miner](https://github.com/motazsaad/comparable-text-miner) have different purposes, event coding and document matching. Neither currently warrants a reader download.
+
+## Reproduce the Arabic comparisons
+
+Keep the three MIT projects as developer references. No new reader dependencies
+or downloads are required.
+
+- Use [CrispEmbed's CAMeL Tools comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/arabic_morph/camel_reference.py)
+  with the same database, token list, normalization and backoff settings on both sides.
+  Agreement checks implementation parity. Both engines can share a lexical error.
+- Run Arabic-Conjugator only from a trusted checkout. Its
+  [MIT notice](https://github.com/awillborn/Arabic-Conjugator/blob/862e696409424d200131ee88723fee8b8e438d0b/LICENSE.txt)
+  has a placeholder author. Keep the source external pending clarification.
+- [LemmaTag](https://github.com/Hyperparticle/LemmaTag) targets TensorFlow 1.12.
+  Compare exported predictions before considering a runtime port. Check corpus
+  and model terms separately.
+
+With Python 3.11+, Ruby and the [pinned forms.tsv](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6386aedea224dd6841c7654f9348eeb32c6523b/lexical/v2/arabic-chainbank-v1.3/forms.tsv)
+downloaded, run from the repository root. The script checks the table and Ruby
+library hashes before running the conjugator.
+
+```sh
+git clone https://github.com/awillborn/Arabic-Conjugator.git /tmp/Arabic-Conjugator
+git -C /tmp/Arabic-Conjugator checkout --detach 862e696409424d200131ee88723fee8b8e438d0b
+python3 tool/arabic_reference_checks.py verbs forms.tsv /tmp/Arabic-Conjugator
+```
+
+The [27 probes](../tool/data/arabic_verb_checks.txt) cover active third-person
+masculine singular past and present indicative across Forms I–X. These are
+handwritten smoke tests. They cannot establish accuracy on classical prose.
+
+| Check | Matches | Exceptions |
+|---|---:|---|
+| Published forms, fully pointed NFC, any variant under the pointed headword | 52/54 | No matching Form I headword for أَكَلَ and يَأْكُلُ |
+| Ruby, vowels and sukūn removed, shadda and hamza retained | 51/54 | Both Form IX slots unsupported and يخوف for يَخَافُ |
+
+Ruby also warns of duplicate رءي keys. The published table preserves source
+mark order. NFC changes 18,924 of 57,851 variants across all four columns.
+These are encoding differences. Preserve the source in display and normalize
+for exact comparison.
+
+For joint tagging, supply already aligned CoNLL-U files with unique sent_id
+comments, matching token IDs and identical surface forms.
+
+```sh
+python3 tool/arabic_reference_checks.py joint gold.conllu predicted.conllu
+```
+
+Divide each of lemma, upos and joint by words. The denominator includes only
+integer words with both gold labels. The scorer compares NFC lemmas and exact
+UPOS, counts missing predictions as errors for the missing fields, and reports
+unlabelled words separately. It performs no training or inference.

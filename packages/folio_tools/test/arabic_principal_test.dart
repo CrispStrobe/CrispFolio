@@ -83,6 +83,19 @@ void main() {
     );
   });
 
+  test('canonical marks match exactly without losing gemination or hamza', () async {
+    const teach = '$second\tعَلَّم\tعَلَّمَ\tيُعَلِّمُ\tعَلِّمْ\t\n';
+    const know = '$first\tعَلِم\tعَلِمَ\tيَعْلَمُ\tاِعْلَمْ\t\n';
+    const ask = '$third\tسَأَل\tسَأَلَ\tيَسْأَلُ\tاِسْأَلْ\t\n';
+    final table = await ArabicPrincipalForms.parse('$header$know$teach$ask');
+    const reordered = 'عَل\u064e\u0651مَ';
+    expect(table.parents(reordered, fold: false), {second: true});
+    expect(table.parents(reordered).keys, [second, first]);
+    expect(table.parents('عَلَمَ', fold: false), isEmpty);
+    expect(table.parents('سَا\u0654َلَ', fold: false), {third: true});
+    expect(table.parents('سَالَ'), isEmpty);
+  });
+
   test('distinct IDs with identical headwords survive reverse lookup', () async {
     final table = await ArabicPrincipalForms.parse(
       '$header$verb${verb.replaceFirst(first, second)}',

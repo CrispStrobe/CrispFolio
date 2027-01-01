@@ -63,7 +63,7 @@ class ArabicPrincipalForms {
       table._byId[id] = rows.current;
       final keys = <String>{};
       for (final surface in _variants(fields)) {
-        final key = compactLexicalFold('ar', surface);
+        final key = _surfaceKey(surface);
         if (key.isEmpty || !isArabicWord(surface)) {
           throw const FormatException('Empty or non-Arabic form');
         }
@@ -98,13 +98,21 @@ class ArabicPrincipalForms {
     };
   }
 
+  // The TSV preserves source order for vowels and shadda. Only decomposed
+  // hamza and madda need composition before the vowel-insensitive index.
+  static final _seatMarks = RegExp(r'[\u0653-\u0655]');
+  static String _surfaceKey(String surface) =>
+      compactLexicalFold('ar', _seatMarks.hasMatch(surface) ? compose(surface) : surface);
+
   /// Exact generated readings precede folded readings. No collapse by lemma.
   Map<String, bool> parents(String word, {bool fold = true}) {
     final exact = <String, bool>{}, others = <String, bool>{};
-    final ids = _byForm[compactLexicalFold('ar', word)];
+    final canonical = compose(word);
+    final ids = _byForm[compactLexicalFold('ar', canonical)];
     if (ids != null) {
       for (final id in ids) {
-        if (_variants(_byId[id]!.split('\t')).contains(word)) {
+        final variants = _variants(_byId[id]!.split('\t'));
+        if (variants.any((form) => form == word || compose(form) == canonical)) {
           exact[id] = true;
         } else if (fold) {
           others[id] = false;
