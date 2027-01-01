@@ -91,7 +91,10 @@ Uint8List latinReadingWithCopies(List<Uint8List> bytes) =>
     buildLatinReading(Pack.open(bytes.first), copies: bytes.skip(1).map(Pack.open));
 
 String latinReadingId(Pack source, {Iterable<Pack> copies = const []}) {
-  final signature = [source, ..._peers(source, copies)].map((p) => sha256.convert(p.bytes)).join('/');
+  final signature = [
+    source,
+    ..._peers(source, copies),
+  ].map((p) => sha256.convert(p.bytes)).join('/');
   final key = sha256.convert(signature.codeUnits).toString().substring(0, 16);
   return '${source.info.id}-reading-v2-$key';
 }
@@ -118,7 +121,8 @@ class _Column {
   bool paragraph(_Box? a, _Box? b, String before, String after) {
     if (boxes.length < 6 || a == null || b == null || b.y <= a.y) return false;
     final short = a.x + a.w < left + .82 * width;
-    final indent = b.x > left + .035 * width && b.x < left + .24 * width;
+    // Several lines wrap around a large initial. Only a fresh inset counts.
+    final indent = b.x > left + .035 * width && b.x < left + .24 * width && b.x > a.x + .02 * width;
     final gap = b.y - a.y - a.h > 1.15 * height;
     final stop = RegExp(r'[.!?]$').hasMatch(before);
     final capital = RegExp(r'^\p{Lu}', unicode: true).hasMatch(after);
@@ -129,7 +133,10 @@ class _Column {
 bool _adjacent(String before, String after) {
   final a = _ref.firstMatch(before);
   final b = _ref.firstMatch(after);
-  return a != null && b != null && a[1] == b[1] && a[2] == b[2] &&
+  return a != null &&
+      b != null &&
+      a[1] == b[1] &&
+      a[2] == b[2] &&
       int.parse(a[3]!) + 1 == int.parse(b[3]!);
 }
 
@@ -147,25 +154,36 @@ String? _context(String left, String right) {
 /// Index only explicit division signs. Never import letters, page order or
 /// decisions inferred by another reading pass. Discard ambiguous repetitions.
 class _Divisions {
-  final _sources = <String, String?>{};
+  final _sources = <String, List<String>>{};
 
   void add(Pack peer) {
     final local = <String, String?>{};
     final main = _mainLines(peer);
     for (final p in main.keys) {
-      if (!main.containsKey(p+1) || !_adjacent(peer.refs[p], peer.refs[p+1])) continue;
+      if (!main.containsKey(p + 1) || !_adjacent(peer.refs[p], peer.refs[p + 1])) continue;
       final left = peer.passageText(p).trim();
       if (!left.endsWith('¬') && !left.endsWith('⸗')) continue;
-      final key = _context(left, peer.passageText(p+1).trim());
+      final key = _context(left, peer.passageText(p + 1).trim());
       if (key == null) continue;
       local[key] = local.containsKey(key) ? null : '${peer.info.id}@${peer.refs[p]}';
     }
     for (final entry in local.entries) {
-      if (entry.value != null) _sources.putIfAbsent(entry.key, () => entry.value);
+      if (entry.value case final ref?) {
+        _sources.putIfAbsent(entry.key, () => []).add(ref);
+      }
     }
   }
 
-  String? support(String left, String right) => _sources.isEmpty ? null : _sources[_context(left, right)];
+  String? support(String left, String right) {
+    if (_sources.isEmpty) return null;
+    // A speck or damaged division sign can read as a full stop. Never
+    // remove one without two independent, explicitly marked peer copies.
+    final dot = left.endsWith('.');
+    final key = _context(dot ? left.substring(0, left.length - 1) : left, right);
+    final refs = _sources[key];
+    if (refs == null || (dot && refs.length < 2)) return null;
+    return refs.join('|');
+  }
 }
 
 Map<int, Annotation> _mainLines(Pack source) {
@@ -186,9 +204,8 @@ List<Pack> _peers(Pack source, Iterable<Pack> copies) {
       unique[p.info.id] = p;
     }
   }
-  return [for (final id in duxPrints.keys) if (unique[id] case final p?) p];
+  return [for (final id in duxPrints.keys) ?unique[id]];
 }
-
 
 /// A distinct edition. References are the first source line of each reading block.
 /// Each line annotation stores its UTF-16 offset, removal and source reference.
@@ -234,7 +251,7 @@ Uint8List buildLatinReading(Pack source, {Iterable<Pack> copies = const []}) {
 
   bool follows(int i) {
     if (!main.containsKey(i - 1) || !main.containsKey(i)) return false;
-    if (!_adjacent(source.refs[i-1], source.refs[i])) return false;
+    if (!_adjacent(source.refs[i - 1], source.refs[i])) return false;
     final page = int.parse(_ref.firstMatch(source.refs[i])![1]!);
     if (range != null && (page < range.$1 || page > range.$2)) return false;
     if (explicitJoin(i)) return true;
@@ -249,7 +266,8 @@ Uint8List buildLatinReading(Pack source, {Iterable<Pack> copies = const []}) {
     final other = divisions.support(left, right);
     if (other != null) {
       support[i] = other;
-    } else if (columns[column(i)]?.paragraph(_box(main[i-1]), _box(main[i]), left, right) == true &&
+    } else if (columns[column(i)]?.paragraph(_box(main[i - 1]), _box(main[i]), left, right) ==
+            true &&
         evidence.decide(left, right) == LatinBoundary.space) {
       paragraphs.add(i);
       return false;
@@ -264,7 +282,7 @@ Uint8List buildLatinReading(Pack source, {Iterable<Pack> copies = const []}) {
     final decisions = [LatinBoundary.space];
     while (end < lines.length && follows(end)) {
       final decision = explicitJoin(end) || support.containsKey(end)
-          ? (_left.firstMatch(lines[end - 1])![2]!.isEmpty
+          ? (_left.firstMatch(lines[end - 1])?[2] == ''
                 ? LatinBoundary.inferred
                 : LatinBoundary.division)
           : evidence.decide(lines[end - 1], lines[end]);

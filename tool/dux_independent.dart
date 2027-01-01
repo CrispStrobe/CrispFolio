@@ -33,7 +33,7 @@ Future<void> main(List<String> args) async {
       final pack = Pack.open(Uint8List.fromList(gzip.decode(bytes)));
       for (var i = 0; i < pack.passageCount; i++) {
         final page = pack.refs[i].split('.').first;
-        if (!{'42', '106', '173'}.contains(page)) continue;
+        if (!{'69', '134', '191'}.contains(page)) continue;
         final words = pack.passageText(i).trim().split(' ');
         final box = pack.annotationsOf(i).where((a) => a.type == 'line').firstOrNull;
         print('BLIND ${pack.refs[i]} ${box?.data["bbox"]} ${words.take(2).join(" ")} … ${words.reversed.take(2).toList().reversed.join(" ")}');
