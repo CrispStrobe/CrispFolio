@@ -587,10 +587,7 @@ class _ReaderState extends State<_Reader> {
         )
         .firstOrNull;
     if (incompatible != null) {
-      if (_info.references != 'bible' &&
-          existing < 0 &&
-          !standTogether(_pack, next) &&
-          !id.endsWith('-as-${_info.id}')) {
+      if (_info.references != 'bible' && existing < 0) {
         await _offerMatching(next.info, column: column);
       } else {
         shelf.notices.say(
@@ -780,12 +777,19 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  Future<void> _openIndependent(Pack other, {String? column}) async {
+  (Pack, Pack) _independentPair(Pack other, String? column) {
+    final beside = _controller!.beside;
+    return column == _info.id && beside != null ? (other, beside) : (_pack, other);
+  }
+
+  Future<void> _openIndependent(
+    Pack other, {
+    String? column,
+    ({MeaningSearchModel? model})? matching,
+  }) async {
     if (!mounted || other.passageCount == 0) return;
     final here = _controller!.current.value;
-    final replaceLeft = column == _info.id && _controller!.beside != null;
-    final source = replaceLeft ? other : _pack;
-    final target = replaceLeft ? _controller!.beside! : other;
+    final (source, target) = _independentPair(other, column);
     int position(Pack pack) {
       if (identical(pack, _pack)) return here;
       final linked = partBeside(_pack, here, pack).firstOrNull;
@@ -800,29 +804,21 @@ class _ReaderState extends State<_Reader> {
       compared: [target.info.id],
       ref: source.refs[position(source)],
       parallelRef: target.refs[position(target)],
+      parallelMatch: matching,
     );
   }
 
   /// Two editions of one work can be divided in different ways.
   Future<void> _offerMatching(PackInfo other, {String? column}) async {
-    Future<void> show(String id) => column == null ? _showBeside(id) : _chooseColumn(column, id);
-    final shelf = _shelf!, id = matchedId(_info.id, other.id);
-    if (shelf.has(id)) return show(id);
-    final candidate = await shelf.openTransient(other.id);
+    final shelf = _shelf!;
+    final candidate = await shelf.open(other.id);
+    if (!mounted) return;
+    final (source, target) = _independentPair(candidate, column);
     final choices = [
       for (final m in meaningModels)
-        if (shelf.canHold(m) &&
-            m.fits(_info.language) &&
-            m.fits(other.language) &&
-            !dividedAlike(_pack, candidate))
-          m,
+        if (shelf.canHold(m) && m.fits(source.info.language) && m.fits(target.info.language)) m,
     ]..sort((a, b) => a.megabytes.compareTo(b.megabytes));
-    final installed = alignmentModel(
-      shelf.installedModels,
-      _pack,
-      candidate,
-      fast: shelf.linksFast,
-    );
+    final installed = alignmentModel(shelf.installedModels, source, target, fast: shelf.linksFast);
     var selected = installed ?? choices.firstOrNull;
     if (!mounted) return;
     var withModel = installed != null;
@@ -840,7 +836,7 @@ class _ReaderState extends State<_Reader> {
                   'Its passages do not correspond to those of {0}. If one is a translation of the '
                   'other, the app can match the sentences and link the words. This takes some minutes for a '
                   'long text.',
-                  [_info.shownTitle],
+                  [identical(candidate, target) ? source.info.shownTitle : target.info.shownTitle],
                 ),
               ),
               if (choices.isNotEmpty)
@@ -911,27 +907,12 @@ class _ReaderState extends State<_Reader> {
     );
     if (!mounted) return;
     if (match == 'independent') return _openIndependent(candidate, column: column);
-    if (match != 'match') return;
-    try {
-      final model = withModel ? selected : null;
-      if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
-      final made = await shelf.notices.during(
-        tr('Matching {0}. You can go on reading.', [other.shownTitle]),
-        shelf.linkWords(_info.id, other.id, semantic: model, autoSemantic: false),
-        progress: () => shelf.linking[(_info.id, other.id)],
-        onCancel: () => shelf.cancelLinking(_info.id, other.id),
+    if (match == 'match') {
+      await _openIndependent(
+        candidate,
+        column: column,
+        matching: (model: withModel ? selected : null),
       );
-      if (mounted) await show(made);
-      if (shelf.packs.any((p) => p.id == made && p.notes.any((n) => n.startsWith(matchDoubt)))) {
-        shelf.notices.say(
-          tr('Not all sentences of {0} could be matched with certainty.', [other.shownTitle]),
-          kind: NoticeKind.warning,
-        );
-      }
-    } on CancelledException {
-      return;
-    } catch (e) {
-      shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
 
