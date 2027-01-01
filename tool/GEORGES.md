@@ -214,3 +214,15 @@ dart tool/georges_parallel.dart "$archives" "$nlp" > "$archives/parallel.json"
 ```
 
 The exporter checks each archive digest, builds the catalogue packs locally and accepts only single reciprocal links from the reader's alignment code. Missing links remain null. For example, Vulgate Psalm 138.12 maps to 139.12 in both German packs. Matching verse boundaries do not guarantee that a particular word was translated. The output supplies whole verses for the [CrispEmbed evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#parallel-german-editions). No translation service is called.
+
+## Align individual words and short phrases
+
+After the verse export, run the following command using the same archives and manifests.
+
+```sh
+dart tool/georges_word_links.dart "$archives" "$nlp" > "$archives/word-links.json"
+```
+
+This offline experiment uses the core WordAligner and WordNumbers with folded forms. Each edition trains separately on reciprocal passage pairs. For runtime, take every fourth Vulgate passage by zero-based pack index when its length is at most 45 tokens and the translation has at most 55. Include all reciprocal benchmark pairs regardless of length or position. The model sees their words during unsupervised training. No sense labels or German answers are fed to it. It runs five lexical rounds and two order-sensitive rounds.
+
+Each record identifies the translated reference. A non-null span gives the unique source token position, a zero-based half-open range of target tokens and their bidirectional link scores. The matching rule requires one occurrence of the specified Latin form ignoring case. With the default link threshold of 0.3, the exporter accepts one to three consecutive German words exclusively linked to that occurrence. A null span indicates an abstention. Scores concern word alignment only. The output contains local text and can be evaluated with [CrispEmbed's word-link comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#word-and-phrase-evidence).

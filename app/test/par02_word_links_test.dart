@@ -1,5 +1,6 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/parts/study_sections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -78,6 +79,62 @@ PackBuilder _englishPack({bool editorial = false, List<String>? corrected}) {
 }
 
 void main() {
+  testWidgets('Latin word study shows the linked rendering alongside morphology once', (
+    tester,
+  ) async {
+    PackBuilder pack(String id, String language, String line) {
+      final result = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'bible',
+        ),
+      );
+      result.passage('GEN.1.1');
+      for (final word in line.split(' ')) {
+        result.token(word, after: ' ');
+      }
+      return result;
+    }
+
+    final latin = pack('src-la', 'la', 'In principio creavit Deus');
+    final german = pack('tgt-de', 'de', 'Am Anfang schuf Gott')
+      ..layer(linkLayer('src-la'), ['1', '2', '3', '4']);
+    final shelf = await shelfWith([ImportResult(latin), ImportResult(german)]);
+    addTearDown(shelf.dispose);
+    final source = await shelf.open('src-la');
+    final translation = await shelf.open('tgt-de');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: DetailView(
+              detail: Detail.word(source, 2),
+              beside: (_) => translation,
+              onSearch: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('schuf'), findsOneWidget);
+    expect(find.byKey(const ValueKey('word-link-origin')), findsOneWidget);
+    final intro = tester
+        .widgetList<StudySections>(find.byType(StudySections))
+        .singleWhere((section) => section.scope == 'word')
+        .introduction;
+    expect(
+      find.ancestor(of: find.text('schuf'), matching: find.byWidgetPredicate(intro.contains)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
     'PAR-02: distinguishes Automatic, Reviewed, and Editorial word links, supports bidirectional multiword editing, and lists frequency counts with occurrence jumps',
     (tester) async {

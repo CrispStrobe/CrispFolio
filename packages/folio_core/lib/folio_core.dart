@@ -96,6 +96,7 @@ export 'src/universal.dart';
 export 'src/renderings.dart';
 export 'src/bilingual_concordance.dart';
 export 'src/word_pairs.dart';
+export 'src/word_numbers.dart' show WordNumbers;
 export 'src/word_stem.dart';
 export 'src/word_study.dart';
 export 'src/word_usage.dart';
