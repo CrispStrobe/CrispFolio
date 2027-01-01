@@ -62,6 +62,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   WorkTermProfile? _workProfile;
   CorpusTermProfile? _corpusProfile;
   ConceptMatrix? _corpusMatrix;
+  List<ConceptMatrixSimilarity> _corpusSimilarity = const [];
   ConceptProgression? _workProgression;
   String? _indexLoadedKey;
   int _indexGeneration = 0;
@@ -825,6 +826,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
       _workProfile = null;
       _corpusProfile = null;
       _corpusMatrix = null;
+      _corpusSimilarity = const [];
       _workProgression = null;
     });
     final isCorpus = workId == _allCorpusIndexId || workId.startsWith('scope:');
@@ -855,9 +857,11 @@ class _TerminologyPageState extends State<TerminologyPage> {
       if (!mounted || _indexGeneration != generation) return;
       final corpus = concordance.profileCorpus(packs);
       final matrix = concordance.conceptMatrix(packs);
+      final similarity = compareConceptMatrixRows(matrix);
       setState(() {
         _corpusProfile = corpus;
         _corpusMatrix = matrix;
+        _corpusSimilarity = similarity;
         _indexLoading = false;
       });
       return;
@@ -1287,6 +1291,45 @@ class _TerminologyPageState extends State<TerminologyPage> {
                             _selectedId = co.firstConceptId;
                             _loadedForId = null;
                           }),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              if (isCorpus && _corpusSimilarity.any((p) => p.sharedConceptCount > 0)) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final (si, pair)
+                          in _corpusSimilarity
+                              .where((p) => p.sharedConceptCount > 0)
+                              .take(6)
+                              .indexed) ...[
+                        if (si > 0) const SizedBox(width: 6),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 320),
+                          child: ActionChip(
+                            key: ValueKey(
+                              'index-similar-${pair.firstEditionId}-${pair.secondEditionId}',
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            avatar: const Icon(Icons.compare_arrows, size: 14),
+                            label: Text(
+                              '${pair.firstTitle} ↔ ${pair.secondTitle} '
+                              '(${(pair.cosineSimilarity * 100).round()}%)',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            onPressed: () => setState(() {
+                              _indexing = false;
+                              _comparing = true;
+                              _compareSourceId = pair.firstEditionId;
+                              _compareTargetId = pair.secondEditionId;
+                              _compareLoadedKey = null;
+                            }),
+                          ),
                         ),
                       ],
                     ],
