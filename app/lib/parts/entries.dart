@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/folio_tools.dart' show Json, readerCommands;
+import 'package:folio_tools/folio_tools.dart' deferred as all_commands;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -13,8 +14,15 @@ import 'model_offer.dart' show ModelSource;
 import 'quick_translation.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
-Future<Json> runCommand(Shelf shelf, String name, Json arguments) =>
-    commands.firstWhere((c) => c.name == name)(shelf, arguments);
+/// Common reader commands stay eager; CLI/DH commands load on demand so the
+/// web reader bundle does not eagerly include the full command table.
+Future<Json> runCommand(Shelf shelf, String name, Json arguments) async {
+  for (final command in readerCommands) {
+    if (command.name == name) return command(shelf, arguments);
+  }
+  await all_commands.loadLibrary();
+  return all_commands.commands.firstWhere((c) => c.name == name)(shelf, arguments);
+}
 
 /// A place in the text of an article: the id of the dictionary, the article, and
 /// where the citation begins.

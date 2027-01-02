@@ -1,7 +1,7 @@
-part of 'term_concordance.dart';
+import 'term_concordance.dart' show TermConcept, TermExpression;
 
 /// Extended philosophical terminology concepts (concepts 181+ of `SCH-03`).
-const List<TermConcept> _pilotPhilosophicalTermsExtended = [
+const List<TermConcept> pilotPhilosophicalTermsExtended = [
   TermConcept(
     id: 'privation-steresis',
     label: 'Privation',

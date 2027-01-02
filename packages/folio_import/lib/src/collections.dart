@@ -53,13 +53,6 @@ import 'web_texts.dart';
 import 'wikisource.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
-import 'works/hebrew_law.g.dart' as law;
-import 'works/mishnah_commentaries.g.dart' as on_mishnah;
-import 'works/mishneh_torah_commentaries.g.dart' as on_maimonides;
-import 'works/talmud_acharonim.g.dart' as later_on_talmud;
-import 'works/talmud_commentaries.g.dart' as on_talmud;
-import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
-import 'works/talmud_novellae.g.dart' as more_on_talmud;
 import 'works/works.dart' as index;
 
 /// A text of a collection, as a line of the index describes it.
@@ -443,17 +436,26 @@ PackInfo _targetInfo(String id) => PackInfo(
 
 final _recensionSuffix = RegExp(r'-(?:first|second|third)-recension$');
 
-final List<CatalogueEntry> _mishnahCommentaries = () {
+List<CatalogueEntry>? _mishnahCommentaries;
+Map<String, List<CatalogueEntry>>? _hebrewLawCommentaries;
+Map<String, List<CatalogueEntry>>? _mishnehTorahCommentaries;
+Map<String, List<CatalogueEntry>>? _yerushalmiCommentaries;
+Map<String, List<CatalogueEntry>>? _bavliCommentaries;
+
+Future<List<CatalogueEntry>> _loadMishnahCommentaries() async {
+  if (_mishnahCommentaries case final cached?) return cached;
   final collection = _collectionsById['mishnah-commentaries']!;
   final target = _targetInfo('mishnah');
-  return List<CatalogueEntry>.unmodifiable([
-    for (final row in const LineSplitter().convert(on_mishnah.rows))
+  final rows = await index.rowsOf('mishnah-commentaries');
+  return _mishnahCommentaries = List<CatalogueEntry>.unmodifiable([
+    for (final row in const LineSplitter().convert(rows))
       if (row.isNotEmpty)
         if (collection.entry(Work(row)) case final entry when explains(entry.info(), target)) entry,
   ]);
-}();
+}
 
-final Map<String, List<CatalogueEntry>> _hebrewLawCommentaries = () {
+Future<Map<String, List<CatalogueEntry>>> _loadHebrewLawCommentaries() async {
+  if (_hebrewLawCommentaries case final cached?) return cached;
   final collection = _collectionsById['hebrew-law']!;
   final targets = [
     for (final id in const [
@@ -469,7 +471,8 @@ final Map<String, List<CatalogueEntry>> _hebrewLawCommentaries = () {
       _targetInfo(id),
   ];
   final out = <String, List<CatalogueEntry>>{};
-  for (final row in const LineSplitter().convert(law.rows)) {
+  final rows = await index.rowsOf('hebrew-law');
+  for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final entry = collection.entry(Work(row));
     final info = entry.info();
@@ -480,13 +483,17 @@ final Map<String, List<CatalogueEntry>> _hebrewLawCommentaries = () {
       }
     }
   }
-  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
-}();
+  return _hebrewLawCommentaries = {
+    for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value),
+  };
+}
 
-final Map<String, List<CatalogueEntry>> _mishnehTorahCommentaries = () {
+Future<Map<String, List<CatalogueEntry>>> _loadMishnehTorahCommentaries() async {
+  if (_mishnehTorahCommentaries case final cached?) return cached;
   final collection = _collectionsById['mishneh-torah-commentaries']!;
   final out = <String, List<CatalogueEntry>>{};
-  for (final row in const LineSplitter().convert(on_maimonides.rows)) {
+  final rows = await index.rowsOf('mishneh-torah-commentaries');
+  for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final work = Work(row);
     final baseId = basePackId(work.id);
@@ -498,13 +505,17 @@ final Map<String, List<CatalogueEntry>> _mishnehTorahCommentaries = () {
       (out[targetId] ??= []).add(entry);
     }
   }
-  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
-}();
+  return _mishnehTorahCommentaries = {
+    for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value),
+  };
+}
 
-final Map<String, List<CatalogueEntry>> _yerushalmiCommentaries = () {
+Future<Map<String, List<CatalogueEntry>>> _loadYerushalmiCommentaries() async {
+  if (_yerushalmiCommentaries case final cached?) return cached;
   final collection = _collectionsById['yerushalmi-commentaries']!;
   final out = <String, List<CatalogueEntry>>{};
-  for (final row in const LineSplitter().convert(on_jerusalem.rows)) {
+  final rows = await index.rowsOf('yerushalmi-commentaries');
+  for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final work = Work(row);
     final baseId = basePackId(work.id);
@@ -517,15 +528,23 @@ final Map<String, List<CatalogueEntry>> _yerushalmiCommentaries = () {
       (out[targetId] ??= []).add(entry);
     }
   }
-  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
-}();
+  return _yerushalmiCommentaries = {
+    for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value),
+  };
+}
 
-final Map<String, List<CatalogueEntry>> _bavliCommentaries = () {
+Future<Map<String, List<CatalogueEntry>>> _loadBavliCommentaries() async {
+  if (_bavliCommentaries case final cached?) return cached;
+  final rowsList = await Future.wait([
+    index.rowsOf('talmud-commentaries'),
+    index.rowsOf('talmud-novellae'),
+    index.rowsOf('talmud-acharonim'),
+  ]);
   final out = <String, List<CatalogueEntry>>{};
-  for (final (id, rows) in const [
-    ('talmud-commentaries', on_talmud.rows),
-    ('talmud-novellae', more_on_talmud.rows),
-    ('talmud-acharonim', later_on_talmud.rows),
+  for (final (id, rows) in [
+    ('talmud-commentaries', rowsList[0]),
+    ('talmud-novellae', rowsList[1]),
+    ('talmud-acharonim', rowsList[2]),
   ]) {
     final collection = _collectionsById[id]!;
     for (final row in const LineSplitter().convert(rows)) {
@@ -543,24 +562,59 @@ final Map<String, List<CatalogueEntry>> _bavliCommentaries = () {
       }
     }
   }
-  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
-}();
+  return _bavliCommentaries = {
+    for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value),
+  };
+}
 
-/// The commentaries of the collections that [explains] says are on [text].
-List<CatalogueEntry> commentariesOn(PackInfo text) {
+/// Whether [text] belongs to a Judaica corpus whose commentary index is loaded
+/// on demand from deferred work shards.
+bool hasDeferredCommentaries(PackInfo text) {
   final base = basePackId(text.id);
-  if (base == 'mishnah') return _mishnahCommentaries;
+  return base == 'mishnah' ||
+      base.startsWith('sefaria-classics.') ||
+      base.startsWith('hebrew-law.tur-') ||
+      base.startsWith('mishneh-torah.') ||
+      base.startsWith('sefaria.yerushalmi.') ||
+      base.startsWith('sefaria.bavli.');
+}
+
+/// Loads (if needed) and returns the commentaries of the collections that
+/// [explains] says are on [text]. Populates the cache used by [commentariesOn].
+Future<List<CatalogueEntry>> commentariesFor(PackInfo text) async {
+  final base = basePackId(text.id);
+  if (base == 'mishnah') return _loadMishnahCommentaries();
   if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-')) {
-    return _hebrewLawCommentaries[base] ?? const [];
+    return (await _loadHebrewLawCommentaries())[base] ?? const [];
   }
   if (base.startsWith('mishneh-torah.')) {
-    return _mishnehTorahCommentaries[base] ?? const [];
+    return (await _loadMishnehTorahCommentaries())[base] ?? const [];
   }
   if (base.startsWith('sefaria.yerushalmi.')) {
-    return _yerushalmiCommentaries[base] ?? const [];
+    return (await _loadYerushalmiCommentaries())[base] ?? const [];
   }
   if (base.startsWith('sefaria.bavli.')) {
-    return _bavliCommentaries[base] ?? const [];
+    return (await _loadBavliCommentaries())[base] ?? const [];
+  }
+  return const [];
+}
+
+/// The cached commentaries of the collections that [explains] says are on [text].
+/// Call [commentariesFor] first to ensure the matching deferred shard is loaded.
+List<CatalogueEntry> commentariesOn(PackInfo text) {
+  final base = basePackId(text.id);
+  if (base == 'mishnah') return _mishnahCommentaries ?? const [];
+  if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-')) {
+    return _hebrewLawCommentaries?[base] ?? const [];
+  }
+  if (base.startsWith('mishneh-torah.')) {
+    return _mishnehTorahCommentaries?[base] ?? const [];
+  }
+  if (base.startsWith('sefaria.yerushalmi.')) {
+    return _yerushalmiCommentaries?[base] ?? const [];
+  }
+  if (base.startsWith('sefaria.bavli.')) {
+    return _bavliCommentaries?[base] ?? const [];
   }
   return const [];
 }

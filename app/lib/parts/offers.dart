@@ -708,11 +708,14 @@ class _ReadingAidsState extends State<ReadingAids> {
   bool _asked = false;
   CatalogueEntry? _edition;
   String? _editionForId;
+  List<CatalogueEntry>? _commentaries;
+  String? _commentariesForId;
 
   Pack? _aidsPack;
   List<String>? _aidsReaders;
   bool? _aidsForStore;
   CatalogueEntry? _aidsEdition;
+  List<CatalogueEntry>? _aidsCommentaries;
   Set<AidKind>? _aidsKinds;
   List<Aid> _cachedAids = const [];
 
@@ -748,11 +751,13 @@ class _ReadingAidsState extends State<ReadingAids> {
     final readers = shelf.readers;
     final forStore = shelf.forStore;
     final edition = _edition;
+    final commentaries = _commentaries;
     final kinds = widget.kinds;
     if (identical(_aidsPack, pack) &&
         _sameList(_aidsReaders, readers) &&
         _aidsForStore == forStore &&
         identical(_aidsEdition, edition) &&
+        identical(_aidsCommentaries, commentaries) &&
         _sameKinds(_aidsKinds, kinds)) {
       return _cachedAids;
     }
@@ -766,6 +771,7 @@ class _ReadingAidsState extends State<ReadingAids> {
       readers.join('\x00'),
       forStore,
       edition,
+      commentaries?.length ?? -1,
       _kindsMask(kinds),
     );
     var resolved = shelfCache[key];
@@ -775,6 +781,7 @@ class _ReadingAidsState extends State<ReadingAids> {
         readers: readers,
         canHold: shelf.canHold,
         edition: edition,
+        commentaries: commentaries,
         kinds: kinds,
       );
       if (shelfCache.length >= _shelfAidsCacheMax) {
@@ -786,6 +793,7 @@ class _ReadingAidsState extends State<ReadingAids> {
     _aidsReaders = List<String>.of(readers);
     _aidsForStore = forStore;
     _aidsEdition = edition;
+    _aidsCommentaries = commentaries;
     _aidsKinds = kinds == null ? null : Set<AidKind>.of(kinds);
     return _cachedAids = resolved;
   }
@@ -812,6 +820,26 @@ class _ReadingAidsState extends State<ReadingAids> {
     }).ignore();
   }
 
+  void _checkCommentaries() {
+    final kinds = widget.kinds;
+    final info = widget.pack.info;
+    if (kinds != null && !kinds.contains(AidKind.commentary)) return;
+    if (_commentariesForId == info.id) return;
+    _commentariesForId = info.id;
+    _commentaries = null;
+    if (!hasDeferredCommentaries(info)) return;
+    final cached = commentariesOn(info);
+    if (cached.isNotEmpty) {
+      _commentaries = cached;
+      return;
+    }
+    commentariesFor(info).then((found) {
+      if (mounted && _commentariesForId == info.id && found.isNotEmpty) {
+        setState(() => _commentaries = found);
+      }
+    }).ignore();
+  }
+
   @override
   void didUpdateWidget(ReadingAids oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -819,6 +847,7 @@ class _ReadingAidsState extends State<ReadingAids> {
       _all.clear();
       _analyser = null;
       _checkAnalysedEdition();
+      _checkCommentaries();
     }
   }
 
@@ -828,6 +857,7 @@ class _ReadingAidsState extends State<ReadingAids> {
     if (_asked) return;
     _asked = true;
     _checkAnalysedEdition();
+    _checkCommentaries();
     final kinds = widget.kinds;
     if (kinds == null || kinds.any(_modelKinds.contains)) {
       final shelf = ShelfScope.of(context);

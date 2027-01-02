@@ -23,6 +23,8 @@ class _EchoSearchState extends State<_EchoSearch> {
   }
 
   Future<void> _scan() async {
+    if (!terminologyLoaded) await ensureTerminologyLoaded();
+    if (!mounted || !running) return;
     final query = PassageEchoQuery(widget.source, widget.passage);
     final timer = Stopwatch()..start();
     for (final info in widget.shelf.packs.toList()) {

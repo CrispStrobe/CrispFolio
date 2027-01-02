@@ -548,6 +548,9 @@ class _ViewBar extends StatelessWidget {
                         unawaited(shelf.saveSettings());
                       case 'terms':
                         shelf.showTerms = !shelf.showTerms;
+                        if (shelf.showTerms && !terminologyLoaded) {
+                          unawaited(shelf.ensureTerminologyReady());
+                        }
                         unawaited(shelf.saveSettings());
                       case 'judaeoArabic':
                         shelf.showJudaeoArabicScript = !shelf.showJudaeoArabicScript;

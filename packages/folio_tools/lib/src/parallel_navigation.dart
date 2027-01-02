@@ -10,6 +10,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import '../division_alignment.dart';
+import 'chabad_notes_data_vm.dart'
+    if (dart.library.js_interop) 'chabad_notes_data_web.dart'
+    as chabad_data;
 import 'meaning.dart';
 import 'models.dart';
 import 'translation.dart';
@@ -18,7 +21,6 @@ part 'judaica_commentary.dart';
 part 'note_verses.g.dart';
 part 'bible_commentary.dart';
 part 'chabad_notes.dart';
-part 'chabad_notes.g.dart';
 part 'judaica_navigation.g.dart';
 part 'parallel_map.dart';
 part 'teaching_navigation.dart';
@@ -76,7 +78,7 @@ final _allowedRefs = <String, Set<String>>{};
     if (entry == null || entry.$2 != info.edition || entry.$3 != info.language) return null;
   }
   final key = a.id.compareTo(b.id) < 0 ? '${a.id}|${b.id}' : '${b.id}|${a.id}';
-  if (_chabadNotes[a.id]?.$1 == b.id || _chabadNotes[b.id]?.$1 == a.id) {
+  if (_chabadNotePairs[a.id] == b.id || _chabadNotePairs[b.id] == a.id) {
     if (a.references != 'plain' || b.references != 'plain') return null;
     return ('commentary-quote', null);
   }

@@ -52,7 +52,7 @@ Json inspectWords(String language, String text, {bool mixedText = false}) {
   if (words.isEmpty) throw UserError('Enter one or more words.');
   return {
     'language': code,
-    if (code == 'la') 'analysis': shared.analyzeLatin(text).toJson(),
+    if (code == 'la') 'analysis': analyzeLatinJson(text),
     'text': text,
     'transliteration': ?transliterate(text, code),
     'words': [
@@ -95,8 +95,11 @@ final _inspectionCommands = [
       Param('words', 'One word, phrase or verse', required: true),
       _mixed,
     ],
-    (_, a) async =>
-        inspectWords(a['language'] as String, a['words'] as String, mixedText: _mixedText(a)),
+    (_, a) async {
+      final language = a['language'] as String;
+      if (language == 'la' || language == 'lat') await ensureLatinMorphologyLoaded();
+      return inspectWords(language, a['words'] as String, mixedText: _mixedText(a));
+    },
     (r) => [
       ?r['transliteration'],
       for (final w in _list(r, 'words'))

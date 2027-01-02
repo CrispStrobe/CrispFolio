@@ -1,8 +1,7 @@
 import 'fold.dart';
 import 'latin_names.dart';
 import 'latin_person.g.dart';
-import 'latin_rare.g.dart';
-import 'latin_verbs.g.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as latin_tables;
 
 /// Candidate readings, never saved as supplied annotation. Quantity marks
 /// cover some inflections only. An unmarked vowel may still be long.
@@ -65,20 +64,34 @@ class _Bucket {
   }
 }
 
-final _buckets = {
-  for (final rows in latinStemRows.split('\n\n'))
-    if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
-};
+Map<String, _Bucket>? _bucketsCache;
+Map<String, _Bucket>? _rareBucketsCache;
+List<({String pos, String features})>? _labelsCache;
+List<Map<String, List<(String, int)>>>? _tablesCache;
 
-final _rareBuckets = {
-  for (final rows in latinRareRows.split('\n\n'))
-    if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
-};
+Map<String, _Bucket> get _buckets {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _bucketsCache ??= {
+    for (final rows in latin_tables.latinStemRowsData.split('\n\n'))
+      if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
+  };
+}
 
-final _labels = [
-  for (final row in latinLabels.trim().split('\n'))
-    (pos: row.split(':').first, features: row.split(':').last),
-];
+Map<String, _Bucket> get _rareBuckets {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _rareBucketsCache ??= {
+    for (final rows in latin_tables.latinRareRowsData.split('\n\n'))
+      if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
+  };
+}
+
+List<({String pos, String features})> get _labels {
+  if (!latin_tables.latinMorphologyLoaded) return const [];
+  return _labelsCache ??= [
+    for (final row in latin_tables.latinLabelsData.trim().split('\n'))
+      (pos: row.split(':').first, features: row.split(':').last),
+  ];
+}
 
 Map<String, List<(String, int)>> _table(String row) {
   final endings = <String, List<(String, int)>>{};
@@ -89,7 +102,10 @@ Map<String, List<(String, int)>> _table(String row) {
   return endings;
 }
 
-final _tables = latinEndings.trim().split('\n').map(_table).toList();
+List<Map<String, List<(String, int)>>> get _tables {
+  if (!latin_tables.latinMorphologyLoaded) return const [];
+  return _tablesCache ??= latin_tables.latinEndingsData.trim().split('\n').map(_table).toList();
+}
 
 // Determine the dictionary pronoun from an attested compound pattern.
 // Restrict -que especially: e.g. quoque has an independent adverb reading.
@@ -197,7 +213,12 @@ const _impersonalStems = {
   'miser',
 };
 
-final _irregularVerbs = _irregularIndex();
+Map<String, Set<LatinReading>>? _irregularVerbsCache;
+
+Map<String, Set<LatinReading>> get _irregularVerbs {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _irregularVerbsCache ??= _irregularIndex();
+}
 
 Map<String, Set<LatinReading>> _irregularIndex() {
   final index = <String, Set<LatinReading>>{};
@@ -287,7 +308,12 @@ Map<String, Set<LatinReading>> _irregularIndex() {
 
 // Borrow complete paradigms by dictionary key rather than depending on
 // generated table numbers. Both genders of byssus/byssum occur in WORDS.
-final _additionalNominals = _nominalIndex();
+Map<String, Set<LatinReading>>? _additionalNominalsCache;
+
+Map<String, Set<LatinReading>> get _additionalNominals {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _additionalNominalsCache ??= _nominalIndex();
+}
 
 Map<String, Set<LatinReading>> _nominalIndex() {
   final out = <String, Set<LatinReading>>{};
@@ -316,7 +342,7 @@ Map<String, Set<LatinReading>> _nominalIndex() {
   // In joined ordinals both components can inflect, in either order
   // (tertiadecima, decimaquarta). The two adjectives share the same
   // paradigm. Reuse one ending twice to preserve agreement and quantity.
-  for (final entry in _buckets['d']!.index['decim']!) {
+  for (final entry in _buckets['d']?.index['decim'] ?? const <_Stem>[]) {
     if (entry.lemma != 'decimus') continue;
     for (final variants in _tables[entry.table].values) {
       for (final (ending, id) in variants) {
@@ -574,11 +600,17 @@ List<LatinReading> _readings(
 
 // Only lemmas with multiple active infinitives need this secondary index.
 // Preserve all possible links when two principal parts coincide.
-final _citations = _parseCitations();
+Map<String, Map<(String, int), List<String>>>? _citationsCache;
+
+Map<String, Map<(String, int), List<String>>> get _citations {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _citationsCache ??= _parseCitations();
+}
 
 Map<String, Map<(String, int), List<String>>> _parseCitations() {
   final index = <String, Map<(String, int), List<String>>>{};
-  for (final row in latinVerbCitations.trim().split('\n')) {
+  for (final row in latin_tables.latinVerbCitationsData.trim().split('\n')) {
+    if (row.isEmpty) continue;
     final parts = row.split(' ');
     (index[parts[0]] ??= {})[(parts[1], int.parse(parts[2]))] = parts.sublist(3);
   }

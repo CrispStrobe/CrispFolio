@@ -1,15 +1,7 @@
-part of 'term_concordance.dart';
+import 'term_concordance.dart' show TermConcept, TermExpression;
 
-/// Piloted classical, medieval, and early-modern philosophical terminology
-/// registry across Arabic, Judaeo-Arabic, Hebrew, Ancient Greek, Latin,
-/// Persian, Classical Syriac, Sanskrit, English, German, and French (`SCH-03`).
-const List<TermConcept> pilotPhilosophicalTerms = [
-  ..._pilotPhilosophicalTermsCore,
-  ..._pilotPhilosophicalTermsExtended,
-  ..._pilotPhilosophicalTermsPart3,
-];
-
-const List<TermConcept> _pilotPhilosophicalTermsCore = [
+/// Core philosophical terminology concepts (concepts 1–180 of `SCH-03`).
+const List<TermConcept> pilotPhilosophicalTermsCore = [
   TermConcept(
     id: 'active-intellect',
     label: 'Active Intellect',

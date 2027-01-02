@@ -23,6 +23,46 @@ const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
 
 const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
 
+// Detect WasmGC support (same minimal struct module Flutter checks) so install
+// only precaches the executable runtime this browser will actually run. The
+// alternate runtime remains online and caches on demand via fetch if ever used.
+function supportsWasmGc() {
+  try {
+    return typeof WebAssembly === 'object' &&
+      typeof WebAssembly.validate === 'function' &&
+      WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+  } catch {
+    return false;
+  }
+}
+
+function selectPrecacheUrls(urls, wasmGc) {
+  const hasWasmApp = urls.includes('./main.dart.wasm') && urls.includes('./main.dart.mjs');
+  const hasJsApp = urls.includes('./main.dart.js');
+  const hasWasmWorker = urls.includes('./worker.wasm') && urls.includes('./worker.mjs');
+  const hasJsWorker = urls.includes('./worker.js');
+  const skip = new Set();
+  if (wasmGc) {
+    if (hasWasmApp) skip.add('./main.dart.js');
+    if (hasWasmWorker) skip.add('./worker.js');
+  } else {
+    if (hasJsApp) {
+      skip.add('./main.dart.wasm');
+      skip.add('./main.dart.mjs');
+    }
+    if (hasJsWorker) {
+      skip.add('./worker.wasm');
+      skip.add('./worker.mjs');
+      skip.add('./worker.support.js');
+    }
+  }
+  return urls.filter(path => {
+    if (skip.has(path)) return false;
+    if (!wasmGc && hasJsApp && /^\.\/canvaskit\/skwasm/.test(path)) return false;
+    return true;
+  });
+}
+
 let cachePromise;
 function openCache() {
   return cachePromise || (cachePromise = caches.open(CACHE_NAME).catch(error => {
@@ -40,9 +80,10 @@ self.addEventListener('install', event => {
     // Fetch the large, integrity-checked executables one at a time so the
     // browser need only buffer one for verification. Revalidate on normal
     // upgrades, bypass HTTP cache entirely on a manual refresh.
+    const installUrls = selectPrecacheUrls(PRECACHE_URLS, supportsWasmGc());
     const large = /^\.\/(main\.dart|worker)\.(js|wasm)$/;
-    const queue = PRECACHE_URLS.filter(path => !large.test(path));
-    const executables = PRECACHE_URLS.filter(path => large.test(path));
+    const queue = installUrls.filter(path => !large.test(path));
+    const executables = installUrls.filter(path => large.test(path));
     let failure;
     async function fill(paths) {
       while (paths.length && !failure) {

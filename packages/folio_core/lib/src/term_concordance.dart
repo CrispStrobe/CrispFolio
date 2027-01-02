@@ -18,10 +18,22 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'judaeo_arabic.dart';
 import 'pack.dart';
+import 'term_concordance_data_vm.dart'
+    if (dart.library.js_interop) 'term_concordance_data_web.dart'
+    as term_data;
 
-part 'term_concordance_terms.dart';
-part 'term_concordance_terms_extended.dart';
-part 'term_concordance_terms_part3.dart';
+/// Piloted classical, medieval, and early-modern philosophical terminology
+/// registry across Arabic, Judaeo-Arabic, Hebrew, Ancient Greek, Latin,
+/// Persian, Classical Syriac, Sanskrit, English, German, and French (`SCH-03`).
+List<TermConcept> get pilotPhilosophicalTerms => term_data.pilotPhilosophicalTerms;
+
+/// Whether the built-in philosophical terminology registry is loaded.
+/// Always `true` on VM/native; becomes `true` on web once
+/// [ensureTerminologyLoaded] completes.
+bool get terminologyLoaded => term_data.terminologyLoaded;
+
+/// Ensures the deferred philosophical terminology registry is loaded (no-op on VM).
+Future<void> ensureTerminologyLoaded() => term_data.ensureTerminologyLoaded();
 
 /// Review status of a terminology attestation or cross-language correspondence.
 enum TermReviewStatus {

@@ -9,6 +9,7 @@ library;
 import 'dart:typed_data';
 
 import 'fold.dart';
+import 'latin_morphology.dart';
 import 'latin_verbs.dart';
 import 'pack.dart';
 import 'strongs.dart';
@@ -83,6 +84,7 @@ typedef _LatinIndex = ({Map<String, List<int>> forms, Uint8List ambiguous});
 final _latinIndexes = Expando<Future<_LatinIndex>>();
 
 Future<_LatinIndex> _indexLatin(Layer text) async {
+  await ensureLatinMorphologyLoaded();
   final index = <String, List<int>>{};
   final slice = Stopwatch()..start();
   final terms = text.terms;

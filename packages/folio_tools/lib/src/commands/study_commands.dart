@@ -1,5 +1,241 @@
 part of '../commands.dart';
 
+final _defineCommand = Command(
+  'define',
+  'look_up_lexicon',
+  'Looks up a headword, wildcard pattern (e.g. cre*, ܡܠܟ*), word form, Latin inflection or Strong number (G3056, H430) in installed dictionaries, distinguishing senses and homographs.',
+  const [
+    Param('word', 'Headword, wildcard pattern (*), or Strong number', required: true),
+    Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
+    Param('dictionary', 'Only this dictionary'),
+    Param('language', 'Only dictionaries of this language, such as la, grc, syc, fa, ar'),
+    Param('field', 'Lookup field: auto, headword, form or strong', fallback: 'auto'),
+    Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),
+  ],
+  _define,
+  (r) => [
+    for (final e in _list(r, 'entries'))
+      () {
+        final lexical = e['lexical'];
+        final senses = lexical is Map
+            ? (lexical['senses'] as List<Object?>? ?? const <Object?>[])
+            : const <Object?>[];
+        final structured =
+            lexical is Map &&
+            senses.length > 1 &&
+            const {'explicit', 'teiSense', 'wordnet', 'numbered'}.contains(lexical['structure']);
+        final headline =
+            '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']}${e['articleLabel'] != null && e['articleLabel'] != e['headword'] ? ' [${e['articleLabel']}]' : ''} (${e['dictionary']}, ${e['ref']})${e['reviewStatus'] == null ? '' : ' [${e['reviewStatus']}]'}${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
+        final notes = lexical is Map
+            ? ((lexical['notes'] as List<Object?>?) ?? const <Object?>[])
+            : const <Object?>[];
+        final forms = lexical is Map
+            ? ((lexical['forms'] as List<Object?>?) ?? const <Object?>[])
+            : const <Object?>[];
+        final body = structured
+            ? [
+                for (final raw in senses)
+                  if (raw is Map)
+                    () {
+                      final def = '${raw['definition'] ?? ''}';
+                      final order = raw['order'];
+                      final needsNum =
+                          lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
+                      final synsetPos = latinSynsetPos(def);
+                      final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
+                          .map((l) => '$l'.trim())
+                          .where(
+                            (l) =>
+                                l.isNotEmpty &&
+                                (synsetPos == null || !matchesLexiconPos(l, synsetPos)) &&
+                                l.toLowerCase() != 'sense $order' &&
+                                l != '$order',
+                          )
+                          .toList();
+                      final labelSuffix = labels.isEmpty ? '' : ' [${labels.join(', ')}]';
+                      final examples =
+                          raw['examples'] is List && (raw['examples'] as List).isNotEmpty
+                          ? '\n   Examples: ${(raw['examples'] as List).join('; ')}'
+                          : '';
+                      return '${needsNum ? "$order. " : ''}$def$labelSuffix$examples';
+                    }(),
+                for (final note in notes) 'Note: $note',
+              ].join('\n')
+            : '${e['text']}';
+        final formsLine = forms.isEmpty
+            ? ''
+            : 'Forms: ${[for (final f in forms.take(8))
+                if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
+        final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
+        return '$headline\n$match$body\n${_showWordnetLinks(e)}$formsLine'
+            '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
+            '[${e['licence']}] ${e['attribution']}\n';
+      }(),
+    if (_list(r, 'entries').isEmpty) 'Not found',
+  ].join('\n').trimRight(),
+);
+
+final _lexiconSearchCommand = Command(
+  'lexicon-search',
+  'search_lexicon_lemmas',
+  'Searches headwords and lemmata across installed lexica (exact, script-folded, prefix, substring, or * wildcard) with POS filter and distinct senses.',
+  const [
+    Param('query', 'Lemma query or wildcard pattern (e.g. cre*, ܡܠܟ*, جام*)', required: true),
+    Param('dictionary', 'Only this dictionary'),
+    Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
+    Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
+    Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
+    Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
+  ],
+  _lexiconSearch,
+  (r) => [
+    for (final h in _list(r, 'hits'))
+      '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]'}${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
+    if (_list(r, 'hits').isEmpty) 'No matching lemmata',
+  ].join('\n'),
+);
+
+final _lexiconSensesCommand = Command(
+  'lexicon-senses',
+  'search_lexicon_senses',
+  'Searches individual senses and glosses inside installed lexica (reverse meaning lookup) with optional POS filter.',
+  const [
+    Param('query', 'Meaning, gloss, or domain word to search in senses', required: true),
+    Param('dictionary', 'Only this dictionary'),
+    Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
+    Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
+    Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
+    Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
+  ],
+  _lexiconSenses,
+  (r) => [
+    for (final h in _list(r, 'hits'))
+      () {
+        final s = (h['sense'] as Map).cast<String, Object?>();
+        final text = (s['gloss'] as String? ?? '').isNotEmpty ? s['gloss'] : s['definition'];
+        final label = h['articleLabel'] != null && h['articleLabel'] != h['headword']
+            ? ' [${h['articleLabel']}]'
+            : '';
+        final review = h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]';
+        return '${h['headword']}$label (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'})$review: $text';
+      }(),
+    if (_list(r, 'hits').isEmpty) 'No matching senses',
+  ].join('\n'),
+);
+
+final _notesCommand = Command(
+  'notes',
+  'read_commentary',
+  'Shows the study notes that cover a biblical verse, or what the commentaries say on a line of '
+      'the Talmud.',
+  const [
+    _ref,
+    Param('text', 'Id of the text, if it is not the Bible, such as sefaria.bavli.berakhot'),
+    _counted,
+    Param('sources', 'Comma-separated commentary IDs to open'),
+  ],
+  _notes,
+  (r) => [
+    for (final n in _list(r, 'notes'))
+      '${n['ref']}  ${n['title']}\n${n['text']}\n[${n['licence']}] ${n['attribution']}\n',
+    if (_list(r, 'notes').isEmpty) 'No notes',
+  ].join('\n').trimRight(),
+);
+
+final _quoteCommand = Command(
+  'quote',
+  'check_quotation',
+  'Finds where a quotation comes from and lists every word that differs from the text. '
+      'Use it to check quotations before relying on them.',
+  const [Param('quote', 'The quotation', required: true), Param('text', 'Only look in this text')],
+  _quote,
+  (r) => r['found'] == false
+      ? 'Not found in the installed texts'
+      : [
+          '${r['ref']}: ${const {'exact': 'word for word', 'spelling': 'same words, other spelling', 'different': 'words differ'}[r['fidelity']]}'
+              ' (${r['same']} of ${r['words']} words)',
+          '${r['passage']}',
+          for (final d in _list(r, 'differences'))
+            if (r['fidelity'] == 'spelling' || d['spelling'] != true)
+              '  ${d['quoted'] == '' ? '(missing)' : d['quoted']} → ${d['text'] == '' ? '(not in the text)' : d['text']}',
+          if (r['fidelity'] == 'different')
+            if (_list(r, 'differences').where((d) => d['spelling'] == true).length case final n
+                when n > 0)
+              '  $n more differ only in spelling',
+          _credit(r),
+        ].join('\n'),
+);
+
+final _manuscriptsCommand = Command(
+  'manuscripts',
+  'manuscript_readings',
+  'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
+      'or with witness the transcription of a single manuscript, from the New Testament Virtual '
+      'Manuscript Room in Münster. Apparatus covers Matthew, Mark, Acts and Revelation so far. '
+      'Needs the internet.',
+  const [
+    Param(
+      'ref',
+      'One verse (or chapter/book with witness), such as "Mk 1,1" or "ACT.4.5"',
+      required: true,
+    ),
+    Param('witness', 'Single Gregory-Aland manuscript, such as "01", "03" or "P66"'),
+    Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
+    Param(
+      'whole',
+      'yes: also every text of the whole verse that results, and which manuscripts have it',
+      fallback: 'no',
+    ),
+  ],
+  _manuscripts,
+  (r) => r['witness'] != null
+      ? [
+          for (final v in _list(r, 'verses')) ...[
+            '${v['ref']}  ${v['text']}',
+            for (final c in _list(v, 'corrections'))
+              '  ${c['orig'] == '' ? '(om.)' : c['orig']} → ${c['corr'] == '' ? '(om.)' : c['corr']}${c['hand'] == null ? '' : ' (${c['hand']})'}',
+          ],
+          if (_list(r, 'verses').isEmpty) 'No transcription for ${r['witness']} at ${r['ref']}',
+          '[${r['source']}]',
+        ].join('\n')
+      : [
+          for (final p in _list(r, 'places')) ...[
+            '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
+            for (final e in _list(p, 'readings'))
+              '  ${e['label']}  ${switch (e['kind']) {
+                'missing' => '(not preserved)',
+                'unclear' => '(unclear: ${e['text']})',
+                _ when e['text'] == '' => '(left out)',
+                'spelling' => '${e['text']} (spelling)',
+                'slip' => '${e['text']} (slip)',
+                _ => e['text'],
+              }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
+          ],
+          if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+          ..._versionLines(_list(r, 'versions')),
+          '[${r['source']}]',
+        ].join('\n'),
+  online: true,
+);
+
+final _woerterbuchCommand = Command(
+  'woerterbuch',
+  'german_dictionary',
+  'Looks a headword up in the 48 dictionaries of Wörterbuchnetz (Trier), such as '
+      'DWB (Grimm), GWB (Goethe), Lexer or Adelung, and links to the articles. Needs the internet.',
+  const [
+    Param('word', 'Headword; * stands for any letters', required: true),
+    Param('dictionary', 'Short name of the dictionary', fallback: 'DWB'),
+  ],
+  _woerterbuch,
+  (r) => [
+    for (final e in _list(r, 'entries'))
+      '${e['headword']}${e['grammar'] == null ? '' : ' (${e['grammar']})'}, ${e['dictionary']} ${e['place'] ?? ''}\n  ${e['link']}',
+    if (_list(r, 'entries').isEmpty) 'Not found',
+  ].join('\n'),
+  online: true,
+);
+
 final List<Command> _studyCommands = [
   _kwicCommand,
   _aggregateCommand,
@@ -252,126 +488,9 @@ final List<Command> _studyCommands = [
       ],
     ].join('\n'),
   ),
-  Command(
-    'define',
-    'look_up_lexicon',
-    'Looks up a headword, wildcard pattern (e.g. cre*, ܡܠܟ*), word form, Latin inflection or Strong number (G3056, H430) in installed dictionaries, distinguishing senses and homographs.',
-    const [
-      Param('word', 'Headword, wildcard pattern (*), or Strong number', required: true),
-      Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
-      Param('dictionary', 'Only this dictionary'),
-      Param('language', 'Only dictionaries of this language, such as la, grc, syc, fa, ar'),
-      Param('field', 'Lookup field: auto, headword, form or strong', fallback: 'auto'),
-      Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),
-    ],
-    _define,
-    (r) => [
-      for (final e in _list(r, 'entries'))
-        () {
-          final lexical = e['lexical'];
-          final senses = lexical is Map
-              ? (lexical['senses'] as List<Object?>? ?? const <Object?>[])
-              : const <Object?>[];
-          final structured =
-              lexical is Map &&
-              senses.length > 1 &&
-              const {'explicit', 'teiSense', 'wordnet', 'numbered'}.contains(lexical['structure']);
-          final headline =
-              '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']}${e['articleLabel'] != null && e['articleLabel'] != e['headword'] ? ' [${e['articleLabel']}]' : ''} (${e['dictionary']}, ${e['ref']})${e['reviewStatus'] == null ? '' : ' [${e['reviewStatus']}]'}${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
-          final notes = lexical is Map
-              ? ((lexical['notes'] as List<Object?>?) ?? const <Object?>[])
-              : const <Object?>[];
-          final forms = lexical is Map
-              ? ((lexical['forms'] as List<Object?>?) ?? const <Object?>[])
-              : const <Object?>[];
-          final body = structured
-              ? [
-                  for (final raw in senses)
-                    if (raw is Map)
-                      () {
-                        final def = '${raw['definition'] ?? ''}';
-                        final order = raw['order'];
-                        final needsNum =
-                            lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
-                        final synsetPos = latinSynsetPos(def);
-                        final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
-                            .map((l) => '$l'.trim())
-                            .where(
-                              (l) =>
-                                  l.isNotEmpty &&
-                                  (synsetPos == null || !matchesLexiconPos(l, synsetPos)) &&
-                                  l.toLowerCase() != 'sense $order' &&
-                                  l != '$order',
-                            )
-                            .toList();
-                        final labelSuffix = labels.isEmpty ? '' : ' [${labels.join(', ')}]';
-                        final examples =
-                            raw['examples'] is List && (raw['examples'] as List).isNotEmpty
-                            ? '\n   Examples: ${(raw['examples'] as List).join('; ')}'
-                            : '';
-                        return '${needsNum ? "$order. " : ''}$def$labelSuffix$examples';
-                      }(),
-                  for (final note in notes) 'Note: $note',
-                ].join('\n')
-              : '${e['text']}';
-          final formsLine = forms.isEmpty
-              ? ''
-              : 'Forms: ${[for (final f in forms.take(8))
-                  if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
-          final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
-          return '$headline\n$match$body\n${_showWordnetLinks(e)}$formsLine'
-              '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
-              '[${e['licence']}] ${e['attribution']}\n';
-        }(),
-      if (_list(r, 'entries').isEmpty) 'Not found',
-    ].join('\n').trimRight(),
-  ),
-  Command(
-    'lexicon-search',
-    'search_lexicon_lemmas',
-    'Searches headwords and lemmata across installed lexica (exact, script-folded, prefix, substring, or * wildcard) with POS filter and distinct senses.',
-    const [
-      Param('query', 'Lemma query or wildcard pattern (e.g. cre*, ܡܠܟ*, جام*)', required: true),
-      Param('dictionary', 'Only this dictionary'),
-      Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
-      Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
-      Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
-      Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
-    ],
-    _lexiconSearch,
-    (r) => [
-      for (final h in _list(r, 'hits'))
-        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]'}${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
-      if (_list(r, 'hits').isEmpty) 'No matching lemmata',
-    ].join('\n'),
-  ),
-  Command(
-    'lexicon-senses',
-    'search_lexicon_senses',
-    'Searches individual senses and glosses inside installed lexica (reverse meaning lookup) with optional POS filter.',
-    const [
-      Param('query', 'Meaning, gloss, or domain word to search in senses', required: true),
-      Param('dictionary', 'Only this dictionary'),
-      Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
-      Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
-      Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
-      Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
-    ],
-    _lexiconSenses,
-    (r) => [
-      for (final h in _list(r, 'hits'))
-        () {
-          final s = (h['sense'] as Map).cast<String, Object?>();
-          final text = (s['gloss'] as String? ?? '').isNotEmpty ? s['gloss'] : s['definition'];
-          final label = h['articleLabel'] != null && h['articleLabel'] != h['headword']
-              ? ' [${h['articleLabel']}]'
-              : '';
-          final review = h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]';
-          return '${h['headword']}$label (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'})$review: $text';
-        }(),
-      if (_list(r, 'hits').isEmpty) 'No matching senses',
-    ].join('\n'),
-  ),
+  _defineCommand,
+  _lexiconSearchCommand,
+  _lexiconSensesCommand,
   Command(
     'compact-define',
     'look_up_compact_lexicon',
@@ -596,50 +715,8 @@ final List<Command> _studyCommands = [
       for (final a in {for (final p in _list(r, 'places')) '${p['attribution']}'}) a,
     ].join('\n'),
   ),
-  Command(
-    'notes',
-    'read_commentary',
-    'Shows the study notes that cover a biblical verse, or what the commentaries say on a line of '
-        'the Talmud.',
-    const [
-      _ref,
-      Param('text', 'Id of the text, if it is not the Bible, such as sefaria.bavli.berakhot'),
-      _counted,
-      Param('sources', 'Comma-separated commentary IDs to open'),
-    ],
-    _notes,
-    (r) => [
-      for (final n in _list(r, 'notes'))
-        '${n['ref']}  ${n['title']}\n${n['text']}\n[${n['licence']}] ${n['attribution']}\n',
-      if (_list(r, 'notes').isEmpty) 'No notes',
-    ].join('\n').trimRight(),
-  ),
-  Command(
-    'quote',
-    'check_quotation',
-    'Finds where a quotation comes from and lists every word that differs from the text. '
-        'Use it to check quotations before relying on them.',
-    const [
-      Param('quote', 'The quotation', required: true),
-      Param('text', 'Only look in this text'),
-    ],
-    _quote,
-    (r) => r['found'] == false
-        ? 'Not found in the installed texts'
-        : [
-            '${r['ref']}: ${const {'exact': 'word for word', 'spelling': 'same words, other spelling', 'different': 'words differ'}[r['fidelity']]}'
-                ' (${r['same']} of ${r['words']} words)',
-            '${r['passage']}',
-            for (final d in _list(r, 'differences'))
-              if (r['fidelity'] == 'spelling' || d['spelling'] != true)
-                '  ${d['quoted'] == '' ? '(missing)' : d['quoted']} → ${d['text'] == '' ? '(not in the text)' : d['text']}',
-            if (r['fidelity'] == 'different')
-              if (_list(r, 'differences').where((d) => d['spelling'] == true).length case final n
-                  when n > 0)
-                '  $n more differ only in spelling',
-            _credit(r),
-          ].join('\n'),
-  ),
+  _notesCommand,
+  _quoteCommand,
   Command(
     'citations',
     'find_citations',
@@ -840,74 +917,8 @@ final List<Command> _studyCommands = [
     ].join('\n'),
     stores: true,
   ),
-  Command(
-    'manuscripts',
-    'manuscript_readings',
-    'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
-        'or with witness the transcription of a single manuscript, from the New Testament Virtual '
-        'Manuscript Room in Münster. Apparatus covers Matthew, Mark, Acts and Revelation so far. '
-        'Needs the internet.',
-    const [
-      Param(
-        'ref',
-        'One verse (or chapter/book with witness), such as "Mk 1,1" or "ACT.4.5"',
-        required: true,
-      ),
-      Param('witness', 'Single Gregory-Aland manuscript, such as "01", "03" or "P66"'),
-      Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
-      Param(
-        'whole',
-        'yes: also every text of the whole verse that results, and which manuscripts have it',
-        fallback: 'no',
-      ),
-    ],
-    _manuscripts,
-    (r) => r['witness'] != null
-        ? [
-            for (final v in _list(r, 'verses')) ...[
-              '${v['ref']}  ${v['text']}',
-              for (final c in _list(v, 'corrections'))
-                '  ${c['orig'] == '' ? '(om.)' : c['orig']} → ${c['corr'] == '' ? '(om.)' : c['corr']}${c['hand'] == null ? '' : ' (${c['hand']})'}',
-            ],
-            if (_list(r, 'verses').isEmpty) 'No transcription for ${r['witness']} at ${r['ref']}',
-            '[${r['source']}]',
-          ].join('\n')
-        : [
-            for (final p in _list(r, 'places')) ...[
-              '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
-              for (final e in _list(p, 'readings'))
-                '  ${e['label']}  ${switch (e['kind']) {
-                  'missing' => '(not preserved)',
-                  'unclear' => '(unclear: ${e['text']})',
-                  _ when e['text'] == '' => '(left out)',
-                  'spelling' => '${e['text']} (spelling)',
-                  'slip' => '${e['text']} (slip)',
-                  _ => e['text'],
-                }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
-            ],
-            if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
-            ..._versionLines(_list(r, 'versions')),
-            '[${r['source']}]',
-          ].join('\n'),
-    online: true,
-  ),
-  Command(
-    'woerterbuch',
-    'german_dictionary',
-    'Looks a headword up in the 48 dictionaries of Wörterbuchnetz (Trier), such as '
-        'DWB (Grimm), GWB (Goethe), Lexer or Adelung, and links to the articles. Needs the internet.',
-    const [
-      Param('word', 'Headword; * stands for any letters', required: true),
-      Param('dictionary', 'Short name of the dictionary', fallback: 'DWB'),
-    ],
-    _woerterbuch,
-    (r) => [
-      for (final e in _list(r, 'entries'))
-        '${e['headword']}${e['grammar'] == null ? '' : ' (${e['grammar']})'}, ${e['dictionary']} ${e['place'] ?? ''}\n  ${e['link']}',
-      if (_list(r, 'entries').isEmpty) 'Not found',
-    ].join('\n'),
-    online: true,
-  ),
+  _manuscriptsCommand,
+  _woerterbuchCommand,
   Command(
     'phrases',
     'find_phrases',
@@ -2081,6 +2092,7 @@ final List<Command> _studyCommands = [
 ];
 
 Future<Json> _terms(Library library, Json a) async {
+  if (!terminologyLoaded) await ensureTerminologyLoaded();
   final glossaryRaw = (a['glossary'] as String? ?? '').trim();
   final extraTerms = glossaryRaw.isEmpty ? const <TermConcept>[] : parseTermsAuto(glossaryRaw);
   final concordance = extraTerms.isEmpty
@@ -2728,6 +2740,7 @@ Future<Json> _reception(Library library, Json a) async {
   }
   ReceptionTerminologyBridge? bridge;
   if (found.work != null && termsRaw.isNotEmpty) {
+    if (!terminologyLoaded) await ensureTerminologyLoaded();
     final conceptQuery = termsRaw.toLowerCase() == 'yes' ? null : termsRaw;
     bridge = graph.traceTerminology(
       found.work!.id,

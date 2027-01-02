@@ -1010,12 +1010,12 @@ void main() {
     expect(refs.take(2), ['Berakhot.1.1.1', 'Shabbat.1.1.1']);
 
     final mishnah = catalogue.singleWhere((e) => e.info().id == 'mishnah').info();
-    final comments = commentariesOn(mishnah);
+    final comments = await commentariesFor(mishnah);
     expect(comments, hasLength(18));
     final avot = comments.singleWhere((e) => e.info().id == 'mishnah-commentaries.gra-on-avot');
     final gra = await avot.build((uri, {range}) async => utf8.encode('{"text":[[["משה","קבל"]]]}'));
     final pack = Pack.open(gra.pack.build());
-    final jerusalem = commentariesOn(
+    final jerusalem = await commentariesFor(
       [
         for (final w in await worksOf(named('sefaria')))
           if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
@@ -1179,7 +1179,7 @@ void main() {
     var beside = 0;
     late List<CatalogueEntry> onWomen;
     for (final w in await worksOf(named('mishneh-torah'))) {
-      final comments = commentariesOn(named('mishneh-torah').entry(w).info());
+      final comments = await commentariesFor(named('mishneh-torah').entry(w).info());
       beside += comments.length;
       if (w.id == 'mishneh-torah.nashim') onWomen = comments;
     }
@@ -1219,12 +1219,12 @@ void main() {
     expect(
       [
         for (final part in ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mishpat'])
-          commentariesOn(
+          (await commentariesFor(
             [
               for (final w in await worksOf(named('sefaria-classics')))
                 if (w.id == 'sefaria-classics.$part') named('sefaria-classics').entry(w).info(),
             ].single,
-          ).length,
+          )).length,
       ],
       [15, 14, 8, 16],
     );
@@ -1454,6 +1454,7 @@ void main() {
         expect(work.place, matches(r'^=Talmud/Bavli/.*/Hebrew/.*\.json$'));
       }
       PackInfo tractate(String name) => talmud.firstWhere((t) => t.id == 'sefaria.bavli.$name');
+      await commentariesFor(tractate('bava-batra'));
       List<String> on(String name) => [
         for (final e in commentariesOn(tractate(name))) e.info().id.split('.').skip(1).join('.'),
       ];

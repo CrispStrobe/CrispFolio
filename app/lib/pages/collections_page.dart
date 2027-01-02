@@ -1404,41 +1404,55 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
 
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
-      final groups = <String, List<(CatalogueEntry, String?)>>{};
-      for (final (entry, _, note, group, _, _, _) in found) {
-        groups.putIfAbsent(group ?? '', () => []).add((entry, note));
+      final groups = <String, List<(CatalogueEntry, String?, String)>>{};
+      for (final (entry, _, note, group, _, id, _) in found) {
+        groups.putIfAbsent(group ?? '', () => []).add((entry, note, id));
       }
+      final flat = <Object>[
+        for (final MapEntry(key: group, value: items) in groups.entries) ...[
+          if (group.isNotEmpty) group,
+          ...items,
+        ],
+      ];
       final theme = Theme.of(context).textTheme;
       final words = FolioWords.of(context);
       final c = widget.collection!;
-      return ListView(
+      return ListView.builder(
         padding: sides,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              [
-                words.plural(selection.editionCount, '1 edition', '{0} editions'),
-                words.message(c.about),
-                c.credit,
-              ].join(' · '),
-              style: theme.bodySmall,
-            ),
-          ),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: _metadataExportButton(selection),
-          ),
-          for (final MapEntry(key: group, value: items) in groups.entries) ...[
-            if (group.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 16, bottom: 2),
-                child: Text(group, style: theme.titleMedium),
-              ),
-            for (final (entry, note) in items)
-              OfferTile(entry, key: ValueKey(entry.info().id), language: true, note: note),
-          ],
-        ],
+        itemCount: flat.length + 1,
+        itemBuilder: (context, i) {
+          if (i == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    [
+                      words.plural(selection.editionCount, '1 edition', '{0} editions'),
+                      words.message(c.about),
+                      c.credit,
+                    ].join(' · '),
+                    style: theme.bodySmall,
+                  ),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _metadataExportButton(selection),
+                ),
+              ],
+            );
+          }
+          final item = flat[i - 1];
+          if (item is String) {
+            return Padding(
+              padding: const EdgeInsets.only(top: 16, bottom: 2),
+              child: Text(item, style: theme.titleMedium),
+            );
+          }
+          final (entry, note, id) = item as (CatalogueEntry, String?, String);
+          return OfferTile(entry, key: ValueKey(id), language: true, note: note);
+        },
       );
     }
 

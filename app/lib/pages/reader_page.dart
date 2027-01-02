@@ -31,7 +31,7 @@ import 'package:folio_import/folio_import.dart'
         counterpartPassages,
         stateId,
         stateOfId;
-import 'package:folio_import/latin_reading.dart';
+import 'package:folio_import/latin_reading.dart' deferred as latin_reading_lib;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -86,7 +86,7 @@ import 'daf_page.dart';
 import 'export_page.dart';
 import 'eiw_witness_page.dart';
 import 'reception_workbench_page.dart' deferred as reception_workbench_page;
-import 'family_page.dart';
+import 'family_page.dart' deferred as family_page;
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'patristic_links.dart';
 import 'proofread_page.dart' deferred as proofread_page;
