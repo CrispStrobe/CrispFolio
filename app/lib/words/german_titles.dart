@@ -427,7 +427,7 @@ const germanTitles = {
   'Smith and Van Dyck': 'Smith und Van Dyck',
   'Tanzil, Uthmani': 'Tanzil, uthmanische Schrift',
   'Tanzil, Simple clean': 'Tanzil, einfacher Text ohne Vokalzeichen',
-  'Tanzil, Uthmani minimal': 'Tanzil, uthmanische Schrift mit reduzierter Vokalisierung',
+  'Tanzil, Uthmani minimal': 'Tanzil, uthmanische Schrift mit reduzierten Zeichen',
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 
   'Mishnah': 'Mischna',

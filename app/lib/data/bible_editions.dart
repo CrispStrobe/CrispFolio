@@ -72,10 +72,14 @@ bool _hasBook(String id, String book) {
 /// Both scripture browsers use the same choices as passage study.
 List<CatalogueEntry> scriptureEditions(Shelf shelf, Pack pack, String ref) {
   if (!isQuran(pack)) return bibleDownloads(shelf, pack.info, ref);
+  return availableQuranEditions(shelf, pack.info);
+}
+
+List<CatalogueEntry> availableQuranEditions(Shelf shelf, PackInfo source) {
   return _ordered([
     for (final entry in quranEditions)
       if (cachedEntryInfo(entry) case final info
-          when info.id != pack.info.id &&
+          when info.id != source.id &&
               !shelf.has(info.id) &&
               (info.licence.availableInCorpus(forStore: shelf.forStore || storeBuild) ||
                   (!(shelf.forStore || storeBuild) && localQuranSource(info.id) != null)))

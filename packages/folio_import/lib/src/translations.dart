@@ -175,15 +175,27 @@ ImportResult importVerseLines(String text, String places, PackInfo info) {
   return result;
 }
 
-/// Reads a Qur'an of quran-json.risanb.com: the text or a translation.
+/// Reads a Qur'an from risan/quran-json: the text or a translation.
 /// Passages are chapter and verse, `2.255`.
-ImportResult importQuran(String json, PackInfo info) {
+/// Catalogue editions must supply the entire Hafs grid in order. Other
+/// callers may import an excerpt without advertising full verse coverage.
+ImportResult importQuran(String json, PackInfo info, {bool requireComplete = false}) {
   final result = ImportResult(PackBuilder(info));
   final data = jsonDecode(json);
   final chapters = data is List ? data : (data as Map<String, Object?>)['chapters'] as List;
-  for (final chapter in chapters.cast<Map<String, Object?>>()) {
-    for (final verse in (chapter['verses'] as List).cast<Map<String, Object?>>()) {
+  if (requireComplete && chapters.length != suras.length) {
+    throw const FormatException('Incomplete Quran chapter list');
+  }
+  for (final (i, chapter) in chapters.cast<Map<String, Object?>>().indexed) {
+    final verses = (chapter['verses'] as List).cast<Map<String, Object?>>();
+    if (requireComplete && (chapter['id'] != i + 1 || verses.length != suras[i].verses)) {
+      throw FormatException('Unexpected Quran numbering at sura ${i + 1}');
+    }
+    for (final (j, verse) in verses.indexed) {
       final text = (verse['text'] ?? verse['translation']) as String;
+      if (requireComplete && (verse['id'] != j + 1 || text.trim().isEmpty)) {
+        throw FormatException('Missing or misplaced ayah ${i + 1}.${j + 1}');
+      }
       addPassage(result.pack, '${chapter['id']}.${verse['id']}', text.trim());
       if (verse['footnotes'] case final String n when n.trim().isNotEmpty) {
         final pack = result.pack;

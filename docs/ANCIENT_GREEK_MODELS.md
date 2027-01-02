@@ -2,6 +2,15 @@
 
 Review of the [Hugging Face Ancient Greek catalogue](https://huggingface.co/models?language=grc&sort=downloads), 1 January 2027. The metadata survey covered 409 repositories. Downloads include conversions of the same model. Sizes below describe weights, and runtime memory will be higher. We checked cards and file metadata only.
 
+## Engine trials on 2 January 2027
+
+These experiments ran on a Colab CPU, with reference dumps before GGML replay. No model weights ship with these branches. The 12B translation trial is deferred.
+
+- [Historical OCR and compact x1](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/HISTORY.md) matched the reference outputs on synthetic line images. PP-OCRv6 needs an F32 backbone. PG and x1 have standalone CPU runners. Confirm line segmentation and accuracy on real scans before adding reader downloads.
+- [Dragoman](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/docs/word-alignment.md) preserved 18 links with Q8 encoder matrices and a Q4_K token table. This measures implementation agreement. It does not establish accuracy on unseen dialogues.
+- [MiniCPM5](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/docs/greco-roman.md) passed the first-token probe at F16. Two smaller variants missed the intermediate tolerance. Keep experimental translations out of the catalogue.
+- [Both MMS voices](https://github.com/CrispStrobe/CrispASR/blob/9c67b48fe/docs/mms-grc.md) matched durations on two prompts. Preserve the measured precision floors and noncommercial restrictions. Listening tests and browser measurements remain open.
+
 ## First trials
 
 | Use | Candidate | Licence reported by publisher | What to test |
