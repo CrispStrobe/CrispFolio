@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_import/folio_import.dart'
+    show CatalogueEntry, catalogue, localQuranSource, quranEditions;
 
 import '../words/words.dart';
 import 'catalogue_cache.dart';
@@ -68,6 +69,20 @@ bool _hasBook(String id, String book) {
   };
 }
 
+/// Both scripture browsers use the same choices as passage study.
+List<CatalogueEntry> scriptureEditions(Shelf shelf, Pack pack, String ref) {
+  if (!isQuran(pack)) return bibleDownloads(shelf, pack.info, ref);
+  return _ordered([
+    for (final entry in quranEditions)
+      if (cachedEntryInfo(entry) case final info
+          when info.id != pack.info.id &&
+              !shelf.has(info.id) &&
+              (info.licence.availableInCorpus(forStore: shelf.forStore || storeBuild) ||
+                  (!(shelf.forStore || storeBuild) && localQuranSource(info.id) != null)))
+        entry,
+  ]);
+}
+
 /// Shared by the column menus and passage study. A reader's language affects
 /// ordering only. Never fetch a text just to populate the comparison list.
 List<CatalogueEntry> bibleDownloads(Shelf shelf, PackInfo source, String ref) {
@@ -80,6 +95,10 @@ List<CatalogueEntry> bibleDownloads(Shelf shelf, PackInfo source, String ref) {
                 correspondingRefs(ref, source, info).any((r) => _hasBook(id, r.split('.').first)))
           entry,
   ];
+  return _ordered(entries);
+}
+
+List<CatalogueEntry> _ordered(List<CatalogueEntry> entries) {
   int rank(String code) => code == appLanguage ? -1 : variantLanguageRank(code);
   entries.sort((a, b) {
     final x = cachedEntryInfo(a), y = cachedEntryInfo(b);

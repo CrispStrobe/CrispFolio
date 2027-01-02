@@ -415,8 +415,9 @@ class ReaderController extends ChangeNotifier {
 
   /// Read at menu-open time because scrolling can cross into another book
   /// without rebuilding the reader.
-  List<CatalogueEntry> get suggestedBibles =>
-      _pack.passageCount == 0 ? const [] : bibleDownloads(shelf, info, _pack.refs[current.value]);
+  List<CatalogueEntry> get suggestedEditions => _pack.passageCount == 0
+      ? const []
+      : scriptureEditions(shelf, _pack, _pack.refs[current.value]);
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {

@@ -157,7 +157,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           if (verses != null) {
             rows.add({
               'id': info.id,
-              'title': info.shownTitle,
+              'title': info.shownEdition ?? info.author ?? info.shownTitle,
               'refs': refs,
               'text': verses.map(other.passageText).join('\n'),
             });
@@ -848,17 +848,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
                         ],
                       ),
                     ),
-                  if (_bible && show(_StudyTask.compare))
-                    if (bibleDownloads(shelf, info, _ref) case final entries
+                  if ((_bible || isQuran(_pack)) && show(_StudyTask.compare))
+                    if (scriptureEditions(shelf, _pack, _ref) case final entries
                         when entries.isNotEmpty)
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
                           icon: const Icon(Icons.download_outlined, size: 18),
-                          label: Text('${tr('Texts to download')} (${entries.length})'),
+                          label: Text(
+                            '${_bible ? tr('Texts to download') : tr('Find editions')} (${entries.length})',
+                          ),
                           onPressed: () async {
-                            final entry = await findBibleEdition(context, entries);
-                            if (entry != null && mounted) await getEntry(shelf, entry);
+                            final entry = await findScriptureEdition(context, entries);
+                            if (entry != null && mounted)
+                              await getScriptureEdition(context, shelf, entry);
                           },
                         ),
                       ),

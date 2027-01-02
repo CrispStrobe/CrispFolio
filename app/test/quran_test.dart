@@ -47,6 +47,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('column and verse menus search all other Quran editions offline', (tester) async {
+    final shelf = await shelfWith([quran()]);
+    await show(tester, shelf, desktop, route: '/read/quran/2.255');
+    Future<void> checkSearch() async {
+      await tapVisible(tester, find.text('Find editions (17)'));
+      final dialog = find.byType(AlertDialog);
+      await tester.enterText(
+        find.descendant(of: dialog, matching: find.byType(TextField)),
+        'palmer',
+      );
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: dialog, matching: find.text('The Koran')), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(shelf.has('quran-en-palmer'), isFalse);
+    }
+
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await checkSearch();
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await checkSearch();
+  });
+
   testWidgets('translation study inspects supplied Arabic and offers predictions separately', (
     tester,
   ) async {

@@ -554,8 +554,8 @@ class _ReaderState extends State<_Reader> {
     var id = choice;
     if (choice.startsWith(_installPrefix)) {
       id = choice.substring(_installPrefix.length);
-      final entry = controller.suggestedBibles.where((e) => e.info().id == id).firstOrNull;
-      if (entry != null) await getEntry(shelf, entry);
+      final entry = controller.suggestedEditions.where((e) => e.info().id == id).firstOrNull;
+      if (entry != null) await getScriptureEdition(context, shelf, entry);
     } else if (choice.startsWith(_downloadPrefix)) {
       id = choice.substring(_downloadPrefix.length);
       final found = await knownText(shelf, id);
@@ -650,9 +650,9 @@ class _ReaderState extends State<_Reader> {
     if (mounted) await _handleBesideOutcome(BesideShown(next, isMachine: Shelf.isMachine(id)));
   }
 
-  Future<void> _installAndCompareBible(CatalogueEntry entry) async {
+  Future<void> _installAndCompareEdition(CatalogueEntry entry) async {
     final shelf = _shelf!;
-    await getEntry(shelf, entry);
+    await getScriptureEdition(context, shelf, entry);
     if (!mounted || !shelf.has(entry.info().id)) return;
     if (_view == ReadingView.words) {
       await _showBeside(entry.info().id);
@@ -1809,7 +1809,7 @@ class _ReaderState extends State<_Reader> {
       view: view,
       compared: compared,
       others: _others,
-      suggestedBibles: () => controller.suggestedBibles,
+      suggestedEditions: () => controller.suggestedEditions,
       progress: linkingProgress,
       initialProgress: initialLinkingProgress,
       onNextReview: () async {
@@ -1835,7 +1835,7 @@ class _ReaderState extends State<_Reader> {
       onView: _showAs,
       onBeside: _showBeside,
       onToggleBible: _toggleBibleColumn,
-      onInstall: _installAndCompareBible,
+      onInstall: _installAndCompareEdition,
       onDownload: (id) => unawaited(_downloadBeside(id)),
       onGoTo: _goTo,
       onTranslate: _translate,
@@ -2141,7 +2141,7 @@ class _ReaderState extends State<_Reader> {
                     !(isQuran(_pack) && isTafsirInfo(other)))
                   other,
             ],
-            downloads: () => controller.suggestedBibles,
+            downloads: () => controller.suggestedEditions,
             onChoose: _chooseColumn,
             onIndependent: (other) => unawaited(_openIndependent(other)),
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),

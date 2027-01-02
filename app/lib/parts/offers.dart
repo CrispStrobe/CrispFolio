@@ -22,6 +22,61 @@ import 'model_offer.dart';
 import 'paderborn_reading.dart';
 import 'study_sections.dart';
 
+Future<void> getScriptureEdition(BuildContext context, Shelf shelf, CatalogueEntry entry) {
+  final info = cachedEntryInfo(entry);
+  final local = localQuranSource(info.id);
+  if (local != null) return _openQuranFile(context, shelf, info, local);
+  return getEntry(shelf, entry);
+}
+
+Future<void> _openQuranFile(
+  BuildContext context,
+  Shelf shelf,
+  PackInfo info,
+  Uri source, {
+  Future<XFile?> Function()? pickArchive,
+}) async {
+  final choose = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(info.shownTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('Choose an unchanged quran.json file from this source for private reading.')),
+            ModelSource(source.toString()),
+            Credit('${info.licence.name} · ${info.attribution}'),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Choose file'))),
+      ],
+    ),
+  );
+  if (choose != true || !context.mounted) return;
+  try {
+    final file = await (pickArchive?.call() ?? openFile());
+    if (file == null || !context.mounted) return;
+    if (await file.length() > 8 * 1024 * 1024) {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    final bytes = await file.readAsBytes();
+    if (!context.mounted || shelf.has(info.id)) return;
+    await _tell(
+      shelf,
+      tr('Preparing for reading and search'),
+      Future<void>(() => shelf.add(importLocalQuran(info.id, bytes).pack.build())),
+      done: tr('{0} is ready', [info.shownTitle]),
+    );
+  } catch (e) {
+    shelf.notices.say(explain(e), kind: NoticeKind.error);
+  }
+}
+
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
 Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
   final info = cachedEntryInfo(entry);
@@ -135,51 +190,6 @@ class OfferTile extends StatelessWidget {
 
   /// Downloads it, if more is to be done than that.
   final VoidCallback? onGet;
-
-  Future<void> _openQuranFile(BuildContext context, Shelf shelf, PackInfo info, Uri source) async {
-    final choose = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(info.shownTitle),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(tr('Choose an unchanged quran.json file from this source for private reading.')),
-              ModelSource(source.toString()),
-              Credit('${info.licence.name} · ${info.attribution}'),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(tr('Choose file')),
-          ),
-        ],
-      ),
-    );
-    if (choose != true || !context.mounted) return;
-    try {
-      final file = await (pickArchive?.call() ?? openFile());
-      if (file == null || !context.mounted) return;
-      if (await file.length() > 8 * 1024 * 1024) {
-        throw FormatException('The text differs from the verified copy of ${info.title}');
-      }
-      final bytes = await file.readAsBytes();
-      if (!context.mounted || shelf.has(info.id)) return;
-      await _tell(
-        shelf,
-        tr('Preparing for reading and search'),
-        Future<void>(() => shelf.add(importLocalQuran(info.id, bytes).pack.build())),
-        done: tr('{0} is ready', [info.shownTitle]),
-      );
-    } catch (e) {
-      shelf.notices.say(explain(e), kind: NoticeKind.error);
-    }
-  }
 
   /// A host can supply a file picker instead of the platform default.
   final Future<XFile?> Function()? pickArchive;
@@ -327,7 +337,8 @@ class OfferTile extends StatelessWidget {
                 IconButton.filledTonal(
                   tooltip: tr('Open local file'),
                   icon: const Icon(Icons.file_open_outlined),
-                  onPressed: () => _openQuranFile(context, shelf, info, local),
+                  onPressed: () =>
+                      _openQuranFile(context, shelf, info, local, pickArchive: pickArchive),
                 )
               else
                 IconButton.filledTonal(

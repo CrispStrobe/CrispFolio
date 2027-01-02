@@ -38,7 +38,7 @@ class _ViewBar extends StatelessWidget {
     required this.view,
     required this.compared,
     required this.others,
-    required this.suggestedBibles,
+    required this.suggestedEditions,
     required this.progress,
     this.initialProgress,
     required this.onNextReview,
@@ -122,7 +122,7 @@ class _ViewBar extends StatelessWidget {
   final List<PackInfo> others;
 
   /// Available downloads at the current position when the menu opens.
-  final List<CatalogueEntry> Function() suggestedBibles;
+  final List<CatalogueEntry> Function() suggestedEditions;
 
   /// Live progress of active word linking, if running.
   final ValueListenable<double?>? progress;
@@ -149,6 +149,8 @@ class _ViewBar extends StatelessWidget {
   /// then language and edition say which it is.
   static String nameOf(PackInfo info, PackInfo beside) => Shelf.isMachine(info.id)
       ? tr('{0} (machine translation)', [info.shownTitle])
+      : authorGroupOf(info) == quranAuthor
+      ? info.shownEdition ?? info.author ?? info.shownTitle
       : stateOfId(info.id) != null && info.title == beside.title
       ? stateLabel(stateOfId(info.id)!.$2, info.edition!)
       : info.shownEdition != null && info.shownTitle == beside.shownTitle
@@ -390,8 +392,8 @@ class _ViewBar extends StatelessWidget {
                 child: PopupMenuButton<String>(
                   tooltip: tr('Show another text beside this one'),
                   onSelected: (id) async {
-                    if (id == _findBible) {
-                      final entry = await findBibleEdition(context, suggestedBibles());
+                    if (id == _findEdition) {
+                      final entry = await findScriptureEdition(context, suggestedEditions());
                       if (context.mounted && entry != null) onInstall(entry);
                     } else if (id == _machine) {
                       onTranslate();
@@ -401,7 +403,7 @@ class _ViewBar extends StatelessWidget {
                       onStates();
                     } else if (id.startsWith(_installPrefix)) {
                       final targetId = id.substring(_installPrefix.length);
-                      final entry = suggestedBibles()
+                      final entry = suggestedEditions()
                           .where((e) => e.info().id == targetId)
                           .firstOrNull;
                       if (entry != null) onInstall(entry);
@@ -461,7 +463,7 @@ class _ViewBar extends StatelessWidget {
                         ],
                       ),
                     ),
-                    ..._editionDownloads(suggestedBibles(), pack.info),
+                    ..._editionDownloads(suggestedEditions(), pack.info),
                   ],
                   child: _dropdownChip(
                     context,
@@ -863,6 +865,9 @@ List<PopupMenuEntry<String>> _editionDownloads(List<CatalogueEntry> entries, Pac
     if (!titles.add(option.shownTitle)) duplicate.add(option.shownTitle);
   }
   String label(PackInfo option) {
+    if (authorGroupOf(option) == quranAuthor) {
+      return '${option.shownEdition ?? option.author ?? option.shownTitle} (${option.language})';
+    }
     final title = '${option.shownTitle} (${option.language})';
     if (duplicate.contains(option.shownTitle) || option.shownTitle == base.shownTitle) {
       return '$title · ${option.shownEdition ?? option.id}';
@@ -882,7 +887,7 @@ List<PopupMenuEntry<String>> _editionDownloads(List<CatalogueEntry> entries, Pac
   return [
     const PopupMenuDivider(),
     item(
-      _findBible,
+      _findEdition,
       const Icon(Icons.search, size: 18),
       '${tr('Find editions')} (${entries.length})',
     ),
@@ -890,13 +895,15 @@ List<PopupMenuEntry<String>> _editionDownloads(List<CatalogueEntry> entries, Pac
     for (final option in options)
       item(
         '$_installPrefix${option.id}',
-        Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+        localQuranSource(option.id) == null
+            ? Icon(Icons.download, size: 18, semanticLabel: tr('Download'))
+            : Icon(Icons.file_open_outlined, size: 18, semanticLabel: tr('Open local file')),
         label(option),
       ),
   ];
 }
 
-const _findBible = '\x00findBible';
+const _findEdition = '\x00findBible';
 const _installPrefix = '\x00install:', _downloadPrefix = '\x00download:';
 
 /// Part of the menu of translations: what can be downloaded of the same work, by
@@ -1109,6 +1116,8 @@ class _EditionSelectors extends StatelessWidget {
     final duplicate = all.any((o) => o.id != selected.id && o.shownTitle == selected.shownTitle);
     final title = Shelf.isMachine(selected.id)
         ? tr('Machine translation')
+        : authorGroupOf(selected) == quranAuthor
+        ? selected.shownEdition ?? selected.author ?? selected.shownTitle
         : duplicate
         ? selected.shownEdition ?? selected.shownTitle
         : selected.shownTitle;
@@ -1137,8 +1146,8 @@ class _EditionSelectors extends StatelessWidget {
                   onRemove?.call(selected.id);
                 } else if (id == _independent && partner != null) {
                   onIndependent?.call(partner);
-                } else if (id == _findBible) {
-                  final entry = await findBibleEdition(context, downloads());
+                } else if (id == _findEdition) {
+                  final entry = await findScriptureEdition(context, downloads());
                   if (context.mounted && entry != null) {
                     onChoose(selected.id, '$_installPrefix${entry.info().id}');
                   }

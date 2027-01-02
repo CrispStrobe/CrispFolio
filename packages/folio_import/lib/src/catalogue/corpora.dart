@@ -344,6 +344,9 @@ final List<CatalogueEntry> _quranTranslations = [
   ),
 ];
 
+/// Complete verse-numbered editions. Some require an unchanged local file.
+final quranEditions = List<CatalogueEntry>.unmodifiable([_quranEntry, ..._quranTranslations]);
+
 Uri _quran(String path) => Uri.parse('https://quran.datatins.com/$path/quran.json');
 
 CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(

@@ -19,6 +19,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CatalogueEntry,
+        localQuranSource,
         CorpusText,
         CitedCounterpartRange,
         citedCounterpartEditions,

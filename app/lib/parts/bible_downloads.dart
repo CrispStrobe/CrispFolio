@@ -1,12 +1,11 @@
-import 'package:folio_import/folio_import.dart' show CatalogueEntry;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, localQuranSource;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/catalogue_cache.dart';
 import '../words/words.dart';
 
-/// Choosing a row explicitly downloads that edition. Until then, searching is
-/// local, including when invoked from a passage with no other text installed.
-Future<CatalogueEntry?> findBibleEdition(BuildContext context, List<CatalogueEntry> entries) {
+/// Search metadata without fetching any text. Restricted editions open a file picker.
+Future<CatalogueEntry?> findScriptureEdition(BuildContext context, List<CatalogueEntry> entries) {
   var query = '';
   return showDialog<CatalogueEntry>(
     context: context,
@@ -16,6 +15,7 @@ Future<CatalogueEntry?> findBibleEdition(BuildContext context, List<CatalogueEnt
           final info = cachedEntryInfo(entry);
           return [
             info.id,
+            ?info.author,
             info.shownTitle,
             ?info.shownEdition,
             info.language,
@@ -51,22 +51,25 @@ Future<CatalogueEntry?> findBibleEdition(BuildContext context, List<CatalogueEnt
                             [
                               trLanguage(info.language),
                               ?info.shownEdition,
+                              if (info.shownEdition == null) ?info.author,
                               info.licence.name,
                             ].join(' · '),
                           ),
-                          trailing: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.download,
-                                semanticLabel: tr('Download {0}', [info.shownTitle]),
-                              ),
-                              Text(
-                                decimal(entry.size),
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
+                          trailing: localQuranSource(info.id) != null
+                              ? Icon(Icons.file_open_outlined, semanticLabel: tr('Open local file'))
+                              : Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.download,
+                                      semanticLabel: tr('Download {0}', [info.shownTitle]),
+                                    ),
+                                    Text(
+                                      decimal(entry.size),
+                                      style: Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
                           onTap: () => Navigator.pop(context, entry),
                         );
                       },

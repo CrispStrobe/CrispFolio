@@ -19,10 +19,10 @@ void main() {
     ], forStore: true);
     final reader = ReaderController(pack: await shelf.open('vulgata'), shelf: shelf);
     addTearDown(reader.dispose);
-    Set<String> choices() => reader.suggestedBibles.map((entry) => entry.info().id).toSet();
+    Set<String> choices() => reader.suggestedEditions.map((entry) => entry.info().id).toSet();
     expect(choices(), containsAll(['elberfelder', 'wlc', 'onkelos', 'wycliffe', 'kjv', 'segond']));
     expect(choices().intersection({'sblgnt', 'tagnt', 'lxx-swete', 'luther', 'vulgata'}), isEmpty);
-    expect(reader.suggestedBibles.every((entry) => entry.info().licence.storeSafe), isTrue);
+    expect(reader.suggestedEditions.every((entry) => entry.info().licence.storeSafe), isTrue);
     reader.trackPassage(1);
     expect(choices().intersection({'wycliffe', 'onkelos'}), isEmpty);
     reader.trackPassage(2);
