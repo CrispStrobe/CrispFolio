@@ -1,4 +1,16 @@
 # Roadmap
+
+## Scholarly reader and linguistic services · 2 January 2027
+
+Baseline is 24,934 reader-linked works out of 25,398. Track actual admissions separately from catalogue entries. Review #515 alongside this work.
+
+1. Audit the 464 outstanding works. Verify attribution, scan text, usage evidence and corpus restrictions per source. Keep noncommercial downloads out of store builds. Target 99% coverage subject to evidence.
+2. Connect equivalent works across collections through verified identifiers and authority data. Offer continuous, passage and sentence layouts. Preserve speaker cues, text and uncertainty during alignment.
+3. Share linguistic analysis through CrispNLP. Prioritize contextual morphology, senses, dependencies and independent interlinear rows with alternatives and provenance. Extend quantities, accents, entities, phrases and word alignment across consumers.
+4. Evaluate Ancient Greek models against documented references on remote compute. Compare intermediates before quantizing, separate native and browser assets and hold pronunciation profiles for informed listening checks. Defer the 12B model.
+5. Expand verified Quran editions and tafsir, connect roots, syntax, parallel passages and themes, and improve synchronized playback, looping and word tracking when timing data exists.
+6. Automate catalogue, edition, segmentation, linguistic, source integrity, mobile and model checks. Run unit and browser tests and verify the deployed reader. Record remaining holds and incomplete work explicitly.
+
 ## Reader coverage and integration, 2 January 2027
 
 1. Integrate the deferred web bundle, OCR triage, Arabic morphology and related passages changes (#509–512). Check the combined revision in CI and exercise the deployed reader.
