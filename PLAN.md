@@ -333,7 +333,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none — PAIR-03 Wave 3D & PAIR-07 Wave 6 closed 2027-01-02)* | — | Claim an open lane below before starting work | — |
+| **PAIR-07 (Wave 7)** | In progress | Add 16 speculative philosophy & theology pairs (Corpus Dionysiacum `grc`↔`fr` *Divine Names*, *Celestial Hierarchy*, *Mystical Theology*, *Epistles* `grc`↔`en`/`fr` & `en`↔`fr`, *Ecclesiastical Hierarchy* `en`↔`fr`; Descartes *Meditationes* `la`↔Luynes `fr` & Luynes `fr`↔Molyneux `en`; and 7 Philo `grc`↔`en` treatises: *De Confusione Linguarum*, *De Migratione Abrahami*, *De Congressu*, *De Fuga et Inventione*, *De Mutatione Nominum*, *De Praemiis*, *Quod Omnis Probus Liber Sit*) to `tool/standoff_alignment_pairs.json`, publish verified 4-level CSLS alignments to `cstr/crispfolio-sources` via GitHub Actions (`secrets.HF_TOKEN`), verify decoded quality, and update `defaultStandoffCatalogRevision` | `tool/standoff_alignment_pairs.json`, `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
