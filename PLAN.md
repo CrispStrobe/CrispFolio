@@ -326,7 +326,7 @@ Validate the inputs and scoring rules before publishing comparisons. Use one imp
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none)* | — | All P1 evaluator implementations shipped; empirical follow-up remains open | — |
+| **Dux 1520 held-out pilot** | Active | Reserve 12 typeset pages across all three books, compare the released reading engine and Salamanca candidates, and validate the editor import and review workload | `tool/dux_1520/pilot*.py`, `docs/benchmarks/dux-1520-pilot/`, `docs/DUX_SALAMANCA.md` |
 
 #### P1 — Publish independent comparisons
 
