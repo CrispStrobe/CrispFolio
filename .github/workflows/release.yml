@@ -9,6 +9,10 @@ on:
     - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
+      macos_only:
+        description: 'Build only the direct universal macOS app from this ref. No release or web publishing.'
+        type: boolean
+        default: false
       apple_tag:
         description: 'Optional existing release tag for an Apple-only artifact build. Overrides web and other platforms.'
         type: string
@@ -115,7 +119,7 @@ jobs:
 
   measure:
     name: Verify deployed reader without publishing
-    if: github.event_name == 'workflow_dispatch' && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
+    if: github.event_name == 'workflow_dispatch' && !inputs.macos_only && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -184,7 +188,7 @@ jobs:
 
   web:
     name: Deploy Web App
-    if: github.event_name == 'push' || (!inputs.apple_tag && inputs.deploy_web)
+    if: github.event_name == 'push' || (!inputs.macos_only && !inputs.apple_tag && inputs.deploy_web)
     permissions:
       contents: write
       pages: write
@@ -298,14 +302,16 @@ jobs:
     needs: check
     if: >-
       !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
-      inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
+      inputs.macos_only || inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
         # A manual repair uses a single host. It checks out the original tag
         # and produces artifacts for review without changing the release.
         include: >-
-          ${{ fromJSON(inputs.apple_tag &&
+          ${{ fromJSON(inputs.macos_only &&
+            '[{"os":"macos-26","target":"macos-universal","ext":""}]' ||
+            inputs.apple_tag &&
             (inputs.apple_runner == 'macos-15-intel' &&
               '[{"os":"macos-15-intel","target":"macos-x64","ext":""}]' ||
               '[{"os":"macos-26","target":"macos-arm64","ext":""}]') ||
@@ -319,18 +325,18 @@ jobs:
               {"os":"windows-latest","target":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
     env:
-      CLI: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true' }}
+      CLI: ${{ !inputs.macos_only && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true') }}
       APPS: >-
-        ${{ !matrix.cli_only && (github.event_name == 'push' || inputs.build_apps ||
+        ${{ !matrix.cli_only && (inputs.macos_only || github.event_name == 'push' || inputs.build_apps ||
           (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '' && !inputs.build_cli) ||
           needs.check.outputs.changed == 'true') }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
+          ref: ${{ !inputs.macos_only && inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
       - name: Verify the Apple recovery checkout
-        if: inputs.apple_tag
+        if: inputs.apple_tag && !inputs.macos_only
         env:
           TAG: ${{ inputs.apple_tag }}
         run: |
@@ -403,7 +409,7 @@ jobs:
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
-          flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          nice -n 10 flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
           lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
           for framework in App FlutterMacOS; do
@@ -416,9 +422,18 @@ jobs:
             nice -n 10 python3 ../tool/stage_speech.py macos "$direct"
             bundle="$direct"
           fi
+          if [[ "${{ inputs.macos_only }}" == true ]]; then
+            codesign --verify --deep --strict "$bundle"
+            for helper in crispasr crispasr-grc; do
+              file="$bundle/Contents/Helpers/$helper"
+              test -x "$file"
+              lipo "$file" -verify_arch arm64 x86_64
+              codesign --verify --strict "$file"
+            done
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal.zip
       - name: Build macOS (App Store edition)
-        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        if: "!cancelled() && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
           flutter build macos --release --no-pub \
@@ -433,7 +448,7 @@ jobs:
           test ! -e "$bundle/Contents/Helpers/crispasr-grc"
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal-appstore.zip
       - name: Build iOS unsigned (App Store edition)
-        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        if: "!cancelled() && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
           flutter build ios --release --no-pub --no-codesign \
@@ -461,7 +476,7 @@ jobs:
     name: Build App (Android)
     needs: check
     if: >-
-      !cancelled() && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      !cancelled() && !inputs.macos_only && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
       inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
