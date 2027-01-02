@@ -9,6 +9,35 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a shared form can support two lemmas with the same grammatical evidence', () {
+    const chosen = <String, Object?>{
+      'lex': 'حَقِيق',
+      'diac': 'حَقِيقَةِ',
+      'pos': 'noun',
+      'root': 'ح.ق.ق',
+      'cas': 'g',
+    };
+    final other = {...chosen, 'lex': 'حَقِيقَة'};
+    final token = <String, Object?>{
+      'text': 'حقيقة',
+      'selected': 1,
+      'analyses': [
+        other,
+        chosen,
+        other,
+        {...other, 'lex': 'wrong-root', 'root': 'other'},
+        {...other, 'lex': 'wrong-pos', 'pos': 'adj'},
+        {...other, 'lex': 'wrong-case', 'cas': 'a'},
+        {...other, 'lex': 'wrong-form', 'diac': 'حَقِيقَةٌ'},
+        {...other, 'lex': 'extra', 'prc0': '0'},
+      ],
+    };
+    expect(arabicNlpMorphology(token)!.lemmas, ['حَقِيق', 'حَقِيقَة']);
+    expect(arabicNlpMorphology({...token, 'selected': 0})!.lemmas, ['حَقِيقَة', 'حَقِيق']);
+    expect(arabicNlpMorphology({...token, 'selected': -1}), isNull);
+    expect(arabicNlpMorphology({...token, 'text': 'حَقِيقَةٌ'}), isNull);
+  });
+
   test('variants follow language aliases independently of the default', () {
     expect(crispNlpOptions('hbo').map((m) => m.variant), [
       null,
