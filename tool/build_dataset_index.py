@@ -191,6 +191,7 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
     names = {a["id"]: a.get("name") or a["id"] for a in authors}
     work_map = {w["id"]: w for w in works}
     reader_by_path = {}
+    reviewed_labels = {}
     variant_paths = {v.get("path") for v in variants}
     for _, row in reader:
         cells = row.split("\t")
@@ -198,6 +199,8 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
         path = cells[6].split("|", 1)[0] if len(cells) > 6 else ""
         if path in variant_paths:
             reader_by_path.setdefault(path, []).append(cells[0])
+            if path in scholarly_pins() and path.startswith("lasciva-roma/"):
+                reviewed_labels[path] = cells[3:5]
     source_rows = {r["id"]: [r.get("title"), r.get("edition"), r.get("translator"),
                               r.get("year"), r.get("publisher"), r.get("url")]
                    for r in sources}
@@ -221,8 +224,11 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
     for key in sorted(work_map.keys() | by_work.keys()):
         w = work_map.get(key, {})
         aid = w.get("author") or key.split("/", 1)[0]
-        rows.append([key, aid, names.get(aid, aid), w.get("title") or key,
-                     by_work.get(key, [])])
+        variants_here = by_work.get(key, [])
+        author, title = names.get(aid, aid), w.get("title") or key
+        if len(variants_here) == 1:
+            author, title = reviewed_labels.get(variants_here[0][1], (author, title))
+        rows.append([key, aid, author, title, variants_here])
     return {"schema": 1, "dataset": DATASET, "revision": revision,
             "columns": ["workId", "authorId", "author", "title", "variants"],
             "variantColumns": ["id", "path", "language", "licence", "format", "bytes", "readerIds", "sourceId", "readerStatus", "quality"],
@@ -525,6 +531,64 @@ def verified_bkv(v, source):
             and bkv_fingerprint(v, source) in pins)
 
 
+@lru_cache(maxsize=1)
+def scholarly_pins():
+    """Only these audited Tier B editions. New files or metadata require fresh review."""
+    path = ROOT / "tool/scholarly_reader_pins.json"
+    return json.loads(path.read_text(encoding="utf-8"))["editions"]
+
+
+def scholarly_fingerprint(v, source, work, author):
+    data = json.dumps([v, source, work, author], ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def scholarly_parser(v, source, work, author):
+    """Match the full provenance, including the actual body digest and rights decision."""
+    path = v.get("path") or ""
+    pin = scholarly_pins().get(path)
+    if not pin or pin["fingerprint"] != scholarly_fingerprint(v, source, work, author):
+        return None
+    if not (v.get("credit") and all(v.get(k) == source.get(k)
+                                   for k in ("author", "work", "source", "licence", "credit", "quality"))):
+        return None
+    rights = source.get("rights") or {}
+    if not isinstance(rights, dict) or rights.get("pass") is False:
+        return None
+    if v["source"] == "lasciva-roma":
+        repo = "lascivaroma/additional-texts"
+        rev = "f1717ff5a6f2cb093363dcfade3c3b74965cdb02"
+        rel = path.removeprefix("lasciva-roma/")
+        if (v["licence"] == "CC-BY-NC-SA-4.0" and v.get("language") == "la"
+                and v.get("format") == "tei" and source.get("source_kind") == "tei"
+                and path.startswith("lasciva-roma/data/") and path.endswith(".xml")
+                and source.get("url") == f"https://github.com/{repo}/blob/{rev}/{rel}"
+                and source.get("download_url") == v.get("source_url")
+                == f"https://raw.githubusercontent.com/{repo}/{rev}/{rel}"
+                and rights.get("basis") == v.get("rights_basis")
+                and "CC BY-NC-SA 4.0" in str(rights.get("basis"))):
+            return "tei-cited"
+    elif v["source"] == "gams-hpe":
+        if (v["licence"] == "CC-BY-NC-4.0" and v.get("tier") == "B"
+                and rights.get("uri") == "https://creativecommons.org/licenses/by-nc/4.0/"
+                and v.get("format") == "xml" and v["quality"] == "scholarly-letter-tei"
+                and str(source.get("url")).startswith("https://gams.uni-graz.at/o:hpe.letter.")
+                and v.get("source_url") == source["url"] + "/TEI_SOURCE"):
+            return "tei"
+    elif v["source"].startswith("eiw-openiti-"):
+        # Already shipped as a separate non-store OpenITI reader. The historical
+        # HF rows have no rights object, so require the exact reviewed mirror.
+        if (v["licence"] == OPENITI_LICENCE and v.get("licence_tier") == "B"
+                and v.get("store_eligible") is False and v.get("commercial_training_candidate") is False
+                and v.get("source_sha256") == v.get("sha256") == pin.get("digest")
+                and source.get("collection") == "early-islamic-works"
+                and v.get("source_url") == source.get("url")
+                and str(pin.get("reader")).startswith("openiti-eiw-")):
+            return "catalogue"
+    return None
+
+
 def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path, reviewed):
     """Return the exact primary hold and parser/licence, shared by build and ledger."""
     path = v.get("path") or ""
@@ -537,8 +601,13 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
                else FALLBACK_LICENCES.get(v.get("licence")))
     if not (w and source and author_names.get(aid) and w.get("title")):
         return "identity-or-source-missing", parser, licence
+    scholarly = scholarly_parser(v, source, w, author_names[aid])
     special = v.get("licence")
-    if special == "CC-BY-SA-3.0-US" and legacy_tei_source_matches(v, source):
+    if scholarly:
+        licence, parser = special, scholarly
+    elif path in scholarly_pins():
+        return "rights-not-admitted", parser, None
+    elif special == "CC-BY-SA-3.0-US" and legacy_tei_source_matches(v, source):
         licence = special
     elif special == BKV_LICENCE and parser == "plain" and verified_bkv(v, source):
         licence, parser = "LicenseRef-Public-Domain", "bkv"
@@ -553,7 +622,7 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
         if not _verified_van_dyck(v, source, w):
             return "rights-evidence-missing-or-held", parser, licence
         parser = "vpl"
-    elif not (v.get("credit") and (v.get("rights_basis") or source.get("rights"))
+    elif scholarly != "catalogue" and not (v.get("credit") and (v.get("rights_basis") or source.get("rights"))
             and not (isinstance(source.get("rights"), dict) and source["rights"].get("pass") is False)):
         return "rights-evidence-missing-or-held", parser, licence
     if not v.get("quality"):
@@ -570,7 +639,7 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
             and not re.search(r"[|\x00-\x20]", path) and ".." not in path.split("/")):
         return "unsupported-language-or-path", parser, licence
     if not path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/"):
-        if not (legacy_tei_source_matches(v, source) or legacy_latin_matches(v)):
+        if not (scholarly or legacy_tei_source_matches(v, source) or legacy_latin_matches(v)):
             return "unsupported-language-or-path", parser, licence
     if parser is None:
         return "unsupported-format", parser, licence
@@ -683,6 +752,23 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision, 
         cells = [rid, v["language"], max(1, round(v["bytes"] / 1000)), names[aid], w["title"],
                  edition, f'{path}|{revision}|{v["sha256"]}', licence, v["credit"],
                  "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or "", parser]
+        if parser == "catalogue":
+            pin = scholarly_pins()[path]
+            cells[0] = pin["reader"]
+            cells[6] = f'{path}|{pin["mirror"]}|{pin["digest"]}'
+            rows.append(("catalogue", "\t".join(map(str, cells))))
+            seen.add(path)
+            continue
+        if v["source"] == "lasciva-roma":
+            pin = scholarly_pins()[path]
+            cells[3] = pin.get("author", cells[3])
+            if "book" in pin:
+                cells[9:12] = ["bible", pin["book"], "vul"]
+            if "title" in pin:
+                cells[13] += f' · Source title: {cells[4]}'
+                cells[4] = pin["title"]
+            if "extraCredit" in pin:
+                cells[8] += " · " + pin["extraCredit"]
         if parser == "bkv":
             cells[8] = f"Bibliothek der Kirchenväter · {source['url']} · {v['credit']}"
         if parser == "vpl":
@@ -699,17 +785,22 @@ def build(site, commit, revision):
     authors, works, variants, sources = (dataset_rows(revision, t) for t in
                                          ("authors", "works", "variants", "sources"))
     extra = additional_reader_rows(authors, works, sources, variants, reader, revision)
+    # Direct catalogue IDs are already in the app. Include their exact links
+    # in the dataset catalogue and ledger, never duplicate them in collections.
     reader.extend(extra)
+    direct = sum(1 for collection, _ in extra if collection == "catalogue")
     ledger = reader_gap_ledger(authors, works, sources, variants, reader)
     catalog = compact_catalog(authors, works, variants, reader, revision, sources=sources, ledger=ledger)
-    catalog["counts"]["genericEtextReaders"] = len(extra)
+    catalog["counts"]["catalogueReaderLinks"] = direct
+    catalog["counts"]["genericEtextReaders"] = len(extra) - direct
+    catalog["counts"]["readerRows"] -= direct
     corrected = {r["path"] for r in ledger if r.get("declaredFormat") == "txt" and r["format"] == "xml"}
     catalog["counts"]["correctedFormatVariants"] = len(corrected)
     catalog["counts"]["correctedFormatReaders"] = len(corrected & reader_path_set(reader))
     assets = site / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     reader_data = (f"crispfolio-reader-index-v2\t{commit}\t{revision}\n" +
-                   "".join(f"{collection}\t{row}\n" for collection, row in reader)).encode()
+                   "".join(f"{collection}\t{row}\n" for collection, row in reader if collection != "catalogue")).encode()
     (assets / "reader-index.tsv.gz").write_bytes(gzip.compress(reader_data, compresslevel=6, mtime=0))
     target = site / "dataset-index"
     target.mkdir(parents=True, exist_ok=True)

@@ -1,13 +1,15 @@
+import gzip
 import json
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from build_dataset_index import (additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
+from build_dataset_index import (build, additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
                                  reader_gap_ledger, reader_rows, reviewed_openiti, work_gaps, legacy_latin_matches,
                                  verified_scan, cleared_scans, PERSEUS_US,
-                                 BKV_LICENCE, bkv_fingerprint, bkv_review)
+                                 BKV_LICENCE, bkv_fingerprint, bkv_review, scholarly_pins, scholarly_fingerprint)
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -413,6 +415,115 @@ class DatasetIndexTest(unittest.TestCase):
             with self.subTest(changed=changed):
                 self.assertEqual(additional_reader_rows(authors, works, [dict(sources[0], **changed)],
                                  variants[:1], [], "a"*40), [])
+
+    def test_scholarly_review_scope_and_direct_reader_targets(self):
+        receipts = scholarly_pins()
+        self.assertEqual(len(receipts), 261)
+        self.assertEqual(sum(p.startswith("lasciva-roma/") for p in receipts), 134)
+        self.assertEqual(sum("/gams-hpe/" in p for p in receipts), 57)
+        books = [r["book"] for r in receipts.values() if "book" in r]
+        self.assertEqual(len(set(books)), 73)
+        self.assertEqual(len(books), 73)
+        self.assertEqual(next(r["title"] for r in receipts.values() if r.get("book") == "SNG"),
+                         "Vulgate: Song of Songs")
+        direct = {p: r for p, r in receipts.items() if "reader" in r}
+        self.assertEqual(len({r["reader"] for r in direct.values()}), 70)
+        directory = Path(__file__).resolve().parents[1] / "packages/folio_import/lib/src/catalogue"
+        static = {}
+        for file in ("eiw_openiti.g.dart", "openiti.dart"):
+            dart = (directory / file).read_text(encoding="utf-8")
+            for block in re.findall(r"if \(!storeBuild\)\s+_openItiReading\((.*?)\n    \),", dart, re.S):
+                fields = dict(re.findall(r"^\s+(id|mirror|digest|mirrorRevision):\s*'([^']+)'", block, re.M))
+                if "mirror" in fields:
+                    static[fields["mirror"]] = fields
+        for path, pin in direct.items():
+            entry = static[path]
+            self.assertEqual(pin["reader"], "openiti-" + entry["id"])
+            self.assertEqual(pin["digest"], entry["digest"])
+            self.assertEqual(pin["mirror"], entry.get("mirrorRevision", "124ccde40b3fb6f51571eed526ebfb6fefcdcbf5"))
+
+    def test_exact_noncommercial_tei_does_not_admit_neighbours_or_metadata_changes(self):
+        rev = "f1717ff5a6f2cb093363dcfade3c3b74965cdb02"
+        repo = "lascivaroma/additional-texts"
+        rel = "data/tlg0031/tlg001/tlg0031.tlg001.obi-lat1.xml"
+        path = "lasciva-roma/" + rel
+        credit = "Reviewed source"
+        basis = "Tier B CC BY-NC-SA 4.0"
+        common = dict(author="a", work="w", source="lasciva-roma", licence="CC-BY-NC-SA-4.0",
+                      credit=credit, quality="TEI edition")
+        url = f"https://raw.githubusercontent.com/{repo}/{rev}/{rel}"
+        v = dict(common, id="a/w/lasciva-roma/v", path=path, language="la", format="tei",
+                 bytes=12345, sha256="a"*64, source_url=url, rights_basis=basis)
+        source = dict(common, id="a/w/lasciva-roma", source_kind="tei", download_url=url,
+                      url=f"https://github.com/{repo}/blob/{rev}/{rel}", rights=dict(basis=basis))
+        work = dict(id="a/w", title="Matthew")
+        pin = dict(fingerprint=scholarly_fingerprint(v, source, work, "Anon"), book="MAT")
+
+        def admit(variant=v, origin=source, book=work):
+            return additional_reader_rows([dict(id="a", name="Anon")], [book], [origin],
+                                          [variant], [], "c"*40, reviewed={})
+
+        self.assertFalse(admit())
+        with patch("build_dataset_index.scholarly_pins", return_value={path: pin}):
+            row = admit()[0][1].split("\t")
+            self.assertEqual(row[7:12], ["CC-BY-NC-SA-4.0", credit, "bible", "MAT", "vul"])
+            self.assertEqual(row[15], "tei-cited")
+            self.assertFalse(admit(dict(v, sha256="b"*64)))
+            self.assertFalse(admit(dict(v, path=path.replace("001", "002"))))
+            self.assertFalse(admit(origin=dict(source, rights=dict(basis=basis, **{"pass": False}))))
+            self.assertFalse(admit(origin=dict(source, credit="different")))
+            self.assertFalse(admit(book=dict(work, title="unverified")))
+            self.assertFalse(admit(dict(v, licence="CC0-1.0"), dict(source, licence="CC0-1.0")))
+
+    def test_direct_eiw_and_gams_routes_stay_separate_in_the_web_index(self):
+        authors = [dict(id="a", name="Author")]
+        works, sources, variants, pins = [], [], [], {}
+        for sid, licence, filename in [
+                ("eiw-openiti-abcdef123456", "CC-BY-NC-SA-4.0", "original.txt"),
+                ("gams-hpe", "CC-BY-NC-4.0", "de-tei.xml")]:
+            eiw = sid.startswith("eiw-")
+            work = "book" if eiw else "letter"
+            wid = f"a/{work}"
+            path = f"authors/a/works/{work}/{sid}/{filename}"
+            url = ("https://raw.githubusercontent.com/OpenITI/RELEASE/edition" if eiw else
+                   "https://gams.uni-graz.at/o:hpe.letter.1778")
+            common = dict(author="a", work=work, source=sid, credit="Source", licence=licence,
+                          quality="source-etext" if eiw else "scholarly-letter-tei")
+            source = dict(common, id=f"{wid}/{sid}", url=url)
+            v = dict(common, id=source["id"]+"/v", path=path, language="ar" if eiw else "de",
+                     bytes=54321, format="txt" if eiw else "xml", sha256="d"*64)
+            if eiw:
+                source.update(collection="early-islamic-works")
+                v.update(source_url=url, licence_tier="B", source_sha256=v["sha256"],
+                         store_eligible=False, commercial_training_candidate=False)
+            else:
+                source.update(rights={"uri": "https://creativecommons.org/licenses/by-nc/4.0/"})
+                v.update(source_url=url+"/TEI_SOURCE", tier="B")
+            works.append(dict(id=wid, author="a", title=work))
+            sources.append(source)
+            variants.append(v)
+            pins[path] = dict(fingerprint=scholarly_fingerprint(v, source, works[-1], "Author"))
+            if eiw:
+                pins[path].update(reader="openiti-eiw-book", mirror="b"*40, digest=v["sha256"])
+        tables = dict(authors=authors, works=works, sources=sources, variants=variants)
+        with (tempfile.TemporaryDirectory() as folder,
+              patch("build_dataset_index.reader_rows", return_value=[]),
+              patch("build_dataset_index.dataset_rows", side_effect=lambda _, k: tables[k]),
+              patch("build_dataset_index.scholarly_pins", return_value=pins)):
+            site = Path(folder)
+            build(site, "a"*40, "c"*40)
+            catalog = json.loads((site / "dataset-index/catalog.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog["counts"]["worksWithReader"], 2)
+            self.assertEqual(catalog["counts"]["readerRows"], 1)
+            self.assertEqual(catalog["counts"]["catalogueReaderLinks"], 1)
+            self.assertEqual(catalog["works"][0][4][0][6], ["openiti-eiw-book"])
+            wire = gzip.decompress((site / "assets/reader-index.tsv.gz").read_bytes()).decode()
+            self.assertNotIn("openiti-eiw-book", wire)
+            self.assertIn("CC-BY-NC-4.0", wire)
+            self.assertTrue(wire.rstrip().endswith("\ttei"))
+            variants[0]["store_eligible"] = True
+            sources[1]["rights"]["uri"] = "https://creativecommons.org/licenses/by/4.0/"
+            self.assertFalse(additional_reader_rows(authors, works, sources, variants, [], "c"*40))
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
