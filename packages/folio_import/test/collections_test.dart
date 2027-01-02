@@ -378,6 +378,20 @@ void main() {
     await expectLater(entry.build(corrupt.call), throwsFormatException);
   });
 
+  test('provider gap labels stay visible but have no lexical tokens', () {
+    final info = quranEditions.singleWhere((e) => e.info().id == 'quran-en-palmer').info();
+    final imported = importQuran(
+      '[{"id":1,"verses":[{"id":1,"text":"missing"},{"id":2,"text":"Not identifiable"},{"id":3,"text":"Mercy"}]}]',
+      info,
+    );
+    final pack = Pack.open(imported.pack.build());
+    expect(pack.passageText(1), '[Not identifiable]');
+    expect(pack.start(0), pack.start(2));
+    expect(pack.tokenCount, 1);
+    expect(imported.warnings['Missing ayah text'], 2);
+    expect(info.notes, isNotEmpty);
+  });
+
   test('private Quran files are checked and stay outside corpus downloads', () async {
     final private = quranEditions.where((e) => !e.info().licence.openCorpus);
     expect(private, hasLength(22));

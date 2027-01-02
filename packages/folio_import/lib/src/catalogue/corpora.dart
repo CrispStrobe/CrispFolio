@@ -431,6 +431,12 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
     language: file.split('-').first,
     licence: Licence.parse('LicenseRef-Public-Domain'),
     attribution: 'Public domain, from risan/quran-json',
+    notes: [
+      if (file == 'en-palmer')
+        'The source marks seven ayahs as missing or unidentified (16:85, 23:95, 24:42, 30:1, 54:16, 54:17, 54:21).',
+      if (const {'en-palmer', 'en-sale', 'en-yusuf-ali'}.contains(file))
+        'Some opening letters are truncated in this transcription. Check another edition.',
+    ],
     source: 'https://quran.datatins.com/translations/$file/',
   ),
   (info, fetch) async => _completeQuran(await fetch(_quran('translations/$file')), info),

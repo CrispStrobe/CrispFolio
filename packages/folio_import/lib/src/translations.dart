@@ -196,7 +196,15 @@ ImportResult importQuran(String json, PackInfo info, {bool requireComplete = fal
       if (requireComplete && (verse['id'] != j + 1 || text.trim().isEmpty)) {
         throw FormatException('Missing or misplaced ayah ${i + 1}.${j + 1}');
       }
-      addPassage(result.pack, '${chapter['id']}.${verse['id']}', text.trim());
+      final ref = '${chapter['id']}.${verse['id']}';
+      // Preserve source gap notices without indexing them as translated words.
+      if (info.language == 'en' &&
+          const {'missing', 'not identifiable'}.contains(text.trim().toLowerCase())) {
+        result.pack.passage(ref, lead: '[${text.trim()}]');
+        result.warn('Missing ayah text');
+      } else {
+        addPassage(result.pack, ref, text.trim());
+      }
       if (verse['footnotes'] case final String n when n.trim().isNotEmpty) {
         final pack = result.pack;
         pack.annotations.add(
