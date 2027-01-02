@@ -65,22 +65,79 @@ void main() {
     expect((result['output'] as String).split('\n').first, startsWith('doc_id,tokens,'));
   });
 
-  test('scoped textometry does not return falsely scoped full-pack query/CA statistics', () async {
-    await expectLater(
-      run('textometry', {'text': 'target', 'structure': 'quote', 'query': 'light'}),
-      throwsA(isA<UserError>()),
-    );
-    await expectLater(
-      run('textometry', {'text': 'target', 'structure': 'quote', 'ca': 'yes'}),
-      throwsA(isA<UserError>()),
-    );
-    final result = await run('textometry', {
-      'text': 'target',
-      'query': 'light',
-      'exclude_terms': 'the',
-    });
-    expect((result['methods_receipt'] as Json)['exclude_terms'], ['the']);
-  });
+  test(
+    'scoped textometry returns only selected richness, collocations, dispersion and CA',
+    () async {
+      final builder = PackBuilder(
+        PackInfo(
+          id: 'parts',
+          title: 'Parts',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Constructed example',
+          source: 'test',
+        ),
+      )..passage('1.1');
+      for (final word in ['anchor', 'left', 'anchor', 'left', 'outside']) {
+        builder.token(word);
+      }
+      builder.passage('2.1');
+      for (final word in ['anchor', 'right', 'anchor', 'right', 'outside']) {
+        builder.token(word);
+      }
+      builder.annotations
+        ..add(Annotation(teiStructureType, 0, 4, {'tag': 'quote'}))
+        ..add(Annotation(teiStructureType, 5, 9, {'tag': 'quote'}));
+      final lib = MemoryLibrary([Pack.open(builder.build())]);
+      final result = await run('textometry', {
+        'text': 'parts',
+        'structure': 'quote',
+        'query': 'anchor',
+        'ca': 'yes',
+      }, lib);
+      expect((result['richness'] as Json)['tokens'], 8);
+      final dispersion = result['dispersion'] as Json;
+      expect(dispersion['matches'], 4);
+      expect(dispersion['eligible_tokens'], 8);
+      final rows = (result['collocations'] as List).cast<Json>();
+      expect(rows.map((r) => r['word']), isNot(contains('outside')));
+      expect(rows.map((r) => r['word']), containsAll(['left', 'right']));
+      final ca = result['correspondence_analysis'] as Json;
+      expect((ca['columns'] as Json).keys, unorderedEquals(['anchor', 'left', 'right']));
+      final receipt = result['methods_receipt'] as Json;
+      expect(receipt['effective_selection'], {'parts': 8});
+
+      final one = await run('textometry', {'text': 'parts', 'part': '1.1', 'query': 'anchor'}, lib);
+      expect((one['richness'] as Json)['tokens'], 5);
+      expect((one['dispersion'] as Json)['matches'], 2);
+
+      final empty = await run('textometry', {
+        'text': 'target',
+        'structure': 'quote',
+        'query': 'light',
+        'ca': 'yes',
+      });
+      expect((empty['dispersion'] as Json)['matches'], 0);
+      expect((empty['dispersion'] as Json)['eligible_tokens'], 0);
+      expect(empty['collocations'], isEmpty);
+      expect((empty['correspondence_analysis'] as Json)['rows'], isEmpty);
+
+      final sketch = await run('sketch', {
+        'text': 'parts',
+        'word': 'anchor',
+        'structure': 'quote',
+        'network': 'yes',
+      }, lib);
+      expect((sketch['network'] as Json)['nodes'], isNot(contains('outside')));
+
+      final filtered = await run('textometry', {
+        'text': 'target',
+        'query': 'light',
+        'exclude_terms': 'the',
+      });
+      expect((filtered['methods_receipt'] as Json)['exclude_terms'], ['the']);
+    },
+  );
 
   test('unfiltered stylometry and concordance explicitly retain unfiltered policy', () async {
     final concordance = await run('concordance', {'text': 'target', 'query': 'light'});

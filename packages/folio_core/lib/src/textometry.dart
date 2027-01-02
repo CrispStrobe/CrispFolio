@@ -168,7 +168,13 @@ class Subcorpus {
   final String name;
   final List<SubcorpusSlice> slices;
 
-  factory Subcorpus.ofPacks(String name, List<Pack> packs, {String? structure, String? graphNode}) {
+  factory Subcorpus.ofPacks(
+    String name,
+    List<Pack> packs, {
+    String? part,
+    String? structure,
+    String? graphNode,
+  }) {
     final trimmed = structure?.trim() ?? '';
     final neg = trimmed.startsWith('-');
     final sel = trimmed.isEmpty ? null : (neg ? trimmed.substring(1) : trimmed);
@@ -181,6 +187,7 @@ class Subcorpus {
       for (final p in packs)
         SubcorpusSlice(
           p,
+          part: part,
           structureSelector: sel,
           excludeStructure: neg,
           graphSelector: graphSel,
@@ -271,22 +278,28 @@ typedef DispersionResult = ({
 /// Computes Juilland's D (1 = perfectly even, 0 = concentrated in one part) and
 /// Gries's Deviation of Proportions DP (0 = perfectly even, ~1 = concentrated)
 /// for [hits] across the structural parts of [pack].
-DispersionResult computeDispersion(Pack pack, List<Hit> hits) {
+DispersionResult computeDispersion(Pack pack, List<Hit> hits, {Set<int>? allowedTokens}) {
   final partOrder = <String>[];
   final wordsByPart = <String, int>{};
   final hitsByPart = <String, int>{};
   for (var p = 0; p < pack.passageCount; p++) {
     final part = pack.partOf(p);
+    var words = pack.end(p) - pack.start(p);
+    if (allowedTokens != null) {
+      words = 0;
+      for (var t = pack.start(p); t < pack.end(p); t++) {
+        if (allowedTokens.contains(t)) words++;
+      }
+    }
+    if (allowedTokens != null && words == 0) continue;
     if (!wordsByPart.containsKey(part)) partOrder.add(part);
-    wordsByPart.update(
-      part,
-      (n) => n + (pack.end(p) - pack.start(p)),
-      ifAbsent: () => pack.end(p) - pack.start(p),
-    );
+    wordsByPart.update(part, (n) => n + words, ifAbsent: () => words);
   }
   for (final h in hits) {
     final part = pack.partOf(h.passage);
-    hitsByPart.update(part, (n) => n + h.spans.length, ifAbsent: () => h.spans.length);
+    if (!wordsByPart.containsKey(part)) continue;
+    final matches = h.spans.where((span) => _spanInScope(span, allowedTokens)).length;
+    hitsByPart.update(part, (n) => n + matches, ifAbsent: () => matches);
   }
   final totalWords = wordsByPart.values.fold(0, (a, b) => a + b);
   final totalHits = hitsByPart.values.fold(0, (a, b) => a + b);
@@ -332,6 +345,16 @@ DispersionResult computeDispersion(Pack pack, List<Hit> hits) {
     griesDP: griesDP,
     parts: rows,
   );
+}
+
+/// A multi-token node must be wholly retained; an excluded token is never
+/// skipped to join two parts of a scoped context.
+bool _spanInScope(Span span, Set<int>? allowed) {
+  if (allowed == null) return true;
+  for (var t = span.start; t < span.end; t++) {
+    if (!allowed.contains(t)) return false;
+  }
+  return span.start < span.end;
 }
 
 /// One collocate scored with multiple corpus-linguistics association measures.
@@ -384,6 +407,10 @@ typedef CollocationScore = ({
 }
 
 /// Computes multi-metric collocations around [query] across all [packs].
+///
+/// A non-null [tokenScope] restricts both corpus marginals and whole query
+/// spans. Windows stop at the first excluded original token in each direction
+/// (and at passage boundaries). An absent pack in the scope retains no tokens.
 List<CollocationScore> collocationsFor(
   List<Pack> packs,
   Query query, {
@@ -393,6 +420,7 @@ List<CollocationScore> collocationsFor(
   int limit = 40,
   bool? lemmas,
   List<String> excludeTerms = const [],
+  Map<Pack, Set<int>>? tokenScope,
 }) {
   final exclusions = LexicalExclusions.forLanguages(
     excludeTerms,
@@ -405,12 +433,14 @@ List<CollocationScore> collocationsFor(
   var nodeFreq = 0;
 
   for (final pack in packs) {
+    final allowed = tokenScope == null ? null : tokenScope[pack] ?? const <int>{};
     final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
     final keys = useLemmas
         ? (pack.layer('lemma~') ?? pack.layer('form')!)
         : (pack.layer('word') ?? pack.layer('form')!);
     final shown = pack.layer(useLemmas && pack.hasLayer('lemma') ? 'lemma' : 'text')!;
     for (var t = 0; t < pack.tokenCount; t++) {
+      if (allowed != null && !allowed.contains(t)) continue;
       final k = keys.value(t);
       if (k.isEmpty) continue;
       totalTokens++;
@@ -423,9 +453,22 @@ List<CollocationScore> collocationsFor(
       final pStart = pack.start(h.passage);
       final pEnd = pack.end(h.passage);
       for (final s in h.spans) {
+        if (!_spanInScope(s, allowed)) continue;
         nodeFreq++;
-        final left = math.max(pStart, s.start - window);
-        final right = math.min(pEnd, s.end + window);
+        var left = math.max(pStart, s.start - window);
+        var right = math.min(pEnd, s.end + window);
+        if (allowed != null) {
+          var contiguousLeft = s.start;
+          while (contiguousLeft > left && allowed.contains(contiguousLeft - 1)) {
+            contiguousLeft--;
+          }
+          left = contiguousLeft;
+          var contiguousRight = s.end;
+          while (contiguousRight < right && allowed.contains(contiguousRight)) {
+            contiguousRight++;
+          }
+          right = contiguousRight;
+        }
         final seenInWindow = <String>{};
         for (var t = left; t < right; t++) {
           if (t >= s.start && t < s.end) continue;
@@ -877,9 +920,7 @@ WordSketchResult _wordSketchCore(
   }
 
   final posFilter = pos?.trim().toUpperCase();
-  final structSelector = (structure != null && structure.trim().isNotEmpty)
-      ? StructureSelector.parse(structure.trim())
-      : null;
+  final scoped = (structure?.trim().isNotEmpty ?? false) || (graphNode?.trim().isNotEmpty ?? false);
 
   var hasSyntax = false;
   var totalTarget = 0;
@@ -929,19 +970,16 @@ WordSketchResult _wordSketchCore(
     final packHasSyntax = headLayer != null && deprelLayer != null;
     if (packHasSyntax) hasSyntax = true;
 
-    // Optional structural / CorpusGraph slot scoping.
-    Set<int>? allowedSlots;
-    if (structSelector != null) {
-      final spans = StructureIndex.of(pack).match(structSelector);
-      allowedSlots = <int>{
-        for (final s in spans)
-          for (var t = s.start; t < s.end && t < pack.tokenCount; t++) t,
-      };
-    }
-    if (graphNode != null && graphNode.trim().isNotEmpty) {
-      final gSlots = _graphSelectorSlots(pack, graphNode);
-      allowedSlots = allowedSlots == null ? gSlots : allowedSlots.intersection(gSlots);
-    }
+    // Use the same positive, negated and intersected scope as textometry.
+    final allowedSlots = scoped
+        ? Subcorpus.ofPacks(
+            'sketch',
+            [pack],
+            structure: structure,
+            graphNode: graphNode,
+          ).slices.single.tokens().toSet()
+        : null;
+    bool retained(int token) => allowedSlots == null || allowedSlots.contains(token);
 
     String normAt(int t) {
       final v = keys.value(t);
@@ -952,7 +990,7 @@ WordSketchResult _wordSketchCore(
     String morphAt(int t) => morphLayer?.value(t) ?? '';
 
     bool matchesTarget(int t) {
-      if (allowedSlots != null && !allowedSlots.contains(t)) return false;
+      if (!retained(t)) return false;
       if (normAt(t) != foldedTarget) return false;
       if (posFilter != null && posFilter.isNotEmpty && posLayer != null) {
         if (posAt(t) != posFilter) return false;
@@ -982,9 +1020,9 @@ WordSketchResult _wordSketchCore(
         childBridges = <int, List<({String deprel, String lemma})>>{};
         for (var t = pStart; t < pEnd; t++) {
           final dep = deprelLayer.value(t).trim();
-          if (dep.isEmpty) continue;
+          if (dep.isEmpty || !retained(t)) continue;
           final h = resolveHead(t);
-          if (h == null) continue;
+          if (h == null || !retained(h)) continue;
           final lemma = display.value(t).trim();
           if (lemma.isEmpty) continue;
           (childBridges[h] ??= []).add((deprel: dep.toLowerCase(), lemma: lemma));
@@ -996,11 +1034,11 @@ WordSketchResult _wordSketchCore(
         if (isTarget) totalTarget++;
         if (!packHasSyntax) {
           if (!isTarget) continue;
-          if (t > pStart) {
+          if (t > pStart && retained(t - 1)) {
             final k = normAt(t - 1);
             if (k.isNotEmpty) addPair('preceded_by', k, display.value(t - 1), pack, p);
           }
-          if (t + 1 < pEnd) {
+          if (t + 1 < pEnd && retained(t + 1)) {
             final k = normAt(t + 1);
             if (k.isNotEmpty) addPair('followed_by', k, display.value(t + 1), pack, p);
           }
@@ -1010,7 +1048,7 @@ WordSketchResult _wordSketchCore(
         final dep = deprelLayer.value(t).trim();
         if (dep.isEmpty || dep == 'punct' || dep == 'root') continue;
         final h = resolveHead(t);
-        if (h == null) continue;
+        if (h == null || !retained(t) || !retained(h)) continue;
 
         final headIsTarget = !isTarget && matchesTarget(h);
         if (!isTarget && !headIsTarget) continue;
@@ -1662,6 +1700,7 @@ CollocationNetwork collocationNetwork(
   int maxNeighbors = 6,
   AssociationMetric metric = AssociationMetric.logDice,
   int minFreq = 1,
+  Map<Pack, Set<int>>? tokenScope,
 }) {
   final root = seed.trim();
   if (root.isEmpty || packs.isEmpty) {
@@ -1710,6 +1749,7 @@ CollocationNetwork collocationNetwork(
         sortBy: metric,
         minFreq: minFreq,
         limit: cap + 2,
+        tokenScope: tokenScope,
       );
       var added = 0;
       for (final c in collocates) {
@@ -3052,11 +3092,15 @@ class DispersionPlotRow {
     required this.positions,
     required this.juillandD,
     required this.griesDp,
+    this.eligibleTokenCount,
   });
 
   final String packId;
   final String title;
   final int tokenCount;
+
+  /// Scoped denominator for dispersion; document positions still use tokenCount.
+  final int? eligibleTokenCount;
   final int hitCount;
 
   /// Sorted normalized `0.0..1.0` positions of every matched span in the pack.
@@ -3093,6 +3137,7 @@ class DispersionPlotRow {
     'pack_id': packId,
     'title': title,
     'tokens': tokenCount,
+    'eligible_tokens': ?eligibleTokenCount,
     'hits': hitCount,
     'juilland_d': _round4(juillandD),
     'gries_dp': _round4(griesDp),
@@ -3275,16 +3320,7 @@ KwicConcordanceResult kwicFromHits(
       () => scoreGdexSentence(pack.passageText(hit.passage), tokenCount: pEnd - pStart),
     );
     for (final span in hit.spans) {
-      if (allowedTokens != null) {
-        var inside = false;
-        for (var t = span.start; t < span.end; t++) {
-          if (allowedTokens.contains(t)) {
-            inside = true;
-            break;
-          }
-        }
-        if (!inside) continue;
-      }
+      if (!_spanInScope(span, allowedTokens)) continue;
       keptSpans.add(span);
       final rel = totalTokens <= 1 ? 0.0 : (span.start / (totalTokens - 1)).clamp(0.0, 1.0);
       positions.add(rel);
@@ -3343,7 +3379,7 @@ KwicConcordanceResult kwicFromHits(
   }
 
   positions.sort();
-  final disp = computeDispersion(pack, filteredHits);
+  final disp = computeDispersion(pack, filteredHits, allowedTokens: allowedTokens);
   var result = KwicConcordanceResult(
     sortBy: sortBy,
     window: w,
@@ -3354,6 +3390,7 @@ KwicConcordanceResult kwicFromHits(
         packId: pack.info.id,
         title: pack.info.title,
         tokenCount: totalTokens,
+        eligibleTokenCount: allowedTokens == null ? null : disp.totalWords,
         hitCount: positions.length,
         positions: positions,
         juillandD: disp.juillandD,
