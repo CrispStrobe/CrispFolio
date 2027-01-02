@@ -2144,6 +2144,13 @@ def write_library():
         f.write(f"\nconst hasScholarlyEtexts = {str(bool(parts.get('scholarly-etexts'))).lower()};\n")
         f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
         f.write(
+            '\nString _joinRows(List<String> parts) {\n'
+            '  final out = StringBuffer();\n'
+            '  for (final part in parts) {\n'
+            '    out.write(part);\n'
+            '  }\n'
+            '  return out.toString();\n'
+            '}\n'
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'
             '  switch (collection) {\n'
@@ -2152,7 +2159,12 @@ def write_library():
             f.write(f"    case '{name}':\n")
             for p in files:
                 f.write(f'      await {alias(p)}.loadLibrary();\n')
-            f.write(f"      return {' + '.join(alias(p) + '.rows' for p in files)};\n")
+            if len(files) == 1:
+                f.write(f'      return {alias(files[0])}.rows;\n')
+            else:
+                # Avoid compile-time '+' constant-folding across deferred libraries.
+                joined = ', '.join(alias(p) + '.rows' for p in files)
+                f.write(f'      return _joinRows([{joined}]);\n')
         f.write("    default:\n      return '';\n  }\n}\n")
 
 

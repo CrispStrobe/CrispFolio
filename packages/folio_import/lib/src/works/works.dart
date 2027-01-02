@@ -160,6 +160,14 @@ const hasScholarlyEtexts = true;
 
 const hasZwingliOll = true;
 
+String _joinRows(List<String> parts) {
+  final out = StringBuffer();
+  for (final part in parts) {
+    out.write(part);
+  }
+  return out.toString();
+}
+
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
@@ -185,7 +193,7 @@ Future<String> rowsOf(String collection) async {
       await hq_arabic_1.loadLibrary();
       await hq_arabic_2.loadLibrary();
       await hq_arabic_3.loadLibrary();
-      return hq_arabic_1.rows + hq_arabic_2.rows + hq_arabic_3.rows;
+      return _joinRows([hq_arabic_1.rows, hq_arabic_2.rows, hq_arabic_3.rows]);
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
@@ -246,7 +254,7 @@ Future<String> rowsOf(String collection) async {
     case 'otzar-etext-a':
       await otzar_etext_a_1.loadLibrary();
       await otzar_etext_a_2.loadLibrary();
-      return otzar_etext_a_1.rows + otzar_etext_a_2.rows;
+      return _joinRows([otzar_etext_a_1.rows, otzar_etext_a_2.rows]);
     case 'otzar-etext-b':
       await otzar_etext_b.loadLibrary();
       return otzar_etext_b.rows;
@@ -283,11 +291,13 @@ Future<String> rowsOf(String collection) async {
       await early_modern_thought_3.loadLibrary();
       await early_modern_thought_4.loadLibrary();
       await early_modern_thought_5.loadLibrary();
-      return early_modern_thought_1.rows +
-          early_modern_thought_2.rows +
-          early_modern_thought_3.rows +
-          early_modern_thought_4.rows +
-          early_modern_thought_5.rows;
+      return _joinRows([
+        early_modern_thought_1.rows,
+        early_modern_thought_2.rows,
+        early_modern_thought_3.rows,
+        early_modern_thought_4.rows,
+        early_modern_thought_5.rows,
+      ]);
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;
@@ -351,7 +361,7 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-tei-research':
       await medieval_tei_research_1.loadLibrary();
       await medieval_tei_research_2.loadLibrary();
-      return medieval_tei_research_1.rows + medieval_tei_research_2.rows;
+      return _joinRows([medieval_tei_research_1.rows, medieval_tei_research_2.rows]);
     case 'lta-annotated':
       await lta_annotated.loadLibrary();
       return lta_annotated.rows;
@@ -364,7 +374,7 @@ Future<String> rowsOf(String collection) async {
     case 'scholarly-etexts':
       await scholarly_etexts_1.loadLibrary();
       await scholarly_etexts_2.loadLibrary();
-      return scholarly_etexts_1.rows + scholarly_etexts_2.rows;
+      return _joinRows([scholarly_etexts_1.rows, scholarly_etexts_2.rows]);
     case 'zwingli-oll':
       await zwingli_oll.loadLibrary();
       return zwingli_oll.rows;

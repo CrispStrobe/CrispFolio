@@ -156,11 +156,10 @@ def render(tables):
 // Inflected forms derived from Camel Morph MSA v1.0 © 2024 New York University Abu Dhabi
 // https://github.com/CAMeL-Lab/camel_morph · https://creativecommons.org/licenses/by/4.0/
 // dart format off
-part of '../commands.dart';
 
-const _arabicMorphRevision = '{REV}';
-const _arabicMorphDigest = '{SHA}';
-const _arabicParadigms = <String, Map<String, String>>{{""")
+const arabicMorphRevision = '{REV}';
+const arabicMorphDigest = '{SHA}';
+const arabicParadigms = <String, Map<String, String>>{{""")
     for key, rows in sorted(tables.items()):
         print(f"  '{key}': {{")
         for row, cells in sorted(rows.items()):

@@ -2,12 +2,11 @@
 // Collaborative Interlingual Index © 2015–2016 Francis Bond, CC BY 4.0.
 // https://creativecommons.org/licenses/by/4.0/
 // PWN30 map delta-encoded from https://raw.githubusercontent.com/globalwordnet/cili/a895d7ecb18019dda3443f98901e59d81ce8722b/ili-map-pwn30.tab
-part of '../commands.dart';
 
-const _ciliSource =
+const ciliSource =
     'https://raw.githubusercontent.com/globalwordnet/cili/a895d7ecb18019dda3443f98901e59d81ce8722b/ili-map-pwn30.tab';
-const _ciliCount = 117659;
-const _ciliDelta =
+const ciliCount = 117659;
+const ciliDelta =
     'mBvMBawDrgOWA+IB4gHeAsIDiwOmAoIC2wHRA/oB6QGVA9gBvAHFAv8BwwGZBPwB7gHyAYEDqwO1AfMG2AGmA+AB'
     '9gHyAuoC5wHjAq8D2wOvApYCngLSAtkEoATPBa8GsAL6AuQGzgKkBbcB9QTGBI4F5gPHA7UEuAPBA68HiALgBd4D'
     'rALSA9oBhgKMAq4ChALgAc4B7ALmAdkBmQTEAssCuwLlArwBvwSyAqoDqQKVBLEEtQO4AsQDnQLLA5QC0gLaA5cC'

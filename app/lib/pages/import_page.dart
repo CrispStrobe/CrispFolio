@@ -8,8 +8,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart';
+import 'batch_ocr_page.dart' deferred as batch_ocr_page;
 import 'reader_page.dart';
 
 Map<String, String> get _languages => {
@@ -98,10 +99,10 @@ class _ImportPageState extends State<ImportPage> {
     final picked = await openFiles();
     if (picked.isEmpty || !mounted) return;
     if (widget.format == 'auto' && picked.every((f) => isScanFile(f.name))) {
-      await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => BatchOcrPage(initialFiles: picked, language: _language),
-        ),
+      await pushDeferredPage<void>(
+        context,
+        load: batch_ocr_page.loadLibrary,
+        builder: (_) => batch_ocr_page.BatchOcrPage(initialFiles: picked, language: _language),
       );
       return;
     }
@@ -363,9 +364,13 @@ class _ImportPageState extends State<ImportPage> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
+              onPressed: () async {
+                await pushDeferredPage<void>(
+                  context,
+                  load: batch_ocr_page.loadLibrary,
+                  builder: (_) => batch_ocr_page.BatchOcrPage(),
+                );
+              },
               icon: const Icon(Icons.document_scanner_outlined),
               label: Text(tr('Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP')),
             ),
@@ -380,10 +385,11 @@ class _ImportPageState extends State<ImportPage> {
                   if (isScanFile(f.name))
                     XFile.fromData(f.bytes, name: f.name.split('/').last, path: f.name),
               ];
-              await Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => BatchOcrPage(initialFiles: scans, language: _language),
-                ),
+              await pushDeferredPage<void>(
+                context,
+                load: batch_ocr_page.loadLibrary,
+                builder: (_) =>
+                    batch_ocr_page.BatchOcrPage(initialFiles: scans, language: _language),
               );
             },
           ),

@@ -109,11 +109,14 @@ List<MutashabihaMatch> findQuranMutashabihat(
   return matches.take(limit).toList(growable: false);
 }
 
+final _mutashabihatWhitespace = RegExp(r'\s+');
+final _mutashabihatPunct = RegExp(r'[،؛؟.,;:()«»﴿﴾\[\]]');
+
 List<String> _normTokens(String text, {required bool byRasm}) {
   final clean = byRasm ? toArabicRasm(text) : stripQuranicMarks(text);
   return clean
-      .split(RegExp(r'\s+'))
-      .map((w) => w.replaceAll(RegExp(r'[،؛؟.,;:()«»﴿﴾\[\]]'), '').trim())
+      .split(_mutashabihatWhitespace)
+      .map((w) => w.replaceAll(_mutashabihatPunct, '').trim())
       .where((w) => w.isNotEmpty)
       .toList(growable: false);
 }

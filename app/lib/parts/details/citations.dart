@@ -516,10 +516,10 @@ class _PhilosophicalTerms extends StatelessWidget {
         for (final hit in hits)
           InkWell(
             key: ValueKey('passage-term-${hit.concept.id}'),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => TerminologyPage(initialQuery: hit.concept.id),
-              ),
+            onTap: () => pushDeferredPage<void>(
+              context,
+              load: terminology_page.loadLibrary,
+              builder: (_) => terminology_page.TerminologyPage(initialQuery: hit.concept.id),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
@@ -598,8 +598,10 @@ class _WordPhilosophicalTerms extends StatelessWidget {
                     ].join(' · '),
                     overflow: TextOverflow.ellipsis,
                   ),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => TerminologyPage(initialQuery: c.id)),
+                  onPressed: () => pushDeferredPage<void>(
+                    context,
+                    load: terminology_page.loadLibrary,
+                    builder: (_) => terminology_page.TerminologyPage(initialQuery: c.id),
                   ),
                 ),
             ],

@@ -907,18 +907,30 @@ class _ParallelPaneState extends State<_ParallelPane> {
           mainAxisSize: MainAxisSize.min,
           children: [
             PopupMenuButton<String>(
-              onSelected: (choice) => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => choice == 'citations'
-                      ? CitationsPage(pack: widget.pack, onJump: widget.onJump)
-                      : CollationPage(
-                          pack: widget.pack,
-                          initialWitnessId: widget.witness.info.id,
-                          onJump: widget.onJump,
-                        ),
-                ),
-              ),
+              onSelected: (choice) {
+                if (choice == 'citations') {
+                  unawaited(
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => CitationsPage(pack: widget.pack, onJump: widget.onJump),
+                      ),
+                    ),
+                  );
+                } else {
+                  unawaited(
+                    pushDeferredPage<void>(
+                      context,
+                      load: collation_page.loadLibrary,
+                      builder: (_) => collation_page.CollationPage(
+                        pack: widget.pack,
+                        initialWitnessId: widget.witness.info.id,
+                        onJump: widget.onJump,
+                      ),
+                    ),
+                  );
+                }
+              },
               itemBuilder: (_) => [
                 PopupMenuItem(value: 'citations', child: Text(tr('Citations'))),
                 if (widget.pack.info.language == widget.witness.info.language)

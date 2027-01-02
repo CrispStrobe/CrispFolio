@@ -15,49 +15,14 @@ import '../parts/slices.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'collation_support.dart';
 import 'reader_page.dart';
+
+export 'collation_support.dart' show canCollate;
 
 /// Special choice ID for collating a pack's diplomatic `text` layer against
 /// its own `edition` layer.
 const _selfEditionChoice = ':edition';
-
-String _baseLanguage(String language) {
-  final dash = language.indexOf('-');
-  return dash < 0 ? language : language.substring(0, dash);
-}
-
-bool _isWitness(PackInfo p, PackInfo pack, String packLanguage) =>
-    p.id != pack.id &&
-    p.references != 'lexicon' &&
-    p.references != 'forms' &&
-    p.references != crossReferences &&
-    (p.references == 'commentary') == (pack.references == 'commentary') &&
-    _baseLanguage(p.language) == packLanguage &&
-    !Shelf.isMachine(p.id);
-
-/// The texts on [shelf] that can be another witness of the work in [pack]: those
-/// in its language. A translation has other words everywhere.
-List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
-  final packLanguage = _baseLanguage(pack.language);
-  // The likeliest first, since the first is compared at once.
-  int distance(PackInfo p) =>
-      (p.author == pack.author ? 0 : 2) + (p.references == pack.references ? 0 : 1);
-  return [
-    for (final p in shelf.packs)
-      if (_isWitness(p, pack, packLanguage)) p,
-  ]..sort((a, b) {
-    final d = distance(a) - distance(b);
-    return d != 0 ? d : a.shownTitle.compareTo(b.shownTitle);
-  });
-}
-
-/// Whether [pack] can be collated either against its own `edition` layer, against a manuscript or a
-/// stage of which it tells, or against another installed literary text on [shelf].
-bool canCollate(Shelf shelf, Pack pack) {
-  if (pack.layerNames.contains(editionLayer) || TextStates.mayBeIn(pack)) return true;
-  final info = pack.info, packLanguage = _baseLanguage(info.language);
-  return shelf.packs.any((p) => _isWitness(p, info, packLanguage));
-}
 
 /// Compares two witnesses or editions of a work (or a pack's diplomatic text
 /// against its `edition` layer) word by word using [collateWitnesses].
@@ -135,7 +100,7 @@ class _CollationPageState extends State<CollationPage> {
     final options = [
       if (pack.layerNames.contains(editionLayer))
         (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
-      for (final p in _witnesses(shelf, pack.info))
+      for (final p in collationWitnesses(shelf, pack.info))
         (id: p.id, label: p.title == pack.info.title ? p.edition ?? p.id : p.shownTitle),
       for (final s in TextStates.of(pack).states.values)
         (id: stateId(pack.info.id, s.id), label: stateLabel(s.id, s.label)),

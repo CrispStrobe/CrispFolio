@@ -244,6 +244,7 @@ Future<Json> _define(Library library, Json a) async {
         if (info.id == 'arabic-wordnet' || info.id == 'hebrew-wordnet') {
           final synset = _omwSynset(pack, start, text);
           if (synset != null) {
+            await _ensureWordnetIli();
             final ili = _pwn30Ili(synset);
             if (ili != null) {
               rows.last.addAll({
