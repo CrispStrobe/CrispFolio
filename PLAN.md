@@ -1,4 +1,11 @@
 # Roadmap
+## Reader coverage and integration, 2 January 2027
+
+1. Integrate the deferred web bundle, OCR triage, Arabic morphology and related passages changes (#509–512). Check the combined revision in CI and exercise the deployed reader.
+2. Recover Quran readings only where a traceable source supports the wording. Test verse boundaries, opening letters and any unresolved gaps.
+3. Reconcile all 834 works without readers at dataset revision 8345f169. Admit verified text formats and pinned sources, publish work-level reasons for remaining holds and retain licence and provenance checks.
+4. Validate Ancient Greek speech on remote compute against reference outputs. Hold publication until pronunciation and audio quality have been checked.
+
 
 ## Permanent scientific validation (STUDY-21–27, 2 January 2027)
 
