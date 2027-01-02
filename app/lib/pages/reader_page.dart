@@ -20,6 +20,7 @@ import 'package:folio_import/folio_import.dart'
     show
         CatalogueEntry,
         localQuranSource,
+        quranEditions,
         CorpusText,
         CitedCounterpartRange,
         citedCounterpartEditions,
@@ -47,6 +48,7 @@ import '../data/sessions.dart';
 import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
 import '../data/shelf.dart';
+import '../data/bible_editions.dart';
 import '../parts/bible_downloads.dart';
 import '../parts/citations.dart';
 import '../parts/common.dart';

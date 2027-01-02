@@ -114,6 +114,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Choose file'), findsOneWidget);
     expect(find.text(localQuranSource('quran').toString()), findsOneWidget);
+    expect(find.text('Import from source'), findsOneWidget);
     expect(shelf.downloads, isEmpty);
   });
 

@@ -38,12 +38,28 @@ class _MissingTextState extends State<_MissingText> {
     if (_lookup == lookup) return;
     _lookup = lookup;
     _direct = standaloneReading(shelf, widget.id);
+    if (!storeBuild && !shelf.forStore && localQuranSource(widget.id) != null) return;
     _known = _direct == null ? knownText(shelf, widget.id) : null;
   }
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
+    if (!storeBuild && !shelf.forStore && localQuranSource(widget.id) != null) {
+      final entry = quranEditions.singleWhere((e) => e.info().id == widget.id);
+      return PageFrame(
+        title: entry.info().shownTitle,
+        children: [
+          Text(describe(entry.info())),
+          Credit(entry.info().attribution),
+          FilledButton.icon(
+            icon: const Icon(Icons.file_open_outlined),
+            label: Text(tr('Import')),
+            onPressed: () => getScriptureEdition(context, shelf, entry),
+          ),
+        ],
+      );
+    }
     return FutureBuilder(
       key: ValueKey(_lookup),
       future: _known,
