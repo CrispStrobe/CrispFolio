@@ -355,7 +355,7 @@ Comprehensive rights-cleared acquisition, multi-edition concordance mapping, str
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none — EC-01–EC-04 Waves 1 & 2 shipped 2027-01-01)* | — | Next open work: run Kraken/CATMuS-Medieval HTR over archived private-vault codices (`Vat. lat. 1086`, `3899`, `1244`, `1245`, `Basel B VI 16`) to produce Tier A `CC0-1.0` transcriptions, and run `EC-05` stand-off alignments over the newly segmented Eckhart & Cusa works | — |
+| **EC-05** | `in_progress` (2027-01-02) | Add `dataset-etext` HF manifest resolution to `tool/export_pack_tokens.dart`, build `EC-01` concordance-anchored & multilingual Cusa/Eckhart stand-off alignments (`la↔de`, `la↔en`, `la↔la`, `gmh↔gmh`, `gmh↔en`, `gmh↔de`), verify all 4 reader views in Dart, publish append-only to `cstr/crispfolio-sources`, and pin updated catalog | `tool/export_pack_tokens.dart`, `tool/align_pair.py`, `tool/publish_standoff_alignments.py`, `tool/standoff_alignment_pairs.json`, `tool/align_eckhart_cusa.py`, `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `docs/ECKHART_CUSA.md` |
 
 #### Open Lanes
 - *`EC-01` (155-entry Eckhart concordance) and `EC-02` (43 segmented Cusa/Eckhart works + 9 `.jsonl.gz` bundles) are shipped and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-02--archived-roadmap-milestones--receipts).*
