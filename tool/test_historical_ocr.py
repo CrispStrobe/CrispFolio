@@ -94,6 +94,7 @@ class HistoricalOcrTests(unittest.TestCase):
             from PIL import Image
         except ImportError:
             self.skipTest("requires Pillow")
+        Image.init()  # The PDF writer needs the JPEG writer, which Pillow loads late.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             black = Image.new("RGB", (16, 8), "black")
