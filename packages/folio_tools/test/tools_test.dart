@@ -1552,6 +1552,8 @@ void main() {
             'meanings',
             'prepare',
             'meaning',
+            // Needs the two indexed fixtures in cross_language_test.dart.
+            'related-passages',
             'names',
           }.contains(c.name),
     )) {

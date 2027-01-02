@@ -87,8 +87,9 @@ nlp.LatinLink? _syntaxHint(Pack pack, int token) {
   if (pack.hasLayer('relation') ||
       familyOf(pack.info.language) != 'latin' ||
       token < 0 ||
-      token >= pack.tokenCount)
+      token >= pack.tokenCount) {
     return null;
+  }
   final p = pack.passageOf(token);
   final start = pack.start(p), end = pack.end(p);
   final cache = _syntaxCache[pack] ??= {};
