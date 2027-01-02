@@ -111,3 +111,147 @@ class _EchoSearchState extends State<_EchoSearch> {
     );
   }
 }
+
+/// A separate ranked list so approximate neighbours cannot displace
+/// wording matches. Only reads vectors already stored on this device.
+class _AcrossLanguages extends StatefulWidget {
+  const _AcrossLanguages(this.shelf, this.source, this.passage);
+  final Shelf shelf;
+  final Pack source;
+  final int passage;
+  @override
+  State<_AcrossLanguages> createState() => _AcrossLanguagesState();
+}
+
+class _AcrossLanguagesState extends State<_AcrossLanguages> {
+  final hits = <({String id, String title, String ref, String preview, String model, int rank})>[];
+  bool running = true;
+  int skipped = 0;
+  String status = 'Checking local meaning indexes…';
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_search());
+  }
+
+  Future<bool> _valid(MeaningIndex index) async =>
+      index.complete &&
+      index.done > 0 &&
+      (index.stated == null || index.stated == await index.digest());
+
+  Future<void> _search() async {
+    final shelf = widget.shelf;
+    final source = widget.source;
+    final sources = <MeaningIndex>[];
+    for (final m in meaningModels.where((m) => m.languages.isEmpty)) {
+      if (!mounted || !running) return;
+      try {
+        final bytes = await shelf.readDirections(source.info.id, m.id);
+        if (bytes == null) continue;
+        final index = MeaningIndex.read(source, m.id, bytes);
+        if (await _valid(index) &&
+            index.direction(source.start(widget.passage), source.end(widget.passage)) != null) {
+          sources.add(index);
+        }
+      } catch (_) {
+        skipped++;
+      }
+    }
+    if (!mounted || !running) return;
+    if (sources.isEmpty) {
+      setState(() {
+        running = false;
+        status =
+            'No usable vector for this passage. Prepare this text for multilingual meaning search.';
+      });
+      return;
+    }
+    for (final info in shelf.packs.toList()) {
+      if (!mounted || !running) return;
+      if (info.id == source.info.id ||
+          info.language == source.info.language ||
+          Shelf.isMachine(info.id) ||
+          const {'forms', 'lexicon'}.contains(info.references)) {
+        continue;
+      }
+      setState(() => status = info.shownTitle);
+      for (final query in sources) {
+        if (!mounted || !running) return;
+        try {
+          final bytes = await shelf.readDirections(info.id, query.model);
+          if (bytes == null) continue;
+          final target = await shelf.openTransient(info.id);
+          final index = MeaningIndex.read(target, query.model, bytes);
+          if (!await _valid(index)) {
+            skipped++;
+            continue;
+          }
+          if (!mounted || !running) return;
+          final matches = query.crossLanguageHits(widget.passage, index, minimum: 0);
+          if (matches.isEmpty) continue;
+          for (final (i, h) in matches.indexed) {
+            hits.add((
+              id: info.id,
+              title: info.shownTitle,
+              ref: target.refs[h.passage],
+              preview: String.fromCharCodes(target.text(h.start, h.end).runes.take(240)),
+              model: query.model,
+              rank: i + 1,
+            ));
+          }
+          setState(() {});
+          break;
+        } catch (_) {
+          skipped++;
+        }
+      }
+    }
+    if (mounted && running) {
+      setState(() {
+        running = false;
+        status = hits.isEmpty
+            ? 'No matches. Prepare another language with the same multilingual model.'
+            : 'Search complete';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text('Across languages · ${widget.source.refs[widget.passage]}')),
+    body: Column(
+      children: [
+        if (running) const LinearProgressIndicator(),
+        ListTile(
+          title: Text(status),
+          subtitle: Text(
+            'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
+          ),
+          trailing: running
+              ? TextButton(
+                  onPressed: () => setState(() {
+                    running = false;
+                    status = 'Stopped';
+                  }),
+                  child: Text(tr('Stop')),
+                )
+              : null,
+        ),
+        Expanded(
+          child: ListView.builder(
+            itemCount: hits.length,
+            itemBuilder: (_, i) {
+              final h = hits[i];
+              return ListTile(
+                title: Text('${h.title} · ${h.ref}'),
+                subtitle: Text('#${h.rank} · ${h.model}\n${h.preview}'),
+                onTap: () => unawaited(openReader(context, h.id, ref: h.ref)),
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+  );
+}
