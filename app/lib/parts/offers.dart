@@ -54,8 +54,9 @@ Future<void> _readQuranSource(Shelf shelf, PackInfo info, Uri source) async {
       }
       bytes.add(chunk);
     }
-    if (!shelf.has(info.id))
+    if (!shelf.has(info.id)) {
       await shelf.add(importLocalQuran(info.id, bytes.takeBytes()).pack.build());
+    }
   } finally {
     client.close();
   }
