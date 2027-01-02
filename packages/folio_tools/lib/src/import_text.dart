@@ -27,6 +27,15 @@ const importFormats = {
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
   'qac': 'Quranic Arabic Corpus (morphology 0.4)',
+  'eqtb': 'Enhanced Quranic Treebank (EQTB CoNLL-X)',
+  'shamela': 'Shamela classical library book (JSON export)',
+  'tuk-tei': 'Corpus Coranicum TUK intertext (TEI-XML)',
+  'syriaca-tei': 'Syriaca.org / Digital Syriac Corpus (TEI-XML)',
+  'tanzil-xml': 'Tanzil Quran XML',
+  'tanzil-txt': 'Tanzil Quran text (sura|ayah|text)',
+  'qul-json': 'QUL Quran JSON (verse or word-by-word)',
+  'alquran-cloud': 'AlQuran Cloud JSON',
+  'quran-csv': 'Quran dataset (CSV/TSV)',
   'tafsir': 'Tafsir (JSON)',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
@@ -154,6 +163,15 @@ ImportResult importText(
       footnotes: footnotes,
     ),
     'qac' => importQuranMorphology(source, info),
+    'eqtb' => importEqtbConllx(source, info),
+    'shamela' => importShamelaJson(source, info),
+    'tuk-tei' => importCorpusCoranicumTukTei(source, info),
+    'syriaca-tei' => importSyriacaTei(source, info),
+    'tanzil-xml' => importTanzilXml(source, info),
+    'tanzil-txt' => importTanzilText(source, info),
+    'qul-json' => importQulJson(source, info),
+    'alquran-cloud' => importAlQuranCloudJson(source, info),
+    'quran-csv' => importQuranCsv(source, info),
     'tafsir' => importTafsir(source, info),
     'collation' => importCollation(
       readCollation(source, sure: true) ??
@@ -180,6 +198,15 @@ ImportResult importText(
 /// apart by its codes.
 String guessFormat(String source) {
   if (isQuranMorphology(source)) return 'qac';
+  if (isEqtbConllx(source)) return 'eqtb';
+  if (isShamelaJson(source)) return 'shamela';
+  if (isCorpusCoranicumTukTei(source)) return 'tuk-tei';
+  if (isSyriacaTei(source)) return 'syriaca-tei';
+  if (isTanzilXml(source)) return 'tanzil-xml';
+  if (isTanzilText(source)) return 'tanzil-txt';
+  if (isAlQuranCloudJson(source)) return 'alquran-cloud';
+  if (isQulJson(source)) return 'qul-json';
+  if (isQuranCsv(source)) return 'quran-csv';
   if (isCollateX(source)) return 'collation';
   if (source.startsWith('######OpenITI#')) return 'openiti';
   if (RegExp(r'^#\s*sent_id\s*=', multiLine: true).hasMatch(source) &&

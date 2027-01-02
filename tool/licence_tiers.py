@@ -5,7 +5,7 @@ A = frozenset({
     "CC0-1.0", "LicenseRef-Public-Domain", "public_domain", "Public domain (worldwide)",
     "CC-BY-2.0", "CC-BY-2.0-FR", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-4.0",
     "Unlicense", "MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "MPL-2.0",
-    "LicenseRef-Etalab-2.0", "LicenseRef-WORDS",
+    "LicenseRef-Etalab-2.0", "LicenseRef-OGL-UK-3.0", "LicenseRef-WORDS",
 })
 B = frozenset({
     "CC-BY-SA-2.0", "CC-BY-SA-2.5", "CC-BY-SA-3.0", "CC-BY-SA-3.0-US", "CC-BY-SA-4.0",

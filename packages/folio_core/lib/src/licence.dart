@@ -94,6 +94,8 @@ class Licence {
     Licence('CC-BY-2.0-FR', Distribution.download),
     // Etalab Open Licence 2.0 (e.g. data.bnf.fr, Biblissima authority exports).
     Licence('LicenseRef-Etalab-2.0', Distribution.download),
+    // UK Open Government Licence v3.0 (e.g. British Library / Qatar Digital Library).
+    Licence('LicenseRef-OGL-UK-3.0', Distribution.download),
     // OMW Hebrew requires the full University of Haifa notice with each copy.
     Licence('LicenseRef-Hebrew-WordNet', Distribution.download),
     // Whitaker's WORDS: a permissive notice of its own, not an SPDX licence.

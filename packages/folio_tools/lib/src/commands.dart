@@ -26,7 +26,15 @@ import 'package:folio_import/folio_import.dart'
         worksOf,
         worksWith,
         translatorOfPack,
-        volumeContents;
+        volumeContents,
+        landmarkQuranCodicesFor,
+        parseQuranManuscriptUri,
+        quranEditionRegistry,
+        quranLocalPresets,
+        crossTraditionCorpusRegistry,
+        parseBiblindexCsv,
+        parseCorpusCoranicumTukTei,
+        parseSefariaLinks;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
@@ -101,6 +109,8 @@ part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
 part 'commands/reuse_budget_commands.dart';
 part 'commands/commentary_map_commands.dart';
+part 'commands/quran_commands.dart';
+part 'commands/intertext_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -239,6 +249,8 @@ final List<Command> commands = [
   ..._benchmarkCommands,
   ..._reuseBudgetCommands,
   ..._commentaryMapCommands,
+  ..._quranCommands,
+  ..._intertextCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

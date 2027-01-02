@@ -1,0 +1,453 @@
+{
+  "metadata": {
+    "title": "CrispFolio Quranic resources two-tier clearance registry",
+    "checked": "2027-01-02",
+    "scope": "Per-source audit separating code/packaging licences from Arabic text, translation, linguistic annotation, manuscript image, and audio rights for cstr/crispfolio-sources.",
+    "policy": {
+      "tier_a": "Store-safe permissive licences only (Public Domain, CC0, CC BY, MIT, Apache-2.0, Etalab 2.0, OGL-UK-3.0).",
+      "tier_b": "Opt-in full open builds only (CC BY-SA, CC BY-NC, CC BY-NC-SA, GPL, ODbL); never store builds or blanket training.",
+      "excluded": "No-Derivatives / verbatim-only (Tanzil verbatim, QuranEnc), copyrighted modern translations, unclear grants; local private import only.",
+      "note": "Code licence (e.g. MIT on a repackaging repo) never clears underlying Arabic text or translation rights."
+    },
+    "hf_repo_default": "cstr/crispfolio-sources"
+  },
+  "items": [
+    {
+      "id": "tanzil-uthmani-simple",
+      "status": "excluded",
+      "mirror": false,
+      "author": "Tanzil Project",
+      "title": "Tanzil Unicode Quran Text (Uthmani, Simple, Simple Clean)",
+      "language": "ar",
+      "tier": "excluded",
+      "rights": {
+        "license": "LicenseRef-Tanzil-Verbatim",
+        "basis": "CC BY 3.0 with explicit strict no-modification/verbatim-only clause; classified noDerivatives in Licence.known. Supported via local private import with full header notice preserved.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "tanzil",
+        "page_url": "https://tanzil.net/download/",
+        "formats": ["xml", "txt", "sql"]
+      }
+    },
+    {
+      "id": "qul-permissive-assets",
+      "status": "pending",
+      "mirror": false,
+      "author": "Tarteel AI / Quranic Universal Library",
+      "title": "QUL Structured Assets (Scripts, Mushaf Layouts, Word-by-Word, Audio Alignments)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "per-asset",
+        "basis": "QUL explicitly labels each downloadable asset individually (CC0/MIT/CC-BY -> Tier A; CC-BY-SA/NC/GPL -> Tier B; ND/restricted -> Excluded). Admit only individually hashed, licence-verified downloads.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "qul",
+        "page_url": "https://qul.tarteel.ai/resources",
+        "formats": ["json", "sqlite"]
+      }
+    },
+    {
+      "id": "gaitco-quran-database",
+      "status": "pending",
+      "mirror": false,
+      "author": "gaitco",
+      "title": "gaitco/quran-database (SQLite/SQL dumps verified against Tanzil)",
+      "language": "ar",
+      "tier": "excluded",
+      "rights": {
+        "license": "MIT (packaging) / Tanzil & per-translation (content)",
+        "basis": "Repository packaging is MIT, but Arabic text is SHA-256 matched against Tanzil (verbatim/no-modification) and translations carry individual third-party rights. Supported via local importer; never redistribute verbatim without content-level clearance.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "github",
+        "page_url": "https://github.com/gaitco/quran-database",
+        "formats": ["sqlite", "sql"]
+      }
+    },
+    {
+      "id": "malekverse-quran-dataset",
+      "status": "pending",
+      "mirror": false,
+      "author": "malekverse",
+      "title": "malekverse/quran-dataset (6,236 ayahs metadata + Pickthall)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain (Pickthall & structural metadata)",
+        "basis": "Structural metadata (Juz, Ruku, Sajdah, word counts) and 1930 Pickthall translation are Tier A PD; Arabic text origin must be verified independent of Tanzil ND before mirroring.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "github",
+        "page_url": "https://github.com/malekverse/quran-dataset",
+        "formats": ["json", "csv"]
+      }
+    },
+    {
+      "id": "cran-quran-package",
+      "status": "pending",
+      "mirror": false,
+      "author": "Andrew Heiss (quRan CRAN)",
+      "title": "quRan R package (Arabic + Yusuf Ali + Saheeh International)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "MIT (packaging) / per-edition (content)",
+        "basis": "CRAN packaging is MIT; Yusuf Ali 1934 original is PD (Tier A); Saheeh International no-rights-reserved status and Arabic source provenance require independent verification before HF mirroring.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "cran",
+        "page_url": "https://cran.r-project.org/package=quRan",
+        "formats": ["csv", "tsv"]
+      }
+    },
+    {
+      "id": "quran-en-pickthall-1930",
+      "status": "cleared",
+      "mirror": false,
+      "author": "Marmaduke Pickthall",
+      "title": "The Meaning of the Glorious Koran (1930)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1930 (US PD pre-1931); author died 1936 (EU/UK life+70 expired 2006). Already offered in Tier A catalogue.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "risan-quran-json",
+        "page_url": "https://quran-json.risanb.com/translations/en-pickthall/"
+      }
+    },
+    {
+      "id": "quran-en-rodwell-1861",
+      "status": "cleared",
+      "mirror": false,
+      "author": "J. M. Rodwell",
+      "title": "The Koran (1861/1876)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1861/1876; author died 1900 (worldwide public domain). Already offered in Tier A catalogue.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "risan-quran-json",
+        "page_url": "https://quran-json.risanb.com/translations/en-rodwell/"
+      }
+    },
+    {
+      "id": "quran-en-yusuf-ali-1934",
+      "status": "pending",
+      "mirror": false,
+      "author": "Abdullah Yusuf Ali",
+      "title": "The Holy Qur'an: Text, Translation and Commentary (1934 original edition)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Original 1934-1938 edition (author died 1953; life+70 expired 2023; US unrenewed PD). Pending SHA-256 verification of clean original edition distinct from modern revised editions.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "internet-archive",
+        "page_url": "https://archive.org/details/TheHolyQuran-Original1934Edition"
+      }
+    },
+    {
+      "id": "quran-en-saheeh-international",
+      "status": "pending",
+      "mirror": false,
+      "author": "Saheeh International",
+      "title": "The Qur'an: English Meanings (Saheeh International)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Widely distributed with 'no rights reserved' notice; pending archival verification of the publisher's explicit dedication statement before Tier A mirroring.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "tanzil-trans",
+        "page_url": "https://tanzil.net/trans/en.sahih"
+      }
+    },
+    {
+      "id": "quran-en-sale-1734",
+      "status": "pending",
+      "mirror": false,
+      "author": "George Sale",
+      "title": "The Koran (1734)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1734; author died 1736 (worldwide PD). Pending clean verse-aligned staging.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "project-gutenberg",
+        "page_url": "https://www.gutenberg.org/ebooks/7440"
+      }
+    },
+    {
+      "id": "quran-en-palmer-1880",
+      "status": "pending",
+      "mirror": false,
+      "author": "E. H. Palmer",
+      "title": "The Qur'ân (Sacred Books of the East, 1880)",
+      "language": "en",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1880; author died 1882 (worldwide PD). Pending clean Kufan-crosswalked staging.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "wikisource",
+        "page_url": "https://en.wikisource.org/wiki/The_Qur%27an_(Palmer)"
+      }
+    },
+    {
+      "id": "quran-de-rueckert-1888",
+      "status": "pending",
+      "mirror": false,
+      "author": "Friedrich Rückert",
+      "title": "Der Koran (1888, posthumous ed. A. Müller)",
+      "language": "de",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1888; Rückert died 1866, A. Müller died 1892 (worldwide PD). Uses Flügel verse numbering; requires Kufan crosswalk.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "wikisource",
+        "page_url": "https://de.wikisource.org/wiki/Der_Koran_(R%C3%BCckert)"
+      }
+    },
+    {
+      "id": "quran-de-henning-1901",
+      "status": "pending",
+      "mirror": false,
+      "author": "Max Henning",
+      "title": "Der Koran (Reclam, 1901)",
+      "language": "de",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1901; author died 1927 (worldwide PD; EU/UK life+70 expired 1997).",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "wikisource",
+        "page_url": "https://de.wikisource.org/wiki/Der_Koran_(Henning)"
+      }
+    },
+    {
+      "id": "quran-fr-kazimirski-1840",
+      "status": "pending",
+      "mirror": false,
+      "author": "Albert de Biberstein-Kazimirski",
+      "title": "Le Coran (1840)",
+      "language": "fr",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1840; author died 1887 (worldwide PD). Uses Flügel/Savary numbering; requires Kufan crosswalk.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "wikisource",
+        "page_url": "https://fr.wikisource.org/wiki/Le_Coran_(trad._Kazimirski)"
+      }
+    },
+    {
+      "id": "quran-la-marracci-1698",
+      "status": "pending",
+      "mirror": false,
+      "author": "Ludovico Marracci",
+      "title": "Alcorani textus universus (Padua, 1698)",
+      "language": "la",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Public-Domain",
+        "basis": "Published 1698; author died 1700 (worldwide PD). Key witness for early modern European Quranic scholarship.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "archive.org",
+        "page_url": "https://archive.org/details/alcoranitextusun00marr"
+      }
+    },
+    {
+      "id": "tanzil-translations-catalog",
+      "status": "excluded",
+      "mirror": false,
+      "author": "Various translators via Tanzil",
+      "title": "Tanzil Translations (100+ translations in 40+ languages)",
+      "language": "mul",
+      "tier": "excluded",
+      "rights": {
+        "license": "LicenseRef-Unknown",
+        "basis": "Most Tanzil translations are distributed for non-commercial use only or remain copyrighted by translator/publisher. Never bulk-mirror; audit individual translations for Tier A PD or Tier B NC/SA, or use local private import.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "tanzil",
+        "page_url": "https://tanzil.net/trans/"
+      }
+    },
+    {
+      "id": "alquran-cloud-api",
+      "status": "excluded",
+      "mirror": false,
+      "author": "AlQuran Cloud",
+      "title": "AlQuran Cloud REST API & Edition Exports",
+      "language": "mul",
+      "tier": "excluded",
+      "rights": {
+        "license": "LicenseRef-Unknown",
+        "basis": "Free REST access does not grant redistribution rights for individual translations or tafsirs. Supported as a local-import format only; never bulk-mirror unverified API editions.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "api",
+        "page_url": "https://alquran.cloud/api"
+      }
+    },
+    {
+      "id": "qac-morphology-treebank-overlay",
+      "status": "pending",
+      "mirror": false,
+      "author": "Kais Dukes (University of Leeds)",
+      "title": "Quranic Arabic Corpus (Morphology, Treebank, Root/Lemma & Ontology Stand-Off Overlay)",
+      "language": "ar",
+      "tier": "B",
+      "rights": {
+        "license": "GPL-3.0-or-later",
+        "basis": "Annotations by Kais Dukes are GNU GPL-3.0 (Tier B, excluded from store builds). Must be exported strictly as stand-off .folio-layer/CorpusGraph annotations addressed by (sura:ayah:word:segment), decoupled from ND Tanzil text bytes.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "qac",
+        "page_url": "https://corpus.quran.com/download/"
+      }
+    },
+    {
+      "id": "openslr-slr132-quran-audio",
+      "status": "cleared",
+      "mirror": false,
+      "author": "OpenSLR SLR132 Contributors",
+      "title": "OpenSLR SLR132 Quran Speech-to-Text & Recitation Alignment",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "MIT",
+        "basis": "Explicitly MIT licensed (~22.6 GB audio + all_ayat.json + TSV transcripts). Mirror only compact cue/transcript alignment manifests in Tier A; keep multi-GB MP3 audio external/on-demand with SHA-256 verification.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "openslr",
+        "page_url": "https://www.openslr.org/132/"
+      }
+    },
+    {
+      "id": "corpus-coranicum-data",
+      "status": "pending",
+      "mirror": false,
+      "author": "Berlin-Brandenburg Academy of Sciences and Humanities (BBAW)",
+      "title": "Corpus Coranicum (Early Manuscript Transliterations, Qira'at & Metadata)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "CC-BY-3.0",
+        "basis": "Scholarly metadata and textual data generally CC BY 3.0 (Tier A); website/tools GPL-3.0 (Tier B). Holding-library manuscript images retain individual library terms and are resolved via IIIF links rather than mirrored.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "corpus-coranicum",
+        "page_url": "https://corpuscoranicum.de/"
+      }
+    },
+    {
+      "id": "openiti-tafsir-and-makhzan",
+      "status": "cleared",
+      "mirror": false,
+      "author": "OpenITI / KITAB Project",
+      "title": "OpenITI Classical Tafsirs (CC BY-NC-SA 4.0) & OpenITI MAKHZAN / AOCP HTR Datasets",
+      "language": "ar",
+      "tier": "B",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0",
+        "basis": "OpenITI corpus texts are CC BY-NC-SA 4.0 (Tier B, 104 witnesses already mirrored). OpenITI MAKHZAN / AOCP Zenodo HTR datasets and Kraken models carry per-record CC BY / CC0 terms (Tier A when individually verified per Zenodo DOI).",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "openiti",
+        "page_url": "https://openiti.org/"
+      }
+    },
+    {
+      "id": "cudl-quran-manuscripts",
+      "status": "pending",
+      "mirror": false,
+      "author": "Cambridge University Library (CUDL)",
+      "title": "Cambridge Digital Library Islamic & Quranic Manuscripts (IIIF & TEI Metadata)",
+      "language": "ar",
+      "tier": "B",
+      "rights": {
+        "license": "CC-BY-NC-4.0",
+        "basis": "CUDL images and metadata are typically CC BY-NC 4.0 / 3.0 (Tier B opt-in only, excluded from store builds). Link via IIIF Presentation manifests rather than mirroring scan images.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "iiif",
+        "page_url": "https://cudl.lib.cam.ac.uk/"
+      }
+    },
+    {
+      "id": "bnf-gallica-quran-manuscripts",
+      "status": "cleared",
+      "mirror": false,
+      "author": "Bibliothèque nationale de France (Gallica)",
+      "title": "BnF Gallica Early Quranic Manuscripts (Hijazi/Kufic IIIF Manifests)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-Etalab-2.0",
+        "basis": "Public Domain scans and Etalab Open Licence 2.0 metadata via BnF Gallica IIIF API (e.g. Arabe 328a Codex Parisino-petropolitanus). Metadata/IIIF links are Tier A.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "iiif",
+        "page_url": "https://gallica.bnf.fr/"
+      }
+    },
+    {
+      "id": "qdl-bl-quran-manuscripts",
+      "status": "cleared",
+      "mirror": false,
+      "author": "British Library / Qatar Digital Library",
+      "title": "QDL & British Library Digitized Quran Manuscripts (IIIF Manifests)",
+      "language": "ar",
+      "tier": "A",
+      "rights": {
+        "license": "LicenseRef-OGL-UK-3.0",
+        "basis": "Public Domain / UK Open Government Licence v3.0 (e.g. BL Or. 2165, Add MS 23). Metadata and IIIF manifest links are Tier A.",
+        "checked": "2027-01-02"
+      },
+      "source": {
+        "kind": "iiif",
+        "page_url": "https://www.qdl.qa/"
+      }
+    }
+  ]
+}

@@ -807,3 +807,117 @@ ArabicPronounAnalysis? arabicPronounAnalysis(Map<String, dynamic> c) {
     pronounCase: 'accusative',
   );
 }
+
+/// High-frequency Quranic weak, hollow, defective, and assimilated stems whose
+/// triliteral root cannot be recovered reliably by regular affix stripping alone.
+///
+/// Always treated as a deterministic classical-morphology estimate — distinct
+/// from attested QAC or Tafsir Center *Ṣarf* annotations.
+const Map<String, String> _quranWeakRootTable = {
+  'قال': 'قول',
+  'قالوا': 'قول',
+  'قالت': 'قول',
+  'قل': 'قول',
+  'قلنا': 'قول',
+  'قيل': 'قول',
+  'يقول': 'قول',
+  'يقولون': 'قول',
+  'تقول': 'قول',
+  'قول': 'قول',
+  'كان': 'كون',
+  'كانوا': 'كون',
+  'كانت': 'كون',
+  'كن': 'كون',
+  'كنتم': 'كون',
+  'كنا': 'كون',
+  'يكون': 'كون',
+  'يكن': 'كون',
+  'تكن': 'كون',
+  'جاء': 'جيأ',
+  'جاءك': 'جيأ',
+  'جاءهم': 'جيأ',
+  'جيء': 'جيأ',
+  'شاء': 'شيأ',
+  'يشاء': 'شيأ',
+  'شيء': 'شيأ',
+  'اشياء': 'شيأ',
+  'راى': 'رأي',
+  'يرى': 'رأي',
+  'ترى': 'رأي',
+  'اتى': 'أتي',
+  'ياتي': 'أتي',
+  'اتوا': 'أتي',
+  'اوتوا': 'أتي',
+  'دعا': 'دعو',
+  'يدعو': 'دعو',
+  'يدعون': 'دعو',
+  'ادعوا': 'دعو',
+  'هدى': 'هدي',
+  'يهدي': 'هدي',
+  'اهدنا': 'هدي',
+  'اتقوا': 'وقي',
+  'يتق': 'وقي',
+  'متقين': 'وقي',
+  'تقوى': 'وقي',
+  'صلاة': 'صلو',
+  'صلوة': 'صلو',
+  'زكاة': 'زكو',
+  'زكوة': 'زكو',
+  'حياة': 'حيي',
+  'حيوة': 'حيي',
+  'سماء': 'سمو',
+  'سموات': 'سمو',
+  'سماوات': 'سمو',
+  'اسم': 'سمو',
+  'بسم': 'سمو',
+  'اسماء': 'سمو',
+  'اية': 'أيي',
+  'ايات': 'أيي',
+  'ايت': 'أيي',
+  'نبي': 'نبأ',
+  'نبيين': 'نبأ',
+  'انبياء': 'نبأ',
+  'امنوا': 'أمن',
+  'مؤمنين': 'أمن',
+  'مومنون': 'أمن',
+  'ايمان': 'أمن',
+  'الله': 'أله',
+  'لله': 'أله',
+  'بالله': 'أله',
+  'تالله': 'أله',
+  'والله': 'أله',
+  'فالله': 'أله',
+  'اللهم': 'أله',
+  'اله': 'أله',
+  'ابن': 'بني',
+  'بني': 'بني',
+  'بنو': 'بني',
+  'يد': 'يدي',
+  'ايدي': 'يدي',
+  'ماء': 'موه',
+};
+
+/// Returns a disambiguated triliteral root estimate for high-frequency Quranic
+/// weak/hollow/defective forms (including with attached proclitics `و ف ب ل ك س`
+/// and definite article `ال`), or null if no high-confidence weak-root rule matches.
+String? quranWeakRootGuess(String surface) {
+  final norm = _normalizeArabicLetters(surface);
+  if (norm.isEmpty) return null;
+  if (_quranWeakRootTable[norm] case final hit?) return hit;
+  // Strip single/paired proclitics (e.g. و+قال, ف+قل, ب+اسم, ل+الله, و+ال+صلاة).
+  var rest = norm;
+  for (var step = 0; step < 2 && rest.length > 2; step++) {
+    if (rest.startsWith('ال') && rest.length > 3) {
+      rest = rest.substring(2);
+      if (_quranWeakRootTable[rest] case final hit?) return hit;
+      break;
+    }
+    if ('وفبلكس'.contains(rest[0])) {
+      rest = rest.substring(1);
+      if (_quranWeakRootTable[rest] case final hit?) return hit;
+    } else {
+      break;
+    }
+  }
+  return null;
+}

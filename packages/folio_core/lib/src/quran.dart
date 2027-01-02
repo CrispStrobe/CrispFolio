@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'fold.dart';
+import 'licence.dart';
 import 'pack.dart';
 
+part 'quran_divisions.dart';
 part 'tafsir.dart';
 
 /// A chapter of the Quran.
@@ -213,6 +217,8 @@ List<int> resolveQuran(Pack pack, String ref) {
     return [for (var p = start(juzStarts[n - 1]); p < to; p++) p];
   }
   if (_sura.hasMatch(word)) return numbers == null ? const [] : pack.resolve(numbers);
+  final extended = _resolveExtendedQuranDivision(pack, word, numbers);
+  if (extended.isNotEmpty) return extended;
   final sura = suraNamed(word);
   if (sura == null) return const [];
   return pack.resolve(numbers == null ? '${sura.number}' : '${sura.number}.$numbers');

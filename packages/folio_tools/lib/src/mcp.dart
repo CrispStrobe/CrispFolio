@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart'
+    show crossTraditionCorpusRegistry, landmarkQuranCodicesFor;
 
 import 'cancel.dart';
 import 'commands.dart';
@@ -148,6 +150,23 @@ class McpServer {
                   'mimeType': 'text/markdown',
                 },
               ],
+            {
+              'uri': 'folio://quran/reference-system',
+              'name': 'Quranic Reference System, Qirāʾāt Readers & Landmark Codices',
+              'description':
+                  '114 suras, 30 juz, 7 manzil, 15 sajdah loci, 29 muqaṭṭaʿāt, 7 verse-numbering '
+                  'systems, 16 canonical qirāʾāt readers, and tier-filtered IIIF codices',
+              'mimeType': 'application/json',
+            },
+            {
+              'uri': 'folio://intertext/semitic-lexicon',
+              'name': 'Comparative Semitic Cognate Lexicon & Cross-Tradition Corpus Stack',
+              'description':
+                  'Curated Semitic cognate/loanword lexicon (ar/hbo/arc/syr/gez) with rarity '
+                  'weights, 16 narrative motifs, open cross-tradition corpus stack, and canonical '
+                  'intertext graph summary',
+              'mimeType': 'application/json',
+            },
           ],
         });
       case 'resources/templates/list':
@@ -214,6 +233,34 @@ class McpServer {
                   '(overlapping hierarchies, edges, quantifiers, aggregations).',
               'arguments': <Object?>[],
             },
+            {
+              'name': 'quran_verse_study',
+              'description':
+                  'Scholarly Quranic dossier workflow combining Arabic text, bare rasm, '
+                  'tafsīr comparison, qirāʾāt apparatus, early IIIF manuscript witnesses, '
+                  'and non-prescriptive comparative loci.',
+              'arguments': [
+                {
+                  'name': 'ref',
+                  'description': 'Quran verse or range (e.g. "1:4", "2:255", "5:32")',
+                  'required': true,
+                },
+              ],
+            },
+            {
+              'name': 'cross_tradition_reception',
+              'description':
+                  '4-layer cross-lingual textual reception workflow across Hebrew Bible, '
+                  'Apocrypha, Rabbinic, Syriac/Patristic, Quran, and Classical Tafsīr with '
+                  'parallelomania, orality, and dating-strata anachronism guardrails.',
+              'arguments': [
+                {
+                  'name': 'ref',
+                  'description': 'Quran verse or motif focus (e.g. "112:1", "18:10", "5:32")',
+                  'required': true,
+                },
+              ],
+            },
           ],
         });
       case 'prompts/get':
@@ -270,6 +317,62 @@ class McpServer {
                       '- Quantifiers: `/without/ ... /-/`, `/with/ ... /-/`, `/or/ ... || ... /-/.\n'
                       '- Output options: pass `features: "feat1,feat2"` to project features on every '
                       'returned node and `fmt: "<otext-format>"` to choose a display format.',
+                },
+              },
+            ],
+          });
+        }
+        if (promptName == 'quran_verse_study') {
+          final ref = '${args['ref'] ?? '1:1'}';
+          return _result(id, {
+            'description': 'Prepare a verified scholarly Quranic dossier for Q $ref.',
+            'messages': [
+              {
+                'role': 'user',
+                'content': {
+                  'type': 'text',
+                  'text':
+                      'Prepare a scholarly Quranic dossier for Q $ref.\n'
+                      '1. Call `quran` with `ref="$ref"`, `rasm="yes"`, and `roots="yes"` to inspect '
+                      'installed editions, bare consonantal rasm, sura/sajdah/Flügel metadata, and '
+                      'labeled weak-root estimates.\n'
+                      '2. Call `tafsir` with `ref="$ref"` and `analyze="yes"` to compare installed '
+                      'commentaries, extracted authorities, isnād cues, and poetic šawāhid.\n'
+                      '3. Call `qiraat` with `ref="$ref"` and `readers="yes"` to inspect variant '
+                      'readings classified by rasm vs. dotting vs. vocalization.\n'
+                      '4. Call `quran_witnesses` and `quran_parallels` with `ref="$ref"` for '
+                      'early IIIF manuscript codices and non-prescriptive comparative loci.\n'
+                      '5. Quote only verified tool output, preserve edition licences/tiers, and never '
+                      'conflate comparative motifs with textual dependence.',
+                },
+              },
+            ],
+          });
+        }
+        if (promptName == 'cross_tradition_reception') {
+          final ref = '${args['ref'] ?? '112:1'}';
+          return _result(id, {
+            'description': '4-layer cross-tradition textual reception study for Q $ref.',
+            'messages': [
+              {
+                'role': 'user',
+                'content': {
+                  'type': 'text',
+                  'text':
+                      'Conduct a 4-layer cross-tradition textual reception study for Q $ref.\n'
+                      '1. Layer 1 (Cross-lingual motif & translation pivot): Call `intertext_discover` '
+                      '(and `meaning` when semantic indexes are installed) to find distinctive '
+                      'narrative motifs while filtering out ubiquitous monotheistic tropes.\n'
+                      '2. Layer 2 (Semitic cognates): Call `semitic_cognates` across Arabic, Hebrew, '
+                      'Aramaic/Syriac, and Geʿez; report phonological shifts and parallelomania risk.\n'
+                      '3. Layer 3 (Intra-lingual transmission): Use `tafsir` and `reuse` to trace '
+                      'later reception in classical Arabic tafsīr and qiṣaṣ al-anbiyāʾ.\n'
+                      '4. Layer 4 (Typed graph & 3 guardrails): Call `intertext_graph` with `ref="$ref"` '
+                      'and `chains="yes"` to inspect typed edges (allusion, polemical_reworking, '
+                      'shared_oral_motif, exegetical_reception), multi-hop chains, and guardrail alerts.\n'
+                      '5. Always enforce all 3 guardrails: (a) rarity-weight against parallelomania, '
+                      '(b) distinguish oral/liturgical circulation from written copying, and '
+                      '(c) check terminus post/ante quem dating strata against anachronisms.',
                 },
               },
             ],
@@ -354,7 +457,59 @@ class McpServer {
 
   Future<Json> _readResource(String uri) async {
     final parsed = Uri.tryParse(uri);
-    if (parsed == null || parsed.scheme != 'folio' || parsed.host != 'corpus') {
+    if (parsed == null || parsed.scheme != 'folio') {
+      throw UserError('Unsupported resource URI "$uri"');
+    }
+    if (parsed.host == 'quran' && parsed.path == '/reference-system') {
+      final payload = {
+        'suras': suras.length,
+        'verses': suras.fold<int>(0, (n, s) => n + s.verses),
+        'juzCount': juzStarts.length,
+        'manzilCount': manzilStarts.length,
+        'sajdahLoci': [
+          for (final s in sajdahLoci)
+            {
+              'index': s.index,
+              'ref': s.ref,
+              'schools': s.schools,
+              'obligatoryInShia': s.obligatoryInShia,
+            },
+        ],
+        'muqattaatCount': muqattaatSuras.length,
+        'numberingSystems': [
+          for (final n in VerseNumberingSystem.values)
+            {'id': n.name, 'label': n.label, 'totalVerses': n.totalVerses},
+        ],
+        'canonicalQiraatReaders': [for (final r in canonicalQiraatReaders) r.toJson()],
+        'landmarkCodices': [
+          for (final c in landmarkQuranCodicesFor(forStore: forStore)) c.toJson(),
+        ],
+      };
+      return {
+        'uri': uri,
+        'mimeType': 'application/json',
+        'text': const JsonEncoder.withIndent('  ').convert(payload),
+      };
+    }
+    if (parsed.host == 'intertext' && parsed.path == '/semitic-lexicon') {
+      final payload = {
+        'lexiconCount': semiticCognateLexicon.length,
+        'lexicon': [for (final e in semiticCognateLexicon) e.toJson()],
+        'narrativeMotifs': [for (final m in narrativeMotifIndex) m.toJson()],
+        'corpusStack': [for (final c in crossTraditionCorpusRegistry) c.toJson()],
+        'canonicalGraphSummary': {
+          'nodes': canonicalCrossTraditionGraph.nodes.length,
+          'edges': canonicalCrossTraditionGraph.edges.length,
+          'guardrailFindings': canonicalCrossTraditionGraph.auditGuardrails().length,
+        },
+      };
+      return {
+        'uri': uri,
+        'mimeType': 'application/json',
+        'text': const JsonEncoder.withIndent('  ').convert(payload),
+      };
+    }
+    if (parsed.host != 'corpus') {
       throw UserError('Unsupported resource URI "$uri"');
     }
     final segs = parsed.pathSegments;
@@ -416,6 +571,24 @@ class McpServer {
           for (final e in sorted.take(100))
             {'value': e.key, 'count': e.value, 'gloss': ?decodeKnownTag(feat, e.key)},
         ],
+      };
+      return {
+        'uri': uri,
+        'mimeType': 'application/json',
+        'text': const JsonEncoder.withIndent('  ').convert(payload),
+      };
+    }
+    if (parsed.host == 'intertext' && parsed.path == '/semitic-lexicon') {
+      final payload = {
+        'lexiconCount': semiticCognateLexicon.length,
+        'lexicon': [for (final e in semiticCognateLexicon) e.toJson()],
+        'narrativeMotifs': [for (final m in narrativeMotifIndex) m.toJson()],
+        'corpusStack': [for (final c in crossTraditionCorpusRegistry) c.toJson()],
+        'canonicalGraphSummary': {
+          'nodes': canonicalCrossTraditionGraph.nodes.length,
+          'edges': canonicalCrossTraditionGraph.edges.length,
+          'guardrailFindings': canonicalCrossTraditionGraph.auditGuardrails().length,
+        },
       };
       return {
         'uri': uri,
