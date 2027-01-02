@@ -15,8 +15,6 @@ const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c51ade6f9c661167f0f2b4def5e4c0e071cacdda/packs';
-const _dehkhodaFullPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _senPacks =
@@ -81,6 +79,8 @@ const _multiscriptOcrBatch5Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b00f860195c0fd86e7e7fcd7e0ee4904da53cfa/packs';
 const _multiscriptOcrBatch6Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/50ff616b0c91e101363d9662202386a406247ed6/packs';
+const _multiscriptOcrBatch7Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/296aef0dde2e4bafd563ae276ed99440327b605d/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -873,35 +873,11 @@ final _dehkhodaFaEn = CatalogueEntry.made(
   madeSha256: '0936439f08c6baf99661979e4de7ad1881c618e1732181cccd317380a847ed60',
 );
 
-final _dehkhodaFa = CatalogueEntry.made(
-  256.5,
-  () => PackInfo(
-    id: 'dehkhoda-fa',
-    title: 'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)',
-    author: 'Ali-Akbar Dehkhoda and collaborators',
-    edition:
-        'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries',
-    language: 'fa',
-    licence: Licence.parse('CC0-1.0'),
-    attribution:
-        'Ali-Akbar Dehkhoda, Loghatnameh (Dehkhoda Dictionary). Scraped release by '
-        'DehkhodaProject/DehkhodaProject 1.0, released under CC0 1.0 '
-        '(https://github.com/DehkhodaProject/DehkhodaProject). Converted by CrispFolio '
-        'without the original website navigation or footnotes (which the source never '
-        'published). Check the print dictionary before quoting.',
-    source: 'https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0',
-    revision:
-        'release 1.0 · dehkhoda.zip · 343,308 extracted entries (514 malformed/empty files and 506 printed entries absent)',
-    references: 'lexicon',
-    notes: const [
-      'Full Persian–Persian Dehkhoda from the CC0 DehkhodaProject release; separate from the AI-assisted Maani Persian–English subset.',
-      'Output of the original University of Tehran website scrape: 506 printed entries and footnotes are absent; 514 malformed/empty source files were skipped; poetry line breaks are joined in the clean text. Search and definitions are marked needs_review.',
-      'Raw release ZIP, derived JSONL.gz and metadata are mirrored under lexicons/a/dehkhoda-fa/.',
-    ],
-  ),
-  madeAt: _dehkhodaFullPacks,
-  madeSha256: '2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed',
-);
+// Held out of Tier A/B catalogue: DehkhodaProject/DehkhodaProject release 1.0
+// (`dehkhoda-fa`, 256.5 MB scraped University of Tehran website dump) carries a
+// third-party GitHub CC0 tag that does not clear underlying copyright in the
+// post-1956 Dehkhoda/Mo'in (d. 1971)/Shahidi (d. 2008)/UT collaborative edition.
+// Locked in lexicon_rights_gate_test.dart excludedIds.
 
 final _freeDictAraEng = CatalogueEntry.made(
   11.5,
@@ -2726,4 +2702,64 @@ final _bretschneider1840Ocr = CatalogueEntry.made(
   ),
   madeAt: _multiscriptOcrBatch6Packs,
   madeSha256: '54674a6f13ea6c96732d574779a162a5102fed523fea79ce5c0d70e0e72324bd',
+);
+
+final _steingass1892FaOcr = CatalogueEntry.made(
+  26.8,
+  () => PackInfo(
+    id: 'steingass-1892-fa-ocr',
+    title:
+        'Steingass Comprehensive Persian–English Dictionary · 1892 (Persian-script column OCR, needs review)',
+    author: 'Francis Joseph Steingass',
+    edition:
+        'London 1892 (1,556 pp., fa→en) · IA CC0 1.0 fas+eng column OCR, 38,231 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('CC0-1.0'),
+    attribution:
+        'Francis Joseph Steingass, A Comprehensive Persian-English Dictionary (London: '
+        'W. H. Allen / Routledge, 1892; 1,556 pp.). Internet Archive item '
+        'EkdF_persian-english-dictionary-f.-steingass (CC0 1.0). 2-column Tesseract fas+eng OCR '
+        'candidate TEI extraction by CrispFolio recovering Persian-script headwords alongside '
+        'romanized variants, marked needs_review.',
+    source: 'https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass',
+    revision:
+        'London 1892 1556-pp IA CC0 1.0 column OCR TEI SHA-256 54a27477db3f9c973c121228c1791920200b8ad83a8f4e53e98f97ae172600dd',
+    references: 'lexicon',
+    notes: const [
+      'Tier A CC0 1.0 Persian-script column-OCR upgrade of Steingass 1892 (1,556/1,556 pages, independent of CC BY-NC-ND DSAL), recovering searchable Persian-script headwords alongside romanized transliteration variants (330,202 Persian/Arabic + 4,626,991 English/Latin chars).',
+      '38,231 candidate entries with 89,920 segmented English senses (23,047 multi-sense articles, 5,686 with POS).',
+      'Every entry is marked needs_review and retains exact PDF page, column, and line provenance; raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/steingass-1892-fa-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch7Packs,
+  madeSha256: '8e334a5c7d3b98eaf0d0804646ce2cedda273276f95345685379e5de6837f8fb',
+);
+
+final _steingass1882EnArOcr = CatalogueEntry.made(
+  6.4,
+  () => PackInfo(
+    id: 'steingass-1882-en-ar-ocr',
+    title: 'Steingass English–Arabic Dictionary · 1882 (column OCR, needs review)',
+    author: 'Francis Joseph Steingass',
+    edition:
+        'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Francis Joseph Steingass, English-Arabic Dictionary for the Use of Both Travellers '
+        'and Students (London: W. H. Allen, 1882; 484 pp.). Internet Archive item '
+        'englisharabicdi00steigoog (NOT_IN_COPYRIGHT). 2-column Tesseract eng+ara OCR candidate '
+        'TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/englisharabicdi00steigoog',
+    revision:
+        'London 1882 484-pp IA Public Domain column OCR TEI SHA-256 f0498a027dcce69deaa6fbf3680fa529f8214146b4376e8baa004e8131574e2d',
+    references: 'lexicon',
+    notes: const [
+      'Tier A Public Domain complete A–Z English -> Arabic historical dictionary (484/484 pages) recovered via sharded 2-column Tesseract eng+ara OCR (187,003 Arabic + 686,097 English/Latin chars).',
+      '10,983 candidate entries with 28,557 segmented Arabic/transliterated senses (8,665 multi-sense articles, 10,983 with POS).',
+      'Every entry is marked needs_review and retains exact PDF page, column, and line provenance; raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/steingass-1882-en-ar-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch7Packs,
+  madeSha256: 'ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43',
 );
