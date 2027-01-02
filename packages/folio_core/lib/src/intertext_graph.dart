@@ -45,8 +45,9 @@ enum IntertextTradition {
     for (final v in values) {
       if (v.id == s || v.name.toLowerCase() == s) return v;
     }
-    if (s.contains('hebrew') || s.contains('tanakh') || s == 'ot' || s == 'old testament')
+    if (s.contains('hebrew') || s.contains('tanakh') || s == 'ot' || s == 'old testament') {
       return hebrewBible;
+    }
     if (s.contains('new-testament') || s.contains('gospel') || s == 'nt' || s == 'new testament') {
       return newTestament;
     }

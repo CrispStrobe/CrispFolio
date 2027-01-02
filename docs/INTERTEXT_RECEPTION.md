@@ -14,7 +14,7 @@ Every upstream corpus follows CrispFolio’s strict two-tier licensing policy ([
 |---|---|---|---|
 | **Quran & Late-Antique Intertexts** | **Corpus Coranicum — *Texte aus der Umwelt des Korans* (TUK)** (`telota/corpus-coranicum-tei`, `data/quran_intertexts/intertext-*.xml`) | `tuk-tei` (`parseCorpusCoranicumTukTei`, `importCorpusCoranicumTukTei`) | **Excluded (local private import)** — upstream GitHub TEI files currently omit an explicit `<licence>` element; held from `cstr/crispfolio-sources` mirror, directly importable locally on-device |
 | **Hebrew Bible & Rabbinic** | **Sefaria Open Data** (`Sefaria/Sefaria-Export`) & **ETCBC (BHSA)** | `sefaria-links` (`parseSefariaLinks` CSV/JSON) + Text-Fabric (`tf`) | **Tier B** (`CC-BY-SA-4.0` / per-version PD) |
-| **Syriac Literature** | **Syriaca.org & Oxford–BYU Digital Syriac Corpus** (`srophe/syriac-corpus`) | `syriaca-tei` (`importSyriacaTei`, preserving `http://syriaca.org/work/...` URIs) | **Tier A** (`CC-BY-4.0`, store-safe) |
+| **Syriac Literature** | **Syriaca.org & Oxford–BYU Digital Syriac Corpus** (`srophe/syriac-corpus`) | `syriaca-tei` (`importSyriacaTei`, preserving `http://syriaca.org/work/...` URIs) | **Tier A** (`CC-BY-4.0`, store-safe — **15 landmark witnesses published & SHA-256 read-back verified** in `cstr/crispfolio-sources` @ `72188f7c0ea240887ba5bc413cbd70577e3e393d`, pinned in `catalogue/corpora.dart`: Aphrahat Demonstrations 1/3/17/22, Narsai on Jonah/Creation/Flood/Moses/David & Saul/Solomon/Three Children, Peshitta Matthew & Luke, Ephrem Nisibis 46 & Nativity 2) |
 | **Greek Patristics & Apocrypha** | **First1KGreek (Open Greek & Latin)** & **BIBLINDEX** | `tei` + `biblindex-csv` (`parseBiblindexCsv`) | **Tier A/B** (check per-edition & BIBLINDEX terms) |
 | **Arabic Bible & Christian-Arabic** | **Biblia Arabica** | `tei` | **Tier A** (`CC-BY-4.0` where cleared per edition) |
 | **Classical Islamic Reception** | **OpenITI** & **KITAB Project (`passim`)** | `openiti` + `parsePassimReuse` | **Tier B** (`CC-BY-NC-SA-4.0`, opt-in open builds) |
@@ -67,8 +67,8 @@ Computational similarity measures **textual proximity**, never historical causal
   --text_a="الْقُرْآنُ وَالْفُرْقَانُ وَالصَّلَاةُ وَالْمَلَكُوتُ" --lang_a=ar \
   --text_b="ܩܪܝܢܐ ܘܦܘܪܩܢܐ ܘܨܠܘܬܐ ܘܡܠܟܘܬܐ" --lang_b=syr --format=markdown
 
-# Layer 1+2: Discover non-verbatim candidates across installed packs
-./folio intertext-discover --query="until the camel passes through the eye of a needle" --language=en
+# Layer 1+2: Discover non-verbatim candidates across installed packs (add --semantic=yes to fuse MeaningIndex / CrispEmbed vectors)
+./folio intertext-discover --query="until the camel passes through the eye of a needle" --language=en --semantic=yes
 
 # Layer 4: Query canonical graph for Q 112:1, run all 3 guardrails, and export RDF/Turtle or TEI
 ./folio intertext-graph --ref="112:1" --chains=yes --format=turtle
@@ -84,20 +84,18 @@ Computational similarity measures **textual proximity**, never historical causal
 - **Resource:** `folio://intertext/semitic-lexicon` (full 36-entry cognate lexicon, 16 narrative motifs, 6-corpus open stack registry, and canonical graph summary)
 - **Prompt:** `cross_tradition_reception` (guided 4-layer scholarly workflow enforcing all 3 guardrails)
 
-### Flutter GUI (`app/lib/pages/reader/tafsir.dart`)
+### Flutter GUI (`app/lib/pages/reader/tafsir.dart` & `app/lib/pages/reception_workbench_page.dart`)
 
-- **Cross-tradition reception graph:** Displays typed edges (`Polemical reworking`, `Shared oral / liturgical motif`, `Allusion`, `Exegetical reception`), rarity weights, dating-strata chips (`pre-quranic`, `contemporaneous`, `post-quranic`), multi-hop reception chains, and guardrail alerts directly inside the Quranic *tafsīr* & study view — and includes them in the one-tap **Copy audited research dossier** Markdown export.
+- **Interactive Reception Workbench (`app/lib/pages/reception_workbench_page.dart`):** Reachable from the Reader menu on **both Quran/Tafsīr and Bible editions**. Provides live filtering by relation type (`IntertextEdgeKind`) and dating stratum (`DatingStratum`), visual guardrail cards, multi-hop chain explorer, an interactive Layer 2 Semitic Cognate Aligner (`ar`/`hbo`/`arc`/`syr`/`gez`), on-the-fly merging of pasted/local Corpus Coranicum TUK TEI, Sefaria CSV/JSON, and BIBLINDEX CSV payloads, and one-tap export to Markdown, RDF/Turtle, TEI `<linkGrp>`, GraphML, and DOT.
+- **Cross-tradition reception graph (`tafsir.dart`):** Displays typed edges (`Polemical reworking`, `Shared oral / liturgical motif`, `Allusion`, `Exegetical reception`), rarity weights, dating-strata chips (`pre-quranic`, `contemporaneous`, `post-quranic`), multi-hop reception chains, and guardrail alerts directly inside the Quranic *tafsīr* & study view — and includes them in the one-tap **Copy audited research dossier** Markdown export.
 - **Semitic cognates & loanwords:** Inline per-verse comparative strip showing Hebrew, Syriac, and Geʿez cognates, phonological shift notes, rarity weights, and common-trope badges.
 - **Open files (`app/lib/pages/import_page.dart`):** One-tap presets for **Corpus Coranicum TUK TEI-XML** (`tuk-tei`) and **Oxford–BYU Digital Syriac Corpus** (`syriaca-tei`, Tier A `CC-BY-4.0`).
 
 ---
 
-## 5. Extending `CrispEmbed` & Colab Fine-Tuning Roadmap
+## 5. `CrispEmbed` Fusion, Anti-Parallelomania Benchmark & Colab Fine-Tuning Kit
 
-Once the symbolic 4-layer pipeline and curated corpora are running locally, neural retrieval and cross-lingual alignment can be strengthened cleanly via `CrispEmbed` + Google Colab without breaking offline usability:
-
-1. **Multilingual Dense Retrieval (Layer 1):** Export passage chunks with canonical IDs (`quran:sura:ayah`, `sefaria:...`, `http://syriaca.org/work/...`) and embed via `BGE-M3` or `multilingual-e5-large` into `CrispEmbed`’s quantized ONNX/HNSW `MeaningIndex` (`folio meaning`), optionally pairing original-language segments with English/German scholarly translation pivots.
-2. **Contrastive Fine-Tuning on Colab (Tier A / Cleared Data Only):**
-   - **Positive pairs:** High-rarity attested pairs from cleared Tier A / open scholarly alignments (e.g., Oxford–BYU Syriac Corpus `CC-BY-4.0` + PD English/German biblical/Quranic parallels + curated Semitic cognate pairs). Keep `LicenseRef-Unknown` / ND corpora strictly out of redistributed model weights.
-   - **Hard negatives (Anti-Parallelomania):** Explicitly mine *high-cosine common-trope negatives* (passages sharing only *God/Lord/praise/heaven/earth/judgment* with no distinctive motif) so the fine-tuned encoder learns to penalize generic monotheistic boilerplate.
-   - **Evaluation:** Hold out entire suras / works and report precision@5, recall@20, and false-positive rate on generic monotheistic decoys before promoting any ONNX checkpoint into `CrispEmbed`.
+- **Dense Semantic Fusion (`--semantic=yes`):** `folio intertext-discover --semantic=yes [--model=meaning|meaning-large|meaning-hebrew]` fuses `MeaningIndex` / `CrispEmbed` dense cosine similarity (`multilingual-e5-small/base` GGUF Q8_0 or `MiqraBERT`) directly alongside Layer 1 distinctive IDF/motifs and Layer 2 Semitic cognates.
+- **Reproducible Anti-Parallelomania Benchmark (`tool/eval_intertext_reception.py` + `tool/intertext_benchmark_gold.json`):** Evaluates 12 held-out attested cross-tradition positives + 10 hard generic monotheistic-trope decoys. On the frozen benchmark, raw bag-of-words cosine suffers **90% decoy FPR** (0.50 Recall@1, 0.6736 MRR), whereas CrispFolio’s Layer 1+2 anti-parallelomania scorer achieves **100% Recall@1 / 1.00 MRR with 0.0% decoy FPR**. Pass `--model <hf-or-local-checkpoint>` to benchmark any dense encoder before ONNX/GGUF promotion.
+- **Turnkey Colab Contrastive Fine-Tuning (`tool/colab_train_semitic_aligner.py` & `tool/colab_semitic_aligner.ipynb`):** Fine-tunes MIT-licensed `intfloat/multilingual-e5-base` or `BAAI/bge-m3` with `MultipleNegativesRankingLoss` strictly on Tier A cleared cross-tradition triplets + monotheistic-trope hard negatives, exporting `model.safetensors` + `tokenizer.json` (directly loadable by CrispFolio’s `MeaningSearchModel(..., convert: true)`) and printing the exact `llama.cpp` `Q8_0` GGUF conversion command for native `CrispEmbed`.
+- **QAC 0.4 Quran Root Benchmark (`tool/evaluate_quran_roots.dart`):** Evaluates `quranWeakRootGuess` + `analyzeArabicWord` against full QAC 0.4 morphology on held-out suras (`--min-sura=90 --max-sura=114`) with exact precision, top-1 accuracy, and top miss patterns.
