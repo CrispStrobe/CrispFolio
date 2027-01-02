@@ -1726,13 +1726,11 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     void openCollate() => unawaited(
-      pushDeferredPage<void>(
+      Navigator.push(
         context,
-        load: collation_page.loadLibrary,
-        builder: (_) => collation_page.CollationPage(
-          pack: _pack,
-          initialWitnessId: beside?.info.id,
-          onJump: _jump,
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              CollationPage(pack: _pack, initialWitnessId: beside?.info.id, onJump: _jump),
         ),
       ),
     );
