@@ -36,6 +36,36 @@ python tool/dux_1520/salamanca_score.py docs/benchmarks/dux-salamanca-developmen
 
 The outputs contain the original prediction for every line, scores for every boundary, and a model and panel receipt. Exact expansions use NFC and preserve print orthography and boundary notation.
 
+## Run with CrispEmbed GGUFs
+
+Build the two standalone targets from CrispEmbed [PR #478](https://github.com/CrispStrobe/CrispEmbed/pull/478) or a later revision. Run the models on a CPU worker with the local GGUFs. The review CLI accepts the published F16 and Q8_0 versions and verifies each file against its pinned SHA-256. [ByT5 GGUFs](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573) · [CANINE GGUFs](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae)
+
+```sh
+python tool/dux_1520/salamanca_infer.py docs/benchmarks/dux-salamanca-development.json native-results \
+  --backend crispembed \
+  --byt5-binary /path/to/crispembed-byt5 --byt5-model /path/to/byt5-salamanca-abbr-Q8_0.gguf \
+  --canine-binary /path/to/crispembed-salamanca-canine --canine-model /path/to/canine-salamanca-boundary-Q8_0.gguf
+python tool/dux_1520/salamanca_score.py docs/benchmarks/dux-salamanca-development.json native-results
+```
+
+The native backend uses Python's standard library. It writes the same scorer inputs and records the model and executable digests, the panel digest, and the CANINE batch and padding settings. CANINE processes the panel in one invocation with batch size two and compact padding. Use `--canine-fixed-padding` to compare against fixed padding at the same batch size.
+
+For a boundary-only review, supply an empty `abbreviations` array and the `boundaries` rows with their IDs and diplomatic left and right text. For an abbreviation-only review, use an empty `boundaries` array and provide the text windows in `abbreviations`. ByT5 runs once per window and accepts up to 511 UTF-8 bytes after NFC normalization. The scorer uses the reviewed labels and spans for each stage.
+
+### Native replay of the Bamberg panel
+
+The published Q8_0 models reproduced the earlier Transformers scores
+on all 21 text windows and all 47 boundaries. ByT5 expanded 25 of 27
+annotated spans exactly and changed one ordinary token. CANINE found
+all 28 annotated joins and made the same two false joins as before.
+
+Three fixed-padding and three compact-padding boundary passes returned
+byte-identical prediction files. On Colab CPU, the median boundary-only
+CLI time fell from 18.74 to 14.92 seconds with the same batch size.
+The complete two-model run took 149.54 seconds. Expansion currently
+starts a native ByT5 process for each selected text window.
+[Native replay receipt](benchmarks/dux-salamanca-native-results.json)
+
 ## Integrate as evidence for review
 
 Feed CANINE only same-zone adjacent lines. Keep verified explicit print marks and ask the classifier for candidates on the remaining boundaries. Check joined and separate forms against the learned vocabulary, corresponding lines from other copies, and Latin morphology. Log rejected joins and change rates. Use ByT5 to propose an expansion on the resulting diplomatic window. Persist the abbreviation, full form, evidence, and review status against the source span. The print reading stays grounded in the image. A critical emendation belongs in the manuscript apparatus.
