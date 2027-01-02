@@ -1,0 +1,972 @@
+{
+  "model": "meaning-semitic",
+  "hf_revision": "13f35a3453222f51cabac3b388d9a708fbb583bf",
+  "summary": {
+    "quran_to_bible_same_lang": {
+      "total": 12,
+      "top1": 5,
+      "top5": 5,
+      "top20": 7,
+      "recall_at_5": 0.4167
+    },
+    "quran_to_semitic_bible": {
+      "total": 6,
+      "top1": 0,
+      "top5": 1,
+      "top20": 2,
+      "recall_at_5": 0.1667
+    },
+    "lxx_to_sblgnt_same_lang": {
+      "total": 4,
+      "top1": 3,
+      "top5": 3,
+      "top20": 3,
+      "recall_at_5": 0.75
+    },
+    "quran_to_syriac": {
+      "total": 3,
+      "top1": 2,
+      "top5": 2,
+      "top20": 3,
+      "recall_at_5": 0.6667
+    },
+    "negative_parallelomania": {
+      "total": 4,
+      "top1": 0,
+      "top5": 0,
+      "top20": 0,
+      "recall_at_5": 0.0
+    }
+  },
+  "probes": [
+    {
+      "id": "q-jonah-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:37.142",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "JON.1.17",
+          "score": 0.4699
+        },
+        {
+          "ref": "WIS.19.10",
+          "score": 0.4435
+        },
+        {
+          "ref": "TOB.6.2",
+          "score": 0.6566
+        },
+        {
+          "ref": "PSA.105.29",
+          "score": 0.5974
+        },
+        {
+          "ref": "LUK.15.16",
+          "score": 0.5804
+        }
+      ]
+    },
+    {
+      "id": "q-noah-ark-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:11.40",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "GEN.6.19",
+          "score": 0.3903
+        },
+        {
+          "ref": "GEN.7.9",
+          "score": 0.2654
+        },
+        {
+          "ref": "GEN.7.16",
+          "score": 0.1818
+        },
+        {
+          "ref": "GEN.7.2",
+          "score": 0.1948
+        },
+        {
+          "ref": "SUS.1.19",
+          "score": 0.2216
+        }
+      ]
+    },
+    {
+      "id": "q-moses-staff-serpent-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:7.107",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": true,
+      "rank_window0": 6,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "JER.28.10",
+          "score": 0.2384
+        },
+        {
+          "ref": "1ES.3.6",
+          "score": 0.3209
+        },
+        {
+          "ref": "JER.13.1",
+          "score": 0.2157
+        },
+        {
+          "ref": "DAN.5.29",
+          "score": 0.3237
+        },
+        {
+          "ref": "DAN.5.7",
+          "score": 0.2762
+        }
+      ]
+    },
+    {
+      "id": "q-moses-sea-parting-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:26.63",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": true,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "EXO.34.31",
+          "score": 0.3787
+        },
+        {
+          "ref": "MAT.17.3",
+          "score": 0.3282
+        },
+        {
+          "ref": "MRK.9.4",
+          "score": 0.3142
+        },
+        {
+          "ref": "EXO.20.22",
+          "score": 0.3201
+        },
+        {
+          "ref": "EXO.19.25",
+          "score": 0.4573
+        }
+      ]
+    },
+    {
+      "id": "q-golden-calf-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:7.148",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "EXO.6.2",
+          "score": 0.1424
+        },
+        {
+          "ref": "LEV.23.26",
+          "score": 0.2029
+        },
+        {
+          "ref": "NUM.15.37",
+          "score": 0.2029
+        },
+        {
+          "ref": "LEV.24.1",
+          "score": 0.2029
+        },
+        {
+          "ref": "EXO.14.1",
+          "score": 0.2029
+        }
+      ]
+    },
+    {
+      "id": "q-mary-annunciation-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:3.45",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "LUK.1.30",
+          "score": 0.5176
+        },
+        {
+          "ref": "LUK.1.38",
+          "score": 0.528
+        },
+        {
+          "ref": "1JN.5.5",
+          "score": 0.1601
+        },
+        {
+          "ref": "COL.3.17",
+          "score": 0.1722
+        },
+        {
+          "ref": "LUK.1.19",
+          "score": 0.3298
+        }
+      ]
+    },
+    {
+      "id": "q-zachariah-john-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:19.7",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": true,
+      "rank_window0": 1,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "1MA.10.59",
+          "score": 0.1743
+        },
+        {
+          "ref": "2SA.4.4",
+          "score": 0.2162
+        },
+        {
+          "ref": "2SA.3.8",
+          "score": 0.2152
+        },
+        {
+          "ref": "2SA.9.7",
+          "score": 0.216
+        },
+        {
+          "ref": "2SA.16.3",
+          "score": 0.4152
+        }
+      ]
+    },
+    {
+      "id": "q-joseph-dream-stars-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:12.4",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "GEN.37.9",
+          "score": 0.5909
+        },
+        {
+          "ref": "GEN.48.18",
+          "score": 0.4159
+        },
+        {
+          "ref": "2KI.23.5",
+          "score": 0.1478
+        },
+        {
+          "ref": "GEN.50.15",
+          "score": 0.4436
+        },
+        {
+          "ref": "JOS.10.13",
+          "score": 0.1695
+        }
+      ]
+    },
+    {
+      "id": "q-abraham-sacrifice-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:37.102",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": true,
+      "rank_window0": 16,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "MRK.12.7",
+          "score": 0.1544
+        },
+        {
+          "ref": "LUK.20.14",
+          "score": 0.3303
+        },
+        {
+          "ref": "JHN.16.17",
+          "score": 0.2106
+        },
+        {
+          "ref": "ACT.28.25",
+          "score": 0.2043
+        },
+        {
+          "ref": "1SA.10.11",
+          "score": 0.2503
+        }
+      ]
+    },
+    {
+      "id": "q-cain-abel-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:5.27",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "GAL.4.22",
+          "score": 0.1516
+        },
+        {
+          "ref": "MAT.20.21",
+          "score": 0.3295
+        },
+        {
+          "ref": "2KI.5.17",
+          "score": 0.4296
+        },
+        {
+          "ref": "LEV.16.1",
+          "score": 0.2803
+        },
+        {
+          "ref": "JDG.15.13",
+          "score": 0.3635
+        }
+      ]
+    },
+    {
+      "id": "q-david-goliath-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:2.251",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "2SA.2.5",
+          "score": 0.5851
+        },
+        {
+          "ref": "2CH.13.5",
+          "score": 0.414
+        },
+        {
+          "ref": "1CH.10.14",
+          "score": 0.4073
+        },
+        {
+          "ref": "1SA.22.10",
+          "score": 0.3776
+        },
+        {
+          "ref": "1SA.20.15",
+          "score": 0.2804
+        }
+      ]
+    },
+    {
+      "id": "q-sodom-lot-kjv",
+      "category": "quran_to_bible_same_lang",
+      "source": "pickthall:11.82",
+      "target": "kjv",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "2ES.11.19",
+          "score": 0.2192
+        },
+        {
+          "ref": "AMO.4.7",
+          "score": 0.3149
+        },
+        {
+          "ref": "1KI.17.7",
+          "score": 0.1785
+        },
+        {
+          "ref": "2ES.12.14",
+          "score": 0.0176
+        },
+        {
+          "ref": "SUS.1.14",
+          "score": 0.1883
+        }
+      ]
+    },
+    {
+      "id": "q-jonah-vandyck",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:37.142",
+      "target": "vandyck",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "LUK.5.6",
+          "score": 0.5356
+        },
+        {
+          "ref": "LUK.22.44",
+          "score": 0.5231
+        },
+        {
+          "ref": "NUM.30.15",
+          "score": 0.5065
+        },
+        {
+          "ref": "REV.6.2",
+          "score": 0.5003
+        },
+        {
+          "ref": "ISA.10.28",
+          "score": 0.4939
+        }
+      ]
+    },
+    {
+      "id": "q-noah-ark-vandyck",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:11.40",
+      "target": "vandyck",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "EZK.40.39",
+          "score": 0.4578
+        },
+        {
+          "ref": "GEN.25.23",
+          "score": 0.4242
+        },
+        {
+          "ref": "LUK.10.35",
+          "score": 0.4207
+        },
+        {
+          "ref": "ZEC.11.13",
+          "score": 0.4105
+        },
+        {
+          "ref": "EXO.25.35",
+          "score": 0.4032
+        }
+      ]
+    },
+    {
+      "id": "q-moses-staff-wlc",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:7.107",
+      "target": "wlc",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "JER.51.63",
+          "score": 0.4719
+        },
+        {
+          "ref": "DAN.2.42",
+          "score": 0.4691
+        },
+        {
+          "ref": "EXO.37.17",
+          "score": 0.4629
+        },
+        {
+          "ref": "LEV.13.13",
+          "score": 0.4508
+        },
+        {
+          "ref": "GEN.30.37",
+          "score": 0.4502
+        }
+      ]
+    },
+    {
+      "id": "q-joseph-dream-wlc",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:12.4",
+      "target": "wlc",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 3,
+      "rank_windowed": 14,
+      "top5": [
+        {
+          "ref": "1SA.17.17",
+          "score": 0.4701
+        },
+        {
+          "ref": "JDG.1.3",
+          "score": 0.4557
+        },
+        {
+          "ref": "GEN.46.31",
+          "score": 0.448
+        },
+        {
+          "ref": "GEN.42.3",
+          "score": 0.4425
+        },
+        {
+          "ref": "ISA.38.5",
+          "score": 0.4385
+        }
+      ]
+    },
+    {
+      "id": "q-abraham-sacrifice-wlc",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:37.102",
+      "target": "wlc",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": true,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "GEN.50.18",
+          "score": 0.2998
+        },
+        {
+          "ref": "2SA.9.6",
+          "score": 0.3576
+        },
+        {
+          "ref": "JDG.16.25",
+          "score": 0.0765
+        },
+        {
+          "ref": "JDG.4.20",
+          "score": 0.1511
+        },
+        {
+          "ref": "EZK.2.1",
+          "score": 0.2602
+        }
+      ]
+    },
+    {
+      "id": "q-mary-annunciation-sblgnt",
+      "category": "quran_to_semitic_bible",
+      "source": "pickthall:3.45",
+      "target": "sblgnt",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 14,
+      "rank_windowed": 17,
+      "top5": [
+        {
+          "ref": "JHN.11.20",
+          "score": 0.5301
+        },
+        {
+          "ref": "LUK.2.34",
+          "score": 0.53
+        },
+        {
+          "ref": "MAT.1.20",
+          "score": 0.5284
+        },
+        {
+          "ref": "MAT.1.18",
+          "score": 0.4949
+        },
+        {
+          "ref": "ACT.1.14",
+          "score": 0.486
+        }
+      ]
+    },
+    {
+      "id": "lxx-deu25-4-sblgnt",
+      "category": "lxx_to_sblgnt_same_lang",
+      "source": "lxx-swete:DEU.25.4",
+      "target": "sblgnt",
+      "window": 0,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "MRK.9.49",
+          "score": 0.6469
+        },
+        {
+          "ref": "GAL.6.5",
+          "score": 0.592
+        },
+        {
+          "ref": "1TI.5.6",
+          "score": 0.5661
+        },
+        {
+          "ref": "GAL.5.9",
+          "score": 0.562
+        },
+        {
+          "ref": "MAT.24.8",
+          "score": 0.5576
+        }
+      ]
+    },
+    {
+      "id": "lxx-psa110-1-sblgnt",
+      "category": "lxx_to_sblgnt_same_lang",
+      "source": "lxx-swete:PSA.109.1",
+      "target": "sblgnt",
+      "window": 0,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "HEB.1.13",
+          "score": 0.5507
+        },
+        {
+          "ref": "LUK.20.43",
+          "score": 0.5006
+        },
+        {
+          "ref": "ACT.2.35",
+          "score": 0.5006
+        },
+        {
+          "ref": "MAT.22.44",
+          "score": 0.8888
+        },
+        {
+          "ref": "MRK.12.36",
+          "score": 0.7209
+        }
+      ]
+    },
+    {
+      "id": "lxx-isa40-3-sblgnt",
+      "category": "lxx_to_sblgnt_same_lang",
+      "source": "lxx-swete:ISA.40.3",
+      "target": "sblgnt",
+      "window": 0,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "MAT.3.3",
+          "score": 0.5368
+        },
+        {
+          "ref": "LUK.3.4",
+          "score": 0.5187
+        },
+        {
+          "ref": "REV.16.1",
+          "score": 0.1665
+        },
+        {
+          "ref": "HEB.3.7",
+          "score": 0.3134
+        },
+        {
+          "ref": "HEB.3.15",
+          "score": 0.2989
+        }
+      ]
+    },
+    {
+      "id": "lxx-hab2-4-sblgnt",
+      "category": "lxx_to_sblgnt_same_lang",
+      "source": "lxx-swete:HAB.2.4",
+      "target": "sblgnt",
+      "window": 0,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "HEB.10.38",
+          "score": 0.7776
+        },
+        {
+          "ref": "1JN.2.29",
+          "score": 0.4615
+        },
+        {
+          "ref": "2PE.2.8",
+          "score": 0.1748
+        },
+        {
+          "ref": "1JN.1.9",
+          "score": 0.2798
+        },
+        {
+          "ref": "MAT.20.4",
+          "score": 0.2474
+        }
+      ]
+    },
+    {
+      "id": "q-jonah-narsai-syr",
+      "category": "quran_to_syriac",
+      "source": "pickthall:37.139",
+      "target": "syriac-narsai-jonah",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 2,
+      "top5": [
+        {
+          "ref": "0",
+          "score": 0.1085
+        },
+        {
+          "ref": "1",
+          "score": 0.1037
+        }
+      ]
+    },
+    {
+      "id": "q-noah-flood-narsai-syr",
+      "category": "quran_to_syriac",
+      "source": "pickthall:71.1",
+      "target": "syriac-narsai-flood",
+      "window": 1,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 1,
+      "rank_windowed": 1,
+      "top5": [
+        {
+          "ref": "1",
+          "score": 0.1109
+        }
+      ]
+    },
+    {
+      "id": "q-mary-peshitta-matt-syr",
+      "category": "quran_to_syriac",
+      "source": "pickthall:3.45",
+      "target": "syriac-peshitta-matthew",
+      "window": 0,
+      "isNegative": false,
+      "counterpartConfirmed": false,
+      "rank_window0": 17,
+      "rank_windowed": 17,
+      "top5": [
+        {
+          "ref": "14",
+          "score": 0.0982
+        },
+        {
+          "ref": "26",
+          "score": 0.0971
+        },
+        {
+          "ref": "10",
+          "score": 0.0919
+        },
+        {
+          "ref": "12",
+          "score": 0.0874
+        },
+        {
+          "ref": "22",
+          "score": 0.0874
+        }
+      ]
+    },
+    {
+      "id": "neg-praise-not-jonah-kjv",
+      "category": "negative_parallelomania",
+      "source": "pickthall:1.2",
+      "target": "kjv",
+      "window": 0,
+      "isNegative": true,
+      "counterpartConfirmed": true,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "PSA.96.9",
+          "score": 0.537
+        },
+        {
+          "ref": "1CH.16.29",
+          "score": 0.3938
+        },
+        {
+          "ref": "PSA.96.8",
+          "score": 0.2678
+        },
+        {
+          "ref": "HAG.2.9",
+          "score": 0.1791
+        },
+        {
+          "ref": "PSA.96.7",
+          "score": 0.5709
+        }
+      ]
+    },
+    {
+      "id": "neg-praise-not-golden-calf-kjv",
+      "category": "negative_parallelomania",
+      "source": "pickthall:59.24",
+      "target": "kjv",
+      "window": 0,
+      "isNegative": true,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "EPH.3.15",
+          "score": 0.3446
+        },
+        {
+          "ref": "PSA.115.15",
+          "score": 0.3089
+        },
+        {
+          "ref": "JDT.9.12",
+          "score": 0.3414
+        },
+        {
+          "ref": "GEN.2.1",
+          "score": 0.2285
+        },
+        {
+          "ref": "PSA.108.5",
+          "score": 0.4309
+        }
+      ]
+    },
+    {
+      "id": "neg-forgiving-not-flood-vandyck",
+      "category": "negative_parallelomania",
+      "source": "pickthall:2.163",
+      "target": "vandyck",
+      "window": 0,
+      "isNegative": true,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "EPH.4.6",
+          "score": 0.6662
+        },
+        {
+          "ref": "1TI.2.5",
+          "score": 0.6657
+        },
+        {
+          "ref": "ROM.3.30",
+          "score": 0.6271
+        },
+        {
+          "ref": "1CO.8.6",
+          "score": 0.6178
+        },
+        {
+          "ref": "1SA.2.2",
+          "score": 0.554
+        }
+      ]
+    },
+    {
+      "id": "neg-mercy-not-sacrifice-wlc",
+      "category": "negative_parallelomania",
+      "source": "pickthall:1.3",
+      "target": "wlc",
+      "window": 0,
+      "isNegative": true,
+      "counterpartConfirmed": false,
+      "rank_window0": null,
+      "rank_windowed": null,
+      "top5": [
+        {
+          "ref": "PSA.89.53",
+          "score": 0.497
+        },
+        {
+          "ref": "PRO.16.14",
+          "score": 0.4835
+        },
+        {
+          "ref": "PRO.5.18",
+          "score": 0.4829
+        },
+        {
+          "ref": "LEV.11.18",
+          "score": 0.4768
+        },
+        {
+          "ref": "DEU.14.16",
+          "score": 0.474
+        }
+      ]
+    }
+  ]
+}

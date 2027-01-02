@@ -1,0 +1,192 @@
+{
+  "evaluated_at": "2027-01-02T14:34:14Z",
+  "scope": "Multi-volume classical Greek print OCR qualification (Teubner 1908 Proclus + Reimer 1901 Alexander of Aphrodisias, visually rechecked readings in tool/vn_greek_print_samples.json)",
+  "policy": "Read-only remote evaluation; no model weights published.",
+  "summary": {
+    "ppocr_historical_fp32": {
+      "pages": 6,
+      "total_lines": 185,
+      "mean_cer_nfc": 0.2417,
+      "mean_cer_base": 0.241,
+      "mean_cpu_lines_per_sec": 11.54
+    },
+    "ppocr_historical_fp16": {
+      "pages": 6,
+      "total_lines": 185,
+      "mean_cer_nfc": 0.2419,
+      "mean_cer_base": 0.2412,
+      "mean_cpu_lines_per_sec": 11.02
+    },
+    "pg_ocr_greek_int8": {
+      "pages": 6,
+      "total_lines": 185,
+      "mean_cer_nfc": 0.2465,
+      "mean_cer_base": 0.242,
+      "mean_cpu_lines_per_sec": 2.75
+    }
+  },
+  "pages": [
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 28,
+      "print_page": 9,
+      "segmented_lines": 33,
+      "ref_chars": 965,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.0725,
+          "cer_base": 0.0725,
+          "cpu_lines_per_sec": 12.12,
+          "matched_snippet": "Ὅτι διαβέβληνται οἱ Ἡρακλείτειοι καὶ ὡς ἀλαζόνες καὶ ὡς εἴρωνες καὶ ὡς ὑπερόπται ἔν τε Θεαιτήτῳ (p179° sqq) ὑπὸ Θεοδώρου καὶ νῦν (p 3848) ὑπὸ Ἑρμογένους, πλὴν οὐχ 5 ὑπὸ φιλοσόφων· "
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.0725,
+          "cer_base": 0.0725,
+          "cpu_lines_per_sec": 12.49,
+          "matched_snippet": "Ὅτι διαβέβληνται οἱ Ἡρακλείτειοι καὶ ὡς ἀλαζόνες καὶ ὡς εἴρωνες καὶ ὡς ὑπερόπται ἔν τε Θεαιτήτῳ (p179° sqq) ὑπὸ Θεοδώρου καὶ νῦν (p 3848) ὑπὸ Ἑρμογένους, πλὴν οὐχ 5 ὑπὸ φιλοσόφων· "
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.0684,
+          "cer_base": 0.0684,
+          "cpu_lines_per_sec": 3.07,
+          "matched_snippet": "Ὅτι διαβέβληνται οἱ Ἡρακλείτειοι καὶ ὡς ἀλαζόνες καὶ ὡς εἴρωνες καὶ ὡς ὑπερόπται ἔν τε Θεαιτήτῳ (p179°sqq) ὑπὸ Θεοδώρου καὶ νῦν (p 384⁴) ὑπὸ Ἑρμογένους, πλὴν οὐχ 5 ὑπὸ φιλοσόφων· ὁ"
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 50,
+      "print_page": 31,
+      "segmented_lines": 33,
+      "ref_chars": 1300,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.0377,
+          "cer_base": 0.0362,
+          "cpu_lines_per_sec": 13.05,
+          "matched_snippet": "τὰ μὲν οὖν τῆς ὑπάρξεως τῶν ὑπερτέρων ἐνσπειρό5 μενα τοῖς δευτέροις συνθήματα ἄρρητά ἐστιν καὶ ἄγνωστα, καὶ τὸ δραστήριον αὐτῶν καὶ κινητικὸν ὑπεραίρει πᾶσαν νόησιν. τοιοῦτοι δ᾽ ἄρ"
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.0377,
+          "cer_base": 0.0362,
+          "cpu_lines_per_sec": 12.05,
+          "matched_snippet": "τὰ μὲν οὖν τῆς ὑπάρξεως τῶν ὑπερτέρων ἐνσπειρό5 μενα τοῖς δευτέροις συνθήματα ἄρρητά ἐστιν καὶ ἄγνωστα, καὶ τὸ δραστήριον αὐτῶν καὶ κινητικὸν ὑπεραίρει πᾶσαν νόησιν. τοιοῦτοι δ᾽ ἄρ"
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.0308,
+          "cer_base": 0.0292,
+          "cpu_lines_per_sec": 3.01,
+          "matched_snippet": "τὰ μὲν οὖν τῆς ὑπάρξεως τῶν ὑπερτέρων ἐνσπειρό5 μενα τοῖς δευτέροις συνθήματα ἄρρητά ἐστιν καὶ ἄγνωστα, καὶ τὸ δραστήριον αὐτῶν καὶ κινητικὸν ὑπεραίρει πᾶσαν νόησιν. τοιοῦτοι δ' ἄρ"
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 79,
+      "print_page": 60,
+      "segmented_lines": 33,
+      "ref_chars": 924,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.0357,
+          "cer_base": 0.0357,
+          "cpu_lines_per_sec": 13.1,
+          "matched_snippet": "ὠνόμασται δ᾽ οὕτως καθ᾽ ὁμοιότητα τοῦ φαινομένου 10 οὐρανοῦ. ἑκάτερος γὰρ αὐτῶν σφίγγει καὶ συνέχει τὰ ἐν αὐτοῖς περιεχόμενα πάντα, καὶ μίαν τὴν τοῦ ὅλου κόσμου ἀπεργάζονται συμπάθ"
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.0357,
+          "cer_base": 0.0357,
+          "cpu_lines_per_sec": 12.09,
+          "matched_snippet": "ὠνόμασται δ᾽ οὕτως καθ᾽ ὁμοιότητα τοῦ φαινομένου 10 οὐρανοῦ. ἑκάτερος γὰρ αὐτῶν σφίγγει καὶ συνέχει τὰ ἐν αὐτοῖς περιεχόμενα πάντα, καὶ μίαν τὴν τοῦ ὅλου κόσμου ἀπεργάζονται συμπάθ"
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.0314,
+          "cer_base": 0.0314,
+          "cpu_lines_per_sec": 2.97,
+          "matched_snippet": "ὠνόμασται δ' οὕτως καθ᾿ ὁμοιότητα τοῦ φαινομένου 1ο οὐρανοῦ. ἑκάτερος γὰρ αὐτῶν σφίγγει καὶ συνέχει τὰ ἐν αὐτοῖς περιεχόμενα πάντα, καὶ μίαν τὴν τοῦ ὅλου κόσμου ἀπεργάζονται συμπάθ"
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 28,
+      "print_page": 2,
+      "segmented_lines": 10,
+      "ref_chars": 1562,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.7478,
+          "cer_base": 0.7478,
+          "cpu_lines_per_sec": 12.03,
+          "matched_snippet": "2 ALEXANDRI IN L. DE SENSU PROOEMIUM Δηλοῖ δὲ καὶ ἡ ἐπιγραφὴ τοῦ βιβλίου τὴν πρόθεσιν τῆς κατ' αὐτὸ 6 πραγματείας. λέγων δὲ περὶ αἰσθητηρίων τε καὶ αἰσθητῶν ἐν "
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.749,
+          "cer_base": 0.749,
+          "cpu_lines_per_sec": 11.07,
+          "matched_snippet": "2 ALEXANDRI IN L. DE SENSU PROOEMIUM Δηλοῖ δὲ καὶ ἡ ἐπιγραφὴ τοῦ βιβλίου τὴν πρόθεσιν τῆς κατ' αὐτὸ 6 πραγματείας. λέγων δὲ περὶ αἰσθητηρίων τε καὶ αἰσθητῶν ἐν "
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.7478,
+          "cer_base": 0.7478,
+          "cpu_lines_per_sec": 2.53,
+          "matched_snippet": "9 AlEXANDRI IN I. DE SENSU PROOFMIUM Δηλοῖ δὲ καὶ ἡ ἐπιγραφὴ τοῦ βιβλίου τὴν πρόθεσιν τῆς κατ' αὐτὸ 6 πραγματείας. λέγων δὲ περὶ αἰσθητηρίων τε καὶ αἰσθητῶν ἐν "
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 50,
+      "print_page": 24,
+      "segmented_lines": 31,
+      "ref_chars": 1203,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.5387,
+          "cer_base": 0.5362,
+          "cpu_lines_per_sec": 12.35,
+          "matched_snippet": "Δημόκριτος δ᾽ ὅτι μὲν ὕδωρ φησὶν εἶναι, λέγει καλῶς, ὅτι δ᾽ οἴεται τὸ ὁρᾶν εἶναι τὴν ἔμφασιν, οὐ καλῶς. Ἀντειπὼν τοῖς ἐκ πυρὸς τὴν ὄψιν ποιοῦσιν ἐπὶ τὴν Δημοκρίτειον 10 δόξαν μετελ"
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.5387,
+          "cer_base": 0.5362,
+          "cpu_lines_per_sec": 11.34,
+          "matched_snippet": "Δημόκριτος δ᾽ ὅτι μὲν ὕδωρ φησὶν εἶναι, λέγει καλῶς, ὅτι δ᾽ οἴεται τὸ ὁρᾶν εἶναι τὴν ἔμφασιν, οὐ καλῶς. Ἀντειπὼν τοῖς ἐκ πυρὸς τὴν ὄψιν ποιοῦσιν ἐπὶ τὴν Δημοκρίτειον 10 δόξαν μετελ"
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.5819,
+          "cer_base": 0.5578,
+          "cpu_lines_per_sec": 2.85,
+          "matched_snippet": "Δημόκριτος δ' ὅτι μὲν ὕδωρ φησὶν εἶναι, λέγει καλῶς, ὅτι δ᾽ οἴεται τὸ ὁρᾶν εἶναι τὴν ἔμφασιν, οὐ καλῶς. Ἀντειπὼν τοῖς ἐκ πυρὸς τὴν ὄψιν ποιοῦσιν ἐπὶ τὴν Δημοκρίτειον 10 δόξαν μετελ"
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 79,
+      "print_page": 53,
+      "segmented_lines": 45,
+      "ref_chars": 959,
+      "models": {
+        "ppocr_historical_fp32": {
+          "cer_nfc": 0.0177,
+          "cer_base": 0.0177,
+          "cpu_lines_per_sec": 9.15,
+          "matched_snippet": "Περὶ δὲ τῶν ἄλλων χρωμάτων ἤδη διελομένοις ποο σαχῶς ἐνδέχεται γίνεσθαι λεκτέον. Ἐν τοῖς στερεοῖς σώμασι τὴν μὲν μῖξιν καὶ παρουσίαν τοῦ φωτίζειν 5 πεφυκότος ἐν τῷ διαφανεῖ τὸ λευκ"
+        },
+        "ppocr_historical_fp16": {
+          "cer_nfc": 0.0177,
+          "cer_base": 0.0177,
+          "cpu_lines_per_sec": 8.93,
+          "matched_snippet": "Περὶ δὲ τῶν ἄλλων χρωμάτων ἤδη διελομένοις ποο σαχῶς ἐνδέχεται γίνεσθαι λεκτέον. Ἐν τοῖς στερεοῖς σώμασι τὴν μὲν μῖξιν καὶ παρουσίαν τοῦ φωτίζειν 5 πεφυκότος ἐν τῷ διαφανεῖ τὸ λευκ"
+        },
+        "pg_ocr_greek_int8": {
+          "cer_nfc": 0.0188,
+          "cer_base": 0.0177,
+          "cpu_lines_per_sec": 2.29,
+          "matched_snippet": "Περὶ δὲ τῶν ἄλλων χρωμάτων ἤδη διελομένοις ποοσαχῶς ἐνδέχεται γίνεσθαι λεκτέον. Ἐν τοῖς στερεοῖς σώμασι τὴν μὲν μῖξιν καὶ παρουσίαν τοῦ φωτίζειν 5 πεφυκότος ἐν τῷ διαφανεῖ τὸ λευκὸ"
+        }
+      }
+    }
+  ]
+}

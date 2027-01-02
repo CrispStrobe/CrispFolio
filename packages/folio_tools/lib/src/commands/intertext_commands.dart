@@ -463,6 +463,17 @@ const _relatedPassagesCommand = Command(
     ),
     Param('limit', 'Maximum passages per target edition', type: 'integer', fallback: 5),
     Param('minimum', 'Minimum raw cross-lingual cosine cutoff (default 0)', fallback: '0'),
+    Param(
+      'same_language',
+      'Allow different-work targets in the same language (auto, yes, or no; auto enables for explicit cross-work targets)',
+      fallback: 'auto',
+    ),
+    Param(
+      'window',
+      'Optional same-book/sura neighbouring passage window (0-3) to blend narrative context for short verses',
+      type: 'integer',
+      fallback: 0,
+    ),
     Param('format', 'Output format: text, markdown, or json', fallback: 'text'),
   ],
   _runRelatedPassages,
@@ -480,10 +491,15 @@ Future<Json> _runRelatedPassages(Library library, Json a) async {
   final modelId = (a['model'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
   final minimum = double.tryParse((a['minimum'] as String? ?? '0').trim());
+  final sameLangMode = (a['same_language'] as String? ?? 'auto').trim().toLowerCase();
+  final window = (a['window'] as int? ?? 0).clamp(0, 3);
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
 
   if (!const {'related', 'context', 'similarity', 'all'}.contains(mode)) {
     throw UserError('Unknown mode "$mode": use related, context, similarity, or all.');
+  }
+  if (!const {'auto', 'yes', 'no'}.contains(sameLangMode)) {
+    throw UserError('Unknown same_language "$sameLangMode": use auto, yes, or no.');
   }
   if (minimum == null || !minimum.isFinite) {
     throw UserError('Invalid minimum cutoff "${a['minimum']}": expected a finite number.');
@@ -552,10 +568,15 @@ Future<Json> _runRelatedPassages(Library library, Json a) async {
     if (info.id == sourcePack.info.id) continue;
     if (wantedIds != null && !wantedIds.contains(info.id)) continue;
     if (info.language == sourcePack.info.language) {
-      if (wantedIds != null) {
-        skipped.add({'id': info.id, 'reason': 'same language (${info.language})'});
+      final allowSame =
+          sameLangMode == 'yes' ||
+          (sameLangMode == 'auto' && wantedIds != null && !sameWork(sourcePack.info, info));
+      if (!allowSame) {
+        if (wantedIds != null) {
+          skipped.add({'id': info.id, 'reason': 'same language (${info.language})'});
+        }
+        continue;
       }
-      continue;
     }
     if (const {'forms', 'lexicon'}.contains(info.references)) continue;
 
@@ -578,6 +599,8 @@ Future<Json> _runRelatedPassages(Library library, Json a) async {
         targetIdx,
         limit: limit,
         minimum: minimum,
+        allowSameLanguage: info.language == sourcePack.info.language,
+        contextWindow: window,
       );
       if (rankings.semantic.isEmpty && rankings.related.isEmpty) continue;
       final selected = switch (mode) {

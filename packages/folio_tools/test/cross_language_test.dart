@@ -657,6 +657,46 @@ void main() {
     expect(fetched.stated, await fetched.digest());
     expect(await lib.readDirections('pickthall', finishedSemiticModel), isNotNull);
   });
+
+  test('crossLanguageRankings supports cross-work same-language and contextWindow', () {
+    // Same-language different works (e.g. English Quran <-> KJV) with enough
+    // orthogonal topics that mean-centering preserves topic similarity.
+    final quran = _makePack('pickthall', 'en', [
+      'And lo Jonah verily was of those sent to warn',
+      'When he fled unto the laden ship and cast lots',
+      'And the great fish swallowed him while he was blameworthy',
+      'Blessed be the mountains and valleys of the eastern desert',
+      'The merchant weighed silver coins in the evening market',
+    ]);
+    final bible = _makePack('kjv', 'en', [
+      'In the beginning God created the heaven and the earth',
+      'Now the Lord had prepared a great fish to swallow up Jonah',
+      'And the people sang hymns of praise and mercy forever',
+      'The cedar trees of Lebanon stood tall beside the river',
+      'Keep the lamps burning brightly inside the courtyard gate',
+    ]);
+    final src = MeaningIndex(quran, finishedSemiticModel)
+      ..add(Float32List.fromList([0.2, 0.9, 0.2, 0.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.1, 0.4, 0.9, 0.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.1, 0.99, 0.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.0, 0.0, 1.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.0, 0.0, 0.0, 1.0, 0.0]));
+    final tgt = MeaningIndex(bible, finishedSemiticModel)
+      ..add(Float32List.fromList([1.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.4, 0.92, 0.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.0, 0.0, 1.0, 0.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.0, 0.0, 0.0, 1.0, 0.0]))
+      ..add(Float32List.fromList([0.0, 0.0, 0.0, 0.0, 0.0, 1.0]));
+
+    // Default strict cross-language rejects same language.
+    expect(src.crossLanguageRankings(0, tgt).related, isEmpty);
+    // Explicit allowSameLanguage + contextWindow=2 blends pericope context and
+    // fuses lexical containment without dropping #1 on non-parallel corpora.
+    final ranked = src.crossLanguageRankings(0, tgt, allowSameLanguage: true, contextWindow: 2);
+    expect(ranked.counterpart, isNull);
+    expect(ranked.related, isNotEmpty);
+    expect(ranked.related.first.passage, 1);
+  });
 }
 
 Pack _makePack(String id, String lang, List<String> texts) {
