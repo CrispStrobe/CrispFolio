@@ -55,6 +55,7 @@ import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
+import 'italian_thought.g.dart' deferred as italian_thought;
 import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
 import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -224,12 +225,6 @@ Future<String> rowsOf(String collection) async {
     case 'spiritual-texts':
       await spiritual_texts.loadLibrary();
       return spiritual_texts.rows;
-    case 'speculative-philosophy-a':
-      await speculative_philosophy_a.loadLibrary();
-      return speculative_philosophy_a.rows;
-    case 'speculative-philosophy-b':
-      await speculative_philosophy_b.loadLibrary();
-      return speculative_philosophy_b.rows;
     case 'vn-spanish-wikisource':
       await vn_spanish_wikisource.loadLibrary();
       return vn_spanish_wikisource.rows;
@@ -405,6 +400,9 @@ Future<String> rowsOf(String collection) async {
     case 'french-thought':
       await french_thought.loadLibrary();
       return french_thought.rows;
+    case 'italian-thought':
+      await italian_thought.loadLibrary();
+      return italian_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;
@@ -570,6 +568,12 @@ Future<String> rowsOf(String collection) async {
     case 'scta':
       await scta.loadLibrary();
       return scta.rows;
+    case 'speculative-philosophy-a':
+      await speculative_philosophy_a.loadLibrary();
+      return speculative_philosophy_a.rows;
+    case 'speculative-philosophy-b':
+      await speculative_philosophy_b.loadLibrary();
+      return speculative_philosophy_b.rows;
     default:
       return '';
   }

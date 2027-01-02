@@ -1,0 +1,25 @@
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+void main() {
+  final all = collections.singleWhere((c) => c.id == 'italian-thought');
+
+  test('159 volumes are pinned and name their page', () async {
+    final works = await worksOf(all);
+    expect(works, hasLength(159));
+    expect({for (final w in works) w.id}, hasLength(works.length));
+    expect(works.every((w) => w.language == 'it'), isTrue);
+    expect(
+      works.every(
+        (w) => RegExp(
+          r'^italian-thought/[a-z0-9-]+\.xml\|[0-9a-f]{40}\|[0-9a-f]{64}$',
+        ).hasMatch(w.place),
+      ),
+      isTrue,
+    );
+    final birth = all.entry(works.singleWhere((w) => w.id.endsWith('.nietzsche-tragedia'))).info();
+    expect(birth.translator, 'Enrico Ruta');
+    expect(birth.licence.id, 'LicenseRef-Public-Domain');
+    expect(birth.attribution, contains('https://it.wikisource.org/wiki/Indice:'));
+  });
+}

@@ -124,6 +124,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller. 305 DTABf TEI files, 306 MB. Attribution: Giuliano Infantino and the respective edition/version. Tools data are not mirrored |
 | `german-thought` | [Deutsches Textarchiv](https://www.deutschestextarchiv.de), all files of 2026-02-10; copies in `cstr/crispfolio-sources` at `95eae205` | 245 | CC BY-SA 4.0 (166 volumes), 3.0 (31) or 2.0 (2), CC BY 4.0 (2), CC0 1.0 (16); the New Testament CC BY-SA 3.0 | German philosophy (87 volumes) and theology (130) from 1521 to 1900, and Luther's New Testament of 1522 in 27 books with his prefaces; [below](#german-philosophy-and-theology-deutsches-textarchiv) |
 | `french-thought` | [French Wikisource](https://fr.wikisource.org), Wikimedia dump of 2026-12-01; copies in `cstr/crispfolio-sources` at `550e14d1` | 254 volumes | Public domain | French philosophy and theology from Montaigne to Bergson and older translations into French, whole volumes with their pages and notes; [below](#french-philosophy-and-theology-wikisource) |
+| `italian-thought` | [Italian Wikisource](https://it.wikisource.org), Wikimedia dump of 2026-12-01; copies in `cstr/crispfolio-sources` at `6dbb359b` | 159 volumes | Public domain | Italian philosophy, theology and political thought from the *Fioretti* to Mamiani and older translations into Italian, whole volumes with their pages and notes; [below](#italian-philosophy-and-theology-wikisource) |
 | `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
 | `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -564,6 +565,22 @@ All are public domain in the US and EU/UK. `tool/porete_tei.py` remains as a wra
 - **Not complete:** Diderot (volumes 2 and 4), Descartes (1 and 5), Hume (without 2), Bacon (1 and 15), Leibniz (1), Genoude's *Pères de l'Église* (without 4), Ozanam (without 3), Montaigne (books 2 and 3 of the Bordeaux copy).
   Volumes with more than three missing pages in a row were left out, with four exceptions.
 - **Not taken:** the *Manuel d'Épictète* of 1875, which `wikisource-french` has already.
+
+### Italian Philosophy and Theology (Wikisource)
+
+`tool/italian_thought.py` makes TEI of 159 scanned volumes from the [dump](https://dumps.wikimedia.org) of Italian Wikisource of 1 December 2026: 8.7 million words, and 17,000 notes besides.
+[`tool/italian_thought_works.json`](../tool/italian_thought_works.json) says which, with the name of the scan, the pages left out and the SHA-256 of each. Test: `python3 tool/test_italian_thought.py`.
+
+- **Terms.** Authors and translators died by 1955, most of them long before, and the latest print is from 1930. Left out because nobody could date the translator: *Zarathustra* of 1915 (Renato Giani) and Mill's *Libertà* of 1911
+  (Arnaldo Agnelli). Three translations name nobody or only initials: Nietzsche's *Contro Wagner* (1914), *L'Anticristo* (1917, P. C.) and *Il crepuscolo degli idoli* (1924).
+- **Twentieth-century editors.** Of thirteen volumes of the *Scrittori d'Italia* (Vico, Galiani, Cuoco, Gioberti, Alfieri, Leopardi's *Operette*, Leone Ebreo, Jacopone, Catherine's *Dottrina*, the moralists of the Seicento) only the author's
+  text and notes are here: the editor's closing note, variants, indexes, headings and notes in brackets, and Nicolini's paragraph numbers in Vico are left out. In the second volume of the *Scienza nuova* so are the drafts he printed after it.
+- **How exact.** The volunteers compared every page with the scan, more than half of them twice. The spelling is that of the prints, and what the volunteers marked as a misprint is set right as they propose.
+  A comparison of every page found 2,400 letters of 41.8 million that are not in the files, nearly all from indexes and formulas.
+- **Marked gaps.** `[testo greco]` stands 478 times where nobody has typed the Greek, mostly in Lechi's notes to Diogenes Laertius. `[…]` stands for page 230 of Beccaria's *Opere*, volume 1, and pages LIII and LIV of Villa's *Elena*:
+  the transcription has the words of the page before there.
+- **Places** are the pages of the print and the paragraphs that begin on them. Leopardi's own page numbers in the *Zibaldone* stand in the text in brackets.
+- **Not complete:** Catherine's letters (volume 2 of Misciattelli's), Brunetto Latini's *Tesoro* (1), Galileo's *Opere* (5 and 7), Gioberti's *Introduzione* (1), Seneca's letters by Annibal Caro (the first ones, as printed).
 
 ### Church Fathers in German
 

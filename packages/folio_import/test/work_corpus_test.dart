@@ -409,6 +409,7 @@ void main() {
       expect(
         ids("Qur'an", "Qur'an"),
         unorderedEquals([
+          'italian-thought.quran-calza',
           'quran-wikisource',
           'quran-uthmani',
           'quran-simple-clean',

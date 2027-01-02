@@ -369,10 +369,10 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Benedict of Nursia': {
-    'Regula': ['Die Regel des hl. Benedikt'],
+    'Regula': ['Die Regel des hl. Benedikt', 'La Regola di San Benedetto'],
   },
   'Benedictus de Spinoza': {
-    'Ethica': ['Ethics', 'Éthique'],
+    'Ethica': ['Ethics', 'Éthique', 'L’Etica'],
     'Tractatus de intellectus emendatione': ['On the Improvement of the Understanding'],
   },
   'Blaise Pascal': {
@@ -388,6 +388,7 @@ const workTitles = <String, Map<String, List<String>>>{
       'Consolatio philosophiae',
       'The Consolation of Philosophy',
       "Chaucer's Translation of Boethius's De Consolatione Philosophiae",
+      'Della consolazione della filosofia',
     ],
     'De Fide Catholica': ['On the Catholic Faith'],
     'De hypotheticis syllogismis': ['De Syllogismo Hypothetico Libri Duo'],
@@ -465,6 +466,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Censorinus': {
     'De die natali': ['de Die Natali Liber'],
   },
+  'Cesare Beccaria': {
+    'Dei delitti e delle pene': ['Des délits et des peines'],
+  },
   'Cicero': {
     'Against Vatinius': ['In Vatinium'],
     'Cum Populo Gratias Egit': ['Post Reditum ad Quirites'],
@@ -475,6 +479,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Haruspicum Responso In P. Clodium': ['Oratio De Harvspicvm Responso'],
     'De Imperio Cn. Pompei Ad Quirites': ['De Imperio Cn. Pompei'],
     'De Republica': ['de Re Publica'],
+    'de Officiis': ['Degli uffici'],
     'Divinatio in Q. Caecilium': ['In Caecilium Oratio'],
     'In C. Verrem': ['In Verrem'],
     'In L. Calpurnium Pisonem': ['In Pisonem'],
@@ -484,7 +489,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Letters to his Friends': ['ad Familiares'],
     'On Oratory': ['de Oratore'],
     'Orator': ['Orator ad M. Brutum'],
-    'Paradoxa Stoicorum': ['Paradoxa'],
+    'Paradoxa Stoicorum': ['Paradoxa', 'Le paradosse'],
     'Partitiones Oratoriae': ['de Partitione'],
     'Philippicae': ['Philippic'],
     'Pro A. Caecina': ['Pro A. Caecina Oratio'],
@@ -626,7 +631,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistula ad Diognetum': ['Epistle to Diognetus', 'Epistola ad Diognetum'],
   },
   'Erasmus': {
-    'The Praise of Folly': ['Éloge de la folie'],
+    'The Praise of Folly': ['Éloge de la folie', 'Elogio della pazzia'],
   },
   'Eucherius of Lyon': {
     'De Laude Heremi': ['De laude eremi'],
@@ -690,6 +695,7 @@ const workTitles = <String, Map<String, List<String>>>{
   'Friedrich Nietzsche': {
     'Also sprach Zarathustra': ['Ainsi parlait Zarathoustra', 'Thus Spake Zarathustra'],
     'Beyond Good and Evil': ['Par delà le bien et le mal'],
+    'Die Geburt der Tragödie': ['La nascita della tragedia'],
   },
   'Frontinus': {
     'De Aquis': ['De aquaeductu urbis Romae'],
@@ -749,7 +755,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Encomium of Helen': ['Testimonium'],
   },
   'Gottfried Wilhelm Leibniz': {
-    'La Monadologie': ['Monadologie'],
+    'La Monadologie': ['Monadologie', 'La Monadologia'],
   },
   'Grattius': {
     'Cynegetica': ['Cynegeticon'],
@@ -965,8 +971,14 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Sententiarum Libri Tres': ['Sententiae'],
   },
+  'Isocrates': {
+    'To Nicocles': ['De’ doveri del sovrano'],
+  },
   'Jacobus de Voragine': {
     'Legenda aurea': ['La Légende dorée'],
+  },
+  'Jean-Jacques Rousseau': {
+    'Du contrat social': ['Il contratto sociale'],
   },
   'Jerome': {
     'Adversus Helvidium de Mariae virginitate perpetua': [
@@ -1172,7 +1184,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Civil War': ['Pharsalia'],
   },
   'Lucretius': {
-    'De Rerum Natura': ['On the Nature of Things'],
+    'De Rerum Natura': ['On the Nature of Things', 'La Natura'],
   },
   'Ludwig Feuerbach': {
     'Das Wesen des Christentums': ['Essence du christianisme'],
@@ -1217,6 +1229,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Mary Wollstonecraft': {
     'A Vindication of the Rights of Woman': ['Défense des droits des femmes'],
+  },
+  'Max Stirner': {
+    'Der Einzige und sein Eigentum': ['L’unico'],
   },
   'Maximus of Turin': {
     'Homiliae': ['Homiliae In Quatuor Classes Distributae'],
@@ -1272,6 +1287,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Thrasybulus': ['Life of Thrasybulus'],
     'Timoleon': ['Life of Timoleon'],
     'Timotheus': ['Life of Timotheus'],
+  },
+  'Niccolò Machiavelli': {
+    'The Prince': ['Il Principe'],
   },
   'Nithard': {
     'Historiae': [
@@ -1373,6 +1391,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Philostratus the Athenian': {
     'Vita Apollonii': ['Life of Apollonius of Tyana, Books 1–2'],
+  },
+  'Plato': {
+    'Phaedrus': ['Fedro'],
   },
   'Pliny, the Elder': {
     'Naturalis Historia': ['Natural History', 'Natural History, Preface'],
@@ -1481,6 +1502,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Quintilian': {
     'Declamatio Maior': ['Major Declamations'],
+  },
+  "Qur'an": {
+    "Qur'an": ['Il Corano'],
   },
   'Regino of Prüm': {
     'Chronicon': ['Reginonis abbatis Prumiensis Chronicon cum continuatione Treverensi'],
@@ -1681,7 +1705,11 @@ const workTitles = <String, Map<String, List<String>>>{
       'The Following of Christ, in Four Books',
       'The Imitation of Christ',
       'L’Imitation de Jésus-Christ',
+      'Della imitazione di Cristo',
     ],
+  },
+  'Tommaso Campanella': {
+    'Civitas solis': ['La Città del Sole'],
   },
   'Valerian of Cimiez': {
     'Homiliae XX': ['Homiliae'],
@@ -1728,13 +1756,22 @@ const workTitles = <String, Map<String, List<String>>>{
   'Vitruvius': {
     'On Architecture': ['De architectura'],
   },
+  'Voltaire': {
+    "Candide, ou l'optimisme": ['Candido o l’ottimismo'],
+  },
   'Widukind of Corvey': {
     'Res gestae Saxonicae': [
       'Die Sachsengeschichte des Widukind von Korvei [Anhang: Die Schrift über die Herkunft der Schwaben]',
     ],
   },
+  'Xenophon': {
+    'Economics': ['L’Economico'],
+  },
   'Zosimus': {
     'Historia Nova': ['New History'],
+  },
+  'Étienne de La Boétie': {
+    'Discours de la servitude volontaire': ['Il contr’uno'],
   },
 };
 

@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-02 · Archived Roadmap Milestones & Receipts
 
+- **Italian philosophy and theology before 1901 (`PHT-01`).** 159 volumes, 8.7 million words, [from Italian Wikisource](SOURCES.md#italian-philosophy-and-theology-wikisource), with the pages of the prints and all notes: the *Fioretti*, Jacopone,
+  Brunetto Latini, Bernardino and Catherine of Siena, Passavanti, Castiglione, Leone Ebreo, two dialogues of Bruno, Campanella, Galileo's *Dialogo*, Sarpi, Vico, Beccaria, Verri, Galiani, Alfieri, all of Leopardi's *Zibaldone*, Rosmini,
+  Gioberti, Mazzini, Cattaneo, Mamiani, Ardigò, Anna Maria Mozzoni; Plato, Diogenes Laertius, Lucretius, Boethius, More, Erasmus, Spinoza, Kant, Nietzsche and the Quran in Italian. Thirteen stand beside the original or other translations.
+  Registered two collections that `tool/generate_works.py` had dropped from `works.dart` whenever it ran (`speculative-philosophy-a` and `-b`).
+
 ### Codex Archives completed pilots & benchmarks (CA-01–03, CA-08)
 
 - [x] **CA-08 pilot.** Reader → Menu → Possible parallels scans installed texts on demand, including other passages in the current work. [Reader](app/lib/pages/reader/echoes.dart) shows progress, stop control and up to 60 ranked suggestions. [Historical dictionary](packages/folio_core/lib/src/historical_dictionary.dart) and its [matcher](packages/folio_core/lib/src/passage_echoes.dart) use structured sense quotations, six folded words with three distinct content words, or five overlapping terms with at least 60% Dice similarity and three in relative order. Wording and paraphrase comparisons require matching language tags for ordinary texts. Cross-language themes use the [terminology registry](packages/folio_core/lib/src/term_concordance.dart). These are hypotheses. No inferred result is written into the citation graph.
