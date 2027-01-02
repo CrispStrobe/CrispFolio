@@ -1,6 +1,6 @@
 # Munich 1520 layout-repaired volume
 
-[Download the CrispFolio pack](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de0008f92414e4a9fc438cd5949863b2fd1650af/authors/maimonides/dux-neutrorum/maimonides-dux-1520-munich-layout-repaired/maimonides-dux-1520-munich-layout-repaired.folio.zip). [Download the portable TEI](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de0008f92414e4a9fc438cd5949863b2fd1650af/authors/maimonides/dux-neutrorum/maimonides-dux-1520-munich-layout-repaired/edition.tei.xml.gz).
+[Download the dual-layer CrispFolio pack](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2284056edc39f9729aaf358c3049138fdca9e711/authors/maimonides/dux-neutrorum/maimonides-dux-1520-munich-layout-repaired/normalization-v1/maimonides-dux-1520-munich-layout-repaired.folio.zip). [Download the dual-layer TEI](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2284056edc39f9729aaf358c3049138fdca9e711/authors/maimonides/dux-neutrorum/maimonides-dux-1520-munich-layout-repaired/normalization-v1/edition.tei.xml.gz).
 
 This e-text is the Munich copy of *Dux neutrorum* printed in Paris in 1520
 and held by the Bayerische Staatsbibliothek, 2 A.hebr. 180. It contains
@@ -25,6 +25,8 @@ Facsimile links point to MDZ. The release includes e-text and textual
 evidence under No Copyright – Non-Commercial Use Only 1.0.
 
 ## Review a passage
+
+See [Diplomatic and normalized Latin](normalization.md) for the reader toggle and the normalization register.
 
 Open the `.folio.zip` in CrispFolio using **Open files**. For the CLI,
 import the same archive and read a source or restored reference.

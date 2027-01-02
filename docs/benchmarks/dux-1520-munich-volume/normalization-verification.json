@@ -1,0 +1,66 @@
+{
+  "editionId": "maimonides-dux-1520-munich-layout-repaired",
+  "diplomaticSha256": "d674e7c3ebc2d05f60777949c620325ff374f124c243f8208882cd0992e41451",
+  "layeredSha256": "2157524e887284044098ba2197d699a0fd3117285f63a748e545236aaf447063",
+  "rulesSha256": "3f0b3d4739a327c410a429c1e81ae08da23abc8928314db82ad6d09976c14c51",
+  "passagesVerified": 14090,
+  "diplomaticTokensVerified": 179119,
+  "annotationsVerified": 14794,
+  "tokensChanged": 59674,
+  "abbreviationMarkFindingsRemaining": 13908,
+  "teiPassagesVerified": 14090,
+  "teiPageMarkersVerified": 245,
+  "teiChoiceTypes": {
+    "orig": 47332,
+    "abbr": 12342
+  },
+  "cliOffsetChecks": [
+    "23.45",
+    "23.46",
+    "35.0",
+    "81.0",
+    "230.0.27"
+  ],
+  "mcpOffsetChecks": [
+    "81.0"
+  ],
+  "examples": {
+    "23.45": {
+      "diplomatic": "ramus numerũ̄ vinoꝝ & metalloꝝ & plantarū & ſimiliui. Quędã vero ſunt quorũ videt homo",
+      "edition": "ramus numerum vinorum & metallorum & plantarum & similiui. Quaedam vero sunt quorum videt homo"
+    },
+    "23.46": {
+      "diplomatic": "aīam ſuā cupidam vt ſciat ea: & perſequitur intellectus ſcientiā veritatis ipſorū: & inquiſitio",
+      "edition": "animam suam cupidam ut sciat ea: & persequitur intellectus scientiam veritatis ipsorum: & inquisitio"
+    },
+    "35.0": {
+      "diplomatic": "ſunt creatę quas deus creauit:quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+      "edition": "sunt creatae quas deus creauit:quoniam omnis figura quae ascendit in cogitatione est creata."
+    },
+    "81.0": {
+      "diplomatic": "nibus.Poſtꝗ̄ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas:incipiā exponere qđ ſeꝗt̕ ex illis.",
+      "edition": "nibus.Postquam ergo premisi predictas propositiones & conueni in illas:incipiam exponere qđ sequitur ex illis."
+    },
+    "230.0.27": {
+      "diplomatic": "27 Vt additaretur holocauſtum in.8.die qui eſt feſtū per ſe. Nume.",
+      "edition": "27 Ut additaretur holocaustum in.8.die qui est festū per se. Nume."
+    }
+  },
+  "commonChangeCounts": {
+    "long-s": 41274,
+    "ligature": 3970,
+    "abbrev: Dux whole form ꝙ → quod": 3454,
+    "abbrev: e caudata": 2878,
+    "abbrev: Dux whole form vt → ut": 1867,
+    "abbrev: Dux whole form nō → non": 811,
+    "abbrev: hooked p": 608,
+    "abbrev: barred p": 584,
+    "abbrev: Dux whole form nõ → non": 430
+  },
+  "liveReader": "https://crispstrobe.github.io/CrispFolio/",
+  "liveLayerToggle": [
+    "81.0",
+    "23.46"
+  ],
+  "liveNormalizedSettingSurvivedReload": true
+}
