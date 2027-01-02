@@ -95,46 +95,64 @@ class PassageEchoQuery {
     return false;
   }
 
-  // Short sayings can share fewer than five terms. For English only,
+  // Short sayings can share fewer than five terms. For supported languages,
   // require three ordered anchors, high containment and a compact span.
-  static Set<String> _anchors(List<String> words) => _content(words).difference(const {
-    'unto',
-    'thee',
-    'thou',
-    'thine',
-    'said',
-    'saith',
-    'hath',
-    'doth',
-    'whom',
-    'these',
-    'those',
-    'yours',
-    'theirs',
-    'other',
-    'would',
-    'should',
-    'could',
-    'must',
-    'come',
-    'came',
-    'went',
-    'saying',
-    'where',
-    'because',
-    'therefore',
-    'before',
-    'after',
-    'again',
-    'upon',
-    'even',
-  });
+  static const _common = {
+    'fr':
+        'vous dans mais pour leur point avec était nous comme celui cette tous sont tout dit alors aussi votre sera ceux fait peut être',
+    'de':
+        'aber sprach nicht sich euch wird ihnen denn auch werden wenn sein eine dass oder seid eure soll sollt waren haben dieser wie mich dich eurem',
+    'la':
+        'autem dixit quia ejus vobis illi quod illis illum sunt erat fuit enim quis quae eius ipse mihi vestri ergo dicit dico dicens sicut',
+    'grc':
+        'αυτου αυτω προς ειπε αυτον τους αυτων υμιν ειπεν αυτοις αυτος αυτοι τοις εγενετο υμων λεγω λεγει υμας τουτο αλλα τοτε εκεινος καθως αυτην',
+  };
+
+  late final _lang = _language.split('-').first;
+  late final _ignored = _words(_common[_lang] ?? '', _language).toSet();
+  Set<String> _anchors(List<String> words) => _lang != 'en'
+      ? {
+          for (final w in words)
+            if (w.length >= 4 && !_ignored.contains(w)) w,
+        }
+      : _content(words).difference(const {
+          'unto',
+          'thee',
+          'thou',
+          'thine',
+          'said',
+          'saith',
+          'hath',
+          'doth',
+          'whom',
+          'these',
+          'those',
+          'yours',
+          'theirs',
+          'other',
+          'would',
+          'should',
+          'could',
+          'must',
+          'come',
+          'came',
+          'went',
+          'saying',
+          'where',
+          'because',
+          'therefore',
+          'before',
+          'after',
+          'again',
+          'upon',
+          'even',
+        });
   late final _anchorsHere = _anchors(_sourceWords);
 
   late final _anchorOrder = {for (final (i, key) in _anchorsHere.indexed) key: i};
 
   String? _shortEcho(List<String> words) {
-    if (_language != 'en' ||
+    if ((_lang != 'en' && !_common.containsKey(_lang)) ||
         _sourceWords.length > 40 ||
         words.length > 40 ||
         _anchorsHere.length < 3 ||
@@ -151,9 +169,27 @@ class PassageEchoQuery {
     return shared.join(' · ');
   }
 
+  // A run can contain enough significant words overall but fewer than
+  // three in any six-word window, particularly in polytonic Greek.
+  late final _longPhrases = {
+    for (var i = 0; i + 10 <= _sourceWords.length; i++)
+      if (_content(_sourceWords.sublist(i, i + 10)).length >= 3)
+        _sourceWords.sublist(i, i + 10).join(' '),
+  };
+
+  late final _starts = _sourceWords.toSet();
+
   String? _phrase(List<String> words) {
+    if (words.length >= 10 && _longPhrases.isNotEmpty) {
+      for (var i = 0; i + 10 <= words.length; i++) {
+        if (!_starts.contains(words[i])) continue;
+        final key = words.sublist(i, i + 10).join(' ');
+        if (_longPhrases.contains(key)) return key;
+      }
+    }
     if (_phrases.isEmpty) return null;
     for (var i = 0; i + 6 <= words.length; i++) {
+      if (!_starts.contains(words[i])) continue;
       final key = words.sublist(i, i + 6).join(' ');
       if (_phrases.contains(key)) return key;
     }
@@ -179,7 +215,12 @@ class PassageEchoQuery {
           if (cite.quote.isEmpty) continue;
           final phrase = _phrase(_words(cite.quote, _language));
           if (phrase != null) {
-            return result(EchoKind.wording, '${cite.work} ${cite.ref} · $phrase', 6, cite.quote);
+            return result(
+              EchoKind.wording,
+              '${cite.work} ${cite.ref} · $phrase',
+              phrase.split(' ').length,
+              cite.quote,
+            );
           }
         }
       }
@@ -189,7 +230,7 @@ class PassageEchoQuery {
     if (_language == target.info.language) {
       final words = _words(body, _language);
       final phrase = _phrase(words);
-      if (phrase != null) return result(EchoKind.wording, phrase, 6, body);
+      if (phrase != null) return result(EchoKind.wording, phrase, phrase.split(' ').length, body);
       if (_sourceKeys.length >= 5) {
         final keys = _keys(target, p, words);
         final overlap = keys.intersection(_sourceKeys);
