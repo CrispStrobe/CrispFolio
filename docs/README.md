@@ -20,7 +20,7 @@
 | Compare editions, search a passage or bring my own text | [Reading, searching and file exchange](GETTING_STARTED.md) |
 | Identify a dictionary, trace a citation or examine a variant | [Scholarly tools](SCHOLARLY_TOOLS.md) · [Commentary maps](COMMENTARY_MAPS.md) |
 | Distinguish original vowel signs from suggested readings | [Fonts](FONTS.md) · [Vocalization and metre](crispnlp.md) |
-| Study parallel scripture passages or plan a reading sequence | [Scripture study](SCRIPTURE_PARITY.md) |
+| Study parallel scripture passages, Quranic scholarship, or cross-tradition reception | [Scripture study](SCRIPTURE_PARITY.md) · [Quranic workbench](QURAN_WORKBENCH.md) · [Cross-tradition reception](INTERTEXT_RECEPTION.md) |
 | Build a vocabulary list or listen to a text | [Learning](LEARNING.md) · [Anki](LEARNING-ANKI.md) · [Pronunciation](LEARNING-SPEECH.md) |
 
 ## Prepare and analyse a corpus

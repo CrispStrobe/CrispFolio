@@ -49,6 +49,7 @@ void main() {
       final mergeBtn = find.text('Merge into live graph');
       await tester.ensureVisible(mergeBtn);
       await tester.pumpAndSettle();
+      expect(find.text('Open TUK / Sefaria / BIBLINDEX files…'), findsOneWidget);
       await tester.tap(mergeBtn);
       await tester.pumpAndSettle();
       expect(find.textContaining('Merged 2 nodes & 1 edges (sefaria)'), findsOneWidget);

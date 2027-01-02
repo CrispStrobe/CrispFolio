@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Open TUK / Sefaria / BIBLINDEX files…': 'Ouvrir des fichiers TUK, Sefaria ou BIBLINDEX…',
+  'Imported files {0} · Added nodes {1} · Added edges {2}':
+      'Fichiers importés {0} · Nœuds ajoutés {1} · Arêtes ajoutées {2}',
   'Each suggestion excludes the likely counterpart. Skipped indexes: {0}':
       'Le passage correspondant probable est exclu. Index ignorés : {0}',
   'No additional passages found. Try Context and wording.':

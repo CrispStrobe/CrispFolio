@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Open TUK / Sefaria / BIBLINDEX files…': 'TUK-, Sefaria- oder BIBLINDEX-Dateien öffnen…',
+  'Imported files {0} · Added nodes {1} · Added edges {2}':
+      'Importierte Dateien {0} · Neue Knoten {1} · Neue Kanten {2}',
   'Each suggestion excludes the likely counterpart. Skipped indexes: {0}':
       'Die wahrscheinliche Entsprechung ist ausgeblendet. Übersprungene Indizes: {0}',
   'No additional passages found. Try Context and wording.':
