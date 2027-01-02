@@ -5,7 +5,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../words/words.dart' show tr;
+import '../words/words.dart' show tr, trMessage;
 
 /// Interactive Cross-Tradition Textual Reception & Semitic Cognate Workbench.
 ///
@@ -80,8 +80,9 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
 
   void _copyExport(String label, String content) {
     unawaited(Clipboard.setData(ClipboardData(text: content)));
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('${tr('Copied')} $label (${content.length} chars)')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${tr('Copied')} $label (${trMessage('${content.length} chars')})')),
+    );
   }
 
   void _mergeImport() {
@@ -98,11 +99,12 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
       }
       setState(() {
         _graph = _graph.merge(incoming);
-        _importStatus =
-            'Merged ${incoming.nodes.length} nodes & ${incoming.edges.length} edges ($_importKind).';
+        _importStatus = trMessage(
+          'Merged ${incoming.nodes.length} nodes & ${incoming.edges.length} edges ($_importKind).',
+        );
       });
     } on Object catch (e) {
-      setState(() => _importStatus = 'Import error: $e');
+      setState(() => _importStatus = trMessage('Import error: $e'));
     }
   }
 
@@ -139,12 +141,12 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                   _copyExport('Markdown', active.toMarkdown());
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'markdown', child: Text('Copy Markdown report')),
-              PopupMenuItem(value: 'turtle', child: Text('Copy RDF/Turtle')),
-              PopupMenuItem(value: 'tei', child: Text('Copy TEI <linkGrp>')),
-              PopupMenuItem(value: 'graphml', child: Text('Copy GraphML')),
-              PopupMenuItem(value: 'dot', child: Text('Copy Graphviz DOT')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'markdown', child: Text(trMessage('Copy Markdown report'))),
+              PopupMenuItem(value: 'turtle', child: Text(trMessage('Copy RDF/Turtle'))),
+              PopupMenuItem(value: 'tei', child: Text(trMessage('Copy TEI <linkGrp>'))),
+              PopupMenuItem(value: 'graphml', child: Text(trMessage('Copy GraphML'))),
+              PopupMenuItem(value: 'dot', child: Text(trMessage('Copy Graphviz DOT'))),
             ],
           ),
         ],
@@ -153,8 +155,10 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Nodes: ${active.nodes.length} · Typed edges: ${active.edges.length} · '
-            'Chains: ${chains.length} · Guardrail alerts: ${guardrails.length}',
+            trMessage(
+              'Nodes: ${active.nodes.length} · Typed edges: ${active.edges.length} · '
+              'Chains: ${chains.length} · Guardrail alerts: ${guardrails.length}',
+            ),
             style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: 12),
@@ -184,7 +188,7 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
               ),
               for (final kind in IntertextEdgeKind.values)
                 ChoiceChip(
-                  label: Text(kind.label),
+                  label: Text(trMessage(kind.label)),
                   selected: _edgeFilter == kind,
                   onSelected: (_) => setState(() => _edgeFilter = kind),
                 ),
@@ -202,7 +206,7 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
               ),
               for (final stratum in DatingStratum.values)
                 ChoiceChip(
-                  label: Text(stratum.id),
+                  label: Text(trMessage(stratum.id)),
                   selected: _stratumFilter == stratum,
                   onSelected: (_) => setState(() => _stratumFilter = stratum),
                 ),
@@ -228,8 +232,8 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                               ? Icons.warning_amber_rounded
                               : Icons.info_outline,
                         ),
-                        title: Text('${g.kind.name} · ${g.severity.name}'),
-                        subtitle: Text(g.message),
+                        title: Text('${trMessage(g.kind.name)} · ${trMessage(g.severity.name)}'),
+                        subtitle: Text(trMessage(g.message)),
                       ),
                   ],
                 ),
@@ -258,11 +262,17 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                             spacing: 6,
                             runSpacing: 4,
                             children: [
-                              Chip(label: Text(edge.kind.label)),
-                              Chip(label: Text('rarity ${edge.rarityScore.toStringAsFixed(2)}')),
+                              Chip(label: Text(trMessage(edge.kind.label))),
+                              Chip(
+                                label: Text(
+                                  trMessage('rarity ${edge.rarityScore.toStringAsFixed(2)}'),
+                                ),
+                              ),
                               if (src != null)
                                 Chip(
-                                  label: Text('${src.dateRangeLabel} · ${src.datingStratum.id}'),
+                                  label: Text(
+                                    '${src.dateRangeLabel} · ${trMessage(src.datingStratum.id)}',
+                                  ),
                                 ),
                             ],
                           ),
@@ -283,7 +293,7 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                     dense: true,
                     title: Text(c.nodeIds.map((id) => active.nodes[id]?.label ?? id).join(' → ')),
                     subtitle: Text(
-                      '${c.edges.length} hops · ${c.edges.map((e) => e.kind.id).join(' → ')}',
+                      '${trMessage('${c.edges.length} hops')} · ${c.edges.map((e) => trMessage(e.kind.label)).join(' → ')}',
                     ),
                   ),
               ],
@@ -292,8 +302,10 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
             tilePadding: EdgeInsets.zero,
             title: Text(tr('Layer 2: Comparative Semitic Cognate Aligner')),
             subtitle: Text(
-              'Distinctive: ${cognates.distinctiveCount} · Common tropes: ${cognates.commonTropeCount} · '
-              'Parallelomania risk: ${cognates.parallelomaniaRisk}',
+              trMessage(
+                'Distinctive: ${cognates.distinctiveCount} · Common tropes: ${cognates.commonTropeCount} · '
+                'Parallelomania risk: ${cognates.parallelomaniaRisk}',
+              ),
             ),
             children: [
               Row(
@@ -302,7 +314,7 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                     value: _langA,
                     items: [
                       for (final l in SemiticLanguage.values)
-                        DropdownMenuItem(value: l, child: Text(l.label)),
+                        DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _langA = v);
@@ -325,7 +337,7 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                     value: _langB,
                     items: [
                       for (final l in SemiticLanguage.values)
-                        DropdownMenuItem(value: l, child: Text(l.label)),
+                        DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _langB = v);
@@ -343,13 +355,16 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(cognates.caution, style: Theme.of(context).textTheme.bodySmall),
+                child: Text(
+                  trMessage(cognates.caution),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ),
               for (final m in cognates.matches)
                 ListTile(
                   dense: true,
                   title: Text('${m.wordA} ↔ ${m.wordB} [${m.skeleton}]'),
-                  subtitle: Text(m.lexiconEntry?.phonologicalNote ?? m.matchKind),
+                  subtitle: Text(m.lexiconEntry?.phonologicalNote ?? trMessage(m.matchKind)),
                   trailing: Text('w=${m.rarityWeight.toStringAsFixed(2)}'),
                 ),
             ],
