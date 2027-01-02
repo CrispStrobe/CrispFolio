@@ -9,6 +9,7 @@ on:
       - 'packages/folio_tools/test/statistics_receipt_test.dart'
       - 'app/lib/pages/statistics_page.dart'
       - 'app/lib/pages/word_sketch_page.dart'
+      - 'app/test/dh_workbench_ui_test.dart'
       - 'tool/study24_collocation_opportunity.*'
       - 'tool/test_study24_collocation_opportunity.py'
       - '.github/workflows/statistics-receipt-check.yml'
@@ -42,6 +43,9 @@ jobs:
           path: ${{ runner.temp }}/statistics-format.patch
       - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
       - run: dart analyze packages/folio_core packages/folio_tools
+      - name: Word Sketch opportunity UI regression
+        working-directory: app
+        run: flutter test test/dh_workbench_ui_test.dart --name 'DH-(14|17): WordSketchPage'
       - name: Independent SciPy differential
         run: |
           python3 -m venv "$RUNNER_TEMP/study24"

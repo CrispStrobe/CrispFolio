@@ -122,10 +122,12 @@ void main() {
     expect(find.text('obj'), findsOneWidget);
     expect(find.text('deus'), findsWidgets);
 
-    // Switch collocation association metric to MI and G².
+    // Verify the opportunity model and switch to MI and signed G².
+    expect(find.text('Context LogDice'), findsOneWidget);
+    expect(find.textContaining('Unique context tokens'), findsOneWidget);
     await tester.tap(find.text('MI'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('G²'));
+    await tester.tap(find.text('Signed G²'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -260,7 +262,7 @@ void main() {
 
     await tester.tap(find.text('Collocation Network'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Collocation Network ('), findsOneWidget);
+    expect(find.textContaining('Legacy window network ('), findsOneWidget);
     expect(find.text('Copy GraphML'), findsOneWidget);
     expect(find.text('Copy DOT'), findsOneWidget);
     expect(tester.takeException(), isNull);
