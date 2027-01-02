@@ -98,6 +98,84 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
     if (mounted) setState(() => loading = false);
   }
 
+  Future<void> greekDetails() async {
+    final install = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('MMS · ${tr('Ancient Greek')}'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('CrispASR · mms-grc · 24 kHz'),
+              Text('${tr('Download size')} · ${assetSize(greekDownloadBytes)}'),
+              Text('CFVOICE1 · ${assetSize(greekVoiceBytes)}'),
+              const Divider(),
+              Text(tr('Noncommercial use only')),
+              for (final item in [
+                (
+                  'Ampixa Labs · mms-grc-nano',
+                  greekVoiceLicense,
+                  '$greekVoiceRepo/blob/$greekVoiceRevision/mms-grc-nano/README.md',
+                ),
+                (
+                  'Meta · MMS grc',
+                  greekVoiceLicense,
+                  'https://huggingface.co/facebook/mms-tts-grc',
+                ),
+                (
+                  'Ampixa Labs · universal-mms-s128',
+                  'GPL-3.0 · CC BY-NC 4.0',
+                  '$greekVoiceRepo/blob/$greekVoiceRevision/universal-mms-s128/README.md',
+                ),
+              ])
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(item.$1),
+                  subtitle: Text(item.$2),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => launchUrl(Uri.parse(item.$3)),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Close'))),
+          if (!hasGreek && canPlayGreek)
+            FilledButton.icon(
+              onPressed: () => Navigator.pop(context, true),
+              icon: const Icon(Icons.download),
+              label: Text(tr('Download')),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || install != true || busy != null) return;
+    setState(() {
+      busy = greekVoiceName;
+      progress = 0;
+      cancelled = false;
+      error = null;
+    });
+    try {
+      await downloadGreekVoice((value) {
+        if (!mounted || cancelled) return false;
+        if (value - progress >= .005) setState(() => progress = value);
+        return true;
+      });
+      if (mounted) await load();
+    } on CancelledException {
+      // The staged file is discarded.
+    } catch (e) {
+      if (!cancelled) {
+        error = e is FormatException ? tr('Invalid Greek voice file') : const AssetException();
+      }
+    } finally {
+      if (mounted) setState(() => busy = null);
+    }
+  }
+
   Future<void> changeGreek() async {
     if (hasGreek) {
       final ok = await showDialog<bool>(
@@ -312,17 +390,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
     FolioWords.of(context);
     final all = catalog?.all ?? const <SpeechAsset>[];
     final greek = canPlayGreek || hasGreek;
-    final query = search.trim().toLowerCase();
     final showGreek =
         greek &&
         (language == null || language == 'grc') &&
         (!readerOnly || canPlayGreek) &&
         (!installedOnly || hasGreek) &&
         !gguf &&
-        (kind == null || kind == 'tts') &&
-        query
-            .split(RegExp(r'\s+'))
-            .every(('mms grc ancient greek cfvoice ${tr('Ancient Greek')}'.toLowerCase()).contains);
+        (kind == null || kind == 'tts' || kind == 'voice') &&
+        matchesGreekVoice(search, tr('Ancient Greek'));
     final languages = {
       ?language,
       if (greek && (!readerOnly || canPlayGreek)) 'grc',
@@ -476,12 +551,23 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                                 subtitle: Text(
                                   'CFVOICE1 · $greekVoiceLicense · ${assetSize(greekVoiceBytes)}${hasGreek ? ' · ${tr('Installed')}' : ''}',
                                 ),
-                                trailing: IconButton(
-                                  onPressed: busy != null || loading ? null : changeGreek,
-                                  tooltip: hasGreek ? tr('Remove') : tr('Import'),
-                                  icon: Icon(
-                                    hasGreek ? Icons.delete_outline : Icons.file_open_outlined,
-                                  ),
+                                onTap: busy != null || loading ? null : greekDetails,
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      onPressed: busy != null || loading ? null : greekDetails,
+                                      tooltip: hasGreek ? tr('Credit and licence') : tr('Download'),
+                                      icon: Icon(hasGreek ? Icons.info_outline : Icons.download),
+                                    ),
+                                    IconButton(
+                                      onPressed: busy != null || loading ? null : changeGreek,
+                                      tooltip: hasGreek ? tr('Remove') : tr('Import'),
+                                      icon: Icon(
+                                        hasGreek ? Icons.delete_outline : Icons.file_open_outlined,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             if (readerOnly)

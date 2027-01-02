@@ -15,3 +15,30 @@ Future<bool> verifiedGreekVoice(Stream<List<int>> data) async =>
 Future<String?> greekVoicePath() => storage.path();
 Future<bool> importGreekVoice() => storage.pick();
 Future<void> removeGreekVoice() => storage.remove();
+
+const greekVoiceRevision = 'a72e8fba9d1e9bc84433d95403f8ab37463de577';
+const greekVoiceRepo = 'https://huggingface.co/ampixa/sanoTTS';
+const greekVoiceParts = {
+  'vocab.json': 2115,
+  'nano_q8_meta.h': 6424,
+  'front_q8.bin': 206864,
+  'dsp_decoder.npz': 779628,
+};
+String greekVoiceFolder(String name) =>
+    name == 'dsp_decoder.npz' ? 'universal-mms-s128' : 'mms-grc-nano';
+String greekVoiceUrl(String name) =>
+    '$greekVoiceRepo/resolve/$greekVoiceRevision/${greekVoiceFolder(name)}/$name';
+final greekDownloadBytes = greekVoiceParts.values.reduce((a, b) => a + b);
+
+Future<void> downloadGreekVoice(bool Function(double) progress) => storage.download(progress);
+
+bool matchesGreekVoice(String query, String languageName) {
+  final index = [
+    greekVoiceName,
+    'mms-grc-nano ampixa sanotts meta facebook/mms-tts-grc',
+    'universal-mms-s128 ancient greek grc.cfvoice cfvoice1 crispasr',
+    greekVoiceLicense,
+    languageName,
+  ].join(' ').toLowerCase();
+  return query.toLowerCase().split(RegExp(r'\s+')).every(index.contains);
+}

@@ -61,12 +61,43 @@ def check_helper(executable, work):
         raise ValueError(f'Missing speech backends: {sorted(missing)}')
 
 
+# Compile just the optional CPU voice until it ships in the main helper.
+GREEK_COMMIT = '4ec16f442afdaf52e4662c449b687e33199fee07'
+GREEK_SOURCE = {
+    'src/mms_grc.h': '63f1a69871fb2f870b3f7a46d54735d016c90552a324871ec362b24a53e5490c',
+    'src/mms_grc.cpp': '56c33f378d7f389e56d8f608ca581de8dd48faa9d4d9cf73f7da1c067b770381',
+    'src/core/unicode_categ.h': '19dbdfcc50b671b94d3ed5a9ce92ae72c4c40ef96cb8b44c9c59b61f297a2d5c',
+    'examples/grc-voice/tensor.h': 'e411a72ccdfaf9e3e23aabdcc8696c5215c47a7d3d87ff26851cd00dc6af721a',
+    'examples/grc-voice/vocoder.h': '0ab0025ab81ca90697cf3d58a232756fe8d4929477e51d8f0dac708cd5b62e2b',
+    'examples/grc-voice/synthesis.h': '5b5596fcade60680401c4ff5dd956a6a176c36d27a71916f61711d05395da3f0',
+    'LICENSE': 'aa918fb53ff1948e12cdae8136e045210fb6db222a1f6f0c14bad48e6de2100e',
+}
+
+
+def build_greek(work, target, notices, *, mac=False):
+    source = work / 'grc'
+    for name, digest in GREEK_SOURCE.items():
+        path = source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fetch(f'https://raw.githubusercontent.com/CrispStrobe/CrispASR/{GREEK_COMMIT}/{name}',
+              path, digest)
+    arch = ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=11.0'] if mac else []
+    subprocess.run(['c++', '-std=c++17', '-O2', *arch, '-I', source / 'src',
+                    '-I', source / 'examples/grc-voice', ROOT / 'tool/grc_reader.cpp',
+                    source / 'src/mms_grc.cpp', '-o', target], check=True)
+    shutil.copyfile(source / 'LICENSE', notices / 'mms-grc.LICENSE')
+    if mac:
+        subprocess.run(['lipo', target, '-verify_arch', 'arm64', 'x86_64'], check=True)
+        sign(target, 'CrispNLP.entitlements')
+
+
 def stage_linux(bundle, work):
     # Use the system GCC runtimes (libgomp1 and libgfortran5 with libquadmath0).
     # OpenBLAS and c2pa resolve via the helper's existing $ORIGIN runpath.
     target = unpack('linux-x86_64', work, ('libc2pa_c.so', 'libopenblas.so.0'))
     fetch(C2PA_LICENSE, target / 'c2pa.LICENSE', C2PA_SHA)
     check_helper(target / 'crispasr', work)
+    build_greek(work, target / 'crispasr-grc', target)
     shutil.copytree(target, bundle / 'crispasr-tools')
 
 
@@ -103,6 +134,7 @@ def stage_mac(bundle, work):
     # Standalone smoke first. The signed child later inherits the parent sandbox.
     check_helper(helper, work)
     sign(helper, 'CrispNLP.entitlements')
+    build_greek(work, helpers / 'crispasr-grc', notices, mac=True)
     sign(bundle, 'Release.entitlements')
 
 

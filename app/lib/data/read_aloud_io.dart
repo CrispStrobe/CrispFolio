@@ -48,17 +48,31 @@ Future<void> _cancel() async {
 
 /// Keep each utterance within the platform input limits. Split an unusually
 /// long word at a Unicode scalar boundary.
-Iterable<String> readingSegments(String text) sync* {
+Iterable<String> readingSegments(String text, {bool greek = false}) sync* {
+  if (greek) {
+    // Each response-file argument is a single line. Preserve the voice's
+    // sentence boundaries and leave room for its two boundary tokens.
+    for (final passage in text.split('\n')) {
+      for (final chunk in _segments(passage, 510)) {
+        if (RegExp(r'\p{L}', unicode: true).hasMatch(chunk)) yield chunk;
+      }
+    }
+  } else {
+    yield* _segments(text, 400);
+  }
+}
+
+Iterable<String> _segments(String text, int limit) sync* {
   final line = StringBuffer();
   for (final word in text.split(RegExp(r'[\s\x00-\x1f\x7f-\x9f]+'))) {
     if (word.isEmpty) continue;
-    if (line.isNotEmpty && line.length + word.length >= 400) {
+    if (line.isNotEmpty && line.length + word.length >= limit) {
       yield line.toString();
       line.clear();
     }
     if (line.isNotEmpty) line.write(' ');
     for (final rune in word.runes) {
-      if (line.length + (rune > 0xffff ? 2 : 1) > 400) {
+      if (line.length + (rune > 0xffff ? 2 : 1) > limit) {
         yield line.toString();
         line.clear();
       }
@@ -144,7 +158,7 @@ Future<bool> _neural(
       speaker = choice.speaker;
     }
     if (model == null || !current()) return false;
-    final lines = readingSegments(text).toList();
+    final lines = readingSegments(text, greek: key == greekVoiceId).toList();
     for (final (i, line) in lines.indexed) {
       if (!current()) return false;
       report('CrispASR · ${i + 1} / ${lines.length}');

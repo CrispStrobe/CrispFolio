@@ -5,12 +5,16 @@ import 'dart:io';
 
 import 'package:crispfolio/data/asset_store.dart';
 import 'package:crispfolio/data/grc_voice.dart';
+import 'package:crispfolio/data/native_speech.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_tools/folio_tools.dart' show CancelledException;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+// The opt-in helper test exercises the actual pinned downloads.
+class _LiveNetwork extends HttpOverrides {}
 
 const revision = 'ab19534a3b5cc12bc2741478e9790eadb328654a';
 const repo = 'https://huggingface.co/cstr/example/resolve/$revision';
@@ -53,6 +57,96 @@ void main() {
       );
     }),
   );
+
+  test('Greek download rejects tampered inputs without replacing a local file', () async {
+    final greek = File.fromUri(root.uri.resolve('folio-voices-v1/mms-grc.cfvoice'));
+    await greek.writeAsBytes(payload);
+    await http.runWithClient(
+      () async {
+        await expectLater(downloadGreekVoice((_) => false), throwsA(isA<CancelledException>()));
+        expect(requests, 0);
+        await expectLater(downloadGreekVoice((_) => true), throwsA(isA<AssetException>()));
+        expect(requests, 1);
+      },
+      () => MockClient((request) async {
+        requests++;
+        expect(request.url.toString(), greekVoiceUrl('vocab.json'));
+        return http.Response.bytes(List.filled(greekVoiceParts['vocab.json']!, 0), 200);
+      }),
+    );
+    expect(await greek.readAsBytes(), payload);
+  });
+
+  final fixture = Platform.environment['FOLIO_GREEK_FIXTURE'];
+  if (fixture != null) {
+    test('install the verified Greek model, cancel a replacement and remove it', () async {
+      final progress = <double>[];
+      await http.runWithClient(
+        () async {
+          await downloadGreekVoice((value) {
+            progress.add(value);
+            return true;
+          });
+          expect(progress.last, 1);
+          expect(progress, orderedEquals(progress.toList()..sort()));
+          final path = await greekVoicePath();
+          expect(path, isNotNull);
+          expect(await File(path!).length(), greekVoiceBytes);
+          await expectLater(
+            downloadGreekVoice((ratio) => ratio < 1),
+            throwsA(isA<CancelledException>()),
+          );
+          expect(await greekVoicePath(), path);
+          expect(requests, 8);
+          await removeGreekVoice();
+          expect(await greekVoicePath(), isNull);
+          expect(await File(path).parent.list().toList(), isEmpty);
+        },
+        () => MockClient((request) async {
+          final name = request.url.pathSegments.last;
+          expect(greekVoiceParts, contains(name));
+          expect(request.url.toString(), greekVoiceUrl(name));
+          requests++;
+          return http.Response.bytes(await File('$fixture/$name').readAsBytes(), 200);
+        }),
+      );
+    });
+  }
+
+  final helpers = Platform.environment['FOLIO_GREEK_HELPERS'];
+  if (helpers != null) {
+    test('live Greek download and synthesis through the staged helper', () async {
+      final player = File.fromUri(root.uri.resolve('check-wave'));
+      await player.writeAsString(r'''#!/usr/bin/env python3
+import sys, wave, array
+with wave.open(sys.argv[1]) as f:
+    assert f.getframerate() == 24000 and f.getnchannels() == 1
+    assert f.getsampwidth() == 2 and f.getnframes() == 53760
+    assert max(array.array('h', f.readframes(f.getnframes()))) > 1000
+''');
+      expect((await Process.run('chmod', ['+x', player.path])).exitCode, 0);
+      final engine = NativeSpeech(
+        '$helpers/crispasr',
+        player.path,
+        greekHelper: '$helpers/crispasr-grc',
+      );
+      expect(await engine.backends(), containsAll(['mms-grc', 'qwen3-tts']));
+      await HttpOverrides.runWithHttpOverrides(
+        () => downloadGreekVoice((_) => true),
+        _LiveNetwork(),
+      );
+      expect(
+        await engine.speak(
+          backend: 'mms-grc',
+          model: (await greekVoicePath())!,
+          language: 'grc',
+          text: 'Ἐν ἀρχῇ ἦν ὁ λόγος.',
+        ),
+        isTrue,
+      );
+      await removeGreekVoice();
+    }, timeout: const Timeout(Duration(minutes: 3)));
+  }
 
   test('Greek import rejects damaged files and removal leaves downloads alone', () async {
     await install();

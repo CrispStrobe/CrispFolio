@@ -35,8 +35,9 @@ Set<String> speechBackends(String listing) {
 }
 
 class NativeSpeech {
-  NativeSpeech(this.helper, this.player, {this.run});
+  NativeSpeech(this.helper, this.player, {this.run, this.greekHelper});
 
+  final String? greekHelper;
   final String helper;
   final String player;
   final SpeechCommand? run;
@@ -71,7 +72,16 @@ class NativeSpeech {
         app.resolve('ffplay.exe').toFilePath(),
       ],
     ]);
-    return player == null ? null : NativeSpeech(helper, player);
+    if (player == null) return null;
+    // Only the direct desktop package supplies this optional backend.
+    // An explicitly selected CLI remains authoritative.
+    final greekHelper = env.containsKey('CRISPASR_EXECUTABLE')
+        ? null
+        : await _executable(null, [
+            if (Platform.isMacOS) app.resolve('../Helpers/crispasr-grc').toFilePath(),
+            if (Platform.isLinux) app.resolve('crispasr-tools/crispasr-grc').toFilePath(),
+          ]);
+    return NativeSpeech(helper, player, greekHelper: greekHelper);
   }
 
   void cancel() {
@@ -113,7 +123,7 @@ class NativeSpeech {
     final listing = StringBuffer();
     try {
       final ok = await _execute(helper, ['--list-backends-json'], null, listing: listing);
-      return ok ? speechBackends(listing.toString()) : {};
+      return {if (ok) ...speechBackends(listing.toString()), if (greekHelper != null) 'mms-grc'};
     } catch (_) {
       return {};
     }
@@ -133,30 +143,36 @@ class NativeSpeech {
     if (speaker != null && !RegExp(r'^[a-zA-Z0-9_][a-zA-Z0-9_-]*$').hasMatch(speaker)) return false;
     // CrispASR reads one UTF-8 argument per line from @file. Never put
     // passage text on the process command line, or let it add other flags.
-    final args = [
-      '--backend',
-      backend,
-      '-m',
-      model,
-      if (codec != null) ...['--codec-model', codec],
-      '--language',
-      language,
-      if (speaker != null) ...['--voice', speaker],
-      '--threads',
-      '2',
-      '--no-prints',
-      '--tts-output',
-      'speech.wav',
-      '--tts',
-      text,
-    ];
+    final greek = backend == 'mms-grc' ? greekHelper : null;
+    if (backend == 'mms-grc' && (language != 'grc' || speaker != null)) return false;
+    final args = greek != null
+        ? [model, text]
+        : [
+            '--backend',
+            backend,
+            '-m',
+            model,
+            if (codec != null) ...['--codec-model', codec],
+            '--language',
+            language,
+            if (speaker != null) ...['--voice', speaker],
+            '--threads',
+            '2',
+            '--no-prints',
+            '--tts-output',
+            'speech.wav',
+            '--tts',
+            text,
+          ];
     if (args.any((a) => a.isEmpty || a.contains(RegExp(r'[\r\n\x00\x1a]')))) return false;
     final folder = await Directory.systemTemp.createTemp('folio-speech-');
     try {
       final request = File.fromUri(folder.uri.resolve('speech.rsp'));
       await request.writeAsString('${args.join('\n')}\n');
       final SpeechCommand run = this.run ?? _execute;
-      if (_cancelled || !await run(helper, ['@speech.rsp'], folder)) return false;
+      if (_cancelled || !await run(greek ?? helper, greek == null ? ['@speech.rsp'] : [], folder)) {
+        return false;
+      }
       await request.delete();
       final wav = File.fromUri(folder.uri.resolve('speech.wav'));
       if (_cancelled || !await wav.exists() || await wav.length() <= 44) return false;

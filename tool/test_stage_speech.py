@@ -20,6 +20,9 @@ class SpeechPackagingTest(unittest.TestCase):
 
     @staticmethod
     def archive(url, destination, digest):
+        if url.startswith('https://raw.githubusercontent.com/CrispStrobe/CrispASR/'):
+            destination.write_text(destination.name)
+            return
         if url == speech.C2PA_LICENSE:
             destination.write_text('MIT', encoding='utf-8')
             return
@@ -50,7 +53,13 @@ class SpeechPackagingTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid release member'):
                 speech.stage_linux(self.bundle, self.work)
 
-    def test_linux_closure_and_response_file(self):
+    @patch.object(speech.subprocess, 'run')
+    def test_linux_closure_and_response_file(self, compile):
+        def compiler(argv,check):
+            self.assertIn('-std=c++17',argv)
+            self.assertEqual(argv[-1].name,'crispasr-grc')
+            argv[-1].write_bytes(b'executable')
+        compile.side_effect = compiler
         def probe(argv, timeout):
             self.assertEqual(argv[0].name, 'crispasr')
             self.assertEqual(argv[1], f'@{self.work}/speech.rsp')
@@ -62,7 +71,7 @@ class SpeechPackagingTest(unittest.TestCase):
             speech.stage_linux(self.bundle, self.work)
         folder = self.bundle / 'crispasr-tools'
         self.assertEqual({p.name for p in folder.iterdir()}, {
-            'crispasr', 'libopenblas.so.0', 'libc2pa_c.so', 'c2pa.LICENSE', *speech.NOTICES})
+            'crispasr', 'libopenblas.so.0', 'libc2pa_c.so', 'c2pa.LICENSE', 'crispasr-grc', 'mms-grc.LICENSE', *speech.NOTICES})
         self.assertTrue((folder / 'crispasr').stat().st_mode & 0o111)
 
     def test_no_partial_install_without_all_backends(self):
@@ -78,6 +87,10 @@ class SpeechPackagingTest(unittest.TestCase):
 
         def run(argv, check):
             commands.append(argv)
+            if argv[0] == 'c++':
+                self.assertIn('arm64',argv)
+                self.assertIn('x86_64',argv)
+                argv[-1].write_bytes(b'universal')
             if argv[:2] == ['lipo', '-create']:
                 self.assertEqual({p.parent.name for p in argv[2:4]},
                                  {'macos-arm64', 'macos-x86_64'})
@@ -93,9 +106,10 @@ class SpeechPackagingTest(unittest.TestCase):
             self.assertIn(['lipo', binary, '-verify_arch', 'arm64', 'x86_64'], commands)
         signed = [(argv[-1], argv[-2].name) for argv in commands if '--entitlements' in argv]
         self.assertEqual(signed, [(helper, 'CrispNLP.entitlements'),
+                                  (helper.parent / 'crispasr-grc', 'CrispNLP.entitlements'),
                                   (self.bundle, 'Release.entitlements')])
         self.assertEqual({p.name for p in (self.bundle / 'Contents/Resources/CrispASR').iterdir()},
-                         {*speech.NOTICES, 'c2pa.LICENSE'})
+                         {*speech.NOTICES, 'c2pa.LICENSE', 'mms-grc.LICENSE'})
 
 
 if __name__ == '__main__':

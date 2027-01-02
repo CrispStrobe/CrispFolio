@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Noncommercial use only': 'Nur zur nichtkommerziellen Nutzung',
   'Import from source': 'Von der Quelle importieren',
   'Next sura': 'Nächste Sure',
   'Previous sura': 'Vorherige Sure',
