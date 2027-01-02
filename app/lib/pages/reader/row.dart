@@ -949,8 +949,7 @@ class _RowState extends State<_Row> {
 
     final shared = {
       for (final c in widget.citations)
-        if (c.targetPassages.isNotEmpty)
-          (c.targetPackId, c.targetRef, c.targetPassages.last): c,
+        if (c.targetPassages.isNotEmpty) (c.targetPackId, c.targetRef, c.targetPassages.last): c,
     };
     final hasExtras =
         shared.isNotEmpty ||

@@ -66,16 +66,18 @@ class _EchoSearchState extends State<_EchoSearch> {
   Widget build(BuildContext context) {
     final labels = {for (final p in widget.shelf.packs) p.id: p.shownTitle};
     return Scaffold(
-      appBar: AppBar(title: Text('Possible parallels · ${widget.source.refs[widget.passage]}')),
+      appBar: AppBar(
+        title: Text('${tr('Possible parallels')} · ${widget.source.refs[widget.passage]}'),
+      ),
       body: Column(
         children: [
           if (running) const LinearProgressIndicator(),
           ListTile(
-            title: Text('$scanned passages · $skipped editions skipped'),
+            title: Text(tr('{0} passages · {1} editions skipped', [scanned, skipped])),
             subtitle: Text(
               running
                   ? current
-                  : 'Up to 60 suggestions. Shared wording or ideas may be coincidental.',
+                  : tr('Up to 60 suggestions. Shared wording or ideas may be coincidental.'),
             ),
             trailing: running
                 ? TextButton(
@@ -84,16 +86,16 @@ class _EchoSearchState extends State<_EchoSearch> {
                   )
                 : null,
           ),
-          if (!running && hits.isEmpty) const Text('No matches in the passages scanned.'),
+          if (!running && hits.isEmpty) Text(tr('No matches in the passages scanned.')),
           Expanded(
             child: ListView.builder(
               itemCount: hits.length,
               itemBuilder: (_, i) {
                 final hit = hits[i];
                 final kind = switch (hit.kind) {
-                  EchoKind.wording => 'Shared wording',
-                  EchoKind.paraphrase => 'Possible paraphrase',
-                  EchoKind.theme => 'Shared concepts',
+                  EchoKind.wording => tr('Shared wording'),
+                  EchoKind.paraphrase => tr('Possible paraphrase'),
+                  EchoKind.theme => tr('Shared concepts'),
                 };
                 return ListTile(
                   title: Text('$kind · ${labels[hit.edition] ?? hit.edition} · ${hit.ref}'),
@@ -127,7 +129,7 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
   final hits = <({String id, String title, String ref, String preview, String model, int rank})>[];
   bool running = true;
   int skipped = 0;
-  String status = 'Checking local meaning indexes…';
+  String status = tr('Checking local meaning indexes…');
 
   @override
   void initState() {
@@ -162,8 +164,9 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
     if (sources.isEmpty) {
       setState(() {
         running = false;
-        status =
-            'No usable vector for this passage. Prepare this text for multilingual meaning search.';
+        status = tr(
+          'No usable vector for this passage. Prepare this text for multilingual meaning search.',
+        );
       });
       return;
     }
@@ -211,28 +214,33 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
       setState(() {
         running = false;
         status = hits.isEmpty
-            ? 'No matches. Prepare another language with the same multilingual model.'
-            : 'Search complete';
+            ? tr('No matches. Prepare another language with the same multilingual model.')
+            : tr('Search complete');
       });
     }
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text('Across languages · ${widget.source.refs[widget.passage]}')),
+    appBar: AppBar(
+      title: Text('${tr('Across languages')} · ${widget.source.refs[widget.passage]}'),
+    ),
     body: Column(
       children: [
         if (running) const LinearProgressIndicator(),
         ListTile(
           title: Text(status),
           subtitle: Text(
-            'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
+            tr(
+              'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: {0}',
+              [skipped],
+            ),
           ),
           trailing: running
               ? TextButton(
                   onPressed: () => setState(() {
                     running = false;
-                    status = 'Stopped';
+                    status = tr('Stopped');
                   }),
                   child: Text(tr('Stop')),
                 )

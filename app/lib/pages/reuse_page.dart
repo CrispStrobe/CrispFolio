@@ -314,7 +314,7 @@ class _ReusePageState extends State<ReusePage> {
           maxSourceDfRatio: recipe.tesseraeMaxSourceDfRatio,
         );
     unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile.toJson()))));
-    shelf.notices.say('Copied Tesserae anchor profile');
+    shelf.notices.say(tr('Copied Tesserae anchor profile'));
   }
 
   Future<void> _scan(Shelf shelf) async {
@@ -621,7 +621,7 @@ class _ReusePageState extends State<ReusePage> {
                         _scannedPacks.values.map((p) => p.info.language).toSet().length == 1)
                       OutlinedButton(
                         onPressed: () => _copyAnchorProfile(shelf),
-                        child: const Text('Copy anchor profile'),
+                        child: Text(tr('Copy anchor profile')),
                       ),
                     OutlinedButton(
                       onPressed: () {
@@ -633,9 +633,9 @@ class _ReusePageState extends State<ReusePage> {
                           },
                         };
                         unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(receipt))));
-                        shelf.notices.say('Copied reuse methods receipt');
+                        shelf.notices.say(tr('Copied reuse methods receipt'));
                       },
-                      child: const Text('Copy methods receipt'),
+                      child: Text(tr('Copy methods receipt')),
                     ),
                     if (_missingVectorIndexes.isNotEmpty)
                       Text('Missing vector indexes: ${_missingVectorIndexes.join(', ')}'),
@@ -745,12 +745,12 @@ class _ReusePageState extends State<ReusePage> {
                     if (_mode == ReuseMode.tesserae) ...[
                       TextButton(
                         onPressed: _working ? null : () => unawaited(_pasteAnchorProfile(shelf)),
-                        child: const Text('Paste anchor profile'),
+                        child: Text(tr('Paste anchor profile')),
                       ),
                       if (_anchorProfile != null)
                         TextButton(
                           onPressed: _working ? null : () => setState(() => _anchorProfile = null),
-                          child: const Text('Clear anchor profile'),
+                          child: Text(tr('Clear anchor profile')),
                         ),
                     ],
                     const SizedBox(width: 8),

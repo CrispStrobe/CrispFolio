@@ -2120,7 +2120,7 @@ class _ReaderState extends State<_Reader> {
           if (_pack.passageCount > 0)
             (
               Icons.compare_arrows,
-              'Possible parallels',
+              tr('Possible parallels'),
               () {
                 final search = _EchoSearch(shelf, _pack, controller.current.value);
                 unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
@@ -2129,7 +2129,7 @@ class _ReaderState extends State<_Reader> {
           if (_pack.passageCount > 0)
             (
               Icons.translate,
-              'Across languages',
+              tr('Across languages'),
               () {
                 final search = _AcrossLanguages(shelf, _pack, controller.current.value);
                 unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
@@ -2139,7 +2139,8 @@ class _ReaderState extends State<_Reader> {
             (
               Icons.history_edu,
               tr('Cited by'),
-              () => unawaited(_showSharedCitations(context, shelf, _pack, controller.current.value)),
+              () =>
+                  unawaited(_showSharedCitations(context, shelf, _pack, controller.current.value)),
             ),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
         ],

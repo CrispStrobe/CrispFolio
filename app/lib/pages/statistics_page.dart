@@ -2478,7 +2478,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       _topicStopsController.text = expanded.join(', ');
                       update(() => defaults = false);
                     },
-                    child: const Text('Use expanded language preset (editable)'),
+                    child: Text(tr('Use expanded language preset (editable)')),
                   ),
               ],
             ),
@@ -2593,16 +2593,16 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   onPressed: _topicsLoading
                       ? null
                       : () => unawaited(_pasteTopicProfile(shelf, others)),
-                  child: const Text('Paste vocabulary profile'),
+                  child: Text(tr('Paste vocabulary profile')),
                 ),
                 if (res?.preprocessing['vocabulary_profile']
                     case final Map<String, Object?> profile)
                   TextButton(
                     onPressed: () {
                       unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile))));
-                      shelf.notices.say('Copied topic vocabulary profile');
+                      shelf.notices.say(tr('Copied topic vocabulary profile'));
                     },
-                    child: const Text('Copy vocabulary profile'),
+                    child: Text(tr('Copy vocabulary profile')),
                   ),
                 if (_topicVocabularyProfile != null)
                   TextButton(
@@ -2610,7 +2610,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       setState(() => _topicVocabularyProfile = null);
                       unawaited(_computeTopics(shelf, others));
                     },
-                    child: const Text('Clear imported profile'),
+                    child: Text(tr('Clear imported profile')),
                   ),
               ],
             ),

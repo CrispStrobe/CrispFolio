@@ -15,13 +15,11 @@ void main() {
   test('overlapping ranges keep one link per source passage, excluding the current one', () {
     final first = edge('a', '2', 'JHN.1.1');
     final other = edge('b', '1', 'JHN.1.2');
-    final links = distinctCitingPassages([
-      edge('a', '1', 'JHN.1.1'),
-      first,
-      edge('a', '2', 'JHN.1.2'),
-      other,
-      other,
-    ], 'a', '1');
+    final links = distinctCitingPassages(
+      [edge('a', '1', 'JHN.1.1'), first, edge('a', '2', 'JHN.1.2'), other, other],
+      'a',
+      '1',
+    );
     expect(links, [first, other]);
   });
 

@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Expected Tesserae anchor profile JSON': 'Profil d’ancrage Tesserae attendu au format JSON',
+  'Expected topic vocabulary profile JSON': 'Profil de vocabulaire attendu au format JSON',
+  'Expected profile JSON object': 'Profil attendu sous forme d’objet JSON',
+  '{0} lacks the requested lemma layer': 'La couche de lemmes demandée manque dans {0}',
+  '{0} lacks the requested POS layer': 'La couche grammaticale demandée manque dans {0}',
+  'anchor_profile requires mode=tesserae': 'anchor_profile exige mode=tesserae',
   'Incomplete Quran chapter list': 'La liste des sourates est incomplète.',
   'Unexpected Quran numbering at sura {0}': 'Numérotation inattendue à la sourate {0}.',
   'Missing or misplaced ayah {0}.{1}': 'Le verset {0}.{1} est absent ou mal placé.',

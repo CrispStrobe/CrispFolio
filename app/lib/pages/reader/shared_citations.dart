@@ -60,7 +60,9 @@ Future<void> _showSharedCitations(
               else if (!snapshot.hasData)
                 const LinearProgressIndicator()
               else if (edges.isEmpty && previews.isEmpty)
-                Text(tr('No citations found between this text and the other texts in your library.')),
+                Text(
+                  tr('No citations found between this text and the other texts in your library.'),
+                ),
             ];
             return ListView.builder(
               itemCount: fixed.length + edges.length,
