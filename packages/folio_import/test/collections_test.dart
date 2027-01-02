@@ -378,20 +378,24 @@ void main() {
     await expectLater(entry.build(corrupt.call), throwsFormatException);
   });
 
-  test('private Quran files are checked and stay outside corpus downloads', () {
-    for (final id in [
-      'quran',
-      'bubenheim',
-      'quran-uthmani',
-      'quran-simple-clean',
-      'quran-uthmani-min',
-      'quran-de-rwwad',
-      'quran-de-aburida',
-      'quran-fr-hameedullah',
-    ]) {
+  test('private Quran files are checked and stay outside corpus downloads', () async {
+    final private = quranEditions.where((e) => !e.info().licence.openCorpus);
+    expect(private, hasLength(22));
+    expect(
+      private.map((e) => e.info().language),
+      containsAll(['de', 'fr', 'es', 'fa', 'tr', 'zh', 'pt', 'ur', 'hi', 'id']),
+    );
+    for (final entry in private) {
+      final info = entry.info(), id = info.id;
+      if (info.licence.id == 'LicenseRef-QuranEnc') {
+        expect(info.attribution, contains('version'));
+        expect(info.translator, isNotEmpty);
+      }
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));
       expect(catalogue.singleWhere((e) => e.info().id == id).info().licence.openCorpus, isFalse);
       expect(() => importLocalQuran(id, utf8.encode('[]')), throwsFormatException);
+      final corrupt = Files({localQuranSource(id)!.path: 'corrupted'});
+      await expectLater(entry.build(corrupt.call), throwsFormatException);
     }
     expect(localQuranSource('pickthall'), isNull);
   });

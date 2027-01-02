@@ -62,6 +62,7 @@ import '../parts/mark_note.dart';
 import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
+import '../parts/quick_translation.dart';
 import '../parts/token_reveal.dart';
 import '../parts/quran_audio.dart';
 import '../parts/read_aloud.dart';

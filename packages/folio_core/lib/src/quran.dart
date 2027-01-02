@@ -295,7 +295,7 @@ typedef AyahSpan = ({int sura, int first, int last});
 final _span = RegExp(r'^([1-9]\d{0,2})[:.]([1-9]\d{0,2})(?:[-–]([1-9]\d{0,2}))?$');
 
 AyahSpan? ayahSpan(String ref) {
-  final m = _span.firstMatch(ref.trim());
+  final m = _span.firstMatch(quranDigits(ref).trim());
   if (m == null) return null;
   final s = int.parse(m[1]!), a = int.parse(m[2]!), b = int.parse(m[3] ?? m[2]!);
   if (s > suras.length || b < a || b > suras[s - 1].verses) return null;

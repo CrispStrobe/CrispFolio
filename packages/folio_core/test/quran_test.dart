@@ -54,6 +54,9 @@ void main() {
     final p = Pack.open(b.build());
     expect(p.resolve('Al-Baqara 3'), [0]);
     expect(p.resolve('2:4'), [0, 1]);
+    expect(p.resolve('البقرة ٤'), [0, 1]);
+    expect(p.resolve('۲:۴'), [0, 1]);
+    expect(verseKeys('٢.٤-٥'), ['2.4', '2.5']);
     expect(p.resolve('2.2-5'), [0, 1]);
     expect(p.resolve('2.6'), isEmpty);
     expect(p.resolve('2.7'), [2]);

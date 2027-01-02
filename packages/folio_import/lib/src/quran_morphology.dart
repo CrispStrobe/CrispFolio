@@ -42,7 +42,7 @@ Map<String, String> _layers(String tag, String features, String Function(String)
       _ => 'ptcl',
     },
   };
-  final morph = <String>[];
+  final morph = <String>[if (tag == 'DEM') 'PronType=Dem', if (tag == 'REL') 'PronType=Rel'];
   for (final field in fields.skip(1)) {
     if (field.startsWith('LEM:') || field.startsWith('ROOT:')) {
       layers[field.startsWith('LEM:') ? 'lemma' : 'root'] = arabic(
@@ -60,6 +60,9 @@ Map<String, String> _layers(String tag, String features, String Function(String)
       'ACT' => 'Voice=Act',
       'PASS' => 'Voice=Pass',
       'PCPL' => 'VerbForm=Part',
+      'VN' => 'VerbForm=Vnoun',
+      'DEF' => 'Definite=Def',
+      'MOOD:IND' => 'Mood=Ind',
       'INDEF' => 'Definite=Ind',
       'MOOD:SUBJ' => 'Mood=Sub',
       'MOOD:JUS' => 'Mood=Jus',

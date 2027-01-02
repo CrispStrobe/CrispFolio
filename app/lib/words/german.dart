@@ -771,6 +771,8 @@ const german = {
   "Suffix": "Suffix",
   "Unwritten suffix": "Nicht ausgeschriebenes Suffix",
   "Import Quran morphology": "Koranmorphologie importieren",
+  "Quranic Arabic Corpus · Syntax of {0}": "Quranic Arabic Corpus · Syntax von {0}",
+  "Quranic Arabic Corpus · Word {0}": "Quranic Arabic Corpus · Wort {0}",
   "Choose the original morphology 0.4 file with both source notices. It opens as a separate Arabic edition for private study.": "Die Originaldatei der Morphologie 0.4 mit beiden Quellenhinweisen wählen. Sie wird als eigene arabische Ausgabe zum persönlichen Studium geöffnet.",
   "Personal notes": "Eigene Notizen",
   "Exact spelling · {0}": "Genaue Schreibweise · {0}",

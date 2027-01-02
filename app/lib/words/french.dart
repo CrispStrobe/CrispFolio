@@ -766,6 +766,8 @@ const french = {
   "Suffix": "Suffixe",
   "Unwritten suffix": "Suffixe non écrit",
   "Import Quran morphology": "Importer la morphologie coranique",
+  "Quranic Arabic Corpus · Syntax of {0}": "Quranic Arabic Corpus · Syntaxe de {0}",
+  "Quranic Arabic Corpus · Word {0}": "Quranic Arabic Corpus · Mot {0}",
   "Choose the original morphology 0.4 file with both source notices. It opens as a separate Arabic edition for private study.": "Choisissez le fichier original de morphologie 0.4 avec les deux mentions de source. Il s’ouvre comme édition arabe distincte pour un usage personnel.",
   "Personal notes": "Notes personnelles",
   "Exact spelling · {0}": "Graphie exacte · {0}",

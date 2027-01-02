@@ -62,7 +62,7 @@ void main() {
     final shelf = await shelfWith([quran()]);
     await show(tester, shelf, desktop, route: '/read/quran/2.255');
     Future<void> checkSearch() async {
-      await tapVisible(tester, find.text('Find editions (17)'));
+      await tapVisible(tester, find.text('Find editions (${quranEditions.length - 1})'));
       final dialog = find.byType(AlertDialog);
       await tester.enterText(
         find.descendant(of: dialog, matching: find.byType(TextField)),
@@ -111,6 +111,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Words offers morphology for the current ayah without selecting a word', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([quran(translation: true)]);
+    await show(tester, shelf, desktop, route: '/read/quran-en/2.255');
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await selectStudyTask(tester, 'Words');
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Import Quran morphology'));
+    final page = tester.widget<ImportPage>(find.byType(ImportPage));
+    expect(page.ayah, '2.255');
+    expect(page.parallel, 'quran-en');
   });
 
   testWidgets('translation offers local morphology for the current ayah on a phone', (
