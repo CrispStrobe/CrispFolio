@@ -34,6 +34,18 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
   - From `packages/folio_core`, run `dart tool/benchmark_gospel_parallels.dart /path/to/en_kjv.json` with [KJV JSON](https://github.com/thiagobodruk/bible/blob/master/json/en_kjv.json), SHA-256 `f627b3c24a617013a4514ab24b6dd1bb305b09af237994c018f74cb9c7e71f41`. The [benchmark](packages/folio_core/tool/benchmark_gospel_parallels.dart) searches 1,151 Luke verses per Matthew probe with concept matching off. Use `--train` for the first ten only.
   - Baseline → revised retrieval of the selected target was 4/10 → 8/10 for tuning and 8/10 → 9/10 for the second group. Additional hits were Luke 6:28 (continuation of 6:27) and 16:17 (similar wording, different claim). Misses were Matthew 5:39, 7:1 and 7:12. These selected English pairs do not estimate general precision or cross-language performance.
   - 37 core tests passed across citations, historical dictionaries, quotation candidates and passage echoes. Targeted Dart analysis passed. Repeat the Flutter checks with the new matcher before release.
+- [x] **CA-08 multilingual lexical retrieval.** The [matcher](packages/folio_core/lib/src/passage_echoes.dart) now checks ten-word runs as well as six-word windows. This catches Matthew 24:35 in Greek even when shorter windows have too few distinct long words. Short candidates now use common-word exclusions for German, French, Greek and Latin as well as English. The reader ranks ten-word matches above six-word matches. Dictionary quotes use the same wording check.
+  - Run the [benchmark](packages/folio_core/tool/benchmark_gospel_parallels.dart) from packages/folio_core with `dart tool/benchmark_gospel_parallels.dart /path/to/grc_grctr.json --lang=grc`. Use the filenames below from [thiagobodruk/bible](https://github.com/thiagobodruk/bible/tree/master/json) and the indicated language codes. No translation files are bundled. Each row searches the same 20 Matthew references against 1,151 verses in Luke within one edition. Concepts are disabled. The baseline is 97cb4abb. These related probes measure retrieval on selected loci, not cross-language matching or general precision.
+
+  | File | Language | Expected hits before → after | Other hits before → after |
+  | --- | --- | --- | --- |
+  | en_kjv.json | en | 17 → 17 | 2 → 2 |
+  | de_sch1951.json | de | 14 → 14 | 0 → 1 |
+  | fr_apee.json | fr | 15 → 15 | 2 → 2 |
+  | grc_grctr.json | grc | 9 → 14 | 1 → 1 |
+  | la_vulg.json | la | 13 → 14 | 0 → 0 |
+
+  The additional German hit (Luke 16:17 for Matthew 24:35) shares wording about heaven and earth but differs in meaning. All 40 targeted core tests passed, including [multilingual cases](packages/folio_core/test/passage_echoes_test.dart). Targeted analysis passed. Skipping impossible phrase starts preserved all five result lists. The Flutter reader was not retested in this pass.
 - [ ] **CA-08 validation and performance.** Three Athanasius probes against 612 sampled paragraphs yielded 75/87/28 thematic candidates before tightening coverage and 2/11/8 after. No wording or paraphrase hits for those probes. Review matched and missed pairs blind across languages, including genuine paraphrases and recurring formulas. Measure precision at 10 and recall. Profile full shelves on web and mobile before automatic scanning. Consider a persistent index, semantic vector retrieval, language-specific stop lists and preview centering. Verify cancellation during large pack opens, translate labels and check the 60-result cap for category starvation.
 
 ### First steps in the reader
