@@ -1,0 +1,150 @@
+{
+  "scansExamined": 246,
+  "originalCandidates": 54,
+  "additionalCandidates": [
+    {
+      "scan": 6,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00006/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00006-000-running-head",
+      "bbox": [
+        218,
+        90,
+        1361,
+        175
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00006-006-running-head",
+      "status": "running-head",
+      "beforeSourceRef": "6.1",
+      "imageSha256": "1bff9cf7a87454fc27e9c059975e919fe45c2b134e90773fd5a80a15085a6877"
+    },
+    {
+      "scan": 18,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00018/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00018-003-running-head",
+      "bbox": [
+        223,
+        159,
+        1405,
+        199
+      ],
+      "text": "veſtrum:id eſt ambulate in viis eius, & addiſcite mores ipſius: quoniā natura rei deciſæ ſequit̉",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00018-004-running-head",
+      "status": "body",
+      "beforeSourceRef": "18.1",
+      "imageSha256": "66ae73a337b09c579f493df13c36b69a74c0d9d07ef6a4625d25bcdf48bc64f6"
+    },
+    {
+      "scan": 81,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00081-003-running-head",
+      "bbox": [
+        159,
+        147,
+        1339,
+        190
+      ],
+      "text": "in nouitate mundi: ſed intendo modo adunare ꝓpoſitiones neceſſarias in iſtis tribus quęſtio",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00081-004-running-head",
+      "status": "body",
+      "beforeSourceRef": "81.1",
+      "imageSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518"
+    },
+    {
+      "scan": 146,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00146/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00146-000-running-head",
+      "bbox": [
+        211,
+        91,
+        1391,
+        177
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00146-001-running-head",
+      "status": "running-head",
+      "beforeSourceRef": "146.1",
+      "imageSha256": "76fd75b4d8eb1381169ff2aee440b8b1b40ed56b5530fad775e25371f07e0a85"
+    },
+    {
+      "scan": 148,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00148/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00148-000-running-head",
+      "bbox": [
+        229,
+        65,
+        1390,
+        150
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00148-001-running-head",
+      "status": "running-head",
+      "beforeSourceRef": "148.1",
+      "imageSha256": "00b9cb8b5ca1da42497e928f4af4dd38b3db441bc71b9c29dbd8a7326166276e"
+    },
+    {
+      "scan": 198,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00198/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00198-000-running-head",
+      "bbox": [
+        251,
+        61,
+        1401,
+        151
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00198-001-running-head",
+      "status": "running-head",
+      "beforeSourceRef": "198.1",
+      "imageSha256": "3732fae83f4b02d70723d1bf59bb45f6c8740d9a1b5f6fe7d06289dacfaecb22"
+    },
+    {
+      "scan": 230,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00230-004-running-head",
+      "bbox": [
+        326,
+        176,
+        1169,
+        212
+      ],
+      "text": "Vt additaretur holocauſtum in feſto tabernaculorum. Nume.",
+      "priorRegion": "other",
+      "depth": 2,
+      "belowLine": "bsb10140241-00230-006-running-head",
+      "status": "numbered-list",
+      "beforeSourceRef": "230.1",
+      "imageSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b"
+    },
+    {
+      "scan": 230,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00230-003-running-head",
+      "bbox": [
+        327,
+        138,
+        1329,
+        182
+      ],
+      "text": "Vt in prędicta die faceret ſacerdos maior totum ſeruitium ſicut ſcriptum eſt.",
+      "priorRegion": "other",
+      "depth": 3,
+      "belowLine": "bsb10140241-00230-004-running-head",
+      "status": "numbered-list",
+      "beforeSourceRef": "230.1",
+      "imageSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b"
+    }
+  ]
+}

@@ -88,7 +88,9 @@ import 'eiw_witness_page.dart';
 import 'reception_workbench_page.dart' deferred as reception_workbench_page;
 import 'family_page.dart' deferred as family_page;
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
-import 'patristic_links.dart';
+import 'patristic_links_vm.dart'
+    if (dart.library.js_interop) 'patristic_links_web.dart'
+    as patristic_links;
 import 'proofread_page.dart' deferred as proofread_page;
 import 'reader/controller.dart';
 import 'reading_plan_dialog.dart';

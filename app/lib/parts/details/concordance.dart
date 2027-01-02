@@ -10,6 +10,8 @@ class _Concordance extends StatefulWidget {
     this.token,
     this.parallel, {
     this.arabic,
+    this.arabicReadings = const {},
+    this.meaning,
     this.sameParse,
     this.candidates,
     this.multipleLemmas = false,
@@ -18,6 +20,8 @@ class _Concordance extends StatefulWidget {
   final WordStudy? candidates;
   final bool multipleLemmas;
   final ({ArabicKey key, bool camel, String label, bool estimated, List<StudySample> hits})? arabic;
+  final Map<int, List<Json>> arabicReadings;
+  final String? Function(int)? meaning;
   final Pack pack;
   final String target;
   final bool byForm;
@@ -36,6 +40,9 @@ class _ConcordanceState extends State<_Concordance> {
   late final anchor = samples.where((h) => h.token == widget.token).firstOrNull;
   bool ranked = true, form = false, morph = false;
   String? section;
+  ArabicHeadword? branch;
+  late final branches = arabicFamilyBranches(widget.arabicReadings);
+  Map<String, int> grammar = const {};
   late final sections = _counts();
 
   Map<String, int> _counts() {
@@ -55,12 +62,53 @@ class _ConcordanceState extends State<_Concordance> {
   }
 
   late List<StudySample> hits = _filtered();
-  List<StudySample> _filtered() => concordance(
-    samples,
-    anchor: ranked ? anchor : null,
-    section: section,
-    form: form ? anchor!.form : null,
-    morph: morph ? anchor!.morph : null,
+  List<StudySample> _filtered() {
+    final members = branches[branch];
+    final result = concordance(
+      members == null ? samples : samples.where((h) => members.contains(h.token)),
+      anchor: ranked ? anchor : null,
+      section: section,
+      form: form ? anchor!.form : null,
+      morph: morph ? anchor!.morph : null,
+    );
+    if (widget.arabicReadings.isNotEmpty) {
+      grammar = arabicFamilyGrammar(
+        result.map((h) => widget.arabicReadings[h.token]!),
+        headword: branch,
+      );
+    }
+    return result;
+  }
+
+  Widget _family(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (branches.isNotEmpty)
+        ChoiceMenu<ArabicHeadword?>(
+          label: tr('Possible headwords'),
+          value: branch,
+          options: [
+            (null, '${tr('Possible headwords')} · ${grouped(branches.length)}'),
+            for (final e in branches.entries)
+              (
+                e.key,
+                '${e.key.lemma} · ${trGrammar(explainWordClass(e.key.pos))} · ${grouped(e.value.length)}',
+              ),
+          ],
+          onChanged: (key) => setState(() {
+            branch = key;
+            hits = _filtered();
+          }),
+        ),
+      if (grammar.isNotEmpty)
+        Text(grammar.entries.map((e) => '${trGrammar(e.key)} (${grouped(e.value)})').join(' · ')),
+      Text(
+        tr(
+          'Headword totals can overlap. Grammar counts only features shared by all matching readings of each word in the filtered passages.',
+        ),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
   );
 
   Widget _filter(String label, bool value, ValueChanged<bool> change) => FilterChip(
@@ -104,6 +152,7 @@ class _ConcordanceState extends State<_Concordance> {
             'filters': {
               if (widget.candidates != null) 'multipleLemmas': widget.multipleLemmas,
               if (section != null) 'section': section,
+              if (branch case final key?) ...{'lemma': key.lemma, 'pos': key.pos},
               if (form) 'form': anchor!.form,
               if (morph) 'morph': anchor!.morph,
             },
@@ -151,7 +200,7 @@ class _ConcordanceState extends State<_Concordance> {
       ),
       body: SafeArea(
         child: ListView.builder(
-          key: ValueKey((ranked, section, form, morph)),
+          key: ValueKey((ranked, section, form, morph, branch)),
           padding: const EdgeInsets.all(16),
           itemCount: hits.length + 1,
           itemBuilder: (context, i) {
@@ -191,6 +240,7 @@ class _ConcordanceState extends State<_Concordance> {
                   Text(
                     tr('{0} of {1} occurrences', [grouped(hits.length), grouped(samples.length)]),
                   ),
+                  if (widget.arabicReadings.isNotEmpty) _family(context),
                   if (anchor case final a?)
                     Wrap(
                       spacing: 8,
@@ -273,6 +323,7 @@ class _ConcordanceState extends State<_Concordance> {
                     textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                     style: readingStyle(context, pack.info.language, 19),
                   ),
+                  if (widget.meaning?.call(t) case final meaning?) Text(meaning),
                   if (widget.parallel(t) case final line?)
                     Text(line, textDirection: directionOf(line)),
                 ],

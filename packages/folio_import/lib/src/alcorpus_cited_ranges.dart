@@ -1,7 +1,21 @@
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
-import 'alcorpus_cited_data.g.dart';
+import 'alcorpus_cited_data_vm.dart'
+    if (dart.library.js_interop) 'alcorpus_cited_data_web.dart'
+    as cited_data;
+
+const _alcorpusSource = 'https://doi.org/10.5281/zenodo.21065898';
+
+/// Whether [info] can participate in ALCorpus cited-range lookups.
+bool isAlcorpusCitedPack(PackInfo info) =>
+    !storeBuild && info.source == _alcorpusSource && info.licence.id == 'CC-BY-SA-4.0';
+
+/// Whether the ALCorpus cited-range data tables are loaded (always `true` on VM).
+bool get alcorpusCitedDataLoaded => cited_data.alcorpusCitedDataLoaded;
+
+/// Ensures the deferred ALCorpus cited-range tables are loaded on web builds.
+Future<void> ensureAlcorpusCitedDataLoaded() => cited_data.ensureAlcorpusCitedDataLoaded();
 
 /// A source-cited editorial interval, not a word alignment. The source
 /// excerpt is clipped to the selected passage; the target is the complete
@@ -19,9 +33,9 @@ typedef CitedCounterpartRange = ({
 final _fingerprints = Expando<String>('ALCorpus cited range fingerprint');
 
 bool _verified(Pack pack) {
-  final pin = citedRangePacks[pack.info.id];
+  final pin = cited_data.citedRangePacksData[pack.info.id];
   if (pin == null ||
-      pack.info.source != 'https://doi.org/10.5281/zenodo.21065898' ||
+      pack.info.source != _alcorpusSource ||
       pack.info.licence.id != 'CC-BY-SA-4.0' ||
       !pack.info.id.endsWith('.${pack.info.language}') ||
       pack.info.revision != pin.$2 ||
@@ -38,7 +52,7 @@ List<String> citedCounterpartEditions(Pack pack) {
   if (storeBuild || !_verified(pack)) return const [];
   final id = pack.info.id;
   return [
-    for (final (source, target) in citedRangePairs.keys)
+    for (final (source, target) in cited_data.citedRangePairsData.keys)
       if (source == id) target else if (target == id) source,
   ];
 }
@@ -61,8 +75,9 @@ List<CitedCounterpartRange> citedCounterpartRanges(
   }
   final from = source.start(passage), to = source.end(passage);
   if (from >= to || token != null && (token < from || token >= to)) return const [];
-  final forward = citedRangePairs[(source.info.id, target.info.id)];
-  final candidates = forward ?? citedRangePairs[(target.info.id, source.info.id)];
+  final pairs = cited_data.citedRangePairsData;
+  final forward = pairs[(source.info.id, target.info.id)];
+  final candidates = forward ?? pairs[(target.info.id, source.info.id)];
   if (candidates == null) return const [];
   final result = <CitedCounterpartRange>[];
   // Verified ranges are sorted and disjoint in BOTH editions. Binary search

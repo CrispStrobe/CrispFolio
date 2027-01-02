@@ -224,14 +224,17 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   if (layer == null) throw UserError('The Arabic readings could not be downloaded');
   final existing = pack.layer('camelCandidates');
   final rankings = analyzed.layer(classicalLayer);
-  if (existing != null && (rankings == null || pack.hasLayer(classicalLayer))) return original;
+  final previous = pack.layer(classicalLayer);
+  if (existing != null && rankings == null) return original;
   if (pack.info.id != analyzed.info.id ||
       pack.tokenCount != analyzed.tokenCount ||
       pack.passageCount != analyzed.passageCount ||
-      Iterable<int>.generate(pack.passageCount)
-          .any((p) => pack.refs[p] != analyzed.refs[p] || pack.start(p) != analyzed.start(p)) ||
-      Iterable<int>.generate(pack.tokenCount)
-          .any((t) => pack.layer('text')!.value(t) != analyzed.layer('text')!.value(t))) {
+      Iterable<int>.generate(
+        pack.passageCount,
+      ).any((p) => pack.refs[p] != analyzed.refs[p] || pack.start(p) != analyzed.start(p)) ||
+      Iterable<int>.generate(
+        pack.tokenCount,
+      ).any((t) => pack.layer('text')!.value(t) != analyzed.layer('text')!.value(t))) {
     throw UserError('The readings belong to a different edition');
   }
   final info = pack.info.withNotes({...pack.info.notes, ...analyzed.info.notes}.toList());
@@ -239,6 +242,16 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   if (existing == null) builder.copyArabicReadings(analyzed);
   if (rankings != null) {
     final values = List.generate(pack.tokenCount, rankings.value);
+    if (previous != null) {
+      // Only upgrade existing rankings with the new context-bound layer.
+      var changed = false;
+      for (var i = 0; i < values.length; i++) {
+        final old = previous.value(i);
+        if (!values[i].contains('"ichkil:')) values[i] = old;
+        if (values[i] != old) changed = true;
+      }
+      if (!changed) return original;
+    }
     // Suggestions contain indices into the original candidate order. Leave
     // locally enriched candidates alone and never attach unrelated indices.
     if (existing != null) {

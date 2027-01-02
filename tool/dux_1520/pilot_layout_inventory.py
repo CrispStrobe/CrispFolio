@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory first-body-line layout candidates without modifying a witness."""
+"""Inventory layout omissions above packed body lines."""
 
 import argparse
 from collections import Counter
@@ -13,7 +13,7 @@ from pilot import layout_candidates, pack_anchors, read, write
 JUDGMENTS = {"body", "running-head", "chapter-heading", "numbered-list"}
 
 
-def inventory(source, review):
+def inventory(source, review, *, consecutive=False):
     reviewed = {row["id"]: row for row in review}
     if len(reviewed) != len(review):
         raise ValueError("Duplicate image-review line IDs")
@@ -29,7 +29,7 @@ def inventory(source, review):
             raise ValueError(f"Duplicate source scan {scan}")
         pages.add(scan)
         digest.update(sha256(data).digest())
-        for candidate in layout_candidates(page):
+        for candidate in layout_candidates(page, consecutive=consecutive):
             info = {
                 "scan": scan,
                 "source": page["source_url"],
@@ -70,8 +70,17 @@ def main():
     parser.add_argument(
         "--v2", type=Path, help="Boundary map verifying the pack digest"
     )
+    parser.add_argument(
+        "--consecutive",
+        action="store_true",
+        help="Follow chains above the first body line",
+    )
     args = parser.parse_args()
-    result = inventory(args.source, read(args.review) if args.review else [])
+    result = inventory(
+        args.source,
+        read(args.review) if args.review else [],
+        consecutive=args.consecutive,
+    )
     if bool(args.pack) != bool(args.v2):
         parser.error("--pack and --v2 must be supplied together")
     if args.pack:

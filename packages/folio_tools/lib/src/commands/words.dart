@@ -1113,6 +1113,7 @@ int _constructIndex(String source, List<Json> forms, Json top) {
     });
   }
   final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
+  final reviewed = !modern && chosen == null ? _reviewedReading(pack, token, candidates) : -1;
   final suggestion = !modern && chosen == null && live != null
       ? _cachedClassical(pack, token, candidates, live)
       : -1;
@@ -1121,6 +1122,8 @@ int _constructIndex(String source, List<Json> forms, Json top) {
       : -1;
   final selected = chosen != null
       ? candidates.indexWhere((c) => sameArabicReading(c['diac'], chosen))
+      : reviewed >= 0
+      ? reviewed
       : suggestion >= 0
       ? suggestion
       : cached >= 0

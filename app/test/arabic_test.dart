@@ -124,7 +124,7 @@ void main() {
     final parallel = ImportResult(
       PackBuilder(info('prophecy-en', 'en', 'plain'))
         ..passage('1.1')
-        ..token('Prophethood', after: ' ')
+        ..token('Prophethood', after: ' ', layers: {linkLayer('prophecy'): '1?'})
         ..token('is', after: ' ')
         ..token('true', after: '.'),
     );
@@ -162,6 +162,7 @@ void main() {
     Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);
     expect(inDialog(find.text('1 occurrence in this text')), findsOneWidget);
     expect(inDialog(find.text('Prophethood is true.')), findsOneWidget);
+    expect(inDialog(find.text('Aligned words · Prophethood ?')), findsOneWidget);
     expect(inDialog(find.text('ن ب أ')), findsOneWidget);
     expect(inDialog(find.text('ن ب و')), findsOneWidget);
     final entries = inDialog(find.text('Dictionary articles'));

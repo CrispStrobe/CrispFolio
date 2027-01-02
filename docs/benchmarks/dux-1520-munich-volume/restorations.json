@@ -1,0 +1,756 @@
+{
+  "sourceEdition": "maimonides-dux-1520-munich",
+  "sourcePackSha256": "5298c935a44b3e3b82e7867b6ec15767f215b62b397bc9febc50debf71c2165a",
+  "restorations": [
+    {
+      "scan": 4,
+      "ref": "4.0",
+      "beforeSourceRef": "4.1",
+      "sourceLine": "bsb10140241-00004-005-running-head",
+      "bbox": "546,216,846,57",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00004/full/,2400/0/default.jpg",
+      "cropSha256": "192233ed2ea9bb8b25d7134f58c53bcd43b6b27ba8c83bd3f5a0c643955db51b",
+      "text": "REcentiores hebręi Stephane præſul humaniſſime duos in",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The decorated initial is R. The following E is capital in the print.",
+      "oldNoteLines": [
+        "Ecentiores hebręi Stephane præ ſul humaniſſime duos in"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 6,
+      "ref": "6.0",
+      "beforeSourceRef": "6.1",
+      "sourceLine": "bsb10140241-00006-006-running-head",
+      "bbox": "62,155,1313,71",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00006/full/,2400/0/default.jpg",
+      "cropSha256": "1bff9cf7a87454fc27e9c059975e919fe45c2b134e90773fd5a80a15085a6877",
+      "text": "vel ambiguorum:& remanſit in magna ambiguitate & corde dubio:& ignorat,vtrum ſequa¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. Handwritten marginalia falls within the OCR bbox. The printed prose ends with a division mark after ſequa.",
+      "oldNoteLines": [
+        "\" ne ſ vel ambiguorum: & remanſit in magna ambiguitate & corde dubio:& ignorat, vtrum ſequa"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 17,
+      "ref": "17.0",
+      "beforeSourceRef": "17.1",
+      "sourceLine": "bsb10140241-00017-002-running-head",
+      "bbox": "167,165,1178,41",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00017/full/,2400/0/default.jpg",
+      "cropSha256": "627e693dfda1df165e6fca9f7f943f595fbcfa99b93cd314bce83d3aad8acc03",
+      "text": "ſecundum ſubſtantiam neqꝫ alio modo.neqꝫ mutatur eius compoſitio ad aliud extra ſe: quia",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. Both neqꝫ forms carry the attached abbreviation sign.",
+      "oldNoteLines": [
+        "ſecundum ſubſtantiam neq alio modo. neq mutatur eius compoſitio ad aliud extra ſe: quia"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 18,
+      "ref": "18.00",
+      "beforeSourceRef": "18.1",
+      "sourceLine": "bsb10140241-00018-003-running-head",
+      "bbox": "223,159,1182,40",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00018/full/,2400/0/default.jpg",
+      "cropSha256": "66ae73a337b09c579f493df13c36b69a74c0d9d07ef6a4625d25bcdf48bc64f6",
+      "text": "veſtrum:id eſt ambulate in viis eius,& addiſcite mores ipſius:quoniā natura rei deciſæ ſequit̕",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. First prose line immediately below the running head, preceding neceſſario. An attached hook on the final t is retained as t̕.",
+      "oldNoteLines": [
+        "veſtrum:id eſt ambulate in viis eius, & addiſcite mores ipſius: quoniā natura rei deciſæ ſequit̉"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 18,
+      "ref": "18.0",
+      "beforeSourceRef": "18.1",
+      "sourceLine": "bsb10140241-00018-004-running-head",
+      "bbox": "225,196,1167,39",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00018/full/,2400/0/default.jpg",
+      "cropSha256": "66ae73a337b09c579f493df13c36b69a74c0d9d07ef6a4625d25bcdf48bc64f6",
+      "text": "neceſſario naturā rei de qua deciſa eſt.Et ſecundū hunc modum vltimū Creator vocatur Pe¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The target bbox matches the second physical prose line after the running head. Pe has a printed division mark.",
+      "oldNoteLines": [
+        "neceſſario naturã rei de qua decifa eſt. Et ſecundũ hunc modum vltimũ Creator vocatur Pe"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 27,
+      "ref": "27.0",
+      "beforeSourceRef": "27.1",
+      "sourceLine": "bsb10140241-00027-003-running-head",
+      "bbox": "194,159,1322,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00027/full/,2400/0/default.jpg",
+      "cropSha256": "f737948e126efd23d6873dfc68ace8ecc6b407a59ff317b42857e519d4b65e48",
+      "text": "ciunt in eis alia iuuamēta,in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The bbox includes the separate right-margin note beginning Nota de ne. The opening ciunt is a carried-over fragment.",
+      "oldNoteLines": [
+        "ciunt in eis alia iuuamēta, in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit Nota de ne"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 35,
+      "ref": "35.0",
+      "beforeSourceRef": "35.1",
+      "sourceLine": "bsb10140241-00035-002-running-head",
+      "bbox": "165,162,1177,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00035/full/,2400/0/default.jpg",
+      "cropSha256": "38fdd26a65c9419fb2a94170d8db1ce1c012b75c83d4584c21c87785305ccc0a",
+      "text": "ſunt creatę quas deus creauit:quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+      "unclear": true,
+      "reviewNote": "Unresolved punctuation. Provisional image transcription. The reading records the clear low point. The raised pieces may belong to a broken question mark or to another type or inking feature. Their recurrence establishes them as part of the shared printed evidence. The punctuation class remains unresolved.",
+      "oldNoteLines": [
+        "ſunt creatę quas deus creauit: quoniam omnis figura quæ aſcendit in cogitatione eſt creata."
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 36,
+      "ref": "36.0",
+      "beforeSourceRef": "36.1",
+      "sourceLine": "bsb10140241-00036-001-running-head",
+      "bbox": "231,162,1185,42",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00036/full/,2400/0/default.jpg",
+      "cropSha256": "e4ff310e54d98713a69fb4e71c4a866d7be1a1c518dd26869147d2458ca41cf5",
+      "text": "Nā alicubi exponit ſic,Vidit dominus,id eſt vidit. alicubi ſic,vidit dominus,id eſt reuelatū eſt",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The print repeats the clause with lower-case vidit in its second occurrence.",
+      "oldNoteLines": [
+        "Nā alicubi exponit ſic, Vidit dominus, id eſt vidit. alicubi ſic, vidit dominus, id eſt reuelatũ eſt"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 37,
+      "ref": "37.0",
+      "beforeSourceRef": "37.1",
+      "sourceLine": "bsb10140241-00037-002-running-head",
+      "bbox": "183,160,1170,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00037/full/,2400/0/default.jpg",
+      "cropSha256": "f202fdffaa0650b993b1f993687308e80e33ef43d3c60f1543ee012c933f2980",
+      "text": "letur ſine alis:ſicut nec aſcēdit ambulare ſine pedibus:quia eſſentia talium rerum non aſcendit",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The word eſſentia has two joined long-s sorts. The opening letur is a carried-over fragment.",
+      "oldNoteLines": [
+        "letur ſine alis: ſicut nec aſcēdit ambulare ſine pedibus: quia efſentia talium rerum non aſcendit"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 38,
+      "ref": "38.0",
+      "beforeSourceRef": "38.1",
+      "sourceLine": "bsb10140241-00038-003-running-head",
+      "bbox": "252,147,1178,47",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00038/full/,2400/0/default.jpg",
+      "cropSha256": "46626451f156583b19cb172aaa15405bf5e419c408fce9700fd141ee0ac539e5",
+      "text": "quę manifeſta erant:& ad deſtruēdū illas vanas cogitatiōes,ſicut inuenimus Ariſtot. ꝙ probat",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. Ariſtot. is abbreviated in print.",
+      "oldNoteLines": [
+        "quę manifeſta erant: & ad deſtruēdū illas vanas cogitatiōes, ſicut inuenimus Ariſtot. ꝙ probat"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 47,
+      "ref": "47.0",
+      "beforeSourceRef": "47.1",
+      "sourceLine": "bsb10140241-00047-002-running-head",
+      "bbox": "183,153,1160,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00047/full/,2400/0/default.jpg",
+      "cropSha256": "bfe1e52025590d6e84162d9991b153899d0e72189393de7ea2d973f521a369dd",
+      "text": "ſunt ab eo remouenda:non ꝙ attribuatur ei aliquid nō additū ſuper ſubſtantiā eius: vel ꝙ id",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The line is visible below the running title, aligned with the body column, and continues directly into the next line. The source layout assigned it outside MainZone.",
+      "oldNoteLines": [
+        "ſunt abeo remouenda: non ꝙ attribuatur ei aliquid nõ additũ ſuper ſubſtantiã eius: vel ꝙ id"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 48,
+      "ref": "48.0",
+      "beforeSourceRef": "48.1",
+      "sourceLine": "bsb10140241-00048-001-running-head",
+      "bbox": "244,151,1164,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00048/full/,2400/0/default.jpg",
+      "cropSha256": "116aa76a472af9e816beaedb6ecc010ecef8edd1989217dc778c2766732f96f8",
+      "text": "illorū,vt intelligeres in eis defectū.Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The final intel continues with ligentem on the next line without a visible division mark.",
+      "oldNoteLines": [
+        "illorū, vt intelligeres in eis defectū. Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 49,
+      "ref": "49.0",
+      "beforeSourceRef": "49.1",
+      "sourceLine": "bsb10140241-00049-002-running-head",
+      "bbox": "176,165,1175,41",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00049/full/,2400/0/default.jpg",
+      "cropSha256": "8048b5a3a820bb6cccaa19258b5cf67672a3176a005a78585e36932614ced81e",
+      "text": "et quæ non multiplicat̕:& ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię:&",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. An attached terminal hook is visible on the t of multiplicat̕.",
+      "oldNoteLines": [
+        "et quæ non multiplicat̉: & ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię: &"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 50,
+      "ref": "50.0",
+      "beforeSourceRef": "50.1",
+      "sourceLine": "bsb10140241-00050-001-running-head",
+      "bbox": "222,154,1159,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00050/full/,2400/0/default.jpg",
+      "cropSha256": "cc2e028719546b2572401af282d17cd9113e9fbc43e8e7d8a9c35625537f4e95",
+      "text": "participatio.Alia vero nomina ipſius glorioſa ſignificant cum participatiōe:quia ſumpta ſunt",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The printed first participatio is open. The second occurrence has a bar over o.",
+      "oldNoteLines": [
+        "participatio. Alia vero nomina ipſius glorioſa ſignificant cum participatiōe: quia ſumpta ſunt"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 78,
+      "ref": "78.0",
+      "beforeSourceRef": "78.1",
+      "sourceLine": "bsb10140241-00078-001-running-head",
+      "bbox": "221,163,1186,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00078/full/,2400/0/default.jpg",
+      "cropSha256": "40b6e1876563ca4df433476b1d0737032ac4bfbb41bb4d66fcca8842ef11a6a0",
+      "text": "ſicut cætera corpora,tibiipſi contradicis:quoniam omne corpus ſimile eſt cuilibet corpori ex",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. tibiipſi has no distinct printed word space.",
+      "oldNoteLines": [
+        "ſi cut cætera corpora, tibiipſi contradicis: quoniam omne corpus ſimile eſt cuilibet corpori ex"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 81,
+      "ref": "81.00",
+      "beforeSourceRef": "81.1",
+      "sourceLine": "bsb10140241-00081-003-running-head",
+      "bbox": "159,147,1180,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+      "cropSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518",
+      "text": "in nouitate mundi:ſed intendo modo adunare ꝓpoſitiones neceſſarias in iſtis tribus quęſtio",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. First prose line immediately below the running head. The last word continues with nibus on the next line without a visible division mark.",
+      "oldNoteLines": [
+        "in nouitate mundi: ſed intendo modo adunare ꝓpoſitiones neceſſarias in iſtis tribus quęſtio"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 81,
+      "ref": "81.0",
+      "beforeSourceRef": "81.1",
+      "sourceLine": "bsb10140241-00081-004-running-head",
+      "bbox": "159,185,1177,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+      "cropSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518",
+      "text": "nibus.Poſtꝗ̄ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas:incipiā exponere qđ ſeꝗt̕ ex illis.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The crossed q and overbar are encoded as U+A757 followed by U+0304. The upper stroke shows no separate superscript letter a. The abbreviation remains unexpanded.",
+      "oldNoteLines": [
+        "nibus. Poſtꝗͣ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas: incipiā exponere qd ſeꝗt̉ ex illis."
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 82,
+      "ref": "82.0",
+      "beforeSourceRef": "82.1",
+      "sourceLine": "bsb10140241-00082-001-running-head",
+      "bbox": "245,146,1179,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00082/full/,2400/0/default.jpg",
+      "cropSha256": "9b00a1732c2fcaaad9c736070e055551cb3111958cdead4dd2037fb97c97a3dc",
+      "text": "quinta & ſeptima.Hic aūt motor eſt Creator benedictus.ſ. cauſa prima motus cœli. Ex hoc",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The independent marginal note begins below this line.",
+      "oldNoteLines": [
+        "quinta & ſeptima. Hic aūt motor eſt Creator benedictus. ſ. cauſa prima motus cœli. Ex hoc"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 89,
+      "ref": "89.0",
+      "beforeSourceRef": "89.1",
+      "sourceLine": "bsb10140241-00089-002-running-head",
+      "bbox": "174,162,1179,47",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00089/full/,2400/0/default.jpg",
+      "cropSha256": "4244d97d332ce46316f937cced247382679bcb73dd20ee0ec889fdee1a70d39e",
+      "text": "iſtam & dixit.Audi vocem eius & nō reſiſtas ei:quia nō parcet errori noſtro:qm̄ nomen meū",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The mark after noſtro is a bar over m in qm̄.",
+      "oldNoteLines": [
+        "iſtam & dixit. Audi vocem eius & nō reſiſtas ei: quia nō parcet errori noſtro: qm̄ nomen meū"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 91,
+      "ref": "91.0",
+      "beforeSourceRef": "91.1",
+      "sourceLine": "bsb10140241-00091-002-running-head",
+      "bbox": "164,160,1187,46",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00091/full/,2400/0/default.jpg",
+      "cropSha256": "ed643bf728c47f8f1c88e912fa98b5a1401d357368718620f0137d35ee9306ac",
+      "text": "cauſæ vitæ ipſorum,& curę tēpore definito.Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The final word continues with ueniunt on the next line without a visible division mark.",
+      "oldNoteLines": [
+        "cauſæ vitæ ipſorum, & curę tēpore definito. Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 92,
+      "ref": "92.0",
+      "beforeSourceRef": "92.1",
+      "sourceLine": "bsb10140241-00092-001-running-head",
+      "bbox": "209,162,1189,48",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00092/full/,2400/0/default.jpg",
+      "cropSha256": "c7522dff179a461d62fcbd2ef1307db2c14071af06a687a34691d0d1008f2438",
+      "text": "Sed tota intentio eſt ꝙ omnia entia præter creatorem tripertite diuiduntur. Prima pars,",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. ",
+      "oldNoteLines": [
+        "Sed tota intentio eſt ꝙ omnia entia praster creatorem tripertite diuiduntur. Prima pars,"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 100,
+      "ref": "100.0",
+      "beforeSourceRef": "100.1",
+      "sourceLine": "bsb10140241-00100-002-running-head",
+      "bbox": "205,154,1196,42",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00100/full/,2400/0/default.jpg",
+      "cropSha256": "f50fca6d94f99262e23323bae6989e0600d59afa5571a2aa869edc5e6925dee1",
+      "text": "manus ſuas:& non extendit pedes membris ſuis,omnibus exiſtentibus ſanis, ſicut dicitur.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. ",
+      "oldNoteLines": [
+        "manus ſuas: & non extendit pedes membris ſuis, omnibus exiſtentibus ſanis, ſicut dicitur."
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 106,
+      "ref": "106.0",
+      "beforeSourceRef": "106.1",
+      "sourceLine": "bsb10140241-00106-001-running-head",
+      "bbox": "211,165,1190,41",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00106/full/,2400/0/default.jpg",
+      "cropSha256": "a62f2bbdaf7a8d5c76c35df9c9f91beb558d227a1e80f4875be94eb058c0c05d",
+      "text": "minator illarū ſunt virtutes cœleſtes:& poſitiones materiæ ſunt de cœlo,ſicut Ariſtot. fecit",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The initial minator is a carried-over fragment. Ariſtot. is abbreviated in print.",
+      "oldNoteLines": [
+        "minator illarū ſunt virtutes cœleſtes: & poſitiones materiæ ſunt de cœlo, ſicut Ariſtot. fecit"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 108,
+      "ref": "108.0",
+      "beforeSourceRef": "108.1",
+      "sourceLine": "bsb10140241-00108-001-running-head",
+      "bbox": "211,160,1180,42",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00108/full/,2400/0/default.jpg",
+      "cropSha256": "c4a832ba77474f56510b8ba3feb3eea21b03ac69c3269f52e316b4612f7df321",
+      "text": "uenit aſperitas,& lęuitas,durities,& mollities,denſitas,& raritas. Nec eſt dubium quin ca¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The initial uenit is a carried-over fragment. The final ca has a printed division mark.",
+      "oldNoteLines": [
+        "uenit aſperitas, & lęuitas, durities, & mollities, denſitas, & raritas. Nec eſt dubium quin ca¬"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 119,
+      "ref": "119.0",
+      "beforeSourceRef": "119.1",
+      "sourceLine": "bsb10140241-00119-003-running-head",
+      "bbox": "164,156,1185,69",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00119/full/,2400/0/default.jpg",
+      "cropSha256": "4c52219cb28258d5999300345a379e0db269cae4a6342cf7b52473913a599ba7",
+      "text": "magnus & terribilis.Et erit omnis quicunqꝫ inuocauerit nomen Domini ſaluus:quia in mō",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The q-like abbreviation ends in a joined sign transcribed qꝫ. The final mō continues with te on the next line.",
+      "oldNoteLines": [
+        "magiius & terribilis. Et erit omnís quicunq inuocauerit nomen Domini faluus: quia in mõ"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 146,
+      "ref": "146.0",
+      "beforeSourceRef": "146.1",
+      "sourceLine": "bsb10140241-00146-001-running-head",
+      "bbox": "219,181,1172,37",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00146/full/,2400/0/default.jpg",
+      "cropSha256": "76fd75b4d8eb1381169ff2aee440b8b1b40ed56b5530fad775e25371f07e0a85",
+      "text": "abſtulit ita reſtituat:vel fuerunt varietates ſicut dixit Dauid.Fortaſſis videbit Dñs in ocu¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The final ocu has a printed division mark.",
+      "oldNoteLines": [
+        "abſtulit ita reſtituat: vel fuerunt varietates ſicut dixit Dauid. Fortaſſis videbit Dñs in ocu¬"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 147,
+      "ref": "147.0",
+      "beforeSourceRef": "147.1",
+      "sourceLine": "bsb10140241-00147-007-running-head",
+      "bbox": "307,163,1066,49",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00147/full/,2400/0/default.jpg",
+      "cropSha256": "cf98a0a68723c5ea7c985609d37eb176ee4e3df637adde2db057d2adabe1951b",
+      "text": "Opus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret.Rotas",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The decorated initial is O. The q after Ionathę has a visible stroke through its descender.",
+      "oldNoteLines": [
+        "Pus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret. Rotas"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 148,
+      "ref": "148.0",
+      "beforeSourceRef": "148.1",
+      "sourceLine": "bsb10140241-00148-001-running-head",
+      "bbox": "315,154,1064,45",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00148/full/,2400/0/default.jpg",
+      "cropSha256": "00b9cb8b5ca1da42497e928f4af4dd38b3db441bc71b9c29dbd8a7326166276e",
+      "text": "Scito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The decorated initial is S. The final Merca has a printed division mark.",
+      "oldNoteLines": [
+        "Cito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 156,
+      "ref": "156.0",
+      "beforeSourceRef": "156.1",
+      "sourceLine": "bsb10140241-00156-002-running-head",
+      "bbox": "206,157,1183,47",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00156/full/,2400/0/default.jpg",
+      "cropSha256": "16e5b8c6a1ac3fb812d9d9e942950c7e28c125ef670d2b038669542f90007553",
+      "text": "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. ",
+      "oldNoteLines": [
+        "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 167,
+      "ref": "167.0",
+      "beforeSourceRef": "167.1",
+      "sourceLine": "bsb10140241-00167-003-running-head",
+      "bbox": "177,154,1183,49",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00167/full/,2400/0/default.jpg",
+      "cropSha256": "08c252bf6a23a9bf63d3f821747362b2e0f090ba97b737fa2bdda1804ef6f001",
+      "text": "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The overbar belongs to the final e of cognoſcerē.",
+      "oldNoteLines": [
+        "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 173,
+      "ref": "173.0",
+      "beforeSourceRef": "173.1",
+      "sourceLine": "bsb10140241-00173-002-running-head",
+      "bbox": "183,159,1167,51",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00173/full/,2400/0/default.jpg",
+      "cropSha256": "60b2440bbd8ab3575385a61e223f47672f56daf9adb82cb6d9a08f68c3bc6029",
+      "text": "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The printed line-end mark follows requi.",
+      "oldNoteLines": [
+        "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 174,
+      "ref": "174.0",
+      "beforeSourceRef": "174.1",
+      "sourceLine": "bsb10140241-00174-001-running-head",
+      "bbox": "218,156,1183,43",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00174/full/,2400/0/default.jpg",
+      "cropSha256": "1505a1b6b72567683ac9fcdd083794a49e0c3db6d131d44a1f7b5e39d288365c",
+      "text": "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. ",
+      "oldNoteLines": [
+        "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 177,
+      "ref": "177.0",
+      "beforeSourceRef": "177.1",
+      "sourceLine": "bsb10140241-00177-003-running-head",
+      "bbox": "163,154,1171,40",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00177/full/,2400/0/default.jpg",
+      "cropSha256": "2dcd4519cfc408eb9a9eeaaca59526b8618e5a8dc0bbbb119a1b993c048a8b34",
+      "text": "animā ſuam vl’ faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. One raised abbreviation hook follows vl. The t of moueat and dicit bears an abbreviation hook. No hyphen is visible after lu.",
+      "oldNoteLines": [
+        "animā ſuam vl̓' faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 178,
+      "ref": "178.0",
+      "beforeSourceRef": "178.1",
+      "sourceLine": "bsb10140241-00178-001-running-head",
+      "bbox": "235,153,1184,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00178/full/,2400/0/default.jpg",
+      "cropSha256": "7e10a3488d99eee8b449a7eeb0b9df90844267aaba1f32b31e4bf998c074e6e1",
+      "text": "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The first word is the visible continuation from the preceding page.",
+      "oldNoteLines": [
+        "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 179,
+      "ref": "179.0",
+      "beforeSourceRef": "179.1",
+      "sourceLine": "bsb10140241-00179-002-running-head",
+      "bbox": "153,158,1177,40",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00179/full/,2400/0/default.jpg",
+      "cropSha256": "f04debfab0c7c03469d590163b9e6348e249e22477a50b58598e27187995deec",
+      "text": "detur de aliquo illoꝝ ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The terminal flourish belongs to ꝝ in illoꝝ.",
+      "oldNoteLines": [
+        "detur de aliquo illoꝝe ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 193,
+      "ref": "193.0",
+      "beforeSourceRef": "193.1",
+      "sourceLine": "bsb10140241-00193-002-running-head",
+      "bbox": "178,142,1187,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00193/full/,2400/0/default.jpg",
+      "cropSha256": "5a3f9894cec129cda8334a577aaff2adfb882318eb99eac337885489feaca540",
+      "text": "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The e in hęc has a cauda.",
+      "oldNoteLines": [
+        "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 194,
+      "ref": "194.0",
+      "beforeSourceRef": "194.1",
+      "sourceLine": "bsb10140241-00194-002-running-head",
+      "bbox": "222,150,1185,41",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00194/full/,2400/0/default.jpg",
+      "cropSha256": "2506878e0d8e55b27b9bb91f477cc700455168c3506fb9f5c39eb59047bd828b",
+      "text": "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The unusual printed form reads idololatitio.",
+      "oldNoteLines": [
+        "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 198,
+      "ref": "198.0",
+      "beforeSourceRef": "198.1",
+      "sourceLine": "bsb10140241-00198-001-running-head",
+      "bbox": "227,151,1174,57",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00198/full/,2400/0/default.jpg",
+      "cropSha256": "3732fae83f4b02d70723d1bf59bb45f6c8740d9a1b5f6fe7d06289dacfaecb22",
+      "text": "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The opening Et is printed. The initial e of ęqualitas has a cauda. No hyphen is visible after pluri.",
+      "oldNoteLines": [
+        "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 204,
+      "ref": "204.0",
+      "beforeSourceRef": "204.1",
+      "sourceLine": "bsb10140241-00204-001-running-head",
+      "bbox": "249,156,1165,42",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00204/full/,2400/0/default.jpg",
+      "cropSha256": "e67b35ce8b709c9caad470ea8c7b4420e9070b6d19d53132ca48ca6d9b0bbe6f",
+      "text": "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. ",
+      "oldNoteLines": [
+        "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 206,
+      "ref": "206.0",
+      "beforeSourceRef": "206.1",
+      "sourceLine": "bsb10140241-00206-001-running-head",
+      "bbox": "248,170,1166,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00206/full/,2400/0/default.jpg",
+      "cropSha256": "127b16a0ad79e8e101b91f679d2dc35680d9f65d8cf87e17600a79813f6f0301",
+      "text": "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The printed que abbreviation is represented as qꝫ.",
+      "oldNoteLines": [
+        "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes."
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 227,
+      "ref": "227.0",
+      "beforeSourceRef": "227.1",
+      "sourceLine": "bsb10140241-00227-002-running-head",
+      "bbox": "152,149,1176,46",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00227/full/,2400/0/default.jpg",
+      "cropSha256": "0e536ee90c05b363f2c1290c658a427cfd664c6175415824b31825a96e886d9a",
+      "text": "eſt qđ probat ea quæ recipimus ex lege,ex ipſis potētiis aīalibus.Quicquid autem inueneris",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The line is visible below the running title, aligned with the body column, and continues directly into the next line. The source layout assigned it outside MainZone.",
+      "oldNoteLines": [
+        "eſt qđ probat ea quæ recipimus ex lege, ex ipſis potētiis aialibus. Quicquid autem inueneris"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 228,
+      "ref": "228.0",
+      "beforeSourceRef": "228.1",
+      "sourceLine": "bsb10140241-00228-001-running-head",
+      "bbox": "224,152,1182,42",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00228/full/,2400/0/default.jpg",
+      "cropSha256": "a12694c88212cc3b0d9a501b6a714c9bd5842f3d4d1d11c2ca4e62d921f6f775",
+      "text": "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The visible marks over o are retained in cõgruit and ratiõi.",
+      "oldNoteLines": [
+        "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ"
+      ],
+      "kind": "body"
+    },
+    {
+      "scan": 230,
+      "ref": "230.0.25",
+      "beforeSourceRef": "230.1",
+      "sourceLine": "bsb10140241-00230-003-running-head",
+      "bbox": "243,138,1086,44",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "cropSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b",
+      "text": "25 Vt in prędicta die faceret ſacerdos maior totum ſeruitium ſicut ſcriptum eſt.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The complete number 25 is visible. There is no separate citation on this line.",
+      "oldNoteLines": [
+        "Vt in prędicta die faceret ſacerdos maior totum ſeruitium ſicut ſcriptum eſt.",
+        "2"
+      ],
+      "kind": "numbered-list",
+      "number": 25,
+      "citation": null,
+      "numberSourceLine": "bsb10140241-00230-001-running-head",
+      "numberBbox": [
+        243,
+        148,
+        283,
+        176
+      ]
+    },
+    {
+      "scan": 230,
+      "ref": "230.0.26",
+      "beforeSourceRef": "230.1",
+      "sourceLine": "bsb10140241-00230-004-running-head",
+      "bbox": "240,176,929,36",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "cropSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b",
+      "text": "26 Vt additaretur holocauſtum in feſto tabernaculorum. Nume.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The source OCR grouped the citation with the body text. The print separates the two with a broad gap.",
+      "oldNoteLines": [
+        "Vt additaretur holocauſtum in feſto tabernaculorum. Nume.",
+        "26"
+      ],
+      "kind": "numbered-list",
+      "number": 26,
+      "citation": "Nume.",
+      "numberSourceLine": "bsb10140241-00230-002-running-head",
+      "numberBbox": [
+        240,
+        186,
+        285,
+        208
+      ]
+    },
+    {
+      "scan": 230,
+      "ref": "230.0.27",
+      "beforeSourceRef": "230.1",
+      "sourceLine": "bsb10140241-00230-006-running-head",
+      "bbox": "241,213,922,40",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "cropSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b",
+      "text": "27 Vt additaretur holocauſtum in.8.die qui eſt feſtū per ſe. Nume.",
+      "unclear": false,
+      "reviewNote": "Provisional image transcription. The complete number 27 is visible. The numeral 8 is enclosed by points. The source OCR grouped the separate citation with the text.",
+      "oldNoteLines": [
+        "Vt additaretur holocauſtum in.8. die qui eſt feſtū per ſe. Nume.",
+        "2"
+      ],
+      "kind": "numbered-list",
+      "number": 27,
+      "citation": "Nume.",
+      "numberSourceLine": "bsb10140241-00230-005-running-head",
+      "numberBbox": [
+        241,
+        222,
+        285,
+        250
+      ]
+    }
+  ]
+}
