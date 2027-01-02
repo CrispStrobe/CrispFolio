@@ -78,10 +78,11 @@ class PassageEchoQuery {
   // relative order even if words between them were moved or replaced.
   late final _positions = {for (final (i, key) in _sourceKeys.indexed) key: i};
 
-  bool _ordered(Set<String> keys) {
-    var first = _positions.length, second = first;
+  bool _ordered(Set<String> keys, [Map<String, int>? positions]) {
+    final order = positions ?? _positions;
+    var first = order.length, second = first;
     for (final key in keys) {
-      final i = _positions[key];
+      final i = order[key];
       if (i == null) continue;
       if (i <= first) {
         first = i;
@@ -92,6 +93,62 @@ class PassageEchoQuery {
       }
     }
     return false;
+  }
+
+  // Short sayings can share fewer than five terms. For English only,
+  // require three ordered anchors, high containment and a compact span.
+  static Set<String> _anchors(List<String> words) => _content(words).difference(const {
+    'unto',
+    'thee',
+    'thou',
+    'thine',
+    'said',
+    'saith',
+    'hath',
+    'doth',
+    'whom',
+    'these',
+    'those',
+    'yours',
+    'theirs',
+    'other',
+    'would',
+    'should',
+    'could',
+    'must',
+    'come',
+    'came',
+    'went',
+    'saying',
+    'where',
+    'because',
+    'therefore',
+    'before',
+    'after',
+    'again',
+    'upon',
+    'even',
+  });
+  late final _anchorsHere = _anchors(_sourceWords);
+
+  late final _anchorOrder = {for (final (i, key) in _anchorsHere.indexed) key: i};
+
+  String? _shortEcho(List<String> words) {
+    if (_language != 'en' ||
+        _sourceWords.length > 40 ||
+        words.length > 40 ||
+        _anchorsHere.length < 3 ||
+        _anchorsHere.length > 10) {
+      return null;
+    }
+    final there = _anchors(words);
+    if (there.length < 3 || there.length > 10) return null;
+    final shared = _anchorsHere.intersection(there);
+    final shorter = _anchorsHere.length < there.length ? _anchorsHere.length : there.length;
+    if (shared.length < 3 || shared.length * 5 < 3 * shorter || !_ordered(there, _anchorOrder)) {
+      return null;
+    }
+    return shared.join(' · ');
   }
 
   String? _phrase(List<String> words) {
@@ -140,6 +197,9 @@ class PassageEchoQuery {
         if (overlap.length >= 5 && dice >= 60 && _ordered(keys)) {
           return result(EchoKind.paraphrase, overlap.take(8).join(' · '), dice, body);
         }
+      }
+      if (_shortEcho(words) case final evidence?) {
+        return result(EchoKind.paraphrase, evidence, 55, body);
       }
     }
     if (_themes.length >= 2) {
