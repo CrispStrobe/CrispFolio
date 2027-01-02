@@ -132,6 +132,9 @@ void main() {
   });
 
   group('DH-53: Tesserae v5 Allusions, Intertextual Heatmaps & eval-reuse', () {
+    setUpAll(ensureTerminologyLoaded);
+    setUpAll(ensureLatinMorphologyLoaded);
+
     test(
       'scanTesseraeAllusions scores tight rare echoes and cross-lingual philosophical concepts',
       () {

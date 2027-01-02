@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'CrispEmbed Semitic Reception (Q8_0, 768-d, anti-parallelomania E5-base)': 'CrispEmbed Réception sémitique (Q8_0, 768 dimensions, E5-base avec filtre des faux parallèles)',
   "Copy Markdown report": "Copier le rapport Markdown",
   "Copy RDF/Turtle": "Copier le RDF/Turtle",
   "Copy TEI <linkGrp>": "Copier le <linkGrp> TEI",
