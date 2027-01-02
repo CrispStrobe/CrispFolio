@@ -1,6 +1,7 @@
 name: STUDY-19 independent Greek patristic panel
 
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'tool/study19_pta_holdout.*'

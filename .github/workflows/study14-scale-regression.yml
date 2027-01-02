@@ -1,6 +1,11 @@
 name: STUDY-14 paired scale regression
 
 on:
+  workflow_call:
+    inputs:
+      large:
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'packages/folio_core/lib/src/study_scale_diff.dart'
@@ -18,8 +23,6 @@ on:
         description: 'Also measure 2 million tokens (more memory/time)'
         type: boolean
         default: false
-  schedule:
-    - cron: '25 3 * * 1'
 
 permissions:
   contents: read
