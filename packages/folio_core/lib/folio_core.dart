@@ -181,3 +181,4 @@ export 'src/topic_model.dart';
 export 'src/authorship.dart';
 export 'src/grammar_profile.dart';
 export 'src/eckhart_concordance.dart';
+export 'src/edition_concordance.dart';
