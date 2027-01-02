@@ -1591,6 +1591,17 @@ def italian_thought():
                   'The volunteers of the Italian Wikisource, ' + page)
 
 
+def spanish_thought():
+    data = json.loads(read(HERE + '/tool/spanish_thought_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        page = 'https://es.wikisource.org/wiki/Índice:' + w['index'].replace(' ', '_')
+        yield row('spanish-thought.' + w['id'], 'es', w['bytes'], w['author'], w['title'], w['edition'],
+                  f"{w['file']}|{data['revision']}|{w['sha256']}", 'LicenseRef-Public-Domain',
+                  'The volunteers of the Spanish Wikisource, ' + page)
+
+
 def byztxt():
     data = json.loads(read(HERE + '/tool/byztxt_works.json'))
     for w in data['works']:
@@ -2052,6 +2063,7 @@ COLLECTIONS = {
     'german-thought': german_thought,
     'french-thought': french_thought,
     'italian-thought': italian_thought,
+    'spanish-thought': spanish_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,

@@ -1187,7 +1187,8 @@ Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) asyn
       : importTei(text, info, prepare: notesBeforeWords);
 }
 
-/// A printed volume from French or Italian Wikisource, as tool/french_thought.py and tool/italian_thought.py make it.
+/// A printed volume from French, Italian or Spanish Wikisource, as tool/french_thought.py, italian_thought.py and
+/// spanish_thought.py make it.
 Future<ImportResult> _wikisourceVolume(PackInfo info, Work work, Loader fetch) async =>
     importPaged(await _verifiedWitness(work, fetch), info);
 
@@ -3456,7 +3457,25 @@ final List<Collection> collections = [
       'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
       'Notes and introductions of the old editors and translators are here too; running heads, pictures, tables of contents, and what editors of the twentieth century added to Vico, Alfieri and others are left out.',
       'Some sets are not complete: only the volumes that the volunteers have finished are here.',
-      'Three pages are marked […]: the transcription has the words of another page there.',
+      'Three pages are marked [pagina mancante]: the transcription has the words of another page there.',
+    ],
+    build: _wikisourceVolume,
+  ),
+  Collection(
+    id: 'spanish-thought',
+    title: 'Spanish philosophy and theology before 1901',
+    about:
+        'The Life of Teresa of Ávila, the Gospels, Acts, the Catholic Epistles and Revelation in the version of Torres Amat, Pi y Margall, Salmerón and Rizal, with Plato, Xenophon, Aristotle’s Poetics, Confucius, Leonardo, Machiavelli, Voltaire, Rousseau, Darwin and Engels in older translations',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the Spanish Wikisource; each work names its page there',
+    source: 'https://es.wikisource.org',
+    notes: const [
+      'The volunteers transcribed the scans of the prints and compared them page by page.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.',
+      'Some sets are not complete: only the volumes that the volunteers have finished are here.',
+      'Eleven pages of notes to Plato’s Republic that nobody has corrected are marked [página no corregida], and the translator’s notes to Aristotle’s Poetics are missing.',
+      'On some pages of Rousseau’s discourse on inequality and of the Prince the volunteers wrote the accents of today.',
     ],
     build: _wikisourceVolume,
   ),

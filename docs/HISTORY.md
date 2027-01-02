@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-02 · Archived Roadmap Milestones & Receipts
 
+- **Spanish philosophy and theology before 1901 (`PHT-02`).** 38 volumes, 1.5 million words, [from Spanish Wikisource](SOURCES.md#spanish-philosophy-and-theology-wikisource): Teresa of Ávila's *Vida*, much of Torres Amat's New Testament,
+  Pi y Margall, Salmerón, Rizal; Plato, Xenophon, the *Poetics*, Confucius, Leonardo and Alberti, Machiavelli, Voltaire, Rousseau, Pope, Darwin, Engels and Ferri in Spanish. Few volumes there are finished: of Feijoo, Gracián, Balmes and Donoso Cortés there are none.
 - **Italian philosophy and theology before 1901 (`PHT-01`).** 159 volumes, 8.7 million words, [from Italian Wikisource](SOURCES.md#italian-philosophy-and-theology-wikisource), with the pages of the prints and all notes: the *Fioretti*, Jacopone,
   Brunetto Latini, Bernardino and Catherine of Siena, Passavanti, Castiglione, Leone Ebreo, two dialogues of Bruno, Campanella, Galileo's *Dialogo*, Sarpi, Vico, Beccaria, Verri, Galiani, Alfieri, all of Leopardi's *Zibaldone*, Rosmini,
   Gioberti, Mazzini, Cattaneo, Mamiani, Ardigò, Anna Maria Mozzoni; Plato, Diogenes Laertius, Lucretius, Boethius, More, Erasmus, Spinoza, Kant, Nietzsche and the Quran in Italian. Thirteen stand beside the original or other translations.

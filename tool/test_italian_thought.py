@@ -2,6 +2,7 @@
 """Tests of italian_thought.py: python3 -m unittest tool/test_italian_thought.py"""
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +55,14 @@ class ItalianThought(unittest.TestCase):
         for word in ('Degli elementi', '120', 'princ'):
             self.assertNotIn(word, text)
         self.assertIn('L’uomo crede.<note place="foot">Tacito.</note>', text)
+
+    def test_a_page_whose_words_are_missing_is_marked(self):
+        work = {'id': 'x', 'index': 'x.djvu', 'pagelist': '1=1', 'title': 'x', 'author': 'x', 'edition': 'x', 'missing': [2]}
+        scans = {f'Pagina:x.djvu/{i}': HEAD.format('') + text for i, text in enumerate(('Prima', 'Altra pagina', 'terza.'), 1)}
+        with tempfile.TemporaryDirectory() as folder:
+            italian_thought.make((work, scans, folder + '/x.xml'))
+            text = open(folder + '/x.xml', encoding='utf8').read()
+        self.assertIn('Prima <pb n="2"/>[pagina mancante] <pb n="3"/>terza.', text)
 
     def test_greek_that_nobody_typed_is_marked(self):
         self.assertIn('[testo greco]', volume(('', 'La voce {{Greco da controllare}} significa.')))

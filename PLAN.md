@@ -311,16 +311,16 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 ### Philosophy and theology before 1901 (`PHT-01`–`PHT-03`)
 
 Whole proofread volumes from the official Wikimedia dumps, with the pages and notes of the prints, as was done for
-[French](docs/SOURCES.md#french-philosophy-and-theology-wikisource) and [Italian](docs/SOURCES.md#italian-philosophy-and-theology-wikisource). The original works of
-Spanish thinkers are nearly all missing apart from the Salamanca prints (2 January 2027).
+[French](docs/SOURCES.md#french-philosophy-and-theology-wikisource), [Italian](docs/SOURCES.md#italian-philosophy-and-theology-wikisource) and
+[Spanish](docs/SOURCES.md#spanish-philosophy-and-theology-wikisource).
 
 #### Active Claims
 | Lane | Status | Scope | Target Files |
 |---|---|---|---|
-| **PHT-02** | In progress (2027-01-02) | Spanish: Teresa de Jesús, Juan de la Cruz, Balmes, Donoso Cortés, Feijoo, Gracián and others, from the Spanish Wikisource dump | `tool/spanish_thought*`, `packages/folio_import/lib/src/works/spanish_thought.g.dart` |
+| **PHT-03** | In progress (2027-01-02) | What is still missing in German and English: Schleiermacher, Schopenhauer in German, Strauss, Harnack, Ritschl; Coleridge, Whewell, Sidgwick, Bradley, James and Royce up to 1900 | new lists and modules of their own |
 
 #### Open Lanes
-- [ ] **PHT-03** What is still missing in German and English: Schleiermacher, Schopenhauer in German, Strauss, Harnack, Ritschl; Coleridge, Whewell, Sidgwick, Bradley, James and Royce up to 1900.
+- [ ] **PHT-04** Spanish thinkers of whom Wikisource has no finished volume: Feijoo, Gracián, Balmes, Donoso Cortés, Juan de la Cruz, Luis de Granada. Needs another source with clear terms, such as Project Gutenberg.
 
 > *Wave 14 (`DH-55`–`DH-57`: Topic Modeling, Authorship Verification, Morphosyntactic Grammar Profiler) is complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-02--archived-roadmap-milestones--receipts).*
 

@@ -1,5 +1,5 @@
 {
- "revision": "6dbb359b8096067d41a46fa9e7a63c5b0b9692dd",
+ "revision": "9438ae516eda58f56f17a3ef3fbcf80e5b003f01",
  "works": [
   {
    "id": "boethius-consolazione",
@@ -411,8 +411,8 @@
    "missing": [
     316
    ],
-   "bytes": 577972,
-   "sha256": "b4930c2a5229b17999d38c7a9b16e427cbe6a6b7efe0e46175c9f6cda3c0fc75"
+   "bytes": 578015,
+   "sha256": "b22cd05cb7fbd89a9cf0514752493d180be8504de60f05ac9534b39e26d182f7"
   },
   {
    "id": "beccaria-opere-2",
@@ -479,8 +479,8 @@
     87,
     88
    ],
-   "bytes": 352598,
-   "sha256": "ec1fae867cac356058b035026c92faeb3685f53de692510314cf9a6909756e34"
+   "bytes": 352673,
+   "sha256": "6ea9f228e63b242bf12899aec1df2eedb48adbe50bf27bcd0a675de56de2de74"
   },
   {
    "id": "amidei-debitori",

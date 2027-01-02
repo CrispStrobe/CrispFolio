@@ -163,7 +163,7 @@ def header(work):
 <sourceDesc><bibl>{escape(work['edition'])}</bibl><bibl>Transcribed and proofread by the volunteers of Italian Wikisource: https://it.wikisource.org/wiki/Indice:{escape(work['index'].replace(' ', '_'))}</bibl></sourceDesc>
 </fileDesc>
 <encodingDesc><p>Made by tool/italian_thought.py of CrispFolio from the dump of it.wikisource.org of 1 December 2026.
-Running heads, pictures and tables of contents are left out{', and so are the preface and the notes of the modern editor' if work.get('modern') else ''}.{' […] stands for a printed page whose words the transcription does not have.' if work.get('missing') else ''}</p></encodingDesc>
+Running heads, pictures and tables of contents are left out{', and so are the preface and the notes of the modern editor' if work.get('modern') else ''}.{' [pagina mancante] stands for a printed page whose words the transcription does not have.' if work.get('missing') else ''}</p></encodingDesc>
 </teiHeader>
 <text xml:lang="{lang}"><body>
 '''
@@ -176,7 +176,7 @@ def make(job):
     scans = {t.replace('Pagina:', 'Page:', 1): titled(s) for t, s in section(scans).items()}
     for n in work.get('missing', []):
         # The volunteers saved the text of another page here.
-        scans[f"Page:{work['index']}/{n}"] = re.sub(r'(?s)(</noinclude>).*', r'\1[…]', scans[f"Page:{work['index']}/{n}"], count=1)
+        scans[f"Page:{work['index']}/{n}"] = re.sub(r'(?s)(</noinclude>).*', r'\1[pagina mancante]', scans[f"Page:{work['index']}/{n}"], count=1)
     text, notes, left, agree = french_thought.volume(work, scans)
     if work.get('modern'):
         text, notes = older(text, notes)

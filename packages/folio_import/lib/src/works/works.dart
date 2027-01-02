@@ -113,6 +113,7 @@ import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
+import 'spanish_thought.g.dart' deferred as spanish_thought;
 import 'speculative_philosophy_a.g.dart' deferred as speculative_philosophy_a;
 import 'speculative_philosophy_b.g.dart' deferred as speculative_philosophy_b;
 import 'spiritual_texts.g.dart' deferred as spiritual_texts;
@@ -286,13 +287,7 @@ Future<String> rowsOf(String collection) async {
       await early_modern_thought_3.loadLibrary();
       await early_modern_thought_4.loadLibrary();
       await early_modern_thought_5.loadLibrary();
-      return _joinRows([
-        early_modern_thought_1.rows,
-        early_modern_thought_2.rows,
-        early_modern_thought_3.rows,
-        early_modern_thought_4.rows,
-        early_modern_thought_5.rows,
-      ]);
+      return _joinRows([early_modern_thought_1.rows, early_modern_thought_2.rows, early_modern_thought_3.rows, early_modern_thought_4.rows, early_modern_thought_5.rows]);
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;
@@ -403,6 +398,9 @@ Future<String> rowsOf(String collection) async {
     case 'italian-thought':
       await italian_thought.loadLibrary();
       return italian_thought.rows;
+    case 'spanish-thought':
+      await spanish_thought.loadLibrary();
+      return spanish_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;

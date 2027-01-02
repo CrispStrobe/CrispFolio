@@ -52,6 +52,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De rhetorica et virtutibus': ['Disputatio de Rhetorica'],
     'Propositiones ad acuendos iuvenes': ['Propositiones'],
   },
+  'Alexander Pope': {
+    'An Essay on Man: Being the First Book of Ethic Epistles': ['Ensayo sobre el hombre'],
+  },
   'Alexander of Aphrodisias': {
     'In Aristotelis Meteorologicorum Libros Commentaria': [
       'In Aristotelis metereologicorum libros commentarium',
@@ -175,6 +178,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Generation of Animals': ['Book of Animals III: Generation of Animals'],
     'Metaphysics': ['Metaphysics fragm.'],
     'Meteorologica': ['Meteorology 1–3'],
+    'Poetics': ['El arte poética'],
   },
   'Arnobius': {
     'Adversus Nationes': [
@@ -978,7 +982,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Legenda aurea': ['La Légende dorée'],
   },
   'Jean-Jacques Rousseau': {
-    'Du contrat social': ['Il contratto sociale'],
+    'Du contrat social': [
+      'Il contratto sociale',
+      'El contrato social, ó principios del derecho político',
+      'El contrato social, ó sea principios del derecho político',
+    ],
   },
   'Jerome': {
     'Adversus Helvidium de Mariae virginitate perpetua': [
@@ -1394,6 +1402,8 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Plato': {
     'Phaedrus': ['Fedro'],
+    'Republic': ['La República ó coloquios sobre la justicia, tomo primero'],
+    'Symposium': ['El Banquete'],
   },
   'Pliny, the Elder': {
     'Naturalis Historia': ['Natural History', 'Natural History, Preface'],
@@ -1620,6 +1630,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Adelphi': ['Adelphoe'],
     'Heautontimorumenos': ['Heauton Timorumenos'],
   },
+  'Teresa of Ávila': {
+    'The Life of St. Teresa of Jesus': ['Su vida, tomo I', 'Su vida, tomo II'],
+  },
   'Tertullian': {
     'Ad Martyras': ['Ad Martyres', 'To the Martyrs'],
     'Ad Nationes Libri Duo': ['ad Nationes', 'To the Nations'],
@@ -1765,6 +1778,7 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Xenophon': {
+    'Apology': ['Apologia Socratis', 'Apología de Sócrates'],
     'Economics': ['L’Economico'],
   },
   'Zosimus': {
