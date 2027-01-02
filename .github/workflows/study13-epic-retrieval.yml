@@ -1,5 +1,6 @@
 name: STUDY-13 independent historical reuse
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:
