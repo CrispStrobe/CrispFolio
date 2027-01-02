@@ -233,7 +233,7 @@ class StartupTest(unittest.TestCase):
         source = template.read_text(encoding="utf-8")
         self.assertIn("selectPrecacheUrls", source)
         self.assertIn("supportsWasmGc", source)
-        self.assertIn("hasChromiumBreakIterators", source)
+        self.assertIn("preferredUiLanguage", source)
         node = shutil.which("node")
         if not node:
             self.skipTest("node not installed")
@@ -260,16 +260,18 @@ class StartupTest(unittest.TestCase):
             "./assets/ui-fr.json",
         ]
         # Extract helper functions from sw.js and evaluate them directly.
-        start = source.index("function hasChromiumBreakIterators(")
+        start = source.index("function preferredUiLanguage(")
         end = source.index("\nlet cachePromise;", start)
         script = (
             source[start:end]
             + f"\nconst urls = {json.dumps(urls)};\n"
             + "console.log(JSON.stringify({\n"
-            + "  wasmBlinkEn: selectPrecacheUrls(urls, true, true, 'en'),\n"
-            + "  wasmGeckoDe: selectPrecacheUrls(urls, true, false, 'de'),\n"
-            + "  jsBlinkFr: selectPrecacheUrls(urls, false, true, 'fr'),\n"
-            + "  jsSafariEn: selectPrecacheUrls(urls, false, false, 'en'),\n"
+            + "  wasmBlinkEn: selectPrecacheUrls(urls, true, 'skwasm', 'en'),\n"
+            + "  wasmGeckoDe: selectPrecacheUrls(urls, true, 'skwasm_heavy', 'de'),\n"
+            + "  jsBlinkFr: selectPrecacheUrls(urls, false, 'chromium/canvaskit', 'fr'),\n"
+            + "  jsSafariEn: selectPrecacheUrls(urls, false, 'canvaskit', 'en'),\n"
+            + "  fallback: selectPrecacheUrls(urls, true, 'canvaskit', 'en'),\n"
+            + "  unknown: selectPrecacheUrls(urls, true, null, 'en'),\n"
             + "  jsOnlySite: selectPrecacheUrls(['./', './main.dart.js', './worker.js'], true, true, 'en'),\n"
             + "}));\n"
         )
@@ -306,5 +308,14 @@ class StartupTest(unittest.TestCase):
         for skipped in ("./main.dart.wasm", "./canvaskit/chromium/canvaskit.wasm",
                         "./canvaskit/skwasm.wasm", "./canvaskit/skwasm_heavy.wasm"):
             self.assertNotIn(skipped, result["jsSafariEn"])
+
+        # WasmGC alone cannot guarantee that Flutter chose Skwasm.
+        self.assertIn("./main.dart.js", result["fallback"])
+        self.assertIn("./canvaskit/canvaskit.wasm", result["fallback"])
+        self.assertIn("./worker.wasm", result["fallback"])
+        self.assertNotIn("./main.dart.wasm", result["fallback"])
+        for path in urls:
+            if path.startswith(("./main.dart.", "./canvaskit/")):
+                self.assertIn(path, result["unknown"])
 
         self.assertEqual(result["jsOnlySite"], ["./", "./main.dart.js", "./worker.js"])

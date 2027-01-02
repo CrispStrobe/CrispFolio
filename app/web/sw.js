@@ -36,15 +36,26 @@ function supportsWasmGc() {
   }
 }
 
-// Match Flutter's own Blink detection in flutter_bootstrap.js so install only
-// precaches the single CanvasKit/Skwasm graphics engine this browser uses.
-function hasChromiumBreakIterators() {
+// Existing windows may predate this protocol. In that case cache both app
+// runtimes so the first offline reload can still start.
+async function activeRenderer() {
   try {
-    return typeof Intl === 'object' &&
-      typeof Intl.v8BreakIterator !== 'undefined' &&
-      typeof Intl.Segmenter !== 'undefined';
+    const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const reader = windows.find(client => client.url.startsWith(SCOPE));
+    if (!reader) return null;
+    const {port1, port2} = new MessageChannel();
+    return await new Promise(resolve => {
+      const finish = value => {
+        clearTimeout(timer);
+        port1.close();
+        resolve(value);
+      };
+      const timer = setTimeout(() => finish(null), 750);
+      port1.onmessage = event => finish(event.data);
+      reader.postMessage('crispfolio-renderer', [port2]);
+    });
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -59,65 +70,40 @@ function preferredUiLanguage() {
 function selectPrecacheUrls(
   urls,
   wasmGc,
-  isBlink = hasChromiumBreakIterators(),
+  renderer,
   uiLang = preferredUiLanguage(),
 ) {
-  const hasWasmApp = urls.includes('./main.dart.wasm') && urls.includes('./main.dart.mjs');
-  const hasJsApp = urls.includes('./main.dart.js');
-  const hasWasmWorker = urls.includes('./worker.wasm') && urls.includes('./worker.mjs');
-  const hasJsWorker = urls.includes('./worker.js');
-  const hasSkwasm = urls.includes('./canvaskit/skwasm.wasm');
-  const hasSkwasmHeavy = urls.includes('./canvaskit/skwasm_heavy.wasm');
-  const hasCk = urls.includes('./canvaskit/canvaskit.wasm');
-  const hasCkBlink = urls.includes('./canvaskit/chromium/canvaskit.wasm');
   const skip = new Set();
-  if (wasmGc) {
-    if (hasWasmApp) {
-      skip.add('./main.dart.js');
-      if (isBlink && hasSkwasm) {
-        skip.add('./canvaskit/skwasm_heavy.js');
-        skip.add('./canvaskit/skwasm_heavy.wasm');
-        skip.add('./canvaskit/canvaskit.js');
-        skip.add('./canvaskit/canvaskit.wasm');
-        skip.add('./canvaskit/chromium/canvaskit.js');
-        skip.add('./canvaskit/chromium/canvaskit.wasm');
-      } else if (!isBlink && hasSkwasmHeavy) {
-        skip.add('./canvaskit/skwasm.js');
-        skip.add('./canvaskit/skwasm.wasm');
-        skip.add('./canvaskit/canvaskit.js');
-        skip.add('./canvaskit/canvaskit.wasm');
-        skip.add('./canvaskit/chromium/canvaskit.js');
-        skip.add('./canvaskit/chromium/canvaskit.wasm');
-      }
+  const variants = ['skwasm', 'skwasm_heavy', 'canvaskit', 'chromium/canvaskit'];
+  const wasmApp = renderer === 'skwasm' || renderer === 'skwasm_heavy';
+  const runtime = wasmApp ? ['./main.dart.wasm', './main.dart.mjs'] : ['./main.dart.js'];
+  if (variants.includes(renderer) && runtime.every(path => urls.includes(path)) &&
+      ['js', 'wasm'].every(ext => urls.includes('./canvaskit/' + renderer + '.' + ext))) {
+    for (const variant of variants) {
+      if (variant === renderer) continue;
+      skip.add('./canvaskit/' + variant + '.js');
+      skip.add('./canvaskit/' + variant + '.wasm');
     }
-    if (hasWasmWorker) skip.add('./worker.js');
-  } else {
-    if (hasJsApp) {
+    if (wasmApp) {
+      skip.add('./main.dart.js');
+    } else {
       skip.add('./main.dart.wasm');
       skip.add('./main.dart.mjs');
-      if (isBlink && hasCkBlink) {
-        skip.add('./canvaskit/canvaskit.js');
-        skip.add('./canvaskit/canvaskit.wasm');
-      } else if (!isBlink && hasCk) {
-        skip.add('./canvaskit/chromium/canvaskit.js');
-        skip.add('./canvaskit/chromium/canvaskit.wasm');
-      }
     }
-    if (hasJsWorker) {
-      skip.add('./worker.wasm');
-      skip.add('./worker.mjs');
-      skip.add('./worker.support.js');
-    }
+  }
+  // The background worker selects its runtime independently of Flutter.
+  if (wasmGc && urls.includes('./worker.wasm') && urls.includes('./worker.mjs')) {
+    skip.add('./worker.js');
+  } else if (!wasmGc && urls.includes('./worker.js')) {
+    skip.add('./worker.wasm');
+    skip.add('./worker.mjs');
+    skip.add('./worker.support.js');
   }
   if (uiLang) {
     if (uiLang !== 'de') skip.add('./assets/ui-de.json');
     if (uiLang !== 'fr') skip.add('./assets/ui-fr.json');
   }
-  return urls.filter(path => {
-    if (skip.has(path)) return false;
-    if (!wasmGc && hasJsApp && /^\.\/canvaskit\/skwasm/.test(path)) return false;
-    return true;
-  });
+  return urls.filter(path => !skip.has(path));
 }
 
 let cachePromise;
@@ -137,7 +123,7 @@ self.addEventListener('install', event => {
     // Fetch the large, integrity-checked executables one at a time so the
     // browser need only buffer one for verification. Revalidate on normal
     // upgrades, bypass HTTP cache entirely on a manual refresh.
-    const installUrls = selectPrecacheUrls(PRECACHE_URLS, supportsWasmGc());
+    const installUrls = selectPrecacheUrls(PRECACHE_URLS, supportsWasmGc(), await activeRenderer());
     const large = /^\.\/(main\.dart|worker)\.(js|wasm)$/;
     const queue = installUrls.filter(path => !large.test(path));
     const executables = installUrls.filter(path => large.test(path));

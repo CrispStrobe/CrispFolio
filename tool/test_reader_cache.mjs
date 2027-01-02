@@ -471,3 +471,26 @@ test('waiting and failed updates expose a route-preserving escape even when the 
     assert.match(forced.search, /^\?reset=\d+$/);
   }
 });
+
+test('the installer uses the renderer actually loaded by the scoped reader', async () => {
+  const bootstrap = readFileSync(new URL('../app/web/flutter_bootstrap.js', import.meta.url), 'utf8');
+  const listener = bootstrap.slice(bootstrap.indexOf('function readerRenderer('), bootstrap.indexOf('_flutter.loader.load('));
+  const query = sw.slice(sw.indexOf('async function activeRenderer('), sw.indexOf('function preferredUiLanguage('));
+  for (const renderer of ['skwasm', 'skwasm_heavy', 'canvaskit', 'chromium/canvaskit', null]) {
+    const entries = [{name: 'https://other.example/canvaskit/skwasm.js'}, {name: scope + 'main.dart.js'}];
+    if (renderer) entries.push({name: scope + 'canvaskit/' + renderer + '.wasm?version=1'});
+    let receive;
+    runInNewContext(listener, {
+      URL, document: {baseURI: scope},
+      performance: {getEntriesByType: () => entries},
+      navigator: {serviceWorker: {addEventListener: (_, fn) => { receive = fn; }}},
+    });
+    const clients = {matchAll: async () => [
+      {url: 'https://reader.example/other/'},
+      {url: scope + '#/read', postMessage: (data, ports) => receive({data, ports})},
+    ]};
+    assert.equal(await runInNewContext(query + '\nactiveRenderer()', {
+      SCOPE: scope, self: {clients}, MessageChannel, setTimeout, clearTimeout,
+    }), renderer);
+  }
+});

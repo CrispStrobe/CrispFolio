@@ -31,6 +31,23 @@ window.addEventListener('flutter-first-frame', () => {
   workers.addEventListener('controllerchange', inspectController);
   inspectController();
 }, {once: true});
+// The worker can't see window.ImageDecoder or WebGL. Tell it which local
+// renderer actually loaded, including when Flutter fell back to JavaScript.
+function readerRenderer(entries, base) {
+  const root = new URL('canvaskit/', base).href;
+  for (const {name} of entries) {
+    if (!name.startsWith(root)) continue;
+    const match = /^(skwasm(?:_heavy)?|(?:chromium\/)?canvaskit)\.(?:js|wasm)(?:[?#].*)?$/.exec(name.slice(root.length));
+    if (match) return match[1];
+  }
+  return null;
+}
+
+navigator.serviceWorker?.addEventListener('message', event => {
+  if (event.data !== 'crispfolio-renderer' || !event.ports[0]) return;
+  event.ports[0].postMessage(readerRenderer(performance.getEntriesByType('resource'), document.baseURI));
+});
+
 _flutter.loader.load({
   config,
   onEntrypointLoaded: async function (engineInitializer) {
