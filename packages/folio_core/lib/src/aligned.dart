@@ -251,11 +251,24 @@ List<AlignedLine> _align(
   final dialogue = pack.hasLayer(speakerLayer) || other?.hasLayer(speakerLayer) == true;
   List<Stretch> split(Pack book, List<Stretch> ranges, {bool turnsOnly = false}) => [
     for (final range in ranges)
-      ..._sentences(book, range, verse: verse, dialogue: dialogue, turnsOnly: turnsOnly),
+      ..._sentences(
+        book,
+        range,
+        verse: verse,
+        dialogue: dialogue || turnsOnly,
+        turnsOnly: turnsOnly,
+      ),
   ];
-  if (dialogue && other != null && mine.length == 1 && whole.length == 1 && !linked(pack, other)) {
+  if (other != null &&
+      mine.length == 1 &&
+      whole.length == 1 &&
+      !linked(pack, other) &&
+      (dialogue ||
+          !verse && _startsWithLabel(pack, mine.single) && _startsWithLabel(other, whole.single))) {
     final left = split(pack, mine, turnsOnly: true), right = split(other, whole, turnsOnly: true);
-    if (left.length > 1 && left.length == right.length) {
+    if (left.length > 1 &&
+        left.length == right.length &&
+        (dialogue || _matchingTurns(pack, left, other, right))) {
       return [
         for (final (i, turn) in left.indexed) AlignedLine(turn, [right[i]]),
       ];
@@ -504,6 +517,25 @@ bool _verse(Pack pack, Stretch s) {
 // heuristic to dialogue pairs, and require a boundary and a following speech.
 final _siglum = RegExp(r'^\p{Lu}\p{L}{1,5}$', unicode: true);
 final _capital = RegExp(r'^\p{Lu}', unicode: true);
+
+bool _startsWithLabel(Pack pack, Stretch s) =>
+    s.to - s.from >= 2 &&
+    _isPointSpace(pack.layer('after')!.value(s.from)) &&
+    _siglum.hasMatch(pack.layer('text')!.value(s.from));
+
+/// Without encoded speakers, require a repeated speaker and the same sequence
+/// of distinct labels on both sides, even across scripts (e.g. A B A).
+bool _matchingTurns(Pack a, List<Stretch> left, Pack b, List<Stretch> right) {
+  if (left.length < 3) return false;
+  final source = <String, int>{}, target = <String, int>{};
+  for (var i = 0; i < left.length; i++) {
+    if (!_startsWithLabel(a, left[i]) || !_startsWithLabel(b, right[i])) return false;
+    final x = a.layer('text')!.value(left[i].from);
+    final y = b.layer('text')!.value(right[i].from);
+    if ((source[x] ??= i) != (target[y] ??= i)) return false;
+  }
+  return source.length > 1 && source.length < left.length;
+}
 
 List<Stretch> _sentences(
   Pack pack,

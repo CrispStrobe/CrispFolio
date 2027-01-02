@@ -58,6 +58,18 @@ void main() {
     expect(read(greek, 0, damaged).any((pair) => pair.$1.endsWith('ΕΥΘ.')), isFalse);
   });
 
+  test('unmarked parallel dialogues require the same recurring speaker pattern', () {
+    final a = text('a', 'grc', {'4a': 'ΣΩ. Τίς οὗτος; ΕΥΘ. Διώκω, ΣΩ. Τίνα;'});
+    final b = text('b', 'de', {'4a': 'Sok. Wer ist es? Euth. Ich verfolge, Sok. Und wen?'});
+    expect(read(a, 0, b), [
+      ('ΣΩ. Τίς οὗτος;', 'Sok. Wer ist es?'),
+      ('ΕΥΘ. Διώκω,', 'Euth. Ich verfolge,'),
+      ('ΣΩ. Τίνα;', 'Sok. Und wen?'),
+    ]);
+    final c = text('c', 'de', {'4a': 'Sok. Wer ist es? Euth. Ich verfolge, Tim. Und wen?'});
+    expect(read(a, 0, c).length, lessThan(3));
+  });
+
   test('Greek punctuation separates sentences in ordinary prose', () {
     final greek = text('a', 'grc', {'1': 'ἓν δύο τρία; τέσσαρα πέντε ἕξ· ἑπτά.'});
     expect(read(greek, 0, null).length, 3);
