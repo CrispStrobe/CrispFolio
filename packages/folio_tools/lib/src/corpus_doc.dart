@@ -156,7 +156,7 @@ Return strictly valid JSON with this shape:
 Rules:
 - Never invent node types, feature names, feature values, or edge names not present in the input profile.
 - Never extrapolate corpus counts beyond what is explicitly measured.
-- Keep GraphQuery templates concise (indentation = containment `[[`, `a <> b` = crossing boundary, `a # b` = distinct nodes, `a .feat. b` / `a .f1!=f2. b` = cross-node feature comparison, `-edge>` / `<edge>` = edges).
+- Keep GraphQuery templates concise (indentation = containment `[[`, `a <> b` = crossing boundary, `a <k: b` = within k slots before, `a # b` = distinct nodes, `a .feat. b` / `a .f1!=f2. b` = cross-node feature comparison, `-edge>` / `<edge>` = edges, `/without/`, `/with/ ... /or/`, `/where/ ... /have/ ... /-/` = quantifiers).
 ''';
 
 /// Generates deterministic (and optionally LLM-enriched) corpus documentation

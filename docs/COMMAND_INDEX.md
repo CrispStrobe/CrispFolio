@@ -51,7 +51,7 @@ The registry contains 153 shared commands. An asterisk marks a required argument
 | `folio features` | `list_features` | `text*`, `kind=all` |
 | `folio grammar-profile` | `corpus_grammar_profile` | `text*`, `reference`, `verb`, `include_punct=no`, `max_frames=20`, `max_contrasts=25`, `format=text` |
 | `folio graph-aggregate` | `aggregate_graph` | `text*`, `query*`, `group_by*`, `cross_by`, `node_index=0`, `cross_node_index`, `format=text` |
-| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
+| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `dry_run=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
 | `folio historical-dict` | `historical_dictionary` | `query`, `text`, `language`, `target_language`, `citations`, `limit=20`, `format=text` |
 | `folio hypotheses` | `suggest_research_hypotheses` | `text*`, `reference*`, `kinds=all`, `fdr_alpha=0.05`, `budget=20`, `bin_years=100`, `common_source`, `assistant_model`, `gold_keys`, `format=text` |
 | `folio identity` | `scholarly_identity` | `text`, `query`, `kind=works`, `format=text` |

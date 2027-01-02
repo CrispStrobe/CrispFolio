@@ -532,6 +532,13 @@ folio_graph_values <- function(text, feature, type = "", limit = 30) {
   jsonlite::fromJSON(.folio_url("/graph/values", q))
 }
 
+folio_graph_check <- function(text, query, features = "", fmt = "") {
+  q <- list(text = text, query = query)
+  if (nzchar(features)) q\$features <- features
+  if (nzchar(fmt)) q\$fmt <- fmt
+  jsonlite::fromJSON(.folio_url("/graph/check", q))
+}
+
 folio_graph_search <- function(text, query, features = "", fmt = "", limit = 100, offset = 0) {
   q <- list(text = text, query = query, limit = limit, offset = offset, format = "tsv")
   if (nzchar(features)) q\$features <- features
@@ -646,6 +653,11 @@ class FolioClient:
 
     def graph_values(self, text: str, feature: str, node_type: str = "", limit: int = 30) -> dict[str, Any]:
         return json.loads(self._get("/graph/values", {"text": text, "feature": feature, "type": node_type, "limit": limit}))
+
+    def graph_check(self, text: str, query: str, features: str = "", fmt: str = "") -> dict[str, Any]:
+        return json.loads(self._get("/graph/check", {
+            "text": text, "query": query, "features": features, "fmt": fmt,
+        }))
 
     def graph_search(
         self,
