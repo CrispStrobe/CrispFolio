@@ -50,6 +50,21 @@ const holdout = [
   ('ZEC.13.7', 'MAT.26.31'),
 ];
 
+// Previously unscored excerpts from sustained quotations. Neighbouring
+// controls are outside the quoted span, not necessarily unrelated in theme.
+const splitProbes = [
+  ('ISA.6.10', 'ACT.28.27', 'ACT.28.28'),
+  ('ISA.53.8', 'ACT.8.33', 'ACT.8.34'),
+  ('JER.31.33', 'HEB.8.10', 'HEB.8.13'),
+  ('JER.31.34', 'HEB.8.12', 'HEB.8.13'),
+  ('JOL.2.29', 'ACT.2.18', 'ACT.2.22'),
+  ('JOL.2.30', 'ACT.2.19', 'ACT.2.22'),
+  ('ISA.40.4', 'LUK.3.5', 'LUK.3.7'),
+  ('ISA.42.2', 'MAT.12.19', 'MAT.12.22'),
+  ('ISA.42.3', 'MAT.12.20', 'MAT.12.22'),
+  ('DEU.30.14', 'ROM.10.8', 'ROM.10.9'),
+];
+
 const reception = [
   ('GEN.15.6', 'ROM.4.3'),
   ('GEN.2.24', 'EPH.5.31'),
@@ -134,7 +149,12 @@ bool _usesOriginalNumbering(String? numbering, String book) {
 int? _resolveRef(Pack pack, String ref) {
   final book = ref.split('.').first;
   if (_usesOriginalNumbering(pack.info.numbering, book)) {
-    const origShifts = {'MIC.5.2': 'MIC.5.1', 'JOL.2.28': 'JOL.3.1'};
+    const origShifts = {
+      'MIC.5.2': 'MIC.5.1',
+      'JOL.2.28': 'JOL.3.1',
+      'JOL.2.29': 'JOL.3.2',
+      'JOL.2.30': 'JOL.3.3',
+    };
     if (origShifts[ref] case final shifted?) {
       final hit = pack.find(shifted);
       if (hit.isNotEmpty) return hit.single;
@@ -179,6 +199,10 @@ Future<void> main(List<String> args) async {
       if (!nonParallelOnly) ...[
         ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
         ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
+      ],
+      if (flags.contains('--split')) ...[
+        ('split', [for (final p in splitProbes) (p.$1, p.$2)]),
+        ('nearby', [for (final p in splitProbes) (p.$1, p.$3)]),
       ],
       ('reception', reception),
       ('transfer', transfer),
