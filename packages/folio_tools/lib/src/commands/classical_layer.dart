@@ -137,6 +137,13 @@ String? _editionFingerprint(Pack pack, int token) {
 // The next two instances of العلم are respectively genitive and accusative.
 int _reviewedReading(Pack pack, int token, List<Json> forms) {
   if (pack.info.id != 'munqidh') return -1;
+  if (_munqidhReview[token] case (final first, final end, final index, final digest)) {
+    if (index >= forms.length || _ichkilFingerprint(pack, token, first, end) != digest) return -1;
+    // The public ranking API can also receive a filtered or reordered list.
+    final raw = pack.layer('camelCandidates')!.value(token);
+    final original = decodeArabicCandidates(raw)[index];
+    return jsonEncode(forms[index]) == jsonEncode(original) ? index : -1;
+  }
   final review = switch (token) {
     458 => ('2a00e2df0988f5c13fb071c03f843cdd68bc53ea92a8edc0d0624d7cf83e65b7', 'مَطْلُوبِي'),
     459 => ('d0272d9d5ea167c765f15347552ff6ad29ea50df512b2b107cc9f94bbb134f3e', 'العِلْمُ'),

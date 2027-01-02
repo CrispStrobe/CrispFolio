@@ -337,3 +337,33 @@ separate from the sampled prose and transfer panels. The noun/adjective split
 uses the stated lexical reading, including substantivized participles.
 Exact NFC surface, stem category, their conjunction and whole-token category
 are scored separately. Missing selections remain in the denominator.
+
+#### Munqidh review and controlled run, 2 January 2027
+
+Source archive SHA-256 `5609137ce3c3ee6204a1d9ca0578d7eb8aba4eda47acdadf99cb08b2bfdcab20`.
+The frame release matched 622 unique candidates. Of those, 510 agreed with
+the old layer. I reviewed the 112 remaining differences in context and
+retained 89. These are editorial decisions from an AI-assisted review,
+pending independent verification. The compact table in
+`packages/folio_tools/lib/src/commands/munqidh_review.dart` stores the
+token, clause bounds, candidate index and digest from each accepted record.
+It applies to existing downloads without rewriting the text. Recheck
+each difference when changing packs. Do not publish the unfiltered output.
+
+For example, the natural philosophers investigate the **world** of nature
+at 2077. The context at 6553 concerns struggling to **teach**, so the model's
+proposed reading ‘study’ was excluded. At 7149 the person expressing a
+thought is the subject of an active verb. Other exclusions include ambiguous
+voice and cases where the surface matched but the lemma was wrong.
+
+| Mode | Exact surface / 24 | Stem POS / 24 | Token POS matching stem label / 24 |
+|---|---:|---:|---:|
+| Isolated | 12 | 23 | 17 |
+| Context | 12 | 24 | 21 |
+| Classical | 15 | 24 | 21 |
+| Classical + Ichkil | 22 | 24 | 21 |
+
+For the last mode the two misses were يدع (leave vs call) and العالم
+(scholar vs world). All six supplied readings were preserved. The last column
+compares different annotation units on clitic-bearing words. It is not a
+whole-token tagging accuracy estimate.
