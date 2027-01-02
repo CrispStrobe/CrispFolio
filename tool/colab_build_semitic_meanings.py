@@ -35,6 +35,19 @@ BASE_TOKENIZER_REPO = "intfloat/multilingual-e5-base"
 HF_DATASET_REPO = "cstr/crispfolio-sources"
 
 
+def validate_sources(records):
+    seen = set()
+    for rec in records:
+        tid = rec["id"]
+        if not tid or tid in seen or tid == "lxx-swete":
+            raise ValueError(f"Unapproved or duplicate direction index {tid}")
+        if rec.get("licence") not in {"LicenseRef-Public-Domain", "CC-BY-4.0"}:
+            raise ValueError(f"Expected an eligible catalogue licence ID for {tid}")
+        seen.add(tid)
+    if not seen:
+        raise ValueError("Empty direction index batch")
+
+
 def ensure_deps():
     for pkg in ("gguf", "huggingface_hub", "transformers"):
         try:
@@ -240,6 +253,15 @@ def main():
     parser.add_argument("--token-file", default=None, help="Optional file containing HF token (deleted after read)")
     args = parser.parse_args()
 
+    records = []
+    with gzip.open(args.pieces, "rt", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                records.append(json.loads(line))
+    print(f"[input] loaded {len(records)} texts from {args.pieces}")
+
+    validate_sources(records)
     ensure_deps()
     import torch
 
@@ -254,14 +276,6 @@ def main():
     model, tokenizer, dim = load_exact_q8_model(gguf_path, device)
 
     t0 = time.time()
-    records = []
-    with gzip.open(args.pieces, "rt", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                records.append(json.loads(line))
-    print(f"[input] loaded {len(records)} texts from {args.pieces}")
-
     receipt_items = []
     parity_samples = []
     total_pieces = 0

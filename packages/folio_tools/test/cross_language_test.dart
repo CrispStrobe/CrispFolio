@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show catalogue;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
@@ -521,7 +522,12 @@ void main() {
   );
 
   test('finishedMeaning and beginMeaning support precomputed meaning-semitic indexes', () async {
-    expect(finishedSemiticMeanings, hasLength(28));
+    expect(finishedSemiticMeanings, hasLength(27));
+    expect(finishedMeaning('lxx-swete', finishedSemiticModel), isNull);
+    final licences = {for (final entry in catalogue) entry.info().id: entry.info().licence};
+    for (final id in finishedSemiticMeanings.keys) {
+      expect(licences[id]?.storeSafe, isTrue, reason: id);
+    }
     expect(
       finishedMeaning('pickthall', finishedSemiticModel).toString(),
       contains('meaning-semitic/pickthall.meaning-semitic'),

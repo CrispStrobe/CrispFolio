@@ -16,7 +16,7 @@ Open **Roots, themes and parallel ayahs** from the reader menu or the **Words** 
 
 ### Precomputed Tier A `meaning-semitic` direction indexes (`13f35a3453222f51cabac3b388d9a708fbb583bf`)
 
-28 Tier A (`Public Domain` and `CC-BY-4.0`) direction indexes (260,256 pieces total: 5 PD Quran translations `pickthall`, `rodwell`, `quran-en-yusuf-ali`, `quran-en-palmer`, `quran-en-sale`; 8 core Bibles `kjv`, `vandyck`, `wlc`, `sblgnt`, `vulgata`, `lxx-swete`, `luther`, `segond`; and all 15 `CC-BY-4.0` Oxford–BYU Digital Syriac Corpus witnesses) have been precomputed from CrispFolio's published MIT `crispembed-semitic-e5-base-q8_0.gguf` model (`tool/colab_build_semitic_meanings.py`, receipt [`tool/semitic_meanings_receipt.json`](../tool/semitic_meanings_receipt.json)), published atomically to `cstr/crispfolio-sources` @ `13f35a3453222f51cabac3b388d9a708fbb583bf`, independently read-back & `MeaningIndex.digest()` verified unauthenticated, and wired into `finishedMeaning(text, 'meaning-semitic')`, `beginMeaning`, and the Meaning Search download UI (`app/lib/pages/meaning_page.dart`).
+The reader offers 27 indexes covering 230,903 pieces across five Quran translations, seven Bibles and fifteen Oxford–BYU Syriac witnesses. The [build receipt](../tool/semitic_meanings_receipt.json) preserves all 28 measurements. The original exporter serialized the licence object as a placeholder. Catalogue review identified Swete as CC BY-SA 4.0, so its 29,353 pieces are excluded from this download list. New builds require an explicit eligible licence ID before loading the model.
 
 ### Repetition and local word timings
 

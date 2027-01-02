@@ -7,7 +7,7 @@ const _duxPacks =
 const _duxMunichLayoutId = 'maimonides-dux-1520-munich-layout-repaired';
 const _duxMunichLayoutPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    'de0008f92414e4a9fc438cd5949863b2fd1650af/packs';
+    '2284056edc39f9729aaf358c3049138fdca9e711/packs';
 
 final _duxWitnesses = [
   for (final witness in _duxWitnessReleases)
@@ -77,9 +77,9 @@ const _duxWitnessReleases = [
     references: "plain",
     revision: "sha256:35e70fee4e0a5218d248061aad3e76f6941b6c791fb95fdc92d9853ad04f6124",
     coverage:
-        "Complete Munich scan sequence. Provisional image-reviewed repairs restore 42 prose lines and three list rows.",
-    bytes: 2233182,
-    sha256: "625fe5aa1faf627cc9a36fc9b4c0af3d3497cfa9c6b4d1c5279f3cbf58d43639",
+        "Complete Munich scan sequence with diplomatic and normalized Latin. Provisional layout repairs restore 42 prose lines and three list rows.",
+    bytes: 3077463,
+    sha256: "e0c1a22825bfb72b85c21ebae5a490d34de80725aa8cc56c49604287cbc0b24f",
     draft: true,
   ),
   (

@@ -64,7 +64,6 @@ const finishedSemiticMeanings = {
   'wlc': 18,
   'sblgnt': 6,
   'vulgata': 27,
-  'lxx-swete': 23,
   'luther': 24,
   'segond': 24,
   'syriac-aphrahat-demo-1': 1,
