@@ -1453,6 +1453,16 @@ const frenchMessages = {
   'Commentary map input is empty.': 'Les données de la carte de commentaires sont vides.',
   'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Carte de commentaires invalide : données JSON ou .commentary-map.json.gz compressées avec gzip attendues.',
   'Unsafe commentary map id "{0}"': 'Identifiant de carte de commentaires non sûr « {0} »',
+  'Voice pack file missing: {0}': 'Fichier absent du pack vocal : {0}',
+  'SHA-256 mismatch for {0}': 'La somme de contrôle SHA-256 de {0} ne correspond pas.',
+  'Duplicate tensor or invalid shape for {0}': 'Tenseur en double ou dimensions invalides pour {0}',
+  'Expected 120 vocabulary entries': 'Le vocabulaire doit contenir 120 entrées.',
+  'Invalid vocabulary index': 'Indice de vocabulaire invalide',
+  'Invalid vocabulary character': 'Caractère invalide dans le vocabulaire',
+  'Invalid row width for {0}': 'Largeur de ligne invalide pour {0}',
+  'Unsupported NPY version for {0}': 'Version NPY non prise en charge pour {0}',
+  'Unsupported NPY layout for {0}': 'Disposition des données NPY non prise en charge pour {0}',
+  'Incorrect tensor size for {0}': 'Taille de tenseur incorrecte pour {0}',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

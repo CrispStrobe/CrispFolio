@@ -1453,6 +1453,17 @@ const germanMessages = {
   'Commentary map input is empty.': 'Die Kommentarkarte enthält keine Daten.',
   'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Ungültige Kommentarkarte: Erwartet werden JSON- oder gzip-komprimierte .commentary-map.json.gz-Daten.',
   'Unsafe commentary map id "{0}"': 'Unsichere Kommentarkarten-Kennung „{0}“',
+  'Voice pack file missing: {0}': 'Datei im Sprachpaket fehlt: {0}',
+  'SHA-256 mismatch for {0}': 'Die SHA-256-Prüfsumme für {0} stimmt nicht überein.',
+  'Duplicate tensor or invalid shape for {0}':
+      'Doppelter Tensor oder ungültige Dimensionen für {0}',
+  'Expected 120 vocabulary entries': 'Das Vokabular muss 120 Einträge enthalten.',
+  'Invalid vocabulary index': 'Ungültiger Index im Vokabular',
+  'Invalid vocabulary character': 'Ungültiges Zeichen im Vokabular',
+  'Invalid row width for {0}': 'Ungültige Zeilenbreite für {0}',
+  'Unsupported NPY version for {0}': 'Nicht unterstützte NPY-Version für {0}',
+  'Unsupported NPY layout for {0}': 'Nicht unterstützte NPY-Datenanordnung für {0}',
+  'Incorrect tensor size for {0}': 'Falsche Tensorgröße für {0}',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
