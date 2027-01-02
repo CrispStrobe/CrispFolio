@@ -72,6 +72,8 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
 
 enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
+enum _QualityFilter { all, readableOnly, poorOnly }
+
 enum _CatalogueSort { defaultOrder, authorAsc, titleAsc, editionCountDesc }
 
 enum _CatalogueGroup { source, author, work }
@@ -209,6 +211,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   String? _language;
   ArabicCoverageFilter? _coverage;
   _LicenceFilter _licence = _LicenceFilter.all;
+  _QualityFilter _quality = _QualityFilter.all;
   _CatalogueSort _sort = _CatalogueSort.defaultOrder;
 
   /// The first letter of the authors to show.
@@ -262,6 +265,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _coverage != null ||
       _letter != null ||
       _licence != _LicenceFilter.all ||
+      _quality != _QualityFilter.all ||
       _sort != _CatalogueSort.defaultOrder ||
       _facets.isNotEmpty ||
       _dates.active;
@@ -285,6 +289,18 @@ class _CollectionsPageState extends State<CollectionsPage> {
     _LicenceFilter.ccBy => 'CC BY',
     _LicenceFilter.shareAlike => 'CC BY-SA',
     _LicenceFilter.nonCommercial => 'CC BY-NC',
+  };
+
+  static String _qualityLabel(_QualityFilter f) => switch (f) {
+    _QualityFilter.all => tr('All text qualities'),
+    _QualityFilter.readableOnly => tr('Readable texts only'),
+    _QualityFilter.poorOnly => tr('Poor OCR only'),
+  };
+
+  bool _matchesQuality(bool poor) => switch (_quality) {
+    _QualityFilter.all => true,
+    _QualityFilter.readableOnly => !poor,
+    _QualityFilter.poorOnly => poor,
   };
 
   static String _sortLabel(_CatalogueSort s) => switch (s) {
@@ -597,6 +613,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
               active: _licence != _LicenceFilter.all,
             ),
           ),
+          PopupMenuButton<_QualityFilter>(
+            tooltip: tr('Text quality'),
+            onSelected: (v) => setState(() => _quality = v),
+            itemBuilder: (_) => [
+              for (final f in _QualityFilter.values)
+                PopupMenuItem(value: f, child: Text(_qualityLabel(f))),
+            ],
+            child: _filterChip(
+              context,
+              label: _qualityLabel(_quality),
+              active: _quality != _QualityFilter.all,
+            ),
+          ),
           if (langCounts.containsKey('ar') || _coverage != null)
             ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
           TextButton.icon(
@@ -658,6 +687,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   _coverage = null;
                   _letter = null;
                   _licence = _LicenceFilter.all;
+                  _quality = _QualityFilter.all;
                   _sort = _CatalogueSort.defaultOrder;
                   _facets.clear();
                   _dates = CatalogueDateSelection();
@@ -693,6 +723,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       (_language == null || t.language.split('-').first == _language) &&
       (_coverage?.matches(t.language, t.id) ?? true) &&
       _matchesLicence(t.licence, _licence) &&
+      _matchesQuality(t.work?.poorOcr ?? isPoorOcrInfo(t.info)) &&
       (!_dates.filters || _matchesDates(t.info));
 
   /// Authors, and works if somebody looks for one: each leads one level down.
@@ -727,6 +758,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         _collectionId != null ||
         _language != null ||
         _licence != _LicenceFilter.all ||
+        _quality != _QualityFilter.all ||
         _facets.isNotEmpty ||
         _dates.filters;
     final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
@@ -1126,6 +1158,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (_language != null && info.language.split('-').first != _language) continue;
         if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
+        if (!_matchesQuality(isPoorOcrInfo(info))) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
         if (!_matchesDates(info)) continue;
         found.add((
@@ -1145,6 +1178,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         for (final w in indexes.search(c, works, _query)) {
           if (_language != null && w.language.split('-').first != _language) continue;
           if (!(_coverage?.matches(w.language, w.id) ?? true)) continue;
+          if (!_matchesQuality(w.poorOcr)) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
           final entry = c.entry(w);

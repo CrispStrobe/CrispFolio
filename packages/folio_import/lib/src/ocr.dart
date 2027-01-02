@@ -9,15 +9,22 @@ import 'tustep.dart' show importPlain;
 /// They are removed from the reading text; the raw file keeps them.
 final _ocrNoise = [
   RegExp(
-    r'^(?:This is a (?:reproduction|digital copy) of a (?:library )?book|Dies ist eine digitale Kopie|'
-    r'Google books|Google$|https?://books\.google\.com/?$|À propos de ce livre|'
-    r'Ceci est une copie numérique|Google est fier|Usage guidelines|Google is proud|'
-    r'Nutzungsrichtlinien|Digitized by Google|Digitized by the Internet Archive|'
-    r'https?://(?:www\.)?archive\.org/details/|Original from |'
-    // The French terms of use, a paragraph each.
-    r'Ce livre étant relativement ancien|Les notes de bas de page et autres annotations|'
-    r'Consignes d.utilisation|Nous vous demandons également|\+ Ne pas |'
-    r'\+ Rester dans la légalité|En favorisant la recherche et l.accès)',
+    r'^(?:This is a (?:reproduction|digital copy) of a (?:library )?book|'
+    r'This is a digital copy|It has survived long enough for the copyright|'
+    r'Marks, notations and other marginalia|Usage guidelines|Google is proud|'
+    r'The public and we are merely their custodians|We also ask that you:|'
+    r'Make non-commercial use of the files|Refrain from automated querying|'
+    r'Maintain attribution The Google|Keep it legal Whatever your use|'
+    r'About Google Book Search|Google.s mission is to organize the world|'
+    r'Dies ist eine digitale Kopie|Google books|Google$|'
+    r'https?://books\.google\.com/?$|https?://books\.google\.com/?.*|'
+    r'alkttp:.*books\.google|À propos de ce livre|Ceci est une copie numérique|'
+    r'Google est fier|Ce livre étant relativement ancien|'
+    r'Les notes de bas de page et autres annotations|Consignes d.utilisation|'
+    r'Nous vous demandons également|\+ Ne pas |\+ Rester dans la légalité|'
+    r'En favorisant la recherche et l.accès|Nutzungsrichtlinien|'
+    r'Digitized by Google|Digitized by the Internet Archive|'
+    r'https?://(?:www\.)?archive\.org/details/|Original from )',
     caseSensitive: false,
   ),
   RegExp(
@@ -27,6 +34,57 @@ final _ocrNoise = [
   RegExp(r'^Digiti[sz]ed by\b.*\b(?:Internet Archive|Google)\b', caseSensitive: false),
   RegExp(r'^Generated on\b', caseSensitive: false),
 ];
+
+final _preambleStartRe = RegExp(
+  r'This is a (?:digital copy of a book|reproduction of a library book)|'
+  r'Dies ist eine digitale Kopie|Ceci est une copie numérique',
+  caseSensitive: false,
+);
+final _googleLineRe = RegExp(r'(?:^|\n)[ \t]*Google[ \t]*(?:\n|$)', caseSensitive: false);
+final _preambleEndRe = RegExp(
+  r'books\.google\.com|Google\s+Book\s+Search|alkttp:[^\n]*google[^\n]*',
+  caseSensitive: false,
+);
+final _blankLineRe = RegExp(r'\r?\n[ \t]*\r?\n');
+final _trailingGoogleSkipRe = RegExp(r'^\s*(?:Google\b[^\n]*(?:\n|$))?\s*', caseSensitive: false);
+
+/// The multi-paragraph Google Books front matter is one scanner unit. Cut it
+/// as a whole; block-by-block matching leaves the middle paragraphs behind.
+String _withoutScannerPreamble(String source) {
+  final found = _preambleStartRe.firstMatch(source);
+  if (found == null || found.start > 24000) return source;
+  var start = found.start;
+  // Include the standalone Google line/logo just before the notice.
+  final before = source.substring(0, start);
+  final googleLine = _googleLineRe.allMatches(before).toList();
+  if (googleLine.isNotEmpty && start - googleLine.last.start < 400) {
+    start = googleLine.last.start == 0 ? 0 : googleLine.last.start + 1;
+  } else {
+    final lineStart = before.lastIndexOf('\n');
+    if (lineStart >= 0 && start - lineStart < 120) start = lineStart + 1;
+  }
+  final tail = source.substring(found.end);
+  var end = found.end;
+  for (final m in _preambleEndRe.allMatches(tail)) {
+    if (m.start > 28000) break;
+    end = found.end + m.end;
+  }
+  if (end == found.end) {
+    // Unknown ending: only cut the notice paragraph itself; the block noise
+    // patterns above remove the remaining standard paragraphs.
+    final blank = _blankLineRe.firstMatch(tail);
+    if (blank == null || blank.start > 3000) return source;
+    end = found.end + blank.end;
+  } else {
+    while (end < source.length && source[end] != '\n' && source[end] != '\r') {
+      end++;
+    }
+    final after = source.substring(end);
+    final skip = _trailingGoogleSkipRe.firstMatch(after);
+    if (skip != null) end += skip.end;
+  }
+  return source.substring(0, start) + source.substring(end);
+}
 
 /// The stamp that Google puts on each page, which its own program reads as
 /// "Digitized by LjOOQ le".
@@ -53,7 +111,7 @@ ImportResult importOcr(String source, PackInfo info) {
     ).firstMatch(source.substring(start.end));
     source = source.substring(start.end, end == null ? source.length : start.end + end.start);
   }
-  final split = source
+  final split = _withoutScannerPreamble(source)
       .replaceAll('\uFEFF', '')
       .replaceAll(_stamp, '')
       .replaceAll(RegExp(r'^[ \t]*\$\d+=[^\r\n]*$', multiLine: true), '\n\n');

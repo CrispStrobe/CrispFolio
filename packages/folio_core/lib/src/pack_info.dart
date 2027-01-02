@@ -59,6 +59,9 @@ class PackInfo {
   /// What a reader has to know, such as layers left out or known faults.
   final List<String> notes;
 
+  /// Text-only OCR/triage metrics for this volume, when loaded and measured.
+  OcrQualityScore? get ocrQuality => ocrQualityScoreFor(id);
+
   PackInfo withNotes(List<String> notes) => fromJson({...toJson(), 'notes': notes});
 
   bool get rightToLeft => const {

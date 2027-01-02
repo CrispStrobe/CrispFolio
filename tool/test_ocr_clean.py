@@ -24,6 +24,19 @@ class OcrCleanTest(unittest.TestCase):
         raw = "Erster Abschnitt.\nDie Sünde.  \n\n\nZweiter Abschnitt.\n"
         self.assertEqual(clean_ocr_text(raw), "Erster Abschnitt.\nDie Sünde.\n\nZweiter Abschnitt.\n")
 
+    def test_removes_whole_google_books_front_matter(self):
+        from ocr_clean import strip_scanner_front_matter
+
+        raw = (
+            "Google\n\nThis is a digital copy of a book that was preserved for generations.\n\n"
+            "It has survived long enough for the copyright to expire.\n\n"
+            "About Google Book Search\n\nGoogle's mission is to organize.\n\n"
+            "alkttp: /7sooks. google. com/]\n\nGoogle\n\nDIALEKTIK\n\nErster Abschnitt.\n"
+        )
+        self.assertEqual(
+            strip_scanner_front_matter(raw).lstrip(), "DIALEKTIK\n\nErster Abschnitt.\n"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

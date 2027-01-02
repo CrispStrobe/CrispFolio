@@ -42,6 +42,52 @@ _NOISE_LINE = [
 ]
 
 
+_PREAMBLE_START = re.compile(
+    r"This is a (?:digital copy of a book|reproduction of a library book)|"
+    r"Dies ist eine digitale Kopie|Ceci est une copie num\u00e9rique",
+    re.I,
+)
+_PREAMBLE_END = re.compile(
+    r"books\.google\.com|Google\s+Book\s+Search|alkttp:[^\n]*google[^\n]*",
+    re.I,
+)
+
+
+def strip_scanner_front_matter(text: str) -> str:
+    """Remove the whole Google Books/Internet Archive scan notice preamble."""
+    found = _PREAMBLE_START.search(text, 0, 24000)
+    if not found:
+        return text
+    start = found.start()
+    before = text[:start]
+    google = re.search(r"(?:^|\n)[ \t]*Google[ \t]*(?:\n|$)", before, re.I)
+    if google and start - google.start() < 400:
+        start = google.start() + (0 if google.start() == 0 else 1)
+    else:
+        line_start = before.rfind("\n")
+        if line_start >= 0 and start - line_start < 120:
+            start = line_start + 1
+    tail = text[found.end():]
+    end = found.end()
+    for match in _PREAMBLE_END.finditer(tail):
+        if match.start() > 28000:
+            break
+        end = found.end() + match.end()
+    if end == found.end():
+        blank = re.search(r"\r?\n[ \t]*\r?\n", tail)
+        if not blank or blank.start() > 3000:
+            return text
+        end = found.end() + blank.end()
+    else:
+        while end < len(text) and text[end] not in "\r\n":
+            end += 1
+        after = text[end:]
+        skip = re.match(r"^\s*(?:Google\b[^\n]*(?:\n|$))?\s*", after, re.I)
+        if skip:
+            end += skip.end()
+    return text[:start] + text[end:]
+
+
 def _normalise_characters(text: str) -> str:
     text = (
         text.replace("\ufeff", "")
@@ -62,7 +108,7 @@ def _normalise_characters(text: str) -> str:
 
 def clean_ocr_text(text: str) -> str:
     """Return a dehyphenation-ready reading layer without guessing VOCABULARY."""
-    text = _normalise_characters(text)
+    text = strip_scanner_front_matter(_normalise_characters(text))
     lines = text.split("\n")
 
     nonempty = [line.strip() for line in lines if line.strip()]

@@ -2734,4 +2734,20 @@ const french = {
       'Aucun alignement externe publié trouvé pour cette paire.',
   'Published stand-off alignment downloaded and active.':
       'Alignement externe publié téléchargé et actif.',
+  'bits/char': 'bits/car.',
+  'junk tokens': 'jetons parasites',
+  'vowelless tokens': 'jetons sans voyelle',
+  'odd characters': 'caractères inhabituels',
+  'sample {0} chars': 'échantillon de {0} caractères',
+  'Poor OCR': 'OCR médiocre',
+  'Text quality': 'Qualité du texte',
+  'Poor OCR · unproofread machine text; read with care':
+      'OCR médiocre · texte automatique non relu ; lire avec prudence',
+  'Poor OCR — raw machine transcription, not proofread. Garbled words and headers may remain.':
+      'OCR médiocre — transcription automatique brute, non relue. Des mots altérés et des en-têtes peuvent subsister.',
+  'Measured text score': 'Score mesuré du texte',
+  'Readable texts only': 'Textes lisibles uniquement',
+  'All text qualities': 'Toutes les qualités de texte',
+  'Poor OCR only': 'OCR médiocre uniquement',
+  'Rights and provenance': 'Droits et provenance',
 };

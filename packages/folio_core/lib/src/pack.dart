@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'licence.dart';
+import 'ocr_quality_score.dart';
 import 'places.dart';
 import 'quran.dart';
 import 'refs.dart';
