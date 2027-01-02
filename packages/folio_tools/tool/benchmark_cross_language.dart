@@ -120,10 +120,7 @@ bool _usesOriginalNumbering(String? numbering, String book) {
 int? _resolveRef(Pack pack, String ref) {
   final book = ref.split('.').first;
   if (_usesOriginalNumbering(pack.info.numbering, book)) {
-    const origShifts = {
-      'MIC.5.2': 'MIC.5.1',
-      'JOL.2.28': 'JOL.3.1',
-    };
+    const origShifts = {'MIC.5.2': 'MIC.5.1', 'JOL.2.28': 'JOL.3.1'};
     if (origShifts[ref] case final shifted?) {
       final hit = pack.find(shifted);
       if (hit.isNotEmpty) return hit.single;
@@ -147,8 +144,14 @@ int? _resolveRef(Pack pack, String ref) {
 }
 
 Future<void> main(List<String> args) async {
-  final flags = {for (final a in args) if (a.startsWith('--')) a};
-  final stems = [for (final a in args) if (!a.startsWith('--')) a];
+  final flags = {
+    for (final a in args)
+      if (a.startsWith('--')) a,
+  };
+  final stems = [
+    for (final a in args)
+      if (!a.startsWith('--')) a,
+  ];
   final includeNegatives = flags.contains('--negatives');
   final nonParallelOnly = flags.contains('--non-parallel');
 
@@ -181,8 +184,7 @@ Future<void> main(List<String> args) async {
           }
           continue;
         }
-        if (locus == 'MIC.5.2' &&
-            !source.pack.passageText(from).toLowerCase().contains('beth')) {
+        if (locus == 'MIC.5.2' && !source.pack.passageText(from).toLowerCase().contains('beth')) {
           throw StateError('Check Micah numbering for ${source.pack.info.id}');
         }
         final ref = source.pack.refs[from];
