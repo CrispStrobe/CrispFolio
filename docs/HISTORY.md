@@ -13,6 +13,11 @@ joins and two incorrect abbreviation spans.
 [Usage](DUX_SALAMANCA.md#run-with-crispembed-ggufs) ·
 [Replay receipt](benchmarks/dux-salamanca-native-results.json)
 
+## 2027-01-02 · Ancient Greek read aloud
+
+- Added local conversion, verified downloads, import and removal for the optional Ancient Greek voice. The reader keeps verse breaks and supports longer Greek phrases.
+- Added the pinned CrispASR Greek CPU backend to direct Linux and macOS staging. Checked the Linux helper with real voice data and an automated 24 kHz audio check.
+
 ## 2027-01-02 · Quran reading and comparison
 
 - The toolbar opens the surah browser. Search in Arabic or transliteration, choose an ayah from the grid, or type a reference such as `٢:٢٥٥`. The current position follows the same ayah across translations.

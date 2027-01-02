@@ -42,13 +42,24 @@ and `CRISPFOLIO_AUDIO_PLAYER`. Both must be executable.
 
 ### Optional Ancient Greek model
 
-A helper compiled with the experimental `mms-grc` backend enables an
-**Import** button under **Asset manager → Ancient Greek**. Select the
-verified `grc.cfvoice` conversion described in the helper's
-`examples/grc-voice/README.md`. This model is absent from the bundled
-v0.8.61 helper. [Ampixa's model card](https://huggingface.co/ampixa/sanoTTS/blob/a72e8fba9d1e9bc84433d95403f8ab37463de577/mms-grc-nano/README.md)
-identifies Meta MMS as the teacher and limits the voice to noncommercial
-use under CC BY-NC 4.0. No voice data is bundled.
+In direct macOS and Linux packages, open **Read aloud → Asset manager**
+and choose **Ancient Greek → MMS**. Select **Download** to review the
+sources and install the voice. **Import** accepts an existing verified
+`grc.cfvoice`. Return to the reader and choose **CrispASR · MMS · grc**.
+
+The download retrieves four files (995,031 bytes) directly from a pinned
+revision. CrispFolio verifies each digest, converts the data on this device
+and checks the resulting 2,217,601-byte voice before replacing a local copy.
+The source files stay in memory. Removing the voice deletes the conversion.
+
+[Ampixa Labs](https://huggingface.co/ampixa/sanoTTS/blob/a72e8fba9d1e9bc84433d95403f8ab37463de577/mms-grc-nano/README.md)
+distilled this model from [Meta MMS](https://huggingface.co/facebook/mms-tts-grc).
+Use is noncommercial under CC BY-NC 4.0. See the [decoder credits](https://huggingface.co/ampixa/sanoTTS/blob/a72e8fba9d1e9bc84433d95403f8ab37463de577/universal-mms-s128/README.md).
+No voice weights ship with the application.
+
+Direct builds compile the [optional CrispASR CPU backend](https://github.com/CrispStrobe/CrispASR/tree/4ec16f442afdaf52e4662c449b687e33199fee07/examples/grc-voice)
+as `crispasr-grc`. An explicit `CRISPASR_EXECUTABLE` override must expose
+`mms-grc` itself. The web and store editions do not run the desktop helper.
 
 ---
 

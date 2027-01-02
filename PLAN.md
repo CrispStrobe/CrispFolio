@@ -15,7 +15,7 @@ Active, scoped work ahead for CrispFolio.
 - Check stored WordNet versions in Downloads and offer an in-place upgrade for older packs without a sense index.
 - Verify signed desktop playback on macOS and Linux, including cancellation during model loading and cached replay without a network.
   - Check MOSS 1.5 and MOSS Local memory and latency on Arabic, Hebrew and Persian passages before recommending a hardware profile.
-  - Review Ancient Greek speech with a Greek reader and an appropriate historical-language recognizer. Test imported voices on the first helper release that includes `mms-grc`.
+  - Review Ancient Greek speech with a Greek reader and an appropriate historical-language recognizer. Check the Greek voice on both architectures of the signed direct macOS package.
   - Verify a conversion of Audio8 Realistic Air with Arabic samples before listing it separately from the earlier 11-language model.
 
 

@@ -32,6 +32,37 @@ void main() {
     );
   });
 
+  test('Greek helper uses a private request and only accepts Ancient Greek', () async {
+    late Directory temporary;
+    const text = 'Ἐν ἀρχῇ ἦν ὁ λόγος.';
+    final calls = <String>[];
+    final session = NativeSpeech(
+      'crispasr',
+      'afplay',
+      greekHelper: 'crispasr-grc',
+      run: (program, args, folder) async {
+        temporary = folder;
+        calls.add(program);
+        final file = File.fromUri(folder.uri.resolve('speech.rsp'));
+        if (program == 'crispasr-grc') {
+          expect(args, isEmpty);
+          expect(await file.readAsLines(), [model, text]);
+          await File.fromUri(folder.uri.resolve('speech.wav')).writeAsBytes(wave);
+        } else {
+          expect(await file.exists(), isFalse);
+        }
+        return true;
+      },
+    );
+    Future<bool> read(String language, String words) =>
+        session.speak(backend: 'mms-grc', model: model, language: language, text: words);
+    expect(await read('el', text), isFalse);
+    expect(await read('grc', 'a\nb'), isFalse);
+    expect(await read('grc', text), isTrue);
+    expect(calls, ['crispasr-grc', 'afplay']);
+    expect(await temporary.exists(), isFalse);
+  });
+
   test('response file preserves text, language, codec and speaker outside argv', () async {
     late Directory temporary;
     final calls = <String>[];

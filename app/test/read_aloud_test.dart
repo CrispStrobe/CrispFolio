@@ -10,6 +10,14 @@ void main() {
     expect(lines.skip(2).join(), text);
     expect(lines.every((line) => line.length <= 400), isTrue);
   });
+  test('Greek playback keeps verse breaks and long phrases intact', () {
+    final words = List.filled(80, 'χαῖρε').join(' ');
+    final lines = readingSegments('Ἐν ἀρχῇ\r\nὁ λόγος.\n…\n$words', greek: true).toList();
+    expect(lines, ['Ἐν ἀρχῇ', 'ὁ λόγος.', words]);
+    final long = readingSegments('$words $words', greek: true).toList();
+    expect(long.join(' '), '$words $words');
+    expect(long.every((s) => s.length <= 510), isTrue);
+  });
   test('read from current verse through its chapter only', () {
     const refs = ['MAT.1.1', 'MAT.1.2', 'MAT.1.3', 'MAT.10.1', 'MAT.10.2'];
     expect(readingLimit(refs.length, (i) => refs[i], 1), 3);
