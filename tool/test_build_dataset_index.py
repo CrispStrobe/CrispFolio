@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from build_dataset_index import (additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
-                                 reader_gap_ledger, reader_rows, reviewed_openiti, work_gaps, legacy_latin_matches)
+                                 reader_gap_ledger, reader_rows, reviewed_openiti, work_gaps, legacy_latin_matches,
+                                 verified_scan, cleared_scans, PERSEUS_US)
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -54,6 +55,39 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertTrue(legacy_latin_matches(v))
         for field in v:
             self.assertFalse(legacy_latin_matches(dict(v, **{field: "other"})), field)
+
+    def test_scan_requires_clearance_and_exact_bytes(self):
+        path = "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t01a-la-ocr.txt"
+        r = cleared_scans()[path]
+        v = dict(r["catalog"], path=path, licence="Public domain (worldwide)",
+                 bytes=r["mirror_bytes"], credit=r["rights"]["basis"],
+                 sha256=r["source"]["sha256"], source_sha256=r["source"]["sha256"])
+        self.assertTrue(verified_scan(v))
+        for field in v:
+            self.assertFalse(verified_scan(dict(v, **{field: "other"})), field)
+
+    def test_perseus_us_download_requires_repository_and_jurisdiction(self):
+        rev = PERSEUS_US["canonical-angLit"]
+        repo = "PerseusDL/canonical-angLit"
+        rel = "data/anon/beowulf/anon.beowulf.perseus-ang1.xml"
+        url = f"https://raw.githubusercontent.com/{repo}/{rev}/{rel}"
+        basis = "Tier B Creative Commons Attribution-ShareAlike 3.0 United States"
+        v = dict(id="a/b/canonical-anglit/v", author="a", work="b", source="canonical-anglit",
+                 path="perseus-other/canonical-angLit/" + rel, source_url=url, language="ang",
+                 format="tei", licence="CC-BY-SA-3.0-US", bytes=310000, sha256="d"*64,
+                 credit="Perseus", rights_basis=basis, quality="TEI edition from Perseus canonical repository;")
+        source = dict(id="a/b/canonical-anglit", source_kind="tei", quality=v["quality"],
+                      rights={"basis": basis}, credit="Perseus", licence=v["licence"],
+                      url=f"https://github.com/{repo}/blob/{rev}/{rel}", download_url=url)
+
+        def rows(**changes):
+            return additional_reader_rows([dict(id="a", name="Anon")], [dict(id="a/b", title="Beowulf")],
+                                          [dict(source, **changes)], [v], [], "e"*40, reviewed={})
+
+        self.assertIn("CC-BY-SA-3.0-US", rows()[0][1])
+        self.assertFalse(rows(licence="CC-BY-SA-3.0"))
+        self.assertFalse(rows(download_url=url.replace(rev, "main")))
+        self.assertFalse(rows(rights={"basis": basis, "pass": False}))
 
     def test_exact_dispatcher_shards_and_path_mapping(self):
         with tempfile.TemporaryDirectory() as folder:

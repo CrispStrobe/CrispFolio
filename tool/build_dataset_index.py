@@ -302,10 +302,32 @@ ANCIENT_LIBRARY_PREFIX = "ancient-library-prints/pseudo-quintilian-declamationes
 DRAFT_MARKER = re.compile(r"unedited|draft|incomplete|as-yet|unknown|untitled", re.I)
 
 
+# Perseus mirrors with US-specific share-alike terms. Keep the jurisdiction
+# in the download ticket and bind each source to its own upstream revision.
+PERSEUS_US = {
+    "canonical-angLit": "30d266f5298d022af4fc709937cb63c455b80999",
+    "canonical-norseLit": "08951e7296983d0b5d099e18565f2e68d1cbac28",
+    "canonical-itaLit": "09bbdb55b4110260f0dbbc174ec8bb077908fe14",
+    "canonical-pdlpsci": "13730472599c94b90cb11946b4946697ed8680fc",
+    "canonical-farsiLit": "1ce632ece8a2af0646195a0531f5e8f39b161f72",
+}
+
+
 def legacy_tei_spec(v):
     """Recognize only reviewed source-native TEI families; do not infer arbitrary paths."""
     path = v.get("path") or ""
     if v.get("format") != "tei":
+        return None
+    if v.get("licence") == "CC-BY-SA-3.0-US":
+        parts = path.split("/")
+        if (len(parts) > 3 and parts[0] == "perseus-other" and parts[1] in PERSEUS_US
+                and parts[2] == "data" and parts[1].lower() == v.get("source")
+                and re.fullmatch(r"[a-zA-Z0-9._/-]+\.xml", path)
+                and all(part not in {"", ".", ".."} for part in parts)
+                and str(v.get("quality", "")).startswith("TEI edition from Perseus canonical repository;")
+                and not DRAFT_MARKER.search(path)):
+            return (f"perseus-other/{parts[1]}/", v.get("language"),
+                    f"PerseusDL/{parts[1]}", PERSEUS_US[parts[1]])
         return None
     if v.get("source") == "ancient-library":
         match = re.fullmatch(re.escape(ANCIENT_LIBRARY_PREFIX) + r"([1-9]\d*)\.xml", path)
@@ -346,6 +368,12 @@ def legacy_tei_source_matches(v, source):
                 and "Public Domain Mark 1.0" in basis and "public domain" in basis.lower())
     prefix, _, repo, revision = spec
     relative = v["path"].removeprefix(prefix)
+    if v.get("licence") == "CC-BY-SA-3.0-US":
+        return (source.get("url") == f"https://github.com/{repo}/blob/{revision}/{relative}"
+                and source.get("download_url") == v.get("source_url")
+                == f"https://raw.githubusercontent.com/{repo}/{revision}/{relative}"
+                and source.get("credit") == v.get("credit") and basis == v.get("rights_basis")
+                and "Tier B" in basis and "Attribution-ShareAlike 3.0 United States" in basis)
     return (source.get("url") == f"https://github.com/{repo}/blob/{revision}/{relative}"
             and source.get("download_url") == f"https://raw.githubusercontent.com/{repo}/{revision}/{relative}"
             and "Tier B" in basis
@@ -443,6 +471,24 @@ def legacy_latin_matches(v):
             and v.get("sha256") == LATIN_EXTRA.get((v["author"], v["work"]), ""))
 
 
+@lru_cache(maxsize=1)
+def cleared_scans():
+    records = json.loads((ROOT / "tool/hf_clearance.json").read_text(encoding="utf-8"))
+    return {r["mirror_path"]: r for r in records["items"]
+            if r.get("status") == "cleared" and r.get("mirror") is True and r.get("mirror_path")}
+
+
+def verified_scan(v):
+    record = cleared_scans().get(v.get("path"), {})
+    rights = record.get("rights", {})
+    return (rights.get("us_public_domain") is True and rights.get("eu_uk_public_domain") is True
+            and rights.get("license") == v["licence"] and rights.get("basis") == v.get("credit")
+            and record.get("source", {}).get("sha256") == v.get("sha256") == v.get("source_sha256")
+            and record.get("mirror_bytes") == v.get("bytes")
+            and all(record.get("catalog", {}).get(k) == v.get(k)
+                    for k in ("author", "work", "source", "variant")))
+
+
 def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path, reviewed):
     """Return the exact primary hold and parser/licence, shared by build and ledger."""
     path = v.get("path") or ""
@@ -455,9 +501,15 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
                else FALLBACK_LICENCES.get(v.get("licence")))
     if not (w and source and author_names.get(aid) and w.get("title")):
         return "identity-or-source-missing", parser, licence
+    special = v.get("licence")
+    if special == "CC-BY-SA-3.0-US" and legacy_tei_source_matches(v, source):
+        licence = special
+    elif special == "Public domain (worldwide)" and verified_scan(v):
+        licence = "LicenseRef-Public-Domain"
     if not licence:
         return "openiti-review-required" if parser == "openiti" else "rights-not-admitted", parser, licence
-    if parser != "openiti" and FALLBACK_LICENCES.get(source.get("licence")) != licence:
+    if (parser != "openiti" and FALLBACK_LICENCES.get(source.get("licence")) != licence
+            and source.get("licence") != special):
         return "source-licence-mismatch", parser, licence
     if v.get("source") == "ebible-van-dyck":
         if not _verified_van_dyck(v, source, w):
