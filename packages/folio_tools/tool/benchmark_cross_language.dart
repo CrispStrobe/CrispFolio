@@ -36,6 +36,20 @@ const pairs = [
   ('24.35', '21.33'),
 ];
 // Fixed before inspecting scores on these Old Testament to New Testament links.
+// Reserved before the January 2 reader-depth comparison. Never used in scoring.
+const holdout = [
+  ('GEN.15.5', 'ROM.4.18'),
+  ('EXO.21.24', 'MAT.5.38'),
+  ('DEU.19.15', '2CO.13.1'),
+  ('DEU.32.21', 'ROM.10.19'),
+  ('ISA.40.8', '1PE.1.25'),
+  ('ISA.52.7', 'ROM.10.15'),
+  ('ISA.53.1', 'JHN.12.38'),
+  ('ISA.65.1', 'ROM.10.20'),
+  ('HOS.6.6', 'MAT.9.13'),
+  ('ZEC.13.7', 'MAT.26.31'),
+];
+
 const reception = [
   ('GEN.15.6', 'ROM.4.3'),
   ('GEN.2.24', 'EPH.5.31'),
@@ -169,6 +183,7 @@ Future<void> main(List<String> args) async {
       ('reception', reception),
       ('transfer', transfer),
       ('fresh', fresh),
+      if (flags.contains('--holdout')) ('holdout', holdout),
       if (includeNegatives) ('negative', negativeControls),
     ];
     for (final (name, probes) in groups) {
