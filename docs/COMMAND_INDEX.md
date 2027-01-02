@@ -51,7 +51,7 @@ The registry contains 153 shared commands. An asterisk marks a required argument
 | `folio features` | `list_features` | `text*`, `kind=all` |
 | `folio grammar-profile` | `corpus_grammar_profile` | `text*`, `reference`, `verb`, `include_punct=no`, `max_frames=20`, `max_contrasts=25`, `format=text` |
 | `folio graph-aggregate` | `aggregate_graph` | `text*`, `query*`, `group_by*`, `cross_by`, `node_index=0`, `cross_node_index`, `format=text` |
-| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
+| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `dry_run=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
 | `folio historical-dict` | `historical_dictionary` | `query`, `text`, `language`, `target_language`, `citations`, `limit=20`, `format=text` |
 | `folio hypotheses` | `suggest_research_hypotheses` | `text*`, `reference*`, `kinds=all`, `fdr_alpha=0.05`, `budget=20`, `bin_years=100`, `common_source`, `assistant_model`, `gold_keys`, `format=text` |
 | `folio identity` | `scholarly_identity` | `text`, `query`, `kind=works`, `format=text` |
@@ -139,7 +139,7 @@ The registry contains 153 shared commands. An asterisk marks a required argument
 | `folio tei-extract` | `extract_tei_elements` | `text*`, `selector=cit`, `children=quote,bibl,ref`, `where_attr`, `where_pattern`, `limit=100`, `format=table` |
 | `folio tei-network` | `tei_cooccurrence_network` | `text*`, `tag=persName`, `group_by=auto`, `unit=passage`, `min_weight=1`, `format=table` |
 | `folio terms` | `terminology_concordance` | `query`, `domain`, `language`, `text`, `ref`, `with`, `profile_with`, `glossary`, `progression`, `bins=8`, `matrix`, `per_thousand=no`, `similar=no`, `format=text` |
-| `folio textometry` | `corpus_textometry` | `text*`, `query`, `part`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `opportunity=token-context`, `ca=no`, `ca_max_rows=0`, `ca_max_columns=100`, `limit=25` |
+| `folio textometry` | `corpus_textometry` | `text*`, `query`, `part`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `min_freq=2`, `opportunity=token-context`, `ca=no`, `ca_max_rows=0`, `ca_max_columns=100`, `limit=25` |
 | `folio texts` | `list_texts` | — |
 | `folio themes` | `thematic_dossiers` | `topic` |
 | `folio thesaurus` | `word_thesaurus` | `text*`, `word*`, `window=3`, `limit=20` |
