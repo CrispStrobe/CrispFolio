@@ -1,6 +1,7 @@
 """Run published CrispEmbed Salamanca GGUFs and return review predictions."""
 
 import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -83,6 +84,35 @@ def expansion_payloads(rows):
         yield row["id"], payload
 
 
+def stream_expansions(command, payloads):
+    requests = b"".join(
+        (
+            json.dumps(
+                {"id": label, "text": payload.decode("utf-8")}, ensure_ascii=False
+            )
+            + "\n"
+        ).encode("utf-8")
+        for label, payload in payloads
+    )
+    stdout = invoke(command + ["--jsonl"], "ByT5 JSONL", requests)
+    if not stdout.endswith("\n"):
+        raise ValueError("ByT5 JSONL returned an incomplete record")
+    records = stdout.removesuffix("\n").split("\n")
+    if len(records) != len(payloads):
+        raise ValueError("ByT5 JSONL returned a different number of rows")
+    predictions = []
+    for (label, _), record in zip(payloads, records, strict=True):
+        row = json.loads(record)
+        if (
+            not isinstance(row, dict)
+            or row.get("id") != label
+            or not isinstance(row.get("text"), str)
+        ):
+            raise ValueError(f"Unexpected ByT5 JSONL result for {label}")
+        predictions.append({"id": label, "prediction": row["text"]})
+    return predictions
+
+
 def boundary_tsv(rows):
     for row in rows:
         parts = (row["id"], *boundary_lines(row))
@@ -149,8 +179,14 @@ def infer_native(panel, args):
             )
         print("boundaries", len(boundaries), flush=True)
 
-    for label, payload in payloads:
-        prediction = invoke(commands["expander"], f"ByT5 for {label}", payload)
-        expansions.append(dict(id=label, prediction=prediction))
+    if payloads:
+        if args.byt5_jsonl:
+            expansions = stream_expansions(commands["expander"], payloads)
+            receipt["byt5"] = {"mode": "persistent-jsonl"}
+        else:
+            receipt["byt5"] = {"mode": "one-process-per-window"}
+            for label, payload in payloads:
+                prediction = invoke(commands["expander"], f"ByT5 for {label}", payload)
+                expansions.append(dict(id=label, prediction=prediction))
     print("expansions", len(expansions), flush=True)
     return expansions, boundaries, receipt

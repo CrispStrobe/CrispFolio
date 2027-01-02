@@ -205,3 +205,70 @@ the audit output path. To verify the sampling, also supply
 `18403864.txt` and `20851796.txt` from the Hallberg editions. The
 [aggregate receipt](benchmarks/arabic-prose-jan2.json) separates token
 POS, selection, inventory and paired gains by work.
+
+## Three additional Arabic volumes
+
+The [second panel](../tool/data/arabic_transfer.tsv) uses the same sampling,
+normalization, attribution and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+terms as the first panel. Credit goes to the Hindawi Foundation and Andreas
+Hallberg, [The Arabic E-Book Corpus, v1 (2024)](https://doi.org/10.5878/7rbh-gy93).
+Source SHA-256 values match the [edition registry](../tool/hq_etext_works.json).
+The assistant froze 71 provisional lemma and word-class labels before inference.
+There was no second annotator. Training overlap is unknown.
+
+| Edition | Targets | Isolated | Sentence | Classical | Classical + Ichkil |
+|---|---:|---:|---:|---:|---:|
+| [al-Jāḥiẓ, trade](https://www.hindawi.org/books/73505194/) | 24 | 9 | 13 | 15 | 16 |
+| [Ibn Ṭufayl, Ḥayy ibn Yaqẓān](https://www.hindawi.org/books/90463596/) | 24 | 4 | 11 | 11 | 16 |
+| [al-Fārābī, Virtuous City](https://www.hindawi.org/books/97152818/) | 23 | 14 | 16 | 17 | 19 |
+| All | 71 | 27 | 40 | 43 | 51 |
+
+The edition of al-Jāḥiẓ includes an introduction and explanatory notes.
+We counted clauses 0, 3 and 4 as editorial based on their surroundings.
+They discuss attribution, the history of paper and modern metric equivalents.
+Excluding these 12 targets leaves 34/59 joint matches with classical rules
+and 42/59 with Ichkil. All eight gains came from main text.
+
+On the full panel, Ichkil improved exact lemma matches from 51 to 62.
+Document POS remained 57/71. Of the 20 remaining joint misses, 11 concern
+POS alone, two differ only by initial alif waṣla, four have other lemma
+differences and three differ on both fields. The diagnostic only separates
+ا and ٱ when every following character matches after NFC. It never credits
+a miss. Lexicographic conventions also merit review for الحبوب and غنى.
+
+To reproduce the [strict results](benchmarks/arabic-transfer-jan2.json),
+use the paired command above with `--transfer` and a separate audit file.
+The optional source check expects `73505194.txt`, `90463596.txt` and
+`97152818.txt`. The engine and model digests match the first panel.
+
+### Reading attached particles
+
+The reader keeps the native token tag in JSON and edition comparisons.
+In the explanation of فرأى, the prefix ف carries CCONJ and رأى carries
+VERB. A separate stem hint requires the segments to reconstruct the word,
+the first tag to match the document and a matching CAMeL prefix and stem.
+For an unsegmented unknown tag, a compatible lexical analysis can supply
+a tentative class. Neither case rewrites the dependency tree.
+
+A selected noun or adjective can also share its vowelled form with the
+other class, as in خالقه and باقية. The second class is shown against the
+selected lemma alone. Root, case, clitics and other grammatical features
+must agree, allowing the rationality field to vary between the two classes.
+
+### Reader replay
+
+We replayed the saved classical + Ichkil tokens through Dart after inspecting
+the errors. For each target, count an exact lemma match together with
+`arabicNlpMorphology(token)?.stemHint ?? token['pos']`. The two panels
+are development data for this heuristic. Independent evaluation is pending.
+
+| Panel | Strict native joint | With displayed stem hints | Hints shown |
+|---|---:|---:|---:|
+| Original | 53/62 | 54/62 | 1 |
+| Additional volumes | 51/71 | 57/71 | 8 |
+
+The hints matched the provisional word class in all nine cases. Two still
+missed the exact lemma (الكاغد and باعتبار). The prefix examples وتؤخذ and
+فرأى gained a verb label. Unsegmented unknowns supplied the other five
+joint gains across the two panels. These samples focus on lexical words
+and cannot establish a false-positive rate for particles or proper names.

@@ -2,6 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
+from arabic_contrasts import prose_diagnostics, transfer_layers, wasla_variant
 from arabic_contrasts import aligned_tokens, expand_prose, identity, nfc, panel, prose_panel, score
 
 
@@ -53,6 +54,28 @@ class ContrastTest(unittest.TestCase):
 
 
 class ProseTest(unittest.TestCase):
+    def test_transfer(self):
+        rows = prose_panel(transfer=True)
+        self.assertEqual(len(rows), 71)
+        layers = transfer_layers(rows, ())
+        self.assertEqual(layers["main_text"]["tokens"], 59)
+        self.assertEqual(layers["editorial"]["tokens"], 12)
+        self.assertEqual(len(set(map(identity, rows))), 71)
+        self.assertEqual(len({r["sentence"] for r in rows}), 15)
+        self.assertFalse({r["work"] for r in rows} & {r["work"] for r in prose_panel()})
+
+    def test_strict_miss_partition(self):
+        self.assertTrue(wasla_variant("ٱِقْتَرَن", "اِقْتَرَن"))
+        for lemma in ["", "ٱِقْتَرَن", "أِقْتَرَن", "اِقْتَرِن", "اقْتَرَن"]:
+            self.assertFalse(wasla_variant("ٱِقْتَرَن", lemma))
+        audit = [dict(target=["اِقْتَرَن", "VERB"],
+                      base=dict(pos=pos, lemma=ok, joint=ok and pos, output=[lemma]))
+                 for pos, ok, lemma in [(True, True, "اِقْتَرَن"), (False, True, "اِقْتَرَن"),
+                                        (True, False, "ٱِقْتَرَن"), (False, False, "ٱِقْتَرَن"),
+                                        (True, False, "")]]
+        self.assertEqual(prose_diagnostics(audit, ("base",))["base"],
+                         dict(pos_only=1, wasla_only=1, lemma_only=1, both=1))
+
     def test_repeat_and_alignment(self):
         rows = expand_prose([dict(work="a", clause="0", sentence="علم علم",
                                   targets="0Nعِلْم 1Vعَلِم")])

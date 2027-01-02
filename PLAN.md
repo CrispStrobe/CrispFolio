@@ -1,4 +1,11 @@
 # Roadmap
+## Reader coverage and integration, 2 January 2027
+
+1. Integrate the deferred web bundle, OCR triage, Arabic morphology and related passages changes (#509–512). Check the combined revision in CI and exercise the deployed reader.
+2. Recover Quran readings only where a traceable source supports the wording. Test verse boundaries, opening letters and any unresolved gaps.
+3. Reconcile all 834 works without readers at dataset revision 8345f169. Admit verified text formats and pinned sources, publish work-level reasons for remaining holds and retain licence and provenance checks.
+4. Validate Ancient Greek speech on remote compute against reference outputs. Hold publication until pronunciation and audio quality have been checked.
+
 
 ## Permanent scientific validation (STUDY-21–27, 2 January 2027)
 
@@ -29,7 +36,7 @@ The updated [weekly suite on #505](https://github.com/CrispStrobe/CrispFolio/act
 - Build one shared original-token, scope-aware frequency table for CLI and Reader. One pack uses raw part IDs, multiple packs use their IDs; use search-folded lemma or word (form fallback). Do not silently drop stopwords. Feature exclusion is a separate model-selection choice for CA, not an output-only collocation filter.
 - Select top columns by corpus frequency and stable lexical tie order; remove rows with zero mass after that selection. Report the exact retained/excluded labels, input and retained token counts, source row count and row/column caps, and total inertia. Reject negative counts and show no plot when there are no nonzero axes. Correct Reader percentages (the core already returns percentage points).
 - Preserve the Reader's bounded first-24-row/top-60-feature profile for responsive browsing; expose CLI `ca_max_rows=24 ca_max_columns=60` to replay it for the same scope. CLI default remains all rows/top 100 columns. Return all selected coordinates unrounded in CLI JSON (round only display). Recompute on part/TEI changes.
-- Acceptance: production scoped table fixture, zero/missing/pruned rows, tied features, rank-zero, repeated eigenvalue and cutoff cases plus 48 seeded random tables; 57 independent direct SciPy SVD cases. Compare eigenvalues/total inertia (1e-8), percent inertia (1e-6), singular equations and rotation/sign-invariant geometry (1e-7). Require the SVD receipt and observation digest in periodic/release reports. Real corpus CA sensitivity to stopword/feature caps and broader GUI/export receipts remain follow-ups.
+- Acceptance: production scoped table fixture, zero/missing/pruned rows, tied features, rank-zero, repeated eigenvalue and cutoff cases plus 48 seeded random tables; 57 independent direct SciPy SVD cases. Compare eigenvalues/total inertia (1e-8), percent inertia (1e-6), singular equations and rotation/sign-invariant geometry (1e-7). Require the SVD receipt and observation digest in periodic/release reports. The first [targeted run on #507](https://github.com/CrispStrobe/CrispFolio/actions/runs/53277711205) passed the scoped CLI/core and Reader widget regressions, static analysis and all 57 direct-SVD cases: 78 axes and 48 complete-space reconstructions, maximum absolute errors 6.66e-16 for eigenvalues/inertia, 4.97e-14 for explained percentages and 9.78e-12 for geometry. The downloaded observation artifact and digest were verified and the SciPy comparator replayed locally within the same tolerances. Real corpus CA sensitivity to stopword/feature caps and broader GUI/export receipts remain follow-ups.
 
 ## Desktop read aloud
 
@@ -248,7 +255,7 @@ Validate the inputs and scoring rules before publishing comparisons. Use one imp
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none)* | — | All P1 evaluator implementations shipped; empirical follow-up remains open | — |
+| **Dux 1520 held-out pilot** | Active | Reserve 12 typeset pages across all three books, compare the released reading engine and Salamanca candidates, and validate the editor import and review workload | `tool/dux_1520/pilot*.py`, `docs/benchmarks/dux-1520-pilot/`, `docs/DUX_SALAMANCA.md` |
 
 #### P1 — Publish independent comparisons
 

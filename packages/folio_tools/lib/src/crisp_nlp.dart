@@ -5,9 +5,43 @@ import 'package:folio_core/folio_core.dart';
 import 'commands.dart' show Json;
 import 'library.dart';
 
-/// Keep the native choice first. Only surface-identical analyses differing
-/// solely in their lemma qualify. A shared spelling or root alone is unsafe.
-({List<String> lemmas, String form, String pos})? arabicNlpMorphology(Json token) {
+final _radicals = RegExp(r'^[ء-غف-ي](?:\.[ء-غف-ي]){2,3}$');
+
+/// A lexical hint for display only. Preserve the document tag and dependency
+/// tree, including a conjunction or preposition belonging to the first segment.
+String? _stemHint(Json token, Json selected) {
+  final pos = selected['pos'];
+  if (selected['source'] != 'lex' || !const {'noun', 'adj', 'verb'}.contains(pos)) {
+    return null;
+  }
+  final stem = (pos as String).toUpperCase();
+  final parts = token['segments'];
+  final tags = token['segment_pos'];
+  if (parts is! List) return null;
+  if (token['pos'] == 'X' && parts.isEmpty && tags == null) return stem;
+  if (parts.length != 2 ||
+      tags is! List ||
+      tags.length != 2 ||
+      parts[1] is! String ||
+      !isArabicWord(parts[1] as String) ||
+      compose(parts.join()) != compose(token['text'] as String)) {
+    return null;
+  }
+  final prefix = switch ((parts.first, tags.first)) {
+    ('و', 'CCONJ') => selected['prc2'] == 'wa_conj',
+    ('ف', 'CCONJ') => selected['prc2'] == 'fa_conj',
+    ('ب', 'ADP') => selected['prc1'] == 'bi_prep',
+    ('ل', 'ADP') => selected['prc1'] == 'li_prep',
+    _ => false,
+  };
+  if (!prefix || token['pos'] != tags.first || tags.last != stem) return null;
+  return stem;
+}
+
+/// Keep the native choice first. Alternative lemmas must share its grammar.
+/// A second word class applies only to the selected lemma, never to the list.
+({List<String> lemmas, String form, String pos, String? alternatePos, String? stemHint})?
+arabicNlpMorphology(Json token) {
   final index = token['selected'];
   final analyses = token['analyses'];
   final source = token['text'];
@@ -31,25 +65,58 @@ import 'library.dart';
     return null;
   }
   final lemmas = {compose(lemma): lemma};
+  String? alternatePos;
+  final counterpart = switch (pos) {
+    'noun' => 'adj',
+    'adj' => 'noun',
+    _ => null,
+  };
   for (final other in analyses) {
     if (other is! Json ||
         identical(other, selected) ||
         other.length != selected.length ||
-        other['pos'] != pos ||
         !sameArabicReading(other['diac'], form)) {
       continue;
     }
     final lex = other['lex'];
     if (lex is! String || lex.isEmpty) continue;
+    final crossClass = other['pos'] != pos;
+    if (crossClass) {
+      // CAMeL marks rationality differently on adjectives and nouns. Require
+      // an explicit shared root, case and lemma before ignoring that feature.
+      final root = selected['root'];
+      if (counterpart == null ||
+          other['pos'] != counterpart ||
+          compose(lex) != compose(lemma) ||
+          root is! String ||
+          !_radicals.hasMatch(root) ||
+          !const {'n', 'g', 'a'}.contains(selected['cas']) ||
+          !const {'r', 'i', 'n'}.contains(selected['rat']) ||
+          !const {'r', 'i', 'n'}.contains(other['rat'])) {
+        continue;
+      }
+    }
     final agrees = selected.entries.every(
       (e) =>
           e.key == 'diac' ||
           e.key == 'lex' ||
+          (crossClass && (e.key == 'pos' || e.key == 'rat')) ||
           (other.containsKey(e.key) && other[e.key] == e.value),
     );
-    if (agrees) lemmas.putIfAbsent(compose(lex), () => lex);
+    if (!agrees) continue;
+    if (crossClass) {
+      alternatePos = counterpart;
+    } else {
+      lemmas.putIfAbsent(compose(lex), () => lex);
+    }
   }
-  return (lemmas: lemmas.values.toList(), form: form, pos: pos);
+  return (
+    lemmas: lemmas.values.toList(),
+    form: form,
+    pos: pos,
+    alternatePos: alternatePos,
+    stemHint: _stemHint(token, selected),
+  );
 }
 
 /// Validate native byte ranges against the exact passage, without normalization.
