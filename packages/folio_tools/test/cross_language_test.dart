@@ -89,6 +89,12 @@ void main() {
     final ranks = a.crossLanguageRankings(0, b, limit: 2);
     expect(ranks.semantic.first.passage, 0);
     expect(ranks.contextual.first.passage, 2);
+    expect(ranks.counterpart, 2);
+    expect(ranks.related, isNotEmpty);
+    expect(ranks.related.map((h) => h.passage), isNot(contains(2)));
+    expect(ranks.related.length, lessThanOrEqualTo(2));
+    expect(ranks.related.map((h) => h.passage).toSet().length, ranks.related.length);
+    expect(a.crossLanguageRankings(0, b, minimum: 1.1).related, isEmpty);
     expect(ranks.contextual.first.score, ranks.semantic.last.score);
     expect(a.crossLanguageRankings(0, b, minimum: 1.1).contextual, isEmpty);
     expect(a.crossLanguageRankings(0, b, limit: 0).semantic, isEmpty);
