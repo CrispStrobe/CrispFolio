@@ -24,6 +24,42 @@ Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
 }
 
 void main() {
+  test('long Greek wording survives sparse six-word windows', () {
+    const verse = 'Ὁ οὐρανὸς καὶ ἡ γῆ παρελεύσονται, οἱ δὲ λόγοι μου οὐ μὴ παρέλθωσι.';
+    final query = PassageEchoQuery(_pack('mt', 'grc', [('24.35', verse)]), 0);
+    final hit = query.match(_pack('lk', 'grc', [('21.33', verse)]), 0);
+    expect(hit?.kind, EchoKind.wording);
+    expect(hit?.strength, 10);
+  });
+
+  test('Latin daily bread with a changed adjective is a candidate', () {
+    final query = PassageEchoQuery(
+      _pack('mt', 'la', [('6.11', 'Panem nostrum supersubstantialem da nobis hodie,')]),
+      0,
+    );
+    final hit = query.match(
+      _pack('lk', 'la', [('11.3', 'Panem nostrum quotidianum da nobis hodie.')]),
+      0,
+    );
+    expect(hit?.kind, EchoKind.paraphrase);
+  });
+
+  test('frequent function words do not trigger the multilingual fallback', () {
+    for (final (lang, words) in [
+      ('de', 'aber nicht ihnen werden'),
+      ('fr', 'vous leur dans pour'),
+      ('la', 'autem dixit quia vobis'),
+      ('grc', 'αὐτοῦ αὐτῷ πρὸς εἶπε'),
+    ]) {
+      final query = PassageEchoQuery(
+        _pack('a', lang, [('1', words)]),
+        0,
+        registry: TerminologyConcordance(concepts: []),
+      );
+      expect(query.match(_pack('b', lang, [('2', words)]), 0), isNull, reason: lang);
+    }
+  });
+
   test('short English parallels require ordered content words', () {
     final query = PassageEchoQuery(
       _pack('Matthew', 'en', [('6.11', 'Give us this day our daily bread.')]),
