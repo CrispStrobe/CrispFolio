@@ -2,7 +2,7 @@
 
 Generated from the Dart registry by [document_commands.dart](../tool/document_commands.dart). For CLI-only operations and worked examples, see the [command guide](CLI_REFERENCE.md).
 
-The registry contains 139 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
+The registry contains 151 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
 
 | CLI | MCP tool | Parameters |
 |---|---|---|
@@ -57,7 +57,10 @@ The registry contains 139 shared commands. An asterisk marks a required argument
 | `folio index` | `manage_corpus_indexes` | `action=status`, `kind=all`, `text=all`, `query`, `feature=auto`, `limit=50` |
 | `folio inspect` | `inspect_words` | `language*`, `words*`, `mixed=no` |
 | `folio interlinear` | `read_interlinear` | `text*`, `ref*`, `with`, `marks=no`, `case_endings=yes`, `limit=10` |
+| `folio intertext-discover` | `intertext_discover` | `query=`, `text=`, `ref=`, `language=en`, `targets=`, `limit=10`, `format=text` |
+| `folio intertext-graph` | `intertext_graph` | `ref=`, `tuk`, `sefaria`, `biblindex`, `chains=yes`, `corpora=no`, `format=text` |
 | `folio intertext-network` | `corpus_intertext_network` | `text*`, `evidence=all`, `mode=hybrid`, `common_source`, `reviews`, `min_weight=0.0`, `uncertain_only=no`, `include_unmatched=yes`, `format=text` |
+| `folio isnad` | `quran_isnad` | `ref=`, `arabic=`, `from=`, `to=`, `format=text` |
 | `folio keyness` | `corpus_keyness` | `text*`, `reference=all`, `unit=auto`, `structure`, `graph_node`, `sort=ll`, `exclude_terms`, `limit=30` |
 | `folio kwic` | `corpus_concordance` | `text*`, `word*`, `mode=form`, `language`, `morph`, `section`, `limit=5`, `offset=0` |
 | `folio learn-answer` | `learning_answer` | `text*`, `editions`, `same_author`, `ref`, `profile`, `id*`, `skill`, `context`, `answer=`, `mode=typed` |
@@ -79,6 +82,7 @@ The registry contains 139 shared commands. An asterisk marks a required argument
 | `folio meaning` | `search_by_meaning` | `text*`, `query`, `from`, `ref`, `limit=10`, `model` |
 | `folio meanings` | `add_meanings` | `text*`, `for=en` |
 | `folio metre` | `scan_metre` | `text*`, `ref*`, `mixed=no`, `limit=20` |
+| `folio mutashabihat` | `quran_mutashabihat` | `ref*`, `text`, `ngram=3`, `by_rasm=no`, `limit=20`, `format=text` |
 | `folio names` | `list_names` | `text*`, `kind`, `within`, `limit=50` |
 | `folio ngrams` | `corpus_ngrams` | `text*`, `n=3`, `skip=0`, `contains`, `starts_with`, `exclude_terms`, `structure`, `graph_node`, `min_freq=2`, `min_range=1`, `limit=40`, `format=text` |
 | `folio node` | `inspect_node` | `text*`, `node`, `context=yes`, `ref`, `type`, `limit=50`, `fmt`, `features` |
@@ -93,8 +97,13 @@ The registry contains 139 shared commands. An asterisk marks a required argument
 | `folio profile` | `describe_corpus` | `text*`, `top=10`, `samples=3`, `format=json` |
 | `folio prosody-overlay` | `prosody_overlay` | `text*`, `overlay_id`, `mixed=no`, `arud_json`, `attach=yes`, `materialize=no` |
 | `folio publish` | `publish_critical_edition` | `text*`, `translation`, `format=web-edition` |
+| `folio qiraat` | `qiraat` | `ref=`, `apparatus`, `readers=no`, `agreement=no`, `format=text` |
 | `folio quotations` | `find_quotation_candidates` | `text*`, `source*`, `min_tokens=4`, `limit=50`, `proclitics=no`, `format=text` |
 | `folio quote` | `check_quotation` | `quote*`, `text` |
+| `folio quran` | `quran` | `ref=`, `text`, `rasm=no`, `roots=no`, `presets=no`, `format=text` |
+| `folio quran-parallels` | `quran_parallels` | `ref=`, `tradition`, `format=text` |
+| `folio quran-research` | `quran_research` | `ref*`, `text`, `format=markdown` |
+| `folio quran-witnesses` | `quran_witnesses` | `url=`, `year_ce`, `year_ah`, `format=text` |
 | `folio read` | `read_passage` | `text*`, `ref*`, `with`, `view=columns`, `marks=no`, `case_endings=yes`, `limit=50` |
 | `folio reading` | `set_reading` | `text*`, `ref*`, `witnesses*`, `words`, `after`, `before`, `nth`, `reading`, `lost=no`, `kind`, `note`, `by`, `remove=no` |
 | `folio reception` | `trace_reception` | `query`, `trace=no`, `reviewed=no`, `direction=all`, `relation`, `save_scope`, `terms`, `format=text` |
@@ -108,6 +117,7 @@ The registry contains 139 shared commands. An asterisk marks a required argument
 | `folio screen` | `screen_text` | `text*`, `layer=text`, `kind`, `allow`, `variants=2`, `limit=50` |
 | `folio search` | `search_text` | `text*`, `query*`, `within`, `limit`, `offset=0`, `order=text` |
 | `folio search-export` | `export_search_results` | `text*`, `query*`, `format=tsv`, `limit=200`, `context=8`, `clitic_aware=no` |
+| `folio semitic-cognates` | `semitic_cognates` | `text_a*`, `lang_a=ar`, `text_b*`, `lang_b=hbo`, `lexicon=no`, `format=text` |
 | `folio shelfmarks` | `reconcile_shelfmarks` | `references*`, `conflicts_only=no`, `format=text` |
 | `folio sketch` | `word_sketch` | `text*`, `word*`, `limit=15`, `pos=`, `structure=`, `graph_node=`, `grammar=`, `gdex=yes`, `over_time=no`, `bins=3`, `network=no` |
 | `folio sketch-diff` | `word_sketch_diff` | `text*`, `word*`, `other*`, `against`, `limit=15` |
@@ -122,6 +132,8 @@ The registry contains 139 shared commands. An asterisk marks a required argument
 | `folio study-scale` | `study_scale` | `scales=10000,100000`, `text`, `query=pos=VERB & feat.Tense=Past`, `samples=9`, `seed=42`, `check_cancel=yes`, `format=text` |
 | `folio stylometry` | `corpus_stylometry` | `text*`, `target`, `mfw=100`, `metric=cosine`, `by_part=no`, `format=text` |
 | `folio syntax` | `read_syntax` | `text*`, `ref*`, `limit=5` |
+| `folio tafsir` | `tafsir` | `ref*`, `tradition`, `century`, `tier=all`, `analyze=yes`, `format=text` |
+| `folio tajwid` | `quran_tajwid` | `ref=`, `text`, `arabic=`, `format=text` |
 | `folio tei-extract` | `extract_tei_elements` | `text*`, `selector=cit`, `children=quote,bibl,ref`, `where_attr`, `where_pattern`, `limit=100`, `format=table` |
 | `folio tei-network` | `tei_cooccurrence_network` | `text*`, `tag=persName`, `group_by=auto`, `unit=passage`, `min_weight=1`, `format=table` |
 | `folio terms` | `terminology_concordance` | `query`, `domain`, `language`, `text`, `ref`, `with`, `profile_with`, `glossary`, `progression`, `bins=8`, `matrix`, `per_thousand=no`, `similar=no`, `format=text` |
