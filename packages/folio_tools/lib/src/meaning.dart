@@ -309,9 +309,8 @@ class MeaningIndex {
         .toList();
   }
 
-  /// Three views of one retrieval. Related passages omit the inferred counterpart. 
-  /// Raw scores are preserved so that
-  /// evidence from neighbouring passages never changes the similarity cutoff.
+  /// Related passages omit the inferred counterpart. All three rankings
+  /// use the original similarity score for the cutoff.
   ({
     List<MeaningHit> semantic,
     List<MeaningHit> contextual,
