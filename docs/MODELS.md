@@ -38,10 +38,30 @@ The short input omits the rest of the passage and its original marks. A changed 
 | Word classes, segments and dependencies | [CrispNLP checkpoints and evaluations](https://huggingface.co/cstr/CrispNLP-GGUF) | Check the treebank, tag inventory and token boundaries for the specific checkpoint. |
 | Restore diacritics | [Greek accents](https://huggingface.co/cstr/ancient-greek-accents-GGUF), [rabbinic Hebrew](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF), [Nakdimon](https://huggingface.co/cstr/nakdimon-GGUF), [experimental CrispTashkeel](https://huggingface.co/cstr/CrispTashkeel-GGUF) | A prediction can differ from a corpus-based reading or a [font suggestion](FONTS.md). Distinguish Rabbinic and Biblical Hebrew. |
 | Align Greek with Latin or English | [PhilBerta GGUF](https://huggingface.co/cstr/philberta-word-alignment-GGUF), a conversion of the GLAUx model | Review omissions, many-to-one links and idioms against both editions. |
-| Find semantically similar passages | `folio prepare` and `folio meaning`, with [distributed assets](https://huggingface.co/datasets/cstr/crispfolio-sources) (`meaning`, `meaning-large`, and anti-parallelomania `meaning-semitic`, MIT Q8_0) | Similarity alone cannot establish borrowing or its direction. |
+| Find semantically similar passages | `folio prepare` and `folio meaning`, with [distributed assets](https://huggingface.co/datasets/cstr/crispfolio-sources) (`meaning`, `meaning-large`, and `meaning-semitic`, MIT Q8_0) | Similarity alone cannot establish borrowing or its direction. |
 | Transcribe scans | [Browser print OCR](WEB_OCR.md), [native recognition](LOCAL_OCR.md), including [Lector](https://huggingface.co/cstr/lector-2b-v1-GGUF) | Check line order, punctuation, abbreviations and uncertain characters against the scan. |
 
 CrispEmbed supplies native inference for supported models, including OCR and alignment. CrispFolio also runs some models directly in Dart. Native MADLAD translation uses CrispASR. A model card documents weights and their provenance. Check the application's catalogue before assuming a published conversion can run on a particular device.
+
+## Compare cross-language passage rankings
+
+Does a translation of Matthew 5:3 point to the same passage as a search for related material? Choose a source edition containing `MAT.5.3` and a target edition in another language. Use [`list_texts` in MCP](MCP_EXAMPLES.md) to identify the installed packs. Both editions need a complete index for the same multilingual model. If necessary, run `folio prepare PACK_ID --model=meaning` for each edition and check that preparation has finished.
+
+Replace `SOURCE_ID` and `TARGET_ID` with the two pack IDs. Adjust the reference to match the source edition.
+
+```sh
+folio related-passages SOURCE_ID MAT.5.3 --targets=TARGET_ID --model=meaning --mode=all --limit=5 --format=json
+```
+
+The equivalent [MCP tool](MCP_SERVER.md) is `related_passages`. Its arguments are
+
+```json
+{"text":"SOURCE_ID","ref":"MAT.5.3","targets":"TARGET_ID","model":"meaning","mode":"all","limit":5,"format":"json"}
+```
+
+For each entry in `results`, record the proposed `counterpart`, if any. Compare the first five references in `semantic`, `contextual` and `related`. The `hits` field repeats the related ranking in this mode. Read a passage that changes rank alongside its neighbours. Does the resemblance depend on a shared phrase, the order of the sayings or a translator’s choice of words?
+
+If the target is absent, inspect `skipped` for a language or index mismatch. An unavailable comparison supplies no evidence about the texts. For a second run with `meaning-semitic`, prepare both indexes with that model and keep the editions, reference and limit fixed. Report the two rankings separately. See [methods for studying reception](INTERTEXT_RECEPTION.md) for further checks on historical dependence.
 
 ## Compare six proposed readings
 
