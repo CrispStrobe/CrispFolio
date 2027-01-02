@@ -573,8 +573,7 @@ CatalogueEntry entryOf(String ticket) {
   }
   final colId = ticket.substring(0, tab);
   final collection =
-      _collectionsById[colId] ??
-      (throw StateError('This edition is missing from the catalogue.'));
+      _collectionsById[colId] ?? (throw StateError('This edition is missing from the catalogue.'));
   return collection.entry(Work(ticket.substring(tab + 1), collection: colId));
 }
 

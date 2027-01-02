@@ -839,6 +839,12 @@ void main(List<String> arguments) {
           '0fc0ffdaf0f5a2f3a7cf0ad473d49575be0e0413a0ab7d0529858edab3c8295b') {
         problems.add('$path: review regenerated Latin data and its licence');
       }
+    } else if (path == 'packages/folio_core/lib/src/ocr_scores.g.dart') {
+      // Numeric text-only triage scores computed from the mirrored corpus; no source text.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '2e4d1961db1e5872079702a58f8a213842433620450a19588daa2e0671fe79a3') {
+        problems.add('$path: review regenerated OCR quality score table');
+      }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }

@@ -2754,13 +2754,11 @@ const german = {
   'sample {0} chars': 'Stichprobe {0} Zeichen',
   'Poor OCR': 'Schwache OCR',
   'Text quality': 'Textqualität',
-  'Poor OCR · unproofread machine text; read with care':
-      'Schwache OCR · ungeprüfter Maschinentext; mit Vorsicht lesen',
   'Poor OCR — raw machine transcription, not proofread. Garbled words and headers may remain.':
-      'Schwache OCR — ungeprüfte maschinelle Transkription. Entstellte Wörter und Kopfzeilen können enthalten sein.',
+      'Schwache OCR — ungeprüfte maschinelle Transkription. '
+      'Entstellte Wörter und Kopfzeilen können enthalten sein.',
   'Measured text score': 'Gemessene Textqualität',
   'Readable texts only': 'Nur lesbare Texte',
   'All text qualities': 'Alle Textqualitäten',
   'Poor OCR only': 'Nur schwache OCR',
-  'Rights and provenance': 'Rechte und Herkunft',
 };

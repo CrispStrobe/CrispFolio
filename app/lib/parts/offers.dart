@@ -309,32 +309,6 @@ class OfferTile extends StatelessWidget {
                   if (isPoorOcrInfo(info)) tr('Poor OCR'),
                 ].join(' · '),
               ),
-              _MeasuredQualityLine(
-                id: info.id,
-                initial: info.ocrQuality,
-                builder: (quality) => Text(
-                  '${tr('Text quality')}: ${qualityScoreText(quality)}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-              if (isPoorOcrInfo(info))
-                Row(
-                  children: [
-                    Icon(
-                      Icons.warning_amber_rounded,
-                      size: 15,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        tr('Poor OCR · unproofread machine text; read with care'),
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: Theme.of(context).colorScheme.error),
-                      ),
-                    ),
-                  ],
-                ),
               if (entry.verifiedArchive case final url?
                   when received == null && !shelf.has(info.id))
                 Wrap(

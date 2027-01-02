@@ -2319,21 +2319,6 @@ class _ReaderState extends State<_Reader> {
                     ),
                   ),
                   IconButton(
-                    tooltip: tr('Rights and provenance'),
-                    icon: const Icon(Icons.copyright, size: 20),
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () => showAbout(
-                      context,
-                      _info,
-                      pack: _pack,
-                      currentRef: currentRef(),
-                      onOpenRef: (ref) {
-                        final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
-                        if (target != null) _jump(target);
-                      },
-                    ),
-                  ),
-                  IconButton(
                     tooltip: tr('Technical metadata'),
                     icon: const Icon(Icons.info_outline, size: 20),
                     visualDensity: VisualDensity.compact,

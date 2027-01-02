@@ -31,7 +31,9 @@ void main() {
     final raw = Work(
       row(
         id: 'dataset-etext.abc',
-        place: 'authors/friedrich-schleiermacher/works/dialektik-1839/schleiermacher-ocr/de-ocr.txt|rev|sha',
+        place:
+            'authors/friedrich-schleiermacher/works/dialektik-1839/'
+            'schleiermacher-ocr/de-ocr.txt|rev|sha',
         description: 'OCR (Internet Archive scan; not proofread; Fraktur OCR errors remain)',
       ),
     );
@@ -154,7 +156,9 @@ void main() {
       row(
         id: 'speculative-philosophy-a.averroes',
         place: 'authors/averroes/works/poetics/ad-fontes/la-source-text.txt',
-        description: 'Public-domain historical Latin text extracted from Ad Fontes Library; OCR not proofread.',
+        description:
+            'Public-domain historical Latin text extracted from Ad Fontes Library; '
+            'OCR not proofread.',
       ),
     );
     expect(adFontes.poorOcr, isTrue);

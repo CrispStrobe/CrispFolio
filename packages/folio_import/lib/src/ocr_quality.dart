@@ -16,7 +16,7 @@ final _poorOcrText = RegExp(
   r'unproofread\s+(?:internet\s+archive|djvu|ocr)|fraktur\s+ocr|'
   r'quality:\s*ocr|source-supplied\s+ocr|dicta\s+ocr|'
   r'ad\s+fontes(?:\s+library)?[^.]{0,40}\bocr|'
-  r'ocr\s+not\s+proofread|ocr\s+transcription|'
+  r'ocr\s+not\s+proofread|no\s+person\s+has\s+proofread\s+it|ocr\s+transcription|'
   r'uncollated\s+ocr|(?:corrected|reviewed|provisional(?:\s+historical)?)\s+ocr|'
   r'read\s+by\s+(?:a\s+)?(?:machine|program)|machine[-\s]read|'
   r'text\s+was\s+recogni[sz]ed\s+by\s+(?:a\s+)?program|'
