@@ -607,5 +607,89 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg027.1st1k-grc1",
     "targetId": "tlg0018.tlg027.1st1k-eng1"
+  },
+  {
+    "id": "albinus-introduction-to-plato-grc-en",
+    "work": "Introduction to Plato's Dialogues",
+    "author": "Albinus",
+    "sourceId": "vetera-library-b.albinus-introduction-to-plato-grc-section-view",
+    "targetId": "vetera-library-a.albinus-introduction-to-plato-en"
+  },
+  {
+    "id": "porphyry-isagoge-grc-en",
+    "work": "Isagoge",
+    "author": "Porphyry",
+    "sourceId": "vetera-commentaries-b.porphyry-isagoge-grc",
+    "targetId": "vetera-commentaries-a.porphyry-isagoge-en"
+  },
+  {
+    "id": "porphyry-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias expositio per interrogationem et responsionem",
+    "author": "Porphyry",
+    "sourceId": "vetera-commentaries-b.porphyry-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.porphyry-in-categorias-en"
+  },
+  {
+    "id": "dexippus-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias dubitationes et solutiones",
+    "author": "Dexippus",
+    "sourceId": "vetera-commentaries-b.dexippus-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.dexippus-in-categorias-en"
+  },
+  {
+    "id": "ammonius-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias commentarius",
+    "author": "Ammonius Hermiae",
+    "sourceId": "vetera-commentaries-b.ammonius-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.ammonius-in-categorias-en"
+  },
+  {
+    "id": "syrianus-in-metaphysica-grc-en",
+    "work": "In Aristotelis Metaphysica commentaria",
+    "author": "Syrianus",
+    "sourceId": "vetera-commentaries-b.syrianus-in-metaphysica-grc",
+    "targetId": "vetera-commentaries-a.syrianus-in-metaphysica-en"
+  },
+  {
+    "id": "aristotle-metaphysica-grc-en",
+    "work": "Metaphysica",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-a.aristotelis-metaphysica-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-metaphysica-en"
+  },
+  {
+    "id": "aristotle-de-anima-grc-en",
+    "work": "De Anima",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotle-de-anima-grc-section-view",
+    "targetId": "vetera-library-a.aristotle-de-anima-en"
+  },
+  {
+    "id": "aristotle-categories-grc-en",
+    "work": "Categories",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotle-categories-grc-section-view",
+    "targetId": "vetera-library-a.aristotle-categories-en"
+  },
+  {
+    "id": "aristotle-peri-hermeneias-grc-en",
+    "work": "Peri hermeneias",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-peri-hermeneias-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-peri-hermeneias-en"
+  },
+  {
+    "id": "aristotle-de-generatione-grc-en",
+    "work": "De generatione et corruptione",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-de-generatione-et-corruptione-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-de-generatione-et-corruptione-en"
+  },
+  {
+    "id": "aristotle-de-mundo-grc-en",
+    "work": "De mundo",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-de-mundo-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-de-mundo-en"
   }
 ]
