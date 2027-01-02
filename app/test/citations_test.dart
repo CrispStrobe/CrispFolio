@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/citations_page.dart';
 import 'package:crispfolio/parts/citations.dart';
@@ -5,6 +7,7 @@ import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show MeaningIndex, finishedModel;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -78,6 +81,40 @@ Future<void> openAquinas(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('across languages ranks a different reference and opens it', (tester) async {
+    final shelf = await shelfWith([
+      _packFromPassages(
+        id: 'aquinas-st',
+        title: 'Summa Theologiae',
+        language: 'la',
+        references: 'plain',
+        passages: const [('1', 'Lux in tenebris lucet semper.'), ('2', 'Via per silvam ducit.')],
+      ),
+      _packFromPassages(
+        id: 'english',
+        title: 'English witness',
+        language: 'en',
+        references: 'plain',
+        passages: const [('1', 'A path through the wood.'), ('9', 'Light shines in the darkness.')],
+      ),
+    ]);
+    for (final id in ['aquinas-st', 'english']) {
+      final index = MeaningIndex(await shelf.open(id), finishedModel);
+      for (final n in (id == 'english' ? [1, 0] : [0, 1])) {
+        index.add(Float32List.fromList(n == 0 ? [1, 0] : [0, 1]));
+      }
+      await shelf.writeDirections(id, finishedModel, index.bytes);
+    }
+    await show(tester, shelf, desktop);
+    await openAquinas(tester);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Across languages'));
+    expect(find.text('English witness · 1'), findsNothing);
+    await tapVisible(tester, find.text('English witness · 9'));
+    expect(find.text('English witness'), findsAtLeastNWidgets(1));
+  });
+
   testWidgets('a displayed citation leads to another citing work and a wording match', (
     tester,
   ) async {
