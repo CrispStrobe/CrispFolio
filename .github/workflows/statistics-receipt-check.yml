@@ -9,6 +9,7 @@ on:
       - 'packages/folio_tools/test/statistics_receipt_test.dart'
       - 'app/lib/pages/statistics_page.dart'
       - 'app/lib/pages/word_sketch_page.dart'
+      - 'app/test/dh_workbench_ui_test.dart'
       - 'tool/study24_collocation_opportunity.*'
       - 'tool/test_study24_collocation_opportunity.py'
       - '.github/workflows/statistics-receipt-check.yml'
@@ -31,6 +32,9 @@ jobs:
       - run: dart pub get
       - run: flutter pub get
         working-directory: app
+      - name: Verify the collocation metrics and network labels
+        working-directory: app
+        run: flutter test --no-pub test/dh_workbench_ui_test.dart --plain-name WordSketchPage
       - name: Format touched sources
         run: |
           dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart tool/study24_collocation_opportunity.dart
