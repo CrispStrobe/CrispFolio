@@ -10,6 +10,9 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import '../pages/patristic_links_vm.dart'
+    if (dart.library.js_interop) '../pages/patristic_links_web.dart'
+    as patristic_links;
 import '../words/words.dart';
 import 'arabic_letters.dart';
 import 'arabic_study.dart';
@@ -2217,6 +2220,12 @@ class Shelf extends ChangeNotifier
         if (!chabadNotesLoaded && isChabadNotePack(id)) {
           await ensureChabadNotesLoaded();
         }
+        if (!alcorpusCitedDataLoaded && info != null && isAlcorpusCitedPack(info)) {
+          await ensureAlcorpusCitedDataLoaded();
+        }
+        if (!patristic_links.patristicLinksLoaded && info != null && info.references == 'bible') {
+          await patristic_links.ensurePatristicLinksLoaded();
+        }
         final pack = await _readPack(id);
         if (current()) _keep(id, pack, pack.byteLength);
         return pack;
@@ -2265,6 +2274,12 @@ class Shelf extends ChangeNotifier
         }
         if (!chabadNotesLoaded && isChabadNotePack(id)) {
           await ensureChabadNotesLoaded();
+        }
+        if (!alcorpusCitedDataLoaded && info != null && isAlcorpusCitedPack(info)) {
+          await ensureAlcorpusCitedDataLoaded();
+        }
+        if (!patristic_links.patristicLinksLoaded && info != null && info.references == 'bible') {
+          await patristic_links.ensurePatristicLinksLoaded();
         }
         final pack = await _readPack(id);
         if (current()) _lately[id] = WeakReference(pack);

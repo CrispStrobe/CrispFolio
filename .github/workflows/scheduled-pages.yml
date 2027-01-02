@@ -1,6 +1,7 @@
 name: Refresh GitHub Pages from main
 
-# Scheduled GitHub Pages build and deployment, plus immediate index-generator changes.
+# Scheduled GitHub Pages build and deployment (at most every 8 hours, or on
+# manual workflow_dispatch).
 #
 # Runs only when web/app/package sources changed on main since the last
 # published gh-pages build, or when gh-pages itself received new content (such
@@ -9,18 +10,6 @@ name: Refresh GitHub Pages from main
 # and always lets an in-flight deploy finish.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tool/build_dataset_index.py'
-      - 'tool/bkv_readers.sha256'
-      - 'tool/scholarly_reader_pins.json'
-      - 'tool/reader_quality.py'
-      - 'tool/hf_clearance.json'
-      - 'tool/arabic_vocalized_works.json'
-      - 'tool/arabico_latin_round3.json'
-      - 'tool/arabico_latin_round4_openiti.json'
-      - '.github/workflows/scheduled-pages.yml'
   schedule:
     - cron: '0 */8 * * *'
   workflow_dispatch:
