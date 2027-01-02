@@ -1595,26 +1595,6 @@
       "articles": 35832
     },
     {
-      "id": "dehkhoda-fa",
-      "direction": "fa->fa",
-      "format": "DehkhodaProject release ZIP -> compressed JSONL -> folio pack",
-      "source": "https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0",
-      "licence": "CC0-1.0",
-      "tier": "A",
-      "status": "integrated",
-      "entries": 343308,
-      "skipped_malformed": 514,
-      "notes": "Full Persian-Persian Dehkhoda from CC0 DehkhodaProject release 1.0; 506 printed entries and footnotes absent; poetry line breaks joined; search/definitions marked needs_review. Separate from AI-assisted Maani Persian-English subset.",
-      "hf_revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
-      "hf_path": "lexicons/a/dehkhoda-fa/",
-      "pack_revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
-      "pack_path": "packs/dehkhoda-fa.folio.gz",
-      "pack_bytes": 256519840,
-      "pack_sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed",
-      "catalogue_id": "dehkhoda-fa",
-      "articles": 343308
-    },
-    {
       "id": "radak-shorashim",
       "direction": "he->he",
       "format": "Sefaria JSON API -> JSONL.gz -> folio pack",
@@ -1649,15 +1629,66 @@
       "notes": "Sefer HeArukh, Lublin 1883 edition, Sefaria Public Domain digitization; 8,329 rabbinic dictionary entries with German/Yiddish glosses in Hebrew script; plain-text conversion; needs_review.",
       "hf_revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
       "hf_path": "lexicons/a/sefer-hearukh/sefer-hearukh.jsonl.gz",
+      "hf_files": [
+        "lexicons/a/sefer-hearukh/sefer-hearukh.jsonl.gz",
+        "lexicons/a/sefer-hearukh/metadata.json"
+      ],
       "pack_revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
       "pack_path": "packs/sefer-hearukh.folio.gz",
       "pack_bytes": 4516787,
       "pack_sha256": "989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a",
       "catalogue_id": "sefer-hearukh",
       "articles": 8329
+    },
+    {
+      "id": "steingass-1892-fa-ocr",
+      "direction": "fa->en",
+      "format": "2-column Tesseract fas+eng OCR -> TEI XML -> folio pack",
+      "source": "https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass",
+      "licence": "CC0-1.0",
+      "tier": "A",
+      "status": "integrated",
+      "entries": 38231,
+      "senses": 89920,
+      "notes": "Francis Joseph Steingass, A Comprehensive Persian-English Dictionary (London 1892, 1,556 pp.). Column-OCR Batch 7 recovering Persian-script headwords alongside romanized variants independently of CC BY-NC-ND DSAL; marked needs_review.",
+      "hf_revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "hf_path": "lexicons/a/steingass-1892-fa-ocr/",
+      "pack_revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "pack_path": "packs/steingass-1892-fa-ocr.folio.gz",
+      "pack_bytes": 26780443,
+      "pack_sha256": "8e334a5c7d3b98eaf0d0804646ce2cedda273276f95345685379e5de6837f8fb",
+      "catalogue_id": "steingass-1892-fa-ocr",
+      "articles": 38231
+    },
+    {
+      "id": "steingass-1882-en-ar-ocr",
+      "direction": "en->ar",
+      "format": "2-column Tesseract eng+ara OCR -> TEI XML -> folio pack",
+      "source": "https://archive.org/details/englisharabicdi00steigoog",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "status": "integrated",
+      "entries": 10983,
+      "senses": 28557,
+      "notes": "Francis Joseph Steingass, English-Arabic Dictionary for the Use of Both Travellers and Students (London 1882, 484 pp.). Column-OCR Batch 7 Tier A historical English->Arabic dictionary; marked needs_review.",
+      "hf_revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "hf_path": "lexicons/a/steingass-1882-en-ar-ocr/",
+      "pack_revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "pack_path": "packs/steingass-1882-en-ar-ocr.folio.gz",
+      "pack_bytes": 6400424,
+      "pack_sha256": "ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43",
+      "catalogue_id": "steingass-1882-en-ar-ocr",
+      "articles": 10983
     }
   ],
   "held_or_unclear": [
+    {
+      "id": "dehkhoda-fa",
+      "direction": "fa->fa",
+      "source": "https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0",
+      "issue": "Scraped University of Tehran website dump of Loghatnameh-ye Dehkhoda (Dehkhoda d. 1956; completed and revised by Mohammad Mo'in d. 1971, Jafar Shahidi d. 2008, and Dehkhoda Lexicon Institute through 1981/1998+). A third-party scraper's CC0 tag does not clear underlying institutional/co-author copyright.",
+      "action": "Removed from Tier A catalogue and locked in lexicon_rights_gate_test.dart excludedIds. Use cleared 19th-century PD/CC0 Persian lexica (Steingass 1892, Vullers 1855/1864, Zenker 1866, Sen 1841, Barb 1886) instead."
+    },
     {
       "id": "steingass-dsal",
       "direction": "fa->en (also Arabic entries)",
