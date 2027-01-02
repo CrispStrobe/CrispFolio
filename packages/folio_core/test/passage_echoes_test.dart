@@ -24,6 +24,27 @@ Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
 }
 
 void main() {
+  test('short English parallels require ordered content words', () {
+    final query = PassageEchoQuery(
+      _pack('Matthew', 'en', [('6.11', 'Give us this day our daily bread.')]),
+      0,
+      registry: TerminologyConcordance(concepts: []),
+    );
+    final candidates = _pack('Luke', 'en', [
+      ('11.3', 'Give us day by day our daily bread.'),
+      ('reversed', 'Bread daily give.'),
+      ('two', 'Give us our bread.'),
+      ('partial', 'Give us daily bread.'),
+    ]);
+    final match = query.match(candidates, 0);
+    expect(match?.kind, EchoKind.paraphrase);
+    expect(match?.evidence, 'give · daily · bread');
+    expect(query.match(candidates, 1), isNull);
+    expect(query.match(candidates, 2), isNull);
+    expect(query.match(candidates, 3)?.kind, EchoKind.paraphrase);
+    expect(query.match(_pack('other', 'de', [('1', 'Give us daily bread.')]), 0), isNull);
+  });
+
   const words = 'wisdom guides reason toward truth through patient study';
   final a = _pack('a', 'en', [('1', words)]);
   final b = _pack('b', 'en', [
