@@ -5,13 +5,14 @@ import {createRequire} from 'node:module';
 
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const site = process.argv[2] ?? 'https://crispstrobe.github.io/CrispFolio/';
+const mobile = process.env.FOLIO_MOBILE === '1';
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
   args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
 });
 try {
   const page = await browser.newPage({
-    locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 850},
+    locale: 'en-US', serviceWorkers: 'block', viewport: mobile ? {width: 390, height: 844} : {width: 1260, height: 850},
   });
   page.setDefaultTimeout(45000);
   const errors = [];
@@ -57,15 +58,20 @@ try {
   await enter('٢:٢٥٥');
   await page.keyboard.press('Enter');
   await page.waitForURL(/quran-en-palmer\/2\.255$/);
-  await tap(/Show another text beside this one/);
-  await tap(/Find editions/, 'menuitem');
-  await enter('Pickthall');
-  const rows = page.getByRole('alertdialog').getByRole('group').getByRole('button');
-  await rows.nth(1).waitFor({state: 'hidden'});
-  await tap(/^The Meaning of the Glorious Koran English/);
-  await page.waitForURL(/quran-en-palmer,pickthall\/2\.255$/);
-  assert.deepEqual(errors, []);
-  console.log('Surah filter, ayah grid, Arabic numerals and parallel editions passed', page.url());
+  if (mobile) {
+    assert.deepEqual(errors, []);
+    console.log('Mobile surah filter, ayah grid and address passed', page.url());
+  } else {
+    await tap(/Show another text beside this one/);
+    await tap(/Find editions/, 'menuitem');
+    await enter('Pickthall');
+    const rows = page.getByRole('alertdialog').getByRole('group').getByRole('button');
+    await rows.nth(1).waitFor({state: 'hidden'});
+    await tap(/^The Meaning of the Glorious Koran English/);
+    await page.waitForURL(/quran-en-palmer,pickthall\/2\.255$/);
+    assert.deepEqual(errors, []);
+    console.log('Surah filter, ayah grid, Arabic numerals and parallel editions passed', page.url());
+  }
 } finally {
   await browser.close();
 }

@@ -22,6 +22,11 @@ fi
 (cd app && flutter build web "$@")
 site=app/build/web
 python3 tool/build_dataset_index.py --site "$site" --commit "$full" --revision "$dataset"
+if [ -n "${FOLIO_PREVIOUS_CATALOG:-}" ]; then
+  python3 tool/reader_quality.py "$site" "$FOLIO_PREVIOUS_CATALOG"
+else
+  python3 tool/reader_quality.py "$site"
+fi
 (cd app && dart $store tool/web_languages.dart build/web/assets)
 python3 tool/web_scan_codecs.py "$site/scan-codecs"
 python3 tool/web_ocr_codecs.py "$site/ocr-codecs"
