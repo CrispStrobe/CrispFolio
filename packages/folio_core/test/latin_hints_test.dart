@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('compound pronouns lead to localized dictionary hints through their lemma', () {
     for (final (word, lemma, article) in [
       ('quæcunque', 'quicumque', '042157'),

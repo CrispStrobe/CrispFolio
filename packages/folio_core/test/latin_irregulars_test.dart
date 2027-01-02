@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('impersonal verbs share perfect endings and infinitive dictionary keys', () {
     for (final lemma in [
       'decet',

@@ -3,6 +3,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('diacritic changes use UTF-16 offsets and only substitute vowels', () {
     const lead = '🌍 «';
     final edits = latinQuantityChanges(

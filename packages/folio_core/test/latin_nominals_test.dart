@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('joined ordinals inflect both halves and preserve ambiguous cases', () {
     for (final (word, lemma, meaning) in [
       ('tertiadecima', 'tertiusdecimus', 'thirteenth'),

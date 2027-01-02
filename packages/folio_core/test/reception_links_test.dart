@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureTerminologyLoaded);
+
   test('all pilotReceptionLinks reference valid canonical SCH-04 work IDs and have citations', () {
     final graph = ReceptionGraph();
     expect(graph.links.length, greaterThanOrEqualTo(24));

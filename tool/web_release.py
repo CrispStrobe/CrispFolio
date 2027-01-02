@@ -16,8 +16,8 @@ RECOVERY = {'readings/update/index.html', 'readings/update/recover.mjs', 'readin
 # Guard against accidentally re-inlining giant deferred data tables into the
 # initial web shell (e.g. via constant-folded string concatenation or eager
 # imports of generated lexicons/pages).
-MAX_MAIN_JS_BYTES = 25 * 1024 * 1024
-MAX_MAIN_WASM_BYTES = 20 * 1024 * 1024
+MAX_MAIN_JS_BYTES = 15 * 1024 * 1024
+MAX_MAIN_WASM_BYTES = 15 * 1024 * 1024
 REQUIRED = NLP_RUNTIME | UI_LANGUAGES | RECOVERY | {
     'crisp_nlp_worker.mjs',
     'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'main.dart.wasm',

@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('personal pronoun paradigms span cases, number and enclitics', () {
     for (final (word, lemma, person) in [
       ('ego', 'ego', 1),

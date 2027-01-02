@@ -24,6 +24,8 @@ Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
 }
 
 void main() {
+  setUpAll(ensureTerminologyLoaded);
+
   test('long Greek wording survives sparse six-word windows', () {
     const verse = 'Ὁ οὐρανὸς καὶ ἡ γῆ παρελεύσονται, οἱ δὲ λόγοι μου οὐ μὴ παρέλθωσι.';
     final query = PassageEchoQuery(_pack('mt', 'grc', [('24.35', verse)]), 0);

@@ -29,6 +29,8 @@ Pack _pack(
 }
 
 void main() {
+  setUpAll(ensureTerminologyLoaded);
+
   test(
     'pilot concordance links Arabic, Judaeo-Arabic, Hebrew, Greek and Latin Active Intellect',
     () {

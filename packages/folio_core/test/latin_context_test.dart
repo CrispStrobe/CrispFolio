@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('unannotated Latin syntax uses passage-local estimates and absolute heads', () {
     final b =
         PackBuilder(

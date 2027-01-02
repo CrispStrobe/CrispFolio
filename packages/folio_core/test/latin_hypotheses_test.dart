@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('medieval spellings can restore one attested lemma and its inflection', () {
     for (final (word, variant, lemma, feature) in const [
       ('querebat', 'quaerebat', 'quaero', 'Tense=Imp'),

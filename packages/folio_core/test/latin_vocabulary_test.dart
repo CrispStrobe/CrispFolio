@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('reviewed Biblical entries preserve inflections, spelling and dictionary keys', () {
     for (final (word, lemma, feature, article) in [
       ('superhumeralis', 'superumerale', 'Case=Gen|Number=Sing|Gender=Neut', '049299'),

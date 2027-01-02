@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('active indicatives require a compatible dictionary stem', () {
     for (final form in ['creavit', 'CREAVIT', 'creauit', 'creāvit', 'crea\u0304vit']) {
       final reading = latinVerbReadings(form).single;

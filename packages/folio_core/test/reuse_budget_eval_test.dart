@@ -4,6 +4,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureTerminologyLoaded);
+
   test(
     'STUDY-13 evaluates lexical, exact cosine, HNSW, hybrid, and external Passim baseline across all strata',
     () {
