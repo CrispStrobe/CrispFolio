@@ -347,4 +347,70 @@ void main() {
     expect(ranks.related.map((h) => h.passage), isNot(contains(11)));
     expect(ranks.related.first.passage, 20);
   });
+
+  test('fuses rare Semitic cognates on non-parallel Arabic <-> Syriac corpora', () {
+    MeaningIndex build(String lang, List<(String, List<double>)> items) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          source: 'test',
+          attribution: 'test',
+        ),
+      );
+      for (final (i, (text, _)) in items.indexed) {
+        b.passage('p$i');
+        for (final w in text.split(' ')) {
+          b.token(w);
+        }
+      }
+      final idx = MeaningIndex(Pack.open(b.build()), finishedModel);
+      for (final (_, v) in items) {
+        idx.add(Float32List.fromList(v));
+      }
+      return idx;
+    }
+
+    // Balanced zero-mean 4D vectors so neighbours do not align (counterpart == null).
+    final ar = build('ar', [
+      ('كلام عادي قبل النص الاول', [0, 1, 0, 0]),
+      ('القرآن والفرقان والصلاة والزكاة والملكوت', [1, 0, 0, 0]),
+      ('كلام عادي بعد النص الثاني', [0, 0, 1, 0]),
+      ('سياق اخر مختلف تماما هنا', [0, -1, 0, 0]),
+      ('موضوع بعيد جدا عن القصة', [-1, 0, 0, 0]),
+      ('نص ختامي محايد جدا الان', [0, 0, -1, 0]),
+    ]);
+    final syr = build('syr', [
+      ('ܡܠܬܐ ܩܕܡܝܬܐ ܕܟܬܒܐ ܗܢܐ ܛܒܐ', [0, -1, 0, 0]),
+      // Generic monotheistic boilerplate decoy with slightly higher raw cosine
+      ('ܐܠܗܐ ܡܪܝܐ ܕܫܡܝܐ ܘܕܐܪܥܐ ܒܟܠ', [0.95, 0, 0, 0.31]),
+      // True rare liturgical cognate parallel with slightly lower raw cosine
+      ('ܩܪܝܢܐ ܘܦܘܪܩܢܐ ܘܨܠܘܬܐ ܘܙܟܘܬܐ ܘܡܠܟܘܬܐ', [0.85, 0, 0, -0.52]),
+      ('ܡܠܬܐ ܐܚܪܬܐ ܕܠܐ ܕܡܝܐ ܠܗܕܐ', [0, 0, -1, 0]),
+      ('ܢܘܗܪܐ ܘܚܫܘܟܐ ܒܟܠܗ ܥܠܡܐ ܗܢܐ', [-1, 0, 0, 0]),
+      ('ܫܘܠܡܐ ܕܡܐܡܪܐ ܗܢܐ ܩܕܡܝܐ ܟܠܗ', [-0.80, 1, 1, 0.21]),
+    ]);
+
+    final ranks = ar.crossLanguageRankings(1, syr, limit: 3);
+    expect(ranks.counterpart, isNull);
+    expect(ranks.semantic.first.passage, 1);
+    expect(ranks.related.first.passage, 2);
+  });
+
+  test('meaning-semitic model is registered, store-safe, pinned, and multilingual', () {
+    final model = meaningModel('meaning-semitic');
+    expect(model.licence, 'MIT');
+    expect(model.storeSafe, isTrue);
+    expect(model.languages, isEmpty);
+    expect(
+      model.sha256,
+      'bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94',
+    );
+    expect(model.address, contains('f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5'));
+    final src = fixture('en', model: 'meaning-semitic');
+    final tgt = fixture('fr', model: 'meaning-semitic', swap: true);
+    expect(src.crossLanguageHits(0, tgt).single.passage, 1);
+  });
 }
