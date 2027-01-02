@@ -80,6 +80,7 @@ import 'council_dialog.dart';
 import 'daf_page.dart';
 import 'export_page.dart';
 import 'eiw_witness_page.dart';
+import 'reception_workbench_page.dart';
 import 'family_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'patristic_links.dart';

@@ -1320,7 +1320,7 @@ English sections share identifiers. Word links require separate review.
 
 See [INTERTEXT_RECEPTION.md](INTERTEXT_RECEPTION.md) for the 4-layer reception pipeline and methodological guardrails:
 
-- **Oxford–BYU Digital Syriac Corpus (`srophe/syriac-corpus`)**: Explicitly **CC BY 4.0** (Tier A, store-safe). Supported via `syriaca-tei` (`importSyriacaTei`), preserving Syriac Unicode text and `http://syriaca.org/work/...` linked-data URIs.
+- **Oxford–BYU Digital Syriac Corpus (`srophe/syriac-corpus`)**: Explicitly **CC BY 4.0** (Tier A, store-safe). Supported via `syriaca-tei` (`importSyriacaTei`), preserving Syriac Unicode text and `http://syriaca.org/work/...` linked-data URIs. **15 landmark witnesses** (Aphrahat Demonstrations 1/3/17/22, Narsai on Jonah/Creation/Flood/Moses/David & Saul/Solomon/Three Children, Peshitta Gospels of Matthew & Luke, Ephrem Nisibis 46 & Nativity 2) are mirrored, independently SHA-256 read-back verified, and pinned in `cstr/crispfolio-sources` @ `72188f7c0ea240887ba5bc413cbd70577e3e393d` (`tool/cross_tradition_release_receipt.json`).
 - **Corpus Coranicum — *Texte aus der Umwelt des Korans* (TUK, `telota/corpus-coranicum-tei`)**: Supported for private local import via `tuk-tei` (`parseCorpusCoranicumTukTei` / `importCorpusCoranicumTukTei`). Held from the `cstr/crispfolio-sources` mirror because the upstream GitHub TEI export currently omits an explicit `<licence>` element in `<teiHeader>`.
 - **Sefaria Open Data (`Sefaria/Sefaria-Export`) & ETCBC (BHSA)**: Intertextual link CSV/JSON tables (`parseSefariaLinks`, Tier B `CC-BY-SA-4.0` / per-version PD) alongside Text-Fabric (`.tf`) morphology.
 - **First1KGreek & BIBLINDEX**: Patristic quotation/allusion tables (`parseBiblindexCsv`) and CTS-URN Greek TEI editions.

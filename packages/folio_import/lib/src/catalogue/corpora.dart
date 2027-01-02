@@ -481,6 +481,180 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
   (info, fetch) async => _completeQuran(await fetch(_quran('translations/$file')), info),
 );
 
+/// Pinned immutable Hugging Face revision for CrispFolio's Tier A (`CC-BY-4.0`)
+/// Oxford–BYU Digital Syriac Corpus landmark cross-tradition witnesses
+/// (`tool/cross_tradition_release_receipt.json`, independently read-back verified).
+const _syriacHfRevision = '72188f7c0ea240887ba5bc413cbd70577e3e393d';
+
+Uri _syriacHf(String path) =>
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_syriacHfRevision/$path');
+
+Future<ImportResult> _importVerifiedSyriacHf(
+  Loader fetch,
+  String path,
+  String expectedSha256,
+  PackInfo info,
+) async {
+  final xml = await fetch(_syriacHf(path));
+  final actual = sha256.convert(utf8.encode(xml)).toString();
+  if (actual != expectedSha256) {
+    throw FormatException('Digest mismatch for ${info.id}: $actual != $expectedSha256');
+  }
+  return importSyriacaTei(xml, info);
+}
+
+CatalogueEntry _syriacHfEntry({
+  required String id,
+  required String title,
+  required String author,
+  required String syriacaUri,
+  required String path,
+  required String digest,
+  double megabytes = 0.08,
+}) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    author: author,
+    edition: 'Oxford–BYU Digital Syriac Corpus · $syriacaUri',
+    language: 'syr',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution: 'Oxford–BYU Digital Syriac Corpus (CC BY 4.0), $syriacaUri; mirrored in cstr/crispfolio-sources @ $_syriacHfRevision.',
+    source: _syriacHf(path).toString(),
+    references: 'plain',
+    revision: _syriacHfRevision,
+  ),
+  (info, fetch) => _importVerifiedSyriacHf(fetch, path, digest, info),
+);
+
+/// 15 Tier A (`CC-BY-4.0`, store-safe) late-antique Syriac patristic & biblical
+/// witnesses mirrored from `srophe/syriac-corpus` @ `833adc148c`.
+final List<CatalogueEntry> _syriacCrossTraditionEntries = [
+  _syriacHfEntry(
+    id: 'syriac-aphrahat-demo-1',
+    title: 'Demonstration 1: On Faith (Syriac)',
+    author: 'Aphrahat',
+    syriacaUri: 'http://syriaca.org/work/8503',
+    path: 'quran/tier-a/aphrahat/demonstration-1/oxford-byu-syriac-corpus/tei.xml',
+    digest: '2a4f9aa70ecd10a51dea3a9a625b0ad5e1f0d15e29123cd2e153861225ae1b1d',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-aphrahat-demo-3',
+    title: 'Demonstration 3: On Fasting (Syriac)',
+    author: 'Aphrahat',
+    syriacaUri: 'http://syriaca.org/work/8505',
+    path: 'quran/tier-a/aphrahat/demonstration-3/oxford-byu-syriac-corpus/tei.xml',
+    digest: '25a454cdaf7e98d16715dede044704757e7363e909580e41f99f9610401cf8e3',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-aphrahat-demo-17',
+    title: 'Demonstration 17: On the Messiah (Syriac)',
+    author: 'Aphrahat',
+    syriacaUri: 'http://syriaca.org/work/8519',
+    path: 'quran/tier-a/aphrahat/demonstration-17/oxford-byu-syriac-corpus/tei.xml',
+    digest: '7139a3813129fe7c1b78dea4860e280e2049c9aa627a6474d305c2ea45fdc584',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-aphrahat-demo-22',
+    title: 'Demonstration 22: On Death and the Last Times (Syriac)',
+    author: 'Aphrahat',
+    syriacaUri: 'http://syriaca.org/work/8524',
+    path: 'quran/tier-a/aphrahat/demonstration-22/oxford-byu-syriac-corpus/tei.xml',
+    digest: 'acf70fc0a22879851333c864873b75023c20c9755036c58e8db35b5c9b5afb99',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-jonah',
+    title: 'Narsai: Homily on Jonah (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8542',
+    path: 'quran/tier-a/narsai/on-jonah/oxford-byu-syriac-corpus/tei.xml',
+    digest: 'f7664aafd31202df8c949e496b7129459e4a1c44e65f677840fe2838d1d1a78f',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-creation-1',
+    title: 'Narsai: Homily on Creation I (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8592',
+    path: 'quran/tier-a/narsai/on-creation-1/oxford-byu-syriac-corpus/tei.xml',
+    digest: '0c091dcf577a9421f97bbef775d09ec241ce58fc008a59b5d355d24be906abb8',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-flood',
+    title: 'Narsai: Homily on the Flood (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8600',
+    path: 'quran/tier-a/narsai/on-the-flood/oxford-byu-syriac-corpus/tei.xml',
+    digest: '2e50c49d6de74c0a435b372bcf6b5bbef53612f36d802334c43cbca0a0e24ba5',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-moses',
+    title: 'Narsai: Homily on the Miracles of Moses (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8601',
+    path: 'quran/tier-a/narsai/on-miracles-of-moses/oxford-byu-syriac-corpus/tei.xml',
+    digest: '52eab4142832c6316ff04b23eca2744e829d753bf126b93ae6259bb4775cd34e',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-peshitta-matthew',
+    title: 'Peshitta Gospel of Matthew (Syriac)',
+    author: 'Peshitta',
+    syriacaUri: 'http://syriaca.org/work/72',
+    path: 'quran/tier-a/peshitta/gospel-of-matthew/oxford-byu-syriac-corpus/tei.xml',
+    digest: '1233556a4bc22bf03185dbf6d1b1f44327498729a9a99da3cb638d17f75cc0db',
+    megabytes: 0.30,
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-david-saul',
+    title: 'Narsai: Homily on David and Saul (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8603',
+    path: 'quran/tier-a/narsai/on-david-and-saul/oxford-byu-syriac-corpus/tei.xml',
+    digest: '8e4ca8bdc3e7ba1fcec7ad5edb5c6c1de13619182df106a2410023a8278eb2e0',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-solomon',
+    title: 'Narsai: Homily on Solomon (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8604',
+    path: 'quran/tier-a/narsai/on-solomon/oxford-byu-syriac-corpus/tei.xml',
+    digest: '058a690ba1250de81c4cbbf1a54be9d1ec24595f6a48cd790142b6dd4a6177ed',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-narsai-three-children',
+    title: 'Narsai: Homily on the Three Children (Syriac)',
+    author: 'Narsai',
+    syriacaUri: 'http://syriaca.org/work/8606',
+    path: 'quran/tier-a/narsai/on-three-children/oxford-byu-syriac-corpus/tei.xml',
+    digest: 'c348d1a05ca029db930e31988909644c43219d2d75099bc8ce1ae33071c75fb9',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-peshitta-luke',
+    title: 'Peshitta Gospel of Luke (Syriac)',
+    author: 'Peshitta',
+    syriacaUri: 'http://syriaca.org/work/74',
+    path: 'quran/tier-a/peshitta/gospel-of-luke/oxford-byu-syriac-corpus/tei.xml',
+    digest: '1ad850fc12c6ac6b8b82c998c59095bb26798774297059ad0454ecfe916d62d1',
+    megabytes: 0.34,
+  ),
+  _syriacHfEntry(
+    id: 'syriac-ephrem-nisibis-46',
+    title: 'Ephrem the Syrian: Hymns on Nisibis 46 (Syriac)',
+    author: 'Ephrem the Syrian',
+    syriacaUri: 'http://syriaca.org/work/8779',
+    path: 'quran/tier-a/ephrem/nisibis-46/oxford-byu-syriac-corpus/tei.xml',
+    digest: 'f0c16726851e87b5427eacadcd5989a84ecba8665043f048f563b492c94c66a2',
+  ),
+  _syriacHfEntry(
+    id: 'syriac-ephrem-nativity-2',
+    title: 'Ephrem the Syrian: Hymns on the Nativity 2 (Syriac)',
+    author: 'Ephrem the Syrian',
+    syriacaUri: 'http://syriaca.org/work/9043',
+    path: 'quran/tier-a/ephrem/nativity-2/oxford-byu-syriac-corpus/tei.xml',
+    digest: 'a90bacb96f5cb5dad044eedc2456a2de76f3e4d7b0d9883639983d1f9d75543a',
+  ),
+];
+
 Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Object?>;
 
 CatalogueEntry _drey1819(bool reading) => CatalogueEntry.made(

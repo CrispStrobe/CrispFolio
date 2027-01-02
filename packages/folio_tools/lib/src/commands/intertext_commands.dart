@@ -38,6 +38,8 @@ const _intertextDiscoverCommand = Command(
     Param('ref', 'Optional source passage ref when `text` is given', fallback: ''),
     Param('language', 'Language of query text (e.g. ar, en, de, fr, hbo, syr)', fallback: 'en'),
     Param('targets', 'Optional comma-separated target pack IDs (defaults to all available packs)', fallback: ''),
+    Param('semantic', 'yes: fuse dense MeaningIndex / CrispEmbed cosine hits (multilingual-e5 / BGE-M3) when available', fallback: 'no'),
+    Param('model', 'Optional MeaningSearchModel ID (e.g. "meaning", "meaning-large", "meaning-hebrew")', fallback: ''),
     Param('limit', 'Maximum candidate parallels to return', type: 'integer', fallback: 10),
     Param('format', 'Output format: text, markdown, or json', fallback: 'text'),
   ],
@@ -123,6 +125,8 @@ Future<Json> _runIntertextDiscover(Library library, Json a) async {
   final srcRef = (a['ref'] as String? ?? '').trim();
   var lang = (a['language'] as String? ?? 'en').trim();
   final targetsRaw = (a['targets'] as String? ?? '').trim();
+  final useSemantic = _qYes(a['semantic']);
+  final modelId = (a['model'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 10).clamp(1, 50);
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
 
@@ -163,6 +167,44 @@ Future<Json> _runIntertextDiscover(Library library, Json a) async {
     limit: limit,
   );
 
+  // Optional Layer 1 dense semantic retrieval fusion via MeaningLibrary / CrispEmbed.
+  final denseHits = <Json>[];
+  String semanticStatus = 'disabled (pass semantic=yes to fuse MeaningIndex / CrispEmbed vectors)';
+  if (useSemantic) {
+    if (library is! MeaningLibrary) {
+      semanticStatus = 'unavailable (library does not expose MeaningLibrary / CrispEmbed models)';
+    } else {
+      final what = Meaning.words(query);
+      var indexedPacks = 0;
+      for (final pack in targetPacks) {
+        final idx = await openMeaning(
+          library,
+          pack,
+          model: modelId.isEmpty ? null : modelId,
+        );
+        if (idx == null || idx.done == 0) continue;
+        indexedPacks++;
+        final dir = await what.directionIn(library, idx);
+        final hits = idx.nearest(dir, limit: limit);
+        for (final h in hits) {
+          denseHits.add({
+            'targetPackId': pack.info.id,
+            'targetRef': pack.refs[h.passage],
+            'denseCosine': double.parse(h.score.toStringAsFixed(3)),
+            'text': pack.text(h.start, h.end).trim(),
+            'model': idx.model,
+          });
+        }
+      }
+      denseHits.sort(
+        (x, y) => (y['denseCosine']! as num).compareTo(x['denseCosine']! as num),
+      );
+      semanticStatus = indexedPacks > 0
+          ? 'fused $indexedPacks MeaningIndex pack(s) (${denseHits.length} dense candidates)'
+          : 'no prepared MeaningIndex packs found; run `folio prepare <pack>` first';
+    }
+  }
+
   return {
     'format': format,
     'queryLanguage': lang,
@@ -173,9 +215,11 @@ Future<Json> _runIntertextDiscover(Library library, Json a) async {
     ],
     'candidateCount': candidates.length,
     'candidates': [for (final c in candidates) c.toJson()],
+    'semanticStatus': semanticStatus,
+    if (denseHits.isNotEmpty) 'denseCandidates': denseHits.take(limit).toList(),
     'denseEmbeddingNote':
         'Layer 1 symbolic motif + distinctive translation-pivot IDF + Layer 2 Semitic cognates. '
-        'For dense cross-lingual vectors (BGE-M3 / multilingual-e5-large), run `folio meaning` / CrispEmbed.',
+        'Pass semantic=yes to fuse MeaningIndex / CrispEmbed dense vectors (multilingual-e5 / BGE-M3).',
     'methodologicalDisclaimer':
         'Computational similarity measures textual proximity only, never historical dependence. '
         'Always verify dating strata, orality, and motif rarity.',

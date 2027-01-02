@@ -2029,6 +2029,26 @@ class _ReaderState extends State<_Reader> {
                 );
               },
             ),
+          if (isQuran(_pack) || isTafsir(_pack) || _info.references == 'bible')
+            (
+              Icons.hub_outlined,
+              tr('Reception workbench'),
+              () {
+                final keys = isQuran(_pack) || isTafsir(_pack)
+                    ? verseKeys(_pack.refs[controller.current.value])
+                    : const <String>[];
+                unawaited(
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => ReceptionWorkbenchPage(
+                        initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           if (!Shelf.isMachine(_info.id))
             (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
           // Beside the text they are there already, unless something hides them.

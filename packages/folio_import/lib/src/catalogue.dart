@@ -16,6 +16,7 @@ import 'elyot.dart';
 import 'forms.dart';
 import 'hebrew_strong.dart';
 import 'inscriptions.dart';
+import 'intertext_corpora.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
@@ -195,6 +196,7 @@ final List<CatalogueEntry> catalogue = [
   if (!storeBuild) _quranWikisourceEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
+  ..._syriacCrossTraditionEntries,
 ];
 
 // Derived on demand from the already published source archive. The archive
