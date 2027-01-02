@@ -1,5 +1,9 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Next sura': 'Nächste Sure',
+  'Previous sura': 'Vorherige Sure',
+  'Choose an ayah': 'Vers auswählen',
+  'No matching sura': 'Keine passende Sure',
   'Try the Bible model': 'Bibelmodell ausprobieren',
   'Experimental for Ancient Greek outside the Bible. It may invent verses.':
       'Für Altgriechisch außerhalb der Bibel experimentell. Kann Verse erfinden.',

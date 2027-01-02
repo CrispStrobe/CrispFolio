@@ -222,6 +222,24 @@ final _named = RegExp(r'^(\D+?)\s*(\d[\d.:,\-–\s]*)?$');
 final _juz = RegExp(r"^(juz['ʾʼ’]?|dschuz['ʾʼ’]?|جزء|الجزء)$", caseSensitive: false);
 final _sura = RegExp(r'^(s[uū]rah?|sure|sourate|سورة)$', caseSensitive: false);
 
+/// Accept Arabic and Persian numerals in references and the chapter browser.
+String quranDigits(String input) =>
+    input.replaceAllMapped(RegExp('[٠-٩۰-۹]'), (m) => (m[0]!.codeUnitAt(0) & 15).toString());
+
+/// Filter without changing the order selected by the reader.
+Iterable<Sura> filterSuras(Iterable<Sura> all, String query) {
+  final text = quranDigits(query).trim();
+  if (text.isEmpty) return all;
+  final match = _named.firstMatch(text);
+  final word = match?[1]?.trim() ?? '';
+  if (word.isEmpty || _sura.hasMatch(word)) {
+    final number = (match?[2] ?? text).split(RegExp('[.:,]')).first;
+    return all.where((s) => s.number.toString() == number);
+  }
+  final key = _key(word);
+  return all.where((s) => _key(s.name).contains(key) || _key(s.arabic).contains(key));
+}
+
 /// The chapter called [name], in Arabic or in one of the usual spellings with
 /// Latin letters: `al-Baqara`, `Baqarah`, `Ya-Sin`, `Yaseen`.
 Sura? suraNamed(String name) => _byName[_key(name)];

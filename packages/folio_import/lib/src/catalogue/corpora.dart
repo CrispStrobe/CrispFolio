@@ -200,6 +200,30 @@ final CatalogueEntry _edh = CatalogueEntry(
 /// Restricted editions stay outside corpus downloads. A reader can open a
 /// matching local file with the publisher's credits and numbering intact.
 final _localQuranFiles = {
+  'quran-fr-hameedullah': (
+    _quran('translations/fr-hameedullah'),
+    'e7e7879cefd2981d1c7befa1c21f6221809943b4698bf8472322735bb5d23e11',
+  ),
+  'quran-de-aburida': (
+    _quran('translations/de-aburida'),
+    'd611d46874b6702e87bcf481fdb37e63e56b4822830b221ffc095f3e5b0b6de8',
+  ),
+  'quran-de-rwwad': (
+    _quran('translations/de-rwwad'),
+    '9e2908f65a488f32a009e321c7624747e5fa39d4a1121c80b43880ad7b93fed5',
+  ),
+  'quran-uthmani-min': (
+    _quran('text/uthmani-min'),
+    '1583f28b4e484ad21655bf3349e0e822bb0f27e49574b5aca1957daaec84a077',
+  ),
+  'quran-simple-clean': (
+    _quran('text/simple-clean'),
+    'a4282c3708c086026f135bab1afbb03b6128c5aa7c8e4a20edf2a59b86cae50a',
+  ),
+  'quran-uthmani': (
+    _quran('text/uthmani'),
+    '572be0ab4af19599b34bfc55bc558f21fd90ba95483e8962da6e78041c9cf610',
+  ),
   'quran': (
     _quran('text/simple'),
     '077f4c7deca5ddc07d93981a97ace763c2548025a1cab1284ddd6055d9e886cf',
@@ -230,23 +254,78 @@ ImportResult importLocalQuran(String id, List<int> bytes) {
   );
 }
 
-final CatalogueEntry _quranEntry = CatalogueEntry(
+final _quranEntry = _tanzil('quran', 'simple', 'simple text with vowel signs');
+
+CatalogueEntry _tanzil(String id, String file, String style) => CatalogueEntry(
   2,
   () => PackInfo(
-    id: 'quran',
+    id: id,
     title: 'القرآن الكريم',
-    edition: 'Tanzil, simple text with vowel signs',
+    edition: 'Tanzil, $style',
     language: 'ar',
     licence: Licence.parse('LicenseRef-Tanzil-Verbatim'),
     attribution: 'Tanzil Quran Text, © 2007-2021 Tanzil Project, CC BY 3.0, https://tanzil.net',
-    source: 'https://quran-json.risanb.com/text/simple/',
+    source: 'https://quran.datatins.com/text/$file/',
     references: 'plain',
     notes: const ['The text may be passed on only unchanged and with a link to tanzil.net.'],
   ),
-  (info, fetch) async => importQuran(await fetch(_quran('text/simple')), info),
+  (info, fetch) async => importQuran(await fetch(_quran('text/$file')), info),
 );
 
 final List<CatalogueEntry> _quranTranslations = [
+  _tanzil('quran-uthmani', 'uthmani', 'Uthmani'),
+  _tanzil('quran-simple-clean', 'simple-clean', 'Simple clean'),
+  _tanzil('quran-uthmani-min', 'uthmani-min', 'Uthmani minimal'),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'quran-de-rwwad',
+      title: 'Der Koran',
+      author: 'Rowwad Translation Center',
+      language: 'de',
+      licence: Licence.parse('LicenseRef-QuranEnc'),
+      attribution: 'QuranEnc.com, German Translation - Rowwad Translation Center, version 1.0.15',
+      source: 'https://quranenc.com/en/browse/german_rwwad/',
+      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
+    ),
+    (info, fetch) async => importQuran(await fetch(_quran('translations/de-rwwad')), info),
+  ),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'quran-de-aburida',
+      title: 'Der Koran',
+      author: 'Abu Rida',
+      language: 'de',
+      licence: Licence.parse('LicenseRef-QuranEnc'),
+      attribution: 'QuranEnc.com, German Translation - Abu Rida, version 1.0.0',
+      source: 'https://quranenc.com/en/browse/german_aburida/',
+      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
+    ),
+    (info, fetch) async => importQuran(await fetch(_quran('translations/de-aburida')), info),
+  ),
+  _koran('quran-en-palmer', 'en-palmer', 'The Koran', 'E. H. Palmer'),
+  _koran('quran-en-sale', 'en-sale', 'The Koran', 'George Sale'),
+  _koran('quran-en-yusuf-ali', 'en-yusuf-ali', 'The Holy Qur’an', 'Abdullah Yusuf Ali'),
+  _koran('quran-ru-sablukov', 'ru-sablukov', 'Коран', 'Gordy Semyonovich Sablukov'),
+  _koran('quran-ru-krachkovsky', 'ru-krachkovsky', 'Коран', 'Ignaty Yulianovich Krachkovsky'),
+  _koran('quran-ur-kanzuliman', 'ur-kanzuliman', 'کنز الایمان', 'Ahmed Raza Khan'),
+  _koran('quran-ur-mahmudulhasan', 'ur-mahmudulhasan', 'قرآن مجید', 'Mahmud ul Hasan'),
+  _koran('quran-nl-keyzer', 'nl-keyzer', 'De Koran', 'Salomo Keyzer'),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'quran-fr-hameedullah',
+      title: 'Le Coran',
+      author: 'Muhammad Hamidullah',
+      language: 'fr',
+      licence: Licence.parse('LicenseRef-QuranEnc'),
+      attribution: 'QuranEnc.com, French Translation - Muhammad Hamidullah, version 1.0.2',
+      source: 'https://quranenc.com/en/browse/french_hameedullah/',
+      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
+    ),
+    (info, fetch) async => importQuran(await fetch(_quran('translations/fr-hameedullah')), info),
+  ),
   _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
   _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
   CatalogueEntry(
@@ -265,7 +344,7 @@ final List<CatalogueEntry> _quranTranslations = [
   ),
 ];
 
-Uri _quran(String path) => Uri.parse('https://quran-json.risanb.com/$path/quran.json');
+Uri _quran(String path) => Uri.parse('https://quran.datatins.com/$path/quran.json');
 
 CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(
   1,
@@ -273,10 +352,10 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
     id: id,
     title: title,
     author: author,
-    language: 'en',
+    language: file.split('-').first,
     licence: Licence.parse('LicenseRef-Public-Domain'),
     attribution: 'Public domain, from risan/quran-json',
-    source: 'https://quran-json.risanb.com/translations/$file/',
+    source: 'https://quran.datatins.com/translations/$file/',
   ),
   (info, fetch) async => importQuran(await fetch(_quran('translations/$file')), info),
 );

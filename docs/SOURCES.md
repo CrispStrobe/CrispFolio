@@ -34,9 +34,9 @@ The [Latin Dux neutrorum witness release](DUX_WITNESS_PIPELINE.md#read-and-edit-
 | `bsb` | Berean Standard Bible, tables | Public domain | Every word linked to the Hebrew, Aramaic or Greek one |
 | `luther`, `kjv`, `reina-valera` | eBible.org | Public domain | With Strong's numbers, usable as word links |
 | `elberfelder`, `kautzsch`, `ylt`, `douay`, `vulgata`, `brenton`, `segond`, `vandyck`, `persian-bible` | eBible.org | Public domain | No word links; Segond's Strong's numbers are unreliable and left out |
-| `quran` | Tanzil, from risan/quran-json | CC BY 3.0 | Unchanged, with a link to tanzil.net |
-| `pickthall`, `rodwell` | risan/quran-json | Public domain | |
-| `bubenheim` | QuranEnc.com | Own terms | Unchanged, with credit and version |
+| `quran`, `quran-uthmani`, `quran-simple-clean`, `quran-uthmani-min` (local files) | Tanzil, from risan/quran-json | CC BY 3.0 | Unchanged, with a link to tanzil.net |
+| `pickthall`, `rodwell`, Palmer, Sale, Yusuf Ali, Sablukov, Krachkovsky, Kanzul Iman, Mahmud ul Hasan, Keyzer | [risan/quran-json](https://quran.datatins.com/translations/index.json) | Public domain | |
+| `bubenheim`, Rowwad (DE), Abu Rida (DE), Hamidullah (FR) (local files) | QuranEnc.com | Own terms | Unchanged, with credit and version |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
 | `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |

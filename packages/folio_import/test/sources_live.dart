@@ -29,7 +29,16 @@ Future<Pack> _open(CatalogueEntry entry) async {
 }
 
 void main() {
-  for (final id in ['quran', 'bubenheim']) {
+  for (final id in [
+    'quran',
+    'bubenheim',
+    'quran-uthmani',
+    'quran-simple-clean',
+    'quran-uthmani-min',
+    'quran-de-rwwad',
+    'quran-de-aburida',
+    'quran-fr-hameedullah',
+  ]) {
     test('local $id preserves every verse and the original source notice', () async {
       final folder = Platform.environment['SOURCE_FIXTURES'];
       final client = HttpClient();

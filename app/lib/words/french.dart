@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Next sura': 'Sourate suivante',
+  'Previous sura': 'Sourate précédente',
+  'Choose an ayah': 'Choisir un verset',
+  'No matching sura': 'Aucune sourate correspondante',
   'Try the Bible model': 'Essayer le modèle biblique',
   'Experimental for Ancient Greek outside the Bible. It may invent verses.':
       'Expérimental pour le grec ancien hors de la Bible. Peut inventer des versets.',

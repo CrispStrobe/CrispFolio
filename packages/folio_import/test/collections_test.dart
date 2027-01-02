@@ -379,7 +379,16 @@ void main() {
   });
 
   test('private Quran files are checked and stay outside corpus downloads', () {
-    for (final id in ['quran', 'bubenheim']) {
+    for (final id in [
+      'quran',
+      'bubenheim',
+      'quran-uthmani',
+      'quran-simple-clean',
+      'quran-uthmani-min',
+      'quran-de-rwwad',
+      'quran-de-aburida',
+      'quran-fr-hameedullah',
+    ]) {
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));
       expect(catalogue.singleWhere((e) => e.info().id == id).info().licence.openCorpus, isFalse);
       expect(() => importLocalQuran(id, utf8.encode('[]')), throwsFormatException);

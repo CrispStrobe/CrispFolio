@@ -107,6 +107,12 @@ void main() {
     final pack = quran();
     expect(isQuran(pack), isTrue);
     List<String> refs(String ref) => [for (final p in pack.resolve(ref)) pack.refs[p]];
+    for (final query in ['٢:٢٥٥', '۲:۲۵۵', 'البقرة ٢٥٥']) {
+      expect(refs(query), ['2.255']);
+    }
+    for (final query in ['٢', '۲:۲۵۵', 'البقرة', 'baqa', 'Al-Baqara 255']) {
+      expect(filterSuras(surasByRevelation, query).single.number, 2);
+    }
     expect(refs('2:255'), ['2.255']);
     expect(refs('Al-Baqara 255'), ['2.255']);
     expect(refs('Sure 2,255-257'), ['2.255', '2.256', '2.257']);

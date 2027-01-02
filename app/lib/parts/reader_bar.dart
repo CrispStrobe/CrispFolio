@@ -176,7 +176,11 @@ class _ReaderBarState extends State<ReaderBar> {
     final previous = ValueListenableBuilder<int?>(
       valueListenable: _beforeTarget,
       builder: (_, target, _) => step(
-        chapters ? tr('Previous chapter') : tr('Previous part'),
+        isQuran(widget.pack)
+            ? tr('Previous sura')
+            : chapters
+            ? tr('Previous chapter')
+            : tr('Previous part'),
         Icons.chevron_left,
         target == null ? null : () => widget.onJump(target),
       ),
@@ -184,7 +188,11 @@ class _ReaderBarState extends State<ReaderBar> {
     final next = ValueListenableBuilder<int?>(
       valueListenable: _afterTarget,
       builder: (_, target, _) => step(
-        chapters ? tr('Next chapter') : tr('Next part'),
+        isQuran(widget.pack)
+            ? tr('Next sura')
+            : chapters
+            ? tr('Next chapter')
+            : tr('Next part'),
         Icons.chevron_right,
         target == null ? null : () => widget.onJump(target),
       ),

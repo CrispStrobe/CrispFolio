@@ -1837,6 +1837,7 @@ class _ReaderState extends State<_Reader> {
       onToggleBible: _toggleBibleColumn,
       onInstall: _installAndCompareBible,
       onDownload: (id) => unawaited(_downloadBeside(id)),
+      onGoTo: _goTo,
       onTranslate: _translate,
       onMore: _chooseBeside,
       onStates: _chooseState,

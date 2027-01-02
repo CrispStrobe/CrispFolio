@@ -420,6 +420,16 @@ void main() {
       await tester.tap(second);
       await tester.pumpAndSettle();
       expect(find.text('Al-Baqara 2.142'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.format_list_numbered).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '٢');
+      await tester.pumpAndSettle();
+      expect(find.text('Al-Faatiha'), findsNothing);
+      await tester.tap(find.byTooltip('Choose an ayah'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, '4'));
+      await tester.pumpAndSettle();
+      expect(find.text('Al-Baqara 2.4'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

@@ -47,6 +47,7 @@ class _ViewBar extends StatelessWidget {
     required this.onToggleBible,
     required this.onInstall,
     required this.onDownload,
+    required this.onGoTo,
     required this.onTranslate,
     required this.onMore,
     required this.onStates,
@@ -137,7 +138,7 @@ class _ViewBar extends StatelessWidget {
 
   /// Downloads the text of the same work with this id, and shows it.
   final ValueChanged<String> onDownload;
-  final VoidCallback onTranslate, onMore, onStates, onChooseAligner;
+  final VoidCallback onGoTo, onTranslate, onMore, onStates, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
 
@@ -348,6 +349,19 @@ class _ViewBar extends StatelessWidget {
           final short = room.maxWidth < (inTitle ? 420 : 560);
           return Row(
             children: [
+              if (isQuran(pack))
+                if (room.maxWidth >= 740)
+                  TextButton.icon(
+                    onPressed: onGoTo,
+                    icon: const Icon(Icons.format_list_numbered),
+                    label: Text(tr('Suras')),
+                  )
+                else
+                  IconButton(
+                    onPressed: onGoTo,
+                    tooltip: tr('Suras'),
+                    icon: const Icon(Icons.format_list_numbered),
+                  ),
               // 1. View mode dropdown
               PopupMenuButton<ReadingView>(
                 tooltip: tr('Reading view'),
