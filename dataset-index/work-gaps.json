@@ -1,14 +1,7 @@
 {
-  "revision": "2471cc7736d8b344288e6a6c1abf326a580ccca5",
-  "readerCommit": "30ede58fd770e9a219512369ea197d0e46adc751",
+  "revision": "e5f08f1fc053d7c6e6c9bf3b088fdf9e284ac784",
+  "readerCommit": "18e23341c3b9eac70356b5a62a2371bad46f8645",
   "works": [
-    {
-      "id": "a-c-thompson/memorial-of-mrs-lucy-gilpatrick-marsh-delivered-june-22-1868",
-      "author": "A. C. Thompson",
-      "title": "Memorial of Mrs. Lucy Gilpatrick Marsh delivered June 22, 1868.",
-      "status": "no-variants",
-      "variants": []
-    },
     {
       "id": "a-cura-di-armando-carlini/as-yet-unedited-ddd-entry-aristotle-1913",
       "author": "A CURA DI ARMANDO CARLINI",
@@ -88,20 +81,6 @@
       ]
     },
     {
-      "id": "amy-carmichael/lotus-buds",
-      "author": "Amy Carmichael",
-      "title": "Lotus Buds",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "amy-carmichael/things-as-they-are",
-      "author": "Amy Carmichael",
-      "title": "Things as they are",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "andrea-carlotti/as-yet-unedited-ddd-entry-dionysiushalicarnassus-1-1738",
       "author": "ANDREA CARLOTTI,",
       "title": "DIONISIO ALICARNASSEO DELLE COSE ANTICHE DELLA CITTA’ DI ROMA.",
@@ -139,13 +118,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "annie-besant/my-path-to-atheism",
-      "author": "Annie Besant",
-      "title": "My Path to Atheism",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "anonymous/as-yet-unedited-ddd-entry-arrian-1802-2",
@@ -239,20 +211,6 @@
       ]
     },
     {
-      "id": "archibald-alexander/a-day-at-a-time-and-other-talks-on-life-and-religion",
-      "author": "Archibald Alexander",
-      "title": "A Day at a Time, and Other Talks on Life and Religion",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "arthur-edward-waite/devil-worship-in-france-or-the-question-of-lucifer",
-      "author": "Arthur Edward Waite",
-      "title": "Devil-Worship in France; or, The Question of Lucifer",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "asher-ben-jehiel/orchot-chaim-l-harosh",
       "author": "Asher ben Jehiel",
       "title": "Orchot Chaim L'HaRosh",
@@ -303,13 +261,6 @@
           "status": "rights-evidence-missing-or-held"
         }
       ]
-    },
-    {
-      "id": "augustus-hopkins-strong/a-tour-of-the-missions-observations-and-conclusions",
-      "author": "Augustus Hopkins Strong",
-      "title": "A Tour of the Missions: Observations and Conclusions",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "averroes/aristotle-animalia-commentaries",
@@ -377,13 +328,6 @@
       ]
     },
     {
-      "id": "baba-premananda-bharati/sree-krishna-the-lord-of-love",
-      "author": "Baba Premananda Bharati",
-      "title": "Sree Krishna, the Lord of Love",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "bartolome-de-las-casas/scta-guqs8x",
       "author": "Bartolomé de Las Casas",
       "title": "De unico vocationis modo",
@@ -410,13 +354,6 @@
       ]
     },
     {
-      "id": "benjamin-parsons/a-letter-to-the-right-honourable-the-earl-of-derby-on-the-cruelt",
-      "author": "Benjamin Parsons",
-      "title": "A Letter to the Right Honourable the Earl of Derby on the cruelty and injustice of opening the Crystal Palace on the Sabbath",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "bonaventure/wroot-opera-omnia",
       "author": "Bonaventure",
       "title": "Wroot Bonaventure admitted source archive",
@@ -428,20 +365,6 @@
           "status": "rights-not-admitted"
         }
       ]
-    },
-    {
-      "id": "c-h-spurgeon/the-art-of-illustration",
-      "author": "C. H. Spurgeon",
-      "title": "The Art of Illustration",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "c-staniland-wake/serpent-worship-and-other-essays-with-a-chapter-on-totemism",
-      "author": "C. Staniland Wake",
-      "title": "Serpent-Worship, and Other Essays, with a Chapter on Totemism",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "carlo-castellani/as-yet-unedited-ddd-entry-aristophanes-1872",
@@ -457,20 +380,6 @@
       ]
     },
     {
-      "id": "chapman-cohen/a-grammar-of-freethought",
-      "author": "Chapman Cohen",
-      "title": "A Grammar of Freethought",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "charles-a-shriner/history-of-the-catholic-church-in-paterson-n-j-with-an-account",
-      "author": "Charles A. Shriner",
-      "title": "History of the Catholic Church in Paterson, N.J. with an Account of the Celebration of the Fiftieth Anniversary of the Establishment of St. John's Church",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "charles-barbier/as-yet-unedited-ddd-entry-theocritus-1899",
       "author": "Charles BARBIER",
       "title": "ŒUVRES COMPLÈTES DE THÉOCRITE",
@@ -482,27 +391,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "charles-ebert-orr/food-for-the-lambs-or-helps-for-young-christians",
-      "author": "Charles Ebert Orr",
-      "title": "Food for the Lambs; or, Helps for Young Christians",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "charles-octavius-boothe/the-cyclopedia-of-the-colored-baptists-of-alabama-their-leaders",
-      "author": "Charles Octavius Boothe",
-      "title": "The Cyclopedia of the Colored Baptists of Alabama: Their Leaders and Their Work",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "charles-sainte-foi/serious-hours-of-a-young-lady",
-      "author": "Charles Sainte-Foi",
-      "title": "Serious Hours of a Young Lady",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "colin-faustin/as-yet-unedited-ddd-entry-pindar-1841",
@@ -633,20 +521,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "david-francis-bacon/lives-of-the-apostles-of-jesus-christ",
-      "author": "David Francis Bacon",
-      "title": "Lives of the apostles of Jesus Christ",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "david-oswald-sir-hunter-blair/a-new-medley-of-memories",
-      "author": "David Oswald, Sir Hunter Blair",
-      "title": "A New Medley of Memories",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "de-m-nisakd/as-yet-unedited-ddd-entry-lucretius-virgil-valeriusflaccus-1857",
@@ -844,27 +718,6 @@
       ]
     },
     {
-      "id": "edward-w-tullidge/the-women-of-mormondom",
-      "author": "Edward W. Tullidge",
-      "title": "The Women of Mormondom",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "elias-hicks/journal-of-the-life-and-religious-labours-of-elias-hicks",
-      "author": "Elias Hicks",
-      "title": "Journal of the Life and Religious Labours of Elias Hicks",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "emanuel-swedenborg/earths-in-our-solar-system-which-are-called-planets-and-earths",
-      "author": "Emanuel Swedenborg",
-      "title": "Earths In Our Solar System Which Are Called Planets, and Earths In The Starry Heaven Their Inhabitants, And The Spirits And Angels There",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "ennio-quirino-visconti/as-yet-unedited-ddd-entry-xenophon-1863",
       "author": "ENNIO QUIRINO VISCONTI",
       "title": "DEGLI AMORI DI ABROCOME ED ANZIA",
@@ -930,13 +783,6 @@
       ]
     },
     {
-      "id": "francis-bernard-cassilly/what-shall-i-be-a-chat-with-young-people",
-      "author": "Francis Bernard Cassilly",
-      "title": "What Shall I Be? A Chat With Young People",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "franciscus-turrettinus/scta-turrettinusinstitutio",
       "author": "Franciscus Turrettinus",
       "title": "Institutio theologiae elencticae",
@@ -948,62 +794,6 @@
           "status": "rights-not-admitted"
         }
       ]
-    },
-    {
-      "id": "frederic-w-macdonald/fletcher-of-madeley",
-      "author": "Frederic W. Macdonald",
-      "title": "Fletcher of Madeley",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "g-w-foote/arrows-of-freethought",
-      "author": "G. W. Foote",
-      "title": "Arrows of Freethought",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "g-w-foote/flowers-of-freethought-first-series",
-      "author": "G. W. Foote",
-      "title": "Flowers of Freethought (First Series)",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "g-w-foote/flowers-of-freethought-second-series",
-      "author": "G. W. Foote",
-      "title": "Flowers of Freethought (Second Series)",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "g-w-foote/prisoner-for-blasphemy",
-      "author": "G. W. Foote",
-      "title": "Prisoner for Blasphemy",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "george-bryce/john-black-the-apostle-of-the-red-river-or-how-the-blue-banner",
-      "author": "George Bryce",
-      "title": "John Black, the Apostle of the Red River Or, How the Blue Banner Was Unfurled on Manitoba Prairies",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "george-wharton-james/living-the-radiant-life-a-personal-narrative",
-      "author": "George Wharton James",
-      "title": "Living the Radiant Life: A Personal Narrative",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "giacinto-achilli/dealings-with-the-inquisition-or-papal-rome-her-priests-and",
-      "author": "Giacinto Achilli",
-      "title": "Dealings with the Inquisition; Or, Papal Rome, Her Priests, and Her Jesuits",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "giambattista-barco/as-yet-unedited-ddd-entry-aristotle-1879",
@@ -1071,13 +861,6 @@
       ]
     },
     {
-      "id": "gross-alexander/steve-p-holcombe-the-converted-gambler-his-life-and-work",
-      "author": "Gross Alexander",
-      "title": "Steve P. Holcombe, the Converted Gambler: His Life and Work",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "h-mortesi-e-n-festa/as-yet-unedited-ddd-entry-sophocles-1919",
       "author": "H. MORTESI E N. FESTA",
       "title": "SOFOCLE ANTIGONE",
@@ -1102,27 +885,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "h-s-osborn/a-class-book-of-biblical-history-and-geography-with-numerous-map",
-      "author": "H. S. Osborn",
-      "title": "A Class-Book of Biblical History and Geography with numerous maps",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "hargrave-jennings/phallic-worship-a-description-of-the-mysteries-of-the-sex-worshi",
-      "author": "Hargrave Jennings",
-      "title": "Phallic Worship A description of the mysteries of the sex worship of the ancients, with the history of the masculine cross. An account of primitive symbolism, Hebrew phallicism, bacchic festivals, sexual rites, and the mysteries of the ancient faiths.",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "harriet-beecher-stowe/he-s-coming-to-morrow",
-      "author": "Harriet Beecher Stowe",
-      "title": "He's Coming To-Morrow",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "hedwig-dohm/erziehung-zum-stimmrecht-der-frau-1910",
@@ -1164,20 +926,6 @@
       ]
     },
     {
-      "id": "henry-frederick-cope/religious-education-in-the-family",
-      "author": "Henry Frederick Cope",
-      "title": "Religious Education in the Family",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "henry-ware/hints-on-extemporaneous-preaching",
-      "author": "Henry Ware",
-      "title": "Hints on extemporaneous preaching",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "horace-art-po-tique/as-yet-unedited-ddd-entry-horace-1858",
       "author": "HORACE ART POÉTIQUE",
       "title": "LES AUTEURS LATINS",
@@ -1202,13 +950,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "i-lilias-trotter/parables-of-the-cross",
-      "author": "I. Lilias Trotter",
-      "title": "Parables of the Cross",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "ibn-daud/exalted-faith",
@@ -1382,13 +1123,6 @@
       ]
     },
     {
-      "id": "ieuan-glan-geirionydd/a-letter-addressed-to-the-right-honourable-lord-robert-grosvenor",
-      "author": "Ieuan Glan Geirionydd",
-      "title": "A letter addressed to the Right Honourable Lord Robert Grosvenor, M.P. explanatory of the object and design of the Chester Cambrian Society",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "immanuel-kant/bbaw-b01p01-wahre-schaetzung",
       "author": "Immanuel Kant",
       "title": "Gedanken von der wahren Schätzung der lebendigen Kräfte",
@@ -1519,20 +1253,6 @@
       ]
     },
     {
-      "id": "isaac-massey-haldeman/why-i-preach-the-second-coming",
-      "author": "Isaac Massey Haldeman",
-      "title": "Why I Preach the Second Coming",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "isabel-c-byrum/the-value-of-a-praying-mother",
-      "author": "Isabel C. Byrum",
-      "title": "The value of a praying mother",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "israel-meir-kagan/ahavat-chesed",
       "author": "Israel Meir Kagan",
       "title": "Ahavat Chesed",
@@ -1544,55 +1264,6 @@
           "status": "rights-evidence-missing-or-held"
         }
       ]
-    },
-    {
-      "id": "j-b-mrs-dale/indian-palmistry",
-      "author": "J. B., Mrs. Dale",
-      "title": "Indian Palmistry",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-c-ryle/the-cross-a-tract-for-the-times",
-      "author": "J. C. Ryle",
-      "title": "The Cross: A Tract for the Times",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-dodd-jackson/the-message-and-the-man-some-essentials-of-effective-preaching",
-      "author": "J. Dodd Jackson",
-      "title": "The Message and the Man: Some Essentials of Effective Preaching",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-g-h-barry/our-lady-saint-mary",
-      "author": "J. G. H. Barry",
-      "title": "Our Lady Saint Mary",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-lyth/religion-in-earnest-a-memorial-of-mrs-mary-lyth-of-york",
-      "author": "J. Lyth",
-      "title": "Religion in Earnest: A Memorial of Mrs. Mary Lyth, of York",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-r-miller/personal-friendships-of-jesus",
-      "author": "J. R. Miller",
-      "title": "Personal Friendships of Jesus",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "j-rendel-harris/memoranda-sacra",
-      "author": "J. Rendel Harris",
-      "title": "Memoranda Sacra",
-      "status": "no-variants",
-      "variants": []
     },
     {
       "id": "johannes-kepler/antwort-auf-roeslini-discurs-1609",
@@ -2679,13 +2350,6 @@
       ]
     },
     {
-      "id": "sampson-vryling-stoddard-wilder/the-village-in-the-mountains-conversion-of-peter-bayssiere-and",
-      "author": "Sampson Vryling Stoddard Wilder",
-      "title": "The Village in the Mountains; Conversion of Peter Bayssière; and History of a Bible",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
       "id": "second/as-yet-unedited-ddd-entry-pausanias-2-nd",
       "author": "ΤΟΜΕ SECOND.",
       "title": "ΠΛΥΣΑΝΙΟΥ ΕΛΑAΔΟΣ ΠΕΡΙΗΓΗΣΙΣ.",
@@ -3009,20 +2673,6 @@
           "status": "unedited-metadata-review"
         }
       ]
-    },
-    {
-      "id": "wilford-woodruff/leaves-from-my-journal-third-book-of-the-faith-promoting-series",
-      "author": "Wilford Woodruff",
-      "title": "Leaves from My Journal: Third Book of the Faith-Promoting Series Designed for the Instruction and Encouragement of Young Latter-Day Saints",
-      "status": "no-variants",
-      "variants": []
-    },
-    {
-      "id": "william-walker-atkinson/genuine-mediumship-or-the-invisible-powers",
-      "author": "William Walker Atkinson",
-      "title": "Genuine Mediumship; or, The Invisible Powers",
-      "status": "no-variants",
-      "variants": []
     }
   ]
 }

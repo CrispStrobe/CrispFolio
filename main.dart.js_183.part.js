@@ -1,10 +1,10 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,H,I,F,K,B={
-fbk(d,e){return new B.GG(e,d,null)},
+fbn(d,e){return new B.GH(e,d,null)},
 yX(d,e){return e==="="?A.i($.j).m("Text of the edition",C.d):A.a2r(e,d.a.h(0,e).glk())},
-Kg:function Kg(d,e){this.a=d
+Kh:function Kh(d,e){this.a=d
 this.b=e},
-GG:function GG(d,e,f){this.c=d
+GH:function GH(d,e,f){this.c=d
 this.d=e
 this.a=f},
 aLw:function aLw(d){var _=this
@@ -92,7 +92,7 @@ cif:function cif(){},
 cih:function cih(d,e){this.a=d
 this.b=e},
 cig:function cig(d){this.a=d},
-R8:function R8(d,e,f,g){var _=this
+R9:function R9(d,e,f,g){var _=this
 _.c=d
 _.d=e
 _.e=f
@@ -144,9 +144,9 @@ B=a.updateHolder(c[10],B)
 D=c[188]
 E=c[170]
 G=c[189]
-B.Kg.prototype={
+B.Kh.prototype={
 Z(){return"_View."+this.b}}
-B.GG.prototype={
+B.GH.prototype={
 ag(){return new B.aLw(D.vz)}}
 B.aLw.prototype={
 gqp(){var x=this.d
@@ -177,26 +177,26 @@ if(v==="none"){v=w.cx
 v===$&&A.q()
 v=w.cy=v}else if(v==="midpoint"){v=w.cx
 v===$&&A.q()
-v=A.e41(v)
+v=A.e43(v)
 w.cy=v}else{x=w.CW
 x===$&&A.q()
 if(C.b.l(x.a,v)){v=w.cx
 v===$&&A.q()
-v=E.ePW(v,w.go)
+v=E.ePZ(v,w.go)
 w.cy=v}else{w.go="midpoint"
 v=w.cx
 v===$&&A.q()
-v=A.e41(v)
+v=A.e43(v)
 w.cy=v}}w.db=v.vG()+";"
 v=w.CW
 v===$&&A.q()
 if(v.b.length===0)v=0
 else{x=w.cy
 x===$&&A.q()
-v=H.emD(x,v)}w.dx=v
+v=H.emF(x,v)}w.dx=v
 v=w.cy
 v===$&&A.q()
-w.dy=A.emm(v,w.CW)},
+w.dy=A.emo(v,w.CW)},
 awO(){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=this,h=i.gqp(),g=i.as,f=g==null
 if(f)x=0
 else{w=J.az(i.gY6(),g)
@@ -205,9 +205,9 @@ else{w=J.az(i.gY6(),g+1)
 v=h.gU()[w.b]}w=i.goF()
 u=i.z?G.Lu:G.akZ
 t=i.Q
-i.at=E.euH(w,t,0.3333333333333333,u,f?null:new B.cij(x,v))
+i.at=E.euK(w,t,0.3333333333333333,u,f?null:new B.cij(x,v))
 w=A.a([],y.G)
-if(i.at.gBA())for(f=i.at,u=f.a,u=E.euI(new A.W(u,f.gaMS(),A.P(u).j("W<1,vb>"))),f=u.length,s=0;s<u.length;u.length===f||(0,A.k)(u),++s)C.b.t(w,u[s].aUM())
+if(i.at.gBA())for(f=i.at,u=f.a,u=E.euL(new A.W(u,f.gaMS(),A.P(u).j("W<1,vb>"))),f=u.length,s=0;s<u.length;u.length===f||(0,A.k)(u),++s)C.b.t(w,u[s].aUM())
 i.ax=w
 f=y.S
 i.ay=C.b.bo(w,1,new B.cik(),f)
@@ -228,9 +228,9 @@ i.cx=A.a2a(f)
 i.ask()
 f=i.cy
 f===$&&A.q()
-i.fr=E.ePU(f,E.b4b(i.CW))
-i.fx=A.eaM(i.CW)
-i.fy=E.elE(i.CW,50,!1)},
+i.fr=E.ePX(f,E.b4b(i.CW))
+i.fx=A.eaO(i.CW)
+i.fy=E.elG(i.CW,50,!1)},
 Y7(d){return this.D(new B.cis(this,d))},
 awP(d){var x=this.c
 x.toString
@@ -297,7 +297,7 @@ if(q==="="){q=A.i($.j)
 q=q.b?q.c:$.aH.h(0,q.a)
 q=q==null?null:q.a.h(0,n)
 q=A.b5(q==null?n:q,C.d)}else q=A.a2r(q,p.a.h(0,q).glk())
-x.push(q)}return new A.iF(new B.cie(m,o,d,x),null)},
+x.push(q)}return new A.iG(new B.cie(m,o,d,x),null)},
 biv(d,e){var x,w,v,u,t,s,r,q,p,o,n,m=this,l=null,k={}
 k.a=null
 x=m.gNs()[e]
@@ -322,7 +322,7 @@ o=J.a9(t)
 n=o.gq(t)
 t=o.dj(t,new B.cig(m),y.N).v(0,", ")
 return A.fl(!1,l,!0,new A.am(C.kx,A.an(A.a([q,p,A.o(A.i($.j).m("{0} times: {1}",[n,t]),l,l,l,l,l,l,s.Q,l,l,l)],y.p),C.y,l,C.m,C.o,0),l),l,!0,l,l,l,l,l,l,l,l,l,l,new B.cih(k,m),l,l,l,l,l,l,l)}}
-B.R8.prototype={
+B.R9.prototype={
 V(d){var x,w,v=this,u=null,t=A.a2(d),s=v.e,r=B.yX(v.d,s),q=v.c,p=q.gDe(),o=p.h(0,s)
 o.toString
 o=A.M(q.If(o),y.U)
@@ -358,14 +358,14 @@ o.r=n.e.gO()
 o.b=C.cN
 new B.cFb(n,new B.cFd(m,v,u),s,d,o,e,p).$1(k)},
 iD(d){return d.b!==this.b}}
-var z=a.updateTypes(["R8(a1)","e(e,+(e,BZ))","~(Kg)","hz(hz,hz)","e(hz,hz)","b(hz)"])
+var z=a.updateTypes(["R9(a1)","e(e,+(e,C_))","~(Kh)","hz(hz,hz)","e(hz,hz)","b(hz)"])
 B.cim.prototype={
 $1(d){return d.b===C.hy},
 $S:78}
 B.cij.prototype={
 $1(d){var x=d.a
 return x>=this.a&&x<this.b},
-$S:157}
+$S:159}
 B.cik.prototype={
 $2(d,e){return Math.max(d,e.a)},
 $S:z+1}
@@ -386,16 +386,16 @@ $S:0}
 B.cir.prototype={
 $1(d){var x=this.a,w=x.at
 w===$&&A.q()
-return new B.R8(w,x.goF(),this.b,null)},
+return new B.R9(w,x.goF(),this.b,null)},
 $S:z+0}
 B.cin.prototype={
-$1(d){return new A.Ht(this.a.gqp(),null,null)},
+$1(d){return new A.Hu(this.a.gqp(),null,null)},
 $S:514}
 B.cio.prototype={
 $0(){var x=this.a,w=this.b
 x.d=w
 x.e=A.kb(w)
-x.f=C.b.S(x.goF().b,A.enA())},
+x.f=C.b.S(x.goF().b,A.enD())},
 $S:0}
 B.ciS.prototype={
 $1(d){return!d.gbWK()},
@@ -418,17 +418,17 @@ x=f.d
 if(x)s=!f.e||t.z
 else s=!1
 if(s)u.push(A.cN(e,e,A.o(A.i($.j).m("Take the text of the edition as the oldest",C.d),e,e,e,e,e,e,e,e,e,e),e,new B.ciC(t),t.z,e,e))
-if(x)u.push(A.cN(e,e,D.lGT,e,new B.ciK(t),t.y,e,e))
+if(x)u.push(A.cN(e,e,D.lGV,e,new B.ciK(t),t.y,e,e))
 w=A.a([w,C.aA,A.b0(C.v,u,C.al,e,8,8,e)],v)
 l=t.f
-if(l===$?t.f=C.b.S(t.goF().b,A.enA()):l)w.push(new A.bX(C.a0,e,e,A.cD(C.UP,e,A.o(A.i($.j).m("Order of the readings\u2026",C.d),e,e,e,e,e,e,e,e,e,e),new B.ciL(t,a1),e),e))
+if(l===$?t.f=C.b.S(t.goF().b,A.enD()):l)w.push(new A.bX(C.a0,e,e,A.cD(C.UP,e,A.o(A.i($.j).m("Order of the readings\u2026",C.d),e,e,e,e,e,e,e,e,e,e),new B.ciL(t,a1),e),e))
 w.push(C.W)
 if(!x)w.push(new A.dc(A.i($.j).m("The edition does not tell of two witnesses here that can be compared.",C.d),C.aZ,e))
 else{x=A.a([],v)
 u=f.e
 if(u&&!t.y){s=A.i($.j).m("What is shown",C.d)
 r=t.x
-C.b.t(x,A.a([new A.uh(s,A.a([new A.f(D.vz,A.i($.j).m("Tree",C.d)),new A.f(D.lVh,A.i($.j).m("Repeated changes",C.d))],y.V),r,new B.ciM(t),e,y.Y),C.W],v))}if(t.y)v="Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition for detecting manuscript contamination."
+C.b.t(x,A.a([new A.uh(s,A.a([new A.f(D.vz,A.i($.j).m("Tree",C.d)),new A.f(D.lVj,A.i($.j).m("Repeated changes",C.d))],y.V),r,new B.ciM(t),e,y.Y),C.W],v))}if(t.y)v="Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition for detecting manuscript contamination."
 else if(!u)v=A.i($.j).m("The edition does not say which reading arose from which. So only agreements are counted, and nobody stands above another.",C.d)
 else if(t.x===D.vz)v=A.i($.j).m("Each text stands below the older one with which it agrees most. This is said of the texts, not of the manuscripts: a late copy can have an old text.",C.d)
 else{v=t.gNs().length
@@ -460,7 +460,7 @@ w=A.a([A.o("Neighbor-Joining \xb7 Fitch parsimony: "+v+" changes",e,e,e,e,e,e,w.
 v=x.CW
 v===$&&A.q()
 if(v.a.length>=2){v=x.go
-t=A.a([D.hLn,D.hLB],y.L)
+t=A.a([D.hLp,D.hLD],y.L)
 for(s=x.CW.a,r=s.length,i=0;i<s.length;s.length===r||(0,A.k)(s),++i){h=s[i]
 l=x.e
 if(l===$){l=x.d
@@ -493,7 +493,7 @@ v=x.fy
 v===$&&A.q()
 if(v.f.length!==0)C.b.t(w,A.a([C.aH,A.o("Bootstrap ("+v.a+"\xd7): mean clade support "+C.i.K(v.e*100,0)+"% \xb7 top clade {"+J.fy(C.b.gA(x.fy.f).a[2],new B.ciQ(x),y.N).v(0,d)+"} ("+C.i.ap(C.b.gA(x.fy.f).a[4]*100)+"%)",e,e,e,e,e,e,t,e,e,e)],u))
 w.push(C.aA)
-w.push(A.b0(C.v,A.a([A.dU(D.aRt,D.lOT,D.lFV,new B.ciR(x,k)),A.dU(F.xO,e,F.Cl,new B.ciD(x,k)),A.dU(K.mj,e,I.ar8,new B.ciE(x,k)),A.dU(C.kG,e,D.lGS,new B.ciF(x,k)),A.dU(C.hU,e,D.lGa,new B.ciG(x,k)),A.dU(D.aSV,e,D.lFR,new B.ciH(x,a1))],u),C.G,e,6,8,e))
+w.push(A.b0(C.v,A.a([A.dU(D.aRu,D.lOV,D.lFX,new B.ciR(x,k)),A.dU(F.xO,e,F.Cl,new B.ciD(x,k)),A.dU(K.mj,e,I.ar9,new B.ciE(x,k)),A.dU(C.kG,e,D.lGU,new B.ciF(x,k)),A.dU(C.hU,e,D.lGc,new B.ciG(x,k)),A.dU(D.aSW,e,D.lFT,new B.ciH(x,a1))],u),C.G,e,6,8,e))
 return A.eC(new A.am(C.cx,A.an(w,C.y,e,C.m,C.o,0),e),e,e,e,e,C.iw,e)}g=f.w[a2-2]
 w=g.a
 v=g.b
@@ -569,7 +569,7 @@ x===$&&A.q()
 w=v.dy
 w===$&&A.q()
 v=v.gqp()
-A.cM(new A.cJ(A.eo_(u,x,w,A.i($.j).aK(v.a.b),640)))
+A.cM(new A.cJ(A.eo2(u,x,w,A.i($.j).aK(v.a.b),640)))
 this.b.fx.bu("Copied stemma SVG")},
 $S:0}
 B.ciD.prototype={
@@ -593,7 +593,7 @@ $S:0}
 B.ciG.prototype={
 $0(){var x=this.a.CW
 x===$&&A.q()
-A.cM(new A.cJ(E.eR5(x)))
+A.cM(new A.cJ(E.eR8(x)))
 this.b.fx.bu("Copied witness agreement matrix CSV")},
 $S:0}
 B.ciH.prototype={
@@ -601,7 +601,7 @@ $0(){A.ap(this.b,!1).bE(A.bZ(new B.cit(this.a),null,y.H))
 return null},
 $S:0}
 B.cit.prototype={
-$1(d){return A.efi(this.a.gqp().a,"web-edition")},
+$1(d){return A.efk(this.a.gqp().a,"web-edition")},
 $S:414}
 B.ciI.prototype={
 $1(d){return B.yX(this.a.goF(),d)},
@@ -691,7 +691,7 @@ $0(){return A.ap(this.b,!1).Uv(A.bZ(new B.cpU(this.a,this.c),null,y.H))},
 $S:0}
 B.cpU.prototype={
 $1(d){var x=this.a
-return new B.R8(x.c,x.d,this.b.b,null)},
+return new B.R9(x.c,x.d,this.b.b,null)},
 $S:z+0}
 B.cFa.prototype={
 $1(d){var x,w=d.c,v=w.length
@@ -741,27 +741,27 @@ t.jR(new A.a3(j,o),new A.a3(k.$1(n),o),s)
 m.$1(n)}if(o>=2)t.jR(new A.a3(j,r),new A.a3(j,q),s)
 t.jC(new A.a3(j,h),2.5,m.e)},
 $S:270};(function inheritance(){var x=a.inherit,w=a.inheritMany
-x(B.Kg,A.uo)
-x(B.GG,A.as)
+x(B.Kh,A.uo)
+x(B.GH,A.as)
 x(B.aLw,A.aB)
-w(A.iC,[B.cim,B.cij,B.cir,B.cin,B.ciS,B.ciA,B.ciB,B.ciC,B.ciK,B.ciM,B.ciN,B.ciO,B.ciP,B.ciQ,B.cit,B.ciI,B.ciJ,B.cii,B.cif,B.cig,B.cpX,B.cpU,B.cFa,B.cF9,B.cFd,B.cFb])
+w(A.iD,[B.cim,B.cij,B.cir,B.cin,B.ciS,B.ciA,B.ciB,B.ciC,B.ciK,B.ciM,B.ciN,B.ciO,B.ciP,B.ciQ,B.cit,B.ciI,B.ciJ,B.cii,B.cif,B.cig,B.cpX,B.cpU,B.cFa,B.cF9,B.cFd,B.cFb])
 w(A.l8,[B.cik,B.cil,B.ciT,B.cip,B.cie,B.cpW,B.cpY,B.cFc])
 w(A.l7,[B.cis,B.cio,B.ciz,B.ciy,B.cix,B.ciw,B.ciL,B.civ,B.ciu,B.ciR,B.ciD,B.ciE,B.ciF,B.ciG,B.ciH,B.ciq,B.cid,B.cih,B.cpV])
-x(B.R8,A.aY)
-x(B.aP0,A.Mc)})()
-A.t4(b.typeUniverse,JSON.parse('{"R8":{"aY":[],"L":[]},"GG":{"as":[],"L":[]},"aLw":{"aB":["GG"]},"aP0":{"bJ":[]}}'))
+x(B.R9,A.aY)
+x(B.aP0,A.Md)})()
+A.t4(b.typeUniverse,JSON.parse('{"R9":{"aY":[],"L":[]},"GH":{"as":[],"L":[]},"aLw":{"aB":["GH"]},"aP0":{"bJ":[]}}'))
 var y=(function rtii(){var x=A.aj
-return{k:x("z<lF>"),y:x("z<hs>"),L:x("z<+(b,b)>"),V:x("z<+(Kg,b)>"),G:x("z<+(e,BZ)>"),W:x("z<+(e?,b)>"),r:x("z<+origins,passage,place(+first,reading,witnesses(v<b>,hj,v<b>),e,ex)>"),s:x("z<b>"),p:x("z<L>"),U:x("hz"),P:x("hs"),j:x("+origins,passage,place(+first,reading,witnesses(v<b>,hj,v<b>),e,ex)"),u:x("rD"),R:x("rG"),N:x("b"),B:x("ex"),Y:x("uh<Kg>"),i:x("O"),S:x("e"),I:x("e?"),H:x("~")}})();(function constants(){D.aRt=new A.aS(C.UL,16,null,null,null)
-D.aQC=new A.b_(62165,"MaterialIcons",!1)
-D.aSV=new A.aS(D.aQC,16,null,null,null)
-D.hLn=new A.f("midpoint","Midpoint")
-D.hLB=new A.f("none","Unrooted")
-D.lFR=new A.b7("Publish edition",null,null,null,null,null,null,null,null,null,null,null)
-D.lFV=new A.b7("Copy Stemma SVG",null,null,null,null,null,null,null,null,null,null,null)
-D.lGa=new A.b7("Copy Agreement CSV",null,null,null,null,null,null,null,null,null,null,null)
-D.lGS=new A.b7("Copy SplitsTree",null,null,null,null,null,null,null,null,null,null,null)
-D.lGT=new A.b7("Phylogeny & splits",null,null,null,null,null,null,null,null,null,null,null)
-D.lOT=new A.ak("copy-stemma-svg",A.aj("ak<b>"))
-D.vz=new B.Kg(0,"tree")
-D.lVh=new B.Kg(1,"changes")})()};
-(a=>{a["H8mXH0MSseMssGmq1vANMO1nuPo="]=a.current})($__dart_deferred_initializers__);
+return{k:x("z<lF>"),y:x("z<hs>"),L:x("z<+(b,b)>"),V:x("z<+(Kh,b)>"),G:x("z<+(e,C_)>"),W:x("z<+(e?,b)>"),r:x("z<+origins,passage,place(+first,reading,witnesses(v<b>,hj,v<b>),e,ex)>"),s:x("z<b>"),p:x("z<L>"),U:x("hz"),P:x("hs"),j:x("+origins,passage,place(+first,reading,witnesses(v<b>,hj,v<b>),e,ex)"),u:x("rD"),R:x("rG"),N:x("b"),B:x("ex"),Y:x("uh<Kh>"),i:x("O"),S:x("e"),I:x("e?"),H:x("~")}})();(function constants(){D.aRu=new A.aS(C.UL,16,null,null,null)
+D.aQD=new A.b_(62165,"MaterialIcons",!1)
+D.aSW=new A.aS(D.aQD,16,null,null,null)
+D.hLp=new A.f("midpoint","Midpoint")
+D.hLD=new A.f("none","Unrooted")
+D.lFT=new A.b7("Publish edition",null,null,null,null,null,null,null,null,null,null,null)
+D.lFX=new A.b7("Copy Stemma SVG",null,null,null,null,null,null,null,null,null,null,null)
+D.lGc=new A.b7("Copy Agreement CSV",null,null,null,null,null,null,null,null,null,null,null)
+D.lGU=new A.b7("Copy SplitsTree",null,null,null,null,null,null,null,null,null,null,null)
+D.lGV=new A.b7("Phylogeny & splits",null,null,null,null,null,null,null,null,null,null,null)
+D.lOV=new A.ak("copy-stemma-svg",A.aj("ak<b>"))
+D.vz=new B.Kh(0,"tree")
+D.lVj=new B.Kh(1,"changes")})()};
+(a=>{a["NbFGpGmMqWzJnkkm0+98wmYaKxo="]=a.current})($__dart_deferred_initializers__);

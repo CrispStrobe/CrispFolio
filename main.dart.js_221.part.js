@@ -1,28 +1,28 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,H,F,E,G,B={a8d:function a8d(d){this.a=d},
-b4_(d,e){return B.fOH(d,e)},
-fOH(d,e){var x=0,w=A.F(y.w),v,u,t,s,r
+b4_(d,e){return B.fOK(d,e)},
+fOK(d,e){var x=0,w=A.F(y.w),v,u,t,s,r
 var $async$b4_=A.B(function(f,g){if(f===1)return A.C(g,w)
 for(;;)switch(x){case 0:u=C.b.gN(d.split("."))
 t=y.o
 r=A
 x=4
-return A.p(A.hU(import(A.wc().ai("scan_document.mjs?v=30ede58fd").C(0)),t),$async$b4_)
+return A.p(A.hU(import(A.wc().ai("scan_document.mjs?v=18e23341c").C(0)),t),$async$b4_)
 case 4:x=3
 return A.p(r.hU(g.openScan(u.toLowerCase(),e),t),$async$b4_)
 case 3:s=g
-v=new A.ail(new B.e4H(s),s.count,new B.e4I(s))
+v=new A.ail(new B.e4J(s),s.count,new B.e4K(s))
 x=1
 break
 case 1:return A.D(v,w)}})
 return A.E($async$b4_,w)},
-e4I:function e4I(d){this.a=d},
-e4H:function e4H(d){this.a=d},
-fml(){return A.bA("proofread_page.2","")},
-b8h(d,e,f){return new B.G_(f,e,d,null)},
+e4K:function e4K(d){this.a=d},
+e4J:function e4J(d){this.a=d},
+fmo(){return A.bA("proofread_page.2","")},
+b8h(d,e,f){return new B.G0(f,e,d,null)},
 aID:function aID(d,e){this.a=d
 this.b=e},
-G_:function G_(d,e,f,g){var _=this
+G0:function G0(d,e,f,g){var _=this
 _.c=d
 _.d=e
 _.e=f
@@ -185,27 +185,27 @@ c1P:function c1P(d){this.a=d},
 c1x:function c1x(d){this.a=d},
 c1Q:function c1Q(d){this.a=d},
 c1w:function c1w(d){this.a=d},
-enW(d,e,f,g,h){return B.fPH(d,e,f,g,h,g.j("0?"))},
-fPH(d,e,f,g,h,i){var x=0,w=A.F(i),v,u
-var $async$enW=A.B(function(j,k){if(j===1)return A.C(k,w)
+enZ(d,e,f,g,h){return B.fPK(d,e,f,g,h,g.j("0?"))},
+fPK(d,e,f,g,h,i){var x=0,w=A.F(i),v,u
+var $async$enZ=A.B(function(j,k){if(j===1)return A.C(k,w)
 for(;;)switch(x){case 0:u=A.ap(d,!1)
-if(A.eeX(f)){v=u.Uv(A.bZ(e,null,g))
+if(A.eeZ(f)){v=u.Uv(A.bZ(e,null,g))
 x=1
-break}v=u.Uv(A.bZ(new B.e6E(f,e),null,g))
+break}v=u.Uv(A.bZ(new B.e6G(f,e),null,g))
 x=1
 break
 case 1:return A.D(v,w)}})
-return A.E($async$enW,w)},
-e6E:function e6E(d,e){this.a=d
+return A.E($async$enZ,w)},
+e6G:function e6G(d,e){this.a=d
 this.b=e},
-exZ(){return new B.bFT(A.a([],y.U),A.a([],y.q))},
+ey1(){return new B.bFT(A.a([],y.U),A.a([],y.q))},
 dIS(d){var x=0,w=A.F(y.w),v,u
 var $async$dIS=A.B(function(e,f){if(e===1)return A.C(f,w)
 for(;;)switch(x){case 0:x=3
 return A.p(A.bA("img",""),$async$dIS)
-case 3:A.bk("img")
-u=E.fig(48e6)
-if(u.b0p(d)==null)throw A.t(D.aK4)
+case 3:A.bh("img")
+u=E.fij(48e6)
+if(u.b0p(d)==null)throw A.t(D.aK5)
 v=new A.ail(new B.dIT(),u.bYR(),new B.dIU(u))
 x=1
 break
@@ -218,7 +218,7 @@ bFV:function bFV(d,e){this.a=d
 this.b=e},
 dIU:function dIU(d){this.a=d},
 dIT:function dIT(){},
-fL5(d){var x,w,v,u,t,s,r,q,p,o,n,m,l="printed_page",k=null,j="sha256",i=y.f,h=i.b(d)?d.h(0,"pages"):d
+fL8(d){var x,w,v,u,t,s,r,q,p,o,n,m,l="printed_page",k=null,j="sha256",i=y.f,h=i.b(d)?d.h(0,"pages"):d
 if(!y.j.b(h))throw A.t(A.a7("Expected a page list"))
 x=A.a([],y.O)
 for(w=J.A(h),v=y.s;w.k();){u=w.gp()
@@ -233,7 +233,7 @@ if(p.b.test(s))q=u.h(0,j)!=null&&J.dp(u.h(0,j)).toLowerCase()!==s.toLowerCase()}
 if(q)throw A.t(A.a7("Invalid or conflicting image checksum for "+t))
 q=u.h(0,"id")
 q=q==null?k:J.dp(q)
-if(q==null)q=C.b.gaw(B.emR(A.a([t],v),k,k,!1)).b
+if(q==null)q=C.b.gaw(B.emT(A.a([t],v),k,k,!1)).b
 p=C.a.n(J.dp(u.h(0,l)))
 o=J.y(u.h(0,"page_order"),!0)
 n=u.h(0,"leaf")
@@ -242,7 +242,7 @@ m=u.h(0,"witness")
 m=m==null?k:J.dp(m)
 x.push(new B.r8(o,q,t,p,n,m,r?k:s.toLowerCase()))}B.dkT(x)
 return x},
-emR(d,e,f,g){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=A.a([],y.O),j=y.N,i=A.T(j)
+emT(d,e,f,g){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=A.a([],y.O),j=y.N,i=A.T(j)
 for(j=A.ae(d,0,j),x=J.A(j.a),w=j.b,j=new A.S(x,w,A.w(j).j("S<1>")),v=e==null,u=f==null;j.k();){t=j.c
 t=t>=0?new A.f(w+t,x.gp()):A.J(A.a8())
 s=t.a
@@ -269,22 +269,22 @@ w=A.r("^[A-Za-z0-9_][A-Za-z0-9_.-]*$",!0,!1,!1,!1)
 v=x.b
 u=!0
 if(w.b.test(v))if(r.u(0,v.toLowerCase())){w=x.c
-if(C.a.n(w).length!==0)if(!D.k_Z.l(0,w)){t=A.r("[/\\\\\\x00-\\x1f]",!0,!1,!1,!1)
+if(C.a.n(w).length!==0)if(!D.k00.l(0,w)){t=A.r("[/\\\\\\x00-\\x1f]",!0,!1,!1,!1)
 if(!t.b.test(w))if(p.u(0,w)){x=x.d
 x=C.a.n(x).length===0||!q.u(0,x)}else x=u
 else x=u}else x=u
 else x=u}else x=u
 else x=u
 if(x)throw A.t(A.a7("Invalid or duplicate scan id, image name or printed page for "+v))}},
-eDK(d,e,f,g){var x=A.r("^[a-z0-9][a-z0-9._-]*$",!0,!1,!1,!1)
+eDN(d,e,f,g){var x=A.r("^[a-z0-9][a-z0-9._-]*$",!0,!1,!1,!1)
 if(!x.b.test(d)||C.a.l(d,"..")||C.b.S(A.a([e,f,g],y.s),new B.dkR()))throw A.t(A.a7("Invalid book id or missing title, language or licence"))
 A.bn(g)},
 ao4(a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9){var x=0,w=A.F(y.b),v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3
 var $async$ao4=A.B(function(c0,c1){if(c0===1)return A.C(c1,w)
-for(;;)switch(x){case 0:B.eDK(a8,b9,a9,b0)
+for(;;)switch(x){case 0:B.eDN(a8,b9,a9,b0)
 B.dkT(b6)
 u=A.a([],y.d)
-t=new B.e8E(a5)
+t=new B.e8G(a5)
 s=A.ae(b6,0,y.J),r=J.A(s.a),q=s.b,s=new A.S(r,q,A.w(s).j("S<1>")),p=y.V,o=y.u,n=b7.a.b,m=y.N,l=y.X
 case 3:if(!s.k()){x=4
 break}k={}
@@ -308,7 +308,7 @@ a1=B
 a2=a7
 a3=h
 x=6
-return A.p(F.a2c(b7,g,a6,d,i,a7,a9,b1,new B.e8F(k,t,b3),j,b5,b9),$async$ao4)
+return A.p(F.a2c(b7,g,a6,d,i,a7,a9,b1,new B.e8H(k,t,b3),j,b5,b9),$async$ao4)
 case 6:a0=new a1.xx(a2,a3,c1,f,A.R(["generated_at",new A.dF(Date.now(),0,!1).eY().hk(),"provider",n],m,l))
 k=b2.$1(a0)
 if(!o.b(k)){j=new A.bt($.bp,p)
@@ -319,16 +319,16 @@ return A.p(k,$async$ao4)
 case 7:u.push(a0)
 x=3
 break
-case 4:v=B.euP(a4,a8,a9,b0,u,b8,b9)
+case 4:v=B.euS(a4,a8,a9,b0,u,b8,b9)
 x=1
 break
 case 1:return A.D(v,w)}})
 return A.E($async$ao4,w)},
-fD_(d){return D.en.a2(d)},
-euP(d,e,f,g,h,i,j){var x=new B.av3(e,j,f,i,g,d,A.aV(h,y.z))
+fD2(d){return D.en.a2(d)},
+euS(d,e,f,g,h,i,j){var x=new B.av3(e,j,f,i,g,d,A.aV(h,y.z))
 x.b6y(d,e,f,g,h,i,j)
 return x},
-fL6(d){var x=A.eN3(d)
+fL9(d){var x=A.eN6(d)
 return new A.W(x,new B.dWK(),A.P(x).j("W<1,b>")).v(0,"\n\n")},
 r8:function r8(d,e,f,g,h,i,j){var _=this
 _.a=d
@@ -347,8 +347,8 @@ _.d=g
 _.e=h},
 bmf:function bmf(){},
 bme:function bme(){},
-e8E:function e8E(d){this.a=d},
-e8F:function e8F(d,e,f){this.a=d
+e8G:function e8G(d){this.a=d},
+e8H:function e8H(d,e,f){this.a=d
 this.b=e
 this.c=f},
 av3:function av3(d,e,f,g,h,i,j){var _=this
@@ -411,8 +411,8 @@ x=3
 return A.p(n.dF(o),$async$C8)
 case 3:m=i
 if(m!=null)try{s=y.e
-t=s.a(C.p.b5(C.K.bz(m),null))
-if(J.y(J.az(t,"key"),p)){s=A.euR(s.a(J.az(t,"page")))
+t=s.a(C.p.b6(C.K.bz(m),null))
+if(J.y(J.az(t,"key"),p)){s=A.euU(s.a(J.az(t,"page")))
 v=s
 x=1
 break}}catch(l){s=A.ag(l)
@@ -435,9 +435,9 @@ return A.E($async$C8,w)}}
 B.aID.prototype={
 j4(d){if(this.b.$0())throw A.t(A.a7("OCR cancelled"))
 return this.a.j4(d)}}
-B.G_.prototype={
+B.G0.prototype={
 ag(){var x=$.aG()
-return new B.adC(new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(new A.cT("1",C.aI,C.ag),x),"ocr-"+Date.now(),B.exZ(),A.a([],y.d))}}
+return new B.adC(new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(C.ay,x),new A.bT(new A.cT("1",C.aI,C.ag),x),"ocr-"+Date.now(),B.ey1(),A.a([],y.d))}}
 B.adC.prototype={
 gDq(){var x,w=this.x
 if(w===$){x=this.a.c
@@ -457,7 +457,7 @@ Nd(){var x=0,w=A.F(y.H),v,u=2,t=[],s=this,r,q,p,o
 var $async$Nd=A.B(function(d,e){if(d===1){t.push(e)
 x=u}for(;;)switch(x){case 0:u=4
 x=7
-return A.p(A.e4J(C.eq),$async$Nd)
+return A.p(A.e4L(C.eq),$async$Nd)
 case 7:r=e
 if(s.c==null||J.cI(r)||s.gIl()){x=1
 break}x=8
@@ -488,7 +488,7 @@ break}x=8
 return A.p(r.tO(),$async$Iy)
 case 8:q=e
 if(s.c==null||s.gIl()){x=1
-break}p=A.ehK(q)
+break}p=A.ehM(q)
 n.a=q
 if(p.d==null){n=A.a7(A.pF("Run this job on an OCR worker and open the completed result.",C.d))
 throw A.t(n)}m=s.c
@@ -513,7 +513,7 @@ return A.E($async$Iy,w)},
 zS(d){return this.bxW(d)},
 bxW(d){var x=0,w=A.F(y.H),v,u=2,t=[],s=[],r=this,q,p,o,n,m,l,k
 var $async$zS=A.B(function(e,f){if(e===1){t.push(f)
-x=u}for(;;)switch(x){case 0:l=B.exZ()
+x=u}for(;;)switch(x){case 0:l=B.ey1()
 r.D(new B.c0Q(r))
 u=4
 n=J.A(d)
@@ -523,10 +523,10 @@ if(r.c==null){s=[1]
 x=5
 break}if(!C.b.l(C.t4,C.b.gN(q.b.split(".")).toLowerCase())){n=A.af("Unsupported scan: "+q.b,null,null)
 throw A.t(n)}x=9
-return A.p(J.ee8(q),$async$zS)
+return A.p(J.eea(q),$async$zS)
 case 9:if(f>536870912){n=A.af(A.pF("File exceeds 512 MiB.",C.d),null,null)
 throw A.t(n)}x=10
-return A.p(J.f7k(l,new A.a_M(q.b,q.gc1b()),B.fQL()),$async$zS)
+return A.p(J.f7n(l,new A.a_M(q.b,q.gc1b()),B.fQO()),$async$zS)
 case 10:x=7
 break
 case 8:if(r.c==null){s=[1]
@@ -570,14 +570,14 @@ Nz(){var x=0,w=A.F(y.H),v,u=2,t=[],s=this,r,q,p,o,n,m,l,k,j,i,h,g,f
 var $async$Nz=A.B(function(d,e){if(d===1){t.push(e)
 x=u}for(;;)switch(x){case 0:u=4
 x=7
-return A.p(A.mU(D.cHK),$async$Nz)
+return A.p(A.mU(D.cHL),$async$Nz)
 case 7:r=e
 if(r==null){x=1
 break}g=B
 f=C.p
 x=8
 return A.p(r.tO(),$async$Nz)
-case 8:q=g.fL5(f.b5(e,null))
+case 8:q=g.fL8(f.b6(e,null))
 if(s.c==null||s.gIl()){x=1
 break}p=A.n(y.N,y.C)
 for(l=s.Q.a,k=l.length,j=0;j<l.length;l.length===k||(0,A.k)(l),++j){o=l[j]
@@ -631,7 +631,7 @@ u=4
 if(a9){a7=r.Q.a
 a9=A.P(a7).j("W<1,b>")
 a7=A.M(new A.W(a7,new B.c1k(),a9),a9.j("Y.E"))
-a8=B.emR(a7,m,n,r.at)}i=a8
+a8=B.emT(a7,m,n,r.at)}i=a8
 h=A.n(y.N,y.C)
 for(a7=A.ae(i,0,y.J),a9=J.A(a7.a),b0=a7.b,a7=new A.S(a9,b0,A.w(a7).j("S<1>"));a7.k();){b1=a7.c
 g=b1>=0?new A.f(b0+b1,a9.gp()):A.J(A.a8())
@@ -710,7 +710,7 @@ b2=r.ax
 if(b2==null){b1=r.Q.a
 b3=A.P(b1).j("W<1,b>")
 b1=A.M(new A.W(b1,new B.c11(),b3),b3.j("Y.E"))
-b2=B.emR(b1,o,p,r.at)}n=b2
+b2=B.emT(b1,o,p,r.at)}n=b2
 m=new B.a8d(q.gro().a)
 l=r.CW?"deu_latf":C.a.n(r.gDq().a.a)
 k=!1
@@ -803,7 +803,7 @@ case 37:x=39
 return A.p(J.a2I(m),$async$o1)
 case 39:case 38:e=r.c
 if(e!=null){b0=y.H
-B.enW(e,new B.c15(a7),B.fDX(),b0,b0)}s.push(6)
+B.enZ(e,new B.c15(a7),B.fE_(),b0,b0)}s.push(6)
 x=5
 break
 case 4:u=3
@@ -845,7 +845,7 @@ d=C.a.n(s.e.a.a)
 a0=s.z
 a1=s.ay
 a1=A.a(a1.slice(0),A.P(a1))
-q=B.euP(f,h,e,a0,a1,d,g)
+q=B.euS(f,h,e,a0,a1,d,g)
 p=null
 switch(a8){case"folio":o=q
 a2=o.aJQ()
@@ -856,7 +856,7 @@ e=o.c
 d=o.d
 o=A.bn(o.e)
 a0=C.av.a2(C.F.a2(a2)).C(0)
-p=A.b3I(A.e5o(a2,null),new A.aw(n,g,f,"CrispFolio historical_ocr 1",null,e,o,n+".alto.xml",d,"sha256:"+a0,"plain",null,C.e),0.8).a.dN()
+p=A.b3I(A.e5q(a2,null),new A.aw(n,g,f,"CrispFolio historical_ocr 1",null,e,o,n+".alto.xml",d,"sha256:"+a0,"plain",null,C.e),0.8).a.dN()
 break
 case"txt":p=new Uint8Array(A.bz(C.F.a2(q.gc1s())))
 break
@@ -912,7 +912,7 @@ if(r!=null){q=A.o(r,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0)
 p=d.cy
 o=p?a0:new B.c1N(d)
 n=$.j
-C.b.t(s,A.a([q,A.k3(A.o(p?A.i(n).m(a1,C.d):A.i(n).m("Stop",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),a0,o,a0)],u))}C.b.t(t,s)}if(!d.gIl()){s=A.a([D.lH6,A.dU(D.aRY,a0,A.o(A.i($.j).m("Choose scans",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),d.gbad()),A.k3(A.o(A.i($.j).m("Open witness OCR job",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),a0,d.gbvw(),a0)],u)
+C.b.t(s,A.a([q,A.k3(A.o(p?A.i(n).m(a1,C.d):A.i(n).m("Stop",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),a0,o,a0)],u))}C.b.t(t,s)}if(!d.gIl()){s=A.a([D.lH8,A.dU(D.aRZ,a0,A.o(A.i($.j).m("Choose scans",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),d.gbad()),A.k3(A.o(A.i($.j).m("Open witness OCR job",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),a0,d.gbvw(),a0)],u)
 if(d.Q.a.length!==0){q=d.ax==null
 p=q?d.gbd9():new B.c1O(d)
 o=$.j
@@ -934,7 +934,7 @@ m=A.a([A.lA(A.o(A.i($.j).m("Unknown, for my own use",C.d),a0,a0,a0,a0,a0,a0,a0,a
 for(l=y.r,k=0;k<49;++k){j=C.hh[k]
 i=j.a
 if(i!==a2){h=j.ged()
-m.push(new A.cU(i,A.o(A.i($.j).b4(h),a0,a0,a0,C.Q,a0,a0,a0,a0,a0,a0),C.a0,a0,l))}}p.push(A.kH(o,q,!0,!0,a0,m,a0,new B.c1U(d),n))
+m.push(new A.cU(i,A.o(A.i($.j).b5(h),a0,a0,a0,C.Q,a0,a0,a0,a0,a0,a0),C.a0,a0,l))}}p.push(A.kH(o,q,!0,!0,a0,m,a0,new B.c1U(d),n))
 C.b.t(s,p)}C.b.t(t,s)}t.push(C.W)
 g=d.dx
 if(g!=null)t.push(new A.dc(g,C.c3,a0))
@@ -950,7 +950,7 @@ p.push(A.jb(C.xP,a0,A.o(A.i($.j).m("Run local OCR",C.d)+" \xb7 Tesseract.js (Was
 p.push(new A.d4(new B.a8d(a3.gro().a).Ka(),new B.c1W(d,a3),a0,y.W))
 C.b.t(s,p)}q=q.length
 p=$.j
-s.push(A.ML(C.xL,a0,A.o(q===0?A.i(p).m("Import and transcribe locally",C.d):A.i(p).m("Save scans and proofread",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),d.gby6()))
+s.push(A.MM(C.xL,a0,A.o(q===0?A.i(p).m("Import and transcribe locally",C.d):A.i(p).m("Save scans and proofread",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),d.gby6()))
 s.push(A.o(A.i($.j).m("Page images stay on this device unless you send them for OCR. Exported texts exclude the images.",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0))
 C.b.t(t,s)}if(d.cx){s=d.ay
 q=A.a([A.o(A.i($.j).m("Stop prevents further passes. A request already sent may finish.",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),A.je(a0,a0,a0,s.length/d.Q.a.length)],u)
@@ -970,7 +970,7 @@ if(q!==0){p=d.Q.a.length
 p=A.a([new A.er(A.i($.j).m("{0} of {1} scans transcribed",[q,p]),a0)],u)
 if(!d.cx)p.push(A.o(A.i($.j).m("Save the completed pages before leaving.",C.d),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0))
 if(!d.cx){q=A.a([],u)
-for(o=[D.hEX,D.hHJ,D.hHy,D.hKW,D.hFU],n=o.length,k=0;k<n;++k){m={}
+for(o=[D.hEZ,D.hHL,D.hHA,D.hKY,D.hFW],n=o.length,k=0;k<n;++k){m={}
 l=o[k]
 m.a=m.b=null
 m.b=l.a
@@ -982,8 +982,8 @@ o=A.bu(A.o(d.Q.a[o].a,a0,a0,a0,a0,a0,a0,a0,C.dv,a0,a0),1)
 n=A.i($.j).m("Next page",C.d)
 p.push(A.b9(A.a([q,o,A.aM(a0,a0,a0,a0,C.bx,a0,a0,a0,d.ch+1===s.length?a0:new B.c1Q(d),a0,a0,a0,a0,n,a0)],u),C.t,C.m,C.o,0,a0))
 for(u=s[d.ch].ga6L(),q=u.length,k=0;k<u.length;u.length===q||(0,A.k)(u),++k){e=u[k]
-p.push(new A.dc(A.i($.j).b4(e),C.xI,a0))}p.push(A.cs(s[d.ch].c.b.ga2F(),a0,a0,a0,a0))
-C.b.t(t,p)}return A.Wy(a4,new A.iJ(v,t,a0,a0),a0,y.H)}}
+p.push(new A.dc(A.i($.j).b5(e),C.xI,a0))}p.push(A.cs(s[d.ch].c.b.ga2F(),a0,a0,a0,a0))
+C.b.t(t,p)}return A.Wz(a4,new A.iK(v,t,a0,a0),a0,y.H)}}
 B.bFT.prototype={
 eK(d,e,f){var x=0,w=A.F(y.H),v,u=this,t,s,r,q,p,o,n,m
 var $async$eK=A.B(function(g,h){if(g===1)return A.C(h,w)
@@ -991,7 +991,7 @@ for(;;)switch(x){case 0:n=e.a
 m=C.b.gN(n.split(".")).toLowerCase()
 if(!C.b.l(C.t4,C.b.gN(n.split(".")).toLowerCase()))throw A.t(A.af("Unsupported scan: "+n,null,null))
 t=u.a
-if(t.length>=1e4)throw A.t(D.aLV)
+if(t.length>=1e4)throw A.t(D.aLW)
 if(C.b.l(C.a3e,m)){t.push(new A.a_M(n,new B.bFU(e)))
 x=1
 break}x=3
@@ -1053,7 +1053,7 @@ q=A.a([],y.m)
 for(s=s.b.c,o=s.length,v=0;v<s.length;s.length===o||(0,A.k)(s),++v){u=s[v]
 x=A.n(r,r)
 x.i(0,"type",u.a)
-x.i(0,"text",A.ekA(u.gKI()))
+x.i(0,"text",A.ekC(u.gKI()))
 w=u.c
 if(w!=null)x.i(0,"marker",w)
 q.push(x)}p.i(0,"reading",A.R(["blocks",q],r,y.v))
@@ -1061,15 +1061,15 @@ p.i(0,"validation",A.R(["ok",!0,"errors",A.a([],y.s),"warnings",t.ga6L()],r,y.K)
 return p}}
 B.av3.prototype={
 b6y(d,e,f,g,h,i,j){var x,w,v,u,t,s,r=this
-B.eDK(r.a,r.b,r.c,r.e)
+B.eDN(r.a,r.b,r.c,r.e)
 B.dkT(new A.W(h,new B.bm8(),A.P(h).j("W<1,r8>")))
 for(x=h.length,w=0;w<h.length;h.length===x||(0,A.k)(h),++w){v=h[w]
 u=v.b
 t=u.a?null:u.d
-s=F.elb(v.c.b,t,!1)
+s=F.eld(v.c.b,t,!1)
 if(s.length!==0)throw A.t(A.a7(u.b+": "+C.b.v(s,", ")))}},
 gc1s(){var x=this.r
-return B.fL6(new A.W(x,new B.bmc(),A.P(x).j("W<1,N2>")))},
+return B.fL9(new A.W(x,new B.bmc(),A.P(x).j("W<1,N3>")))},
 bXS(){var x,w,v,u,t,s,r,q,p,o,n,m,l=this,k=A.a([],y.y)
 for(x=l.r,w=x.length,v=y.S,u=y.N,t=y.X,s=0;s<w;++s){r=x[s]
 q=A.n(u,t)
@@ -1178,19 +1178,19 @@ if(h==="note"){if(g==null)f=""
 else{s=D.en.cc(g,0,g.length)
 f=' n="'+(s==null?g:s)+'"'}e=' type="footnote"'+f}else e=h==="ab"?' type="other"':""
 f=i.b
-if(r)d=new A.W(f,B.fL7(),A.P(f).j("W<1,b>")).v(0,"<lb/>")
-else{f=A.ekA(f)
+if(r)d=new A.W(f,B.fLa(),A.P(f).j("W<1,b>")).v(0,"<lb/>")
+else{f=A.ekC(f)
 s=D.en.cc(f,0,f.length)
 d=s==null?f:s}if(h==="list")d="<item>"+d+"</item>"
 a1+="<"+h+e+">"+d+"</"+h+">\n"}}a1+="</div>\n"}a1+="</body></text></TEI>\n"
 return a1.charCodeAt(0)==0?a1:a1}}
-var z=a.updateTypes(["aq<~>()","aq<~>({local:G})","G(Vb)","aq<+close,count,render(aq<~>(),e,aq<bN>(e))>(b,bN)","aq<@>()","b(b)"])
-B.e4I.prototype={
+var z=a.updateTypes(["aq<~>()","aq<~>({local:G})","G(Vc)","aq<+close,count,render(aq<~>(),e,aq<bN>(e))>(b,bN)","aq<@>()","b(b)"])
+B.e4K.prototype={
 $1(d){return this.aY6(d)},
 aY6(d){var x=0,w=A.F(y.D),v,u=this,t
 var $async$$1=A.B(function(e,f){if(e===1)return A.C(f,w)
 for(;;)switch(x){case 0:t=u.a
-A.egG(d,t,"index",t.count)
+A.egI(d,t,"index",t.count)
 x=3
 return A.p(A.hU(t.render(d),y.Z),$async$$1)
 case 3:v=f
@@ -1199,20 +1199,20 @@ break
 case 1:return A.D(v,w)}})
 return A.E($async$$1,w)},
 $S:447}
-B.e4H.prototype={
+B.e4J.prototype={
 $0(){var x=0,w=A.F(y.P),v=this
 var $async$$0=A.B(function(d,e){if(d===1)return A.C(e,w)
 for(;;)switch(x){case 0:x=2
 return A.p(A.hU(v.a.close(),y.X),$async$$0)
 case 2:return A.D(null,w)}})
 return A.E($async$$0,w)},
-$S:158}
+$S:160}
 B.c0K.prototype={
 $0(){return this.a.dx=A.ce(this.b)},
 $S:0}
 B.c0O.prototype={
-$1(d){return new A.vo("witness-ocr",null,null,A.a([new A.JG(C.F.a2(this.a.a),this.b.b.a+".witness-ocr.json")],y.Q),null)},
-$S:191}
+$1(d){return new A.vo("witness-ocr",null,null,A.a([new A.JI(C.F.a2(this.a.a),this.b.b.a+".witness-ocr.json")],y.Q),null)},
+$S:192}
 B.c0P.prototype={
 $0(){return this.a.dx=A.ce(this.b)},
 $S:0}
@@ -1443,8 +1443,8 @@ $0(){var x=this.c.length
 return this.a.dy=A.i($.j).m("Saving scan {0} of {1}",[this.b+1,x])},
 $S:0}
 B.c15.prototype={
-$1(d){A.bk("proofread_page.2")
-return H.egC(0,null,this.a)},
+$1(d){A.bh("proofread_page.2")
+return H.egE(0,null,this.a)},
 $S:402}
 B.c16.prototype={
 $0(){return this.a.dx=A.ce(this.b)},
@@ -1510,7 +1510,7 @@ x=t.ax[e].e
 if(x!=null)s.push(x)
 s.push(t.Q.a[e].a)
 s=C.b.v(s," \xb7 ")}x=y.p
-s=A.a([A.bu(A.o(s,u,u,u,C.Q,u,u,u,u,u,u),1),A.aM(u,u,u,u,D.aSC,u,u,u,new B.c1J(t,e),u,u,u,u,A.i($.j).m("Preview scan",C.d),u)],x)
+s=A.a([A.bu(A.o(s,u,u,u,C.Q,u,u,u,u,u,u),1),A.aM(u,u,u,u,D.aSD,u,u,u,new B.c1J(t,e),u,u,u,u,A.i($.j).m("Preview scan",C.d),u)],x)
 if(t.ax==null){w=A.i($.j).m("Move scan up",C.d)
 w=A.aM(u,u,u,u,C.H_,u,u,u,e===0?u:new B.c1K(t,e),u,u,u,u,w,u)
 v=A.i($.j).m("Move scan down",C.d)
@@ -1615,8 +1615,8 @@ $S:0}
 B.c1w.prototype={
 $0(){return this.a.ch++},
 $S:0}
-B.e6E.prototype={
-$1(d){return new A.Ci(this.a,this.b,null)},
+B.e6G.prototype={
+$1(d){return new A.Cj(this.a,this.b,null)},
 $S:511}
 B.bFU.prototype={
 $0(){var x=0,w=A.F(y.D),v,u=this,t,s,r,q,p,o
@@ -1635,22 +1635,22 @@ x=1
 break
 case 1:return A.D(v,w)}})
 return A.E($async$$0,w)},
-$S:197}
+$S:198}
 B.bFV.prototype={
 $0(){return this.a.c.$1(this.b)},
-$S:197}
+$S:198}
 B.dIU.prototype={
 $1(d){return this.aX_(d)},
 aX_(d){var x=0,w=A.F(y.D),v,u=this,t,s
 var $async$$1=A.B(function(e,f){if(e===1)return A.C(f,w)
 for(;;)switch(x){case 0:s=u.a.bQi(d)
 if(s==null)throw A.t(A.af("Cannot decode TIFF page "+(d+1),null,null))
-A.bk("img")
-t=E.elC(s)
-if(t.gf0()>2560||t.gc5()>2560)if(t.gf0()>t.gc5()){A.bk("img")
-t=E.em1(t,null,null,G.hW,!1,null,2560)}else{A.bk("img")
-t=E.em1(t,null,2560,G.hW,!1,null,null)}A.bk("img")
-v=E.fJm(t,2,!0)
+A.bh("img")
+t=E.elE(s)
+if(t.gf0()>2560||t.gc5()>2560)if(t.gf0()>t.gc5()){A.bh("img")
+t=E.em3(t,null,null,G.hW,!1,null,2560)}else{A.bh("img")
+t=E.em3(t,null,2560,G.hW,!1,null,null)}A.bh("img")
+v=E.fJp(t,2,!0)
 x=1
 break
 case 1:return A.D(v,w)}})
@@ -1661,7 +1661,7 @@ $0(){var x=0,w=A.F(y.P)
 var $async$$0=A.B(function(d,e){if(d===1)return A.C(e,w)
 for(;;)switch(x){case 0:return A.D(null,w)}})
 return A.E($async$$0,w)},
-$S:158}
+$S:160}
 B.dkR.prototype={
 $1(d){return C.a.n(d).length===0},
 $S:1}
@@ -1671,11 +1671,11 @@ $S:802}
 B.bme.prototype={
 $1(d){return d.length>95},
 $S:1}
-B.e8E.prototype={
+B.e8G.prototype={
 $0(){var x=this.a.$0()
 if(J.y(x,!0))throw A.t(A.a7("OCR cancelled"))},
 $S:0}
-B.e8F.prototype={
+B.e8H.prototype={
 $2(d,e){this.b.$0()
 this.c.$3(this.a.a,d,e)},
 $S:592}
@@ -1697,42 +1697,42 @@ $S:802}
 B.dWK.prototype={
 $1(d){return d.b},
 $S:2256};(function installTearOffs(){var x=a._static_2,w=a._static_0,v=a._instance_0u,u=a.installInstanceTearOff,t=a._static_1
-x(B,"fQL","b4_",3)
-w(B,"fDX","fml",4)
+x(B,"fQO","b4_",3)
+w(B,"fE_","fmo",4)
 var s
 v(s=B.adC.prototype,"gbad","Nd",0)
 v(s,"gbvw","Iy",0)
 v(s,"gbd9","Nz",0)
 v(s,"gbae","Hr",0)
 u(s,"gby6",0,0,null,["$1$local","$0"],["o1","by7"],1,0,0)
-t(B,"fL7","fD_",5)})();(function inheritance(){var x=a.inheritMany,w=a.inherit
+t(B,"fLa","fD2",5)})();(function inheritance(){var x=a.inheritMany,w=a.inherit
 x(A.a0,[B.a8d,B.bFT,B.r8,B.xx,B.av3])
-x(A.iC,[B.e4I,B.c0O,B.c0X,B.c0U,B.c0H,B.c1k,B.c1l,B.c1p,B.c1o,B.c1n,B.c11,B.c18,B.c19,B.c12,B.c14,B.c13,B.c15,B.c1Z,B.c1C,B.c1S,B.c1T,B.c1U,B.c1Y,B.e6E,B.dIU,B.dkR,B.bmf,B.bme,B.bm8,B.bmc,B.bm9,B.bmb,B.dWK])
-x(A.l7,[B.e4H,B.c0K,B.c0P,B.c0Q,B.c0R,B.c0S,B.c0T,B.c0V,B.c0I,B.c0J,B.c1h,B.c1i,B.c1j,B.c1g,B.c1e,B.c1f,B.c1m,B.c1c,B.c1d,B.c1q,B.c1r,B.c1_,B.c10,B.c0Z,B.c1a,B.c1b,B.c0Y,B.c16,B.c17,B.c0L,B.c0M,B.c0N,B.c1M,B.c1D,B.c1N,B.c1B,B.c1O,B.c1A,B.c1J,B.c1K,B.c1v,B.c1L,B.c1u,B.c1z,B.c1t,B.c1I,B.c1H,B.c1G,B.c1V,B.c1F,B.c1s,B.c1X,B.c1E,B.c1y,B.c1P,B.c1x,B.c1Q,B.c1w,B.bFU,B.bFV,B.dIT,B.e8E])
+x(A.iD,[B.e4K,B.c0O,B.c0X,B.c0U,B.c0H,B.c1k,B.c1l,B.c1p,B.c1o,B.c1n,B.c11,B.c18,B.c19,B.c12,B.c14,B.c13,B.c15,B.c1Z,B.c1C,B.c1S,B.c1T,B.c1U,B.c1Y,B.e6G,B.dIU,B.dkR,B.bmf,B.bme,B.bm8,B.bmc,B.bm9,B.bmb,B.dWK])
+x(A.l7,[B.e4J,B.c0K,B.c0P,B.c0Q,B.c0R,B.c0S,B.c0T,B.c0V,B.c0I,B.c0J,B.c1h,B.c1i,B.c1j,B.c1g,B.c1e,B.c1f,B.c1m,B.c1c,B.c1d,B.c1q,B.c1r,B.c1_,B.c10,B.c0Z,B.c1a,B.c1b,B.c0Y,B.c16,B.c17,B.c0L,B.c0M,B.c0N,B.c1M,B.c1D,B.c1N,B.c1B,B.c1O,B.c1A,B.c1J,B.c1K,B.c1v,B.c1L,B.c1u,B.c1z,B.c1t,B.c1I,B.c1H,B.c1G,B.c1V,B.c1F,B.c1s,B.c1X,B.c1E,B.c1y,B.c1P,B.c1x,B.c1Q,B.c1w,B.bFU,B.bFV,B.dIT,B.e8G])
 w(B.aID,A.a3n)
-w(B.G_,A.as)
+w(B.G0,A.as)
 w(B.adC,A.aB)
-x(A.l8,[B.c0W,B.c1R,B.c1W,B.e8F,B.bma])})()
-A.t4(b.typeUniverse,JSON.parse('{"aID":{"U0":[]},"G_":{"as":[],"L":[]},"adC":{"aB":["G_"]}}'))
+x(A.l8,[B.c0W,B.c1R,B.c1W,B.e8H,B.bma])})()
+A.t4(b.typeUniverse,JSON.parse('{"aID":{"U1":[]},"G0":{"as":[],"L":[]},"adC":{"aB":["G0"]}}'))
 var y=(function rtii(){var x=A.aj
 return{r:x("cU<b>"),Y:x("ac"),a:x("d4<bN>"),W:x("d4<e>"),u:x("aq<~>"),l:x("vk"),b:x("av3"),z:x("xx"),J:x("r8"),x:x("pV"),I:x("z<cU<b>>"),M:x("z<aq<~>>"),d:x("z<xx>"),O:x("z<r8>"),c:x("z<cO>"),m:x("z<K<b,b>>"),y:x("z<K<b,a0?>>"),U:x("z<+name,readAsBytes(b,aq<bN>())>"),Q:x("z<+bytes,name(bN,b)>"),q:x("z<+close,count,render(aq<~>(),e,aq<bN>(e))>"),s:x("z<b>"),p:x("z<L>"),t:x("z<e>"),o:x("cO"),v:x("v<K<b,b>>"),j:x("v<@>"),e:x("K<b,@>"),f:x("K<b,a0?>"),Z:x("vJ"),P:x("cu"),K:x("a0"),_:x("+primary,second(pV,pV?)"),C:x("+name,readAsBytes(b,aq<bN>())"),w:x("+close,count,render(aq<~>(),e,aq<bN>(e))"),R:x("rG"),N:x("b"),g:x("yl"),D:x("bN"),V:x("bt<~>"),A:x("G"),S:x("e"),X:x("a0?"),B:x("ay?"),H:x("~")}})();(function constants(){var x=a.makeConstList
-D.aK4=new A.ac("Invalid TIFF",null,null)
-D.aLV=new A.ac("Too many pages",null,null)
-D.aOT=new A.a64("unknown",!0,!0,!0)
-D.en=new A.Vc(D.aOT)
-D.aRY=new A.aS(C.UF,null,null,null,null)
-D.aQR=new A.b_(62625,"MaterialIcons",!1)
-D.aSC=new A.aS(D.aQR,null,null,null,null)
+D.aK5=new A.ac("Invalid TIFF",null,null)
+D.aLW=new A.ac("Too many pages",null,null)
+D.aOU=new A.a64("unknown",!0,!0,!0)
+D.en=new A.Vd(D.aOU)
+D.aRZ=new A.aS(C.UF,null,null,null,null)
+D.aQS=new A.b_(62625,"MaterialIcons",!1)
+D.aSD=new A.aS(D.aQS,null,null,null,null)
 D.a1T=x([],A.aj("z<nL>"))
-D.cvg=x(["public.json"],y.s)
-D.lSv=new A.rS("JSON",D.cvg,C.Iw)
-D.cHK=x([D.lSv],A.aj("z<rS>"))
-D.hEX=new A.f("CrispFolio","folio")
-D.hFU=new A.f("JSON","json")
-D.hHy=new A.f("TEI","tei.xml")
-D.hHJ=new A.f("TXT","txt")
-D.hKW=new A.f("ALTO","alto.xml")
-D.fs8={".":0,"..":1}
-D.k_Z=new A.a5(D.fs8,2,A.aj("a5<b>"))
-D.lH6=new A.b7("PDF \xb7 DjVu \xb7 TIFF \xb7 PNG \xb7 JPEG \xb7 WebP",null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["iL5V5gEJiqjgp/ZaHGc27z5KKXU="]=a.current})($__dart_deferred_initializers__);
+D.cvh=x(["public.json"],y.s)
+D.lSx=new A.rS("JSON",D.cvh,C.Iw)
+D.cHL=x([D.lSx],A.aj("z<rS>"))
+D.hEZ=new A.f("CrispFolio","folio")
+D.hFW=new A.f("JSON","json")
+D.hHA=new A.f("TEI","tei.xml")
+D.hHL=new A.f("TXT","txt")
+D.hKY=new A.f("ALTO","alto.xml")
+D.fsa={".":0,"..":1}
+D.k00=new A.a5(D.fsa,2,A.aj("a5<b>"))
+D.lH8=new A.b7("PDF \xb7 DjVu \xb7 TIFF \xb7 PNG \xb7 JPEG \xb7 WebP",null,null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["aFI2wwCMTtUlvZtSPs2xxbiMeAc="]=a.current})($__dart_deferred_initializers__);

@@ -1,7 +1,7 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,B,I,K,E,F,G,L,H,M,C={
-eA7(d,e){return new C.IZ(e,d,null)},
-IZ:function IZ(d,e,f){this.c=d
+eAa(d,e){return new C.J0(e,d,null)},
+J0:function J0(d,e,f){this.c=d
 this.d=e
 this.a=f},
 alz:function alz(d,e,f){var _=this
@@ -95,7 +95,7 @@ H=c[195]
 M=c[197]
 C=a.updateHolder(c[164],C)
 D=c[196]
-C.IZ.prototype={
+C.J0.prototype={
 ag(){return new C.alz(new A.bT(B.ay,$.aG()),F.kg,G.yZ)}}
 C.alz.prototype={
 gEk(){var x,w=this.d
@@ -114,9 +114,9 @@ this.aR()},
 t_(){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=B.a.n(i.gEk().a.a),f=B.a.n(i.e.a.a)
 if(J.a4(g)===0){i.D(new C.dfx(i))
 return}try{o=y.u
-x=E.ecD(A.a([i.a.c],o),g,h,h,15,i.w,h,i.x)
-w=i.y?E.eLU(A.a([i.a.c],o),g,3,h,h,10,i.w,h,i.x):h
-v=J.a4(f)===0?h:E.eQo(A.a([i.a.c],o),g,f,15,h)
+x=E.ecF(A.a([i.a.c],o),g,h,h,15,i.w,h,i.x)
+w=i.y?E.eLX(A.a([i.a.c],o),g,3,h,h,10,i.w,h,i.x):h
+v=J.a4(f)===0?h:E.eQr(A.a([i.a.c],o),g,f,15,h)
 n=i.a.c.c
 u=n.l(n,"lemma~")&&!J.kk(g,":")?"lemma:"+A.l(g):g
 t=new A.hC(new A.ir(u).hz())
@@ -125,9 +125,9 @@ l=i.r
 s=E.a1N(m,t,B.e,h,30,1,F.Ei,i.f,h,l)
 if(i.z){n=A.a([i.a.c],o)
 m=i.r
-k=E.eLf(n,g,2,6,i.f,1,h,m)}else k=h
+k=E.eLi(n,g,2,6,i.f,1,h,m)}else k=h
 r=k
-q=i.Q?E.eLW(A.a([i.a.c],o),g,15,i.r):h
+q=i.Q?E.eLZ(A.a([i.a.c],o),g,15,i.r):h
 i.D(new C.dfy(i,x,w,v,r,q,s))}catch(j){p=A.ag(j)
 i.D(new C.dfz(i,p))}},
 bIP(d){var x
@@ -162,17 +162,17 @@ V(c6){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a
 b8=A.o("Word Sketch \xb7 "+A.i($.j).aK(b9.b),b4,b4,b4,B.Q,b4,b4,b4,b4,b4,b4)
 x=y.l
 b8=A.eS(A.a([A.aM(b4,b4,b4,b4,H.GQ,b4,b4,b4,new C.dfK(b3,b9,c6),b4,b4,b4,b4,"Open in Workbench Console",b4)],x),b4,b4,!0,!0,b4,b4,1,b4,b4,b4,!1,b4,!1,b4,b4,b4,b4,!0,b4,b4,b4,b4,b4,b8,b4,b4,b4,1,b4,!0)
-w=A.a([new A.br(260,b4,A.cn(b4,B.e,!1,b4,!0,B.A,b4,A.cp(),b3.gEk(),b4,b4,b4,b4,b4,2,D.aUi,B.z,!0,b4,b4,!0,b4,!1,b4,B.Z,b4,b4,b4,b4,b4,b4,b4,b4,b4,1,b4,b4,!1,"\u2022",b4,b4,b4,new C.dfL(b3),b4,!1,b4,b4,!1,b4,!0,b4,B.a_,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,!0,B.M,b4,B.a5,b4,B.j2,b4,b4),b4),new A.br(240,b4,A.cn(b4,B.e,!1,b4,!0,B.A,b4,A.cp(),b3.e,b4,b4,b4,b4,b4,2,D.aUo,B.z,!0,b4,b4,!0,b4,!1,b4,B.Z,b4,b4,b4,b4,b4,b4,b4,b4,b4,1,b4,b4,!1,"\u2022",b4,b4,b4,new C.dfM(b3),b4,!1,b4,b4,!1,b4,!0,b4,B.a_,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,!0,B.M,b4,B.a5,b4,B.j2,b4,b4),b4),A.f2(D.lGE,b4,b3.gbIR())],x)
+w=A.a([new A.br(260,b4,A.cn(b4,B.e,!1,b4,!0,B.A,b4,A.cp(),b3.gEk(),b4,b4,b4,b4,b4,2,D.aUj,B.z,!0,b4,b4,!0,b4,!1,b4,B.Z,b4,b4,b4,b4,b4,b4,b4,b4,b4,1,b4,b4,!1,"\u2022",b4,b4,b4,new C.dfL(b3),b4,!1,b4,b4,!1,b4,!0,b4,B.a_,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,!0,B.M,b4,B.a5,b4,B.j2,b4,b4),b4),new A.br(240,b4,A.cn(b4,B.e,!1,b4,!0,B.A,b4,A.cp(),b3.e,b4,b4,b4,b4,b4,2,D.aUp,B.z,!0,b4,b4,!0,b4,!1,b4,B.Z,b4,b4,b4,b4,b4,b4,b4,b4,b4,1,b4,b4,!1,"\u2022",b4,b4,b4,new C.dfM(b3),b4,!1,b4,b4,!1,b4,!0,b4,B.a_,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,!0,B.M,b4,B.a5,b4,B.j2,b4,b4),b4),A.f2(D.lGG,b4,b3.gbIR())],x)
 v=c0==null
 u=!v
-if(u)B.b.t(w,A.a([A.cN(b4,b4,D.lHU,b4,new C.dfR(b3),b3.y,b4,b4),A.cN(b4,b4,D.lH4,b4,new C.dfS(b3),b3.x,b4,b4),A.cN(b4,b4,D.lGb,b4,new C.dfT(b3),b3.z,b4,b4),A.cN(b4,b4,D.lHf,b4,new C.dfU(b3),b3.Q,b4,b4)],x))
+if(u)B.b.t(w,A.a([A.cN(b4,b4,D.lHW,b4,new C.dfR(b3),b3.y,b4,b4),A.cN(b4,b4,D.lH6,b4,new C.dfS(b3),b3.x,b4,b4),A.cN(b4,b4,D.lGd,b4,new C.dfT(b3),b3.z,b4,b4),A.cN(b4,b4,D.lHh,b4,new C.dfU(b3),b3.Q,b4,b4)],x))
 w=A.a([A.b0(B.v,w,B.al,b4,8,8,b4)],x)
 if(c5){t=A.a([A.o("POS:",b4,b4,b4,b4,b4,b4,b6.ok.Q,b4,b4,b4)],x)
-for(s=0;s<4;++s){r=D.d0z[s]
+for(s=0;s<4;++s){r=D.d0A[s]
 t.push(A.dj(b4,b4,A.o(r==null?"All":r,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4),new C.dfV(b3,r),b3.w==r,b4,b4,B.U))}B.b.t(w,A.a([B.P,A.b0(B.v,t,B.al,b4,6,6,b4)],x))}w.push(B.W)
 q=b3.cx
 if(q!=null)w.push(new A.dc(q,B.c3,b4))
-else if(v)w.push(D.fl1)
+else if(v)w.push(D.fl2)
 else{v=c0.a
 t=c0.b
 p=c0.c?"dependency syntax \xb7 grammar: "+c0.e:"positional context (no syntax layer)"
@@ -182,7 +182,7 @@ m=n.Q
 o=A.a([A.o(v+" \xb7 "+t+" occurrences \xb7 "+p+o,b4,b4,b4,b4,b4,b4,m,b4,b4,b4)],x)
 if(b3.y&&c1!=null){v=A.a([A.o("Diachronic Word Sketch \xb7 "+B.b.v(c1.b," \u2192 "),b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),B.au],x)
 t=c1.d
-if(t.length===0)v.push(D.lGq)
+if(t.length===0)v.push(D.lGs)
 else for(t=A.au(t,0,A.aO(12,"count",y.e),A.P(t).c),p=t.$ti,t=new A.N(t,t.gq(0),p.j("N<Y.E>")),l=b7.rx,k=b9.f,j=b7.b,i=n.ax,p=p.j("Y.E"),h=b7.k3,g=b7.CW,f=b7.y;t.k();){e=t.d
 d=(e==null?p.a(e):e).a
 a0=d[3]
@@ -203,16 +203,16 @@ t=c4.c?"dependency similarity":"collocate similarity"
 t=A.a([A.o("Distributional Thesaurus \xb7 "+v+" ("+t+")",b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),B.au],x)
 v=c4.d
 p=v.length
-if(p===0)t.push(D.lHz)
+if(p===0)t.push(D.lHB)
 else for(l=b9.f,k=b7.rx,j=b7.k3,s=0;s<v.length;v.length===p||(0,A.k)(v),++s){a6=v[s]
 i=a6.a
-h=A.a([A.b9(A.a([new A.ho(1,B.bJ,A.o(i[3],b4,b4,b4,B.Q,b4,b4,A.co(c6,l,16,!1,!1).kY(1.2),b4,b4,b4),b4),A.o(B.i.K(i[2]*100,0)+"% \xb7 freq "+i[0],b4,b4,b4,b4,b4,b4,m,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),G.aqd,A.je(b4,4,b4,B.i.a7(i[2],0,1))],x)
+h=A.a([A.b9(A.a([new A.ho(1,B.bJ,A.o(i[3],b4,b4,b4,B.Q,b4,b4,A.co(c6,l,16,!1,!1).kY(1.2),b4,b4,b4),b4),A.o(B.i.K(i[2]*100,0)+"% \xb7 freq "+i[0],b4,b4,b4,b4,b4,b4,m,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),G.aqe,A.je(b4,4,b4,B.i.a7(i[2],0,1))],x)
 if(J.c5(i[1])){i=J.jS(i[1],4).v(0,", ")
 if(m==null)g=b4
 else g=m.aG(k==null?j:k)
-h.push(new A.am(B.f6,A.o("Shared: "+i,b4,b4,1,B.Q,b4,b4,g,b4,b4,b4),b4))}t.push(A.fl(!1,b4,!0,new A.am(D.aGe,A.an(h,B.y,b4,B.m,B.o,0),b4),b4,!0,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,new C.dfW(b3,a6),b4,b4,b4,b4,b4,b4,b4))}B.b.t(o,A.a([B.c_,A.eC(new A.am(B.bI,A.an(t,B.y,b4,B.m,B.o,0),b4),b4,b4,b4,b4,b4,b4)],x))}if(c2!=null){v=A.a([B.c_,A.o("Sketch Diff: "+c2.a+" ("+c2.c+") vs "+c2.b+" ("+c2.d+")",b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),B.P],x)
+h.push(new A.am(B.f6,A.o("Shared: "+i,b4,b4,1,B.Q,b4,b4,g,b4,b4,b4),b4))}t.push(A.fl(!1,b4,!0,new A.am(D.aGf,A.an(h,B.y,b4,B.m,B.o,0),b4),b4,!0,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,new C.dfW(b3,a6),b4,b4,b4,b4,b4,b4,b4))}B.b.t(o,A.a([B.c_,A.eC(new A.am(B.bI,A.an(t,B.y,b4,B.m,B.o,0),b4),b4,b4,b4,b4,b4,b4)],x))}if(c2!=null){v=A.a([B.c_,A.o("Sketch Diff: "+c2.a+" ("+c2.c+") vs "+c2.b+" ("+c2.d+")",b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),B.P],x)
 t=c2.f
-if(t.a===0)v.push(D.fl0)
+if(t.a===0)v.push(D.fl1)
 else{p=A.a([],x)
 for(t=new A.a6(t,A.w(t).j("a6<1,2>")).gB(0),l=b7.rx,k=b9.f,j=b7.k3,i=b7.CW,h=b7.y,g=b7.b,f=n.x;t.k();){d=t.d
 a7=d.a
@@ -230,7 +230,7 @@ else{a1=a1[2]
 if(a1>0.5)a1=g
 else if(a1<-0.5)a1=i==null?h:i
 else a1=l==null?j:l
-a1=m.aG(a1)}d.push(new A.am(B.wO,A.b9(A.a([new A.ho(1,B.bJ,a2,b4),A.o(""+a3+"/"+a4+" \xb7 \u0394"+a9+a5,b4,b4,b4,b4,b4,b4,a1,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),b4))}p.push(new A.br(260,b4,new A.qM(b4,b4,b4,b4,b4,new A.am(B.cx,A.an(d,B.y,b4,B.m,B.o,0),b4),b4),b4))}v.push(A.b0(B.v,p,B.G,b4,12,12,b4))}B.b.t(o,v)}if(b3.z&&c3!=null&&c3.e.length!==0){v=A.b0(B.v,A.a([A.o("Legacy window network ("+c3.c.length+" nodes \xb7 "+c3.e.length+" edges)",b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),A.dU(B.kG,b4,K.ara,new C.dfX(c3,b5)),A.dU(I.mj,b4,D.lId,new C.dfY(c3,b5))],x),B.al,b4,6,8,b4)
+a1=m.aG(a1)}d.push(new A.am(B.wO,A.b9(A.a([new A.ho(1,B.bJ,a2,b4),A.o(""+a3+"/"+a4+" \xb7 \u0394"+a9+a5,b4,b4,b4,b4,b4,b4,a1,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),b4))}p.push(new A.br(260,b4,new A.qM(b4,b4,b4,b4,b4,new A.am(B.cx,A.an(d,B.y,b4,B.m,B.o,0),b4),b4),b4))}v.push(A.b0(B.v,p,B.G,b4,12,12,b4))}B.b.t(o,v)}if(b3.z&&c3!=null&&c3.e.length!==0){v=A.b0(B.v,A.a([A.o("Legacy window network ("+c3.c.length+" nodes \xb7 "+c3.e.length+" edges)",b4,b4,b4,b4,b4,b4,n.w,b4,b4,b4),A.dU(B.kG,b4,K.arb,new C.dfX(c3,b5)),A.dU(I.mj,b4,D.lIf,new C.dfY(c3,b5))],x),B.al,b4,6,8,b4)
 t=b7.y
 p=b7.CW
 if(p==null)p=t
@@ -241,7 +241,7 @@ v=n.w
 o.push(A.o("Grammatical relations",b4,b4,b4,b4,b4,b4,v,b4,b4,b4))
 o.push(B.P)
 t=c0.d
-if(t.gX(t))o.push(D.fl8)
+if(t.gX(t))o.push(D.fl9)
 else{p=A.a([],x)
 for(t=t.gah(),t=t.gB(t),l=b9.f,k=b7.b,n=n.x;t.k();){j=t.gp()
 a7=j.a
@@ -249,20 +249,20 @@ b0=j.b
 j=A.a([A.o(a7,b4,b4,b4,b4,b4,b4,n==null?b4:n.aG(k),b4,b4,b4),B.o9],x)
 for(i=J.A(b0);i.k();){b1=i.gp()
 h=b1.a
-j.push(A.fl(!1,b4,!0,new A.am(B.eL,A.b9(A.a([new A.ho(1,B.bJ,A.o(h[4],b4,b4,b4,B.Q,b4,b4,A.co(c6,l,16,!1,!1).kY(1.25),b4,b4,b4),b4),A.o(""+h[0]+" \xb7 "+B.i.K(h[1],1),b4,b4,b4,b4,b4,b4,m,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),b4),b4,!0,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,new C.dfN(b3,b1,c6,b9),b4,b4,b4,b4,b4,b4,b4))}p.push(new A.br(245,b4,new A.qM(b4,b4,b4,b4,b4,new A.am(B.cx,A.an(j,B.y,b4,B.m,B.o,0),b4),b4),b4))}o.push(A.b0(B.v,p,B.G,b4,12,12,b4))}o.push(M.aqc)
+j.push(A.fl(!1,b4,!0,new A.am(B.eL,A.b9(A.a([new A.ho(1,B.bJ,A.o(h[4],b4,b4,b4,B.Q,b4,b4,A.co(c6,l,16,!1,!1).kY(1.25),b4,b4,b4),b4),A.o(""+h[0]+" \xb7 "+B.i.K(h[1],1),b4,b4,b4,b4,b4,b4,m,b4,b4,b4)],x),B.t,B.m,B.o,0,b4),b4),b4,!0,b4,b4,b4,b4,b4,b4,b4,b4,b4,b4,new C.dfN(b3,b1,c6,b9),b4,b4,b4,b4,b4,b4,b4))}p.push(new A.br(245,b4,new A.qM(b4,b4,b4,b4,b4,new A.am(B.cx,A.an(j,B.y,b4,B.m,B.o,0),b4),b4),b4))}o.push(A.b0(B.v,p,B.G,b4,12,12,b4))}o.push(M.aqd)
 o.push(A.o("Collocations (\xb1"+b3.r+" words)",b4,b4,b4,b4,b4,b4,v,b4,b4,b4))
-o.push(D.lGD)
+o.push(D.lGF)
 o.push(B.P)
 v=A.a([],x)
 for(s=0;s<5;++s){b2=F.Ix[s]
-v.push(A.dj(b4,b4,A.o(b3.bIP(b2),b4,b4,b4,b4,b4,b4,b4,b4,b4,b4),new C.dfO(b3,b2),b3.f===b2,b4,b4,b4))}v.push(A.tC(D.d6Q,b4,b3.r,b4,D.lGO,new C.dfP(b3),!1,y.e))
+v.push(A.dj(b4,b4,A.o(b3.bIP(b2),b4,b4,b4,b4,b4,b4,b4,b4,b4,b4),new C.dfO(b3,b2),b3.f===b2,b4,b4,b4))}v.push(A.tC(D.d6R,b4,b3.r,b4,D.lGQ,new C.dfP(b3),!1,y.e))
 o.push(A.b0(B.v,v,B.al,b4,8,8,b4))
 o.push(B.aA)
-if(b3.CW.length===0)o.push(D.fl6)
+if(b3.CW.length===0)o.push(D.fl7)
 B.b.t(w,o)}x=A.a([new A.mc(B.T_,A.ab9(w),b4)],x)
 if(u&&b3.CW.length!==0)x.push(new A.mc(B.Fq,new A.mb(new A.ma(new C.dfQ(b3,b9,b6),b3.CW.length,!0,!0,!0,0,A.pE(),b4),b4),b4))
-else x.push(D.k2J)
-return A.eR(b8,new A.bX(B.c0,b4,b4,new A.dR(D.avx,A.Cf(b4,b4,b4,b4,x),b4),b4),B.cP,b4)}}
+else x.push(D.k2L)
+return A.eR(b8,new A.bX(B.c0,b4,b4,new A.dR(D.avy,A.Cg(b4,b4,b4,b4,x),b4),b4),B.cP,b4)}}
 C.aJt.prototype={
 bD(a7,a8){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3=this,a4=null,a5=a3.b,a6=a5.c
 if(a6.length===0)return
@@ -439,37 +439,37 @@ C.dfB.prototype={
 $0(){return this.a.aEV(this.b.a[7])},
 $S:0};(function installTearOffs(){var x=a._instance_0u
 x(C.alz.prototype,"gbIR","t_",0)})();(function inheritance(){var x=a.inherit,w=a.inheritMany
-x(C.IZ,A.as)
+x(C.J0,A.as)
 x(C.alz,A.aB)
 w(A.l7,[C.dfx,C.dfy,C.dfz,C.dfK,C.dfI,C.dfH,C.dfG,C.dfF,C.dfE,C.dfW,C.dfX,C.dfY,C.dfN,C.dfD,C.dfC,C.dfB])
-w(A.iC,[C.dfA,C.dfJ,C.dfL,C.dfM,C.dfR,C.dfS,C.dfT,C.dfU,C.dfV,C.dfO,C.dfP])
+w(A.iD,[C.dfA,C.dfJ,C.dfL,C.dfM,C.dfR,C.dfS,C.dfT,C.dfU,C.dfV,C.dfO,C.dfP])
 x(C.dfQ,A.l8)
-x(C.aJt,A.Mc)})()
-A.t4(b.typeUniverse,JSON.parse('{"IZ":{"as":[],"L":[]},"alz":{"aB":["IZ"]},"aJt":{"bJ":[]}}'))
+x(C.aJt,A.Md)})()
+A.t4(b.typeUniverse,JSON.parse('{"J0":{"as":[],"L":[]},"alz":{"aB":["J0"]},"aJt":{"bJ":[]}}'))
 var y={v:A.aj("eX<e>"),u:A.aj("z<b4>"),x:A.aj("z<b>"),l:A.aj("z<L>"),b:A.aj("a3"),A:A.aj("rG"),w:A.aj("b"),e:A.aj("e"),q:A.aj("~")};(function constants(){var x=a.makeConstList
-D.avx=new A.bo(0,840,0,1/0)
-D.aGe=new A.be(0,5,0,5)
-D.aUi=new A.hq(null,null,null,"Word or lemma",null,null,null,null,null,null,null,"Primary word / lemma",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,H.GV,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.aUo=new A.hq(null,null,null,"Compare with (Sketch Diff)",null,null,null,null,null,null,null,"Optional 2nd word",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,B.jD,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.d0z=x([null,"NOUN","VERB","ADJ"],A.aj("z<b?>"))
-D.aF2=new A.eX(3,"\xb13",y.v)
-D.aF8=new A.eX(5,"\xb15",y.v)
-D.aFi=new A.eX(10,"\xb110",y.v)
-D.d6Q=x([D.aF2,D.aF8,D.aFi],A.aj("z<eX<e>>"))
-D.fl0=new A.dc("No grammatical partners to compare.",B.aZ,null)
-D.fl1=new A.dc("Enter any word or lemma above to inspect its grammatical partners (declarative UD Sketch Grammar with 2-hop prepositional & active/passive rules), rank examples by GDEX, track diachronic shifts Over time, compare with Sketch Diff, or render a 2-hop Collocation Network.",B.aZ,null)
-D.fl6=new A.dc("No collocates found in this window.",B.aZ,null)
-D.fl8=new A.dc("No grammatical or positional partners found for this term.",B.aZ,null)
-D.k2i=new A.br(null,40,null,null)
-D.k2J=new A.qg(D.k2i,null)
-D.lGb=new A.b7("Collocation Network",null,null,null,null,null,null,null,null,null,null,null)
-D.lGq=new A.b7("Not enough grammatical collocates across slices to measure shifts.",null,null,null,null,null,null,null,null,null,null,null)
-D.lGD=new A.b7("Unique context tokens; scores describe enrichment, not statistical significance.",null,null,null,null,null,null,null,null,null,null,null)
-D.lGE=new A.b7("Sketch",null,null,null,null,null,null,null,null,null,null,null)
-D.lGO=new A.b7("Window",null,null,null,null,null,null,null,null,null,null,null)
-D.lH4=new A.b7("GDEX",null,null,null,null,null,null,null,null,null,null,null)
-D.lHf=new A.b7("Thesaurus",null,null,null,null,null,null,null,null,null,null,null)
-D.lHz=new A.b7("No distributionally similar words found in this text.",null,null,null,null,null,null,null,null,null,null,null)
-D.lHU=new A.b7("Over time",null,null,null,null,null,null,null,null,null,null,null)
-D.lId=new A.b7("Copy DOT",null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["SHdV8n1wZp/C0J/Jddbz9J+ladg="]=a.current})($__dart_deferred_initializers__);
+D.avy=new A.bo(0,840,0,1/0)
+D.aGf=new A.be(0,5,0,5)
+D.aUj=new A.hq(null,null,null,"Word or lemma",null,null,null,null,null,null,null,"Primary word / lemma",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,H.GV,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.aUp=new A.hq(null,null,null,"Compare with (Sketch Diff)",null,null,null,null,null,null,null,"Optional 2nd word",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,B.jD,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.d0A=x([null,"NOUN","VERB","ADJ"],A.aj("z<b?>"))
+D.aF3=new A.eX(3,"\xb13",y.v)
+D.aF9=new A.eX(5,"\xb15",y.v)
+D.aFj=new A.eX(10,"\xb110",y.v)
+D.d6R=x([D.aF3,D.aF9,D.aFj],A.aj("z<eX<e>>"))
+D.fl1=new A.dc("No grammatical partners to compare.",B.aZ,null)
+D.fl2=new A.dc("Enter any word or lemma above to inspect its grammatical partners (declarative UD Sketch Grammar with 2-hop prepositional & active/passive rules), rank examples by GDEX, track diachronic shifts Over time, compare with Sketch Diff, or render a 2-hop Collocation Network.",B.aZ,null)
+D.fl7=new A.dc("No collocates found in this window.",B.aZ,null)
+D.fl9=new A.dc("No grammatical or positional partners found for this term.",B.aZ,null)
+D.k2k=new A.br(null,40,null,null)
+D.k2L=new A.qg(D.k2k,null)
+D.lGd=new A.b7("Collocation Network",null,null,null,null,null,null,null,null,null,null,null)
+D.lGs=new A.b7("Not enough grammatical collocates across slices to measure shifts.",null,null,null,null,null,null,null,null,null,null,null)
+D.lGF=new A.b7("Unique context tokens; scores describe enrichment, not statistical significance.",null,null,null,null,null,null,null,null,null,null,null)
+D.lGG=new A.b7("Sketch",null,null,null,null,null,null,null,null,null,null,null)
+D.lGQ=new A.b7("Window",null,null,null,null,null,null,null,null,null,null,null)
+D.lH6=new A.b7("GDEX",null,null,null,null,null,null,null,null,null,null,null)
+D.lHh=new A.b7("Thesaurus",null,null,null,null,null,null,null,null,null,null,null)
+D.lHB=new A.b7("No distributionally similar words found in this text.",null,null,null,null,null,null,null,null,null,null,null)
+D.lHW=new A.b7("Over time",null,null,null,null,null,null,null,null,null,null,null)
+D.lIf=new A.b7("Copy DOT",null,null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["naww2C9oOx39B7Pus0PcBYSY98Y="]=a.current})($__dart_deferred_initializers__);

@@ -5,13 +5,13 @@ if(y.G.b(d))return d
 if(y.f.b(d)){x=A.n(y.N,y.X)
 for(w=d.gah(),w=w.gB(w);w.k();){v=w.gp()
 x.i(0,A.l(v.a),v.b)}return x}return null},
-fvu(d){var x,w=A.a([],y.s),v=new B.dxo(w)
+fvx(d){var x,w=A.a([],y.s),v=new B.dxo(w)
 if(typeof d=="string")v.$1(d)
 else if(y.j.b(d))for(x=J.A(d);x.k();)v.$1(x.gp())
-else if(d!=null)throw A.t(D.aLa)
+else if(d!=null)throw A.t(D.aLb)
 return w},
-ekb(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=null,i="paragraph",h=B.a0V(d)
-if(h==null)throw A.t(D.aJc)
+ekd(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=null,i="paragraph",h=B.a0V(d)
+if(h==null)throw A.t(D.aJd)
 x=B.a0V(h.h(0,"page"))
 if(x==null)x=h
 w=x.h(0,"printed_page")
@@ -19,13 +19,13 @@ v=w==null||C.a.n(A.l(w)).length===0?j:C.a.n(A.l(w))
 u=x.h(0,"running_header")
 t=u==null||C.a.n(A.l(u)).length===0?j:C.a.n(A.l(u))
 s=x.h(0,"blocks")
-if(!y.j.b(s))throw A.t(D.aMd)
+if(!y.j.b(s))throw A.t(D.aMe)
 r=A.a([],y.k)
 for(q=J.A(s);q.k();){p=B.a0V(q.gp())
-if(p==null)throw A.t(D.aLc)
+if(p==null)throw A.t(D.aLd)
 o=p.h(0,"type")
 n=C.a.n(A.l(o==null?i:o)).toLowerCase()
-m=B.fvu(p.h(0,"lines"))
+m=B.fvx(p.h(0,"lines"))
 l=p.h(0,"marker")==null?j:C.a.n(A.l(p.h(0,"marker")))
 if(l!=null&&l.length===0)l=j
 if(n==="footnote"&&l==null&&m.length!==0){k=A.r("^(\\*+|\u2020+|\u2021+|\\d{1,3}[.)]?|[a-z][.)])\\s+(.*)$",!0,!1,!1,!1).ab(C.b.gA(m))
@@ -34,12 +34,12 @@ l=o[1]
 o=o[2]
 o.toString
 m[0]=C.a.n(o)}}if(l!=null&&m.length!==0&&C.a.H(C.b.gA(m),l+" "))m[0]=C.a.n(C.a.a_(C.b.gA(m),l.length+1))
-r.push(new B.vk(n.length===0?i:n,m,l))}return new B.N2(v,t,r)},
-eGV(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=B.a0V(d),h=i==null
+r.push(new B.vk(n.length===0?i:n,m,l))}return new B.N3(v,t,r)},
+eGY(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=B.a0V(d),h=i==null
 if(!h&&i.J("review"))x=i
 else x=B.a0V(h?null:i.h(0,"page"))
 w=B.a0V(x==null?null:x.h(0,"review"))
-if(w==null)return D.aOI
+if(w==null)return D.aOJ
 h=w.h(0,"confidence")
 v=C.a.n(A.l(h==null?"unknown":h)).toLowerCase()
 u=D.Na.l(0,v)?v:"unknown"
@@ -55,11 +55,11 @@ o=A.l(o==null?"":o)
 n=q.h(0,"after")
 n=A.l(n==null?"":n)
 m=q.h(0,"reason")
-t.push(new B.Vb(p,o,n,A.l(m==null?"":m)))}l=A.a([],y.s)
+t.push(new B.Vc(p,o,n,A.l(m==null?"":m)))}l=A.a([],y.s)
 k=w.h(0,"notes")
 if(h.b(k))for(h=J.A(k);h.k();){j=C.a.n(A.l(h.gp()))
 if(j.length!==0)l.push(j)}return new B.av5(u,t,l)},
-elb(d,e,f){var x,w,v,u,t,s,r,q,p,o,n=A.a([],y.s)
+eld(d,e,f){var x,w,v,u,t,s,r,q,p,o,n=A.a([],y.s)
 if(e!=null&&d.a!==e)n.push("Expected printed page "+e+", received "+A.l(d.a))
 if(f){x=d.gahy()
 if(x.length>=500&&C.a.aM("s",x).gq(0)>=10&&!C.a.l(x,"\u017f"))n.push("No long \u017f in a full Fraktur page. Check medial s against the scan.")}if(d.a==="NNN")n.push("printed_page is still the prompt placeholder NNN")
@@ -67,7 +67,7 @@ w=d.c
 if(w.length===0){n.push("page must contain at least one text block")
 return n}for(v=0,u=0;u<w.length;){t=w[u]
 s=t.a
-if(!D.jY1.l(0,s))n.push("block "+(u+1)+": invalid type "+s)
+if(!D.jY3.l(0,s))n.push("block "+(u+1)+": invalid type "+s)
 s=t.b
 if(s.length===0)n.push("block "+(u+1)+": empty or missing lines")
 for(++u,r="block "+u+" line ",q=0;q<s.length;++q){p=s[q]
@@ -80,14 +80,14 @@ o=A.r("<\\s*/?\\s*(?:TEI|xml|alto)\\b",!1,!1,!1,!1)
 if(o.b.test(p))n.push(r+(q+1)+": markup leaked into text")
 v+=p.length}}if(v===0)n.push("page contains no text")
 return n},
-eJr(d){var x,w,v
-try{x=C.p.b5(d,null)
+eJu(d){var x,w,v
+try{x=C.p.b6(d,null)
 if(y.f.b(x)){w=x.cC(0,y.N,y.X)
 return w}}catch(v){if(y.Y.b(A.ag(v)))return null
 else throw v}return null},
-fK1(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=C.a.n(C.a.cs(d,"\ufeff",""))
-if(i.length===0)throw A.t(D.aMu)
-x=B.eJr(i)
+fK4(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=C.a.n(C.a.cs(d,"\ufeff",""))
+if(i.length===0)throw A.t(D.aMv)
+x=B.eJu(i)
 if(x!=null)return x
 w=A.a([],y.s)
 for(v=A.r("```(?:json)?\\s*([\\s\\S]*?)```",!1,!1,!1,!1).aM(0,i),v=new A.bU(v.a,v.b,v.c),u=y.F;v.k();){t=v.d
@@ -101,13 +101,13 @@ if(n)n=!1
 else{n=k===92
 if(!n)o=k!==34}continue}o=k===34
 if(!o)if(k===123){if(p===0)m=l;++p}else if(k===125){--p
-if(p===0&&m!=null){j=B.eJr(C.a.M(q,m,l+1))
+if(p===0&&m!=null){j=B.eJu(C.a.M(q,m,l+1))
 if(j!=null)return j
-m=null}if(p<0)break}}}throw A.t(D.aL1)},
-fxM(d,e){var x=A.cV(e,null,"  ")
+m=null}if(p<0)break}}}throw A.t(D.aL2)},
+fxP(d,e){var x=A.cV(e,null,"  ")
 return"The previous review did not pass structural validation. Fix the output against the attached page image and return the same JSON schema only.\nValidation errors:\n"+new A.W(d,new B.dC5(),A.P(d).j("W<1,b>")).v(0,"\n")+"\n\nPrevious review JSON:\n"+x+"\n"},
-amz(d,e,f,g,h,i,j,k){return B.fo9(d,e,f,g,h,i,j,k)},
-fo9(d,e,f,g,h,i,j,k){var x=0,w=A.F(y.U),v,u,t,s,r,q,p,o,n,m
+amz(d,e,f,g,h,i,j,k){return B.foc(d,e,f,g,h,i,j,k)},
+foc(d,e,f,g,h,i,j,k){var x=0,w=A.F(y.U),v,u,t,s,r,q,p,o,n,m
 var $async$amz=A.B(function(a0,a1){if(a0===1)return A.C(a1,w)
 for(;;)switch(x){case 0:n=null
 m=j
@@ -116,7 +116,7 @@ case 3:if(!(q<2)){x=5
 break}x=6
 return A.p(d.RW(e,f,!0,g,h,i,m,k),$async$amz)
 case 6:u=a1
-try{p=new A.f(B.fK1(u),u)
+try{p=new A.f(B.fK4(u),u)
 v=p
 x=1
 break}catch(l){p=A.ag(l)
@@ -131,7 +131,7 @@ return A.E($async$amz,w)},
 a2c(d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0){var x=0,w=A.F(y.S),v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e
 var $async$a2c=A.B(function(b1,b2){if(b1===1)return A.C(b2,w)
 for(;;)switch(x){case 0:if(!(d.a===C.bS&&d.guu()==null))throw A.t(A.a7("Two-pass LLM OCR needs an OpenAI-compatible service such as OpenRouter, OpenAI or Ollama in Settings."))
-u=B.emg(a0)
+u=B.emi(a0)
 t=a7==null
 if(!t)a7.$2(1,"ocr")
 s=A.a([],y.s)
@@ -147,7 +147,7 @@ s=a4?'- This book is set in Fraktur. Transcribe the printed medial long s as \u0
 e=B
 x=3
 return A.p(B.amz(d,a1,a0,12288,u,a6,"You are transcribing one scanned document page for a diplomatic scholarly edition.\nTranscribe the attached page image completely and exactly, in its original language and spelling ("+n+").\nPage context: "+a2+"\n\nRules:\n- Preserve the original orthography, capitalisation, punctuation, umlauts/\xdf, ligatures, and historical long s (\u017f) exactly as printed. Never modernise or normalise.\n"+s+'\n- Preserve printed line breaks. Each item in a block\'s "lines" array must be one printed line; do not wrap or merge lines.\n- Preserve printed line-end hyphens / break marks exactly as printed (\u2e17, =, or -) at the end of the line. Never drop a line-end hyphen and never carry letters across the line break.\n- Read Fraktur/antiqua letterforms carefully, especially r vs e, f vs \u017f, s vs \u017f, c vs e, and ligatures. Do not split or merge printed words across lines.\n- Do not translate, summarise, expand abbreviations, add commentary, or output markdown/code fences.\n- Put the printed page number in "printed_page" (not the filename or a file leaf number). Never copy the placeholder "NNN" or any example value; read the number printed on this image. If no printed number is visible, use null.\n- Put a running header in "running_header" if one is printed at the top; otherwise use null.\n- Never drop a capital letter at the start of a line or paragraph, and never omit a printed letter or punctuation mark.\n- In Fraktur/antiqua, check f (crossbar through the stem) versus long s \u017f (no crossbar), and capital Z versus J, r versus e, and c versus e, especially at line starts.\n- Classify each region: "heading" for chapter/section headings such as "I.", "Aeu\u017f\u017fere Ge\u017fchichte ...", "\xa7. 180."; "paragraph" for body paragraphs; "footnote" for text at the bottom of the page; "quote" for indented quotations; "other" only if none fits.\n- For footnotes put the printed marker in "marker" (e.g. "*") and do NOT repeat the marker at the start of the first line. Keep footnote markers that occur in body lines exactly as printed.\n- Follow reading order from top to bottom. Include footnotes after the body text. Never omit or silently repair text; if a glyph is unclear, transcribe the best reading rather than dropping it.\n\nReturn ONLY one valid JSON object matching this schema (no markdown, no code fences, no commentary):\n{\n  "schema_version": 1,\n  "page": {\n    "printed_page": "NNN",\n    "running_header": null,\n    "blocks": [\n      {"type": "heading", "lines": ["I.", "Aeu\u017f\u017fere Ge\u017fchichte des Chri\u017ftentums.", "\xa7. 180."]},\n      {"type": "paragraph", "lines": ["exact printed line one", "exact printed line two"]},\n      {"type": "footnote", "marker": "*", "lines": ["exact footnote line one", "exact footnote line two"]}\n    ]\n  }\n}\n',null),$async$a2c)
-case 3:m=e.ekb(b2.a)
+case 3:m=e.ekd(b2.a)
 if(!t)a7.$2(2,"review")
 l=A.cV(m.G(),null,"  ")
 s=q?"":"; work: "+r
@@ -155,20 +155,20 @@ r=o?"":"; passage: "+p
 x=4
 return A.p(B.amz(d,a1,a0,12288,u,a9,"You are the final LLM reviewer for a diplomatic OCR transcription of one scanned historical page.\nThe attached image is authoritative. Compare the entire draft below against the image line by line and correct every error.\nLanguage: "+a5+s+r+'\n\nCheck especially:\n- missed, duplicated, or altered characters and words;\n- long s (\u017f) versus s, and f versus \u017f (f has a crossbar, \u017f does not); umlauts and \xdf;\n- punctuation and printed line-end hyphens (\u2e17, =, -); never drop a line-end hyphen or move letters across a line break; do not add or remove commas/periods;\n- printed page number, running header, headings, paragraph boundaries, footnote markers and footnote text; never copy a placeholder page number from the prompt;\n- line breaks and block order/classification; Fraktur/antiqua letters r vs e, s vs \u017f, capital Z vs J, and capital letters at line starts.\n\nPreserve the original historical spelling exactly. Never modernise or silently regularise. For example, keep printed forms such as "beyde", "Aeu\u017f\u017fere" / "Aeu\xdfere", "Con\u017ftruction", "Litteratur", and "Schiefem" if that is what the image shows. Do not turn long s into s or f, and do not expand abbreviations. If the draft has no long \u017f on a Fraktur page, restore every printed medial long s (\u017f) throughout the page. Keep each printed line in its own "lines" item. Keep footnote markers in "marker" and do not repeat them at the start of the first line. Return the complete corrected page, not a diff.\n\nKeep the response compact and valid JSON:\n- Put the complete corrected page first.\n- List at most 20 substantive changes in "review.changes" (group repeated fixes); never include no-op entries where before equals after.\n- Do not repeat identical reason text or pad the list.\n\nReturn ONLY one valid JSON object matching this schema (no markdown, no code fences, no commentary):\n{\n  "schema_version": 1,\n  "page": {\n    "printed_page": "NNN",\n    "running_header": null,\n    "blocks": [\n      {"type": "heading", "lines": ["..."]},\n      {"type": "paragraph", "lines": ["..."]},\n      {"type": "footnote", "marker": "*", "lines": ["..."]}\n    ]\n  },\n  "review": {\n    "confidence": "high",\n    "changes": [\n      {"kind": "long_s|character|word|line|structure|punctuation|orthography", "before": "...", "after": "...", "reason": "..."}\n    ],\n    "notes": []\n  }\n}\n\nIf there are no corrections, use an empty "changes" list and "notes" list. Use confidence "high", "medium", or "low".\n\nDRAFT:\n'+l+"\n","none"),$async$a2c)
 case 4:k=b2.a
-j=B.ekb(k)
-i=B.eGV(k)
+j=B.ekd(k)
+i=B.eGY(k)
 r=y.N
-s=A.M(B.elb(j,a3,a4),r)
+s=A.M(B.eld(j,a3,a4),r)
 C.b.t(s,D.Na.l(0,i.a)?C.e:D.a5d)
 x=s.length!==0?5:7
 break
 case 5:if(!t)a7.$2(3,"repair")
 x=8
-return A.p(B.amz(d,a1,a0,12288,u,a9,B.fxM(s,k),"none"),$async$a2c)
+return A.p(B.amz(d,a1,a0,12288,u,a9,B.fxP(s,k),"none"),$async$a2c)
 case 8:h=b2.a
-j=B.ekb(h)
-i=B.eGV(h)
-t=A.M(B.elb(j,a3,a4),r)
+j=B.ekd(h)
+i=B.eGY(h)
+t=A.M(B.eld(j,a3,a4),r)
 C.b.t(t,D.Na.l(0,i.a)?C.e:D.a5d)
 g=t
 f=3
@@ -185,11 +185,11 @@ return A.E($async$a2c,w)},
 vk:function vk(d,e,f){this.a=d
 this.b=e
 this.c=f},
-N2:function N2(d,e,f){this.a=d
+N3:function N3(d,e,f){this.a=d
 this.b=e
 this.c=f},
 bmd:function bmd(){},
-Vb:function Vb(d,e,f,g){var _=this
+Vc:function Vc(d,e,f,g){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -207,8 +207,8 @@ _.f=i},
 dxo:function dxo(d){this.a=d},
 dC5:function dC5(){},
 bmJ(d,e,f){var x=null
-return new A.GY(A.egO(x,x,new A.D8(d,1),!1),x,e,x,x,f,!1,x)},
-emg(d){var x=d.length
+return new A.GZ(A.egQ(x,x,new A.D9(d,1),!1),x,e,x,x,f,!1,x)},
+emi(d){var x=d.length
 if(x>=8&&d[0]===137&&d[1]===80&&d[2]===78&&d[3]===71)return"image/png"
 if(x>=12&&d[0]===82&&d[1]===73&&d[2]===70&&d[3]===70&&d[8]===87&&d[9]===69&&d[10]===66&&d[11]===80)return"image/webp"
 if(x>=6&&d[0]===71&&d[1]===73&&d[2]===70)return"image/gif"
@@ -232,7 +232,7 @@ w.i(0,"lines",this.b)
 x=this.c
 if(x!=null)w.i(0,"marker",x)
 return w}}
-B.N2.prototype={
+B.N3.prototype={
 ga2F(){var x,w,v=A.a([],y.s),u=this.a
 if(u!=null)v.push(u)
 u=this.b
@@ -244,7 +244,7 @@ return new A.W(x,new B.bmd(),A.P(x).j("W<1,b>")).v(0,"\n\n")},
 G(){var x,w,v,u=A.a([],y.d)
 for(x=this.c,w=x.length,v=0;v<x.length;x.length===w||(0,A.k)(x),++v)u.push(x[v].G())
 return A.R(["printed_page",this.a,"running_header",this.b,"blocks",u],y.N,y.X)}}
-B.Vb.prototype={
+B.Vc.prototype={
 G(){var x=this
 return A.R(["kind",x.a,"before",x.b,"after",x.c,"reason",x.d],y.N,y.X)}}
 B.av5.prototype={
@@ -282,22 +282,22 @@ $S:34}
 B.dC5.prototype={
 $1(d){return"- "+d},
 $S:3};(function inheritance(){var x=a.inheritMany
-x(A.a0,[B.vk,B.N2,B.Vb,B.av5,B.av4])
-x(A.iC,[B.bmd,B.dxo,B.dC5])})()
+x(A.a0,[B.vk,B.N3,B.Vc,B.av5,B.av4])
+x(A.iD,[B.bmd,B.dxo,B.dC5])})()
 var y=(function rtii(){var x=A.aj
-return{M:x("a5<b>"),Y:x("ac"),S:x("av4"),k:x("z<vk>"),J:x("z<Vb>"),d:x("z<K<b,a0?>>"),s:x("z<b>"),j:x("v<@>"),f:x("K<@,@>"),G:x("K<b,a0?>"),U:x("+(K<b,a0?>,b)"),F:x("jE"),N:x("b"),X:x("a0?")}})();(function constants(){var x=a.makeConstList
-D.aJc=new A.ac("page payload must be a JSON object",null,null)
-D.aL1=new A.ac("no valid JSON object found in model response",null,null)
-D.aLa=new A.ac("block.lines must be a list of strings",null,null)
-D.aLc=new A.ac("each block must be an object",null,null)
-D.aMd=new A.ac("page.blocks must be a list",null,null)
-D.aMu=new A.ac("empty model response",null,null)
-D.cFf=x([],y.J)
-D.cV_=x(["review object missing"],y.s)
-D.aOI=new B.av5("unknown",D.cFf,D.cV_)
+return{M:x("a5<b>"),Y:x("ac"),S:x("av4"),k:x("z<vk>"),J:x("z<Vc>"),d:x("z<K<b,a0?>>"),s:x("z<b>"),j:x("v<@>"),f:x("K<@,@>"),G:x("K<b,a0?>"),U:x("+(K<b,a0?>,b)"),F:x("jE"),N:x("b"),X:x("a0?")}})();(function constants(){var x=a.makeConstList
+D.aJd=new A.ac("page payload must be a JSON object",null,null)
+D.aL2=new A.ac("no valid JSON object found in model response",null,null)
+D.aLb=new A.ac("block.lines must be a list of strings",null,null)
+D.aLd=new A.ac("each block must be an object",null,null)
+D.aMe=new A.ac("page.blocks must be a list",null,null)
+D.aMv=new A.ac("empty model response",null,null)
+D.cFg=x([],y.J)
+D.cV0=x(["review object missing"],y.s)
+D.aOJ=new B.av5("unknown",D.cFg,D.cV0)
 D.a5d=x(["review object missing or confidence invalid"],y.s)
-D.ft1={heading:0,paragraph:1,footnote:2,quote:3,list:4,other:5}
-D.jY1=new A.a5(D.ft1,6,y.M)
-D.ft6={high:0,medium:1,low:2}
-D.Na=new A.a5(D.ft6,3,y.M)})()};
-(a=>{a["Bc7Jkjvrstn2F5p5PROQywC8yb8="]=a.current})($__dart_deferred_initializers__);
+D.ft3={heading:0,paragraph:1,footnote:2,quote:3,list:4,other:5}
+D.jY3=new A.a5(D.ft3,6,y.M)
+D.ft8={high:0,medium:1,low:2}
+D.Na=new A.a5(D.ft8,3,y.M)})()};
+(a=>{a["ZoV5o3WhXFXGkWPmbqcVYU9qcxA="]=a.current})($__dart_deferred_initializers__);

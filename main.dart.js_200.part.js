@@ -25,7 +25,7 @@ this.b=e},cac:function cac(d,e){this.a=d
 this.b=e},cad:function cad(d){this.a=d},cae:function cae(d){this.a=d},caf:function caf(d){this.a=d},ca4:function ca4(){},cag:function cag(d,e){this.a=d
 this.b=e},cah:function cah(d,e){this.a=d
 this.b=e},cai:function cai(d,e){this.a=d
-this.b=e},N5:function N5(d,e){this.c=d
+this.b=e},N6:function N6(d,e){this.c=d
 this.a=e},aMn:function aMn(d,e){var _=this
 _.d=d
 _.f=_.e=!1
@@ -85,7 +85,7 @@ w=x.c.a
 v=w.a
 w=w.b
 x=C.a.n(x.d)
-u=this.z=new F.HZ(1,"nb-"+v,w+" Research Notebook","","",A.a([D.flO,new F.of("c-2",E.eS,"Inspect installed corpus","",x.length!==0?x:"texts","","","","",C.bQ,"","",!1,null,C.b5)],y.v),E.yT,E.yU,E.yV,C.b5)}return u},
+u=this.z=new F.I0(1,"nb-"+v,w+" Research Notebook","","",A.a([D.flP,new F.of("c-2",E.eS,"Inspect installed corpus","",x.length!==0?x:"texts","","","","",C.bQ,"","",!1,null,C.b5)],y.v),E.yT,E.yU,E.yV,C.b5)}return u},
 cU(){var x,w=this
 w.e7()
 x=w.c.a1(y.N).f
@@ -113,7 +113,7 @@ x=6
 return A.p(n.e2(m),$async$A_)
 case 6:q=f
 if(r.c!=null){p=r.gxI()
-o=J.FI(q,new B.ca1())
+o=J.FJ(q,new B.ca1())
 r.z=p.amA(m,J.tq(q,0,new B.ca2(),y.S),o,"console")}s.push(5)
 x=4
 break
@@ -150,7 +150,7 @@ l=new A.H(d,new B.c9W(),A.P(d).j("H<1>")).v(0,"\n")
 J.aN(q,p.aM2(l))
 d=k.a
 a0=p.e
-a1=J.FI(o,new B.c9X())
+a1=J.FJ(o,new B.c9X())
 k.a=d.amA(a0,J.tq(o,0,new B.c9Y(),g),a1,"replay")
 x=10
 break
@@ -187,7 +187,7 @@ t=d.fr,s=t.length,r=0
 case 3:if(!(r<t.length)){x=5
 break}q=t[r]
 p=q.a
-x=C.bq.l(0,p.z)&&o.length<12&&C.b.b6(o,new B.c9T(q))?6:7
+x=C.bq.l(0,p.z)&&o.length<12&&C.b.b4(o,new B.c9T(q))?6:7
 break
 case 6:n=o
 x=8
@@ -217,7 +217,7 @@ d.fx.bu("Copied "+t+" (withheld "+A.l(q.h(0,"stripped_private_cells"))+" private
 return A.D(null,w)}})
 return A.E($async$HU,w)},
 bzq(){var x=this.a.c.a.a,w="matrix "+x,v="appendix "+x
-return A.a([D.hHN,new A.f("Dispersion keyness","$kw = keyness "+x+" reference=all sort=welcht limit=15\n$kw | select term,target_count,log_likelihood,log_ratio,target_range_pct,gries_dp,welch_t"),new A.f("DFM CSV",w+" unit=auto weighting=per10k format=csv"),new A.f("R (quanteda) script",w+" format=r"),D.hMw,new A.f("Word Sketch","sketch "+x+" "+new B.c9U(this).$0()+" limit=10"),new A.f("Methods Appendix",v+" format=markdown"),new A.f("R bridge client",v+" format=r-client"),D.hFF],y.L)},
+return A.a([D.hHP,new A.f("Dispersion keyness","$kw = keyness "+x+" reference=all sort=welcht limit=15\n$kw | select term,target_count,log_likelihood,log_ratio,target_range_pct,gries_dp,welch_t"),new A.f("DFM CSV",w+" unit=auto weighting=per10k format=csv"),new A.f("R (quanteda) script",w+" format=r"),D.hMy,new A.f("Word Sketch","sketch "+x+" "+new B.c9U(this).$0()+" limit=10"),new A.f("Methods Appendix",v+" format=markdown"),new A.f("R bridge client",v+" format=r-client"),D.hFH],y.L)},
 bew(d){var x,w,v,u,t,s=this.r
 if(s==null||s.c.length===0)return
 x=A.a(["# CrispFolio Workbench Script"],y.s)
@@ -240,7 +240,7 @@ d.fx.bu("Copied Zenodo-ready Methods Appendix ("+u+" pack"+s+", SHA-256 receipts
 return A.D(null,w)}})
 return A.E($async$aa3,w)},
 V(b4){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5=this,a6=null,a7="monospace",a8=b4.a1(y.N).f,a9=A.a2(b4),b0=a9.ax,b1=a5.r,b2=b1==null,b3=b2?a6:b1.c
-if(b3==null)b3=D.cDD
+if(b3==null)b3=D.cDE
 x=b2?a6:b1.b
 if(x==null)x=C.b5
 b2=A.o(a5.y?"Research notebook":"Workbench console",a6,a6,a6,C.Q,a6,a6,a6,a6,a6,a6)
@@ -250,20 +250,20 @@ u=a5.a.c
 t={}
 t.a=null
 t.a=u
-v.push(A.aM(a6,a6,a6,a6,C.UY,a6,a6,D.lNh,new B.ca8(t,b4),a6,a6,a6,a6,"Suggest research hypotheses",a6))
+v.push(A.aM(a6,a6,a6,a6,C.UY,a6,a6,D.lNj,new B.ca8(t,b4),a6,a6,a6,a6,"Suggest research hypotheses",a6))
 s=a5.y
 r=s?"Switch to Console mode":"Switch to Research Notebook mode"
-v.push(A.aM(a6,a6,a6,a6,A.c_(s?D.GI:C.dF,a6,a6,a6),a6,a6,D.lO3,new B.ca9(a5),a6,a6,a6,a6,r,a6))
-v.push(A.aM(a6,a6,a6,a6,C.GY,a6,a6,D.lMN,new B.caa(a5,a8),a6,a6,a6,a6,"Copy Zenodo-ready Methods Appendix",a6))
-if(b3.length!==0)v.push(A.aM(a6,a6,a6,a6,D.aRD,a6,a6,a6,new B.caj(a5,a8),a6,a6,a6,a6,"Copy reproducible .folio script",a6))
-if(b3.length!==0)v.push(A.aM(a6,a6,a6,a6,D.aRk,a6,a6,a6,new B.cak(a5,b1),a6,a6,a6,a6,"Clear console output",a6))
+v.push(A.aM(a6,a6,a6,a6,A.c_(s?D.GI:C.dF,a6,a6,a6),a6,a6,D.lO5,new B.ca9(a5),a6,a6,a6,a6,r,a6))
+v.push(A.aM(a6,a6,a6,a6,C.GY,a6,a6,D.lMP,new B.caa(a5,a8),a6,a6,a6,a6,"Copy Zenodo-ready Methods Appendix",a6))
+if(b3.length!==0)v.push(A.aM(a6,a6,a6,a6,D.aRE,a6,a6,a6,new B.caj(a5,a8),a6,a6,a6,a6,"Copy reproducible .folio script",a6))
+if(b3.length!==0)v.push(A.aM(a6,a6,a6,a6,D.aRl,a6,a6,a6,new B.cak(a5,b1),a6,a6,a6,a6,"Clear console output",a6))
 b2=A.eS(v,a6,a6,!0,!0,a6,a6,1,a6,a6,a6,!1,a6,!1,a6,a6,a6,a6,!0,a6,a6,a6,a6,a6,b2,a6,a6,a6,1,a6,!0)
 v=A.a([],w)
 if(a5.y){s=a9.ok
 r=A.o(a5.gxI().c+" ("+a5.gxI().f.length+" cell(s) \xb7 "+a5.gxI().r.length+" recorded command(s))",a6,a6,a6,a6,a6,a6,s.x,a6,a6,a6)
 q=s.Q
 p=A.o("Combine narrative, executable commands, passages, and private notes in ordered cells. Public exports strip private notes and redact restricted texts by default.",a6,a6,a6,a6,a6,a6,q,a6,a6,a6)
-r=A.a([r,C.au,p,C.aA,A.b0(C.v,A.a([A.jb(D.aTs,D.lNo,D.lIr,a5.w?a6:a5.gbzY()),A.dU(C.Vi,D.lP4,D.lH_,new B.cal(a5,a8)),A.dU(G.mj,D.lMC,D.lHY,new B.cam(a5,a8)),A.dU(D.aT5,D.lNe,D.lHJ,new B.can(a5,a8))],w),C.G,a6,6,8,a6),C.W,A.cn(a6,C.e,!1,a6,!0,C.A,a6,A.cp(),a5.e,a6,a6,a6,a6,a6,2,D.aUw,C.z,!0,a6,a6,!0,a6,!1,a6,C.Z,a6,a6,a6,D.lOp,a6,a6,a6,a6,a6,1,a6,a6,!1,"\u2022",a6,a6,a6,a6,a6,!1,a6,a6,!1,a6,!0,a6,C.a_,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,!0,C.M,a6,C.a5,a6,a6,a6,a6),C.au,A.cn(a6,C.e,!1,a6,!0,C.A,a6,A.cp(),a5.f,a6,a6,a6,a6,a6,2,D.aUb,C.z,!0,a6,a6,!0,a6,!1,a6,C.Z,a6,a6,a6,D.lNx,a6,a6,a6,a6,a6,4,2,a6,!1,"\u2022",a6,a6,a6,a6,a6,!1,a6,a6,!1,a6,!0,a6,C.a_,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,!0,C.M,a6,C.a5,a6,a6,a6,a6),C.P,A.b0(C.v,A.a([A.f8(D.aRy,D.lOQ,D.lGt,new B.cao(a5),a6,a6),A.f8(D.aTu,D.lMk,D.lI6,new B.cap(a5),a6,a6),A.f8(D.aRN,D.lNE,D.lGH,new B.caq(a5),a6,a6)],w),C.G,a6,6,6,a6),D.Sx],w)
+r=A.a([r,C.au,p,C.aA,A.b0(C.v,A.a([A.jb(D.aTt,D.lNq,D.lIt,a5.w?a6:a5.gbzY()),A.dU(C.Vi,D.lP6,D.lH1,new B.cal(a5,a8)),A.dU(G.mj,D.lME,D.lI_,new B.cam(a5,a8)),A.dU(D.aT6,D.lNg,D.lHL,new B.can(a5,a8))],w),C.G,a6,6,8,a6),C.W,A.cn(a6,C.e,!1,a6,!0,C.A,a6,A.cp(),a5.e,a6,a6,a6,a6,a6,2,D.aUx,C.z,!0,a6,a6,!0,a6,!1,a6,C.Z,a6,a6,a6,D.lOr,a6,a6,a6,a6,a6,1,a6,a6,!1,"\u2022",a6,a6,a6,a6,a6,!1,a6,a6,!1,a6,!0,a6,C.a_,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,!0,C.M,a6,C.a5,a6,a6,a6,a6),C.au,A.cn(a6,C.e,!1,a6,!0,C.A,a6,A.cp(),a5.f,a6,a6,a6,a6,a6,2,D.aUc,C.z,!0,a6,a6,!0,a6,!1,a6,C.Z,a6,a6,a6,D.lNz,a6,a6,a6,a6,a6,4,2,a6,!1,"\u2022",a6,a6,a6,a6,a6,!1,a6,a6,!1,a6,!0,a6,C.a_,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,!0,C.M,a6,C.a5,a6,a6,a6,a6),C.P,A.b0(C.v,A.a([A.f8(D.aRz,D.lOS,D.lGv,new B.cao(a5),a6,a6),A.f8(D.aTv,D.lMm,D.lI8,new B.cap(a5),a6,a6),A.f8(D.aRO,D.lNG,D.lGJ,new B.caq(a5),a6,a6)],w),C.G,a6,6,6,a6),D.Sx],w)
 for(p=a5.gxI().f,o=p.length,n=b0.b,s=s.at,m=b0.p3,l=b0.k2,k=b0.cy,j=b0.CW,i=b0.y,h=b0.rx,g=b0.k3,f=0;f<p.length;p.length===o||(0,A.k)(p),++f){e=p[f]
 d=e.as
 if(d){if(k==null)a0=j==null?i:j
@@ -277,10 +277,10 @@ else d=n
 d=s.aG(d)}d=A.o("["+a1.b+a2+"] "+e.c,a6,a6,a6,a6,a6,a6,d,a6,a6,a6)
 a1=a1===E.eS
 a2=a1?e.e:e.d
-d=A.a([d,C.aH,A.o(a2,a6,a6,a6,a6,a6,a6,a1?D.ar6:q,a6,a6,a6)],w)
+d=A.a([d,C.aH,A.o(a2,a6,a6,a6,a6,a6,a6,a1?D.ar7:q,a6,a6,a6)],w)
 a1=e.x
 if(a1.length!==0){a2=h==null?g:h
-C.b.t(d,A.a([C.au,A.o(a1,a6,a6,6,C.Q,a6,a6,new A.aF(!0,a2,a6,a7,a6,a6,11,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),a6,a6,a6)],w))}r.push(A.dY(a6,A.an(d,C.y,a6,C.m,C.o,0),C.N,a6,a6,new A.dz(a0,a6,a6,C.dP,a6,a6,C.aq),a6,a6,C.dB,C.dC,a6))}C.b.t(v,A.a([A.eC(new A.am(C.bI,A.an(r,C.y,a6,C.m,C.o,0),a6),a6,a6,a6,D.lMu,a6,a6),C.eV],w))}s=a9.ok
+C.b.t(d,A.a([C.au,A.o(a1,a6,a6,6,C.Q,a6,a6,new A.aF(!0,a2,a6,a7,a6,a6,11,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),a6,a6,a6)],w))}r.push(A.dY(a6,A.an(d,C.y,a6,C.m,C.o,0),C.N,a6,a6,new A.dz(a0,a6,a6,C.dP,a6,a6,C.aq),a6,a6,C.dB,C.dC,a6))}C.b.t(v,A.a([A.eC(new A.am(C.bI,A.an(r,C.y,a6,C.m,C.o,0),a6),a6,a6,a6,D.lMw,a6,a6),C.eV],w))}s=a9.ok
 r=s.Q
 v.push(A.o("Run any CrispFolio CLI/MCP command, bind $variables, and chain pipes (| filter, | sort, | take, | count, | select, | csv, | tsv, | json) offline.",a6,a6,a6,a6,a6,a6,r,a6,a6,a6))
 v.push(C.aA)
@@ -289,25 +289,25 @@ for(p=a5.bzq(),f=0;f<9;++f){o={}
 n=p[f]
 o.a=null
 o.a=n.b
-q.push(A.f8(D.aSn,a6,A.o(n.a,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cab(o,a5),a6,a6))}v.push(A.b0(C.v,q,C.G,a6,6,6,a6))
+q.push(A.f8(D.aSo,a6,A.o(n.a,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cab(o,a5),a6,a6))}v.push(A.b0(C.v,q,C.G,a6,6,6,a6))
 if(x.gaB(x)){q=A.a([A.o("Variables:",a6,a6,a6,a6,a6,a6,s.ax,a6,a6,a6)],w)
 for(p=x.gb1(),p=p.gB(p);p.k();){o=p.gp()
-q.push(A.f8(D.aSx,a6,A.o("$"+o,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cac(a5,o),a6,a6))}C.b.t(v,A.a([C.aA,A.b0(C.v,q,C.al,a6,6,6,a6)],w))}v.push(C.W)
+q.push(A.f8(D.aSy,a6,A.o("$"+o,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cac(a5,o),a6,a6))}C.b.t(v,A.a([C.aA,A.b0(C.v,q,C.al,a6,6,6,a6)],w))}v.push(C.W)
 q=a5.gvD()
 v.push(A.cn(a6,C.e,!1,a6,!0,C.A,a6,A.cp(),q,a6,a6,a6,a6,a6,2,A.cz(a6,C.i7,a6,a6,a6,a6,a6,a6,!0,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,"e.g. $r = reuse all mode=verbatim | filter score>=6 | take 10",a6,a6,a6,a6,a6,a6,a6,a6,"Folio script / command",a6,!0,!0,!1,a6,a6,a6,a6,a6,a6,a6,a6,A.aM(a6,a6,a6,a6,C.rM,a6,a6,a6,a5.w?a6:new B.cad(a5),a6,a6,a6,a6,"Run script",a6),a6,a6,a6,a6,a6,a6),C.z,!0,a6,a6,!0,a6,!1,a6,C.Z,a6,a6,a6,a6,a6,a6,a6,a6,a6,7,2,a6,!1,"\u2022",a6,a6,a6,a6,a6,!1,a6,a6,!1,a6,!0,a6,C.a_,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,H.Ck,!0,C.M,a6,C.a5,a6,a6,a6,a6))
 v.push(C.P)
 q=a5.w
 p=q?a6:new B.cae(a5)
-p=A.jb(D.aSW,a6,A.o(q?"Running\u2026":"Run",a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),p)
-v.push(A.b0(C.v,A.a([p,A.dU(D.aSQ,a6,D.lIt,q?a6:new B.caf(a5))],w),C.G,a6,6,8,a6))
+p=A.jb(D.aSX,a6,A.o(q?"Running\u2026":"Run",a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),p)
+v.push(A.b0(C.v,A.a([p,A.dU(D.aSR,a6,D.lIv,q?a6:new B.caf(a5))],w),C.G,a6,6,8,a6))
 if(a5.w)C.b.t(v,A.a([C.aA,C.bL],w))
 v.push(C.c_)
-if(b3.length===0)v.push(D.fl4)
+if(b3.length===0)v.push(D.fl5)
 else for(q=A.P(b3).j("bV<1>"),p=new A.bV(b3,q),p=new A.N(p,p.gq(0),q.j("N<Y.E>")),o=b0.fy,n=b0.id,q=q.j("Y.E"),m=b0.b,s=s.ax,l=b0.RG,k=b0.k2,j=b0.k3;p.k();){i=p.d
 if(i==null)i=q.a(i)
 h=i.x==null
 g=h?C.h5:C.c3
-g=A.a([A.c_(g,h?m:o,a6,16),A.o(i.a,a6,a6,a6,a6,a6,a6,D.lCj,a6,a6,a6)],w)
+g=A.a([A.c_(g,h?m:o,a6,16),A.o(i.a,a6,a6,a6,a6,a6,a6,D.lCl,a6,a6,a6)],w)
 a3=i.c
 if(a3!=null){d=m.bj(0.14)
 a0=s==null?a6:s.aG(m)
@@ -319,7 +319,7 @@ else d=(n==null?o:n).bj(0.35)
 a0=i.e
 if(a0.length===0)a0="(no output)"
 h=h?j:o
-h=A.a([new A.iN(C.v,8,4,C.al,a6,g,a6),C.P,A.dY(a6,A.cs(a0,a6,a6,new A.aF(!0,h,a6,a7,a6,a6,12,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),a6),C.N,a6,a6,new A.dz(d,a6,a6,C.vP,a6,a6,C.aq),a6,a6,a6,C.dC,a6)],w)
+h=A.a([new A.iO(C.v,8,4,C.al,a6,g,a6),C.P,A.dY(a6,A.cs(a0,a6,a6,new A.aF(!0,h,a6,a7,a6,a6,12,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),a6),C.N,a6,a6,new A.dz(d,a6,a6,C.vP,a6,a6,C.aq),a6,a6,a6,C.dC,a6)],w)
 i=i.r
 if(i.length!==0){g=A.a([],w)
 d=A.P(i)
@@ -330,8 +330,8 @@ a1=new A.N(a1,a1.gq(0),a0.j("N<Y.E>"))
 a0=a0.j("Y.E")
 while(a1.k()){a4=a1.d
 if(a4==null)a4=a0.a(a4)
-g.push(A.f8(D.aRn,a6,A.o(a4.a,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cai(b4,a4),a6,a6))}C.b.t(h,A.a([C.P,new A.iN(C.v,6,6,C.G,a6,g,a6)],w))}v.push(new A.qM(a6,a6,a6,a6,C.iw,new A.am(C.cx,A.an(h,C.y,a6,C.m,C.o,0),a6),a6))}return A.eR(b2,new A.bX(C.c0,a6,a6,new A.dR(D.Qh,A.hB(v,a6,a6,C.fp,a6,!1),a6),a6),C.cP,a6)}}
-B.N5.prototype={
+g.push(A.f8(D.aRo,a6,A.o(a4.a,a6,a6,a6,a6,a6,a6,a6,a6,a6,a6),new B.cai(b4,a4),a6,a6))}C.b.t(h,A.a([C.P,new A.iO(C.v,6,6,C.G,a6,g,a6)],w))}v.push(new A.qM(a6,a6,a6,a6,C.iw,new A.am(C.cx,A.an(h,C.y,a6,C.m,C.o,0),a6),a6))}return A.eR(b2,new A.bX(C.c0,a6,a6,new A.dR(D.Qh,A.hB(v,a6,a6,C.fp,a6,!1),a6),a6),C.cP,a6)}}
+B.N6.prototype={
 ag(){var x=y.R
 return new B.aMn(A.T(x),A.n(x,y.V))}}
 B.aMn.prototype={
@@ -371,7 +371,7 @@ break}j=A.a([s.a.c],n)
 n=s.y
 m=s.r
 l=s.w
-p=F.eQA(j,r,null,100,C.l,n,s.x,m,l,25)
+p=F.eQD(j,r,null,100,C.l,n,s.x,m,l,25)
 s.D(new B.cnu(s,p))
 u=2
 x=6
@@ -390,25 +390,25 @@ return A.E($async$OL,w)},
 aes(d,e,f){this.D(new B.cnr(this,e,f))
 d.fx.bu("Recorded human review: "+e.d+" \u2192 "+f.b)},
 V(d){var x,w,v,u,t,s,r,q,p,o,n=this,m=null,l=d.a1(y.N).f,k=A.a2(d),j=k.ax,i=n.aDD(l),h=n.z,g=y.p,f=A.a([],g),e=h!=null
-if(e)C.b.t(f,A.a([A.aM(m,m,m,m,D.aRR,m,m,D.lMZ,new B.cnG(h,l),m,m,m,m,"Copy Markdown report",m),A.aM(m,m,m,m,C.xW,m,m,D.lNH,new B.cnH(h,l),m,m,m,m,"Copy CSV",m)],g))
-f=A.eS(f,m,m,!0,!0,m,m,1,m,m,m,!1,m,!1,m,m,m,m,!0,m,m,m,m,m,D.lGB,m,m,m,1,m,!0)
+if(e)C.b.t(f,A.a([A.aM(m,m,m,m,D.aRS,m,m,D.lN0,new B.cnG(h,l),m,m,m,m,"Copy Markdown report",m),A.aM(m,m,m,m,C.xW,m,m,D.lNJ,new B.cnH(h,l),m,m,m,m,"Copy CSV",m)],g))
+f=A.eS(f,m,m,!0,!0,m,m,1,m,m,m,!1,m,!1,m,m,m,m,!0,m,m,m,m,m,D.lGD,m,m,m,1,m,!0)
 x=j.d
 x=(x==null?j.b:x).bj(0.35)
 w=k.ok
 v=w.Q
 u=n.d
 w=w.at
-x=A.a([A.dY(m,A.o("Suggestions only \u2014 human review required. Unusual constructions, diachronic shifts, and possible allusions are ranked against an explicit reference corpus with Benjamini\u2013Hochberg FDR + Bonferroni controls and alternative explanations, and are never promoted to attributions automatically.",m,m,m,m,m,m,v,m,m,m),C.N,m,m,new A.dz(x,m,m,C.dP,m,m,C.aq),m,D.lMl,m,C.dC,m),C.W,A.o("Explicit reference corpus ("+u.a+" selected):",m,m,m,m,m,m,w,m,m,m),C.au],g)
-if(i.length===0)x.push(D.fl5)
+x=A.a([A.dY(m,A.o("Suggestions only \u2014 human review required. Unusual constructions, diachronic shifts, and possible allusions are ranked against an explicit reference corpus with Benjamini\u2013Hochberg FDR + Bonferroni controls and alternative explanations, and are never promoted to attributions automatically.",m,m,m,m,m,m,v,m,m,m),C.N,m,m,new A.dz(x,m,m,C.dP,m,m,C.aq),m,D.lMn,m,C.dC,m),C.W,A.o("Explicit reference corpus ("+u.a+" selected):",m,m,m,m,m,m,w,m,m,m),C.au],g)
+if(i.length===0)x.push(D.fl6)
 else{t=A.a([],g)
 for(s=A.au(i,0,A.aO(16,"count",y.S),A.P(i).c),r=s.$ti,s=new A.N(s,s.gq(0),r.j("N<Y.E>")),r=r.j("Y.E");s.k();){q=s.d
 if(q==null)q=r.a(q)
 t.push(A.cN(m,m,A.o(q.b,m,m,m,m,m,m,m,m,m,m),m,new B.cnI(n,q),u.l(0,q.a),m,C.U))}t=A.b0(C.v,t,C.G,m,6,6,m)
-s=A.a([A.cN(m,m,D.lFZ,m,new B.cnJ(n),n.r,m,C.U),A.cN(m,m,D.lFJ,m,new B.cnK(n),n.w,m,C.U),A.cN(m,m,D.lIy,m,new B.cnL(n),n.x,m,C.U)],g)
-for(p=0;p<2;++p){o=D.bQX[p]
+s=A.a([A.cN(m,m,D.lG0,m,new B.cnJ(n),n.r,m,C.U),A.cN(m,m,D.lFL,m,new B.cnK(n),n.w,m,C.U),A.cN(m,m,D.lIA,m,new B.cnL(n),n.x,m,C.U)],g)
+for(p=0;p<2;++p){o=D.bQY[p]
 s.push(A.dj(m,m,A.o("FDR \u03b1="+A.l(o),m,m,m,m,m,m,m,m,m,m),new B.cnM(n,o),n.y===o,m,m,C.U))}r=n.f
 u=r||u.a===0?m:new B.cnN(n,l)
-s.push(A.jb(D.aSO,D.lNM,A.o(r?"Scanning\u2026":"Suggest",m,m,m,m,m,m,m,m,m,m),u))
+s.push(A.jb(D.aSP,D.lNO,A.o(r?"Scanning\u2026":"Suggest",m,m,m,m,m,m,m,m,m,m),u))
 C.b.t(x,A.a([t,C.aA,A.b0(C.v,s,C.al,m,6,6,m)],g))}if(n.f)C.b.t(x,A.a([C.aA,C.bL],g))
 u=n.as
 if(u!=null)x.push(new A.am(C.jt,A.o("Error: "+A.l(u),m,m,m,m,m,m,A.hE(m,m,j.fy,m,m,m,m,m,m,m,m,m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m),m,m,m),m))
@@ -422,7 +422,7 @@ else{s=j.k1
 v=v.aG(s==null?j.go:s)}C.b.t(w,A.a([C.P,A.dY(m,A.o(u.r,m,m,m,m,m,m,v,m,m,m),C.N,m,m,new A.dz(t,m,m,C.dP,m,m,C.aq),m,m,m,C.aO,m)],g))}w.push(C.aA)
 for(g=e.length,p=0;p<e.length;e.length===g||(0,A.k)(e),++p)w.push(new B.cnO(n,e[p],k,j,d,l).$0())
 C.b.t(x,w)}return A.eR(f,new A.bX(C.c0,m,m,new A.dR(D.Qg,A.hB(x,m,m,C.fp,m,!1),m),m),C.cP,m)}}
-var z=a.updateTypes(["G(m9)","e(e,m9)","aq<~>()","N5(a1)"])
+var z=a.updateTypes(["G(m9)","e(e,m9)","aq<~>()","N6(a1)"])
 B.ca0.prototype={
 $0(){return this.a.w=!0},
 $S:0}
@@ -482,7 +482,7 @@ $0(){A.ap(this.b,!1).bE(A.bZ(new B.ca7(this.a),null,y.H))
 return null},
 $S:0}
 B.ca7.prototype={
-$1(d){return new B.N5(this.a.a,null)},
+$1(d){return new B.N6(this.a.a,null)},
 $S:z+3}
 B.ca9.prototype={
 $0(){var x=this.a
@@ -665,7 +665,7 @@ m=p.c
 l=v==null?j:v.aG(r)
 t.push(A.fl(!1,j,!0,new A.am(I.rk,A.o(o+" "+n+": "+m,j,j,2,C.Q,j,j,l,j,j,j),j),j,!0,j,j,j,j,j,j,j,j,j,j,new B.cnx(q,p),j,j,j,j,j,j,j))}C.b.t(w,t)}w.push(C.au)
 v=k.f
-w.push(A.b0(C.v,A.a([A.f8(D.aTo,j,D.lIG,new B.cny(i,v,h),j,C.U),A.f8(D.aRZ,j,D.lG6,new B.cnz(i,v,h),j,C.U),A.f8(D.aR2,j,D.lGc,new B.cnA(i,v,h),j,C.U)],x),C.G,j,4,6,j))
+w.push(A.b0(C.v,A.a([A.f8(D.aTp,j,D.lII,new B.cny(i,v,h),j,C.U),A.f8(D.aS_,j,D.lG8,new B.cnz(i,v,h),j,C.U),A.f8(D.aR3,j,D.lGe,new B.cnA(i,v,h),j,C.U)],x),C.G,j,4,6,j))
 return A.eC(new A.am(C.cx,A.an(w,C.y,j,C.m,C.o,0),j),j,j,j,j,C.h1,j)},
 $S:2273}
 B.cnx.prototype={
@@ -679,101 +679,101 @@ x=u.d
 x=x.length!==0?A.a([x],y.s):C.e
 w=u.e
 if(w.length===0)w=v
-return A.DC(x,v,u.a,v,v,w,v,t,v,v)},
+return A.DD(x,v,u.a,v,v,w,v,t,v,v)},
 $S:115}
 B.cny.prototype={
 $0(){return this.a.aes(this.b,this.c,E.Ub)},
 $S:0}
 B.cnz.prototype={
-$0(){return this.a.aes(this.b,this.c,D.aP_)},
+$0(){return this.a.aes(this.b,this.c,D.aP0)},
 $S:0}
 B.cnA.prototype={
-$0(){return this.a.aes(this.b,this.c,D.aP0)},
+$0(){return this.a.aes(this.b,this.c,D.aP1)},
 $S:0};(function installTearOffs(){var x=a._instance_0u
 x(B.ae9.prototype,"gbzY","a_v",2)})();(function inheritance(){var x=a.inheritMany
-x(A.as,[B.qO,B.N5])
+x(A.as,[B.qO,B.N6])
 x(A.aB,[B.ae9,B.aMn])
 x(A.l7,[B.ca0,B.ca3,B.c9V,B.c9Z,B.ca_,B.c9S,B.c9U,B.ca8,B.ca9,B.ca6,B.caa,B.caj,B.cak,B.ca5,B.cal,B.cam,B.can,B.cao,B.cap,B.caq,B.cab,B.cac,B.cad,B.cae,B.caf,B.ca4,B.cag,B.cah,B.cai,B.cns,B.cnt,B.cnu,B.cnv,B.cnr,B.cnG,B.cnH,B.cnF,B.cnE,B.cnD,B.cnC,B.cnB,B.cnN,B.cnO,B.cnx,B.cny,B.cnz,B.cnA])
-x(A.iC,[B.ca1,B.c9W,B.c9X,B.c9T,B.ca7,B.cnI,B.cnJ,B.cnK,B.cnL,B.cnM,B.cnw])
+x(A.iD,[B.ca1,B.c9W,B.c9X,B.c9T,B.ca7,B.cnI,B.cnJ,B.cnK,B.cnL,B.cnM,B.cnw])
 x(A.l8,[B.ca2,B.c9Y])})()
-A.t4(b.typeUniverse,JSON.parse('{"qO":{"as":[],"L":[]},"ae9":{"aB":["qO"]},"N5":{"as":[],"L":[]},"aMn":{"aB":["N5"]}}'))
+A.t4(b.typeUniverse,JSON.parse('{"qO":{"as":[],"L":[]},"ae9":{"aB":["qO"]},"N6":{"as":[],"L":[]},"aMn":{"aB":["N6"]}}'))
 var y=(function rtii(){var x=A.aj
-return{V:x("N6"),v:x("z<of>"),A:x("z<b4>"),j:x("z<aw>"),L:x("z<+(b,b)>"),J:x("z<m9>"),s:x("z<b>"),p:x("z<L>"),x:x("v<b4>"),d:x("of"),N:x("rG"),R:x("b"),O:x("ak<b>"),S:x("e"),X:x("a0?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{V:x("N7"),v:x("z<of>"),A:x("z<b4>"),j:x("z<aw>"),L:x("z<+(b,b)>"),J:x("z<m9>"),s:x("z<b>"),p:x("z<L>"),x:x("v<b4>"),d:x("of"),N:x("rG"),R:x("b"),O:x("ak<b>"),S:x("e"),X:x("a0?"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.Qg=new A.bo(0,880,0,1/0)
 D.Qh=new A.bo(0,920,0,1/0)
 D.Sx=new A.oZ(20,null,null,null,null,null,null)
-D.aP_=new F.N6(1,"deferred")
-D.aP0=new F.N6(2,"rejected")
+D.aP0=new F.N7(1,"deferred")
+D.aP1=new F.N7(2,"rejected")
 D.Um=new A.b_(58289,"MaterialIcons",!1)
 D.GI=new A.b_(984457,"MaterialIcons",!1)
-D.aR2=new A.aS(C.ou,15,null,null,null)
-D.aQq=new A.b_(61355,"MaterialIcons",!1)
-D.aRk=new A.aS(D.aQq,null,null,null,null)
-D.aRn=new A.aS(C.rE,14,null,null,null)
-D.aRy=new A.aS(C.Un,15,null,null,null)
+D.aR3=new A.aS(C.ou,15,null,null,null)
+D.aQr=new A.b_(61355,"MaterialIcons",!1)
+D.aRl=new A.aS(D.aQr,null,null,null,null)
+D.aRo=new A.aS(C.rE,14,null,null,null)
+D.aRz=new A.aS(C.Un,15,null,null,null)
 D.UA=new A.b_(61318,"MaterialIcons",!1)
-D.aRD=new A.aS(D.UA,null,null,null,null)
-D.aRN=new A.aS(D.Um,15,null,null,null)
-D.aRR=new A.aS(C.xA,null,null,null,null)
-D.aPT=new A.b_(58710,"MaterialIcons",!1)
-D.aRZ=new A.aS(D.aPT,15,null,null,null)
+D.aRE=new A.aS(D.UA,null,null,null,null)
+D.aRO=new A.aS(D.Um,15,null,null,null)
+D.aRS=new A.aS(C.xA,null,null,null,null)
+D.aPU=new A.b_(58710,"MaterialIcons",!1)
+D.aS_=new A.aS(D.aPU,15,null,null,null)
 D.GQ=new A.aS(D.GI,null,null,null,null)
-D.aQe=new A.b_(61149,"MaterialIcons",!1)
-D.aSn=new A.aS(D.aQe,16,null,null,null)
-D.aSx=new A.aS(C.xJ,14,null,null,null)
-D.aSO=new A.aS(C.Ul,16,null,null,null)
-D.aSQ=new A.aS(C.Gr,16,null,null,null)
+D.aQf=new A.b_(61149,"MaterialIcons",!1)
+D.aSo=new A.aS(D.aQf,16,null,null,null)
+D.aSy=new A.aS(C.xJ,14,null,null,null)
+D.aSP=new A.aS(C.Ul,16,null,null,null)
+D.aSR=new A.aS(C.Gr,16,null,null,null)
 D.GV=new A.aS(C.oC,null,null,null,null)
-D.aSW=new A.aS(C.ox,18,null,null,null)
-D.aQx=new A.b_(61748,"MaterialIcons",!1)
-D.aT5=new A.aS(D.aQx,16,null,null,null)
-D.aTo=new A.aS(C.hS,15,null,null,null)
+D.aSX=new A.aS(C.ox,18,null,null,null)
+D.aQy=new A.b_(61748,"MaterialIcons",!1)
+D.aT6=new A.aS(D.aQy,16,null,null,null)
+D.aTp=new A.aS(C.hS,15,null,null,null)
 D.Up=new A.b_(58574,"MaterialIcons",!1)
-D.aTs=new A.aS(D.Up,16,null,null,null)
-D.aTu=new A.aS(D.GI,15,null,null,null)
-D.aUb=new A.hq(null,null,null,"Cell prose, command, or private note",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,!0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,C.i7,!0,null,null,null,null,null)
-D.aUw=new A.hq(null,null,null,"New cell title (optional)",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,!0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.bQX=x([0.05,0.1],A.aj("z<O>"))
-D.cDD=x([],y.J)
-D.aQV=new A.b_(984701,"MaterialIcons",!1)
-D.fl4=new A.dc('Tap a quick recipe chip above or type a command (try "texts" or "help").',D.aQV,null)
-D.fl5=new A.dc("Install at least one additional text to use as an explicit reference corpus.",C.aZ,null)
-D.flO=new F.of("c-1",E.n4,"Research Question","Document your corpus scope, inclusion/exclusion rules, and findings.","","","","","",C.bQ,"","",!1,null,C.b5)
-D.hFF=new A.f("Help","help")
-D.hHN=new A.f("Installed texts","texts")
-D.hMw=new A.f("Unattributed reuse","$r = reuse all mode=hybrid feature=char unattributed=yes limit=20\n$r | count by=tier")
-D.lCj=new A.aF(!0,null,null,"monospace",null,null,12,C.bK,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.ar6=new A.aF(!0,null,null,"monospace",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.lFJ=new A.b7("Shifts",null,null,null,null,null,null,null,null,null,null,null)
-D.lFZ=new A.b7("Constructions",null,null,null,null,null,null,null,null,null,null,null)
-D.lG6=new A.b7("Defer",null,null,null,null,null,null,null,null,null,null,null)
-D.lGc=new A.b7("Reject",null,null,null,null,null,null,null,null,null,null,null)
-D.lGt=new A.b7("Add Narrative",null,null,null,null,null,null,null,null,null,null,null)
-D.lGB=new A.b7("Research hypotheses",null,null,null,null,null,null,C.Q,null,null,null,null)
-D.lGH=new A.b7("Add Private Note",null,null,null,null,null,null,null,null,null,null,null)
-D.lH_=new A.b7("Copy Public Markdown",null,null,null,null,null,null,null,null,null,null,null)
-D.lHJ=new A.b7("Copy Public Bundle",null,null,null,null,null,null,null,null,null,null,null)
-D.lHY=new A.b7("Copy .folio Script",null,null,null,null,null,null,null,null,null,null,null)
-D.lI6=new A.b7("Add Command",null,null,null,null,null,null,null,null,null,null,null)
-D.lIr=new A.b7("Replay All",null,null,null,null,null,null,null,null,null,null,null)
-D.lIt=new A.b7("Clear editor",null,null,null,null,null,null,null,null,null,null,null)
-D.lIy=new A.b7("Allusions",null,null,null,null,null,null,null,null,null,null,null)
-D.lIG=new A.b7("Confirm",null,null,null,null,null,null,null,null,null,null,null)
-D.lMk=new A.ak("notebook-add-command-btn",y.O)
-D.lMl=new A.ak("hypotheses-review-banner",y.O)
-D.lMu=new A.ak("console-notebook-view",y.O)
-D.lMC=new A.ak("notebook-export-folio-btn",y.O)
-D.lMN=new A.ak("export-methods-appendix",y.O)
-D.lMZ=new A.ak("hypotheses-copy-md-btn",y.O)
-D.lNe=new A.ak("notebook-export-bundle-btn",y.O)
-D.lNh=new A.ak("console-hypotheses-btn",y.O)
-D.lNo=new A.ak("notebook-replay-btn",y.O)
-D.lNx=new A.ak("notebook-cell-body",y.O)
-D.lNE=new A.ak("notebook-add-private-btn",y.O)
-D.lNH=new A.ak("hypotheses-copy-csv-btn",y.O)
-D.lNM=new A.ak("hypotheses-scan-btn",y.O)
-D.lO3=new A.ak("console-notebook-toggle",y.O)
-D.lOp=new A.ak("notebook-cell-title",y.O)
-D.lOQ=new A.ak("notebook-add-narrative-btn",y.O)
-D.lP4=new A.ak("notebook-export-md-btn",y.O)})()};
-(a=>{a["G3ptgFKzGZDgGzaO/z79r7P/cus="]=a.current})($__dart_deferred_initializers__);
+D.aTt=new A.aS(D.Up,16,null,null,null)
+D.aTv=new A.aS(D.GI,15,null,null,null)
+D.aUc=new A.hq(null,null,null,"Cell prose, command, or private note",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,!0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,C.i7,!0,null,null,null,null,null)
+D.aUx=new A.hq(null,null,null,"New cell title (optional)",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,!0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.bQY=x([0.05,0.1],A.aj("z<O>"))
+D.cDE=x([],y.J)
+D.aQW=new A.b_(984701,"MaterialIcons",!1)
+D.fl5=new A.dc('Tap a quick recipe chip above or type a command (try "texts" or "help").',D.aQW,null)
+D.fl6=new A.dc("Install at least one additional text to use as an explicit reference corpus.",C.aZ,null)
+D.flP=new F.of("c-1",E.n4,"Research Question","Document your corpus scope, inclusion/exclusion rules, and findings.","","","","","",C.bQ,"","",!1,null,C.b5)
+D.hFH=new A.f("Help","help")
+D.hHP=new A.f("Installed texts","texts")
+D.hMy=new A.f("Unattributed reuse","$r = reuse all mode=hybrid feature=char unattributed=yes limit=20\n$r | count by=tier")
+D.lCl=new A.aF(!0,null,null,"monospace",null,null,12,C.bK,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.ar7=new A.aF(!0,null,null,"monospace",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.lFL=new A.b7("Shifts",null,null,null,null,null,null,null,null,null,null,null)
+D.lG0=new A.b7("Constructions",null,null,null,null,null,null,null,null,null,null,null)
+D.lG8=new A.b7("Defer",null,null,null,null,null,null,null,null,null,null,null)
+D.lGe=new A.b7("Reject",null,null,null,null,null,null,null,null,null,null,null)
+D.lGv=new A.b7("Add Narrative",null,null,null,null,null,null,null,null,null,null,null)
+D.lGD=new A.b7("Research hypotheses",null,null,null,null,null,null,C.Q,null,null,null,null)
+D.lGJ=new A.b7("Add Private Note",null,null,null,null,null,null,null,null,null,null,null)
+D.lH1=new A.b7("Copy Public Markdown",null,null,null,null,null,null,null,null,null,null,null)
+D.lHL=new A.b7("Copy Public Bundle",null,null,null,null,null,null,null,null,null,null,null)
+D.lI_=new A.b7("Copy .folio Script",null,null,null,null,null,null,null,null,null,null,null)
+D.lI8=new A.b7("Add Command",null,null,null,null,null,null,null,null,null,null,null)
+D.lIt=new A.b7("Replay All",null,null,null,null,null,null,null,null,null,null,null)
+D.lIv=new A.b7("Clear editor",null,null,null,null,null,null,null,null,null,null,null)
+D.lIA=new A.b7("Allusions",null,null,null,null,null,null,null,null,null,null,null)
+D.lII=new A.b7("Confirm",null,null,null,null,null,null,null,null,null,null,null)
+D.lMm=new A.ak("notebook-add-command-btn",y.O)
+D.lMn=new A.ak("hypotheses-review-banner",y.O)
+D.lMw=new A.ak("console-notebook-view",y.O)
+D.lME=new A.ak("notebook-export-folio-btn",y.O)
+D.lMP=new A.ak("export-methods-appendix",y.O)
+D.lN0=new A.ak("hypotheses-copy-md-btn",y.O)
+D.lNg=new A.ak("notebook-export-bundle-btn",y.O)
+D.lNj=new A.ak("console-hypotheses-btn",y.O)
+D.lNq=new A.ak("notebook-replay-btn",y.O)
+D.lNz=new A.ak("notebook-cell-body",y.O)
+D.lNG=new A.ak("notebook-add-private-btn",y.O)
+D.lNJ=new A.ak("hypotheses-copy-csv-btn",y.O)
+D.lNO=new A.ak("hypotheses-scan-btn",y.O)
+D.lO5=new A.ak("console-notebook-toggle",y.O)
+D.lOr=new A.ak("notebook-cell-title",y.O)
+D.lOS=new A.ak("notebook-add-narrative-btn",y.O)
+D.lP6=new A.ak("notebook-export-md-btn",y.O)})()};
+(a=>{a["+jIlyLoOOUF4DJuupQuDvFU5mhs="]=a.current})($__dart_deferred_initializers__);
