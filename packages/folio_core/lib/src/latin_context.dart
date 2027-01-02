@@ -1,8 +1,7 @@
-import 'package:crisp_language/classical.dart' as shared;
-
 import 'fold.dart';
 import 'latin_acrostic.dart';
 import 'latin_case_model.g.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as latin_tables;
 import 'latin_verbs.dart';
 import 'pack.dart';
 import 'universal.dart';
@@ -55,9 +54,7 @@ bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
       return noun.pos == 'noun' && features.contains(grammaticalCase) && features.contains(number);
     });
     if (matching.isEmpty) continue;
-    shared.Reading adapt(LatinReading r) =>
-        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos);
-    final value = shared.agreementGender(adapt(reading), matching.map(adapt));
+    final value = latin_tables.sharedAgreementGender(reading, matching);
     if (value == null || hint != null) return null;
     hint = (gender: 'Gender=$value', noun: n);
   }
@@ -107,14 +104,12 @@ List<LatinReading> latinReadingsAt(
   }
   target ??= latinGovernedCase(before);
   if (target == null && (first.pos == 'adj' || first.features.contains('VerbForm=Part'))) {
-    shared.Reading adapt(LatinReading r) =>
-        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos);
-    final match = shared.latinModifierAgreement(prior.map(adapt).toList(), [
+    final match = latin_tables.sharedLatinModifierAgreement(prior, [
       for (final n in [token - 1, token + 1])
         if (n >= pack.start(p) &&
             n < pack.end(p) &&
             after.value(n < token ? n : token).trim().isEmpty)
-          latinStudyReadings(words.value(n)).map(adapt),
+          latinStudyReadings(words.value(n)),
     ]);
     if (match != null && match > 0) {
       return [prior[match], ...prior.take(match), ...prior.skip(match + 1)];
@@ -138,7 +133,7 @@ List<LatinReading> latinReadingsAt(
   return [...prior.where(matches), ...prior.where((r) => !matches(r))];
 }
 
-String? latinGovernedCase(String word) => shared.governedLatinCase(word);
+String? latinGovernedCase(String word) => latin_tables.sharedGovernedLatinCase(word);
 
 /// Preserve established edition ranking until there is corpus parity.
 List<LatinReading> latinStudyReadingsAt(Pack pack, int token) {
@@ -154,17 +149,14 @@ List<LatinReading> latinStudyReadings(String word) {
 /// Additional possibilities for word study. Do not feed gender alternatives
 /// back into ranking, dictionary lookup, or a user's saved choice.
 Map<LatinReading, List<String>> latinStudyGenders(String word, List<LatinReading> readings) {
-  late final forms = shared.lookupLatin(word);
+  late final forms = latin_tables.sharedLookupLatin(word);
   final result = <LatinReading, List<String>>{};
   for (final r in readings) {
     if (!r.features.contains('Case=') ||
         (r.features.contains('Gender=') && !r.features.contains('Gender=Com'))) {
       continue;
     }
-    final options = shared.latinGenderOptions(
-      shared.Reading(lemma: r.lemma, pos: r.pos, features: r.features, form: r.form),
-      forms,
-    );
+    final options = latin_tables.sharedLatinGenderOptions(r, forms);
     if (options.length > 1) result[r] = options;
   }
   return result;
@@ -215,10 +207,7 @@ String latinWithGender(LatinReading r, String gender) => [
   'Gender=$gender',
 ].join('|');
 
-List<LatinReading> _sharedForms(String word) => [
-  for (final r in shared.lookupLatin(word))
-    (lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
-];
+List<LatinReading> _sharedForms(String word) => latin_tables.sharedLookupLatin(word);
 
 List<LatinReading> _localReadings(Pack pack, int token) {
   final readings = _phraseReadings(pack, token);

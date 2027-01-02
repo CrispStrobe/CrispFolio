@@ -1,5 +1,13 @@
 import 'package:folio_core/folio_core.dart'
-    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings, matchesLexiconPos, PackInfo;
+    show
+        ensureLatinMorphologyLoaded,
+        isArabicWord,
+        LatinHint,
+        latinMorphologyLoaded,
+        latinWordHints,
+        latinStudyReadings,
+        matchesLexiconPos,
+        PackInfo;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -119,6 +127,15 @@ class _LookupPageState extends State<LookupPage> {
         _searchResult = answer;
       });
       return;
+    }
+    if (!latinMorphologyLoaded &&
+        !_isOnline &&
+        _mode == _LocalLookupMode.entry &&
+        _local.isEmpty &&
+        !isArabicWord(word)) {
+      ensureLatinMorphologyLoaded().then((_) {
+        if (mounted) setState(() {});
+      }).ignore();
     }
     final answer = _isOnline
         ? runCommand(shelf, 'woerterbuch', {'word': word, 'dictionary': _dictionary})

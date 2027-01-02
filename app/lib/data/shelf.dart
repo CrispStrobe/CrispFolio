@@ -416,11 +416,25 @@ class Shelf extends ChangeNotifier
   /// User-authored multilingual philosophical concepts persisted locally (`SCH-03`).
   final List<TermConcept> customTerms = [];
   TerminologyConcordance? _terminology;
+  bool _terminologyHasBuiltins = false;
 
   /// Active terminology concordance combining built-in and custom concepts.
-  TerminologyConcordance get terminology => _terminology ??= TerminologyConcordance(
-    concepts: [...pilotPhilosophicalTerms, ...customTerms],
-  );
+  TerminologyConcordance get terminology {
+    if (_terminology == null || (!_terminologyHasBuiltins && terminologyLoaded)) {
+      _terminologyHasBuiltins = terminologyLoaded;
+      _terminology = TerminologyConcordance(concepts: [...pilotPhilosophicalTerms, ...customTerms]);
+    }
+    return _terminology!;
+  }
+
+  /// Ensures the deferred built-in terminology registry is loaded on web and
+  /// notifies listeners once available.
+  Future<void> ensureTerminologyReady() async {
+    if (terminologyLoaded) return;
+    await ensureTerminologyLoaded();
+    _terminology = null;
+    notifyListeners();
+  }
 
   Future<void> _saveTerminology() => _save('terminology.json', {
     'reviews': {for (final e in terminologyReviews.entries) e.key: e.value.name},
@@ -2169,6 +2183,13 @@ class Shelf extends ChangeNotifier
     bool current() => identical(_opening[id], own);
     own = () async {
       try {
+        final info = packById(id);
+        if (!latinMorphologyLoaded && info != null && info.language.split('-').first == 'la') {
+          await ensureLatinMorphologyLoaded();
+        }
+        if (!chabadNotesLoaded && isChabadNotePack(id)) {
+          await ensureChabadNotesLoaded();
+        }
         final pack = await _readPack(id);
         if (current()) _keep(id, pack, pack.byteLength);
         return pack;
@@ -2211,6 +2232,13 @@ class Shelf extends ChangeNotifier
     bool current() => identical(_reading[id], own);
     own = () async {
       try {
+        final info = packById(id);
+        if (!latinMorphologyLoaded && info != null && info.language.split('-').first == 'la') {
+          await ensureLatinMorphologyLoaded();
+        }
+        if (!chabadNotesLoaded && isChabadNotePack(id)) {
+          await ensureChabadNotesLoaded();
+        }
         final pack = await _readPack(id);
         if (current()) _lately[id] = WeakReference(pack);
         return pack;

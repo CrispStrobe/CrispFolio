@@ -133,6 +133,11 @@ class _TerminologyPageState extends State<TerminologyPage> {
       _indexing = true;
       _indexWorkId = widget.initialWorkId;
     }
+    if (widget.concordance == null && !terminologyLoaded) {
+      ensureTerminologyLoaded().then((_) {
+        if (mounted) setState(() {});
+      }).ignore();
+    }
   }
 
   @override

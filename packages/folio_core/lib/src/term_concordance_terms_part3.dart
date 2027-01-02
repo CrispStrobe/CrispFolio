@@ -1,7 +1,7 @@
-part of 'term_concordance.dart';
+import 'term_concordance.dart' show TermConcept, TermExpression;
 
 /// Extended philosophical terminology concepts (concepts 381+ of `SCH-03`).
-const List<TermConcept> _pilotPhilosophicalTermsPart3 = [
+const List<TermConcept> pilotPhilosophicalTermsPart3 = [
   TermConcept(
     id: 'spark-of-the-soul-seelenfunklein',
     label: 'Spark of the Soul (Scintilla Animae)',

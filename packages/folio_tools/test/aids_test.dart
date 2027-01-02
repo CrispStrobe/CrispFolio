@@ -32,7 +32,7 @@ void main() {
     expect(droppedVowel('grc', 'δ', ' '), '');
   });
 
-  test('each language is offered what fits it', () {
+  test('each language is offered what fits it', () async {
     List<String> ids(PackInfo text, AidKind kind, [List<String> readers = const ['de', 'en']]) => [
       for (final a in aidsFor(text, readers: readers))
         if (a.kind == kind) a.id,
@@ -140,6 +140,7 @@ void main() {
       attribution: 'A',
       source: 's',
     );
+    await commentariesFor(tractate('berakhot'));
     expect(ids(tractate('berakhot'), AidKind.commentary), [
       'talmud-commentaries.rashi.berakhot',
       'talmud-commentaries.tosafot.berakhot',

@@ -1,6 +1,5 @@
 import 'fold.dart';
-
-part 'latin_names.g.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as latin_tables;
 
 typedef LatinNameReading = ({String lemma, String form, String features, String pos});
 
@@ -30,12 +29,37 @@ class LatinNameEntry {
 
 typedef LatinNameSource = ({String title, String licence});
 
-final _nameForms = _indexForms();
-final _nameLemmas = _indexLemmas();
+const latinNameSources = <String, LatinNameSource>{
+  'biblical-review': (
+    title: 'Reviewed CrispFolio Vulgate name readings and original glosses',
+    licence: 'AGPL-3.0-only',
+  ),
+  'classical-review': (
+    title: 'Reviewed CrispFolio classical name readings and original glosses',
+    licence: 'AGPL-3.0-only',
+  ),
+  'georges': (
+    title: 'Georges Latin–German dictionary (1913/1918), article identifiers only',
+    licence: 'Public domain',
+  ),
+};
+
+Map<String, List<LatinNameReading>>? _nameFormsCache;
+Map<String, List<LatinNameEntry>>? _nameLemmasCache;
+
+Map<String, List<LatinNameReading>> get _nameForms {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _nameFormsCache ??= _indexForms();
+}
+
+Map<String, List<LatinNameEntry>> get _nameLemmas {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _nameLemmasCache ??= _indexLemmas();
+}
 
 Map<String, List<LatinNameReading>> _indexForms() {
   final index = <String, List<LatinNameReading>>{};
-  for (final (form, lemma, features) in _forms) {
+  for (final (form, lemma, features) in latin_tables.latinNameFormsData) {
     (index[fold(form, 'la')] ??= []).add((
       form: form,
       lemma: lemma,
@@ -47,11 +71,12 @@ Map<String, List<LatinNameReading>> _indexForms() {
 }
 
 Map<String, List<LatinNameEntry>> _indexLemmas() {
+  final entriesData = latin_tables.latinNameEntriesData;
   final index = <String, List<LatinNameEntry>>{};
-  for (final entry in _entries) {
+  for (final entry in entriesData) {
     (index[fold(entry.lemma, 'la')] ??= []).add(entry);
   }
-  for (final entry in _entries) {
+  for (final entry in entriesData) {
     for (final alias in entry.aliases) {
       final entries = index[fold(alias, 'la')] ??= [];
       if (!entries.contains(entry)) entries.add(entry);

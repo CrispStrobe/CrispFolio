@@ -1,6 +1,8 @@
 import base64
 import hashlib
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -218,3 +220,63 @@ class StartupTest(unittest.TestCase):
         self.assertNotIn("./main.dart.part.1.wasm", urls)
         self.assertFalse(any(u.startswith("./sources/") for u in urls))
         self.assertFalse(any(u.startswith("./ocr-codecs/") for u in urls))
+
+    def test_service_worker_precaches_only_the_active_browser_runtime(self):
+        template = Path(__file__).resolve().parents[1] / "app/web/sw.js"
+        source = template.read_text(encoding="utf-8")
+        self.assertIn("selectPrecacheUrls", source)
+        self.assertIn("supportsWasmGc", source)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        urls = [
+            "./",
+            "./index.html",
+            "./main.dart.wasm",
+            "./main.dart.mjs",
+            "./main.dart.js",
+            "./worker_bootstrap.js",
+            "./worker.wasm",
+            "./worker.mjs",
+            "./worker.support.js",
+            "./worker.js",
+            "./canvaskit/skwasm.js",
+            "./canvaskit/skwasm.wasm",
+            "./canvaskit/canvaskit.js",
+            "./canvaskit/canvaskit.wasm",
+        ]
+        # Extract selectPrecacheUrls from sw.js and evaluate it directly.
+        start = source.index("function selectPrecacheUrls(")
+        end = source.index("\nlet cachePromise;", start)
+        script = (
+            source[start:end]
+            + f"\nconst urls = {json.dumps(urls)};\n"
+            + "console.log(JSON.stringify({\n"
+            + "  wasm: selectPrecacheUrls(urls, true),\n"
+            + "  js: selectPrecacheUrls(urls, false),\n"
+            + "  jsOnlySite: selectPrecacheUrls(['./', './main.dart.js', './worker.js'], true),\n"
+            + "}));\n"
+        )
+        out = subprocess.check_output([node, "-e", script], text=True)
+        result = json.loads(out)
+        self.assertIn("./main.dart.wasm", result["wasm"])
+        self.assertIn("./main.dart.mjs", result["wasm"])
+        self.assertIn("./worker.wasm", result["wasm"])
+        self.assertIn("./worker.mjs", result["wasm"])
+        self.assertNotIn("./main.dart.js", result["wasm"])
+        self.assertNotIn("./worker.js", result["wasm"])
+        self.assertIn("./canvaskit/skwasm.wasm", result["wasm"])
+        self.assertIn("./canvaskit/canvaskit.wasm", result["wasm"])
+
+        self.assertIn("./main.dart.js", result["js"])
+        self.assertIn("./worker.js", result["js"])
+        self.assertNotIn("./main.dart.wasm", result["js"])
+        self.assertNotIn("./main.dart.mjs", result["js"])
+        self.assertNotIn("./worker.wasm", result["js"])
+        self.assertNotIn("./worker.mjs", result["js"])
+        self.assertNotIn("./worker.support.js", result["js"])
+        self.assertNotIn("./canvaskit/skwasm.js", result["js"])
+        self.assertNotIn("./canvaskit/skwasm.wasm", result["js"])
+        self.assertIn("./canvaskit/canvaskit.wasm", result["js"])
+
+        self.assertEqual(result["jsOnlySite"], ["./", "./main.dart.js", "./worker.js"])

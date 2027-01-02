@@ -1,16 +1,18 @@
-import 'package:crisp_language/classical.dart' show latinSpellingVariants;
-
 import 'fold.dart';
-import 'latin_analogy.g.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as latin_tables;
 import 'latin_verbs.dart';
-import 'latin_verbs.g.dart' show latinLabels;
 
-final _patterns = _indexPatterns();
+Map<String, List<(String, String, String, int)>>? _patternsCache;
+
+Map<String, List<(String, String, String, int)>> get _patterns {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _patternsCache ??= _indexPatterns();
+}
 
 Map<String, List<(String, String, String, int)>> _indexPatterns() {
-  final labels = latinLabels.trim().split('\n');
+  final labels = latin_tables.latinLabelsData.trim().split('\n');
   final patterns = <String, List<(String, String, String, int)>>{};
-  for (final row in latinAnalogyRows.trim().split('\n')) {
+  for (final row in latin_tables.latinAnalogyRowsData.trim().split('\n')) {
     final fields = row.split(' ');
     final label = labels[int.parse(fields[2])].split(':');
     (patterns[fields[0]] ??= []).add((fields[1], label.first, label.last, int.parse(fields[3])));
@@ -34,7 +36,7 @@ List<LatinHypothesis> latinHypotheses(String word) {
   // A second attested lemma vetoes the spelling suggestion.
   final restored = <LatinHypothesis>{};
   final restoredLemmas = <String>{};
-  for (final variant in latinSpellingVariants(word)) {
+  for (final variant in latin_tables.sharedLatinSpellingVariants(word)) {
     for (final reading in latinReadings(variant)) {
       if (reading.pos == 'name') continue;
       restoredLemmas.add(fold(reading.lemma, 'la'));

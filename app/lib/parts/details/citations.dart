@@ -481,7 +481,16 @@ class _TopicLinks extends StatelessWidget {
   );
 }
 
-final _sharedTerminology = TerminologyConcordance();
+TerminologyConcordance? _sharedTerminologyCache;
+bool _sharedTerminologyHasBuiltins = false;
+
+TerminologyConcordance _sharedTerminology() {
+  if (_sharedTerminologyCache == null || (!_sharedTerminologyHasBuiltins && terminologyLoaded)) {
+    _sharedTerminologyHasBuiltins = terminologyLoaded;
+    _sharedTerminologyCache = TerminologyConcordance();
+  }
+  return _sharedTerminologyCache!;
+}
 
 String _crossLanguagePreview(TermConcept concept, String currentLanguage) {
   final cur = currentLanguage.toLowerCase().split(RegExp(r'[-_]')).first;
@@ -504,7 +513,18 @@ class _PhilosophicalTerms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology;
+    if (!terminologyLoaded) {
+      return FutureBuilder<void>(
+        future: ensureTerminologyLoaded(),
+        builder: (context, snapshot) =>
+            terminologyLoaded ? _buildHits(context) : const SizedBox.shrink(),
+      );
+    }
+    return _buildHits(context);
+  }
+
+  Widget _buildHits(BuildContext context) {
+    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology();
     final hits = concordance.conceptsInPassage(pack, passage);
     if (hits.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);

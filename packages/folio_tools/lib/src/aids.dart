@@ -135,6 +135,7 @@ List<Aid> aidsFor(
   List<String> readers = const ['de', 'en'],
   bool Function(LocalModel model)? canHold,
   CatalogueEntry? edition,
+  List<CatalogueEntry>? commentaries,
   Set<AidKind>? kinds,
 }) {
   bool want(AidKind kind) => kinds == null || kinds.contains(kind);
@@ -237,7 +238,7 @@ List<Aid> aidsFor(
         }
       }
     }
-    for (final entry in commentariesOn(text)) {
+    for (final entry in commentaries ?? commentariesOn(text)) {
       final i = entry.info();
       if (i.licence.availableInCorpus(forStore: storeBuild)) {
         out.add(Aid._(AidKind.commentary, entry: entry, info: i));

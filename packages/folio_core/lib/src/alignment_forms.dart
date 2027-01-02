@@ -1,5 +1,5 @@
-import 'package:crisp_language/classical.dart' show lookupLatin;
 import 'fold.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as latin_tables;
 import 'pack.dart';
 
 /// Experimental keys for lexical alignment, separate from edition annotations.
@@ -18,7 +18,7 @@ Map<String, String> alignmentForms(Pack pack) {
 Map<String, String> latinAlignmentForms(Iterable<String> forms) {
   final known = <String, String>{};
   for (final form in forms) {
-    final lemmas = {for (final r in lookupLatin(form)) fold(r.lemma, 'la')};
+    final lemmas = {for (final r in latin_tables.sharedLookupLatin(form)) fold(r.lemma, 'la')};
     if (lemmas.length == 1 && lemmas.single.isNotEmpty) known[form] = lemmas.single;
   }
   return known;

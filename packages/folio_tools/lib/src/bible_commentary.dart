@@ -16,8 +16,7 @@ bool hasBibleStudyEvidence(PackInfo a, PackInfo b) {
       source.references == 'plain' &&
       source.numbering == null &&
       _judaicaEditions[source.id]?.$2 == source.edition &&
-      (_noteVerses.containsKey(source.id) ||
-          _chabadNotes.values.any((pair) => pair.$1 == source.id));
+      (_noteVerses.containsKey(source.id) || _chabadNotePairs.values.contains(source.id));
 }
 
 final _studyCache = Expando<Expando<_StudyLinks>>();
@@ -31,10 +30,11 @@ _StudyLinks _studyLinks(Pack bible, Pack notes) {
 final _viaNotes = <String, Map<String, Set<String>>>{};
 
 Map<String, Set<String>> _fromNotes(String id) {
-  final table = _noteVerses[id], pair = _chabadNotes[id];
-  if (table == null || pair == null) return const {};
+  final table = _noteVerses[id];
+  final rows = chabad_data.chabadNotePayload(id);
+  if (table == null || rows == null) return const {};
   return _viaNotes.putIfAbsent(id, () {
-    final index = _noteIndices[id] ??= _NoteIndex(pair.$2);
+    final index = _noteIndices[id] ??= _NoteIndex(rows);
     final out = <String, Set<String>>{};
     for (final line in table.split('\n')) {
       final [note, verse] = line.split('|');

@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:crisp_language/classical.dart' as shared;
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CorpusText,
         Work,
+        commentariesFor,
         noteSourceOf,
         collections,
         corpusTexts,
@@ -234,6 +234,19 @@ const _markModelParam = Param(
       'Use marks-tashkeel for experimental Arabic vowel signs without confidence estimates.',
   fallback: 'yes',
 );
+
+/// Commands invoked directly by the interactive reader UI. Keeping this list
+/// separate from [commands] lets web builds tree-shake CLI-only and DH
+/// workbench commands into deferred chunks.
+final List<Command> readerCommands = [
+  _defineCommand,
+  _lexiconSearchCommand,
+  _lexiconSensesCommand,
+  _notesCommand,
+  _quoteCommand,
+  _manuscriptsCommand,
+  _woerterbuchCommand,
+];
 
 final List<Command> commands = [
   ..._textCommands,

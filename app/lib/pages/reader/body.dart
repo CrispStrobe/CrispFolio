@@ -778,11 +778,10 @@ class _ReaderState extends State<_Reader> {
     );
     if (id == null || !mounted) return;
     if (id != _StateChoice.family) return _toggleBibleColumn(id);
-    await Navigator.push(
+    await pushDeferredPage<void>(
       context,
-      MaterialPageRoute<void>(
-        builder: (_) => FamilyPage(pack: _pack, onJump: _jump),
-      ),
+      load: family_page.loadLibrary,
+      builder: (_) => family_page.FamilyPage(pack: _pack, onJump: _jump),
     );
   }
 
@@ -1464,19 +1463,20 @@ class _ReaderState extends State<_Reader> {
     final messenger = ScaffoldMessenger.of(context);
     _buildingReading = true;
     try {
+      await latin_reading_lib.loadLibrary();
       final copies = <Pack>[];
-      if (duxPrints.containsKey(source.info.id)) {
-        for (final other in duxPrints.keys) {
+      if (latin_reading_lib.duxPrints.containsKey(source.info.id)) {
+        for (final other in latin_reading_lib.duxPrints.keys) {
           if (other != source.info.id && shelf.has(other)) {
             copies.add(await shelf.openTransient(other));
           }
         }
       }
       if (!mounted || !identical(source, _pack)) return;
-      final id = latinReadingId(source, copies: copies);
+      final id = latin_reading_lib.latinReadingId(source, copies: copies);
       if (!shelf.has(id)) {
         messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
-        final bytes = await compute(latinReadingWithCopies, [
+        final bytes = await compute(latin_reading_lib.latinReadingWithCopies, [
           source.bytes,
           for (final p in copies) p.bytes,
         ]);
@@ -1893,7 +1893,9 @@ class _ReaderState extends State<_Reader> {
           if (isQuran(_pack) && !languageInBar) (Icons.headphones, tr('Quran recitation'), recite),
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
-          if (_pack.passageCount > 0 && hasLatinLines(_pack))
+          if (_pack.passageCount > 0 &&
+              _pack.info.language == 'la' &&
+              _pack.annotations.any((a) => a.type == 'line' && a.data['region'] == 'MainZone'))
             (
               Icons.menu_book,
               tr('Open continuous OCR (local copy)'),

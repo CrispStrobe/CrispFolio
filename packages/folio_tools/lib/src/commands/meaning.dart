@@ -369,11 +369,17 @@ Future<Json> _aids(Library library, Json a) async {
   final models = library is ModelLibrary ? library.installedModels : const <String>{};
   final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
   final edition = await analysedEdition(info);
+  final commentaries = await commentariesFor(info);
   return {
     'text': id,
     'language': info.language,
     'aids': [
-      for (final aid in aidsFor(info, readers: readers, edition: edition))
+      for (final aid in aidsFor(
+        info,
+        readers: readers,
+        edition: edition,
+        commentaries: commentaries,
+      ))
         if (isOffered(aid, pack))
           {
             'kind': aid.kind.title,
