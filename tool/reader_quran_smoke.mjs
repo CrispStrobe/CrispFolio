@@ -1,0 +1,58 @@
+// Run with playwright-core and an existing Chromium against a published reader.
+// Fresh profile. Downloads Palmer and Pickthall from the public catalogue.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+
+const {chromium} = createRequire(import.meta.url)('playwright-core');
+const site = process.argv[2] ?? 'https://crispstrobe.github.io/CrispFolio/';
+const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+  args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
+});
+try {
+  const page = await browser.newPage({
+    locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 850},
+  });
+  page.setDefaultTimeout(45000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const enable = async () => {
+    await page.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
+    await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+  };
+  const tap = async (name, role = 'button') => {
+    await page.getByRole(role, {name}).first().click({force: true});
+    await page.waitForTimeout(800); // Allow Flutter's menu and layout animations to settle.
+  };
+  const enter = async value => {
+    await page.getByRole('alertdialog').getByRole('textbox').first().click({force: true});
+    await page.keyboard.insertText(value);
+  };
+  await page.goto(new URL('#/read/quran-en-palmer', site).href);
+  await enable();
+  await tap(/^Download and read$/);
+  await page.getByRole('button', {name: 'Details of 1.1', exact: true}).waitFor();
+  await page.reload();
+  await enable();
+  await tap(/^Suras$/);
+  await enter('٢');
+  await page.getByRole('button', {name: /Al-Faatiha/}).waitFor({state: 'hidden'});
+  await tap(/^Choose an ayah$/);
+  await tap(/^4$/);
+  await page.waitForURL(/quran-en-palmer\/2\.4$/);
+  await tap(/^Suras$/);
+  await enter('٢:٢٥٥');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/quran-en-palmer\/2\.255$/);
+  await tap(/Show another text beside this one/);
+  await tap(/Find editions/, 'menuitem');
+  await enter('Pickthall');
+  const rows = page.getByRole('alertdialog').getByRole('group').getByRole('button');
+  await rows.nth(1).waitFor({state: 'hidden'});
+  await tap(/^The Meaning of the Glorious Koran English/);
+  await page.waitForURL(/quran-en-palmer,pickthall\/2\.255$/);
+  assert.deepEqual(errors, []);
+  console.log('Surah filter, ayah grid, Arabic numerals and parallel editions passed', page.url());
+} finally {
+  await browser.close();
+}
