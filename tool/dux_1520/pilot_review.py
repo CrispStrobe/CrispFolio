@@ -80,6 +80,12 @@ def _line(node, draft, candidates):
         detail = f"{candidate['before']} → {candidate['after']}" if candidate['before'] else candidate['after']
         if target := candidate.get('targetRef'):
             detail += f' [{target}]'
+        if evidence := candidate.get('joinEvidence'):
+            rank = 'Priority review' if evidence['priority'] else 'Review'
+            reason = evidence['reason'].replace('-', ' ')
+            detail += f' {rank}. {reason.capitalize()}.'
+            if evidence.get('joinedPages') is not None:
+                detail += f" Joined form seen on {evidence['joinedPages']} out-of-panel pages."
         _element(node, 'note', f"Unreviewed pilot {candidate['kind']} proposal ({candidate['status']}). {detail}",
                  type=f"pilot-{candidate['kind']}", resp='#pilot')
 
@@ -115,7 +121,9 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
     header = _element(tei, 'teiHeader')
     file_desc = _element(header, 'fileDesc')
     title_stmt = _element(file_desc, 'titleStmt')
-    _element(title_stmt, 'title', 'Dux neutrorum (1520) · pilot review')
+    restored = any(line.get('restoredFrom') for page in pages for line in page['lines'])
+    title = 'Dux neutrorum (1520) · pilot review'
+    _element(title_stmt, 'title', title + (' · restored layout' if restored else ''))
     _element(title_stmt, 'author', 'Moses Maimonides')
     resp_stmt = _element(title_stmt, 'respStmt', **{f'{{{XML_NS}}}id': 'pilot'})
     _element(resp_stmt, 'resp', 'Unreviewed machine proposals')
@@ -169,13 +177,18 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
             references.add(reference)
             if not line['reading'].strip():
                 raise ValueError(f'Editable reading is empty at {witness_name} {reference}')
-            source_url = f'{reader}/{quote(reference)}'
+            restoration = line.get('restoredFrom')
+            source_url = witness['url'] if restoration else f'{reader}/{quote(reference)}'
             node = _element(body, 'ab', n=reference, source=source_url,
                             **{f'{{{XML_NS}}}id': f'{source_witness}-line-{reference}'})
             if i == 0:
                 _element(node, 'pb', n=folio, facs=f'#{surface_id}')
             candidates = _candidates(line, lines[i + 1] if i + 1 < len(lines) else None)
             _line(node, line['reading'], candidates)
+            if restoration:
+                note = _element(node, 'note', f"Image-reviewed body line restored from {restoration['sourceLine']}. ",
+                                type='pilot-layout-restoration')
+                _element(note, 'ref', 'Source facsimile', target=source_url)
             if line['diplomatic'] != line['reading'] or candidates:
                 _element(node, 'note', f"{witness_name} {reference} diplomatic reading: {line['diplomatic']}",
                          type='pilot-source')
@@ -183,11 +196,11 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
     return tei, ledger
 
 
-def build_continuous(pages, *, source_witness):
+def build_continuous(pages, *, source_witness, edition_id='maimonides-dux-1520-pilot-reading'):
     """Use the frozen baseline reflow while linking each fragment to its source."""
-    edition = 'maimonides-dux-1520-pilot-reading'
-    tei, _ = build_review(pages, edition_id=edition, source_witness=source_witness)
-    tei.find('./teiHeader/fileDesc/titleStmt/title').text = 'Dux neutrorum (1520) · continuous pilot reading'
+    tei, _ = build_review(pages, edition_id=edition_id, source_witness=source_witness)
+    title = tei.find('./teiHeader/fileDesc/titleStmt/title')
+    title.text = title.text.replace('pilot review', 'continuous pilot reading')
     body = tei.find('./text/body')
     markers = [child.find('pb') for child in body if child.find('pb') is not None]
     for child in list(body):
@@ -196,11 +209,12 @@ def build_continuous(pages, *, source_witness):
         paragraph = None
         previous = None
         for index, line in enumerate(page['lines']):
-            mode = line['v2Before']
+            mode = line.get('readingBefore', line['v2Before'])
             if mode not in ('b', 's', 'i', 'd', 'h'):
                 raise ValueError(f"Unknown v2 boundary at {line['sourceRef']}")
             ref = line['sourceRef']
-            source = f'{SOURCE_READER}{source_witness}/{quote(ref)}'
+            witness_url = page['witnesses'][source_witness]['url']
+            source = witness_url if line.get('restoredFrom') else f'{SOURCE_READER}{source_witness}/{quote(ref)}'
             if paragraph is None or mode == 'b':
                 paragraph = _element(body, 'ab', n=ref, source=source)
                 if index == 0:
@@ -222,6 +236,7 @@ def main(argv=None):
     parser.add_argument('--source-witness', choices=SOURCE_WITNESSES,
                         help='Source of sourceRef; defaults to sourceWitness in the JSON, then Bamberg')
     parser.add_argument('--continuous', action='store_true', help='Also export the continuous reading with the pinned v2 boundaries')
+    parser.add_argument('--reading-id', default='maimonides-dux-1520-pilot-reading', help='ID for the continuous draft')
     args = parser.parse_args(argv)
     data = json.loads(args.panel.read_text(encoding='utf-8'))
     panel = data if isinstance(data, dict) else {'pages': data}
@@ -230,8 +245,8 @@ def main(argv=None):
     args.outdir.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(tei).write(args.outdir / f'{args.id}.xml', encoding='utf-8', xml_declaration=True)
     if args.continuous:
-        continuous = build_continuous(panel['pages'], source_witness=ledger['sourceWitness'])
-        ET.ElementTree(continuous).write(args.outdir / 'maimonides-dux-1520-pilot-reading.xml',
+        continuous = build_continuous(panel['pages'], source_witness=ledger['sourceWitness'], edition_id=args.reading_id)
+        ET.ElementTree(continuous).write(args.outdir / f'{args.reading_id}.xml',
                                          encoding='utf-8', xml_declaration=True)
     (args.outdir / 'review.json').write_text(
         json.dumps(ledger, ensure_ascii=False, indent=2) + '\n', encoding='utf-8',

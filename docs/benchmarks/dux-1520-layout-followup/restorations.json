@@ -1,0 +1,26 @@
+{
+  "sourceWitness": "munich",
+  "splitSha256": "1c3a8191e69fe241ab0dff0e0f515362cbc4b5488887dc2745455aee09749b3e",
+  "lines": [
+    {
+      "group": "dux-1520-045",
+      "sourceLine": "bsb10140241-00047-002-running-head",
+      "imageSha256": "bfe1e52025590d6e84162d9991b153899d0e72189393de7ea2d973f521a369dd",
+      "beforeSourceRef": "47.1",
+      "expectedOcr": "ſunt abeo remouenda: non ꝙ attribuatur ei aliquid nõ additũ ſuper ſubſtantiã eius: vel ꝙ id",
+      "diplomatic": "ſunt ab eo remouenda:non ꝙ attribuatur ei aliquid nō additū ſuper ſubſtantiā eius: vel ꝙ id",
+      "followingBoundary": "s",
+      "reason": "The line is visible below the running title, aligned with the body column, and continues directly into the next line. The source layout assigned it outside MainZone."
+    },
+    {
+      "group": "dux-1520-225",
+      "sourceLine": "bsb10140241-00227-002-running-head",
+      "imageSha256": "0e536ee90c05b363f2c1290c658a427cfd664c6175415824b31825a96e886d9a",
+      "beforeSourceRef": "227.1",
+      "expectedOcr": "eſt qđ probat ea quæ recipimus ex lege, ex ipſis potētiis aialibus. Quicquid autem inueneris",
+      "diplomatic": "eſt qđ probat ea quæ recipimus ex lege,ex ipſis potētiis aīalibus.Quicquid autem inueneris",
+      "followingBoundary": "s",
+      "reason": "The line is visible below the running title, aligned with the body column, and continues directly into the next line. The source layout assigned it outside MainZone."
+    }
+  ]
+}

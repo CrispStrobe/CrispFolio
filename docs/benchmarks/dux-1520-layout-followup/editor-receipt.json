@@ -1,0 +1,19 @@
+{
+  "hfRevision": "36afc54b8bf13a230790481484ba275d5877db8b",
+  "reviewPassages": 644,
+  "continuousBlocks": 31,
+  "pageMarkers": 12,
+  "originalReferencesAndReadingsVerified": 642,
+  "browser": {
+    "deployment": "https://crispstrobe.github.io/CrispFolio/",
+    "restored": [
+      "47.0",
+      "227.0"
+    ],
+    "retained": [
+      "47.1",
+      "227.1"
+    ],
+    "freshBrowserProfile": true
+  }
+}

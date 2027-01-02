@@ -1,0 +1,878 @@
+{
+  "scansExamined": 246,
+  "sourceSha256": "009babd4b645a16bb178da49b7cee84a7d194e2d34fe8d4e5800e76d1a0baf70",
+  "counts": {
+    "body": 40,
+    "running-head": 9,
+    "chapter-heading": 1,
+    "numbered-list": 4
+  },
+  "candidates": [
+    {
+      "scan": 4,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00004/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00004-005-running-head",
+      "bbox": [
+        546,
+        216,
+        1392,
+        273
+      ],
+      "text": "Ecentiores hebręi Stephane præ ſul humaniſſime duos in",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "e5296f0e99eee08ab000644b5455baf13e45a067a873c2e22dd44e745bb0da0f",
+      "beforeSourceRef": "4.1"
+    },
+    {
+      "scan": 6,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00006/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00006-006-running-head",
+      "bbox": [
+        62,
+        155,
+        1375,
+        226
+      ],
+      "text": "\" ne ſ vel ambiguorum: & remanſit in magna ambiguitate & corde dubio:& ignorat, vtrum ſequa",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "8b595544e7bd60a505624f7913e66359519c7120ae87b1ffb5cd78ae68cac50b",
+      "beforeSourceRef": "6.1"
+    },
+    {
+      "scan": 12,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00012/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00012-000-running-head",
+      "bbox": [
+        206,
+        90,
+        1358,
+        176
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "af7b67b6226de243d303327c4400199c5dd6afd39c1bc02fd85eb8c2d7338228",
+      "beforeSourceRef": "12.1"
+    },
+    {
+      "scan": 17,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00017/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00017-002-running-head",
+      "bbox": [
+        167,
+        165,
+        1345,
+        206
+      ],
+      "text": "ſecundum ſubſtantiam neq alio modo. neq mutatur eius compoſitio ad aliud extra ſe: quia",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "596d265c8d57d949af0c52694ec359df51d5a4ee08c97725111461fc82d77e53",
+      "beforeSourceRef": "17.1"
+    },
+    {
+      "scan": 18,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00018/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00018-004-running-head",
+      "bbox": [
+        225,
+        196,
+        1392,
+        235
+      ],
+      "text": "neceſſario naturã rei de qua decifa eſt. Et ſecundũ hunc modum vltimũ Creator vocatur Pe",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "df332ca8eda3a7abaacb21ee25154ac28e9ad772f97be182742418ea666ae0b9",
+      "beforeSourceRef": "18.1"
+    },
+    {
+      "scan": 27,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00027/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00027-003-running-head",
+      "bbox": [
+        194,
+        159,
+        1516,
+        203
+      ],
+      "text": "ciunt in eis alia iuuamēta, in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit Nota de ne",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "6c03a659240da57f52019d07953de49049dfb2efc874070b728d2b64a567c26d",
+      "beforeSourceRef": "27.1"
+    },
+    {
+      "scan": 32,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00032/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00032-000-running-head",
+      "bbox": [
+        212,
+        103,
+        1384,
+        193
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "4e21ec140728b9dc18ef7bccf2df84b0fcdbdbad6f2086e935891dca9181a1e1",
+      "beforeSourceRef": "32.1"
+    },
+    {
+      "scan": 35,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00035/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00035-002-running-head",
+      "bbox": [
+        165,
+        162,
+        1342,
+        205
+      ],
+      "text": "ſunt creatę quas deus creauit: quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "c8fa42b9ed8709f0fb9d23dcb045a4b6e99825424ee3fdada1937d6588ddb943",
+      "beforeSourceRef": "35.1"
+    },
+    {
+      "scan": 36,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00036/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00036-001-running-head",
+      "bbox": [
+        231,
+        162,
+        1416,
+        204
+      ],
+      "text": "Nā alicubi exponit ſic, Vidit dominus, id eſt vidit. alicubi ſic, vidit dominus, id eſt reuelatũ eſt",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "6bac82eac52cd42b6eb617412a6807e617cf84decd8f1ea9ed610e52c369edea",
+      "beforeSourceRef": "36.1"
+    },
+    {
+      "scan": 37,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00037/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00037-002-running-head",
+      "bbox": [
+        183,
+        160,
+        1353,
+        204
+      ],
+      "text": "letur ſine alis: ſicut nec aſcēdit ambulare ſine pedibus: quia efſentia talium rerum non aſcendit",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "dfb518017e03648ba1afbabc9cc4ffa68c66d1ecbb8595e0492135930cbe782e",
+      "beforeSourceRef": "37.1"
+    },
+    {
+      "scan": 38,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00038/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00038-003-running-head",
+      "bbox": [
+        252,
+        147,
+        1430,
+        194
+      ],
+      "text": "quę manifeſta erant: & ad deſtruēdū illas vanas cogitatiōes, ſicut inuenimus Ariſtot. ꝙ probat",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "2754efce93aa059ab6a58e08cd5c341611a009929815cc4abbb7cb329711d59f",
+      "beforeSourceRef": "38.1"
+    },
+    {
+      "scan": 47,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00047/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00047-002-running-head",
+      "bbox": [
+        183,
+        153,
+        1343,
+        197
+      ],
+      "text": "ſunt abeo remouenda: non ꝙ attribuatur ei aliquid nõ additũ ſuper ſubſtantiã eius: vel ꝙ id",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "bfe1e52025590d6e84162d9991b153899d0e72189393de7ea2d973f521a369dd",
+      "beforeSourceRef": "47.1"
+    },
+    {
+      "scan": 48,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00048/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00048-001-running-head",
+      "bbox": [
+        244,
+        151,
+        1408,
+        194
+      ],
+      "text": "illorū, vt intelligeres in eis defectū. Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "6dfdf40266b2bd3ac5d3e1b52558e781809df1f989bd422bc42b2ba685309ea2",
+      "beforeSourceRef": "48.1"
+    },
+    {
+      "scan": 49,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00049/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00049-002-running-head",
+      "bbox": [
+        176,
+        165,
+        1351,
+        206
+      ],
+      "text": "et quæ non multiplicat̉: & ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię: &",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "b7188e16f5e182271b65c9a90f4d5545501e91f6ee7588e85b2c3bdc172196ea",
+      "beforeSourceRef": "49.1"
+    },
+    {
+      "scan": 50,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00050/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00050-001-running-head",
+      "bbox": [
+        222,
+        154,
+        1381,
+        198
+      ],
+      "text": "participatio. Alia vero nomina ipſius glorioſa ſignificant cum participatiōe: quia ſumpta ſunt",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "6733277a68a379846b7fb7c931c9d84c5f6bb8ad54810c20d4207ccaed5533cf",
+      "beforeSourceRef": "50.1"
+    },
+    {
+      "scan": 52,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00052/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00052-000-running-head",
+      "bbox": [
+        217,
+        111,
+        1361,
+        193
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "7db3f7d46504f4724a387a56c1e805ac13346660287c86bafc0897f8ed2add9f",
+      "beforeSourceRef": "52.1"
+    },
+    {
+      "scan": 55,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00055/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00055-002-running-head",
+      "bbox": [
+        228,
+        198,
+        1341,
+        252
+      ],
+      "text": "Ꝙz in deo íntellectus & intelligens & intellectũ ſunt íde. Capítulũ.LXVII.",
+      "priorRegion": "other",
+      "status": "chapter-heading",
+      "imageSha256": "4bfae36cbadca3eb5f46c8be8046fbb0a78770e8f3fa07db999d093694a5536f",
+      "beforeSourceRef": "55.1"
+    },
+    {
+      "scan": 78,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00078/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00078-001-running-head",
+      "bbox": [
+        221,
+        163,
+        1407,
+        206
+      ],
+      "text": "ſi cut cætera corpora, tibiipſi contradicis: quoniam omne corpus ſimile eſt cuilibet corpori ex",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "ec4c2d77e338f78121b674e2f8f9cccc8ed60005efea01cc0ca13f0a483dbd47",
+      "beforeSourceRef": "78.1"
+    },
+    {
+      "scan": 81,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00081-004-running-head",
+      "bbox": [
+        159,
+        185,
+        1336,
+        229
+      ],
+      "text": "nibus. Poſtꝗͣ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas: incipiā exponere qd ſeꝗt̉ ex illis.",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "6615c5ff44a911e8feec4e42afea5afd0303805210362a4b4781faaf20f719cf",
+      "beforeSourceRef": "81.1"
+    },
+    {
+      "scan": 82,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00082/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00082-001-running-head",
+      "bbox": [
+        245,
+        146,
+        1424,
+        189
+      ],
+      "text": "quinta & ſeptima. Hic aūt motor eſt Creator benedictus. ſ. cauſa prima motus cœli. Ex hoc",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "1686c04db446a08f83759d3274dfb8285ac3258a56e90c5cc451e9efe2ece31f",
+      "beforeSourceRef": "82.1"
+    },
+    {
+      "scan": 89,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00089/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00089-002-running-head",
+      "bbox": [
+        174,
+        162,
+        1353,
+        209
+      ],
+      "text": "iſtam & dixit. Audi vocem eius & nō reſiſtas ei: quia nō parcet errori noſtro: qm̄ nomen meū",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "73e8f5c2da23485c0803fdac72682700ed6ffaa364f83e8f5bdcbe07b470b1b6",
+      "beforeSourceRef": "89.1"
+    },
+    {
+      "scan": 91,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00091/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00091-002-running-head",
+      "bbox": [
+        164,
+        160,
+        1351,
+        206
+      ],
+      "text": "cauſæ vitæ ipſorum, & curę tēpore definito. Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "dc6d5c6efa0cb03ae4412ef11139032cb3ef71f84a5f44a1dea84d97c8e7189c",
+      "beforeSourceRef": "91.1"
+    },
+    {
+      "scan": 92,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00092/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00092-001-running-head",
+      "bbox": [
+        209,
+        162,
+        1398,
+        210
+      ],
+      "text": "Sed tota intentio eſt ꝙ omnia entia praster creatorem tripertite diuiduntur. Prima pars,",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "967d47836f3643becffe9c708f33b7da45565833e0372219998f40c62fa9b1f9",
+      "beforeSourceRef": "92.1"
+    },
+    {
+      "scan": 100,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00100/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00100-002-running-head",
+      "bbox": [
+        205,
+        154,
+        1401,
+        196
+      ],
+      "text": "manus ſuas: & non extendit pedes membris ſuis, omnibus exiſtentibus ſanis, ſicut dicitur.",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "92937ed68de51f6f56d39f983ec30f7571b82c20ae99ea27a26f94388079d99a",
+      "beforeSourceRef": "100.1"
+    },
+    {
+      "scan": 106,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00106/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00106-001-running-head",
+      "bbox": [
+        211,
+        165,
+        1401,
+        206
+      ],
+      "text": "minator illarū ſunt virtutes cœleſtes: & poſitiones materiæ ſunt de cœlo, ſicut Ariſtot. fecit",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "57aa0942ecd330be217ba474ce8e8ff11075a862dfc1120c2f486ab7be4dfd8c",
+      "beforeSourceRef": "106.1"
+    },
+    {
+      "scan": 108,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00108/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00108-001-running-head",
+      "bbox": [
+        211,
+        160,
+        1391,
+        202
+      ],
+      "text": "uenit aſperitas, & lęuitas, durities, & mollities, denſitas, & raritas. Nec eſt dubium quin ca¬",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "2daa8986a845b285ed63295da2bde47419113b660cb59e39858df4a16069435f",
+      "beforeSourceRef": "108.1"
+    },
+    {
+      "scan": 119,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00119/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00119-003-running-head",
+      "bbox": [
+        164,
+        156,
+        1349,
+        225
+      ],
+      "text": "magiius & terribilis. Et erit omnís quicunq inuocauerit nomen Domini faluus: quia in mõ",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "38744d3a0045c1671c97df327e80cbc578f2d7fd9a7ebbbc6ec0825f3fe1083a",
+      "beforeSourceRef": "119.1"
+    },
+    {
+      "scan": 140,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00140/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00140-000-running-head",
+      "bbox": [
+        209,
+        84,
+        1366,
+        170
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "fc4d520a1861310a9087ee75d5c06148dd489001a2c6e98dc4a292ccccc91e3a",
+      "beforeSourceRef": "140.1"
+    },
+    {
+      "scan": 146,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00146/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00146-001-running-head",
+      "bbox": [
+        219,
+        181,
+        1391,
+        218
+      ],
+      "text": "abſtulit ita reſtituat: vel fuerunt varietates ſicut dixit Dauid. Fortaſſis videbit Dñs in ocu¬",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "d9285403f7ec2c5f5322b08feaa842565c89030cc193859c37a50ca900127233",
+      "beforeSourceRef": "146.1"
+    },
+    {
+      "scan": 147,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00147/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00147-007-running-head",
+      "bbox": [
+        307,
+        163,
+        1373,
+        212
+      ],
+      "text": "Pus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret. Rotas",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "cfc80e4f66e04d202b98b743cd00c50b05ce427b765059917f7c3aef60df9290",
+      "beforeSourceRef": "147.1"
+    },
+    {
+      "scan": 148,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00148/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00148-001-running-head",
+      "bbox": [
+        315,
+        154,
+        1379,
+        199
+      ],
+      "text": "Cito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "556ecc15d4e97b5cacff3f1f3dcb65465ea4506d729f163d10e114b271d40803",
+      "beforeSourceRef": "148.1"
+    },
+    {
+      "scan": 156,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00156/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00156-002-running-head",
+      "bbox": [
+        206,
+        157,
+        1389,
+        204
+      ],
+      "text": "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "4deb3906aa440975e882483bf855e24bb93482397ad0687848d15184756020cc",
+      "beforeSourceRef": "156.1"
+    },
+    {
+      "scan": 167,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00167/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00167-003-running-head",
+      "bbox": [
+        177,
+        154,
+        1360,
+        203
+      ],
+      "text": "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "bba631a1edb9e18a94e824934d4a7aa4d266c0cb05010b5ce9e9f6f530e2caca",
+      "beforeSourceRef": "167.1"
+    },
+    {
+      "scan": 173,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00173/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00173-002-running-head",
+      "bbox": [
+        183,
+        159,
+        1350,
+        210
+      ],
+      "text": "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "76a36cdf00c4969904c0fd711b79bd6928b36fde24fb2079ada9385859d5ef6f",
+      "beforeSourceRef": "173.1"
+    },
+    {
+      "scan": 174,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00174/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00174-001-running-head",
+      "bbox": [
+        218,
+        156,
+        1401,
+        199
+      ],
+      "text": "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "ff4ab6ebca9315ba423a994f85d3137153cc0a040c8b6f9b7e5eb9918823d48a",
+      "beforeSourceRef": "174.1"
+    },
+    {
+      "scan": 177,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00177/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00177-003-running-head",
+      "bbox": [
+        163,
+        154,
+        1334,
+        194
+      ],
+      "text": "animā ſuam vl̓' faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "4dee9f05bcd862d3230058d592bc79a0f7a6f44032c7c1988cf600355e88c532",
+      "beforeSourceRef": "177.1"
+    },
+    {
+      "scan": 178,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00178/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00178-001-running-head",
+      "bbox": [
+        235,
+        153,
+        1419,
+        197
+      ],
+      "text": "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "bfb7d0f2ffc48c5e699a1542d3d8625279b397e2286c62d97359cd19fd84b658",
+      "beforeSourceRef": "178.1"
+    },
+    {
+      "scan": 179,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00179/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00179-002-running-head",
+      "bbox": [
+        153,
+        158,
+        1330,
+        198
+      ],
+      "text": "detur de aliquo illoꝝe ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "cf91c74ff539d2a4b93b7af70a879b20e127707dd9000cfffdca5eaf03cba581",
+      "beforeSourceRef": "179.1"
+    },
+    {
+      "scan": 188,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00188/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00188-000-running-head",
+      "bbox": [
+        200,
+        93,
+        1408,
+        183
+      ],
+      "text": "Rabi Moſſei Aegyptij:ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "2b4d2b7ca4c60d32fb16dad97a04c4f88787204189f60f59d1e9671edad584d9",
+      "beforeSourceRef": "188.1"
+    },
+    {
+      "scan": 193,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00193/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00193-002-running-head",
+      "bbox": [
+        178,
+        142,
+        1365,
+        186
+      ],
+      "text": "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "e29e6cebe158f06c47a93650a10e8f22247046fcfd0c3ebd3188c74febf7541e",
+      "beforeSourceRef": "193.1"
+    },
+    {
+      "scan": 194,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00194/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00194-002-running-head",
+      "bbox": [
+        222,
+        150,
+        1407,
+        191
+      ],
+      "text": "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "f8f28e251472bd85d920b64b9ebf6246e416904152522125f4b4eefa53977441",
+      "beforeSourceRef": "194.1"
+    },
+    {
+      "scan": 198,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00198/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00198-001-running-head",
+      "bbox": [
+        227,
+        151,
+        1401,
+        208
+      ],
+      "text": "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "cb65269fa1cd4b4ab238b3f2bf8ba420b6c9ec8efe454fb066fcf583f3ab28af",
+      "beforeSourceRef": "198.1"
+    },
+    {
+      "scan": 200,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00200/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00200-000-running-head",
+      "bbox": [
+        219,
+        88,
+        1390,
+        180
+      ],
+      "text": "Rabi MRoſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "a269f0d706b0dc3409d1872cd35691b3e47f88d795106b394806530e83e7df2f",
+      "beforeSourceRef": "200.1"
+    },
+    {
+      "scan": 204,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00204/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00204-001-running-head",
+      "bbox": [
+        249,
+        156,
+        1414,
+        198
+      ],
+      "text": "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "fd26c406f041153d14ad1fcf944121051fa2ed277f27acd9a6c98354abe7a430",
+      "beforeSourceRef": "204.1"
+    },
+    {
+      "scan": 206,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00206/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00206-001-running-head",
+      "bbox": [
+        248,
+        170,
+        1414,
+        214
+      ],
+      "text": "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes.",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "5f7aaa740befcbcd0a8d1ab67017e925a7cb35f5d967288912773ae4929ecb6e",
+      "beforeSourceRef": "206.1"
+    },
+    {
+      "scan": 210,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00210/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00210-000-running-head",
+      "bbox": [
+        227,
+        79,
+        1403,
+        172
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "2d8e33093ff54ecd3b274ac669a2c5858887c2145beebee2120bf8a7da1cc89a",
+      "beforeSourceRef": "210.1"
+    },
+    {
+      "scan": 218,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00218/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00218-000-running-head",
+      "bbox": [
+        238,
+        77,
+        1383,
+        171
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "f23686e7045a3ebbe7e5a5f2612d76a5409309fd1f52716ef7fae011a1298432",
+      "beforeSourceRef": "218.1"
+    },
+    {
+      "scan": 227,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00227/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00227-002-running-head",
+      "bbox": [
+        152,
+        149,
+        1328,
+        195
+      ],
+      "text": "eſt qđ probat ea quæ recipimus ex lege, ex ipſis potētiis aialibus. Quicquid autem inueneris",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "0e536ee90c05b363f2c1290c658a427cfd664c6175415824b31825a96e886d9a",
+      "beforeSourceRef": "227.1"
+    },
+    {
+      "scan": 228,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00228/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00228-001-running-head",
+      "bbox": [
+        224,
+        152,
+        1406,
+        194
+      ],
+      "text": "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ",
+      "priorRegion": "other",
+      "status": "body",
+      "imageSha256": "ebee6fff24eb4f8becc5a026f27911936170f1f5bf3ab5dad3f664c36550b12f",
+      "beforeSourceRef": "228.1"
+    },
+    {
+      "scan": 230,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00230/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00230-006-running-head",
+      "bbox": [
+        323,
+        213,
+        1163,
+        253
+      ],
+      "text": "Vt additaretur holocauſtum in.8. die qui eſt feſtū per ſe. Nume.",
+      "priorRegion": "other",
+      "status": "numbered-list",
+      "imageSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b",
+      "beforeSourceRef": "230.1"
+    },
+    {
+      "scan": 232,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00232/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00232-001-running-head",
+      "bbox": [
+        214,
+        139,
+        784,
+        188
+      ],
+      "text": "132 Vt quieſcatur in prima die paſchę. Nu.",
+      "priorRegion": "other",
+      "status": "numbered-list",
+      "imageSha256": "ffbf362dd6eaaea67d5a521279b48fad903af63837725b96fd0f0ff85cbb4780",
+      "beforeSourceRef": "232.1"
+    },
+    {
+      "scan": 234,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00234/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00234-001-running-head",
+      "bbox": [
+        202,
+        198,
+        736,
+        241
+      ],
+      "text": "39 Vt nonrequirantur idonei. Deutero.",
+      "priorRegion": "other",
+      "status": "numbered-list",
+      "imageSha256": "20745398b6b1412d3a97e8db28b5e684bc10c6470950b537b14c237f9a1c4944",
+      "beforeSourceRef": "234.1"
+    },
+    {
+      "scan": 235,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00235/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00235-003-running-head",
+      "bbox": [
+        142,
+        201,
+        1022,
+        259
+      ],
+      "text": "95 Vt non offeratur maculatum etiam per modum aduenæ. Leui.",
+      "priorRegion": "other",
+      "status": "numbered-list",
+      "imageSha256": "554db1792f0c8f3f228bf79e859c7d5b769d5527d2e3d16337c5e5368816be2b",
+      "beforeSourceRef": "235.1"
+    },
+    {
+      "scan": 236,
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00236/full/,2400/0/default.jpg",
+      "id": "bsb10140241-00236-000-running-head",
+      "bbox": [
+        263,
+        110,
+        1411,
+        201
+      ],
+      "text": "Rabi Moſſei Aegyptij: ductoris dubi.",
+      "priorRegion": "other",
+      "status": "running-head",
+      "imageSha256": "0a7a0e9f9938dc658e21d41e783543fcbd3c63d02c4ad795cb8c1253acd1f468",
+      "beforeSourceRef": "236.1"
+    }
+  ],
+  "sourceEdition": "maimonides-dux-1520-munich",
+  "sourcePackSha256": "5298c935a44b3e3b82e7867b6ec15767f215b62b397bc9febc50debf71c2165a"
+}
