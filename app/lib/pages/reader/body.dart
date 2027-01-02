@@ -2103,6 +2103,15 @@ class _ReaderState extends State<_Reader> {
                 unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
               },
             ),
+          if (_pack.passageCount > 0)
+            (
+              Icons.translate,
+              'Across languages',
+              () {
+                final search = _AcrossLanguages(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
           if (canCite && _pack.passageCount > 0 && canBeCited(_info))
             (
               Icons.history_edu,
