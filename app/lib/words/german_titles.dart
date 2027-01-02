@@ -3,36 +3,253 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
-  "Greek–English Lexicon of the New Testament": "Griechisch-englisches Wörterbuch zum Neuen Testament",
-  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML": "Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities",
+  "Demonstration 1: On Faith (Syriac)": "Darlegung 1 über den Glauben (Syrisch)",
+  "Demonstration 3: On Fasting (Syriac)": "Darlegung 3 über das Fasten (Syrisch)",
+  "Demonstration 17: On the Messiah (Syriac)": "Darlegung 17 über den Messias (Syrisch)",
+  "Demonstration 22: On Death and the Last Times (Syriac)":
+      "Darlegung 22 über den Tod und die Endzeit (Syrisch)",
+  "Narsai: Homily on Jonah (Syriac)": "Narsais Homilie über Jona (Syrisch)",
+  "Narsai: Homily on Creation I (Syriac)": "Narsais erste Homilie über die Schöpfung (Syrisch)",
+  "Narsai: Homily on the Flood (Syriac)": "Narsais Homilie über die Sintflut (Syrisch)",
+  "Narsai: Homily on the Miracles of Moses (Syriac)":
+      "Narsais Homilie über die Wunder des Mose (Syrisch)",
+  "Peshitta Gospel of Matthew (Syriac)": "Matthäusevangelium der Peschitta (Syrisch)",
+  "Narsai: Homily on David and Saul (Syriac)": "Narsais Homilie über David und Saul (Syrisch)",
+  "Narsai: Homily on Solomon (Syriac)": "Narsais Homilie über Salomo (Syrisch)",
+  "Narsai: Homily on the Three Children (Syriac)":
+      "Narsais Homilie über die drei Jünglinge (Syrisch)",
+  "Peshitta Gospel of Luke (Syriac)": "Lukasevangelium der Peschitta (Syrisch)",
+  "Ephrem the Syrian: Hymns on Nisibis 46 (Syriac)":
+      "Ephräm der Syrer, Hymne 46 über Nisibis (Syrisch)",
+  "Ephrem the Syrian: Hymns on the Nativity 2 (Syriac)":
+      "Ephräm der Syrer, Hymne 2 auf die Geburt Christi (Syrisch)",
+  'Radak · Sefer HaShorashim (ספר השרשים)':
+      'Radak · Sefer HaShorashim (ספר השרשים, Buch der Wurzeln)',
+  'Berlin 1847 · Sefaria Public Domain digitization · 2,101 entries':
+      'Berlin 1847 · gemeinfreies Digitalisat von Sefaria · 2.101 Einträge',
+  'Sefer HeArukh · הערוך (Rabbinic dictionary)': 'Sefer HeArukh · הערוך (rabbinisches Wörterbuch)',
+  'Lublin 1883 · Sefaria Public Domain digitization · 8,329 entries':
+      'Lublin 1883 · gemeinfreies Digitalisat von Sefaria · 8.329 Einträge',
+  'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, needs review)':
+      'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, Prüfung erforderlich)',
+  'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries':
+      'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33.595 mögliche OCR-Einträge',
+  "1930 · Public Domain · Kufan numbering": "1930 · Gemeinfrei · Kufische Verszählung",
+  "1861/1876 · Public Domain · Kufan-aligned (Flügel original)":
+      "1861/1876 · Gemeinfrei · Kufische Zählung (im Original nach Flügel)",
+  if (!storeBuild) ...{
+    "القرآن الكريم · Arabic Wikisource": "القرآن الكريم · Arabische Wikisource",
+    "Vocalized Arabic · Tier B (CC BY-SA 4.0)": "Vokalisiertes Arabisch · Stufe B (CC BY-SA 4.0)",
+  },
+  "Hebrew WordNet": "Hebräisches WordNet",
+  "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
+      "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
+  if (!storeBuild) ...{
+    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
+        'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
+    'فصول أبقراط · Aphorisms (Arabic, 1832)': 'فصول أبقراط · Aphorismen (Arabisch, 1832)',
+    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)':
+        'رسالة حنين في كتب جالينوس · Brief über Galen (1925)',
+    'المخروطات · Conics, Book V (Arabic, 1889)':
+        'المخروطات · Kegelschnitte, Buch V (Arabisch, 1889)',
+    'العبارة · On Interpretation (Arabic, 1913)': 'العبارة · Über die Auslegung (Arabisch, 1913)',
+    'المقولات · Categories (Arabic, 1846)': 'المقولات · Kategorien (Arabisch, 1846)',
+    'شرح أصول إقليدس · Elements commentary, Book I (1897)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch I (1897)',
+    'شرح أصول إقليدس · Elements commentary, Book II (1900)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch II (1900)',
+    'شرح أصول إقليدس · Elements commentary, Book III (1905)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch III (1905)',
+    'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poetik (Arabisch, 1887)',
+    'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Aš-Šifāʾ, Poetik (1887)',
+    'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':
+        'تقدمة المعرفة · Prognostikon (arabische Auszüge, 1886)',
+    'عهد أبقراط · Hippocratic Oath (Arabic, 1882)':
+        'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
+  },
+  'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Guide for the Perplexed': 'Führer der Unschlüssigen',
+  'دلالة الحائرين · Arabic-script machine draft from Munk':
+      'دلالة الحائرين · Arabische Schriftfassung nach Munk (maschineller Entwurf)',
+  'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
+  'Redhouse Turkish and English Lexicon (OCR, needs review)':
+      'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries':
+      'Konstantinopel 1890 · Internet Archive OCR, 53.906 Kandidateneinträge',
+  "Latin–German FreeDict Dictionary": "FreeDict-Wörterbuch Latein–Deutsch",
+  "FreeDict 1.0.3 · 5,500 headwords": "FreeDict 1.0.3 · 5.500 Stichwörter",
+  "Latin–English FreeDict Dictionary": "FreeDict-Wörterbuch Latein–Englisch",
+  "FreeDict 0.1.2 · 2,305 headwords": "FreeDict 0.1.2 · 2.305 Stichwörter",
+  "Arabic–English FreeDict Dictionary": "FreeDict-Wörterbuch Arabisch–Englisch",
+  "FreeDict 0.6.3 · 52,996 headwords": "FreeDict 0.6.3 · 52.996 Stichwörter",
+  "Turkish–English FreeDict Dictionary": "FreeDict-Wörterbuch Türkisch–Englisch",
+  "FreeDict 0.3 · 1,026 headwords": "FreeDict 0.3 · 1.026 Stichwörter",
+  "Turkish–German FreeDict Dictionary": "FreeDict-Wörterbuch Türkisch–Deutsch",
+  "FreeDict 0.2.3 · 941 headwords": "FreeDict 0.2.3 · 941 Stichwörter",
+  "Greek–Latin FreeDict+WikDict Dictionary": "FreeDict+WikDict-Wörterbuch Griechisch–Latein",
+  "FreeDict+WikDict 2026.12.07 · 10,783 headwords":
+      "FreeDict+WikDict 2026.12.07 · 10.783 Stichwörter",
+  "Greek–German FreeDict+WikDict Dictionary": "FreeDict+WikDict-Wörterbuch Griechisch–Deutsch",
+  "FreeDict+WikDict 2026.12.07 · 18,605 headwords":
+      "FreeDict+WikDict 2026.12.07 · 18.605 Stichwörter",
+  "Greek–English FreeDict+WikDict Dictionary": "FreeDict+WikDict-Wörterbuch Griechisch–Englisch",
+  "FreeDict+WikDict 2026.12.07 · 43,252 headwords":
+      "FreeDict+WikDict 2026.12.07 · 43.252 Stichwörter",
+  "German–Latin FreeDict+WikDict Dictionary": "FreeDict+WikDict-Wörterbuch Deutsch–Latein",
+  "FreeDict+WikDict 2026.12.07 · 11,906 headwords":
+      "FreeDict+WikDict 2026.12.07 · 11.906 Stichwörter",
+  "English–Latin FreeDict Dictionary": "FreeDict-Wörterbuch Englisch–Latein",
+  "FreeDict 0.1.2 · 3,026 headwords": "FreeDict 0.1.2 · 3.026 Stichwörter",
+  "Fürst Hebrew and Chaldee Lexicon (1867) · English":
+      "Fürst, Hebräisches und chaldäisches Wörterbuch (1867) · Englisch",
+  "London 1867 · RBT full-text transcription, 12,293 entries":
+      "London 1867 · RBT-Volltext, 12.293 Einträge",
+  "Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)":
+      "Brown-Driver-Briggs, Hebräisch–Englisch (ungekürzt)",
+  "Oxford 1906 · unabridged transcription, 10,022 entries":
+      "Oxford 1906 · vollständige Transkription, 10.022 Einträge",
+  "Gesenius–Buhl 1915 German–Hebrew and Aramaic Index":
+      "Gesenius–Buhl 1915, deutsches Register zum Hebräischen und Aramäischen",
+  "Gesenius–Buhl 17th ed. 1915 · RBT reverse index, 7,071 entries":
+      "Gesenius–Buhl, 17. Aufl. 1915 · RBT-Umkehrregister, 7.071 Einträge",
+  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)":
+      "Gesenius–Tregelles, Hebräisches und chaldäisches Wörterbuch (1857, vollständig)",
+  "1857 · yesudas/bible-dictionary-app transcription, 8,641 entries":
+      "1857 · Transkription yesudas/bible-dictionary-app, 8.641 Einträge",
+  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)":
+      "Gesenius–Tregelles, Hebräisches und chaldäisches Wörterbuch (1857, Auszüge)",
+  "1857 · RBT short extracts, needs_review, 7,506 entries":
+      "1857 · RBT-Kurzauszüge, ungeprüft, 7.506 Einträge",
+  "Gesenius–Buhl Hebrew and Aramaic Dictionary · German":
+      "Gesenius–Buhl, Hebräisches und aramäisches Wörterbuch · Deutsch",
+  "17th ed., Leipzig 1915 · RBT transcription, 10,237 entries":
+      "17. Aufl., Leipzig 1915 · RBT-Transkription, 10.237 Einträge",
+  "Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)":
+      "Gesenius–Buhl, Hebräisches und aramäisches Wörterbuch · Englisch (KI-Übersetzung)",
+  "17th ed., Leipzig 1915 · RBT English AI translation, 10,237 entries":
+      "17. Aufl., Leipzig 1915 · englische KI-Übersetzung von RBT, 10.237 Einträge",
+  "Strong’s Greek Dictionary": "Strongs griechisches Wörterbuch",
+  "Strong’s Exhaustive Concordance, 1890 · Open Scriptures XML 1.4":
+      "Strongs vollständige Konkordanz, 1890 · Open Scriptures XML 1.4",
+  "Ingerslev Latin–German School Dictionary (OCR, needs review)":
+      "Ingerslev, Lateinisch-deutsches Schulwörterbuch (OCR, ungeprüft)",
+  "Braunschweig 1853 · ETH OCR, 21,169 candidate entries":
+      "Braunschweig 1853 · ETH-OCR, 21.169 mögliche Einträge",
+  "Döderlein’s Hand-book of Latin Synonymes": "Döderleins Handbuch der lateinischen Synonymik",
+  "Andover 1875 · Project Gutenberg #33197": "Andover 1875 · Projekt Gutenberg Nr. 33197",
+  "Döderlein, Manuel de synonymie latine (1865)":
+      "Döderlein, Handbuch der lateinischen Synonymik (1865)",
+  "Paris 1865 · Project Gutenberg #73700 · 3,311 entries":
+      "Paris 1865 · Projekt Gutenberg Nr. 73700, 3.311 Einträge",
+  "Latin WordNet 2.0 (Latin–English glosses)": "Latin WordNet 2.0 (lateinisch-englische Glossen)",
+  "Latin WordNet 2.0 CSV export · 36,294 lemmas": "Latin WordNet 2.0, CSV-Export · 36.294 Lemmata",
+  "Horae Latinae: Studies in Synonyms and Syntax (OCR, needs review)":
+      "Horae Latinae, Studien zu Synonymen und Syntax (OCR, ungeprüft)",
+  "London/New York 1901 · OCR, 462 English-headword articles":
+      "London/New York 1901 · OCR, 462 englische Stichwortartikel",
+  "ILC4CLARIN pilot · final hamza, sīn, wāw and yāʾ":
+      "ILC4CLARIN-Pilot · Hamza, Sīn, Wāw und Yāʾ im Auslaut",
+  "Dehkhoda Persian–English Lexicon (AI-assisted)": "Dehkhoda, Persisch–Englisch (KI-gestützt)",
+  "Maani/Dehkhoda-Lexicon 2025 · 19,895 entries": "Maani/Dehkhoda-Lexicon 2025 · 19.895 Einträge",
+  "Wiktionary: Egyptian, with English definitions":
+      "Wiktionary, Ägyptisch mit englischen Definitionen",
+  if (!storeBuild)
+    "Salamis in Easy Attic Greek (readings only)": "Salamis in einfachem Attisch (nur Lesetexte)",
+  if (!storeBuild)
+    "Tales from Herodotus (readings only)": "Erzählungen aus Herodot (nur Lesetexte)",
+  if (!storeBuild) "A First Greek Course (readings only)": "Erster Griechischkurs (nur Lesetexte)",
+  if (!storeBuild)
+    "Stories in Attic Greek (readings only)": "Geschichten auf Attisch (nur Lesetexte)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1877":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1877",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1883":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1883",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1892":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1892",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1913":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1913",
+  if (!storeBuild)
+    "First Greek Reader: easy selections adapted from Xenophon and Thucydides (readings only)": "Erstes griechisches Lesebuch mit einfachen Texten nach Xenophon und Thukydides (nur Lesetexte)",
+  if (!storeBuild)
+    "First Greek Reader, with Notes and Vocabulary (readings only)":
+        "Erstes griechisches Lesebuch mit Anmerkungen und Wortschatz (nur Lesetexte)",
+  if (!storeBuild)
+    "A Greek Boy at Home (readings only)": "Ein griechischer Junge zu Hause (nur Lesetexte)",
+  if (!storeBuild) "A Greek Reader (readings only)": "Griechisches Lesebuch (nur Lesetexte)",
+  if (!storeBuild)
+    "A First Greek Reading Book: tales, anecdotes, fables, mythology, Grecian history (readings only)": "Erstes griechisches Lesebuch mit Erzählungen, Anekdoten, Fabeln, Mythologie und griechischer Geschichte (nur Lesetexte)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1872":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1872",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1873":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1873",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1882":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1882",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1907":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1907",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1909":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1909",
+  "Constitution of Medina": "Gemeindeordnung von Medina",
+  "Farewell Sermon": "Abschiedspredigt",
+  "Bānat Suʿād": "Bānat Suʿād · Suʿād ist fort",
+  "Early Islamic Works: authors, works, manuscripts and evidence":
+      "Early Islamic Works · Autoren, Werke, Handschriften und Zeugnisse",
+  "Catalogue snapshot 2026-12-29": "Katalogstand vom 29.12.2026",
+  if (!storeBuild)
+    "EIW/OpenITI Ibn Hishām recension, EIW row order":
+        "EIW/OpenITI · Fassung des Ibn Hishām, Zeilenfolge nach EIW",
+  "Greek–English Lexicon of the New Testament":
+      "Griechisch-englisches Wörterbuch zum Neuen Testament",
+  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML":
+      "Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities",
   if (!storeBuild) ...{
     "Euthyphro": "Euthyphron",
-    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)": "John Burnet, Platonis Opera 1, Oxford 1906 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)":
+        "John Burnet, Platonis Opera 1, Oxford 1906 (Kopfzeile der GLTP-Quelle)",
     "Apology": "Apologie des Sokrates",
     "Crito": "Kriton",
     "Phaedo": "Phaidon",
     "Symposium": "Symposion",
-    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)": "John Burnet, Platonis Opera 2, Oxford 1910 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)":
+        "John Burnet, Platonis Opera 2, Oxford 1910 (Kopfzeile der GLTP-Quelle)",
     "Meno": "Menon",
-    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)": "John Burnet, Platonis Opera 3, Oxford 1903 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)":
+        "John Burnet, Platonis Opera 3, Oxford 1903 (Kopfzeile der GLTP-Quelle)",
     "Ion": "Ion",
     "Republic": "Der Staat",
-    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)": "John Burnet, Platonis Opera 4, Oxford 1905 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)":
+        "John Burnet, Platonis Opera 4, Oxford 1905 (Kopfzeile der GLTP-Quelle)",
     "Enchiridion (Schenkl)": "Handbüchlein (Schenkl)",
-    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition": "Heinrich Schenkl, Teubner, 1916, GLTP-Ausgabe mit Stellenangaben",
+    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition":
+        "Heinrich Schenkl, Teubner, 1916, GLTP-Ausgabe mit Stellenangaben",
     "Enchiridion (Long)": "Handbüchlein (Long)",
-    "George Long, George Bell and Sons, 1890, GLTP reference-text edition": "George Long, George Bell and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
+    "George Long, George Bell and Sons, 1890, GLTP reference-text edition":
+        "George Long, George Bell and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
     "Enchiridion (Higginson)": "Handbüchlein (Higginson)",
-    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition": "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
+    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition":
+        "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
     "A Greek Boy at Home": "Ein griechischer Junge zu Hause",
-    "London, Blackie, 1909. Binns transcription formatted by Hardison": "London, Blackie, 1909. Transkription von Binns, formatiert von Hardison",
+    "London, Blackie, 1909. Binns transcription formatted by Hardison":
+        "London, Blackie, 1909. Transkription von Binns, formatiert von Hardison",
     "Stories and Legends (selected readings)": "Geschichten und Sagen (Auswahl)",
-    "1908 as identified by the GLTP project. Partial transcription": "1908 nach Angaben des GLTP. Teiltranskription",
+    "1908 as identified by the GLTP project. Partial transcription":
+        "1908 nach Angaben des GLTP. Teiltranskription",
     "An Epitome of the New Testament": "Abriss des Neuen Testaments",
-    "Notre Dame, University Press, preface dated May 1900. GLTP transcription": "Notre Dame, University Press, Vorwort vom Mai 1900. GLTP-Transkription",
-    "An Epitome of the New Testament (Greek–English vocabulary)": "Abriss des Neuen Testaments (griechisch-englisches Vokabular)",
+    "Notre Dame, University Press, preface dated May 1900. GLTP transcription":
+        "Notre Dame, University Press, Vorwort vom Mai 1900. GLTP-Transkription",
+    "An Epitome of the New Testament (Greek–English vocabulary)":
+        "Abriss des Neuen Testaments (griechisch-englisches Vokabular)",
     "Salamis in Easy Attic Greek": "Salamis in einfachem Attisch",
-    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913": "Bearbeitet von Gerald Maclean Edwards, Cambridge University Press 1913",
+    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913":
+        "Bearbeitet von Gerald Maclean Edwards, Cambridge University Press 1913",
     "The Greek War of Independence (1821–1827)": "Der griechische Unabhängigkeitskrieg (1821–1827)",
     "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
         "London, Swan Sonnenschein, 1906 · korrigierte GLTP-Texterkennung",
@@ -81,9 +298,32 @@ const germanTitles = {
       'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch',
   'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern':
       'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern',
+  'Dux neutrorum': 'Dux neutrorum',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.':
+        'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.':
+        'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layout repair review.': 'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layoutkorrektur zur Durchsicht.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.':
+        'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.',
+  if (!storeBuild) 'Paris, Josse Bade, 1520. BnF, A-588.': 'Paris, Josse Bade, 1520. BnF, A-588.',
+  'Munich, Clm 7936 b': 'München, Clm 7936 b',
+  'Sorbonne MS 601': 'Sorbonne MS 601',
+  if (!storeBuild) 'Saint-Omer, Ms. 0608': 'Saint-Omer, Ms. 0608',
+  'Graz, MS II 482': 'Graz, MS II 482',
+  if (!storeBuild) 'Oxford, MS. Bodl. 437': 'Oxford, MS. Bodl. 437',
+  'I.30 §2, image-checked apparatus sample': 'I.30 §2, bildgeprüftes Apparatmuster',
+  if (!storeBuild) 'Cambridge, Trinity College, O.8.37': 'Cambridge, Trinity College, O.8.37',
   'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
   'Alpheios TEI edition, articles by headword':
       'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
+  'al-Qāmūs al-muḥīṭ · القاموس المحيط': 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  'ILC4CLARIN · selected Arabic articles from 26 sections':
+      'ILC4CLARIN · Ausgewählte arabische Artikel aus 26 Abschnitten',
   'Lisān al-ʿArab': 'Lisān al-ʿArab',
   'Dār Ṣādir via OpenITI, marked root articles': 'Dār Ṣādir über OpenITI, markierte Wurzelartikel',
   'Arabic ChainBank': 'Arabische ChainBank',
@@ -97,6 +337,10 @@ const germanTitles = {
   // Dictionaries
   'Latin dictionary': 'Lateinisches Wörterbuch',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, lateinisch-englisch',
+  'Strong’s Hebrew and Aramaic Dictionary': 'Strongs hebräisches und aramäisches Wörterbuch',
+  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
+  'A Manual Greek Lexicon of the New Testament': 'Griechisches Handwörterbuch zum Neuen Testament',
+  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
   'Brief lexicon of biblical Greek': 'Kurzes Wörterbuch des biblischen Griechisch',
   'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith':
       'Translators Brief lexicon of Extended Strongs for Greek, nach Abbott-Smith',
@@ -203,6 +447,12 @@ const germanTitles = {
   'Knesset protocols with syntax and named entities':
       'Knesset-Protokolle mit Syntax und benannten Entitäten',
   'Tatoeba English and German': 'Tatoeba, Englisch und Deutsch',
+  'Tatoeba Arabic and German': 'Tatoeba, Arabisch und Deutsch',
+  'Tatoeba Arabic and English': 'Tatoeba, Arabisch und Englisch',
+  'Tatoeba linked Arabic and German sentences':
+      'Verknüpfte arabische und deutsche Sätze aus Tatoeba',
+  'Tatoeba linked Arabic and English sentences':
+      'Verknüpfte arabische und englische Sätze aus Tatoeba',
   'Tatoeba: linked English and German sentences':
       'Tatoeba: verknüpfte englische und deutsche Sätze',
   'Masnavi-ye Maʿnavi, book 1': 'Masnavi-ye Maʿnavi, Buch 1',
@@ -215,6 +465,9 @@ const germanTitles = {
   'The Septuagint in English': 'Die Septuaginta, englisch',
   'L. C. L. Brenton, Greek text': 'L. C. L. Brenton, griechischer Text',
   'Smith and Van Dyck': 'Smith und Van Dyck',
+  'Tanzil, Uthmani': 'Tanzil, uthmanische Schrift',
+  'Tanzil, Simple clean': 'Tanzil, einfacher Text ohne Vokalzeichen',
+  'Tanzil, Uthmani minimal': 'Tanzil, uthmanische Schrift mit reduzierten Zeichen',
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 
   'Mishnah': 'Mischna',
@@ -307,16 +560,18 @@ const germanTitles = {
   "The seven ecumenical councils and related canons":
       "Die sieben ökumenischen Konzilien und weitere Kanones",
   "Schaff & Wace · NPNF II.14": "Schaff & Wace · NPNF II.14",
-  "Lumen fidei": "Lumen fidei",
-  "Francis · LiLa 2013": "Franziskus · LiLa 2013",
-  "Laudato si’": "Laudato si’",
-  "Francis · LiLa 2015": "Franziskus · LiLa 2015",
-  "Fratres omnes": "Fratres omnes",
-  "Francis · LiLa 2020": "Franziskus · LiLa 2020",
-  "Council of Trent · Latin sessions I–XXV": "Konzil von Trient · Lateinische Sitzungen I–XXV",
-  "Padua · Manfrè 1738": "Padua · Manfrè 1738",
-  "Trent XXV · Saints, relics and images": "Trient XXV · Heilige, Reliquien und Bilder",
-  "Chanut · Paris 1674, pp. 382–387": "Chanut · Paris 1674, S. 382–387",
+  if (!storeBuild) ...{
+    "Lumen fidei": "Lumen fidei",
+    "Francis · LiLa 2013": "Franziskus · LiLa 2013",
+    "Laudato si’": "Laudato si’",
+    "Francis · LiLa 2015": "Franziskus · LiLa 2015",
+    "Fratres omnes": "Fratres omnes",
+    "Francis · LiLa 2020": "Franziskus · LiLa 2020",
+    "Council of Trent · Latin sessions I–XXV": "Konzil von Trient · Lateinische Sitzungen I–XXV",
+    "Padua · Manfrè 1738": "Padua · Manfrè 1738",
+    "Trent XXV · Saints, relics and images": "Trient XXV · Heilige, Reliquien und Bilder",
+    "Chanut · Paris 1674, pp. 382–387": "Chanut · Paris 1674, S. 382–387",
+  },
   "Council of Trent · Canons, decrees and bulls": "Konzil von Trient · Kanones, Dekrete und Bullen",
   "J. Waterworth · 1848": "J. Waterworth · 1848",
   "History of the Council of Trent": "Geschichte des Konzils von Trient",
@@ -330,4 +585,297 @@ const germanTitles = {
   "Apology of the Augsburg Confession": "Apologie des Augsburger Bekenntnisses",
   "Heidelberg Catechism": "Heidelberger Katechismus",
   "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
+  'A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature':
+      'Jastrows Wörterbuch des Targum, Talmud und Midrasch',
+  'London: Luzac, 1903 · Sefaria TEI, print-collated':
+      'London: Luzac 1903 · Sefaria-TEI, mit Druck abgeglichen',
+  'Thayer’s Greek-English Lexicon of the New Testament':
+      'Thayers griechisch-englisches Wörterbuch zum Neuen Testament',
+  '1889 · digitized CC0 text': '1889 · digitalisierter CC0-Text',
+  'Wiktionary: Turkish, with English definitions': 'Wiktionary: Türkisch, englisch erklärt',
+  'Wiktionary: Turkish, with German definitions': 'Wiktionary: Türkisch, deutsch erklärt',
+  'Wiktionary: Arabic, with German definitions': 'Wiktionary: Arabisch, deutsch erklärt',
+  'Wiktionary: Sanskrit, with English definitions': 'Wiktionary: Sanskrit, englisch erklärt',
+  'Wiktionary: Middle English, with English definitions':
+      'Wiktionary: Mittelenglisch, englisch erklärt',
+  'Wiktionary: Middle Dutch, with English definitions':
+      'Wiktionary: Mittelniederländisch, englisch erklärt',
+  'Wiktionary: Greek, with German definitions': 'Wiktionary: Neugriechisch, deutsch erklärt',
+  'Wiktionary: Greek, with English definitions': 'Wiktionary: Griechisch, englisch erklärt',
+  'Wiktionary: Pali, with English definitions': 'Wiktionary: Pali, englisch erklärt',
+  'Wiktionary: Gothic, with English definitions': 'Wiktionary: Gotisch, englisch erklärt',
+  'Wiktionary: Old Norse, with English definitions': 'Wiktionary: Altnordisch, englisch erklärt',
+  'Wiktionary: Old French, with English definitions':
+      'Wiktionary: Altfranzösisch, englisch erklärt',
+  'Wiktionary: Middle French, with English definitions':
+      'Wiktionary: Mittelfranzösisch, englisch erklärt',
+  'Wiktionary: Akkadian, with English definitions': 'Wiktionary: Akkadisch, englisch erklärt',
+  'Wiktionary: Sumerian, with English definitions': 'Wiktionary: Sumerisch, englisch erklärt',
+  'Wiktionary: Ugaritic, with English definitions': 'Wiktionary: Ugaritisch, englisch erklärt',
+  'Wiktionary: Old English, with English definitions': 'Wiktionary: Altenglisch, englisch erklärt',
+  'Wiktionary: Old Persian, with English definitions': 'Wiktionary: Altpersisch, englisch erklärt',
+  'Wiktionary: Hittite, with English definitions': 'Wiktionary: Hethitisch, englisch erklärt',
+  'Wiktionary: Old Irish, with English definitions': 'Wiktionary: Altirisch, englisch erklärt',
+  'Wiktionary: Old Saxon, with English definitions': 'Wiktionary: Altsächsisch, englisch erklärt',
+  'Wiktionary: Old Church Slavonic, with English definitions':
+      'Wiktionary: Altkirchenslawisch, englisch erklärt',
+  'Wiktionary: Old East Slavic, with English definitions':
+      'Wiktionary: Altostslawisch, englisch erklärt',
+  'Wiktionary: Old Occitan, with English definitions':
+      'Wiktionary: Altokzitanisch, englisch erklärt',
+  'Wiktionary: Middle Irish, with English definitions':
+      'Wiktionary: Mittelirisch, englisch erklärt',
+  'Wiktionary: Middle Welsh, with English definitions':
+      'Wiktionary: Mittelwalisisch, englisch erklärt',
+  'Wiktionary: Classical Nahuatl, with English definitions':
+      'Wiktionary: Klassisches Nahuatl, englisch erklärt',
+  'The Dictionary of Sir Thomas Elyot': 'Das Wörterbuch des Sir Thomas Elyot',
+  '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
+  'An Elementary Latin Dictionary': 'Lateinisches Elementarwörterbuch',
+  'Elementary Lewis 1890 · Perseus TEI': 'Elementary Lewis 1890 · Perseus TEI',
+  'Neulateinische Wortliste': 'Neulateinische Wortliste',
+  'NLW · LiLa RDF (2024-09-30)': 'NLW · LiLa RDF (30.09.2024)',
+  'A Homeric Dictionary': 'Homerisches Wörterbuch',
+  '1891 · Perseus/Alpheios TEI': '1891 · Perseus/Alpheios TEI',
+  'Greek Lexicon of the Roman and Byzantine Periods':
+      'Griechisches Wörterbuch der römischen und byzantinischen Zeit',
+  '1887 · Ionian University OCR/TEI, PTA': '1887 · OCR/TEI der Ionischen Universität, PTA',
+  'Sedra Syriac Lexicon': 'Syrisches Wörterbuch Sedra',
+  'Sedra V · release 5.0 (2026)': 'Sedra V · Ausgabe 5.0 (2026)',
+  'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)':
+      'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)',
+  'Leipzig 1749 · CAMENA TEI (CC BY-SA 4.0) · 56,650 entries':
+      'Leipzig 1749 · CAMENA TEI (CC BY-SA 4.0) · 56.650 Einträge',
+  'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)':
+      'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)',
+  'Leipzig & Helmstedt 1744 · CAMENA TEI (CC BY-SA 4.0) · 7,440 entries':
+      'Leipzig & Helmstedt 1744 · CAMENA TEI (CC BY-SA 4.0) · 7.440 Einträge',
+  'Nomenclator octilinguis (Hadrianus Junius, 1606)':
+      'Nomenclator octilinguis (Hadrianus Junius, 1606)',
+  'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 12,009 entries':
+      'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 12.009 Einträge',
+  'Orthographia Latini Sermonis Vetus et Nova · Vol. 2 (Dausque, 1677)':
+      'Orthographia Latini Sermonis Vetus et Nova · Bd. 2 (Dausque, 1677)',
+  'Paris 1677 · CAMENA TEI (CC BY-SA 4.0) · 3,500 entries':
+      'Paris 1677 · CAMENA TEI (CC BY-SA 4.0) · 3.500 Einträge',
+  'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)':
+      'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)',
+  'Altdorf 1664 · CAMENA TEI (CC BY-SA 4.0) · 744 entries':
+      'Altdorf 1664 · CAMENA TEI (CC BY-SA 4.0) · 744 Einträge',
+  'Lexicon Iuridicum Iuris Caesarei simul et Canonici · A–T excerpts (Kahl, 1612)':
+      'Lexicon Iuridicum Iuris Caesarei simul et Canonici · Auszüge A–T (Kahl, 1612)',
+  'Geneva 1612 · CAMENA TEI A–T excerpts (CC BY-SA 4.0) · 25,856 entries':
+      'Genf 1612 · CAMENA TEI Auszüge A–T (CC BY-SA 4.0) · 25.856 Einträge',
+  'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)':
+      'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)',
+  'Leiden 1698 · Nomenclator index only, CAMENA TEI (CC BY-SA 4.0) · 18,148 entries':
+      'Leiden 1698 · nur Nomenclator-Register, CAMENA TEI (CC BY-SA 4.0) · 18.148 Einträge',
+  'Glossarium Mediae et Infimae Latinitatis · 1710 partial excerpts (Du Cange / CAMENA)':
+      'Glossarium Mediae et Infimae Latinitatis · Teilauszüge 1710 (Du Cange / CAMENA)',
+  'Frankfurt 1710 · CAMENA TEI partial excerpts (CC BY-SA 4.0) · 21,416 entries':
+      'Frankfurt 1710 · CAMENA TEI Teilauszüge (CC BY-SA 4.0) · 21.416 Einträge',
+  'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, needs review)':
+      'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, ungeprüft)',
+  'Venice 1736–1740 (6 vols., A–Z) · IA PDM 1.0 OCR, 19,429 candidate entries':
+      'Venedig 1736–1740 (6 Bde., A–Z) · IA PDM 1.0 OCR, 19.429 Kandidateneinträge',
+  'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)':
+      'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, ungeprüft)',
+  'Prato 1864–1875 (5 vols., A–Z) · IA PDM 1.0 OCR, 32,495 candidate entries':
+      'Prato 1864–1875 (5 Bde., A–Z) · IA PDM 1.0 OCR, 32.495 Kandidateneinträge',
+  'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)':
+      'Steingass Persisch-Englisches Wörterbuch · 1892 (romanisierte OCR, ungeprüft)',
+  'London 1892 · IA CC0 1.0 romanized OCR, 27,217 candidate entries':
+      'London 1892 · IA CC0 1.0 romanisierte OCR, 27.217 Kandidateneinträge',
+  'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)':
+      'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, ungeprüft)',
+  'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
+      'Oxford 1903 · IA Public Domain OCR, 12.704 Kandidateneinträge',
+  'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)':
+      'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
+  'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3,311 entries':
+      'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3.311 Einträge',
+  'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)':
+      'Aerarium Poeticum · Lateinisch-Deutscher Dichterthesaurus (Weinrich, 1677)',
+  'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6,769 entries':
+      'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6.769 Einträge',
+  'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)':
+      'Bibliotheca Vetus et Nova · Autorenlexikon (König, 1678)',
+  'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21,349 entries':
+      'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21.349 Einträge',
+  'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)':
+      'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)',
+  'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries':
+      'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4.503 Einträge',
+  'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)':
+      'Smith & Hall Englisch-Lateinisches Wörterbuch · 1871 (OCR, ungeprüft)',
+  'New York 1871 · IA Public Domain OCR, 9,765 candidate entries':
+      'New York 1871 · IA Public Domain OCR, 9.765 Kandidateneinträge',
+  'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)':
+      'Steingass Arabisch-Englisches Handwörterbuch · 1884 (OCR, ungeprüft)',
+  'London 1884 · IA PDM 1.0 OCR, 20,526 candidate entries':
+      'London 1884 · IA PDM 1.0 OCR, 20.526 Kandidateneinträge',
+  'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)':
+      'Kazimirski Dictionnaire arabe–français · 1860 (2 Bde., OCR, ungeprüft)',
+  'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries':
+      'Paris 1860 (2 Bde.) · IA Public Domain OCR, 20.012 Kandidateneinträge',
+  'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)':
+      'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
+  'Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5,315 entries':
+      'Genf 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5.315 Einträge',
+  'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)':
+      'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
+  'Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0) · 1,686 entries':
+      'Antwerpen 1643 · CAMENA TEI (CC BY-SA 4.0) · 1.686 Einträge',
+  'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)':
+      'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
+  'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries':
+      'Genf 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 Einträge',
+  'Stirpium Adversaria Nova · Botanical Lexicon (Pena & L’Obel, 1571)':
+      'Stirpium Adversaria Nova · Botanisches Lexikon (Pena & L’Obel, 1571)',
+  'London 1571 · CAMENA TEI (CC BY-SA 4.0) · 1,248 entries':
+      'London 1571 · CAMENA TEI (CC BY-SA 4.0) · 1.248 Einträge',
+  'Elogia Virorum Illustrium (Paolo Giovio, 1596)':
+      'Elogia Virorum Illustrium (Paolo Giovio, 1596)',
+  'Basel 1596 · CAMENA TEI (CC BY-SA 4.0) · 813 entries':
+      'Basel 1596 · CAMENA TEI (CC BY-SA 4.0) · 813 Einträge',
+  'Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)':
+      'Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)',
+  'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 402 entries':
+      'Genf 1602 · CAMENA TEI (CC BY-SA 4.0) · 402 Einträge',
+  'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)':
+      'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)',
+  'Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0) · 306 entries':
+      'Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0) · 306 Einträge',
+  'Naturalis Historiae Opus Novum · Herbal & Naturalia (Lonitzer, 1551)':
+      'Naturalis Historiae Opus Novum · Kräuterbuch & Naturalia (Lonitzer, 1551)',
+  'Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0) · 168 entries':
+      'Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0) · 168 Einträge',
+  'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)':
+      'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
+  'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 entries':
+      'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 Einträge',
+  'Nominum Propriorum Index (Dupuy / de Thou, 1634)':
+      'Nominum Propriorum Index (Dupuy / de Thou, 1634)',
+  'Geneva 1634 · CAMENA TEI (CC BY-SA 4.0) · 17,886 entries':
+      'Genf 1634 · CAMENA TEI (CC BY-SA 4.0) · 17.886 Einträge',
+  'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)':
+      'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)',
+  'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 1,118 entries':
+      'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 1.118 Einträge',
+  'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)':
+      'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)',
+  'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 3,686 entries':
+      'Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0) · 3.686 Einträge',
+  'Compendium Juris (Wolfgang Adam Lauterbach, c. 1697)':
+      'Compendium Juris (Wolfgang Adam Lauterbach, um 1697)',
+  'Tübingen & Frankfurt c. 1697 · CAMENA TEI (CC BY-SA 4.0) · 370 entries':
+      'Tübingen & Frankfurt um 1697 · CAMENA TEI (CC BY-SA 4.0) · 370 Einträge',
+  'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)':
+      'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)',
+  'Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0) · 202 entries':
+      'Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0) · 202 Einträge',
+  'Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)':
+      'Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)',
+  'Geneva 1580 · CAMENA TEI (CC BY-SA 4.0) · 130 entries':
+      'Genf 1580 · CAMENA TEI (CC BY-SA 4.0) · 130 Einträge',
+  'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)':
+      'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
+  'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
+      'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 Einträge',
+  'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)':
+      'Ramdhun Sen Persisch-Englisches Wörterbuch · 1841 (Spalten-OCR, ungeprüft)',
+  'Calcutta 1841 · IA PDM 1.0 fas+eng column OCR, 6,886 candidate entries':
+      'Kalkutta 1841 · IA PDM 1.0 fas+eng Spalten-OCR, 6.886 Kandidateneinträge',
+  'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)':
+      'Barb Persisch-Deutsches Glossar · 1886 (Spalten-OCR, ungeprüft)',
+  'Vienna 1886 · IA PDM 1.0 deu+frk column OCR, 2,139 candidate entries':
+      'Wien 1886 · IA PDM 1.0 deu+frk Spalten-OCR, 2.139 Kandidateneinträge',
+  'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)':
+      'Wahrmund Deutsch-Neuarabisches Handwörterbuch · 1870 (Spalten-OCR, ungeprüft)',
+  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
+      'Gießen 1870 (Bd. II, de→ar) · IA PDM 1.0 frk+deu+ara Spalten-OCR, 2.921 Kandidateneinträge',
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)':
+      'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries':
+      'Gießen 1887 · Internet Archive OCR, 28.412 Kandidateneinträge',
+
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)':
+      'Smith und Hall umfassendes kritisches englisch-lateinisches Wörterbuch (OCR, Prüfung nötig)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries':
+      'New York 1871 · Internet Archive OCR, 11.298 Kandidateneinträge',
+
+  'Sen Persian–English Dictionary (OCR, needs review)':
+      'Sens persisch-englisches Wörterbuch (OCR, Prüfung nötig)',
+  'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries':
+      'Kalkutta 1841 · Internet Archive OCR, 6.581 Kandidateneinträge',
+
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)':
+      'Forcellinis Totius Latinitatis Lexicon (OCR, Prüfung nötig)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries':
+      'London 1828 · Internet Archive OCR, 35.832 Kandidateneinträge',
+
+  'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
+      'Nomenclator · Griechisch-lateinischer Themenanhang (Junius, 1606)',
+  'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':
+      'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2.297 Einträge',
+  'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)':
+      'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)',
+  'Geneva 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entries':
+      'Genf 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 Einträge',
+  'Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)':
+      'Historia Naturalis · Zoologische Enzyklopädie (Jonston, 1650–1653)',
+  'Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entries':
+      'Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 Einträge',
+  'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)':
+      'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)',
+  'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entries':
+      'Rom 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 Einträge',
+  'Anatomia Reformata · Anatomical Reference (Bartholin, 1660)':
+      'Anatomia Reformata · Anatomisches Nachschlagewerk (Bartholin, 1660)',
+  'The Hague 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entries':
+      'Den Haag 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 Einträge',
+  'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)':
+      'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)',
+  'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entries':
+      'Nürnberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 Einträge',
+  'Compendium Medicinae Universae (Theodor Zwinger, 1724)':
+      'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
+  'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
+      'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 Einträge',
+  'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)':
+      'Freytag Lexicon Arabico-Latinum · 1837 (Spalten-OCR, ungeprüft)',
+  'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries':
+      'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat Spalten-OCR, 7.836 Kandidateneinträge',
+  'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)':
+      'Wahrmund Neuarabisch-Deutsches Handwörterbuch · 1887, Teil 1: أ–ش (Spalten-OCR, ungeprüft)',
+  'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Gießen 1887 (Teil 1: أ–ش, ar→de) · IA Gemeinfrei ara+frk+deu Spalten-OCR, 19.151 Kandidateneinträge',
+  'Zenker Türkisch–Arabisch–Persisches Handwörterbuch · 1866–1876 (column OCR, needs review)':
+      'Zenker Türkisch-Arabisch-Persisches Handwörterbuch · 1866–1876 (Spalten-OCR, ungeprüft)',
+  'Leipzig 1866–1876 (Vols. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra column OCR, 29,563 candidate entries': 'Leipzig 1866–1876 (Bd. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra Spalten-OCR, 29.563 Kandidateneinträge',
+  'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)':
+      'Vullers Lexicon Persico-Latinum · Bd. I (آ–د) & Supplement 1867 (Spalten-OCR, ungeprüft)',
+  'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries': 'Bonn 1855 & 1867 (Bd. I آ–د + Verborum radices, fa→la) · IA Gemeinfrei fas+lat Spalten-OCR, 27.961 Kandidateneinträge',
+  'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)':
+      'Vullers Lexicon Persico-Latinum · Bd. II (ر–ي, 1864, MDZ Spalten-OCR, ungeprüft)',
+  'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries': 'Bonn 1864 (Bd. II ر–ي, 1.566 S., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat Spalten-OCR, 43.310 Kandidateneinträge',
+  'Pape Handwörterbuch der griechischen Sprache · 2 vols. Α–Ω (1864, column OCR, needs review)':
+      'Pape Handwörterbuch der griechischen Sprache · 2 Bde. Α–Ω (1864, Spalten-OCR, ungeprüft)',
+  'Braunschweig 1864 (Vols. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu column OCR, 57,428 candidate entries': 'Braunschweig 1864 (Bd. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu Spalten-OCR, 57.428 Kandidateneinträge',
+  'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)': 'Bretschneider Lexicon Manuale Graeco-Latinum in libros Novi Testamenti · 1840 (Spalten-OCR, ungeprüft)',
+  'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries': 'Leipzig 1840 (vollständig A–Ω, grc→la) · IA Gemeinfrei grc+lat Spalten-OCR, 3.364 Kandidateneinträge',
+  'Steingass Comprehensive Persian–English Dictionary · 1892 (Persian-script column OCR, needs review)':
+      'Steingass Persisch-Englisches Wörterbuch · 1892 (persische Schrift, Spalten-OCR, ungeprüft)',
+  'London 1892 (1,556 pp., fa→en) · IA CC0 1.0 fas+eng column OCR, 38,231 candidate entries':
+      'London 1892 (1.556 S., fa→en) · IA CC0 1.0 fas+eng Spalten-OCR, 38.231 Kandidateneinträge',
+  'Steingass English–Arabic Dictionary · 1882 (column OCR, needs review)':
+      'Steingass Englisch-Arabisches Wörterbuch · 1882 (Spalten-OCR, ungeprüft)',
+  'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries':
+      'London 1882 (484 S., en→ar) · IA Gemeinfrei eng+ara Spalten-OCR, 10.983 Kandidateneinträge',
+  'Alexandre Dictionnaire grec–français · 1861 (3-column OCR, needs review)':
+      'Alexandre Griechisch-Französisches Wörterbuch · 1861 (3-Spalten-OCR, ungeprüft)',
+  'Paris 1861 (11th ed., 1,662 pp., grc→fr) · IA PDM 1.0 grc+fra 3-column OCR, 74,295 candidate entries': 'Paris 1861 (11. Aufl., 1.662 S., grc→fr) · IA PDM 1.0 grc+fra 3-Spalten-OCR, 74.295 Kandidateneinträge',
+  'Quicherat & Daveluy Dictionnaire Latin–Français · 1892 (OCR, needs review)':
+      'Quicherat & Daveluy Lateinisch-Französisches Wörterbuch · 1892 (OCR, ungeprüft)',
+  'Paris 1892 (1,562 pp., la→fr) · IA PDM 1.0 OCR, 39,864 candidate entries':
+      'Paris 1892 (1.562 S., la→fr) · IA PDM 1.0 OCR, 39.864 Kandidateneinträge',
 };

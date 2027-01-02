@@ -157,20 +157,25 @@ def cratylus_refs(greek, alignment, pin):
 
 
 def continuation_data():
-    from verify_creuzer_variants import SUPPLEMENT, PAGES, digest
+    from verify_creuzer_variants import SUPPLEMENT, PAGES, digest, line_map, print_lines
+    layout = line_map()
     supplements = json.loads(SUPPLEMENT.read_bytes())['continuations']
     if [r['proposition'] for r in supplements] != list(PAGES):
         raise ValueError('unexpected continuation set')
     lines = ["// Generated from tool/creuzer_continuations.json by tool/neoplatonic_index.py.",
              "// Public-domain Creuzer 1822 print, independently transcribed by CrispFolio.",
-             "const creuzerNotes = <String, (String, int, String)>{"]
+             "const creuzerNotes = <String, (String, String, String)>{"]
     for row in supplements:
         n = row['proposition']
         if (row['page'],row['leaf']) != PAGES[n] or digest(row['text']) != row['text_sha256']:
             raise ValueError('incorrect print continuation')
         lines.append(f"  '{n}': (")
         lines.append(f"    '{row['base_text_sha256']}',")
-        lines.append(f"    {row['page']},")
+        spans = print_lines(row['text'], layout[str(n)]['supplement'])
+        if {s['page'] for s in spans} != {row['page']}:
+            raise ValueError('incorrect supplement page')
+        citation = f"p. {row['page']}, ll. {spans[0]['line']}–{spans[-1]['line']}"
+        lines.append(f"    '{citation}',")
         lines.append("    " + json.dumps(row['text'],ensure_ascii=False) + ",")
         lines.append("  ),")
     return "\n".join(lines+["};",""])

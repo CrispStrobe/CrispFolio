@@ -1,0 +1,326 @@
+[
+  {
+    "id": "dionysius-ecclesiastical-hierarchy-parker-en",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "de-ecclesiastica-hierarchia",
+    "title": "De ecclesiastica hierarchia",
+    "source_slug": "en-wikisource-parker-1899",
+    "variant_slug": "en-parker-1899",
+    "language": "en",
+    "role": "translation",
+    "edition": "The Works of Dionysius the Areopagite, Part II: Ecclesiastical Hierarchy (London: James Parker, 1899), tr. John Parker",
+    "translator": "John Parker",
+    "credit": "Pseudo-Dionysius the Areopagite, Ecclesiastical Hierarchy, tr. John Parker (1899); English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/The_Works_of_Dionysius_the_Areopagite/Ecclesiastical_Hierarchy",
+    "rights_basis": "John Parker (d. 1910), published 1899 (US pre-1931 & EU/UK life+70 expired 1981); English Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput I",
+        "revid": 13712649
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput II",
+        "revid": 13712651
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput III",
+        "revid": 13712653
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput IV",
+        "revid": 13712655
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput V",
+        "revid": 13712657
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput VI",
+        "revid": 13712659
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Ecclesiastical Hierarchy/Caput VII",
+        "revid": 13712661
+      }
+    ],
+    "clean_bytes": 129449,
+    "clean_sha256": "72890ed3aee1cacde04e8d449264c9e8154c88081ea3c2dbd4f1c934f452121a"
+  },
+  {
+    "id": "dionysius-epistles-parker-en",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "epistulae",
+    "title": "Epistulae",
+    "source_slug": "en-wikisource-parker-1897",
+    "variant_slug": "en-parker-1897",
+    "language": "en",
+    "role": "translation",
+    "edition": "The Works of Dionysius the Areopagite: Letters I–XI (London: James Parker, 1897), tr. John Parker",
+    "translator": "John Parker",
+    "credit": "Pseudo-Dionysius the Areopagite, Letters, tr. John Parker (1897); English Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://en.wikisource.org/wiki/The_Works_of_Dionysius_the_Areopagite/Letters",
+    "rights_basis": "John Parker (d. 1910), published 1897 (US pre-1931 & EU/UK life+70 expired 1981); English Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "en.wikisource.org",
+    "pages": [
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter I",
+        "revid": 13712665
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter II",
+        "revid": 13712667
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter III",
+        "revid": 13712669
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter IV",
+        "revid": 13712671
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter V",
+        "revid": 13712675
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter VI",
+        "revid": 14265424
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter VII",
+        "revid": 13712679
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter VIII",
+        "revid": 13712681
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter IX",
+        "revid": 13712673
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter X",
+        "revid": 13712683
+      },
+      {
+        "title": "The Works of Dionysius the Areopagite/Letters/Letter XI",
+        "revid": 13712685
+      }
+    ],
+    "clean_bytes": 59734,
+    "clean_sha256": "3b5027b30f1f223df9d8eefbaf6b78dcf468dfd1950c87196566d67e584a3d44"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-darboy-fr",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "de-caelesti-hierarchia",
+    "title": "De caelesti hierarchia",
+    "source_slug": "fr-wikisource-darboy-1845",
+    "variant_slug": "fr-darboy-1845",
+    "language": "fr",
+    "role": "translation",
+    "edition": "Œuvres de saint Denys l’Aréopagite: Livre de la hiérarchie céleste (Paris: Sagnier et Bray, 1845), tr. Georges Darboy",
+    "translator": "Georges Darboy",
+    "credit": "Pseudo-Dionysius the Areopagite, Livre de la hiérarchie céleste, tr. Georges Darboy (1845); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/%C5%92uvres_de_saint_Denys_l%E2%80%99Ar%C3%A9opagite/Livre_de_la_hi%C3%A9rarchie_c%C3%A9leste",
+    "rights_basis": "Georges Darboy (d. 1871), published 1845 (worldwide PD); French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Œuvres de saint Denys l’Aréopagite/Livre de la hiérarchie céleste",
+        "revid": 11046864
+      }
+    ],
+    "clean_bytes": 110039,
+    "clean_sha256": "47381442d8bfda2c715b689ca6b0ed7f7e8dd6527c7cdbf77c6ecc0537ce2dc6"
+  },
+  {
+    "id": "dionysius-ecclesiastical-hierarchy-darboy-fr",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "de-ecclesiastica-hierarchia",
+    "title": "De ecclesiastica hierarchia",
+    "source_slug": "fr-wikisource-darboy-1845",
+    "variant_slug": "fr-darboy-1845",
+    "language": "fr",
+    "role": "translation",
+    "edition": "Œuvres de saint Denys l’Aréopagite: Livre de la hiérarchie ecclésiastique (Paris: Sagnier et Bray, 1845), tr. Georges Darboy",
+    "translator": "Georges Darboy",
+    "credit": "Pseudo-Dionysius the Areopagite, Livre de la hiérarchie ecclésiastique, tr. Georges Darboy (1845); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/%C5%92uvres_de_saint_Denys_l%E2%80%99Ar%C3%A9opagite/Livre_de_la_hi%C3%A9rarchie_eccl%C3%A9siastique",
+    "rights_basis": "Georges Darboy (d. 1871), published 1845 (worldwide PD); French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Œuvres de saint Denys l’Aréopagite/Livre de la hiérarchie ecclésiastique",
+        "revid": 5261216
+      }
+    ],
+    "clean_bytes": 149359,
+    "clean_sha256": "94bdbedc280d8091efbaf8fd281c9c6f2c5326684829c4de9ad72195901daecc"
+  },
+  {
+    "id": "dionysius-divine-names-darboy-fr",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "de-divinis-nominibus",
+    "title": "De divinis nominibus",
+    "source_slug": "fr-wikisource-darboy-1845",
+    "variant_slug": "fr-darboy-1845",
+    "language": "fr",
+    "role": "translation",
+    "edition": "Œuvres de saint Denys l’Aréopagite: Livre des noms divins (Paris: Sagnier et Bray, 1845), tr. Georges Darboy",
+    "translator": "Georges Darboy",
+    "credit": "Pseudo-Dionysius the Areopagite, Livre des noms divins, tr. Georges Darboy (1845); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/%C5%92uvres_de_saint_Denys_l%E2%80%99Ar%C3%A9opagite/Livre_des_noms_divins",
+    "rights_basis": "Georges Darboy (d. 1871), published 1845 (worldwide PD); French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Œuvres de saint Denys l’Aréopagite/Livre des noms divins",
+        "revid": 5261218
+      }
+    ],
+    "clean_bytes": 217221,
+    "clean_sha256": "f395e613b8d1e320163da8955df3ebe342ce5a6c5d3bf152d2015a531e767234"
+  },
+  {
+    "id": "dionysius-mystical-theology-darboy-fr",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "de-mystica-theologia",
+    "title": "De mystica theologia",
+    "source_slug": "fr-wikisource-darboy-1845",
+    "variant_slug": "fr-darboy-1845",
+    "language": "fr",
+    "role": "translation",
+    "edition": "Œuvres de saint Denys l’Aréopagite: Traité de la théologie mystique (Paris: Sagnier et Bray, 1845), tr. Georges Darboy",
+    "translator": "Georges Darboy",
+    "credit": "Pseudo-Dionysius the Areopagite, Traité de la théologie mystique, tr. Georges Darboy (1845); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/Trait%C3%A9_de_la_th%C3%A9ologie_mystique",
+    "rights_basis": "Georges Darboy (d. 1871), published 1845 (worldwide PD); French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Traité de la théologie mystique",
+        "revid": 5261220
+      }
+    ],
+    "clean_bytes": 15058,
+    "clean_sha256": "d60cffa757a3b08b489a61fa1b72ed1be35a744fedf9bc6c338bf7205603d516"
+  },
+  {
+    "id": "dionysius-epistles-darboy-fr",
+    "author": "pseudo-dionysius-the-areopagite",
+    "work": "epistulae",
+    "title": "Epistulae",
+    "source_slug": "fr-wikisource-darboy-1845",
+    "variant_slug": "fr-darboy-1845",
+    "language": "fr",
+    "role": "translation",
+    "edition": "Œuvres de saint Denys l’Aréopagite: Lettres (Paris: Sagnier et Bray, 1845), tr. Georges Darboy",
+    "translator": "Georges Darboy",
+    "credit": "Pseudo-Dionysius the Areopagite, Lettres, tr. Georges Darboy (1845); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/%C5%92uvres_de_saint_Denys_l%E2%80%99Ar%C3%A9opagite/Lettres",
+    "rights_basis": "Georges Darboy (d. 1871), published 1845 (worldwide PD); French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Œuvres de saint Denys l’Aréopagite/Lettres",
+        "revid": 9936522
+      }
+    ],
+    "clean_bytes": 59900,
+    "clean_sha256": "941b08a2d3b6de7dba96f24eb85a9120934cd337cec2e29da172250975f80ff8"
+  },
+  {
+    "id": "descartes-meditationes-luynes-fr",
+    "author": "rene-descartes",
+    "work": "meditationes-de-prima-philosophia",
+    "title": "Meditationes de prima philosophia",
+    "source_slug": "fr-wikisource-luynes-1647",
+    "variant_slug": "fr-luynes-1647",
+    "language": "fr",
+    "role": "translation",
+    "edition": "René Descartes, Méditations métaphysiques (I–VI), tr. duc de Luynes (1647), éd. Victor Cousin (Paris: Levrault, 1824)",
+    "translator": "Louis-Charles d’Albert de Luynes",
+    "credit": "René Descartes, Méditations métaphysiques, tr. duc de Luynes (1647), éd. V. Cousin (1824); French Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://fr.wikisource.org/wiki/M%C3%A9ditations_m%C3%A9taphysiques",
+    "rights_basis": "René Descartes (d. 1650), duc de Luynes (d. 1690), Victor Cousin (d. 1867), worldwide PD; French Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "fr.wikisource.org",
+    "pages": [
+      {
+        "title": "Méditations métaphysiques/Méditation première",
+        "revid": 1837061
+      },
+      {
+        "title": "Méditations métaphysiques/Méditation seconde",
+        "revid": 1837059
+      },
+      {
+        "title": "Méditations métaphysiques/Méditation troisième",
+        "revid": 3639665
+      },
+      {
+        "title": "Méditations métaphysiques/Méditation quatrième",
+        "revid": 1837137
+      },
+      {
+        "title": "Méditations métaphysiques/Méditation cinquième",
+        "revid": 1837163
+      },
+      {
+        "title": "Méditations métaphysiques/Méditation sixième",
+        "revid": 1837203
+      }
+    ],
+    "clean_bytes": 160291,
+    "clean_sha256": "5d9093a9df64dc6592ddca0e5e4763bd95e8c88e64ae9918c6d2c73841b2716c"
+  },
+  {
+    "id": "anselm-de-veritate-la",
+    "author": "anselm-of-canterbury",
+    "work": "de-veritate",
+    "title": "De veritate",
+    "source_slug": "la-wikisource-de-veritate",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Anselmus Cantuariensis, De veritate, Latin Wikisource",
+    "translator": null,
+    "credit": "Anselm of Canterbury, De veritate (Latin original), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/De_ueritate",
+    "rights_basis": "Anselm of Canterbury (d. 1109), worldwide PD; Latin Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "De ueritate",
+        "revid": 245095
+      }
+    ],
+    "clean_bytes": 46882,
+    "clean_sha256": "cc8f9cb05fc123a19aaabcc85176e82c941df9a25e6927fe0ba45e627bf03576"
+  },
+  {
+    "id": "aquinas-de-unitate-intellectus-la",
+    "author": "thomas-aquinas",
+    "work": "de-unitate-intellectus",
+    "title": "De unitate intellectus contra Averroistas",
+    "source_slug": "la-wikisource-de-unitate-intellectus",
+    "variant_slug": "la-wikisource",
+    "language": "la",
+    "role": "original",
+    "edition": "Thomas Aquinas, De unitate intellectus contra Averroistas, Latin Wikisource",
+    "translator": null,
+    "credit": "Thomas Aquinas, De unitate intellectus contra Averroistas (Latin original), Latin Wikisource (CC BY-SA 4.0)",
+    "meta_url": "https://la.wikisource.org/wiki/De_unitate_intellectus_contra_Averroistas",
+    "rights_basis": "Thomas Aquinas (d. 1274), worldwide PD; Latin Wikisource transcription CC-BY-SA-4.0 (Tier B).",
+    "site": "la.wikisource.org",
+    "pages": [
+      {
+        "title": "De unitate intellectus contra Averroistas",
+        "revid": 129411
+      }
+    ],
+    "clean_bytes": 99174,
+    "clean_sha256": "de0fb068ef7c6045c3eadfeab160efae0aea58b4a3c4d70fa1e0bfcf40a344e2"
+  }
+]

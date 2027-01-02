@@ -45,7 +45,7 @@ List<NamedWord> namedBy(Pack pack, int token) {
     }
   }
 
-  for (final name in ['refers', 'subject', 'head']) {
+  for (final name in const ['refers', 'subject', 'head']) {
     final value = pack.layer(name)?.value(token) ?? '';
     if (value.isNotEmpty) add(name, value.split(' '));
   }
@@ -59,7 +59,8 @@ List<NamedWord> namedBy(Pack pack, int token) {
 
 /// Whether [pack] is a dictionary that lists where a word has which meaning.
 bool listsPlaces(Pack pack) =>
-    pack.info.references == 'lexicon' && pack.annotations.any((a) => a.type == 'sense');
+    pack.info.references == 'lexicon' &&
+    pack.annotations.any((a) => a.type == 'sense' && (a.data['places']?.isNotEmpty ?? false));
 
 /// The meaning of each word of a biblical [text] at its place, and its
 /// semantic domain, from a [dictionary] that [listsPlaces]. Words without one
@@ -113,4 +114,15 @@ bool listsPlaces(Pack pack) =>
   return (senses: senses, domains: domains);
 }
 
-String _base(String strong) => RegExp(r'^[GH]\d+').firstMatch(strong)?[0] ?? '';
+String _base(String strong) {
+  if (strong.length < 2) return '';
+  final first = strong.codeUnitAt(0);
+  if (first != 0x47 && first != 0x48) return ''; // 'G' or 'H'
+  var i = 1;
+  while (i < strong.length) {
+    final c = strong.codeUnitAt(i);
+    if (c < 0x30 || c > 0x39) break;
+    i++;
+  }
+  return i == 1 ? '' : strong.substring(0, i);
+}

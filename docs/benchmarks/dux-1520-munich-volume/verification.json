@@ -1,0 +1,42 @@
+{
+  "editionId": "maimonides-dux-1520-munich-layout-repaired",
+  "sourcePackSha256": "5298c935a44b3e3b82e7867b6ec15767f215b62b397bc9febc50debf71c2165a",
+  "derivedPackSha256": "d674e7c3ebc2d05f60777949c620325ff374f124c243f8208882cd0992e41451",
+  "sourcePassagesVerified": 14045,
+  "sourceTokensVerified": 178490,
+  "sourceAnnotationsVerified": 14704,
+  "restoredPassages": 45,
+  "adjustedRunningTitleNotes": 41,
+  "pageMarkersVerified": 245,
+  "cliPassagesVerified": 49,
+  "mcpReferencesVerified": [
+    "18.00",
+    "81.0",
+    "230.0.27"
+  ],
+  "teiPassagesVerified": 14090,
+  "restoredByKind": {
+    "body": 42,
+    "numbered-list": 3
+  },
+  "unresolvedReferences": [
+    "35.0"
+  ],
+  "liveReader": "https://crispstrobe.github.io/CrispFolio/",
+  "liveRestoredReferences": [
+    "18.00",
+    "81.0",
+    "230.0.27"
+  ],
+  "liveOriginalReferences": [
+    "18.1",
+    "81.1",
+    "230.1"
+  ],
+  "liveEditSaveAndReload": "81.0",
+  "catalogueDownloadVerified": "maimonides-dux-1520-munich-layout-repaired",
+  "editionsGroupedFrom": [
+    "maimonides-dux-1520-munich",
+    "maimonides-dux-1520-munich-layout-repaired"
+  ]
+}

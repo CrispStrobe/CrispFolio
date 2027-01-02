@@ -1,0 +1,240 @@
+{
+ "cases": {
+  "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/complete": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 3,
+   "baselineWrong": 0,
+   "correct": 3,
+   "gainedCorrect": 0,
+   "gold": 9,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 0
+  },
+  "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/source-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 2,
+   "baselineWrong": 0,
+   "correct": 2,
+   "gainedCorrect": 0,
+   "gold": 6,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 0
+  },
+  "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/target-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 2,
+   "baselineWrong": 1,
+   "correct": 2,
+   "gainedCorrect": 0,
+   "gold": 6,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/complete": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 1,
+   "baselineWrong": 1,
+   "correct": 1,
+   "gainedCorrect": 0,
+   "gold": 9,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/disjoint": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 0,
+   "baselineWrong": 1,
+   "correct": 0,
+   "gainedCorrect": 0,
+   "gold": 0,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/source-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 2,
+   "baselineWrong": 0,
+   "correct": 2,
+   "gainedCorrect": 0,
+   "gold": 6,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 0
+  },
+  "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/target-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 1,
+   "baselineWrong": 1,
+   "correct": 1,
+   "gainedCorrect": 0,
+   "gold": 6,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  }
+ },
+ "developmentReceiptSha256": "4d63a3ee1f78d5fd44d5d44f9ed9a63aa67c08f43a4d426b57fcc7585a7065bd",
+ "guardReceiptSha256": "6da67f5ed21a863539663434f0b7c4aecc3a2661b496daf769c86b97f7ee32bb",
+ "holdout": {
+  "inputSha256": "6dc9d79346d6eacb28a38eeff994a41474e4416b7d04fd5db6ee848fe0cbe658",
+  "packs": {
+   "alcorpus-albu-intro-her.la": {
+    "packSha256": "ae7c74ae0416899e0d2a2845b2a4d79d60a989c0d39eeb6cb5d0d345a6fb33b5",
+    "sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df"
+   },
+   "alcorpus-albu-intro-js.la": {
+    "packSha256": "3aa0bb1a1b3078fef6e95f50e505a13d728ccdbc8b84f23fe69d1f370cfc90d7",
+    "sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304"
+   },
+   "alcorpus-albu-intro.ar": {
+    "packSha256": "05e45c4e92d1aeee285ee79f5d08a2cf58a5dae5648500d9d231e5dd2999e0bf",
+    "sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5"
+   }
+  },
+  "panels": {
+   "alcorpus-albu-intro-her.la": {
+    "arabic": "alcorpus-albu-intro.ar",
+    "eligibleGroups": 3,
+    "exactFreshGroups": 54,
+    "priorInputs": {
+     "holdout": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+     "natural": "53ddc3c343ba70442222a01558c9dd8a03bf555195dcac7e19f2c48c220449df"
+    },
+    "rows": 3,
+    "selectedRangeIds": [
+     [
+      "264:264"
+     ],
+     [
+      "274:274"
+     ],
+     [
+      "276:276"
+     ]
+    ],
+    "sharedArabicCuts": [
+     [
+      61324,
+      61402
+     ],
+     [
+      63096,
+      63124
+     ],
+     [
+      63524,
+      63568
+     ]
+    ],
+    "translator": "Hermann of Carinthia"
+   },
+   "alcorpus-albu-intro-js.la": {
+    "arabic": "alcorpus-albu-intro.ar",
+    "eligibleGroups": 3,
+    "exactFreshGroups": 54,
+    "priorInputs": {
+     "holdout": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+     "natural": "53ddc3c343ba70442222a01558c9dd8a03bf555195dcac7e19f2c48c220449df"
+    },
+    "rows": 9,
+    "selectedRangeIds": [
+     [
+      "972:972",
+      "973:973",
+      "974:974"
+     ],
+     [
+      "1038:1038",
+      "1039:1039",
+      "1040:1040"
+     ],
+     [
+      "1055:1055",
+      "1056:1056",
+      "1057:1057"
+     ]
+    ],
+    "sharedArabicCuts": [
+     [
+      61324,
+      61402
+     ],
+     [
+      63096,
+      63124
+     ],
+     [
+      63524,
+      63568
+     ]
+    ],
+    "translator": "John of Seville"
+   }
+  },
+  "receiptSha256": "d5fec1aeb44a1234c8b98a626aa544f3d3d16e41be8337f468b2132abd3bbd4e",
+  "truncatedVectors": 0,
+  "uniqueVectors": 24,
+  "vectorSha256": "21d1a164272ec06a5b415ea1c496e0a83556beea779ce6f00f49ccb67dd76808"
+ },
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "normalizedTextOverlap": 0,
+ "priorCoordinateOverlap": 0,
+ "priorNormalizedTextOverlap": 0,
+ "priorReplay": {
+  "holdout": {
+   "baselineCorrect": 174,
+   "baselineWrong": 73,
+   "correct": 174,
+   "gainedCorrect": 0,
+   "gold": 464,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 73
+  },
+  "natural": {
+   "baselineCorrect": 39,
+   "baselineWrong": 6,
+   "correct": 39,
+   "gainedCorrect": 0,
+   "gold": 98,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 6
+  }
+ },
+ "qualified": false,
+ "readerPromotion": false,
+ "schema": "ari06-cited-semantic-transfer-v1",
+ "scope": "Natural one-to-two editorial segmentation in independently cited translations; missing partners synthetic; no word-level or natural absence gold.",
+ "selected": {
+  "cosine": 0.68,
+  "family": "lexical",
+  "gap": 0.015,
+  "lexCount": 2,
+  "rankGap": 0.015,
+  "unionGain": 0.0
+ },
+ "stage": "confirmation",
+ "summary": {
+  "baselineCorrect": 11,
+  "baselineWrong": 4,
+  "correct": 11,
+  "gainedCorrect": 0,
+  "gold": 42,
+  "lostCorrect": 0,
+  "newWrong": 0,
+  "wrong": 4
+ }
+}

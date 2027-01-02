@@ -1,10 +1,15 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/hits.dart';
+import '../parts/save_file.dart';
 import '../parts/script_keys.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -12,7 +17,7 @@ import '../words/words.dart';
 import 'names_page.dart';
 import 'phrases_page.dart';
 import 'search_all_page.dart';
-import 'statistics_page.dart';
+import 'statistics_page.dart' deferred as statistics_page;
 import '../parts/typed.dart';
 
 /// Searches one text.
@@ -133,13 +138,48 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  void _showStatistics(List<Hit> shown) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
+  void _showStatistics(List<Hit> shown) => unawaited(
+    pushDeferredPage<void>(
+      context,
+      load: statistics_page.loadLibrary,
+      builder: (_) =>
+          statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
     ),
   );
 
   String _part(int passage) => widget.pack.partOf(passage);
+
+  Future<void> _openQueryBuilder() async {
+    final built = await showDialog<String>(
+      context: context,
+      builder: (_) => _GuidedQueryBuilderDialog(pack: widget.pack),
+    );
+    if (built == null || built.trim().isEmpty || !mounted) return;
+    _field.text = built;
+    _run();
+  }
+
+  Future<void> _exportResults(List<Hit> shown, {required bool xlsx}) async {
+    final shelf = ShelfScope.read(context);
+    final bundle = buildSearchResultExport(
+      [(widget.pack, shown)],
+      query: _field.text.trim(),
+      maxRows: 500,
+      scopeSummary: widget.pack.info.id,
+    );
+    final bytes = xlsx
+        ? exportSearchResultsXlsx(bundle)
+        : utf8.encode(exportSearchResultsTsv(bundle));
+    final ext = xlsx ? 'xlsx' : 'tsv';
+    final name = '${widget.pack.info.id}-search.$ext';
+    final ok = await saveFile(name, bytes);
+    if (!mounted) return;
+    if (ok) {
+      shelf.notices.say(
+        tr('Exported {0} of {1} matches', [bundle.exportedRows, bundle.totalMatchingSpans]),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +189,17 @@ class _SearchPageState extends State<SearchPage> {
     final parts = _parts;
     final shown = _shown;
     return Scaffold(
-      appBar: AppBar(title: Text(info.shownTitle, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        title: Text(info.shownTitle, overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            key: const ValueKey('open-query-builder'),
+            tooltip: tr('Query builder'),
+            icon: const Icon(Icons.tune),
+            onPressed: () => unawaited(_openQueryBuilder()),
+          ),
+        ],
+      ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
@@ -310,6 +360,30 @@ class _SearchPageState extends State<SearchPage> {
                                     ],
                                   ),
                                 ),
+                              if (shown.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 4),
+                                  child: Wrap(
+                                    spacing: 8,
+                                    runSpacing: 4,
+                                    children: [
+                                      TextButton.icon(
+                                        key: const ValueKey('export-search-tsv'),
+                                        icon: const Icon(Icons.download_outlined, size: 16),
+                                        label: Text(tr('Export TSV')),
+                                        onPressed: () =>
+                                            unawaited(_exportResults(shown, xlsx: false)),
+                                      ),
+                                      TextButton.icon(
+                                        key: const ValueKey('export-search-xlsx'),
+                                        icon: const Icon(Icons.table_chart_outlined, size: 16),
+                                        label: Text(tr('Export XLSX')),
+                                        onPressed: () =>
+                                            unawaited(_exportResults(shown, xlsx: true)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               if (wider != null)
                                 OtherSpellings(
                                   onPressed: () {
@@ -351,6 +425,21 @@ class _Help extends StatelessWidget {
       ('$a~', tr('Other spellings of scribes and early printers too.')),
       ('$a~1', tr('Also with one wrong letter, as in scanned texts.')),
       if (lemma != null && lemma.isNotEmpty) ('lemma:$lemma', tr('All forms of a word.')),
+      if (layers.contains('pos'))
+        (
+          '([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]',
+          tr('Token sequences with grouping and alternation.'),
+        ),
+      if (layers.contains('pos') && layers.contains('morph'))
+        (
+          'a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case within s',
+          tr('Labeled morphological agreement within a sentence.'),
+        ),
+      if (layers.contains('pos') && (pack.hasLayer('head') || pack.hasGraph))
+        (
+          'v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj")',
+          tr('Syntactic dependency linked through the corpus graph.'),
+        ),
     ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -360,9 +449,13 @@ class _Help extends StatelessWidget {
           leading: const Icon(Icons.format_list_numbered),
           title: Text(tr('Word statistics')),
           subtitle: Text(tr('Frequent and characteristic words of this text.')),
-          onTap: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
+          onTap: () => unawaited(
+            pushDeferredPage<void>(
+              context,
+              load: statistics_page.loadLibrary,
+              builder: (_) => statistics_page.StatisticsPage(pack: pack),
+            ),
+          ),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -430,6 +523,8 @@ String _sectionName(Pack pack, String part) {
   return shownRef(part, pack.info.references);
 }
 
+final _wordSearchDisallowed = RegExp(r'[\s&|*"~?]');
+
 /// A reproducible search built from the layers on a selected word or segment.
 /// Conditions joined by & must describe one token, even in a mixed passage.
 class WordSearchPage extends StatefulWidget {
@@ -453,7 +548,7 @@ class _WordSearchPageState extends State<WordSearchPage> {
       final value = part[layer];
       if (value == null || value.isEmpty || !pack.queryLayers.contains(layer)) return;
       for (final v in layer == 'morph' ? value.split('|') : [value]) {
-        if (v.isEmpty || v.contains(RegExp(r'[\s&|*"~?]'))) continue;
+        if (v.isEmpty || v.contains(_wordSearchDisallowed)) continue;
         final described = layer == 'morph' ? explainMorphology(v, pack.info.language) : null;
         final display = described == null || described.isEmpty ? v : '${trGrammar(described)} ($v)';
         options['$layer${exact ? '=' : ':'}$v'] = '$title · $display';
@@ -527,6 +622,233 @@ class _WordSearchPageState extends State<WordSearchPage> {
                         SearchPage(pack: pack, query: query, section: local ? section : null),
                   ),
                 ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TermRowState {
+  _TermRowState() : controller = TextEditingController();
+  final TextEditingController controller;
+  QueryTermField field = QueryTermField.form;
+  bool wildcardSuffix = false;
+  bool cliticAware = false;
+}
+
+class _GuidedQueryBuilderDialog extends StatefulWidget {
+  const _GuidedQueryBuilderDialog({required this.pack});
+
+  final Pack pack;
+
+  @override
+  State<_GuidedQueryBuilderDialog> createState() => _GuidedQueryBuilderDialogState();
+}
+
+class _GuidedQueryBuilderDialogState extends State<_GuidedQueryBuilderDialog> {
+  final List<_TermRowState> _rows = [_TermRowState()];
+  QueryProximityMode _proximity = QueryProximityMode.samePassage;
+  int _maxGap = 5;
+
+  @override
+  void dispose() {
+    for (final r in _rows) {
+      r.controller.dispose();
+    }
+    super.dispose();
+  }
+
+  GuidedQuerySpec _buildSpec() => GuidedQuerySpec(
+    terms: [
+      for (final r in _rows)
+        GuidedQueryTerm(
+          field: r.field,
+          alternatives: [
+            for (final a in r.controller.text.split(','))
+              if (a.trim().isNotEmpty) a.trim(),
+          ],
+          wildcardSuffix: r.wildcardSuffix,
+          cliticAware: r.cliticAware,
+        ),
+    ],
+    proximity: _proximity,
+    maxGap: _maxGap,
+  );
+
+  String _fieldLabel(QueryTermField f) => switch (f) {
+    QueryTermField.form => tr('Form'),
+    QueryTermField.exact => tr('Exact'),
+    QueryTermField.lemma => tr('Lemma'),
+    QueryTermField.root => tr('Root'),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final spec = _buildSpec();
+    final preview = spec.buildQueryString();
+    final audit = spec.auditPack(widget.pack);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return AlertDialog(
+      title: Text(tr('Query builder')),
+      content: SizedBox(
+        width: 500,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (idx, row) in _rows.indexed) ...[
+                if (idx > 0) const SizedBox(height: 10),
+                Row(
+                  children: [
+                    DropdownButton<QueryTermField>(
+                      key: ValueKey('builder-field-$idx'),
+                      value: row.field,
+                      items: [
+                        for (final f in QueryTermField.values)
+                          DropdownMenuItem(value: f, child: Text(_fieldLabel(f))),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) setState(() => row.field = v);
+                      },
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                        key: ValueKey('builder-term-$idx'),
+                        controller: row.controller,
+                        decoration: InputDecoration(
+                          labelText: tr('Alternatives (comma-separated)'),
+                          isDense: true,
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ),
+                    if (_rows.length > 1)
+                      IconButton(
+                        tooltip: tr('Delete'),
+                        icon: const Icon(Icons.close, size: 18),
+                        onPressed: () => setState(() => _rows.removeAt(idx).controller.dispose()),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    if (row.field != QueryTermField.exact)
+                      FilterChip(
+                        key: ValueKey('builder-wildcard-$idx'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(tr('Wildcard')),
+                        selected: row.wildcardSuffix,
+                        onSelected: (v) => setState(() => row.wildcardSuffix = v),
+                      ),
+                    if (row.field == QueryTermField.form)
+                      FilterChip(
+                        key: ValueKey('builder-clitic-$idx'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(tr('Clitic-aware')),
+                        selected: row.cliticAware,
+                        onSelected: (v) => setState(() => row.cliticAware = v),
+                      ),
+                  ],
+                ),
+              ],
+              if (_rows.length < 4)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('builder-add-term'),
+                    icon: const Icon(Icons.add, size: 16),
+                    label: Text(tr('Add term')),
+                    onPressed: () => setState(() => _rows.add(_TermRowState())),
+                  ),
+                ),
+              const Divider(),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  ChoiceChip(
+                    key: const ValueKey('builder-prox-passage'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(tr('Same passage')),
+                    selected: _proximity == QueryProximityMode.samePassage,
+                    onSelected: (_) => setState(() => _proximity = QueryProximityMode.samePassage),
+                  ),
+                  ChoiceChip(
+                    key: const ValueKey('builder-prox-ordered'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(tr('Ordered proximity')),
+                    selected: _proximity == QueryProximityMode.orderedProximity,
+                    onSelected: (_) =>
+                        setState(() => _proximity = QueryProximityMode.orderedProximity),
+                  ),
+                  ChoiceChip(
+                    key: const ValueKey('builder-prox-unordered'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(tr('Unordered proximity')),
+                    selected: _proximity == QueryProximityMode.unorderedProximity,
+                    onSelected: (_) =>
+                        setState(() => _proximity = QueryProximityMode.unorderedProximity),
+                  ),
+                ],
+              ),
+              if (_proximity != QueryProximityMode.samePassage) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('${tr('Max gap')}:', style: textTheme.bodySmall),
+                    for (final g in const [0, 2, 5, 10])
+                      ChoiceChip(
+                        key: ValueKey('builder-gap-$g'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text('$g'),
+                        selected: _maxGap == g,
+                        onSelected: (_) => setState(() => _maxGap = g),
+                      ),
+                  ],
+                ),
+              ],
+              if (preview.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Container(
+                  key: const ValueKey('query-builder-preview'),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: SelectableText(
+                    preview,
+                    style: textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+                  ),
+                ),
+              ],
+              if (!audit.supported) ...[
+                const SizedBox(height: 8),
+                Text(
+                  audit.warnings.join(' '),
+                  key: const ValueKey('query-builder-layer-warning'),
+                  style: textTheme.bodySmall?.copyWith(color: scheme.error),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+        FilledButton(
+          key: const ValueKey('query-builder-apply'),
+          onPressed: preview.isEmpty ? null : () => Navigator.of(context).pop(preview),
+          child: Text(tr('Apply query')),
         ),
       ],
     );

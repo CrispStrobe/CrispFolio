@@ -193,8 +193,12 @@ Future<Json> _collate(Library library, Json a) async {
   final limit = a['limit'] as int;
 
   final ref = a['ref'] as String?;
+  final witnessRef = (a['witness_ref'] as String?) ?? ref;
+  if (ref == null && witnessRef != null) {
+    throw UserError('Set a base reference when comparing a selected witness passage');
+  }
   final basePassages = ref == null ? null : _find(base, ref);
-  final witnessPassages = ref == null ? null : _find(witness, ref);
+  final witnessPassages = witnessRef == null ? null : _find(witness, witnessRef);
 
   final report = collateWitnesses(
     base,
@@ -450,6 +454,7 @@ Future<Json> _witness(Library library, Json a) async {
         siglum: known?.siglum,
         base: known?.base,
         collated: true,
+        sourceLinks: known?.sourceLinks ?? const [],
       ),
     ],
   );

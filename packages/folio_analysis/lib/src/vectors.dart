@@ -26,13 +26,18 @@ class Vectors {
     _rows = int.parse(shape[1]!);
     width = int.parse(shape[2]!);
     _data = data;
+    _sums = Float64List(width);
   }
+
+  static const _maxCache = 4096;
 
   final Uint8List _file;
   final int _shortest, _longest, _hashes, _seed;
   final String _begin, _end;
   late final ByteData _data;
   late final int _start, _rows;
+  late final Float64List _sums;
+  final Map<String, Float32List> _cache = {};
 
   /// Numbers in a vector.
   late final int width;
@@ -55,18 +60,28 @@ class Vectors {
 
   /// Writes the vector of [word] to [out] at [at].
   void write(String word, Float32List out, int at) {
-    final rows = this.rows(word);
-    if (rows.isEmpty) return;
-    final sums = Float64List(width);
-    for (final row in rows) {
-      var from = _start + row * width * 4;
-      for (var i = 0; i < width; i++) {
-        sums[i] += _data.getFloat32(from, Endian.little);
-        from += 4;
+    if (word.isEmpty) return;
+    var cached = _cache[word];
+    if (cached == null) {
+      final rows = this.rows(word);
+      if (rows.isEmpty) return;
+      final sums = _sums;
+      sums.fillRange(0, width, 0.0);
+      for (final row in rows) {
+        var from = _start + row * width * 4;
+        for (var i = 0; i < width; i++) {
+          sums[i] += _data.getFloat32(from, Endian.little);
+          from += 4;
+        }
       }
+      final count = rows.length;
+      cached = Float32List(width);
+      for (var i = 0; i < width; i++) {
+        cached[i] = sums[i] / count;
+      }
+      if (_cache.length >= _maxCache) _cache.clear();
+      _cache[word] = cached;
     }
-    for (var i = 0; i < width; i++) {
-      out[at + i] = sums[i] / rows.length;
-    }
+    out.setRange(at, at + width, cached);
   }
 }

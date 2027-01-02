@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import runpy
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -34,6 +35,9 @@ def rows(collection, root=ROOT):
         source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical + dense
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
+        rights = runpy.run_path(str(ROOT / "tool" / "judaica_rights_holds.py"))
+        held = rights["holds"](root / "tool")
+        source = [x for x in source if not rights["pinned_held"](held, "hq-hebrew." + x["id"], x)]
     for x in source:
         if ar:
             if "booknr" in x:
@@ -82,6 +86,9 @@ def rows(collection, root=ROOT):
             yield ["hq-arabic." + x["id"].replace("/", "."), "ar", str(max(1, round(x["bytes"]/1000))),
                    x["author"], x["title"], "Thaqalayn", "|".join([x["path"], x["sha256"], x["revision"]]),
                    x["licence"], x["credit"], "plain", "", "", "thaqalayn", x["notes"], x["source_url"]]
+    if ar and (root / "tool/hallberg_scta_reader.json").is_file():
+        yield from runpy.run_path(str(root / "tool/hallberg_reader_index.py"))["rows"]("hq-arabic", root)
+
 
 def main():
     source=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT

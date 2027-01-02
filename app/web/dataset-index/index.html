@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrispFolio dataset catalogue</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 62rem; margin: auto; padding: 1.5rem; }
+    h1 { font-size: 1.75rem; margin-bottom: .4rem; }
+    p { line-height: 1.5; }
+    input, select, button { font: inherit; padding: .65rem; }
+    input { box-sizing: border-box; width: 100%; margin: .5rem 0; }
+    details { border-bottom: 1px solid #8886; padding: .75rem 0; }
+    summary { cursor: pointer; }
+    small, .muted { opacity: .8; }
+    ul { margin: .6rem 0; padding-left: 1.4rem; }
+    li { margin: .5rem 0; overflow-wrap: anywhere; }
+    a { color: LinkText; }
+  </style>
+</head>
+<body>
+  <a href="../">CrispFolio reader</a>
+  <h1>Dataset catalogue</h1>
+  <p id="status" role="status">Loading the dataset metadata…</p>
+  <p class="muted">Read verified reader editions, or inspect all source records including facsimiles. OCR and transcription quality vary by edition.</p>
+  <label for="query">Author, work or source</label>
+  <input id="query" type="search" autocomplete="off" disabled>
+  <label for="language">Language</label>
+  <select id="language"><option value="">All languages</option></select>
+  <label for="availability">Availability</label>
+  <select id="availability">
+    <option value="reader">Reader e-texts</option>
+    <option value="all">All source records</option>
+    <option value="missing">Works without a reader text</option>
+    <option value="gaps">Needs conversion or review</option>
+    <option value="evidence">Source evidence with reader</option>
+  </select>
+  <p id="count" aria-live="polite"></p>
+  <p id="coverage" class="muted"></p>
+  <div id="results"></div>
+  <button id="more" hidden>Show more</button>
+  <p><a href="catalog.json">Machine-readable catalogue</a> · <a href="summary.json">Revision and counts</a> · <a href="work-gaps.json">Works without a reader (JSON)</a> · <a href="reader-gaps.jsonl">Variant gaps (JSONL)</a> · <a href="review.json">Metadata conflicts and missing links</a></p>
+  <script>
+    'use strict';
+    const el = id => document.getElementById(id);
+    const fold = value => String(value ?? '').normalize('NFKD').toLowerCase()
+      .replace(/\p{M}/gu, '').replace(/[ʿʾ’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    // Reviewed authority equivalents. Keep junior and anonymous attributions
+    // separate and do not infer identity merely from a substring.
+    const groups = [
+      {ids: ['al-farabi', 'alcorpus-fara-9a45e3da7e'],
+       names: ['al-Fārābī', 'Alfarabi', 'Alpharabius', 'Alfarabius', 'Abū Naṣr al-Fārābī', 'أبو نصر الفارابي', 'الفارابي', 'אלפאראבי', 'אבו נצר אלפאראבי']},
+      {ids: ['averroes', 'alcorpus-aver-abb8dae7bb', 'ibn-rushd'],
+       names: ['Averroes', 'Averroës', 'Ibn Rushd', 'Ibn Rušd', 'Ibn Rusd', 'Ibn Ruschd', 'Ibn Roschd', 'Averroys', 'Abū al-Walīd Muḥammad ibn Rushd', 'ابن رشد', 'أبو الوليد بن رشد', 'أبو الوليد محمد بن رشد', 'אבן רשד', 'אבן רושד']},
+    ];
+    const authorAliases = new Map(), exactAuthors = new Map();
+    for (const group of groups) {
+      for (const id of group.ids) authorAliases.set(id, group.names.join(' '));
+      for (const name of group.names) exactAuthors.set(fold(name), new Set(group.ids));
+    }
+    let catalog, indexed, matches = [], limit = 80;
+    const text = (tag, content) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      return node;
+    };
+    function render() {
+      const normalized = fold(el('query').value);
+      const exact = exactAuthors.get(normalized);
+      const q = normalized.split(' ').filter(Boolean);
+      const lang = el('language').value;
+      const availability = el('availability').value;
+      const statusOf = v => v[8] || (v[6].length ? 'reader-mapped' : 'unclassified');
+      const readable = v => statusOf(v) === 'reader-mapped' && v[6].length > 0;
+      const evidence = v => ['facsimile-with-reader', 'source-markup-with-reader'].includes(statusOf(v));
+      const available = v => {
+        if (lang && v[2] !== lang) return false;
+        if (availability === 'reader') return readable(v);
+        if (availability === 'evidence') return evidence(v);
+        if (availability === 'gaps') return !readable(v) && !evidence(v);
+        return true;
+      };
+      // Count all matching works before applying the availability filter.
+      // Empty works have no known language and must remain visible in All.
+      let total = 0, mapped = 0, records = 0, texts = 0;
+      matches = indexed.filter(({key, row}) => {
+        if (exact ? !exact.has(row[1]) : !q.every(word => key.includes(' ' + word))) return false;
+        const variants = lang ? row[4].filter(v => v[2] === lang) : row[4];
+        if (lang && !variants.length) return false;
+        total++;
+        records += variants.length;
+        const count = variants.reduce((n, v) => n + Number(readable(v)), 0);
+        texts += count;
+        if (count) mapped++;
+        if (availability === 'missing') return !count;
+        return availability === 'all' || variants.some(available);
+      });
+      el('coverage').textContent = 'Across this search and language, ' +
+        mapped.toLocaleString() + ' of ' + total.toLocaleString() + ' works and ' +
+        texts.toLocaleString() + ' of ' + records.toLocaleString() +
+        ' source variants link to a reader text. Passage alignment and downloads are not measured here.';
+      const fragment = document.createDocumentFragment();
+      for (const {row} of matches.slice(0, limit)) {
+        const [id, authorId, author, title, variants] = row;
+        const item = document.createElement('details');
+        const shown = variants.filter(available);
+        item.append(text('summary', title + ' — ' + author + ' (' + shown.length + ' of ' + variants.length + ' variants)'));
+        item.append(text('small', id));
+        if (!variants.length) item.append(text('p', 'No source variants recorded yet.'));
+        const list = document.createElement('ul');
+        for (const v of shown) {
+          const [vid, path, language, licence, format, bytes, readers, sourceId, status, quality] = v;
+          const source = catalog.sources[sourceId] || [];
+          const li = document.createElement('li');
+          const metadata = [language, format, licence, bytes ? Math.round(bytes / 1000) + ' kB' : null].filter(Boolean).join(' · ');
+          if (path && !path.includes('..') && !path.startsWith('/')) {
+            const link = text('a', path);
+            link.href = 'https://huggingface.co/datasets/cstr/crispfolio-sources/blob/' +
+              catalog.revision + '/' + path.split('/').map(encodeURIComponent).join('/');
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            li.append(link);
+          } else {
+            li.append(text('span', vid));
+          }
+          li.append(text('div', metadata));
+          const edition = source.slice(0, 5).filter(Boolean).join(' · ');
+          if (edition) li.append(text('div', edition));
+          if (quality) li.append(text('div', quality));
+          li.append(text('small', (statusOf(v) || 'unclassified').replace(/-/g, ' ')));
+          if (statusOf(v) === 'reader-mapped') {
+            for (const id of readers) {
+              const line = document.createElement('div');
+              const link = text('a', 'Open in CrispFolio');
+              link.href = '../#/read/' + encodeURIComponent(id);
+              line.append(link, text('small', ' · ' + id));
+              li.append(line);
+            }
+          }
+          list.append(li);
+        }
+        item.append(list);
+        fragment.append(item);
+      }
+      el('results').replaceChildren(fragment);
+      el('count').textContent = matches.length.toLocaleString() + ' works; showing ' + Math.min(limit, matches.length).toLocaleString();
+      el('more').hidden = matches.length <= limit;
+    }
+    function reset() { limit = 80; render(); }
+    el('query').addEventListener('input', reset);
+    el('language').addEventListener('change', reset);
+    el('availability').addEventListener('change', reset);
+    el('more').addEventListener('click', () => { limit += 80; render(); });
+    (async () => {
+      const response = await fetch('catalog.json', {cache: 'no-cache'});
+      if (!response.ok) throw Error('Catalogue unavailable');
+      catalog = await response.json();
+      if (catalog.schema !== 1 || !/^[a-f0-9]{40}$/.test(catalog.revision)) throw Error('Invalid catalogue');
+      const langs = new Set();
+      indexed = catalog.works.map(row => {
+        for (const v of row[4]) if (v[2]) langs.add(v[2]);
+        return {row, key: ' ' + fold([row[0], row[1], row[2], row[3],
+          authorAliases.get(row[1]), ...row[4].flatMap(v => [v[0], v[1], v[2], ...(catalog.sources[v[7]] || []).slice(0, 5)])].join(' '))};
+      });
+      for (const lang of [...langs].sort()) {
+        const option = text('option', lang); option.value = lang; el('language').append(option);
+      }
+      const c = catalog.counts;
+      el('status').textContent = c.authors.toLocaleString() + ' authors · ' + c.works.toLocaleString() +
+        ' works · ' + c.variants.toLocaleString() + ' source variants · ' +
+        (c.worksWithReader ?? 0).toLocaleString() + ' works with reader texts · revision ' + catalog.revision.slice(0, 12);
+      el('query').disabled = false;
+      reset();
+    })().catch(error => { el('status').textContent = 'Could not load the current catalogue. ' + error.message; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1299 @@
+{
+  "results": [
+    {
+      "pair": "grc-en",
+      "input": {
+        "repository": "https://github.com/UgaritAlignment/Alignment-Gold-Standards",
+        "revision": "71ecd92479ae7025a6d3a3b340edf14ffe148281",
+        "licence": "CC-BY-SA-4.0",
+        "bytes": 167981,
+        "sha256": "20f274234b87e05aa04b43f3f7f4a3069e24d792856bfd01f0c5cc5622e2ce45",
+        "split": "same duplicate-grouped, evenly sampled development and test rows"
+      },
+      "developmentRows": 12,
+      "testRows": 24,
+      "encoders": [
+        {
+          "id": "awesome-align",
+          "repository": "cstr/awesome-align-co-GGUF",
+          "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
+          "bytes": 160302304,
+          "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "id": "e5-small",
+          "repository": "cstr/multilingual-e5-small-GGUF",
+          "revision": "178420da727e544c2689e89b6648b205ad176eda",
+          "bytes": 131624960,
+          "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+          "licence": "MIT"
+        }
+      ],
+      "e5Note": "contextual token states; not pooled sentence embeddings",
+      "selection": "fixed inter/.7 and independently development-minimum-AER points; development-only 80% intersection gate",
+      "devPrecision80Intersection": null,
+      "minDevelopmentPredictions": 30,
+      "developmentPrecisionTarget": 0.8,
+      "options": [
+        {
+          "id": "mutual-best",
+          "first": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-en",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 148,
+              "sureTotal": 266,
+              "sureHit": 56,
+              "possibleHit": 59,
+              "falseLinks": 89,
+              "missedSure": 210,
+              "precision": 0.39864864864864863,
+              "recall": 0.21052631578947367,
+              "f1": 0.2755399883245767,
+              "aer": 0.7222222222222222
+            },
+            "second": {
+              "pair": "grc-en",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 89,
+              "sureTotal": 266,
+              "sureHit": 43,
+              "possibleHit": 45,
+              "falseLinks": 44,
+              "missedSure": 223,
+              "precision": 0.5056179775280899,
+              "recall": 0.16165413533834586,
+              "f1": 0.2449832246629107,
+              "aer": 0.752112676056338
+            },
+            "intersection": {
+              "pair": "grc-en",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 11,
+              "predicted": 27,
+              "sureTotal": 266,
+              "sureHit": 23,
+              "possibleHit": 23,
+              "falseLinks": 4,
+              "missedSure": 243,
+              "precision": 0.8518518518518519,
+              "recall": 0.08646616541353383,
+              "f1": 0.15699658703071673,
+              "aer": 0.8430034129692833
+            },
+            "union": {
+              "pair": "grc-en",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 210,
+              "sureTotal": 266,
+              "sureHit": 76,
+              "possibleHit": 81,
+              "falseLinks": 129,
+              "missedSure": 190,
+              "precision": 0.38571428571428573,
+              "recall": 0.2857142857142857,
+              "f1": 0.3282674772036474,
+              "aer": 0.6701680672268908
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-en",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 375,
+              "sureTotal": 613,
+              "sureHit": 148,
+              "possibleHit": 156,
+              "falseLinks": 219,
+              "missedSure": 465,
+              "precision": 0.416,
+              "recall": 0.24143556280587275,
+              "f1": 0.3055423217405113,
+              "aer": 0.6923076923076923
+            },
+            "second": {
+              "pair": "grc-en",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 185,
+              "sureTotal": 613,
+              "sureHit": 86,
+              "possibleHit": 87,
+              "falseLinks": 98,
+              "missedSure": 527,
+              "precision": 0.4702702702702703,
+              "recall": 0.1402936378466558,
+              "f1": 0.2161147297121648,
+              "aer": 0.7832080200501254
+            },
+            "intersection": {
+              "pair": "grc-en",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 22,
+              "predicted": 62,
+              "sureTotal": 613,
+              "sureHit": 51,
+              "possibleHit": 51,
+              "falseLinks": 11,
+              "missedSure": 562,
+              "precision": 0.8225806451612904,
+              "recall": 0.08319738988580751,
+              "f1": 0.1511111111111111,
+              "aer": 0.8488888888888889
+            },
+            "union": {
+              "pair": "grc-en",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 498,
+              "sureTotal": 613,
+              "sureHit": 183,
+              "possibleHit": 192,
+              "falseLinks": 306,
+              "missedSure": 430,
+              "precision": 0.3855421686746988,
+              "recall": 0.29853181076672103,
+              "f1": 0.3365033759517311,
+              "aer": 0.6624662466246625
+            }
+          }
+        },
+        {
+          "id": "individual-dev-min-aer",
+          "first": {
+            "method": "mwmf",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "itermax",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-en",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 402,
+              "sureTotal": 266,
+              "sureHit": 102,
+              "possibleHit": 118,
+              "falseLinks": 284,
+              "missedSure": 164,
+              "precision": 0.2935323383084577,
+              "recall": 0.38345864661654133,
+              "f1": 0.33252293071057576,
+              "aer": 0.6706586826347305
+            },
+            "second": {
+              "pair": "grc-en",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 128,
+              "sureTotal": 266,
+              "sureHit": 48,
+              "possibleHit": 50,
+              "falseLinks": 78,
+              "missedSure": 218,
+              "precision": 0.390625,
+              "recall": 0.18045112781954886,
+              "f1": 0.24686278543509563,
+              "aer": 0.751269035532995
+            },
+            "intersection": {
+              "pair": "grc-en",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 48,
+              "sureTotal": 266,
+              "sureHit": 35,
+              "possibleHit": 35,
+              "falseLinks": 13,
+              "missedSure": 231,
+              "precision": 0.7291666666666666,
+              "recall": 0.13157894736842105,
+              "f1": 0.2229299363057325,
+              "aer": 0.7770700636942676
+            },
+            "union": {
+              "pair": "grc-en",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 482,
+              "sureTotal": 266,
+              "sureHit": 115,
+              "possibleHit": 133,
+              "falseLinks": 349,
+              "missedSure": 151,
+              "precision": 0.27593360995850624,
+              "recall": 0.4323308270676692,
+              "f1": 0.3368645934278918,
+              "aer": 0.6684491978609626
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-en",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 845,
+              "sureTotal": 613,
+              "sureHit": 239,
+              "possibleHit": 258,
+              "falseLinks": 587,
+              "missedSure": 374,
+              "precision": 0.30532544378698223,
+              "recall": 0.3898858075040783,
+              "f1": 0.34246297648767454,
+              "aer": 0.659122085048011
+            },
+            "second": {
+              "pair": "grc-en",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 272,
+              "sureTotal": 613,
+              "sureHit": 103,
+              "possibleHit": 105,
+              "falseLinks": 167,
+              "missedSure": 510,
+              "precision": 0.3860294117647059,
+              "recall": 0.16802610114192496,
+              "f1": 0.23413905456749762,
+              "aer": 0.7649717514124293
+            },
+            "intersection": {
+              "pair": "grc-en",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 23,
+              "predicted": 83,
+              "sureTotal": 613,
+              "sureHit": 64,
+              "possibleHit": 64,
+              "falseLinks": 19,
+              "missedSure": 549,
+              "precision": 0.7710843373493976,
+              "recall": 0.10440456769983687,
+              "f1": 0.18390804597701152,
+              "aer": 0.8160919540229885
+            },
+            "union": {
+              "pair": "grc-en",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 1034,
+              "sureTotal": 613,
+              "sureHit": 278,
+              "possibleHit": 299,
+              "falseLinks": 735,
+              "missedSure": 335,
+              "precision": 0.28916827852998067,
+              "recall": 0.4535073409461664,
+              "f1": 0.3531553578522282,
+              "aer": 0.6496660595021251
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": "grc-la",
+      "input": {
+        "repository": "https://github.com/UgaritAlignment/Alignment-Gold-Standards",
+        "revision": "71ecd92479ae7025a6d3a3b340edf14ffe148281",
+        "licence": "CC-BY-SA-4.0",
+        "bytes": 51376,
+        "sha256": "281ba6e9b0e49d08c21d0b3b303b76c700dda9f8c098579521395a102a362978",
+        "split": "same duplicate-grouped, evenly sampled development and test rows"
+      },
+      "developmentRows": 12,
+      "testRows": 24,
+      "encoders": [
+        {
+          "id": "awesome-align",
+          "repository": "cstr/awesome-align-co-GGUF",
+          "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
+          "bytes": 160302304,
+          "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "id": "e5-small",
+          "repository": "cstr/multilingual-e5-small-GGUF",
+          "revision": "178420da727e544c2689e89b6648b205ad176eda",
+          "bytes": 131624960,
+          "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+          "licence": "MIT"
+        }
+      ],
+      "e5Note": "contextual token states; not pooled sentence embeddings",
+      "selection": "fixed inter/.7 and independently development-minimum-AER points; development-only 80% intersection gate",
+      "devPrecision80Intersection": "mutual-best",
+      "minDevelopmentPredictions": 30,
+      "developmentPrecisionTarget": 0.8,
+      "options": [
+        {
+          "id": "mutual-best",
+          "first": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-la",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 145,
+              "sureTotal": 154,
+              "sureHit": 84,
+              "possibleHit": 88,
+              "falseLinks": 57,
+              "missedSure": 70,
+              "precision": 0.6068965517241379,
+              "recall": 0.5454545454545454,
+              "f1": 0.5745375408052231,
+              "aer": 0.4247491638795987
+            },
+            "second": {
+              "pair": "grc-la",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 111,
+              "sureTotal": 154,
+              "sureHit": 56,
+              "possibleHit": 57,
+              "falseLinks": 54,
+              "missedSure": 98,
+              "precision": 0.5135135135135135,
+              "recall": 0.36363636363636365,
+              "f1": 0.4257703081232493,
+              "aer": 0.5735849056603773
+            },
+            "intersection": {
+              "pair": "grc-la",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 48,
+              "sureTotal": 154,
+              "sureHit": 38,
+              "possibleHit": 39,
+              "falseLinks": 9,
+              "missedSure": 116,
+              "precision": 0.8125,
+              "recall": 0.24675324675324675,
+              "f1": 0.37854406130268203,
+              "aer": 0.6188118811881188
+            },
+            "union": {
+              "pair": "grc-la",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 208,
+              "sureTotal": 154,
+              "sureHit": 102,
+              "possibleHit": 106,
+              "falseLinks": 102,
+              "missedSure": 52,
+              "precision": 0.5096153846153846,
+              "recall": 0.6623376623376623,
+              "f1": 0.5760255727224294,
+              "aer": 0.425414364640884
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-la",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 317,
+              "sureTotal": 320,
+              "sureHit": 175,
+              "possibleHit": 188,
+              "falseLinks": 129,
+              "missedSure": 145,
+              "precision": 0.5930599369085173,
+              "recall": 0.546875,
+              "f1": 0.569031867514161,
+              "aer": 0.43014128728414447
+            },
+            "second": {
+              "pair": "grc-la",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 246,
+              "sureTotal": 320,
+              "sureHit": 127,
+              "possibleHit": 132,
+              "falseLinks": 114,
+              "missedSure": 193,
+              "precision": 0.5365853658536586,
+              "recall": 0.396875,
+              "f1": 0.4562750061239487,
+              "aer": 0.5424028268551238
+            },
+            "intersection": {
+              "pair": "grc-la",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 23,
+              "predicted": 110,
+              "sureTotal": 320,
+              "sureHit": 86,
+              "possibleHit": 89,
+              "falseLinks": 21,
+              "missedSure": 234,
+              "precision": 0.8090909090909091,
+              "recall": 0.26875,
+              "f1": 0.40347917764891933,
+              "aer": 0.5930232558139534
+            },
+            "union": {
+              "pair": "grc-la",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 453,
+              "sureTotal": 320,
+              "sureHit": 216,
+              "possibleHit": 231,
+              "falseLinks": 222,
+              "missedSure": 104,
+              "precision": 0.5099337748344371,
+              "recall": 0.675,
+              "f1": 0.5809696800335337,
+              "aer": 0.42173350582147473
+            }
+          }
+        },
+        {
+          "id": "individual-dev-min-aer",
+          "first": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "itermax",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-la",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 145,
+              "sureTotal": 154,
+              "sureHit": 84,
+              "possibleHit": 88,
+              "falseLinks": 57,
+              "missedSure": 70,
+              "precision": 0.6068965517241379,
+              "recall": 0.5454545454545454,
+              "f1": 0.5745375408052231,
+              "aer": 0.4247491638795987
+            },
+            "second": {
+              "pair": "grc-la",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 156,
+              "sureTotal": 154,
+              "sureHit": 66,
+              "possibleHit": 67,
+              "falseLinks": 89,
+              "missedSure": 88,
+              "precision": 0.42948717948717946,
+              "recall": 0.42857142857142855,
+              "f1": 0.42902881536819637,
+              "aer": 0.5709677419354839
+            },
+            "intersection": {
+              "pair": "grc-la",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 58,
+              "sureTotal": 154,
+              "sureHit": 45,
+              "possibleHit": 46,
+              "falseLinks": 12,
+              "missedSure": 109,
+              "precision": 0.7931034482758621,
+              "recall": 0.2922077922077922,
+              "f1": 0.4270682896637095,
+              "aer": 0.570754716981132
+            },
+            "union": {
+              "pair": "grc-la",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 243,
+              "sureTotal": 154,
+              "sureHit": 105,
+              "possibleHit": 109,
+              "falseLinks": 134,
+              "missedSure": 49,
+              "precision": 0.448559670781893,
+              "recall": 0.6818181818181818,
+              "f1": 0.5411219592917426,
+              "aer": 0.4609571788413098
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-la",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 317,
+              "sureTotal": 320,
+              "sureHit": 175,
+              "possibleHit": 188,
+              "falseLinks": 129,
+              "missedSure": 145,
+              "precision": 0.5930599369085173,
+              "recall": 0.546875,
+              "f1": 0.569031867514161,
+              "aer": 0.43014128728414447
+            },
+            "second": {
+              "pair": "grc-la",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 346,
+              "sureTotal": 320,
+              "sureHit": 136,
+              "possibleHit": 142,
+              "falseLinks": 204,
+              "missedSure": 184,
+              "precision": 0.41040462427745666,
+              "recall": 0.425,
+              "f1": 0.41757481404601277,
+              "aer": 0.5825825825825826
+            },
+            "intersection": {
+              "pair": "grc-la",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 126,
+              "sureTotal": 320,
+              "sureHit": 92,
+              "possibleHit": 96,
+              "falseLinks": 30,
+              "missedSure": 228,
+              "precision": 0.7619047619047619,
+              "recall": 0.2875,
+              "f1": 0.41747022121384,
+              "aer": 0.57847533632287
+            },
+            "union": {
+              "pair": "grc-la",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 537,
+              "sureTotal": 320,
+              "sureHit": 219,
+              "possibleHit": 234,
+              "falseLinks": 303,
+              "missedSure": 101,
+              "precision": 0.43575418994413406,
+              "recall": 0.684375,
+              "f1": 0.5324729976153737,
+              "aer": 0.4714119019836639
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": "grc-pt",
+      "input": {
+        "repository": "https://github.com/UgaritAlignment/Alignment-Gold-Standards",
+        "revision": "71ecd92479ae7025a6d3a3b340edf14ffe148281",
+        "licence": "CC-BY-SA-4.0",
+        "bytes": 98184,
+        "sha256": "0bf5c871f19f520efe92195f29760a7f91ea5377ed31c5a11352bd1a9d49c595",
+        "split": "same duplicate-grouped, evenly sampled development and test rows"
+      },
+      "developmentRows": 12,
+      "testRows": 24,
+      "encoders": [
+        {
+          "id": "awesome-align",
+          "repository": "cstr/awesome-align-co-GGUF",
+          "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
+          "bytes": 160302304,
+          "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "id": "e5-small",
+          "repository": "cstr/multilingual-e5-small-GGUF",
+          "revision": "178420da727e544c2689e89b6648b205ad176eda",
+          "bytes": 131624960,
+          "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+          "licence": "MIT"
+        }
+      ],
+      "e5Note": "contextual token states; not pooled sentence embeddings",
+      "selection": "fixed inter/.7 and independently development-minimum-AER points; development-only 80% intersection gate",
+      "devPrecision80Intersection": null,
+      "minDevelopmentPredictions": 30,
+      "developmentPrecisionTarget": 0.8,
+      "options": [
+        {
+          "id": "mutual-best",
+          "first": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-pt",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 106,
+              "sureTotal": 132,
+              "sureHit": 39,
+              "possibleHit": 46,
+              "falseLinks": 60,
+              "missedSure": 93,
+              "precision": 0.4339622641509434,
+              "recall": 0.29545454545454547,
+              "f1": 0.3515579071134627,
+              "aer": 0.6428571428571428
+            },
+            "second": {
+              "pair": "grc-pt",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 61,
+              "sureTotal": 132,
+              "sureHit": 13,
+              "possibleHit": 17,
+              "falseLinks": 44,
+              "missedSure": 119,
+              "precision": 0.2786885245901639,
+              "recall": 0.09848484848484848,
+              "f1": 0.14553836022390515,
+              "aer": 0.844559585492228
+            },
+            "intersection": {
+              "pair": "grc-pt",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 11,
+              "predicted": 20,
+              "sureTotal": 132,
+              "sureHit": 6,
+              "possibleHit": 9,
+              "falseLinks": 11,
+              "missedSure": 126,
+              "precision": 0.45,
+              "recall": 0.045454545454545456,
+              "f1": 0.08256880733944953,
+              "aer": 0.9013157894736842
+            },
+            "union": {
+              "pair": "grc-pt",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 147,
+              "sureTotal": 132,
+              "sureHit": 46,
+              "possibleHit": 54,
+              "falseLinks": 93,
+              "missedSure": 86,
+              "precision": 0.3673469387755102,
+              "recall": 0.3484848484848485,
+              "f1": 0.35766738660907127,
+              "aer": 0.6415770609318996
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-pt",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 298,
+              "sureTotal": 398,
+              "sureHit": 107,
+              "possibleHit": 123,
+              "falseLinks": 175,
+              "missedSure": 291,
+              "precision": 0.412751677852349,
+              "recall": 0.26884422110552764,
+              "f1": 0.3256061355764473,
+              "aer": 0.6695402298850575
+            },
+            "second": {
+              "pair": "grc-pt",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 172,
+              "sureTotal": 398,
+              "sureHit": 59,
+              "possibleHit": 65,
+              "falseLinks": 107,
+              "missedSure": 339,
+              "precision": 0.37790697674418605,
+              "recall": 0.14824120603015076,
+              "f1": 0.21294908101504803,
+              "aer": 0.7824561403508772
+            },
+            "intersection": {
+              "pair": "grc-pt",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 18,
+              "predicted": 56,
+              "sureTotal": 398,
+              "sureHit": 39,
+              "possibleHit": 42,
+              "falseLinks": 14,
+              "missedSure": 359,
+              "precision": 0.75,
+              "recall": 0.09798994974874371,
+              "f1": 0.1733333333333333,
+              "aer": 0.8215859030837005
+            },
+            "union": {
+              "pair": "grc-pt",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 414,
+              "sureTotal": 398,
+              "sureHit": 127,
+              "possibleHit": 146,
+              "falseLinks": 268,
+              "missedSure": 271,
+              "precision": 0.3526570048309179,
+              "recall": 0.31909547738693467,
+              "f1": 0.3350378548325895,
+              "aer": 0.6637931034482758
+            }
+          }
+        },
+        {
+          "id": "individual-dev-min-aer",
+          "first": {
+            "method": "itermax",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "mwmf",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "grc-pt",
+              "aligner": "first",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 157,
+              "sureTotal": 132,
+              "sureHit": 52,
+              "possibleHit": 62,
+              "falseLinks": 95,
+              "missedSure": 80,
+              "precision": 0.39490445859872614,
+              "recall": 0.3939393939393939,
+              "f1": 0.39442133594323464,
+              "aer": 0.6055363321799307
+            },
+            "second": {
+              "pair": "grc-pt",
+              "aligner": "second",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 268,
+              "sureTotal": 132,
+              "sureHit": 39,
+              "possibleHit": 46,
+              "falseLinks": 222,
+              "missedSure": 93,
+              "precision": 0.17164179104477612,
+              "recall": 0.29545454545454547,
+              "f1": 0.21713870733478574,
+              "aer": 0.7875
+            },
+            "intersection": {
+              "pair": "grc-pt",
+              "aligner": "intersection",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 47,
+              "sureTotal": 132,
+              "sureHit": 22,
+              "possibleHit": 26,
+              "falseLinks": 21,
+              "missedSure": 110,
+              "precision": 0.5531914893617021,
+              "recall": 0.16666666666666666,
+              "f1": 0.25615763546798026,
+              "aer": 0.7318435754189945
+            },
+            "union": {
+              "pair": "grc-pt",
+              "aligner": "union",
+              "sentences": 12,
+              "sentencesWithPredictions": 12,
+              "predicted": 378,
+              "sureTotal": 132,
+              "sureHit": 69,
+              "possibleHit": 82,
+              "falseLinks": 296,
+              "missedSure": 63,
+              "precision": 0.21693121693121692,
+              "recall": 0.5227272727272727,
+              "f1": 0.306616810274752,
+              "aer": 0.7039215686274509
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "grc-pt",
+              "aligner": "first",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 442,
+              "sureTotal": 398,
+              "sureHit": 134,
+              "possibleHit": 157,
+              "falseLinks": 285,
+              "missedSure": 264,
+              "precision": 0.3552036199095023,
+              "recall": 0.33668341708542715,
+              "f1": 0.3456956471728807,
+              "aer": 0.6535714285714286
+            },
+            "second": {
+              "pair": "grc-pt",
+              "aligner": "second",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 871,
+              "sureTotal": 398,
+              "sureHit": 122,
+              "possibleHit": 138,
+              "falseLinks": 733,
+              "missedSure": 276,
+              "precision": 0.1584385763490241,
+              "recall": 0.3065326633165829,
+              "f1": 0.20890151750151997,
+              "aer": 0.7951142631993696
+            },
+            "intersection": {
+              "pair": "grc-pt",
+              "aligner": "intersection",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 128,
+              "sureTotal": 398,
+              "sureHit": 65,
+              "possibleHit": 70,
+              "falseLinks": 58,
+              "missedSure": 333,
+              "precision": 0.546875,
+              "recall": 0.16331658291457288,
+              "f1": 0.25152017689331124,
+              "aer": 0.7433460076045628
+            },
+            "union": {
+              "pair": "grc-pt",
+              "aligner": "union",
+              "sentences": 24,
+              "sentencesWithPredictions": 24,
+              "predicted": 1185,
+              "sureTotal": 398,
+              "sureHit": 191,
+              "possibleHit": 225,
+              "falseLinks": 960,
+              "missedSure": 207,
+              "precision": 0.189873417721519,
+              "recall": 0.4798994974874372,
+              "f1": 0.2720926919606819,
+              "aer": 0.7372078332280481
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": "la-en",
+      "input": {
+        "source": "https://www.alpheios.net/alpheios-texts/Perseus.text.1999.02.0066/",
+        "licence": "CC-BY-NC-SA-3.0-US",
+        "bytes": 14666,
+        "sha256": "c582fb1e5a408a353ff41a9946aa257fa5f65344eeb47242aad8d688cc7586a4",
+        "split": "poem 1 development, poem 2 test; same reciprocal-link reference proxy"
+      },
+      "developmentRows": 16,
+      "testRows": 15,
+      "encoders": [
+        {
+          "id": "awesome-align",
+          "repository": "cstr/awesome-align-co-GGUF",
+          "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
+          "bytes": 160302304,
+          "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "id": "e5-small",
+          "repository": "cstr/multilingual-e5-small-GGUF",
+          "revision": "178420da727e544c2689e89b6648b205ad176eda",
+          "bytes": 131624960,
+          "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+          "licence": "MIT"
+        }
+      ],
+      "e5Note": "contextual token states; not pooled sentence embeddings",
+      "selection": "fixed inter/.7 and independently development-minimum-AER points; development-only 80% intersection gate",
+      "devPrecision80Intersection": "individual-dev-min-aer",
+      "minDevelopmentPredictions": 30,
+      "developmentPrecisionTarget": 0.8,
+      "options": [
+        {
+          "id": "mutual-best",
+          "first": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "second": {
+            "method": "inter",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "la-en",
+              "aligner": "first",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 184,
+              "sureTotal": 326,
+              "sureHit": 124,
+              "possibleHit": 124,
+              "falseLinks": 60,
+              "missedSure": 202,
+              "precision": 0.6739130434782609,
+              "recall": 0.3803680981595092,
+              "f1": 0.4862745098039217,
+              "aer": 0.5137254901960784
+            },
+            "second": {
+              "pair": "la-en",
+              "aligner": "second",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 115,
+              "sureTotal": 326,
+              "sureHit": 78,
+              "possibleHit": 78,
+              "falseLinks": 37,
+              "missedSure": 248,
+              "precision": 0.6782608695652174,
+              "recall": 0.2392638036809816,
+              "f1": 0.35374149659863946,
+              "aer": 0.6462585034013606
+            },
+            "intersection": {
+              "pair": "la-en",
+              "aligner": "intersection",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 66,
+              "sureTotal": 326,
+              "sureHit": 63,
+              "possibleHit": 63,
+              "falseLinks": 3,
+              "missedSure": 263,
+              "precision": 0.9545454545454546,
+              "recall": 0.19325153374233128,
+              "f1": 0.3214285714285714,
+              "aer": 0.6785714285714286
+            },
+            "union": {
+              "pair": "la-en",
+              "aligner": "union",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 233,
+              "sureTotal": 326,
+              "sureHit": 139,
+              "possibleHit": 139,
+              "falseLinks": 94,
+              "missedSure": 187,
+              "precision": 0.5965665236051502,
+              "recall": 0.4263803680981595,
+              "f1": 0.4973166368515206,
+              "aer": 0.5026833631484795
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "la-en",
+              "aligner": "first",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 153,
+              "sureTotal": 310,
+              "sureHit": 109,
+              "possibleHit": 110,
+              "falseLinks": 43,
+              "missedSure": 201,
+              "precision": 0.7189542483660131,
+              "recall": 0.35161290322580646,
+              "f1": 0.47226106307974086,
+              "aer": 0.5269978401727862
+            },
+            "second": {
+              "pair": "la-en",
+              "aligner": "second",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 100,
+              "sureTotal": 310,
+              "sureHit": 60,
+              "possibleHit": 62,
+              "falseLinks": 38,
+              "missedSure": 250,
+              "precision": 0.62,
+              "recall": 0.1935483870967742,
+              "f1": 0.2950039651070579,
+              "aer": 0.7024390243902439
+            },
+            "intersection": {
+              "pair": "la-en",
+              "aligner": "intersection",
+              "sentences": 15,
+              "sentencesWithPredictions": 13,
+              "predicted": 52,
+              "sureTotal": 310,
+              "sureHit": 48,
+              "possibleHit": 49,
+              "falseLinks": 3,
+              "missedSure": 262,
+              "precision": 0.9423076923076923,
+              "recall": 0.15483870967741936,
+              "f1": 0.26597308605676806,
+              "aer": 0.7320441988950277
+            },
+            "union": {
+              "pair": "la-en",
+              "aligner": "union",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 201,
+              "sureTotal": 310,
+              "sureHit": 121,
+              "possibleHit": 123,
+              "falseLinks": 78,
+              "missedSure": 189,
+              "precision": 0.6119402985074627,
+              "recall": 0.3903225806451613,
+              "f1": 0.47662967766729114,
+              "aer": 0.5225048923679061
+            }
+          }
+        },
+        {
+          "id": "individual-dev-min-aer",
+          "first": {
+            "method": "softmax",
+            "threshold": 0.001
+          },
+          "second": {
+            "method": "mwmf",
+            "threshold": 0.7
+          },
+          "development": {
+            "first": {
+              "pair": "la-en",
+              "aligner": "first",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 227,
+              "sureTotal": 326,
+              "sureHit": 140,
+              "possibleHit": 140,
+              "falseLinks": 87,
+              "missedSure": 186,
+              "precision": 0.6167400881057269,
+              "recall": 0.4294478527607362,
+              "f1": 0.5063291139240507,
+              "aer": 0.49367088607594933
+            },
+            "second": {
+              "pair": "la-en",
+              "aligner": "second",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 344,
+              "sureTotal": 326,
+              "sureHit": 139,
+              "possibleHit": 139,
+              "falseLinks": 205,
+              "missedSure": 187,
+              "precision": 0.40406976744186046,
+              "recall": 0.4263803680981595,
+              "f1": 0.4149253731343283,
+              "aer": 0.5850746268656717
+            },
+            "intersection": {
+              "pair": "la-en",
+              "aligner": "intersection",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 113,
+              "sureTotal": 326,
+              "sureHit": 99,
+              "possibleHit": 99,
+              "falseLinks": 14,
+              "missedSure": 227,
+              "precision": 0.8761061946902655,
+              "recall": 0.30368098159509205,
+              "f1": 0.4510250569476082,
+              "aer": 0.5489749430523918
+            },
+            "union": {
+              "pair": "la-en",
+              "aligner": "union",
+              "sentences": 16,
+              "sentencesWithPredictions": 16,
+              "predicted": 458,
+              "sureTotal": 326,
+              "sureHit": 180,
+              "possibleHit": 180,
+              "falseLinks": 278,
+              "missedSure": 146,
+              "precision": 0.3930131004366812,
+              "recall": 0.5521472392638037,
+              "f1": 0.45918367346938777,
+              "aer": 0.5408163265306123
+            }
+          },
+          "test": {
+            "first": {
+              "pair": "la-en",
+              "aligner": "first",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 194,
+              "sureTotal": 310,
+              "sureHit": 120,
+              "possibleHit": 121,
+              "falseLinks": 73,
+              "missedSure": 190,
+              "precision": 0.6237113402061856,
+              "recall": 0.3870967741935484,
+              "f1": 0.4777101496956736,
+              "aer": 0.5218253968253967
+            },
+            "second": {
+              "pair": "la-en",
+              "aligner": "second",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 322,
+              "sureTotal": 310,
+              "sureHit": 118,
+              "possibleHit": 121,
+              "falseLinks": 201,
+              "missedSure": 192,
+              "precision": 0.37577639751552794,
+              "recall": 0.38064516129032255,
+              "f1": 0.3781951103223585,
+              "aer": 0.6218354430379747
+            },
+            "intersection": {
+              "pair": "la-en",
+              "aligner": "intersection",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 89,
+              "sureTotal": 310,
+              "sureHit": 77,
+              "possibleHit": 78,
+              "falseLinks": 11,
+              "missedSure": 233,
+              "precision": 0.8764044943820225,
+              "recall": 0.24838709677419354,
+              "f1": 0.3870718267650565,
+              "aer": 0.6115288220551378
+            },
+            "union": {
+              "pair": "la-en",
+              "aligner": "union",
+              "sentences": 15,
+              "sentencesWithPredictions": 15,
+              "predicted": 427,
+              "sureTotal": 310,
+              "sureHit": 161,
+              "possibleHit": 164,
+              "falseLinks": 263,
+              "missedSure": 149,
+              "precision": 0.3840749414519906,
+              "recall": 0.5193548387096775,
+              "f1": 0.44158646006672964,
+              "aer": 0.5590230664857531
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

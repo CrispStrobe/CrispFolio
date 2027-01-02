@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-29",
+  "edition_reference": "https://openlibrary.org/works/OL42718381W/The_Yoga_sutras_of_Patanjali",
+  "works": [
+    {
+      "pg": "2526",
+      "author_id": "patanjali",
+      "author": "Patañjali",
+      "work": "yogasutra",
+      "title": "The Yoga Sūtras of Patañjali · The Book of the Spiritual Man",
+      "language": "en",
+      "year": "1912",
+      "edition": "Charles Johnston (1867–1931), English interpretation and commentary (1912). Electronic text by J. C. Byers and Dringbloom",
+      "marker": "An Interpretation By",
+      "bytes": 200113,
+      "sha256": "8993f37c71c83095c46f3355aa4c9350838b1043edf443f9653f48cd157e88f5"
+    }
+  ]
+}

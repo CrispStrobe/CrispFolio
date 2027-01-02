@@ -5,21 +5,32 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'abbott_smith.dart';
+import 'autenrieth.dart';
 import 'biblical.dart';
 import 'church.dart';
 import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
+import 'elyot.dart';
 import 'forms.dart';
+import 'hebrew_strong.dart';
 import 'inscriptions.dart';
+import 'intertext_corpora.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
 import 'ocp.dart';
+import 'perseus_lexicon.dart';
+import 'ramminger.dart';
 import 'report.dart';
+import 'sedra.dart';
 import 'sefaria.dart';
+import 'sophocles.dart';
 import 'sword.dart';
+import 'thayer.dart';
 import 'tatoeba.dart';
+import 'tei.dart';
 import 'tokenise.dart' show addPassage;
 import 'translations.dart';
 import 'ubs.dart';
@@ -32,12 +43,18 @@ part 'catalogue/church.dart';
 part 'catalogue/critical.dart';
 part 'catalogue/dodson.dart';
 part 'catalogue/lexicons.dart';
+part 'catalogue/scripture_dictionaries.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
+part 'catalogue/eiw.dart';
+part 'catalogue/eiw_openiti.g.dart';
 part 'catalogue/transmission.dart';
 part 'catalogue/ocp.dart';
 part 'catalogue/ocp.g.dart';
 part 'catalogue/learning.dart';
+part 'catalogue/teaching_readers.dart';
+part 'catalogue/dux_witnesses.dart';
+part 'catalogue/guide_weiss.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -49,6 +66,7 @@ class CatalogueEntry {
     this.verifiedArchive,
     this.alsoMade = false,
     this.madeAt = ourPacks,
+    this.madeSha256,
     this._ticket,
   });
 
@@ -67,11 +85,16 @@ class CatalogueEntry {
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
-  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
-    : _build = null,
-      alsoMade = true,
-      verifiedArchive = null,
-      closedToBrowsers = false;
+  CatalogueEntry.made(
+    this.megabytes,
+    this.info, {
+    this.madeAt = ourPacks,
+    this.madeSha256,
+    this._ticket,
+  }) : _build = null,
+       alsoMade = true,
+       verifiedArchive = null,
+       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
   /// still serve if it is not to be had.
@@ -79,6 +102,9 @@ class CatalogueEntry {
 
   /// The folder of that pack: [ourPacks], or the same at another commit.
   final String madeAt;
+
+  /// When present, authenticate the compressed file before decoding it.
+  final String? madeSha256;
 
   /// Whether [build] can make the pack here.
   bool get canBuild => _build != null;
@@ -141,15 +167,21 @@ final List<CatalogueEntry> catalogue = [
   _rashi,
   _iahltKnesset,
   _tatoebaEnDe,
+  _arabicTatoeba('en', 'English', 4.4, 20000),
+  _arabicTatoeba('de', 'German', 0.69, 2730),
   _drey1819(true),
   _drey1819(false),
+  ..._duxWitnesses,
+  _guideWeiss,
+  _guideArabicDraft,
   _whitakerLa,
-  _dodsonLexicon,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
   _masnavi1,
   _munqidh,
   ..._openItiReadings,
+  _eiwCatalogueIndex,
+  ..._eiwHistoricalTranslations,
   ..._transmission,
   _edh,
   _bsb,
@@ -158,10 +190,13 @@ final List<CatalogueEntry> catalogue = [
     if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
   if (!storeBuild) _wrootEvidence,
   if (!storeBuild) _mossLearningReader,
+  if (!storeBuild) ..._teachingReaders,
   if (!storeBuild) ..._learningGltp,
   _quranEntry,
+  if (!storeBuild) _quranWikisourceEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
+  ..._syriacCrossTraditionEntries,
 ];
 
 // Derived on demand from the already published source archive. The archive

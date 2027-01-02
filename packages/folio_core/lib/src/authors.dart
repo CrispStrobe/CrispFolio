@@ -39,6 +39,36 @@ const _names = <String, List<String>>{
   'Agius of Corvey': ['Agius presbyter'],
   'Aimoin of Fleury': ['Aimoinus Floriacensis'],
   'Aimoin of Saint-Germain': ['Aimoinus Sangermanensis'],
+  'Al-Farabi': [
+    'al-Fārābī',
+    'Alfarabi',
+    'Alpharabius',
+    'Alfarabius',
+    'al-Fārābī, translated in the 12th century',
+    'Abū Naṣr al-Fārābī',
+    'Abu Nasr al-Farabi',
+    'الفارابي',
+    'أبو نصر الفارابي',
+    'أبو نصر محمد الفارابي',
+    'אלפאראבי',
+    'אבו נצר אלפאראבי',
+  ],
+  'Ibn Rushd': [
+    'Ibn Rušd',
+    'Ibn Rusd',
+    'Ibn Ruschd',
+    'Ibn Roschd',
+    'Averroes',
+    'Averroës',
+    'Averroys',
+    'Abū al-Walīd Muḥammad ibn Rushd',
+    'ابن رشد',
+    'أبو الوليد بن رشد',
+    'أبو الوليد محمد بن رشد',
+    'אבן רשד',
+    'אבן רושד',
+  ],
+  // Do not merge Averroes junior or the grandfather with the philosopher.
   'Al-Ghazali': [
     'al-Ġazālī',
     'Abū Ḥāmid al-Ġazālī',
@@ -65,6 +95,7 @@ const _names = <String, List<String>>{
   'Anastasius the Librarian': ['Anastasius Bibliothecarius'],
   'Angelomus of Luxeuil': ['Angelomus Luxovensis'],
   'Anonymous': ['Anonymus', 'Anonymi', 'Auctor Incertus', 'Incertus'],
+  'Anselm of Canterbury': ['Anselmus Cantuarensis ecclesiae archiepiscopus'],
   'Antipope Anacletus II': ['Anacletus II antipapa'],
   'Antony, disciple of Simeon': ['Antonius Simeonis Discipulus'],
   'Anvari': ['انوری'],
@@ -113,7 +144,11 @@ const _names = <String, List<String>>{
   'Bernard of Cluny': ['Bernardus Cluniacensis'],
   'Berner of Homblières': ['Bernerus Humolariensis'],
   'Bidel Dehlavi': ['بیدل دهلوی', 'Bedil'],
-  'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
+  'Boethius': [
+    'Boethius. Severinus',
+    'Anicius Manlius Severinus Boethius',
+    'Boethius (Anicius Manlius Severinus Boethius)',
+  ],
   'Bonaventure': ['Bonaventura', 'Bonaventura de Balneoregio'],
   'Boniface of Mainz': ['Bonifacius Moguntinus'],
   'Braulio of Zaragoza': ['Braulio Caesaraugustanus', 'Braulio Caesaraugustiani Episcopus'],
@@ -454,7 +489,7 @@ const _names = <String, List<String>>{
     'Prosper Tiro Aquitanus',
   ],
   'Pseudo-Alcuin': ['Pseudo-Alcuinus'],
-  'Pseudo-Aristotle': ['anonymous (Ps.-Aristotle)'],
+  'Pseudo-Aristotle': ['anonymous (Ps.-Aristotle)', 'Pseudo-Aristotle (anonymous compiler)'],
   'Pseudo-Augustine': ['Augustinus (pseudo)', 'Pseudo-Augustinus'],
   'Pseudo-Bonaventure': ['Pseudo-Bonaventura'],
   'Pseudo-Dionysius': [
@@ -585,3 +620,6 @@ String knownTitle(String author, String title) => _knownTitles[author]?[plainNam
 /// Alternate names for lookup only. Matching a spelling does not establish
 /// that two works have the same author.
 Iterable<String> authorAliases(String author) => _names[knownAuthor(author)] ?? const [];
+
+/// Reviewed author alias table for SCH-04 shared-short-name audits.
+Map<String, List<String>> get knownAuthorAliasTable => _names;

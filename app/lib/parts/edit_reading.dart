@@ -13,7 +13,7 @@ import 'typed.dart';
 /// Whether the reader can write into [pack] what manuscripts have. The text of a manuscript that was
 /// made from an edition is no file of its own.
 bool canEditReadings(Shelf shelf, Pack pack) =>
-    shelf.packs.any((p) => p.id == pack.info.id) &&
+    shelf.has(pack.info.id) &&
     stateOfId(pack.info.id) == null &&
     !const {'lexicon', 'forms', crossReferences}.contains(pack.info.references);
 
@@ -166,7 +166,7 @@ class _ReadingDialogState extends State<_ReadingDialog> {
                   Expanded(
                     child: Text(
                       _pack.text(_start, _end).trim(),
-                      style: readingStyle(context, language, 20),
+                      style: readingStyle(context, language, 20, typed: true),
                       textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                     ),
                   ),
@@ -257,7 +257,7 @@ class _ReadingDialogState extends State<_ReadingDialog> {
                 (direction) => TextField(
                   controller: _text,
                   textDirection: direction,
-                  style: readingStyle(context, language, 18),
+                  style: readingStyle(context, language, 18, typed: true),
                   decoration: InputDecoration(labelText: tr('What they have')),
                 ),
               ),
@@ -376,6 +376,7 @@ class _WitnessDialogState extends State<_WitnessDialog> {
                     siglum: known?.siglum,
                     base: known?.base,
                     collated: true,
+                    sourceLinks: known?.sourceLinks ?? const [],
                   ),
                 ),
           child: Text(tr('Take over')),

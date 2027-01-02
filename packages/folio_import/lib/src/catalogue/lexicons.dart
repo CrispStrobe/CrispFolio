@@ -1,5 +1,47 @@
 part of '../catalogue.dart';
 
+// The notice must accompany every copy, including converted articles.
+const _hebrewWordNetNotice = '''Copyright: 2007 Noam Ordan and Shuly Wintner.
+
+Hebrew Wordnet
+
+This software and database is being provided to you, the LICENSEE, by
+the University of Haifa under the following license.  By obtaining,
+using and/or copying this software and database, you agree that you
+have read, understood, and will comply with these terms and
+conditions:
+
+ Permission to use, copy, modify and distribute this software and
+ database and its documentation for any purpose and without fee or
+ royalty is hereby granted, provided that you agree to comply with
+ the following copyright notice and statements, including the
+ disclaimer, and that the same appear on ALL copies of the software,
+ database and documentation, including modifications that you make
+ for internal use or for distribution.
+
+Hebrew WordNet Copyright 2007 by Noam Ordan and Shuly Wintner.  All rights
+reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND the University of
+Haifa MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED.  BY
+WAY OF EXAMPLE, BUT NOT LIMITATION, the University of Haifa MAKES NO
+REPRESENTATIONS OR WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY
+PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED SOFTWARE, DATABASE
+OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY PATENTS,
+COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+The name of the University of Haifa may not be used in advertising or
+publicity pertaining to distribution of the software and/or database.
+Title to copyright in this software, database and any associated
+documentation shall at all times remain with University of Haifa and
+LICENSEE agrees to preserve same.''';
+
+const _wiktionaryPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6bfb7f25d7852e341220b57376fa36ffdf01be46/packs';
+
+const _sedraPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4731337372d91b04b891721489c12ff02657a477/packs';
+
 /// Read from raw GitHub because its archive domain limits cross-origin requests.
 Stream<String> _laneTei(Loader fetch) async* {
   const files = <String>[
@@ -58,8 +100,9 @@ String _two(int n) => '$n'.padLeft(2, '0');
 const _step =
     'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
 
+const _wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';
 final CatalogueEntry _whitakerLa = CatalogueEntry(
-  15,
+  6.1,
   () => PackInfo(
     id: 'whitaker-la',
     title: 'Latin dictionary',
@@ -67,12 +110,21 @@ final CatalogueEntry _whitakerLa = CatalogueEntry(
     language: 'la',
     licence: Licence.parse('LicenseRef-WORDS'),
     attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
-    source: 'https://github.com/mk270/whitakers-words',
+    source: 'https://github.com/mk270/whitakers-words/tree/$_wordsRevision',
+    // The pinned source is unchanged. The importer now creates additional
+    // articles for related forms and fixes two transposed definitions.
+    revision: '$_wordsRevision+articles2',
     references: 'lexicon',
     notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
   ),
-  (info, fetch) async =>
-      importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
+  (info, fetch) async {
+    final bytes = await fetch.bytes(raw('mk270/whitakers-words/$_wordsRevision/DICTLINE.GEN'));
+    if (sha256.convert(bytes).toString() !=
+        '8f6c0fc84d12859abc863eac84ddd49b7e039503855ca34c1d44a6e78abf7569') {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    return importWordsLexicon(ascii.decode(bytes), info);
+  },
 );
 
 const _neuu = 'neuu-org/bible-dictionary-dataset';
@@ -133,6 +185,38 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _bibleDictionary('hastings', 'Hastings’ Dictionary of the Bible', 'HAS', 5033, 6.3),
   _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
   _naveTopics,
+  _abbottSmith,
+  CatalogueEntry(
+    1,
+    () => PackInfo(
+      id: 'hebrew-wordnet',
+      title: 'Hebrew WordNet',
+      edition: 'Modern Hebrew definitions and synonyms from Open Multilingual WordNet',
+      language: 'he',
+      licence: Licence.parse('LicenseRef-Hebrew-WordNet'),
+      attribution: _hebrewWordNetNotice,
+      source:
+          'https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importHebrewWordNet(
+      await fetch(
+        raw('omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb/wn-data-heb.tab'),
+      ),
+      info,
+    ),
+  ),
+  _hebrewStrong,
+  _jastrow,
+  _radakShorashim,
+  _seferHeArukh,
+  _fuerstEn,
+  _bdbUnabridged,
+  _geseniusBuhlIndexDe,
+  _geseniusHebrewEn,
+  _geseniusTregellesEn,
+  _geseniusBuhlDe,
+  _geseniusBuhlEn,
   _stepLexicon(
     5,
     'tbesg',
@@ -177,6 +261,11 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
+  _thayerGrc,
+  _autenrieth,
+  _strongsGreek,
+  _sophocles,
+  _dodsonLexicon,
   _perseusLexicon(
     31,
     'lsj-full',
@@ -194,6 +283,49 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'la',
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
+  CatalogueEntry(
+    4.9,
+    () => PackInfo(
+      id: 'elementary-lewis',
+      title: 'An Elementary Latin Dictionary',
+      author: 'Charlton T. Lewis',
+      edition: 'Elementary Lewis 1890 · Perseus TEI',
+      language: 'la',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Charlton T. Lewis, An Elementary Latin Dictionary (New York 1890). Text provided by '
+          'Perseus Digital Library, http://www.perseus.tufts.edu, CC BY-SA 4.0. Converted for '
+          'CrispFolio. Corrections: https://github.com/PerseusDL/lexica',
+      source: 'https://github.com/PerseusDL/lexica',
+      revision: '1c34cdf756c63cf37db61bd366d733431dbd7aa0',
+      references: 'lexicon',
+      notes: const [
+        'Pinned XML SHA-256 f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e.',
+        'Digitised from the printed book, with some errors in numbers and capitals.',
+      ],
+    ),
+    (info, fetch) async {
+      final bytes = await fetch.bytes(
+        raw(
+          'PerseusDL/lexica/${info.revision}/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml',
+        ),
+      );
+      if (bytes.length != 14537285 ||
+          sha256.convert(bytes).toString() !=
+              'f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e') {
+        throw FormatException('Dictionary verification failed: ${info.id}');
+      }
+      final result = importElementaryLewis(utf8.decode(bytes), info);
+      if (result.pack.passageCount != 17582) {
+        throw FormatException('Incomplete dictionary: ${info.id}');
+      }
+      return result;
+    },
+    alsoMade: true,
+    madeAt: _elementaryLewisPacks,
+  ),
+  _elyot,
+  _ramminger,
   for (final language in ubsLanguages.keys) ...[
     _ubs(
       17,
@@ -224,13 +356,129 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ],
   _handbooks('ubs-things-greek', 'grc', 'Greek'),
   _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
-  _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
-  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _wiktionary(10, 'wikt-grc', 'grc', 'Ancient Greek', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true, madeAt: _wiktionaryPacks),
+  _pape1864Ocr,
+  _bretschneider1840Ocr,
+  _alexandre1861Ocr,
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
-  _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
-  _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
-  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
-  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _wiktionary(5, 'wikt-la-de', 'la', 'Latin', german: true, madeAt: _wiktionaryPacks),
+  _freeDictLatDeu,
+  _freeDictLatEng,
+  _ingerslevDe,
+  _georges1843,
+  _doederleinSynonymes,
+  _doederleinSynonymesFr,
+  _quicherat1892Ocr,
+  _latinWordNet,
+  _horaeLatinae,
+  _camenaGesner1749,
+  _camenaNolte1744,
+  _camenaJunius1606,
+  _camenaDausque1677,
+  _camenaHackspan1664,
+  _camenaKahl1612,
+  _camenaHofmannNomenclator1698,
+  _camenaDuCange1710,
+  _camenaTixier1607,
+  _camenaWeinrich1677,
+  _camenaKoenig1678,
+  _camenaManutiusAdagia1603,
+  _camenaTeissier1686,
+  _camenaAlegambe1643,
+  _camenaLycosthenes1602,
+  _camenaPenaLobel1571,
+  _camenaGiovio1596,
+  _camenaLycosthenesParabolae1602,
+  _camenaRossi1645,
+  _camenaLonitzer1551,
+  _camenaCartari1581,
+  _camenaDupuy1634,
+  _camenaPexenfelderJuridica1704,
+  _camenaPexenfelderDeLa1704,
+  _camenaLauterbachCompendium,
+  _camenaLotichius1625,
+  _camenaBeze1580,
+  _camenaReusner1719,
+  _camenaJuniusAppendix1606,
+  _camenaKahlAppendix1612,
+  _camenaJonston1650,
+  _camenaSjPrivilegia1615,
+  _camenaBartholin1660,
+  _camenaPexenfelderApparatus1670,
+  _camenaZwinger1724,
+  _duCange1736Ocr,
+  _forcelliniDeVitOcr,
+  _smithHall1871Ocr,
+  _smithHallEnLa,
+  _steingass1882EnArOcr,
+  _forcellini1828,
+  _wiktionary(5, 'wikt-he', 'he', 'Hebrew', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac', madeAt: _wiktionaryPacks),
+  _payneSmith1903Ocr,
+  CatalogueEntry(
+    14.6,
+    () => PackInfo(
+      id: 'sedra-syriac',
+      title: 'Sedra Syriac Lexicon',
+      author: 'George A. Kiraz & James Bennett (eds.)',
+      edition: 'Sedra V · release 5.0 (2026)',
+      language: 'syc',
+      licence: Licence.parse('CC-BY-NC-4.0'),
+      attribution:
+          'Sedra, edited by George A. Kiraz and James Bennett. Beth Mardutho: The Syriac '
+          'Institute. Data release 5.0 (2026). https://sedra.bethmardutho.org/releases/v5.0/ · '
+          'CC BY-NC 4.0 (incorporating lexical citations to Payne Smith, Margoliouth, Brock & '
+          'Kiraz, Brockelmann, Bar Bahlul, Costaz, Audo, and Manna).',
+      source: 'https://sedra.bethmardutho.org/releases/v5.0/',
+      revision: 'v5.0',
+      references: 'lexicon',
+      notes: const [
+        'Tier B CC BY-NC 4.0: opt-in download only, excluded from store builds.',
+        '33,445 verified non-merged Syriac lexemes with 57,724 distinct senses, vocalized headwords, '
+            'consonantal lemmas, 3,465 roots, 67,692 multilingual glosses, and 3,078 etymologies.',
+      ],
+    ),
+    (info, fetch) async {
+      const base = 'https://sedra.bethmardutho.org/releases/v5.0';
+      const tables = <String, (int bytes, String sha256)>{
+        'sources': (1550, '08b5cef1e004a8f527878a4d816fcd062dd001b00bcde1388c2d45b9b5cd9eaf'),
+        'category_types': (303, '74620eb39e08ef65cc06efcf1e0996c66e9e8b2fe6292666f8d21f37a41859e5'),
+        'languages': (332, '28661c78e5982ded713069490875c2cb4581483a4ddebd8418b9d04286669c22'),
+        'roots': (138518, 'c17f39771522b5ded20b086f65424d1fc7a7bc390548f132fd21f174ae8bd905'),
+        'lexemes': (2274532, '43b40090c642cc4b8baf147c095f0f37452663c0b86e283ecbaba0652b34802d'),
+        'glosses': (1500772, 'e533ea9b5d089ee20b8ebaeca4941a8cc49bea77dedd1d07fa8317b36f5575cb'),
+        'etymologies': (49146, '53f5c308e110dc6a96c087503a723fa15dd3b26e4f3f9727fc0caddb71cf698a'),
+      };
+      final decoded = <String, String>{};
+      for (final entry in tables.entries) {
+        final bytes = await fetch.bytes(Uri.parse('$base/${entry.key}.jsonl.gz'));
+        final (expectedBytes, expectedSha) = entry.value;
+        if (bytes.length != expectedBytes || sha256.convert(bytes).toString() != expectedSha) {
+          throw FormatException('Dictionary verification failed: ${info.id}');
+        }
+        decoded[entry.key] = utf8.decode(const GZipDecoder().decodeBytes(bytes));
+      }
+      final result = importSedraV(
+        lexemesJsonl: decoded['lexemes']!,
+        glossesJsonl: decoded['glosses']!,
+        rootsJsonl: decoded['roots']!,
+        sourcesJsonl: decoded['sources']!,
+        categoryTypesJsonl: decoded['category_types']!,
+        languagesJsonl: decoded['languages']!,
+        etymologiesJsonl: decoded['etymologies']!,
+        info: info,
+      );
+      if (result.pack.passageCount != 33445) {
+        throw FormatException('Incomplete dictionary: ${info.id}');
+      }
+      return result;
+    },
+    madeAt: _sedraPacks,
+    madeSha256: '639c65ceccfa2de972082236151f9c1f8ffdb632e0e76e65a3ed416a81ad72d8',
+    alsoMade: true,
+  ),
   CatalogueEntry(
     58,
     () => PackInfo(
@@ -251,6 +499,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     (info, fetch) => importLane(_laneTei(fetch), info),
     madeAt: CatalogueEntry.arabicPacks,
     alsoMade: true,
+  ),
+  CatalogueEntry.made(
+    4.2,
+    qamusInfo,
+    madeAt: '${CatalogueEntry.readingPacks}/qamus-1',
+    madeSha256: '16c78352d756bd7ef14d1a915f3590de90798f9b5f8e60362b032018917e0b72',
   ),
   CatalogueEntry(
     31,
@@ -368,15 +622,67 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     madeAt: CatalogueEntry.arabicPacks,
     alsoMade: true,
   ),
-  _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
-  _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
-  _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
-  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
-  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
-  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
+  _qamus,
+  _freeDictAraEng,
+  _wiktionary(10, 'wikt-ar', 'ar', 'Arabic', madeAt: _wiktionaryPacks),
+  _steingass1884Ocr,
+  _kazimirski1860Ocr,
+  _wahrmundArDe,
+  _freytag1837Ocr,
+  _wahrmund1887ArDeOcr,
+  _wiktionary(6, 'wikt-fa', 'fa', 'Persian', madeAt: _wiktionaryPacks),
+  _dehkhodaFaEn,
+  _steingass1892FaOcr,
+  _steingass1892Ocr,
+  _sen1841Ocr,
+  _barb1886Ocr,
+  _senFaEn,
+  _zenker1866Ocr,
+  _vullers1855Ocr,
+  _vullers1864Vol2Ocr,
+  _freeDictTurEng,
+  _freeDictTurDeu,
+  _wiktionary(4, 'wikt-ota', 'ota', 'Ottoman Turkish', madeAt: _wiktionaryPacks),
+  _redhouseOtaEn,
+  _wiktionary(10, 'wikt-tr', 'tr', 'Turkish', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
+  _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
+  _wiktionary(6, 'wikt-sa', 'sa', 'Sanskrit', madeAt: _sanskritPacks),
+  _wiktionary(4, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
+  _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
+  _wiktionary(10, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
+  _wiktionary(1, 'wikt-el-de', 'el', 'Greek', german: true, madeAt: _modernGreekPacks),
+  _freeDictEllLat,
+  _freeDictEllDeu,
+  _freeDictEllEng,
+  _freeDictDeuLat,
+  _freeDictEngLat,
+  _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
+  _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-frm', 'frm', 'Middle French', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-akk', 'akk', 'Akkadian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-sux', 'sux', 'Sumerian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-uga', 'uga', 'Ugaritic', madeAt: _ancientPacks),
+  _wiktionary(5, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-egy', 'egy', 'Egyptian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-peo', 'peo', 'Old Persian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-hit', 'hit', 'Hittite', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-sga', 'sga', 'Old Irish', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-osx', 'osx', 'Old Saxon', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-cu', 'cu', 'Old Church Slavonic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-orv', 'orv', 'Old East Slavic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-pro', 'pro', 'Old Occitan', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-mga', 'mga', 'Middle Irish', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-wlm', 'wlm', 'Middle Welsh', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-nci', 'nci', 'Classical Nahuatl', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German', madeAt: _wiktionaryPacks),
   _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
   CatalogueEntry.made(
-    16,
+    25,
     () => PackInfo(
       id: 'odenet',
       title: 'OdeNet, Offenes Deutsches Wordnet',
@@ -390,9 +696,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       references: 'lexicon',
       notes: const ['Many definitions were translated by a machine.'],
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'b64602467cf8a53368461570fcfcf2fa0ab0347d2e17c5435af57c93fe3bf9b9',
   ),
+  _wahrmund1870Ocr,
   CatalogueEntry.made(
-    19,
+    33,
     () => PackInfo(
       id: 'oewn',
       title: 'Open English WordNet',
@@ -406,6 +715,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       source: 'https://en-word.net',
       references: 'lexicon',
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'd11996d751792b650cac2434d46f6fb022cb2bda978c05a9805f30a0f95ce802',
   ),
   for (final (language, dictionary, notes) in const [
     ('en', 26, null),
@@ -629,6 +940,20 @@ CatalogueEntry _perseusLexicon(
 
 const _perseusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
+const _elementaryLewisPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/443344e24bcd844c3385c53c80ffa0c16099b994/packs';
+const _turkishPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
+const _sanskritPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
+const _middleEnglishPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
+const _modernGreekPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
+const _paliPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
+const _ancientPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,
@@ -636,6 +961,7 @@ CatalogueEntry _wiktionary(
   String language,
   String name, {
   bool german = false,
+  String? madeAt,
 }) => CatalogueEntry.made(
   megabytes,
   () => PackInfo(
@@ -652,6 +978,7 @@ CatalogueEntry _wiktionary(
     source: 'https://${german ? 'de' : 'en'}.wiktionary.org',
     references: 'lexicon',
   ),
+  madeAt: madeAt ?? CatalogueEntry.ourPacks,
 );
 
 /// The books that have Aquifer Open Study Notes in Spanish.
@@ -801,4 +1128,20 @@ CatalogueEntry _aquifer(
     }
     return result;
   },
+);
+
+/// Optional attributed excerpts, distributed separately under share-alike.
+PackInfo qamusInfo() => PackInfo(
+  id: 'qamus-ar',
+  title: 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  edition: 'ILC4CLARIN · selected Arabic articles from 26 sections',
+  language: 'ar',
+  licence: Licence.parse('CC-BY-SA-4.0'),
+  attribution:
+      'Al-Fīrūzābādī. Digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. '
+      'ILC4CLARIN ILC-98, ILC-101 and ILC-105 through ILC-128. Selected Arabic articles '
+      'reformatted by CrispFolio, without the automatic translation links. '
+      'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
+  source: 'https://hdl.handle.net/20.500.11752/ILC-97',
+  references: 'lexicon',
 );

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, stateOfId;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, stateOfId;
 import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
+import '../../data/bible_editions.dart';
 import '../../data/reading_view.dart';
 import '../../data/reading_workspace.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
-import '../../words/words.dart';
 
 /// Outcome of attempting to show another text beside the current one.
 sealed class BesideOutcome {
@@ -204,8 +204,7 @@ class ReaderController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _notifyDetail({required bool structural}) {
-    if (structural) layoutChanges.value++;
+  void _notifyDetail() {
     detailChanges.value++;
     notifyListeners();
   }
@@ -219,10 +218,9 @@ class ReaderController extends ChangeNotifier {
   );
 
   void followStudy() {
-    final wasNull = _detail == null;
     _following = true;
     _detail = currentStudy;
-    _notifyDetail(structural: wasNull);
+    _notifyDetail();
   }
 
   /// Update after scrolling settles so that intermediate verses do not start
@@ -319,10 +317,14 @@ class ReaderController extends ChangeNotifier {
 
   /// Jumps to [passage], recording the previous position in history.
   /// Returns true if the anchor changed.
-  bool jump(int passage) {
+  bool jump(int passage, {bool remember = true}) {
     if (passage == current.value || passage < 0 || passage >= _pack.passageCount) return false;
-    _earlier.add(current.value);
-    _later.clear();
+    // Automatic recitation can loop indefinitely. Keep navigation history
+    // reserved for the reader's own jumps.
+    if (remember) {
+      _earlier.add(current.value);
+      _later.clear();
+    }
     _moveTo(passage);
     return true;
   }
@@ -359,10 +361,9 @@ class ReaderController extends ChangeNotifier {
 
   void selectDetail(Detail? detail) {
     if (!_following && identical(_detail, detail)) return;
-    final structural = (_detail == null) != (detail == null);
     _following = false;
     _detail = detail;
-    _notifyDetail(structural: structural);
+    _notifyDetail();
   }
 
   void clearDetail() => selectDetail(null);
@@ -416,90 +417,11 @@ class ReaderController extends ChangeNotifier {
   bool _fitsBeside(Pack other) =>
       explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
-  static final Map<String, ({CatalogueEntry entry, bool storeSafe})> _coreBibleEntries = () {
-    const wanted = {
-      'sblgnt',
-      'nestle1904',
-      'wlc',
-      'lxx-swete',
-      'vulgata',
-      'luther',
-      'segond',
-      'kjv',
-    };
-    final out = <String, ({CatalogueEntry entry, bool storeSafe})>{};
-    for (final e in catalogue) {
-      final i = e.info();
-      if (wanted.contains(i.id)) {
-        out.putIfAbsent(i.id, () => (entry: e, storeSafe: i.licence.storeSafe));
-      }
-    }
-    return out;
-  }();
-
-  Pack? _suggestedPack;
-  List<PackInfo>? _suggestedShelfPacks;
-  String? _suggestedLanguage;
-  bool? _suggestedForStore;
-  List<CatalogueEntry> _cachedSuggestedBibles = const [];
-
-  /// The original texts and the great versions of the Bible that are not
-  /// installed yet, for the menu of texts to compare with. Only those that have
-  /// what is read: the Hebrew Bible has no Gospels.
-  List<CatalogueEntry> get suggestedBibles {
-    if (info.references != 'bible') return const [];
-    final packs = shelf.packs;
-    final lang = appLanguage;
-    final forStore = shelf.forStore;
-    if (identical(_suggestedPack, _pack) &&
-        identical(_suggestedShelfPacks, packs) &&
-        _suggestedLanguage == lang &&
-        _suggestedForStore == forStore) {
-      return _cachedSuggestedBibles;
-    }
-    _suggestedPack = _pack;
-    _suggestedShelfPacks = packs;
-    _suggestedLanguage = lang;
-    _suggestedForStore = forStore;
-    final (old, young) = _testaments;
-    final core = [
-      if (young) ...['sblgnt', 'nestle1904'],
-      if (old) ...['wlc', 'lxx-swete'],
-      'vulgata',
-      if (lang == 'de') 'luther',
-      if (lang == 'fr') 'segond',
-      'kjv',
-    ];
-    return _cachedSuggestedBibles = [
-      for (final id in core)
-        if (!shelf.has(id))
-          if (_coreBibleEntries[id] case final found? when !forStore || found.storeSafe)
-            found.entry,
-    ];
-  }
-
-  Pack? _testamentsPack;
-  (bool, bool) _cachedTestaments = (false, false);
-
-  /// Whether the text has books of the Old and of the New Testament.
-  (bool, bool) get _testaments {
-    if (identical(_testamentsPack, _pack)) return _cachedTestaments;
-    _testamentsPack = _pack;
-    var hasOld = false, hasNew = false;
-    final count = _pack.passageCount;
-    for (var i = 0; i < count; i++) {
-      final ref = _pack.refs[i];
-      final dot = ref.indexOf('.');
-      final book = dot < 0 ? ref : ref.substring(0, dot);
-      if (inNewTestament(book)) {
-        hasNew = true;
-      } else {
-        hasOld = true;
-      }
-      if (hasOld && hasNew) break;
-    }
-    return _cachedTestaments = (hasOld, hasNew);
-  }
+  /// Read at menu-open time because scrolling can cross into another book
+  /// without rebuilding the reader.
+  List<CatalogueEntry> get suggestedEditions => _pack.passageCount == 0
+      ? const []
+      : scriptureEditions(shelf, _pack, _pack.refs[current.value]);
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {
@@ -545,6 +467,8 @@ class ReaderController extends ChangeNotifier {
     }
     // Whoever chooses a text wants to see it.
     if (save && viewFor(roomy: roomy) == ReadingView.text) shelf.views.remove(info.id);
+    await shelf.prepareStandoff(_pack, other);
+    if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       shelf.beside.remove(info.id);
       if (info.references != 'bible') return BesideNeedsMatching(other.info);
@@ -624,7 +548,7 @@ class ReaderController extends ChangeNotifier {
     final commentaries = <PackInfo>[];
     final missing = <String>[];
     final incompatible = <PackInfo>[];
-    for (final id in ids) {
+    for (final id in ids.toSet()) {
       if (id == info.id) continue;
       final Pack other;
       if (shelf.has(id)) {
@@ -648,10 +572,13 @@ class ReaderController extends ChangeNotifier {
       if ((other.info.references == 'commentary' && info.references == 'bible') ||
           (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
-      } else if (_fitsBeside(other)) {
-        others.add(other);
       } else {
-        incompatible.add(other.info);
+        await shelf.prepareStandoff(_pack, other);
+        if (_fitsBeside(other)) {
+          others.add(other);
+        } else {
+          incompatible.add(other.info);
+        }
       }
     }
     if (_closed) return const CompareResult();
@@ -665,7 +592,9 @@ class ReaderController extends ChangeNotifier {
     if (others.isNotEmpty) {
       if (others.length > 1) {
         shelf.views[info.id] = ReadingView.columns;
-      } else if (viewFor(roomy: roomy) == ReadingView.text) {
+      } else if (shelf.views[info.id] == ReadingView.text) {
+        // Before attaching the second text, viewFor falls back to text even
+        // for an explicit lines or columns preference. Preserve that choice.
         shelf.views.remove(info.id);
       }
       _anchor = current.value;
@@ -722,6 +651,8 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
+    await shelf.prepareStandoff(_pack, other);
+    if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       return info.references != 'bible'
           ? BesideNeedsMatching(other.info)
@@ -739,6 +670,15 @@ class ReaderController extends ChangeNotifier {
   /// Compatibility alias for [toggleColumn].
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) =>
       toggleColumn(id, roomy: roomy);
+
+  /// Refreshes layout and word-link caches after a stand-off alignment is
+  /// imported or removed while reading.
+  void refreshStandoff() {
+    _counterpartsDetail = null;
+    _counterpartsBeside = null;
+    _counterpartsPack = null;
+    _notifyLayout();
+  }
 
   /// Refresh only the column whose word links changed. Never resurrect an
   /// edition removed while the aligner or the shelf was busy.

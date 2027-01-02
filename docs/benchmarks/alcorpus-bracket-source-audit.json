@@ -1,0 +1,306 @@
+{
+  "plants-ii": {
+    "work": "alcorpus-nico-plan",
+    "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+    "source": "ALCorpus v0.4.0",
+    "licence": "CC-BY-SA-4.0",
+    "natural": true,
+    "witnesses": {
+      "ar": {
+        "sha256": "8bb1d88b66c6c15eb38544ef89859a203c81f9361b4b5185149c6c9d3e0adfe0",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Nicolaus Damascenus, De plantis: Five Translations, ed. Hendrik J. Drossaart Lulofs and Evert L. J. Poortman (Amsterdam/Oxford/New York, 1989).; transcribed by: Azzam Hasan; and: Kaddour Alkassem",
+        "path": "authors/alcorpus-nico-17d3cc29df/works/alcorpus-nico-plan/alcorpus-v040-ar/ar-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      },
+      "la": {
+        "sha256": "5bd12191d9106af8c31021b4b89b34fa63d6fe82504c95886aecfc7a156f8ad0",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Nicolaus Damascenus, De plantis: Five Translations, ed. Hendrik J. Drossaart Lulofs and Evert L. J. Poortman (Amsterdam/Oxford/New York, 1989).; translated by: Alfred of Shareshill; transcribed by: Anna Plate",
+        "path": "authors/alcorpus-nico-17d3cc29df/works/alcorpus-nico-plan/alcorpus-v040-la/la-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      }
+    },
+    "manifestSha256": "404fd4b887ffa76b0a3cf7a025b983e556fafdd57dd0c7513db7a2981182c66c",
+    "unitsSha256": "984614b5d94bca1f10e2188521b8a1924c942f90f9d093d59591402491123622",
+    "uniqueWindows": 281,
+    "unknownReferenceIds": {
+      "ar": [
+        "194",
+        "196"
+      ],
+      "la": []
+    },
+    "referenceEdges": [
+      [
+        "II.1",
+        "II.1"
+      ],
+      [
+        "II.2",
+        "II.2"
+      ],
+      [
+        "II.3",
+        "II.3"
+      ],
+      [
+        "II.4",
+        "II.4"
+      ],
+      [
+        "II.5",
+        "II.5"
+      ],
+      [
+        "II.6",
+        "II.6"
+      ],
+      [
+        "II.7",
+        "II.6"
+      ],
+      [
+        "II.7",
+        "II.7"
+      ],
+      [
+        "II.8",
+        "II.8"
+      ],
+      [
+        "II.9",
+        "II.9"
+      ],
+      [
+        "II.10",
+        "II.10"
+      ]
+    ],
+    "referenceType": "Common unique editorial membership; unknown identifiers not scored as omissions",
+    "excerpt": false,
+    "excerptRule": "Full Book II",
+    "unitCounts": {
+      "ar": 10,
+      "la": 10
+    }
+  },
+  "alcabitius-boundary": {
+    "work": "alcorpus-alcab-intro",
+    "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+    "source": "ALCorpus v0.4.0",
+    "licence": "CC-BY-SA-4.0",
+    "natural": true,
+    "witnesses": {
+      "ar": {
+        "sha256": "7c5d99b61b0d3a67e7585c141e5e721b97cf6e0c220fe6468ed99c373138234f",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Qab\u012b\u1e63\u012b (Alcabitius), The Introduction to Astrology, ed. and transl. Charles Burnett, Keiji Yamamoto and Michio Yano (London/Turin, 2004).; transcribed by: Kaddour Alkassem; and: Azzam Hasan",
+        "path": "authors/alcorpus-alcab-335677e3ff/works/alcorpus-alcab-intro/alcorpus-v040-ar/ar-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      },
+      "la": {
+        "sha256": "a8cd4ebe94022a2b695683d70cf7dd630e13dfb82f4850622b8f897725e91e9a",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Qab\u012b\u1e63\u012b (Alcabitius), The Introduction to Astrology, ed. and transl. Charles Burnett, Keiji Yamamoto and Michio Yano (London/Turin, 2004).; translated by: John of Seville; transcribed by: Carolin Helmer; and: Anna Plate",
+        "path": "authors/alcorpus-alcab-335677e3ff/works/alcorpus-alcab-intro/alcorpus-v040-la/la-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      }
+    },
+    "manifestSha256": "3d9d67bbffe2fd09c0984f2b5916cd80c5e5f5e0c9d1c8748652f32b252d8eb0",
+    "unitsSha256": "848093a9f1d2772dbd2fb2a8cda5daa1b073371627bafa9b7783a08832dbb2b4",
+    "uniqueWindows": 338,
+    "unknownReferenceIds": {
+      "ar": [
+        "1:1",
+        "2:6"
+      ],
+      "la": [
+        "2:6"
+      ]
+    },
+    "referenceEdges": [
+      [
+        "1",
+        "prologue"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ]
+    ],
+    "referenceType": "Common unique editorial membership; unknown identifiers not scored as omissions",
+    "excerpt": true,
+    "excerptRule": "First 20 numbered paragraphs in I, first 8 in II\u2013V",
+    "unitCounts": {
+      "ar": 5,
+      "la": 6
+    }
+  },
+  "zahel-elections": {
+    "work": "alcorpus-zahel-elect",
+    "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+    "source": "ALCorpus v0.4.0",
+    "licence": "CC-BY-SA-4.0",
+    "natural": false,
+    "witnesses": {
+      "ar": {
+        "sha256": "29510b8d96221aa1d0b4720dd3c5371194daa4761bc1ba2cef019c46d4ead02f",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Carole M. Crofts, \u2018Kit\u0101b al-I\u1e2btiy\u0101r\u0101t \u02bfal\u0101 l-buy\u016bt al-i\u1e6fnai \u02bfa\u0161ar by Sahl ibn Bi\u0161r al-Isr\u0101\u02be\u012bl\u012b with Its Latin Translation De Electionibus\u2019 (PhD diss., Glasgow, 1985).; transcribed by: Kaddour Alkassem",
+        "path": "authors/alcorpus-zahel-ed9509ac92/works/alcorpus-zahel-elect/alcorpus-v040-ar/ar-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      },
+      "la": {
+        "sha256": "8d9722061b7919c637bf167b6ee9a4d9e647e23679054ff79247c4fe14280645",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Carole M. Crofts, \u2018Kit\u0101b al-I\u1e2btiy\u0101r\u0101t \u02bfal\u0101 l-buy\u016bt al-i\u1e6fnai \u02bfa\u0161ar by Sahl ibn Bi\u0161r al-Isr\u0101\u02be\u012bl\u012b with Its Latin Translation De Electionibus\u2019 (PhD diss., Glasgow, 1985).; translated by: anonymous; transcribed by: Leandra Fuchs",
+        "path": "authors/alcorpus-zahel-ed9509ac92/works/alcorpus-zahel-elect/alcorpus-v040-la/la-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      }
+    },
+    "manifestSha256": "e339331fc51beeaa5ea249ecf449ad59ad5b3e933a0937e49f99f940c1fd056f",
+    "unitsSha256": "e460329492219543e2e030d9ab84b1af27cc8603e7412e3d1d93e0907b7ed958",
+    "uniqueWindows": 88,
+    "unknownReferenceIds": {
+      "ar": [],
+      "la": []
+    },
+    "referenceEdges": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ],
+      [
+        "6",
+        "6"
+      ],
+      [
+        "7",
+        "7"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "9",
+        "9"
+      ],
+      [
+        "10",
+        "10"
+      ],
+      [
+        "11",
+        "11"
+      ],
+      [
+        "12",
+        "12"
+      ]
+    ],
+    "referenceType": "Corresponding printed heading ordinals/topics, independently checked without embedding scores",
+    "excerpt": true,
+    "excerptRule": "First 128 reading words per chapter",
+    "unitCounts": {
+      "ar": 11,
+      "la": 11
+    }
+  },
+  "albat-stars": {
+    "work": "alcorpus-albat-stellarum",
+    "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+    "source": "ALCorpus v0.4.0",
+    "licence": "CC-BY-SA-4.0",
+    "natural": false,
+    "witnesses": {
+      "ar": {
+        "sha256": "38008f751122ddaea63423d3a03cdf3ffa76a474a09dfdab59997d1822058bda",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Batt\u0101n\u012b (Albategnius), Opus Astronomicum. Ad fidem codicis escurialensis arabice editum, ed. Carlo A. Nallino, vol. 3 (Milan, 1899).; transcribed by: Azzam Hasan",
+        "path": "authors/alcorpus-albat-32085a9be6/works/alcorpus-albat-stellarum/alcorpus-v040-ar/ar-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      },
+      "la": {
+        "sha256": "a23205b498d9271ff69e9466092f53dd98a4bd19498bfdc859c1432080abafe4",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Batt\u0101n\u012b (Albategnius), De numeris stellarum et motibus (Bologna, 1645).; al-Batt\u0101n\u012b (Albategnius), De motu stellarum (Nuremberg, 1537).; translated by: Plato of Tivoli; transcribed by: Carolin Helmer",
+        "path": "authors/alcorpus-albat-32085a9be6/works/alcorpus-albat-stellarum/alcorpus-v040-la/la-tei.xml",
+        "licence": "CC-BY-SA-4.0"
+      }
+    },
+    "manifestSha256": "b74ae0729fdf6dcebd390fd860a6190863bc1a131ab55c7c66059ba06b1ca85f",
+    "unitsSha256": "d3d3a79a854dfef1bd65e1779d5d54ff593f857cee3d18da865ec473f81aca94",
+    "uniqueWindows": 72,
+    "unknownReferenceIds": {
+      "ar": [],
+      "la": []
+    },
+    "referenceEdges": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ],
+      [
+        "6",
+        "6"
+      ],
+      [
+        "7",
+        "7"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "9",
+        "9"
+      ]
+    ],
+    "referenceType": "Corresponding printed heading ordinals/topics, independently checked without embedding scores",
+    "excerpt": true,
+    "excerptRule": "First 128 reading words per chapter",
+    "unitCounts": {
+      "ar": 9,
+      "la": 9
+    }
+  }
+}

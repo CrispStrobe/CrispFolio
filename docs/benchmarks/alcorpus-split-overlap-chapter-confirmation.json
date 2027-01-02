@@ -1,0 +1,300 @@
+{
+  "mode": "chapter-confirmation",
+  "rule": "Keep the original frozen size-aware policy unchanged. After the failed On Plants evaluation, treat Alcabitius and On Plants as development for this separate refinement. Require a minimum count and fraction of independent pre-existing reciprocal baseline links with the same bidirectional window-support policy before adding any links. Select one gate shared across both works, no added wrong-reference or absent-direction links in any development scenario; maximize correct, stable grid ties. Freeze before both new chapter-work confirmations; no refit or reader default change.",
+  "originalReceiptSha256": "dcd27d4c19d545dd3215f7e66cff837945a17a0aa0d0f054d70f13b7ed6b3258",
+  "splitPolicy": {
+    "rawFloor": 0.84,
+    "outsideMargin": 0.01,
+    "memberCoverage": 0.5
+  },
+  "gridSize": 24,
+  "audits": {
+    "chapter-confirmation": {
+      "manifestSha256": "d343bb1968114dcb5dfac4aeb3b22bea22a011253eefb91901eb7c37185e5e88",
+      "unitsSha256": "764828c7d7d99362d3f43ee072d5e16f5bb4106f7d4fe09a0f6b8566e2c19b43",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "ea0036f7e57dbd58fb0a12d72e72a663bf83e148f46cd62f60bd3f186ca1d9cb",
+      "uniqueVectors": 411,
+      "truncatedVectors": 0
+    }
+  },
+  "selectedGate": {
+    "minimumAnchors": 3,
+    "minimumAnchorFraction": 0.05
+  },
+  "gateReceiptSha256": "7a1e43d7d0a18354617ced106eb4944b4c026375a88bf95880bc70447af127bd",
+  "baseline": {
+    "gold": 55,
+    "correct": 41,
+    "false": 1,
+    "absentSourceEdges": 1,
+    "absentTargetEdges": 1,
+    "splitGoldEdges": 20,
+    "splitCorrectEdges": 10
+  },
+  "selectedSummary": {
+    "gold": 55,
+    "correct": 41,
+    "false": 1,
+    "absentSourceEdges": 1,
+    "absentTargetEdges": 1,
+    "splitGoldEdges": 20,
+    "splitCorrectEdges": 10
+  },
+  "safetyPassed": true,
+  "strictRecallGain": false,
+  "qualifies": false,
+  "readerPromotion": false,
+  "scenarios": {
+    "intact": {
+      "baseline": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 7,
+        "gatePassed": false
+      }
+    },
+    "targetOmissions": {
+      "baseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "sourceOmissions": {
+      "baseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "disjoint": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 3,
+        "gatePassed": false
+      }
+    },
+    "sourceMerges": {
+      "baseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "targetMerges": {
+      "baseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "sourceMergeTargetOmission": {
+      "baseline": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "targetMergeSourceOmission": {
+      "baseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "sourceMergeReversedTarget": {
+      "baseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    },
+    "targetMergePermutation": {
+      "baseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "overlapEvidence": {
+        "supportedAnchors": 0,
+        "minimumPoolUnits": 5,
+        "gatePassed": false
+      }
+    }
+  }
+}

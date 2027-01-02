@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ import '../parts/common.dart';
 import '../parts/edit_reading.dart' show canEditReadings;
 import '../parts/status_bar.dart';
 import '../words/words.dart';
+import 'export_page.dart';
 import 'order_page.dart';
 
 enum _View { tree, changes }
@@ -30,10 +32,12 @@ class FamilyPage extends StatefulWidget {
 class _FamilyPageState extends State<FamilyPage> {
   late Pack _pack = widget.pack;
   late TextStates _states = TextStates.of(_pack);
+  late bool _hasAnyOrder = _states.places.any(hasOrder);
   late final _parts = _pack.outline;
   late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
 
   var _view = _View.tree;
+  var _showSplits = false;
 
   /// Whether the text of the edition counts as the oldest where it says nothing.
   var _suppose = false;
@@ -44,12 +48,41 @@ class _FamilyPageState extends State<FamilyPage> {
 
   late Genealogy _family;
   late List<(int, Branch)> _tree;
+  int _deepest = 1;
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
+  late CharacterMatrix _matrix;
+  late PhyloNode _njTree;
+  late PhyloNode _rootedTree;
+  late String _njNewick;
+  late int _parsimony;
+  late ParsimonyDiagnostics _diagnostics;
+  late RobinsonFouldsResult _rfNjUpgma;
+  late SplitNetwork _splitNetwork;
+  late BootstrapResult _bootstrap;
+
+  /// Rooting mode for the NJ phylogram: 'midpoint', 'none', or a witness ID.
+  var _rootMode = 'midpoint';
 
   @override
   void initState() {
     super.initState();
     _compare();
+  }
+
+  void _applyRoot() {
+    if (_rootMode == 'none') {
+      _rootedTree = _njTree;
+    } else if (_rootMode == 'midpoint') {
+      _rootedTree = midpointRoot(_njTree);
+    } else if (_matrix.witnesses.contains(_rootMode)) {
+      _rootedTree = rootTreeAtOutgroup(_njTree, _rootMode);
+    } else {
+      _rootMode = 'midpoint';
+      _rootedTree = midpointRoot(_njTree);
+    }
+    _njNewick = _rootedTree.toNewick();
+    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(_rootedTree, _matrix);
+    _diagnostics = evaluateSiteDiagnostics(_rootedTree, _matrix);
   }
 
   void _compare() {
@@ -68,6 +101,7 @@ class _FamilyPageState extends State<FamilyPage> {
       if (_family.hasDirection)
         for (final top in Genealogy.treeOf(_family.witnesses.map(_family.descentOf))) ...top.walk(),
     ];
+    _deepest = _tree.fold(1, (d, b) => max(d, b.$1));
     _changes = [
       if (_family.hasDirection)
         for (final (i, place) in _family.places.indexed)
@@ -80,6 +114,12 @@ class _FamilyPageState extends State<FamilyPage> {
       final more = b.origins.first.length - a.origins.first.length;
       return more != 0 ? more : order[a]! - order[b]!;
     });
+    _matrix = CharacterMatrix.fromTextStates(_states, hands: _hands);
+    _njTree = neighborJoining(_matrix);
+    _applyRoot();
+    _rfNjUpgma = robinsonFouldsDistance(_rootedTree, upgma(_matrix));
+    _splitNetwork = splitDecomposition(_matrix);
+    _bootstrap = bootstrapSupport(_matrix, replicates: 50);
   }
 
   void _set(VoidCallback change) => setState(() {
@@ -102,6 +142,7 @@ class _FamilyPageState extends State<FamilyPage> {
     _set(() {
       _pack = now;
       _states = TextStates.of(now);
+      _hasAnyOrder = _states.places.any(hasOrder);
     });
   }
 
@@ -115,8 +156,11 @@ class _FamilyPageState extends State<FamilyPage> {
     final info = _pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
     final enough = _family.witnesses.length > 1 && _family.places.isNotEmpty;
     final known = _family.hasDirection;
+    final nonTrivialSplits = _splitNetwork.splits.where((s) => !s.isTrivial).toList();
     final rows = !enough
         ? 0
+        : _showSplits
+        ? nonTrivialSplits.length + 1
         : !known
         ? _family.witnesses.length
         : _view == _View.tree
@@ -167,9 +211,15 @@ class _FamilyPageState extends State<FamilyPage> {
                             selected: _suppose,
                             onSelected: (v) => _set(() => _suppose = v),
                           ),
+                        if (enough)
+                          FilterChip(
+                            label: const Text('Phylogeny & splits'),
+                            selected: _showSplits,
+                            onSelected: (v) => setState(() => _showSplits = v),
+                          ),
                       ],
                     ),
-                    if (_states.places.any(hasOrder))
+                    if (_hasAnyOrder)
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
@@ -184,7 +234,7 @@ class _FamilyPageState extends State<FamilyPage> {
                         tr('The edition does not tell of two witnesses here that can be compared.'),
                       )
                     else ...[
-                      if (known) ...[
+                      if (known && !_showSplits) ...[
                         ViewSwitch<_View>(
                           label: tr('What is shown'),
                           value: _view,
@@ -197,7 +247,10 @@ class _FamilyPageState extends State<FamilyPage> {
                         const SizedBox(height: 12),
                       ],
                       Text(
-                        !known
+                        _showSplits
+                            ? 'Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition '
+                                  'for detecting manuscript contamination.'
+                            : !known
                             ? tr(
                                 'The edition does not say which reading arose from which. So only agreements are counted, '
                                 'and nobody stands above another.',
@@ -238,6 +291,178 @@ class _FamilyPageState extends State<FamilyPage> {
                   ),
                 );
               }
+              if (_showSplits) {
+                if (i == 1) {
+                  final shelf = ShelfScope.read(context);
+                  final colors = theme.colorScheme;
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              if (_matrix.witnesses.length >= 2)
+                                ChoiceMenu<String>(
+                                  label: 'Root',
+                                  value: _rootMode,
+                                  options: [
+                                    const ('midpoint', 'Midpoint'),
+                                    const ('none', 'Unrooted'),
+                                    for (final w in _matrix.witnesses)
+                                      (w, 'Outgroup: ${_name(_states, w)}'),
+                                  ],
+                                  onChanged: (mode) => setState(() {
+                                    _rootMode = mode;
+                                    _applyRoot();
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          if (_matrix.witnesses.length >= 2)
+                            SizedBox(
+                              height: (_matrix.witnesses.length * 28.0).clamp(140.0, 320.0),
+                              child: CustomPaint(
+                                painter: _PhylogenyTreePainter(
+                                  root: _rootedTree,
+                                  labelOf: (id) => _name(_states, id),
+                                  lineColor: colors.primary,
+                                  nodeColor: colors.secondary,
+                                  textColor: colors.onSurface,
+                                ),
+                              ),
+                            ),
+                          const SizedBox(height: 6),
+                          SelectableText(_njNewick, style: small),
+                          const SizedBox(height: 6),
+                          Text(
+                            'PAUP* diagnostics: CI=${_diagnostics.ensembleCi.toStringAsFixed(2)} · '
+                            'RI=${_diagnostics.ensembleRi.toStringAsFixed(2)} · '
+                            'homoplastic sites: ${_diagnostics.homoplasticSites}/${_diagnostics.sites.length} · '
+                            'NJ↔UPGMA RF=${_rfNjUpgma.distance}/${_rfNjUpgma.maxDistance}',
+                            style: small,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Contamination: ${_splitNetwork.incompatiblePairs} incompatible split pairs '
+                            '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
+                            style: small,
+                          ),
+                          if (_bootstrap.clades.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              'Bootstrap (${_bootstrap.replicates}×): mean clade support '
+                              '${(_bootstrap.meanSupport * 100).toStringAsFixed(0)}% · '
+                              'top clade {${_bootstrap.clades.first.sideA.map((w) => _name(_states, w)).join(', ')}} '
+                              '(${(_bootstrap.clades.first.support * 100).round()}%)',
+                              style: small,
+                            ),
+                          ],
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: [
+                              OutlinedButton.icon(
+                                key: const ValueKey('copy-stemma-svg'),
+                                icon: const Icon(Icons.polyline_outlined, size: 16),
+                                label: const Text('Copy Stemma SVG'),
+                                onPressed: () {
+                                  final svg = renderTreeSvg(
+                                    _rootedTree,
+                                    bootstrap: _bootstrap,
+                                    diagnostics: _diagnostics,
+                                    title: _pack.info.shownTitle,
+                                  );
+                                  unawaited(Clipboard.setData(ClipboardData(text: svg)));
+                                  shelf.notices.say('Copied stemma SVG');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.account_tree_outlined, size: 16),
+                                label: const Text('Copy Newick'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: _bootstrap.annotatedNewick),
+                                    ),
+                                  );
+                                  shelf.notices.say('Copied Newick tree');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.code, size: 16),
+                                label: const Text('Copy NEXUS'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(ClipboardData(text: _matrix.toNexus())),
+                                  );
+                                  shelf.notices.say('Copied NEXUS character matrix');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.hub_outlined, size: 16),
+                                label: const Text('Copy SplitsTree'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: _splitNetwork.toNexusSplits()),
+                                    ),
+                                  );
+                                  shelf.notices.say('Copied SplitsTree NEXUS splits');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.table_chart_outlined, size: 16),
+                                label: const Text('Copy Agreement CSV'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: witnessAgreementCsv(_matrix)),
+                                    ),
+                                  );
+                                  shelf.notices.say('Copied witness agreement matrix CSV');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.publish_outlined, size: 16),
+                                label: const Text('Publish edition'),
+                                onPressed: () => unawaited(
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          ExportPage(_pack.info, initialFormat: 'web-edition'),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                final split = nonTrivialSplits[i - 2];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '{${split.sideA.map((w) => _name(_states, w)).join(', ')}}  |  '
+                    '{${split.sideB.map((w) => _name(_states, w)).join(', ')}}',
+                  ),
+                  subtitle: Text('Split weight ${split.weight.toStringAsFixed(4)}'),
+                );
+              }
               if (!known) return _nearest(_family.witnesses[i - 1]);
               return _view == _View.tree ? _branch(theme, i - 1) : _change(theme, i - 1);
             },
@@ -265,9 +490,8 @@ class _FamilyPageState extends State<FamilyPage> {
     final mixed = [for (final k in branch.mixedWith) _name(_states, k.other)];
     return LayoutBuilder(
       builder: (context, box) {
-        final deepest = _tree.fold(1, (d, b) => max(d, b.$1));
         // Even a deep tree leaves half the width for the names.
-        final step = min(22.0, box.maxWidth * 0.5 / deepest);
+        final step = min(22.0, box.maxWidth * 0.5 / _deepest);
         return InkWell(
           onTap: () => _open(branch.witness),
           child: IntrinsicHeight(
@@ -436,4 +660,119 @@ class _KinPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PhylogenyTreePainter extends CustomPainter {
+  _PhylogenyTreePainter({
+    required this.root,
+    required this.labelOf,
+    required this.lineColor,
+    required this.nodeColor,
+    required this.textColor,
+  });
+
+  final PhyloNode root;
+  final String Function(String id) labelOf;
+  final Color lineColor, nodeColor, textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final leaves = <PhyloNode>[];
+    void collect(PhyloNode n) {
+      if (n.isLeaf) {
+        leaves.add(n);
+      } else {
+        for (final c in n.children) {
+          collect(c);
+        }
+      }
+    }
+
+    collect(root);
+    if (leaves.isEmpty) return;
+
+    final depth = <PhyloNode, double>{};
+    var maxDepth = 0.0;
+    void measure(PhyloNode n, double d) {
+      depth[n] = d;
+      if (d > maxDepth) maxDepth = d;
+      for (final c in n.children) {
+        measure(c, d + max(0.05, c.branchLength));
+      }
+    }
+
+    measure(root, 0.0);
+    if (maxDepth <= 0) maxDepth = 1.0;
+
+    const leftPad = 14.0;
+    const rightReserve = 120.0;
+    const topPad = 14.0;
+    const bottomPad = 14.0;
+    final usableW = max(40.0, size.width - leftPad - rightReserve);
+    final usableH = max(20.0, size.height - topPad - bottomPad);
+
+    final yPos = <PhyloNode, double>{};
+    for (var i = 0; i < leaves.length; i++) {
+      yPos[leaves[i]] = leaves.length == 1
+          ? topPad + usableH / 2
+          : topPad + (usableH * i) / (leaves.length - 1);
+    }
+
+    double assignY(PhyloNode n) {
+      if (yPos.containsKey(n)) return yPos[n]!;
+      var sum = 0.0;
+      for (final c in n.children) {
+        sum += assignY(c);
+      }
+      final y = n.children.isEmpty ? topPad + usableH / 2 : sum / n.children.length;
+      yPos[n] = y;
+      return y;
+    }
+
+    assignY(root);
+
+    double xOf(PhyloNode n) => leftPad + (depth[n]! / maxDepth) * usableW;
+
+    final stroke = Paint()
+      ..color = lineColor
+      ..strokeWidth = 1.6
+      ..style = PaintingStyle.stroke;
+    final dot = Paint()
+      ..color = nodeColor
+      ..style = PaintingStyle.fill;
+
+    void drawNode(PhyloNode n) {
+      final x = xOf(n), y = yPos[n]!;
+      if (n.isLeaf) {
+        canvas.drawCircle(Offset(x, y), 3.5, dot);
+        final text = n.label == null ? '?' : labelOf(n.label!);
+        final tp = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: TextStyle(color: textColor, fontSize: 11, fontWeight: FontWeight.w500),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: max(40.0, size.width - x - 10));
+        tp.paint(canvas, Offset(x + 7, y - tp.height / 2));
+        return;
+      }
+      var minY = double.infinity, maxY = -double.infinity;
+      for (final c in n.children) {
+        final cy = yPos[c]!;
+        if (cy < minY) minY = cy;
+        if (cy > maxY) maxY = cy;
+        canvas.drawLine(Offset(x, cy), Offset(xOf(c), cy), stroke);
+        drawNode(c);
+      }
+      if (n.children.length >= 2) {
+        canvas.drawLine(Offset(x, minY), Offset(x, maxY), stroke);
+      }
+      canvas.drawCircle(Offset(x, y), 2.5, dot);
+    }
+
+    drawNode(root);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PhylogenyTreePainter oldDelegate) => oldDelegate.root != root;
 }

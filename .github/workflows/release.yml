@@ -4,14 +4,39 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    # Build binaries nightly (at most once per 24h) only when code changed.
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
+      ios_only:
+        description: 'Build only the unsigned iPhone and iPad app for local signing. No release or web publishing.'
+        type: boolean
+        default: false
+      macos_only:
+        description: 'Build only the direct universal macOS app from this ref. No release or web publishing.'
+        type: boolean
+        default: false
+      apple_tag:
+        description: 'Optional existing release tag for an Apple-only artifact build. Overrides web and other platforms.'
+        type: string
+        default: ''
+      apple_runner:
+        description: 'Host for Apple-only recovery. Choose build_cli alone to recover just the CLI.'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-26
       deploy_web:
         description: 'Build and deploy web app to gh-pages'
         type: boolean
         default: true
       verify_reader:
         description: 'Check the scholarly reader before publishing and smoke-test the live site'
+        type: boolean
+        default: false
+      replay_upgrade:
+        description: 'With deploy_web off and verify_reader on, test the live reader and replay upgrades without rebuilding'
         type: boolean
         default: false
       build_cli:
@@ -25,22 +50,139 @@ on:
 
 permissions:
   contents: write
+  actions: read
+
+concurrency:
+  group: release-${{ inputs.apple_tag || github.event_name == 'schedule' && 'nightly' || github.ref }}
+  cancel-in-progress: false
 
 env:
   FLUTTER_VERSION: '3.50.4'
 
 jobs:
-  measure:
-    name: Measure deployed reader without publishing
-    if: github.event_name == 'workflow_dispatch' && inputs.verify_reader && !inputs.deploy_web
+  check:
+    name: Prepare tagged release or check nightly changes
+    if: github.event_name == 'push' || (github.event_name == 'schedule' && vars.NIGHTLY_BINARIES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      changed: ${{ steps.decide.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'schedule' && '0' || '1' }}
+          filter: tree:0
+      # Keep source and completed downloads accessible if a scarce platform
+      # runner never starts. Only the final job can mark this release stable.
+      - name: Publish source as a prerelease
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tool/test_project_licence.py
+          python3 -B -m unittest discover -s tool -p test_release_assets.py
+          mkdir -p dist
+          git archive --format=tar.gz --prefix=crispfolio/ -o dist/crispfolio-source.tar.gz HEAD
+          python3 tool/release_assets.py source
+          notes="docs/RELEASE_${GITHUB_REF_NAME#v}.md"
+          {
+            echo '**Builds pending.** Downloads appear as each platform finishes. This prerelease remains incomplete until all platforms and the web reader pass verification.'
+            echo
+            if [[ -f "$notes" ]]; then cat "$notes"; fi
+          } > "$RUNNER_TEMP/pending.md"
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
+              --title "CrispFolio $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/pending.md" \
+              dist/crispfolio-source.tar.gz
+          else
+            # A retry may repair a partial publication, never a stable release.
+            test "$(gh release view "$GITHUB_REF_NAME" --json isPrerelease --jq .isPrerelease)" = true
+            gh release upload "$GITHUB_REF_NAME" dist/crispfolio-source.tar.gz --clobber
+          fi
+      - name: Compare with the last successful nightly build
+        if: github.event_name == 'schedule'
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changed=false
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          paths=(app packages pubspec.yaml pubspec.lock .github/workflows/release.yml tool/stage_speech.py tool/grc_reader.cpp)
+          if [ -n "$last" ] && git cat-file -e "$last^{commit}"; then
+            git diff --quiet "$last" HEAD -- "${paths[@]}" || changed=true
+          elif [ -n "$(git log -1 --since='24 hours ago' --format=%H -- "${paths[@]}")" ]; then
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+  measure:
+    name: Verify deployed reader without publishing
+    if: github.event_name == 'workflow_dispatch' && !inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Replay the published reader upgrade
+        if: inputs.replay_upgrade
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
+          npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
+          # Only reader shells and one reading fixture are needed. Leave
+          # the text archives and other published sources on the server.
+          current="$RUNNER_TEMP/current-reader"
+          previous="$RUNNER_TEMP/previous-reader"
+          git clone -q --depth=2 -b gh-pages --filter=blob:none --no-checkout \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$current"
+          git -C "$current" sparse-checkout set --no-cone '/*' '!/sources/' '!/readings/*' '/readings/update/' \
+            '/readings/v1/' '!/readings/v1/*' '/readings/v1/manifest.json' '/readings/v1/munqidh.folio.gz'
+          git -C "$current" checkout -q --detach HEAD
+          git -C "$current" worktree add -q --detach "$previous" HEAD^
+          # Check the revision actually served by Pages, even when main
+          # has since advanced with tests or catalogue receipts.
+          revision=$(node -p "require(process.argv[1]).commit" "$current/version.json")
+          nice -n 10 node tool/reader_smoke.mjs https://crispstrobe.github.io/CrispFolio/ "$revision"
+          nice -n 10 node tool/reader_offline.mjs https://crispstrobe.github.io/CrispFolio/
+          if [[ -f "$current/readings/update/recover.mjs" ]]; then
+            legacy=c5a2e61184267a20fa842c5c710c891c1abd85cb
+            git -C "$current" fetch -q --depth=1 --filter=blob:none origin "$legacy"
+            git -C "$current" worktree add -q --detach "$RUNNER_TEMP/legacy-reader" "$legacy"
+            nice -n 10 node tool/reader_recovery.mjs "$current" "$RUNNER_TEMP/legacy-reader"
+          fi
+          published=0
+          nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous" || published=$?
+          # Test pending worker changes on the same fixtures, without a
+          # Flutter rebuild. Never write to the published branch.
+          cp "$current/sw.js" "$RUNNER_TEMP/published-sw.js"
+          cp app/web/sw.js "$current/sw.js"
+          PYTHONPATH=tool python3 - "$current" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          from web_startup import write_service_worker
+          site = Path(sys.argv[1])
+          version = json.loads((site / "version.json").read_text())
+          key = version["version"] + "-" + version["gitHash"]
+          if version.get("datasetRevision"):
+              key += "-" + version["datasetRevision"]
+          write_service_worker(site, version.get('cacheVersion', key))
+          PYTHON
+          if ! cmp -s "$current/sw.js" "$RUNNER_TEMP/published-sw.js"; then
+            echo "Testing pending service worker against published files"
+            nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous"
+          fi
+          exit "$published"
       - name: Measure cold Arabic reader and first word lookup
         run: |
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
@@ -50,7 +192,7 @@ jobs:
 
   web:
     name: Deploy Web App
-    if: github.event_name == 'push' || inputs.deploy_web
+    if: github.event_name == 'push' || (!inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && inputs.deploy_web)
     permissions:
       contents: write
       pages: write
@@ -77,38 +219,32 @@ jobs:
           dart pub get
           (cd app && flutter pub get)
       - name: Check reader and offline cache
-        if: inputs.verify_reader
+        if: github.event_name == 'push' || inputs.verify_reader
         run: |
-          node --test tool/test_reader_cache.mjs
+          node --test tool/test_reader_cache.mjs tool/test_read_aloud.mjs
           python3 -B -m unittest discover -s tool -p 'test_persian_tei.py'
           python3 -B -m unittest discover -s tool -p 'test_publish_hafez_ocr.py'
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
+          python3 -B -m unittest discover -s tool -p 'test_build_crispasr_catalog.py'
+          python3 -B -m unittest discover -s tool -p 'test_stage_speech.py'
           nice -n 10 python3 -B -m unittest discover -s tool -p 'test_verify_catalog.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
-            packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
-            packages/folio_translate/test/htr_abi_test.dart \
-            packages/folio_tools/test/{aids,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,learning_commands,ocr_export,parallel_navigation,reading_parity_commands,tools,who_speaks}_test.dart
+            packages/folio_core/test/{alignment_exchange,arabic_morph,morphology,bible_canon,latin_context,latin_hints,latin_irregulars,latin_names,latin_nominals,learning_authorities,manuscript_apparatus,mark_evidence,scholastic_refs,shelfmark_reconcile,term_concordance,word_study,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,reception_links,spans,translation,work_identity}_test.dart \
+            packages/folio_import/test/{alcorpus_cited_ranges,alto,gutenberg,mtp,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,scta,speakers,turns,vetera_commentaries,vn_links,words_lexicon,work_corpus}_test.dart \
+            packages/folio_translate/test/{htr_abi,word_matcher}_test.dart \
+            packages/folio_tools/test/{aids,alignment_calibration,arabic_context,ari07_tei_tmx_corrections,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,inspect,latin_dictionary,learning_commands,ocr_export,parallel_judaica,parallel_navigation,parallel_stress,reading_parity_commands,teaching_navigation,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{views,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation}_test.dart \
-            test/{crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
+            test/{alignment_exchange_ui,bible_editions,bilingual_concordance_shortcut,latin_dictionary,latin_sentence,latin_word,quran,tafsir,routes,corpus,points,reader,scholarly_views,views,arabic_dictionary,compact_dictionaries,diacritics_fonts,judaeo_arabic,learn_page,learning_voice_native,read_aloud,native_speech,speech_assets,asset_store,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,par02_word_links,parallel_navigation,parallel_scroll}_test.dart \
+            test/{concordance,daf,edit_reading,marks,parallel_words,passage_density,places,crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Build and publish to gh-pages
         id: publish
-        run: |
-          before=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
-          ./tool/deploy_web.sh
-          after=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
-          if [ "$before" != "$after" ]; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-            echo "previous=$before" >> "$GITHUB_OUTPUT"
-          else
-            echo "published=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: nice -n 10 ./tool/deploy_web.sh
+
       - name: Upload Pages artifact
         if: steps.publish.outputs.published == 'true'
         uses: actions/upload-pages-artifact@v3
@@ -119,7 +255,7 @@ jobs:
         if: steps.publish.outputs.published == 'true'
         uses: actions/deploy-pages@v4
       - name: Verify the deployed reader
-        if: inputs.verify_reader && steps.publish.outputs.published == 'true'
+        if: (github.event_name == 'push' || inputs.verify_reader) && steps.publish.outputs.published == 'true'
         timeout-minutes: 9
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
@@ -131,6 +267,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
           nice -n 10 node tool/reader_smoke.mjs "$READER_URL" "$GITHUB_SHA"
+          nice -n 10 node tool/reader_offline.mjs "$READER_URL"
           previous=()
           if [[ -n "$PREVIOUS" ]] && git cat-file -e "$PREVIOUS:version.json"; then
             mkdir -p "$RUNNER_TEMP/previous-reader"
@@ -140,10 +277,18 @@ jobs:
               tar -xf - -C "$RUNNER_TEMP/previous-reader"
             previous+=("$RUNNER_TEMP/previous-reader")
           fi
+          # Replay the worker that kept serving the old, static column titles.
+          legacy=c5a2e61184267a20fa842c5c710c891c1abd85cb
+          if git cat-file -e "$legacy:version.json"; then
+            mkdir -p "$RUNNER_TEMP/legacy-reader"
+            git archive "$legacy" -- . ':(exclude)readings' ':(exclude)sources' |
+              tar -xf - -C "$RUNNER_TEMP/legacy-reader"
+            nice -n 10 node tool/reader_recovery.mjs app/build/web "$RUNNER_TEMP/legacy-reader"
+          fi
           nice -n 10 node tool/reader_upgrade.mjs app/build/web "${previous[@]}"
 
       - name: Measure cold Arabic reader and first word lookup
-        if: inputs.verify_reader && steps.publish.outputs.published == 'true'
+        if: (github.event_name == 'push' || inputs.verify_reader) && steps.publish.outputs.published == 'true'
         timeout-minutes: 5
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
@@ -153,58 +298,198 @@ jobs:
           python3 -m pip install --quiet playwright==1.56.0
           nice -n 10 python3 tool/benchmark_reader.py "$READER_URL" --commit "$GITHUB_SHA" --lookup-only
 
-  cli:
-    name: Build CLI (${{ matrix.target }})
-    if: github.event_name == 'push' || inputs.build_cli
+  # An Intel Mac produces both universal desktop editions, unsigned iOS
+  # and the x64 CLI. A scarce ARM runner is needed only for its native CLI.
+  # Keep the additional runner out of nightlies and app-only dispatches.
+  desktop:
+    name: Build ${{ matrix.target }}
+    needs: check
+    if: >-
+      !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      inputs.ios_only || inputs.macos_only || inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            target: linux-x64
-            ext: ''
-            archive: tar.gz
-          - os: macos-15
-            target: macos-arm64
-            ext: ''
-            archive: tar.gz
-          - os: windows-latest
-            target: windows-x64
-            ext: .exe
-            archive: zip
+        # A manual repair uses a single host. It checks out the original tag
+        # and produces artifacts for review without changing the release.
+        include: >-
+          ${{ fromJSON(inputs.ios_only &&
+            '[{"os":"macos-26","target":"ios-arm64","ext":""}]' ||
+            inputs.macos_only &&
+            '[{"os":"macos-26","target":"macos-universal","ext":""}]' ||
+            inputs.apple_tag &&
+            (inputs.apple_runner == 'macos-15-intel' &&
+              '[{"os":"macos-15-intel","target":"macos-x64","ext":""}]' ||
+              '[{"os":"macos-26","target":"macos-arm64","ext":""}]') ||
+            (github.event_name == 'push' || inputs.build_cli) &&
+            '[{"os":"ubuntu-latest","target":"linux-x64","ext":""},
+              {"os":"macos-15-intel","target":"macos-x64","ext":""},
+              {"os":"macos-26","target":"macos-arm64","ext":"","cli_only":true},
+              {"os":"windows-latest","target":"windows-x64","ext":".exe"}]' ||
+            '[{"os":"ubuntu-latest","target":"linux-x64","ext":""},
+              {"os":"macos-15-intel","target":"macos-x64","ext":""},
+              {"os":"windows-latest","target":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
+    env:
+      CLI: ${{ !inputs.ios_only && !inputs.macos_only && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true') }}
+      APPS: >-
+        ${{ !matrix.cli_only && (inputs.ios_only || inputs.macos_only || github.event_name == 'push' || inputs.build_apps ||
+          (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '' && !inputs.build_cli) ||
+          needs.check.outputs.changed == 'true') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ !inputs.ios_only && !inputs.macos_only && inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
+      - name: Verify the Apple recovery checkout
+        if: inputs.apple_tag && !inputs.ios_only && !inputs.macos_only
+        env:
+          TAG: ${{ inputs.apple_tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          echo "Building $TAG at $(git rev-parse HEAD)"
+          uname -m
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: Resolve dependencies
-        run: dart pub get
-      - name: Compile folio binary
-        run: dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
-      - name: Package release archive (Unix)
-        if: matrix.archive == 'tar.gz'
+      - name: Prepare output directory
+        shell: bash
+        run: mkdir -p dist
+      - name: Verify the Linux CrispNLP helper
+        if: runner.os == 'Linux'
         run: |
-          tar -czf "crispfolio-cli-${{ matrix.target }}.tar.gz" "folio${{ matrix.ext }}" LICENSE NOTICE README.md
-      - name: Package release archive (Windows)
-        if: matrix.archive == 'zip'
+          python3 tool/web_crispnlp.py --linux app/linux/engines
+          app/linux/engines/crisp-ar --help
+      - name: Compile and smoke-test CLI
+        if: env.CLI == 'true'
+        shell: bash
+        run: |
+          dart pub get
+          dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
+          "./folio${{ matrix.ext }}" --version
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            lipo folio -verify_arch "$(uname -m)"
+          fi
+      - name: Package CLI (Unix)
+        if: env.CLI == 'true' && runner.os != 'Windows'
+        run: |
+          extra=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            extra=(-C app/linux/engines crisp-ar crispnlp.LICENSE)
+          fi
+          tar -czf "dist/crispfolio-cli-${{ matrix.target }}.tar.gz" folio LICENSE NOTICE README.md "${extra[@]}"
+      - name: Package CLI (Windows)
+        if: env.CLI == 'true' && runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path "folio.exe", "LICENSE", "NOTICE", "README.md" -DestinationPath "dist/crispfolio-cli-windows-x64.zip"
+      - name: Resolve app dependencies
+        id: app
+        if: "!cancelled() && env.APPS == 'true'"
+        working-directory: app
+        run: flutter pub get
+      - name: Build Linux
+        if: "!cancelled() && runner.os == 'Linux' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev liblzma-dev libgomp1 libgfortran5
+          flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          test -x build/linux/x64/release/bundle/crispfolio
+          build/linux/x64/release/bundle/crisp-ar --help
+          cp linux/engines/crispnlp.LICENSE build/linux/x64/release/bundle/
+          nice -n 10 python3 ../tool/stage_speech.py linux build/linux/x64/release/bundle
+          tar -czf ../dist/crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
+      - name: Build Windows
+        if: "!cancelled() && runner.os == 'Windows' && steps.app.outcome == 'success'"
+        working-directory: app
         shell: pwsh
         run: |
-          Compress-Archive -Path "folio${{ matrix.ext }}", "LICENSE", "NOTICE", "README.md" -DestinationPath "crispfolio-cli-${{ matrix.target }}.zip"
-      - name: Upload artifact
+          $hash = git rev-parse --short HEAD
+          flutter build windows --release --no-pub --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)" --dart-define="BUILD_UTC=$([DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\dist\crispfolio-windows-x64.zip" -Force
+      - name: Build macOS
+        if: "!cancelled() && !inputs.ios_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          nice -n 10 flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          bundle=build/macos/Build/Products/Release/CrispFolio.app
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
+          for framework in App FlutterMacOS; do
+            lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
+          done
+          # Apple-only recovery may check out a tag that predates speech helpers.
+          if [[ -f ../tool/stage_speech.py || "${{ inputs.apple_tag != '' }}" == false ]]; then
+            direct="$RUNNER_TEMP/CrispFolio.app"
+            ditto "$bundle" "$direct"
+            nice -n 10 python3 ../tool/stage_speech.py macos "$direct"
+            bundle="$direct"
+          fi
+          if [[ "${{ inputs.macos_only }}" == true ]]; then
+            codesign --verify --deep --strict "$bundle"
+            for helper in crispasr crispasr-grc; do
+              file="$bundle/Contents/Helpers/$helper"
+              test -x "$file"
+              lipo "$file" -verify_arch arm64 x86_64
+              codesign --verify --strict "$file"
+            done
+          fi
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal.zip
+      - name: Build macOS (App Store edition)
+        if: "!cancelled() && !inputs.ios_only && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          flutter build macos --release --no-pub \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          bundle=build/macos/Build/Products/Release/CrispFolio.app
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
+          for framework in App FlutterMacOS; do
+            lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
+          done
+          test ! -e "$bundle/Contents/Helpers/crispasr"
+          test ! -e "$bundle/Contents/Helpers/crispasr-grc"
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal-appstore.zip
+      - name: Build iOS unsigned (App Store edition)
+        if: "!cancelled() && (inputs.ios_only || !inputs.macos_only) && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          nice -n 10 flutter build ios --release --no-pub --no-codesign \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          lipo build/ios/iphoneos/Runner.app/Runner -verify_arch arm64
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr ../dist/crispfolio-ios-appstore-unsigned.ipa Payload
+      - name: Upload completed release binaries
+        if: "!cancelled() && github.event_name == 'push'"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} tool/release_assets.py ${{ matrix.target }} --upload "$GITHUB_REF_NAME"
+      - name: Upload manual or nightly builds
+        if: "!cancelled() && github.event_name != 'push'"
         uses: actions/upload-artifact@v4
         with:
-          name: crispfolio-cli-${{ matrix.target }}
-          path: crispfolio-cli-${{ matrix.target }}.${{ matrix.archive }}
+          name: crispfolio-${{ matrix.target }}
+          path: dist/crispfolio-*
+          if-no-files-found: error
+          compression-level: 0
 
   app-android:
     name: Build App (Android)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && !inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -215,160 +500,63 @@ jobs:
           channel: stable
           cache: true
       - name: Resolve dependencies
-        run: (cd app && flutter pub get)
+        working-directory: app
+        run: |
+          mkdir -p ../dist
+          flutter pub get
       - name: Build Android APK and AAB
         working-directory: app
         run: |
           hash=$(git rev-parse --short HEAD)
-          flutter build apk --release --dart-define=GIT_HASH="$hash"
-          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android.apk
-          flutter build appbundle --release --dart-define=GIT_HASH="$hash"
-          cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android.aab
-      - name: Upload artifacts
+          flutter build apk --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/crispfolio-android.apk
+          flutter build appbundle --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          cp build/app/outputs/bundle/release/app-release.aab ../dist/crispfolio-android.aab
+      - name: Upload completed release binaries
+        if: "!cancelled() && github.event_name == 'push'"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tool/release_assets.py android --upload "$GITHUB_REF_NAME"
+      - name: Upload manual or nightly builds
+        if: "!cancelled() && github.event_name != 'push'"
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-android
-          path: |
-            crispfolio-android.apk
-            crispfolio-android.aab
-
-  app-linux:
-    name: Build App (Linux x64)
-    if: github.event_name == 'push' || inputs.build_apps
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Linux desktop dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        run: (cd app && flutter pub get)
-      - name: Build Linux
-        working-directory: app
-        run: |
-          flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          tar -czf ../crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-linux
-          path: |
-            crispfolio-linux-x64.tar.gz
-
-  app-windows:
-    name: Build App (Windows x64)
-    if: github.event_name == 'push' || inputs.build_apps
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build Windows
-        working-directory: app
-        shell: pwsh
-        run: |
-          $hash = git rev-parse --short HEAD
-          flutter build windows --release --dart-define="GIT_HASH=$hash"
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64.zip" -Force
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-windows
-          path: |
-            crispfolio-windows-x64.zip
-
-  app-macos:
-    name: Build App (macOS arm64, and for the App Store)
-    if: github.event_name == 'push' || inputs.build_apps
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build macOS
-        working-directory: app
-        run: |
-          flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64.zip
-      - name: Build macOS (App Store edition)
-        working-directory: app
-        run: |
-          flutter build macos --release \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-appstore.zip
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-macos
-          path: |
-            crispfolio-macos-arm64.zip
-            crispfolio-macos-arm64-appstore.zip
-
-  app-ios:
-    name: Build App (iOS for the App Store, unsigned)
-    if: github.event_name == 'push' || inputs.build_apps
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build iOS unsigned (App Store edition)
-        working-directory: app
-        run: |
-          flutter build ios --release --no-codesign \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr ../crispfolio-ios-appstore-unsigned.ipa Payload
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-ios
-          path: crispfolio-ios-appstore-unsigned.ipa
+          path: dist/crispfolio-*
+          if-no-files-found: error
+          compression-level: 0
 
   publish-release:
-    name: Publish GitHub Release
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [web, cli, app-android, app-linux, app-windows, app-macos, app-ios]
+    name: Verify downloads and promote GitHub Release
+    if: >-
+      !cancelled() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+      needs.check.result == 'success'
+    needs: [check, web, desktop, app-android]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          path: dist
-          merge-multiple: true
-      - name: Generate checksums
-        working-directory: dist
-        run: sha256sum crispfolio-* > SHA256SUMS.txt
-      - name: Create GitHub Release
+          persist-credentials: false
+      - name: Verify uploaded assets and generate checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/* \
-            --title "CrispFolio ${{ github.ref_name }}" \
-            --generate-notes
+          set -euo pipefail
+          gh release download "$GITHUB_REF_NAME" --pattern 'crispfolio-*' --dir dist
+          (cd dist && sha256sum crispfolio-* > SHA256SUMS.txt)
+          gh release upload "$GITHUB_REF_NAME" dist/SHA256SUMS.txt --clobber
+          python3 tool/release_assets.py all
+      - name: Promote the verified release
+        if: >-
+          success() && needs.web.result == 'success' && needs.desktop.result == 'success' &&
+          needs.app-android.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="docs/RELEASE_${GITHUB_REF_NAME#v}.md"
+          if [[ ! -f "$notes" ]]; then
+            notes="$RUNNER_TEMP/notes.md"
+            gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$GITHUB_REF_NAME" --jq .body > "$notes"
+          fi
+          gh release edit "$GITHUB_REF_NAME" --verify-tag --prerelease=false --latest --notes-file "$notes"

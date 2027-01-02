@@ -1,0 +1,105 @@
+{
+  "split": "development",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "doi": "10.5281/zenodo.21065898",
+  "licence": "CC-BY-SA-4.0",
+  "witnesses": {
+    "alcorpus-avic-an": {
+      "ar": {
+        "id": "alcorpus-avic-an.ar",
+        "sha256": "590ff60803a766513bea7dbd0f205175ddf1467cb5fa5d67951c6fbb1f84478a",
+        "bytes": 595063,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Avicenna\u2019s De Anima (Arabic Text) Being the Psychological Part of Kit\u0101b al-Shif\u0101\u02be, ed. Fazlur Rahman (London, 1959).; transcribed by: Samer Alsaj; and: Azzam Hasan",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 54347,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-avic-an.la",
+        "sha256": "ca54c0314c0b5cdfb0fd85f26df72c61430dd59447edde2f0f5fddb5621461a3",
+        "bytes": 637674,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber de anima seu sextus de naturalibus, ed. Simone Van Riet, 2 vols (Louvain/Leiden, 1968/72).; Ibn S\u012bn\u0101 (Avicenna), Avicenna\u2019s De Anima (Arabic Text) Being the Psychological Part of Kit\u0101b al-Shif\u0101\u02be, ed. Fazlur Rahman (London, 1959).; translated by: Dominicus Gundisalvi; and: Avendauth; transcribed by: Carolin Helmer; and: Anna Plate",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 65385,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-avic-met": {
+      "ar": {
+        "id": "alcorpus-avic-met.ar",
+        "sha256": "3835933f5bdc6c30abf4f4d80a24180de651252e20a23f32077319274f6a6340",
+        "bytes": 998960,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), The Metaphysics of The Healing (al-\u0160if\u0101\u02be: al-Il\u0101hiyy\u0101t), ed. and transl. Michael E. Marmura (Provo, UT, 2005).; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Il\u0101hiyy\u0101t (1), ed. \u01e6ur\u01e7 \u0160. Qanaw\u0101t\u012b and Sa\u02bf\u012bd Z\u0101yid (Cairo, 1960).; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Il\u0101hiyy\u0101t (2), ed. Mu\u1e25ammad Y. M\u016bs\u0101, Sulaym\u0101n Duny\u0101 and Sa\u02bf\u012bd Z\u0101yid (Cairo, 1960).; Amos Bertolacci, The Reception of Aristotle\u2019s Metaphysics in Avicenna\u2019s Kit\u0101b al-\u0160if\u0101\u02be: A Milestone of Western Metaphysical Thought (Leiden/Boston, 2006).; transcribed by: Samer Alsaj; and: Azzam Hasan, with notes containing corrections from Bertolacci 2006, pp. 489\u2013557",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 90042,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-avic-met.la",
+        "sha256": "962eed322d0d1626d1e45847752ddd6668cd8ab513e8b08a73e975293312bd84",
+        "bytes": 1008015,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber de philosophia prima sive scientia divina, ed. Simone Van Riet, 2 vols (Louvain/Leiden, 1977/80).; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Il\u0101hiyy\u0101t (1), ed. \u01e6ur\u01e7 \u0160. Qanaw\u0101t\u012b and Sa\u02bf\u012bd Z\u0101yid (Cairo, 1960).; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Il\u0101hiyy\u0101t (2), ed. Mu\u1e25ammad Y. M\u016bs\u0101, Sulaym\u0101n Duny\u0101 and Sa\u02bf\u012bd Z\u0101yid (Cairo, 1960).; translated by: Dominicus Gundisalvi; transcribed by: Carolin Helmer; and: Anna Plate",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 108748,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-avic-log": {
+      "ar": {
+        "id": "alcorpus-avic-log.ar",
+        "sha256": "88e1bca03aadb2ce6a1ce170329c3305983e5b456734d21b65d43aaaa3342976",
+        "bytes": 257605,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Man\u1e6diq 1 \u2013 al-Mad\u1e2bal, ed. Ibrahim Madkour et al. (Cairo, 1952).; transcribed by: Azzam Hasan; and: Kaddour Alkassem",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 23126,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-avic-log.la",
+        "sha256": "3426132a254bb686be26bd1e0f8cad1d577d7bd90581d3bfccf32c9059b39269",
+        "bytes": 225235,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Logyca, in: Id., Avicenne perhypatetici philosophi ac medicorum facile primi opera in lucem redacta ac nuper quantum ars niti potuit per canonicos emendata (Venice, 1508, repr. Frankfurt a. M., 1961), ff. 2ra\u201312vb.; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Man\u1e6diq 1 \u2013 al-Mad\u1e2bal, ed. Ibrahim Madkour (Cairo, 1952).; translated by: anonymous, surely Dominicus Gundisalvi; transcribed by: Monika Is\u00e9py; and: Eva Sahr",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 25519,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-avic-qual": {
+      "ar": {
+        "id": "alcorpus-avic-qual.ar",
+        "sha256": "0e87f2bd709f591b8a7b129b4ea36ca2172033d025c47b75c7641c17597599ce",
+        "bytes": 140712,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; transcribed by: Kaddour Alkassem; ,: Samer Alsaj; and: Azzam Hasan",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 12154,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-avic-qual.la",
+        "sha256": "1c5875eda0274511709b6909a59464f8006c60c3d1bb8364221fa8b4fc9fa769",
+        "bytes": 136976,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber quartus naturalium De actionibus et passionibus qualitatum primarum, ed. Simone Van Riet (Louvain-La-Neuve/Leiden, 1989).; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id. al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t, ed. Ibrahim Madkour and Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; translated by: anonymous, probably Juan Gonzalves de Burgos; and: Salomon; transcribed by: Carolin Helmer; and: Katrin Fischer; and: Anna Plate",
+        "author": "Ibn S\u012bn\u0101",
+        "totalWords": 16187,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    }
+  },
+  "manifestSha256": "e466990b4e205b5a35d3bc0ff593362c8d0ece60aa80f2315afdc226e939249b",
+  "unitsSha256": "4b6fab7fdf38a32cf0b307ef7e84078430de3d8c2673c380320c2e9ea40867d1",
+  "strata": 24,
+  "windowWords": 32,
+  "strideWords": 24,
+  "windowsPerStratum": 3,
+  "uniqueWindows": 576,
+  "referenceType": "Witness-group identity, not passage overlap or exhaustive null gold."
+}

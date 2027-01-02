@@ -167,7 +167,7 @@ def parse_export(row, raw):
             holds.append('review scope of modern additions: '+sid)
     if not sources:
         raise ValueError('no language-specific bibliography')
-    sections, used = {}, set()
+    sections, usage = {}, collections.Counter()
     for parent in b.iter(NS+'div'):
         for el in parent:
             if el.tag!=NS+'div' or el.get('type') not in ('edition','translation'):
@@ -178,28 +178,65 @@ def parse_export(row, raw):
                 raise ValueError('invalid, duplicate or empty language section')
             if not source or any(not ref.startswith('#') or ref[1:] not in sources for ref in source):
                 raise ValueError('section source not identified: '+sid)
-            used.update(ref[1:] for ref in source)
+            usage.update(ref[1:] for ref in source)
             sections[sid]=len(list(el.iter(NS+'p')))
     if not sections:
         raise ValueError('no readable sections')
     # An unreferenced bibliography may still describe additional matter, so
     # keep all evidence and conservatively hold if a grant is missing.
     codes = {s['licence_code'] for s in sources.values()}
-    if len(codes)!=1:
-        holds.append('mixed component licences require individual review')
     effective = RIGHTS.get(next(iter(codes))) if len(codes)==1 else None
+    # A mixed translation needs its own audited grant map. Discovery never
+    # supplies one. Bind the review to the entire TEI (including credits and
+    # source pointers) after the publisher normalizes the export date.
+    review = row.get('component_review')
+    if review is not None:
+        actual = {sid: [src['licence_code'], usage[sid]] for sid, src in sources.items()}
+        if (holds or codes not in ({'CC0-1.0', 'CC-BY-4.0'}, {'public_domain', 'CC-BY-4.0'}) or
+                row['language'] == row['original_language'] or
+                set(usage) != set(sources) or sum(usage.values()) != len(sections) or
+                review.get('sha256') != digest(raw) or review.get('components') != actual or
+                set(review.get('scope', {})) != codes or
+                not all(isinstance(s, str) and s.strip() for s in review['scope'].values())):
+            raise ValueError('mixed translation differs from its reviewed components')
+        # Combined offer requires attribution. Individual grants stay intact.
+        effective = 'CC-BY-4.0'
+    elif len(codes)!=1:
+        holds.append('mixed component licences require individual review')
     if row['author_death'] is not None and row['author_death']>1956 and any(s['basis'].startswith('public_domain') for s in sources.values() if s['basis']):
         holds.append('recent author: review jurisdiction-specific public domain')
-    quality = ('provisional-ai-translation' if row['language']!=row['original_language'] and
-               any(s['basis']=='own_contribution' for s in sources.values()) else
+    # An open licence can also identify an AI-assisted working translation.
+    working = review is not None or any(
+        s['basis']=='own_contribution' or
+        re.search(r'\bAI[- ](?:assisted|generated|agent)\b', s['title']+' '+s['credit'], re.I)
+        for s in sources.values())
+    quality = ('provisional-ai-translation' if row['language']!=row['original_language'] and working else
                'historical-translation-review-required' if row['language']!=row['original_language'] else
                'digital-edition-review-required')
+    if review and 'public_domain' in codes:
+        quality = 'mixed-translation-review-required'
     return dict(bytes=len(raw), sha256=digest(raw), language=row['language'], sources=list(sources.values()),
                 publication_date=pub.find(NS+'date').get('when') if pub.find(NS+'date') is not None else None,
                 contribution_notice=text(pub.find(NS+"availability/"+NS+"licence[@n='contributions']")),
                 source_rights=text(pub.find(NS+'availability/'+NS+'p')), section_ids=list(sections),
                 section_count=len(sections), paragraphs=sum(sections.values()), quality=quality,
                 licence=effective, holds=sorted(set(holds)), commercial_training_candidate=False)
+
+
+def review_queue(rows, prior, progress):
+    """Only uninspected editions. Never retry a denial from an earlier run.
+
+    A fresh snapshot cannot restore a permission or resolve a rights hold.
+    Skip by language as an English grant says nothing about another edition.
+    """
+    from vn_legacy_holds import held
+    reviewed = {key(r) for r in prior['rows']
+                if r.get('inspection') or r['status'] != 'candidate'}
+    for row in rows:
+        identity = key(row)
+        if (row['status'] == 'candidate' and not held(row) and
+                identity not in reviewed and identity not in progress):
+            yield row
 
 
 def run(args):
@@ -215,8 +252,8 @@ def run(args):
         for line in progress.read_text().splitlines():
             r=json.loads(line);existing[key(r)]=r
     count=0
-    for row in rows:
-        if row['status']!='candidate' or key(row) in existing:continue
+    prior=json.loads((HERE/'vetera_library_inventory.json').read_bytes())
+    for row in review_queue(rows, prior, existing):
         if args.limit and count>=args.limit:break
         dest=out/'exports'/f"{row['slug']}.{row['language']}.xml"
         try:
@@ -226,9 +263,10 @@ def run(args):
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
             receipt={**row,'metadata':meta,'state':'hold' if meta['holds'] else 'reviewable'}
         except urllib.error.HTTPError as e:
-            if e.code in (401,403,429,503):
+            if e.code in (429,503):
                 print('Stopped on upstream HTTP',e.code,row['slug'],flush=True);break
-            receipt={**row,'state':'export-error','error':f'HTTP {e.code}'}
+            receipt={**row,'state':'access-denied' if e.code in (401,403) else 'export-error',
+                     'error':f'HTTP {e.code}'}
         except (ValueError,ET.ParseError,AttributeError) as e:
             receipt={**row,'state':'export-error','error':str(e)}
         except (OSError,urllib.error.URLError) as e:
@@ -236,6 +274,9 @@ def run(args):
         with progress.open('a',encoding='utf-8') as stream:stream.write(json.dumps(receipt,ensure_ascii=False)+'\n')
         count+=1
         print(count,row['slug'],row['language'],receipt['state'],receipt.get('metadata',{}).get('licence'),receipt.get('metadata',{}).get('holds',receipt.get('error','')),flush=True)
+        if receipt['state']=='access-denied':
+            print('Denial recorded. Stopping this pass.',flush=True)
+            break
         time.sleep(args.delay)
 
 

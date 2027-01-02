@@ -19,14 +19,16 @@ Map<String, int> frequencies(Iterable<String> rows) {
 }
 
 void main(List<String> args) {
+  final audit = args.length == 3 && args.first == 'la' && args.last == '--audit';
   final quantity = args.length == 3 && args.first == 'la' && args.last == '--quantity';
   final evidence =
       args.length == 3 &&
       args.first == 'la' &&
       const ['--evidence', '--evidence-review', '--blind', '--guard'].contains(args.last);
-  if ((!evidence && !quantity && args.length != 2) || !['la', 'grc'].contains(args.first)) {
+  if ((!audit && !evidence && !quantity && args.length != 2) ||
+      !['la', 'grc'].contains(args.first)) {
     stderr.writeln(
-      'Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity|--evidence|--evidence-review|--blind|--guard (Latin only)]',
+      'Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity|--evidence|--evidence-review|--blind|--guard|--audit (Latin only)]',
     );
     exitCode = 2;
     return;
@@ -35,12 +37,21 @@ void main(List<String> args) {
   final latin = lang == 'la';
   final scan = latin ? scanLatinHexameter : scanGreekHexameter;
   List<String> rows(String split) => File('${args[1]}/$split.jsonl').readAsLinesSync();
-  final hints = evidence
+  final hints = evidence || audit
       ? (jsonDecode(File('${args[1]}/hints.json').readAsStringSync())['hints'] as Map)
             .cast<String, String>()
       : null;
   final prior = evidence ? null : frequencies(rows(lang));
-  final test = evidence
+  final test = audit
+      ? [
+          'latin_authors',
+          'latin_ranking',
+          'latin_quantity',
+          'latin_evidence',
+          'latin_blind',
+          'latin_guard',
+        ].expand(rows).toList()
+      : evidence
       ? switch (args.last) {
           '--guard' => rows('latin_guard'),
           '--blind' => rows('latin_blind'),
@@ -87,6 +98,17 @@ void main(List<String> args) {
             'before': before,
             'after': after,
             'gold': gold,
+            if (audit) ...{
+              'votes': scheme(scanLatinHexameter(text, mixedText: mixed, quantityHints: hints)),
+              'combined': scheme(
+                scanLatinHexameter(
+                  text,
+                  mixedText: mixed,
+                  quantityHints: hints,
+                  schemePrior: prior,
+                ),
+              ),
+            },
           }),
         );
       }

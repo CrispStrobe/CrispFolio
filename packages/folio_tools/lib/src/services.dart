@@ -410,6 +410,10 @@ class TranslationService implements Machine {
     }
   }
 
+  /// True when the translation endpoint receives Modern Greek for an ancient text.
+  bool usesModernGreek(String language) =>
+      !kind.listens && language.split('-').first == 'grc' && _plain(language) == 'el';
+
   /// These services know only modern languages: Greek for Koine, and so on.
   String _plain(String language) => switch (language.split('-').first) {
     'grc' => 'el',

@@ -4,12 +4,12 @@ import 'package:test/test.dart';
 
 String _prose(String word) => '${List.filled(60, word).join(' ')}.';
 
-Pack _import(String text) => Pack.open(
+Pack _import(String text, {String id = 'x'}) => Pack.open(
   importGutenberg(
     'The Project Gutenberg eBook\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\n$text\n\n'
     '*** END OF THE PROJECT GUTENBERG EBOOK X ***\n\nLicence',
     PackInfo(
-      id: 'x',
+      id: id,
       language: 'en',
       title: 'X',
       licence: Licence.parse('CC0-1.0'),
@@ -27,6 +27,34 @@ Map<String, String> _heads(Pack p) => {
 List<String> _refs(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('Johnston checks book boundaries and separates numbered passages from glosses', () {
+    const id = 'spiritual-texts.pg2526';
+    final blocks = <String>[];
+    for (final (book, count) in [('I', 51), ('II', 55), ('III', 55), ('IV', 34)]) {
+      blocks.add('INTRODUCTION TO BOOK $book');
+      blocks.add('1. Introductory note');
+      blocks.add('BOOK $book');
+      for (var n = 1; n <= count; n++) {
+        blocks.add(switch ((book, n)) {
+          ('II', 5) => '5 The darkness of ignorance',
+          ('III', 34) => '34 By perfectly concentrated Meditation',
+          _ => '$n. Interpretation',
+        });
+        blocks.add('A separate gloss.');
+      }
+    }
+    final text = blocks.join('\n\n');
+    final p = _import(text, id: id);
+    expect(_refs(p).where((r) => r.startsWith('ys.')), hasLength(195));
+    expect(p.passageText(p.findExact('ys.3.34')!), isNot(contains('gloss')));
+    expect(p.passageText(p.findExact('ys.2.5')!), contains('ignorance'));
+    expect(
+      () => _import(text.replaceFirst('2. Interpretation', '3. Duplicate'), id: id),
+      throwsFormatException,
+    );
+    expect(() => _import(text.split('BOOK IV').first, id: id), throwsFormatException);
+  });
+
   test('paragraphs are cited by book and chapter, and headings stand above them', () {
     final p = _import('''
 Produced by A Volunteer
@@ -112,6 +140,35 @@ THE REST—BOOK I—OF IT
 
 Five.''');
     expect(_refs(p), ['1.p1', '1.1.1', '1.appendix.1', '1.2.p1', '1.2.1.1']);
+  });
+
+  test('resuming a chapter discards the saved sections of the preceding chapter', () {
+    final p = _import('''
+BOOK I
+
+CHAPTER I
+
+SECTION I
+
+The first chapter remains readable.
+
+APPENDIX. A DIGRESSION
+
+The intervening prose stays with the book.
+
+CHAPTER II
+
+The second chapter opens here.
+
+SECTION II
+
+The new section stays in the second chapter.
+
+CHAPTER III
+
+The third chapter remains readable.''');
+    expect(_refs(p), ['1.1.1.1', '1.appendix.1', '1.2.p1', '1.2.2.1', '1.3.1']);
+    expect(p.passageText(p.findExact('1.2.2.1')!), contains('second chapter'));
   });
 
   test('numerals are chapters only where nothing else is', () {

@@ -1,0 +1,453 @@
+{
+  "source": {
+    "witness": "BSB Cod. hebr. 106",
+    "folio": "32v",
+    "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/70",
+    "scan_sha256": "d456c4de7f13ea7204b8ddb6873ae34b2eec6e70c258a4f98456cb7257f6f451"
+  },
+  "scoring": "Sum of linewise Levenshtein edits after NFKD and selecting characters U+05D0 through U+05EA. Crops omit the final partial line of the wider TEI pilot.",
+  "crops": [
+    {
+      "side": "right",
+      "source_bbox_xywh": [
+        1290,
+        2175,
+        810,
+        780
+      ],
+      "jpeg_sha256": "2544ab999150305ed43eee26b5efc4333d3e82fb7ae845d282b72ab62565b114",
+      "reference": [
+        "ונאמר שהתיבות שידובר בהם מורות",
+        "תחלה על הענינים אשר בנפש והאותיות",
+        "הנכתבות מורות תחלה על אלו התיבות",
+        "וכמו שהאותיות הנכתבותר״ל הכתב",
+        "אינו אחד בעצמו לכל האומות כן",
+        "התיבות שיסופר בם על הענינים אינם",
+        "אחדות בעצמן אצל כל האומות ולזה",
+        "היתה הוראת אלו בהסכמה לא בטבע",
+        "אבל הענינים אשר בנפש הם אחדים"
+      ],
+      "line_boxes_xyxy": [
+        [
+          0,
+          0,
+          810,
+          91
+        ],
+        [
+          0,
+          91,
+          810,
+          178
+        ],
+        [
+          0,
+          178,
+          810,
+          269
+        ],
+        [
+          0,
+          269,
+          810,
+          363
+        ],
+        [
+          0,
+          363,
+          810,
+          453
+        ],
+        [
+          0,
+          453,
+          810,
+          537
+        ],
+        [
+          0,
+          537,
+          810,
+          621
+        ],
+        [
+          0,
+          621,
+          810,
+          704
+        ],
+        [
+          0,
+          704,
+          810,
+          780
+        ]
+      ]
+    },
+    {
+      "side": "left",
+      "source_bbox_xywh": [
+        315,
+        540,
+        830,
+        286
+      ],
+      "jpeg_sha256": "49377159a36a6f82aaa8f7162b592d094188e3830a608a1d25a9de2a1e2ba759",
+      "reference": [
+        "בעצמם לכל כמו שהנמצאים שה",
+        "שהענינים אשר בנפש המשלים להם",
+        "והמורים עליהם הם אחדים ונמצאים"
+      ],
+      "line_boxes_xyxy": [
+        [
+          0,
+          0,
+          830,
+          112
+        ],
+        [
+          0,
+          112,
+          830,
+          197
+        ],
+        [
+          0,
+          197,
+          830,
+          286
+        ]
+      ]
+    }
+  ],
+  "results": {
+    "qwen": {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "DeepInfra",
+          "edits": 92,
+          "reference_letters": 229,
+          "predictions": [
+            "ונחיר שההציוו שידוב בהס הורוה",
+            "תהנה על העשסש אשר במשה והאוחי",
+            "העבבות מיוות תחלה על אוקהיבוט",
+            "ומן ש האוחות העבריות ל המטב",
+            "הינא אחר בצמיו לב האוחות ק",
+            "התביית שיסופב כע העשסש איניש",
+            "אחדות בצמיו אצלה האוחות לה",
+            "התקה הוריה אן בהסכמה ל נטבע",
+            "אכל העשסש אשר במשה הם אחרים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "Parasail",
+          "edits": 35,
+          "reference_letters": 71,
+          "predictions": [
+            "טטמה לב מוה המצריה ה",
+            "העטס חיר בטש המלכה לה",
+            "ומורימ עשה הק אחרים ומחזים"
+          ]
+        }
+      ],
+      "edits": 127,
+      "reference_letters": 300,
+      "letter_CER": 0.42333333333333334
+    },
+    "deepseek": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "Morph",
+          "edits": 158,
+          "reference_letters": 229,
+          "predictions": [
+            "ונחזור שהרי [?] שדומה [?] [?] [?]",
+            "החלה על העתים אשר בהם היו [?]",
+            "העבודות היו [?] על [?] [?]",
+            "וכמו שאין [?] העבודות [?]",
+            "אינו חל בשני לגדול [?] [?]",
+            "הרי [?] [?] [?] העתים [?]",
+            "אחדים [?] [?] [?] [?]",
+            "קיימא [?] [?] [?] [?]",
+            "על העתים אשר [?] [?] [?]"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "Pareto Inference",
+          "edits": 36,
+          "reference_letters": 71,
+          "predictions": [
+            "ששכם לטל מי שהתחייבו על",
+            "שהעמידם אשר בנו[?] התחייבו על",
+            "וחייבין שהם קם אחדים ונמצאים"
+          ]
+        }
+      ],
+      "edits": 194,
+      "reference_letters": 300,
+      "letter_CER": 0.6466666666666666
+    },
+    "review": {
+      "model": "Qwen draft reviewed with DeepSeek V4.1 Flash 1214",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "Ionstream",
+          "edits": 92,
+          "reference_letters": 229,
+          "predictions": [
+            "ונחיר שההציוו שידוב בהס הורוה",
+            "תהנה על העשסש אשר במשה והאוחי",
+            "העבבות מיוות תחלה על אוקהיבוט",
+            "ומן ש האוחות העבריות ל המטב",
+            "הינא אחר בצמיו לב האוחות ק",
+            "התביית שיסופב כע העשסש איניש",
+            "אחדות בצמיו אצלה האוחות לה",
+            "התקה הוריה אן בהסכמה ל נטבע",
+            "אכל העשסש אשר במשה הם אחרים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "Morph",
+          "edits": 37,
+          "reference_letters": 71,
+          "predictions": [
+            "ששמם לקט מי שהתנצחו [?]",
+            "שהעמידו אשר בנו [?] המלכה לה",
+            "וימורם עשה [?] אחרים ומחזיקים"
+          ]
+        }
+      ],
+      "edits": 129,
+      "reference_letters": 300,
+      "letter_CER": 0.43
+    },
+    "ppocrv6-small": {
+      "model": "small-models-for-glam/kraken-ppocrv6-small, Kraken 7.3 CPU",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "local CPU",
+          "edits": 29,
+          "reference_letters": 229,
+          "predictions": [
+            "ונאמר שהתיבות שירובר בהם מורות",
+            "תחלה על הענינים אשר בנפש והאותיות",
+            "הנכתבות מורות תחלה על ﭏו התיבות",
+            "וכמו שהאותיות הנכתבות ר'ל' הכתב",
+            "בינו חחד בעצמו לכל האומות כן",
+            "אתות שיסופר בם על הענינים אינם",
+            "היהר תבעיון יולנכנהאמות ולזה",
+            "אהמריאתא כהסכמה לא בטבע",
+            "ובלהעניעים יאשר בנפש הם אחדים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "local CPU",
+          "edits": 1,
+          "reference_letters": 71,
+          "predictions": [
+            "בעצמם לכל כמו שהנמצאים שה'",
+            "שהענינים אשר בנפש המשלים להם",
+            "ומורים עליהם הם אחדים ונמצאים"
+          ]
+        }
+      ],
+      "model_revision": "49c249bf81d95ab2c5f699638d066f7935da6f16",
+      "model_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "edits": 30,
+      "reference_letters": 300,
+      "letter_CER": 0.1
+    },
+    "ppocrv6-medium": {
+      "model": "small-models-for-glam/kraken-ppocrv6-medium, Kraken 7.3 CPU",
+      "model_sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+      "model_revision": "f7fd70f3fd22b615f41bada4674ac2462f938339",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "local CPU",
+          "edits": 29,
+          "reference_letters": 229,
+          "predictions": [
+            "ונאמר שהתיבות שירובר בהם מורות",
+            "תחלה על הענינים אשר בנפש והאותיות",
+            "הנכתבות מורות תחלה על ﭏו התיבות",
+            "וכמו שהאותיות הנכתבות ר'ל' הכתב",
+            "נו חחד בעצמו לכל האומות כן",
+            "אתבות שיסופר בם על הענינים אינם",
+            "יתר תבעלן ונלכל החמות ולזה",
+            "אתה מרות  בהסכמה נא בטבע",
+            "וכלה עניפים יאשר בנפש הם אחדים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "local CPU",
+          "edits": 1,
+          "reference_letters": 71,
+          "predictions": [
+            "בעצמם לכל כמו שהנמצאים שה'",
+            "שהענינים אשר בנפש המשלים להם",
+            "ומורים עליהם הם אחדים ונמצאים"
+          ]
+        }
+      ],
+      "edits": 30,
+      "reference_letters": 300,
+      "letter_CER": 0.1
+    },
+    "BiblIA_01": {
+      "model": "BiblIA_01, Kraken 5.3 baseline-family transforms on manually cropped lines",
+      "model_sha256": "bb48c481d8c46b41465920482e253dc990163405c584d24700cfb0d9b4ca9147",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "local CPU",
+          "edits": 97,
+          "reference_letters": 229,
+          "predictions": [
+            "ונחמר שקתיבות שירובר נהם יורות",
+            "תחנה על הענינים חשר בנפש והחותיו",
+            "הנכתבות מורות תחלה עלשו התיבות",
+            " וכאו שהחותיות הובתכות רל הנתב",
+            " פתחחל בעצאי לבנ החואות כן",
+            " אחדת שישותר לק' ע העענים קינם",
+            " היה כד ן שע הות ולזת",
+            "  י שםשה שן נטכע",
+            "   ושר כש חם חלים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "local CPU",
+          "edits": 19,
+          "reference_letters": 71,
+          "predictions": [
+            "בעניום לכל כאו שקניונחים שה'",
+            "שהעשנים חשר בנפש היושלים להם",
+            "ומורים עליהם קם קחדים ונמנחים"
+          ]
+        }
+      ],
+      "edits": 116,
+      "reference_letters": 300,
+      "letter_CER": 0.38666666666666666
+    },
+    "Sephardi_01": {
+      "model": "Sephardi_01, Kraken 5.3 baseline-family transforms on manually cropped lines",
+      "model_sha256": "1ab5ef193001f336e886f3335c624a2454c1ef0a1dfbe87341dcba4bd59c5108",
+      "crops": [
+        {
+          "side": "right",
+          "provider": "local CPU",
+          "edits": 105,
+          "reference_letters": 229,
+          "predictions": [
+            "ונחמר שהתיבות שירובר כהם אורות",
+            "תחנה על הענינים חשר בנפש והחותיוי",
+            "הנכתכות מורות תחלה עלשו התיבות",
+            "וכאו שהחותיות הנכת כות רל הכתב",
+            " ל כלו לבל החואות כן",
+            "  וה ב על העננים קינס",
+            "    ת ונוה",
+            "     ו ככובע",
+            "      לים"
+          ]
+        },
+        {
+          "side": "left",
+          "provider": "local CPU",
+          "edits": 11,
+          "reference_letters": 71,
+          "predictions": [
+            "בעצום לכל כמו שהנוצחים שק",
+            "שהענינים חשר בנחש הצשלים להם",
+            "ומורים עלניהם הם חחדים ונמצחים"
+          ]
+        }
+      ],
+      "edits": 116,
+      "reference_letters": 300,
+      "letter_CER": 0.38666666666666666
+    }
+  },
+  "publisher_demo_caveat": "Results are pooled per crop because the hosted models do not preserve physical line boundaries. The demos reported model sizes but did not expose weight revisions or numeric precision.",
+  "publisher_demos": {
+    "LightOnOCR-3-4B official ZeroGPU": {
+      "side": {
+        "right": {
+          "letters": 229,
+          "letter_edits": 73,
+          "chars": 281,
+          "char_edits": 75,
+          "words": 52,
+          "word_edits": 32,
+          "reference_lines": 9,
+          "actual_lines": 1,
+          "output_hebrew_letters": 225
+        },
+        "left": {
+          "letters": 71,
+          "letter_edits": 30,
+          "chars": 85,
+          "char_edits": 68,
+          "words": 15,
+          "word_edits": 15,
+          "reference_lines": 3,
+          "actual_lines": 3,
+          "output_hebrew_letters": 56
+        }
+      },
+      "total": {
+        "letters": 300,
+        "letter_edits": 103,
+        "chars": 366,
+        "char_edits": 143,
+        "words": 67,
+        "word_edits": 47,
+        "reference_lines": 12,
+        "actual_lines": 4,
+        "output_hebrew_letters": 281,
+        "letter_CER": 0.3433333333333333,
+        "CER": 0.3907103825136612
+      }
+    },
+    "Nuqta Arabic OCR 4B official ZeroGPU": {
+      "side": {
+        "left": {
+          "letters": 71,
+          "letter_edits": 71,
+          "chars": 85,
+          "char_edits": 76,
+          "words": 15,
+          "word_edits": 15,
+          "reference_lines": 3,
+          "actual_lines": 1,
+          "output_hebrew_letters": 0
+        }
+      },
+      "total": {
+        "letters": 71,
+        "letter_edits": 71,
+        "chars": 85,
+        "char_edits": 76,
+        "words": 15,
+        "word_edits": 15,
+        "reference_lines": 3,
+        "actual_lines": 1,
+        "output_hebrew_letters": 0,
+        "letter_CER": 1.0,
+        "CER": 0.8941176470588236
+      }
+    }
+  }
+}

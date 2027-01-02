@@ -1,0 +1,622 @@
+{
+  "scope": "development, one visual review of selected source lines, no training or threshold fit",
+  "sources": {
+    "bamberg21": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=21",
+    "bamberg214": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=214"
+  },
+  "abbreviations": [
+    {
+      "id": "bamberg21-47",
+      "text": "ramus numerū vinoꝝ & metalloꝝ & plantarū & ſimiliū. Quędã vero ſunt quorũ videt homo",
+      "spans": [
+        {
+          "start": 6,
+          "end": 13,
+          "abbr": "numerū",
+          "expan": "numerum"
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "abbr": "vinoꝝ",
+          "expan": "vinorum"
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "abbr": "metalloꝝ",
+          "expan": "metallorum"
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "abbr": "plantarū",
+          "expan": "plantarum"
+        },
+        {
+          "start": 45,
+          "end": 53,
+          "abbr": "ſimiliū",
+          "expan": "ſimilium"
+        },
+        {
+          "start": 55,
+          "end": 62,
+          "abbr": "Quędã",
+          "expan": "Quędam"
+        },
+        {
+          "start": 73,
+          "end": 79,
+          "abbr": "quorũ",
+          "expan": "quorum"
+        }
+      ]
+    },
+    {
+      "id": "bamberg21-48",
+      "text": "aīam ſuã cupidam vt ſciat ea: & perſequitur intellectus ſcientiã veritatis ipſorũ: & inquiſitio",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "abbr": "aīam",
+          "expan": "animam"
+        },
+        {
+          "start": 6,
+          "end": 10,
+          "abbr": "ſuã",
+          "expan": "ſuam"
+        },
+        {
+          "start": 58,
+          "end": 67,
+          "abbr": "ſcientiã",
+          "expan": "ſcientiam"
+        },
+        {
+          "start": 78,
+          "end": 85,
+          "abbr": "ipſorũ",
+          "expan": "ipſorum"
+        }
+      ]
+    },
+    {
+      "id": "bamberg21-50",
+      "text": "ſcientię & opiniones hoīm ſpeculatorū. & inter eos incidit cōtrarietas & multiplicantur dubi.",
+      "spans": [
+        {
+          "start": 22,
+          "end": 27,
+          "abbr": "hoīm",
+          "expan": "hominum"
+        },
+        {
+          "start": 28,
+          "end": 40,
+          "abbr": "ſpeculatorū",
+          "expan": "ſpeculatorum"
+        },
+        {
+          "start": 62,
+          "end": 74,
+          "abbr": "cōtrarietas",
+          "expan": "contrarietas"
+        }
+      ]
+    },
+    {
+      "id": "bamberg21-split",
+      "text": "Sunt & q̄¬dam quæ probantur homini eſſe impoſſibilia vt ſciantur ab eo: nec i",
+      "spans": [
+        {
+          "start": 7,
+          "end": 13,
+          "abbr": "q̄¬dam",
+          "expan": "quæ¬dam"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-4",
+      "text": "duobus rerum generibus, eſt multo amplius ꝗ̧ illud quod eſt manifeſtum. Reuer¬",
+      "spans": [
+        {
+          "start": 42,
+          "end": 44,
+          "abbr": "ꝗ̧",
+          "expan": "quam"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-5",
+      "text": "tar autem ad propoſitum: & dicamus ꝙ prohibitio inceſtus facit ad diminutionem",
+      "spans": [
+        {
+          "start": 35,
+          "end": 36,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-10",
+      "text": "dam. Conſuetudo ſiquidem obtinet ꝙ mulier aliqua inuenitur in domo cum viro",
+      "spans": [
+        {
+          "start": 33,
+          "end": 34,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-15",
+      "text": "ſione: & ꝙ non remanet via per quam accedatur ad tales: propter hoc timebunt ac",
+      "spans": [
+        {
+          "start": 9,
+          "end": 10,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-26",
+      "text": "ad filiam, & propter hoc prohibitum fuit ramo & radici ne coniungantur. Neqꝫ dif",
+      "spans": [
+        {
+          "start": 72,
+          "end": 76,
+          "abbr": "Neqꝫ",
+          "expan": "Neque"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-27",
+      "text": "fert ſiue coniungitur radix ramo, vel ramus radici: & ꝙ coniungantur radix & ra",
+      "spans": [
+        {
+          "start": 54,
+          "end": 55,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-36",
+      "text": "tris, neqꝫ filia matris: ita non fuit prohibita filia matris, neqꝫ filia ſororis. Et iſta opi",
+      "spans": [
+        {
+          "start": 6,
+          "end": 10,
+          "abbr": "neqꝫ",
+          "expan": "neque"
+        },
+        {
+          "start": 62,
+          "end": 66,
+          "abbr": "neqꝫ",
+          "expan": "neque"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-44",
+      "text": "vt quæratur quare hoc ſit prohibitum. Tu ſiquidem ſcis ꝙ nobis prohibitum eſt val",
+      "spans": [
+        {
+          "start": 55,
+          "end": 56,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-45",
+      "text": "de ne delectemur in adulterio quacunqꝫ occaſione. Prohibitum eſt nobis ne delecte¬",
+      "spans": [
+        {
+          "start": 30,
+          "end": 38,
+          "abbr": "quacunqꝫ",
+          "expan": "quacunque"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-47",
+      "text": "fecta: ꝙ non licet nobis ſecundum legem noſtram vt tranſeat cogitatio noſtra ad ali",
+      "spans": [
+        {
+          "start": 7,
+          "end": 8,
+          "abbr": "ꝙ",
+          "expan": "quod"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-48",
+      "text": "quid huius operis aliquo modo: neqꝫ moueamus membrum illud vt erigatur: nec vt fa¬",
+      "spans": [
+        {
+          "start": 31,
+          "end": 35,
+          "abbr": "neqꝫ",
+          "expan": "neque"
+        }
+      ]
+    },
+    {
+      "id": "bamberg214-3",
+      "text": "apprehendimus iuſtitiam quorundam iudiciorum eius. Quod autem latet nos in iſtis",
+      "spans": []
+    },
+    {
+      "id": "bamberg214-6",
+      "text": "illius actus & ad odium ipſius: vt parum de opere illo ſufficiat homini. Prohibitio",
+      "spans": []
+    },
+    {
+      "id": "bamberg214-7",
+      "text": "vero maſculi & beſtiæ valde manifeſta eſt: quia cum in re naturali multus vſus ſit",
+      "spans": []
+    },
+    {
+      "id": "bamberg214-19",
+      "text": "retur ad eas intrando & exeundo & miniſtrando. Pari ergo modo mulier moratur",
+      "spans": []
+    },
+    {
+      "id": "bamberg214-39",
+      "text": "filius fratris inuenitur aſſidue in domo patrui ſui: & conuerſatur cum vxore patrui",
+      "spans": []
+    },
+    {
+      "id": "bamberg214-40",
+      "text": "ſui, vel cum vxore ſua. Nonne vides quia pater conuerſabatur cum vxore filii ſui:",
+      "spans": []
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "bamberg214-2-3",
+      "left": "liorum ſuorum in operibus ſuis in membris animalium: & in motibus cælorum: ſic",
+      "right": "apprehendimus iuſtitiam quorundam iudiciorum eius. Quod autem latet nos in iſtis",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-3-4",
+      "left": "apprehendimus iuſtitiam quorundam iudiciorum eius. Quod autem latet nos in iſtis",
+      "right": "duobus rerum generibus, eſt multo amplius ꝗ̧ illud quod eſt manifeſtum. Reuer¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-4-5",
+      "left": "duobus rerum generibus, eſt multo amplius ꝗ̧ illud quod eſt manifeſtum. Reuer¬",
+      "right": "tar autem ad propoſitum: & dicamus ꝙ prohibitio inceſtus facit ad diminutionem",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-5-6",
+      "left": "tar autem ad propoſitum: & dicamus ꝙ prohibitio inceſtus facit ad diminutionem",
+      "right": "illius actus & ad odium ipſius: vt parum de opere illo ſufficiat homini. Prohibitio",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-6-7",
+      "left": "illius actus & ad odium ipſius: vt parum de opere illo ſufficiat homini. Prohibitio",
+      "right": "vero maſculi & beſtiæ valde manifeſta eſt: quia cum in re naturali multus vſus ſit",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-7-8",
+      "left": "vero maſculi & beſtiæ valde manifeſta eſt: quia cum in re naturali multus vſus ſit",
+      "right": "abominabilis, quanto magis in opere contra naturam, quod eſt ſolummodo ad ex¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-8-9",
+      "left": "abominabilis, quanto magis in opere contra naturam, quod eſt ſolummodo ad ex¬",
+      "right": "plendam libidinem? Inceſtus autem fœminarum in vniuerſo ſuo eſt quaſi genus quod",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-9-10",
+      "left": "plendam libidinem? Inceſtus autem fœminarum in vniuerſo ſuo eſt quaſi genus quod",
+      "right": "dam. Conſuetudo ſiquidem obtinet ꝙ mulier aliqua inuenitur in domo cum viro",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-10-11",
+      "left": "dam. Conſuetudo ſiquidem obtinet ꝙ mulier aliqua inuenitur in domo cum viro",
+      "right": "aſſidue, quæ ſequitur ſemper voluntatem ſuam: & leuis eſt vt acquiratur: nec eſt la¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-11-12",
+      "left": "aſſidue, quæ ſequitur ſemper voluntatem ſuam: & leuis eſt vt acquiratur: nec eſt la¬",
+      "right": "bor in hoc. Et ſi iudicium inceſtus eſſet ſicut iudicium ſolutæ, plures hominum ſem",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-12-13",
+      "left": "bor in hoc. Et ſi iudicium inceſtus eſſet ſicut iudicium ſolutæ, plures hominum ſem",
+      "right": "per perpetrarent inceſtum. Cum vero prohibita fuit coniunctio talis omnino, & cau",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-13-14",
+      "left": "per perpetrarent inceſtum. Cum vero prohibita fuit coniunctio talis omnino, & cau",
+      "right": "tela magna fuit adhibita, ſcilicet mors ex parte capituli domus iudicii, cum abſcis¬",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-14-15",
+      "left": "tela magna fuit adhibita, ſcilicet mors ex parte capituli domus iudicii, cum abſcis¬",
+      "right": "ſione: & ꝙ non remanet via per quam accedatur ad tales: propter hoc timebunt ac",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-15-16",
+      "left": "ſione: & ꝙ non remanet via per quam accedatur ad tales: propter hoc timebunt ac",
+      "right": "cedere ad eas. Inuentio vero rationis huius in omni inceſtu eſt manifeſta nimis. Sci",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-16-17",
+      "left": "cedere ad eas. Inuentio vero rationis huius in omni inceſtu eſt manifeſta nimis. Sci",
+      "right": "tum eſt enim quia cum aliquis habet vxorem, mater ipſius & filia eius, & filia fi¬",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-17-18",
+      "left": "tum eſt enim quia cum aliquis habet vxorem, mater ipſius & filia eius, & filia fi¬",
+      "right": "liæ, & ſoror eius inueniuntur cum ea in pluribus horis. Et propter hoc vir euaga",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-18-19",
+      "left": "liæ, & ſoror eius inueniuntur cum ea in pluribus horis. Et propter hoc vir euaga",
+      "right": "retur ad eas intrando & exeundo & miniſtrando. Pari ergo modo mulier moratur",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-19-20",
+      "left": "retur ad eas intrando & exeundo & miniſtrando. Pari ergo modo mulier moratur",
+      "right": "frequenter cum fratre viri ſui: & cum filio eius: vir etiam inuenitur cum ſororibus",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-20-21",
+      "left": "frequenter cum fratre viri ſui: & cum filio eius: vir etiam inuenitur cum ſororibus",
+      "right": "ſuis: & cum matertera ſua & cum amita, & conuerſatur cum his frequenter: &",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-21-22",
+      "left": "ſuis: & cum matertera ſua & cum amita, & conuerſatur cum his frequenter: &",
+      "right": "cum his omnibus committitur inceſtus, quæ ſunt perſonæ propinquiores. Hæc au¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-22-23",
+      "left": "cum his omnibus committitur inceſtus, quæ ſunt perſonæ propinquiores. Hæc au¬",
+      "right": "tem eſt vna de rationibus propter quas fuit iſta prohibitio. Secunda ratio ſecun¬",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-23-24",
+      "left": "tem eſt vna de rationibus propter quas fuit iſta prohibitio. Secunda ratio ſecun¬",
+      "right": "dum me eſt cuſtodia verecundiæ ſiue pudoris: quia opus iſtud eſt verecundia ma¬",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-24-25",
+      "left": "dum me eſt cuſtodia verecundiæ ſiue pudoris: quia opus iſtud eſt verecundia ma¬",
+      "right": "gna & improperium coniungere radicem cum ramo, ideſt accedere ad matrem, &",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-25-26",
+      "left": "gna & improperium coniungere radicem cum ramo, ideſt accedere ad matrem, &",
+      "right": "ad filiam, & propter hoc prohibitum fuit ramo & radici ne coniungantur. Neqꝫ dif",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-26-27",
+      "left": "ad filiam, & propter hoc prohibitum fuit ramo & radici ne coniungantur. Neqꝫ dif",
+      "right": "fert ſiue coniungitur radix ramo, vel ramus radici: & ꝙ coniungantur radix & ra",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-27-28",
+      "left": "fert ſiue coniungitur radix ramo, vel ramus radici: & ꝙ coniungantur radix & ra",
+      "right": "mus cum alio extraneo, ſcilicet vt idem homo adhęreat radici & ramo. Propter hoc",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-28-29",
+      "left": "mus cum alio extraneo, ſcilicet vt idem homo adhęreat radici & ramo. Propter hoc",
+      "right": "ergo prohibitum fuit ne aliquis ducat aliam in vxorem & filiam ipſius: & ne con¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-29-30",
+      "left": "ergo prohibitum fuit ne aliquis ducat aliam in vxorem & filiam ipſius: & ne con¬",
+      "right": "iungatur vxor patri & filio: quia hæc omnia ſunt coniunctio vnius hominis cum",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-30-31",
+      "left": "iungatur vxor patri & filio: quia hæc omnia ſunt coniunctio vnius hominis cum",
+      "right": "radice & ramo. Sicut autem prohibita eſt ſoror: ſic & vxor fratris: quia hæc eſt con",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-31-32",
+      "left": "radice & ramo. Sicut autem prohibita eſt ſoror: ſic & vxor fratris: quia hæc eſt con",
+      "right": "iunctio duorum in radice & ramo cum mixtione corporis tertii. Quia vero prohi¬",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-32-33",
+      "left": "iunctio duorum in radice & ramo cum mixtione corporis tertii. Quia vero prohi¬",
+      "right": "bitio coniunctionis fratris & ſororis, & fratris, qui ſunt quaſi radix & ramus:duo ve",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-33-34",
+      "left": "bitio coniunctionis fratris & ſororis, & fratris, qui ſunt quaſi radix & ramus:duo ve",
+      "right": "ro fratres ſunt quaſi vnus homo: idcirco prohibita eſt ſoror matris: quia eſt quaſi",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-34-35",
+      "left": "ro fratres ſunt quaſi vnus homo: idcirco prohibita eſt ſoror matris: quia eſt quaſi",
+      "right": "mater: & ſoror patris, quia eſt quaſi pater. Sicut autem non fuit prohibita filia pa¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-35-36",
+      "left": "mater: & ſoror patris, quia eſt quaſi pater. Sicut autem non fuit prohibita filia pa¬",
+      "right": "tris, neqꝫ filia matris: ita non fuit prohibita filia matris, neqꝫ filia ſororis. Et iſta opi",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-36-37",
+      "left": "tris, neqꝫ filia matris: ita non fuit prohibita filia matris, neqꝫ filia ſororis. Et iſta opi",
+      "right": "nio eſt æqualis. Qꝫ autem licitum eſt fratri ducere filiam fratris: & eſt prohibitum",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-37-38",
+      "left": "nio eſt æqualis. Qꝫ autem licitum eſt fratri ducere filiam fratris: & eſt prohibitum",
+      "right": "filio fratris ducere amitam ſuam: iſtud oſtenſum eſt ſecundum primam rationem:quia",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-38-39",
+      "left": "filio fratris ducere amitam ſuam: iſtud oſtenſum eſt ſecundum primam rationem:quia",
+      "right": "filius fratris inuenitur aſſidue in domo patrui ſui: & conuerſatur cum vxore patrui",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-39-40",
+      "left": "filius fratris inuenitur aſſidue in domo patrui ſui: & conuerſatur cum vxore patrui",
+      "right": "ſui, vel cum vxore ſua. Nonne vides quia pater conuerſabatur cum vxore filii ſui:",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-40-41",
+      "left": "ſui, vel cum vxore ſua. Nonne vides quia pater conuerſabatur cum vxore filii ſui:",
+      "right": "ſicut & ipſe filius cum eadem vxore? Scilicet idcirco fuerunt prohibitiones æquales:",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-41-42",
+      "left": "ſicut & ipſe filius cum eadem vxore? Scilicet idcirco fuerunt prohibitiones æquales:",
+      "right": "& debetur eadem mors illis. Cauſa vero & ratio quare prohibitum eſt viro ne acce¬",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-42-43",
+      "left": "& debetur eadem mors illis. Cauſa vero & ratio quare prohibitum eſt viro ne acce¬",
+      "right": "dat ad mulierem menſtruatam: nec ad maritatam: eſt valde manifeſta: nec oportet",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-43-44",
+      "left": "dat ad mulierem menſtruatam: nec ad maritatam: eſt valde manifeſta: nec oportet",
+      "right": "vt quæratur quare hoc ſit prohibitum. Tu ſiquidem ſcis ꝙ nobis prohibitum eſt val",
+      "marked": false,
+      "join": false
+    },
+    {
+      "id": "bamberg214-44-45",
+      "left": "vt quæratur quare hoc ſit prohibitum. Tu ſiquidem ſcis ꝙ nobis prohibitum eſt val",
+      "right": "de ne delectemur in adulterio quacunqꝫ occaſione. Prohibitum eſt nobis ne delecte¬",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-45-46",
+      "left": "de ne delectemur in adulterio quacunqꝫ occaſione. Prohibitum eſt nobis ne delecte¬",
+      "right": "mur in aſpectu ipſius, ſicut alibi oſtendimus: & expoſuimus ibidem expoſitione per¬",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-46-47",
+      "left": "mur in aſpectu ipſius, ſicut alibi oſtendimus: & expoſuimus ibidem expoſitione per¬",
+      "right": "fecta: ꝙ non licet nobis ſecundum legem noſtram vt tranſeat cogitatio noſtra ad ali",
+      "marked": true,
+      "join": true
+    },
+    {
+      "id": "bamberg214-47-48",
+      "left": "fecta: ꝙ non licet nobis ſecundum legem noſtram vt tranſeat cogitatio noſtra ad ali",
+      "right": "quid huius operis aliquo modo: neqꝫ moueamus membrum illud vt erigatur: nec vt fa¬",
+      "marked": false,
+      "join": true
+    },
+    {
+      "id": "bamberg214-48-49",
+      "left": "quid huius operis aliquo modo: neqꝫ moueamus membrum illud vt erigatur: nec vt fa¬",
+      "right": "ciamus aliquid ex quo ſequatur illud. immo cum motus ille ſurrexerit in aliquo etiam",
+      "marked": true,
+      "join": true
+    }
+  ]
+}

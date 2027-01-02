@@ -4,7 +4,11 @@ const _dodsonRepo = 'biblicalhumanities/Dodson-Greek-Lexicon';
 const _dodsonRevision = '74f70358d4acfaf2f980bf2feb58ab7115cbbcbc';
 const _dodsonBytes = 1315372;
 const _dodsonDigest = '39c6cb8053ef0adeffac7bbec1d1bc4f96c69424f8e6668f19b4244d3f234639';
-final _dodsonSource = raw('$_dodsonRepo/$_dodsonRevision/dodson.xml');
+const _dodsonHf = 'b7d73c0eb3aa74f38e58e0106227c2fc009a7053';
+final _dodsonSource = Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+  '$_dodsonHf/learning/tier-a/dodson-greek-lexicon/dodson.xml',
+);
 
 final _dodsonLexicon = CatalogueEntry(
   _dodsonBytes / 1000000,
@@ -18,7 +22,7 @@ final _dodsonLexicon = CatalogueEntry(
     licence: Licence.parse('CC0-1.0'),
     attribution: 'John Jeffrey Dodson, Ulrik Sandborg-Petersen and Biblical Humanities, CC0 1.0',
     source: _dodsonSource.toString(),
-    revision: _dodsonRevision,
+    revision: _dodsonHf,
     notes: const [
       'The compiler cites Abbott-Smith 1922, Berry 1897, Souter 1917 and Strong 1890.',
       'Greek lemmas and Strong numbers come from the XML entry labels. Repeated numbers receive a ~2 reference suffix.',

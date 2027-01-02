@@ -1,0 +1,174 @@
+{
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "works": {
+    "alcorpus-avic-qual": {
+      "status": "not yet independent gold",
+      "reason": "Arabic section headings and Latin part/chapter headings correspond topically; Latin part 1 has duplicate chapter number 4, so reference mapping needs an explicit heading audit, not order-only matching.",
+      "witnesses": {
+        "ar": {
+          "sha256": "0e87f2bd709f591b8a7b129b4ea36ca2172033d025c47b75c7641c17597599ce",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; transcribed by: Kaddour Alkassem; ,: Samer Alsaj; and: Azzam Hasan",
+          "divisions": 15,
+          "types": {
+            "book": 1,
+            "chapter": 3,
+            "section": 11
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 15
+        },
+        "la": {
+          "sha256": "1c5875eda0274511709b6909a59464f8006c60c3d1bb8364221fa8b4fc9fa769",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber quartus naturalium De actionibus et passionibus qualitatum primarum, ed. Simone Van Riet (Louvain-La-Neuve/Leiden, 1989).; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id. al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t, ed. Ibrahim Madkour and Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; translated by: anonymous, probably Juan Gonzalves de Burgos; and: Salomon; transcribed by: Carolin Helmer; and: Katrin Fischer; and: Anna Plate",
+          "divisions": 15,
+          "types": {
+            "book": 1,
+            "prologue": 1,
+            "part": 2,
+            "chapter": 11
+          },
+          "numberedDivisions": 13,
+          "divisionHeadings": 15
+        }
+      }
+    },
+    "alcorpus-avic-caelo": {
+      "status": "not yet independent gold",
+      "reason": "Arabic numbered chapters; Latin unnumbered divisions. Equal counts are insufficient to establish translation correspondence.",
+      "witnesses": {
+        "ar": {
+          "sha256": "28e397af2652631124e9f010b6855ac6aee24aa83eb45ccd2741a3c01f4ce1aa",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Sam\u0101\u02be wa-l-\u02bf\u0101lam, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 1\u201376.; transcribed by: Azzam Hasan; and: Samer Alsaj",
+          "divisions": 11,
+          "types": {
+            "untyped": 1,
+            "chapter": 10
+          },
+          "numberedDivisions": 10,
+          "divisionHeadings": 11
+        },
+        "la": {
+          "sha256": "3cdef9371f41f8e5ff1bcd7998c99170e900a48c2316a9d720841e10a92106b7",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Michel Renaud, \u2018Le De celo et mundo d\u2019Avicenne\u2019, in: Bulletin de philosophie m\u00e9di\u00e9vale 15 (1973), pp. 92\u2013130, here pp. 93\u2013130.; MS Vatican, BAV, Urb. lat. 186, ff. 83r\u2013102v.; translated by: Juan Gonzalves de Burgos; and: Salomon; transcribed by: Leandra Fuchs",
+          "divisions": 10,
+          "types": {
+            "untyped": 10
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 10
+        }
+      }
+    },
+    "alcorpus-alpet-celorum": {
+      "status": "not yet independent gold",
+      "reason": "Unequal segmentation; no common unique chapter identifiers established.",
+      "witnesses": {
+        "ar": {
+          "sha256": "88835682ec1f845e73368e0ba6dfc37451f216cdf88d849fe857e22c1b4cd9f3",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Bi\u1e6dr\u016b\u01e7\u012b (Alpetragius), On the Principles of Astronomy, ed. Bernard R. Goldstein, vol. 2 (New Haven/London, 1971).; transcribed by: Kaddour Alkassem; and: Peter Tarras",
+          "divisions": 9,
+          "types": {
+            "book": 1,
+            "chapter": 3,
+            "untyped": 5
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 9
+        },
+        "la": {
+          "sha256": "6023eb9969f68ba1ebf871210105833d0240ba411000a74d206ad42928458a4d",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Bi\u1e6dr\u016b\u01e7\u012b (Alpetragius), De motibus celorum: Critical Edition of the Latin Translation of Michael Scot, ed. Francis J. Carmody (Berkeley/Los Angeles, 1952).; translated by: Michael Scot; translated by: Abuteus Levites; transcribed by: Anna Plate",
+          "divisions": 21,
+          "types": {
+            "book": 1,
+            "chapter": 20
+          },
+          "numberedDivisions": 20,
+          "divisionHeadings": 21
+        }
+      }
+    },
+    "alcorpus-avic-vircord": {
+      "status": "not yet independent gold",
+      "reason": "Many unnumbered divisions, unequal counts; do not infer missing content from boundaries.",
+      "witnesses": {
+        "ar": {
+          "sha256": "9fa7287180bea2ad9b38c11df6cd47d9d98bac74a59747f81e4faec8c9444631",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Maq\u0101la f\u012b l-Adwiya al-qalbiyya, in: Mu\u1e25ammad Z. al-B\u0101b\u0101, Min Mu\u02beallaf\u0101t Ibn S\u012bn\u0101 l-\u1e6dibbiyya (Aleppo, 1984), pp. 221\u2013294.; transcribed by: Samer Alsaj; and: Azzam Hasan",
+          "divisions": 43,
+          "types": {
+            "untyped": 43
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 43
+        },
+        "la": {
+          "sha256": "5dabd93a77448b6c064fc4bd4dea850ae9098e8176316af7bf88023c0c8d1cf4",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Libellus de viribus cordis, in: Id., Liber canonis Auicenne reuisus et ab omni errore mendaque purgatus summaque cum diligentia impressus (Venice, 1507), ff. 544ra\u2013552vb.; Ibn S\u012bn\u0101 (Avicenna), Avicennae Principis, Et Philosophi Sapientissimi Libri in re medica omnes (Venice, 1564).; translated by: Arnald of Villanova; transcribed by: Lenka Jirou\u0161kov\u00e1",
+          "divisions": 93,
+          "types": {
+            "book": 1,
+            "untyped": 92
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 93
+        }
+      }
+    },
+    "alcorpus-ibntum-unione": {
+      "status": "not yet independent gold",
+      "reason": "Unnumbered divisions, unequal counts; explicit cross-witness mapping required.",
+      "witnesses": {
+        "ar": {
+          "sha256": "c9be6838d6f1330e7386a77bd70f0ac0eead6c6d570a891a44ba3cf7e84ce8fd",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn T\u016bmart (Habentometus), \u02bfAq\u012bda, in: Id., Le livre de Mohammed ibn Toumert, Mahdi des Almohades, ed. Ign\u00e1c Goldziher (Algiers, 1903), pp. 229\u2013244.; transcribed by: Kaddour Alkassem; and: Samer Alsaj, with minor adjustments to modern notation",
+          "divisions": 5,
+          "types": {
+            "untyped": 1,
+            "chapter": 4
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 5
+        },
+        "la": {
+          "sha256": "a9c5eca46e232a9e86be9f40ac6d77f76c93ffb7b4b58cc046a2cf07996a4dd3",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Marie-Th\u00e9r\u00e8se d\u2019Alverny, \u2018Marc de Tol\u00e8de, traducteur d\u2019Ibn T\u016bmart\u2019, in: Ead., La connaissance de l\u2019Islam dans l\u2019Occident m\u00e9di\u00e9val, ed. Charles Burnett (Aldershot, 1994), pp. 1\u2013148, art. II, here pp. 53\u201367.; MS Paris, BM, 780, ff. 108vb\u2013113rb.; translated by: Mark of Toledo; transcribed by: Carolin Helmer",
+          "divisions": 6,
+          "types": {
+            "untyped": 6
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 6
+        }
+      }
+    },
+    "alcorpus-theod-habit": {
+      "status": "not yet independent gold",
+      "reason": "Single unnumbered body on both sides; no independent segment reference.",
+      "witnesses": {
+        "ar": {
+          "sha256": "9fd8e2b3c622bb6f4a249317a03eb8709ef4c2e347a165996cd534c9501b6900",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Theodosius, De habitationibus. Arabic and Latin Texts, ed. Paul Kunitzsch and Richard Lorch (Munich, 2011).; transcribed by: Azzam Hasan",
+          "divisions": 1,
+          "types": {
+            "untyped": 1
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 1
+        },
+        "la": {
+          "sha256": "87ef74fbaa591597eb7b096754e127c08e848c434be0588513dc7341e365c023",
+          "editionCredit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Theodosius, De habitationibus. Arabic and Latin Texts, ed. Paul Kunitzsch and Richard Lorch (Munich, 2011).; translated by: Gerard of Cremona; transcribed by: Carolin Helmer",
+          "divisions": 1,
+          "types": {
+            "untyped": 1
+          },
+          "numberedDivisions": 0,
+          "divisionHeadings": 1
+        }
+      }
+    }
+  }
+}

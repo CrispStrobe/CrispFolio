@@ -64,17 +64,38 @@ def record(row):
     if m['holds'] or not row.get('review') or t not in ('A','B'):
         raise ValueError('unreviewed or excluded licence')
     sid='vetera-novis-library-'+lang;ident=f'{a}/{w}/{sid}';vid=lang+'-tei'
-    credit='; '.join(s['credit'] for s in m['sources'])+'; Vetera Novis (veteranovis.org)'
+    credits=[s['credit'] for s in m['sources']]
+    if 'component_review' in row:
+        # Show the component boundaries even when the offer as a whole
+        # requires attribution. The raw TEI and rights.sources retain every
+        # original attribution and grant, including repeated ones.
+        credits=[]
+        for code,scope in row['component_review']['scope'].items():
+            lines=dict.fromkeys(s['credit'] for s in m['sources'] if s['licence_code']==code)
+            credits.append(f"{scope} ({code}) — "+' '.join(lines))
+    elif row.get('credit_format')=='distinct':
+        # Earlier immutable catalogue records use the original repeated form.
+        credits=list(dict.fromkeys(credits))
+    compact=row.get('credit_format')=='distinct'
+    sep=' · ' if compact else '; '
+    credit=sep.join(credits)
+    if not compact or 'veteranovis.org' not in credit:
+        credit+=sep+'Vetera Novis (veteranovis.org)'
     base=row.get('parallel_original_evidence')
     if base and m['quality']=='provisional-ai-translation' and base['licence']=='CC-BY-4.0':
-        credit+='; Parallel original witness attribution: '+base['credit']
+        credit+=(' · Parallel original — '+base['credit'].replace('.; ','. · ') if compact
+                 else '; Parallel original witness attribution: '+base['credit'])
     notes=('Provisional working translation; not scholarly or independent gold.' if m['quality']=='provisional-ai-translation' else
            'Historical translation source; digital transcription not independently reviewed.' if row['language']!=row['original_language'] else
            'Source-attributed historical digital text; transcription accuracy not independently reviewed.')
+    if m['quality']=='mixed-translation-review-required':
+        notes='Historical translation and separately credited additions. Review both before scholarly use.'
     notes+=' Section IDs preserved; no lexical alignment asserted.'
     coverage=row.get('coverage')
     if coverage and coverage['scope']=='partial':
         notes+=f" Partial translation: {coverage['shared']} of {coverage['shared']+coverage['original_only']} original sections present."
+    if coverage and coverage.get('heading_only'):
+        notes+=' Heading-only structural references without running text include '+', '.join(coverage['heading_only'])+'.'
     common=dict(licence=lic,tier=t,credit=credit,quality=m['quality'],notes=notes,commercial_training_candidate=False)
     source=dict(id=ident,author=a,work=w,source=sid,title=row['title']+' ('+lang+')',publisher='Vetera Novis',year=None,
                 url=row['work_url'],collection='vetera-library-'+t.lower(),rights={'sources':m['sources'],'contributions':m['contribution_notice'],

@@ -13,6 +13,19 @@ notice; the project explicitly applies CC BY 4.0 in the absence of exceptions.
 The publisher's export and exact edition are the evidence. No scans,
 modern restricted apparatus or third-party PDF files are copied.
 
+## Salamanca individual editions, 2027-01-01
+
+The [verified publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/53192267130)
+added Suárez, [De legibus](https://www.salamanca.school/data/W0012/W0012.xml) (1612),
+and Barbosa, [Iuris ecclesiastici universi libri tres](https://www.salamanca.school/data/W0027/W0027.xml)
+(1650, two volumes). The individual publisher downloads declare complete,
+approved digital editions under CC BY 4.0. They are absent from the bulk ZIP.
+The three new reader volumes use [HF revision f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc).
+Barbosa’s unsplit original is preserved alongside both volumes. The combined
+non-whitespace text of the volumes matches the original. The collection now
+has 66 editions and 116 reader volumes. The [facsimile queue](../PLAN.md#school-of-salamanca-facsimiles)
+tracks the remaining 30 placeholders.
+
 ## First acquisition batch
 
 * **openMGH**: [official rights and access](https://www.mgh.de/en/digital-mgh/openmgh),
@@ -91,7 +104,7 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 | Task | Next action |
 |---|---|
 | MED-17 | 153/153 advertised editions published; independently verified incremental revision and pinned reader. Refine individual work and language metadata. |
-| MED-18 | 64/64 available TEI documents published; W0004 independently verified and reader pinned. Continue large-volume reader coverage. |
+| MED-18 | 64 bulk and 2 individual TEI editions published, including W0004. Continue large-volume reader coverage. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |
 | MED-21 | Corpus Corporum: import only individually cleared original-source variants; compare SCTA (existing separate NC-SA collection), ALIM (ND examples excluded), DARE, Richard Rufus, Textor, PaLaFra, ITTB, Vetera Novis and Logic Museum. |
@@ -612,3 +625,458 @@ full titles were written by hand after reading how each work begins. The places 
 the works in the volumes with 115 likely texts again: a life by Hucbald or Notger can have the title of an
 older one in the MGH and be another work, so nothing is linked by its title. Left out are appendices, excerpts and
 the volumes of charters. Works by nobody known have the author `Anonymous`, and there the same title must mean the same work.
+
+## 29 December 2026 · Latin theology and scholastic commentaries
+
+The [LTA review](../tool/medieval_lta_doctrina_audit.json) adds 44 original Latin TEI editions to
+the annotated reader. Each XML file specifies CC BY-NC 4.0 and enables export. The source preserves
+editorial notes as well as running text. The reader counts tokens in the reading text separately
+from notes. LTA lemma assignments are automatic. Attribution follows the edition, including the
+commentaries under Bruno of Cologne. Four files lack the affirmative export flag. A separate
+Boethius edition uses CC BY-NC-SA 3.0 Italy and remains outside this batch.
+
+The [SCTA component review](../tool/medieval_scta_doctrina_audit.json) revisits four works previously
+held as whole files. Each column counts TEI documents. Each nonempty licence group is a separate
+reader entry with its original component headers and source order. The groups are complementary
+parts of the same work. Selecting just one omits the others.
+
+| Work | Public domain | CC BY | CC BY-SA | CC BY-NC-SA | Withheld |
+|---|---:|---:|---:|---:|---:|
+| [Peter Lombard, Sententiae](https://scta.info/resource/lombardsententia) | 6 | 169 | 424 | 328 | 3 |
+| [Peter John Olivi, commentary](https://scta.info/resource/olivicommentary) | 21 | 0 | 0 | 2 | 0 |
+| [Robert Holcot, commentary](https://scta.info/resource/holcotcommentary) | 0 | 0 | 0 | 18 | 1 |
+| [Robert Holcot, Quodlibeta](https://scta.info/resource/beq3sc) | 0 | 0 | 0 | 7 | 1 |
+
+All included CC grants are version 4.0. For the 424 Lombard components whose generic attribution label
+links to ShareAlike, the reader retains ShareAlike. Only the public-domain and CC BY groups qualify
+for Tier A. The five CC BY-NC-ND 3.0 components excluded from the mirror and reader are Lombard II,
+distinction 16, chapters 1–3, Holcot I, question 1, and Holcot's question 16 in the Balliol 246
+transcription. The independent hold on the Summa Halensis remains in place.
+
+Run `packages/folio_import/tool/latin_tei_smoke.dart` from the repository root with a local copy of
+the HF directory tree. It checks all 52 URLs, rejects modified bytes, builds the reading packs and
+verifies the tier of each one. The Bonaventure collection separately reuses the already pinned SCTA
+commentary and adds no new edition.
+
+## 29 December 2026 · Sentences commentaries and theology
+
+The [SCTA review](../tool/medieval_scta_sentences_audit.json) covers 33 previously live
+downloads. The reader now uses 32 immutable Tier B selections containing 3,954 TEI
+components under CC BY-NC-SA 4.0. The archive's draft and transcription status varies
+by component. A complete download here means all components supplied by the API,
+which may cover only part of the historical work.
+
+The selections include Hugh of Saint Victor's *De sacramentis*, Albert the Great's
+*Summa Theologica*, Thomas Bradwardine's *De causa Dei*, Robert Holcot's commentary
+on Wisdom and both redactions of John Mair's fourth book on the Sentences.
+
+* John Hiltalingen of Basel retains 27 of 35 components, in source order. The
+  remaining eight have CC BY-NC-ND 3.0 notices. The reader verifies the digest
+  of the filtered XML. The source digest identifies the original mixed file.
+* All 45 components of Nicolas de Dinkelsbühl's *Lectura Mellicensis* have
+  CC BY-NC-ND 3.0 notices. The previous live download is excluded.
+
+The review records excluded titles and source hashes. To recheck the published
+files, run `python tool/integrate_sentences.py REVISION RECEIPT` using the revision
+and receipt from the [pin manifest](../tool/medieval_scta_sentences_published.json).
+It verifies the receipt, downloads each file, checks its digest and component grants,
+and collects contributor names from the retained headers.
+
+## 29 December 2026 · remaining SCTA publication
+
+The [component-level review](../tool/medieval_scta_remaining_audit.json) covers all 142
+previously unpinned reader records, comprising 11,891 source components. It identifies
+134 eligible selections (11,641 components): 13 Tier A and 121 Tier B. The review
+records 235 components carrying NoDerivatives notices, 13 with contradictory licence
+labels/links and two without a usable grant or text. Eight works are entirely withheld;
+three have eligible portions only. The mixed selections include 1/3 components of Gratian
+(gd13aa), 45/215 of Peter of Spain’s De anima and 49/99 of Rothwell’s commentary.
+The 210 SCTA reader entries use immutable downloads with SHA-256 checks.
+
+The [publication receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/765ef5789e4c38d8638c8d403a0e922d051cee13/audit/medieval_d1aadc5ed4bad08ad3851e5663d28bf2d90cdb5392d8bb6e75d39dfc6db9bce9.json)
+at HF revision `765ef5789e4c38d8638c8d403a0e922d051cee13` records the reviewed
+selections. The [reader pins](../tool/medieval_scta_remaining_published.json)
+preserve each selection’s language, credit, licence, path and digest.
+
+Explicit component grants prevail over the general SCTA contributor policy.
+Retained components preserve their original header and sequence, separated by licence
+where necessary. Three already-mirrored Scotist witnesses have identical payload
+hashes and reuse the existing catalogue records. Two Las Casas works were
+incorrectly labelled Latin in the upstream inventory; their reading language is
+Spanish. The three Spanish and 131 Latin selections are reading texts, not a guarantee
+of complete historical editions or corrected critical transcriptions.
+
+The component titles and original licences recorded in the review are a backlog for
+independently licensed witnesses; the disputed or restricted SCTA XML itself is not
+eligible for redistribution or normalization into reading packs.
+
+## 29 December 2026 · Independent medieval e-texts: CESURA Textor
+
+[Textor](https://www.cesura.info/textor/en/biblioteca) offers original reading tracks,
+apparatus, and translations in TEI. Its [licence policy](https://www.cesura.info/textor/en/licenza)
+distinguishes the licence of the individual editions from the non-free software.
+The [edition audit](../tool/medieval_textor_audit.json) records 60 downloaded TEI
+headers, 54 CC BY-NC-SA 4.0 and six CC BY-SA 4.0. A portal grant does not
+automatically clear a separately copyrighted source edition or an incompatible
+upstream transcription.
+
+Eleven independently edited Latin reading selections are cleared for Tier B:
+Dante's Monarchia, Epistolae (13 letters), Quaestio de aqua et terra; Boto da
+Vigevano's Liber florum; Annales Cavenses; Annales breves de Terra Sancta;
+Breve chronicon de rebus Siculis; Anonima cronichetta sub specie dictaminis;
+Itinerarium Federico II; Panormita's Alfonsi regis dicta (four books and Triumphus);
+and Peter of Eboli's De rebus Siculis carmen. The last is the explicitly licensed
+revised edition with new markup by the same named scholarly editor, not an ALIM
+download. The selections preserve the edition headers, original texts and inline
+apparatus; separate translations, commentary, introductory pages and corpus-wide
+analyses are not in the reader files. Eleven texts contain 27 original reading
+tracks (3,171,981 bytes XML; 835,730 bytes gzip). Modern critical readings and
+provisional collations require scholarly checking. The remaining 49 are held for
+source-edition/provenance or OCR review, not rejected solely for their site licence.
+The live export's generation date changes; publication uses the exact reviewed
+compressed files, not a mutable live fallback. All eleven selections are now
+published at HF revision `b301fcce3887a985ce3d57c1ee50253cd07c84cd`.
+The [publication receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b301fcce3887a985ce3d57c1ee50253cd07c84cd/audit/medieval_c5582e91f68b7984686b0ba5062809149220fac1567f68b69a90fb73d9e42df9.json)
+matches the reviewed catalogue, manifest, compressed and uncompressed bytes, and
+edition-specific grants. The [reader pins](../tool/medieval_textor_published.json)
+preserve that revision and compressed SHA-256 for each rendition. The medieval
+research collection contains 60 entries, including eleven Textor witnesses. No
+source XML is stored on the application main branch.
+
+### Follow-up on the 49 withheld Textor witnesses
+
+The [follow-up ledger](../tool/medieval_textor_followup.json) accounts for all
+49, retaining the initial decisions and immutable publication receipt. The
+60 cached source exports were recovered and all match their original audit
+SHA-256 digests. The exact introductions now establish five existing Tier A
+openMGH sources as the **same base editions** used by Textor:
+
+| Textor work | Existing openMGH reader ID | Edition |
+| --- | --- | --- |
+| Alberto de Bezanis, Cronica pontificum et imperatorum | `openmgh.bsb00000757` | 1908 |
+| Johannes Codagnellus, Annales Placentini | `openmgh.bsb00000726` | 1901 |
+| Otto of Freising, Chronica | `openmgh.bsb00000746` | 1912 |
+| Otto of St. Blasien, Chronica | `openmgh.bsb00000702` | 1912 |
+| Benzo of Alba, Ad Heinricum IV | `openmgh.bsb00000713` | 1996 |
+
+These are CC BY 4.0, with pinned paths and registry SHA-256 digests recorded
+in the ledger. Remote paths and sizes were rechecked. The OCR descriptions
+for Benzo and both Ottos concern facsimile mapping rather than transcription.
+Textor derivatives may add useful markup, but are not independent base
+editions; no new parallel-text alignment or publication is implied.
+
+**Second batch:** Castellano da Bassano's *Poema Venetiane pacis* explicitly
+credits Michele Vescovo and uses Monticolo's historical 1900–1901 base.
+The [second audit](../tool/medieval_textor_second_audit.json) approves one
+Latin reading under CC BY-NC-SA 4.0 (Tier B). Both books (717 + 516 numbered
+verses; 35 page markers) passed structural checks; local reader import
+produced 1,298 passages and 8,561 tokens. Independent print collation has
+not been performed. The [separate publisher](../tool/mirror_textor_second.py)
+checks the source hash, complete numbering, grant and manifest/receipt
+consistency. Publication succeeded at HF revision `a9875db4059a596cf291aedd8eb2df94b96674ed`. The receipt and compressed/uncompressed SHA-256 digests were independently read back. The pinned reader offer is now active (12 Textor research witnesses).
+
+Five named editions remain withheld because underlying modern-base rights
+are unresolved: Dandolo, Cronica Sicilie (editor-authorized digital edition,
+but publisher rights not confirmed), Pipino, Annales Siculi and Annales
+Genuenses. Seven other witnesses are described by the provider as fully
+proofread against print rather than raw OCR; retain their rights/quality
+review (including Schmeidler's 1930 edition). Confirm exact upstream source
+terms, not simply the Textor header grant. Pontano and Valla have unresolved
+ALIM provenance; the other 29 require further OCR/source review. No held
+edition is reintroduced merely because an OCR flag is corrected.
+
+### Broader Textor catalogue discovery (beyond the original 60)
+
+The [live home page](https://www.cesura.info/textor/en) reports 8,328 edition
+records. This is a provider catalogue count, **not** a count of unique,
+cleared or independently edited e-texts. Many records reuse external source
+editions. The [catalogue lead ledger](../tool/medieval_textor_catalogue_leads.json)
+records six additional HISTORIALE MARE examples whose public edition pages
+cite existing openMGH reference volumes: Annales Hildesheimenses, Annales
+Fuldenses, Annales regni Francorum, Matthias of Neuenburg, fourteenth-century
+Bavarian chronicles and Erchempert. Existing six Tier A HF paths and sizes
+were rechecked at their pinned revision. Erchempert is a component of a
+collected volume; the Bavarian volume has mixed-language TEI. These leads
+are not exact Textor XML acquisitions or new reader offers.
+
+Next catalogue sweep: obtain metadata in bounded, rate-limited batches using
+the provider's allowed interface; normalize source/reference edition identifiers
+and deduplicate against the existing MGH, ALIM, LTA, SCTA and classical
+registries **before** downloading. Prioritize unique original-language
+scholastic, mystical and critical e-texts with explicit per-edition rights.
+Retain eligible source annotations (e.g. entities and textual divisions)
+separately where useful; record AI-assisted analytical layers as such, never
+as independently verified reference data. Do not copy the full catalogue on
+the strength of the application's licence or an individual edition's grant.
+
+### Comparative reading quality and expanded Textor acquisition
+
+A page-anchored TEI comparison uses the actual pinned openMGH bytes and exact
+live Textor exports, preserving editorial reading branches, excluding apparatus
+and normalizing line-end hyphenation. Across ten pairs, there are 2,141 compared
+pages and 417,903 matching openMGH/Textor reading tokens out of 418,709 openMGH
+tokens on those pages. Nine volume comparisons cover the same page set; the
+Erchempert comparison covers the corresponding 32-page component in a collected
+volume. This agreement does not measure accuracy against the printed edition.
+Differences include page-boundary joins, headings, tokenization and potentially
+changed readings. At least some probable OCR errors are shared. Textor provides
+3,184 paragraph elements across these reading tracks, compared with zero in the
+corresponding openMGH TEI (which has other structural elements).
+The Tier A openMGH originals remain available and are not superseded.
+Textor's richer structure and entity markup justify separately marked Tier B
+annotated reading offers, not a claim of systematically corrected critical text.
+
+The [expanded audit](../tool/medieval_textor_expanded_audit.json) contains 47
+review records (including one unavailable export and the existing Panormita).
+It approves 18 witnesses: ten annotated openMGH derivatives and eight independent
+critical readings (Grassis, Patrizi and six Boncompagno works or book-level
+editions). Boncompagno's Liber X is explicitly a partial edition, prologue and
+tables I–III; Basso/Piavento cover books I and IV separately. Other modern print
+reproductions, OCR-derived editions and uncertain upstream rights remain held.
+Each grant is based on the exact edition, not the catalogue-wide licence.
+Staging creates checksummed compressed TEI with original reading tracks and
+referenced entity definitions, excluding translations and separate AI-assisted
+analytical claims; inline annotations remain source-supplied. Neither reading
+accuracy nor entity labels have been independently collated/validated.
+All 18 approved witnesses were published at HF revision `f8b561983712ce52f11e0f7c4c0444aaeae9e581`. Independent read-back verified the receipt and all 18 compressed and uncompressed SHA-256 digests (1,731,629 compressed bytes). The 18 new pinned reader offers bring Textor to 30 research-only witnesses; the Tier A originals remain separate.
+
+The [catalogue inventory](../tool/medieval_textor_catalogue_inventory.json)
+captures 8,301 unique source identifiers in 8,304 parsed cards, classified by
+the provider's source labels (520 Textor, 186 MGH, and other collections).
+The provider reports 8,328 records; discrepancies and duplicate cards are
+recorded. Prioritize the 520 Textor candidates and the exact per-edition
+rights and textual-quality gates before acquiring external derivatives.
+
+### Independent candidates for previously withheld SCTA works
+
+These are source leads, **not redistribution grants**. No restricted text is
+reintroduced. An alternative must have independently confirmed rights and
+sufficient electronic text coverage.
+
+| Withheld SCTA work | Separate lead or finding |
+| --- | --- |
+| Adam Wodeham, Lectura secunda | [SEP bibliography](https://plato.stanford.edu/entries/wodeham/): Gál/Wood, 1990 critical edition, not an open replacement. HF already has the historical abridgement as OCR and other Wodeham works; these are not the same redaction. |
+| Albert of Saxony, Quaestiones in libros De anima | [LombardPress](https://reader.lombardpress.org/text/qda) serves the same SCTA work; not independent. Seek an eligible edition or permission. |
+| Augustine of Ancona, Sentences | [SIEPM catalogue](https://siepm-digitalresources.bc.edu/books/) gives related print works, not a cleared e-text of the withheld questions. |
+| François Turrettin, Institutio | [Edinburgh 1847, vol. 2](https://archive.org/details/institutiotheolo02turr), linked from [Open Library](https://openlibrary.org/books/OL24347460M/Institutio_theologiae_elencticae), offers historical OCR/plain text. Review both volumes and quality separately before any import. |
+| Giles of Rome, Quodlibeta | [Basel manuscript](https://www.e-manuscripta.ch/bau/content/titleinfo/5466535), 1646 print and other related HF works are available, but not a cleared high-quality electronic text of this question. |
+| Gratian, first recension | [Winroth working edition](https://gratian.org/) has modern editor copyright. The [Friedberg 1879 text](https://geschichte.digitale-sammlungen.de/decretum-gratiani/online/angebot) is the second recension and cannot fill the first-recension gaps. |
+| John of Mirecourt, Sentences | [Provisionalia](https://www.colorado.edu/project/provisionalia/index-scholastic-texts) and [THESIS project](https://thesis-project.ro/jeandemirecourt/texts.html) point to the provisional book I edition edited by Massimo Parodi et al.; redistribution grant not confirmed. |
+| Peter of Spain, De anima | [Aristotelica Portugalensia](https://www.ifilosofia.up.pt/proj/aristport/pedro_hispano), [critical edition project](https://ifilosofia.up.pt/inv/celia_lopez/psychological_works_text_and_con); published or in-progress edition rights need checking. The current SCTA registry has only 45 eligible of 215 components. |
+| Pico della Mirandola, Apologia | [Mirabile](https://www.mirabileweb.it/mdl/1864-apologia) offers a 2010 edition under modern copyright; historical editions are catalogued in [Dougherty's bibliography](https://mvdougherty.com/pico.htm), but no cleared independent high-quality transcription identified. |
+| Placidus Aegidius Melander, De anima | No independent cleared reading text identified. |
+| William of Rothwell, Sentences | Reported electronic diplomatic edition is the SCTA/LombardPress transcription; no independent cleared edition confirmed. The audited eligible portion is 49/99. |
+
+The exact restricted component titles remain in the SCTA component audit; the
+above leads do not replace or alter that record.
+
+### Further Textor review: historical/chronicle batch
+
+The [next edition audit](../tool/medieval_textor_next_audit.json) reviews 27
+exact Textor exports, of which 17 name an existing openMGH edition as their
+source. Thirteen pass a stricter complete-volume gate: the same unique page
+set, at least 99.7% matching normalized reading tokens, exact pinned reference
+SHA-256, explicit Textor grant, and additional paragraph structure. Across
+these 13 there are 3,179 pages, 703,263 matching reference tokens out of
+704,592 (99.81%), and 4,181 Textor paragraphs. The comparison measures
+agreement, not textual correctness; these are annotated Tier B derivatives.
+No openMGH edition is replaced. Four pairs are withheld because of missing
+reference pages or lower token agreement. Ten other exact exports are held
+pending edition-specific upstream grants and/or OCR review (including four
+Cotta-Schönberg Piccolomini texts and two critical doctoral editions).
+All 13 approved witnesses were published at HF revision `404b428d970a667676d0bf4b6fe56fef23f729d7`. Independent read-back verified the receipt and all compressed/uncompressed SHA-256 digests (2,284,499 compressed bytes). The 13 pinned reader offers bring Textor to 43 research-only witnesses.
+
+The [further audit](../tool/medieval_textor_further_audit.json) reviews another
+16 exact exports (11 compared with openMGH, five direct OCR polemical texts).
+Only two pass: Einhard's complete Vita with its prefaces/verses (but not the
+reference volume's appended unrelated texts), and the Prüfening Vita of Otto
+of Bamberg. Together, 20,076 of 20,114 reference tokens match across 134
+pages (99.81%); Textor adds 99 paragraphs. The two were published at HF revision `9772ace90617b4035abc137215760517485fa674` and independently verified on read-back; pinned reader offers are active. The other nine compared
+witnesses remain held, including Gregory of Tours (a missing page anchor),
+Eugippius, Ennodius and Gunther (lower agreement and/or direct OCR).
+Humbert of Silva Candida, Honorius of Autun, Gerhoch of Reichersberg, Manegold
+of Lautenbach and the York tracts are not cleared on the strength of the
+Textor licence alone: they explicitly derive from OCR of dMGH print images
+with automatically reconstructed critical apparatus.
+
+### Continuous comparison and recovered witnesses
+
+The earlier page-based comparison can underestimate agreement when an edition
+moves a broken word across a page marker or omits a page marker while retaining
+the text. The new [continuous comparator](../tool/compare_textor_continuous.py)
+uses unique five-token anchors in monotone order, bounded exact gap alignment,
+and separately counts character-identical split/join variation. It verifies
+both directions of reading coverage and each unmatched-marker page group.
+Explicit named reference-work divisions may be selected only if unique and in
+source order. Missing text and reordering are not treated as formatting.
+
+The [recovered audit](../tool/medieval_textor_recovered_audit.json) re-examines
+ten held exports against the exact earlier checksums. Nine pass: Cosmas of
+Prague, Wipo, Gregory of Tours, the Kölner Weltchronik, Ruotger, Arnulf of Milan,
+Eugippius, Ratpert and the Vita sancti Heinrici. Across these nine,
+259,425 of 259,470 reference reading tokens agree exactly or by a verified
+split/join (99.9827%). A substantial omission remains in the Gesta Federici in
+Lombardia even after explicitly excluding the separately titled expeditione sacra, so it remains
+held. The earlier audits remain immutable. These are annotated Tier B
+derivatives rather than independent corrected texts. Nine recovered and two previously staged witnesses were published in one free-tier job. The recovered edition receipt and all nine payloads (895,944 compressed bytes) were independently checksum-verified at revision `74c68449a87dbbed515f0a9394afa4a4224fdfea`. Both batches are now active, bringing Textor to 54 research-only witnesses.
+
+The [targeted acquisition queue](../tool/medieval_textor_candidate_queue.json)
+lists 81 new catalogue leads in legal history, theology, philosophy, the
+Huillard-Bréholles and Winkelmann document series, and medieval chronicles.
+Attempts encountered HTTP failures or timeouts; no exact export was
+successfully obtained in that sweep. Acquisition paused rather than repeatedly
+requesting a failing endpoint. These are not cleared reader offers.
+The official openMGH downloadable-volume list matches the 153 registered
+openMGH volume IDs exactly, checked 2026-12-29. Existing work-within-volume
+entries already expose separately named works in collected volumes.
+
+### Textor 81-candidate acquisition (2026-12-30)
+
+All 81 exact XML exports were obtained. The [edition-level audit](../tool/medieval_textor_queue81_audit.json)
+records 49 cleared research-only candidates and 32 holds. Seventeen are exact-scoped
+openMGH derivatives (at least 99.7% normalized-token coverage in both directions,
+including character-equivalent splits/joins); additional markup is useful, but
+there is no finding of improved textual accuracy. Existing CC BY openMGH
+witnesses remain available.
+
+Four historical-print readings are provider-reported fully reread; thirteen
+are reviewed OCR; three are systematically corrected but provisional OCR; one is
+a historical-print transcription; eleven Huillard-Bréholles parts from
+[Mezzogiorno medievale](https://mezzogiornomedievale.unina.it/) are explicitly
+uncollated OCR. These lower-quality witnesses are labelled visibly and must not
+be used as gold training/evaluation texts. Mixed-language diplomatic documents
+retain their original provider-labelled Latin tracks including vernacular
+passages. The new grants are CC BY-SA or CC BY-NC-SA 4.0, always research-only.
+The exact online project grant and Textor attribution for Huillard-Bréholles
+are NC-SA; a separate publication catalogue lists SA, which is not used to
+relax the online source restriction.
+
+Modern publisher editions, uncertain Latin Library/Wikisource bases, direct
+dMGH OCR with insufficient upstream clearance, and the unnecessary Valla
+duplicate remain held. The [acquisition script](../tool/acquire_textor_queue81.py)
+reacquires only reviewed exact hashes with two workers and stops on a failure.
+No reader activation until immutable HF publication and independent read-back.
+
+All 49 cleared payloads are independently verified and active at HF revision `ccb2b3bcd1be9980beeaa55f290e594f3383810c`. The reader now offers 103 Textor and 152 total medieval research TEI entries; 13 permissive medieval TEI entries are unchanged. Niccolò Perotti is specifically held because its exact source grant is CC BY-NC-ND 4.0.
+
+### Textor 137-candidate extension (2026-12-30)
+
+The [exact export audit](../tool/medieval_textor_queue137_audit.json) records
+137 retrieved editions: 41 cleared, 96 held. Nineteen Textor derivatives were
+checked against the actual digilibLT XML file from its individual public
+CLARIN-IT handle (identity, SHA-256, full source-credit and header grant).
+The file headers say CC BY-NC-SA 3.0 Italy, stricter than the repository's
+CC BY-NC 3.0 metadata. Textor's CC BY-NC-SA 4.0 is compatible with the
+[3.0 Italy adaptation terms](https://creativecommons.org/licenses/by-nc-sa/3.0/it/legalcode);
+retain precise digilibLT attribution. The source states double complete
+proofreading and excludes modern editors' apparatus/introduction/commentary.
+This is provider-reported quality, not an independent philological collation.
+The [comparison](../tool/compare_textor_digilib.py) preserves raw comparison
+counts and measures the full reading again after excluding only explicit
+numeric or Stephanus labels in Textor from comparison (labels remain in TEI).
+All 19 have at least 99.7% bidirectional normalized-token agreement; no
+evidence of improvement over the source edition itself.
+
+The other 22 readings derive from identified historical prints: two provider-
+reported fully reread, eight reviewed OCR, eleven corrected provisional OCR,
+one transcription of unspecified review quality. Reuchlin, Guarino, Salutati
+and other witnesses can have incomplete or merged letter boundaries. No OCR
+is a gold benchmark. Reinerus (Pertz 1859) remains held pending exact MDZ
+OCR terms or an independently checked openMGH reference: the MDZ digital
+object is marked non-commercial, whereas Textor's grant is BY-SA.
+Modern print editions, raw OCR, unknown provenance, and a Sicilian text
+mislabelled as Latin are not activated in this batch.
+
+#### Next high-quality acquisition reservoir
+
+[375 individual digilibLT records](../tool/medieval_digiliblt_catalogue_leads.json)
+discovered through the CLARIN-IT public REST catalogue. Prioritize direct
+source-proofread philosophical, Christian, grammatical, legal and medical
+texts, including alternate editions, then deduplicate by exact witness
+rather than work title. Retrieve the exact public original bitstream for each
+handle, require the actual file's permissive or research-compatible header
+and retain source credit; don't infer 375 cleared files from the inventory.
+No bulk aggregate authentication bypass.
+
+#### Previously held 81-queue replacements
+
+- Valla's *Donation* already has a verified permissive openMGH witness;
+  no need to redistribute the modern Setz derivative.
+- Latin Library derivatives (Boethius of Dacia, Bonaventure, William of
+  Conches, *Moralium dogma*) still lack base-edition rights. Wikisource's
+  *De summo bono* and *Moralium dogma* identify Latin Library as their source;
+  this does not independently resolve rights. Bonaventure has separate
+  historical-edition/Wroot/Vetera Novis lanes.
+- The Wikisource Pomponazzi points to Bibliotheca Augustana without an
+  established exact edition grant. Jerome's Pearse source has no independently
+  confirmed Latin edition grant; a grant on English translations is insufficient.
+- Manetti, *De dignitate et excellentia hominis*: independent 1532 print
+  [Source Library candidate](https://sourcelibrary.org/la/book/de-dignitate-et-excellentia-hominis-manetti).
+  Source Library's [data licensing terms](https://sourcelibrary.org/licensing)
+  cover its AI transcriptions under CC BY-NC-SA 4.0; provisional OCR, not
+  independently proofread. Its documented full-book API returned HTTP 401
+  key_required; await authorized free API key rather than circumvent access.
+- All other previous 81-queue holds remain queued for independent historical
+  editions or explicit digital-editor permissions. No relaxation of the
+  edition-level or no-derivatives exclusion.
+
+All 41 cleared files are independently read-back verified at HF revision `5afcad242b111270e3e2e35490fd12c4bbb246cd`. Reader: **144 Textor, 193 medieval research TEI**; 13 permissive TEI unchanged. Research additions: 33 CC BY-NC-SA 4.0, 8 CC BY-SA 4.0.
+
+### Direct digilibLT originals
+
+The [375-record CLARIN catalogue](../tool/medieval_digiliblt_catalogue_leads.json)
+now includes exact repository language metadata. The
+[direct publisher](../tool/mirror_digiliblt.py) excludes the 19 source handles
+already represented by verified Textor derivatives, checks each public
+ORIGINAL XML bitstream's repository MD5 and byte size, verifies title, author,
+file-name/header ID and publisher, requires the actual Italian CC BY-NC-SA
+2.5 or 3.0 grant and explicit double-proofreading/reading-only declaration,
+and records the exact source SHA-256, digital contributors and printed
+reference edition. The stored gzip is a lossless transport wrapper; the
+entire original XML is preserved byte for byte. Conflicting or unverifiable
+items remain held. Some file headers say 2.5 IT, notably Macrobius's
+*In somnium Scipionis*, so the application preserves the exact Italian
+ported licence rather than converting it to unported 3.0 or 4.0. All new
+originals are Tier B only. Provider-reported proofreading does not establish
+independent scholarly collation or gold training/evaluation quality.
+
+One bounded publication job combines approved file receipts and the existing
+HF catalogue in a single parent-gated commit and verifies every published
+byte. Sharded receipts record the dispositions of all catalogue records.
+Reader offers are generated only after immutable receipt and payload
+verification. Access remains through the registered individual public
+endpoints, not the authenticated aggregate.
+
+
+**Direct-original publication (2026-12-30).** The [single publishing job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52700388718)
+published 349 new e-texts at [HF revision f14d37c63e2f708c6c9b3349f694fa6ad03d94a1](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f14d37c63e2f708c6c9b3349f694fa6ad03d94a1).
+The seven [immutable receipts and reader pins](../tool/medieval_digiliblt_round1_published.json)
+cover all 375 registered records: 349 approved, 19 exact source handles already
+represented by Textor, 7 holds. The approved files contain 5,291,947 counted
+word tokens (not a gold linguistic tokenization), 52,374,610 original XML
+bytes and 15,927,564 compressed bytes; 348 carry CC BY-NC-SA 3.0 Italy and one
+CC BY-NC-SA 2.5 Italy. 349 distinct source IDs and SHA-256 values were checked.
+The research collection now contains 542 works (193 existing plus 349 direct
+originals), while the permissive store collection remains 13. The larger
+generated collection is split into two deferred Dart shards; the catalogue
+audit preserves the fallback revision for the old unpinned LDLT witnesses.
+
+The remaining seven are not network failures: the five filename/header ID
+mismatches are OPEN-666 (`dlt000154` / `dlt000554`), OPEN-943 (`dlt000570` /
+`dlt000024`), OPEN-831 (`dlt000640` / `DLT000426`), OPEN-834 (`dlt000654` /
+`DLT000416`), OPEN-902 (`dlt000514` / `dlt000000`). OPEN-755 and OPEN-920
+lack the required reading-only and double-proofreading declaration in the
+original XML. These require explicit provider correction or separately
+corroborated edition evidence, not relaxed gates. Nothing from these seven
+is offered as a verified digilibLT original.
+
+Independent read-back of all 349 gzip payloads from the immutable revision
+confirmed compressed and uncompressed SHA-256, byte sizes, the repository MD5
+and per-file TEI headers, seven receipt hashes, exact variant catalogue rows
+and manifest authority references. 320 also matched separately retrieved
+original XML byte for byte; the remaining 29 were verified against the
+repository checksum, source SHA-256 and exact header evidence. A local Dart
+reader smoke test built and reopened a nonempty pack from every one of the
+349 exact licensed files (**5,281,494 reader tokens**, 0 failures, 0 missing).
+The focused Dart distribution-tier test and 42 targeted Python tests
+(digilibLT, licence tiers, Textor, comparisons and catalogue audit) passed.

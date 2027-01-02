@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -7,9 +8,13 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CorpusText,
+        Work,
+        commentariesFor,
         noteSourceOf,
         collections,
         corpusTexts,
+        datasetEtextCollection,
+        datasetReaderWorks,
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
@@ -21,39 +26,93 @@ import 'package:folio_import/folio_import.dart'
         worksOf,
         worksWith,
         translatorOfPack,
-        volumeContents;
+        volumeContents,
+        landmarkQuranCodicesFor,
+        parseQuranManuscriptUri,
+        quranEditionRegistry,
+        quranLocalPresets,
+        crossTraditionCorpusRegistry,
+        parseBiblindexCsv,
+        parseCorpusCoranicumTukTei,
+        parseSefariaLinks;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
+import 'cancel.dart';
+import 'commentary_map_store.dart';
+import 'script_runner.dart' show FolioScriptSession;
+import 'sidecar_manager.dart';
+import 'standoff_alignment_remote.dart';
+import 'standoff_alignment_store.dart';
+import 'statistics_receipt.dart';
+import 'study_job_store.dart';
+import 'version.dart';
 import 'columns.dart';
 import 'compact_lexical_assets.dart';
+import 'corpus_doc.dart';
 import 'corrections.dart';
+import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
+import 'lexical_structure.dart';
 import 'meanings.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
-import 'mcp.dart' show currentCancellationToken, isRequestCancelled, reportProgress;
+import 'mcp.dart'
+    show
+        currentCancellationToken,
+        isMcpPrivateHistoryAllowed,
+        isMcpRequest,
+        isMcpStoreMode,
+        isRequestCancelled,
+        reportProgress;
 import 'meaning.dart';
 import 'models.dart';
+import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
+import 'research_semantic.dart';
+import 'services.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
+import 'commands/arabic_paradigms.g.dart' deferred as arabic_paradigms_lib;
+import 'commands/wordnet_ili_data.dart' deferred as wordnet_ili_lib;
 
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
+part 'commands/research.dart';
+part 'commands/research_checks.dart';
+part 'commands/research_methods.dart';
+part 'commands/standoff_alignment_commands.dart';
+part 'commands/study_job_commands.dart';
 part 'commands/words.dart';
+part 'commands/arabic_inflection.dart';
+part 'commands/arabic_adverbs.dart';
+part 'commands/arabic_clauses.dart';
+part 'commands/arabic_demonstratives.dart';
+part 'commands/arabic_quantifiers.dart';
+part 'commands/classical_layer.dart';
+part 'commands/munqidh_review.dart';
+part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
+part 'commands/wordnet_links.dart';
 part 'commands/concordance.dart';
 part 'commands/browse.dart';
 part 'commands/editorial.dart';
 part 'commands/text_commands.dart';
 part 'commands/study_commands.dart';
 part 'commands/learning_commands.dart';
+part 'commands/dh_commands.dart';
+part 'commands/graph_commands.dart';
+part 'commands/philology_commands.dart';
+part 'commands/benchmark_commands.dart';
+part 'commands/reuse_budget_commands.dart';
+part 'commands/commentary_map_commands.dart';
+part 'commands/quran_commands.dart';
+part 'commands/intertext_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -178,11 +237,35 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
+/// Commands invoked directly by the interactive reader UI. Keeping this list
+/// separate from [commands] lets web builds tree-shake CLI-only and DH
+/// workbench commands into deferred chunks.
+final List<Command> readerCommands = [
+  _defineCommand,
+  _lexiconSearchCommand,
+  _lexiconSensesCommand,
+  _notesCommand,
+  _quoteCommand,
+  _manuscriptsCommand,
+  _woerterbuchCommand,
+];
+
 final List<Command> commands = [
   ..._textCommands,
+  standoffAlignmentCommand,
+  researchCommand,
+  studyJobCommand,
   ..._studyCommands,
   ..._inspectionCommands,
   ..._learningCommands,
+  ..._dhCommands,
+  ..._graphCommands,
+  ..._philologyCommands,
+  ..._benchmarkCommands,
+  ..._reuseBudgetCommands,
+  ..._commentaryMapCommands,
+  ..._quranCommands,
+  ..._intertextCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "discovery_sha256": "9977706895599fe24bb45875b71316851c433683f229045c9a6a4f076f5a9052",
+  "export_index_sha256": "4a46e8332ddf15b3ba86c93f5602d13488df425aac8b4be47e2ce3292f4daeff",
+  "hf_revision": "814be38be344f3dd50b5c589ea5f90740e915a71",
+  "github_revision": "8d572a9c2337094a635b951d0ab59f8cd53e9f06",
+  "discovery_targets": 3697,
+  "matched_titles": 3670,
+  "source_version_records": 6915,
+  "category_counts": {
+    "Chasidut": {
+      "unreconciled": 141,
+      "exact HF catalog": 44,
+      "direct reader only": 4,
+      "held": 1
+    },
+    "Halakhah": {
+      "unreconciled": 978,
+      "exact HF catalog": 12,
+      "direct reader only": 657,
+      "held": 3
+    },
+    "Jewish Thought": {
+      "exact HF catalog": 38,
+      "unreconciled": 76,
+      "held": 3
+    },
+    "Kabbalah": {
+      "unreconciled": 84,
+      "exact HF catalog": 22,
+      "held": 1,
+      "direct reader only": 3
+    },
+    "Liturgy": {
+      "unreconciled": 71,
+      "exact HF catalog": 1,
+      "direct reader only": 3
+    },
+    "Midrash": {
+      "unreconciled": 74,
+      "direct reader only": 23,
+      "exact HF catalog": 20
+    },
+    "Mishnah": {
+      "unreconciled": 865,
+      "direct reader only": 670,
+      "exact HF catalog": 182
+    },
+    "Musar": {
+      "unreconciled": 58,
+      "exact HF catalog": 36,
+      "held": 1,
+      "direct reader only": 2
+    },
+    "Reference": {
+      "exact HF catalog": 4,
+      "unreconciled": 5
+    },
+    "Responsa": {
+      "unreconciled": 112,
+      "exact HF catalog": 44,
+      "direct reader only": 7
+    },
+    "Second Temple": {
+      "unreconciled": 13,
+      "exact HF catalog": 3
+    },
+    "Talmud": {
+      "exact HF catalog": 5,
+      "unreconciled": 722,
+      "direct reader only": 760
+    },
+    "Tanakh": {
+      "unreconciled": 679,
+      "exact HF catalog": 37,
+      "direct reader only": 205
+    },
+    "Tosefta": {
+      "unreconciled": 213,
+      "exact HF catalog": 33
+    }
+  },
+  "totals": {
+    "unreconciled": 4091,
+    "exact HF catalog": 481,
+    "direct reader only": 2334,
+    "held": 9
+  },
+  "distinct_titles_with_active_exact_path": 2620,
+  "distinct_titles_without_active_exact_path": 1050,
+  "note": "Exact source-path classification, not a title completeness or licence proof. A mirrored path is not necessarily a reader offer. Held paths take precedence; direct reader count verifies generated feed inclusion. Unreconciled versions may be duplicates, unknown-rights, unavailable, or accessible through a different witness."
+}

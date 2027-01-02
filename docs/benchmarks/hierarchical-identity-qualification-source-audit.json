@@ -1,0 +1,105 @@
+{
+  "split": "qualification",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "doi": "10.5281/zenodo.21065898",
+  "licence": "CC-BY-SA-4.0",
+  "witnesses": {
+    "alcorpus-aris-anim2": {
+      "ar": {
+        "id": "alcorpus-aris-anim2.ar",
+        "sha256": "2c465133f5712b71c68005baa8327892ffa4d4424b0f9446a5b0508b08115c85",
+        "bytes": 545409,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, The Arabic Version of Aristotle\u2019s Parts of Animals: Book XI\u2013XIV of the Kit\u0101b al-\u1e24ayaw\u0101n, ed. Remke Kruk (Amsterdam/Oxford, 1979).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; transcribed by: Azzam Hasan",
+        "author": "Aristotle",
+        "totalWords": 39927,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-aris-anim2.la",
+        "sha256": "d312fdc538b9df8c54a03621d6b744255764d04a323a20f2c12e308048b13c2d",
+        "bytes": 418717,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, De animalibus: Michael Scot\u2019s Arabic\u2013Latin Translation, Part Two, Books XI\u2013XIV: Parts of Animals, ed. Aafke M. I. van Oppenraaij (Leiden/Boston/Cologne, 1998).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; translated by: Michael Scot; transcribed by: Anna Plate",
+        "author": "Aristotle",
+        "totalWords": 37462,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-aris-anim3": {
+      "ar": {
+        "id": "alcorpus-aris-anim3.ar",
+        "sha256": "3fbc81fdb95113220fd5c7b51f4c137be04ceda92e7214ff03278efd8b4b492b",
+        "bytes": 604006,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, Generation of Animals: The Arabic Translation Commonly Ascribed to Ya\u1e25y\u0101 ibn al-Bi\u1e6dr\u012bq, ed. Jan Brugman and Hendrik J. Drossaart Lulofs (Leiden, 1971).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; transcribed by: Samer Alsaj; and: Azzam Hasan",
+        "author": "Aristotle",
+        "totalWords": 50367,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-aris-anim3.la",
+        "sha256": "061fd5ed75c05ccac4a159c11b9694e699a7a75457544814582f6ac44dfd3056",
+        "bytes": 631482,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, De animalibus: Michael Scot\u2019s Arabic\u2013Latin Translation, Part Three, Books XV\u2013XIX: Generation of Animals, ed. Aafke M. I. van Oppenraaij (Leiden/New York/Cologne, 1992).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; translated by: Michael Scot; transcribed by: Anna Plate",
+        "author": "Aristotle",
+        "totalWords": 46871,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-aris-anpost": {
+      "ar": {
+        "id": "alcorpus-aris-anpost.ar",
+        "sha256": "55f4df98d1cf27e1ec921b7e5d4c137a5e332df08bd04db0f1ee9ed4bec7f7b0",
+        "bytes": 313749,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, Kit\u0101b al-Burh\u0101n, in: Id., Man\u1e6diq Aris\u1e6d\u016b, ed. \u02bfAbdurra\u1e25m\u0101n Badaw\u012b, vol. 2 (Beirut, 1980), pp. 329\u2013485.; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; transcribed by: Husam Al Dakak",
+        "author": "Aristotle",
+        "totalWords": 27232,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-aris-anpost.la",
+        "sha256": "5c93e76bca9568e109665bf53ce4369ed608967c663049cac94d1ca4bab00043",
+        "bytes": 249174,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, Aristoteles latinus IV 1\u20134, Analytica posteriora, ed. Lorenzo Minio-Paluello and Bernard G. Dod (Bruges/Paris, 1968).; translated by: Gerard of Cremona, Gerardus Cremonensis; transcribed by: Sophia Corell",
+        "author": "Aristotle",
+        "totalWords": 31890,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    },
+    "alcorpus-albu-abbr": {
+      "ar": {
+        "id": "alcorpus-albu-abbr.ar",
+        "sha256": "c1717306501e38bd2ea52505116f1d81db60f4644eda09605bb20eeb5cb2989d",
+        "bytes": 88827,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), The Abbreviation of the Introduction to Astrology: Together with the Medieval Latin Translation of Adelard of Bath, ed. Charles Burnett, Keiji Yamamoto and Michio Yano (Leiden/New York/Cologne, 1994).; MS London, BL, Oriental and India Office Collections, Add. 7490, ff. 119v\u2013130r.; transcribed by: Kaddour Alkassem; and: Azzam Hasan",
+        "author": "Ab\u016b Ma\u02bf\u0161ar",
+        "totalWords": 6185,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      },
+      "la": {
+        "id": "alcorpus-albu-abbr.la",
+        "sha256": "0fed47b405bd7e36b24b247183a7b4ecb5bff414fd47cdbd3951c6be877d3c42",
+        "bytes": 77411,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), The Abbreviation of the Introduction to Astrology: Together with the Medieval Latin Translation of Adelard of Bath, ed. Charles Burnett, Keiji Yamamoto and Michio Yano (Leiden/New York/Cologne, 1994).; MS London, BL, Sloane 2030, ff. 83r\u201387r.; translated by: Adelard of Bath; transcribed by: Anna Plate",
+        "author": "Ab\u016b Ma\u02bf\u0161ar",
+        "totalWords": 6936,
+        "coveredWordPositions": 1920,
+        "encodedWindows": 72
+      }
+    }
+  },
+  "manifestSha256": "061669ecb90e2a59cb7c34c20531cf5b54a1d7ec6ac1bfc9cb8e41f6b30c12f9",
+  "unitsSha256": "1ddb5675b13b8f4eb2053d60068397818b4076cefe3c9d1de92b672dad9c7221",
+  "strata": 24,
+  "windowWords": 32,
+  "strideWords": 24,
+  "windowsPerStratum": 3,
+  "uniqueWindows": 576,
+  "referenceType": "Witness-group identity, not passage overlap or exhaustive null gold."
+}

@@ -1,0 +1,38 @@
+name: Publish additional CroALa e-texts
+on:
+  push:
+    branches: [corpus/croala-extra-20261230]
+    paths:
+      - .github/workflows/scholarly-croala-extra-publish.yml
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/corpus/croala-extra-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tool -p 'test_scholarly_etext*.py'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Acquire reviewed files, publish atomically and verify immutable read-back
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_scholarly_etexts.py --batch croala-extra --publish --integrate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: croala-extra-verified-receipt
+          path: |
+            tool/scholarly_etext_croala-extra_published.json
+            tool/scholarly_etext_croala-extra_receipt.json
+          if-no-files-found: error
+          retention-days: 7

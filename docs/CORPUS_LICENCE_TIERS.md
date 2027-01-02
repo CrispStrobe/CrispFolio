@@ -1,63 +1,26 @@
-# Corpus licence tiers
+# Corpus Licence Tiers & Rights
 
-- **A**: public domain, CC0, permissive attribution/software licences (MIT, BSD,
-  Apache, MPL), or a separately reviewed equivalent; App Store eligible subject
-  to attribution and packaging requirements.
-- **B**: optional separately downloadable open texts including GPL, LGPL, AGPL,
-  CC BY-SA, CC BY-NC and CC BY-NC-SA, ODbL. Not App Store eligible, not a blanket
-  permission for commercial use or model training. Preserve each edition's
-  licence, notices and corresponding source; keep independent variants separate.
-- **Excluded**: ND, research-only, unverified/custom terms unless separately
-  cleared. Do not remove private texts imported by a reader. Legacy HF rows
-  remain unchanged; classification snapshots report their status.
+CrispFolio separates downloadable texts, dictionaries, and models into strict licence tiers so you always know what terms apply before downloading or exporting a resource.
 
-The app's catalogue filter exposes A/B and download gating uses the same
-classification. Software dependencies and Store build licence gate are
-unchanged. No Tier B texts are bundled. Legacy restricted-verbatim Quran
-entries are excluded from the downloadable corpus in the new policy.
-The HF publisher generates a per-variant classification index at
-`audit/licence-tiers-<digest>.jsonl` in the same leased commit as new payloads;
-the original manifest licence stays authoritative. This is a snapshot, not
-a grant, and later independent publications may require regeneration.
+---
 
-## AR-VOC: Tashkeela 0.3 pilot
+## 1. The Three Tiers
 
-Original upstream ZIP downloaded from SourceForge, SHA-256
-`bfa2353cabaf4f1e8962f411201e4a4f936a70fa4981758d8994b35d7cf37b33`.
-Its AUTHORS, COPYING (GPL version 2), readme and citation are mirrored with
-the selected verbatim source files and reading CSVs. The data paper is
-Zerrouki and Balla (2017), doi:10.1016/j.dib.2017.01.011. Corpus documentation
-declares manual vocalization, but a header scan found 69 of 97 classical
-files say vocalization and pagination were done automatically. Those files
-are **not** admitted to this first batch, nor modern sources or files with
-uncleared modern edition material. Retain the publisher's licence and
-attribution; no independent guarantee of the underlying Shamela editions
-or the correctness/origin of every mark.
+| Tier | Covered Licences | Availability | Notes |
+|---|---|---|---|
+| **Tier A (Store-Safe)** | Public Domain, CC0, permissive attribution licences (`CC BY`, `MIT`, `BSD`, `Apache-2.0`, `MPL-2.0`), or separately cleared equivalents | Available in **all** builds, including App Store builds | Requires preserving attribution and source notices |
+| **Tier B (Optional Open)** | Open share-alike, copyleft, or noncommercial licences (`CC BY-SA`, `CC BY-NC`, `CC BY-NC-SA`, `GPL`, `LGPL`, `AGPL`, `ODbL`) | Available in **full open builds** (web, desktop, CLI) only; never bundled in App Store builds | Never a blanket commercial or model-training grant; each edition keeps its own licence and notices |
+| **Excluded** | No-Derivatives (`ND`), research-only, commercial-only, or unresolved rights | Not redistributed in CrispFolio’s catalogue | You may still import your own local files privately with `folio import` |
 
-Nine selected source documents span the 10th–19th centuries:
-al-Ǧaṣṣāṣ, al-Āǧurrī, al-Ǧuwaynī, al-Suhaylī, Ibn Taymiyya, two works of
-Ibn Qayyim, al-Zaylaʿī, and al-Šawkānī. Several files are **excerpts**, not
-complete books. All are source-supplied, unverified, unassigned to training/
-test; no inferred marks or OCR. Preserve the exact original bytes alongside
-the derived reading CSV, with source-file hashes, segment references and
-full GPL notices. Verify HF readback before pinning new reader URLs.
+---
 
-Further investigation: Graeco-Arabic TEI CC BY-SA editions are now eligible
-for Tier B but were sparsely marked in the prior screening; do not describe
-them as fully vocalized. Revisit Arabic Wikisource edition-specific edits,
-OpenITI CC BY-NC-SA, Sunnah corpus CC BY-SA, and the 69 auto-labelled Tashkeela
-files separately; never use those files as gold vocalization by default.
+## 2. How CrispFolio Enforces Licences
 
-### HF publication verification (2026-12-26)
+- **Download & Store Gates:** The app catalogue exposes Tier A and Tier B filters explicitly. Store builds (`--dart-define=FOLIO_STORE_BUILD=true`) restrict both the catalogue and `.folio-layer` overlay imports strictly to Tier A resources.
+- **Stand-Off Overlay Isolation:** When you attach a `.folio-layer` annotation overlay (for example, a `CC-BY-SA-4.0` syntax module over a Public Domain base text), CrispFolio keeps the overlay in a separate file with its own licence and attribution and displays both licences on every query result.
+- **Private Local Imports:** Texts you import yourself (`folio import my_file.txt`) stay private on your device and are never uploaded or added to the public catalogue. Specify `--licence=<SPDX>` and `--attribution="..."` if you plan to export or share them.
+- **Checking an Edition’s Rights:**
+  - In the Reader App: open any book’s **Edition information** sheet.
+  - On the CLI: run `folio texts` (lists every installed edition’s SPDX licence), `folio usage <text>`, or `folio dossier --text=<text>`.
 
-Immutable HF revision `7413552d3bfec3a2a940a20c8076929b42942eaf`:
-nine reading CSVs, nine original source files, four GPL notice/provenance
-files, audit `arabic-vocalized-794877189babd5a5.json`, tier snapshot
-`licence-tiers-d4e16efcc703404b.jsonl`, manifest and both source/variant
-catalogs were independently downloaded and checked (27 files). The nine
-variants are explicitly Tier B and not store eligible. Reader entries pin
-both the immutable revision and CSV SHA-256.
-
-### Second Tashkeela batch (2026-12-28)
-
-[Six further classical source witnesses](ARABIC_TASHKEELA_2.md) add 1,405,222 words. The archive and source hashes, local conversion and HF byte readback passed. Reader URLs pin HF revision `d8a3617712e58f884c149fa19067125a92e490b5`. Tier B restrictions remain unchanged.
+For per-edition provenance, original source URLs, and rights audits, see [SOURCES.md](SOURCES.md), [LEXICON_SOURCES.md](LEXICON_SOURCES.md), and [HISTORY.md](HISTORY.md).

@@ -8,20 +8,29 @@ import 'common.dart';
 
 /// Shows full technical identifiers (model ID, basis, SHA-256, source URI,
 /// licence) for a [LocalModel] behind an `(i)` button.
-Future<void> showModelAbout(BuildContext context, LocalModel model, {String? details}) =>
-    showModelMetadata(
-      context,
-      title: trMessage(model.title),
-      details: details,
-      fields: [
-        (tr('Identifier'), model.id),
-        (tr('Size'), '${model.megabytes} MB'),
-        (tr('Licence'), model.licence),
-        (tr('Credit'), model.credit),
-        if (model.sha256 case final sha? when sha.isNotEmpty) ('SHA-256', sha),
-      ],
-      links: [(tr('Source'), model.address)],
-    );
+Future<void> showModelAbout(
+  BuildContext context,
+  LocalModel model, {
+  String? details,
+  String? evaluationLink,
+  VoidCallback? onRemove,
+}) => showModelMetadata(
+  context,
+  title: trMessage(model.title),
+  details: details,
+  onRemove: onRemove,
+  fields: [
+    (tr('Identifier'), model.id),
+    (tr('Size'), '${model.megabytes} MB'),
+    (tr('Licence'), model.licence),
+    (tr('Credit'), model.credit),
+    if (model.sha256 case final sha? when sha.isNotEmpty) ('SHA-256', sha),
+  ],
+  links: [
+    (tr('Source'), model.address),
+    if (evaluationLink != null) (tr('Evaluation report'), evaluationLink),
+  ],
+);
 
 Future<void> showModelMetadata(
   BuildContext context, {
@@ -29,6 +38,7 @@ Future<void> showModelMetadata(
   required List<(String, String)> fields,
   required List<(String, String)> links,
   String? details,
+  VoidCallback? onRemove,
 }) => showDialog<void>(
   context: context,
   builder: (context) {
@@ -62,7 +72,17 @@ Future<void> showModelMetadata(
           ),
         ),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      actions: [
+        if (onRemove != null)
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              onRemove();
+            },
+            child: Text(tr('Remove')),
+          ),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+      ],
     );
   },
 );

@@ -16,6 +16,7 @@ import os
 import sys
 import time
 import urllib.request
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAPSHOT = os.path.join(ROOT, "tool", "early_modern_works.json")
@@ -142,35 +143,108 @@ def make_snapshot() -> dict:
     }
 
 
+BATCH_DIR = os.path.join(ROOT, "tool", "early_modern_eebo_batches")
+
+
+def batch_work(entry: dict) -> dict:
+    tcp = str(entry["tcp"])
+    low = tcp.lower()
+    return {
+        "id": f"eebo-{low}",
+        "author_id": entry["author_id"],
+        "author": entry["author"],
+        "work_id": entry["work_id"],
+        "title": entry["title"],
+        "language": "en",
+        "source_id": "eebo-tcp",
+        "variant_id": f"en-eebo-{low}",
+        "source_title": f"EEBO-TCP transcription {tcp} ({entry['tradition']}; {entry['subject']})",
+        "edition_title": f"Early English Books Online – Text Creation Partnership (EEBO-TCP) transcription, {tcp}",
+        "translator": "",
+        "translator_dates": "",
+        "year": entry["year"],
+        "source_kind": "eebo_tcp",
+        "source_page": f"https://github.com/textcreationpartnership/{tcp}",
+        "source_url": entry["source_url"],
+        "mirror_path": (
+            f"authors/{entry['author_id']}/works/{entry['work_id']}/"
+            f"eebo-tcp/en-{low}.xml"
+        ),
+        "licence": entry["licence"],
+        "credit": (
+            f"Text Creation Partnership, EEBO-TCP {tcp}, "
+            f"https://github.com/textcreationpartnership/{tcp} (CC0 1.0)"
+        ),
+        "rights_basis": (
+            f"The underlying early modern work was first published in {entry['year']}; "
+            "its author died before 1700, so it is public domain in the US and EU/UK. "
+            "The EEBO-TCP keyboarded and encoded transcription declares CC0 1.0 in its "
+            "TEI header; original page images are not mirrored."
+        ),
+        "quality": (
+            "TEI P5 XML (EEBO-TCP keyboarded transcription; old spelling and transcription "
+            "errors possible; original page images not mirrored)"
+        ),
+        "notes": (
+            "Raw EEBO-TCP TEI P5 XML mirrored verbatim, including header and CC0 declaration. "
+            "Discovered via the Christian Open Library catalogue; fetched from the original "
+            "Text Creation Partnership repository. Tradition: "
+            f"{entry['tradition']}; subject: {entry['subject']}."
+        ),
+        "bytes": int(entry["bytes"]),
+        "sha256": entry["sha256"],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", default=os.path.join(ROOT, "build", "hf-crispfolio-sources"))
-    ap.add_argument("--refresh-metadata", action="store_true")
     args = ap.parse_args()
-    snapshot = make_snapshot() if args.refresh_metadata or not os.path.exists(SNAPSHOT) else json.load(open(SNAPSHOT, encoding="utf-8"))
-    existing = {w["id"]: w for w in snapshot["works"]}
-    for w in make_snapshot()["works"]:
-        existing.setdefault(w["id"], w)
-    snapshot["works"] = [existing[w["id"]] for w in make_snapshot()["works"]]
-    for k in ("collection_id", "collection_title", "collection_description"):
-        snapshot[k] = make_snapshot()[k]
+    snapshot = json.load(open(SNAPSHOT, encoding="utf-8"))
+    existing = {w["id"] for w in snapshot["works"]}
+    if os.path.isdir(BATCH_DIR):
+        for path in sorted(Path(BATCH_DIR).glob("*.json")):
+            doc = json.load(open(path, encoding="utf-8"))
+            for entry in doc.get("entries", []):
+                row = batch_work(entry)
+                if row["id"] not in existing:
+                    snapshot["works"].append(row)
+                    existing.add(row["id"])
 
     os.makedirs(args.output, exist_ok=True)
     for w in snapshot["works"]:
-        raw = fetch(w["source_url"])
-        if b"Project Gutenberg" not in raw[:5000]:
-            raise RuntimeError(f"not a Project Gutenberg text: {w['id']}")
         dest = os.path.join(args.output, w["mirror_path"])
+        if os.path.exists(dest):
+            raw = open(dest, "rb").read()
+            if (not w.get("bytes") or len(raw) == w["bytes"]) and (
+                not w.get("sha256") or sha256_bytes(raw) == w["sha256"]
+            ):
+                continue
+        raw = fetch(w["source_url"])
+        if w.get("source_kind") == "eebo_tcp":
+            low = raw[:20000].lower()
+            if b"<TEI" not in raw[:5000] or not (
+                b"cc0 1.0" in low or b"creativecommons.org/publicdomain/zero/1.0" in low
+            ):
+                raise RuntimeError(f"EEBO-TCP file lacks CC0 TEI marker: {w['id']}")
+        elif b"Project Gutenberg" not in raw[:5000]:
+            raise RuntimeError(f"not a Project Gutenberg text: {w['id']}")
+        if w.get("bytes") and len(raw) != w["bytes"]:
+            raise RuntimeError(f"size differs from snapshot for {w['id']}")
+        digest = sha256_bytes(raw)
+        if w.get("sha256") and digest != w["sha256"]:
+            raise RuntimeError(f"sha256 differs from snapshot for {w['id']}")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "wb") as f:
             f.write(raw)
         w["bytes"] = len(raw)
-        w["sha256"] = sha256_bytes(raw)
+        w["sha256"] = digest
         print(f"{w['id']}: {len(raw)/1000:.0f} kB")
     with open(SNAPSHOT, "w", encoding="utf-8") as f:
         json.dump(snapshot, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"Mirrored {len(snapshot['works'])} early modern works, {sum(w['bytes'] for w in snapshot['works'])/1e6:.1f} MB")
+    print(f"Mirrored {len(snapshot['works'])} early modern works, "
+          f"{sum(w['bytes'] for w in snapshot['works'])/1e6:.1f} MB")
     return 0
 
 

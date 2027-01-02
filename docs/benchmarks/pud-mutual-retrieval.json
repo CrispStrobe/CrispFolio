@@ -1,0 +1,5780 @@
+{
+  "source": "Parallel Universal Dependencies (CoNLL 2017), modern news and Wikipedia, translation segment IDs",
+  "licence": "CC-BY-SA-3.0",
+  "split": "one sampled segment per document",
+  "inputBytes": 85292,
+  "inputSha256": "661d6c5f6bd9a90b3ec66f97ef808affadef39f96ea6d8e3e4d0c1ec3da3b0fb",
+  "inputs": [
+    {
+      "files": [
+        {
+          "bytes": 2401101,
+          "name": "ar_pud-ud-test.conllu",
+          "sha256": "befc6dd18b5b8803644ae8208e2e5f52c0957a36437627c05110914ec42281a3"
+        },
+        {
+          "bytes": 6022,
+          "name": "README.md",
+          "sha256": "f7cf6304cd0f2e829558ec04dbcdfd3ce8c60a2b5df2b3d2dc42143e6f42fa9c"
+        },
+        {
+          "bytes": 19556,
+          "name": "LICENSE.txt",
+          "sha256": "b278eb53fe50b8bb7fa0d90fb8536c35fdcaa80f9d63812cb51db539555d2a89"
+        }
+      ],
+      "language": "ar",
+      "repository": "https://github.com/UniversalDependencies/UD_Arabic-PUD",
+      "revision": "c606299bc9eb8baa6c61c8dd3efc9a0fbf73aa87"
+    },
+    {
+      "files": [
+        {
+          "bytes": 1718019,
+          "name": "de_pud-ud-test.conllu",
+          "sha256": "ddb5869a9ea750fffcc1f8f4ce1fbddc4ab51d5c200443b7be066b984db43338"
+        },
+        {
+          "bytes": 5904,
+          "name": "README.md",
+          "sha256": "34f2708e3efb935e5cf37c74c82c0dda9c3a417ca3ead0ba612673a7de2a36d5"
+        },
+        {
+          "bytes": 19556,
+          "name": "LICENSE.txt",
+          "sha256": "b278eb53fe50b8bb7fa0d90fb8536c35fdcaa80f9d63812cb51db539555d2a89"
+        }
+      ],
+      "language": "de",
+      "repository": "https://github.com/UniversalDependencies/UD_German-PUD",
+      "revision": "d9c3dfb73758c7ee35f2a6184dee7a74acb7b714"
+    },
+    {
+      "files": [
+        {
+          "bytes": 1415384,
+          "name": "en_pud-ud-test.conllu",
+          "sha256": "befc5e901b58732f2308b1aac5cdd804d938362ab31c9fe400c61c28e8e155d8"
+        },
+        {
+          "bytes": 6986,
+          "name": "README.md",
+          "sha256": "9558eb70a6565a40e2ecf06d0f38c9f6117de0f0f8bc5021805bdce51ee0d67f"
+        },
+        {
+          "bytes": 19556,
+          "name": "LICENSE.txt",
+          "sha256": "b278eb53fe50b8bb7fa0d90fb8536c35fdcaa80f9d63812cb51db539555d2a89"
+        }
+      ],
+      "language": "en",
+      "repository": "https://github.com/UniversalDependencies/UD_English-PUD",
+      "revision": "a697bab43d4111073356de0df5802488bca3de7e"
+    }
+  ],
+  "developmentRows": 60,
+  "testRows": 120,
+  "model": "cstr/multilingual-e5-small-GGUF",
+  "revision": "178420da727e544c2689e89b6648b205ad176eda",
+  "modelBytes": 131624960,
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "modelLicence": "MIT",
+  "prompt": "query: ",
+  "uniqueTextsEncoded": 540,
+  "localVectorCacheSha256": "bfe94ab41fe562e3dde70e032e1f1e611d00a45f3ae6185b5e31b3cdfd2b136f",
+  "textsTruncatedAt256": 0,
+  "selection": "CSLS k=10 and reciprocal top-one; development-only 90% precision and 30-accepted minimum; highest coverage, then precision, stable ties; no reader default",
+  "results": [
+    {
+      "pair": "ar-de",
+      "results": [
+        {
+          "direction": "ar-de",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 1,
+            "precision": 0.008333333333333333,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.09159135262901165
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 47,
+                "correct": 47,
+                "precision": 1.0,
+                "coverage": 0.7833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 10,
+                "correct": 10,
+                "precision": 1.0,
+                "coverage": 0.16666666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 47,
+                "correct": 47,
+                "precision": 1.0,
+                "coverage": 0.7833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 10,
+                "correct": 10,
+                "precision": 1.0,
+                "coverage": 0.16666666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 37,
+                "correct": 37,
+                "precision": 1.0,
+                "coverage": 0.6166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "coverage": 0.03333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 37,
+                "correct": 37,
+                "precision": 1.0,
+                "coverage": 0.6166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "coverage": 0.03333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 117,
+                "precision": 0.975,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9841666666666666
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 115,
+                "correct": 115,
+                "precision": 1.0,
+                "coverage": 0.9583333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9841666666666666
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 119,
+                "correct": 119,
+                "precision": 1.0,
+                "coverage": 0.9916666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "cosine",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 60,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 117,
+              "precision": 0.975,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 0.9841666666666666
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 94,
+                  "precision": 0.7833333333333333,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.7886904761904762
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 92,
+                  "correct": 92,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7886904761904762
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 95,
+                  "correct": 95,
+                  "precision": 1.0,
+                  "coverage": 0.7916666666666666,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 94,
+              "precision": 0.7833333333333333,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.7886904761904762
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 56,
+                  "correct": 48,
+                  "precision": 0.8571428571428571,
+                  "coverage": 0.9333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 8,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 51,
+                  "correct": 47,
+                  "precision": 0.9215686274509803,
+                  "coverage": 0.85,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 45,
+                  "precision": 0.9574468085106383,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 40,
+                  "correct": 39,
+                  "precision": 0.975,
+                  "coverage": 0.6666666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 1,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 9,
+                  "correct": 9,
+                  "precision": 1.0,
+                  "coverage": 0.15,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 45,
+                  "correct": 45,
+                  "precision": 1.0,
+                  "coverage": 0.75,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 39,
+                  "correct": 39,
+                  "precision": 1.0,
+                  "coverage": 0.65,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 9,
+                  "correct": 9,
+                  "precision": 1.0,
+                  "coverage": 0.15,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 57,
+                  "correct": 48,
+                  "precision": 0.8421052631578947,
+                  "coverage": 0.95,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 9,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 56,
+                  "correct": 48,
+                  "precision": 0.8571428571428571,
+                  "coverage": 0.9333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 8,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 53,
+                  "correct": 48,
+                  "precision": 0.9056603773584906,
+                  "coverage": 0.8833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 5,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 47,
+                  "precision": 0.9791666666666666,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 1,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 31,
+                  "correct": 31,
+                  "precision": 1.0,
+                  "coverage": 0.5166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 2,
+                  "correct": 2,
+                  "precision": 1.0,
+                  "coverage": 0.03333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 31,
+                  "correct": 31,
+                  "precision": 1.0,
+                  "coverage": 0.5166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 2,
+                  "correct": 2,
+                  "precision": 1.0,
+                  "coverage": 0.03333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "csls",
+              "reciprocal": false,
+              "margin": 0.02,
+              "development": {
+                "queries": 60,
+                "accepted": 53,
+                "correct": 48,
+                "precision": 0.9056603773584906,
+                "coverage": 0.8833333333333333,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 5,
+                "meanReciprocalRank": 0.8
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 103,
+                "correct": 96,
+                "precision": 0.9320388349514563,
+                "coverage": 0.8583333333333333,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 7,
+                "meanReciprocalRank": 0.8
+              }
+            }
+          }
+        },
+        {
+          "direction": "de-ar",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 0,
+            "precision": 0.0,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.07259955864316478
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 59,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 15,
+                "correct": 15,
+                "precision": 1.0,
+                "coverage": 0.25,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 15,
+                "correct": 15,
+                "precision": 1.0,
+                "coverage": 0.25,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9875
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 40,
+                "correct": 40,
+                "precision": 1.0,
+                "coverage": 0.6666666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "coverage": 0.03333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 40,
+                "correct": 40,
+                "precision": 1.0,
+                "coverage": 0.6666666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "coverage": 0.03333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 118,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 115,
+                "correct": 115,
+                "precision": 1.0,
+                "coverage": 0.9583333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 119,
+                "precision": 0.9916666666666667,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9958333333333333
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 119,
+                "correct": 119,
+                "precision": 1.0,
+                "coverage": 0.9916666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9958333333333333
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "csls",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 60,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 119,
+              "precision": 0.9916666666666667,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 0.9958333333333333
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 94,
+                  "precision": 0.7833333333333333,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 92,
+                  "correct": 92,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 95,
+                  "precision": 0.7916666666666666,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.7958333333333333
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 95,
+                  "correct": 95,
+                  "precision": 1.0,
+                  "coverage": 0.7916666666666666,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7958333333333333
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 95,
+              "precision": 0.7916666666666666,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.7958333333333333
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 47,
+                  "precision": 0.7833333333333333,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 49,
+                  "correct": 47,
+                  "precision": 0.9591836734693877,
+                  "coverage": 0.8166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 47,
+                  "precision": 0.9791666666666666,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 1,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 45,
+                  "correct": 45,
+                  "precision": 1.0,
+                  "coverage": 0.75,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 12,
+                  "correct": 12,
+                  "precision": 1.0,
+                  "coverage": 0.2,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 45,
+                  "correct": 45,
+                  "precision": 1.0,
+                  "coverage": 0.75,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 12,
+                  "correct": 12,
+                  "precision": 1.0,
+                  "coverage": 0.2,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7916666666666666
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 53,
+                  "correct": 48,
+                  "precision": 0.9056603773584906,
+                  "coverage": 0.8833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 5,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 51,
+                  "correct": 48,
+                  "precision": 0.9411764705882353,
+                  "coverage": 0.85,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 3,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 35,
+                  "correct": 35,
+                  "precision": 1.0,
+                  "coverage": 0.5833333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 3,
+                  "correct": 3,
+                  "precision": 1.0,
+                  "coverage": 0.05,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 35,
+                  "correct": 35,
+                  "precision": 1.0,
+                  "coverage": 0.5833333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 3,
+                  "correct": 3,
+                  "precision": 1.0,
+                  "coverage": 0.05,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "csls",
+              "reciprocal": false,
+              "margin": 0.005,
+              "development": {
+                "queries": 60,
+                "accepted": 53,
+                "correct": 48,
+                "precision": 0.9056603773584906,
+                "coverage": 0.8833333333333333,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 5,
+                "meanReciprocalRank": 0.8
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 109,
+                "correct": 95,
+                "precision": 0.8715596330275229,
+                "coverage": 0.9083333333333333,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 14,
+                "meanReciprocalRank": 0.7958333333333333
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": "ar-en",
+      "results": [
+        {
+          "direction": "ar-en",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 2,
+            "precision": 0.016666666666666666,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.1037562107860665
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 58,
+                "precision": 0.9666666666666667,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 58,
+                "precision": 0.9830508474576272,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 57,
+                "precision": 0.9827586206896551,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 53,
+                "correct": 53,
+                "precision": 1.0,
+                "coverage": 0.8833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 25,
+                "correct": 25,
+                "precision": 1.0,
+                "coverage": 0.4166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "coverage": 0.06666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 56,
+                "correct": 56,
+                "precision": 1.0,
+                "coverage": 0.9333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 56,
+                "correct": 56,
+                "precision": 1.0,
+                "coverage": 0.9333333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 52,
+                "correct": 52,
+                "precision": 1.0,
+                "coverage": 0.8666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 25,
+                "correct": 25,
+                "precision": 1.0,
+                "coverage": 0.4166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "coverage": 0.06666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9805555555555555
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 59,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 50,
+                "correct": 50,
+                "precision": 1.0,
+                "coverage": 0.8333333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 11,
+                "correct": 11,
+                "precision": 1.0,
+                "coverage": 0.18333333333333332,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 50,
+                "correct": 50,
+                "precision": 1.0,
+                "coverage": 0.8333333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 11,
+                "correct": 11,
+                "precision": 1.0,
+                "coverage": 0.18333333333333332,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9916666666666667
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 118,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9870833333333333
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 117,
+                "correct": 117,
+                "precision": 1.0,
+                "coverage": 0.975,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9870833333333333
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "csls",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 59,
+              "precision": 0.9833333333333333,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 0.9916666666666667
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 120,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 95,
+                  "precision": 0.7916666666666666,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.79375
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 94,
+                  "correct": 94,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.79375
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 96,
+              "precision": 0.8,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.8
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 53,
+                  "correct": 48,
+                  "precision": 0.9056603773584906,
+                  "coverage": 0.8833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 5,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 50,
+                  "correct": 47,
+                  "precision": 0.94,
+                  "coverage": 0.8333333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 3,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 49,
+                  "correct": 47,
+                  "precision": 0.9591836734693877,
+                  "coverage": 0.8166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 43,
+                  "precision": 0.9772727272727273,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 1,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 22,
+                  "correct": 22,
+                  "precision": 1.0,
+                  "coverage": 0.36666666666666664,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 3,
+                  "correct": 3,
+                  "precision": 1.0,
+                  "coverage": 0.05,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 42,
+                  "correct": 42,
+                  "precision": 1.0,
+                  "coverage": 0.7,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 22,
+                  "correct": 22,
+                  "precision": 1.0,
+                  "coverage": 0.36666666666666664,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 3,
+                  "correct": 3,
+                  "precision": 1.0,
+                  "coverage": 0.05,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 54,
+                  "correct": 48,
+                  "precision": 0.8888888888888888,
+                  "coverage": 0.9,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 6,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 52,
+                  "correct": 48,
+                  "precision": 0.9230769230769231,
+                  "coverage": 0.8666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 52,
+                  "correct": 48,
+                  "precision": 0.9230769230769231,
+                  "coverage": 0.8666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 50,
+                  "correct": 48,
+                  "precision": 0.96,
+                  "coverage": 0.8333333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 40,
+                  "correct": 40,
+                  "precision": 1.0,
+                  "coverage": 0.6666666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 9,
+                  "correct": 9,
+                  "precision": 1.0,
+                  "coverage": 0.15,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 40,
+                  "correct": 40,
+                  "precision": 1.0,
+                  "coverage": 0.6666666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 9,
+                  "correct": 9,
+                  "precision": 1.0,
+                  "coverage": 0.15,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "cosine",
+              "reciprocal": false,
+              "margin": 0.005,
+              "development": {
+                "queries": 60,
+                "accepted": 53,
+                "correct": 48,
+                "precision": 0.9056603773584906,
+                "coverage": 0.8833333333333333,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 5,
+                "meanReciprocalRank": 0.8
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 108,
+                "correct": 94,
+                "precision": 0.8703703703703703,
+                "coverage": 0.9,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 14,
+                "meanReciprocalRank": 0.79375
+              }
+            }
+          }
+        },
+        {
+          "direction": "en-ar",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 1,
+            "precision": 0.008333333333333333,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.0921964506269461
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 59,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 59,
+                "precision": 0.9833333333333333,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 29,
+                "correct": 29,
+                "precision": 1.0,
+                "coverage": 0.48333333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 57,
+                "correct": 57,
+                "precision": 1.0,
+                "coverage": 0.95,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 29,
+                "correct": 29,
+                "precision": 1.0,
+                "coverage": 0.48333333333333334,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9866666666666667
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 7,
+                "correct": 7,
+                "precision": 1.0,
+                "coverage": 0.11666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 59,
+                "correct": 59,
+                "precision": 1.0,
+                "coverage": 0.9833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 58,
+                "correct": 58,
+                "precision": 1.0,
+                "coverage": 0.9666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 54,
+                "correct": 54,
+                "precision": 1.0,
+                "coverage": 0.9,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 7,
+                "correct": 7,
+                "precision": 1.0,
+                "coverage": 0.11666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 119,
+                "precision": 0.9916666666666667,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9927083333333333
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 117,
+                "correct": 117,
+                "precision": 1.0,
+                "coverage": 0.975,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 0.9927083333333333
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "csls",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 60,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 120,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 95,
+                  "precision": 0.7916666666666666,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.7928571428571428
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 94,
+                  "correct": 94,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7928571428571428
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 96,
+              "precision": 0.8,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.8
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 47,
+                  "precision": 0.7833333333333333,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 52,
+                  "correct": 47,
+                  "precision": 0.9038461538461539,
+                  "coverage": 0.8666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 47,
+                  "precision": 0.9791666666666666,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 1,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 27,
+                  "correct": 27,
+                  "precision": 1.0,
+                  "coverage": 0.45,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 27,
+                  "correct": 27,
+                  "precision": 1.0,
+                  "coverage": 0.45,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.7875
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 55,
+                  "correct": 48,
+                  "precision": 0.8727272727272727,
+                  "coverage": 0.9166666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 7,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 51,
+                  "correct": 48,
+                  "precision": 0.9411764705882353,
+                  "coverage": 0.85,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 3,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 7,
+                  "correct": 7,
+                  "precision": 1.0,
+                  "coverage": 0.11666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 47,
+                  "correct": 47,
+                  "precision": 1.0,
+                  "coverage": 0.7833333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 7,
+                  "correct": 7,
+                  "precision": 1.0,
+                  "coverage": 0.11666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "cosine",
+              "reciprocal": false,
+              "margin": 0.005,
+              "development": {
+                "queries": 60,
+                "accepted": 52,
+                "correct": 47,
+                "precision": 0.9038461538461539,
+                "coverage": 0.8666666666666667,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 4,
+                "meanReciprocalRank": 0.7875
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 105,
+                "correct": 95,
+                "precision": 0.9047619047619048,
+                "coverage": 0.875,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 10,
+                "meanReciprocalRank": 0.7928571428571428
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": "de-en",
+      "results": [
+        {
+          "direction": "de-en",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 1,
+            "precision": 0.008333333333333333,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.10904139610581019
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 37,
+                "correct": 37,
+                "precision": 1.0,
+                "coverage": 0.6166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 37,
+                "correct": 37,
+                "precision": 1.0,
+                "coverage": 0.6166666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 47,
+                "correct": 47,
+                "precision": 1.0,
+                "coverage": 0.7833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 47,
+                "correct": 47,
+                "precision": 1.0,
+                "coverage": 0.7833333333333333,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "cosine",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 60,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 120,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 96,
+              "precision": 0.8,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.8
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 57,
+                  "correct": 48,
+                  "precision": 0.8421052631578947,
+                  "coverage": 0.95,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 9,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 52,
+                  "correct": 48,
+                  "precision": 0.9230769230769231,
+                  "coverage": 0.8666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 50,
+                  "correct": 48,
+                  "precision": 0.96,
+                  "coverage": 0.8333333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 33,
+                  "correct": 33,
+                  "precision": 1.0,
+                  "coverage": 0.55,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 44,
+                  "correct": 44,
+                  "precision": 1.0,
+                  "coverage": 0.7333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 33,
+                  "correct": 33,
+                  "precision": 1.0,
+                  "coverage": 0.55,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 57,
+                  "correct": 48,
+                  "precision": 0.8421052631578947,
+                  "coverage": 0.95,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 9,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 54,
+                  "correct": 48,
+                  "precision": 0.8888888888888888,
+                  "coverage": 0.9,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 6,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 51,
+                  "correct": 48,
+                  "precision": 0.9411764705882353,
+                  "coverage": 0.85,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 3,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 40,
+                  "correct": 40,
+                  "precision": 1.0,
+                  "coverage": 0.6666666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 40,
+                  "correct": 40,
+                  "precision": 1.0,
+                  "coverage": 0.6666666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "cosine",
+              "reciprocal": false,
+              "margin": 0.01,
+              "development": {
+                "queries": 60,
+                "accepted": 52,
+                "correct": 48,
+                "precision": 0.9230769230769231,
+                "coverage": 0.8666666666666667,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 4,
+                "meanReciprocalRank": 0.8
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 104,
+                "correct": 96,
+                "precision": 0.9230769230769231,
+                "coverage": 0.8666666666666667,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 8,
+                "meanReciprocalRank": 0.8
+              }
+            }
+          }
+        },
+        {
+          "direction": "en-de",
+          "testLengthOnly": {
+            "queries": 120,
+            "accepted": 120,
+            "correct": 2,
+            "precision": 0.016666666666666666,
+            "coverage": 1.0,
+            "meanReciprocalRank": 0.12111422626500204
+          },
+          "developmentModes": {
+            "cosine": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 34,
+                "correct": 34,
+                "precision": 1.0,
+                "coverage": 0.5666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 55,
+                "correct": 55,
+                "precision": 1.0,
+                "coverage": 0.9166666666666666,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 34,
+                "correct": 34,
+                "precision": 1.0,
+                "coverage": 0.5666666666666667,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 0,
+                "correct": 0,
+                "precision": 0.0,
+                "coverage": 0.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ],
+            "csls": [
+              {
+                "reciprocal": false,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": false,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 51,
+                "correct": 51,
+                "precision": 1.0,
+                "coverage": 0.85,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.0,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.005,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.01,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.02,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.04,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.08,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.12,
+                "queries": 60,
+                "accepted": 60,
+                "correct": 60,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              {
+                "reciprocal": true,
+                "margin": 0.2,
+                "queries": 60,
+                "accepted": 51,
+                "correct": 51,
+                "precision": 1.0,
+                "coverage": 0.85,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            ]
+          },
+          "testModes": {
+            "cosine": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            },
+            "csls": {
+              "all": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              },
+              "mutual": {
+                "queries": 120,
+                "accepted": 120,
+                "correct": 120,
+                "precision": 1.0,
+                "coverage": 1.0,
+                "unmatchedQueries": 0,
+                "unmatchedAccepted": 0,
+                "meanReciprocalRank": 1.0
+              }
+            }
+          },
+          "devSelectedGate": {
+            "mode": "cosine",
+            "reciprocal": false,
+            "margin": 0.0,
+            "development": {
+              "queries": 60,
+              "accepted": 60,
+              "correct": 60,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            },
+            "test": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 120,
+              "precision": 1.0,
+              "coverage": 1.0,
+              "unmatchedQueries": 0,
+              "unmatchedAccepted": 0,
+              "meanReciprocalRank": 1.0
+            }
+          },
+          "omittedCandidateDiagnostic": {
+            "rule": "every fifth unique destination removed; same queries retained",
+            "testModes": {
+              "cosine": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              },
+              "csls": {
+                "all": {
+                  "queries": 120,
+                  "accepted": 120,
+                  "correct": 96,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 24,
+                  "meanReciprocalRank": 0.8
+                },
+                "mutual": {
+                  "queries": 120,
+                  "accepted": 96,
+                  "correct": 96,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 24,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              }
+            },
+            "closedSetGateOnOmissions": {
+              "queries": 120,
+              "accepted": 120,
+              "correct": 96,
+              "precision": 0.8,
+              "coverage": 1.0,
+              "unmatchedQueries": 24,
+              "unmatchedAccepted": 24,
+              "meanReciprocalRank": 0.8
+            },
+            "developmentModes": {
+              "cosine": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 58,
+                  "correct": 48,
+                  "precision": 0.8275862068965517,
+                  "coverage": 0.9666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 10,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 55,
+                  "correct": 48,
+                  "precision": 0.8727272727272727,
+                  "coverage": 0.9166666666666666,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 7,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 50,
+                  "correct": 48,
+                  "precision": 0.96,
+                  "coverage": 0.8333333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 28,
+                  "correct": 28,
+                  "precision": 1.0,
+                  "coverage": 0.4666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 46,
+                  "correct": 46,
+                  "precision": 1.0,
+                  "coverage": 0.7666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 28,
+                  "correct": 28,
+                  "precision": 1.0,
+                  "coverage": 0.4666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "coverage": 0.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ],
+              "csls": [
+                {
+                  "reciprocal": false,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 60,
+                  "correct": 48,
+                  "precision": 0.8,
+                  "coverage": 1.0,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 12,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 57,
+                  "correct": 48,
+                  "precision": 0.8421052631578947,
+                  "coverage": 0.95,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 9,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 56,
+                  "correct": 48,
+                  "precision": 0.8571428571428571,
+                  "coverage": 0.9333333333333333,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 8,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 52,
+                  "correct": 48,
+                  "precision": 0.9230769230769231,
+                  "coverage": 0.8666666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 4,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 50,
+                  "correct": 48,
+                  "precision": 0.96,
+                  "coverage": 0.8333333333333334,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 2,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": false,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 43,
+                  "correct": 43,
+                  "precision": 1.0,
+                  "coverage": 0.7166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.0,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.005,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.01,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.02,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.04,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.08,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.12,
+                  "queries": 60,
+                  "accepted": 48,
+                  "correct": 48,
+                  "precision": 1.0,
+                  "coverage": 0.8,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                },
+                {
+                  "reciprocal": true,
+                  "margin": 0.2,
+                  "queries": 60,
+                  "accepted": 43,
+                  "correct": 43,
+                  "precision": 1.0,
+                  "coverage": 0.7166666666666667,
+                  "unmatchedQueries": 12,
+                  "unmatchedAccepted": 0,
+                  "meanReciprocalRank": 0.8
+                }
+              ]
+            },
+            "devSelectedGate": {
+              "mode": "csls",
+              "reciprocal": false,
+              "margin": 0.02,
+              "development": {
+                "queries": 60,
+                "accepted": 52,
+                "correct": 48,
+                "precision": 0.9230769230769231,
+                "coverage": 0.8666666666666667,
+                "unmatchedQueries": 12,
+                "unmatchedAccepted": 4,
+                "meanReciprocalRank": 0.8
+              },
+              "test": {
+                "queries": 120,
+                "accepted": 102,
+                "correct": 96,
+                "precision": 0.9411764705882353,
+                "coverage": 0.85,
+                "unmatchedQueries": 24,
+                "unmatchedAccepted": 6,
+                "meanReciprocalRank": 0.8
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "developmentReceiptSha256": "4d63a3ee1f78d5fd44d5d44f9ed9a63aa67c08f43a4d426b57fcc7585a7065bd",
+ "readerPromotion": false,
+ "rule": "Development-only original grid: lexical, >=2 distinct lexical matches and both gaps >= .015; previous qualification is replay only.",
+ "schema": "ari06-cited-semantic-transfer-v1",
+ "selected": {
+  "cosine": 0.68,
+  "family": "lexical",
+  "gap": 0.015,
+  "lexCount": 2,
+  "rankGap": 0.015,
+  "unionGain": 0.0
+ },
+ "stage": "guard",
+ "summary": {
+  "baselineCorrect": 109,
+  "baselineWrong": 24,
+  "correct": 111,
+  "gainedCorrect": 2,
+  "gold": 210,
+  "lostCorrect": 0,
+  "newWrong": 0,
+  "wrong": 24
+ }
+}

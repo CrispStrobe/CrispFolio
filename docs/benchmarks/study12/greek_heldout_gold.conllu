@@ -1,0 +1,34 @@
+# sent_id = grc-gold-1
+1	Ἡ	ὁ	DET	_	Case=Nom|Number=Sing	2	det	_	_
+2	σοφία	σοφία	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+3	λόγον	λόγος	NOUN	_	Case=Acc|Number=Sing	4	obj	_	_
+4	τρέφει	τρέφω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = grc-gold-2
+1	Ἀγαθὸς	ἀγαθός	ADJ	_	Case=Nom|Number=Sing	2	amod	_	_
+2	ἀνὴρ	ἀνήρ	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+3	ἀλήθειαν	ἀλήθεια	NOUN	_	Case=Acc|Number=Sing	4	obj	_	_
+4	ζητεῖ	ζητέω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = grc-gold-3
+1	Ὁ	ὁ	DET	_	Case=Nom|Number=Sing	2	det	_	_
+2	λόγος	λόγος	NOUN	_	Case=Nom|Number=Sing	5	nsubj	_	_
+3	ἐν	ἐν	ADP	_	_	4	case	_	_
+4	ψυχῇ	ψυχή	NOUN	_	Case=Dat|Number=Sing	5	obl	_	_
+5	μένει	μένω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = grc-gold-4
+1	Ψυχὴ	ψυχή	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	σοφίαν	σοφία	NOUN	_	Case=Acc|Number=Sing	3	obj	_	_
+3	φιλεῖ	φιλέω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = grc-gold-5
+1	Δίκαιος	δίκαιος	ADJ	_	Case=Nom|Number=Sing	2	amod	_	_
+2	νόμος	νόμος	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+3	βίον	βίος	NOUN	_	Case=Acc|Number=Sing	4	obj	_	_
+4	κοσμεῖ	κοσμέω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_

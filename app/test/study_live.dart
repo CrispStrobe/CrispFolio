@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/words/words.dart' show ShownInfo;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -154,7 +155,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(excerpt, findsNothing);
     expect(source, findsOneWidget);
@@ -189,7 +190,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/quran/2.255');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Compare'));
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
     final translated = translation.passageText(translation.find('2.255').single);
     expect(find.text(translated), findsOneWidget);
@@ -212,7 +213,7 @@ void main() {
     expect(document, contains(translated));
     expect(document, contains(translation.info.attribution));
     expect(document, contains(arabic.info.attribution));
-    expect(find.textContaining('Inspect words in'), findsWidgets);
+    expect(find.byTooltip('Inspect words in ${translation.info.shownTitle}'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
   testWidgets('full Bible pack opens at the requested verse and studies it', (tester) async {
@@ -225,7 +226,7 @@ void main() {
     await tester.pumpAndSettle();
     final detail = tester.widget<DetailView>(find.byType(DetailView)).detail;
     expect(detail.pack.refs[detail.passage], 'JHN.3.16');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Words'));
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     expect(find.text('Word by word'), findsNothing);
     expect(tester.takeException(), isNull);

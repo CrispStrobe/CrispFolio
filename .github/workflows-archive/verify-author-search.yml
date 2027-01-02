@@ -1,0 +1,42 @@
+name: Verify author search consistency and cold/warm timing
+on:
+  push:
+    branches: [codex/consistent-author-search-20270101]
+    paths:
+      - 'app/lib/pages/collections_page.dart'
+      - 'app/test/collections_test.dart'
+      - 'packages/folio_import/lib/src/collections.dart'
+      - 'packages/folio_import/test/work_corpus_test.dart'
+      - 'tool/benchmark_dataset_search.dart'
+      - '.github/workflows/verify-author-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: |
+          dart format packages/folio_import/lib/src/collections.dart packages/folio_import/test/work_corpus_test.dart app/lib/pages/collections_page.dart app/test/collections_test.dart tool/benchmark_dataset_search.dart
+          git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/work_corpus_test.dart app/lib/pages/collections_page.dart app/test/collections_test.dart tool/benchmark_dataset_search.dart
+          dart test packages/folio_import/test/work_corpus_test.dart --name 'Islamicate authorities'
+      - name: App alias parity
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter test --no-pub test/collections_test.dart --name 'reviewed author'
+      - name: Current-index cold and warm benchmark
+        run: |
+          python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
+          cat index-check/dataset-index/summary.json
+          dart run tool/benchmark_dataset_search.dart index-check/assets/reader-index.tsv.gz

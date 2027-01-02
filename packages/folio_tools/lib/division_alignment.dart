@@ -8,9 +8,14 @@ import 'package:folio_core/folio_core.dart';
 typedef Division = ({int a, int b, int c, int d});
 typedef Plan = ({List<Division> blocks, double distance, String method});
 
-/// All intervals are half-open. Prefer the printed order unless a single
+/// All intervals are half-open. Prefer the printed order unless a
 /// relocation has a clear advantage. Limit the search on large inputs.
-Plan? divisionPlan(List<int> source, List<int> target) {
+Plan? divisionPlan(
+  List<int> source,
+  List<int> target, {
+  bool chapterRuns = false,
+  bool orderedOnly = false,
+}) {
   final n = source.length, m = target.length;
   if (math.min(n, m) < 4 || (n - m).abs() > 1 || [...source, ...target].any((v) => v <= 0)) {
     return null;
@@ -40,7 +45,7 @@ Plan? divisionPlan(List<int> source, List<int> target) {
     final direct = fit([for (var i = 0; i < n; i++) (a: i, b: i + 1, c: i, d: i + 1)], 'ordered');
     if (direct != null) return direct;
   }
-  if (math.max(n, m) > 100) return null;
+  if (orderedOnly || math.max(n, m) > 100) return null;
   Plan? best;
   var second = double.infinity;
   void consider(Plan? p) {
@@ -64,6 +69,27 @@ Plan? divisionPlan(List<int> source, List<int> target) {
         );
       }
     }
+    // A contiguous move exchanges two adjacent runs. Enumerate each
+    // permutation once. Singletons already compete in the search above.
+    if (chapterRuns && n >= 6 && n <= 40) {
+      for (var start = 0; start <= n - 4; start++) {
+        for (var middle = start + 2; middle <= n - 2; middle++) {
+          for (var end = middle + 2; end <= n; end++) {
+            final order = [
+              for (var j = 0; j < start; j++) j,
+              for (var j = middle; j < end; j++) j,
+              for (var j = start; j < middle; j++) j,
+              for (var j = end; j < n; j++) j,
+            ];
+            consider(
+              fit([
+                for (final (i, j) in order.indexed) (a: i, b: i + 1, c: j, d: j + 1),
+              ], 'relocated-run'),
+            );
+          }
+        }
+      }
+    }
   } else {
     for (var split = 0; split < math.min(n, m); split++) {
       final blocks = <Division>[];
@@ -81,6 +107,7 @@ Plan? divisionPlan(List<int> source, List<int> target) {
   }
   final first = best;
   if (first == null || second - first.distance < .005) return null;
+  if (first.method == 'relocated-run' && first.distance > .025) return null;
   return first;
 }
 

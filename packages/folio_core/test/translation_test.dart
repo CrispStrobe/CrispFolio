@@ -36,6 +36,23 @@ Pack pack(PackInfo info, Map<String, String> passages, {Map<int, Map<String, Str
 }
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
+  test('alignment forms group only supported Latin and German readings', () {
+    final la = pack(info('la', 'la'), {'1': 'creavit creaverunt ignotissimumxyz'});
+    final de = pack(info('de', 'de'), {'1': 'lieben liebt liebte geliebt fragen fragst frei'});
+    final keys = alignmentForms(la);
+    expect(keys['creauit'], 'creo');
+    expect(keys['creauerunt'], 'creo');
+    expect(keys.containsKey('ignotissimumxyz'), isFalse);
+    final forms = alignmentForms(de);
+    expect(forms['geliebt'], 'lieben');
+    expect(forms['liebt'], 'lieben');
+    expect(forms.containsKey('fragst'), isFalse);
+    expect(alignmentForms(pack(info('en', 'en'), {'1': 'lieben liebt liebte'})), isEmpty);
+    expect(la.passageText(0), contains('creavit'));
+  });
+
   group('verse numbering', () {
     final hebrew = info('h', 'hbo'), english = info('e', 'en', numbering: 'eng');
     final greek = info('g', 'grc', numbering: 'lxx');
@@ -679,6 +696,170 @@ void main() {
       final helped = rightWith((i, j) => chance[i][j] + (which[j] == i ? 0.4 : 0));
       expect(helped, greaterThanOrEqualTo(alone));
       expect(helped, greaterThan(130));
+    });
+
+    test('global semantic alternatives can reject locally supported beads', () {
+      final all = translation([for (var i = 0; i < 150; i++) i], 7);
+      final matcher = TextMatcher(source, all, similarity: (i, j) => i == j ? .6 : 0)
+        ..run().forEach((_) {});
+      final navigation = matcher.sentences.toList();
+      // A distant competing reference can be stronger without changing the
+      // already chosen navigation beads or the local neighbourhood evidence.
+      matcher.similarity = (i, j) => i == j ? .6 : (j == (i + 15) % 150 ? .9 : 0);
+      final local = matcher.semanticMatches.toList();
+      expect(local, isNotEmpty);
+      expect(matcher.semanticMatchesWithAlternatives(radius: 4), local);
+      final global = matcher.semanticMatchesWithAlternatives(radius: null).toList();
+      expect(local.toSet().containsAll(global), isTrue);
+      expect(global.length, lessThan(local.length));
+      final anchors = matcher.semanticGlobalAnchors.toList();
+      expect(anchors.toSet().containsAll(global), isTrue);
+      for (var k = 1; k < anchors.length; k++) {
+        expect(anchors[k].from, greaterThanOrEqualTo(anchors[k - 1].to));
+        expect(anchors[k].start, greaterThanOrEqualTo(anchors[k - 1].end));
+      }
+      expect(matcher.sentences, navigation);
+      expect(
+        () => matcher.semanticMatchesWithAlternatives(radius: -1).toList(),
+        throwsArgumentError,
+      );
+    });
+
+    test('global evidence scores each required pair once and fails closed at budget', () {
+      final part = translation([
+        for (var i = 0; i < 150; i++)
+          if (i % 10 != 4) i,
+      ], 5);
+      final matcher = TextMatcher(source, part, similarity: (i, j) => i == j ? .6 : 0)
+        ..run().forEach((_) {});
+      final navigation = matcher.sentences.toList();
+      final noise = Random(23);
+      final grid = [
+        for (final _ in matcher.sourcePieces)
+          [for (final _ in matcher.translationPieces) noise.nextInt(7) / 10],
+      ];
+      // Nonfinite competitors invalidate evidence, ties abstain, omitted
+      // pieces still compete across the full eligible opposite side.
+      grid[0][0] = double.nan;
+      grid[1][1] = double.infinity;
+      double score(int i, int j) => grid[i][j];
+      matcher.similarity = score;
+      final expected = matcher.semanticMatchesWithAlternatives(radius: null).toList();
+      final seen = <(int, int)>{};
+      matcher.similarity = (i, j) {
+        expect(seen.add((i, j)), isTrue, reason: 'duplicate similarity call');
+        return score(i, j);
+      };
+      final result = matcher.globalSemanticEvidence();
+      expect(result.supported, expected);
+      expect(result.anchors.toSet().containsAll(expected), isTrue);
+      expect(result.comparisons, seen.length);
+      expect(result.requiredComparisons, result.comparisons);
+      expect(result.budgetExceeded, isFalse);
+      expect(result.comparisons, lessThanOrEqualTo(grid.length * grid.first.length));
+      expect(result.comparisons, greaterThan(0));
+      seen.clear();
+      final over = matcher.globalSemanticEvidence(maxComparisons: result.comparisons - 1);
+      expect(over.budgetExceeded, isTrue);
+      expect(over.comparisons, 0);
+      expect(over.supported, isEmpty);
+      expect(over.anchors, isEmpty);
+      expect(seen, isEmpty);
+      final exact = matcher.globalSemanticEvidence(maxComparisons: result.comparisons);
+      expect(exact.supported, result.supported);
+      expect(exact.anchors, result.anchors);
+      expect(exact.comparisons, result.comparisons);
+      expect(matcher.sentences, navigation);
+      expect(() => matcher.globalSemanticEvidence(maxComparisons: -1), throwsArgumentError);
+      matcher.similarity = null;
+      expect(matcher.globalSemanticEvidence().comparisons, 0);
+      expect(matcher.semanticGlobalAnchors, isEmpty);
+    });
+
+    test('one-pass anchors match exhaustive reciprocal and crossing reference', () {
+      final which = [
+        for (var i = 0; i < 150; i++)
+          if (i % 10 != 4) i,
+      ];
+      final part = translation(which, 5);
+      final matcher = TextMatcher(source, part, similarity: (i, j) => i == which[j] ? .7 : 0)
+        ..run().forEach((_) {});
+      List<({int from, int to, int letters})> pieces(Pack p, List<String> strings) {
+        final out = <({int from, int to, int letters})>[];
+        var start = 0;
+        for (final s in strings) {
+          final end = start + s.split(RegExp(r'\s+')).length;
+          var letters = 0;
+          for (var t = start; t < end; t++) {
+            letters += p.layer('text')!.value(t).length;
+          }
+          out.add((from: start, to: end, letters: letters));
+          start = end;
+        }
+        expect(start, p.tokenCount);
+        return out;
+      }
+
+      final a = pieces(source, matcher.sourcePieces), b = pieces(part, matcher.translationPieces);
+      // Independent, straightforward reference: repeated global scans, then
+      // pairwise crossing checks, matching the original anchor implementation.
+      List<SemanticRegion> reference(double Function(int, int) compare) {
+        final full = matcher.semanticMatchesWithAlternatives(radius: null).toSet();
+        int? best(int i, bool reverse) {
+          final own = reverse ? b : a, other = reverse ? a : b;
+          if (own[i].letters < 20) return null;
+          final scores = <(int, double)>[];
+          for (var j = 0; j < other.length; j++) {
+            if (other[j].letters < 20) continue;
+            final s = reverse ? compare(j, i) : compare(i, j);
+            if (!s.isFinite) return null;
+            scores.add((j, s));
+          }
+          scores.sort((x, y) => y.$2.compareTo(x.$2));
+          if (scores.length < 2 || scores[0].$2 < .18 || scores[0].$2 - scores[1].$2 < .08) {
+            return null;
+          }
+          return scores.first.$1;
+        }
+
+        final out = <SemanticRegion>[];
+        for (final span in matcher.sentences) {
+          if (full.contains(span)) {
+            out.add(span);
+            continue;
+          }
+          final pairs = <(int, int)>[];
+          for (var i = 0; i < a.length; i++) {
+            if (a[i].from < span.from || a[i].to > span.to) continue;
+            final j = best(i, false);
+            if (j != null && b[j].from >= span.start && b[j].to <= span.end && best(j, true) == i) {
+              pairs.add((i, j));
+            }
+          }
+          for (final (i, j) in pairs) {
+            if (pairs.any((p) => (p.$1 < i && p.$2 >= j) || (p.$1 > i && p.$2 <= j))) continue;
+            out.add((from: a[i].from, to: a[i].to, start: b[j].from, end: b[j].to));
+          }
+        }
+        return out;
+      }
+
+      double adversarial(int i, int j) {
+        if (i == 0 && j == 0) return double.nan;
+        if (i % 11 == 0 && j == (i + 19) % b.length) return .9;
+        if (i % 13 == 0 && j == (i + 7) % b.length) return .7;
+        return which[j] == i ? .7 : .1;
+      }
+
+      for (final score in <double Function(int, int)>[
+        (i, j) => which[j] == i ? .7 : .1,
+        adversarial,
+      ]) {
+        matcher.similarity = score;
+        final expected = reference(score);
+        expect(expected, isNotEmpty);
+        expect(matcher.globalSemanticEvidence().anchors, expected);
+      }
     });
 
     test('the weak part of a result is named', () {

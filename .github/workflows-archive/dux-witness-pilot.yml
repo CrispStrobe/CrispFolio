@@ -1,0 +1,33 @@
+name: Dux witness pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            packages
+            tool
+            docs/benchmarks
+            app/lib/pages/reader
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart run tool/benchmark_dux_reading.dart | grep -v '^MAP '
+        shell: bash
+        env:
+          DUX_READING_OUTPUT: dux-readings
+      - run: dart test packages/folio_import/test/latin_reading_test.dart -r expanded
+      - if: always()
+        run: dart analyze packages/folio_import/lib/src/alto.dart tool/build_latin_readings.dart packages/folio_import/lib/latin_reading.dart packages/folio_import/test/latin_reading_test.dart tool/benchmark_dux_reading.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dux-reading-pilot
+          path: dux-readings/*.folio
+          if-no-files-found: error
+          retention-days: 30

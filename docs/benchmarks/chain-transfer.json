@@ -1,0 +1,4027 @@
+{
+  "development": {
+    "audit": {
+      "manifestSha256": "248badca6b7db521d4d547c55f00fb338dbfd20a972346cb470a4ece69aacf39",
+      "encodingSha256": "719eebe8cca0bcf191cdcf3c55efee6aefa19cc94b963db0f71cb57d072d3639",
+      "vectorSha256": "b0211beb0104ab5f14d44f3049b229fb0490c8bb36e6d965191e182691a50201",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 963,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    "inputs": {
+      "DA": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/grc.json",
+          "bytes": 293443,
+          "sha256": "7f3ab620613f75b65c9551017edb57bc5181d8347563ebcd2b9faf7543f47bb5",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: De Anima (Oxford, 1961)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/eng.json",
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848\u20131884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "Edwin Wallace (Cambridge, 1882)"
+        }
+      ],
+      "APr": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/eng.json",
+          "bytes": 286242,
+          "sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. J. Jenkinson (1874\u20131941) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. J. Jenkinson (Oxford, 1928)"
+        }
+      ],
+      "APr-deu": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/project-gutenberg/de-pg78423.json",
+          "bytes": 280504,
+          "sha256": "531f6e80ba44e79ddf40ab0b44f861e2d1f4e09e50eef9a0f035b72f0bbe7bb5",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #78423; Eugen Rolfes (1852\u20131932), public domain; split by Bekker marginalia",
+          "edition": "Lehre vom Schluss (Erste Analytik); tr. Eugen Rolfes (1852\u20131932), 1921"
+        }
+      ]
+    },
+    "single": {
+      "totals": {
+        "selected": {
+          "gold": 183,
+          "correct": 156,
+          "wrong": 11,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "centerOnlyGuard": {
+          "gold": 183,
+          "correct": 168,
+          "wrong": 13,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 4
+        },
+        "guarded": {
+          "gold": 183,
+          "correct": 168,
+          "wrong": 11,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        }
+      },
+      "panels": {
+        "DA": {
+          "selected": {
+            "gold": 61,
+            "correct": 59,
+            "wrong": 4,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          },
+          "centerOnlyGuard": {
+            "gold": 61,
+            "correct": 60,
+            "wrong": 4,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          },
+          "guarded": {
+            "gold": 61,
+            "correct": 60,
+            "wrong": 4,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          }
+        },
+        "APr": {
+          "selected": {
+            "gold": 61,
+            "correct": 54,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 61,
+            "correct": 56,
+            "wrong": 2,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 61,
+            "correct": 57,
+            "wrong": 1,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "APr-deu": {
+          "selected": {
+            "gold": 61,
+            "correct": 43,
+            "wrong": 4,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 61,
+            "correct": 52,
+            "wrong": 5,
+            "addedCorrect": 9,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 61,
+            "correct": 51,
+            "wrong": 4,
+            "addedCorrect": 8,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "DA-vs-APr": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "APr-vs-DA": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2
+          }
+        }
+      },
+      "caseCount": 32,
+      "changes": {
+        "DA/intact": {},
+        "DA/source-omissions": {},
+        "DA/target-omissions": {},
+        "DA/contiguous-omission": {},
+        "DA/adjacent-swaps": {},
+        "DA/global-permutation": {},
+        "DA/target-corruption": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "DA/both-corrupted": {},
+        "DA/mixed": {},
+        "DA/disjoint": {},
+        "APr/intact": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/source-omissions": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/target-omissions": {},
+        "APr/contiguous-omission": {},
+        "APr/adjacent-swaps": {
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/global-permutation": {},
+        "APr/target-corruption": {},
+        "APr/both-corrupted": {
+          "centerOnlyGuard": [
+            0,
+            1,
+            0
+          ]
+        },
+        "APr/mixed": {},
+        "APr/disjoint": {},
+        "APr-deu/intact": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/source-omissions": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/target-omissions": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/contiguous-omission": {},
+        "APr-deu/adjacent-swaps": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/global-permutation": {},
+        "APr-deu/target-corruption": {
+          "centerOnlyGuard": [
+            3,
+            0,
+            0
+          ],
+          "guarded": [
+            2,
+            0,
+            0
+          ]
+        },
+        "APr-deu/both-corrupted": {
+          "centerOnlyGuard": [
+            2,
+            0,
+            0
+          ],
+          "guarded": [
+            2,
+            0,
+            0
+          ]
+        },
+        "APr-deu/mixed": {
+          "centerOnlyGuard": [
+            0,
+            1,
+            0
+          ]
+        },
+        "APr-deu/disjoint": {},
+        "DA-vs-APr/cross-work": {},
+        "APr-vs-DA/cross-work": {}
+      }
+    },
+    "splits": {
+      "totals": {
+        "raw": {
+          "gold": 315,
+          "correct": 173,
+          "wrong": 26,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 45,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "local": {
+          "gold": 315,
+          "correct": 181,
+          "wrong": 27,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 10,
+          "splitCorrect": 53,
+          "splitGold": 144,
+          "absentSource": 12,
+          "absentTarget": 10
+        },
+        "combined": {
+          "gold": 315,
+          "correct": 184,
+          "wrong": 27,
+          "addedCorrect": 11,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 10,
+          "splitCorrect": 55,
+          "splitGold": 144,
+          "absentSource": 12,
+          "absentTarget": 10
+        },
+        "supported": {
+          "gold": 315,
+          "correct": 181,
+          "wrong": 26,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 52,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "relaxed": {
+          "gold": 315,
+          "correct": 181,
+          "wrong": 26,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 52,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "guarded": {
+          "gold": 315,
+          "correct": 177,
+          "wrong": 27,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 9,
+          "splitCorrect": 48,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "votes1": {
+          "gold": 315,
+          "correct": 177,
+          "wrong": 27,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 9,
+          "splitCorrect": 48,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "votes2": {
+          "gold": 315,
+          "correct": 176,
+          "wrong": 26,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 47,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        },
+        "votes3": {
+          "gold": 315,
+          "correct": 175,
+          "wrong": 26,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 46,
+          "splitGold": 144,
+          "absentSource": 11,
+          "absentTarget": 9
+        }
+      },
+      "panels": {
+        "DA": {
+          "raw": {
+            "gold": 105,
+            "correct": 66,
+            "wrong": 4,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 21,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 105,
+            "correct": 69,
+            "wrong": 4,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 24,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "combined": {
+            "gold": 105,
+            "correct": 71,
+            "wrong": 4,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "supported": {
+            "gold": 105,
+            "correct": 71,
+            "wrong": 4,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 105,
+            "correct": 71,
+            "wrong": 4,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 105,
+            "correct": 68,
+            "wrong": 5,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 22,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 105,
+            "correct": 68,
+            "wrong": 5,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 22,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 105,
+            "correct": 68,
+            "wrong": 4,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 22,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 105,
+            "correct": 67,
+            "wrong": 4,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 21,
+            "splitGold": 48,
+            "absentSource": 2,
+            "absentTarget": 2
+          }
+        },
+        "APr": {
+          "raw": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 10,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 9,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 105,
+            "correct": 59,
+            "wrong": 11,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 3,
+            "splitCorrect": 14,
+            "splitGold": 48,
+            "absentSource": 5,
+            "absentTarget": 3
+          },
+          "combined": {
+            "gold": 105,
+            "correct": 59,
+            "wrong": 11,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 3,
+            "splitCorrect": 14,
+            "splitGold": 48,
+            "absentSource": 5,
+            "absentTarget": 3
+          },
+          "supported": {
+            "gold": 105,
+            "correct": 56,
+            "wrong": 10,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 11,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 105,
+            "correct": 56,
+            "wrong": 10,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 11,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 10,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 9,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 10,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 9,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 10,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 9,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 10,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 9,
+            "splitGold": 48,
+            "absentSource": 4,
+            "absentTarget": 2
+          }
+        },
+        "APr-deu": {
+          "raw": {
+            "gold": 105,
+            "correct": 53,
+            "wrong": 8,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 15,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "local": {
+            "gold": 105,
+            "correct": 53,
+            "wrong": 8,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 15,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "combined": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 8,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 16,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "supported": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 8,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 16,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "relaxed": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 8,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 16,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "guarded": {
+            "gold": 105,
+            "correct": 55,
+            "wrong": 8,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 17,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes1": {
+            "gold": 105,
+            "correct": 55,
+            "wrong": 8,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 17,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes2": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 8,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 16,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes3": {
+            "gold": 105,
+            "correct": 54,
+            "wrong": 8,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 16,
+            "splitGold": 48,
+            "absentSource": 1,
+            "absentTarget": 1
+          }
+        },
+        "DA-vs-APr": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          }
+        },
+        "APr-vs-DA": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          }
+        }
+      },
+      "caseCount": 44,
+      "changes": {
+        "DA/intact": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ],
+          "votes1": [
+            1,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ],
+          "votes3": [
+            1,
+            0,
+            0
+          ]
+        },
+        "DA/targetOmissions": {},
+        "DA/sourceOmissions": {},
+        "DA/disjoint": {},
+        "DA/sourceMerges": {},
+        "DA/targetMerges": {},
+        "DA/sourceMergeTargetOmission": {},
+        "DA/targetMergeSourceOmission": {
+          "guarded": [
+            0,
+            1,
+            0
+          ],
+          "votes1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "DA/sourceMergeReversedTarget": {},
+        "DA/targetMergePermutation": {},
+        "DA/sourceSplits": {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "combined": [
+            2,
+            0,
+            0
+          ],
+          "supported": [
+            2,
+            0,
+            0
+          ],
+          "relaxed": [
+            2,
+            0,
+            0
+          ]
+        },
+        "DA/targetSplits": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ],
+          "votes1": [
+            1,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ]
+        },
+        "DA/sourceSplitsTargetOmission": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "DA/targetSplitsPermutation": {},
+        "APr/intact": {},
+        "APr/targetOmissions": {},
+        "APr/sourceOmissions": {},
+        "APr/disjoint": {
+          "local": [
+            0,
+            1,
+            0
+          ],
+          "combined": [
+            0,
+            1,
+            0
+          ]
+        },
+        "APr/sourceMerges": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/targetMerges": {},
+        "APr/sourceMergeTargetOmission": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/targetMergeSourceOmission": {},
+        "APr/sourceMergeReversedTarget": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/targetMergePermutation": {},
+        "APr/sourceSplits": {},
+        "APr/targetSplits": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr/sourceSplitsTargetOmission": {},
+        "APr/targetSplitsPermutation": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/intact": {},
+        "APr-deu/targetOmissions": {},
+        "APr-deu/sourceOmissions": {},
+        "APr-deu/disjoint": {},
+        "APr-deu/sourceMerges": {},
+        "APr-deu/targetMerges": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            2,
+            0,
+            0
+          ],
+          "votes1": [
+            2,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ],
+          "votes3": [
+            1,
+            0,
+            0
+          ]
+        },
+        "APr-deu/sourceMergeTargetOmission": {},
+        "APr-deu/targetMergeSourceOmission": {},
+        "APr-deu/sourceMergeReversedTarget": {},
+        "APr-deu/targetMergePermutation": {},
+        "APr-deu/sourceSplits": {},
+        "APr-deu/targetSplits": {},
+        "APr-deu/sourceSplitsTargetOmission": {},
+        "APr-deu/targetSplitsPermutation": {},
+        "DA-vs-APr/cross-work": {},
+        "APr-vs-DA/cross-work": {}
+      }
+    }
+  },
+  "selected": "votes2",
+  "natural": {
+    "audit": {
+      "manifestSha256": "62e5ca92327e24e6ee96e9af50bb70b4357d691b7ef2755d552a610821a03646",
+      "encodingSha256": "cb4f5b03b1843a9337ab35542215722d90d30042d3ee9f43fb6ebbf083df4d5e",
+      "vectorSha256": "926db8037545a07a3797f758e04e6edaad09856bb10bb024d09ebcd57cc51f49",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 130,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    "scores": {
+      "raw": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "local": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "combined": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "supported": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "relaxed": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "guarded": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "votes1": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "votes2": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      },
+      "votes3": {
+        "gold": 10,
+        "correct": 4,
+        "wrong": 1,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 0,
+        "tripleCorrect": 1
+      }
+    }
+  },
+  "transfer": {
+    "audit": {
+      "manifestSha256": "17d0b6889d70dfc7bbd5132391b55ae4b09cfccccdbb232eaf000a342b55bac2",
+      "encodingSha256": "7581d993ca7d9113c1b6acbbd22a350270d2f3bc883a0cd62ed9a25b38f7f45a",
+      "vectorSha256": "eacaa489ae852ce85eac016917b42fd8c5648fc1d93e4f53a75beeadd589c092",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 663,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    "inputs": {
+      "IA": [
+        {
+          "name": "IAgrc",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/ia/aristotle-reader/grc.json",
+          "sha256": "64274a503cf6ef974ed35ed81aa4c34144f19ec97113b82746959326742f2f9f",
+          "licence": "CC0-1.0"
+        },
+        {
+          "name": "IAeng",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/ia/aristotle-reader/eng.json",
+          "sha256": "967648335f137f9a4152c4d548f6446d1fc6ae12d69f4b59397db54eeaf185e5",
+          "licence": "LicenseRef-Public-Domain"
+        }
+      ],
+      "Spir": [
+        {
+          "name": "Spirgrc",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/spir/aristotle-reader/grc.json",
+          "sha256": "6812d72c7344bf156f14993947790d8fc34581de5e26edbdbfbb1e77d177b6f6",
+          "licence": "CC0-1.0"
+        },
+        {
+          "name": "Spireng",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/spir/aristotle-reader/eng.json",
+          "sha256": "519a1287817227dc447229425a6281702e7da761413d3a9980d8d4d54537cd70",
+          "licence": "LicenseRef-Public-Domain"
+        }
+      ],
+      "Saffar": [
+        {
+          "name": "saffar-astrolab.ar",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab/alcorpus-v040-ar/ar-tei.xml",
+          "sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+          "licence": "CC-BY-SA-4.0"
+        },
+        {
+          "name": "saffar-astrolab-pt.la",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab-pt/alcorpus-v040-la/la-tei.xml",
+          "sha256": "b0b7d02dac9f89b115c89bd78d401fa65d44521e949fae4e5dd3e9c73026003b",
+          "licence": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    "single": {
+      "totals": {
+        "selected": {
+          "gold": 184,
+          "correct": 135,
+          "wrong": 9,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "centerOnlyGuard": {
+          "gold": 184,
+          "correct": 144,
+          "wrong": 9,
+          "addedCorrect": 9,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 184,
+          "correct": 137,
+          "wrong": 9,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        }
+      },
+      "panels": {
+        "IA": {
+          "selected": {
+            "gold": 46,
+            "correct": 39,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 46,
+            "correct": 44,
+            "wrong": 0,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 46,
+            "correct": 40,
+            "wrong": 0,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "Spir": {
+          "selected": {
+            "gold": 46,
+            "correct": 33,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 46,
+            "correct": 34,
+            "wrong": 2,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 46,
+            "correct": 34,
+            "wrong": 2,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "Saffar": {
+          "selected": {
+            "gold": 92,
+            "correct": 63,
+            "wrong": 4,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 92,
+            "correct": 66,
+            "wrong": 4,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 92,
+            "correct": 63,
+            "wrong": 4,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "IA-vs-Spir": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          }
+        },
+        "Spir-vs-IA": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        }
+      },
+      "caseCount": 32,
+      "changes": {
+        "IA/intact": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA/source-omissions": {},
+        "IA/target-omissions": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA/contiguous-omission": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA/adjacent-swaps": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA/global-permutation": {},
+        "IA/target-corruption": {},
+        "IA/both-corrupted": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA/mixed": {},
+        "IA/disjoint": {},
+        "Spir/intact": {},
+        "Spir/source-omissions": {},
+        "Spir/target-omissions": {},
+        "Spir/contiguous-omission": {},
+        "Spir/adjacent-swaps": {},
+        "Spir/global-permutation": {},
+        "Spir/target-corruption": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Spir/both-corrupted": {},
+        "Spir/mixed": {},
+        "Spir/disjoint": {},
+        "Saffar/intact": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/source-omissions": {},
+        "Saffar/target-omissions": {},
+        "Saffar/contiguous-omission": {},
+        "Saffar/adjacent-swaps": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/global-permutation": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/target-corruption": {},
+        "Saffar/both-corrupted": {},
+        "Saffar/mixed": {},
+        "Saffar/disjoint": {},
+        "IA-vs-Spir/cross-work": {},
+        "Spir-vs-IA/cross-work": {}
+      }
+    },
+    "splits": {
+      "totals": {
+        "raw": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "local": {
+          "gold": 306,
+          "correct": 145,
+          "wrong": 22,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 41,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "combined": {
+          "gold": 306,
+          "correct": 145,
+          "wrong": 22,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 41,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "supported": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "relaxed": {
+          "gold": 306,
+          "correct": 148,
+          "wrong": 22,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 44,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "guarded": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "votes1": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "votes2": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        },
+        "votes3": {
+          "gold": 306,
+          "correct": 144,
+          "wrong": 22,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 9,
+          "splitCorrect": 40,
+          "splitGold": 138,
+          "absentSource": 11,
+          "absentTarget": 13
+        }
+      },
+      "panels": {
+        "IA": {
+          "raw": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "combined": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "supported": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 1,
+            "absentTarget": 2
+          }
+        },
+        "Spir": {
+          "raw": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "local": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "combined": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "supported": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "relaxed": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "guarded": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes1": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes2": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes3": {
+            "gold": 75,
+            "correct": 31,
+            "wrong": 5,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 10,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 3
+          }
+        },
+        "Saffar": {
+          "raw": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "local": {
+            "gold": 156,
+            "correct": 74,
+            "wrong": 11,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 21,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "combined": {
+            "gold": 156,
+            "correct": 74,
+            "wrong": 11,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 21,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "supported": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "relaxed": {
+            "gold": 156,
+            "correct": 77,
+            "wrong": 11,
+            "addedCorrect": 4,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 24,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "guarded": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "votes1": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "votes2": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          },
+          "votes3": {
+            "gold": 156,
+            "correct": 73,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 20,
+            "splitGold": 70,
+            "absentSource": 3,
+            "absentTarget": 4
+          }
+        },
+        "IA-vs-Spir": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          }
+        },
+        "Spir-vs-IA": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 2,
+            "absentTarget": 2
+          }
+        }
+      },
+      "caseCount": 44,
+      "changes": {
+        "IA/intact": {},
+        "IA/targetOmissions": {},
+        "IA/sourceOmissions": {},
+        "IA/disjoint": {},
+        "IA/sourceMerges": {},
+        "IA/targetMerges": {},
+        "IA/sourceMergeTargetOmission": {},
+        "IA/targetMergeSourceOmission": {},
+        "IA/sourceMergeReversedTarget": {},
+        "IA/targetMergePermutation": {},
+        "IA/sourceSplits": {},
+        "IA/targetSplits": {},
+        "IA/sourceSplitsTargetOmission": {},
+        "IA/targetSplitsPermutation": {},
+        "Spir/intact": {},
+        "Spir/targetOmissions": {},
+        "Spir/sourceOmissions": {},
+        "Spir/disjoint": {},
+        "Spir/sourceMerges": {},
+        "Spir/targetMerges": {},
+        "Spir/sourceMergeTargetOmission": {},
+        "Spir/targetMergeSourceOmission": {},
+        "Spir/sourceMergeReversedTarget": {},
+        "Spir/targetMergePermutation": {},
+        "Spir/sourceSplits": {},
+        "Spir/targetSplits": {},
+        "Spir/sourceSplitsTargetOmission": {},
+        "Spir/targetSplitsPermutation": {},
+        "Saffar/intact": {},
+        "Saffar/targetOmissions": {},
+        "Saffar/sourceOmissions": {},
+        "Saffar/disjoint": {},
+        "Saffar/sourceMerges": {},
+        "Saffar/targetMerges": {},
+        "Saffar/sourceMergeTargetOmission": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/targetMergeSourceOmission": {},
+        "Saffar/sourceMergeReversedTarget": {},
+        "Saffar/targetMergePermutation": {},
+        "Saffar/sourceSplits": {
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/targetSplits": {
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/sourceSplitsTargetOmission": {
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/targetSplitsPermutation": {
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "IA-vs-Spir/cross-work": {},
+        "Spir-vs-IA/cross-work": {}
+      }
+    }
+  },
+  "secondRule": "relaxed",
+  "confirmation": {
+    "audit": {
+      "manifestSha256": "b18c599dde75b52a9c8640a6aad0e82ab8a821994f55d1c6efdd67ff4329ab67",
+      "encodingSha256": "973e98afd2c785a724bf5cfed710a4bb6cec06d18ced25cc33b8e677269cc119",
+      "vectorSha256": "e7096fbd5b4a3164d974d630fdb06d28c1d8f08af62326ad9d16acdc9848273a",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 637,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    "inputs": {
+      "GC": [
+        {
+          "name": "GCgrc",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/gc/aristotle-reader/grc.json",
+          "sha256": "8392d656029838b58c01f7720a947e07dc383f7622abf385f8b8b0912a285b90",
+          "licence": "CC0-1.0"
+        },
+        {
+          "name": "GCeng",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/gc/aristotle-reader/eng.json",
+          "sha256": "69aafd52a6586b3eec5ad0a357c452289ddf8c6e33971f220eca8649e1a17d89",
+          "licence": "LicenseRef-Public-Domain"
+        }
+      ],
+      "Oec": [
+        {
+          "name": "Oecgrc",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/oec/aristotle-reader/grc.json",
+          "sha256": "fba3a26fff76356599c8939721fa1d8602469fee1c631be79b0d51eb109a8e6f",
+          "licence": "CC0-1.0"
+        },
+        {
+          "name": "Oeceng",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/oec/aristotle-reader/eng.json",
+          "sha256": "5e75c579329e029645e289407b390436547eb438e5644a44a52e78db7f240a92",
+          "licence": "LicenseRef-Public-Domain"
+        }
+      ],
+      "Saffar": [
+        {
+          "name": "saffar-astrolab.ar",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab/alcorpus-v040-ar/ar-tei.xml",
+          "sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+          "licence": "CC-BY-SA-4.0"
+        },
+        {
+          "name": "saffar-astrolab-pt.la",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab-pt/alcorpus-v040-la/la-tei.xml",
+          "sha256": "b0b7d02dac9f89b115c89bd78d401fa65d44521e949fae4e5dd3e9c73026003b",
+          "licence": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    "single": {
+      "totals": {
+        "selected": {
+          "gold": 138,
+          "correct": 111,
+          "wrong": 11,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "centerOnlyGuard": {
+          "gold": 138,
+          "correct": 115,
+          "wrong": 11,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 138,
+          "correct": 112,
+          "wrong": 11,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        }
+      },
+      "panels": {
+        "GC": {
+          "selected": {
+            "gold": 46,
+            "correct": 41,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 46,
+            "correct": 41,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 46,
+            "correct": 41,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "Oec": {
+          "selected": {
+            "gold": 46,
+            "correct": 44,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 46,
+            "correct": 45,
+            "wrong": 0,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 46,
+            "correct": 45,
+            "wrong": 0,
+            "addedCorrect": 1,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "Saffar": {
+          "selected": {
+            "gold": 46,
+            "correct": 26,
+            "wrong": 6,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 46,
+            "correct": 29,
+            "wrong": 6,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 46,
+            "correct": 26,
+            "wrong": 6,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        },
+        "GC-vs-Oec": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3
+          }
+        },
+        "Oec-vs-GC": {
+          "selected": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "centerOnlyGuard": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 0
+          }
+        }
+      },
+      "caseCount": 32,
+      "changes": {
+        "GC/intact": {},
+        "GC/source-omissions": {},
+        "GC/target-omissions": {},
+        "GC/contiguous-omission": {},
+        "GC/adjacent-swaps": {},
+        "GC/global-permutation": {},
+        "GC/target-corruption": {},
+        "GC/both-corrupted": {},
+        "GC/mixed": {},
+        "GC/disjoint": {},
+        "Oec/intact": {},
+        "Oec/source-omissions": {},
+        "Oec/target-omissions": {},
+        "Oec/contiguous-omission": {},
+        "Oec/adjacent-swaps": {},
+        "Oec/global-permutation": {},
+        "Oec/target-corruption": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Oec/both-corrupted": {},
+        "Oec/mixed": {},
+        "Oec/disjoint": {},
+        "Saffar/intact": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/source-omissions": {},
+        "Saffar/target-omissions": {},
+        "Saffar/contiguous-omission": {},
+        "Saffar/adjacent-swaps": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/global-permutation": {
+          "centerOnlyGuard": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/target-corruption": {},
+        "Saffar/both-corrupted": {},
+        "Saffar/mixed": {},
+        "Saffar/disjoint": {},
+        "GC-vs-Oec/cross-work": {},
+        "Oec-vs-GC/cross-work": {}
+      }
+    },
+    "splits": {
+      "totals": {
+        "raw": {
+          "gold": 225,
+          "correct": 121,
+          "wrong": 30,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 8,
+          "splitCorrect": 38,
+          "splitGold": 102,
+          "absentSource": 14,
+          "absentTarget": 10
+        },
+        "local": {
+          "gold": 225,
+          "correct": 136,
+          "wrong": 31,
+          "addedCorrect": 15,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 8,
+          "splitCorrect": 51,
+          "splitGold": 102,
+          "absentSource": 15,
+          "absentTarget": 10
+        },
+        "combined": {
+          "gold": 225,
+          "correct": 139,
+          "wrong": 31,
+          "addedCorrect": 18,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 8,
+          "splitCorrect": 54,
+          "splitGold": 102,
+          "absentSource": 15,
+          "absentTarget": 10
+        },
+        "supported": {
+          "gold": 225,
+          "correct": 132,
+          "wrong": 31,
+          "addedCorrect": 11,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 8,
+          "splitCorrect": 48,
+          "splitGold": 102,
+          "absentSource": 15,
+          "absentTarget": 10
+        },
+        "relaxed": {
+          "gold": 225,
+          "correct": 132,
+          "wrong": 31,
+          "addedCorrect": 11,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 8,
+          "splitCorrect": 48,
+          "splitGold": 102,
+          "absentSource": 15,
+          "absentTarget": 10
+        },
+        "guarded": {
+          "gold": 225,
+          "correct": 126,
+          "wrong": 30,
+          "addedCorrect": 5,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 8,
+          "splitCorrect": 43,
+          "splitGold": 102,
+          "absentSource": 14,
+          "absentTarget": 10
+        },
+        "votes1": {
+          "gold": 225,
+          "correct": 126,
+          "wrong": 30,
+          "addedCorrect": 5,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 8,
+          "splitCorrect": 43,
+          "splitGold": 102,
+          "absentSource": 14,
+          "absentTarget": 10
+        },
+        "votes2": {
+          "gold": 225,
+          "correct": 126,
+          "wrong": 30,
+          "addedCorrect": 5,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 8,
+          "splitCorrect": 43,
+          "splitGold": 102,
+          "absentSource": 14,
+          "absentTarget": 10
+        },
+        "votes3": {
+          "gold": 225,
+          "correct": 123,
+          "wrong": 30,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 8,
+          "splitCorrect": 40,
+          "splitGold": 102,
+          "absentSource": 14,
+          "absentTarget": 10
+        }
+      },
+      "panels": {
+        "GC": {
+          "raw": {
+            "gold": 75,
+            "correct": 26,
+            "wrong": 13,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 8,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "local": {
+            "gold": 75,
+            "correct": 32,
+            "wrong": 13,
+            "addedCorrect": 6,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 12,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "combined": {
+            "gold": 75,
+            "correct": 32,
+            "wrong": 13,
+            "addedCorrect": 6,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 12,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "supported": {
+            "gold": 75,
+            "correct": 28,
+            "wrong": 13,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 9,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "relaxed": {
+            "gold": 75,
+            "correct": 28,
+            "wrong": 13,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 9,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "guarded": {
+            "gold": 75,
+            "correct": 26,
+            "wrong": 13,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 8,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "votes1": {
+            "gold": 75,
+            "correct": 26,
+            "wrong": 13,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 8,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "votes2": {
+            "gold": 75,
+            "correct": 26,
+            "wrong": 13,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 8,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          },
+          "votes3": {
+            "gold": 75,
+            "correct": 26,
+            "wrong": 13,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 8,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 3
+          }
+        },
+        "Oec": {
+          "raw": {
+            "gold": 75,
+            "correct": 55,
+            "wrong": 2,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 16,
+            "splitGold": 34,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "local": {
+            "gold": 75,
+            "correct": 61,
+            "wrong": 3,
+            "addedCorrect": 6,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 22,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 2
+          },
+          "combined": {
+            "gold": 75,
+            "correct": 64,
+            "wrong": 3,
+            "addedCorrect": 9,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 2
+          },
+          "supported": {
+            "gold": 75,
+            "correct": 64,
+            "wrong": 3,
+            "addedCorrect": 9,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 2
+          },
+          "relaxed": {
+            "gold": 75,
+            "correct": 64,
+            "wrong": 3,
+            "addedCorrect": 9,
+            "lostCorrect": 0,
+            "newWrong": 1,
+            "negativeWrong": 2,
+            "splitCorrect": 25,
+            "splitGold": 34,
+            "absentSource": 3,
+            "absentTarget": 2
+          },
+          "guarded": {
+            "gold": 75,
+            "correct": 60,
+            "wrong": 2,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 21,
+            "splitGold": 34,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes1": {
+            "gold": 75,
+            "correct": 60,
+            "wrong": 2,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 21,
+            "splitGold": 34,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes2": {
+            "gold": 75,
+            "correct": 60,
+            "wrong": 2,
+            "addedCorrect": 5,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 21,
+            "splitGold": 34,
+            "absentSource": 2,
+            "absentTarget": 2
+          },
+          "votes3": {
+            "gold": 75,
+            "correct": 57,
+            "wrong": 2,
+            "addedCorrect": 2,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 2,
+            "splitCorrect": 18,
+            "splitGold": 34,
+            "absentSource": 2,
+            "absentTarget": 2
+          }
+        },
+        "Saffar": {
+          "raw": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "local": {
+            "gold": 75,
+            "correct": 43,
+            "wrong": 11,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 17,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "combined": {
+            "gold": 75,
+            "correct": 43,
+            "wrong": 11,
+            "addedCorrect": 3,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 17,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "supported": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "relaxed": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "guarded": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "votes1": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "votes2": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          },
+          "votes3": {
+            "gold": 75,
+            "correct": 40,
+            "wrong": 11,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 14,
+            "splitGold": 34,
+            "absentSource": 4,
+            "absentTarget": 1
+          }
+        },
+        "GC-vs-Oec": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 3,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 3,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 3,
+            "absentTarget": 3
+          }
+        },
+        "Oec-vs-GC": {
+          "raw": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "local": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "combined": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "supported": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "relaxed": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "guarded": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes1": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes2": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          },
+          "votes3": {
+            "gold": 0,
+            "correct": 0,
+            "wrong": 1,
+            "addedCorrect": 0,
+            "lostCorrect": 0,
+            "newWrong": 0,
+            "negativeWrong": 1,
+            "splitCorrect": 0,
+            "splitGold": 0,
+            "absentSource": 1,
+            "absentTarget": 1
+          }
+        }
+      },
+      "caseCount": 44,
+      "changes": {
+        "GC/intact": {},
+        "GC/targetOmissions": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "GC/sourceOmissions": {},
+        "GC/disjoint": {},
+        "GC/sourceMerges": {},
+        "GC/targetMerges": {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "combined": [
+            2,
+            0,
+            0
+          ]
+        },
+        "GC/sourceMergeTargetOmission": {},
+        "GC/targetMergeSourceOmission": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "GC/sourceMergeReversedTarget": {},
+        "GC/targetMergePermutation": {},
+        "GC/sourceSplits": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "GC/targetSplits": {},
+        "GC/sourceSplitsTargetOmission": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "GC/targetSplitsPermutation": {},
+        "Oec/intact": {},
+        "Oec/targetOmissions": {},
+        "Oec/sourceOmissions": {},
+        "Oec/disjoint": {},
+        "Oec/sourceMerges": {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "combined": [
+            2,
+            0,
+            0
+          ],
+          "supported": [
+            2,
+            0,
+            0
+          ],
+          "relaxed": [
+            2,
+            0,
+            0
+          ]
+        },
+        "Oec/targetMerges": {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "combined": [
+            2,
+            0,
+            0
+          ],
+          "supported": [
+            2,
+            0,
+            0
+          ],
+          "relaxed": [
+            2,
+            0,
+            0
+          ],
+          "guarded": [
+            2,
+            0,
+            0
+          ],
+          "votes1": [
+            2,
+            0,
+            0
+          ],
+          "votes2": [
+            2,
+            0,
+            0
+          ],
+          "votes3": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Oec/sourceMergeTargetOmission": {},
+        "Oec/targetMergeSourceOmission": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ],
+          "votes1": [
+            1,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ],
+          "votes3": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Oec/sourceMergeReversedTarget": {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "combined": [
+            2,
+            0,
+            0
+          ],
+          "supported": [
+            2,
+            0,
+            0
+          ],
+          "relaxed": [
+            2,
+            0,
+            0
+          ]
+        },
+        "Oec/targetMergePermutation": {},
+        "Oec/sourceSplits": {},
+        "Oec/targetSplits": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ],
+          "votes1": [
+            1,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Oec/sourceSplitsTargetOmission": {
+          "local": [
+            0,
+            1,
+            0
+          ],
+          "combined": [
+            0,
+            1,
+            0
+          ],
+          "supported": [
+            0,
+            1,
+            0
+          ],
+          "relaxed": [
+            0,
+            1,
+            0
+          ]
+        },
+        "Oec/targetSplitsPermutation": {
+          "combined": [
+            1,
+            0,
+            0
+          ],
+          "supported": [
+            1,
+            0,
+            0
+          ],
+          "relaxed": [
+            1,
+            0,
+            0
+          ],
+          "guarded": [
+            1,
+            0,
+            0
+          ],
+          "votes1": [
+            1,
+            0,
+            0
+          ],
+          "votes2": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/intact": {},
+        "Saffar/targetOmissions": {},
+        "Saffar/sourceOmissions": {},
+        "Saffar/disjoint": {},
+        "Saffar/sourceMerges": {},
+        "Saffar/targetMerges": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/sourceMergeTargetOmission": {},
+        "Saffar/targetMergeSourceOmission": {},
+        "Saffar/sourceMergeReversedTarget": {},
+        "Saffar/targetMergePermutation": {},
+        "Saffar/sourceSplits": {},
+        "Saffar/targetSplits": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "Saffar/sourceSplitsTargetOmission": {},
+        "Saffar/targetSplitsPermutation": {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "combined": [
+            1,
+            0,
+            0
+          ]
+        },
+        "GC-vs-Oec/cross-work": {},
+        "Oec-vs-GC/cross-work": {}
+      }
+    }
+  }
+}

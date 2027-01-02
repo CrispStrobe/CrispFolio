@@ -1,0 +1,302 @@
+{
+  "revision": "9b0d32347d24d3157c939de6fbad7707145d4f88",
+  "license": "CC BY-NC-SA 4.0 alignment metadata; local noncommercial research only",
+  "referenceMode": "edited_for_manual_alignment; provisional narrative groups, not sure words",
+  "e5Pins": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "minilmRevision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "minilmPins": {
+    "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "onnx/model_quint8_avx2.onnx": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+    "sentence_bert_config.json": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f",
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+  },
+  "frozenSha256": "bce6a42f229e85224bca827fcaa99cf30a0ad3ccc4f8f83e0f1afb8e902a0391",
+  "policy": [
+    "e5",
+    0.25,
+    0.1,
+    false
+  ],
+  "originalPolicy": [
+    3,
+    0.1,
+    0.84,
+    0.01,
+    0.015
+  ],
+  "blockRows": 24,
+  "samplingPeriod": 8,
+  "sourcePins": {
+    "catilina": {
+      "sha256": "b73c10ffb7113e21d5cf039f1e0b9e1e185879eabb5d7f98d6b417a81d384ab4",
+      "bytes": 68825,
+      "path": "catilina/catilina.json",
+      "versions": [
+        "la_catilina",
+        "es_catilina"
+      ],
+      "mode": "edited_for_manual_alignment"
+    },
+    "regimine": {
+      "sha256": "95a10e444eecf68d692a49576fac5b37f2ac322df9629ffcc2c849492365a86f",
+      "bytes": 483055,
+      "path": "gdr/gdr.json",
+      "versions": [
+        "la_regimine",
+        "es_regimine"
+      ],
+      "mode": "edited_for_manual_alignment"
+    },
+    "magdalena": {
+      "sha256": "45ea3c8445555559b3383d5d72d894981dc726b772d58a63d2ff4b3a5a7d08c2",
+      "bytes": 71969,
+      "path": "legenda_aurea/magdalena/magdalena.json",
+      "versions": [
+        "la_magda_mirabile",
+        "es_magda_transcript"
+      ],
+      "mode": "edited_for_manual_alignment"
+    },
+    "melusine": {
+      "sha256": "a37d0d4a2aac2b61117565a8a13cdb1069411c2ac4d8718dd49c53200afdd171",
+      "bytes": 73721,
+      "path": "melusine/melusine.json",
+      "versions": [
+        "fr_melusine",
+        "en_melusine"
+      ],
+      "mode": "edited_for_manual_alignment"
+    },
+    "sidrac": {
+      "sha256": "8b7b5e350784a4f20c2a8a4803e8317805a03a315dda5293d5cc4da427008196",
+      "bytes": 62829,
+      "path": "sidrac/sidrac.json",
+      "versions": [
+        "fr_sidrac",
+        "en_sidrac"
+      ],
+      "mode": "edited_for_manual_alignment"
+    }
+  },
+  "coverage": {
+    "catilina": {
+      "rows": 91,
+      "pairedGroups": 90,
+      "leftOnlyUnknown": 1,
+      "rightOnlyUnknown": 0,
+      "unpairedBlocks": 0,
+      "pairedBlocks": 4,
+      "sampledBlocks": 2,
+      "pairedGroupsEvaluated": 42
+    },
+    "regimine": {
+      "rows": 1296,
+      "pairedGroups": 1296,
+      "leftOnlyUnknown": 0,
+      "rightOnlyUnknown": 0,
+      "unpairedBlocks": 0,
+      "pairedBlocks": 54,
+      "sampledBlocks": 8,
+      "pairedGroupsEvaluated": 192
+    },
+    "magdalena": {
+      "rows": 118,
+      "pairedGroups": 95,
+      "leftOnlyUnknown": 18,
+      "rightOnlyUnknown": 2,
+      "unpairedBlocks": 0,
+      "pairedBlocks": 5,
+      "sampledBlocks": 2,
+      "pairedGroupsEvaluated": 32
+    },
+    "melusine": {
+      "rows": 199,
+      "pairedGroups": 187,
+      "leftOnlyUnknown": 0,
+      "rightOnlyUnknown": 12,
+      "unpairedBlocks": 0,
+      "pairedBlocks": 9,
+      "sampledBlocks": 2,
+      "pairedGroupsEvaluated": 31
+    },
+    "sidrac": {
+      "rows": 188,
+      "pairedGroups": 106,
+      "leftOnlyUnknown": 72,
+      "rightOnlyUnknown": 9,
+      "unpairedBlocks": 2,
+      "pairedBlocks": 6,
+      "sampledBlocks": 2,
+      "pairedGroupsEvaluated": 20
+    }
+  },
+  "encodings": {
+    "e5": {
+      "count": 1340,
+      "skippedOverlength": 0,
+      "maxTokens": 327,
+      "runtime": "1.23.2",
+      "batching": "stable-length-buckets-2048-token-budget-v1",
+      "inputSha256": "32ec708520b527f1ec42c7694905c3287cea0bc1faa6952efbf8192d4240b10d",
+      "vectorSha256": "069c9976af84341de0071cdfd3f4b34ed71ae5b6df0a43d6e0221ebf21a4463f",
+      "seconds": 47.64
+    },
+    "minilm": {
+      "count": 670,
+      "skippedOverlength": 0,
+      "maxTokens": 103,
+      "runtime": "1.23.2",
+      "batching": "stable-length-buckets-2048-token-budget-v1",
+      "inputSha256": "59533129f3f98ff483faf5af32b41be4c2612476e7b41a880c94b1cc2fa12dc4",
+      "vectorSha256": "de065d05b9eef65dac040d253bebbb5622c5fa7ce92a02edfe0901f4276ec399",
+      "seconds": 8.06
+    },
+    "contextViewsShortened": 0
+  },
+  "report": {
+    "totals": {
+      "gold": 1872,
+      "baselineCorrect": 937,
+      "baselineWrong": 29,
+      "baselineUnknown": 5,
+      "offeredCorrect": 347,
+      "offeredWrong": 0,
+      "offeredUnknown": 0,
+      "newCorrect": 104,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 22,
+      "safe": true
+    },
+    "perWork": {
+      "catilina": {
+        "gold": 248,
+        "baselineCorrect": 116,
+        "baselineWrong": 4,
+        "baselineUnknown": 0,
+        "offeredCorrect": 50,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 17,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "regimine": {
+        "gold": 1136,
+        "baselineCorrect": 592,
+        "baselineWrong": 7,
+        "baselineUnknown": 0,
+        "offeredCorrect": 235,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 55,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "magdalena": {
+        "gold": 189,
+        "baselineCorrect": 69,
+        "baselineWrong": 3,
+        "baselineUnknown": 0,
+        "offeredCorrect": 20,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 10,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "melusine": {
+        "gold": 182,
+        "baselineCorrect": 98,
+        "baselineWrong": 1,
+        "baselineUnknown": 0,
+        "offeredCorrect": 32,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 22,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "sidrac": {
+        "gold": 117,
+        "baselineCorrect": 62,
+        "baselineWrong": 14,
+        "baselineUnknown": 5,
+        "offeredCorrect": 10,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0
+      }
+    },
+    "perScenario": {
+      "intact": {
+        "gold": 634,
+        "baselineCorrect": 322,
+        "baselineWrong": 0,
+        "baselineUnknown": 2,
+        "offeredCorrect": 126,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 42,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "near_absent": {
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 18,
+        "baselineUnknown": 0,
+        "offeredCorrect": 0,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "cross_absent": {
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 8,
+        "baselineUnknown": 0,
+        "offeredCorrect": 0,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "mixed": {
+        "gold": 634,
+        "baselineCorrect": 306,
+        "baselineWrong": 3,
+        "baselineUnknown": 1,
+        "offeredCorrect": 126,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 32,
+        "newWrong": 0,
+        "newUnknown": 0
+      },
+      "withheld_member": {
+        "gold": 604,
+        "baselineCorrect": 309,
+        "baselineWrong": 0,
+        "baselineUnknown": 2,
+        "offeredCorrect": 95,
+        "offeredWrong": 0,
+        "offeredUnknown": 0,
+        "newCorrect": 30,
+        "newWrong": 0,
+        "newUnknown": 0
+      }
+    },
+    "changedEdgeSha256": "4b1fe42f5e044820962929974a366c87350187a83e51ffb7dec6a2e1ddaabea7"
+  },
+  "readerPromotion": false
+}

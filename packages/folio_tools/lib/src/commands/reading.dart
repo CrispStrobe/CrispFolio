@@ -31,6 +31,7 @@ Future<Json> _read(Library library, Json a) async {
     final String id => await library.open(id),
     _ => null,
   };
+  final standoff = other == null ? null : await hydrateStandoffAlignment(library, pack, other);
   if (other != null && found.every((p) => partBeside(pack, p, other).isEmpty)) {
     throw UserError(
       '"${other.info.id}" has nothing that corresponds to this place. If it is a translation that '
@@ -49,7 +50,10 @@ Future<Json> _read(Library library, Json a) async {
       'notes_from': notesFrom,
     if (other != null) ...{
       'beside': _source(other.info),
-      if (registeredEditorialAlignment(pack, other) != null) 'beside_alignment': 'chapter-estimate',
+      if (standoff != null)
+        'beside_alignment': standoff.methodLabel
+      else if (registeredEditorialAlignment(pack, other) != null)
+        'beside_alignment': 'chapter-estimate',
       // Terminals do not agree on where a line from right to left begins.
       'view': pack.info.rightToLeft || other.info.rightToLeft ? 'lines' : view,
     },
@@ -192,35 +196,79 @@ String _showHits(Json r) => [
 ].join('\n');
 
 Future<Json> _search(Library library, Json a) async {
-  final wanted = (a['text'] as String).split(',').map((t) => t.trim()).toList();
+  final rawText = (a['text'] as String).trim();
   final Query query;
   try {
     query = Query.parse(a['query'] as String);
   } on FormatException catch (e) {
     throw UserError(e.message);
   }
-  final all = wanted.contains('all');
-  final ids = all
-      ? _readable(library)
-      : [for (final w in wanted) ...await _installedTexts(library, w)];
-  if (!all && wanted.length == 1 && ids.length == 1) {
-    return _searchOne(await library.open(ids.single), query, a, 20);
+  ResolvedSearchScope? resolvedScope;
+  final List<String> ids;
+  var all = false;
+  var singleExplicit = false;
+  if (rawText.startsWith('scope:')) {
+    resolvedScope = _resolveScopeSpec(library, rawText);
+    ids = resolvedScope.matchedIds;
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    all = wanted.contains('all');
+    ids = all ? _readable(library) : [for (final w in wanted) ...await _installedTexts(library, w)];
+    singleExplicit = !all && wanted.length == 1 && ids.length == 1;
+  }
+  if (singleExplicit) {
+    final pack = await library.open(ids.single);
+    final overlays = query.usesGraph
+        ? await _overlaysOf(library, pack.info.id)
+        : const <GraphOverlay>[];
+    final graph = query.usesGraph ? CorpusGraph.of(pack, overlays: overlays) : null;
+    final singleResult = _searchOne(pack, query, a, 20, graph: graph, overlays: overlays);
+    if (library is SearchScopeLibrary) {
+      library.searchScopes.recordQuery(
+        query: a['query'] as String,
+        layers: query.layers,
+        lastMatchCount: singleResult['matches'] as int?,
+      );
+      await library.saveSearchScopes();
+    }
+    return singleResult;
   }
   final found = <Json>[], nothing = <String>[], skipped = <String, String>{};
+  var totalMatches = 0;
   for (final id in ids) {
     final pack = await openOnce(library, id);
+    final overlays = query.usesGraph
+        ? await _overlaysOf(library, pack.info.id)
+        : const <GraphOverlay>[];
+    final graph = query.usesGraph ? CorpusGraph.of(pack, overlays: overlays) : null;
     try {
-      final result = _searchOne(pack, query, a, 3);
+      final result = _searchOne(pack, query, a, 3, graph: graph, overlays: overlays);
       if (result['passages'] == 0) {
         nothing.add(id);
       } else {
+        totalMatches += result['matches'] as int? ?? 0;
         found.add({'heading': pack.info.title, ...result});
       }
     } on UserError catch (e) {
       skipped[id] = e.message;
     }
   }
-  return {'texts': found, 'nothing': nothing, if (skipped.isNotEmpty) 'skipped': skipped};
+  if (library is SearchScopeLibrary) {
+    library.searchScopes.recordQuery(
+      query: a['query'] as String,
+      scopeId: resolvedScope?.scope.id,
+      scopeName: resolvedScope?.scope.name,
+      layers: query.layers,
+      lastMatchCount: totalMatches,
+    );
+    await library.saveSearchScopes();
+  }
+  return {
+    'texts': found,
+    'nothing': nothing,
+    if (skipped.isNotEmpty) 'skipped': skipped,
+    if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+  };
 }
 
 /// Texts, without dictionaries and notes.
@@ -229,13 +277,20 @@ List<String> _readable(Library library) => [
     if (const {'bible', 'plain'}.contains(p.references)) p.id,
 ];
 
-Json _searchOne(Pack pack, Query query, Json a, int limit) {
+Json _searchOne(
+  Pack pack,
+  Query query,
+  Json a,
+  int limit, {
+  CorpusGraph? graph,
+  List<GraphOverlay> overlays = const [],
+}) {
   try {
-    query.checkLayers(pack);
+    query.checkLayers(pack, graph: graph);
   } on FormatException catch (e) {
     throw UserError(e.message);
   }
-  var hits = query.run(pack);
+  var hits = query.run(pack, graph: graph);
   if (a['within'] case final String within) {
     final inside = _find(pack, within).toSet();
     hits = [
@@ -252,22 +307,51 @@ Json _searchOne(Pack pack, Query query, Json a, int limit) {
       throw UserError('Unknown order "$other": use text or relevance');
   }
   final language = pack.info.language;
+  final textLayer = pack.layer('text')!, afterLayer = pack.layer('after')!;
+  final singleForm = <int, String>{};
+  final plainGap = <int, bool>{};
+  bool isPlainGap(String s) {
+    for (var i = 0; i < s.length; i++) {
+      final c = s.codeUnitAt(i);
+      if (c >= 0x80 ||
+          (c >= 0x30 && c <= 0x39) ||
+          (c >= 0x41 && c <= 0x5A) ||
+          (c >= 0x61 && c <= 0x7A)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   final forms = <String, int>{};
   for (final h in hits) {
     for (final s in h.spans) {
-      final form = [
-        for (final w in wordsOf(pack.text(s.start, s.end), language)) fold(w, language),
-      ].join(' ');
+      final String form;
+      if (s.end == s.start + 1 &&
+          (plainGap[afterLayer.id(s.start)] ??= isPlainGap(afterLayer.value(s.start)))) {
+        final tid = textLayer.id(s.start);
+        form = singleForm[tid] ??= () {
+          final words = wordsOf(textLayer.value(s.start), language);
+          if (words.length == 1) return fold(words.first, language);
+          return [for (final w in words) fold(w, language)].join(' ');
+        }();
+      } else {
+        final words = wordsOf(pack.text(s.start, s.end), language);
+        form = words.length == 1
+            ? fold(words.first, language)
+            : [for (final w in words) fold(w, language)].join(' ');
+      }
       forms.update(form, (n) => n + 1, ifAbsent: () => 1);
     }
   }
   final common = forms.entries.toList()..sort((x, y) => y.value.compareTo(x.value));
   final distribution = <String, int>{};
   for (final h in hits) {
-    distribution.update(pack.refs[h.passage].split('.').first, (n) => n + 1, ifAbsent: () => 1);
+    distribution.update(pack.partOf(h.passage), (n) => n + 1, ifAbsent: () => 1);
   }
   return {
     'source': _source(pack.info),
+    if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
     'passages': hits.length,
     'matches': hits.fold<int>(0, (n, h) => n + h.spans.length),
     'distribution': distribution,

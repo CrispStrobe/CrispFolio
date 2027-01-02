@@ -1,0 +1,164 @@
+{
+  "witness": "Oxford, MS. Bodl. 437",
+  "manifest": {
+    "url": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/c8c30142-568a-495e-8f30-a37a365ce639.json",
+    "sha256": "7cc949d49442a47b94ecdcdfb1c2184f81fe43e69f286d7b2b2636ab25dd0ff9",
+    "rights": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "ocr_archive_sha256": "d3cca2dd9a6afa8c57aed91ff4b6373b10af3c43162494fda3b9369eb530932f",
+  "qualification": "Oxford same-witness pilot. The test packet contains only source images. Base model training exposure remains unverified.",
+  "review_policy": "Correct PAGE geometry and text for train and validation. Independently transcribe and adjudicate test pages without OCR prefill. Keep adjacent sides together. All pages are pending review. Evaluate cross-manuscript transfer on a separate panel.",
+  "columns": [
+    "scan",
+    "folio",
+    "image_sha256"
+  ],
+  "splits": {
+    "train": [
+      [
+        21,
+        "11r",
+        "a186db9b2f5e4b68ad4e3e815ec186d6186f1fdee8a70265119b7d5f7ecefabe"
+      ],
+      [
+        22,
+        "11v",
+        "9fd38e906acd0ebf5c26f36c4b1b18dc0802c1861f4ae008455758f721fb84c2"
+      ],
+      [
+        43,
+        "22r",
+        "c2be7bf1e87bf859da15fbc25475818909b098f0ea4e2a0c51f19831f4254532"
+      ],
+      [
+        44,
+        "22v",
+        "e76e74a4e5b3c8d20888326782e93f8f8cef158bd325f2f3581453871fcfb213"
+      ],
+      [
+        59,
+        "30r",
+        "1d1264814b821429f35032b21014d0e3d0d58f2bebefc9571f32c1d47137d92e"
+      ],
+      [
+        60,
+        "30v",
+        "74e861e3bc968c3c88de834b8b268eeb46ee8c243e39cc13fabe13ec76820c4a"
+      ],
+      [
+        81,
+        "41r",
+        "1b50e15d6e631aa0fb8022951c9b3ef6ba29d33c454d117171800c3361b8ec61"
+      ],
+      [
+        82,
+        "41v",
+        "6111d1d8fa6b28128b0b2cc632914630aaa928a98474ab813f61ea7839004bdb"
+      ],
+      [
+        106,
+        "53v",
+        "5af02dbc8ad8a97c1449ebd154c0323975fb01996b4559802e189c19693d6f07"
+      ],
+      [
+        107,
+        "54r",
+        "385371ddc30e3bdbe94aeb6f51b1aac573c92f9bfe183b121a56ba9059ac8ff2"
+      ],
+      [
+        133,
+        "67r",
+        "514a9cbb2ed9aa26b77c356f90f39400770fb22d04bf6ccca1fe2dd40f89e7ea"
+      ],
+      [
+        134,
+        "67v",
+        "3abf2895088ff60e25adc326c1ee4a16992e58ebb550b42ddf56751c7aa92b21"
+      ],
+      [
+        161,
+        "81r",
+        "4ac527e64a4ee16e66d15b15cfd3390075d21344949ac73385ca5f7a83dbc2f7"
+      ],
+      [
+        162,
+        "81v",
+        "6c5c48d09eec9192f3d7e262153208047d738b5764e9d6c1b2f5cb912e41cb44"
+      ],
+      [
+        188,
+        "94v",
+        "6407e82412e43fd6b26bde6f1dfb03af9cf07a7672170f6eb0f4a2dcad7df427"
+      ],
+      [
+        189,
+        "95r",
+        "5ffce32eedb2479bde2c87ac7258cad0ed0e09b1796d1639c5e3579af9525d62"
+      ],
+      [
+        218,
+        "108bv",
+        "450e1d7d10ea74de77f2c4276967450fc263d22a994cc35385d9ff1f847ade88"
+      ],
+      [
+        219,
+        "109r",
+        "35bc28ed4891eeecf5dd5bf4befff0d6b0f0c740e9a3e6629da10f3826e15d5d"
+      ]
+    ],
+    "validation": [
+      [
+        50,
+        "25v",
+        "69453df103ab90b9880c4addc054dd0dad3ae8151f24c9605443718bd67f5b0d"
+      ],
+      [
+        51,
+        "26r",
+        "eb728af0eb66b01442869b7a1255cdb3f15a9765dac8ed5812fa99bfd3543931"
+      ],
+      [
+        149,
+        "75r",
+        "20a11f687c069190a4c3c6dc42259b56eca17945fcad2407573fbccf9aec76bd"
+      ],
+      [
+        150,
+        "75v",
+        "932d6ffc23f4e04a374080282b59cfd35523bf594df760acf55c7633002fcc5e"
+      ]
+    ],
+    "test": [
+      [
+        31,
+        "16r",
+        "d82a5218f6d91e92222da0dc285a3fc15c2a94ca16b23a0f0ea3991e896a7071"
+      ],
+      [
+        32,
+        "16v",
+        "d1140e23d4fb18f15fb001e1e66b619d18b8887349a5f17934f7b3e247c1eac7"
+      ],
+      [
+        118,
+        "59v",
+        "70c233262a59fe0434b58677e31423a34ad569c0d086f29a5cfa9829f5d9cf00"
+      ],
+      [
+        119,
+        "60r",
+        "fc71b8edab89dc8ba494fd51a7ca2d32568eddcc83c764bf57e53e213f02b3ce"
+      ],
+      [
+        231,
+        "115r",
+        "f13dceb57d07cedd17d4a5e91eb7269010b5b94802855454bfef148355c03eda"
+      ],
+      [
+        232,
+        "115v",
+        "81e70f492dd11c3c3004200735310b9bb68a369e17e3d1da5e12f2d91f06e825"
+      ]
+    ]
+  }
+}

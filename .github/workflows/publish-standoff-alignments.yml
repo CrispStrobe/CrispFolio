@@ -1,0 +1,52 @@
+name: Publish Stand-Off Alignments (PAIR-04 / PAIR-07)
+on:
+  workflow_dispatch:
+    inputs:
+      encoder:
+        description: 'Multilingual sentence embedding backend (e5, labse, none)'
+        required: false
+        default: 'e5'
+      only:
+        description: 'Optional comma-separated subset of pair IDs'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-vetera-library-publish
+  cancel-in-progress: false
+jobs:
+  align-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Dart workspace dependencies
+        run: dart pub get
+      - name: Install Python dependencies (CPU PyTorch + sentence-transformers + huggingface_hub)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install huggingface_hub==0.36.0
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install sentence-transformers
+      - name: Run Python and Dart stand-off alignment tests
+        run: |
+          python -m unittest tool/test_align_pair.py
+          dart test packages/folio_core/test/standoff_alignment_test.dart
+      - name: Build, verify 4 reader modes, and publish stand-off alignments to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          ARGS="--encoder ${{ inputs.encoder || 'e5' }} --publish"
+          if [ -n "${{ inputs.only }}" ]; then
+            ARGS="$ARGS --only ${{ inputs.only }}"
+          fi
+          python tool/publish_standoff_alignments.py $ARGS

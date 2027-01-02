@@ -1,0 +1,241 @@
+{
+  "split": "development",
+  "rule": "Preserve reciprocal chapter/paragraph CSLS baseline; propose 1:1, 1:2 and 2:1 blocks using global window CSLS competition, every-member directional coverage, and distinct bidirectional evidence for each edge. Abstain on overlapping maximal candidates. Select on development only, requiring zero additional wrong-reference or absent-direction edges in every scenario. Maximize correct count, stable grid ties. Unmatched editorial IDs excluded; synthetic merges, omissions and permutations are not natural gold. No reader promotion, even on relative qualification.",
+  "manifestSha256": "cbf2b479e8c771f1aaa3e1f27bbc27837335683e18e5f075c69ff8b6467aa24f",
+  "unitsSha256": "e0a821e2ee139a02bc57f5590e0010d8873521b2a38ff125e731875744f92405",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "vectorSha256": "7e2de817f3a1f027250919b22afd4fc6ed28fd97c9e9527b5209ddd67a6fe8c6",
+  "uniqueVectors": 237,
+  "truncatedVectors": 0,
+  "gridSize": 80,
+  "selected": {
+    "rawFloor": 0.84,
+    "outsideMargin": 0.01,
+    "memberCoverage": 0.5
+  },
+  "eligiblePolicies": 57,
+  "baseline": {
+    "gold": 392,
+    "correct": 108,
+    "false": 33,
+    "absentSourceEdges": 8,
+    "absentTargetEdges": 8,
+    "splitGoldEdges": 166,
+    "splitCorrectEdges": 38
+  },
+  "selectedSummary": {
+    "gold": 392,
+    "correct": 114,
+    "false": 33,
+    "absentSourceEdges": 8,
+    "absentTargetEdges": 8,
+    "splitGoldEdges": 166,
+    "splitCorrectEdges": 41
+  },
+  "safetyPassed": true,
+  "strictRecallGain": true,
+  "qualifies": false,
+  "readerPromotion": false,
+  "scenarios": {
+    "intact": {
+      "baseline": {
+        "gold": 48,
+        "correct": 14,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 15,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "targetOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 13,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 13,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "sourceOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 12,
+        "false": 4,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 12,
+        "false": 4,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "disjoint": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "sourceMerges": {
+      "baseline": {
+        "gold": 48,
+        "correct": 12,
+        "false": 5,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 13,
+        "false": 5,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 8
+      }
+    },
+    "targetMerges": {
+      "baseline": {
+        "gold": 48,
+        "correct": 12,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 13,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      }
+    },
+    "sourceMergeTargetOmission": {
+      "baseline": {
+        "gold": 38,
+        "correct": 10,
+        "false": 4,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 18,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 11,
+        "false": 4,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 18,
+        "splitCorrectEdges": 5
+      }
+    },
+    "targetMergeSourceOmission": {
+      "baseline": {
+        "gold": 38,
+        "correct": 11,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 20,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 11,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 20,
+        "splitCorrectEdges": 6
+      }
+    },
+    "sourceMergeReversedTarget": {
+      "baseline": {
+        "gold": 48,
+        "correct": 12,
+        "false": 5,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 13,
+        "false": 5,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 8
+      }
+    },
+    "targetMergePermutation": {
+      "baseline": {
+        "gold": 48,
+        "correct": 12,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 13,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 32,
+        "splitCorrectEdges": 7
+      }
+    }
+  }
+}

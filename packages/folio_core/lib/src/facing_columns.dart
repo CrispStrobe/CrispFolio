@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'editorial_alignment.dart';
 import 'match_texts.dart';
 import 'pack.dart';
+import 'standoff_alignment.dart';
 import 'word_pairs.dart';
 import 'work_identity.dart' show basePackId;
 
@@ -30,6 +31,7 @@ final _workId = RegExp(r'^pg(\d+)(?:-(\d))?\.[a-z]');
 
 /// Whether the two texts can stand side by side as they are.
 bool standTogether(Pack a, Pack b) =>
+    StandoffAlignment.of(a, b) != null ||
     registeredEditorialAlignment(a, b) != null ||
     FacingColumns.of(a, b) != null ||
     dividedAlike(a, b);

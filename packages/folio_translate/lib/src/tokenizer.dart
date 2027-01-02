@@ -85,6 +85,8 @@ class Normaliser {
     _replacements = Uint8List.sublistView(map, 4 + size);
   }
 
+  static final _spaces = RegExp(' +');
+
   Uint32List? _trie;
   Uint8List _replacements = Uint8List(0);
 
@@ -112,7 +114,7 @@ class Normaliser {
       }
       out = utf8.decode(result.takeBytes(), allowMalformed: true);
     }
-    final words = out.split(RegExp(' +')).where((w) => w.isNotEmpty);
+    final words = out.split(_spaces).where((w) => w.isNotEmpty);
     return words.isEmpty ? '' : '$_space${words.join(_space)}';
   }
 
@@ -136,59 +138,156 @@ class Normaliser {
 class Pieces {
   Pieces(List<String> pieces, List<Object?> scores, List<Object?> types) {
     var least = double.infinity;
+    final map = <String, double>{};
     for (var i = 0; i < pieces.length; i++) {
       final score = (scores[i] as num).toDouble();
       if (types[i] == 1) least = min(least, score);
       if (types[i] == 1 || types[i] == 4) {
-        _scores[pieces[i]] = score;
-        _longest = max(_longest, pieces[i].length);
+        final piece = pieces[i];
+        if (piece.isNotEmpty) map[piece] = score;
       }
     }
     _unknownScore = least - 10;
+
+    // Build a compact CSR code-unit trie from sorted pieces so Viterbi walks
+    // code units directly without allocating substrings.
+    final entries = map.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    final parents = <int>[0];
+    final chars = <int>[0];
+    final nodeScores = <double>[0.0];
+    final nodeHasScore = <int>[0];
+    final pathNodes = <int>[0];
+    var prev = '';
+    for (final entry in entries) {
+      final key = entry.key;
+      final limit = min(prev.length, key.length);
+      var lcp = 0;
+      while (lcp < limit && prev.codeUnitAt(lcp) == key.codeUnitAt(lcp)) {
+        lcp++;
+      }
+      pathNodes.length = lcp + 1;
+      var node = pathNodes[lcp];
+      for (var k = lcp; k < key.length; k++) {
+        final next = parents.length;
+        parents.add(node);
+        chars.add(key.codeUnitAt(k));
+        nodeScores.add(0.0);
+        nodeHasScore.add(0);
+        pathNodes.add(next);
+        node = next;
+      }
+      nodeScores[node] = entry.value;
+      nodeHasScore[node] = 1;
+      prev = key;
+    }
+    final nodeCount = parents.length;
+    final edgeCount = nodeCount - 1;
+    final childStart = Int32List(nodeCount + 1);
+    for (var child = 1; child < nodeCount; child++) {
+      childStart[parents[child] + 1]++;
+    }
+    for (var u = 1; u <= nodeCount; u++) {
+      childStart[u] += childStart[u - 1];
+    }
+    final cursor = Int32List.fromList(childStart);
+    final edgeChar = Uint16List(edgeCount);
+    final edgeTarget = Int32List(edgeCount);
+    for (var child = 1; child < nodeCount; child++) {
+      final pos = cursor[parents[child]]++;
+      edgeChar[pos] = chars[child];
+      edgeTarget[pos] = child;
+    }
+    _childStart = childStart;
+    _edgeChar = edgeChar;
+    _edgeTarget = edgeTarget;
+    _nodeScore = Float64List.fromList(nodeScores);
+    _hasScore = Uint8List.fromList(nodeHasScore);
   }
 
-  final _scores = <String, double>{};
-  int _longest = 0;
+  late final Int32List _childStart, _edgeTarget;
+  late final Uint16List _edgeChar;
+  late final Float64List _nodeScore;
+  late final Uint8List _hasScore;
   late final double _unknownScore;
 
   /// The most probable division of [text] into pieces.
   List<String> divide(String text) {
-    final best = List<double?>.filled(text.length + 1, null)..[0] = 0;
-    final from = List.filled(text.length + 1, 0);
-    final known = List.filled(text.length + 1, true);
-    for (var i = 0; i < text.length; i++) {
+    final n = text.length;
+    final best = Float64List(n + 1);
+    final from = Int32List(n + 1);
+    // 0 = unreached, 1 = known, 2 = unknown.
+    final state = Uint8List(n + 1)..[0] = 1;
+    final childStart = _childStart;
+    final edgeChar = _edgeChar;
+    final edgeTarget = _edgeTarget;
+    final nodeScore = _nodeScore;
+    final hasScore = _hasScore;
+    for (var i = 0; i < n; i++) {
+      if (state[i] == 0) continue;
       final here = best[i];
-      if (here == null) continue;
-      final first = text.codeUnitAt(i) & 0xFC00 == 0xD800 && i + 1 < text.length ? 2 : 1;
+      final first = text.codeUnitAt(i) & 0xFC00 == 0xD800 && i + 1 < n ? 2 : 1;
       var alone = false;
-      for (var j = i + first; j <= min(text.length, i + _longest); j++) {
-        final score = _scores[text.substring(i, j)];
-        if (score == null) continue;
+      var node = 0;
+      for (var k = i; k < n; k++) {
+        final code = text.codeUnitAt(k);
+        var lo = childStart[node];
+        var hi = childStart[node + 1];
+        var next = -1;
+        if (hi - lo <= 8) {
+          for (var e = lo; e < hi; e++) {
+            final c = edgeChar[e];
+            if (c == code) {
+              next = edgeTarget[e];
+              break;
+            }
+            if (c > code) break;
+          }
+        } else {
+          while (lo < hi) {
+            final mid = (lo + hi) >>> 1;
+            final c = edgeChar[mid];
+            if (c < code) {
+              lo = mid + 1;
+            } else if (c > code) {
+              hi = mid;
+            } else {
+              next = edgeTarget[mid];
+              break;
+            }
+          }
+        }
+        if (next < 0) break;
+        node = next;
+        final j = k + 1;
+        if (j < i + first || hasScore[node] == 0) continue;
         if (j == i + first) alone = true;
-        if (best[j] == null || here + score > best[j]!) {
-          best[j] = here + score;
+        final candidate = here + nodeScore[node];
+        if (state[j] == 0 || candidate > best[j]) {
+          best[j] = candidate;
           from[j] = i;
-          known[j] = true;
+          state[j] = 1;
         }
       }
       final j = i + first;
-      if (!alone && (best[j] == null || here + _unknownScore > best[j]!)) {
-        best[j] = here + _unknownScore;
+      final fallback = here + _unknownScore;
+      if (!alone && (state[j] == 0 || fallback > best[j])) {
+        best[j] = fallback;
         from[j] = i;
-        known[j] = false;
+        state[j] = 2;
       }
     }
     final out = <String>[];
     var after = false;
-    for (var j = text.length; j > 0; j = from[j]) {
+    for (var j = n; j > 0; j = from[j]) {
       final piece = text.substring(from[j], j);
       // Unknown characters side by side are one piece.
-      if (!known[j] && after) {
+      final isUnknown = state[j] == 2;
+      if (isUnknown && after) {
         out.last = piece + out.last;
       } else {
         out.add(piece);
       }
-      after = !known[j];
+      after = isUnknown;
     }
     return out.reversed.toList();
   }

@@ -25,6 +25,29 @@ Pack _book(String id, Map<String, String> rows, {String references = 'plain'}) {
 }
 
 void main() {
+  test('a distant relocation only blocks interpolation across the affected interval', () {
+    final x = _book('x', {for (var i = 0; i < 16; i++) 'x$i': 'a$i'});
+    final y = _book('y', {for (var i = 0; i < 20; i++) 'y$i': 'b$i'});
+    final h = ParallelHistory();
+    for (final (u, v) in [(12, 16), (0, 3), (3, 0), (6, 10), (15, 13), (9, 7)]) {
+      h.setSaved(x, u, y, v, true);
+    }
+    ParallelSuggestions at(int i) => h.refine(x, i, y, suggestParallel(x, i, y));
+    expect(at(7).method, 'position');
+    expect(at(4).method, 'position');
+    h.setSaved(x, 6, y, 10, false);
+    h.setSaved(x, 9, y, 7, false);
+    h.setSaved(x, 6, y, 7, true);
+    h.setSaved(x, 9, y, 10, true);
+    expect(at(7).method, 'anchors');
+    expect(at(7).choices.first.passage, 8);
+    expect(h.refine(y, 8, x, suggestParallel(y, 8, x)).choices.first.passage, 7);
+    expect(at(1).method, 'position');
+    expect(at(13).method, 'position');
+    h.setSaved(x, 2, y, 8, true);
+    expect(at(7).method, 'position');
+  });
+
   test('saved bounds refine a cached fallback in either direction and expire safely', () {
     final x = _book('x', {for (var i = 0; i < 5; i++) 'x$i': 'a$i'});
     final rows = {for (var i = 0; i < 12; i++) 'y$i': 'b$i'};

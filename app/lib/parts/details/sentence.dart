@@ -1,7 +1,7 @@
 part of '../details.dart';
 
 /// The sentence of a word as a tree: below each word those that depend on it.
-class _Sentence extends StatefulWidget {
+class _Sentence extends StatelessWidget {
   const _Sentence(this.pack, this.token, {required this.onWord});
 
   final Pack pack;
@@ -9,53 +9,26 @@ class _Sentence extends StatefulWidget {
   final void Function(int token) onWord;
 
   @override
-  State<_Sentence> createState() => _SentenceState();
-}
-
-class _SentenceState extends State<_Sentence> {
-  late final SyntaxWord? _tree = sentenceTree(widget.pack, widget.token);
-
-  @override
   Widget build(BuildContext context) {
-    final tree = _tree;
+    final tree = sentenceTree(pack, token);
     if (tree == null) return const SizedBox.shrink();
-    final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
-    final wordStyle = shelf.showSentence
-        ? readingStyle(context, widget.pack.info.language, 19).copyWith(height: 1.3)
-        : null;
+    final style = readingStyle(context, pack.info.language, 19).copyWith(height: 1.3);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            icon: const Icon(Icons.account_tree_outlined, size: 20),
-            label: Text(
-              shelf.showSentence ? tr('Hide the sentence') : tr('The sentence as a tree'),
-            ),
-            onPressed: () {
-              shelf.showSentence = !shelf.showSentence;
-              shelf.saveSettings();
-            },
-          ),
-        ),
-        if (shelf.showSentence)
-          for (final (depth, word) in tree.lines) _line(theme, wordStyle!, depth, word),
-      ],
+      children: [for (final (depth, word) in tree.lines) _line(theme, style, depth, word)],
     );
   }
 
   Widget _line(ThemeData theme, TextStyle wordStyle, int depth, SyntaxWord word) {
-    final here = widget.token >= word.from && widget.token < word.to;
+    final here = token >= word.from && token < word.to;
     final name = relationName(word);
     final relation = name == null ? null : trGrammar(name);
     return Semantics(
       button: true,
       selected: here,
       child: InkWell(
-        onTap: () => widget.onWord(word.from),
+        onTap: () => onWord(word.from),
         child: Container(
           color: here ? theme.colorScheme.primaryContainer : null,
           // Deep sentences would leave no room for the words.
@@ -70,7 +43,7 @@ class _SentenceState extends State<_Sentence> {
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: word.text(widget.pack), style: wordStyle),
+                  TextSpan(text: word.text(pack), style: wordStyle),
                   if (relation != null)
                     TextSpan(text: '  $relation', style: theme.textTheme.bodySmall),
                 ],

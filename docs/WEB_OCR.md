@@ -1,41 +1,70 @@
-# Browser OCR
+# Browser OCR (Web App)
 
-Local recognition runs in a Tesseract.js Web Worker using WebAssembly. A scan is decoded in the tab and a PNG of the page or selected line goes to the local worker. Only fixed assets from the app origin are requested. No API key, OCR server or local model path is required. This backend is intended for print. Review handwriting, mixed scripts, punctuation, historic spellings and reading order against the scan.
+CrispFolio’s web app includes built-in **offline print OCR** powered by Tesseract.js WebAssembly running in a local browser Web Worker. Your scans stay in your browser tab — no API key, external OCR server, or local model path is required.
 
-## Languages
+Browser OCR is designed for **printed pages**. Always verify historic spellings, mixed scripts, punctuation, and handwriting against the original scan. For Fraktur, manuscripts, and higher-accuracy historical print, see [Local OCR & Transcription](LOCAL_OCR.md).
 
-The web implementation of `ModelStore.ocrImage` takes the language tag through `recognizerPath`. Supply one code per page. Regional suffixes are accepted. Empty input and `und` select English. Unsupported languages fail without sending the image elsewhere.
+---
 
-| Language | Preferred tag | Model |
-| --- | --- | --- |
-| English | en | eng |
-| German | de | deu |
-| German Fraktur | de-Latf or frk | deu_latf |
-| Latin | la | lat |
-| French | fr | fra |
-| Spanish | es | spa |
-| Italian | it | ita |
-| Portuguese | pt | por |
-| Ancient Greek | grc | grc |
-| Modern Greek | el | ell |
-| Arabic | ar | ara |
-| Hebrew | he | heb |
-| Syriac | syr | syr |
-| Persian | fa | fas |
+## 1. How to Use Browser OCR
 
-Full pages use automatic segmentation. Supplied line boxes select single-line recognition with the previous geometry and IDs. Each page or crop is scaled to at most 3,072 pixels on its longest side for recognition. The result retains original pixel coordinates and records the runtime, data revision and language in `recognizer`. Confidence is the engine estimate on a 0–1 scale, with −1 for unknown. It does not measure transcription accuracy.
+1. Open **Import** or **Batch OCR** in the web app and drop in your page images or PDF.
+2. Select the **Language** matching the printed page (see the table below; choose **German Fraktur** for blackletter print).
+3. Click **Run OCR**. The first run downloads the Wasm OCR runtime (~3.9 MB) and the chosen language file from the app’s own origin; subsequent pages reuse the cached worker.
+4. Inspect and correct recognized lines side by side against the scan, or select an individual line box to re-recognize just that line.
 
-## Packaging and licenses
+Each page or line crop is scaled to at most **3,072 pixels** on its longest edge while preserving original pixel coordinates and engine confidence metadata (`0`–`1`, or `-1` when unavailable).
 
-`tool/build_web.sh` includes the assets in release builds. For development run `python3 tool/web_ocr_codecs.py app/web/ocr-codecs` from the repository root before starting Flutter in Chrome. The staging tool checks SHA-256 digests and caches verified downloads under `build/`.
+---
 
-The complete set occupies about 42 MiB. The reader loads none of it at startup. The first recognition requests the runtime, one compatible LSTM core (about 3.9 MB) and the selected language. Successive jobs share a serialized worker until a language change, error or a minute of inactivity.
+## Practice with a known transcription
 
-The build ships [Tesseract.js 7.0.0](https://www.npmjs.com/package/tesseract.js/v/7.0.0), [Tesseract.js Core 7.0.0](https://www.npmjs.com/package/tesseract.js-core/v/7.0.0) and selected [tessdata_fast models](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd), each under Apache-2.0. Their licenses and JavaScript dependency notices accompany the files under `ocr-codecs/` and its data revision directory.
+[Download the practice PNG](research/ocr-practice.png) using the raw file or save the image below. It is a typeset English exercise created for this guide. It makes no claim about historical print accuracy.
 
-## Chromium smoke test
+![Three English lines for comparison with the transcription below](research/ocr-practice.png)
 
-With Node, Playwright and an existing Chromium installed, stage a minimal local site. Use an empty disposable output directory. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if Chromium lives outside the default Playwright store.
+Choose English and run the local workflow above. Before correcting anything, compare the line order, punctuation and spelling against the reference.
+
+```text
+A letter from the library.
+The first copy has eleven lines.
+In the second, one line is lost.
+```
+
+The local Chromium test of the browser worker recovered these three lines. Recognising just the second line from its bounding box returned *The first copy has eleven lines.* Try the same comparison on a page with marginalia. Record a skipped line separately from a substitution within a line. See [native comparison](LOCAL_OCR.md#compare-two-transcriptions).
+
+## 2. Supported Languages
+
+| Language | Language Tag | Model |
+|---|---|---|
+| English | `en` *(default)* | `eng` |
+| German | `de` | `deu` |
+| German Fraktur | `de-Latf` or `frk` | `deu_latf` |
+| Latin | `la` | `lat` |
+| French | `fr` | `fra` |
+| Spanish | `es` | `spa` |
+| Italian | `it` | `ita` |
+| Portuguese | `pt` | `por` |
+| Ancient Greek | `grc` | `grc` |
+| Modern Greek | `el` | `ell` |
+| Arabic | `ar` | `ara` |
+| Hebrew | `he` | `heb` |
+| Syriac | `syr` | `syr` |
+| Persian | `fa` | `fas` |
+
+Unsupported language tags fail safely without sending the image to any remote server.
+
+---
+
+## 3. Developing & Testing Locally
+
+Release builds (`./tool/build_web.sh`) bundle all browser OCR assets (~42 MiB total; loaded lazily on first use). To enable browser OCR during local development:
+
+```sh
+python3 tool/web_ocr_codecs.py app/web/ocr-codecs
+```
+
+To run the optional Playwright/Chromium smoke test against a local build:
 
 ```sh
 site=build/web-ocr-test/site
@@ -45,12 +74,12 @@ touch "$site/index.html"
 python3 -m http.server 49818 --bind 127.0.0.1 --directory "$site"
 ```
 
-In a second terminal run the following commands, then stop the local server.
+In a second terminal:
 
 ```sh
 out=build/web-ocr-test/smoke
 node tool/web_ocr_smoke.mjs http://127.0.0.1:49818/ "$out"
-python3 tool/ocr_benchmark.py "$out/refs" "$out/browser" --output "$out/results.json"
 ```
 
-The test renders English, Arabic, Latin, Ancient Greek and Hebrew, recognizes each page and its first line, and checks geometry, worker reuse, local requests and model metadata. Inspect the [benchmark](OCR_BENCHMARK.md) for per-script transcription differences. Installed fonts affect rendering. Correct recognition of clean samples gives no assurance of accuracy on a specific historical witness.
+### Licences
+Browser OCR ships **Tesseract.js 7.0.0**, **Tesseract.js Core 7.0.0**, and selected **`tessdata_fast`** models under the **Apache-2.0** licence; complete notices are packaged alongside the assets in `ocr-codecs/`.

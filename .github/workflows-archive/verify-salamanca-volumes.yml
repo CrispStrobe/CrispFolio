@@ -1,0 +1,24 @@
+name: Verify oversized Salamanca TEI coverage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml==5.4.0
+      - run: python3 -m unittest discover -s tool -p test_verify_salamanca_volumes.py
+      - run: python3 tool/verify_salamanca_volumes.py --revision 2ea717e2df22c582349ee4aa2cc2c8a3323a382f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: salamanca-volume-receipt
+          path: salamanca-volume-receipt.json

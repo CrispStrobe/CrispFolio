@@ -19,20 +19,90 @@ const importFormats = {
   'tei': 'TEI XML, also dictionaries',
   'alto': 'ALTO XML (OCR/HTR)',
   'page': 'PAGE XML (HTR)',
+  'witness-ocr': 'Witness OCR job result',
   'lector': 'Lector Markdown (OCR/HTR)',
   'stardict': 'Dictionary (StarDict)',
+  'dictan': 'Dictionary (Dictan .fdb)',
+  'dictunifier': 'Dictionary (DictUnifier Body.data)',
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
   'qac': 'Quranic Arabic Corpus (morphology 0.4)',
+  'eqtb': 'Enhanced Quranic Treebank (EQTB CoNLL-X)',
+  'shamela': 'Shamela classical library book (JSON export)',
+  'tuk-tei': 'Corpus Coranicum TUK intertext (TEI-XML)',
+  'syriaca-tei': 'Syriaca.org / Digital Syriac Corpus (TEI-XML)',
+  'tanzil-xml': 'Tanzil Quran XML',
+  'tanzil-txt': 'Tanzil Quran text (sura|ayah|text)',
+  'qul-json': 'QUL Quran JSON (verse or word-by-word)',
+  'alquran-cloud': 'AlQuran Cloud JSON',
+  'quran-csv': 'Quran dataset (CSV/TSV)',
   'tafsir': 'Tafsir (JSON)',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
+  'conllu': 'Universal Dependencies (CoNLL-U)',
+  'tf': 'Text-Fabric corpus (.tf directory or ZIP)',
   'text': 'Plain text',
 };
 
+/// Imports a ZIP archive containing Text-Fabric `.tf` feature files.
+ImportResult importTextFabricZip(List<int> zipBytes, PackInfo info) {
+  final archive = ZipDecoder().decodeBytes(zipBytes);
+  final files = <String, String>{};
+  for (final entry in archive) {
+    if (!entry.isFile || !entry.name.endsWith('.tf')) continue;
+    final base = entry.name.split('/').last;
+    if (base.isEmpty || base.startsWith('.')) continue;
+    files[base] = utf8.decode(entry.content as List<int>);
+  }
+  if (!files.containsKey('otype.tf') || !files.containsKey('oslots.tf')) {
+    throw UserError('Text-Fabric archive must contain otype.tf and oslots.tf');
+  }
+  final result = importTextFabric(files, info);
+  if (result.pack.tokenCount == 0) throw UserError('No slots found in Text-Fabric archive');
+  return result;
+}
+
+/// Imports a ZIP archive of external Text-Fabric `.tf` module files (`mod=` parity)
+/// as a stand-off [GraphOverlay] (`.folio-layer`) anchored to [basePack].
+({Uint8List bytes, GraphOverlay overlay, List<String> warnings}) importTextFabricOverlayZip(
+  List<int> zipBytes, {
+  required Pack basePack,
+  required PackInfo overlayInfo,
+  String? baseSha256,
+}) {
+  final archive = ZipDecoder().decodeBytes(zipBytes);
+  final files = <String, String>{};
+  for (final entry in archive) {
+    if (!entry.isFile || !entry.name.endsWith('.tf')) continue;
+    final base = entry.name.split('/').last;
+    if (base.isEmpty || base.startsWith('.')) continue;
+    files[base] = utf8.decode(entry.content as List<int>);
+  }
+  if (files.isEmpty) {
+    throw UserError('Text-Fabric overlay archive contains no .tf files');
+  }
+  return importTextFabricOverlay(
+    files,
+    basePack: basePack,
+    overlayInfo: overlayInfo,
+    baseSha256: baseSha256,
+  );
+}
+
 /// The content of a user's file as text. TUSTEP's own files become the exchange
-/// format, and spreadsheets a table with tabs; everything else must be UTF-8.
+/// format, and spreadsheets a table with tabs; gzip-compressed `.gz` text files
+/// are decompressed automatically; everything else must be UTF-8.
 String readText(String name, List<int> bytes) {
+  if (bytes.length >= 2 &&
+      bytes[0] == 0x1f &&
+      bytes[1] == 0x8b &&
+      name.toLowerCase().endsWith('.gz')) {
+    try {
+      bytes = GZipDecoder().decodeBytes(bytes);
+    } on Exception {
+      throw UserError('$name is not a valid gzip archive.');
+    }
+  }
   if (isTustepFile(bytes)) return tustepExchange(Uint8List.fromList(bytes));
   if (isSpreadsheetFile(bytes)) return spreadsheetText(bytes);
   try {
@@ -63,15 +133,27 @@ ImportResult importText(
   String? codes,
   String? footnotes,
   String? base,
+  bool preserveGraph = false,
 }) {
   final characters = entities == null
       ? const <String, String>{}
       : parseEntities(entities, hexWithoutX: true);
   final result = switch (format) {
     'tei' when isTeiDictionary(source) => importTeiDictionary(source, info),
-    'tei' => importTei(source, info, entities: characters),
-    'alto' => importAlto(source, info),
-    'page' => importPageXml(source, info),
+    'tei' =>
+      preserveGraph
+          ? importTeiWithGraph(source, info, entities: characters)
+          : importTei(source, info, entities: characters),
+    'alto' => () {
+      final r = importAlto(source, info);
+      if (preserveGraph) attachGraphFromPackBuilder(r.pack, sourceFormat: 'alto');
+      return r;
+    }(),
+    'page' => () {
+      final r = importPageXml(source, info);
+      if (preserveGraph) attachGraphFromPackBuilder(r.pack, sourceFormat: 'page');
+      return r;
+    }(),
     'lector' => importLector(source, info),
     'tustep' => importTustep(
       source,
@@ -81,6 +163,15 @@ ImportResult importText(
       footnotes: footnotes,
     ),
     'qac' => importQuranMorphology(source, info),
+    'eqtb' => importEqtbConllx(source, info),
+    'shamela' => importShamelaJson(source, info),
+    'tuk-tei' => importCorpusCoranicumTukTei(source, info),
+    'syriaca-tei' => importSyriacaTei(source, info),
+    'tanzil-xml' => importTanzilXml(source, info),
+    'tanzil-txt' => importTanzilText(source, info),
+    'qul-json' => importQulJson(source, info),
+    'alquran-cloud' => importAlQuranCloudJson(source, info),
+    'quran-csv' => importQuranCsv(source, info),
     'tafsir' => importTafsir(source, info),
     'collation' => importCollation(
       readCollation(source, sure: true) ??
@@ -93,6 +184,7 @@ ImportResult importText(
     ),
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
+    'conllu' => ImportResult(parseConllu(source, info)),
     'text' => importPlain(source, info),
     'html' => readHtml(source).$1(info),
     'markdown' => readMarkdown(source).$1(info),
@@ -106,8 +198,21 @@ ImportResult importText(
 /// apart by its codes.
 String guessFormat(String source) {
   if (isQuranMorphology(source)) return 'qac';
+  if (isEqtbConllx(source)) return 'eqtb';
+  if (isShamelaJson(source)) return 'shamela';
+  if (isCorpusCoranicumTukTei(source)) return 'tuk-tei';
+  if (isSyriacaTei(source)) return 'syriaca-tei';
+  if (isTanzilXml(source)) return 'tanzil-xml';
+  if (isTanzilText(source)) return 'tanzil-txt';
+  if (isAlQuranCloudJson(source)) return 'alquran-cloud';
+  if (isQulJson(source)) return 'qul-json';
+  if (isQuranCsv(source)) return 'quran-csv';
   if (isCollateX(source)) return 'collation';
   if (source.startsWith('######OpenITI#')) return 'openiti';
+  if (RegExp(r'^#\s*sent_id\s*=', multiLine: true).hasMatch(source) &&
+      RegExp(r'^1\t[^\t]+\t[^\t]+\t[^\t]+\t', multiLine: true).hasMatch(source)) {
+    return 'conllu';
+  }
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
   if (isAltoXml(source)) return 'alto';

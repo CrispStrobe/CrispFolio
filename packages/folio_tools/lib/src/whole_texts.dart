@@ -25,7 +25,7 @@ Future<List<Machine>> machinesFor(
 ) async {
   final local = library is ModelLibrary ? library : null;
   LocalMachine model(TranslationModel m) {
-    if (!m.fits(text, target)) {
+    if (!m.fits(text, target) && !m.experimentalFor(text, target)) {
       throw UserError('"${m.id}" does not translate "${text.language}" to "$target"');
     }
     if (local == null || !local.installedModels.contains(m.id)) {

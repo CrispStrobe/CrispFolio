@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/corpus.dart';
+import 'data/reader_revision.dart' if (dart.library.js_interop) 'data/reader_revision_web.dart';
 import 'data/routes.dart';
 import 'data/secrets.dart';
 import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
 import 'pages/marks_page.dart';
+import 'pages/collections_page.dart';
 import 'pages/reader_page.dart';
 import 'pages/sessions_page.dart';
 import 'parts/status_bar.dart';
@@ -17,7 +21,12 @@ import 'words/words.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  reportReaderRevision();
+  initializeWebReaderIndex();
   LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'CrispFolio',
+    ], await rootBundle.loadString('assets/crispfolio.txt'));
     const fonts = {
       'Alegreya Sans': 'alegreyasans',
       'Gentium Plus': 'gentiumplus',
@@ -35,6 +44,8 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Tashkeel Kitab',
       'Poetry Kitab',
+      'Crisp Tashkeel Prose (Crisp Diacritics)',
+      'Crisp Arud (Crisp Diacritics)',
     ], await rootBundle.loadString('assets/fonts/OFL-scheherazadenew.txt'));
     yield LicenseEntryWithLineBreaks([
       'Niqqud Noto (Crisp Diacritics)',
@@ -71,6 +82,7 @@ Future<void> main() async {
   final shelf = Shelf(await openStorage(), secrets: openSecretStore());
   await shelf.load();
   runApp(FolioApp(shelf: shelf));
+  if (deferScriptFonts) unawaited(loadFallbackScripts());
 }
 
 class FolioApp extends StatefulWidget {
@@ -122,14 +134,37 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         settings: RouteSettings(name: tabRouteName(index, query: query)),
         builder: (_) => HomePage(initialTab: index, initialSearch: query),
       ),
-      ReadRoute(:final id, :final compared, :final ref, :final endRef, :final query) =>
+      ReadRoute(
+        :final id,
+        :final compared,
+        :final ref,
+        :final endRef,
+        :final parallelRef,
+        :final query,
+      ) =>
         MaterialPageRoute<void>(
           settings: RouteSettings(
-            name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
+            name: readerRouteName(
+              id,
+              compared: compared,
+              ref: ref,
+              endRef: endRef,
+              parallelRef: parallelRef,
+            ),
           ),
-          builder: (_) =>
-              ReaderPage(id: id, compared: compared, ref: ref, endRef: endRef, query: query),
+          builder: (_) => ReaderPage(
+            id: id,
+            compared: compared,
+            ref: ref,
+            endRef: endRef,
+            parallelRef: parallelRef,
+            query: query,
+          ),
         ),
+      CatalogueRoute(:final filter) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: filter.toShareUri().toString()),
+        builder: (_) => CollectionsPage(initialFilter: filter),
+      ),
       MarksRoute() => MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/marks'),
         builder: (_) => const MarksPage(),
@@ -145,7 +180,7 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
     final parsed = parseFolioRoute(initialRouteName);
     return switch (parsed) {
       HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
-      ReadRoute() || MarksRoute() || SessionsRoute() => [
+      ReadRoute() || MarksRoute() || SessionsRoute() || CatalogueRoute() => [
         MaterialPageRoute<void>(
           settings: const RouteSettings(name: '/'),
           builder: (_) => const HomePage(),

@@ -42,16 +42,19 @@ class OtherSpellings extends StatelessWidget {
 
 /// A passage found by a search, with the words found marked.
 class HitTile extends StatelessWidget {
-  const HitTile(this.pack, this.hit, this.query, {super.key});
+  const HitTile(this.pack, this.hit, this.query, {super.key, this.onTap});
 
   final Pack pack;
   final Hit hit;
   final Query query;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final shelf = ShelfScope.of(context);
     final info = pack.info;
+    final rtl = info.rightToLeft;
     final start = pack.start(hit.passage), end = pack.end(hit.passage);
     var from = start, to = end;
     if (end - start > 80) {
@@ -60,7 +63,7 @@ class HitTile extends StatelessWidget {
       to = span.end + 20 > end ? end : pack.writtenWord(span.end + 19).$2;
     }
     return InkWell(
-      onTap: () => openReader(context, info.id, ref: pack.refs[hit.passage], query: query),
+      onTap: onTap ?? () => openReader(context, info.id, ref: pack.refs[hit.passage], query: query),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -68,6 +71,8 @@ class HitTile extends StatelessWidget {
           children: [
             Text(
               shownRef(pack.refs[hit.passage], info.references),
+              textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+              textAlign: rtl ? TextAlign.right : TextAlign.left,
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
             ),
             PassageText(
@@ -75,7 +80,7 @@ class HitTile extends StatelessWidget {
               from: from,
               to: to,
               lead: from > start ? '… ' : pack.lead(hit.passage),
-              style: readingStyle(context, info.language, ShelfScope.of(context).textSize * 0.95),
+              style: readingStyle(context, info.language, shelf.resultTextSize),
               marked: hit.spans,
             ),
           ],

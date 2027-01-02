@@ -4,9 +4,11 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'licence.dart';
+import 'ocr_quality_score.dart';
 import 'places.dart';
 import 'quran.dart';
 import 'refs.dart';
+import 'scholastic_refs.dart';
 import 'unicode.dart';
 
 part 'candidate_table.dart';
@@ -120,23 +122,42 @@ void _layer(
 class Strings {
   Strings._(this._offsets, this._data);
 
+  static const _pageShift = 8;
+  static const _pageSize = 1 << _pageShift;
+  static const _pageMask = _pageSize - 1;
+  static const _flatLimit = 4096;
+
   final Uint32List _offsets;
   final Uint8List _data;
-  late final List<String?> _cache = List.filled(length, null);
+  List<String?>? _flatCache;
+  List<List<String?>?>? _pagedCache;
 
   int get length => _offsets.length - 1;
 
-  String operator [](int i) {
-    final cached = _cache[i];
-    if (cached != null) return cached;
+  String _decode(int i) {
     final start = _offsets[i], end = _offsets[i + 1];
-    if (start == end) return _cache[i] = '';
+    if (start == end) return '';
     for (var j = start; j < end; j++) {
       if (_data[j] >= 0x80) {
-        return _cache[i] = utf8.decode(Uint8List.sublistView(_data, start, end));
+        return utf8.decode(Uint8List.sublistView(_data, start, end));
       }
     }
-    return _cache[i] = String.fromCharCodes(_data, start, end);
+    return String.fromCharCodes(_data, start, end);
+  }
+
+  String operator [](int i) {
+    final len = length;
+    if (len <= _flatLimit) {
+      final cache = _flatCache ??= List<String?>.filled(len, null);
+      return cache[i] ??= _decode(i);
+    }
+    final pages = _pagedCache ??= List<List<String?>?>.filled(
+      (len + _pageSize - 1) >> _pageShift,
+      null,
+    );
+    final pageIndex = i >> _pageShift;
+    final page = pages[pageIndex] ??= List<String?>.filled(_pageSize, null);
+    return page[i & _pageMask] ??= _decode(i);
   }
 
   /// Index of the first entry not before [value]; entries must be sorted.
@@ -235,7 +256,14 @@ class Section {
 
 /// A text opened for reading and searching.
 class Pack {
-  Pack._(this.info, this.tokenCount, this.layerNames, this.bytes, this._section);
+  Pack._(
+    this.info,
+    this.tokenCount,
+    this.layerNames,
+    this.bytes,
+    this._section,
+    this._sectionNames,
+  );
 
   factory Pack.open(Uint8List bytes) {
     if (Endian.host != Endian.little) throw UnsupportedError('big-endian host');
@@ -281,6 +309,7 @@ class Pack {
       layersRaw.cast<String>(),
       data.asUnmodifiableView(),
       section,
+      List.unmodifiable(table.keys),
     );
   }
 
@@ -294,8 +323,20 @@ class Pack {
   /// Read-only encoded pack for content fingerprinting, without a copy.
   final Uint8List bytes;
   final Uint8List? Function(String) _section;
+  final List<String> _sectionNames;
   final _layers = <String, Layer>{};
   late final Set<String> _layerNameSet = layerNames.toSet();
+  late final Layer? _textLayer = layer('text');
+  late final Layer? _afterLayer = layer('after');
+
+  /// Names of all binary sections present in this pack.
+  List<String> get sectionNames => _sectionNames;
+
+  /// Read-only view of raw aligned binary section [name], or null if absent.
+  Uint8List? rawSection(String name) => _section(name);
+
+  /// Whether this pack contains native `FOLIO1` corpus graph sections.
+  bool get hasGraph => _section('graph.meta') != null;
 
   Uint8List _require(String name) =>
       _section(name) ?? (throw const FormatException('Truncated pack'));
@@ -344,6 +385,71 @@ class Pack {
     for (final a in jsonDecode(utf8.decode(_require('annotations'))) as List<Object?>)
       Annotation.fromJson(a as Map<String, Object?>),
   ];
+
+  late final ({Uint32List starts, Uint32List ends, Uint32List maxEnd, Strings types, Strings data})?
+  _annIndex = () {
+    if (_section('ann.starts') == null) return null;
+    final starts = _words('ann.starts');
+    final ends = _words('ann.ends');
+    final maxEnd = _words('ann.maxend');
+    if (starts.length != ends.length || starts.length != maxEnd.length) {
+      throw const FormatException('Truncated pack');
+    }
+    return (
+      starts: starts,
+      ends: ends,
+      maxEnd: maxEnd,
+      types: _table('ann.types'),
+      data: _table('ann.data'),
+    );
+  }();
+
+  /// Annotations overlapping token range `[start, end)` (or point annotations
+  /// with `start <= a.start < end`), using the binary span index when present
+  /// to avoid eagerly decoding all JSON annotations.
+  List<Annotation> annotationsInRange(int start, int end, {String? type}) {
+    final idx = _annIndex;
+    if (idx == null) {
+      return [
+        for (final a in annotations)
+          if ((type == null || a.type == type) &&
+              (a.start == a.end
+                  ? (a.start >= start && a.start < end)
+                  : (a.start < end && a.end > start)))
+            a,
+      ];
+    }
+    final n = idx.starts.length;
+    if (n == 0 || end <= start) return const [];
+    // Find upper bound: first index with starts[i] >= end.
+    var lo = 0, hi = n;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      idx.starts[mid] < end ? lo = mid + 1 : hi = mid;
+    }
+    final upper = lo;
+    // Find lower bound using prefix maxEnd: first index with maxEnd[i] >= start.
+    lo = 0;
+    hi = upper;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      idx.maxEnd[mid] < start ? lo = mid + 1 : hi = mid;
+    }
+    final out = <Annotation>[];
+    for (var i = lo; i < upper; i++) {
+      final s = idx.starts[i], e = idx.ends[i];
+      final overlaps = s == e ? (s >= start && s < end) : (s < end && e > start);
+      if (!overlaps) continue;
+      final t = idx.types[i];
+      if (type != null && t != type) continue;
+      final rawData = idx.data[i];
+      final map = rawData.isEmpty
+          ? const <String, String>{}
+          : (jsonDecode(rawData) as Map<String, Object?>).cast<String, String>();
+      out.add(Annotation(t, s, e, map));
+    }
+    return out;
+  }
 
   /// The witnesses, hands and stages that the readings name, with what the edition says about them.
   /// [TextStates.of] has those as well that it only names.
@@ -432,6 +538,13 @@ class Pack {
     return out;
   }();
 
+  /// The passage with exact reference [ref], or null if there is none.
+  int? findExact(String ref) => _refsMeta.exact[ref];
+
+  /// Passages whose reference starts with `[ref].`, in pack order.
+  List<int> childrenOf(String ref) =>
+      _dots(ref) >= _refsMeta.maxDots ? const [] : (_prefixIndex[ref] ?? const []);
+
   /// Passages named by [ref]: itself, or everything below it, so `MRK.1`
   /// gives a chapter. Empty if there is none.
   List<int> find(String ref) {
@@ -487,6 +600,7 @@ class Pack {
   /// place, as in `PG 3, 585 B`, the number alone leads to it. In the Quran, the
   /// names of chapters and `Juz 30` do, too.
   List<int> resolve(String ref) {
+    if (isQuran(this)) ref = quranDigits(ref);
     if (isTafsir(this)) {
       final hits = resolveTafsir(this, ref);
       if (hits != null) return hits;
@@ -503,7 +617,7 @@ class Pack {
       ];
     }
     // Both ends are there, but the wrong way round.
-    if (ref.split(RegExp('[-–]')) case [
+    if (ref.split(_dash) case [
       final a,
       final b,
     ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
@@ -511,12 +625,14 @@ class Pack {
     }
     final numbers = ref.replaceAll(_quarter, '');
     // Where the parts of a page are marked, `514a` and `514b`, there is no `514c`.
-    final (marks, first) = _marks;
+    final (marks, first, _, _, _) = _marks;
     if (first[numbers.trim()] case final at? when marks[at].data['n'] != numbers.trim()) {
       return found;
     }
     final near = numbers == ref ? found : _resolve(numbers);
-    return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;
+    if (near.isNotEmpty) return near;
+    if (isQuran(this)) return resolveQuran(this, ref);
+    return resolveScholasticRef(this, ref).passages;
   }
 
   /// The part of a reference as this text writes it, `Part 1.5` or `VOL._VI`, for what a reader
@@ -529,6 +645,11 @@ class Pack {
   };
 
   static final _between = RegExp(r'[\s_,:.§]+');
+  static final _dash = RegExp('[-–]');
+  static final _placeHead = RegExp(r'^(.*\.)?(\d+)([rv])?');
+  static final _placeLeafSuffix = RegExp(r'^(?:[A-D]|[rv][a-e]?)$');
+  static final _placeColSuffix = RegExp(r'^[a-e]$');
+  static final _nonDigit = RegExp(r'\D');
 
   static String _plain(String ref) =>
       ref.toLowerCase().split(_between).where((p) => p.isNotEmpty).join('.');
@@ -544,7 +665,7 @@ class Pack {
     final written = normaliseRef(ref, info.references), single = find(written);
     if (single.isNotEmpty) return single;
     if (spanning(written) case final passage?) return [passage];
-    final parts = ref.split(RegExp('[-–]'));
+    final parts = ref.split(_dash);
     if (parts.length != 2) {
       final found = _markedAs(ref);
       return found.isNotEmpty ? found : _findNamed(ref);
@@ -584,13 +705,13 @@ class Pack {
   List<int> _markedAs(String ref, {String? after}) {
     if (after != null) {
       final from = writtenPlace(after);
-      final whole = from == null ? null : RegExp(r'^(.*\.)?(\d+)([rv])?').firstMatch(from);
+      final whole = from == null ? null : _placeHead.firstMatch(from);
       final end = ref.replaceAll(' ', '');
       if (whole != null) {
         final volume = whole[1] ?? '', leaf = '$volume${whole[2]}', side = whole[3];
         for (final n in [
-          if (RegExp(r'^(?:[A-D]|[rv][a-e]?)$').hasMatch(end)) '$leaf$end',
-          if (side != null && RegExp(r'^[a-e]$').hasMatch(end)) '$leaf$side$end',
+          if (_placeLeafSuffix.hasMatch(end)) '$leaf$end',
+          if (side != null && _placeColSuffix.hasMatch(end)) '$leaf$side$end',
           if (volume.isNotEmpty && !end.contains('.')) '$volume${writtenPlace(end) ?? end}',
         ]) {
           final found = marked(n);
@@ -607,7 +728,7 @@ class Pack {
 
   /// The first and the end token of the written word that [token] is part of.
   (int, int) writtenWord(int token) {
-    final after = layer('after')!;
+    final after = _afterLayer!;
     final passage = passageOf(token);
     var from = token, to = token + 1;
     while (from > start(passage) && after.value(from - 1).isEmpty) {
@@ -636,7 +757,7 @@ class Pack {
   late final Map<int, List<Annotation>> _byPassage = () {
     final out = <int, List<Annotation>>{};
     for (final a in annotations) {
-      if (a.type == 'page' || passageCount == 0) continue;
+      if (a.type == 'page' || a.type == 'tei' || passageCount == 0) continue;
       final empty = a.end > a.start ? null : emptyPassage(a.data['in'] ?? a.data['sourceRef']);
       var first = empty ?? passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
       if (a.end > a.start) {
@@ -664,12 +785,16 @@ class Pack {
   late final List<Section> outline = () {
     final out = <Section>[];
     for (var i = 0; i < refs.length; i++) {
-      final levels = refs[i].split('.');
-      if (levels.length < 2) continue;
-      if (out.isEmpty || out.last.name != levels[0]) out.add(Section(levels[0], i));
-      final below = out.last.sections;
-      if (levels.length > 2 && (below.isEmpty || below.last.name != levels[1])) {
-        below.add(Section(levels[1], i));
+      final r = refs[i];
+      final dot1 = r.indexOf('.');
+      if (dot1 < 0) continue;
+      final first = r.substring(0, dot1);
+      if (out.isEmpty || out.last.name != first) out.add(Section(first, i));
+      final dot2 = r.indexOf('.', dot1 + 1);
+      if (dot2 >= 0) {
+        final below = out.last.sections;
+        final second = r.substring(dot1 + 1, dot2);
+        if (below.isEmpty || below.last.name != second) below.add(Section(second, i));
       }
     }
     return out;
@@ -677,15 +802,52 @@ class Pack {
 
   /// The milestones and pages, and which is the first with each number. A
   /// dictionary may ask for thousands of them.
-  late final (List<Annotation>, Map<String, int>) _marks = () {
-    final marks = [
+  late final (
+    List<Annotation>,
+    Map<String, int>,
+    Map<(String?, String?), ({List<Annotation> items, List<int> indices, bool sorted})>,
+    Map<String?, List<Annotation>>,
+    bool,
+  )
+  _marks = () {
+    final marks = <Annotation>[
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,
-      ..._leaves,
     ];
+    final prefixCount = marks.length;
+    var prefixSorted = true;
+    for (var i = 1; i < prefixCount; i++) {
+      if (marks[i].start < marks[i - 1].start) {
+        prefixSorted = false;
+        break;
+      }
+    }
+    marks.addAll(_leaves);
     final first = <String, int>{};
+    final byGroupRaw = <(String?, String?), ({List<Annotation> items, List<int> indices})>{};
+    final byColumnUnit = <String?, List<Annotation>>{};
     for (final (i, a) in marks.indexed) {
       if (a.data['n'] case final n?) first.putIfAbsent(n, () => i);
+      final key = (a.data['unit'], a.data['witness']);
+      final entry = byGroupRaw[key] ??= (items: <Annotation>[], indices: <int>[]);
+      entry.items.add(a);
+      entry.indices.add(i);
+      if (i < prefixCount && isColumn(a)) {
+        (byColumnUnit[a.data['unit']] ??= []).add(a);
+      }
+    }
+    final byGroup =
+        <(String?, String?), ({List<Annotation> items, List<int> indices, bool sorted})>{};
+    for (final MapEntry(:key, :value) in byGroupRaw.entries) {
+      final items = value.items;
+      var sorted = true;
+      for (var i = 1; i < items.length; i++) {
+        if (items[i].start < items[i - 1].start) {
+          sorted = false;
+          break;
+        }
+      }
+      byGroup[key] = (items: items, indices: value.indices, sorted: sorted);
     }
     // `12r` finds the leaf whose columns are marked, `S 12r` that of one of several books, and
     // `823B` a part of a column without its volume.
@@ -703,10 +865,10 @@ class Pack {
       }
       if (n.contains('.') && (isPlace(a) || isColumn(a))) {
         final short = n.substring(n.indexOf('.') + 1);
-        if (short.contains(RegExp(r'\D'))) first.putIfAbsent(short, () => i);
+        if (short.contains(_nonDigit)) first.putIfAbsent(short, () => i);
       }
     }
-    return (marks, first);
+    return (marks, first, byGroup, byColumnUnit, prefixSorted);
   }();
 
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
@@ -715,7 +877,7 @@ class Pack {
   /// A mark may lie in another: `12r` goes on to the end of `12rb`, and `199.823` over the
   /// letters of the column. Where a letter was not found, the part before it has its text.
   List<int> marked(String n) {
-    final (marks, first) = _marks;
+    final (marks, first, byGroup, byColumnUnit, prefixSorted) = _marks;
     var at = first[n], whole = n;
     if (at == null) {
       final m = _lettered.firstMatch(n);
@@ -729,37 +891,79 @@ class Pack {
       at ??= first[m[1]!];
       if (at == null || !isColumn(marks[at])) return const [];
     }
-    final unit = marks[at].data['unit'], start = marks[at].start;
-    final book = marks[at].data['witness'];
+    final mark = marks[at];
+    final unit = mark.data['unit'], start = mark.start;
+    final book = mark.data['witness'];
     if (book != null && whole.startsWith('$book ')) whole = whole.substring(book.length + 1);
     // Without its volume, a part is taken as the mark has it.
-    if (isColumn(marks[at]) && marks[at].data['n']!.endsWith('.$whole')) {
-      whole = marks[at].data['n']!;
+    if (isColumn(mark) && mark.data['n']!.endsWith('.$whole')) {
+      whole = mark.data['n']!;
     }
-    final next = marks
-        .skip(at + 1)
-        .where(
-          (a) =>
-              a.data['unit'] == unit &&
-              a.data['witness'] == book &&
-              a.start > start &&
-              !isPlaceWithin(a.data['n'] ?? '', whole),
-        );
-    final end = next.isEmpty ? tokenCount : next.first.start;
+    var end = tokenCount;
+    final group = byGroup[(unit, book)]!;
+    final items = group.items;
+    var pos = 0;
+    if (group.sorted) {
+      // Binary search for the first mark in the group with `start > start`.
+      var lo = 0, hi = items.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        items[mid].start <= start ? lo = mid + 1 : hi = mid;
+      }
+      pos = lo;
+    } else {
+      // Binary search for the first mark in the group after index `at`.
+      final indices = group.indices;
+      var lo = 0, hi = indices.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        indices[mid] <= at ? lo = mid + 1 : hi = mid;
+      }
+      pos = lo;
+    }
+    for (var i = pos; i < items.length; i++) {
+      final a = items[i];
+      if (a.start > start && !isPlaceWithin(a.data['n'] ?? '', whole)) {
+        end = a.start;
+        break;
+      }
+    }
     if (start >= end) return const [];
     final found = [for (var p = passageOf(start); p <= passageOf(end - 1); p++) p];
-    if (!isColumn(marks[at])) return found;
+    if (!isColumn(mark)) return found;
     // A column may go on below a heading or notes that run across both.
     int? from;
-    for (final a in marks.skip(at + 1).takeWhile((a) => a.start < end + _nextColumn)) {
-      if (a.start < end || a.data['unit'] != unit) continue;
-      if (isPlaceWithin(a.data['n'] ?? '', whole)) {
-        from ??= a.start;
-      } else if (from != null && a.start > from) {
-        for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
-          found.add(p);
+    final limit = end + _nextColumn;
+    if (prefixSorted) {
+      final colMarks = byColumnUnit[unit] ?? const <Annotation>[];
+      var lo = 0, hi = colMarks.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        colMarks[mid].start < end ? lo = mid + 1 : hi = mid;
+      }
+      for (var i = lo; i < colMarks.length; i++) {
+        final a = colMarks[i];
+        if (a.start >= limit) break;
+        if (isPlaceWithin(a.data['n'] ?? '', whole)) {
+          from ??= a.start;
+        } else if (from != null && a.start > from) {
+          for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
+            found.add(p);
+          }
+          from = null;
         }
-        from = null;
+      }
+    } else {
+      for (final a in marks.skip(at + 1).takeWhile((a) => a.start < limit)) {
+        if (a.start < end || a.data['unit'] != unit) continue;
+        if (isPlaceWithin(a.data['n'] ?? '', whole)) {
+          from ??= a.start;
+        } else if (from != null && a.start > from) {
+          for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
+            found.add(p);
+          }
+          from = null;
+        }
       }
     }
     return found;
@@ -793,7 +997,7 @@ class Pack {
   /// The source text of tokens [from] up to [to], without trailing space.
   String text(int from, int to) {
     if (from >= to) return '';
-    final text = layer('text')!, after = layer('after')!;
+    final text = _textLayer!, after = _afterLayer!;
     if (from + 1 == to) {
       final word = text.value(from), gap = after.value(from).trimRight();
       return gap.isEmpty ? word.trimRight() : '$word$gap';
@@ -849,6 +1053,22 @@ class Pack {
       _pages[mid].start <= token ? low = mid : high = mid - 1;
     }
     return _pages[low].data['n'];
+  }
+
+  /// Source page starts in the half-open token range [from, to).
+  Iterable<Annotation> pagesIn(int from, int to) sync* {
+    var low = 0, high = _pages.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      if (_pages[mid].start < from) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+    for (var i = low; i < _pages.length && _pages[i].start < to; i++) {
+      yield _pages[i];
+    }
   }
 
   late final List<Annotation> _pages = [

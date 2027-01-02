@@ -312,4 +312,23 @@ void main() {
     expect(find.textContaining('principio → initio'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('1:1 active-line magnifier toggles cleanly for the selected line', (tester) async {
+    final shelf = await shelfWith([_manuscript()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of cod4135'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(FolioScanView), findsOneWidget);
+    expect(find.byKey(const ValueKey('folio-line-magnifier')), findsNothing);
+    await tester.tap(find.byTooltip('Line magnifier'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('folio-line-magnifier')), findsOneWidget);
+    expect(find.text('1:1 · 12r.1'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Line magnifier'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('folio-line-magnifier')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

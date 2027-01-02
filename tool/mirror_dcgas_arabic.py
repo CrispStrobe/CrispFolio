@@ -150,7 +150,7 @@ def publish(output,rows,audit,*,audit_prefix='dcgas-arabic',message='DCGAS 2025 
     from huggingface_hub.errors import HfHubHTTPError
     api=HfApi(token=os.environ['HF_TOKEN'])
     def remote(path,rev):return Path(hf_hub_download(REPO,path,repo_type='dataset',revision=rev,token=api.token)).read_bytes()
-    for attempt in range(3):
+    for attempt in range(8):
         rev=api.repo_info(REPO,repo_type='dataset',revision='main').sha
         existing=set(api.list_repo_files(REPO,repo_type='dataset',revision=rev))
         tables={t:load_jsonl(remote('catalog/'+t+'.jsonl',rev)) for t in TABLES}
@@ -171,8 +171,8 @@ def publish(output,rows,audit,*,audit_prefix='dcgas-arabic',message='DCGAS 2025 
             if ops:rev=api.create_commit(repo_id=REPO,repo_type='dataset',revision='main',parent_commit=rev,operations=ops,commit_message=message).oid
             break
         except HfHubHTTPError as err:
-            if attempt==2 or err.response is None or err.response.status_code not in (409,412) or api.repo_info(REPO,repo_type='dataset',revision='main').sha==rev:raise
-            time.sleep(2**attempt)
+            if attempt==7 or err.response is None or err.response.status_code not in (409,412):raise
+            time.sleep(min(60,5*2**attempt))
     for path,data in payloads.items():
         if sha(remote(path,rev))!=sha(data):raise ValueError('remote readback mismatch: '+path)
     print('Verified HF revision:',rev,flush=True)

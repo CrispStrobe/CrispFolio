@@ -1,0 +1,17 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "release": "de0008f92414e4a9fc438cd5949863b2fd1650af",
+  "cataloguePack": {
+    "path": "packs/maimonides-dux-1520-munich-layout-repaired.folio.gz",
+    "author": "Moses Maimonides",
+    "title": "Dux neutrorum",
+    "edition": "Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layout repair review.",
+    "licence": "LicenseRef-NoC-NC-1.0",
+    "credit": "Bayerische Staatsbibliothek, 2 A.hebr. 180, via MDZ. No Copyright – Non-Commercial Use Only 1.0, https://rightsstatements.org/vocab/NoC-NC/1.0/. Digital facsimile digitized by Google. OCR by CrispFolio.",
+    "source": [
+      "https://www.digitale-sammlungen.de/en/view/bsb10140241"
+    ],
+    "bytes": 2233182,
+    "sha256": "625fe5aa1faf627cc9a36fc9b4c0af3d3497cfa9c6b4d1c5279f3cbf58d43639"
+  }
+}

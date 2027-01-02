@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart' show Sentence, compose;
 
 import 'bert.dart';
 import 'gguf.dart';
+import 'kernel.dart';
 import 'word_cutter.dart';
 
 /// Extraction methods shared with the desktop word alignment library.
@@ -48,9 +49,27 @@ class WordMatcher {
     Sentence target, {
     WordMatching matching = WordMatching.softmax,
   }) sync* {
+    for (final step in judgeMethods(source, target, {matching})) {
+      yield step?[matching];
+    }
+  }
+
+  /// Evaluate different word-link extraction rules against the same encoded
+  /// sentence pair. This avoids repeating the expensive encoder computation,
+  /// while preserving the original [judge] results and progress yields.
+  Iterable<Map<WordMatching, Float32List>?> judgeMethods(
+    Sentence source,
+    Sentence target,
+    Set<WordMatching> methods,
+  ) sync* {
+    if (methods.isEmpty) throw ArgumentError('Need at least one matching method');
+    final requested = methods.toList(growable: false);
     final a = _divide(source), b = _divide(target);
     if (a.ids.isEmpty || b.ids.isEmpty) {
-      yield Float32List(source.words.length * target.words.length);
+      yield {
+        for (final method in requested)
+          method: Float32List(source.words.length * target.words.length),
+      };
       return;
     }
     final vectors = <Float32List>[];
@@ -71,11 +90,9 @@ class WordMatcher {
           done: s.done,
           count: count,
         );
-    yield compareWords(
-      read(vectors.first, a, source.words.length),
-      read(vectors.last, b, target.words.length),
-      matching: matching,
-    );
+    final first = read(vectors.first, a, source.words.length);
+    final second = read(vectors.last, b, target.words.length);
+    yield {for (final method in requested) method: compareWords(first, second, matching: method)};
   }
 
   /// The words of a sentence and the marks between them, which are words of
@@ -157,14 +174,29 @@ class WordMatcher {
   /// How alike each piece of one sentence is to each of the other.
   static Float64List _products(Float32List x, Float32List y, int rows, int columns) {
     final size = x.length ~/ rows, out = Float64List(rows * columns);
+    if (size & 3 == 0 &&
+        x.offsetInBytes & 15 == 0 &&
+        y.offsetInBytes & 15 == 0 &&
+        x.length & 3 == 0 &&
+        y.length & 3 == 0) {
+      final x4 = quadsOf(x), y4 = quadsOf(y), quads = size >> 2;
+      for (var i = 0; i < rows; i++) {
+        final qi = i * quads, rowOff = i * columns;
+        for (var j = 0; j < columns; j++) {
+          out[rowOff + j] = dot(x4, qi, y4, j * quads, quads);
+        }
+      }
+      return out;
+    }
     for (var i = 0; i < rows; i++) {
-      final from = i * size;
+      final from = i * size, rowOff = i * columns;
       for (var j = 0; j < columns; j++) {
         var sum = 0.0;
-        for (var k = 0, a = from, b = j * size; k < size; k += 4, a += 4, b += 4) {
-          sum += x[a] * y[b] + x[a + 1] * y[b + 1] + x[a + 2] * y[b + 2] + x[a + 3] * y[b + 3];
+        final b = j * size;
+        for (var k = 0; k < size; k++) {
+          sum += x[from + k] * y[b + k];
         }
-        out[i * columns + j] = sum;
+        out[rowOff + j] = sum;
       }
     }
     return out;
@@ -199,28 +231,49 @@ class WordMatcher {
     int cols,
     WordMatching method,
   ) {
-    List<double> norms(Float32List vectors, int count) {
+    Float64List norms(Float32List vectors, int count) {
       final size = vectors.length ~/ count;
-      return List.generate(count, (i) {
+      final out = Float64List(count);
+      for (var i = 0; i < count; i++) {
         var sum = 0.0;
-        for (var k = i * size; k < (i + 1) * size; k++) {
-          sum += vectors[k] * vectors[k];
+        final end = (i + 1) * size;
+        for (var k = i * size; k < end; k++) {
+          final v = vectors[k];
+          sum += v * v;
         }
-        return sqrt(sum);
-      });
+        out[i] = sqrt(sum);
+      }
+      return out;
     }
 
     final nx = norms(x, rows), ny = norms(y, cols);
-    for (var at = 0; at < scores.length; at++) {
-      final scale = nx[at ~/ cols] * ny[at % cols];
-      scores[at] = scale == 0 ? 0 : ((scores[at] / scale + 1) / 2).clamp(0, 1);
+    for (var i = 0, at = 0; i < rows; i++) {
+      final nxi = nx[i];
+      for (var j = 0; j < cols; j++, at++) {
+        final scale = nxi * ny[j];
+        scores[at] = scale == 0 ? 0 : ((scores[at] / scale + 1) / 2).clamp(0.0, 1.0);
+      }
     }
     Set<int> best(Float64List values) {
-      final forward = List.generate(rows, (i) => i * cols), reverse = List.generate(cols, (i) => i);
-      for (var at = 0; at < values.length; at++) {
-        final i = at ~/ cols, j = at % cols;
-        if (values[at] > values[forward[i]]) forward[i] = at;
-        if (values[at] > values[reverse[j]]) reverse[j] = at;
+      final forward = Int32List(rows), reverse = Int32List(cols);
+      for (var i = 0; i < rows; i++) {
+        forward[i] = i * cols;
+      }
+      for (var j = 0; j < cols; j++) {
+        reverse[j] = j;
+      }
+      for (var i = 0, at = 0; i < rows; i++) {
+        var bestRow = forward[i];
+        var bestRowVal = values[bestRow];
+        for (var j = 0; j < cols; j++, at++) {
+          final v = values[at];
+          if (v > bestRowVal) {
+            bestRow = at;
+            bestRowVal = v;
+          }
+          if (v > values[reverse[j]]) reverse[j] = at;
+        }
+        forward[i] = bestRow;
       }
       return switch (method) {
         WordMatching.fwd => forward.toSet(),
@@ -231,18 +284,24 @@ class WordMatcher {
 
     final chosen = method == WordMatching.mwmf ? _assignment(scores, rows, cols) : best(scores);
     if (method == WordMatching.itermax && min(rows, cols) > 2 && chosen.length < min(rows, cols)) {
-      final takenRows = {for (final at in chosen) at ~/ cols},
-          takenCols = {for (final at in chosen) at % cols};
+      final takenRows = Uint8List(rows), takenCols = Uint8List(cols);
+      for (final at in chosen) {
+        takenRows[at ~/ cols] = 1;
+        takenCols[at % cols] = 1;
+      }
       final adjusted = Float64List(scores.length);
-      for (var at = 0; at < scores.length; at++) {
-        final r = takenRows.contains(at ~/ cols), c = takenCols.contains(at % cols);
-        adjusted[at] =
-            scores[at] *
-            (r && c
-                ? 0
-                : r || c
-                ? 0.9
-                : 1);
+      for (var i = 0, at = 0; i < rows; i++) {
+        final r = takenRows[i] != 0;
+        for (var j = 0; j < cols; j++, at++) {
+          final c = takenCols[j] != 0;
+          adjusted[at] =
+              scores[at] *
+              (r && c
+                  ? 0
+                  : r || c
+                  ? 0.9
+                  : 1);
+        }
       }
       chosen.addAll(best(adjusted).where((at) => adjusted[at] > 0));
     }
@@ -258,17 +317,20 @@ class WordMatcher {
     final u = Float64List(n + 1),
         v = Float64List(m + 1),
         pair = Int32List(m + 1),
-        back = Int32List(m + 1);
+        back = Int32List(m + 1),
+        used = Uint8List(m + 1),
+        gap = Float64List(m + 1);
     for (var i = 1; i <= n; i++) {
       pair[0] = i;
       var j = 0;
-      final used = List.filled(m + 1, false), gap = List.filled(m + 1, double.infinity);
+      used.fillRange(0, m + 1, 0);
+      gap.fillRange(0, m + 1, double.infinity);
       do {
-        used[j] = true;
+        used[j] = 1;
         final row = pair[j];
         var step = double.infinity, next = 0;
         for (var k = 1; k <= m; k++) {
-          if (used[k]) continue;
+          if (used[k] != 0) continue;
           final value = scores[index(row, k)];
           final cost = (value == 0 ? n + 1.0 : 1 - value) - u[row] - v[k];
           if (cost < gap[k]) {
@@ -281,7 +343,7 @@ class WordMatcher {
           }
         }
         for (var k = 0; k <= m; k++) {
-          if (used[k]) {
+          if (used[k] != 0) {
             u[pair[k]] += step;
             v[k] -= step;
           } else {
@@ -311,8 +373,9 @@ class WordMatcher {
     for (var k = 0, at = start; k < count; k++, at += step) {
       sum += to[at] = exp(from[at] - top);
     }
+    final invSum = 1.0 / sum;
     for (var k = 0, at = start; k < count; k++, at += step) {
-      to[at] /= sum;
+      to[at] *= invSum;
     }
   }
 }

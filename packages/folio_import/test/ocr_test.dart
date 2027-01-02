@@ -153,4 +153,27 @@ Secundus paragraphus.
     );
     expect(legend.passageText(0), 'Le saint2.');
   });
+
+  test('multi-paragraph Google Books front matter is removed as one scanner unit', () {
+    final r = importOcr(
+      'Google\n\n'
+      'This is a digital copy of a book that was preserved for generations on library shelves before it was carefully scanned by Google as part of a project to make the world’s books discoverable online.\n\n'
+      'It has survived long enough for the copyright to expire and the book to enter the public domain.\n\n'
+      'Marks, notations and other marginalia present in the original volume will appear in this file.\n\n'
+      'Usage guidelines\n\nGoogle is proud to partner with libraries to digitize public domain materials.\n\n'
+      'The public and we are merely their custodians.\n\nWe also ask that you:\n\n'
+      '+ Make non-commercial use of the files\n\n'
+      '+ Maintain attribution The Google “watermark” you see on each file is essential.\n\n'
+      '+ Keep it legal Whatever your use, remember that you are responsible.\n\n'
+      'About Google Book Search\n\n'
+      'Google’s mission is to organize the world’s information and make it universally accessible and useful.\n\n'
+      'alkttp: /7sooks. google. com/]\n\nGoogle\n\nDIALEKTIK\n\nErster Abschnitt.\n',
+      info(),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.passageText(i)],
+      ['DIALEKTIK', 'Erster Abschnitt.'],
+    );
+  });
 }

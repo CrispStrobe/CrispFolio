@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:crispfolio/data/model_catalogue.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/pages/council_dialog.dart';
 import 'package:crispfolio/words/french.dart';
 import 'package:crispfolio/words/french_messages.dart';
 import 'package:crispfolio/words/french_titles.dart';
@@ -127,6 +128,7 @@ void main() {
   test('all words of the app are there in German and French, and no others', () {
     final told = {
       for (final code in _code('lib')) ..._told(code),
+      ...councilTranslationKeys,
       // The catalogue is also exported by the command-line inventory tool,
       // so it supplies keys for tr() at runtime, without importing Flutter.
       for (final entry in modelCatalogue) ...[
@@ -164,6 +166,7 @@ void main() {
           for (final text in [
             for (final k in AidKind.values) k.title,
             ...importFormats.values,
+            for (final preset in quranLocalPresets) preset.title,
             for (final (title, _) in exportFormats.values) title,
             for (final d in Doubt.values) d.reason,
             for (final m in allModels) m.title,
@@ -204,9 +207,44 @@ void main() {
     }
   });
 
+  test('Qāmūs article credits distinguish the two editions in each language', () {
+    final original = appLanguage;
+    addTearDown(() => appLanguage = original);
+    final full = qamusInfo();
+    final pilot = catalogue.firstWhere((e) => e.info().id == 'qamus-ilc-pilot').info();
+    for (final language in ['en', 'de', 'fr']) {
+      appLanguage = language;
+      expect(pilot.shownTitle, full.shownTitle);
+      expect(full.dictionaryCredit, contains(full.shownEdition!));
+      expect(pilot.dictionaryCredit, contains(pilot.shownEdition!));
+      expect(pilot.dictionaryCredit, isNot(full.dictionaryCredit));
+    }
+  });
+
   test('the works in the catalogue have their titles in German and French, and no others', () {
     // Names of works and editions, and what is written in other languages.
-    const same = {
+    final same = {
+      // Preserve the reviewed Arabic titles and bibliographic edition labels
+      // verbatim. These records have their own source-specific audit notes.
+      for (final entry in catalogue)
+        if (entry.ticket.startsWith('openiti-eiw-') && entry.info().notes.isNotEmpty) ...[
+          entry.info().title,
+          ?entry.info().edition,
+        ],
+      for (final entry in catalogue)
+        if (entry.ticket.startsWith('openiti-') &&
+            entry.info().notes.isNotEmpty &&
+            entry.info().edition?.startsWith('OpenITI · ') == true)
+          entry.info().edition!,
+      // Retain the corpus name and Syriaca identifier as printed in the edition.
+      for (final entry in catalogue)
+        if (entry.ticket.startsWith('syriac-') &&
+            entry.info().edition?.startsWith(
+                  'Oxford–BYU Digital Syriac Corpus · http://syriaca.org/work/',
+                ) ==
+                true)
+          entry.info().edition!,
+      'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
       'Open English WordNet', 'Hebrew Old Testament Text Project', 'Ganjoor',
@@ -218,7 +256,9 @@ void main() {
       'L. C. L. Brenton', 'La Sainte Bible', 'Louis Segond, 1910', 'La Santa Biblia',
       'Reina-Valera 1909, con los números de Strong', 'الكتاب المقدس', 'کتاب مقدس',
       'Old Persian Version', 'القرآن الكريم', 'The Meaning of the Glorious Koran', 'The Koran',
-      'Der edle Qur’an',
+      'Der edle Qur’an', 'Der Koran', 'The Holy Qur’an', 'Коран', 'کنز الایمان', 'قرآن مجید',
+      'De Koran', 'Le Coran', 'El Corán', 'قرآن کریم', 'Kur’an-ı Kerim', 'क़ुरआन', 'O Alcorão',
+      '古兰经', 'Al-Qur’an', 'Kur’an', 'Kuran', 'クルアーン', 'Kurani', 'Koranen', 'Qur’an',
       'GEN–DEU', 'JOS–EST', 'JOB–SNG', 'ISA–JER', 'LAM–MAL', 'MAT–ACT', 'ROM–REV',
       'Easton’s Bible Dictionary',
       'Smith’s Bible Dictionary',
@@ -291,6 +331,16 @@ void main() {
       'Yesod Mora VeSod HaTorah',
       'Yesod Mora; Hokhmat Yisra\'el, Jerusalem 1931',
       // Arabic titles, transliterations and stable edition identifiers.
+      if (!storeBuild) ...{
+        'كتاب الأصل · Kitāb al-Aṣl',
+        'OpenITI · 0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+        'الأم · al-Umm',
+        'OpenITI · 0204Shafici.Umm.JK000147-ara1',
+        'غريب الحديث · Ġarīb al-ḥadīṯ',
+        'OpenITI · 0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+        'الرد على النصارى · al-Radd ʿalā l-Naṣārā',
+        'OpenITI · 0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
+      },
       'السياسة · al-Siyāsa',
       'OpenITI · 0428IbnSina.Siyasa.JK001313-ara1',
       'التعليقات · al-Taʿlīqāt',
@@ -384,6 +434,8 @@ void main() {
       ...editions,
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
+      // Native model configuration errors are shared with CrispOffice.
+      File('../packages/crisp_language/lib/src/crispnlp_native.dart').readAsStringSync(),
       ..._code('lib'),
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {

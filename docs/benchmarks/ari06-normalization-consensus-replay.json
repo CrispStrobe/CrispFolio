@@ -1,0 +1,2147 @@
+{
+  "stage": "replay",
+  "rule": "Preserve raw reciprocal links exactly. Only normalized reciprocal links with both endpoints unoccupied, raw full-pool bilateral rank and loss support, absolute raw score and shared reciprocal overlap anchors may be added. Zero additional wrong links per development scenario; stable grid ties. Replay examined distinct verse panels without fitting. No qualification or reader promotion.",
+  "gridSize": 432,
+  "selected": null,
+  "audits": {
+    "variants": {
+      "manifestSha256": "f458164d84ae22795fa5a9849929e3db19fcb8867e5d38e329700061844f5be1",
+      "unitsSha256": "a31561581b2afd5815c5aaacf67251bfe772c1fb932550cf630845d6d93f5e82",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "f6c252bc598770c8ebe868c6f173bce940c1156b8bc7aad599786268b74f0d04",
+      "uniqueVectors": 201,
+      "truncatedVectors": 0
+    }
+  },
+  "developmentReceiptSha256": "d4c4be1efae428635e98fd4aedc246dbab191cd60ab6e80f96746a8d54cc6f4c",
+  "raw": {
+    "gold": 164,
+    "correct": 73,
+    "false": 98,
+    "absentSourceEdges": 83,
+    "absentTargetEdges": 86,
+    "splitGoldEdges": 75,
+    "splitCorrectEdges": 15
+  },
+  "normalized": {
+    "gold": 164,
+    "correct": 107,
+    "false": 68,
+    "absentSourceEdges": 66,
+    "absentTargetEdges": 66,
+    "splitGoldEdges": 75,
+    "splitCorrectEdges": 31
+  },
+  "rescued": {
+    "gold": 164,
+    "correct": 73,
+    "false": 98,
+    "absentSourceEdges": 83,
+    "absentTargetEdges": 86,
+    "splitGoldEdges": 75,
+    "splitCorrectEdges": 15
+  },
+  "addedCorrect": 0,
+  "addedWrong": 0,
+  "lostCorrect": 0,
+  "removedWrong": 0,
+  "normalizedOnlyGold": 41,
+  "normalizedOnlyWrong": 48,
+  "blockedByRawEndpointsGold": 17,
+  "unoccupiedCandidateGold": 24,
+  "strictSafety": true,
+  "qualifies": false,
+  "readerPromotion": false,
+  "scenarios": {
+    "mat20/intact": {
+      "raw": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 2
+    },
+    "mat20/sourceOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "mat20/targetOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "mat20/bothStaggered": {
+      "raw": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "mat20/disjointForward": {
+      "raw": {
+        "gold": 1,
+        "correct": 1,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 1,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 1,
+        "correct": 1,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "mat20/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "mat20/reversedTarget": {
+      "raw": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 2
+    },
+    "act24/intact": {
+      "raw": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 2
+    },
+    "act24/sourceOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "act24/targetOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "act24/bothStaggered": {
+      "raw": {
+        "gold": 5,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 5,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "act24/disjointForward": {
+      "raw": {
+        "gold": 1,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 1,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 1,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "act24/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "act24/reversedTarget": {
+      "raw": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 2
+    },
+    "rom3/intact": {
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 2
+    },
+    "rom3/sourceOmissions": {
+      "raw": {
+        "gold": 7,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "rom3/targetOmissions": {
+      "raw": {
+        "gold": 7,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "rom3/bothStaggered": {
+      "raw": {
+        "gold": 6,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom3/disjointForward": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom3/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom3/reversedTarget": {
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 2
+    },
+    "rom7/intact": {
+      "raw": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "rom7/sourceOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom7/targetOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "rom7/bothStaggered": {
+      "raw": {
+        "gold": 5,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 5,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 5,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom7/disjointForward": {
+      "raw": {
+        "gold": 1,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 1,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 1,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom7/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "rom7/reversedTarget": {
+      "raw": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 1
+    },
+    "2co10/intact": {
+      "raw": {
+        "gold": 7,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "2co10/sourceOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 0
+    },
+    "2co10/targetOmissions": {
+      "raw": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "2co10/bothStaggered": {
+      "raw": {
+        "gold": 5,
+        "correct": 1,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 5,
+        "correct": 1,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 0
+    },
+    "2co10/disjointForward": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "2co10/disjointReverse": {
+      "raw": {
+        "gold": 1,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 1,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 1,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "2co10/reversedTarget": {
+      "raw": {
+        "gold": 7,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "cross-work/mat20-act24": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/mat20-rom3": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/mat20-rom7": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/mat20-2co10": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 3,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/act24-mat20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/act24-rom3": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/act24-rom7": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/act24-2co10": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom3-mat20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 3,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom3-act24": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 4,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom3-rom7": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom3-2co10": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom7-mat20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 3,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom7-act24": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom7-rom3": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/rom7-2co10": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/2co10-mat20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/2co10-act24": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/2co10-rom3": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/2co10-rom7": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    }
+  }
+}

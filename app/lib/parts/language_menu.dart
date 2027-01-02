@@ -35,7 +35,10 @@ class LanguageMenu extends StatelessWidget {
           children: [
             const Icon(Icons.language, size: 20),
             const SizedBox(width: 4),
-            Text(shelf.activeLanguage.toUpperCase(), style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              shelf.appearance.language.toUpperCase(),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             const Icon(Icons.arrow_drop_down, size: 18),
           ],
         ),

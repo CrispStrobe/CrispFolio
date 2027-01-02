@@ -30,17 +30,17 @@ void main() {
     }
 
     expect(find.text('Export passage study (Markdown)'), findsOneWidget);
-    await tap('Inspect words in Title of gnt');
+    await tapVisible(tester, find.byTooltip('Inspect words in Title of gnt'));
     expect(find.textContaining('G0746'), findsOneWidget);
     await tap('ἀρχῇ');
-    await tap('Word study');
+    await tapVisible(tester, find.byTooltip('Word study'));
     await tap('Full concordance');
     expect(find.text('1 of 1 occurrences'), findsOneWidget);
     await tap('Rank by parsing and form');
     expect(find.textContaining('John 1:1 · #2'), findsOneWidget);
     await tester.tap(find.textContaining('John 1:1 · #2'));
     await tester.pumpAndSettle();
-    expect(find.text('Word study'), findsOneWidget);
+    expect(find.byTooltip('Word study'), findsOneWidget);
   });
   testWidgets('a siglum filters readings without confusing TR and Treg', (tester) async {
     final other = greek();

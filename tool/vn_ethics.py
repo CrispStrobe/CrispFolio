@@ -42,7 +42,26 @@ def line_texts(greek):
     return out
 
 
+# Two sound Hayduck numbers lead to the end of the preceding sentence
+# in Bywater. Check both readings independently before moving the target.
+# The separate stems account for τε / τ’ and the broken σχῆ μὰ.
+EDITORIAL_STARTS = {
+    '1131a9': ('1131a10', 'Ἐπεὶ δ’ ὅ τε ἄδικος ἄνισος καὶ τὸ ἄδικον ἄνισον',
+                "Ἐπεὶ δ' ὅ τ' ἄδικος ἄνισος καὶ τὸ ἄδικον ἄνισον"),
+    '1133a33': ('1133b1', 'Εἰς σχῆ μὰ δ’ ἀναλογίας οὐ δεῖ ἄγειν',
+                 "εἰς σχῆμα δ' ἀναλογίας οὐ δεῖ ἄγειν"),
+}
+
+
 def resolve(raw, lemma, lines):
+    if raw in EDITORIAL_STARTS:
+        target, printed, bywater = EDITORIAL_STARTS[raw]
+        prefix = ''.join(words(bywater))
+        hits = [n for n, line in lines.items() if ''.join(words(line)).startswith(prefix)]
+        if (hits != [target] or not ''.join(words(lemma)).startswith(''.join(words(printed)))
+                or raw not in lines or list(lines).index(target) != list(lines).index(raw) + 1):
+            raise ValueError('uncertain edition boundary')
+        return target
     if raw != '113a24':
         if raw not in lines:
             raise ValueError('unattested Bekker line')

@@ -20,7 +20,7 @@ part 'line_editor.dart';
 
 /// One transcribed manuscript line with its pixel geometry on a folio scan.
 class FolioLine {
-  const FolioLine({
+  FolioLine({
     required this.passage,
     required this.ref,
     required this.region,
@@ -30,7 +30,7 @@ class FolioLine {
     this.confidence,
     this.doubtful = false,
     this.doubtReason,
-  });
+  }) : bounds = bbox ?? _boundsOf(polygon) ?? _boundsOf(baseline);
 
   final int passage;
   final String ref;
@@ -43,7 +43,7 @@ class FolioLine {
   final String? doubtReason;
 
   /// Bounding rectangle derived from [bbox], [polygon], or [baseline].
-  Rect? get bounds => bbox ?? _boundsOf(polygon) ?? _boundsOf(baseline);
+  final Rect? bounds;
 
   /// Whether pixel point [point] falls inside this line's polygon or box.
   bool contains(Offset point) {
@@ -70,7 +70,7 @@ class FolioMargin {
 
 /// One manuscript folio with its scan dimensions, image reference, lines, and marginalia.
 class FolioPage {
-  const FolioPage({
+  FolioPage({
     required this.folio,
     required this.image,
     required this.width,
@@ -80,7 +80,7 @@ class FolioPage {
     required this.lines,
     required this.margins,
     this.hasDimensions = true,
-  });
+  }) : doubtCount = _countDoubts(lines);
 
   final String folio;
   final String image;
@@ -91,8 +91,15 @@ class FolioPage {
   final List<FolioLine> lines;
   final List<FolioMargin> margins;
   final bool hasDimensions;
+  final int doubtCount;
 
-  int get doubtCount => lines.where((l) => l.doubtful).length;
+  static int _countDoubts(List<FolioLine> lines) {
+    var count = 0;
+    for (final l in lines) {
+      if (l.doubtful) count++;
+    }
+    return count;
+  }
 
   /// Network URL if [image] is an HTTP(S) URI (such as an IIIF image request).
   Uri? get imageUrl {
@@ -102,12 +109,37 @@ class FolioPage {
   }
 }
 
+final _folioPagesCache = Expando<List<FolioPage>>();
+final _whitespace = RegExp(r'\s+');
+
 /// Whether [pack] contains manuscript line coordinates suitable for [FolioScanView].
-bool hasFolioGeometry(Pack pack) => folioPagesOf(pack).isNotEmpty;
+bool hasFolioGeometry(Pack pack) {
+  if (_folioPagesCache[pack] case final cached?) return cached.isNotEmpty;
+  if (pack.passageCount == 0) return false;
+  for (final a in pack.annotations) {
+    if (a.start >= pack.tokenCount) continue;
+    if (a.type == 'line') {
+      if (_parseRect(a.data['bbox']) != null ||
+          _parseOffsets(a.data['polygon']).isNotEmpty ||
+          _parseOffsets(a.data['baseline']).isNotEmpty) {
+        return true;
+      }
+    } else if (a.type == 'page') {
+      if ((a.data['image'] ?? '').isNotEmpty ||
+          (_positiveDimension(a.data['width']) != null &&
+              _positiveDimension(a.data['height']) != null)) {
+        return true;
+      }
+    }
+  }
+  _folioPagesCache[pack] = const <FolioPage>[];
+  return false;
+}
 
 /// Extracts folio geometry from [pack]'s `page`, `line`, `doubt`, and marginal `note` annotations.
 List<FolioPage> folioPagesOf(Pack pack) {
-  if (pack.passageCount == 0) return const [];
+  if (_folioPagesCache[pack] case final cached?) return cached;
+  if (pack.passageCount == 0) return _folioPagesCache[pack] = const <FolioPage>[];
   final pageAnns = [
     for (final a in pack.annotations)
       if (a.type == 'page') a,
@@ -221,7 +253,7 @@ List<FolioPage> folioPagesOf(Pack pack) {
       ),
     );
   }
-  return pages;
+  return _folioPagesCache[pack] = List<FolioPage>.unmodifiable(pages);
 }
 
 double? _positiveDimension(String? value) {
@@ -231,15 +263,19 @@ double? _positiveDimension(String? value) {
 
 /// Returns the index in [pages] containing [passage], or the nearest preceding folio.
 int folioIndexForPassage(List<FolioPage> pages, int passage) {
-  if (pages.isEmpty) return 0;
-  for (var i = 0; i < pages.length; i++) {
-    if (passage >= pages[i].firstPassage && passage <= pages[i].lastPassage) return i;
+  if (pages.isEmpty || passage < pages.first.firstPassage) return 0;
+  var low = 0, high = pages.length - 1;
+  while (low < high) {
+    final mid = (low + high + 1) >> 1;
+    pages[mid].firstPassage <= passage ? low = mid : high = mid - 1;
   }
-  var best = 0;
-  for (var i = 0; i < pages.length; i++) {
-    if (pages[i].firstPassage <= passage) best = i;
+  if (passage <= pages[low].lastPassage) {
+    // When consecutive folios share a boundary passage, return the earliest matching folio.
+    while (low > 0 && pages[low - 1].lastPassage >= passage) {
+      low--;
+    }
   }
-  return best;
+  return low;
 }
 
 /// Interactive folio scan viewer with line-polygon/baseline overlays and doubt inspection.
@@ -257,6 +293,7 @@ class FolioScanView extends StatefulWidget {
     this.onClose,
     this.onExpand,
     this.expanded = false,
+    this.highlightRegion,
     this.imageProviderBuilder,
   }) : _onViewChange = null,
        _isComparison = false,
@@ -280,7 +317,8 @@ class FolioScanView extends StatefulWidget {
        onEditLines = null,
        onClose = null,
        onExpand = null,
-       expanded = true;
+       expanded = true,
+       highlightRegion = null;
 
   final Pack pack;
   final List<FolioPage> pages;
@@ -295,6 +333,9 @@ class FolioScanView extends StatefulWidget {
   final Future<void> Function(FolioPage page, List<PageLine> lines)? onEditLines;
   final VoidCallback? onClose, onExpand;
   final bool expanded;
+
+  /// Optional IIIF scan pixel region highlighted and focused on open (`MED-32`).
+  final Rect? highlightRegion;
   final void Function(_ScanPosition)? _onViewChange;
   final bool _isComparison;
   final bool _focusOnOpen;
@@ -316,7 +357,7 @@ class _FolioScanViewState extends State<FolioScanView> {
   final _transform = TransformationController();
   _ScanLayout? _layout;
   bool _applyingPosition = false;
-  bool _showLines = true, _showDoubts = true;
+  bool _showLines = true, _showDoubts = true, _showMagnifier = false;
   bool? _showEdition;
   int _rotation = 0;
   Future<Uint8List?>? _storedImage;
@@ -326,15 +367,16 @@ class _FolioScanViewState extends State<FolioScanView> {
   int get _activePassage => widget.selectedPassage ?? widget.currentPassage;
   FolioPage get _page => widget.pages[_pageIndex.clamp(0, widget.pages.length - 1)];
   FolioLine? get _activeLine => _page.lines.where((l) => l.passage == _activePassage).firstOrNull;
+  Rect? get _magnifierRegion => widget.highlightRegion ?? _activeLine?.bounds;
 
   @override
   void initState() {
     super.initState();
     _transform.addListener(_viewChanged);
-    if (widget._focusOnOpen || widget._initialPosition != null) {
+    if (widget._focusOnOpen || widget._initialPosition != null || widget.highlightRegion != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        if (widget._focusOnOpen) {
+        if (widget._focusOnOpen || widget.highlightRegion != null) {
           _centerLine(notify: false);
         } else if (widget._initialPosition?.call() case final position?) {
           _setPosition(position, notify: false);
@@ -397,7 +439,7 @@ class _FolioScanViewState extends State<FolioScanView> {
 
   void _centerLine({bool notify = true}) {
     final layout = _layout;
-    final bounds = _activeLine?.bounds;
+    final bounds = widget.highlightRegion ?? _activeLine?.bounds;
     if (layout == null || layout.image.isEmpty || bounds == null) return;
     final page = _page;
     final x = (bounds.center.dx / page.width).clamp(0.0, 1.0);
@@ -493,7 +535,7 @@ class _FolioScanViewState extends State<FolioScanView> {
           ? builder(page, bytes)
           : bytes != null
           ? MemoryImage(bytes)
-          : page.imageUrl == null
+          : page.imageUrl == null || (shelf?.offlineOnly ?? false)
           ? null
           : NetworkImage(page.imageUrl.toString());
       return image == null
@@ -581,6 +623,12 @@ class _FolioScanViewState extends State<FolioScanView> {
       PopupMenuItem(value: _rotate, child: Text(tr('Rotate clockwise'))),
       if (_activeLine != null)
         PopupMenuItem(value: () => _centerLine(), child: Text(tr('Center selected line'))),
+      if (_magnifierRegion != null)
+        CheckedPopupMenuItem(
+          value: () => setState(() => _showMagnifier = !_showMagnifier),
+          checked: _showMagnifier,
+          child: Text(tr('Line magnifier')),
+        ),
       if (widget._isComparison && _page.lines.isNotEmpty)
         CheckedPopupMenuItem(
           value: () => setState(() => _showLines = !_showLines),
@@ -679,6 +727,16 @@ class _FolioScanViewState extends State<FolioScanView> {
                   onPressed: () => _setPosition(_fit),
                   visualDensity: VisualDensity.compact,
                 ),
+                if (_magnifierRegion != null)
+                  IconButton(
+                    tooltip: tr('Line magnifier'),
+                    icon: Icon(
+                      _showMagnifier ? Icons.loupe : Icons.loupe_outlined,
+                      color: _showMagnifier ? theme.colorScheme.primary : null,
+                    ),
+                    onPressed: () => setState(() => _showMagnifier = !_showMagnifier),
+                    visualDensity: VisualDensity.compact,
+                  ),
                 _scanMenu(),
                 if (page.imageUrl case final url?)
                   IconButton(
@@ -792,6 +850,7 @@ class _FolioScanViewState extends State<FolioScanView> {
                                 activePassage: _activePassage,
                                 showLines: _showLines,
                                 showDoubts: _showDoubts,
+                                highlightRegion: widget.highlightRegion,
                                 colors: colors,
                               ),
                             ),
@@ -887,6 +946,109 @@ class _FolioScanViewState extends State<FolioScanView> {
     );
   }
 
+  Widget _lineMagnifier(ThemeData theme, Shelf? shelf) {
+    final region = _magnifierRegion;
+    if (!_showMagnifier || region == null) return const SizedBox.shrink();
+    final page = _page;
+    final colors = theme.colorScheme;
+    final rotated = _rotation.isOdd;
+    final rotWidth = rotated ? page.height : page.width;
+    final rotHeight = rotated ? page.width : page.height;
+    final center = switch (_rotation) {
+      1 => Offset(page.height - region.center.dy, region.center.dx),
+      2 => Offset(page.width - region.center.dx, page.height - region.center.dy),
+      3 => Offset(region.center.dy, page.width - region.center.dx),
+      _ => region.center,
+    };
+    final lineRef = _activeLine?.ref ?? '';
+
+    return Container(
+      key: const ValueKey('folio-line-magnifier'),
+      height: 88,
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        border: Border(top: BorderSide(color: colors.outlineVariant)),
+      ),
+      child: LayoutBuilder(
+        builder: (_, constraints) {
+          final vw = constraints.maxWidth;
+          final vh = constraints.maxHeight;
+          final dx = vw / 2 - center.dx;
+          final dy = vh / 2 - center.dy;
+          return ClipRect(
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: OverflowBox(
+                    alignment: Alignment.topLeft,
+                    minWidth: rotWidth,
+                    maxWidth: rotWidth,
+                    minHeight: rotHeight,
+                    maxHeight: rotHeight,
+                    child: Transform.translate(
+                      offset: Offset(dx, dy),
+                      child: RotatedBox(
+                        quarterTurns: _rotation,
+                        child: SizedBox(
+                          width: page.width,
+                          height: page.height,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              _scanImage(page, shelf),
+                              CustomPaint(
+                                painter: _FolioOverlayPainter(
+                                  page: page,
+                                  activePassage: _activePassage,
+                                  showLines: false,
+                                  showDoubts: _showDoubts,
+                                  highlightRegion: widget.highlightRegion,
+                                  colors: colors,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 8,
+                  top: 6,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surface.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: colors.outlineVariant),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      child: Text(
+                        lineRef.isEmpty ? '1:1' : '1:1 · $lineRef',
+                        style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 4,
+                  top: 2,
+                  child: IconButton(
+                    icon: const Icon(Icons.close, size: 16),
+                    tooltip: tr('Close'),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => setState(() => _showMagnifier = false),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
@@ -900,6 +1062,7 @@ class _FolioScanViewState extends State<FolioScanView> {
         children: [
           _toolbar(theme),
           Expanded(child: _viewer(shelf, theme.colorScheme)),
+          _lineMagnifier(theme, shelf),
           _footer(context, theme, shelf),
         ],
       ),
@@ -930,6 +1093,7 @@ class _FolioOverlayPainter extends CustomPainter {
     required this.activePassage,
     required this.showLines,
     required this.showDoubts,
+    this.highlightRegion,
     required this.colors,
   });
 
@@ -937,6 +1101,7 @@ class _FolioOverlayPainter extends CustomPainter {
   final int activePassage;
   final bool showLines;
   final bool showDoubts;
+  final Rect? highlightRegion;
   final ColorScheme colors;
 
   @override
@@ -960,6 +1125,24 @@ class _FolioOverlayPainter extends CustomPainter {
       return null;
     }
 
+    if (highlightRegion case final region?) {
+      final scaled = scaleRect(region);
+      canvas
+        ..drawRect(
+          scaled,
+          Paint()
+            ..color = colors.tertiary.withValues(alpha: 0.22)
+            ..style = PaintingStyle.fill,
+        )
+        ..drawRect(
+          scaled,
+          Paint()
+            ..color = colors.tertiary
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.5,
+        );
+    }
+
     if (showLines) {
       final marginPaint = Paint()
         ..color = colors.secondary.withValues(alpha: 0.45)
@@ -970,6 +1153,43 @@ class _FolioOverlayPainter extends CustomPainter {
       }
     }
 
+    final activeFillPaint = Paint()
+      ..color = colors.primary.withValues(alpha: 0.22)
+      ..style = PaintingStyle.fill;
+    final activeStrokePaint = Paint()
+      ..color = colors.primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+    final doubtFillPaint = showDoubts
+        ? (Paint()
+            ..color = colors.errorContainer.withValues(alpha: 0.45)
+            ..style = PaintingStyle.fill)
+        : null;
+    final doubtStrokePaint = showDoubts
+        ? (Paint()
+            ..color = colors.error.withValues(alpha: 0.85)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5)
+        : null;
+    final doubtBaselinePaint = showDoubts
+        ? (Paint()
+            ..color = colors.error.withValues(alpha: 0.8)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+    final lineStrokePaint = showLines
+        ? (Paint()
+            ..color = colors.outline.withValues(alpha: 0.4)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+    final lineBaselinePaint = showLines
+        ? (Paint()
+            ..color = colors.tertiary.withValues(alpha: 0.45)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+
     for (final line in page.lines) {
       final isActive = line.passage == activePassage;
       final isDoubt = showDoubts && line.doubtful;
@@ -977,41 +1197,15 @@ class _FolioOverlayPainter extends CustomPainter {
       final path = pathFor(line);
       if (path != null) {
         if (isActive) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.primary.withValues(alpha: 0.22)
-              ..style = PaintingStyle.fill,
-          );
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.primary
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2.0,
-          );
+          canvas
+            ..drawPath(path, activeFillPaint)
+            ..drawPath(path, activeStrokePaint);
         } else if (isDoubt) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.errorContainer.withValues(alpha: 0.45)
-              ..style = PaintingStyle.fill,
-          );
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.error.withValues(alpha: 0.85)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.5,
-          );
+          canvas
+            ..drawPath(path, doubtFillPaint!)
+            ..drawPath(path, doubtStrokePaint!);
         } else if (showLines) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.outline.withValues(alpha: 0.4)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.0,
-          );
+          canvas.drawPath(path, lineStrokePaint!);
         }
       }
       if (line.baseline.length >= 2 && (isActive || showLines)) {
@@ -1022,14 +1216,11 @@ class _FolioOverlayPainter extends CustomPainter {
         }
         canvas.drawPath(
           bp,
-          Paint()
-            ..color = isActive
-                ? colors.primary
-                : isDoubt
-                ? colors.error.withValues(alpha: 0.8)
-                : colors.tertiary.withValues(alpha: 0.45)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = isActive ? 2.0 : 1.0,
+          isActive
+              ? activeStrokePaint
+              : isDoubt
+              ? doubtBaselinePaint!
+              : lineBaselinePaint!,
         );
       }
     }
@@ -1041,6 +1232,7 @@ class _FolioOverlayPainter extends CustomPainter {
       old.activePassage != activePassage ||
       old.showLines != showLines ||
       old.showDoubts != showDoubts ||
+      old.highlightRegion != highlightRegion ||
       old.colors != colors;
 }
 
@@ -1070,7 +1262,7 @@ Rect? _parseRect(String? raw) {
 List<Offset> _parseOffsets(String? raw) {
   if (raw == null || raw.trim().isEmpty) return const [];
   final out = <Offset>[];
-  for (final pair in raw.trim().split(RegExp(r'\s+'))) {
+  for (final pair in raw.trim().split(_whitespace)) {
     final parts = pair.split(',');
     if (parts.length != 2) continue;
     final x = double.tryParse(parts[0]), y = double.tryParse(parts[1]);

@@ -1,11 +1,14 @@
 import 'dart:typed_data';
 
 import 'align.dart';
+import 'alignment_forms.dart';
 import 'fold.dart';
 import 'numbering.dart';
 import 'links.dart';
 import 'match_texts.dart';
 import 'pack.dart';
+import 'vetera_sections.dart';
+import 'source_recensions.dart';
 import 'word_numbers.dart';
 import 'words.dart';
 
@@ -24,7 +27,13 @@ class TextAligner {
   /// A short text teaches too little about its words. [helpers] are other texts
   /// in the same two languages to learn from, such as a Latin and a German Bible
   /// for a treatise in Latin.
-  TextAligner(this.source, this.translation, {this.helpers = const [], this.useNumbers = true}) {
+  TextAligner(
+    this.source,
+    this.translation, {
+    this.helpers = const [],
+    this.useNumbers = true,
+    this.morphology = false,
+  }) {
     var words = 0;
     for (var p = 0; p < translation.passageCount && words == 0; p++) {
       words += _tokens(source, translation, p).length;
@@ -66,6 +75,9 @@ class TextAligner {
   late final _lemmas = hasLemmas(source);
   late final _known = lemmasByForm(source);
   final bool useNumbers;
+
+  /// Opt in to corpus-supported Latin and German keys on either side.
+  final bool morphology;
   bool get _numbered =>
       useNumbers && [source, translation].every((p) => p.layerNames.contains('strong'));
   final _sourceWords = <String, int>{}, _targetWords = <String, int>{};
@@ -98,8 +110,18 @@ class TextAligner {
 
   void _add(TextPair texts, {required bool helper}) {
     final (:source, :translation) = texts;
-    final from = WordNumbers(source, _sourceWords, lemmas: _lemmas, known: _known);
-    final to = WordNumbers(translation, _targetWords, lemmas: false);
+    final from = WordNumbers(
+      source,
+      _sourceWords,
+      lemmas: _lemmas || morphology,
+      known: morphology ? {...alignmentForms(source), ..._known} : _known,
+    );
+    final to = WordNumbers(
+      translation,
+      _targetWords,
+      lemmas: morphology,
+      known: morphology ? alignmentForms(translation) : const {},
+    );
     void pair(List<int> tokens, int start, int end) {
       if (!helper) _parts.add((tokens, start));
       _pairs.add((
@@ -108,8 +130,14 @@ class TextAligner {
       ));
     }
 
+    final vn = isVeteraSectionPair(source.info, translation.info);
+    final recension = isSourceRecensionPair(source.info, translation.info);
     if (_sentences[texts] case final sentences?) {
       for (final s in sentences) {
+        if (vn && !veteraReadingSpan(source, s.from, s.to, translation, s.start, s.end)) continue;
+        if (recension && !sourceRecensionSpan(source, s.from, s.to, translation, s.start, s.end)) {
+          continue;
+        }
         pair([for (var t = s.from; t < s.to; t++) t], s.start, s.end);
       }
       return;
@@ -117,6 +145,7 @@ class TextAligner {
     final links = helper && linkedByPeople(source, translation) ? _linksByWord(texts) : null;
     for (var p = 0; p < translation.passageCount; p++) {
       final tokens = _tokens(source, translation, p);
+      if ((vn || recension) && tokens.isEmpty) continue;
       if (links != null) {
         final place = {for (final (i, t) in tokens.indexed) t: i};
         _given[_pairs.length] = [
@@ -141,7 +170,16 @@ class TextAligner {
 
   static List<int> _tokens(Pack source, Pack translation, int passage) => [
     for (final s in alongside(translation, passage, source))
-      for (var t = source.start(s); t < source.end(s); t++) t,
+      if (!isVeteraSectionPair(source.info, translation.info) ||
+          veteraReadingSpan(
+            source,
+            source.start(s),
+            source.end(s),
+            translation,
+            translation.start(passage),
+            translation.end(passage),
+          ))
+        for (var t = source.start(s); t < source.end(s); t++) t,
   ];
 
   /// Glosses are small translations of single words.

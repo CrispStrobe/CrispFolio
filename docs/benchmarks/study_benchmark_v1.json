@@ -1,0 +1,118 @@
+{
+  "suite_id": "study-01-latin-starter-v1",
+  "version": "1.0.1",
+  "evidence_kind": "syntheticRegression",
+  "seed": 42,
+  "licences": {
+    "docs/research/target.conllu": "CC0-1.0",
+    "docs/research/reference.conllu": "CC0-1.0"
+  },
+  "exclusions": [
+    "Synthetic starter regression fixture: verifies deterministic CLI/GUI parity only; not an empirical accuracy claim on unseen historical corpora.",
+    "All four intentionally related passages are development fixtures; no held-out accuracy estimate is implied."
+  ],
+  "query_checks": [
+    {
+      "case_id": "latin_starter_verbs",
+      "pack_id": "lab-target",
+      "query": "[pos=\"VERB\"]",
+      "expected_hits": 3,
+      "reference_tool": "Hand-counted CoNLL-U fixture",
+      "stratum": "la",
+      "note": "Exact verb count in docs/research/target.conllu after import"
+    },
+    {
+      "case_id": "latin_starter_zero_count",
+      "pack_id": "lab-target",
+      "query": "[lemma=\"nonexistent_token_xyz\"]",
+      "expected_hits": 0,
+      "reference_tool": "Hand-counted CoNLL-U fixture",
+      "stratum": "la",
+      "note": "Explicit zero-count check"
+    }
+  ],
+  "reuse_cases": [
+    {
+      "case_id": "latin_starter_reuse_A1_R1",
+      "source_id": "lab-reference",
+      "source_ref": "R.1",
+      "target_id": "lab-target",
+      "target_ref": "A.1",
+      "stratum": "verbatim",
+      "source_start": 2,
+      "source_end": 6,
+      "target_start": 3,
+      "target_end": 7
+    },
+    {
+      "case_id": "latin_starter_no_reuse_B1_R1",
+      "source_id": "lab-reference",
+      "source_ref": "R.1",
+      "target_id": "lab-target",
+      "target_ref": "B.1",
+      "stratum": "hard_negative",
+      "is_hard_negative": true,
+      "negative_kind": "constructed_no_match"
+    },
+    {
+      "case_id": "latin_starter_no_reuse_B1_R2",
+      "source_id": "lab-reference",
+      "source_ref": "R.2",
+      "target_id": "lab-target",
+      "target_ref": "B.1",
+      "stratum": "hard_negative",
+      "is_hard_negative": true,
+      "negative_kind": "constructed_no_match"
+    }
+  ],
+  "split_records": [
+    {
+      "id": "lab-target:A.1",
+      "split": "dev",
+      "work_id": "work:lab-target",
+      "author": "CrispFolio example",
+      "edition_id": "lab-target",
+      "language": "la",
+      "period": "synthetic",
+      "genre": "demonstration",
+      "ocr_quality": "not_applicable",
+      "sample_text": "Amatur a matre puer qui historias narrat."
+    },
+    {
+      "id": "lab-target:B.1",
+      "split": "dev",
+      "work_id": "work:lab-target",
+      "author": "CrispFolio example",
+      "edition_id": "lab-target",
+      "language": "la",
+      "period": "synthetic",
+      "genre": "demonstration",
+      "ocr_quality": "not_applicable",
+      "sample_text": "Puer tacet."
+    },
+    {
+      "id": "lab-reference:R.1",
+      "split": "dev",
+      "work_id": "work:lab-reference",
+      "author": "CrispFolio example",
+      "edition_id": "lab-reference",
+      "language": "la",
+      "period": "synthetic",
+      "genre": "demonstration",
+      "ocr_quality": "not_applicable",
+      "sample_text": "Hic stat puer qui historias narrat."
+    },
+    {
+      "id": "lab-reference:R.2",
+      "split": "dev",
+      "work_id": "work:lab-reference",
+      "author": "CrispFolio example",
+      "edition_id": "lab-reference",
+      "language": "la",
+      "period": "synthetic",
+      "genre": "demonstration",
+      "ocr_quality": "not_applicable",
+      "sample_text": "Mater legit."
+    }
+  ]
+}

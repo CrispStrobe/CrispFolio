@@ -1,0 +1,6 @@
+{
+  "hf_revision": "bb1eaf862a2ac6b7e3a633ce8a2b2d26bd3b23d7",
+  "registry_sha256": "46ef80a47d139a7c90d96cc651c64fc75a03aca46c881747018efb7d3b547d1e",
+  "witnesses": 10,
+  "verification": "Complete raw, audit, catalogue and manifest readback"
+}

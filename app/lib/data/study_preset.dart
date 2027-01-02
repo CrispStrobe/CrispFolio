@@ -12,9 +12,21 @@ enum StudyPreset {
 
   List<String> priority(String scope) => switch ((scope, this)) {
     ('word', automatic) => const [],
-    ('word', historical) => const ['articles', 'word', 'sentence', 'sources'],
-    ('word', manuscript) => const ['word', 'sentence', 'articles', 'sources'],
-    ('word', _) => const ['word', 'articles', 'sentence', 'sources'],
+    ('word', historical) => const [
+      'articles',
+      'word',
+      'sentence',
+      'arabic-dictionaries',
+      'sources',
+    ],
+    ('word', manuscript) => const [
+      'word',
+      'sentence',
+      'articles',
+      'arabic-dictionaries',
+      'sources',
+    ],
+    ('word', _) => const ['word', 'articles', 'sentence', 'arabic-dictionaries', 'sources'],
     ('passage', manuscript) => const ['readings', 'compare', 'notes', 'personal', 'words'],
     ('passage', historical) => const [
       'wroot-index-source',

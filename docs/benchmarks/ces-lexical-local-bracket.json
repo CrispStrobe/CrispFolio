@@ -1,0 +1,5631 @@
+{
+  "schema": "ari06-ces-lexical-local-bracket-v1",
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "dataset": "TransRead/LIMSI human CES English–French alignment groups",
+  "engine": "Independent CPU JavaScript replay; pinned UTF-8 Git blob hashes checked. Previous Proust parent-gate exact case and changed-edge reproduction; Python verifier supplied but not executed in this environment.",
+  "scope": "Offline lexical corroboration, not an E5 or reader change. Counts are scenario-level Cartesian compatible edges, not sure word alignment labels or independent links.",
+  "training": {
+    "trainingGroups": 860,
+    "excludedExactGroups": 5,
+    "associations": 303
+  },
+  "priorPythonTableSha256": "a3943c88149f4623de5ba6152af035f502f1a9ef842739d0f897ef5ec26a31f2",
+  "lexicalPolicy": [
+    0.16,
+    0.005,
+    2,
+    false
+  ],
+  "surfacePolicy": [
+    0.1,
+    0.01,
+    2
+  ],
+  "selected": [
+    96,
+    0.2,
+    1.5
+  ],
+  "protocol": {
+    "grid": [
+      {
+        "maxSpan": 24,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 24,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 24,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 24,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 24,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 24,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 48,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 96,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      {
+        "maxSpan": 192,
+        "tol": 0.3,
+        "ratio": 2
+      }
+    ],
+    "selection": [
+      "Emma",
+      "LesTravailleursDeLaMer",
+      "DuCoteDeChezSwann"
+    ],
+    "replay": [
+      "AlicesAdventuresInWonderland",
+      "Candide"
+    ],
+    "qualificationTail": [
+      "LaFauteDeLAbbeMouret",
+      "LesConfessions",
+      "TheLastOfTheMohicans"
+    ],
+    "tailStart": 96,
+    "tailDecoys": [
+      [
+        "AlicesAdventuresInWonderland",
+        384,
+        480
+      ],
+      [
+        "Candide",
+        384,
+        480
+      ]
+    ],
+    "rule": "Choose max safe unique compatible additions on earlier works only. Both nearest same-parent surface baseline anchors must strictly contain proposed candidate; bounded source span and local target/source length ratio; fractional position agreement. Preserve baseline, no reranking or refit; exact unknown/wrong/lost gate."
+  },
+  "sourcePins": {
+    "JaneEyre": [
+      {
+        "file": "JaneEyre_EN-FR/cut_JaneEyre_en.xml",
+        "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba",
+        "bytes": 182094
+      },
+      {
+        "file": "JaneEyre_EN-FR/cut_JaneEyre_fr.xml",
+        "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd",
+        "bytes": 185412
+      },
+      {
+        "file": "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml",
+        "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9",
+        "bytes": 7974
+      }
+    ],
+    "VoyageAuCentreDeLaTerre": [
+      {
+        "file": "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml",
+        "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519",
+        "bytes": 489419
+      },
+      {
+        "file": "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml",
+        "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677",
+        "bytes": 468837
+      },
+      {
+        "file": "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml",
+        "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed",
+        "bytes": 31445
+      }
+    ],
+    "Emma": [
+      {
+        "file": "Emma_EN-FR/cut_Emma_en.xml",
+        "gitBlob": "9efd6f151fdb9b32ed49827ef996e9c6e1404ff6",
+        "bytes": 191487
+      },
+      {
+        "file": "Emma_EN-FR/cut_Emma_fr.xml",
+        "gitBlob": "5c5efd16387f16c10221052954fcd0aea095afa5",
+        "bytes": 133842
+      },
+      {
+        "file": "Emma_EN-FR/Emma_sent_align_en-fr.xml",
+        "gitBlob": "e0d62cfd0f1832f1d23ef9f296e09733805179ef",
+        "bytes": 7320
+      }
+    ],
+    "LesTravailleursDeLaMer": [
+      {
+        "file": "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_en.xml",
+        "gitBlob": "46238d75f19aa3ef8517819d102a073b06521d31",
+        "bytes": 263708
+      },
+      {
+        "file": "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_fr.xml",
+        "gitBlob": "d58c839123bec091c080258518744e34d63e80d9",
+        "bytes": 228505
+      },
+      {
+        "file": "LesTravailleursDeLaMer_EN-FR/LesTravailleursDeLaMer_sent_align_en-fr.xml",
+        "gitBlob": "d42dc9f58725d670fb0a6667a212cf52e0ea809b",
+        "bytes": 15922
+      }
+    ],
+    "DuCoteDeChezSwann": [
+      {
+        "file": "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_en.xml",
+        "gitBlob": "1a52326730fac8779269194ce8b86ff04ba9b555",
+        "bytes": 761776
+      },
+      {
+        "file": "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_fr.xml",
+        "gitBlob": "3a2f23d925c038ac347212ff13fe8269d481e417",
+        "bytes": 709878
+      },
+      {
+        "file": "DuCoteDeChezSwann_EN-FR/DuCoteDeChezSwann_sent_align_en-fr.xml",
+        "gitBlob": "8bdbc9adc5005d85e3325a3e3bba4356273b83a6",
+        "bytes": 20285
+      }
+    ],
+    "LaFauteDeLAbbeMouret": [
+      {
+        "file": "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_en.xml",
+        "gitBlob": "5ff176e2a364b8ed65711cc49be46f52a3c6c23d",
+        "bytes": 177380
+      },
+      {
+        "file": "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_fr.xml",
+        "gitBlob": "279de1f27baca2df71489053987e3a069c083d64",
+        "bytes": 177442
+      },
+      {
+        "file": "LaFauteDeLAbbeMouret_EN-FR/LaFauteDeLAbbeMouret_sent_align_en-fr.xml",
+        "gitBlob": "ebbee137261f249979244a02da59b0aaea176ea8",
+        "bytes": 9805
+      }
+    ],
+    "LesConfessions": [
+      {
+        "file": "LesConfessions_EN-FR/cut_LesConfessions_en.xml",
+        "gitBlob": "0ae569fe3f8f31b640c8eeeef36db1b78157de3f",
+        "bytes": 313850
+      },
+      {
+        "file": "LesConfessions_EN-FR/cut_LesConfessions_fr.xml",
+        "gitBlob": "69e84fbe845029852c15c5a42f19fffd7a5c42f0",
+        "bytes": 328277
+      },
+      {
+        "file": "LesConfessions_EN-FR/LesConfessions_sent_align_en-fr.xml",
+        "gitBlob": "e0c427c6a3536ce190cc8cd769ae490e17303ab4",
+        "bytes": 9975
+      }
+    ],
+    "TheLastOfTheMohicans": [
+      {
+        "file": "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_en.xml",
+        "gitBlob": "c0123bf2e312fbe6697a56020908a88572c2649c",
+        "bytes": 262714
+      },
+      {
+        "file": "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_fr.xml",
+        "gitBlob": "9ef01f8a73d65ad53debb9bfd2d98b3cf9fb9f99",
+        "bytes": 279220
+      },
+      {
+        "file": "TheLastOfTheMohicans_EN-FR/TheLastOfTheMohicans_sent_align_en-fr.xml",
+        "gitBlob": "ad18af783916fdff080a998dc7e97af708b5b168",
+        "bytes": 8752
+      }
+    ],
+    "AlicesAdventuresInWonderland": [
+      {
+        "file": "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_en.xml",
+        "gitBlob": "39bc4c607c1f2d0f42b95441f39595dcd3d851b8",
+        "bytes": 645779
+      },
+      {
+        "file": "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_fr.xml",
+        "gitBlob": "1771c87b1eedf0355cdc4fe9f6eac3e73de86eae",
+        "bytes": 657506
+      },
+      {
+        "file": "AlicesAdventuresInWonderland_EN-FR/AlicesAdventuresInWonderland_sent_align_en-fr.xml",
+        "gitBlob": "54e998174e4418a6693c8d28bbef3229c04e8744",
+        "bytes": 33493
+      }
+    ],
+    "Candide": [
+      {
+        "file": "Candide_EN-FR/cut_Candide_en.xml",
+        "gitBlob": "bd0811b892dd351aabe8a9d9f7e056ea26c0b06b",
+        "bytes": 1438243
+      },
+      {
+        "file": "Candide_EN-FR/cut_Candide_fr.xml",
+        "gitBlob": "f9e2f44cb90dc71bb104ab1ec2ede023feef87e2",
+        "bytes": 1287678
+      },
+      {
+        "file": "Candide_EN-FR/Candide_sent_align_en-fr.xml",
+        "gitBlob": "6021def1d905ab0c5916ceebbd79d8e4d4bbd299",
+        "bytes": 55546
+      }
+    ]
+  },
+  "priorProustParentReplay": {
+    "totals": {
+      "gold": 2128,
+      "baselineCorrect": 136,
+      "baselineWrong": 4,
+      "correct": 196,
+      "wrong": 4,
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "addedCorrect": 60,
+      "newWrong": 0,
+      "lostCorrect": 0,
+      "newUnknown": 0,
+      "safe": true
+    },
+    "cases": [
+      {
+        "case": "0:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      },
+      {
+        "case": "0:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 0,
+        "addedCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      },
+      {
+        "case": "0:mixed",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      },
+      {
+        "case": "1:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      },
+      {
+        "case": "1:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 0,
+        "addedCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      },
+      {
+        "case": "1:mixed",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0
+      }
+    ]
+  },
+  "initialParent": {
+    "AlicesAdventuresInWonderland": {
+      "units": [
+        836,
+        941
+      ],
+      "groups": 746,
+      "decoys": [
+        [
+          "Candide",
+          128,
+          224
+        ],
+        [
+          "DuCoteDeChezSwann",
+          256,
+          352
+        ]
+      ],
+      "parentSupport": [
+        {
+          "case": "0:intact",
+          "parents": [
+            {
+              "start": 0,
+              "end": 941,
+              "anchors": 12,
+              "minimum": 17,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "0:absent",
+          "parents": [
+            {
+              "start": 0,
+              "end": 96,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 96,
+              "end": 192,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "0:mixed",
+          "parents": [
+            {
+              "start": 0,
+              "end": 941,
+              "anchors": 12,
+              "minimum": 17,
+              "accepted": false
+            },
+            {
+              "start": 941,
+              "end": 1037,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 1037,
+              "end": 1133,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "1:intact",
+          "parents": [
+            {
+              "start": 0,
+              "end": 836,
+              "anchors": 12,
+              "minimum": 17,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "1:absent",
+          "parents": [
+            {
+              "start": 0,
+              "end": 96,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 96,
+              "end": 192,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "1:mixed",
+          "parents": [
+            {
+              "start": 0,
+              "end": 836,
+              "anchors": 12,
+              "minimum": 17,
+              "accepted": false
+            },
+            {
+              "start": 836,
+              "end": 932,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 932,
+              "end": 1028,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "totals": {
+          "gold": 4252,
+          "baselineCorrect": 44,
+          "baselineWrong": 8,
+          "correct": 44,
+          "wrong": 8,
+          "baselineExactMulti": 0,
+          "exactMulti": 0,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0,
+          "newUnknown": 0,
+          "safe": true
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 11,
+            "wrong": 2,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "0:mixed",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 11,
+            "wrong": 2,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:intact",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 11,
+            "wrong": 2,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:mixed",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 11,
+            "wrong": 2,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          }
+        ]
+      }
+    },
+    "Candide": {
+      "units": [
+        1524,
+        1346
+      ],
+      "groups": 1230,
+      "decoys": [
+        [
+          "AlicesAdventuresInWonderland",
+          512,
+          608
+        ],
+        [
+          "DuCoteDeChezSwann",
+          256,
+          352
+        ]
+      ],
+      "parentSupport": [
+        {
+          "case": "0:intact",
+          "parents": [
+            {
+              "start": 0,
+              "end": 1346,
+              "anchors": 71,
+              "minimum": 27,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "case": "0:absent",
+          "parents": [
+            {
+              "start": 0,
+              "end": 96,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 96,
+              "end": 192,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "0:mixed",
+          "parents": [
+            {
+              "start": 0,
+              "end": 1346,
+              "anchors": 71,
+              "minimum": 27,
+              "accepted": true
+            },
+            {
+              "start": 1346,
+              "end": 1442,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 1442,
+              "end": 1538,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "1:intact",
+          "parents": [
+            {
+              "start": 0,
+              "end": 1524,
+              "anchors": 71,
+              "minimum": 27,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "case": "1:absent",
+          "parents": [
+            {
+              "start": 0,
+              "end": 96,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 96,
+              "end": 192,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "case": "1:mixed",
+          "parents": [
+            {
+              "start": 0,
+              "end": 1524,
+              "anchors": 71,
+              "minimum": 27,
+              "accepted": true
+            },
+            {
+              "start": 1524,
+              "end": 1620,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            },
+            {
+              "start": 1620,
+              "end": 1716,
+              "anchors": 0,
+              "minimum": 3,
+              "accepted": false
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "totals": {
+          "gold": 6672,
+          "baselineCorrect": 280,
+          "baselineWrong": 4,
+          "correct": 470,
+          "wrong": 12,
+          "baselineExactMulti": 0,
+          "exactMulti": 0,
+          "addedCorrect": 190,
+          "newWrong": 8,
+          "lostCorrect": 0,
+          "newUnknown": 0,
+          "safe": false
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 118,
+            "wrong": 3,
+            "addedCorrect": [
+              [
+                174,
+                154
+              ],
+              [
+                228,
+                192
+              ],
+              [
+                240,
+                200
+              ],
+              [
+                247,
+                206
+              ],
+              [
+                355,
+                305
+              ],
+              [
+                400,
+                334
+              ],
+              [
+                440,
+                366
+              ],
+              [
+                472,
+                388
+              ],
+              [
+                529,
+                443
+              ],
+              [
+                530,
+                445
+              ],
+              [
+                557,
+                469
+              ],
+              [
+                563,
+                476
+              ],
+              [
+                572,
+                484
+              ],
+              [
+                575,
+                487
+              ],
+              [
+                636,
+                535
+              ],
+              [
+                659,
+                561
+              ],
+              [
+                704,
+                594
+              ],
+              [
+                710,
+                599
+              ],
+              [
+                736,
+                628
+              ],
+              [
+                738,
+                630
+              ],
+              [
+                740,
+                632
+              ],
+              [
+                741,
+                633
+              ],
+              [
+                778,
+                667
+              ],
+              [
+                803,
+                694
+              ],
+              [
+                863,
+                749
+              ],
+              [
+                873,
+                760
+              ],
+              [
+                892,
+                775
+              ],
+              [
+                940,
+                818
+              ],
+              [
+                1098,
+                947
+              ],
+              [
+                1166,
+                1013
+              ],
+              [
+                1228,
+                1076
+              ],
+              [
+                1235,
+                1084
+              ],
+              [
+                1301,
+                1149
+              ],
+              [
+                1308,
+                1157
+              ],
+              [
+                1343,
+                1179
+              ],
+              [
+                1345,
+                1181
+              ],
+              [
+                1404,
+                1235
+              ],
+              [
+                1409,
+                1240
+              ],
+              [
+                1412,
+                1244
+              ],
+              [
+                1417,
+                1248
+              ],
+              [
+                1420,
+                1250
+              ],
+              [
+                1421,
+                1251
+              ],
+              [
+                1422,
+                1252
+              ],
+              [
+                1432,
+                1259
+              ],
+              [
+                1458,
+                1285
+              ],
+              [
+                1466,
+                1293
+              ],
+              [
+                1500,
+                1322
+              ],
+              [
+                1502,
+                1324
+              ]
+            ],
+            "newWrong": [
+              [
+                706,
+                1017
+              ],
+              [
+                853,
+                1313
+              ]
+            ],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "0:mixed",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 116,
+            "wrong": 3,
+            "addedCorrect": [
+              [
+                174,
+                154
+              ],
+              [
+                228,
+                192
+              ],
+              [
+                240,
+                200
+              ],
+              [
+                247,
+                206
+              ],
+              [
+                355,
+                305
+              ],
+              [
+                400,
+                334
+              ],
+              [
+                472,
+                388
+              ],
+              [
+                529,
+                443
+              ],
+              [
+                530,
+                445
+              ],
+              [
+                557,
+                469
+              ],
+              [
+                563,
+                476
+              ],
+              [
+                572,
+                484
+              ],
+              [
+                575,
+                487
+              ],
+              [
+                636,
+                535
+              ],
+              [
+                659,
+                561
+              ],
+              [
+                704,
+                594
+              ],
+              [
+                710,
+                599
+              ],
+              [
+                736,
+                628
+              ],
+              [
+                738,
+                630
+              ],
+              [
+                740,
+                632
+              ],
+              [
+                741,
+                633
+              ],
+              [
+                778,
+                667
+              ],
+              [
+                803,
+                694
+              ],
+              [
+                863,
+                749
+              ],
+              [
+                873,
+                760
+              ],
+              [
+                892,
+                775
+              ],
+              [
+                940,
+                818
+              ],
+              [
+                1166,
+                1013
+              ],
+              [
+                1228,
+                1076
+              ],
+              [
+                1235,
+                1084
+              ],
+              [
+                1301,
+                1149
+              ],
+              [
+                1308,
+                1157
+              ],
+              [
+                1343,
+                1179
+              ],
+              [
+                1345,
+                1181
+              ],
+              [
+                1404,
+                1235
+              ],
+              [
+                1409,
+                1240
+              ],
+              [
+                1412,
+                1244
+              ],
+              [
+                1417,
+                1248
+              ],
+              [
+                1420,
+                1250
+              ],
+              [
+                1421,
+                1251
+              ],
+              [
+                1422,
+                1252
+              ],
+              [
+                1432,
+                1259
+              ],
+              [
+                1458,
+                1285
+              ],
+              [
+                1466,
+                1293
+              ],
+              [
+                1500,
+                1322
+              ],
+              [
+                1502,
+                1324
+              ]
+            ],
+            "newWrong": [
+              [
+                706,
+                1017
+              ],
+              [
+                853,
+                1313
+              ]
+            ],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:intact",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 118,
+            "wrong": 3,
+            "addedCorrect": [
+              [
+                154,
+                174
+              ],
+              [
+                192,
+                228
+              ],
+              [
+                200,
+                240
+              ],
+              [
+                206,
+                247
+              ],
+              [
+                305,
+                355
+              ],
+              [
+                334,
+                400
+              ],
+              [
+                366,
+                440
+              ],
+              [
+                388,
+                472
+              ],
+              [
+                443,
+                529
+              ],
+              [
+                445,
+                530
+              ],
+              [
+                469,
+                557
+              ],
+              [
+                476,
+                563
+              ],
+              [
+                484,
+                572
+              ],
+              [
+                487,
+                575
+              ],
+              [
+                535,
+                636
+              ],
+              [
+                561,
+                659
+              ],
+              [
+                594,
+                704
+              ],
+              [
+                599,
+                710
+              ],
+              [
+                628,
+                736
+              ],
+              [
+                630,
+                738
+              ],
+              [
+                632,
+                740
+              ],
+              [
+                633,
+                741
+              ],
+              [
+                667,
+                778
+              ],
+              [
+                694,
+                803
+              ],
+              [
+                749,
+                863
+              ],
+              [
+                760,
+                873
+              ],
+              [
+                775,
+                892
+              ],
+              [
+                818,
+                940
+              ],
+              [
+                947,
+                1098
+              ],
+              [
+                1013,
+                1166
+              ],
+              [
+                1076,
+                1228
+              ],
+              [
+                1084,
+                1235
+              ],
+              [
+                1149,
+                1301
+              ],
+              [
+                1157,
+                1308
+              ],
+              [
+                1179,
+                1343
+              ],
+              [
+                1181,
+                1345
+              ],
+              [
+                1235,
+                1404
+              ],
+              [
+                1240,
+                1409
+              ],
+              [
+                1244,
+                1412
+              ],
+              [
+                1248,
+                1417
+              ],
+              [
+                1250,
+                1420
+              ],
+              [
+                1251,
+                1421
+              ],
+              [
+                1252,
+                1422
+              ],
+              [
+                1259,
+                1432
+              ],
+              [
+                1285,
+                1458
+              ],
+              [
+                1293,
+                1466
+              ],
+              [
+                1322,
+                1500
+              ],
+              [
+                1324,
+                1502
+              ]
+            ],
+            "newWrong": [
+              [
+                1017,
+                706
+              ],
+              [
+                1313,
+                853
+              ]
+            ],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          },
+          {
+            "case": "1:mixed",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 118,
+            "wrong": 3,
+            "addedCorrect": [
+              [
+                154,
+                174
+              ],
+              [
+                192,
+                228
+              ],
+              [
+                200,
+                240
+              ],
+              [
+                206,
+                247
+              ],
+              [
+                305,
+                355
+              ],
+              [
+                334,
+                400
+              ],
+              [
+                366,
+                440
+              ],
+              [
+                388,
+                472
+              ],
+              [
+                443,
+                529
+              ],
+              [
+                445,
+                530
+              ],
+              [
+                469,
+                557
+              ],
+              [
+                476,
+                563
+              ],
+              [
+                484,
+                572
+              ],
+              [
+                487,
+                575
+              ],
+              [
+                535,
+                636
+              ],
+              [
+                561,
+                659
+              ],
+              [
+                594,
+                704
+              ],
+              [
+                599,
+                710
+              ],
+              [
+                628,
+                736
+              ],
+              [
+                630,
+                738
+              ],
+              [
+                632,
+                740
+              ],
+              [
+                633,
+                741
+              ],
+              [
+                667,
+                778
+              ],
+              [
+                694,
+                803
+              ],
+              [
+                749,
+                863
+              ],
+              [
+                760,
+                873
+              ],
+              [
+                775,
+                892
+              ],
+              [
+                818,
+                940
+              ],
+              [
+                947,
+                1098
+              ],
+              [
+                1013,
+                1166
+              ],
+              [
+                1076,
+                1228
+              ],
+              [
+                1084,
+                1235
+              ],
+              [
+                1149,
+                1301
+              ],
+              [
+                1157,
+                1308
+              ],
+              [
+                1179,
+                1343
+              ],
+              [
+                1181,
+                1345
+              ],
+              [
+                1235,
+                1404
+              ],
+              [
+                1240,
+                1409
+              ],
+              [
+                1244,
+                1412
+              ],
+              [
+                1248,
+                1417
+              ],
+              [
+                1250,
+                1420
+              ],
+              [
+                1251,
+                1421
+              ],
+              [
+                1252,
+                1422
+              ],
+              [
+                1259,
+                1432
+              ],
+              [
+                1285,
+                1458
+              ],
+              [
+                1293,
+                1466
+              ],
+              [
+                1322,
+                1500
+              ],
+              [
+                1324,
+                1502
+              ]
+            ],
+            "newWrong": [
+              [
+                1017,
+                706
+              ],
+              [
+                1313,
+                853
+              ]
+            ],
+            "newUnknown": [],
+            "lostCorrect": [],
+            "baselineExactMulti": 0,
+            "exactMulti": 0
+          }
+        ]
+      }
+    }
+  },
+  "grid": [
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 57,
+        "unique": 15,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 208,
+          "wrong": 4,
+          "addedCorrect": 25,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 7
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 168,
+          "wrong": 4,
+          "addedCorrect": 32,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 57,
+        "unique": 15,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 208,
+          "wrong": 4,
+          "addedCorrect": 25,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 7
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 168,
+          "wrong": 4,
+          "addedCorrect": 32,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 65,
+        "unique": 17,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 212,
+          "wrong": 4,
+          "addedCorrect": 29,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 172,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 9
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 65,
+        "unique": 17,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 212,
+          "wrong": 4,
+          "addedCorrect": 29,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 172,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 9
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 65,
+        "unique": 17,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 212,
+          "wrong": 4,
+          "addedCorrect": 29,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 172,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 9
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 24,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 65,
+        "unique": 17,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 212,
+          "wrong": 4,
+          "addedCorrect": 29,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 172,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 9
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 82,
+        "unique": 23,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 219,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 182,
+          "wrong": 4,
+          "addedCorrect": 46,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 13
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 82,
+        "unique": 23,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 24,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 0
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 219,
+          "wrong": 4,
+          "addedCorrect": 36,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 182,
+          "wrong": 4,
+          "addedCorrect": 46,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 13
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 92,
+        "unique": 26,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 186,
+          "wrong": 4,
+          "addedCorrect": 50,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 92,
+        "unique": 26,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 186,
+          "wrong": 4,
+          "addedCorrect": 50,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 92,
+        "unique": 26,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 186,
+          "wrong": 4,
+          "addedCorrect": 50,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 48,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 92,
+        "unique": 26,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 186,
+          "wrong": 4,
+          "addedCorrect": 50,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 98,
+        "unique": 25,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 192,
+          "wrong": 4,
+          "addedCorrect": 56,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 98,
+        "unique": 25,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 192,
+          "wrong": 4,
+          "addedCorrect": 56,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 96,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.1,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 98,
+        "unique": 25,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 192,
+          "wrong": 4,
+          "addedCorrect": 56,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.1,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 98,
+        "unique": 25,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 26,
+          "wrong": 4,
+          "addedCorrect": 2,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 223,
+          "wrong": 4,
+          "addedCorrect": 40,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 10
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 192,
+          "wrong": 4,
+          "addedCorrect": 56,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 14
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.2,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.2,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.3,
+        "ratio": 1.5
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    },
+    {
+      "policy": {
+        "maxSpan": 192,
+        "tol": 0.3,
+        "ratio": 2
+      },
+      "totals": {
+        "gain": 108,
+        "unique": 27,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "byWork": [
+        {
+          "work": "Emma",
+          "gold": 864,
+          "baselineCorrect": 24,
+          "baselineWrong": 4,
+          "correct": 28,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        {
+          "work": "LesTravailleursDeLaMer",
+          "gold": 1784,
+          "baselineCorrect": 183,
+          "baselineWrong": 4,
+          "correct": 227,
+          "wrong": 4,
+          "addedCorrect": 44,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 11
+        },
+        {
+          "work": "DuCoteDeChezSwann",
+          "gold": 2128,
+          "baselineCorrect": 136,
+          "baselineWrong": 4,
+          "correct": 196,
+          "wrong": 4,
+          "addedCorrect": 60,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 15
+        }
+      ]
+    }
+  ],
+  "development": {
+    "Emma": {
+      "work": "Emma",
+      "totals": {
+        "gold": 864,
+        "baselineCorrect": 24,
+        "baselineWrong": 4,
+        "correct": 28,
+        "wrong": 4,
+        "addedCorrect": 4,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "safe": true,
+        "uniqueAddedCorrect": 1
+      },
+      "cases": [
+        {
+          "case": "0:intact",
+          "gold": 216,
+          "baselineCorrect": 6,
+          "baselineWrong": 1,
+          "correct": 7,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              145,
+              116
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:mixed",
+          "gold": 216,
+          "baselineCorrect": 6,
+          "baselineWrong": 1,
+          "correct": 7,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              145,
+              116
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:intact",
+          "gold": 216,
+          "baselineCorrect": 6,
+          "baselineWrong": 1,
+          "correct": 7,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              116,
+              145
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:mixed",
+          "gold": 216,
+          "baselineCorrect": 6,
+          "baselineWrong": 1,
+          "correct": 7,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              116,
+              145
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        }
+      ]
+    },
+    "LesTravailleursDeLaMer": {
+      "work": "LesTravailleursDeLaMer",
+      "totals": {
+        "gold": 1784,
+        "baselineCorrect": 183,
+        "baselineWrong": 4,
+        "correct": 227,
+        "wrong": 4,
+        "addedCorrect": 44,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "safe": true,
+        "uniqueAddedCorrect": 11
+      },
+      "cases": [
+        {
+          "case": "0:intact",
+          "gold": 446,
+          "baselineCorrect": 46,
+          "baselineWrong": 1,
+          "correct": 57,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              107,
+              114
+            ],
+            [
+              136,
+              144
+            ],
+            [
+              153,
+              162
+            ],
+            [
+              173,
+              186
+            ],
+            [
+              208,
+              228
+            ],
+            [
+              231,
+              252
+            ],
+            [
+              282,
+              298
+            ],
+            [
+              286,
+              302
+            ],
+            [
+              292,
+              308
+            ],
+            [
+              314,
+              330
+            ],
+            [
+              359,
+              374
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:mixed",
+          "gold": 446,
+          "baselineCorrect": 45,
+          "baselineWrong": 1,
+          "correct": 56,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              107,
+              114
+            ],
+            [
+              136,
+              144
+            ],
+            [
+              153,
+              162
+            ],
+            [
+              173,
+              186
+            ],
+            [
+              208,
+              228
+            ],
+            [
+              231,
+              252
+            ],
+            [
+              282,
+              298
+            ],
+            [
+              286,
+              302
+            ],
+            [
+              292,
+              308
+            ],
+            [
+              314,
+              330
+            ],
+            [
+              359,
+              374
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:intact",
+          "gold": 446,
+          "baselineCorrect": 46,
+          "baselineWrong": 1,
+          "correct": 57,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              114,
+              107
+            ],
+            [
+              144,
+              136
+            ],
+            [
+              162,
+              153
+            ],
+            [
+              186,
+              173
+            ],
+            [
+              228,
+              208
+            ],
+            [
+              252,
+              231
+            ],
+            [
+              298,
+              282
+            ],
+            [
+              302,
+              286
+            ],
+            [
+              308,
+              292
+            ],
+            [
+              330,
+              314
+            ],
+            [
+              374,
+              359
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:mixed",
+          "gold": 446,
+          "baselineCorrect": 46,
+          "baselineWrong": 1,
+          "correct": 57,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              114,
+              107
+            ],
+            [
+              144,
+              136
+            ],
+            [
+              162,
+              153
+            ],
+            [
+              186,
+              173
+            ],
+            [
+              228,
+              208
+            ],
+            [
+              252,
+              231
+            ],
+            [
+              298,
+              282
+            ],
+            [
+              302,
+              286
+            ],
+            [
+              308,
+              292
+            ],
+            [
+              330,
+              314
+            ],
+            [
+              374,
+              359
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        }
+      ]
+    },
+    "DuCoteDeChezSwann": {
+      "work": "DuCoteDeChezSwann",
+      "totals": {
+        "gold": 2128,
+        "baselineCorrect": 136,
+        "baselineWrong": 4,
+        "correct": 196,
+        "wrong": 4,
+        "addedCorrect": 60,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "safe": true,
+        "uniqueAddedCorrect": 15
+      },
+      "cases": [
+        {
+          "case": "0:intact",
+          "gold": 532,
+          "baselineCorrect": 34,
+          "baselineWrong": 1,
+          "correct": 49,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              63,
+              71
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              112,
+              123
+            ],
+            [
+              118,
+              129
+            ],
+            [
+              157,
+              169
+            ],
+            [
+              203,
+              215
+            ],
+            [
+              205,
+              217
+            ],
+            [
+              222,
+              234
+            ],
+            [
+              268,
+              276
+            ],
+            [
+              317,
+              322
+            ],
+            [
+              338,
+              342
+            ],
+            [
+              344,
+              348
+            ],
+            [
+              399,
+              397
+            ],
+            [
+              419,
+              417
+            ],
+            [
+              421,
+              419
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "0:mixed",
+          "gold": 532,
+          "baselineCorrect": 34,
+          "baselineWrong": 1,
+          "correct": 49,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              63,
+              71
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              112,
+              123
+            ],
+            [
+              118,
+              129
+            ],
+            [
+              157,
+              169
+            ],
+            [
+              203,
+              215
+            ],
+            [
+              205,
+              217
+            ],
+            [
+              222,
+              234
+            ],
+            [
+              268,
+              276
+            ],
+            [
+              317,
+              322
+            ],
+            [
+              338,
+              342
+            ],
+            [
+              344,
+              348
+            ],
+            [
+              399,
+              397
+            ],
+            [
+              419,
+              417
+            ],
+            [
+              421,
+              419
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:intact",
+          "gold": 532,
+          "baselineCorrect": 34,
+          "baselineWrong": 1,
+          "correct": 49,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              71,
+              63
+            ],
+            [
+              80,
+              71
+            ],
+            [
+              123,
+              112
+            ],
+            [
+              129,
+              118
+            ],
+            [
+              169,
+              157
+            ],
+            [
+              215,
+              203
+            ],
+            [
+              217,
+              205
+            ],
+            [
+              234,
+              222
+            ],
+            [
+              276,
+              268
+            ],
+            [
+              322,
+              317
+            ],
+            [
+              342,
+              338
+            ],
+            [
+              348,
+              344
+            ],
+            [
+              397,
+              399
+            ],
+            [
+              417,
+              419
+            ],
+            [
+              419,
+              421
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:absent",
+          "gold": 0,
+          "baselineCorrect": 0,
+          "baselineWrong": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": [],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        },
+        {
+          "case": "1:mixed",
+          "gold": 532,
+          "baselineCorrect": 34,
+          "baselineWrong": 1,
+          "correct": 49,
+          "wrong": 1,
+          "addedCorrect": [
+            [
+              71,
+              63
+            ],
+            [
+              80,
+              71
+            ],
+            [
+              123,
+              112
+            ],
+            [
+              129,
+              118
+            ],
+            [
+              169,
+              157
+            ],
+            [
+              215,
+              203
+            ],
+            [
+              217,
+              205
+            ],
+            [
+              234,
+              222
+            ],
+            [
+              276,
+              268
+            ],
+            [
+              322,
+              317
+            ],
+            [
+              342,
+              338
+            ],
+            [
+              348,
+              344
+            ],
+            [
+              397,
+              399
+            ],
+            [
+              417,
+              419
+            ],
+            [
+              419,
+              421
+            ]
+          ],
+          "newWrong": [],
+          "newUnknown": [],
+          "lostCorrect": []
+        }
+      ]
+    }
+  },
+  "replay": {
+    "AlicesAdventuresInWonderland": {
+      "evaluation": {
+        "work": "AlicesAdventuresInWonderland",
+        "totals": {
+          "gold": 4252,
+          "baselineCorrect": 44,
+          "baselineWrong": 8,
+          "correct": 68,
+          "wrong": 8,
+          "addedCorrect": 24,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 19,
+            "wrong": 2,
+            "addedCorrect": [
+              [
+                20,
+                25
+              ],
+              [
+                52,
+                69
+              ],
+              [
+                59,
+                79
+              ],
+              [
+                89,
+                120
+              ],
+              [
+                96,
+                131
+              ],
+              [
+                140,
+                174
+              ],
+              [
+                678,
+                782
+              ],
+              [
+                680,
+                785
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:mixed",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 19,
+            "wrong": 2,
+            "addedCorrect": [
+              [
+                20,
+                25
+              ],
+              [
+                52,
+                69
+              ],
+              [
+                59,
+                79
+              ],
+              [
+                89,
+                120
+              ],
+              [
+                96,
+                131
+              ],
+              [
+                140,
+                174
+              ],
+              [
+                678,
+                782
+              ],
+              [
+                680,
+                785
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:intact",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 15,
+            "wrong": 2,
+            "addedCorrect": [
+              [
+                25,
+                20
+              ],
+              [
+                174,
+                140
+              ],
+              [
+                782,
+                678
+              ],
+              [
+                785,
+                680
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:mixed",
+            "gold": 1063,
+            "baselineCorrect": 11,
+            "baselineWrong": 2,
+            "correct": 15,
+            "wrong": 2,
+            "addedCorrect": [
+              [
+                25,
+                20
+              ],
+              [
+                174,
+                140
+              ],
+              [
+                782,
+                678
+              ],
+              [
+                785,
+                680
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          }
+        ]
+      },
+      "priorParent": {
+        "gold": 4252,
+        "baselineCorrect": 44,
+        "baselineWrong": 8,
+        "correct": 44,
+        "wrong": 8,
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "addedCorrect": 0,
+        "newWrong": 0,
+        "lostCorrect": 0,
+        "newUnknown": 0,
+        "safe": true
+      }
+    },
+    "Candide": {
+      "evaluation": {
+        "work": "Candide",
+        "totals": {
+          "gold": 6672,
+          "baselineCorrect": 280,
+          "baselineWrong": 4,
+          "correct": 466,
+          "wrong": 4,
+          "addedCorrect": 186,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 47
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 117,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                174,
+                154
+              ],
+              [
+                228,
+                192
+              ],
+              [
+                240,
+                200
+              ],
+              [
+                247,
+                206
+              ],
+              [
+                355,
+                305
+              ],
+              [
+                400,
+                334
+              ],
+              [
+                440,
+                366
+              ],
+              [
+                529,
+                443
+              ],
+              [
+                530,
+                445
+              ],
+              [
+                557,
+                469
+              ],
+              [
+                563,
+                476
+              ],
+              [
+                572,
+                484
+              ],
+              [
+                575,
+                487
+              ],
+              [
+                636,
+                535
+              ],
+              [
+                659,
+                561
+              ],
+              [
+                704,
+                594
+              ],
+              [
+                710,
+                599
+              ],
+              [
+                736,
+                628
+              ],
+              [
+                738,
+                630
+              ],
+              [
+                740,
+                632
+              ],
+              [
+                741,
+                633
+              ],
+              [
+                778,
+                667
+              ],
+              [
+                803,
+                694
+              ],
+              [
+                863,
+                749
+              ],
+              [
+                873,
+                760
+              ],
+              [
+                892,
+                775
+              ],
+              [
+                940,
+                818
+              ],
+              [
+                1098,
+                947
+              ],
+              [
+                1166,
+                1013
+              ],
+              [
+                1228,
+                1076
+              ],
+              [
+                1235,
+                1084
+              ],
+              [
+                1301,
+                1149
+              ],
+              [
+                1308,
+                1157
+              ],
+              [
+                1343,
+                1179
+              ],
+              [
+                1345,
+                1181
+              ],
+              [
+                1404,
+                1235
+              ],
+              [
+                1409,
+                1240
+              ],
+              [
+                1412,
+                1244
+              ],
+              [
+                1417,
+                1248
+              ],
+              [
+                1420,
+                1250
+              ],
+              [
+                1421,
+                1251
+              ],
+              [
+                1422,
+                1252
+              ],
+              [
+                1432,
+                1259
+              ],
+              [
+                1458,
+                1285
+              ],
+              [
+                1466,
+                1293
+              ],
+              [
+                1500,
+                1322
+              ],
+              [
+                1502,
+                1324
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:mixed",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 115,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                174,
+                154
+              ],
+              [
+                228,
+                192
+              ],
+              [
+                240,
+                200
+              ],
+              [
+                247,
+                206
+              ],
+              [
+                355,
+                305
+              ],
+              [
+                400,
+                334
+              ],
+              [
+                529,
+                443
+              ],
+              [
+                530,
+                445
+              ],
+              [
+                557,
+                469
+              ],
+              [
+                563,
+                476
+              ],
+              [
+                572,
+                484
+              ],
+              [
+                575,
+                487
+              ],
+              [
+                636,
+                535
+              ],
+              [
+                659,
+                561
+              ],
+              [
+                704,
+                594
+              ],
+              [
+                710,
+                599
+              ],
+              [
+                736,
+                628
+              ],
+              [
+                738,
+                630
+              ],
+              [
+                740,
+                632
+              ],
+              [
+                741,
+                633
+              ],
+              [
+                778,
+                667
+              ],
+              [
+                803,
+                694
+              ],
+              [
+                863,
+                749
+              ],
+              [
+                873,
+                760
+              ],
+              [
+                892,
+                775
+              ],
+              [
+                940,
+                818
+              ],
+              [
+                1166,
+                1013
+              ],
+              [
+                1228,
+                1076
+              ],
+              [
+                1235,
+                1084
+              ],
+              [
+                1301,
+                1149
+              ],
+              [
+                1308,
+                1157
+              ],
+              [
+                1343,
+                1179
+              ],
+              [
+                1345,
+                1181
+              ],
+              [
+                1404,
+                1235
+              ],
+              [
+                1409,
+                1240
+              ],
+              [
+                1412,
+                1244
+              ],
+              [
+                1417,
+                1248
+              ],
+              [
+                1420,
+                1250
+              ],
+              [
+                1421,
+                1251
+              ],
+              [
+                1422,
+                1252
+              ],
+              [
+                1432,
+                1259
+              ],
+              [
+                1458,
+                1285
+              ],
+              [
+                1466,
+                1293
+              ],
+              [
+                1500,
+                1322
+              ],
+              [
+                1502,
+                1324
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:intact",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 117,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                154,
+                174
+              ],
+              [
+                192,
+                228
+              ],
+              [
+                200,
+                240
+              ],
+              [
+                206,
+                247
+              ],
+              [
+                305,
+                355
+              ],
+              [
+                334,
+                400
+              ],
+              [
+                366,
+                440
+              ],
+              [
+                443,
+                529
+              ],
+              [
+                445,
+                530
+              ],
+              [
+                469,
+                557
+              ],
+              [
+                476,
+                563
+              ],
+              [
+                484,
+                572
+              ],
+              [
+                487,
+                575
+              ],
+              [
+                535,
+                636
+              ],
+              [
+                561,
+                659
+              ],
+              [
+                594,
+                704
+              ],
+              [
+                599,
+                710
+              ],
+              [
+                628,
+                736
+              ],
+              [
+                630,
+                738
+              ],
+              [
+                632,
+                740
+              ],
+              [
+                633,
+                741
+              ],
+              [
+                667,
+                778
+              ],
+              [
+                694,
+                803
+              ],
+              [
+                749,
+                863
+              ],
+              [
+                760,
+                873
+              ],
+              [
+                775,
+                892
+              ],
+              [
+                818,
+                940
+              ],
+              [
+                947,
+                1098
+              ],
+              [
+                1013,
+                1166
+              ],
+              [
+                1076,
+                1228
+              ],
+              [
+                1084,
+                1235
+              ],
+              [
+                1149,
+                1301
+              ],
+              [
+                1157,
+                1308
+              ],
+              [
+                1179,
+                1343
+              ],
+              [
+                1181,
+                1345
+              ],
+              [
+                1235,
+                1404
+              ],
+              [
+                1240,
+                1409
+              ],
+              [
+                1244,
+                1412
+              ],
+              [
+                1248,
+                1417
+              ],
+              [
+                1250,
+                1420
+              ],
+              [
+                1251,
+                1421
+              ],
+              [
+                1252,
+                1422
+              ],
+              [
+                1259,
+                1432
+              ],
+              [
+                1285,
+                1458
+              ],
+              [
+                1293,
+                1466
+              ],
+              [
+                1322,
+                1500
+              ],
+              [
+                1324,
+                1502
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:mixed",
+            "gold": 1668,
+            "baselineCorrect": 70,
+            "baselineWrong": 1,
+            "correct": 117,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                154,
+                174
+              ],
+              [
+                192,
+                228
+              ],
+              [
+                200,
+                240
+              ],
+              [
+                206,
+                247
+              ],
+              [
+                305,
+                355
+              ],
+              [
+                334,
+                400
+              ],
+              [
+                366,
+                440
+              ],
+              [
+                443,
+                529
+              ],
+              [
+                445,
+                530
+              ],
+              [
+                469,
+                557
+              ],
+              [
+                476,
+                563
+              ],
+              [
+                484,
+                572
+              ],
+              [
+                487,
+                575
+              ],
+              [
+                535,
+                636
+              ],
+              [
+                561,
+                659
+              ],
+              [
+                594,
+                704
+              ],
+              [
+                599,
+                710
+              ],
+              [
+                628,
+                736
+              ],
+              [
+                630,
+                738
+              ],
+              [
+                632,
+                740
+              ],
+              [
+                633,
+                741
+              ],
+              [
+                667,
+                778
+              ],
+              [
+                694,
+                803
+              ],
+              [
+                749,
+                863
+              ],
+              [
+                760,
+                873
+              ],
+              [
+                775,
+                892
+              ],
+              [
+                818,
+                940
+              ],
+              [
+                947,
+                1098
+              ],
+              [
+                1013,
+                1166
+              ],
+              [
+                1076,
+                1228
+              ],
+              [
+                1084,
+                1235
+              ],
+              [
+                1149,
+                1301
+              ],
+              [
+                1157,
+                1308
+              ],
+              [
+                1179,
+                1343
+              ],
+              [
+                1181,
+                1345
+              ],
+              [
+                1235,
+                1404
+              ],
+              [
+                1240,
+                1409
+              ],
+              [
+                1244,
+                1412
+              ],
+              [
+                1248,
+                1417
+              ],
+              [
+                1250,
+                1420
+              ],
+              [
+                1251,
+                1421
+              ],
+              [
+                1252,
+                1422
+              ],
+              [
+                1259,
+                1432
+              ],
+              [
+                1285,
+                1458
+              ],
+              [
+                1293,
+                1466
+              ],
+              [
+                1322,
+                1500
+              ],
+              [
+                1324,
+                1502
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          }
+        ]
+      },
+      "priorParent": {
+        "gold": 6672,
+        "baselineCorrect": 280,
+        "baselineWrong": 4,
+        "correct": 470,
+        "wrong": 12,
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "addedCorrect": 190,
+        "newWrong": 8,
+        "lostCorrect": 0,
+        "newUnknown": 0,
+        "safe": false
+      }
+    }
+  },
+  "tail": {
+    "LaFauteDeLAbbeMouret": {
+      "evaluation": {
+        "work": "LaFauteDeLAbbeMouret",
+        "totals": {
+          "gold": 604,
+          "baselineCorrect": 55,
+          "baselineWrong": 4,
+          "correct": 78,
+          "wrong": 4,
+          "addedCorrect": 23,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 8
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 151,
+            "baselineCorrect": 14,
+            "baselineWrong": 1,
+            "correct": 19,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                19,
+                33
+              ],
+              [
+                57,
+                71
+              ],
+              [
+                78,
+                101
+              ],
+              [
+                94,
+                118
+              ],
+              [
+                98,
+                122
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:mixed",
+            "gold": 151,
+            "baselineCorrect": 13,
+            "baselineWrong": 1,
+            "correct": 19,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                19,
+                33
+              ],
+              [
+                57,
+                71
+              ],
+              [
+                78,
+                101
+              ],
+              [
+                94,
+                118
+              ],
+              [
+                98,
+                122
+              ],
+              [
+                116,
+                147
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:intact",
+            "gold": 151,
+            "baselineCorrect": 14,
+            "baselineWrong": 1,
+            "correct": 20,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                25,
+                11
+              ],
+              [
+                33,
+                19
+              ],
+              [
+                71,
+                57
+              ],
+              [
+                97,
+                75
+              ],
+              [
+                101,
+                78
+              ],
+              [
+                118,
+                94
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:mixed",
+            "gold": 151,
+            "baselineCorrect": 14,
+            "baselineWrong": 1,
+            "correct": 20,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                25,
+                11
+              ],
+              [
+                33,
+                19
+              ],
+              [
+                71,
+                57
+              ],
+              [
+                97,
+                75
+              ],
+              [
+                101,
+                78
+              ],
+              [
+                118,
+                94
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          }
+        ]
+      },
+      "priorParent": {
+        "gold": 604,
+        "baselineCorrect": 55,
+        "baselineWrong": 4,
+        "correct": 88,
+        "wrong": 4,
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "addedCorrect": 33,
+        "newWrong": 0,
+        "lostCorrect": 0,
+        "newUnknown": 0,
+        "safe": true
+      },
+      "offset": 96,
+      "units": [
+        130,
+        162
+      ]
+    },
+    "LesConfessions": {
+      "evaluation": {
+        "work": "LesConfessions",
+        "totals": {
+          "gold": 956,
+          "baselineCorrect": 40,
+          "baselineWrong": 4,
+          "correct": 44,
+          "wrong": 4,
+          "addedCorrect": 4,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 1
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 239,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                30,
+                71
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:mixed",
+            "gold": 239,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                30,
+                71
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:intact",
+            "gold": 239,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                71,
+                30
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:mixed",
+            "gold": 239,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "addedCorrect": [
+              [
+                71,
+                30
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          }
+        ]
+      },
+      "priorParent": {
+        "gold": 956,
+        "baselineCorrect": 40,
+        "baselineWrong": 4,
+        "correct": 48,
+        "wrong": 4,
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "addedCorrect": 8,
+        "newWrong": 0,
+        "lostCorrect": 0,
+        "newUnknown": 0,
+        "safe": true
+      },
+      "offset": 96,
+      "units": [
+        140,
+        230
+      ]
+    },
+    "TheLastOfTheMohicans": {
+      "evaluation": {
+        "work": "TheLastOfTheMohicans",
+        "totals": {
+          "gold": 512,
+          "baselineCorrect": 51,
+          "baselineWrong": 0,
+          "correct": 64,
+          "wrong": 0,
+          "addedCorrect": 13,
+          "newWrong": 0,
+          "newUnknown": 0,
+          "lostCorrect": 0,
+          "safe": true,
+          "uniqueAddedCorrect": 4
+        },
+        "cases": [
+          {
+            "case": "0:intact",
+            "gold": 128,
+            "baselineCorrect": 13,
+            "baselineWrong": 0,
+            "correct": 16,
+            "wrong": 0,
+            "addedCorrect": [
+              [
+                55,
+                71
+              ],
+              [
+                66,
+                86
+              ],
+              [
+                82,
+                105
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "0:mixed",
+            "gold": 128,
+            "baselineCorrect": 12,
+            "baselineWrong": 0,
+            "correct": 16,
+            "wrong": 0,
+            "addedCorrect": [
+              [
+                55,
+                71
+              ],
+              [
+                64,
+                83
+              ],
+              [
+                66,
+                86
+              ],
+              [
+                82,
+                105
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:intact",
+            "gold": 128,
+            "baselineCorrect": 13,
+            "baselineWrong": 0,
+            "correct": 16,
+            "wrong": 0,
+            "addedCorrect": [
+              [
+                71,
+                55
+              ],
+              [
+                86,
+                66
+              ],
+              [
+                105,
+                82
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:absent",
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 0,
+            "correct": 0,
+            "wrong": 0,
+            "addedCorrect": [],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          },
+          {
+            "case": "1:mixed",
+            "gold": 128,
+            "baselineCorrect": 13,
+            "baselineWrong": 0,
+            "correct": 16,
+            "wrong": 0,
+            "addedCorrect": [
+              [
+                71,
+                55
+              ],
+              [
+                86,
+                66
+              ],
+              [
+                105,
+                82
+              ]
+            ],
+            "newWrong": [],
+            "newUnknown": [],
+            "lostCorrect": []
+          }
+        ]
+      },
+      "priorParent": {
+        "gold": 512,
+        "baselineCorrect": 51,
+        "baselineWrong": 0,
+        "correct": 64,
+        "wrong": 4,
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "addedCorrect": 13,
+        "newWrong": 4,
+        "lostCorrect": 0,
+        "newUnknown": 0,
+        "safe": false
+      },
+      "offset": 96,
+      "units": [
+        109,
+        136
+      ]
+    }
+  },
+  "readerPromotion": false
+}

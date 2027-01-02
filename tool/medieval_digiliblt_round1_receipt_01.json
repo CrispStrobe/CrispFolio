@@ -1,0 +1,3702 @@
+{
+  "registry": {
+    "schema": 1,
+    "source": "digilibLT/CLARIN-IT",
+    "scope": "exact original file grant, proofread provider declaration; no gold claim",
+    "batch": "01",
+    "editions": [
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-605",
+          "uuid": "0e1a5277-e702-4ea4-a60b-509aefb9f27d",
+          "title": "Analytica priora Aristotelis latine uersa",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-605",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-606",
+          "uuid": "9e1bb584-eef5-4c3f-bcf1-a4a1b0bc6c5c",
+          "title": "Analytica posteriora Aristotelis latine uersa",
+          "authors": [
+            "Boethius (Ps.) - Iacobus Veneticus Graecus (?)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-606",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "6b8381a8-84ee-4dd6-8162-1e330b173a2c",
+          "name": "dlt000039.xml",
+          "sizeBytes": 155760,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "0e74f9b7cdbf29d3deaf5bcf636aa6bd"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6b8381a8-84ee-4dd6-8162-1e330b173a2c/content",
+        "decision": "publish-tier-b",
+        "title": "Analytica posteriora Aristotelis latine uersa",
+        "author": "Boethius (Ps.) - Iacobus Veneticus Graecus (?)",
+        "source_id": "dlt000039",
+        "year": "2015",
+        "citation": "Manlii Seuerini Boetii Opera omnia, accurante J.-P. Migne, tomus posterior, Parisiis 1891, 711-762 (Patrologiae Latinae, 64)",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Manuela Ferroni"
+          ],
+          [
+            "Codifica XML",
+            "Manuela Ferroni"
+          ]
+        ],
+        "source_bytes": 155760,
+        "source_sha256": "576cdd271914ecbd32e61e6f1712759d1d6aff350c659e03bc75513d67f400e1",
+        "words": 22457,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-607",
+          "uuid": "07e08806-071a-48a8-acbc-ead7795e428a",
+          "title": "Categoriae Aristotelis Latine uersae",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-607",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-608",
+          "uuid": "a23629cb-0261-4fc3-a1ad-3a68bd9f4f89",
+          "title": "In categorias Aristotelis commentarius",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-608",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-in-categorias-aristotelis-commenta"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-609",
+          "uuid": "7cc206e7-746b-468e-aacc-743ce2532396",
+          "title": "Philosophiae consolatio",
+          "authors": [
+            "Boethius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-609",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "5da42ae5-38da-4ab6-8a0f-92caa3c29a8d",
+          "name": "dlt000043.xml",
+          "sizeBytes": 308872,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "d51a6f173fd313bbeca369b8927ef714"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5da42ae5-38da-4ab6-8a0f-92caa3c29a8d/content",
+        "decision": "publish-tier-b",
+        "title": "Philosophiae consolatio",
+        "author": "Boethius",
+        "source_id": "dlt000043",
+        "year": "2011",
+        "citation": "Anicii Manlii Seuerini Boethii, Philosophiae consolatio, iteratis curis edidit L. Bieler, Turnholti 1984 (I ed. 1957) (Corpus Christianorum series latina, 94)",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Giancarlo Bessi"
+          ],
+          [
+            "Codifica XML",
+            "Simona Musso"
+          ]
+        ],
+        "source_bytes": 308872,
+        "source_sha256": "f39f08553ade27ba6e71a83084960a30fe46731be4ed5312dfe303f0033941b4",
+        "words": 24599,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-610",
+          "uuid": "d85bab97-2583-43b2-96a6-1b7f659b501b",
+          "title": "De differentiis topicis",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-610",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-de-differentiis-topicis"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-611",
+          "uuid": "c4d07270-8fc1-4d9c-9fa4-fa8de2e5c778",
+          "title": "De diuisione",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-611",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "fbd7de33-7532-4dad-8a1b-b81e06c33053",
+          "name": "dlt000045.xml",
+          "sizeBytes": 50644,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "346376c4ad281a2d09dc956af152f70c"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/fbd7de33-7532-4dad-8a1b-b81e06c33053/content",
+        "decision": "publish-tier-b",
+        "title": "De diuisione",
+        "author": "Boethius (Anicius Manlius Seuerinus Boethius)",
+        "source_id": "dlt000045",
+        "year": "2015",
+        "citation": "Anicii Manlii Seuerini Boethii De diuisione liber, critical edition, translation, prolegomena and commentary by Johm Magee, Leiden-Boston-Köln, Brill, 1998.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Manuela Ferroni"
+          ],
+          [
+            "Codifica XML",
+            "Manuela Ferroni"
+          ]
+        ],
+        "source_bytes": 50644,
+        "source_sha256": "c17f7a13cc4b525ddbe7e4117ce545820e9017882fc82b0ed5739dc030f3fafd",
+        "words": 6254,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-612",
+          "uuid": "5777e18b-ca96-4256-bd47-fae573f7884a",
+          "title": "De sophisticis elenchis liber Aristotelis latine uersus",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-612",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-de-sophisticis-elenchis-liber-aris"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-613",
+          "uuid": "3ef2f01f-c789-44ff-be4f-d8f6a35c01cc",
+          "title": "Peri hermeneias liber Aristotelis latine uersus",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-613",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-peri-hermeneias-liber-aristotelis"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-614",
+          "uuid": "c5a064a0-c937-4a80-884f-f493f01d81d2",
+          "title": "In Porphyrii Isagogen commentarii prima editio",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-614",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "8f4bbb1d-8402-4e19-bac6-fb7fe7342b1d",
+          "name": "dlt000052.xml",
+          "sizeBytes": 191119,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "6a07cc582e48da1c5c07c8a50b74c13c"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8f4bbb1d-8402-4e19-bac6-fb7fe7342b1d/content",
+        "decision": "publish-tier-b",
+        "title": "In Porphyrii Isagogen commentarii prima editio",
+        "author": "Boethius (Anicius Manlius Seuerinus Boethius)",
+        "source_id": "dlt000052",
+        "year": "2017",
+        "citation": "A. Manlii Seuerini Boethii, In Isagogen Porphyrii commenta, copiis a Georgio Schepss comparatis suisque usus, recensuit Samuel Brandt, Wien-Leipzig, 1906, 3- 132 (CSEL 48).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Davide Fontana"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 191119,
+        "source_sha256": "6c39bf1fd2e7abbd77b5cafa1328000c59a5d16dbbbd29a18c87409a5ca4cc25",
+        "words": 25674,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-615",
+          "uuid": "e21c10ce-3174-46eb-842f-9cae79e38833",
+          "title": "Porphyrii Isagoge e Graeco uersa",
+          "authors": [
+            "Boethius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-615",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-porphyrii-isagoge-e-graeco-uersa"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-616",
+          "uuid": "7b75b30a-22af-4c55-8613-2e0bb41917ba",
+          "title": "De syllogismo categorico",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-616",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-de-syllogismo-categorico"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-617",
+          "uuid": "e5e66edc-822d-4c4f-bcde-08f07f82183e",
+          "title": "Introductio ad syllogismos cathegoricus",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-617",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-introductio-ad-syllogismos-cathego"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-618",
+          "uuid": "6a761413-6053-4d5f-a3a6-f3822f5f965f",
+          "title": "De hypotheticis syllogismis",
+          "authors": [
+            "Boethius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-618",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-de-hypotheticis-syllogismis"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-927",
+          "uuid": "aaf9a234-f6ff-4300-a6b1-ea4b42737501",
+          "title": "Analytica priora Aristotelis latine uersa (recensio Carnutensis, partes\n                    quaedam seorsum editae)",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-927",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin-2"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-928",
+          "uuid": "a740d694-1cc6-432b-9891-b5aa6f94a3e7",
+          "title": "Categoriae Aristotelis Latine uersae (editio composita)",
+          "authors": [
+            "Boethius (Anicius Manlius Seuerinus Boethius)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-928",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers-2"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-627",
+          "uuid": "19c45a7d-9d43-4ece-9e01-71b115025558",
+          "title": "Anecdoton Holderi quod dicitur, scilicet excerpta ex Cassiodori libello de ordine generis Cassiodororum ",
+          "authors": [
+            "Cassiodorus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-627",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-cassiodorus-anecdoton-holderi-quod-dicitur-sci"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-628",
+          "uuid": "6c30a39b-ad47-4e03-be9b-0f2266a8c49e",
+          "title": "Chronica",
+          "authors": [
+            "Cassiodorus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-628",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "84b79ea7-d105-4967-b43a-044bc5b07969",
+          "name": "dlt000076.xml",
+          "sizeBytes": 150596,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "5272080ff12f7e577e83e400596f7ec1"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/84b79ea7-d105-4967-b43a-044bc5b07969/content",
+        "decision": "publish-tier-b",
+        "title": "Chronica",
+        "author": "Cassiodorus",
+        "source_id": "dlt000076",
+        "year": "2016",
+        "citation": "Monumenta Germaniae Historica, auctorum antiquissimorum tomus XI, Chronicorum minorum saec. IV. V. VI. VII., vol. II, ed. Th. Mommsen, Berolini, 1894, 120- 161.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Raffaella Tabacco"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 150596,
+        "source_sha256": "9f766e935c363d129e98ae8a6e010d339f73a7fa606ba275b05e79514546fdab",
+        "words": 11858,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-629",
+          "uuid": "c09fa2e0-0289-49b2-8035-81524aabc5fb",
+          "title": "De orthographia",
+          "authors": [
+            "Cassiodorus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-629",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "8c19b7a4-8d90-4ca1-a42b-8a449c5d46f9",
+          "name": "dlt000077.xml",
+          "sizeBytes": 146627,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "16d7fef7cc0c3c8cd2d3eaa534a60109"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c19b7a4-8d90-4ca1-a42b-8a449c5d46f9/content",
+        "decision": "publish-tier-b",
+        "title": "De orthographia",
+        "author": "Cassiodorus",
+        "source_id": "dlt000077",
+        "year": "2016",
+        "citation": "Cassiodoro, De orthographia, Tradizione manoscritta, fortuna, edizione critica a cura di Patrizia Stoppacci, Firenze 2010 (= Grammatici Latini, VII. Scriptores de orthographia. Terentius Scaurus Vellius Longus Caper Agroecius etc., ex recensione H. Keilii, Hildesheim 1961, 143-210).",
+        "responsibility": [
+          [
+            "Transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD adeguato su ed. Stoppacci"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Beatrice Strona"
+          ],
+          [
+            "Controllo transcodifica del greco e correzione linguistica",
+            "Ermanno Malaspina"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 146627,
+        "source_sha256": "9a2e7dfc111a3fbc3da5fa92721dccd1ffc0bc96597ecbd22f4b9278c6f8d167",
+        "words": 12103,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-630",
+          "uuid": "3b5af683-ddc5-46d0-bfad-53db09db0129",
+          "title": "Institutiones",
+          "authors": [
+            "Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-630",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "80e8ecbe-9290-4e34-89d7-10e3f4c7781a",
+          "name": "dlt000078.xml",
+          "sizeBytes": 259400,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "f1f3d80cfe714011e84363a2d8fe1f8b"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/80e8ecbe-9290-4e34-89d7-10e3f4c7781a/content",
+        "decision": "publish-tier-b",
+        "title": "Institutiones",
+        "author": "Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator)",
+        "source_id": "dlt000078",
+        "year": "2015",
+        "citation": "Cassiodori Senatoris Institutiones, edited from the Manuscripts by R.A.B. Mynors, Oxford 1937.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Anastasia Mellano"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 259400,
+        "source_sha256": "8b1989e89657a5f4697645b1599030883fafa5a2fc703a6377aefd45333e1cdc",
+        "words": 28297,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-930",
+          "uuid": "dbc99bc7-fa1d-48de-8305-5d5df910bc12",
+          "title": "Commentarium de oratione et de octo partibus orationis Artis Secundae Donati",
+          "authors": [
+            "Sergius (Ps.-Cassiodorus)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-930",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "0ad1a681-f60d-42a9-8843-f556e170f4a6",
+          "name": "dlt000551.xml",
+          "sizeBytes": 113449,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "1c7b6026af0e6ac2acfd08ee0aa041fc"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/0ad1a681-f60d-42a9-8843-f556e170f4a6/content",
+        "decision": "publish-tier-b",
+        "title": "Commentarium de oratione et de octo partibus orationis Artis Secundae Donati",
+        "author": "Sergius (Ps.-Cassiodorus)",
+        "source_id": "dlt000551",
+        "year": "2018",
+        "citation": "C. Stock, Sergius (Ps.-Cassiodorus) Commentarium de oratione et de octo partibus orationis Artis Secundae Donati. Überlieferung, Text und Kommentar. Sammlung wissenschaftlicher Commentare, München/Leipzig 2005.",
+        "responsibility": [
+          [
+            "Transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step SRL"
+          ],
+          [
+            "Testo",
+            "Marinone, CD-GL, adeguato su edizione Stock"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Gianmario Cattaneo"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 113449,
+        "source_sha256": "908561bd98fc694f458cc72bd6afbaec6f707ffd39836d4fdf59e48a9bc772cb",
+        "words": 11690,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-817",
+          "uuid": "36747593-a8a4-4a2c-b77c-ba78b3419617",
+          "title": "Timaeus, a Calcidio translatus commentarioque instructus",
+          "authors": [
+            "Calcidius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-817",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-calcidius-timaeus-a-calcidio-translatus-comm"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-708",
+          "uuid": "55ad4782-ba41-423d-80b1-c7ac6325ee85",
+          "title": "Fragmentum Parisinum de uerbo",
+          "authors": [
+            "Macrobius Ambrosius Theodosius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-708",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "3ca6655c-1129-46c1-b086-0616cf0023d5",
+          "name": "dlt000215.xml",
+          "sizeBytes": 6654,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "f34a49e160558fa656dc0fd611a63c5c"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/3ca6655c-1129-46c1-b086-0616cf0023d5/content",
+        "decision": "publish-tier-b",
+        "title": "Fragmentum Parisinum de uerbo",
+        "author": "Macrobius Ambrosius Theodosius",
+        "source_id": "dlt000215",
+        "year": "2018",
+        "citation": "Macrobii Theodosii, De verborum Graeci et Latini differentiis vel societatibus excerpta, ed. P. De Paolis, Urbino 1990, 178.",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, CD-GL, adeguato su edizione De Paolis"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Alice Borgna"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 6654,
+        "source_sha256": "90580c791e39db199600a93310458f3785fd73608328716b40a04d751df903d3",
+        "words": 121,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-763",
+          "uuid": "2d234677-3e92-4572-b57f-ac754ba33aa2",
+          "title": "In somnium Scipionis commentarii",
+          "authors": [
+            "Macrobius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-763",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "b116b050-7933-41cd-9202-760ca33b6ffb",
+          "name": "dlt000338.xml",
+          "sizeBytes": 311324,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "bf243b8623daad1533604e9248d2d378"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b116b050-7933-41cd-9202-760ca33b6ffb/content",
+        "decision": "publish-tier-b",
+        "title": "In somnium Scipionis commentarii",
+        "author": "Macrobius",
+        "source_id": "dlt000338",
+        "year": "2014",
+        "citation": "Macrobe, Commentaire au songe du Scipion, texte établi, traduit et commenté par Mireille Armisen-Marchetti, 2 voll., Paris 2001-2003 (Collection des Universités de France)",
+        "responsibility": [
+          [
+            "Prima correzione",
+            "Simona Rota"
+          ],
+          [
+            "Preparazione testo",
+            "Valentina Rinaldi"
+          ],
+          [
+            "Codifica XML",
+            "Valentina Rinaldi"
+          ]
+        ],
+        "source_bytes": 311324,
+        "source_sha256": "3c36d62d3e519483a8b7fc30a3fb76f14e44ee401590ee69192e7f81c7a2a925",
+        "words": 39494,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/2.5/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-2.5-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-764",
+          "uuid": "fd549f04-e226-4799-9a46-4a3b27185b26",
+          "title": "Saturnalia",
+          "authors": [
+            "Macrobius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-764",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "5876e5bb-fd90-4b87-8e95-fd0518873538",
+          "name": "dlt000339.xml",
+          "sizeBytes": 799120,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "35e83db642b3b0e8d3700960d36f67e8"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5876e5bb-fd90-4b87-8e95-fd0518873538/content",
+        "decision": "publish-tier-b",
+        "title": "Saturnalia",
+        "author": "Macrobius",
+        "source_id": "dlt000339",
+        "year": "2014",
+        "citation": "Macrobii Ambrosii Theodosii, Saturnalia, recognovit brevique adnotatione critica instruxit R. A. Kaster, Oxonii e Typographeo Clarendoniano 2011",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Manuela Naso, Valentina Rinaldi"
+          ],
+          [
+            "Codifica XML",
+            "Valentina Rinaldi"
+          ]
+        ],
+        "source_bytes": 799120,
+        "source_sha256": "1397c860897cfdd984a479371f7f93a4a685cca891da54b7fe79825c907cd5c8",
+        "words": 86929,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-771",
+          "uuid": "6cead742-2803-4451-b1bf-86e7f7e82902",
+          "title": "De nuptiis Philologiae et Mercurii",
+          "authors": [
+            "Martianus Capella"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-771",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "9b895f1b-e7c0-4ce2-a6b2-5592a17b7e72",
+          "name": "dlt000355.xml",
+          "sizeBytes": 700002,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "3aa6d24687de8c14fff1eebd0ed76f64"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/9b895f1b-e7c0-4ce2-a6b2-5592a17b7e72/content",
+        "decision": "publish-tier-b",
+        "title": "De nuptiis Philologiae et Mercurii",
+        "author": "Martianus Capella",
+        "source_id": "dlt000355",
+        "year": "2016",
+        "citation": "Martiani Capellae De Nuptiis Philologiae et Mercurii, Libri I-II, a cura di Lucio Cristante, traduzione di Luciano Lenaz, commento di Lucio Cristante, Ireneo Filip, Luciano Lenaz, con un saggio inedito di Pietro Ferrarino, Hildesheim 2011 (Bibliotheca Weidmanniana, 15). Edizioni di riferimento per i singoli libri: I,III,V,VIII ed. Willis (BSB B.G. Teubner Verlagsgesellschaft,1983); II ed. Lenaz (Liviana Editrice, 1975); IV, VI ed. Ferré (Les Belles Lettres, 2007); VII ed. Guillaumin (Les Belles Lettres, 2003); IX ed. Cristante (Editrice Antenore, 1987).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Elena Ghringhelli"
+          ],
+          [
+            "Codifica XML",
+            "Elena Ghiringhelli"
+          ]
+        ],
+        "source_bytes": 700002,
+        "source_sha256": "ff4c2263c0c4f85cff726df0137002fc9c3de9d78ce1291381f4e16e486f6ba4",
+        "words": 79219,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-580",
+          "uuid": "efc980e8-f750-469e-ac9c-fdd11c094d3e",
+          "title": "De metris Horatianis",
+          "authors": [
+            "Aphtonius = Marius Victorinus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-580",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "5c413ee2-75de-44be-a6d2-0c3b08714f4b",
+          "name": "dlt000015.xml",
+          "sizeBytes": 34694,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "d8477a91fd8270a96f24470e42c2cc56"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5c413ee2-75de-44be-a6d2-0c3b08714f4b/content",
+        "decision": "publish-tier-b",
+        "title": "De metris Horatianis",
+        "author": "Aphtonius = Marius Victorinus (Ps.)",
+        "source_id": "dlt000015",
+        "year": "2019",
+        "citation": "Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus, Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, 174-184 (reprografischer Nachdruck der Ausgabe Leipzig 1874).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 34694,
+        "source_sha256": "271ec206317ce6352d1ad0ad01d529a0ff4d3bb81f3c4e289ce07a0e84d7edf8",
+        "words": 2836,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-588",
+          "uuid": "c6b36fbc-f45a-4a87-a5ac-2f78fe2bd767",
+          "title": "De metris omnibus",
+          "authors": [
+            "Aphthonius = Marius Victorinus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-588",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "982a003c-0a6d-441b-aaea-986cd73d2c5c",
+          "name": "dlt000014.xml",
+          "sizeBytes": 313160,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "ef12e7eb141357d9cc66f62824af282c"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/982a003c-0a6d-441b-aaea-986cd73d2c5c/content",
+        "decision": "publish-tier-b",
+        "title": "De metris omnibus",
+        "author": "Aphthonius = Marius Victorinus (Ps.)",
+        "source_id": "dlt000014",
+        "year": "2020",
+        "citation": "Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus, Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, 31-173 (reprografischer Nachdruck der Ausgabe Leipzig 1874).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alberto Crotto"
+          ]
+        ],
+        "source_bytes": 313160,
+        "source_sha256": "da1da80f9c927757eabcad09c23f6d992874c357ba4901dddd2f66f4eb0dd688",
+        "words": 37322,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-768",
+          "uuid": "d14f2373-cf0e-4182-832b-9c3e5603a5fe",
+          "title": "De definitionibus",
+          "authors": [
+            "Marius Victorinus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-768",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-marius-victorinus-de-definitionibus"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-769",
+          "uuid": "4932cb49-d16c-40da-95a0-791fcb0e40b7",
+          "title": "Explanationes in rhetoricam Ciceronis",
+          "authors": [
+            "Marius Victorinus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-769",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "346932f0-776e-4099-8ea5-cbcd39b30f93",
+          "name": "dlt000352.xml",
+          "sizeBytes": 454424,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "04e35a101d2ba39258b25dd5024cd4e8"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/346932f0-776e-4099-8ea5-cbcd39b30f93/content",
+        "decision": "publish-tier-b",
+        "title": "Explanationes in rhetoricam Ciceronis",
+        "author": "Marius Victorinus",
+        "source_id": "dlt000352",
+        "year": "2019",
+        "citation": "Marii Victorini Explanationes in Ciceronis rhetoricam, cura et studio A. Ippolito, Turnhout 2006.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Luca Alessio"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 454424,
+        "source_sha256": "749576131d10373242060c49fb8e6e603db623247530b580fdc4d514ff3ff3ce",
+        "words": 62971,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-770",
+          "uuid": "f16bea9f-d78a-42a1-a641-5252726d078b",
+          "title": "Ars",
+          "authors": [
+            "Marius Victorinus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-770",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "0645bbfb-ae75-47f9-82e0-fd807e1a34fe",
+          "name": "dlt000353.xml",
+          "sizeBytes": 68282,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "0abbb8f098c0193202f14d6555f153c3"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/0645bbfb-ae75-47f9-82e0-fd807e1a34fe/content",
+        "decision": "publish-tier-b",
+        "title": "Ars",
+        "author": "Marius Victorinus",
+        "source_id": "dlt000353",
+        "year": "2019",
+        "citation": "Marii Victorini Ars grammatica, Introduzione, testo critico e commento a cura di I. mariotti, Firenze 1977 (= Marii Victorini ars, Keil VI 3-31,16).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 68282,
+        "source_sha256": "c87df12f94cb7e55c9b18f533c890e545c9952a4d196d8f67dbe37d104305fe6",
+        "words": 7690,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-773",
+          "uuid": "99db86c9-89d7-40f8-8eb7-4eda108f4d44",
+          "title": "De ratione metrorum",
+          "authors": [
+            "Maximus Victorinus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-773",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "4bf0bad1-19cd-4b82-9fae-9cf145f5dd7e",
+          "name": "dlt000357.xml",
+          "sizeBytes": 53350,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "3d88acafa218ec6dc4d29fe7c41c55ae"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/4bf0bad1-19cd-4b82-9fae-9cf145f5dd7e/content",
+        "decision": "publish-tier-b",
+        "title": "De ratione metrorum",
+        "author": "Maximus Victorinus",
+        "source_id": "dlt000357",
+        "year": "2017",
+        "citation": "[Maximi Victorini] Commentarium de ratione metrorum, con cinque trattati inediti sulla prosodia delle sillabe finali. Introduzione, testo critico, traduzione e commento a cura di D. Corazza, Weidmann, Hildesheim 2011 (Collectanea Grammatica Latina 10)",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD (Maximus Victorinus De ratione metrorum Keil 6, 216-228) adeguato su ed. Corazza"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Alice Borgna"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 53350,
+        "source_sha256": "3edd15692064cd15511bfc09068004e536097fc15beae1080df66aa65b0ee241",
+        "words": 4820,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-784",
+          "uuid": "6d96a6da-5b06-400e-9c8d-08a14e5b8df9",
+          "title": "[Victorini siue Palaemonis] Ars ",
+          "authors": [],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-784",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "a09771dd-204a-417b-96e1-e5ab344acfe4",
+          "name": "dlt000382.xml",
+          "sizeBytes": 59837,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "3003eca52e07520ee52523c11666b9e5"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/a09771dd-204a-417b-96e1-e5ab344acfe4/content",
+        "decision": "publish-tier-b",
+        "title": "[Victorini siue Palaemonis] Ars",
+        "author": "Anonymous",
+        "source_id": "dlt000382",
+        "year": "2020",
+        "citation": "Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus,Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, pp. 187-215 (reprografischer Nachdruck der Ausgabe Leipzig 1874). [Ars grammatica pp. 187-205; De metrica institutione 206-215].",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Controllo testo",
+            "Eva Menga"
+          ]
+        ],
+        "source_bytes": 59837,
+        "source_sha256": "914280a2cc6ed2cb68fe56789699f6f054abaac7d8ca9bb04c055c40003cce1c",
+        "words": 6717,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-897",
+          "uuid": "22a3ad39-a0ee-4f02-b1c0-504ed152740b",
+          "title": "Fragmentum de soloecismo et barbarismo",
+          "authors": [
+            "Victorinus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-897",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "5bf4c01b-fb2c-4a53-80e3-7a1b6719800f",
+          "name": "dlt000508.xml",
+          "sizeBytes": 10067,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "2777d7cb7a442fdfb8ed56d47b179b52"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5bf4c01b-fb2c-4a53-80e3-7a1b6719800f/content",
+        "decision": "publish-tier-b",
+        "title": "Fragmentum de soloecismo et barbarismo",
+        "author": "Victorinus (Ps.)",
+        "source_id": "dlt000508",
+        "year": "2020",
+        "citation": "Consentius, Ars de barbarismis et metaplasmis, recensuit M. Niedermann, Neuchatel 1937, 32-37.",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Beatrice Bersani"
+          ]
+        ],
+        "source_bytes": 10067,
+        "source_sha256": "28164a744980c439fa49d0f7217c0929f654b923a7b42e9263259fe54d00f714",
+        "words": 812,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-844",
+          "uuid": "49874dce-ed43-483c-86c5-b53040a681dc",
+          "title": "Institutio de nomine et pronomine et uerbo",
+          "authors": [
+            "Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-844",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "16352d0e-e8f4-414e-b5e7-2f00cb9b7ab2",
+          "name": "dlt000420.xml",
+          "sizeBytes": 45518,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "c24f49b1a4f718a7925cd8237ca85a69"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/16352d0e-e8f4-414e-b5e7-2f00cb9b7ab2/content",
+        "decision": "publish-tier-b",
+        "title": "Institutio de nomine et pronomine et uerbo",
+        "author": "Priscianus",
+        "source_id": "dlt000420",
+        "year": "2017",
+        "citation": "Prisciani Caesariensis Opuscula. Vol. II: Institutio de nomine et pronomine et verbo; Partitiones duodecim versuum Aeneidos principalium. Edizione critica a cura di M. Passalacqua, Roma, Edizioni di storia e letteratura, 1999, pp. 5-41",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, CD-GL, adeguato su edizione Passalacqua"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Alice Borgna"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 45518,
+        "source_sha256": "be688e2f86120e08397d9ab0d20627bd5019608cb47bdb059e7fa187f32c55b0",
+        "words": 5493,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-845",
+          "uuid": "b4954c13-6aa1-4fcf-963c-002f4c822239",
+          "title": "Libri minores [De arte metrica / de metris Terentii; De figuris numerorum; Epistula ad Symmachum; Praexercitamina rhetorica siue de rhetorica]",
+          "authors": [
+            "Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-845",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "bb6c249a-6e62-4d91-ad96-3e618be222f3",
+          "name": "dlt000422.xml",
+          "sizeBytes": 85906,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "666f1ae8c8cf3c135c2f6ee5ffade8a1"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/bb6c249a-6e62-4d91-ad96-3e618be222f3/content",
+        "decision": "publish-tier-b",
+        "title": "Libri minores [De arte metrica / de metris Terentii; De figuris numerorum; Epistula ad Symmachum; Praexercitamina rhetorica siue de rhetorica]",
+        "author": "Priscianus",
+        "source_id": "dlt000422",
+        "year": "2020",
+        "citation": "Prisciani Caesariensis Opuscula. Vol. I: De figuris numerorum, De metris Terentii, Praeexercitamina, edizione critica a cura di M. Passalacqua, Roma 1987.",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Beatrice Bersani"
+          ]
+        ],
+        "source_bytes": 85906,
+        "source_sha256": "2298314021eea8b62e5c980e3f083c556004069f6f48a188362ddf7f44dffd5c",
+        "words": 8869,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-846",
+          "uuid": "e0c9b56d-42da-40f4-a36d-326eecff46fc",
+          "title": "Partitiones ",
+          "authors": [
+            "Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-846",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "7a0b5b09-9dee-4ef7-870e-e51ccb7f1225",
+          "name": "dlt000423.xml",
+          "sizeBytes": 183388,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "dfc685adffd8b9b0f9333f7d7caa4e4d"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/7a0b5b09-9dee-4ef7-870e-e51ccb7f1225/content",
+        "decision": "publish-tier-b",
+        "title": "Partitiones",
+        "author": "Priscianus",
+        "source_id": "dlt000423",
+        "year": "2017",
+        "citation": "Prisciani Caesariensis Opuscula . Vol. II: Institutio de nomine et pronomine et verbo; Partitiones duodecim versuum Aeneidos principalium . Edizione critica a cura di M. Passalacqua, Roma, Edizioni di storia e letteratura, 1999, pp. 45-128.",
+        "responsibility": [
+          [
+            "Transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, CD-GL, adeguato su edizione Passalacqua"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Gianmario Cattaneo"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Gianmario Cattaneo - Alice Borgna"
+          ]
+        ],
+        "source_bytes": 183388,
+        "source_sha256": "5fa71677cdf10545aa8a48db344f6356a782463fe5c5e60b0c1f1ba2d3a0e17c",
+        "words": 18513,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-847",
+          "uuid": "8a4b540a-f061-4971-8576-9bbfd6aa1439",
+          "title": "Institutiones siue Ars",
+          "authors": [
+            "Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-847",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "5671ea24-1b59-4d3c-a25a-429c538afb5e",
+          "name": "dlt000425.xml",
+          "sizeBytes": 1860920,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "c6cff89509627c4cda1688c08934f058"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5671ea24-1b59-4d3c-a25a-429c538afb5e/content",
+        "decision": "publish-tier-b",
+        "title": "Institutiones siue Ars",
+        "author": "Priscianus",
+        "source_id": "dlt000425",
+        "year": "2020",
+        "citation": "Grammatici Latini, II. Prisciani Institutionum Grammaticarum libri I-XII, ex recensione M.Hertzi, Hildesheim 1961 (reprografischer Nachdruck der Ausgabe, Leipzig 1855) - Grammatici Latini, III. Prisciani Institutionum Grammaticarum libri XIII-XVIII, ex recensione M.Hertzii, Prisciani opera minora, ex recensione H. Keilii, Hildesheim 1961, 1-377 (reprografischer Nachdruck der Ausgabe, Leipzig 1859); Rosellini (Prisciani Caesariensis, Ars, liber XVIII, pars altera a c. di M. Rosellini, Hildesheim 2015).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alberto Crotto"
+          ]
+        ],
+        "source_bytes": 1860920,
+        "source_sha256": "cb211c28fbc1b96dafae0f5f9aadc5a978224598ac463e23851da8925d343707",
+        "words": 187584,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-848",
+          "uuid": "ccd846ac-ee58-4ade-aea4-b2b93526dd3d",
+          "title": "[Priscianus] de accentibus\n    ",
+          "authors": [],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-848",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "504dbc41-bdd0-4cc6-99a8-b0763fffbcc9",
+          "name": "dlt000426.xml",
+          "sizeBytes": 36420,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "a2a9090d2018e3d9cfe50e81886f98a1"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/504dbc41-bdd0-4cc6-99a8-b0763fffbcc9/content",
+        "decision": "publish-tier-b",
+        "title": "[Priscianus] de accentibus",
+        "author": "Anonymous",
+        "source_id": "dlt000426",
+        "year": "2017",
+        "citation": "[Prisciani] De accentibus, a cura di C. Giammona, Hildesheim 2012 (Collectanea Grammatica Latina 12)",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - STEP srl"
+          ],
+          [
+            "Testo",
+            "Marinone, CD-GL, adeguato su edizione Giammona"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Alice Borgna"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 36420,
+        "source_sha256": "b08347fd66c1a1ba9c01d818e0ac92d233af9bf7e0f93c2d23537a181553bc13",
+        "words": 3494,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-887",
+          "uuid": "a15d5160-2d13-4e4c-aa12-1410f59cd339",
+          "title": "Euporiston libri III",
+          "authors": [
+            "Theodorus Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-887",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "c4e51bab-0191-4843-af90-3aa20b1b3a8c",
+          "name": "dlt000488.xml",
+          "sizeBytes": 258061,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "989ad8268a3339a719372805f21102c0"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/c4e51bab-0191-4843-af90-3aa20b1b3a8c/content",
+        "decision": "publish-tier-b",
+        "title": "Euporiston libri III",
+        "author": "Theodorus Priscianus",
+        "source_id": "dlt000488",
+        "year": "2020",
+        "citation": "Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Alessia Marini e Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Alessia Marini"
+          ]
+        ],
+        "source_bytes": 258061,
+        "source_sha256": "1ee99b677cd146f23ad16890ec96c627fe6412dc66a690351e7364c61e07ea4c",
+        "words": 30434,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-888",
+          "uuid": "c04b135d-5457-42a2-9d10-c33e77178113",
+          "title": "Libri de physicis fragmentum",
+          "authors": [
+            "Theodorus Priscianus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-888",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "b53afc3a-f820-47a6-a812-793d06611b07",
+          "name": "dlt000489.xml",
+          "sizeBytes": 10719,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "4f5655963a865ba7587d752c9d894ddf"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b53afc3a-f820-47a6-a812-793d06611b07/content",
+        "decision": "publish-tier-b",
+        "title": "Libri de physicis fragmentum",
+        "author": "Theodorus Priscianus",
+        "source_id": "dlt000489",
+        "year": "2018",
+        "citation": "Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 249-255 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 10719,
+        "source_sha256": "58d719f8d1eb857fe03e6d6bccf7ed914d035c2870bfe743be3b37e86dd4409b",
+        "words": 905,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-889",
+          "uuid": "0f91a84c-36af-4a68-aa80-283c2a153287",
+          "title": "Additamenta ad Theodorum Priscianum",
+          "authors": [
+            "Priscianus Theodorus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-889",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "515dcf1c-70e4-4324-ad75-31e6b7466c6a",
+          "name": "dlt000490.xml",
+          "sizeBytes": 177123,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "49b63eed8490bdb3f69831f0e74ae55a"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/515dcf1c-70e4-4324-ad75-31e6b7466c6a/content",
+        "decision": "publish-tier-b",
+        "title": "Additamenta ad Theodorum Priscianum",
+        "author": "Priscianus Theodorus (Ps.)",
+        "source_id": "dlt000490",
+        "year": "2020",
+        "citation": "Priscianus Theodorus, Euporiston, liber III, cum physicorum fragmento et additamentis pseudo-theodoreis, editi a Valentino Rose, Lipsiae, 1894.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Alessia Marini, Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Alessia Marini"
+          ]
+        ],
+        "source_bytes": 177123,
+        "source_sha256": "6a90d4186960dbf4dfe49bc37803a8cc381d03d12ce3d50ceda7b2a872ea254a",
+        "words": 20848,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-890",
+          "uuid": "5b5b4690-cb27-4cc6-8c5d-db787f8c96e9",
+          "title": "De simplici medicina liber",
+          "authors": [
+            "Theodorus Priscianus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-890",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "47c312eb-1cd2-4bc6-b067-8078425041e7",
+          "name": "dlt000491.xml",
+          "sizeBytes": 38812,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "d235ae39945505bdbe9ab5b74d0cd369"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/47c312eb-1cd2-4bc6-b067-8078425041e7/content",
+        "decision": "publish-tier-b",
+        "title": "De simplici medicina liber",
+        "author": "Theodorus Priscianus (Ps.)",
+        "source_id": "dlt000491",
+        "year": "2018",
+        "citation": "Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 403-423 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 38812,
+        "source_sha256": "c35fdc01c707ad48a8ce3c2dddf8796c3f2dbc9bc8a5830cdf59f6cf3948b22b",
+        "words": 3495,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-891",
+          "uuid": "e93b0ea8-53a5-41e3-a1bd-15ccd9a8066b",
+          "title": "De uesicae uitiis capitulum",
+          "authors": [
+            "Theodorus Priscianus (Ps.)"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-891",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "09874334-b63d-4812-9250-8272e56fcba1",
+          "name": "dlt000492.xml",
+          "sizeBytes": 11758,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "84f74cc45a60516bc6a0e46a950039a5"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/09874334-b63d-4812-9250-8272e56fcba1/content",
+        "decision": "publish-tier-b",
+        "title": "De uesicae uitiis capitulum",
+        "author": "Theodorus Priscianus (Ps.)",
+        "source_id": "dlt000492",
+        "year": "2020",
+        "citation": "Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 261-267 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 11758,
+        "source_sha256": "884aa4bada045c167a6be90c5351c34d9568190a7f52a7fc61d7f083853b3b4e",
+        "words": 1048,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-663",
+          "uuid": "d5ffefc9-643d-461c-bcf5-368dddb5f290",
+          "title": "Excerpta de comoedia",
+          "authors": [
+            "Donatus, Aelius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-663",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "c4ed579d-d4c6-4cd8-84b1-8b8b44f165fb",
+          "name": "dlt000150.xml",
+          "sizeBytes": 14612,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "71388ac4f8078200d3a320cb4f834ea4"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/c4ed579d-d4c6-4cd8-84b1-8b8b44f165fb/content",
+        "decision": "publish-tier-b",
+        "title": "Excerpta de comoedia",
+        "author": "Donatus, Aelius",
+        "source_id": "dlt000150",
+        "year": "2020",
+        "citation": "Aeli Donati quod fertur commentum Terenti, accedunt Eugraphi commentum et Scholia bembina, recensuit P. Wessner, Lipsiae vol. I 1902, 22-31.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Tommaso Brusasca e Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 14612,
+        "source_sha256": "69d2adc03b96aed646774de779945a7530b107cd5e8e0149ca7b6e505bc00ccf",
+        "words": 1152,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-664",
+          "uuid": "cee3f21a-0069-4daa-ba1b-c2953aa68fe3",
+          "title": "Epistula ad Munatium",
+          "authors": [
+            "Aelius Donatus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-664",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "aec10979-ce6c-4876-8df6-2907ffccaaff",
+          "name": "dlt000151.xml",
+          "sizeBytes": 4804,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "75b098106302e943f337736b8cf74377"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/aec10979-ce6c-4876-8df6-2907ffccaaff/content",
+        "decision": "publish-tier-b",
+        "title": "Epistula ad Munatium",
+        "author": "Aelius Donatus",
+        "source_id": "dlt000151",
+        "year": "2013",
+        "citation": "Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok,Romae 1997, pp. 15-16.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Fabio Stok"
+          ],
+          [
+            "Codifica XML",
+            "Simona Musso"
+          ]
+        ],
+        "source_bytes": 4804,
+        "source_sha256": "f9e5227942ad701e30b1cde0422d0032f254d507942b250298d2be4fec6fce14",
+        "words": 159,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-665",
+          "uuid": "513c9d97-a5d3-4cb9-acdc-1abae42ecc44",
+          "title": "Praefatio comm. in Verg. Eclogas",
+          "authors": [
+            "Aelius Donatus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-665",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "b2c09ef9-5623-44d8-9175-5a68eac70780",
+          "name": "dlt000153.xml",
+          "sizeBytes": 15159,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "542f7d3ea7b64a8ee1e7b99d0c0f923e"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b2c09ef9-5623-44d8-9175-5a68eac70780/content",
+        "decision": "publish-tier-b",
+        "title": "Praefatio comm. in Verg. Eclogas",
+        "author": "Aelius Donatus",
+        "source_id": "dlt000153",
+        "year": "2013",
+        "citation": "Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok, Romae 1997, pp. 41-56.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Fabio Stok"
+          ],
+          [
+            "Codifica XML",
+            "Simona Musso"
+          ]
+        ],
+        "source_bytes": 15159,
+        "source_sha256": "e3293272854e7cf4bc2c0f034d358504eb7bc7c7570ab55d7466d11bc342e740",
+        "words": 1183,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-666",
+          "uuid": "2f669212-fe19-4f20-a1c1-4a225affa92b",
+          "title": "Vita Terentii",
+          "authors": [
+            "Donatus, Aelius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-666",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "hold",
+        "reason": "edition id/file mismatch",
+        "network_failure": false
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-667",
+          "uuid": "42ce5827-5b73-448e-ba8f-4204ccb248a7",
+          "title": "Vita Vergilii",
+          "authors": [
+            "Aelius Donatus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-667",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "6e8f2082-e874-4d4a-9ac9-a20a4de9164d",
+          "name": "dlt000155.xml",
+          "sizeBytes": 17047,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "20b4d18e339615abfc7ab0b03d2f1278"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6e8f2082-e874-4d4a-9ac9-a20a4de9164d/content",
+        "decision": "publish-tier-b",
+        "title": "Vita Vergilii",
+        "author": "Aelius Donatus",
+        "source_id": "dlt000155",
+        "year": "2013",
+        "citation": "Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok,Romae 1997, pp. 17-41.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Fabio Stok"
+          ],
+          [
+            "Codifica XML",
+            "Simona Musso"
+          ]
+        ],
+        "source_bytes": 17047,
+        "source_sha256": "5a6de48e95af76f1dfbe46a015ccf3063aa28a7253ce9d3c654e96f07185119d",
+        "words": 1455,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-668",
+          "uuid": "f7d357e1-ed80-42d0-b24e-f596be75871f",
+          "title": "Ars maior",
+          "authors": [
+            "Donatus, Aelius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-668",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "de377940-d81e-4038-9fd8-cbf638537436",
+          "name": "dlt000156.xml",
+          "sizeBytes": 83989,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "5d359aa6e5ed8ae7d288abaabe2b68c2"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/de377940-d81e-4038-9fd8-cbf638537436/content",
+        "decision": "publish-tier-b",
+        "title": "Ars maior",
+        "author": "Donatus, Aelius",
+        "source_id": "dlt000156",
+        "year": "2019",
+        "citation": "L. Holtz, Donat et la tradition de l'enseignement grammatical. Etude et édition critique, Paris 1981, 585-602 (=Keil IV, 367-402).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 83989,
+        "source_sha256": "a7485a75c5141513939f3ec7674377740d896b5203f04db76a730717c31ef497",
+        "words": 10033,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-669",
+          "uuid": "d21b01a4-3601-447c-9993-1da2b2f1d7ab",
+          "title": "Ars minor",
+          "authors": [
+            "Donatus, Aelius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-669",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "bf2621f1-113c-4021-ac0d-95c67376f487",
+          "name": "dlt000157.xml",
+          "sizeBytes": 37199,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "4756b845997d8574c33e52f5f2debcae"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/bf2621f1-113c-4021-ac0d-95c67376f487/content",
+        "decision": "publish-tier-b",
+        "title": "Ars minor",
+        "author": "Donatus, Aelius",
+        "source_id": "dlt000157",
+        "year": "2019",
+        "citation": "L. Holtz, Donat et la tradition de l'enseignement grammatical. Etude et édition critique, Paris 1981, 585-602 (=Keil IV, 355-366).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 37199,
+        "source_sha256": "519de527fb6c337188ffa875894fd4bfb510d515f7b25cda29454cbd1bda4e22",
+        "words": 4245,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-877",
+          "uuid": "16546ed1-d479-4c10-adbf-d736ffe68b40",
+          "title": "Servius, Centimeter",
+          "authors": [],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-877",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "4b011fe8-aacc-43f6-8cb2-be430602b737",
+          "name": "dlt000470.xml",
+          "sizeBytes": 27779,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "9f050ca3990b9275e528c942707b5ac9"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/4b011fe8-aacc-43f6-8cb2-be430602b737/content",
+        "decision": "publish-tier-b",
+        "title": "Servius, Centimeter",
+        "author": "Anonymous",
+        "source_id": "dlt000470",
+        "year": "2017",
+        "citation": "Marii Servi Honorati, Centimeter, a cura di M. Elice, Hildesheim 2013 (CGL 9)",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "Piero Colombo - Step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD adeguato su edizione Elice"
+          ],
+          [
+            "Adeguamento testo su nuova edizione",
+            "Alice Borgna"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Alice Borgna"
+          ]
+        ],
+        "source_bytes": 27779,
+        "source_sha256": "cc483734a5c0c65eff029b43c059b666946cc35ea328a610ba3c6655f1f06665",
+        "words": 2048,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-809",
+          "uuid": "5fbeb888-3536-4ece-9254-ce3ff1839d90",
+          "title": "De finalibus",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-809",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "6ebe63fe-aeec-4f73-bd9c-244e62c9d409",
+          "name": "dlt000599.xml",
+          "sizeBytes": 15669,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "58ec83f4e6ed41c0f72973331daa6669"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6ebe63fe-aeec-4f73-bd9c-244e62c9d409/content",
+        "decision": "publish-tier-b",
+        "title": "De finalibus",
+        "author": "Seruius",
+        "source_id": "dlt000599",
+        "year": "2019",
+        "citation": "Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 449-455 (reprografischer Nachdruck der Ausgabe Leipzig 1864).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 15669,
+        "source_sha256": "f3eb33b9e43e2b2aad4a39b28ee7886b9d33d145be961c421f149c4ae511f81f",
+        "words": 1727,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-810",
+          "uuid": "b47ef297-70a4-4831-9bca-f61b53d41663",
+          "title": "De metris Horatii",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-810",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "de04e27d-f543-4789-ad72-5972ce6cd0a2",
+          "name": "dlt000600.xml",
+          "sizeBytes": 17912,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "7be73b71108f7e9c1cb2e357dd861593"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/de04e27d-f543-4789-ad72-5972ce6cd0a2/content",
+        "decision": "publish-tier-b",
+        "title": "De metris Horatii",
+        "author": "Seruius",
+        "source_id": "dlt000600",
+        "year": "2019",
+        "citation": "Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 468-472 (reprografischer Nachdruck der Ausgabe Leipzig 1864).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 17912,
+        "source_sha256": "f79c2a0f7a7b29c1ad1e7258f5872972faa83269df5984d10fe804a532ad4287",
+        "words": 1372,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-811",
+          "uuid": "5d11a273-32ca-4e59-9e7c-97d96a0dc122",
+          "title": "In Donati artem maiorem",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-811",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "07c69ba8-338a-4b98-8c26-41aca012c77c",
+          "name": "dlt000601.xml",
+          "sizeBytes": 77127,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "3532578442240a584dd23d6284076c06"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/07c69ba8-338a-4b98-8c26-41aca012c77c/content",
+        "decision": "publish-tier-b",
+        "title": "In Donati artem maiorem",
+        "author": "Seruius",
+        "source_id": "dlt000601",
+        "year": "2019",
+        "citation": "Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 421-448 (reprografischer Nachdruck der Ausgabe Leipzig 1864).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 77127,
+        "source_sha256": "4de04e37199069a9981cee386ef9ad6df83d9b45fef03f2cfe253ebbf790246a",
+        "words": 9910,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-812",
+          "uuid": "dff4c517-667e-44ff-b5ca-e3cea70f1cab",
+          "title": "In Donati artem minorem",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-812",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "44751641-29d4-4884-a63b-503f5023c9e0",
+          "name": "dlt000602.xml",
+          "sizeBytes": 45617,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "0bd3b35c9551b285e4067e224af5dfd5"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/44751641-29d4-4884-a63b-503f5023c9e0/content",
+        "decision": "publish-tier-b",
+        "title": "In Donati artem minorem",
+        "author": "Seruius",
+        "source_id": "dlt000602",
+        "year": "2019",
+        "citation": "Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 405-420 (reprografischer Nachdruck der Ausgabe Leipzig 1864).",
+        "responsibility": [
+          [
+            "transcodifica di base da rtf a xml-tei",
+            "piero colombo - step srl"
+          ],
+          [
+            "Testo",
+            "Marinone, GL-CD"
+          ],
+          [
+            "Controllo marcatura XML-TEI",
+            "Ermanno Malaspina"
+          ]
+        ],
+        "source_bytes": 45617,
+        "source_sha256": "deba13c7850f4c288084d57afdb7a9b486b15e450d5ddb10c5ceebbb3db0dee3",
+        "words": 5748,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-876",
+          "uuid": "5e1f4b75-e232-4b59-88fc-806c37c285ad",
+          "title": "Commentarius in Vergilii Aeneidos libros",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-876",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "2644fe87-7366-4e15-9e06-71b0b66f1938",
+          "name": "dlt000469.xml",
+          "sizeBytes": 1911642,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "486747f02b37fb88e5c85c63b33df77b"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/2644fe87-7366-4e15-9e06-71b0b66f1938/content",
+        "decision": "publish-tier-b",
+        "title": "Commentarius in Vergilii Aeneidos libros",
+        "author": "Seruius",
+        "source_id": "dlt000469",
+        "year": "2014",
+        "citation": "Per il Commento ai libri I-V dell'Eneide: Rand, E. K. - Savage, J. J.- Smith, H. T. - Waldrop, G. B.- Elder, J. P. - Peebles, B. M. - Stocker, A. F. (edd.), Servianorum in Vergilii Carmina Commentariorum, editionis Harvardianae vol. II, quod in Aeneidos libros I et II explanationes continet, Lancaster, Penn. 1946; Stocker, A. F. - Travis, A. H. - Waldrop, G. B. - Bruère, R. T. (edd.),Servianorum in Vergilii Carmina Commentariorum, editionis Harvardianae vol. III, quod in Aeneidos libros III-V explanationes continet, Oxford 1965. Per il Commento al libro VI dell'Eneide: Jeunet-Mancy, E. (ed.), Servius, Commentaire sur l'énéide de Virgile, livre VI, Paris 2012. Per il Commento ai libri VII-IX dell'Eneide: Ramires, G. (ed.), Servio, Commento al libro IX dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, Bologna 1996; Ramires, G. (ed.), Servio, Commento al libro VII dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, Bologna 2003; Ramires, G. (ed.), Servio, Commento al libro VIII dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, in c. d. s. Per il Commento ai libri X-XII dell'Eneide: Thilo, G. (ed.), Servii grammatici qui feruntur in Vergilii carmina commentarii, 3 voll., Leipzig 1878-1887 [rist. Hildesheim 1961]. L'edizione Harvadiana (libri I-V), quella di Jeunet-Mancy (libro VI) e quella di Thilo (libri X-XII) sono state criticamente rivedute da G. Ramires sulla scorta di nuove collazioni di manoscritti e aggiornate alla luce di altri contributi di critica testuale via via pubblicati nel corso degli anni.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Giuseppe Ramires"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 1911642,
+        "source_sha256": "8f025ff31cc5c3d895fbd395576535240ddf519041c130017987313398f17d4f",
+        "words": 186370,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "CLARIN Latin metadata (header lacks language tag)"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-940",
+          "uuid": "0086cbb7-2307-48ab-991f-bce666b490fc",
+          "title": "Vita Vergilii",
+          "authors": [
+            "Seruius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-940",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "d2201e8e-dc2c-4e09-ae0e-04c610f97b13",
+          "name": "dlt000565.xml",
+          "sizeBytes": 7148,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "f6addd34893bfacc908f7a18ba38a55a"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/d2201e8e-dc2c-4e09-ae0e-04c610f97b13/content",
+        "decision": "publish-tier-b",
+        "title": "Vita Vergilii",
+        "author": "Seruius",
+        "source_id": "dlt000565",
+        "year": "2015",
+        "citation": "Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok, Romae 1997, 143-157.",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Chiara Miglietta"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 7148,
+        "source_sha256": "a70eb4f18625bac72d236870f09f42bbd0ab633aa5713ab549e6c6c3104fd23f",
+        "words": 479,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-591",
+          "uuid": "f287a66d-e33a-4acc-a64b-3fbc2b58a75c",
+          "title": "De rhetorica",
+          "authors": [
+            "Augustinus, Aurelius"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-591",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "bitstream": {
+          "uuid": "1139c9a3-05dc-4edf-8f26-065cc6f58f71",
+          "name": "dlt000028.xml",
+          "sizeBytes": 39079,
+          "checkSum": {
+            "checkSumAlgorithm": "MD5",
+            "value": "5c6d6a7b7cab3addc640e8612bbf638f"
+          }
+        },
+        "content_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/1139c9a3-05dc-4edf-8f26-065cc6f58f71/content",
+        "decision": "publish-tier-b",
+        "title": "De rhetorica",
+        "author": "Augustinus, Aurelius",
+        "source_id": "dlt000028",
+        "year": "2016",
+        "citation": "Rhetores Latini Minores, ex codicibus maximam partem primum adhibitis emendabat Carolus Halm, Lipsiae 1863, 137-151 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana)",
+        "responsibility": [
+          [
+            "Correzione linguistica",
+            "Beatrice Strona"
+          ],
+          [
+            "Codifica XML",
+            "Nadia Rosso"
+          ]
+        ],
+        "source_bytes": 39079,
+        "source_sha256": "d5e632f8b4b18c80209a47c38d8c709b8c8dadb5bf4683e72bbbb64c740f0d1d",
+        "words": 4258,
+        "language": "la",
+        "file_grant": "https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+        "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+        "double_proofread": true,
+        "language_evidence": "TEI header"
+      },
+      {
+        "lead": {
+          "handle": "20.500.11752/OPEN-833",
+          "uuid": "f48b8afa-9664-4516-bbd6-6bc9426422a4",
+          "title": "Paraphrasis Themistiana",
+          "authors": [
+            "Ps. Augustinus"
+          ],
+          "record": "https://hdl.handle.net/20.500.11752/OPEN-833",
+          "metadata_rights": [
+            "http://creativecommons.org/licenses/by-nc/3.0/"
+          ],
+          "repository_languages": [
+            "lat"
+          ]
+        },
+        "decision": "already-represented",
+        "reader_id": "medieval-tei-research.textor-ps-augustinus-paraphrasis-themistiana"
+      }
+    ]
+  },
+  "published": [
+    {
+      "id": "boethius-ps-iacobus-veneticus-graecus/analytica-posteriora-aristotelis-latine-uersa/digiliblt-open-606/la-tei",
+      "author": "boethius-ps-iacobus-veneticus-graecus",
+      "work": "analytica-posteriora-aristotelis-latine-uersa",
+      "source": "digiliblt-open-606",
+      "variant": "la-tei",
+      "path": "authors/boethius-ps-iacobus-veneticus-graecus/works/analytica-posteriora-aristotelis-latine-uersa/digiliblt-open-606/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Boethius (Ps.) - Iacobus Veneticus Graecus (?), Analytica posteriora Aristotelis latine uersa; Manlii Seuerini Boetii Opera omnia, accurante J.-P. Migne, tomus posterior, Parisiis 1891, 711-762 (Patrologiae Latinae, 64); digilibLT, Università del Piemonte Orientale; Correzione linguistica: Manuela Ferroni; Codifica XML: Manuela Ferroni; https://hdl.handle.net/20.500.11752/OPEN-606; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 44842,
+      "sha256": "00ffd01f86729bd237eddd98fa99d05603fc3ee6267a4fa5cef5b725a41d017f",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6b8381a8-84ee-4dd6-8162-1e330b173a2c/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-606",
+      "handle": "20.500.11752/OPEN-606",
+      "source_id": "dlt000039",
+      "source_sha256": "576cdd271914ecbd32e61e6f1712759d1d6aff350c659e03bc75513d67f400e1",
+      "source_bytes": 155760,
+      "uncompressed_sha256": "576cdd271914ecbd32e61e6f1712759d1d6aff350c659e03bc75513d67f400e1",
+      "uncompressed_bytes": 155760
+    },
+    {
+      "id": "boethius/philosophiae-consolatio/digiliblt-open-609/la-tei",
+      "author": "boethius",
+      "work": "philosophiae-consolatio",
+      "source": "digiliblt-open-609",
+      "variant": "la-tei",
+      "path": "authors/boethius/works/philosophiae-consolatio/digiliblt-open-609/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Boethius, Philosophiae consolatio; Anicii Manlii Seuerini Boethii, Philosophiae consolatio, iteratis curis edidit L. Bieler, Turnholti 1984 (I ed. 1957) (Corpus Christianorum series latina, 94); digilibLT, Università del Piemonte Orientale; Correzione linguistica: Giancarlo Bessi; Codifica XML: Simona Musso; https://hdl.handle.net/20.500.11752/OPEN-609; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 82751,
+      "sha256": "3ac0487f23984ca26de87b7cc474c46600d7385eb39860dc36808458373bab43",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5da42ae5-38da-4ab6-8a0f-92caa3c29a8d/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-609",
+      "handle": "20.500.11752/OPEN-609",
+      "source_id": "dlt000043",
+      "source_sha256": "f39f08553ade27ba6e71a83084960a30fe46731be4ed5312dfe303f0033941b4",
+      "source_bytes": 308872,
+      "uncompressed_sha256": "f39f08553ade27ba6e71a83084960a30fe46731be4ed5312dfe303f0033941b4",
+      "uncompressed_bytes": 308872
+    },
+    {
+      "id": "boethius/de-diuisione/digiliblt-open-611/la-tei",
+      "author": "boethius",
+      "work": "de-diuisione",
+      "source": "digiliblt-open-611",
+      "variant": "la-tei",
+      "path": "authors/boethius/works/de-diuisione/digiliblt-open-611/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Boethius (Anicius Manlius Seuerinus Boethius), De diuisione; Anicii Manlii Seuerini Boethii De diuisione liber, critical edition, translation, prolegomena and commentary by Johm Magee, Leiden-Boston-Köln, Brill, 1998.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Manuela Ferroni; Codifica XML: Manuela Ferroni; https://hdl.handle.net/20.500.11752/OPEN-611; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 17147,
+      "sha256": "3071848bcd70f3747178cd53757b5429d742e487751a02011dfe4625c28e9621",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/fbd7de33-7532-4dad-8a1b-b81e06c33053/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-611",
+      "handle": "20.500.11752/OPEN-611",
+      "source_id": "dlt000045",
+      "source_sha256": "c17f7a13cc4b525ddbe7e4117ce545820e9017882fc82b0ed5739dc030f3fafd",
+      "source_bytes": 50644,
+      "uncompressed_sha256": "c17f7a13cc4b525ddbe7e4117ce545820e9017882fc82b0ed5739dc030f3fafd",
+      "uncompressed_bytes": 50644
+    },
+    {
+      "id": "boethius/in-porphyrii-isagogen-commentarii-prima-editio/digiliblt-open-614/la-tei",
+      "author": "boethius",
+      "work": "in-porphyrii-isagogen-commentarii-prima-editio",
+      "source": "digiliblt-open-614",
+      "variant": "la-tei",
+      "path": "authors/boethius/works/in-porphyrii-isagogen-commentarii-prima-editio/digiliblt-open-614/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Boethius (Anicius Manlius Seuerinus Boethius), In Porphyrii Isagogen commentarii prima editio; A. Manlii Seuerini Boethii, In Isagogen Porphyrii commenta, copiis a Georgio Schepss comparatis suisque usus, recensuit Samuel Brandt, Wien-Leipzig, 1906, 3- 132 (CSEL 48).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Davide Fontana; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-614; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 56035,
+      "sha256": "ef59351baf5112d523a746526d2d7ac61f6511cc3c9929e6bfbb826c2a3ac5b9",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8f4bbb1d-8402-4e19-bac6-fb7fe7342b1d/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-614",
+      "handle": "20.500.11752/OPEN-614",
+      "source_id": "dlt000052",
+      "source_sha256": "6c39bf1fd2e7abbd77b5cafa1328000c59a5d16dbbbd29a18c87409a5ca4cc25",
+      "source_bytes": 191119,
+      "uncompressed_sha256": "6c39bf1fd2e7abbd77b5cafa1328000c59a5d16dbbbd29a18c87409a5ca4cc25",
+      "uncompressed_bytes": 191119
+    },
+    {
+      "id": "cassiodorus/chronica/digiliblt-open-628/la-tei",
+      "author": "cassiodorus",
+      "work": "chronica",
+      "source": "digiliblt-open-628",
+      "variant": "la-tei",
+      "path": "authors/cassiodorus/works/chronica/digiliblt-open-628/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Cassiodorus, Chronica; Monumenta Germaniae Historica, auctorum antiquissimorum tomus XI, Chronicorum minorum saec. IV. V. VI. VII., vol. II, ed. Th. Mommsen, Berolini, 1894, 120- 161.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Raffaella Tabacco; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-628; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 32097,
+      "sha256": "276bee900a0cd5319ed9f7ca443159f8d45eb351094fd208a4e7a716ad1f9f34",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/84b79ea7-d105-4967-b43a-044bc5b07969/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-628",
+      "handle": "20.500.11752/OPEN-628",
+      "source_id": "dlt000076",
+      "source_sha256": "9f766e935c363d129e98ae8a6e010d339f73a7fa606ba275b05e79514546fdab",
+      "source_bytes": 150596,
+      "uncompressed_sha256": "9f766e935c363d129e98ae8a6e010d339f73a7fa606ba275b05e79514546fdab",
+      "uncompressed_bytes": 150596
+    },
+    {
+      "id": "cassiodorus/de-orthographia/digiliblt-open-629/la-tei",
+      "author": "cassiodorus",
+      "work": "de-orthographia",
+      "source": "digiliblt-open-629",
+      "variant": "la-tei",
+      "path": "authors/cassiodorus/works/de-orthographia/digiliblt-open-629/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Cassiodorus, De orthographia; Cassiodoro, De orthographia, Tradizione manoscritta, fortuna, edizione critica a cura di Patrizia Stoppacci, Firenze 2010 (= Grammatici Latini, VII. Scriptores de orthographia. Terentius Scaurus Vellius Longus Caper Agroecius etc., ex recensione H. Keilii, Hildesheim 1961, 143-210).; digilibLT, Università del Piemonte Orientale; Transcodifica di base da rtf a xml-tei: Piero Colombo - step srl; Testo: Marinone, GL-CD adeguato su ed. Stoppacci; Adeguamento testo su nuova edizione: Beatrice Strona; Controllo transcodifica del greco e correzione linguistica: Ermanno Malaspina; Controllo marcatura XML-TEI: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-629; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 40113,
+      "sha256": "4b765daf68b1b30f91cb23fdfcae3bac8e8a2eae479488e6e7227593a6eb0188",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c19b7a4-8d90-4ca1-a42b-8a449c5d46f9/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-629",
+      "handle": "20.500.11752/OPEN-629",
+      "source_id": "dlt000077",
+      "source_sha256": "9a2e7dfc111a3fbc3da5fa92721dccd1ffc0bc96597ecbd22f4b9278c6f8d167",
+      "source_bytes": 146627,
+      "uncompressed_sha256": "9a2e7dfc111a3fbc3da5fa92721dccd1ffc0bc96597ecbd22f4b9278c6f8d167",
+      "uncompressed_bytes": 146627
+    },
+    {
+      "id": "cassiodorus/institutiones/digiliblt-open-630/la-tei",
+      "author": "cassiodorus",
+      "work": "institutiones",
+      "source": "digiliblt-open-630",
+      "variant": "la-tei",
+      "path": "authors/cassiodorus/works/institutiones/digiliblt-open-630/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator), Institutiones; Cassiodori Senatoris Institutiones, edited from the Manuscripts by R.A.B. Mynors, Oxford 1937.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Anastasia Mellano; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-630; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 85636,
+      "sha256": "beac78d83a8e5107619f7b7db49553cf2b191a5233f584ec81bfd91963bb33ff",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/80e8ecbe-9290-4e34-89d7-10e3f4c7781a/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-630",
+      "handle": "20.500.11752/OPEN-630",
+      "source_id": "dlt000078",
+      "source_sha256": "8b1989e89657a5f4697645b1599030883fafa5a2fc703a6377aefd45333e1cdc",
+      "source_bytes": 259400,
+      "uncompressed_sha256": "8b1989e89657a5f4697645b1599030883fafa5a2fc703a6377aefd45333e1cdc",
+      "uncompressed_bytes": 259400
+    },
+    {
+      "id": "sergius-ps-cassiodorus/commentarium-de-oratione-et-de-octo-partibus-orationis-artis-secundae-donati/digiliblt-open-930/la-tei",
+      "author": "sergius-ps-cassiodorus",
+      "work": "commentarium-de-oratione-et-de-octo-partibus-orationis-artis-secundae-donati",
+      "source": "digiliblt-open-930",
+      "variant": "la-tei",
+      "path": "authors/sergius-ps-cassiodorus/works/commentarium-de-oratione-et-de-octo-partibus-orationis-artis-secundae-donati/digiliblt-open-930/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Sergius (Ps.-Cassiodorus), Commentarium de oratione et de octo partibus orationis Artis Secundae Donati; C. Stock, Sergius (Ps.-Cassiodorus) Commentarium de oratione et de octo partibus orationis Artis Secundae Donati. Überlieferung, Text und Kommentar. Sammlung wissenschaftlicher Commentare, München/Leipzig 2005.; digilibLT, Università del Piemonte Orientale; Transcodifica di base da rtf a xml-tei: Piero Colombo - Step SRL; Testo: Marinone, CD-GL, adeguato su edizione Stock; Adeguamento testo su nuova edizione: Gianmario Cattaneo; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-930; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 33376,
+      "sha256": "712a700eb48a36b5fc790d5d8b135d1c74f9de512b302f7a0207482302b9ba78",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/0ad1a681-f60d-42a9-8843-f556e170f4a6/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-930",
+      "handle": "20.500.11752/OPEN-930",
+      "source_id": "dlt000551",
+      "source_sha256": "908561bd98fc694f458cc72bd6afbaec6f707ffd39836d4fdf59e48a9bc772cb",
+      "source_bytes": 113449,
+      "uncompressed_sha256": "908561bd98fc694f458cc72bd6afbaec6f707ffd39836d4fdf59e48a9bc772cb",
+      "uncompressed_bytes": 113449
+    },
+    {
+      "id": "macrobius-ambrosius-theodosius/fragmentum-parisinum-de-uerbo/digiliblt-open-708/la-tei",
+      "author": "macrobius-ambrosius-theodosius",
+      "work": "fragmentum-parisinum-de-uerbo",
+      "source": "digiliblt-open-708",
+      "variant": "la-tei",
+      "path": "authors/macrobius-ambrosius-theodosius/works/fragmentum-parisinum-de-uerbo/digiliblt-open-708/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Macrobius Ambrosius Theodosius, Fragmentum Parisinum de uerbo; Macrobii Theodosii, De verborum Graeci et Latini differentiis vel societatibus excerpta, ed. P. De Paolis, Urbino 1990, 178.; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: Piero Colombo - Step srl; Testo: Marinone, CD-GL, adeguato su edizione De Paolis; Adeguamento testo su nuova edizione: Alice Borgna; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-708; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 2404,
+      "sha256": "48b8fcdedb0fb2699ab5f67ad25054b8d969223f2d390545d9ff0a676092b8ba",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/3ca6655c-1129-46c1-b086-0616cf0023d5/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-708",
+      "handle": "20.500.11752/OPEN-708",
+      "source_id": "dlt000215",
+      "source_sha256": "90580c791e39db199600a93310458f3785fd73608328716b40a04d751df903d3",
+      "source_bytes": 6654,
+      "uncompressed_sha256": "90580c791e39db199600a93310458f3785fd73608328716b40a04d751df903d3",
+      "uncompressed_bytes": 6654
+    },
+    {
+      "id": "macrobius/in-somnium-scipionis-commentarii/digiliblt-open-763/la-tei",
+      "author": "macrobius",
+      "work": "in-somnium-scipionis-commentarii",
+      "source": "digiliblt-open-763",
+      "variant": "la-tei",
+      "path": "authors/macrobius/works/in-somnium-scipionis-commentarii/digiliblt-open-763/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-2.5-IT",
+      "credit": "Macrobius, In somnium Scipionis commentarii; Macrobe, Commentaire au songe du Scipion, texte établi, traduit et commenté par Mireille Armisen-Marchetti, 2 voll., Paris 2001-2003 (Collection des Universités de France); digilibLT, Università del Piemonte Orientale; Prima correzione: Simona Rota; Preparazione testo: Valentina Rinaldi; Codifica XML: Valentina Rinaldi; https://hdl.handle.net/20.500.11752/OPEN-763; CC BY-NC-SA 2.5 Italia, https://creativecommons.org/licenses/by-nc-sa/2.5/it/",
+      "bytes": 105536,
+      "sha256": "76329b380ce7eba81871617df223f3e8b44e0b0d5c43c7790f84bd8a9024e63e",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b116b050-7933-41cd-9202-760ca33b6ffb/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-763",
+      "handle": "20.500.11752/OPEN-763",
+      "source_id": "dlt000338",
+      "source_sha256": "3c36d62d3e519483a8b7fc30a3fb76f14e44ee401590ee69192e7f81c7a2a925",
+      "source_bytes": 311324,
+      "uncompressed_sha256": "3c36d62d3e519483a8b7fc30a3fb76f14e44ee401590ee69192e7f81c7a2a925",
+      "uncompressed_bytes": 311324
+    },
+    {
+      "id": "macrobius/saturnalia/digiliblt-open-764/la-tei",
+      "author": "macrobius",
+      "work": "saturnalia",
+      "source": "digiliblt-open-764",
+      "variant": "la-tei",
+      "path": "authors/macrobius/works/saturnalia/digiliblt-open-764/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Macrobius, Saturnalia; Macrobii Ambrosii Theodosii, Saturnalia, recognovit brevique adnotatione critica instruxit R. A. Kaster, Oxonii e Typographeo Clarendoniano 2011; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Manuela Naso, Valentina Rinaldi; Codifica XML: Valentina Rinaldi; https://hdl.handle.net/20.500.11752/OPEN-764; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 283238,
+      "sha256": "f338004a560d1a442d8d7a608e05f2756b357de624ee9b4168cf6da3a6629887",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5876e5bb-fd90-4b87-8e95-fd0518873538/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-764",
+      "handle": "20.500.11752/OPEN-764",
+      "source_id": "dlt000339",
+      "source_sha256": "1397c860897cfdd984a479371f7f93a4a685cca891da54b7fe79825c907cd5c8",
+      "source_bytes": 799120,
+      "uncompressed_sha256": "1397c860897cfdd984a479371f7f93a4a685cca891da54b7fe79825c907cd5c8",
+      "uncompressed_bytes": 799120
+    },
+    {
+      "id": "martianus-capella/de-nuptiis-philologiae-et-mercurii/digiliblt-open-771/la-tei",
+      "author": "martianus-capella",
+      "work": "de-nuptiis-philologiae-et-mercurii",
+      "source": "digiliblt-open-771",
+      "variant": "la-tei",
+      "path": "authors/martianus-capella/works/de-nuptiis-philologiae-et-mercurii/digiliblt-open-771/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Martianus Capella, De nuptiis Philologiae et Mercurii; Martiani Capellae De Nuptiis Philologiae et Mercurii, Libri I-II, a cura di Lucio Cristante, traduzione di Luciano Lenaz, commento di Lucio Cristante, Ireneo Filip, Luciano Lenaz, con un saggio inedito di Pietro Ferrarino, Hildesheim 2011 (Bibliotheca Weidmanniana, 15). Edizioni di riferimento per i singoli libri: I,III,V,VIII ed. Willis (BSB B.G. Teubner Verlagsgesellschaft,1983); II ed. Lenaz (Liviana Editrice, 1975); IV, VI ed. Ferré (Les Belles Lettres, 2007); VII ed. Guillaumin (Les Belles Lettres, 2003); IX ed. Cristante (Editrice Antenore, 1987).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Elena Ghringhelli; Codifica XML: Elena Ghiringhelli; https://hdl.handle.net/20.500.11752/OPEN-771; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 235039,
+      "sha256": "d85397ffeb46ab245c9983c0cf342cacfe31b8f73f15d83bbdad22efb94b228c",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/9b895f1b-e7c0-4ce2-a6b2-5592a17b7e72/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-771",
+      "handle": "20.500.11752/OPEN-771",
+      "source_id": "dlt000355",
+      "source_sha256": "ff4c2263c0c4f85cff726df0137002fc9c3de9d78ce1291381f4e16e486f6ba4",
+      "source_bytes": 700002,
+      "uncompressed_sha256": "ff4c2263c0c4f85cff726df0137002fc9c3de9d78ce1291381f4e16e486f6ba4",
+      "uncompressed_bytes": 700002
+    },
+    {
+      "id": "aphtonius-marius-victorinus-ps/de-metris-horatianis/digiliblt-open-580/la-tei",
+      "author": "aphtonius-marius-victorinus-ps",
+      "work": "de-metris-horatianis",
+      "source": "digiliblt-open-580",
+      "variant": "la-tei",
+      "path": "authors/aphtonius-marius-victorinus-ps/works/de-metris-horatianis/digiliblt-open-580/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Aphtonius = Marius Victorinus (Ps.), De metris Horatianis; Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus, Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, 174-184 (reprografischer Nachdruck der Ausgabe Leipzig 1874).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-580; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 10767,
+      "sha256": "2e123e03719534200463a43883ef1869d501918457852e4769f073bd5d0d70d9",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5c413ee2-75de-44be-a6d2-0c3b08714f4b/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-580",
+      "handle": "20.500.11752/OPEN-580",
+      "source_id": "dlt000015",
+      "source_sha256": "271ec206317ce6352d1ad0ad01d529a0ff4d3bb81f3c4e289ce07a0e84d7edf8",
+      "source_bytes": 34694,
+      "uncompressed_sha256": "271ec206317ce6352d1ad0ad01d529a0ff4d3bb81f3c4e289ce07a0e84d7edf8",
+      "uncompressed_bytes": 34694
+    },
+    {
+      "id": "aphthonius-marius-victorinus-ps/de-metris-omnibus/digiliblt-open-588/la-tei",
+      "author": "aphthonius-marius-victorinus-ps",
+      "work": "de-metris-omnibus",
+      "source": "digiliblt-open-588",
+      "variant": "la-tei",
+      "path": "authors/aphthonius-marius-victorinus-ps/works/de-metris-omnibus/digiliblt-open-588/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Aphthonius = Marius Victorinus (Ps.), De metris omnibus; Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus, Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, 31-173 (reprografischer Nachdruck der Ausgabe Leipzig 1874).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Controllo marcatura XML-TEI: Alberto Crotto; https://hdl.handle.net/20.500.11752/OPEN-588; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 99860,
+      "sha256": "66530f32622907df8fd33c6fac086ecad8d5c97dc0ac21a590eb865e19664acb",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/982a003c-0a6d-441b-aaea-986cd73d2c5c/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-588",
+      "handle": "20.500.11752/OPEN-588",
+      "source_id": "dlt000014",
+      "source_sha256": "da1da80f9c927757eabcad09c23f6d992874c357ba4901dddd2f66f4eb0dd688",
+      "source_bytes": 313160,
+      "uncompressed_sha256": "da1da80f9c927757eabcad09c23f6d992874c357ba4901dddd2f66f4eb0dd688",
+      "uncompressed_bytes": 313160
+    },
+    {
+      "id": "marius-victorinus/explanationes-in-rhetoricam-ciceronis/digiliblt-open-769/la-tei",
+      "author": "marius-victorinus",
+      "work": "explanationes-in-rhetoricam-ciceronis",
+      "source": "digiliblt-open-769",
+      "variant": "la-tei",
+      "path": "authors/marius-victorinus/works/explanationes-in-rhetoricam-ciceronis/digiliblt-open-769/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Marius Victorinus, Explanationes in rhetoricam Ciceronis; Marii Victorini Explanationes in Ciceronis rhetoricam, cura et studio A. Ippolito, Turnhout 2006.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Luca Alessio; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-769; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 155046,
+      "sha256": "f91a513bd454446a2dfead56a86ec95f487d0ddc0e5d48faa9fab639b40d8249",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/346932f0-776e-4099-8ea5-cbcd39b30f93/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-769",
+      "handle": "20.500.11752/OPEN-769",
+      "source_id": "dlt000352",
+      "source_sha256": "749576131d10373242060c49fb8e6e603db623247530b580fdc4d514ff3ff3ce",
+      "source_bytes": 454424,
+      "uncompressed_sha256": "749576131d10373242060c49fb8e6e603db623247530b580fdc4d514ff3ff3ce",
+      "uncompressed_bytes": 454424
+    },
+    {
+      "id": "marius-victorinus/ars/digiliblt-open-770/la-tei",
+      "author": "marius-victorinus",
+      "work": "ars",
+      "source": "digiliblt-open-770",
+      "variant": "la-tei",
+      "path": "authors/marius-victorinus/works/ars/digiliblt-open-770/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Marius Victorinus, Ars; Marii Victorini Ars grammatica, Introduzione, testo critico e commento a cura di I. mariotti, Firenze 1977 (= Marii Victorini ars, Keil VI 3-31,16).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-770; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 22914,
+      "sha256": "f3f69d9918f69938559cfc83fb41ca361b623eaef3d79458c83b4ecec57a6e82",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/0645bbfb-ae75-47f9-82e0-fd807e1a34fe/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-770",
+      "handle": "20.500.11752/OPEN-770",
+      "source_id": "dlt000353",
+      "source_sha256": "c87df12f94cb7e55c9b18f533c890e545c9952a4d196d8f67dbe37d104305fe6",
+      "source_bytes": 68282,
+      "uncompressed_sha256": "c87df12f94cb7e55c9b18f533c890e545c9952a4d196d8f67dbe37d104305fe6",
+      "uncompressed_bytes": 68282
+    },
+    {
+      "id": "maximus-victorinus/de-ratione-metrorum/digiliblt-open-773/la-tei",
+      "author": "maximus-victorinus",
+      "work": "de-ratione-metrorum",
+      "source": "digiliblt-open-773",
+      "variant": "la-tei",
+      "path": "authors/maximus-victorinus/works/de-ratione-metrorum/digiliblt-open-773/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Maximus Victorinus, De ratione metrorum; [Maximi Victorini] Commentarium de ratione metrorum, con cinque trattati inediti sulla prosodia delle sillabe finali. Introduzione, testo critico, traduzione e commento a cura di D. Corazza, Weidmann, Hildesheim 2011 (Collectanea Grammatica Latina 10); digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: Piero Colombo - Step srl; Testo: Marinone, GL-CD (Maximus Victorinus De ratione metrorum Keil 6, 216-228) adeguato su ed. Corazza; Adeguamento testo su nuova edizione: Alice Borgna; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-773; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 14577,
+      "sha256": "612fdc5d609903c057f3fd2ccb79d617e374c414fcf3ee5b673890d12a7a320e",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/4bf0bad1-19cd-4b82-9fae-9cf145f5dd7e/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-773",
+      "handle": "20.500.11752/OPEN-773",
+      "source_id": "dlt000357",
+      "source_sha256": "3edd15692064cd15511bfc09068004e536097fc15beae1080df66aa65b0ee241",
+      "source_bytes": 53350,
+      "uncompressed_sha256": "3edd15692064cd15511bfc09068004e536097fc15beae1080df66aa65b0ee241",
+      "uncompressed_bytes": 53350
+    },
+    {
+      "id": "anonymous/victorini-siue-palaemonis-ars/digiliblt-open-784/la-tei",
+      "author": "anonymous",
+      "work": "victorini-siue-palaemonis-ars",
+      "source": "digiliblt-open-784",
+      "variant": "la-tei",
+      "path": "authors/anonymous/works/victorini-siue-palaemonis-ars/digiliblt-open-784/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Anonymous, [Victorini siue Palaemonis] Ars; Grammatici Latini, VI. Scriptores artis metricae. Marius Victorinus, Maximus Victorinus,Caesius Bassus etc., ex recensione H. Keilii, Hildesheim 1961, pp. 187-215 (reprografischer Nachdruck der Ausgabe Leipzig 1874). [Ars grammatica pp. 187-205; De metrica institutione 206-215].; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Controllo testo: Eva Menga; https://hdl.handle.net/20.500.11752/OPEN-784; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 19478,
+      "sha256": "11a72d335afd464a2d368cf67b44033a5f67878326997999f33b263dddb83ec1",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/a09771dd-204a-417b-96e1-e5ab344acfe4/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-784",
+      "handle": "20.500.11752/OPEN-784",
+      "source_id": "dlt000382",
+      "source_sha256": "914280a2cc6ed2cb68fe56789699f6f054abaac7d8ca9bb04c055c40003cce1c",
+      "source_bytes": 59837,
+      "uncompressed_sha256": "914280a2cc6ed2cb68fe56789699f6f054abaac7d8ca9bb04c055c40003cce1c",
+      "uncompressed_bytes": 59837
+    },
+    {
+      "id": "victorinus-ps/fragmentum-de-soloecismo-et-barbarismo/digiliblt-open-897/la-tei",
+      "author": "victorinus-ps",
+      "work": "fragmentum-de-soloecismo-et-barbarismo",
+      "source": "digiliblt-open-897",
+      "variant": "la-tei",
+      "path": "authors/victorinus-ps/works/fragmentum-de-soloecismo-et-barbarismo/digiliblt-open-897/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Victorinus (Ps.), Fragmentum de soloecismo et barbarismo; Consentius, Ars de barbarismis et metaplasmis, recensuit M. Niedermann, Neuchatel 1937, 32-37.; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Beatrice Bersani; https://hdl.handle.net/20.500.11752/OPEN-897; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 3838,
+      "sha256": "de7c86b5ba0f45bb6248fab52c0b01cf7eea1861eed6c20f9a61b78d6e9aeac7",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5bf4c01b-fb2c-4a53-80e3-7a1b6719800f/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-897",
+      "handle": "20.500.11752/OPEN-897",
+      "source_id": "dlt000508",
+      "source_sha256": "28164a744980c439fa49d0f7217c0929f654b923a7b42e9263259fe54d00f714",
+      "source_bytes": 10067,
+      "uncompressed_sha256": "28164a744980c439fa49d0f7217c0929f654b923a7b42e9263259fe54d00f714",
+      "uncompressed_bytes": 10067
+    },
+    {
+      "id": "priscianus/institutio-de-nomine-et-pronomine-et-uerbo/digiliblt-open-844/la-tei",
+      "author": "priscianus",
+      "work": "institutio-de-nomine-et-pronomine-et-uerbo",
+      "source": "digiliblt-open-844",
+      "variant": "la-tei",
+      "path": "authors/priscianus/works/institutio-de-nomine-et-pronomine-et-uerbo/digiliblt-open-844/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Priscianus, Institutio de nomine et pronomine et uerbo; Prisciani Caesariensis Opuscula. Vol. II: Institutio de nomine et pronomine et verbo; Partitiones duodecim versuum Aeneidos principalium. Edizione critica a cura di M. Passalacqua, Roma, Edizioni di storia e letteratura, 1999, pp. 5-41; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: Piero Colombo - Step srl; Testo: Marinone, CD-GL, adeguato su edizione Passalacqua; Adeguamento testo su nuova edizione: Alice Borgna; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-844; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 14161,
+      "sha256": "3afefe68124e135b394d781879eda18f9f17cfa13be7c45b86fce159a8fce364",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/16352d0e-e8f4-414e-b5e7-2f00cb9b7ab2/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-844",
+      "handle": "20.500.11752/OPEN-844",
+      "source_id": "dlt000420",
+      "source_sha256": "be688e2f86120e08397d9ab0d20627bd5019608cb47bdb059e7fa187f32c55b0",
+      "source_bytes": 45518,
+      "uncompressed_sha256": "be688e2f86120e08397d9ab0d20627bd5019608cb47bdb059e7fa187f32c55b0",
+      "uncompressed_bytes": 45518
+    },
+    {
+      "id": "priscianus/libri-minores-de-arte-metrica-de-metris-terentii-de-figuris-numerorum-epistula-ad-symmachum-praexerc-0a72bf3b04ea/digiliblt-open-845/la-tei",
+      "author": "priscianus",
+      "work": "libri-minores-de-arte-metrica-de-metris-terentii-de-figuris-numerorum-epistula-ad-symmachum-praexerc-0a72bf3b04ea",
+      "source": "digiliblt-open-845",
+      "variant": "la-tei",
+      "path": "authors/priscianus/works/libri-minores-de-arte-metrica-de-metris-terentii-de-figuris-numerorum-epistula-ad-symmachum-praexerc-0a72bf3b04ea/digiliblt-open-845/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Priscianus, Libri minores [De arte metrica / de metris Terentii; De figuris numerorum; Epistula ad Symmachum; Praexercitamina rhetorica siue de rhetorica]; Prisciani Caesariensis Opuscula. Vol. I: De figuris numerorum, De metris Terentii, Praeexercitamina, edizione critica a cura di M. Passalacqua, Roma 1987.; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Beatrice Bersani; https://hdl.handle.net/20.500.11752/OPEN-845; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 29278,
+      "sha256": "ec97c13f4a9ec1d55fcc70436c252b9c0b42a614af1fcc38efcf8a494c1512f8",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/bb6c249a-6e62-4d91-ad96-3e618be222f3/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-845",
+      "handle": "20.500.11752/OPEN-845",
+      "source_id": "dlt000422",
+      "source_sha256": "2298314021eea8b62e5c980e3f083c556004069f6f48a188362ddf7f44dffd5c",
+      "source_bytes": 85906,
+      "uncompressed_sha256": "2298314021eea8b62e5c980e3f083c556004069f6f48a188362ddf7f44dffd5c",
+      "uncompressed_bytes": 85906
+    },
+    {
+      "id": "priscianus/partitiones/digiliblt-open-846/la-tei",
+      "author": "priscianus",
+      "work": "partitiones",
+      "source": "digiliblt-open-846",
+      "variant": "la-tei",
+      "path": "authors/priscianus/works/partitiones/digiliblt-open-846/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Priscianus, Partitiones; Prisciani Caesariensis Opuscula . Vol. II: Institutio de nomine et pronomine et verbo; Partitiones duodecim versuum Aeneidos principalium . Edizione critica a cura di M. Passalacqua, Roma, Edizioni di storia e letteratura, 1999, pp. 45-128.; digilibLT, Università del Piemonte Orientale; Transcodifica di base da rtf a xml-tei: Piero Colombo - Step srl; Testo: Marinone, CD-GL, adeguato su edizione Passalacqua; Adeguamento testo su nuova edizione: Gianmario Cattaneo; Controllo marcatura XML-TEI: Gianmario Cattaneo - Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-846; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 49649,
+      "sha256": "e69071e99235768e6d8c1449bf26d0ec45b4efa637c85de73db0b85ff8d31ee8",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/7a0b5b09-9dee-4ef7-870e-e51ccb7f1225/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-846",
+      "handle": "20.500.11752/OPEN-846",
+      "source_id": "dlt000423",
+      "source_sha256": "5fa71677cdf10545aa8a48db344f6356a782463fe5c5e60b0c1f1ba2d3a0e17c",
+      "source_bytes": 183388,
+      "uncompressed_sha256": "5fa71677cdf10545aa8a48db344f6356a782463fe5c5e60b0c1f1ba2d3a0e17c",
+      "uncompressed_bytes": 183388
+    },
+    {
+      "id": "priscianus/institutiones-siue-ars/digiliblt-open-847/la-tei",
+      "author": "priscianus",
+      "work": "institutiones-siue-ars",
+      "source": "digiliblt-open-847",
+      "variant": "la-tei",
+      "path": "authors/priscianus/works/institutiones-siue-ars/digiliblt-open-847/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Priscianus, Institutiones siue Ars; Grammatici Latini, II. Prisciani Institutionum Grammaticarum libri I-XII, ex recensione M.Hertzi, Hildesheim 1961 (reprografischer Nachdruck der Ausgabe, Leipzig 1855) - Grammatici Latini, III. Prisciani Institutionum Grammaticarum libri XIII-XVIII, ex recensione M.Hertzii, Prisciani opera minora, ex recensione H. Keilii, Hildesheim 1961, 1-377 (reprografischer Nachdruck der Ausgabe, Leipzig 1859); Rosellini (Prisciani Caesariensis, Ars, liber XVIII, pars altera a c. di M. Rosellini, Hildesheim 2015).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Controllo marcatura XML-TEI: Alberto Crotto; https://hdl.handle.net/20.500.11752/OPEN-847; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 535371,
+      "sha256": "57d5a412d4b632456771c6c527b52ff5650d904d82dda3310a00fa091ac4e136",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/5671ea24-1b59-4d3c-a25a-429c538afb5e/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-847",
+      "handle": "20.500.11752/OPEN-847",
+      "source_id": "dlt000425",
+      "source_sha256": "cb211c28fbc1b96dafae0f5f9aadc5a978224598ac463e23851da8925d343707",
+      "source_bytes": 1860920,
+      "uncompressed_sha256": "cb211c28fbc1b96dafae0f5f9aadc5a978224598ac463e23851da8925d343707",
+      "uncompressed_bytes": 1860920
+    },
+    {
+      "id": "anonymous/priscianus-de-accentibus/digiliblt-open-848/la-tei",
+      "author": "anonymous",
+      "work": "priscianus-de-accentibus",
+      "source": "digiliblt-open-848",
+      "variant": "la-tei",
+      "path": "authors/anonymous/works/priscianus-de-accentibus/digiliblt-open-848/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Anonymous, [Priscianus] de accentibus; [Prisciani] De accentibus, a cura di C. Giammona, Hildesheim 2012 (Collectanea Grammatica Latina 12); digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: Piero Colombo - STEP srl; Testo: Marinone, CD-GL, adeguato su edizione Giammona; Adeguamento testo su nuova edizione: Alice Borgna; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-848; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 11766,
+      "sha256": "36ca2663f5f958a23e28508b7068ab2853731d01e7391f90c8a0bbaeea5240bf",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/504dbc41-bdd0-4cc6-99a8-b0763fffbcc9/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-848",
+      "handle": "20.500.11752/OPEN-848",
+      "source_id": "dlt000426",
+      "source_sha256": "b08347fd66c1a1ba9c01d818e0ac92d233af9bf7e0f93c2d23537a181553bc13",
+      "source_bytes": 36420,
+      "uncompressed_sha256": "b08347fd66c1a1ba9c01d818e0ac92d233af9bf7e0f93c2d23537a181553bc13",
+      "uncompressed_bytes": 36420
+    },
+    {
+      "id": "theodorus-priscianus/euporiston-libri-iii/digiliblt-open-887/la-tei",
+      "author": "theodorus-priscianus",
+      "work": "euporiston-libri-iii",
+      "source": "digiliblt-open-887",
+      "variant": "la-tei",
+      "path": "authors/theodorus-priscianus/works/euporiston-libri-iii/digiliblt-open-887/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Theodorus Priscianus, Euporiston libri III; Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Alessia Marini e Beatrice Strona; Codifica XML: Alessia Marini; https://hdl.handle.net/20.500.11752/OPEN-887; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 85690,
+      "sha256": "ba79b168583dff3397a14de42e671ed7ede1fe51770053e78b755a28b9d0b784",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/c4e51bab-0191-4843-af90-3aa20b1b3a8c/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-887",
+      "handle": "20.500.11752/OPEN-887",
+      "source_id": "dlt000488",
+      "source_sha256": "1ee99b677cd146f23ad16890ec96c627fe6412dc66a690351e7364c61e07ea4c",
+      "source_bytes": 258061,
+      "uncompressed_sha256": "1ee99b677cd146f23ad16890ec96c627fe6412dc66a690351e7364c61e07ea4c",
+      "uncompressed_bytes": 258061
+    },
+    {
+      "id": "theodorus-priscianus/libri-de-physicis-fragmentum/digiliblt-open-888/la-tei",
+      "author": "theodorus-priscianus",
+      "work": "libri-de-physicis-fragmentum",
+      "source": "digiliblt-open-888",
+      "variant": "la-tei",
+      "path": "authors/theodorus-priscianus/works/libri-de-physicis-fragmentum/digiliblt-open-888/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Theodorus Priscianus, Libri de physicis fragmentum; Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 249-255 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Beatrice Strona; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-888; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 4777,
+      "sha256": "5f208686c307ca1de4a1207be20832f6dfce48258fd2c4bb51d41d1715becaa1",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b53afc3a-f820-47a6-a812-793d06611b07/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-888",
+      "handle": "20.500.11752/OPEN-888",
+      "source_id": "dlt000489",
+      "source_sha256": "58d719f8d1eb857fe03e6d6bccf7ed914d035c2870bfe743be3b37e86dd4409b",
+      "source_bytes": 10719,
+      "uncompressed_sha256": "58d719f8d1eb857fe03e6d6bccf7ed914d035c2870bfe743be3b37e86dd4409b",
+      "uncompressed_bytes": 10719
+    },
+    {
+      "id": "priscianus-theodorus-ps/additamenta-ad-theodorum-priscianum/digiliblt-open-889/la-tei",
+      "author": "priscianus-theodorus-ps",
+      "work": "additamenta-ad-theodorum-priscianum",
+      "source": "digiliblt-open-889",
+      "variant": "la-tei",
+      "path": "authors/priscianus-theodorus-ps/works/additamenta-ad-theodorum-priscianum/digiliblt-open-889/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Priscianus Theodorus (Ps.), Additamenta ad Theodorum Priscianum; Priscianus Theodorus, Euporiston, liber III, cum physicorum fragmento et additamentis pseudo-theodoreis, editi a Valentino Rose, Lipsiae, 1894.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Alessia Marini, Beatrice Strona; Codifica XML: Alessia Marini; https://hdl.handle.net/20.500.11752/OPEN-889; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 57340,
+      "sha256": "9e8b071cc3417ad9458d0326bf8e4f26bde2d494b667455649e78e7a0e5348dd",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/515dcf1c-70e4-4324-ad75-31e6b7466c6a/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-889",
+      "handle": "20.500.11752/OPEN-889",
+      "source_id": "dlt000490",
+      "source_sha256": "6a90d4186960dbf4dfe49bc37803a8cc381d03d12ce3d50ceda7b2a872ea254a",
+      "source_bytes": 177123,
+      "uncompressed_sha256": "6a90d4186960dbf4dfe49bc37803a8cc381d03d12ce3d50ceda7b2a872ea254a",
+      "uncompressed_bytes": 177123
+    },
+    {
+      "id": "theodorus-priscianus-ps/de-simplici-medicina-liber/digiliblt-open-890/la-tei",
+      "author": "theodorus-priscianus-ps",
+      "work": "de-simplici-medicina-liber",
+      "source": "digiliblt-open-890",
+      "variant": "la-tei",
+      "path": "authors/theodorus-priscianus-ps/works/de-simplici-medicina-liber/digiliblt-open-890/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Theodorus Priscianus (Ps.), De simplici medicina liber; Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 403-423 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Beatrice Strona; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-890; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 10967,
+      "sha256": "2238e5c8bf07da5d7ea0994deb08f518f6bd38b7dba085bafb7956c1976b2e96",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/47c312eb-1cd2-4bc6-b067-8078425041e7/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-890",
+      "handle": "20.500.11752/OPEN-890",
+      "source_id": "dlt000491",
+      "source_sha256": "c35fdc01c707ad48a8ce3c2dddf8796c3f2dbc9bc8a5830cdf59f6cf3948b22b",
+      "source_bytes": 38812,
+      "uncompressed_sha256": "c35fdc01c707ad48a8ce3c2dddf8796c3f2dbc9bc8a5830cdf59f6cf3948b22b",
+      "uncompressed_bytes": 38812
+    },
+    {
+      "id": "theodorus-priscianus-ps/de-uesicae-uitiis-capitulum/digiliblt-open-891/la-tei",
+      "author": "theodorus-priscianus-ps",
+      "work": "de-uesicae-uitiis-capitulum",
+      "source": "digiliblt-open-891",
+      "variant": "la-tei",
+      "path": "authors/theodorus-priscianus-ps/works/de-uesicae-uitiis-capitulum/digiliblt-open-891/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Theodorus Priscianus (Ps.), De uesicae uitiis capitulum; Theodori Prisciani Euporiston libri III, cum physicorum fragmento et additamentis pseudo-Theodoreis, editi a Valentino Rose; accedunt Vindiciani Afri quae feruntur reliquiae Lipsiae 1894, pp. 261-267 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana).; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Beatrice Strona; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-891; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 5174,
+      "sha256": "943b110860e3b604cc8525db958d275cc786a634d3ad871a09a393b5cd06d44f",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/09874334-b63d-4812-9250-8272e56fcba1/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-891",
+      "handle": "20.500.11752/OPEN-891",
+      "source_id": "dlt000492",
+      "source_sha256": "884aa4bada045c167a6be90c5351c34d9568190a7f52a7fc61d7f083853b3b4e",
+      "source_bytes": 11758,
+      "uncompressed_sha256": "884aa4bada045c167a6be90c5351c34d9568190a7f52a7fc61d7f083853b3b4e",
+      "uncompressed_bytes": 11758
+    },
+    {
+      "id": "donatus-aelius/excerpta-de-comoedia/digiliblt-open-663/la-tei",
+      "author": "donatus-aelius",
+      "work": "excerpta-de-comoedia",
+      "source": "digiliblt-open-663",
+      "variant": "la-tei",
+      "path": "authors/donatus-aelius/works/excerpta-de-comoedia/digiliblt-open-663/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Donatus, Aelius, Excerpta de comoedia; Aeli Donati quod fertur commentum Terenti, accedunt Eugraphi commentum et Scholia bembina, recensuit P. Wessner, Lipsiae vol. I 1902, 22-31.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Tommaso Brusasca e Beatrice Strona; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-663; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 5944,
+      "sha256": "cabb23b726e183e4f0ec360622b8c055f9ddecd5b79d47bf1b54b270c35d1bb1",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/c4ed579d-d4c6-4cd8-84b1-8b8b44f165fb/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-663",
+      "handle": "20.500.11752/OPEN-663",
+      "source_id": "dlt000150",
+      "source_sha256": "69d2adc03b96aed646774de779945a7530b107cd5e8e0149ca7b6e505bc00ccf",
+      "source_bytes": 14612,
+      "uncompressed_sha256": "69d2adc03b96aed646774de779945a7530b107cd5e8e0149ca7b6e505bc00ccf",
+      "uncompressed_bytes": 14612
+    },
+    {
+      "id": "aelius-donatus/epistula-ad-munatium/digiliblt-open-664/la-tei",
+      "author": "aelius-donatus",
+      "work": "epistula-ad-munatium",
+      "source": "digiliblt-open-664",
+      "variant": "la-tei",
+      "path": "authors/aelius-donatus/works/epistula-ad-munatium/digiliblt-open-664/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Aelius Donatus, Epistula ad Munatium; Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok,Romae 1997, pp. 15-16.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Fabio Stok; Codifica XML: Simona Musso; https://hdl.handle.net/20.500.11752/OPEN-664; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 2087,
+      "sha256": "4c0827cd5a054e411638d87fcad21aefdf3d2ca3a8454a9db37dc4d19624e4df",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/aec10979-ce6c-4876-8df6-2907ffccaaff/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-664",
+      "handle": "20.500.11752/OPEN-664",
+      "source_id": "dlt000151",
+      "source_sha256": "f9e5227942ad701e30b1cde0422d0032f254d507942b250298d2be4fec6fce14",
+      "source_bytes": 4804,
+      "uncompressed_sha256": "f9e5227942ad701e30b1cde0422d0032f254d507942b250298d2be4fec6fce14",
+      "uncompressed_bytes": 4804
+    },
+    {
+      "id": "aelius-donatus/praefatio-comm-in-verg-eclogas/digiliblt-open-665/la-tei",
+      "author": "aelius-donatus",
+      "work": "praefatio-comm-in-verg-eclogas",
+      "source": "digiliblt-open-665",
+      "variant": "la-tei",
+      "path": "authors/aelius-donatus/works/praefatio-comm-in-verg-eclogas/digiliblt-open-665/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Aelius Donatus, Praefatio comm. in Verg. Eclogas; Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok, Romae 1997, pp. 41-56.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Fabio Stok; Codifica XML: Simona Musso; https://hdl.handle.net/20.500.11752/OPEN-665; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 5878,
+      "sha256": "df0f1780c83628a5a2c15e74be485d541cf1736a442afadd88e64a70986a6b51",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/b2c09ef9-5623-44d8-9175-5a68eac70780/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-665",
+      "handle": "20.500.11752/OPEN-665",
+      "source_id": "dlt000153",
+      "source_sha256": "e3293272854e7cf4bc2c0f034d358504eb7bc7c7570ab55d7466d11bc342e740",
+      "source_bytes": 15159,
+      "uncompressed_sha256": "e3293272854e7cf4bc2c0f034d358504eb7bc7c7570ab55d7466d11bc342e740",
+      "uncompressed_bytes": 15159
+    },
+    {
+      "id": "aelius-donatus/vita-vergilii/digiliblt-open-667/la-tei",
+      "author": "aelius-donatus",
+      "work": "vita-vergilii",
+      "source": "digiliblt-open-667",
+      "variant": "la-tei",
+      "path": "authors/aelius-donatus/works/vita-vergilii/digiliblt-open-667/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Aelius Donatus, Vita Vergilii; Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok,Romae 1997, pp. 17-41.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Fabio Stok; Codifica XML: Simona Musso; https://hdl.handle.net/20.500.11752/OPEN-667; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 7207,
+      "sha256": "f44f2cdd66a7cf187a0ead60c95e4ca5a47d45e08339468a95eadce6b83c2cb6",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6e8f2082-e874-4d4a-9ac9-a20a4de9164d/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-667",
+      "handle": "20.500.11752/OPEN-667",
+      "source_id": "dlt000155",
+      "source_sha256": "5a6de48e95af76f1dfbe46a015ccf3063aa28a7253ce9d3c654e96f07185119d",
+      "source_bytes": 17047,
+      "uncompressed_sha256": "5a6de48e95af76f1dfbe46a015ccf3063aa28a7253ce9d3c654e96f07185119d",
+      "uncompressed_bytes": 17047
+    },
+    {
+      "id": "donatus-aelius/ars-maior/digiliblt-open-668/la-tei",
+      "author": "donatus-aelius",
+      "work": "ars-maior",
+      "source": "digiliblt-open-668",
+      "variant": "la-tei",
+      "path": "authors/donatus-aelius/works/ars-maior/digiliblt-open-668/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Donatus, Aelius, Ars maior; L. Holtz, Donat et la tradition de l'enseignement grammatical. Etude et édition critique, Paris 1981, 585-602 (=Keil IV, 367-402).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-668; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 26523,
+      "sha256": "dcc7d6ea0ed9a0074701e93277db3dc40f66c0ab37c2a41cb7f8b8fe9f3a993c",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/de377940-d81e-4038-9fd8-cbf638537436/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-668",
+      "handle": "20.500.11752/OPEN-668",
+      "source_id": "dlt000156",
+      "source_sha256": "a7485a75c5141513939f3ec7674377740d896b5203f04db76a730717c31ef497",
+      "source_bytes": 83989,
+      "uncompressed_sha256": "a7485a75c5141513939f3ec7674377740d896b5203f04db76a730717c31ef497",
+      "uncompressed_bytes": 83989
+    },
+    {
+      "id": "donatus-aelius/ars-minor/digiliblt-open-669/la-tei",
+      "author": "donatus-aelius",
+      "work": "ars-minor",
+      "source": "digiliblt-open-669",
+      "variant": "la-tei",
+      "path": "authors/donatus-aelius/works/ars-minor/digiliblt-open-669/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Donatus, Aelius, Ars minor; L. Holtz, Donat et la tradition de l'enseignement grammatical. Etude et édition critique, Paris 1981, 585-602 (=Keil IV, 355-366).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-669; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 9829,
+      "sha256": "855318711d771975a5ed5a95fb35c7df33341a10a241b9c9049f275dfe487af6",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/bf2621f1-113c-4021-ac0d-95c67376f487/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-669",
+      "handle": "20.500.11752/OPEN-669",
+      "source_id": "dlt000157",
+      "source_sha256": "519de527fb6c337188ffa875894fd4bfb510d515f7b25cda29454cbd1bda4e22",
+      "source_bytes": 37199,
+      "uncompressed_sha256": "519de527fb6c337188ffa875894fd4bfb510d515f7b25cda29454cbd1bda4e22",
+      "uncompressed_bytes": 37199
+    },
+    {
+      "id": "anonymous/servius-centimeter/digiliblt-open-877/la-tei",
+      "author": "anonymous",
+      "work": "servius-centimeter",
+      "source": "digiliblt-open-877",
+      "variant": "la-tei",
+      "path": "authors/anonymous/works/servius-centimeter/digiliblt-open-877/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Anonymous, Servius, Centimeter; Marii Servi Honorati, Centimeter, a cura di M. Elice, Hildesheim 2013 (CGL 9); digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: Piero Colombo - Step srl; Testo: Marinone, GL-CD adeguato su edizione Elice; Adeguamento testo su nuova edizione: Alice Borgna; Controllo marcatura XML-TEI: Alice Borgna; https://hdl.handle.net/20.500.11752/OPEN-877; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 7232,
+      "sha256": "b037ad8e74d7b30d28074c8140cb14b0a310006fb3ff23fbe6f8d107dac084e1",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/4b011fe8-aacc-43f6-8cb2-be430602b737/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-877",
+      "handle": "20.500.11752/OPEN-877",
+      "source_id": "dlt000470",
+      "source_sha256": "cc483734a5c0c65eff029b43c059b666946cc35ea328a610ba3c6655f1f06665",
+      "source_bytes": 27779,
+      "uncompressed_sha256": "cc483734a5c0c65eff029b43c059b666946cc35ea328a610ba3c6655f1f06665",
+      "uncompressed_bytes": 27779
+    },
+    {
+      "id": "seruius/de-finalibus/digiliblt-open-809/la-tei",
+      "author": "seruius",
+      "work": "de-finalibus",
+      "source": "digiliblt-open-809",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/de-finalibus/digiliblt-open-809/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, De finalibus; Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 449-455 (reprografischer Nachdruck der Ausgabe Leipzig 1864).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-809; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 5949,
+      "sha256": "5604dbc79718f8180c1ef06827f6b7fd033755237a22b43c8e8464a4c8f302f4",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/6ebe63fe-aeec-4f73-bd9c-244e62c9d409/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-809",
+      "handle": "20.500.11752/OPEN-809",
+      "source_id": "dlt000599",
+      "source_sha256": "f3eb33b9e43e2b2aad4a39b28ee7886b9d33d145be961c421f149c4ae511f81f",
+      "source_bytes": 15669,
+      "uncompressed_sha256": "f3eb33b9e43e2b2aad4a39b28ee7886b9d33d145be961c421f149c4ae511f81f",
+      "uncompressed_bytes": 15669
+    },
+    {
+      "id": "seruius/de-metris-horatii/digiliblt-open-810/la-tei",
+      "author": "seruius",
+      "work": "de-metris-horatii",
+      "source": "digiliblt-open-810",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/de-metris-horatii/digiliblt-open-810/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, De metris Horatii; Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 468-472 (reprografischer Nachdruck der Ausgabe Leipzig 1864).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-810; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 5638,
+      "sha256": "2fab6f4a64523c5f58db1e2e83f6f0796b5d1d3aeb26d405a6e1fbb63f816cd8",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/de04e27d-f543-4789-ad72-5972ce6cd0a2/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-810",
+      "handle": "20.500.11752/OPEN-810",
+      "source_id": "dlt000600",
+      "source_sha256": "f79c2a0f7a7b29c1ad1e7258f5872972faa83269df5984d10fe804a532ad4287",
+      "source_bytes": 17912,
+      "uncompressed_sha256": "f79c2a0f7a7b29c1ad1e7258f5872972faa83269df5984d10fe804a532ad4287",
+      "uncompressed_bytes": 17912
+    },
+    {
+      "id": "seruius/in-donati-artem-maiorem/digiliblt-open-811/la-tei",
+      "author": "seruius",
+      "work": "in-donati-artem-maiorem",
+      "source": "digiliblt-open-811",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/in-donati-artem-maiorem/digiliblt-open-811/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, In Donati artem maiorem; Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 421-448 (reprografischer Nachdruck der Ausgabe Leipzig 1864).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-811; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 25699,
+      "sha256": "b05968d13fdd80b7a8430a772db5709acd6a4d7643419a1b72190aab9a862257",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/07c69ba8-338a-4b98-8c26-41aca012c77c/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-811",
+      "handle": "20.500.11752/OPEN-811",
+      "source_id": "dlt000601",
+      "source_sha256": "4de04e37199069a9981cee386ef9ad6df83d9b45fef03f2cfe253ebbf790246a",
+      "source_bytes": 77127,
+      "uncompressed_sha256": "4de04e37199069a9981cee386ef9ad6df83d9b45fef03f2cfe253ebbf790246a",
+      "uncompressed_bytes": 77127
+    },
+    {
+      "id": "seruius/in-donati-artem-minorem/digiliblt-open-812/la-tei",
+      "author": "seruius",
+      "work": "in-donati-artem-minorem",
+      "source": "digiliblt-open-812",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/in-donati-artem-minorem/digiliblt-open-812/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, In Donati artem minorem; Grammatici Latini, IV. Probi Donati Seruii qui feruntur de Arte grammatica libri, ex recensione H. Keilii, Notarum Laterculi, ex recensione Th. Mommseni, Hildesheim 1961, 405-420 (reprografischer Nachdruck der Ausgabe Leipzig 1864).; digilibLT, Università del Piemonte Orientale; transcodifica di base da rtf a xml-tei: piero colombo - step srl; Testo: Marinone, GL-CD; Controllo marcatura XML-TEI: Ermanno Malaspina; https://hdl.handle.net/20.500.11752/OPEN-812; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 15276,
+      "sha256": "b6e50a17a0cdbe26b83cb30366472de49e08d3fec222df720cb5857e265985f1",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/44751641-29d4-4884-a63b-503f5023c9e0/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-812",
+      "handle": "20.500.11752/OPEN-812",
+      "source_id": "dlt000602",
+      "source_sha256": "deba13c7850f4c288084d57afdb7a9b486b15e450d5ddb10c5ceebbb3db0dee3",
+      "source_bytes": 45617,
+      "uncompressed_sha256": "deba13c7850f4c288084d57afdb7a9b486b15e450d5ddb10c5ceebbb3db0dee3",
+      "uncompressed_bytes": 45617
+    },
+    {
+      "id": "seruius/commentarius-in-vergilii-aeneidos-libros/digiliblt-open-876/la-tei",
+      "author": "seruius",
+      "work": "commentarius-in-vergilii-aeneidos-libros",
+      "source": "digiliblt-open-876",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/commentarius-in-vergilii-aeneidos-libros/digiliblt-open-876/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, Commentarius in Vergilii Aeneidos libros; Per il Commento ai libri I-V dell'Eneide: Rand, E. K. - Savage, J. J.- Smith, H. T. - Waldrop, G. B.- Elder, J. P. - Peebles, B. M. - Stocker, A. F. (edd.), Servianorum in Vergilii Carmina Commentariorum, editionis Harvardianae vol. II, quod in Aeneidos libros I et II explanationes continet, Lancaster, Penn. 1946; Stocker, A. F. - Travis, A. H. - Waldrop, G. B. - Bruère, R. T. (edd.),Servianorum in Vergilii Carmina Commentariorum, editionis Harvardianae vol. III, quod in Aeneidos libros III-V explanationes continet, Oxford 1965. Per il Commento al libro VI dell'Eneide: Jeunet-Mancy, E. (ed.), Servius, Commentaire sur l'énéide de Virgile, livre VI, Paris 2012. Per il Commento ai libri VII-IX dell'Eneide: Ramires, G. (ed.), Servio, Commento al libro IX dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, Bologna 1996; Ramires, G. (ed.), Servio, Commento al libro VII dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, Bologna 2003; Ramires, G. (ed.), Servio, Commento al libro VIII dell'Eneide di Virgilio. Con le aggiunte del cosiddetto Servio Danielino, in c. d. s. Per il Commento ai libri X-XII dell'Eneide: Thilo, G. (ed.), Servii grammatici qui feruntur in Vergilii carmina commentarii, 3 voll., Leipzig 1878-1887 [rist. Hildesheim 1961]. L'edizione Harvadiana (libri I-V), quella di Jeunet-Mancy (libro VI) e quella di Thilo (libri X-XII) sono state criticamente rivedute da G. Ramires sulla scorta di nuove collazioni di manoscritti e aggiornate alla luce di altri contributi di critica testuale via via pubblicati nel corso degli anni.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Giuseppe Ramires; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-876; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 631382,
+      "sha256": "14f7e15106b2db34a9c0e9bfbf677a89ecaf75db8783805dc67128fee61a542c",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/2644fe87-7366-4e15-9e06-71b0b66f1938/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-876",
+      "handle": "20.500.11752/OPEN-876",
+      "source_id": "dlt000469",
+      "source_sha256": "8f025ff31cc5c3d895fbd395576535240ddf519041c130017987313398f17d4f",
+      "source_bytes": 1911642,
+      "uncompressed_sha256": "8f025ff31cc5c3d895fbd395576535240ddf519041c130017987313398f17d4f",
+      "uncompressed_bytes": 1911642
+    },
+    {
+      "id": "seruius/vita-vergilii/digiliblt-open-940/la-tei",
+      "author": "seruius",
+      "work": "vita-vergilii",
+      "source": "digiliblt-open-940",
+      "variant": "la-tei",
+      "path": "authors/seruius/works/vita-vergilii/digiliblt-open-940/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Seruius, Vita Vergilii; Vitae Vergilianae antiquae, recc. G. Brugnoli et F. Stok, Romae 1997, 143-157.; digilibLT, Università del Piemonte Orientale; Correzione linguistica: Chiara Miglietta; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-940; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 3239,
+      "sha256": "8200332e6110f26ad3fadcb447005c9577ab782914923b5a20eb251e53e92f39",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/d2201e8e-dc2c-4e09-ae0e-04c610f97b13/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-940",
+      "handle": "20.500.11752/OPEN-940",
+      "source_id": "dlt000565",
+      "source_sha256": "a70eb4f18625bac72d236870f09f42bbd0ab633aa5713ab549e6c6c3104fd23f",
+      "source_bytes": 7148,
+      "uncompressed_sha256": "a70eb4f18625bac72d236870f09f42bbd0ab633aa5713ab549e6c6c3104fd23f",
+      "uncompressed_bytes": 7148
+    },
+    {
+      "id": "augustinus-aurelius/de-rhetorica/digiliblt-open-591/la-tei",
+      "author": "augustinus-aurelius",
+      "work": "de-rhetorica",
+      "source": "digiliblt-open-591",
+      "variant": "la-tei",
+      "path": "authors/augustinus-aurelius/works/de-rhetorica/digiliblt-open-591/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT",
+      "credit": "Augustinus, Aurelius, De rhetorica; Rhetores Latini Minores, ex codicibus maximam partem primum adhibitis emendabat Carolus Halm, Lipsiae 1863, 137-151 (Bibliotheca Scriptorum Graecorum et Romanorum Teubneriana); digilibLT, Università del Piemonte Orientale; Correzione linguistica: Beatrice Strona; Codifica XML: Nadia Rosso; https://hdl.handle.net/20.500.11752/OPEN-591; CC BY-NC-SA 3.0 Italia, https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+      "bytes": 13863,
+      "sha256": "d9bc320473152a5f26900d574564255cc8f4fb84eb9a0ca91e65fe0585cb2aef",
+      "quality": "source-proofread-tei",
+      "notes": "Original digilibLT TEI, losslessly gzip-compressed. Provider reports double complete proofreading and excludes modern apparatus, introductions, notes and commentary. Not independently collated; Greek quotations and existing source segmentation preserved. Research-tier only; exact Italian CC BY-NC-SA file-header grant prevails over broader repository metadata.",
+      "source_url": "https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/1139c9a3-05dc-4edf-8f26-065cc6f58f71/content",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.digiliblt-open-591",
+      "handle": "20.500.11752/OPEN-591",
+      "source_id": "dlt000028",
+      "source_sha256": "d5e632f8b4b18c80209a47c38d8c709b8c8dadb5bf4683e72bbbb64c740f0d1d",
+      "source_bytes": 39079,
+      "uncompressed_sha256": "d5e632f8b4b18c80209a47c38d8c709b8c8dadb5bf4683e72bbbb64c740f0d1d",
+      "uncompressed_bytes": 39079
+    }
+  ]
+}

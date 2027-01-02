@@ -1,0 +1,57 @@
+name: Latin OCR inventory and companion release
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Source inventory to run before releasing the four Dux companions
+        type: choice
+        default: catalogue
+        options:
+          - catalogue
+          - dux-1520
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            packages
+            tool
+            docs/benchmarks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dart-lang/setup-dart@v1
+      - run: pip install huggingface_hub==0.36.0
+      - run: dart pub get
+      - run: dart analyze tool/build_latin_readings.dart
+      - run: dart test packages/folio_import/test/latin_reading_test.dart
+      - run: python -m unittest discover -s tool/dux_1520 -p 'test_*.py'
+      - run: python tool/dux_1520/latin_inventory.py --scope "$LATIN_INVENTORY_SCOPE"
+        env:
+          LATIN_INVENTORY_SCOPE: ${{ inputs.scope }}
+      - run: dart run tool/benchmark_dux_reading.dart candidates | grep -v '^MAP '
+        shell: bash
+      - run: dart run tool/build_latin_readings.dart readings candidates
+      - run: python tool/dux_1520/publish_readings.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latin-ocr-audit
+          path: |
+            inventory.json
+            readings/boundaries.json
+            readings/maimonides-dux-1520-*.folio.gz
+            docs/benchmarks/dux-1520-i30-print.tei.xml
+      - if: github.ref == 'refs/heads/main'
+        run: python tool/dux_1520/publish_readings.py --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

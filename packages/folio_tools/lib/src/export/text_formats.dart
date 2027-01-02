@@ -20,9 +20,11 @@ String _plain(List<Pack> texts, List<_Row> rows, List<String> credits) => [
   '',
 ].join('\n');
 
+final _mdUnsafe = RegExp(r'[\\*_`\[\]]');
+
 String _markdown(List<Pack> texts, List<_Row> rows, List<String> credits) {
   final notes = <String>[], out = <String>[];
-  String safe(String s) => s.replaceAllMapped(RegExp(r'[\\*_`\[\]]'), (m) => '\\${m[0]}');
+  String safe(String s) => s.replaceAllMapped(_mdUnsafe, (m) => '\\${m[0]}');
   final info = texts.first.info;
   out.addAll(['---', 'title: ${_yaml(info.title)}']);
   if (info.author != null) out.add('author: ${_yaml(info.author!)}');
@@ -150,11 +152,14 @@ final _yamlUnsafe = RegExp(r'''(^[\s\-?:,\[\]{}#&*!|>'"%@`]|[\s:]$|:\s|\s#|[\n\r
 /// control characters.
 String _yaml(String s) => s.isEmpty || _yamlUnsafe.hasMatch(s) ? jsonEncode(s) : s;
 
+final _csvFormula = RegExp(r'^[=+\-@\t\r]');
+final _csvQuote = RegExp('[",\n;]');
+
 String _csv(List<Pack> texts, List<_Row> rows, Map<String, String> structure) {
   String cell(String s) {
     // A spreadsheet would take these for a formula.
-    final safe = RegExp(r'^[=+\-@\t\r]').hasMatch(s) ? ' $s' : s;
-    return RegExp('[",\n;]').hasMatch(safe) ? '"${safe.replaceAll('"', '""')}"' : safe;
+    final safe = _csvFormula.hasMatch(s) ? ' $s' : s;
+    return _csvQuote.hasMatch(safe) ? '"${safe.replaceAll('"', '""')}"' : safe;
   }
 
   return [

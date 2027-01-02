@@ -1,0 +1,144 @@
+{
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "files": {
+    "AlicesAdventuresInWonderland_EN-FR/AlicesAdventuresInWonderland_sent_align_en-fr.xml": {
+      "bytes": 33493,
+      "sha256": "45d43292d1c0c4f4f721d46afd4c724654bb9f9bca8c47519874df92f4f7e01d",
+      "gitBlob": "54e998174e4418a6693c8d28bbef3229c04e8744"
+    },
+    "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_en.xml": {
+      "bytes": 645779,
+      "sha256": "5055d94603c99269b80b043fd84cc34fbf16e77a43a1cf32490e873fdf0799e1",
+      "gitBlob": "39bc4c607c1f2d0f42b95441f39595dcd3d851b8"
+    },
+    "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_fr.xml": {
+      "bytes": 657506,
+      "sha256": "f397fd5160d17da82f7d2aa5f8ad8c0ad8ea7637a975e29b59d5d8d85a007c5f",
+      "gitBlob": "1771c87b1eedf0355cdc4fe9f6eac3e73de86eae"
+    },
+    "Emma_EN-FR/Emma_sent_align_en-fr.xml": {
+      "bytes": 7320,
+      "sha256": "10305458a98f3ef2d77f4ca24c49a5e733532e3a51f4ffebc76fbccf44e90cf5",
+      "gitBlob": "e0d62cfd0f1832f1d23ef9f296e09733805179ef"
+    },
+    "Emma_EN-FR/cut_Emma_en.xml": {
+      "bytes": 191487,
+      "sha256": "05de815e860990598b6846f4ac72eea61eb2ad42c399ec6a845942057f870e93",
+      "gitBlob": "9efd6f151fdb9b32ed49827ef996e9c6e1404ff6"
+    },
+    "Emma_EN-FR/cut_Emma_fr.xml": {
+      "bytes": 133842,
+      "sha256": "424e629c6e2575c5e2f02894fcf9c5686d1227f5ff2002fe66a95097b2096e01",
+      "gitBlob": "5c5efd16387f16c10221052954fcd0aea095afa5"
+    },
+    "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+      "bytes": 7974,
+      "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+      "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+    },
+    "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+      "bytes": 182094,
+      "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+      "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+    },
+    "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+      "bytes": 185412,
+      "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+      "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+    },
+    "LaFauteDeLAbbeMouret_EN-FR/LaFauteDeLAbbeMouret_sent_align_en-fr.xml": {
+      "bytes": 9805,
+      "sha256": "7ad3c01eedae8723016a59f404116268f9444226413de8bc1bdfbb33d94b08a2",
+      "gitBlob": "ebbee137261f249979244a02da59b0aaea176ea8"
+    },
+    "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_en.xml": {
+      "bytes": 177380,
+      "sha256": "2a5787c64affeacb8152c91e68f6377dcd1c42676f7bb502652729701c11f800",
+      "gitBlob": "5ff176e2a364b8ed65711cc49be46f52a3c6c23d"
+    },
+    "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_fr.xml": {
+      "bytes": 177442,
+      "sha256": "4f69b0629408d0b16bda74bb26abc0af179225f64348469b1e54d79cdf15f20f",
+      "gitBlob": "279de1f27baca2df71489053987e3a069c083d64"
+    },
+    "LesTravailleursDeLaMer_EN-FR/LesTravailleursDeLaMer_sent_align_en-fr.xml": {
+      "bytes": 15922,
+      "sha256": "89fe7b961a093861638d7eb37dd1b1804db7957f7721a1428fea95124a8bc764",
+      "gitBlob": "d42dc9f58725d670fb0a6667a212cf52e0ea809b"
+    },
+    "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_en.xml": {
+      "bytes": 263708,
+      "sha256": "eecce4ec2aaa62fbd89ccbc582ecba46bc8e4f0c205c867d49b7cb5e663cc079",
+      "gitBlob": "46238d75f19aa3ef8517819d102a073b06521d31"
+    },
+    "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_fr.xml": {
+      "bytes": 228505,
+      "sha256": "7e8a63caccafaa478af29a68a9fd186220a166196aeead284a09e531e8cfb262",
+      "gitBlob": "d58c839123bec091c080258518744e34d63e80d9"
+    },
+    "TheLastOfTheMohicans_EN-FR/TheLastOfTheMohicans_sent_align_en-fr.xml": {
+      "bytes": 8752,
+      "sha256": "71014e40c1428bc1feb127b519b85a1dd19afa4830633135510ac074485e8399",
+      "gitBlob": "ad18af783916fdff080a998dc7e97af708b5b168"
+    },
+    "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_en.xml": {
+      "bytes": 262714,
+      "sha256": "23ce686e6862ccb59e9d6a1921f945c8414fd0fb159d8ad441a52848a7ca9256",
+      "gitBlob": "c0123bf2e312fbe6697a56020908a88572c2649c"
+    },
+    "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_fr.xml": {
+      "bytes": 279220,
+      "sha256": "a19628a5a7c00c9f7c6335ac63df05ea454c69259c6c10847cdec7cddb376e45",
+      "gitBlob": "9ef01f8a73d65ad53debb9bfd2d98b3cf9fb9f99"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+      "bytes": 31445,
+      "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+      "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+      "bytes": 489419,
+      "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+      "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+      "bytes": 468837,
+      "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+      "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+    }
+  },
+  "annotationLicence": "CC-BY-SA-4.0 annotations and database rights, Xu and Yvon (2016), TransRead/LIMSI",
+  "freshEditionWitnesses": {
+    "LaFauteDeLAbbeMouret": {
+      "en": {
+        "translator": "Ernest Alfred Vizetelly",
+        "url": "https://www.gutenberg.org/ebooks/14200",
+        "matched": 114,
+        "eligible": 114,
+        "sha256": "79a54da8f6d82148f568b4b7a351a5160b913b4e67c1878336eb7a4ca1ee5ea7"
+      },
+      "fr": {
+        "url": "https://www.gutenberg.org/ebooks/6558",
+        "matched": 113,
+        "eligible": 113,
+        "sha256": "e4786fae3b41ff62b1054234487892aaecaeba43be4b7399241047604d13f379"
+      }
+    },
+    "TheLastOfTheMohicans": {
+      "en": {
+        "url": "https://www.gutenberg.org/ebooks/940",
+        "matched": 98,
+        "eligible": 123,
+        "sha256": "0edf30ebe6709f554bc67af937025535ad11fcea9849e919d835da1ec70d1714"
+      },
+      "fr": {
+        "translator": "Auguste-Jean-Baptiste Defauconpret",
+        "url": "https://www.gutenberg.org/ebooks/16236",
+        "matched": 117,
+        "eligible": 121,
+        "sha256": "09652aa6fc71dafd9d8a0af26c0916b59c9b33d179408d313f1bbd0ddd75f5e8"
+      }
+    }
+  },
+  "witnessMethod": "Match normalized alphanumeric first 128 CES sentences of length at least 20 to complete historic Gutenberg witnesses. Edition-family identity only, not byte-identical transcription."
+}

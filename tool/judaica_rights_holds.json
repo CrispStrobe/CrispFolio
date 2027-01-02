@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "reason": "Exact Sefaria PD label conflicts with a digital Wikisource source citation. The printed work may be PD; digital edition rights are not yet independently reconciled. Hold the affected offers, do not assert infringement or relabel bytes without evidence.",
+  "evidence": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+  "items": [
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-law.ben-ish-hai-laws",
+      "title": "Ben Ish Hai, Laws",
+      "version": "Ben Ish Hai -- Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%91%D7%9F_%D7%90%D7%99%D7%A9_%D7%97%D7%99",
+      "path": "Halakhah/Ben%20Ish%20Hai/Hebrew/Ben%20Ish%20Hai%20--%20Wikisource.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-law.biur-halacha",
+      "title": "Biur Halacha",
+      "version": "Biur Halacha",
+      "source": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8_%D7%94%D7%9C%D7%9B%D7%94",
+      "path": "Halakhah/Shulchan%20Arukh/Commentary/Mishnah%20Berurah/Biur%20Halacha/Hebrew/Biur%20Halacha.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-law.mateh-efrayim",
+      "title": "Mateh Efrayim",
+      "version": "Mateh Efrayim, Warsaw, 1906",
+      "source": "https://he.wikisource.org/wiki/%D7%9E%D7%98%D7%94_%D7%90%D7%A4%D7%A8%D7%99%D7%9D",
+      "path": "Halakhah/Acharonim/Mateh%20Efrayim/Hebrew/Mateh%20Efrayim%2C%20Warsaw%2C%201906.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-law.shev-shmateta",
+      "title": "Shev Shmateta",
+      "version": "Shev Shmatta",
+      "source": "https://he.wikisource.org/wiki/%D7%A9%D7%91_%D7%A9%D7%9E%D7%A2%D7%AA%D7%AA%D7%90",
+      "path": "Halakhah/Acharonim/Shev%20Shmateta/Hebrew/Shev%20Shmatta.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.book-of-tobit",
+      "title": "Book of Tobit",
+      "version": "The Book of Tobit, Hebrew translation, by A. Neubauer, 1878",
+      "source": "https://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8_%D7%98%D7%95%D7%91%D7%99",
+      "path": "Second%20Temple/Apocrypha/Book%20of%20Tobit/Hebrew/The%20Book%20of%20Tobit%2C%20Hebrew%20translation%2C%20by%20A.%20Neubauer%2C%201878.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.commentary-of-ritva-on-pesach-haggadah",
+      "title": "Commentary of Ritva on Pesach Haggadah",
+      "version": "Ritva's Commentary -- Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%94%D7%92%D7%93%D7%94_%D7%A9%D7%9C_%D7%A4%D7%A1%D7%97_%D7%A8%D7%99%D7%98%D7%91%22%D7%90",
+      "path": "Liturgy/Haggadah/Commentary/Commentary%20of%20Ritva%20on%20Pesach%20Haggadah/Hebrew/Ritva%27s%20Commentary%20--%20Wikisource.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.iggeret-hagra",
+      "title": "Iggeret HaGra",
+      "version": "Iggeret HaGra -- Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%92%D7%A8%22%D7%90",
+      "path": "Musar/Acharonim/Iggeret%20HaGra/Hebrew/Iggeret%20HaGra%20--%20Wikisource.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.par-echad-on-pirkei-derabbi-eliezer",
+      "title": "Par Echad on Pirkei DeRabbi Eliezer",
+      "version": "İzmir, 1880",
+      "source": "https://he.wikisource.org/wiki/%D7%A4%D7%A8_%D7%90%D7%97%D7%93",
+      "path": "Midrash/Aggadah/Commentary/Par%20Echad%20on%20Pirkei%20DeRabbi%20Eliezer/Hebrew/%C4%B0zmir%2C%201880.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.sefat-yeter",
+      "title": "Sefat Yeter",
+      "version": "Sefer Sefat Yeter, Warsaw 1895",
+      "source": "https://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8_%D7%A9%D7%A4%D7%AA_%D7%99%D7%AA%D7%A8",
+      "path": "Reference/Grammar/Sefat%20Yeter/Hebrew/Sefer%20Sefat%20Yeter%2C%20Warsaw%201895.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-thought.torat-haolah",
+      "title": "Torat HaOlah",
+      "version": "Torat HaOlah, based on Prague, 1570 and Lemberg, 1858 editions",
+      "source": "https://he.wikisource.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A2%D7%95%D7%9C%D7%94",
+      "path": "Jewish%20Thought/Acharonim/Torat%20HaOlah/Hebrew/Torat%20HaOlah%2C%20based%20on%20Prague%2C%201570%20and%20Lemberg%2C%201858%20editions%20.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-mysticism.beur-hagra-on-sifra-detzniuta",
+      "title": "Beur HaGra on Sifra DeTzniuta",
+      "version": "Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%92%D7%A8%22%D7%90_%D7%A2%D7%9C_%D7%A1%D7%A4%D7%A8%D7%90_%D7%93%D7%A6%D7%A0%D7%99%D7%A2%D7%95%D7%AA%D7%90",
+      "path": "Kabbalah/Zohar/Beur%20HaGra%20on%20Sifra%20DeTzniuta/Hebrew/Wikisource.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-mysticism.noam-elimelekh",
+      "title": "Noam Elimelekh",
+      "version": "Noam Elimelech, Lvov, 1788",
+      "source": "https://he.wikisource.org/wiki/%D7%A0%D7%95%D7%A2%D7%9D_%D7%90%D7%9C%D7%99%D7%9E%D7%9C%D7%9A",
+      "path": "Chasidut/Early%20Works/Noam%20Elimelekh/Hebrew/Noam%20Elimelech%2C%20Lvov%2C%201788.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "direct",
+      "reader_id": "hebrew-mysticism.yahel-ohr-on-zohar",
+      "title": "Yahel Ohr on Zohar",
+      "version": "Vilna 1882",
+      "source": "https://he.wikisource.org/wiki/%D7%99%D7%94%D7%9C_%D7%90%D7%95%D7%A8",
+      "path": "Kabbalah/Zohar/Yahel%20Ohr%20on%20Zohar/Hebrew/Vilna%201882.json",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "otzar-etext-a.sefaria-otz-8d376d26a613",
+      "title": "Beur HaGra on Sifra DeTzniuta",
+      "version": "Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%92%D7%A8%22%D7%90_%D7%A2%D7%9C_%D7%A1%D7%A4%D7%A8%D7%90_%D7%93%D7%A6%D7%A0%D7%99%D7%A2%D7%95%D7%AA%D7%90",
+      "path": "authors/vilna-gaon/works/beur-hagra-on-sifra-detzniuta/sefaria-otz-8d376d26a613/he-json.json",
+      "sha256": "63bf459672b0b71cfc5a6119e270063ec453bb034e0deb8433b487909631c301",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "otzar-etext-a.sefaria-otz-3b7159a864df",
+      "title": "Eight Chapters",
+      "version": "The Eight Chapters of Maimonides on Ethics, by Joseph I Gorfinkle",
+      "source": "https://en.wikisource.org/wiki/Eight_chapters_of_Maimonides_on_Ethics",
+      "path": "authors/moses-maimonides/works/eight-chapters/sefaria-otz-3b7159a864df/en-json.json",
+      "sha256": "66fa6645228defd2d9699b8b63a4c3314fa10e68cd22fc09b5ee40d16468b374",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "otzar-etext-a.sefaria-otz-56164afe504c",
+      "title": "Sefat Yeter",
+      "version": "Sefer Sefat Yeter, Warsaw 1895",
+      "source": "https://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8_%D7%A9%D7%A4%D7%AA_%D7%99%D7%AA%D7%A8",
+      "path": "authors/abraham-ibn-ezra/works/sefat-yeter/sefaria-otz-56164afe504c/he-json.json",
+      "sha256": "354b10b6dfefa8b9eea405e093f1b53b5631cfc559318f5a04b5efe3c8083ed8",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "judaica-etext-a.sefaria-tc-2414c60c53df-he",
+      "title": "Noam Elimelekh",
+      "version": "Noam Elimelech, Lvov, 1788",
+      "source": "https://he.wikisource.org/wiki/%D7%A0%D7%95%D7%A2%D7%9D_%D7%90%D7%9C%D7%99%D7%9E%D7%9C%D7%9A",
+      "path": "authors/elimelech-of-lizhensk/works/noam-elimelekh/sefaria-tc-2414c60c53df/he-json.json",
+      "sha256": "6c35e16e630f037d8d0df4e6fb3ba00bd384d532a5b2de2afcc3327241971764",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "judaica-etext-a.sefaria-tc-e3982953e6b9-he",
+      "title": "Ben Ish Hai",
+      "version": "Ben Ish Hai -- Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%91%D7%9F_%D7%90%D7%99%D7%A9_%D7%97%D7%99",
+      "path": "authors/yosef-hayyim/works/ben-ish-hai/sefaria-tc-e3982953e6b9/he-json.json",
+      "sha256": "2e46b2fb6b732c00987cb2b9dafd0d8130418fd6015b105a1839fbe0451eb4fe",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "judaica-etext-a.sefaria-tc-3bc6232e907e-he",
+      "title": "Torat HaOlah",
+      "version": "Torat HaOlah, based on Prague, 1570 and Lemberg, 1858 editions ",
+      "source": "https://he.wikisource.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A2%D7%95%D7%9C%D7%94",
+      "path": "authors/moses-isserles/works/torat-haolah/sefaria-tc-3bc6232e907e/he-json.json",
+      "sha256": "d9a530bbf4d61b7aa630fc112a7b49af428c25498485084abb83c12a83882a7b",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "sefaria-classics.eight-chapters",
+      "title": "Eight Chapters",
+      "version": "Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A4%D7%A8%D7%A7%D7%99%D7%9D_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+      "path": "authors/moses-maimonides/works/eight-chapters/sefaria-wikisource/he-json.json",
+      "sha256": "1e648d203d6ea26be7998cb027ba1c23535f882372dab16060763ef8800455da",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold",
+      "legacy_catalog_source": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Eight%20Chapters/Hebrew/Wikisource.json",
+      "legacy_credit": "Moses Maimonides, Eight Chapters, Wikisource; via Sefaria, public domain, https://www.sefaria.org",
+      "provenance_evidence": "https://www.sefaria.org/api/texts/versions/Eight_Chapters",
+      "additional_source": "https://he.wikisource.org/w/index.php?oldid=1356684",
+      "review": "Exact live Hebrew Wikisource version has Sefaria PD label. Direct historical revision attributes the digital text and notes to Daat, not independently cleared. Existing Gorfinkle Hebrew witness remains separate."
+    }
+  ]
+}

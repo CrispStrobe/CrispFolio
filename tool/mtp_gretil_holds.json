@@ -1,0 +1,126 @@
+{
+  "status": "held",
+  "digital_licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "condition": "Noncommercial, attribution and share-alike. No reader offers or upload. Check distribution scope and edition rights.",
+  "records": [
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-buddhacarita-alt.xml",
+      "reason": "Johnston 1935, part I. Check Buddhist Canon credit and missing verses.",
+      "bytes": 197905,
+      "sha256": "dcd8b7b6d51c979da85ff6daa427643c11cd598d3e443dd77ac7a002c207ebef",
+      "verse_groups": 1016
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-buddhacarita.xml",
+      "reason": "Edition unidentified. Two representation layers need separation.",
+      "bytes": 709870,
+      "sha256": "3586105c3e17716d7b955300b37261437067df889dd863942679b6236250263e",
+      "verse_groups": 2040
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-gurupaJcAzikA.xml",
+      "reason": "Unidentified edition. Check Buddhist Canon grant and attribution.",
+      "bytes": 17410,
+      "sha256": "b5b0091760fd68b75a01c8ef599dc0278db1d44464772ede929eb4c83fa6fa27",
+      "verse_groups": 50
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-saundarAnanda-edmatsunami.xml",
+      "reason": "Matsunami 1980. Review print contribution.",
+      "bytes": 205288,
+      "sha256": "1a96c8bd90e745d8362955074b4823885cbf6f94897027faa5fa7b6910a49788",
+      "verse_groups": 1055
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-saundarAnanda.xml",
+      "reason": "Input project marks source unknown.",
+      "bytes": 204712,
+      "sha256": "9eb9ebc41c6c4a0d05175901343579c602b3159fc51ab5f3dae0c3b307bbd4d8",
+      "verse_groups": 1062
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_azvaghoSa-vajrasUcI.xml",
+      "reason": "Dvivedi 1985. Review print contribution and attribution.",
+      "bytes": 18385,
+      "sha256": "ccd072bd1c4be1f77a9e3f503db287979dedb7adac341fe09cb4f7e06f2e8dbc",
+      "verse_groups": 52
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhartRhari-vAkyapadIya.xml",
+      "reason": "No base edition in bibliography. Check divisions and pada markers.",
+      "bytes": 572114,
+      "sha256": "19ba3f0c126909878bafa0fb4e4a6c7f77e0bef6545f4365dfdc1489eda91e29",
+      "verse_groups": 1997
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhatRhari-zatakatraya.xml",
+      "reason": "Legacy header lists 1990 and 1988 imprints. Check interpolations, numbering and collation.",
+      "bytes": 99063,
+      "sha256": "89ff3c82e1f59598c1b14ddafca81a224d1275d8b4c5a5fea4edb36a48d89d1f",
+      "verse_groups": 323
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-RtusaMhAra.xml",
+      "reason": "1980 edition. Review print contribution.",
+      "bytes": 63414,
+      "sha256": "283d08f28e5ec5ceb18d0915deac350c10374dba886274a808cf191d7431cd03",
+      "verse_groups": 158
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-abhijJAnazakuntala.xml",
+      "reason": "Kale 1898 and 1961. Unproofread with extensive notes.",
+      "bytes": 395940,
+      "sha256": "07d25210278485808e4f4b58d194332b96b78393d6111852d5644115eee8addb",
+      "verse_groups": 392
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-kumArasaMbhava.xml",
+      "reason": "No base edition in bibliography. Check eight-canto scope.",
+      "bytes": 196175,
+      "sha256": "1bb08957979e9b8c082e6935579a0d2c24a580d8729f04a57ff323cbeccec75c",
+      "verse_groups": 613
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-meghadUta-acc-vallabhadeva.xml",
+      "reason": "Hultzsch 1911. Check 111 verse groups against the Vallabhadeva reading.",
+      "bytes": 54117,
+      "sha256": "4e2e5667ff9aeb688b369540d15d3212787030c37177f17b3d4c537a667a5a07",
+      "verse_groups": 111
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-meghadUta-edkale.xml",
+      "reason": "Kale without imprint date. Check verse and paragraph pairing.",
+      "bytes": 45042,
+      "sha256": "cb35d88352a131de4945eedef6b3833b83120298f51dfefb7ce852235a0473a5",
+      "verse_groups": 122
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-meghadUta.xml",
+      "reason": "De, revised by Raghavan 1970. Review print contribution.",
+      "bytes": 53955,
+      "sha256": "64812f961fa4b1558379d59ca17d34831b024c3e37169b0076e8f668c466747a",
+      "verse_groups": 111
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-raghuvaMza-kashm1-6.xml",
+      "reason": "Partial, cantos 1–6. Modern critical edition.",
+      "bytes": 99136,
+      "sha256": "da22f81073c4be79913691e2836d74dbc7727f3440573749f6f94a72f5860880",
+      "verse_groups": 492
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-raghuvaMza.xml",
+      "reason": "Scharpé 1964. Review notes and supplied content.",
+      "bytes": 612044,
+      "sha256": "80bbad8f28dc098704b18327dc4f9449ce6dcc19f041ed1d9fa3bf16457f2c56",
+      "verse_groups": 1637
+    },
+    {
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kAlidAsa-zyAmalAdaNDaka.xml",
+      "reason": "Kavyamala 1886 and 1929. Review mixed prose and verse layout.",
+      "bytes": 15796,
+      "sha256": "5e6914c707986fa0bd4cfce81895da37ea64e00a993350fd944f141954bbb99a",
+      "verse_groups": 8
+    }
+  ]
+}

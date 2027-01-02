@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Independent immutable HF readback verifier and fail-closed Reformed library reader index.
 
-No release pin means no work offers are generated. Only verify_remote() creates or
-updates tool/reformed_library_revision.json after verifying every TEI payload,
-catalog record, manifest entry, and audit receipt at the committed HF revision.
+Supports multiple immutable release manifests (Wave 1: tool/reformed_library_release.json,
+Wave 2: tool/reformed_library_wave2_release.json, etc.). No release pin in
+tool/reformed_library_revision.json means that release emits zero work offers.
+Only verify_remote() creates or updates tool/reformed_library_revision.json after
+verifying every TEI payload, catalog record, manifest entry, and audit receipt at the
+committed HF revision.
 """
 from __future__ import annotations
 
@@ -24,11 +27,30 @@ HF_BASE = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
 REV = re.compile(r'[a-f0-9]{40}\Z')
 SHA = re.compile(r'[a-f0-9]{64}\Z')
 
+RELEASE_FILES = (
+    'reformed_library_release.json',
+    'reformed_library_wave2_release.json',
+    'reformed_library_wave3_release.json',
+    'reformed_library_wave4_release.json',
+)
+
 KIND_GROUP = {
     'rbo-pdf': 'Reformed Books Online exclusives',
     'eebo-tcp': 'Early Modern Reformed & Puritan (EEBO-TCP)',
+    'evans-tcp': 'Colonial American & 18th-Century Reformed (Evans-TCP)',
+    'ecco-tcp': '18th-Century Reformed & Dissenting (ECCO-TCP)',
     'biblia-americana': 'Cotton Mather · Biblia Americana',
 }
+
+
+def releases(root: Path = ROOT) -> list[tuple[Path, bytes, str]]:
+    out: list[tuple[Path, bytes, str]] = []
+    for name in RELEASE_FILES:
+        path = root / name
+        if path.is_file():
+            raw = path.read_bytes()
+            out.append((path, raw, sha256_bytes(raw)))
+    return out
 
 
 def pins(root: Path = ROOT) -> dict[str, str]:
@@ -51,7 +73,10 @@ def pins(root: Path = ROOT) -> dict[str, str]:
 def verify(raw_registry: bytes, read) -> int:
     reg = json.loads(raw_registry)
     h = sha256_bytes(raw_registry)
-    if read(f'audit/reformed-library-{h}.json') != raw_registry:
+    audit_prefix = reg.get('audit_prefix') or 'reformed-library'
+    if not re.fullmatch(r'[a-z0-9-]+', audit_prefix):
+        raise ValueError('invalid audit_prefix')
+    if read(f'audit/{audit_prefix}-{h}.json') != raw_registry:
         raise ValueError('Reformed library release audit differs')
     indexes = {}
     for table in ('authors', 'works', 'sources', 'variants', 'manifest'):
@@ -97,46 +122,48 @@ def rows(collection: str, root: Path = ROOT):
     if collection not in ('reformed-library-a', 'reformed-library-b'):
         raise ValueError('unknown collection: ' + collection)
     p = pins(root)
-    reg_path = root / REGISTRY.name
-    if not reg_path.is_file():
-        return
-    raw = reg_path.read_bytes()
-    h = sha256_bytes(raw)
-    if set(p) - {h}:
+    rels = releases(root)
+    known = {h for _, _, h in rels}
+    if set(p) - known:
         raise ValueError('Reformed library pin has no matching reviewed registry')
-    rev = p.get(h)
-    if rev is None:
-        return
-    reg = json.loads(raw)
-    for row in reg['works']:
-        rec = catalog_record(row)
-        v = rec['variants']
-        s = rec['sources']
-        if s['collection'] != collection:
+    seen_ids: set[str] = set()
+    for _, raw, h in rels:
+        rev = p.get(h)
+        if rev is None:
             continue
-        if collection == 'reformed-library-a' and tier(v['licence']) != 'A':
-            raise ValueError('non-Tier A work in Tier A collection: ' + row['slug'])
-        if collection == 'reformed-library-b' and tier(v['licence']) != 'B':
-            raise ValueError('non-Tier B work in Tier B collection: ' + row['slug'])
-        work_id = f"{collection}.{row['slug']}"
-        cells = [
-            work_id,
-            v['language'],
-            max(1, round(v['bytes'] / 1000)),
-            row['author'],
-            row['title'],
-            row['edition'],
-            '|'.join((v['path'], rev, v['sha256'])),
-            v['licence'],
-            v['credit'],
-            'plain',
-            '',
-            '',
-            KIND_GROUP.get(row['source_kind'], 'Reformed library'),
-            f"{s['notes']} {v['sections']} sections, {v['words']:,} words.",
-            row['source_page'],
-        ]
-        yield clean_cells(cells)
+        reg = json.loads(raw)
+        for row in reg['works']:
+            rec = catalog_record(row)
+            v = rec['variants']
+            s = rec['sources']
+            if s['collection'] != collection:
+                continue
+            if collection == 'reformed-library-a' and tier(v['licence']) != 'A':
+                raise ValueError('non-Tier A work in Tier A collection: ' + row['slug'])
+            if collection == 'reformed-library-b' and tier(v['licence']) != 'B':
+                raise ValueError('non-Tier B work in Tier B collection: ' + row['slug'])
+            work_id = f"{collection}.{row['slug']}"
+            if work_id in seen_ids:
+                raise ValueError('duplicate Reformed library work id across releases: ' + work_id)
+            seen_ids.add(work_id)
+            cells = [
+                work_id,
+                v['language'],
+                max(1, round(v['bytes'] / 1000)),
+                row['author'],
+                row['title'],
+                row['edition'],
+                '|'.join((v['path'], rev, v['sha256'])),
+                v['licence'],
+                v['credit'],
+                'plain',
+                '',
+                '',
+                KIND_GROUP.get(row['source_kind'], 'Reformed library'),
+                f"{s['notes']} {v['sections']} sections, {v['words']:,} words.",
+                row['source_page'],
+            ]
+            yield clean_cells(cells)
 
 
 def verify_remote(registry: Path, rev: str, root: Path = ROOT) -> None:
@@ -144,6 +171,9 @@ def verify_remote(registry: Path, rev: str, root: Path = ROOT) -> None:
         raise ValueError('an immutable 40-hex HF commit revision is required')
     raw = registry.read_bytes()
     h = sha256_bytes(raw)
+    known = {rh for _, _, rh in releases(root)}
+    if h not in known:
+        raise ValueError('unknown reviewed Reformed library release: ' + str(registry))
 
     def read_at(path: str) -> bytes:
         url = f'{HF_BASE}{rev}/{path}'

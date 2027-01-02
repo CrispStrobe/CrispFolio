@@ -1,0 +1,122 @@
+{
+  "scope": "Native CrispFolio review CLI development replay on the existing Bamberg panel",
+  "receipt": {
+    "backend": "crispembed",
+    "device": "cpu",
+    "threshold": 0.0016470615519210696,
+    "pins": {
+      "expander": {
+        "repo": "cstr/byt5-salamanca-abbr-GGUF",
+        "revision": "bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573",
+        "precision": "Q8_0",
+        "sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3",
+        "executable_sha256": "3c54639f72c3bd6a948d43ad08f9c0bf003efd4aff0648dd15cedf455b7abe0e"
+      },
+      "boundary": {
+        "repo": "cstr/canine-salamanca-boundary-GGUF",
+        "revision": "a621f799ee21871350a775666eac6e54e84235ae",
+        "precision": "Q8_0",
+        "sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540",
+        "executable_sha256": "6e080abe4e953a50eef768020203d1772e34591aa49a3c8da2a233ade48870ec"
+      }
+    },
+    "canine": {
+      "batch_size": 2,
+      "padding": "compact"
+    },
+    "panel_sha256": "e1ee053454d9d1f38d5733bc1abfb35dc50b572e4c1bedc0da5429e194f38943"
+  },
+  "crispembed": "5d9d4f5c0ad897ccfd4951edeebb087ad6f890f7",
+  "crispfolio": "6bda24ed011f0bf259b294f3595d8ab52834acae",
+  "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "ggml_native": false,
+  "full_job_seconds": 149.54040147799992,
+  "expansions": {
+    "counts": {
+      "exact": 25,
+      "span_reference_characters": 174,
+      "span_edits": 3,
+      "ordinary_tokens": 258,
+      "line_reference_characters": 1769,
+      "line_edits": 4,
+      "lines": 21,
+      "incorrect": 2,
+      "ordinary_tokens_changed": 1,
+      "lines_with_outside_edits": 1
+    },
+    "cer": {
+      "span": 0.017241379310344827,
+      "line": 0.0022611644997173543
+    }
+  },
+  "boundaries": {
+    "canine": {
+      "all": {
+        "tp": 28,
+        "fp": 2,
+        "fn": 0,
+        "tn": 17
+      },
+      "unmarked": {
+        "tp": 13,
+        "fp": 2,
+        "fn": 0,
+        "tn": 17
+      }
+    },
+    "printed_mark": {
+      "all": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 13,
+        "tn": 19
+      },
+      "unmarked": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "tn": 19
+      }
+    },
+    "printed_mark_or_canine": {
+      "all": {
+        "tp": 28,
+        "fp": 2,
+        "fn": 0,
+        "tn": 17
+      },
+      "unmarked": {
+        "tp": 13,
+        "fp": 2,
+        "fn": 0,
+        "tn": 17
+      }
+    }
+  },
+  "boundary_prediction_files_byte_exact": 6,
+  "boundary_cli_seconds": {
+    "fixed": {
+      "runs": [
+        19.79319966900016,
+        18.738268970000036,
+        18.540923973999952
+      ],
+      "median": 18.738268970000036
+    },
+    "compact": {
+      "runs": [
+        15.683339260000139,
+        14.921836985000027,
+        14.69438672199999
+      ],
+      "median": 14.921836985000027
+    }
+  },
+  "rows_differing_from_prior_expansion_scores": [],
+  "boundary_score_counts_match_prior_reference": true,
+  "canine_false_joins": [
+    "bamberg214-30-31",
+    "bamberg214-39-40"
+  ]
+}

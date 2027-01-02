@@ -108,6 +108,11 @@ void main() {
       expect(HtrRecognizerKind.lector2b.isFullPageVlm, isTrue);
       expect(HtrRecognizerKind.qwen2vl.isFullPageVlm, isTrue);
       expect(HtrRecognizerKind.tesseract.isFullPageVlm, isFalse);
+      expect(
+        detectHtrRecognizerKind(_ggufHeader({'general.architecture': 'greek_compact'})),
+        HtrRecognizerKind.greekCompact,
+      );
+      expect(HtrRecognizerKind.greekCompact.isFullPageVlm, isFalse);
       expect(HtrRecognizerKind.ppocrv6.isFullPageVlm, isFalse);
     },
   );

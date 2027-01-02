@@ -1,15 +1,16 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show quranMorphologyEdition;
+import 'package:folio_import/folio_import.dart' show quranLocalPresets, quranMorphologyEdition;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/scan_inputs.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart';
+import 'batch_ocr_page.dart' deferred as batch_ocr_page;
 import 'reader_page.dart';
 
 Map<String, String> get _languages => {
@@ -42,9 +43,16 @@ class ImportSnapshot implements Library {
 
 /// Turns files of the user into texts on the shelf.
 class ImportPage extends StatefulWidget {
-  const ImportPage({super.key, this.format = 'auto', this.ayah, this.parallel});
+  const ImportPage({
+    super.key,
+    this.format = 'auto',
+    this.ayah,
+    this.parallel,
+    this.initialFiles = const [],
+  });
   final String format;
   final String? ayah, parallel;
+  final List<UserFile> initialFiles;
 
   @override
   State<ImportPage> createState() => _ImportPageState();
@@ -55,7 +63,7 @@ class _ImportPageState extends State<ImportPage> {
   final _title = TextEditingController(),
       _author = TextEditingController(),
       _credit = TextEditingController();
-  List<UserFile> _files = const [];
+  late List<UserFile> _files = widget.initialFiles;
   Map<String, Map<String, String>>? _manifest;
   String? _error, _entities, _codes, _footnotes;
   late String _format = widget.format;
@@ -91,10 +99,10 @@ class _ImportPageState extends State<ImportPage> {
     final picked = await openFiles();
     if (picked.isEmpty || !mounted) return;
     if (widget.format == 'auto' && picked.every((f) => isScanFile(f.name))) {
-      await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => BatchOcrPage(initialFiles: picked, language: _language),
-        ),
+      await pushDeferredPage<void>(
+        context,
+        load: batch_ocr_page.loadLibrary,
+        builder: (_) => batch_ocr_page.BatchOcrPage(initialFiles: picked, language: _language),
       );
       return;
     }
@@ -103,7 +111,6 @@ class _ImportPageState extends State<ImportPage> {
     if (!mounted) return;
     setState(() {
       _files = files;
-      _format = widget.format;
       _findSigns();
       if (files.isEmpty) _error = tr('There are no files in it');
     });
@@ -307,12 +314,38 @@ class _ImportPageState extends State<ImportPage> {
           ),
           const SelectableText('https://corpus.quran.com/download/'),
         ] else
-          Text(
-            tr(
-              'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
-              'tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its '
-              'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
-            ),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(tr('File formats')),
+            subtitle: const Text('Dictan (.fdb) · DictUnifier (Body.data, ZIP) · StarDict · TEI'),
+            children: [
+              Text(
+                tr(
+                  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
+                  'tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its '
+                  'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tr('Quranic local-import presets'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (final preset in quranLocalPresets)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(trMessage(preset.title)),
+                  subtitle: Text('${preset.licenceId} · ${preset.sourceUrl}'),
+                  trailing: TextButton(
+                    onPressed: () => setState(() {
+                      _format = preset.format;
+                      _findSigns();
+                    }),
+                    child: Text(preset.format),
+                  ),
+                ),
+            ],
           ),
         gap,
         Align(
@@ -331,9 +364,13 @@ class _ImportPageState extends State<ImportPage> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
+              onPressed: () async {
+                await pushDeferredPage<void>(
+                  context,
+                  load: batch_ocr_page.loadLibrary,
+                  builder: (_) => batch_ocr_page.BatchOcrPage(),
+                );
+              },
               icon: const Icon(Icons.document_scanner_outlined),
               label: Text(tr('Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP')),
             ),
@@ -348,10 +385,11 @@ class _ImportPageState extends State<ImportPage> {
                   if (isScanFile(f.name))
                     XFile.fromData(f.bytes, name: f.name.split('/').last, path: f.name),
               ];
-              await Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => BatchOcrPage(initialFiles: scans, language: _language),
-                ),
+              await pushDeferredPage<void>(
+                context,
+                load: batch_ocr_page.loadLibrary,
+                builder: (_) =>
+                    batch_ocr_page.BatchOcrPage(initialFiles: scans, language: _language),
               );
             },
           ),

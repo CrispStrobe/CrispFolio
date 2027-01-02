@@ -160,11 +160,11 @@ def records(r):
                             notes=r["scope"],source_url=r["source_url"],pointing=r["pointing"],tier=r["tier"],
                             nonempty_segments=r["nonempty_segments"],empty_segments=r["empty_segments"])}
 
-def merge(tables,manifest,rows):
+def merge(tables,manifest,rows,*,record_builder=records):
     by_sha={v.get("sha256"):k for k,v in tables["variants"].items()}
     by_path={v.get("path"):k for k,v in tables["variants"].items()}
     for row in rows:
-        rec=records(row);key=rec["variants"]["id"]
+        rec=record_builder(row);key=rec["variants"]["id"]
         for found in (by_sha.get(row["sha256"]),by_path.get(row["path"])):
             if found is not None and found!=key:
                 raise ValueError("duplicate exact source payload already exists: "+found)
@@ -178,13 +178,13 @@ def merge(tables,manifest,rows):
         if key in manifest and manifest[key]!=nested:raise ValueError("manifest collision "+key)
         manifest[key]=nested;by_sha[row["sha256"]]=key;by_path[row["path"]]=key
 
-def publish(registry,out):
+def publish(registry,out,*,registry_path=REGISTRY,merge_rows=merge):
     from huggingface_hub import HfApi,CommitOperationAdd,hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
     token=os.environ.get("HF_TOKEN")
     if not token:raise RuntimeError("HF_TOKEN missing")
     api=HfApi(token=token)
-    audit=REGISTRY.read_bytes()
+    audit=registry_path.read_bytes()
     audit_path="audit/judaica_witnesses_"+digest(audit)+".json"
     assets=registry["works"]+registry["attachments"]
     def remote(path,rev):
@@ -194,7 +194,7 @@ def publish(registry,out):
         files=set(api.list_repo_files(REPO,repo_type="dataset",revision=rev))
         tables={t:load_jsonl(remote(f"catalog/{t}.jsonl",rev)) for t in TABLES}
         manifest=load_jsonl(remote("manifest.jsonl",rev))
-        merge(tables,manifest,registry["works"])
+        merge_rows(tables,manifest,registry["works"])
         catalogs={f"catalog/{t}.jsonl":tables[t] for t in TABLES}
         catalogs["manifest.jsonl"]=manifest
         ops=[]
@@ -209,7 +209,7 @@ def publish(registry,out):
         for path,table in catalogs.items():add(path,jsonl(table),mutable=True)
         try:
             if ops:rev=api.create_commit(repo_id=REPO,repo_type="dataset",revision="main",parent_commit=rev,
-                                         operations=ops,commit_message="Independent Kaufmann and Judaica witnesses").oid
+                                         operations=ops,commit_message="Independent Judaica witnesses: "+registry_path.stem).oid
             break
         except HfHubHTTPError as err:
             if attempt==2 or err.response.status_code not in (409,412):raise

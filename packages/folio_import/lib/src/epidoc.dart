@@ -52,10 +52,11 @@ String papyrusHeading(String source, String? description) => _told([
   _first(description ?? source, r'<origDate\b[^>]*>(.*?)</origDate>'),
 ]);
 
-/// What an inscription of I.Sicily is and when it was written.
+/// What an inscription of I.Sicily or Aphrodisias is and when it was written.
 String inscriptionHeading(String source) => _told([
   _first(source, r'<title>(.*?)</title>'),
-  _first(source, r'<origDate\b[^>]*>(.*?)</origDate>'),
+  _first(source, r'<origDate\b[^>]*>(.*?)</origDate>') ??
+      _first(source, r'<div[^>]*type="description"[^>]*n="date"[^>]*>.*?<date\b[^>]*>(.*?)</date>'),
 ]);
 
 /// Puts papyri into the order of their numbers, which may have letters.

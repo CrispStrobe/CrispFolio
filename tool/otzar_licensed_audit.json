@@ -1,0 +1,3947 @@
+{
+  "schema": 1,
+  "selected": 186,
+  "reviewed": 186,
+  "decisions": [
+    {
+      "title": "Abarbanel on Amos",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Amos/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "35717b5309e0cc2c18f43d0bbdfdf7fa7656250dc1cbef98b5c43a2446d04aa9",
+      "translation_metrics": {
+        "english_words": 8930,
+        "nonempty": 47,
+        "empty": 6,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Abarbanel on Ezekiel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Ezekiel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4da1b16db0192586b17b13a2ad587aca04322166f18e85cd8584cebdc389c5b2",
+      "translation_metrics": {
+        "english_words": 3744,
+        "nonempty": 31,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Abarbanel on Hosea",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Hosea/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Abarbanel on I Kings",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20I%20Kings/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "fdd0fd8997471c6e5c00756dfd5875892da7317df2dfe45d50cf51bae573a42b",
+      "translation_metrics": {
+        "english_words": 2614,
+        "nonempty": 23,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on I Samuel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20I%20Samuel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Abarbanel on II Kings",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20II%20Kings/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Abarbanel on II Samuel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20II%20Samuel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Abarbanel on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Isaiah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "055d95734c66d0b12832ebf884a87b77f1358d07d2d7436ce36c125aee8183c4",
+      "translation_metrics": {
+        "english_words": 1728,
+        "nonempty": 13,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on Jeremiah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Jeremiah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "12ff8c2e7af3e2fd666333c13546637bfa76b4bdd1521ebf6fc5b17ed72c2813",
+      "translation_metrics": {
+        "english_words": 4414,
+        "nonempty": 31,
+        "empty": 0,
+        "suspect_segments": 1
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on Joel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Joel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "ffb9719b65959217512d132769541944bbf079747b9dda226b0ff3afc011d3c0",
+      "translation_metrics": {
+        "english_words": 5825,
+        "nonempty": 24,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on Jonah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Jonah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0e781f3603e99f3a5db6391b44ce6a91c210ce739dd2be63d12950365316a792",
+      "translation_metrics": {
+        "english_words": 6811,
+        "nonempty": 42,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Abarbanel on Joshua",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Joshua/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "296dafbffdf071e922fcb9887c77bb5d1edc9fee851a146806690678467a6683",
+      "translation_metrics": {
+        "english_words": 7042,
+        "nonempty": 18,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on Judges",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Judges/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Abarbanel on Obadiah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Obadiah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "422519aa3ef190d9e62f98dfde2700555bb925f91ee070db898a772218e3c615",
+      "translation_metrics": {
+        "english_words": 2499,
+        "nonempty": 13,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Abarbanel on Zechariah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Prophets/Abarbanel%20on%20Zechariah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cbabe50264ed7139bdfc9034288b0024b8955196e3306ccca733ba61a7f4d958",
+      "translation_metrics": {
+        "english_words": 5736,
+        "nonempty": 25,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Agra DeKala",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Agra%20DeKala/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "tzvi-elimelekh-shapira-of-dinov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "ade4c8efb6b056043f260756930a1f0a28f7c8982f3ad6f4d557bf60dc998cbe",
+      "translation_metrics": {
+        "english_words": 1331,
+        "nonempty": 5,
+        "empty": 101,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Ahavat Chesed",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Acharonim/Ahavat%20Chesed/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Asarah Perakim LeRamchal",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Asarah%20Perakim%20LeRamchal/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2284590016cfc17a0a6be4cf6e52e5f54988182289238f8342f30eb0ab0a46b2",
+      "translation_metrics": {
+        "english_words": 3273,
+        "nonempty": 37,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Avodat%20HaKodesh%20%28Ibn%20Gabbai%29/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "d900f3cc2f5801fbbfe386841f5af089c7194ea881a37a68011b8ec68e1899e7",
+      "translation_metrics": {
+        "english_words": 1099,
+        "nonempty": 5,
+        "empty": 17,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Be'er HaGolah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Be%27er%20HaGolah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "a446d62d0a02d7f33c62b182dae5a520ce4ade72c8901cbb7ad00a0365f8d546",
+      "translation_metrics": {
+        "english_words": 1149,
+        "nonempty": 5,
+        "empty": 5,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Be'er Mayim Chaim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Be%27er%20Mayim%20Chaim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "chaim-tyrer-of-tchernovitz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "af6e0c65d501b875cdd108d4671691093ed15bcd78c6086384488d04d867660e",
+      "translation_metrics": {
+        "english_words": 9877,
+        "nonempty": 27,
+        "empty": 42,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Beit Yaakov on Torah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Izhbitz/Beit%20Yaakov%20on%20Torah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "yaakov-leiner-of-izhbitz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Ben Porat Yosef",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Ben%20Porat%20Yosef/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "jacob-joseph-of-polonne"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "74d5a63844b135b4c8459956ff8dbd228b32478a1fc33d9b06b90f745ea485f0",
+      "translation_metrics": {
+        "english_words": 1289,
+        "nonempty": 8,
+        "empty": 299,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Ben Porat Yosef",
+      "version": "Eichen edition. Jerusalem, 2011",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Ben%20Porat%20Yosef/Hebrew/Eichen%20edition.%20Jerusalem%2C%202011.json",
+      "author_topics": [
+        "jacob-joseph-of-polonne"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Eichen edition. Jerusalem, 2011",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH003027502/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "89017c9cb583965b6884bc9d20fd6fdb8cf6837549af879919408998f5d06b36"
+    },
+    {
+      "title": "Beur HaGra on Sifra DeTzniuta",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Beur%20HaGra%20on%20Sifra%20DeTzniuta/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vilna-gaon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Chakham Tzvi",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Chakham%20Tzvi/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "zvi-ashkenazi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "7c465d0a69ee7d975eff64c7da556c155848f6bea9e39d280275675c569ccfce",
+      "translation_metrics": {
+        "english_words": 819,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Chovat HaTalmidim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Chovat%20HaTalmidim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "kalonymus-kalman-shapira"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Da'at Tevunot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Da%27at%20Tevunot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "32b8a2729e719344ac625687a64d35f6a15b8cf2dc10e0f9c9f82e9ece982c07",
+      "translation_metrics": {
+        "english_words": 33314,
+        "nonempty": 220,
+        "empty": 1,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Davar BeItto",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Davar%20BeItto/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Derekh Chayyim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Derekh%20Chayyim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b764ac4043b01f3af358af62f7ce349666e61f5a569b0fe7cad0215e957ce30d",
+      "translation_metrics": {
+        "english_words": 15658,
+        "nonempty": 83,
+        "empty": 1,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Divrei David on Rashi",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Divrei%20David/Divrei%20David%20on%20Rashi/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "david-halevi-segal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "db89585830e9db7fd05177d6847e697b731e3b1262005b15f9851190e72bf40d",
+      "translation_metrics": {
+        "english_words": 649,
+        "nonempty": 10,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Eliyahu Rabbah on Mishnah Kelim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Gra/Seder%20Tahorot/Eliyahu%20Rabbah%20on%20Mishnah%20Kelim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vilna-gaon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Eliyahu Rabbah on Mishnah Negaim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Gra/Seder%20Tahorot/Eliyahu%20Rabbah%20on%20Mishnah%20Negaim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vilna-gaon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Gevurot Hashem",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Gevurot%20Hashem/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ce5098222ebf296a68c4c3326ef4f815c58fc1bd996de58f8a34d7e679d2651f",
+      "translation_metrics": {
+        "english_words": 7681,
+        "nonempty": 45,
+        "empty": 225,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Gur Aryeh on Bamidbar",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Gur%20Aryeh/Torah/Gur%20Aryeh%20on%20Bamidbar/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Gur Aryeh on Bereishit",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Gur%20Aryeh/Torah/Gur%20Aryeh%20on%20Bereishit/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "6a8e1112ef581eb2743acc800f4e7b91d6c076f43ffc1a05c3f19415d11e7303",
+      "translation_metrics": {
+        "english_words": 1247,
+        "nonempty": 7,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Gur Aryeh on Devarim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Gur%20Aryeh/Torah/Gur%20Aryeh%20on%20Devarim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Gur Aryeh on Shemot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Gur%20Aryeh/Torah/Gur%20Aryeh%20on%20Shemot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "7b57afc32b5b598a0ecb51ff6a18837032e3ec0ee7ed6693b1b1da8d383d23eb",
+      "translation_metrics": {
+        "english_words": 1120,
+        "nonempty": 8,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Gur Aryeh on Vayikra",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Gur%20Aryeh/Torah/Gur%20Aryeh%20on%20Vayikra/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "b40bd7dc3830478047c3a9c8f4fa2c2e00a673bd306b1b5d35a21f633f71cbdc",
+      "translation_metrics": {
+        "english_words": 654,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Haflaah on Ketubot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Haflaah%20on%20Ketubot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "pinchas-horowitz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Haggahot Ya'avetz on Eruvin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Haggahot%20Ya%27avetz/Seder%20Moed/Haggahot%20Ya%27avetz%20on%20Eruvin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Slaves",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Kinyan/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Slaves/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "empty edition"
+    },
+    {
+      "title": "Heikhalot Rabbati",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Heikhalot%20Rabbati/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "08197ed0296b157be6274c405f5eb655942f81fdbb024cc05af6a03cce6e8614",
+      "translation_metrics": {
+        "english_words": 4555,
+        "nonempty": 36,
+        "empty": 6,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Horeb",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Horeb/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "samson-raphael-hirsch"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cd048391efa1f3c8823273bb1153747586196a1a3d449b5e05c080a777decc76",
+      "translation_metrics": {
+        "english_words": 4651,
+        "nonempty": 39,
+        "empty": 64,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Iggeret HaGra",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Iggeret%20HaGra/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vilna-gaon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah",
+      "version": "Kaf Hachayim, Yoreh Deah, Jerusalem 1936-1957",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh/Commentary/Kaf%20HaChayim/Kaf%20HaChayim%20on%20Shulchan%20Arukh%2C%20Yoreh%20De%27ah/Hebrew/Kaf%20Hachayim%2C%20Yoreh%20Deah%2C%20Jerusalem%201936-1957.json",
+      "author_topics": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kaf Hachayim, Yoreh Deah, Jerusalem 1936-1957",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001365916",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a0004472ac895b8740f60b4cdd6e2d50895b984ea73b9fe21acee0bb71881e1e"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Forbidden Intercourse",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Kedushah/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Forbidden%20Intercourse/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Foreign Worship and Customs of the Nations",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Madda/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Foreign%20Worship%20and%20Customs%20of%20the%20Nations/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "73ee3ad8eefc33b5be46c5ce81174021966a0fd3b087fa1d26128ff7b6a4edc8",
+      "translation_metrics": {
+        "english_words": 1505,
+        "nonempty": 6,
+        "empty": 5,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Foundations of the Torah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Madda/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Kings and Wars",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Shoftim/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Kings%20and%20Wars/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "d4d5a198514ae269899de931e55e56cfa211616b62c66d79febe394a3570e4f4",
+      "translation_metrics": {
+        "english_words": 1132,
+        "nonempty": 6,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Murderer and the Preservation of Life",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Nezikim/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Murderer%20and%20the%20Preservation%20of%20Life/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Prayer and the Priestly Blessing",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Ahavah/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Prayer%20and%20the%20Priestly%20Blessing/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "248c1900c1d59c5e9d52f8b1317166a2ed35fce2410087c2e792f76e7e93a4d6",
+      "translation_metrics": {
+        "english_words": 567,
+        "nonempty": 9,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Reading the Shema",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Ahavah/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Reading%20the%20Shema/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Rebels",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Shoftim/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Rebels/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0ec50f43471b6536b5261f2887d83e5728f50515c06cece598dd0f5562a5b6d8",
+      "translation_metrics": {
+        "english_words": 11649,
+        "nonempty": 79,
+        "empty": 1,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Rest on the Tenth of Tishrei",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Zemanim/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Rest%20on%20the%20Tenth%20of%20Tishrei/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Sabbath",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Zemanim/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Sabbath/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Torah Study",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Kessef%20Mishneh/Sefer%20Madda/Kessef%20Mishneh%20on%20Mishneh%20Torah%2C%20Torah%20Study/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Lechem Mishneh on Mishneh Torah, Human Dispositions",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Lechem%20Mishneh/Sefer%20Madda/Lechem%20Mishneh%20on%20Mishneh%20Torah%2C%20Human%20Dispositions/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "abraham-de-boton"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Lechem Mishneh on Mishneh Torah, Repentance",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Lechem%20Mishneh/Sefer%20Madda/Lechem%20Mishneh%20on%20Mishneh%20Torah%2C%20Repentance/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "abraham-de-boton"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Likkutei Etzot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likkutei%20Etzot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nachman-of-breslov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Likutei Halakhot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likutei%20Halakhot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nathan-sternhartz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c91c2d7e188367268864f528293a6983907f4e3bcf5d3e5bca4f659d347805bc",
+      "translation_metrics": {
+        "english_words": 73263,
+        "nonempty": 204,
+        "empty": 21,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Likutei Halakhot",
+      "version": "Likutey Halakhot, Breslov Research Institute. Jerusalem-New York, 2019",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likutei%20Halakhot/Hebrew/Likutey%20Halakhot%2C%20Breslov%20Research%20Institute.%20Jerusalem-New%20York%2C%202019.json",
+      "author_topics": [
+        "nathan-sternhartz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Likutey Halakhot, Breslov Research Institute. Jerusalem-New York, 2019",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH997008193283205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f044019536640df036f4bf48c63eee8515c7c51efc679574f1dc1b334d704ba3"
+    },
+    {
+      "title": "Likutei Moharan",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likutei%20Moharan/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nachman-of-breslov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ee68d9cf281e196652aa3b4407fff621669d8ca936cd07d5ce1040d0c5431bf4",
+      "translation_metrics": {
+        "english_words": 9810,
+        "nonempty": 160,
+        "empty": 18,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Likutei Tefilot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Likutei%20Tefilot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nathan-sternhartz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "a3d87b1d651d9e1db0ec5254b96b5dc5697e163142e51e2355d6de07840579e1",
+      "translation_metrics": {
+        "english_words": 1976,
+        "nonempty": 11,
+        "empty": 8,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Ma'amar Tzipita LeYeshuah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Tzipita%20LeYeshuah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "b15aefe9aad9453e020d0ab1954db769ced3e6f3b58fda17074eb27d24990470",
+      "translation_metrics": {
+        "english_words": 2266,
+        "nonempty": 18,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Ma'amar al Yishmael",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Ma%27amar%20al%20Yishmael/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "0222ee0920ac96ec87261cf6e32f1b0ab5cbe6fa9c674af4cf41f0ddeb964924",
+      "translation_metrics": {
+        "english_words": 2584,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Maggid Meisharim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Maggid%20Meisharim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "joseph-karo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Forbidden Intercourse",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Maggid%20Mishneh/Sefer%20Kedushah/Maggid%20Mishneh%20on%20Mishneh%20Torah%2C%20Forbidden%20Intercourse/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Ownerless Property and Gifts",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Maggid%20Mishneh/Sefer%20Kinyan/Maggid%20Mishneh%20on%20Mishneh%20Torah%2C%20Ownerless%20Property%20and%20Gifts/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Robbery and Lost Property",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Maggid%20Mishneh/Sefer%20Nezikim/Maggid%20Mishneh%20on%20Mishneh%20Torah%2C%20Robbery%20and%20Lost%20Property/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Sabbath",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Maggid%20Mishneh/Sefer%20Zemanim/Maggid%20Mishneh%20on%20Mishneh%20Torah%2C%20Sabbath/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Malbim Beur Hamilot on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Malbim/Malbim%20Beur%20Hamilot/Prophets/Malbim%20Beur%20Hamilot%20on%20Isaiah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "6d59f0adc4c8c6080803069789480a2f9ae820c0463a2ea2e7f21a7522b23c3f",
+      "translation_metrics": {
+        "english_words": 486,
+        "nonempty": 7,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Malbim Beur Hamilot on Psalms",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Malbim/Malbim%20Beur%20Hamilot/Writings/Malbim%20Beur%20Hamilot%20on%20Psalms/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Malbim on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Malbim/Prophets/Malbim%20on%20Isaiah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c1c0c882c1b2dce374f6c383135c2c7722da6a18dd8cd7c6ab02daef34814732",
+      "translation_metrics": {
+        "english_words": 2593,
+        "nonempty": 32,
+        "empty": 1,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Malbim on Leviticus",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Malbim/Torah/Malbim%20on%20Leviticus/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Mashmia Yeshuah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Mashmia%20Yeshuah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "empty edition"
+    },
+    {
+      "title": "Mateh Efrayim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Acharonim/Mateh%20Efrayim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "ephraim-zalman-margoliot"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Matteh Dan",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Matteh%20Dan/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "david-nieto"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "cc2fcfe4a0c3e7cae86531d18ae85427331853027a128bb22c25187d5dd0f1d9",
+      "translation_metrics": {
+        "english_words": 553,
+        "nonempty": 7,
+        "empty": 9,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Meiri on Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nezikin/Meiri%20on%20Avodah%20Zarah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "2223717b239dd7d26f4b4cad4eedd73d8e43804a7c50315466e168770eb5660d",
+      "translation_metrics": {
+        "english_words": 1687,
+        "nonempty": 12,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Meiri on Bava Kamma",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nezikin/Meiri%20on%20Bava%20Kamma/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "00ced52157d2cae61210b5a487fd9c5a955a56fbd1eb3135a78ed1edb1ae56e4",
+      "translation_metrics": {
+        "english_words": 1481,
+        "nonempty": 8,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Meiri on Bava Metzia",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nezikin/Meiri%20on%20Bava%20Metzia/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Zeraim/Meiri%20on%20Berakhot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Pesachim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Moed/Meiri%20on%20Pesachim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Psalms",
+      "version": "Jerusalem, 1936",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Meiri%20on%20Psalms/Hebrew/Jerusalem%2C%201936.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1936",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017734350205171",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ff573a616389e6f5f121eb28d7e0e06102766f4b00411a9823fff42a0f38d48a"
+    },
+    {
+      "title": "Meiri on Rosh Hashanah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Moed/Meiri%20on%20Rosh%20Hashanah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Sanhedrin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nezikin/Meiri%20on%20Sanhedrin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "addc6ea307ddd75cc8523acc21d75156a3b485ef9b3f44e2453edd46fb13a607",
+      "translation_metrics": {
+        "english_words": 4286,
+        "nonempty": 19,
+        "empty": 17,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Meiri on Shabbat",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Moed/Meiri%20on%20Shabbat/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Sotah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nashim/Meiri%20on%20Sotah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Yevamot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Nashim/Meiri%20on%20Yevamot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Meiri on Yoma",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Moed/Meiri%20on%20Yoma/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Mekhilta DeRabbi Yishmael",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Halakhah/Mekhilta%20DeRabbi%20Yishmael/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Mekhilta DeRabbi Yishmael",
+      "version": "Beeri Edition, Koren, Jerusalem, 2019",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Halakhah/Mekhilta%20DeRabbi%20Yishmael/Hebrew/Beeri%20Edition%2C%20Koren%2C%20Jerusalem%2C%202019.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Beeri Edition, Koren, Jerusalem, 2019",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d66c3b09039061b14632226608476677b022f6c74eb5a48e4a3929c98cc705fd"
+    },
+    {
+      "title": "Menot HaLevi on Esther",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Menot%20HaLevi%20on%20Esther/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "shlomo-halevi-alkabetz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Midrash Mishlei",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Aggadah/Midrash%20Mishlei/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "774220f85a3bfee8f27b80d0c49ffb2c95ae13f6ff8a7b609a78da55434af41f",
+      "translation_metrics": {
+        "english_words": 10751,
+        "nonempty": 23,
+        "empty": 9,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Mishpetei Uziel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Modern/Mishpetei%20Uziel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "ben-zion-meir-hai-uziel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2663d25f56b7aea689f9465e75f99fc31e0807a09e6a180c00581faab421811d",
+      "translation_metrics": {
+        "english_words": 5525,
+        "nonempty": 36,
+        "empty": 234,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Mishpetei Uziel",
+      "version": "Mishpetei Uziel, Jerusalem, 1995-2005",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Modern/Mishpetei%20Uziel/Hebrew/Mishpetei%20Uziel%2C%20Jerusalem%2C%201995-2005.json",
+      "author_topics": [
+        "ben-zion-meir-hai-uziel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishpetei Uziel, Jerusalem, 1995-2005",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001308435/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "853e0f7f0e43ad232acfafd6c905013cf4bcf5c770fa9d24d336b674700d72de"
+    },
+    {
+      "title": "Nachalat Avot on Avot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Rishonim%20on%20Mishnah/Nachalat%20Avot%20on%20Avot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Nehar Misrayim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Acharonim/Nehar%20Misrayim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "raphael-aharon-ben-shimon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "08c7744a1d8be21709ff2d3f48cda08fa11083da66697130cdd2147d20b3ca14",
+      "translation_metrics": {
+        "english_words": 2449,
+        "nonempty": 54,
+        "empty": 4,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Ner Mitzvah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Ner%20Mitzvah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "17dc4e0926a04abb2cf6d30ae2cd08de136bbf0c03815ee5296bfb2bb3adb04c",
+      "translation_metrics": {
+        "english_words": 15384,
+        "nonempty": 40,
+        "empty": 21,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Netzach Yisrael",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Netzach%20Yisrael/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c0efe81fc1b970968c25da183467d84d4f32b13eca7ee0174d68d5b0b01ba7c8",
+      "translation_metrics": {
+        "english_words": 10584,
+        "nonempty": 37,
+        "empty": 50,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Ohr Chadash",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Ohr%20Chadash/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "maharal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "5a043f142cfe031b996df400d36491f291acbb69f68ac72d36a029387bcd61c8",
+      "translation_metrics": {
+        "english_words": 1169,
+        "nonempty": 6,
+        "empty": 56,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Ohr LaShamayim",
+      "version": "Jerusalem, 2013",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Ohr%20LaShamayim/Hebrew/Jerusalem%2C%202013.json",
+      "author_topics": [
+        "meir-halevi-rotenberg"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 2013",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002303601/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fa7cfe58d86fa5a193e7e82fd01bea78e3d9c9901848f58f8f21ee906cf2fd8c"
+    },
+    {
+      "title": "Orchot Chaim L'HaRosh",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Orchot%20Chaim%20L%27HaRosh/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "125a2db5dedca1ab232080adf4853e1b7250350ca5667955b3a84e80507d8648",
+      "translation_metrics": {
+        "english_words": 505,
+        "nonempty": 25,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Pele Yoetz",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Pele%20Yoetz/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "eliezer-papo"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "87b16e0fb7a1ee25a4f624d2629d8ef7d313f38fffde0cd5263edbc255ac6e4d",
+      "translation_metrics": {
+        "english_words": 28820,
+        "nonempty": 116,
+        "empty": 94,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Penei David",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Penei%20David/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "5e639eb7eec3ec35b8e03a2bd26ac23c3a3db412e5ef1f0e4686aee8bc18f845",
+      "translation_metrics": {
+        "english_words": 2371,
+        "nonempty": 10,
+        "empty": 4,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Perek Shirah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Liturgy/Other%20Liturgy%20Works/Perek%20Shirah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "3fcad23aa34cff96c5acf8f74a2970561a1e21ee355f2b8241f85a56dddf9307",
+      "translation_metrics": {
+        "english_words": 1198,
+        "nonempty": 29,
+        "empty": 8,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Rashba on Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Nezikin/Rashba%20on%20Avodah%20Zarah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Rashba on Bava Metzia",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Nezikin/Rashba%20on%20Bava%20Metzia/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "e95c6137e98afc3e139c2edfc2f739fb1e747a3e2244efae3b3ca62a9fc91809",
+      "translation_metrics": {
+        "english_words": 1387,
+        "nonempty": 5,
+        "empty": 1,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Rashba on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Zeraim/Rashba%20on%20Berakhot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Rashba on Niddah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Tahorot/Rashba%20on%20Niddah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Reshit Chokhmah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Reshit%20Chokhmah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "eliyahu-de-vidas"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "44f65425a7cb085ffb6167a5c54ddf2385f9c9a098a2b228e926180513665899",
+      "translation_metrics": {
+        "english_words": 34641,
+        "nonempty": 205,
+        "empty": 655,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Reshit Chokhmah",
+      "version": "Hamesorah Publishers, Jerusalem 2005",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Reshit%20Chokhmah/Hebrew/Hamesorah%20Publishers%2C%20Jerusalem%202005.json",
+      "author_topics": [
+        "eliyahu-de-vidas"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Hamesorah Publishers, Jerusalem 2005",
+          "license": "CC-BY-NC",
+          "versionSource": "http://sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9a28712f85979b2c2db93d1bcec10eafd758c5094c62cbaa5f5e0c893390eb5f"
+    },
+    {
+      "title": "Seder HaDorot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Reference/Encyclopedic%20Works/Seder%20HaDorot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "yechiel-heilprin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "110869eb8aeec6ba6d9358a3200d95ff90535a46e23e419e8ecddf9d208e98cf",
+      "translation_metrics": {
+        "english_words": 4358,
+        "nonempty": 26,
+        "empty": 37,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Sefer HaBahir",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20HaBahir/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b708e6430aafaff44e85772bd29f3c8b8d078839d4299f512f6aa9d160f18f51",
+      "translation_metrics": {
+        "english_words": 10118,
+        "nonempty": 90,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Sheilat Yaavetz",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Sheilat%20Yaavetz/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Shem MiShmuel",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shem%20MiShmuel/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "shmuel-bornsztain-of-sochatchov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f472b04aeabf3f8e1954ffd430478406ae413fb495730fc259e5bb9f39f924c3",
+      "translation_metrics": {
+        "english_words": 10591,
+        "nonempty": 40,
+        "empty": 291,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Shev Shmateta",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Acharonim/Shev%20Shmateta/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "aryeh-leib-heller"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "26a26f117ba73dc5009914ea8054037b4e11d650a119acfd77ac44b0cfa056db",
+      "translation_metrics": {
+        "english_words": 4178,
+        "nonempty": 14,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Shivchei HaRan",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Shivchei%20HaRan/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nathan-sternhartz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Shulchan Arukh HaRav",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh%20HaRav/Shulchan%20Arukh%20HaRav/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "shneur-zalman-of-liadi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "a132e697ae5aa8fa93a0d9de41fa2767b478508a53e1ed7637aac7cc3dbc1f63",
+      "translation_metrics": {
+        "english_words": 2350,
+        "nonempty": 16,
+        "empty": 95,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Shulchan Arukh HaRav",
+      "version": "Kehot Publication Society",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh%20HaRav/Shulchan%20Arukh%20HaRav/Hebrew/Kehot%20Publication%20Society.json",
+      "author_topics": [
+        "shneur-zalman-of-liadi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kehot Publication Society",
+          "license": "CC-BY-NC",
+          "versionSource": "https://store.kehotonline.com/",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "74572b25b167d1e5ca1fbad73a0b324dc605c7f1411db4b0167ffb7c89e6d9b4"
+    },
+    {
+      "title": "Shulchan Arukh HaRav",
+      "version": "Vocalized Edition - Kehot Publication Society",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh%20HaRav/Shulchan%20Arukh%20HaRav/Hebrew/Vocalized%20Edition%20-%20Kehot%20Publication%20Society.json",
+      "author_topics": [
+        "shneur-zalman-of-liadi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vocalized Edition - Kehot Publication Society",
+          "license": "CC-BY-NC",
+          "versionSource": "https://store.kehotonline.com/",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f15dd68eb50d9a5f23cd3eb7d6abbd24cc6023fd68d139d8e47ac1527e7a70f8"
+    },
+    {
+      "title": "Sichot HaRan",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Breslov/Sichot%20HaRan/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "nachman-of-breslov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "97bd75152b55fb5d09b0baa6dfd64f73a7bed519d0d1c8c351b5cf4561993160",
+      "translation_metrics": {
+        "english_words": 9340,
+        "nonempty": 192,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Siddur Sefard",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Liturgy/Siddur/Siddur%20Sefard/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cc5c63b3943e60e3fc9cab47a3878dc24a651c06e0769ba6ee78d492067cf047",
+      "translation_metrics": {
+        "english_words": 21235,
+        "nonempty": 297,
+        "empty": 365,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Sifra",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Halakhah/Sifra/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tanna DeBei Eliyahu Rabbah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Aggadah/Tanna%20DeBei%20Eliyahu%20Rabbah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "8b1d8c0598c98952c529d792b0a61002c1dddc6965a48ec6d345049c11e7e258",
+      "translation_metrics": {
+        "english_words": 4600,
+        "nonempty": 9,
+        "empty": 24,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Targum Neofiti",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Neofiti/Targum%20Neofiti/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "7f0dfcccf32ce2b29401d69770552267f6573be971c91c726ca6407548da8459",
+      "translation_metrics": {
+        "english_words": 187,
+        "nonempty": 8,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Torat HaBayit HaKatzar",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Rishonim/Torat%20HaBayit%20HaKatzar/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Torat HaOlah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Torat%20HaOlah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "moses-isserles-(rema)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6467f4417d60974ee38bd3c61db31a467a571f03dd8722531b323f7b5d8df12b",
+      "translation_metrics": {
+        "english_words": 3054,
+        "nonempty": 26,
+        "empty": 20,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosafot HaRosh on Kiddushin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20HaRosh/Tosafot%20HaRosh%20on%20Kiddushin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Arakhin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Arakhin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Avodah%20Zarah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a87761d24c550403be0b350eaf34def92552d981bd908223963d8a8ca3cb0e8e",
+      "translation_metrics": {
+        "english_words": 11070,
+        "nonempty": 41,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Bava Batra",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Bava%20Batra/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2e7be371c7832245d61a535429da1dd9893bf18cbba2019f0df98e0fd9352897",
+      "translation_metrics": {
+        "english_words": 4174,
+        "nonempty": 25,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Bava Kamma",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Bava%20Kamma/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "80081ffef87236333d879a2e5e5d5ccc9025016631b5ccfa7233369e7d9e7947",
+      "translation_metrics": {
+        "english_words": 410,
+        "nonempty": 6,
+        "empty": 7,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Beitzah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Beitzah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "47567eb41d6b824c0245fe58b63a9b8718ab5f91ef6df57fb0d1507dc39c64ec",
+      "translation_metrics": {
+        "english_words": 6988,
+        "nonempty": 54,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Bekhorot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Bekhorot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4656ab44f6116a0e48c359f2030ef39e345192afdd17391e6e85f44368315ade",
+      "translation_metrics": {
+        "english_words": 9905,
+        "nonempty": 39,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Berakhot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Berakhot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "69063bfce725a57063cc9e5f1eb239a5c5805e678143dc78cc7b1f817f2059e6",
+      "translation_metrics": {
+        "english_words": 326,
+        "nonempty": 5,
+        "empty": 4,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Bikkurim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Bikkurim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "41a3388a2713ec38b34df264101ceadf6976e3cf0fed0ad51267baf2accc8f30",
+      "translation_metrics": {
+        "english_words": 2563,
+        "nonempty": 22,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Chagigah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Chagigah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a7122c64a33b114dbaf20e1596bef0434f23a077c43016b21ac2baa24fd1190a",
+      "translation_metrics": {
+        "english_words": 6421,
+        "nonempty": 31,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Challah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Challah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "3e1664b7955e3b7d4538b8729f86aadce6e3a0efd3653a04f0b43c9600174117",
+      "translation_metrics": {
+        "english_words": 2486,
+        "nonempty": 22,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Chullin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Chullin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "10cfea8705527918763a4414474ec2ad0712e0b2874fead1dc108afe7e6858d6",
+      "translation_metrics": {
+        "english_words": 14165,
+        "nonempty": 53,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Demai",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Demai/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e3cfb3c64a343fc382027b7c890610ce4ae7c1aecb2f048ec6745722ccc7dad3",
+      "translation_metrics": {
+        "english_words": 17874,
+        "nonempty": 151,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Eduyot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Eduyot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f79b9eb75459d97bdda9511314c626794cb73c77bebb48887478ba83a6a476f0",
+      "translation_metrics": {
+        "english_words": 4412,
+        "nonempty": 27,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Eruvin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Eruvin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Gittin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Gittin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Horayot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Horayot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "f2f717339dc700b7e54387b63e1eca43a3ca23c54725dcd7e23d97f844154d7d",
+      "translation_metrics": {
+        "english_words": 3275,
+        "nonempty": 19,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Kelim Batra",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Batra/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "63d438338a0178d306830748a4eca2d13a10f02d7906f75d706662232966aa27",
+      "translation_metrics": {
+        "english_words": 8848,
+        "nonempty": 29,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Kelim Kamma",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Kamma/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "c7456e9fe48e2a689e37a2bb8e4b4243a20d7b759d6843c4e6c0cf84204f3390",
+      "translation_metrics": {
+        "english_words": 4084,
+        "nonempty": 20,
+        "empty": 14,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Kelim Metzia",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Metzia/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8e513d8d7e22097fcc77ee80c5d8f4c0fddc679914bc264725f0add705f68d78",
+      "translation_metrics": {
+        "english_words": 13338,
+        "nonempty": 59,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Keritot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Keritot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Ketubot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Ketubot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "db8607f65b2f7bba519f13b59c023ea1e32446eae4c58f26ef8fd321f2bc9efa",
+      "translation_metrics": {
+        "english_words": 15287,
+        "nonempty": 125,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Kiddushin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Kiddushin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a6eabc6344ba3a3428ca3acd70b54c5abfe7a993aba660404ab69729beb42aa1",
+      "translation_metrics": {
+        "english_words": 8175,
+        "nonempty": 58,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Kilayim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Kilayim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "545073c23c551e8239d11da5a5b0972c0f5dabeb38cb469675d739ebcf212883",
+      "translation_metrics": {
+        "english_words": 1620,
+        "nonempty": 13,
+        "empty": 3,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Maaser Sheni",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Maaser%20Sheni/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c448d51f03c7d7900641c90c34e475619f8940ed5a4c9636c1ad2be0291de5fe",
+      "translation_metrics": {
+        "english_words": 5591,
+        "nonempty": 53,
+        "empty": 8,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Maasrot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Maasrot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "27a4cd1cac208194632292f186b1c62f3e3061690bf27f6c0eb5771d1d0f781e",
+      "translation_metrics": {
+        "english_words": 5267,
+        "nonempty": 54,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Makkot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Makkot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "121a27de99c21e62b22116244359700dbf5f6f96b5ab778246f6498cb2a793d1",
+      "translation_metrics": {
+        "english_words": 846,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Megillah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Megillah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d8b3f7948e46d784c92eab41b90537469a512bbbf543a6c97549f40b01c554ab",
+      "translation_metrics": {
+        "english_words": 6358,
+        "nonempty": 46,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Menachot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Menachot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Mikvaot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Mikvaot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Moed Katan",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Moed%20Katan/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "5d7b2dd66177ecf4e2bf922277ea6ff4e2d656ecdb620a36d138d824c12f648d",
+      "translation_metrics": {
+        "english_words": 2294,
+        "nonempty": 17,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Nazir",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Nazir/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Nedarim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Nedarim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "c136b8946ff231dde75c539104fa223be444ea2c483ca737b328b5bce0640d80",
+      "translation_metrics": {
+        "english_words": 419,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Negaim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Negaim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Tosefta Niddah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Niddah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "d7ff115e6c36fcf01a9c4243cbada647d2b66c61dfdcfd52086440310bee56d5",
+      "translation_metrics": {
+        "english_words": 1904,
+        "nonempty": 14,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Oholot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Oholot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bbbd80dd9dd8a61d231fa1982af5e94d7f9344eb34a8f09fe055ea7570407743",
+      "translation_metrics": {
+        "english_words": 23434,
+        "nonempty": 145,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Orlah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Orlah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "a8a2ed0fe7fb63454685752ce4696af70fef2cdc4eec445acc1d67d9bdfb51f6",
+      "translation_metrics": {
+        "english_words": 796,
+        "nonempty": 8,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Parah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Parah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7844c63944953ee53009d6338cc9d5f1f0f239acc3e256ff12faeb3d0051203f",
+      "translation_metrics": {
+        "english_words": 12098,
+        "nonempty": 79,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Peah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Peah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "58ceb59a2609216a6f61821dfb2e5a2caca92485abd16d48348f6ba2f5538af0",
+      "translation_metrics": {
+        "english_words": 8066,
+        "nonempty": 80,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Pesachim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Pesachim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5e843f4960d786eb8fe5c3501f62024b5efaf26760419e7938a4978d348930c9",
+      "translation_metrics": {
+        "english_words": 18966,
+        "nonempty": 110,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Rosh Hashanah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Rosh%20Hashanah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "47d6e5f46c49f64eb3f6500835a1833490b2c7d9ac788b1666fcc4c6c5331b23",
+      "translation_metrics": {
+        "english_words": 4469,
+        "nonempty": 31,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Sanhedrin",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Sanhedrin/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "d2a3ddd811fdaeabe7770f86b14b99e99fc12f5fcfcc7a14b2b6f4eafef8a258",
+      "translation_metrics": {
+        "english_words": 2033,
+        "nonempty": 8,
+        "empty": 9,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Shabbat",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Shabbat/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "22fa4edce728f2f5723314d1bc7ec58690d43ee63593473afcc0df7003823227",
+      "translation_metrics": {
+        "english_words": 3138,
+        "nonempty": 24,
+        "empty": 81,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Sheviit",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Sheviit/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2bb64a2ae454989d1886c76e9a4de33c4a1130ce88100e379efe49b23d513d6d",
+      "translation_metrics": {
+        "english_words": 12198,
+        "nonempty": 120,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Shevuot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Shevuot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "f2e3326fe1560b4a8bac37a84eb1484c5fefe587653a3e0443e38a3a19ea1005",
+      "translation_metrics": {
+        "english_words": 3394,
+        "nonempty": 14,
+        "empty": 4,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Sotah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Sotah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1e1e4e1d870fabbbc7014f52feccabee516ea0f4dbc359e0b4250ea78f36368a",
+      "translation_metrics": {
+        "english_words": 26081,
+        "nonempty": 101,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Sukkah",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Sukkah/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "97610194a579f925df71660bd422cd64f704732b17fd666259ba1e342653b5f0",
+      "translation_metrics": {
+        "english_words": 1135,
+        "nonempty": 10,
+        "empty": 6,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Ta'anit",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Ta%27anit/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "65c5d410da0e1d90626ad8ba1e7229d9e617fa047daba10e701d8324f534ad25",
+      "translation_metrics": {
+        "english_words": 6022,
+        "nonempty": 35,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Tahorot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Tahorot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "7490e6fb61afc0b0109c1db64ebd5ea19ac9f0e86bf86a8663cabaafe1f1894c",
+      "translation_metrics": {
+        "english_words": 871,
+        "nonempty": 7,
+        "empty": 5,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Terumot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Terumot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d52a9bdff3fd1322340128907c6a5c0ff31b6523712d8145209d8d8e2262c7ab",
+      "translation_metrics": {
+        "english_words": 19648,
+        "nonempty": 168,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Yadayim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Yadayim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "49d043676ec955856502eba1913e8305728aeab62e1a20481d20858d0f7ef148",
+      "translation_metrics": {
+        "english_words": 3000,
+        "nonempty": 18,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tosefta Yevamot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Yevamot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b073759f596d7865f089ae88b510622a25343ebc34df1eeecd2b8fbb154ad934",
+      "translation_metrics": {
+        "english_words": 20225,
+        "nonempty": 103,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Yoma",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Yoma/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9b13c8d792445e7e567bb0d052eb1f4c5a37a6ffccf1f02e6e126774270a9d2b",
+      "translation_metrics": {
+        "english_words": 10091,
+        "nonempty": 61,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Zavim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Zavim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0afac840c2ec6436f45885a2326ffa542fe1d85638a254b5b8d69887c91c5a9c",
+      "translation_metrics": {
+        "english_words": 4780,
+        "nonempty": 30,
+        "empty": 0,
+        "suspect_segments": 0
+      }
+    },
+    {
+      "title": "Tosefta Zevachim",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Zevachim/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "5bcb4561f33ca820b82ea1569335f3e6bf2507fdb427f5fdf34e472d978cd7ac",
+      "translation_metrics": {
+        "english_words": 3009,
+        "nonempty": 11,
+        "empty": 5,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Tziyyun LeNefesh Chayyah on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Tziyyun%20LeNefesh%20Chayyah/Tziyyun%20LeNefesh%20Chayyah%20on%20Berakhot/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "yehezkel-landau"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Yosher Divrei Emet",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Yosher%20Divrei%20Emet/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [
+        "meshullam-feivush-heller"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "sha256": "a324a2cd01ad670f140f8d78642a5b85e482a8b6d6e5defdd157bf13527b69d4",
+      "translation_metrics": {
+        "english_words": 796,
+        "nonempty": 5,
+        "empty": 0,
+        "suspect_segments": 0
+      },
+      "reason": "community translation below substantial-content floor or explicit quality marker"
+    },
+    {
+      "title": "Zohar",
+      "version": "Sefaria Community Translation",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Zohar/English/Sefaria%20Community%20Translation.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3fbb5d9fd3db0253f481739dedd1a5975ffec7da60c4ab190b17aec9d9740da6",
+      "translation_metrics": {
+        "english_words": 205829,
+        "nonempty": 2110,
+        "empty": 1150,
+        "suspect_segments": 0
+      }
+    }
+  ]
+}

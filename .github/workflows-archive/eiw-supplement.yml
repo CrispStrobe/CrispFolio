@@ -1,0 +1,26 @@
+name: Publish EIW historical translations (text only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-eiw-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '180'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
+      - run: python tool/publish_eiw_supplement.py tool/eiw_translations
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

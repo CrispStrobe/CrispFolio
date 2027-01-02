@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_translate/folio_translate.dart'
@@ -12,6 +13,7 @@ import 'package:folio_translate/folio_translate.dart'
 import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
+import '../witness_ocr_io.dart';
 import 'arud_io.dart';
 import 'cancel.dart';
 import 'crisp_nlp.dart';
@@ -20,9 +22,11 @@ import 'commands.dart';
 import 'compact_lexical_assets.dart';
 import 'compact_lexical_io.dart';
 import 'corpus.dart';
+import 'data_server_io.dart';
 import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
+import 'external_nlp_io.dart';
 import 'folder.dart';
 import 'historical_batch_io.dart';
 import 'historical_ocr.dart';
@@ -31,6 +35,7 @@ import 'library.dart';
 import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
+import 'script_runner.dart';
 import 'services.dart';
 import 'transcribe.dart';
 import 'version.dart';
@@ -61,6 +66,23 @@ Future<int> runCli(
 }) async {
   final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
+  if (ownedLibrary) {
+    setReaderIndexLoader((id) async {
+      if (id != datasetEtextCollection.id) return null;
+      final uri = Uri.https('crispstrobe.github.io', '/CrispFolio/assets/reader-index.tsv.gz');
+      try {
+        final response = await (client?.get(uri) ?? http.get(uri)).timeout(
+          const Duration(seconds: 8),
+        );
+        if (response.statusCode == 200) {
+          return decodeReaderIndex(response.bodyBytes, collection: id)[id] ?? const [];
+        }
+      } on Exception {
+        // The bundled catalogue remains available if Pages cannot be reached.
+      }
+      throw const FormatException('The published reader catalogue is unavailable.');
+    });
+  }
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
@@ -135,8 +157,28 @@ Future<int> runCli(
           return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);
+        case 'import-overlay':
+          return await _importOverlay(shelf, rest, cancel: token);
         case 'historical-ocr':
           return await historicalBatchCli(shelf, rest, token, client);
+        case 'witness-ocr':
+          final args = (ArgParser()..addOption('out')).parse(rest);
+          final output = args.option('out');
+          if (args.rest.length != 1 || output == null) throw UserError(_help('witness-ocr'));
+          final destination = File(output);
+          if (await destination.exists()) throw UserError('Output already exists: $output');
+          final plan = await File(args.rest.single).readAsString();
+          final result = await runWitnessOcrWorker(plan, cancel: token, progress: stderr.writeln);
+          token.throwIfCancelled();
+          final staged = await destination.parent.createTemp('.witness-ocr-');
+          try {
+            final file = await File('${staged.path}/result').writeAsString(result, flush: true);
+            if (await destination.exists()) throw UserError('Output already exists: $output');
+            await file.rename(destination.path);
+          } finally {
+            await staged.delete(recursive: true);
+          }
+          return 0;
         case 'transcribe':
           return await _transcribe(
             shelf,
@@ -157,6 +199,14 @@ Future<int> runCli(
           );
         case 'export':
           return await _export(shelf, rest);
+        case 'tag-external':
+          return await _tagExternal(shelf, rest);
+        case 'run':
+          return await _runScript(shelf, rest);
+        case 'shell':
+          return await _runShell(shelf, rest);
+        case 'serve-data':
+          return await _serveData(shelf, rest, cancel: token);
         case 'services':
           return await _setUpServices(shelf, rest);
       }
@@ -176,7 +226,10 @@ Future<int> runCli(
   } finally {
     await sigint?.cancel();
     guard?.kill(priority: Isolate.immediate);
-    if (ownedLibrary) await shelf.close();
+    if (ownedLibrary) {
+      setReaderIndexLoader(null);
+      await shelf.close();
+    }
   }
 }
 
@@ -202,14 +255,44 @@ final _own = {
         'For Biblical Hebrew, run folio get nlp-he-v3-biblical and use folio nlp he-biblical.\n'
         'For broader coverage, run folio get nlp-he-v3-biblical-broader and use folio nlp he-biblical-broader.\n'
         'For 31 books, run folio get nlp-he-v3-biblical-library and use folio nlp he-biblical-library.\n'
+        'For the Biblical Hebrew name dictionary, run folio get nlp-he-v3-biblical-library-names and use folio nlp he-biblical-library-names.\n'
+        'For expanded Biblical Hebrew POS, run folio get nlp-he-v3-biblical-expanded and use folio nlp he-biblical-expanded.\n'
+        'For Biblical Hebrew clitics POS, run folio get nlp-he-v3-biblical-clitics and use folio nlp he-biblical-clitics.\n'
         'For contextual Qurʾanic Arabic, run folio get nlp-ar-v3-tafsir-encoder and use '
         'folio nlp ar-tafsir-encoder.\n'
         'The earlier Qurʾanic model is available as nlp-ar-v3-tafsir (folio nlp ar-tafsir).\n'
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
+  'tag-external': (
+    'Tags and parses a pack using an external CoNLL-U NLP pipeline (COMBO, UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
+    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--as-overlay] [--overlay-id=<id>] [--licence=<spdx>] [--json]\n\n'
+        'Exports <text> as Universal Dependencies CoNLL-U to stdin of the selected external NLP\n'
+        'process and merges the returned lemma, POS, morphology, head, and relation layers back\n'
+        'into the pack with provenance — or, with --as-overlay, saves a non-destructive stand-off\n'
+        '.folio-layer overlay without modifying the base pack bytes and reports tagger agreement.',
+  ),
+  'run': (
+    'Executes a reproducible CrispFolio workbench script or pipeline expression',
+    'folio run <script.folio | -> [--json]\n'
+        'folio run --expr "<statement; ...>" [--json]\n\n'
+        'Supports \$var assignments, every folio command, and pipe operators:\n'
+        '  | filter <field><op><val> | sort <field> [asc|desc] | take <n> | count [by=<field>] | select <cols> | csv | tsv | json',
+  ),
+  'shell': (
+    'Starts an interactive CrispFolio workbench REPL (same language as the GUI Console)',
+    'folio shell\n\n'
+        'Type commands, \$var assignments, and pipes interactively. Enter "help", "texts", "vars", or "exit".',
+  ),
+  'serve-data': (
+    'Starts a local-only (127.0.0.1) read-only HTTP data bridge for R and Python clients',
+    'folio serve-data [--port=7420] [--token=<secret>]\n\n'
+        'Binds strictly to 127.0.0.1 and serves /health, /texts, /dfm, /keyness, /concordance,\n'
+        '/reuse, /sketch, /appendix, /client.R, and /client.py without exporting intermediate files.',
+  ),
   'import': (
     'Takes in your own files, one or whole folders',
     'folio import [<format>] <file, folder or zip>… [--language=…]\n\n'
+        'folio import <file.folio-layer> [--again]  attach annotations to their installed edition\n'
         'Formats: ${_formats.map((f) => '$f (${importFormats[f]})').join(', ')}.\n'
         'Without a format, each file shows its own. A table names its columns: ref, text, note, or\n'
         'languages such as la and de, which gives a text and its translations.\n'
@@ -220,14 +303,29 @@ final _own = {
         '  --manifest   a table with the column "file" and any of the above, for many files\n'
         '  --base       the witness whose words the text of a collation has; without it, the first\n'
         '  --prefix     what the ids begin with that are made from file names\n'
+        '  --graph      also write native corpus graph sections for TEI, ALTO, and PAGE XML\n'
         '  --again      also files that have not changed since the last time\n'
         '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
   ),
+  'import-overlay': (
+    'Compiles external Text-Fabric (.tf) feature modules into a stand-off .folio-layer overlay',
+    'folio import-overlay <base-text> <file.tf, folder or zip>… [options]\n\n'
+        'Builds a stand-off .folio-layer overlay anchored to an installed base text (with its own\n'
+        'licence and attribution) and attaches it, or writes it to --out=<file.folio-layer>.\n\n'
+        '  --id --title --language --licence --attribution --source   overlay metadata\n'
+        '  --out        write the built .folio-layer file instead of attaching it to the library\n'
+        '  --again      replace an existing overlay with the same id (or overwrite --out)',
+  ),
   'historical-ocr': (
     'Exports historical scans or saved OCR to ALTO, TEI and a diplomatic pack',
     historicalBatchHelp,
+  ),
+  'witness-ocr': (
+    'Run a pinned OCR job with a configured worker and save its importable result',
+    'folio witness-ocr <plan.witness-ocr.json> --out=<result.witness-ocr.json>\n'
+        'Set FOLIO_WITNESS_OCR_WORKER to the worker or remote relay executable.',
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',
@@ -247,7 +345,7 @@ final _own = {
         '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
         '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
         '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
-        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, eynollah,\n'
+        '  --engine     auto (default), ppocrv6, greek_compact, trocr, qwen35, qwen2vl, tesseract, eynollah,\n'
         '               lector2b, lector4b, paddleocr-vl, minicpm, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
         '  --service    configured service to use with --engine=llm (default: service)\n'
         '  --ocr-model  OCR model for --engine=llm (qwen/qwen3-vl-235b-a22b-instruct)\n'
@@ -303,7 +401,7 @@ const _expandModelHelp =
     'folio expand <id> --recognizer=<tridis_v2.gguf> [--id=<out>]\n'
     '  --model      BYOK service name or provider/model (e.g. openai/gpt-4o, ollama/qwen3)\n'
     '  --recognizer local semi-diplomatic HTR GGUF (e.g. tridis_v2 TrOCR)\n'
-    '  --engine     auto (default), ppocrv6, trocr, or qwen35 (with --recognizer)\n'
+    '  --engine     auto (default), ppocrv6, greek_compact, trocr, or qwen35 (with --recognizer)\n'
     '  --mode       expand (default) or normalize\n'
     '  --id         output pack id (default <id>-expanded or <id>-normalized)\n'
     '  --folios     folios to expand now, e.g. 1r-5v,12r; the others stay as they are\n'
@@ -359,7 +457,12 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   // A query, a reference or the words to work on may stand without their name
   // even where they can be left out.
   final free = command.params
-      .where((p) => !p.required && const {'query', 'ref', 'words'}.contains(p.name))
+      .where(
+        (p) =>
+            !p.required &&
+            (const {'query', 'ref', 'words'}.contains(p.name) ||
+                (command.name == 'eval-reuse' && p.name == 'text')),
+      )
       .firstOrNull;
   final required = [
     for (final p in command.params)
@@ -372,9 +475,26 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
     values[p.name] = last ? positional.join(' ') : positional.removeAt(0);
     if (last) break;
   }
+  studyRuntimeProbe ??= (
+    environment: () => BenchmarkEnvironment(
+      surface: 'cli',
+      platform: Platform.operatingSystem,
+      cpuCount: Platform.numberOfProcessors,
+      notes: 'Dart ${Platform.version.split(' ').first}',
+    ),
+    peakRssBytes: () => ProcessInfo.maxRss,
+  );
   for (final p in command.params) {
     if (!parsed.wasParsed(p.name)) continue;
     final value = parsed.option(p.name)!;
+    if (command.name == 'study-benchmark' && p.name == 'manifest' && value.startsWith('@')) {
+      values['manifest_path'] = value.substring(1);
+    }
+    if (command.name == 'study-diff' &&
+        (p.name == 'baseline' || p.name == 'candidate') &&
+        value.startsWith('@')) {
+      values['${p.name}_label'] ??= value.substring(1);
+    }
     values[p.name] = p.table && value.startsWith('@')
         ? readText(value, _bytes(value.substring(1)))
         : value;
@@ -383,6 +503,14 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   stdout.writeln(
     parsed.flag('json') ? const JsonEncoder.withIndent('  ').convert(result) : command.show(result),
   );
+  if ((command.name == 'study-benchmark' || command.name == 'eval-ud') &&
+      result['format'] == 'verify' &&
+      result['summary'] is Map) {
+    return (result['summary'] as Map)['all_passed'] == true ? 0 : 2;
+  }
+  if (command.name == 'study-diff' && result['format'] == 'verify') {
+    return (result['summary'] as Map)['has_regressions'] == true ? 2 : 0;
+  }
   return 0;
 }
 
@@ -524,7 +652,9 @@ Future<int> _import(
   required CancellationToken cancel,
 }) async {
   cancel.throwIfCancelled();
-  final parser = ArgParser()..addFlag('again', negatable: false);
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addFlag('graph', negatable: false);
   for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
   }
@@ -536,6 +666,13 @@ Future<int> _import(
     final file => readText(file, _bytes(file)),
   };
 
+  if (format == 'auto' && rest.length == 1 && rest.single.toLowerCase().endsWith('.folio-layer')) {
+    final bytes = await File(rest.single).readAsBytes();
+    cancel.throwIfCancelled();
+    final layer = await attachGraphOverlay(library, bytes, replace: parsed.flag('again'));
+    stdout.writeln('${layer.baseId} · ${layer.info.id} · ${layer.info.licence.id}');
+    return 0;
+  }
   final work = CorpusImport(
     library,
     format: format,
@@ -549,6 +686,7 @@ Future<int> _import(
     footnotes: table('footnotes'),
     prefix: parsed.option('prefix') ?? '',
     again: parsed.flag('again'),
+    preserveGraph: parsed.flag('graph'),
   );
   final found = [for (final path in rest) ..._filesIn(path)];
   // Some works are spread over several files, one of which describes them.
@@ -556,7 +694,9 @@ Future<int> _import(
   UserFile read(String path) => (name: whole(path), bytes: Uint8List.fromList(_bytes(path)));
   final together = <String, List<String>>{}, parts = <String>{};
   for (final (path, _) in found) {
-    if (!RegExp(r'\.(ifo|conf)$', caseSensitive: false).hasMatch(path)) continue;
+    if (!RegExp(r'(\.(ifo|conf)|(^|[/\\])otype\.tf)$', caseSensitive: false).hasMatch(path)) {
+      continue;
+    }
     final belongs = belongingTo(read(path));
     if (belongs == null) continue;
     // Given alone, it finds the others beside it, a module below its folder.
@@ -590,11 +730,13 @@ Future<int> _import(
     final Iterable<UserFile> files;
     try {
       final own = together[path];
+      final lowerName = name.toLowerCase();
+      final isTfDir = lowerName == 'otype.tf' || lowerName.endsWith('/otype.tf');
       files = own == null
           ? unzipped([(name: name, bytes: read(path).bytes)]).toList()
           : [
               for (final f in unzipped([read(path), ...own.map(read)]))
-                (name: name, bytes: f.bytes),
+                (name: isTfDir ? f.name : name, bytes: f.bytes),
             ];
     } on FormatException catch (e) {
       failed++;
@@ -629,6 +771,99 @@ Future<int> _import(
       : texts + same == 0
       ? 2
       : 1;
+}
+
+Future<int> _importOverlay(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+}) async {
+  cancel.throwIfCancelled();
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addOption('out');
+  for (final o in const ['id', 'title', 'language', 'licence', 'attribution', 'source']) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length < 2) throw UserError(_help('import-overlay'));
+  final baseId = parsed.rest.first;
+  final inputs = parsed.rest.skip(1).toList();
+  final basePack = await library.open(baseId);
+  cancel.throwIfCancelled();
+  final baseSha = sha256.convert(basePack.bytes).toString();
+
+  final firstInput = inputs.first;
+  final defaultStem = firstInput
+      .replaceFirst(RegExp(r'[/\\]+$'), '')
+      .split(RegExp(r'[/\\]'))
+      .last
+      .replaceFirst(RegExp(r'\.(zip|tf)$', caseSensitive: false), '');
+  final id = parsed.option('id') ?? idFrom(defaultStem);
+  if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(id)) {
+    throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+  }
+  final givenLicence = parsed.option('licence');
+  final licence = givenLicence != null
+      ? licenceIn(givenLicence) ?? Licence.parse(givenLicence)
+      : Licence.parse('LicenseRef-Unknown');
+  final overlayInfo = PackInfo(
+    id: id,
+    title: parsed.option('title') ?? (defaultStem.isEmpty ? id : defaultStem),
+    language: parsed.option('language') ?? basePack.info.language,
+    licence: licence,
+    attribution: parsed.option('attribution') ?? (defaultStem.isEmpty ? id : defaultStem),
+    source: parsed.option('source') ?? firstInput,
+  );
+
+  final ({Uint8List bytes, GraphOverlay overlay, List<String> warnings}) built;
+  if (inputs.length == 1 && inputs.single.toLowerCase().endsWith('.zip')) {
+    built = importTextFabricOverlayZip(
+      _bytes(inputs.single),
+      basePack: basePack,
+      overlayInfo: overlayInfo,
+      baseSha256: baseSha,
+    );
+  } else {
+    final tfFiles = <String, String>{};
+    for (final path in inputs) {
+      for (final (full, _) in _filesIn(path)) {
+        final base = full.split(RegExp(r'[/\\]')).last;
+        if (!base.toLowerCase().endsWith('.tf') || base.startsWith('.')) continue;
+        tfFiles[base] = readText(full, _bytes(full));
+      }
+    }
+    if (tfFiles.isEmpty) {
+      throw UserError('No .tf feature files found in ${inputs.join(', ')}');
+    }
+    built = importTextFabricOverlay(
+      tfFiles,
+      basePack: basePack,
+      overlayInfo: overlayInfo,
+      baseSha256: baseSha,
+    );
+  }
+
+  for (final w in built.warnings) {
+    stderr.writeln('  $w');
+  }
+  if (parsed.option('out') case final out?) {
+    final target = File(out);
+    if (target.existsSync() && !parsed.flag('again')) {
+      throw UserError('${target.path} is there already. Pass --again to overwrite');
+    }
+    await target.writeAsBytes(built.bytes);
+    stdout.writeln(target.path);
+    return 0;
+  }
+  final layer = await attachGraphOverlay(
+    library,
+    built.bytes,
+    expectedText: basePack.info.id,
+    replace: parsed.flag('again'),
+  );
+  stdout.writeln('${layer.baseId} · ${layer.info.id} · ${layer.info.licence.id}');
+  return 0;
 }
 
 /// The files at [path], with the names they have below it.
@@ -837,6 +1072,7 @@ void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
 HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase()) {
   'auto' || '' => HtrRecognizerKind.auto,
   'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
+  'greek_compact' => HtrRecognizerKind.greekCompact,
   'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
   'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
   'minicpm' || 'minicpm-ocr' || 'minicpm_ocr' => HtrRecognizerKind.minicpm,
@@ -850,7 +1086,7 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
   'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
   _ => throw UserError(
-    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, eynollah, lighton4b, or lector2b)',
+    'Unknown --engine="$raw" (use auto, ppocrv6, greek_compact, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, eynollah, lighton4b, or lector2b)',
   ),
 };
 
@@ -1177,4 +1413,237 @@ Future<int> _expand(
   } finally {
     await ownedResource?.close();
   }
+}
+
+List<String> _splitCommandLine(String cmd) {
+  final parts = <String>[];
+  final buf = StringBuffer();
+  String? quote;
+  for (var i = 0; i < cmd.length; i++) {
+    final ch = cmd[i];
+    if (quote != null) {
+      if (ch == quote) {
+        quote = null;
+      } else {
+        buf.write(ch);
+      }
+    } else if (ch == '"' || ch == "'") {
+      quote = ch;
+    } else if (ch.trim().isEmpty) {
+      if (buf.isNotEmpty) {
+        parts.add(buf.toString());
+        buf.clear();
+      }
+    } else {
+      buf.write(ch);
+    }
+  }
+  if (buf.isNotEmpty) parts.add(buf.toString());
+  return parts;
+}
+
+Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('backend')
+    ..addOption('cmd')
+    ..addOption('model')
+    ..addFlag('as-overlay', negatable: false)
+    ..addOption('overlay-id')
+    ..addOption('licence')
+    ..addFlag('json', negatable: false);
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length != 1) throw UserError(_help('tag-external'));
+  final id = parsed.rest.single;
+  final backend = parsed.option('backend')?.trim().toLowerCase();
+  final cmd = parsed.option('cmd')?.trim();
+  final model = parsed.option('model')?.trim();
+  final overlayIdOpt = parsed.option('overlay-id')?.trim();
+  final asOverlay = parsed.flag('as-overlay') || (overlayIdOpt != null && overlayIdOpt.isNotEmpty);
+  final licenceOpt = parsed.option('licence')?.trim();
+
+  late final String executable;
+  late final List<String> args;
+  late final String label;
+
+  if (cmd != null && cmd.isNotEmpty) {
+    final split = _splitCommandLine(cmd);
+    if (split.isEmpty) throw UserError('Give a non-empty --cmd executable.');
+    executable = split.first;
+    args = [...split.skip(1), if (model != null && model.isNotEmpty) model];
+    label = backend != null && backend.isNotEmpty ? backend : executable;
+  } else if (backend != null && externalNlpPresets.containsKey(backend)) {
+    final preset = externalNlpPresets[backend]!;
+    executable = preset.first;
+    args = [...preset.skip(1), if (model != null && model.isNotEmpty) model];
+    label = backend;
+  } else {
+    throw UserError(
+      'Give --backend=${externalNlpPresets.keys.join('|')} or --cmd="<executable> [args…]".',
+    );
+  }
+
+  final pack = await library.open(id);
+  if (asOverlay) {
+    final safeBackend = label.replaceAll(RegExp(r'[^A-Za-z0-9_-]+'), '-');
+    final overlayId = (overlayIdOpt != null && overlayIdOpt.isNotEmpty)
+        ? overlayIdOpt
+        : '$id-$safeBackend';
+    final Licence? parsedLicence;
+    if (licenceOpt != null && licenceOpt.isNotEmpty) {
+      try {
+        parsedLicence = Licence.parse(licenceOpt);
+      } on FormatException catch (e) {
+        throw UserError('Invalid --licence "$licenceOpt": ${e.message}');
+      }
+    } else {
+      parsedLicence = null;
+    }
+    final result = await runExternalConlluOverlay(
+      pack,
+      executable: executable,
+      arguments: args,
+      overlayId: overlayId,
+      backendLabel: label,
+      licence: parsedLicence,
+    );
+    await library.saveOverlay(id, result.overlayBytes);
+    final agr = result.agreement;
+    if (parsed.flag('json')) {
+      stdout.writeln(
+        const JsonEncoder.withIndent('  ').convert({
+          'text': id,
+          'overlay_id': result.overlayId,
+          'backend': result.backend,
+          'tokens': result.tokenCount,
+          'bytes': result.overlayBytes.length,
+          if (agr != null) 'agreement': agr.toJson(),
+        }),
+      );
+    } else {
+      final agrSummary = agr == null
+          ? ''
+          : ' (UPOS ${agr.uposAgreement.toStringAsFixed(1)}%, '
+                'lemma ${agr.lemmaAgreement.toStringAsFixed(1)}%, '
+                'UAS ${agr.uas.toStringAsFixed(1)}%, LAS ${agr.las.toStringAsFixed(1)}%)';
+      stdout.writeln(
+        'Saved stand-off NLP overlay "${result.overlayId}" for $id '
+        '(${result.tokenCount} tokens, ${result.overlayBytes.length} bytes) via '
+        '${result.backend} without modifying base pack$agrSummary.',
+      );
+    }
+    return 0;
+  }
+
+  final result = await runExternalConlluNlp(
+    pack,
+    executable: executable,
+    arguments: args,
+    backendLabel: label,
+  );
+  await library.store(result.pack.build());
+
+  if (parsed.flag('json')) {
+    stdout.writeln(
+      const JsonEncoder.withIndent(
+        '  ',
+      ).convert({'text': id, 'backend': result.backend, 'tokens': result.tokenCount}),
+    );
+  } else {
+    stdout.writeln(
+      'Tagged $id (${result.tokenCount} tokens) via ${result.backend} and saved pack.',
+    );
+  }
+  return 0;
+}
+
+Future<int> _runScript(Library library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('expr', abbr: 'e')
+    ..addFlag('json', negatable: false);
+  final parsed = parser.parse(arguments);
+  final expr = parsed.option('expr');
+  final String source;
+  if (expr != null) {
+    source = expr;
+  } else if (parsed.rest.length == 1) {
+    final target = parsed.rest.single;
+    source = target == '-'
+        ? await stdin.transform(utf8.decoder).join()
+        : await File(target).readAsString();
+  } else {
+    throw UserError(_help('run'));
+  }
+
+  final session = FolioScriptSession(library);
+  final results = await session.run(source);
+  final asJson = parsed.flag('json');
+  if (asJson) {
+    stdout.writeln(
+      const JsonEncoder.withIndent('  ').convert([for (final r in results) r.toJson()]),
+    );
+  } else {
+    for (final r in results) {
+      if (!r.ok) {
+        stderr.writeln('Error (${r.commandName}): ${r.error}');
+        return 2;
+      }
+      if (r.text.isNotEmpty) stdout.writeln(r.text);
+    }
+  }
+  return results.any((r) => !r.ok) ? 2 : 0;
+}
+
+Future<int> _runShell(Library library, List<String> arguments) async {
+  if (arguments.isNotEmpty) throw UserError(_help('shell'));
+  final session = FolioScriptSession(library);
+  final interactive = stdin.hasTerminal;
+  if (interactive) {
+    stdout.writeln('CrispFolio Workbench Shell — type "help", "texts", "vars", or "exit".');
+    stdout.write('folio> ');
+  }
+  await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
+    final trimmed = line.trim();
+    if (trimmed == 'exit' || trimmed == 'quit') break;
+    if (trimmed.isNotEmpty) {
+      final results = await session.run(trimmed);
+      for (final r in results) {
+        if (!r.ok) {
+          stderr.writeln('Error: ${r.error}');
+        } else if (r.text.isNotEmpty) {
+          stdout.writeln(r.text);
+        }
+      }
+    }
+    if (interactive) stdout.write('folio> ');
+  }
+  return 0;
+}
+
+Future<int> _serveData(Library library, List<String> arguments, {CancellationToken? cancel}) async {
+  final parser = ArgParser()
+    ..addOption('port', defaultsTo: '7420')
+    ..addOption('token');
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.isNotEmpty) throw UserError(_help('serve-data'));
+  final port = int.tryParse(parsed.option('port') ?? '7420');
+  if (port == null || port < 0 || port > 65535) {
+    throw UserError('Port must be an integer between 0 and 65535');
+  }
+  final token = parsed.option('token') ?? Platform.environment['FOLIO_DATA_TOKEN'];
+  final server = await FolioDataServer.start(library, port: port, token: token);
+  stdout.writeln(
+    'CrispFolio local data bridge listening on ${server.baseUrl} (127.0.0.1 loopback only)',
+  );
+  stdout.writeln('  R client:      ${server.baseUrl}/client.R');
+  stdout.writeln('  Python client: ${server.baseUrl}/client.py');
+  final done = Completer<void>();
+  cancel?.onCancel(() {
+    if (!done.isCompleted) done.complete();
+  });
+  try {
+    await done.future;
+  } finally {
+    await server.close(force: true);
+  }
+  return 0;
 }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -75,6 +77,27 @@ void main() {
     final pack = Pack.open(result.pack.build());
     expect(refs(pack), ['GEN.1.1', 'GEN.1.4']);
     expect(result.warnings.values, [1]);
+  });
+
+  test('catalogue Quran rejects shifted or missing ayahs before alignment', () {
+    final verses = [
+      for (final s in suras)
+        [
+          for (var n = 1; n <= s.verses; n++) {'id': n, 'translation': 'word'},
+        ],
+    ];
+    final chapters = [
+      for (final s in suras) {'id': s.number, 'verses': verses[s.number - 1]},
+    ];
+    ImportResult read() =>
+        importQuran(jsonEncode(chapters), info('q', references: 'plain'), requireComplete: true);
+    expect(read().pack.passageCount, 6236);
+    verses[1][1]['id'] = 1;
+    expect(read, throwsFormatException);
+    verses[1].removeAt(1);
+    expect(read, throwsFormatException);
+    chapters.removeLast();
+    expect(read, throwsFormatException);
   });
 
   test('the Qur’an and a translation', () {

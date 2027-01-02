@@ -33,7 +33,7 @@ enum _Keys {
 
   static _Keys? of(String language) => switch (language.split('-').first) {
     'grc' || 'el' => greek,
-    'hbo' || 'he' || 'arc' || 'yi' => hebrew,
+    'hbo' || 'he' || 'arc' || 'yi' || 'jrb' => hebrew,
     'ar' => arabic,
     'fa' => persian,
     'ur' => urdu,
@@ -335,7 +335,7 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
               const SizedBox(height: 8),
               Text(
                 _preview.isEmpty ? tr('Beta Code to Greek') : _preview,
-                style: readingStyle(context, 'grc', 22),
+                style: readingStyle(context, 'grc', 22, typed: true),
               ),
             ] else ...[
               for (final row in _keys.rows)

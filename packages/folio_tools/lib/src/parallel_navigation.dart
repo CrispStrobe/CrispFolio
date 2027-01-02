@@ -10,14 +10,124 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import '../division_alignment.dart';
+import 'chabad_notes_data_vm.dart'
+    if (dart.library.js_interop) 'chabad_notes_data_web.dart'
+    as chabad_data;
 import 'meaning.dart';
 import 'models.dart';
 import 'translation.dart';
 
+part 'judaica_commentary.dart';
+part 'note_verses.g.dart';
+part 'bible_commentary.dart';
+part 'chabad_notes.dart';
+part 'judaica_navigation.g.dart';
 part 'parallel_map.dart';
+part 'teaching_navigation.dart';
+part 'teaching_pairs.g.dart';
 
 typedef ParallelPreview = ({int passage, int token, String text});
 typedef ParallelSuggestions = ({String method, List<ParallelPreview> choices});
+
+/// A shared registry group disables positional guesses even if a pair lacks
+/// evidence or an installed edition no longer matches the recorded metadata.
+bool sharesJudaicaWork(PackInfo a, PackInfo b) {
+  final group = _judaicaEditions[a.id]?.$1;
+  final other = _judaicaEditions[b.id]?.$1;
+  if (group == null || other == null) return false;
+  return group == other || _commentaryGroups[group] == other || _commentaryGroups[other] == group;
+}
+
+// Resolve literal addresses only. Pack.find also accepts chapter prefixes,
+// and PackBuilder disambiguates repeated addresses by appending ~2, ~3, ...
+final _judaicaRefs = Expando<Map<String, int>>();
+final _duplicateSuffix = RegExp(r'~[0-9]+$');
+
+Map<String, int> _uniqueRefs(Pack pack) {
+  final index = <String, int>{};
+  for (var i = 0; i < pack.passageCount; i++) {
+    final ref = pack.refs[i];
+    final suffix = _duplicateSuffix.firstMatch(ref);
+    if (suffix != null) {
+      index[ref.substring(0, suffix.start)] = -1;
+    } else {
+      index[ref] = index.containsKey(ref) ? -1 : i;
+    }
+  }
+  return index;
+}
+
+int? _exactPassage(Pack pack, String ref) {
+  final index = _judaicaRefs[pack] ??= _uniqueRefs(pack);
+  final i = index[ref];
+  if (i == null || i < 0 || pack.end(i) <= pack.start(i)) return null;
+  final words = pack.layer('text')!;
+  for (var t = pack.start(i); t < pack.end(i); t++) {
+    if (words.value(t).trim().isNotEmpty) return i;
+  }
+  return null;
+}
+
+// Split a sparse list once per registered pair, including reverse lookups.
+// Spaces and punctuation inside a reader reference are significant.
+final _allowedRefs = <String, Set<String>>{};
+
+(String, Set<String>?)? _judaicaRule(PackInfo a, PackInfo b) {
+  for (final info in [a, b]) {
+    final entry = _judaicaEditions[info.id];
+    if (entry == null || entry.$2 != info.edition || entry.$3 != info.language) return null;
+  }
+  final key = a.id.compareTo(b.id) < 0 ? '${a.id}|${b.id}' : '${b.id}|${a.id}';
+  if (_chabadNotePairs[a.id] == b.id || _chabadNotePairs[b.id] == a.id) {
+    if (a.references != 'plain' || b.references != 'plain') return null;
+    return ('commentary-quote', null);
+  }
+  final rule = _judaicaPairs[key];
+  if (rule == null) return null;
+  final (method, refs) = rule;
+  if (method == 'source-ref') return (method, null);
+  if (!const {
+    'lexical-ref',
+    'review-candidate',
+    'source-except',
+    'lexical-group',
+  }.contains(method)) {
+    return null;
+  }
+  return (method, _allowedRefs[key] ??= refs.split('\n').toSet());
+}
+
+final _derekhReverse = {
+  for (final entry in _derekhSpans.entries)
+    for (final ref in entry.value) ref: entry.key,
+};
+
+// The entire group must still be contiguous and readable, in both directions.
+// A broken group cannot degrade into a misleading one-to-one link.
+ParallelSuggestions _derekh(Pack source, String ref, Pack target) {
+  const none = (method: 'none', choices: <ParallelPreview>[]);
+  final forward = source.info.id == _kehotId;
+  final kehot = forward ? source : target, wiki = forward ? target : source;
+  final key = forward ? ref : _derekhReverse[ref];
+  if (key == null) return none;
+  final passage = _exactPassage(kehot, key);
+  final group = _derekhSpans[key];
+  if (passage == null || group == null) return none;
+  final places = <int>[];
+  for (final address in group) {
+    final p = _exactPassage(wiki, address);
+    if (p == null || (places.isNotEmpty && places.last + 1 != p)) return none;
+    places.add(p);
+  }
+  final choices = <ParallelPreview>[];
+  for (final p in forward ? places : [passage]) {
+    final at = target.start(p);
+    final text = _preview(target, p, at);
+    if (text.isEmpty) return none;
+    choices.add((passage: p, token: at, text: text));
+  }
+  return (method: places.length == 1 ? 'lexical-ref' : 'lexical-group', choices: choices);
+}
 
 // Leaf headings delimit chapters even when their parent paths differ.
 List<(int, int)> _chapters(Pack p) {
@@ -47,27 +157,43 @@ Plan? _chaptersPlan(Pack a, Pack b) {
     for (final (start, end) in blocks) p.end(end - 1) - p.start(start),
   ];
   final left = sizes(a, x), right = sizes(b, y);
-  var plan = divisionPlan(left, right);
-  var skipA = 0, skipB = 0;
-  // A translation may omit an introductory chapter. Require a close fit.
+  var plan = divisionPlan(left, right, chapterRuns: true);
+  // Keep the original passage intervals when removing a heading. Rebuilding
+  // ranges from the remaining starts would absorb the gap into its neighbour.
   if (plan == null && (x.length - y.length).abs() == 1) {
-    skipA = x.length > y.length ? 1 : 0;
-    skipB = 1 - skipA;
-    plan = divisionPlan(left.sublist(skipA), right.sublist(skipB));
-    if (plan == null || plan.distance > .03) return null;
+    final longer = x.length > y.length ? x : y;
+    final lengths = x.length > y.length ? left : right;
+    var best = double.infinity, second = double.infinity, gap = -1;
+    // Only the historical introductory omission also searches for moves.
+    // Other trials preserve order, bounding the whole search to quadratic work.
+    final limit = longer.length <= 101 ? longer.length : 1;
+    for (var i = 0; i < limit; i++) {
+      final reduced = [...lengths]..removeAt(i);
+      final candidate = divisionPlan(
+        x.length > y.length ? reduced : left,
+        x.length > y.length ? right : reduced,
+        chapterRuns: i == 0,
+        orderedOnly: i != 0,
+      );
+      if (candidate == null) continue;
+      if (candidate.distance < best) {
+        second = best;
+        best = candidate.distance;
+        plan = candidate;
+        gap = i;
+      } else {
+        second = math.min(second, candidate.distance);
+      }
+    }
+    if (gap < 0 || best > .03 || second - best < .005) return null;
+    longer.removeAt(gap);
   }
   if (plan == null) return null;
   return (
     method: plan.method,
     distance: plan.distance,
     blocks: [
-      for (final p in plan.blocks)
-        (
-          a: x[p.a + skipA].$1,
-          b: x[p.b + skipA - 1].$2,
-          c: y[p.c + skipB].$1,
-          d: y[p.d + skipB - 1].$2,
-        ),
+      for (final p in plan.blocks) (a: x[p.a].$1, b: x[p.b - 1].$2, c: y[p.c].$1, d: y[p.d - 1].$2),
     ],
   );
 }
@@ -155,12 +281,23 @@ int? sequenceMatch(List<int> a, int passage, List<int> b) {
 class ParallelIndex {
   ParallelIndex(this.source, this.target);
   final Pack source, target;
-  late final _reference = source.info.references == 'bible' && target.info.references == 'bible';
-  late final _shared =
+  late final _teaching = teachingReaderPair(source.info, target.info);
+  late final _study = bibleStudyPair(source.info, target.info);
+  late final _judaica = sharesJudaicaWork(source.info, target.info);
+  late final _rule = _judaicaRule(source.info, target.info);
+  late final _vn = isVeteraSectionPair(source.info, target.info);
+  late final _recension = isSourceRecensionPair(source.info, target.info);
+  late final _reference =
+      !_vn && source.info.references == 'bible' && target.info.references == 'bible';
+
+  /// An omitted editorial address must stay unmapped, including in refinement.
+  late final usesEditorialAddresses =
+      _vn ||
+      _recension ||
       sharesWrootChunks(source.info, target.info) ||
       hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
-  late final _editorialPair = isRegisteredEditorialPair(source, target);
-  late final _editorial = registeredEditorialAlignment(source, target);
+  late final _editorialPair = !_judaica && isRegisteredEditorialPair(source, target);
+  late final _editorial = _judaica ? null : registeredEditorialAlignment(source, target);
 
   /// Approximate edition-local position for a visible token in a reviewed pair.
   EditorialProjection? editorialPosition(int sourceToken) => _editorial?.project(sourceToken);
@@ -191,6 +328,15 @@ class ParallelIndex {
     return null;
   }
 
+  /// Target passage for this address, with no guesses outside it.
+  int? editorialPassage(int passage) {
+    if (!usesEditorialAddresses || passage < 0 || passage >= source.passageCount) return null;
+    if (_vn) return veteraSectionAt(source, passage, target);
+    if (_recension) return sourceRecensionAt(source, passage, target);
+    final ref = source.refs[passage];
+    return target.find(ref).where((p) => target.refs[p] == ref).singleOrNull;
+  }
+
   ParallelSuggestions at(int passage) {
     const none = (method: 'none', choices: <ParallelPreview>[]);
     if (passage < 0 ||
@@ -199,8 +345,51 @@ class ParallelIndex {
         target.tokenCount == 0) {
       return none;
     }
+    if (_teaching) return _teachingAt(source, passage, target);
+    if (_study) {
+      final links = source.info.references == 'bible'
+          ? _studyLinks(source, target)
+          : _studyLinks(target, source);
+      return links.at(passage, target);
+    }
+    if (_judaica) {
+      final rule = _rule;
+      if (rule == null) return none;
+      final ref = source.refs[passage];
+      if (ref.trim().isEmpty || _exactPassage(source, ref) != passage) return none;
+      if (rule.$1 == 'commentary-quote') return _commentaryAt(source, ref, target);
+      if (rule.$1 == 'lexical-group') return _derekh(source, ref, target);
+      final exclude = rule.$1 == 'source-except';
+      if (rule.$2?.contains(ref) == exclude) return none;
+      final p = _exactPassage(target, ref);
+      if (p == null) return none;
+      // The evidence locates a passage, never a particular word within it.
+      final at = target.start(p);
+      final text = _preview(target, p, at);
+      if (text.isEmpty) return none;
+      return (
+        method: exclude ? 'source-ref' : rule.$1,
+        choices: [(passage: p, token: at, text: text)],
+      );
+    }
     final token = (source.start(passage) + source.end(passage)) / 2;
     if (_editorialPair) return _atEditorial(token.floor());
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final stretches = standoff.partBesideFor(source, passage, target);
+      if (stretches != null) {
+        final seen = <int>{};
+        final choices = <ParallelPreview>[];
+        for (final s in stretches) {
+          if (s.to <= s.from) continue;
+          final p = target.passageOf(s.from);
+          if (!seen.add(p)) continue;
+          final at = s.from;
+          final text = _preview(target, p, at);
+          if (text.isNotEmpty) choices.add((passage: p, token: at, text: text));
+        }
+        return (method: standoff.methodLabel, choices: choices);
+      }
+    }
     if (_reference) {
       final choices = <ParallelPreview>[];
       for (final i in alongside(source, passage, target)) {
@@ -210,12 +399,22 @@ class ParallelIndex {
       }
       return (method: 'reference', choices: choices);
     }
-    if (_shared) {
-      final ref = source.refs[passage];
-      final exact = target.find(ref).where((p) => target.refs[p] == ref).toList();
-      if (exact.length != 1) return none;
-      final p = exact.single, a = target.start(exact.single), b = target.end(exact.single);
+    if (usesEditorialAddresses) {
+      final p = editorialPassage(passage);
+      if (p == null) return none;
+      final a = target.start(p), b = target.end(p);
       if (b <= a) return none;
+      // A VN section can be an entire dialogue. Its opening is the only
+      // supplied address. Do not invent several locations around its middle.
+      if (_recension) {
+        return (
+          method: 'recension-ref',
+          choices: [(passage: p, token: a, text: _preview(target, p, a))],
+        );
+      }
+      if (_vn) {
+        return (method: 'address', choices: [(passage: p, token: a, text: _preview(target, p, a))]);
+      }
       final sentence = _sentencePosition(source, passage, target, p, token.floor());
       final estimate = sentence ?? (a + b - 1) ~/ 2;
       final points = <int>{estimate};
@@ -233,14 +432,67 @@ class ParallelIndex {
     return prediction == null ? none : _render(prediction);
   }
 
+  /// True for the explicitly supported reference/edition routes. Scrolling
+  /// need not run an expensive generic alignment merely to abstain.
+  bool get hasReferenceEvidence =>
+      _teaching ||
+      _judaica ||
+      _reference ||
+      usesEditorialAddresses ||
+      _editorialPair ||
+      StandoffAlignment.of(source, target) != null;
+
+  /// Optional structural estimate for a visible token, not a stored word link.
+  /// Preserve the same moved/omitted chapter boundaries as passage previews.
+  /// Never use the unbounded whole-text proportional fallback.
+  ({int token, String method})? estimatedScrollPosition(int token) {
+    if (token < 0 || token >= source.tokenCount || target.tokenCount == 0) return null;
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final at = standoff.targetTokenFor(source, token, target);
+      if (at != null && at >= 0 && at < target.tokenCount) {
+        return (token: at, method: standoff.methodLabel);
+      }
+      return null;
+    }
+    if (hasReferenceEvidence) {
+      return null;
+    }
+    final prediction = _predict(source.passageOf(token), visible: token);
+    if (prediction == null) return null;
+    final (method, at, first, last) = prediction;
+    if (!const {'structure', 'lexical', 'sequence'}.contains(method) ||
+        at < 0 ||
+        at >= target.tokenCount) {
+      return null;
+    }
+    final passage = target.passageOf(at);
+    if (passage < first || passage >= last) return null;
+    return (token: at, method: method);
+  }
+
   /// Use an explicit word position (rather than a passage midpoint) when an
-  /// editorial chapter map is available. Other pairs keep their existing
-  /// passage-level behavior; this is not a continuous word-alignment claim.
-  ParallelSuggestions atToken(int token) => token < 0 || token >= source.tokenCount
-      ? (method: 'none', choices: <ParallelPreview>[])
-      : _editorialPair
-      ? _atEditorial(token)
-      : at(source.passageOf(token));
+  /// editorial chapter map or stand-off alignment is available. Other pairs keep
+  /// their existing passage-level behavior.
+  ParallelSuggestions atToken(int token) {
+    if (token < 0 || token >= source.tokenCount) {
+      return (method: 'none', choices: <ParallelPreview>[]);
+    }
+    if (_editorialPair) return _atEditorial(token);
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final targetTok = standoff.targetTokenFor(source, token, target);
+      if (targetTok != null && targetTok >= 0 && targetTok < target.tokenCount) {
+        final p = target.passageOf(targetTok);
+        final text = _preview(target, p, targetTok);
+        if (text.isNotEmpty) {
+          return (
+            method: standoff.methodLabel,
+            choices: [(passage: p, token: targetTok, text: text)],
+          );
+        }
+      }
+    }
+    return at(source.passageOf(token));
+  }
 
   ParallelSuggestions _atEditorial(int token) {
     final projection = editorialPosition(token);
@@ -275,9 +527,11 @@ class ParallelIndex {
 
   /// Interpolate only inside the open interval between confirmed passages.
   ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
+    if (_teaching || _study || _judaica || _recension) return null;
     final (a, b) = left;
     final (c, d) = right;
-    if (a < 0 ||
+    if (usesEditorialAddresses ||
+        a < 0 ||
         a >= i ||
         i >= c ||
         c >= source.passageCount ||
@@ -294,9 +548,9 @@ class ParallelIndex {
     return _render(('anchors', token, b + 1, d));
   }
 
-  _Prediction? _predict(int passage) {
+  _Prediction? _predict(int passage, {int? visible}) {
     if (source.end(passage) <= source.start(passage)) return null;
-    final token = (source.start(passage) + source.end(passage)) / 2;
+    final token = visible?.toDouble() ?? (source.start(passage) + source.end(passage)) / 2;
     final plan = _plan;
     var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;
     var first = 0, last = target.passageCount;
@@ -336,6 +590,7 @@ class ParallelIndex {
         stop = target.end(candidate);
       }
     }
+    if (end <= x || stop <= y) return null;
     final estimate = math.min(stop - 1, y + ((token - x) * (stop - y) / (end - x)).round());
     return (method, estimate, first, last);
   }

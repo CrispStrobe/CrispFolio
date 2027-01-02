@@ -116,6 +116,21 @@ LicenceClassification classifyLicenceUri(String raw) {
     );
   }
 
+  // The actual Italian port is different from the generic/unported licence.
+  final italianNcSa = RegExp(
+    r'(?:creativecommons\.org/licenses/by-nc-sa/(2\.5|3\.0)/it(?:/|$)|^licenseref-cc-by-nc-sa-(2\.5|3\.0)-it$)',
+  ).firstMatch(lower);
+  if (italianNcSa != null) {
+    final version = italianNcSa[1] ?? italianNcSa[2]!;
+    return LicenceClassification(
+      status: RightsStatus.red,
+      licence: known('LicenseRef-CC-BY-NC-SA-$version-IT'),
+      nonCommercial: true,
+      shareAlike: true,
+      requiresAttribution: true,
+    );
+  }
+
   // Creative Commons licences (URL or SPDX / prose forms).
   final cc =
       RegExp(r'creativecommons\.org/licenses/([a-z-]+)/(\d\.\d)').firstMatch(lower) ??

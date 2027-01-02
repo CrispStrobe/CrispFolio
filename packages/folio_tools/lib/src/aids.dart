@@ -30,10 +30,18 @@ enum AidKind {
 /// Something to download or to use for a certain text: an [entry] of the
 /// catalogue or a [model].
 class Aid {
-  Aid._(this.kind, {this.entry, this.model, this.targets = const [], this.more = false});
+  Aid._(
+    this.kind, {
+    this.entry,
+    PackInfo? info,
+    this.model,
+    this.targets = const [],
+    this.more = false,
+  }) : _givenInfo = info;
 
   final AidKind kind;
   final CatalogueEntry? entry;
+  final PackInfo? _givenInfo;
   final LocalModel? model;
 
   /// The languages of the reader that a machine translates into.
@@ -42,7 +50,7 @@ class Aid {
   /// Whether the text only makes better what another adds.
   final bool more;
 
-  late final PackInfo? _info = entry?.info();
+  late final PackInfo? _info = _givenInfo ?? entry?.info();
 
   String get id => _info?.id ?? model!.id;
   String get title => kind == AidKind.commentary && detail.isNotEmpty
@@ -63,6 +71,7 @@ const _related = [
   {'hbo', 'he', 'arc'},
   {'syc', 'syr'},
   {'grc', 'el'},
+  {'la', 'lat'},
 ];
 
 String _main(String language) => language.split('-').first;
@@ -126,6 +135,7 @@ List<Aid> aidsFor(
   List<String> readers = const ['de', 'en'],
   bool Function(LocalModel model)? canHold,
   CatalogueEntry? edition,
+  List<CatalogueEntry>? commentaries,
   Set<AidKind>? kinds,
 }) {
   bool want(AidKind kind) => kinds == null || kinds.contains(kind);
@@ -144,8 +154,9 @@ List<Aid> aidsFor(
       for (final m in markModelsFor(text.language))
         if (!m.outdated && fitsHere(m)) Aid._(AidKind.points, model: m),
     ];
-    if (marksFor(text) case final entry? when entry.info().id != text.id) {
-      out.add(Aid._(AidKind.points, entry: entry));
+    if (marksFor(text) case final entry?) {
+      final info = entry.info();
+      if (info.id != text.id) out.add(Aid._(AidKind.points, entry: entry, info: info));
     }
     // What helps most comes first, as the app shows four at once.
     out
@@ -157,32 +168,36 @@ List<Aid> aidsFor(
 
   // It is offered for the meanings, and is a dictionary as well.
   final meaningsDefault = wantDict ? meaningsFor(text) : null;
+  final meaningsDefaultInfo = meaningsDefault?.info();
   if (wantDict) {
-    final places = meaningsDefault?.info().id;
-    final dictionaries = [
-      for (final item in index.lexicons)
-        if (item.info case final i
-            when servesLanguage(i.language, language) &&
-                (places == null || !i.id.startsWith(places)) &&
-                (text.references == 'bible' || !i.id.startsWith('ubs-things')) &&
-                (text.references == 'bible' || !i.id.startsWith('bible-')) &&
-                (explainsIn(i) == language ||
-                    const {'de', 'en'}.contains(explainsIn(i)) ||
-                    readers.contains(explainsIn(i))))
-          item,
-    ];
+    final places = meaningsDefaultInfo?.id;
     // Lexicons of the Bible lack most words of other texts. For the Bible they are
     // enough: what they have of Liddell, Scott and Jones are the full articles.
     bool fitsLess(PackInfo d) => text.references == 'bible'
         ? d.id == 'lsj-full'
-        : const {'tbesg', 'lsj'}.contains(d.id) || d.id.startsWith('ubs-greek');
-    int rank(PackInfo d) =>
-        (readers.first == 'en' || explainsIn(d) == readers.first ? 0 : 2) + (fitsLess(d) ? 1 : 0);
-    // The rest keeps the order of the catalogue, with the best first.
-    for (var r = 0; r < 4; r++) {
-      for (final d in dictionaries) {
-        if (rank(d.info) == r) out.add(Aid._(AidKind.dictionary, entry: d.entry));
+        : const {'tbesg', 'lsj', 'dodson-greek-lexicon', 'abbott-smith'}.contains(d.id) ||
+              d.id.startsWith('ubs-greek');
+    final buckets = List.generate(4, (_) => <Aid>[]);
+    final primary = readers.firstOrNull;
+    final primaryEn = primary == 'en';
+    for (final item in index.lexicons) {
+      final i = item.info;
+      if (!servesLanguage(i.language, language)) continue;
+      if (places != null && i.id.startsWith(places)) continue;
+      if (text.references != 'bible' &&
+          (i.id.startsWith('ubs-things') || i.id.startsWith('bible-'))) {
+        continue;
       }
+      final lang = explainsIn(i);
+      if (lang != language && !const {'de', 'en'}.contains(lang) && !readers.contains(lang)) {
+        continue;
+      }
+      final r = (primaryEn || lang == primary ? 0 : 2) + (fitsLess(i) ? 1 : 0);
+      buckets[r].add(Aid._(AidKind.dictionary, entry: item.entry, info: i));
+    }
+    // The rest keeps the order of the catalogue, with the best first.
+    for (final bucket in buckets) {
+      out.addAll(bucket);
     }
   }
 
@@ -202,13 +217,14 @@ List<Aid> aidsFor(
   }
   if (wantMeanings) {
     if (meaningsFor(text, readers: readers) case final entry?) {
-      out.add(Aid._(AidKind.meanings, entry: entry));
+      final info = identical(entry, meaningsDefault) ? meaningsDefaultInfo : null;
+      out.add(Aid._(AidKind.meanings, entry: entry, info: info));
     }
   }
   // The Quran is counted like a Bible, too.
   if (want(AidKind.crossReferences) && text.references == 'bible' && !_quran(text)) {
     for (final item in index.crossRefs) {
-      out.add(Aid._(AidKind.crossReferences, entry: item.entry));
+      out.add(Aid._(AidKind.crossReferences, entry: item.entry, info: item.info));
     }
   }
   if (want(AidKind.commentary)) {
@@ -218,13 +234,14 @@ List<Aid> aidsFor(
         if (readers.contains(_main(i.language)) ||
             i.language == language ||
             i.id == 'tagnt-notes') {
-          out.add(Aid._(AidKind.commentary, entry: item.entry));
+          out.add(Aid._(AidKind.commentary, entry: item.entry, info: i));
         }
       }
     }
-    for (final entry in commentariesOn(text)) {
-      if (entry.info().licence.availableInCorpus(forStore: storeBuild)) {
-        out.add(Aid._(AidKind.commentary, entry: entry));
+    for (final entry in commentaries ?? commentariesOn(text)) {
+      final i = entry.info();
+      if (i.licence.availableInCorpus(forStore: storeBuild)) {
+        out.add(Aid._(AidKind.commentary, entry: entry, info: i));
       }
     }
   }
@@ -234,7 +251,7 @@ List<Aid> aidsFor(
       for (final item in index.quran) {
         final i = item.info;
         if (i.id != baseId && (i.language == 'ar' || readers.contains(_main(i.language)))) {
-          out.add(Aid._(AidKind.translation, entry: item.entry));
+          out.add(Aid._(AidKind.translation, entry: item.entry, info: i));
         }
       }
     }
@@ -244,7 +261,7 @@ List<Aid> aidsFor(
           for (final item in index.bibles) {
             final i = item.info;
             if (_main(i.language) == reader && _alike(i, text)) {
-              out.add(Aid._(AidKind.translation, entry: item.entry));
+              out.add(Aid._(AidKind.translation, entry: item.entry, info: i));
             }
           }
         }

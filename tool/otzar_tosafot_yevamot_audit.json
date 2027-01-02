@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "selected": 1,
+  "reviewed": 1,
+  "decisions": [
+    {
+      "title": "Tosafot Yeshanim on Yevamot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Yeshanim/Seder%20Nashim/Tosafot%20Yeshanim%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "39647bdc8d51bed9ddac146166d09da89b9a2714696f26bdfdb90c97c3dec75b"
+    }
+  ]
+}

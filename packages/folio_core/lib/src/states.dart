@@ -28,6 +28,7 @@ class TextState {
     this.siglum,
     this.base,
     this.collated = false,
+    this.sourceLinks = const [],
   });
 
   /// What the readings call it: `M`, `01C1`, `corrector2`.
@@ -45,14 +46,31 @@ class TextState {
   /// nothing is said about it.
   final bool collated;
 
+  /// External source references attached to the witness or editor in the edition header.
+  final List<String> sourceLinks;
+
   String get sign => siglum ?? id;
+
+  static final _letterOrNumber = RegExp(r'[\p{L}\p{N}]', unicode: true);
+
+  static bool _startsWithSign(String name, String sign) {
+    if (!name.startsWith(sign)) return false;
+    if (name.length == sign.length) return true;
+    final next = name.codeUnitAt(sign.length);
+    if (next < 0x80) {
+      final isAsciiAlnum =
+          (next >= 0x30 && next <= 0x39) ||
+          (next >= 0x41 && next <= 0x5A) ||
+          (next >= 0x61 && next <= 0x7A);
+      return !isAsciiAlnum;
+    }
+    return _letterOrNumber.matchAsPrefix(name, sign.length) == null;
+  }
 
   /// Sign and name in one line: `M · Codex Mediceus`. Some names begin with the sign.
   String get label => switch (name) {
     null => sign,
-    final name
-        when RegExp('^${RegExp.escape(sign)}(?![\\p{L}\\p{N}])', unicode: true).hasMatch(name) =>
-      name,
+    final name when _startsWithSign(name, sign) => name,
     final name => '$sign · $name',
   };
 
@@ -63,6 +81,7 @@ class TextState {
     'siglum': ?siglum,
     'base': ?base,
     if (collated) 'collated': true,
+    if (sourceLinks.isNotEmpty) 'sourceLinks': sourceLinks,
   };
 
   static TextState fromJson(Map<String, Object?> j) => TextState(
@@ -73,6 +92,7 @@ class TextState {
     siglum: j['siglum'] as String?,
     base: j['base'] as String?,
     collated: j['collated'] == true,
+    sourceLinks: (j['sourceLinks'] as List?)?.cast<String>() ?? const [],
   );
 }
 
@@ -169,7 +189,7 @@ class VariationPlace {
   /// The words of [pack] that stand here.
   String wordsOf(Pack pack) {
     if (end <= start) return '';
-    final text = pack.text(start, end), last = pack.layer('text')!.value(end - 1);
+    final text = pack.text(start, end), last = pack._textLayer!.value(end - 1);
     final whole = text.lastIndexOf(last) + last.length;
     final first = (from ?? 0).clamp(0, whole);
     return text.substring(first, (to ?? whole).clamp(first, whole));
@@ -244,7 +264,7 @@ class TextStates {
       : _statesOf(pack);
 
   /// Whether there may be states in [pack]. Which ones, it takes longer to find.
-  static bool mayBeIn(Pack pack) =>
+  static bool mayBeIn(Pack pack) => _mayBeIn[pack] ??=
       pack.info.references != 'commentary' &&
       (pack.states.isNotEmpty ||
           pack.annotations.any(
@@ -253,8 +273,30 @@ class TextStates {
                 a.type == 'deleted' && !isStruckOut(a),
           ));
 
+  /// Whether [passage] of [pack] has any apparatus annotations that can
+  /// produce a [VariationPlace]. Avoids building full-pack [TextStates.of]
+  /// when inspecting passages without variants.
+  static bool hasPassageVariations(Pack pack, int passage) {
+    if (!mayBeIn(pack)) return false;
+    bool isVariant(Annotation a) =>
+        a.type == 'reading' || a.type == 'added' || (a.type == 'deleted' && !isStruckOut(a));
+    for (final a in pack.annotationsOf(passage)) {
+      if (isVariant(a)) return true;
+    }
+    // A point annotation at the boundary between [passage] and [passage + 1]
+    // may be indexed on [passage + 1] while belonging to the end of [passage].
+    if (passage + 1 < pack.passageCount) {
+      final end = pack.end(passage);
+      for (final a in pack.annotationsOf(passage + 1)) {
+        if (a.start == end && a.end == end && isVariant(a)) return true;
+      }
+    }
+    return false;
+  }
+
   /// It takes a moment to find them in a long text, and a page may ask often.
   static final _known = Expando<TextStates>();
+  static final _mayBeIn = Expando<bool>();
 
   /// What [state] has at [place], and how we know it.
   (VariantReading?, StateBasis) readingOf(String state, VariationPlace place) {
@@ -358,7 +400,7 @@ class TextStates {
   List<StateRun> textOf(Pack pack, int passage, String state) {
     final start = pack.start(passage), end = pack.end(passage);
     final written = StringBuffer(pack.lead(passage)), at = <int>[], ends = <int>[];
-    final words = pack.layer('text')!, after = pack.layer('after')!;
+    final words = pack._textLayer!, after = pack._afterLayer!;
     for (var t = start; t < end; t++) {
       at.add(written.length);
       written.write(words.value(t));
@@ -495,6 +537,9 @@ class TextStates {
   /// How many words the longest place has: one can begin in the passage before.
   late final int _reach = [0, for (final p in places) p.end - p.start].reduce(max);
 
+  /// The variation places belonging to [passage], using binary search over [places].
+  Iterable<VariationPlace> placesIn(Pack pack, int passage) => _placesIn(pack, passage);
+
   /// The places of a passage, for which [places] must be in order.
   Iterable<VariationPlace> _placesIn(Pack pack, int passage) sync* {
     final start = pack.start(passage), end = pack.end(passage);
@@ -516,9 +561,11 @@ class TextStates {
   }
 }
 
+final _stateSpaces = RegExp(r'\s+');
+
 /// The words of [runs] one after the other, with single spaces.
 String stateText(Iterable<StateRun> runs) =>
-    runs.map((r) => r.text).join().replaceAll(RegExp(r'\s+'), ' ').trim();
+    runs.map((r) => r.text).join().replaceAll(_stateSpaces, ' ').trim();
 
 /// [stateText] with signs: `⟨?words⟩` where the edition does not say what the state has, `⟨…⟩` for a gap.
 String markedStateText(Iterable<StateRun> runs) => stateText([

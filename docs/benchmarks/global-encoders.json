@@ -1,0 +1,933 @@
+{
+  "cosine": {
+    "dartBase-ceBase": {
+      "mean": 0.9996829376556139,
+      "worst": 0.9944549301656522
+    },
+    "dartSmall-ceSmall": {
+      "mean": 0.9999189552534345,
+      "worst": 0.9950982207174918
+    },
+    "dartSmall-onnxSmall": {
+      "mean": 0.996664636159366,
+      "worst": 0.992673685068053
+    },
+    "rust-onnxSmall": {
+      "mean": 0.9999999999999996,
+      "worst": 0.9999999999999988
+    }
+  },
+  "hashes": {
+    "ceBase": "39e7ffe3b5ee8bd5b135060870ccae563c3833abcac8e451038a7e12505d24c5",
+    "ceBge": "b6be0e2c79a1eaf8b48d0d5b700be20789ceb574424656382c4107b6994445e4",
+    "ceLaBSE": "b64b3901d7f999c1e2227132d15da53d111124a92387aa3e1ff2e9daab6a934a",
+    "ceSmall": "a14330149ccaf4ad9756d36c1739b5c10d0c2933b6d5fa5e8a37e747022ec6cd",
+    "dartBase": "edd4db676ef43c0af404391157567476d9779167426a3380cdf450cc744bb1fe",
+    "dartSmall": "922221f7806eb0e498a585a71ce6444c36029f3a1c9ccf8c58f223e14dc663cd",
+    "labseCLS": "12d8aac017c3d63f955000d2adf4151cd4dfeba8f8d46bc53675230bdec888c2",
+    "onnxSmall": "506cd736cdc6fe57ebeb2e405b85fd4109ebd23d52e15c861cf1ae63fe5634c6",
+    "rust": "bb1f197a66b00cb597af0ce1a07a6c8fa33c83ce6f93786e1c21b2b137edde73"
+  },
+  "metrics": {
+    "ceBase": {
+      "alhaz-conf": {
+        "centered": 13,
+        "context": 13,
+        "correct": 14,
+        "csls": 11,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 62
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 7,
+        "procrustes": 11,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 10,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 23,
+        "context": 21,
+        "correct": 30,
+        "csls": 20,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 118
+        },
+        "maxsim": 20,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 21,
+        "procrustes": 25,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 24,
+        "wrong": 0
+      }
+    },
+    "ceBge": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 14,
+        "correct": 14,
+        "csls": 14,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 83
+        },
+        "maxsim": 13,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 14,
+        "procrustes": 14,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 14,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 24,
+        "context": 24,
+        "correct": 18,
+        "csls": 24,
+        "geometry": {
+          "added": 4,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 10,
+          "lost": 0,
+          "newWrong": 1,
+          "signals": 116
+        },
+        "maxsim": 23,
+        "names": {
+          "added": 3,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 22,
+        "procrustes": 23,
+        "rows": 30,
+        "structure": {
+          "added": 5,
+          "lost": 2,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 11,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 21,
+        "wrong": 1
+      }
+    },
+    "ceLaBSE": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 14,
+        "correct": 14,
+        "csls": 14,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 83
+        },
+        "maxsim": 13,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 12,
+        "procrustes": 14,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 12,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 22,
+        "context": 20,
+        "correct": 29,
+        "csls": 25,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 141
+        },
+        "maxsim": 24,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 21,
+        "procrustes": 24,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 26,
+        "wrong": 1
+      }
+    },
+    "ceSmall": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 13,
+        "correct": 14,
+        "csls": 13,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 6,
+        "procrustes": 13,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 12,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 19,
+        "context": 18,
+        "correct": 20,
+        "csls": 20,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 17,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 11,
+        "procrustes": 20,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 3,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 22,
+        "wrong": 2
+      }
+    },
+    "dartBase": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 12,
+        "correct": 14,
+        "csls": 12,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 62
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 7,
+        "procrustes": 11,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 11,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 24,
+        "context": 20,
+        "correct": 30,
+        "csls": 19,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 118
+        },
+        "maxsim": 20,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 21,
+        "procrustes": 25,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 24,
+        "wrong": 0
+      }
+    },
+    "dartSmall": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 13,
+        "correct": 14,
+        "csls": 13,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 6,
+        "procrustes": 13,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 13,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 19,
+        "context": 18,
+        "correct": 20,
+        "csls": 20,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 17,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 12,
+        "procrustes": 21,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 3,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 22,
+        "wrong": 2
+      }
+    },
+    "labseCLS": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 13,
+        "correct": 14,
+        "csls": 12,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 78
+        },
+        "maxsim": 12,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 12,
+        "procrustes": 14,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 14,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 22,
+        "context": 14,
+        "correct": 24,
+        "csls": 17,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 144
+        },
+        "maxsim": 14,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 17,
+        "procrustes": 24,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 21,
+        "wrong": 1
+      }
+    },
+    "onnxSmall": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 10,
+        "correct": 14,
+        "csls": 12,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 76
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 6,
+        "procrustes": 12,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 12,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 19,
+        "context": 19,
+        "correct": 20,
+        "csls": 18,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 17,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 12,
+        "procrustes": 21,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 3,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 22,
+        "wrong": 2
+      }
+    },
+    "rust": {
+      "alhaz-conf": {
+        "centered": 14,
+        "context": 10,
+        "correct": 14,
+        "csls": 12,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 11
+        },
+        "gold": 16,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 76
+        },
+        "maxsim": 9,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "pooled": 6,
+        "procrustes": 12,
+        "rows": 14,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 0
+        },
+        "terms": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 64
+        },
+        "whitened": 12,
+        "wrong": 0
+      },
+      "thab-ann": {
+        "centered": 19,
+        "context": 19,
+        "correct": 20,
+        "csls": 18,
+        "geometry": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 79
+        },
+        "gold": 30,
+        "induced": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 80
+        },
+        "maxsim": 17,
+        "names": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 46
+        },
+        "numbers": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 20
+        },
+        "pooled": 12,
+        "procrustes": 21,
+        "rows": 30,
+        "structure": {
+          "added": 0,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 9
+        },
+        "terms": {
+          "added": 3,
+          "lost": 0,
+          "newWrong": 0,
+          "signals": 150
+        },
+        "whitened": 22,
+        "wrong": 2
+      }
+    }
+  }
+}

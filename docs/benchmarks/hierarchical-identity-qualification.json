@@ -1,0 +1,705 @@
+{
+ "mode": "qualification",
+ "rule": "Compare on the very same more densely sampled witnesses. Select only on the earlier examined Avicenna roster. Each candidate work retains ALL global window/parent competitors within its pair; strict reciprocal work choice uses the full candidate roster. Require zero wrong witness identities in ALL full/partial/short scenarios and ALL one-sided omitted work scenarios; maximize full recall, then partial recall, then omitted remaining true matches, then stable grid order. For qualification require all full identities and no lost previously accepted correct identities per scenario including omitted rosters, zero wrong choices, and development qualification. No reader change, no passage claims.",
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "audit": {
+  "manifestSha256": "061669ecb90e2a59cb7c34c20531cf5b54a1d7ec6ac1bfc9cb8e41f6b30c12f9",
+  "unitsSha256": "1ddb5675b13b8f4eb2053d60068397818b4076cefe3c9d1de92b672dad9c7221",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "vectorSha256": "2cbe191f9d435894736cd3044793c2181a15aab433f3c82f0a9440bae45246a8",
+  "uniqueVectors": 576,
+  "truncatedVectors": 0
+ },
+ "selected": {
+  "kind": "fine",
+  "rawFloor": 0.6,
+  "margin": 0.02,
+  "minimumGroups": 2,
+  "minimumFraction": 0.08333333333333333,
+  "workMargin": 0.0
+ },
+ "developmentQualified": false,
+ "baselineSummary": {
+  "fullCorrect": 4,
+  "partialCorrect": 3,
+  "wrong": 8,
+  "omittedCorrect": 42,
+  "omittedWrong": 48,
+  "omittedAbsentAccepted": 13,
+  "lostPriorCorrect": 0,
+  "omittedLostPriorCorrect": 0
+ },
+ "summary": {
+  "fullCorrect": 0,
+  "partialCorrect": 1,
+  "wrong": 2,
+  "omittedCorrect": 6,
+  "omittedWrong": 12,
+  "omittedAbsentAccepted": 4,
+  "lostPriorCorrect": 7,
+  "omittedLostPriorCorrect": 42
+ },
+ "baselineCases": {
+  "full": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim2",
+     "alcorpus-aris-anim2"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim2"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim3"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-albu-abbr"
+    ],
+    [
+     "alcorpus-aris-anpost",
+     "alcorpus-aris-anpost"
+    ],
+    [
+     "alcorpus-albu-abbr",
+     "alcorpus-albu-abbr"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "source/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-albu-abbr"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ]
+   }
+  },
+  "source-first-half": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim2"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim3"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-albu-abbr"
+    ],
+    [
+     "alcorpus-aris-anpost",
+     "alcorpus-aris-anpost"
+    ],
+    [
+     "alcorpus-albu-abbr",
+     "alcorpus-aris-anim3"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ],
+    "source/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim3"
+     ]
+    ]
+   }
+  },
+  "target-last-half": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim2",
+     "alcorpus-aris-anim3"
+    ],
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim2"
+    ],
+    [
+     "alcorpus-aris-anpost",
+     "alcorpus-aris-anpost"
+    ],
+    [
+     "alcorpus-albu-abbr",
+     "alcorpus-aris-anim2"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ]
+    ],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3"
+     ],
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ],
+     [
+      "alcorpus-aris-anpost",
+      "alcorpus-aris-anpost"
+     ],
+     [
+      "alcorpus-albu-abbr",
+      "alcorpus-aris-anim2"
+     ]
+    ]
+   }
+  },
+  "short-source": {
+   "pairs": [],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [],
+    "source/alcorpus-aris-anim3": [],
+    "source/alcorpus-aris-anpost": [],
+    "source/alcorpus-albu-abbr": [],
+    "target/alcorpus-aris-anim2": [],
+    "target/alcorpus-aris-anim3": [],
+    "target/alcorpus-aris-anpost": [],
+    "target/alcorpus-albu-abbr": []
+   }
+  }
+ },
+ "cases": {
+  "full": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim2"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-aris-anim3": [],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ]
+   }
+  },
+  "source-first-half": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim3",
+     "alcorpus-aris-anim2"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-aris-anim3": [],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anim2"
+     ]
+    ]
+   }
+  },
+  "target-last-half": {
+   "pairs": [],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [],
+    "source/alcorpus-aris-anim3": [],
+    "source/alcorpus-aris-anpost": [],
+    "source/alcorpus-albu-abbr": [],
+    "target/alcorpus-aris-anim2": [],
+    "target/alcorpus-aris-anim3": [],
+    "target/alcorpus-aris-anpost": [],
+    "target/alcorpus-albu-abbr": []
+   }
+  },
+  "short-source": {
+   "pairs": [
+    [
+     "alcorpus-aris-anim2",
+     "alcorpus-aris-anim2"
+    ]
+   ],
+   "omissions": {
+    "source/alcorpus-aris-anim2": [],
+    "source/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "source/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anim2": [],
+    "target/alcorpus-aris-anim3": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-aris-anpost": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ],
+    "target/alcorpus-albu-abbr": [
+     [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim2"
+     ]
+    ]
+   }
+  }
+ },
+ "qualificationGate": false,
+ "readerPromotion": false,
+ "developmentReceiptSha256": "3cb0d10d0c59a160a1294d2fc77cb38e283573cc3f429b9fdf3a8bcecba883d3"
+}

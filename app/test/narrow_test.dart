@@ -17,6 +17,7 @@ import 'package:crispfolio/pages/phrases_page.dart';
 import 'package:crispfolio/pages/proofread_page.dart';
 import 'package:crispfolio/pages/quote_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
+import 'package:crispfolio/pages/research_page.dart';
 import 'package:crispfolio/pages/screen_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
@@ -81,6 +82,7 @@ void main() {
         'search': () => SearchPage(pack: ocr, query: 'uerbum'),
         'settings': () => const SettingsPage(),
         'statistics': () => StatisticsPage(pack: ocr),
+        'research': () => ResearchPage(pack: pack),
         'translate': () => TranslatePage(pack: pack, passage: 0),
         'reader': () => ReaderPage(id: 'gnt'),
         'readerla': () => ReaderPage(id: 'ocr'),

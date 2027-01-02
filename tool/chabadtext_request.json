@@ -1,0 +1,394 @@
+{
+  "scope": "Candidate Hebrew page revisions for manual XML export and audit only. No source text, no claim of acquisition, proofreading, licence clearance, or equivalence to a TorahCloud edition.",
+  "language": "he",
+  "site": "https://text.chabadpedia.com/index.php",
+  "export_title": "מיוחד:ייצוא",
+  "export_url": "https://text.chabadpedia.com/index.php?title=מיוחד:ייצוא",
+  "export_instructions": "Use the official page export form with one title per line. Include policy, all book indexes, subordinate indexes and individual page titles. Request history for attribution where available. Validate exact title and revision ID against this list, reject drift or send changed pages back for review. Do not publish raw history or contributor data. Preserve source, revision and history links.",
+  "transport_status": "Official Hebrew export form visible. Direct XML retrieval returned HTTP 403. No automated acquisition authorized by this inventory.",
+  "revision_url_template": "https://text.chabadpedia.com/index.php?title={url_encoded_title}&oldid={oldid}",
+  "history_url_template": "https://text.chabadpedia.com/index.php?title={url_encoded_title}&action=history",
+  "policy": {
+    "title": "חב\"דטקסט:זכויות יוצרים",
+    "oldid": 211393,
+    "url": "https://text.chabadpedia.com/index.php?title=חב%22דטקסט:זכויות_יוצרים&oldid=211393",
+    "contributor_licence": "CC-BY-NC-SA-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "candidate_tier": "B",
+    "rights_review": [
+      "Book indexes identify historical works as copyable due to expiry. That notice does not establish a public-domain grant for modern edits or transcriptions.",
+      "Original site contributions require attribution, noncommercial use, share-alike adaptation terms, a licence link and an indication of changes. No store bundling.",
+      "Imported material retains its original licence, including subsequent edits. Inspect book and page rights templates and source credits before reuse. Hold unknown or incompatible terms and modern additions without a specific grant.",
+      "Exclude images, scans, navigation, unverified editorial additions and material requiring OCR. Validate every individual revision and its attribution before any release."
+    ]
+  },
+  "groups": [
+    {
+      "title": "תורת חיים",
+      "oldid": 294632,
+      "indexes": [
+        {
+          "title": "תורת חיים בראשית",
+          "oldid": 296296,
+          "targets": 32,
+          "redlinks": 24,
+          "url": "https://text.chabadpedia.com/index.php?title=תורת_חיים_בראשית&oldid=296296"
+        },
+        {
+          "title": "תורת חיים שמות",
+          "oldid": 296377,
+          "targets": 67,
+          "redlinks": 67,
+          "url": "https://text.chabadpedia.com/index.php?title=תורת_חיים_שמות&oldid=296377"
+        }
+      ],
+      "pages": [
+        {
+          "title": "תורת חיים/בראשית ברא כו' יהי רקיע בתוך המים",
+          "oldid": 30584
+        },
+        {
+          "title": "תורת חיים/בראשית ברא אלקים",
+          "oldid": 30563
+        },
+        {
+          "title": "תורת חיים/וייצר ה' אלקים",
+          "oldid": 30577
+        },
+        {
+          "title": "תורת חיים/והנחש היה ערום",
+          "oldid": 30547
+        },
+        {
+          "title": "תורת חיים/ותלד עדה את יבל",
+          "oldid": 29036
+        },
+        {
+          "title": "תורת חיים/אלה תולדות נח (א)",
+          "oldid": 30541
+        },
+        {
+          "title": "תורת חיים/אלה תולדות נח (ב)",
+          "oldid": 30460
+        },
+        {
+          "title": "תורת חיים/ויהי כל הארץ שפה אחת",
+          "oldid": 25720
+        }
+      ],
+      "author": "Dovber Schneuri (Mitteler Rebbe)",
+      "work": "Torat Chaim",
+      "url": "https://text.chabadpedia.com/index.php?title=תורת_חיים&oldid=294632",
+      "note": "Genesis and Exodus indexes both indicate incomplete coverage. Of 99 distinct discourse links, eight Genesis pages exist and the other 91 led to page-creation forms. Exodus lists one link twice. The introduction was also a missing page. Request only the eight extant texts.",
+      "id": "torat-chaim"
+    },
+    {
+      "title": "שערי אורה",
+      "oldid": 294628,
+      "pages": [
+        {
+          "title": "שערי אורה/הקדמה",
+          "oldid": 22784
+        },
+        {
+          "title": "שערי אורה/בכ\"ה כסלו",
+          "oldid": 24561
+        },
+        {
+          "title": "שערי אורה/רני ושמחי",
+          "oldid": 24563
+        },
+        {
+          "title": "שערי אורה/כתיב כי אתה נרי",
+          "oldid": 24572
+        },
+        {
+          "title": "שערי אורה/כי עמך מקור חיים",
+          "oldid": 24571
+        },
+        {
+          "title": "שערי אורה/יביאו לבוש מלכות",
+          "oldid": 24580
+        },
+        {
+          "title": "שערי אורה/וקבל היהודים",
+          "oldid": 24578
+        }
+      ],
+      "author": "Dovber Schneuri (Mitteler Rebbe)",
+      "work": "Sha’arei Orah (Chabad)",
+      "url": "https://text.chabadpedia.com/index.php?title=שערי_אורה&oldid=294628",
+      "note": "Introduction, four Hanukkah and two Purim discourses only. Later summary attributed to Yosef Yitzchak Schneersohn excluded. This work differs from Joseph Gikatilla’s homonym.",
+      "indexes": [],
+      "id": "shaarei-orah"
+    },
+    {
+      "title": "דרך מצותיך",
+      "oldid": 294623,
+      "pages": [
+        {
+          "title": "דרך מצותיך/מצות פריה ורביה",
+          "oldid": 30226
+        },
+        {
+          "title": "דרך מצותיך/מצות מילה",
+          "oldid": 26927
+        },
+        {
+          "title": "דרך מצותיך/איסור אכילת גיד הנשה",
+          "oldid": 26928
+        },
+        {
+          "title": "דרך מצותיך/מצות ציצית",
+          "oldid": 27044
+        },
+        {
+          "title": "דרך מצותיך/מצות תפילין",
+          "oldid": 27045
+        },
+        {
+          "title": "דרך מצותיך/מצות השבתת חמץ ואכילת מצה",
+          "oldid": 27046
+        },
+        {
+          "title": "דרך מצותיך/איסור אכילת חמץ",
+          "oldid": 27047
+        },
+        {
+          "title": "דרך מצותיך/איסור תערובת חמץ",
+          "oldid": 26937
+        },
+        {
+          "title": "דרך מצותיך/מצות הקרבת וספירת העומר",
+          "oldid": 27048
+        },
+        {
+          "title": "דרך מצותיך/איסור שנאת ישראל ומצות אהבת ישראל",
+          "oldid": 27049
+        },
+        {
+          "title": "דרך מצותיך/איסור ערות אחות אשתו",
+          "oldid": 27051
+        },
+        {
+          "title": "דרך מצותיך/איסור ערות אמו ובתו",
+          "oldid": 27016
+        },
+        {
+          "title": "דרך מצותיך/איסור ערות אחותו",
+          "oldid": 27043
+        },
+        {
+          "title": "דרך מצותיך/איסור עבודת כהן בעל מום וכניסתו להיכל",
+          "oldid": 27052
+        },
+        {
+          "title": "דרך מצותיך/מצות קידוש השם",
+          "oldid": 27053
+        },
+        {
+          "title": "דרך מצותיך/איסור חילול השם",
+          "oldid": 27054
+        },
+        {
+          "title": "דרך מצותיך/מצות אמירת קדושה בכל יום",
+          "oldid": 27055
+        },
+        {
+          "title": "דרך מצותיך/איסור עבודת האדמה והאילנות בשביעית",
+          "oldid": 27056
+        },
+        {
+          "title": "דרך מצותיך/מצוה לדון במקח וממכר",
+          "oldid": 27057
+        },
+        {
+          "title": "דרך מצותיך/איסור אונאה",
+          "oldid": 26946
+        },
+        {
+          "title": "דרך מצותיך/מצות וידוי ותשובה",
+          "oldid": 27058
+        },
+        {
+          "title": "דרך מצותיך/מצות משא הארון בכתף",
+          "oldid": 27059
+        },
+        {
+          "title": "דרך מצותיך/מצות נדרים",
+          "oldid": 27060
+        },
+        {
+          "title": "דרך מצותיך/מצות האמנת אלקות",
+          "oldid": 27075
+        },
+        {
+          "title": "דרך מצותיך/מצות אחדות ה'",
+          "oldid": 27076
+        },
+        {
+          "title": "דרך מצותיך/מצות קידוש ידים ורגלים לעבודה",
+          "oldid": 26944
+        },
+        {
+          "title": "דרך מצותיך/מצות נטילת ידים לסעודה",
+          "oldid": 27077
+        },
+        {
+          "title": "דרך מצותיך/מצות קריאת שמע ותפלה",
+          "oldid": 26943
+        },
+        {
+          "title": "דרך מצותיך/מצות מחצית השקל",
+          "oldid": 27078
+        },
+        {
+          "title": "דרך מצותיך/מצות קידוש החודש",
+          "oldid": 27079
+        },
+        {
+          "title": "דרך מצותיך/מצות נר חנוכה",
+          "oldid": 27080
+        },
+        {
+          "title": "דרך מצותיך/מצות קרבן פסח",
+          "oldid": 27081
+        },
+        {
+          "title": "דרך מצותיך/מצות דין עבר עברי",
+          "oldid": 27082
+        },
+        {
+          "title": "דרך מצותיך/מצות יעוד ופדיון אמה העבריה",
+          "oldid": 27083
+        },
+        {
+          "title": "דרך מצותיך/מצות בנין מקדש",
+          "oldid": 27084
+        },
+        {
+          "title": "דרך מצותיך/איסור לא תבערו אש",
+          "oldid": 27085
+        },
+        {
+          "title": "דרך מצותיך/מצות אכילת קדשי קדשים ושיירי מנחות",
+          "oldid": 27086
+        },
+        {
+          "title": "דרך מצותיך/מצות הקרבת עולה ומנחה",
+          "oldid": 26942
+        },
+        {
+          "title": "דרך מצותיך/איסור הקטרת שאור ודבש ואפיית שיירי מנחות חמץ",
+          "oldid": 26941
+        },
+        {
+          "title": "דרך מצותיך/מצות זכירת ומחיית עמלק",
+          "oldid": 27087
+        },
+        {
+          "title": "דרך מצותיך/מצות שריפת פרה אדומה",
+          "oldid": 26939
+        },
+        {
+          "title": "דרך מצותיך/מצות הזאת מי חטאת",
+          "oldid": 26940
+        },
+        {
+          "title": "דרך מצותיך/מצות טומאת המצורע",
+          "oldid": 27088
+        },
+        {
+          "title": "דרך מצותיך/הוספה למצות טומאת המצורע",
+          "oldid": 27089
+        },
+        {
+          "title": "דרך מצותיך/מצות טהרת המצורע",
+          "oldid": 26938
+        },
+        {
+          "title": "דרך מצותיך/מצות תגלחת המצורע",
+          "oldid": 27090
+        },
+        {
+          "title": "דרך מצותיך/מצות מינוי מלך",
+          "oldid": 27091
+        },
+        {
+          "title": "דרך מצותיך/מצות עגלה ערופה",
+          "oldid": 27092
+        },
+        {
+          "title": "דרך מצותיך/מצות ברכת כהנים",
+          "oldid": 27093
+        },
+        {
+          "title": "דרך מצותיך/מצות נזירות",
+          "oldid": 27094
+        },
+        {
+          "title": "דרך מצותיך/שורש מצות התפלה",
+          "oldid": 27096
+        },
+        {
+          "title": "דרך מצותיך/להבין ענין הלל",
+          "oldid": 27100
+        },
+        {
+          "title": "דרך מצותיך/קדושים - תקס\"ב",
+          "oldid": 27101
+        },
+        {
+          "title": "דרך מצותיך/ביאור למאמר קדושים - תקס\"ב",
+          "oldid": 27102
+        },
+        {
+          "title": "דרך מצותיך/תוספת ביאור למאמר קדושים - תקס\"ב",
+          "oldid": 27103
+        },
+        {
+          "title": "דרך מצותיך/לרוקע - תקס\"ב",
+          "oldid": 27106
+        },
+        {
+          "title": "דרך מצותיך/ושבתה - תקס\"ב",
+          "oldid": 27107
+        },
+        {
+          "title": "דרך מצותיך/ביאור למאמר ושבתה - תקס\"ב",
+          "oldid": 27108
+        },
+        {
+          "title": "דרך מצותיך/להבין ענין פסח ומצה",
+          "oldid": 27109
+        },
+        {
+          "title": "דרך מצותיך/מה יפו",
+          "oldid": 27110
+        },
+        {
+          "title": "דרך מצותיך/ואולם חי אני",
+          "oldid": 27111
+        },
+        {
+          "title": "דרך מצותיך/ביאור למאמר ואולם חי אני",
+          "oldid": 27112
+        },
+        {
+          "title": "דרך מצותיך/אחרי הוי' אלקיכם",
+          "oldid": 27113
+        },
+        {
+          "title": "דרך מצותיך/ביאור למאמר אחרי הוי' אלקיכם",
+          "oldid": 27114
+        }
+      ],
+      "author": "Menachem Mendel Schneersohn (Tzemach Tzedek)",
+      "work": "Derech Mitzvotecha",
+      "url": "https://text.chabadpedia.com/index.php?title=דרך_מצותיך&oldid=294623",
+      "note": "Index marked incomplete. The 64 listed pages comprise 50 first-part entries, the prayer discourse and 13 additional discourses. A separate Sefaria edition exists. Do not assume identical segmentation or duplicate the Sefaria reader.",
+      "indexes": [],
+      "id": "derech-mitzvotecha"
+    }
+  ]
+}

@@ -36,6 +36,38 @@ Pack _makePack({
 }
 
 void main() {
+  test('Hebrew citations preserve display offsets and require explicit addresses', () {
+    const text = '📖 בְּרֵאשִׁית א, א; ישעי׳ סו, א. תהלים קי״ט, קעו';
+    final hits = findCitations(text);
+    expect(hits.map((h) => h.targetRef), ['GEN.1.1', 'ISA.66.1', 'PSA.119.176']);
+    expect(hits.first.display, 'בְּרֵאשִׁית א, א');
+    for (final h in hits) {
+      expect(text.substring(h.start, h.end), h.display);
+    }
+    expect(
+      hebrewBibleCitations('ברכות א, ב. שם א, ב. בראשית ב א. תהלים אי, ד. בראשית א, דבר'),
+      isEmpty,
+    );
+    expect(hebrewBibleCitations('שמות ט״ו, טז'), {'EXO.15.16'});
+  });
+  test('A Hebrew verse in English prose uses Tanakh numbering', () {
+    final src = _makePack(
+      id: 'en',
+      title: 'English',
+      language: 'en',
+      passages: {'1': 'See מלאכי ג, יט'},
+    );
+    final bible = _makePack(
+      id: 'b',
+      title: 'Bible',
+      language: 'en',
+      references: 'bible',
+      numbering: 'eng',
+      passages: {'MAL.4.1': 'one'},
+    );
+    final citation = findCitations(src.passageText(0)).single;
+    expect(CitationMatcher(src.info).match(0, '1', citation, bible)?.targetRef, 'MAL.4.1');
+  });
   group('findCitations', () {
     test('parses Scripture citations across Latin, German, English, and Roman chapters', () {
       const text =

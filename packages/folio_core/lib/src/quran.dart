@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'fold.dart';
+import 'licence.dart';
 import 'pack.dart';
 
+part 'quran_divisions.dart';
 part 'tafsir.dart';
 
 /// A chapter of the Quran.
@@ -199,20 +203,66 @@ final _quran = Expando<bool>();
 /// The chapter that [passage] of the Quran belongs to.
 Sura suraOf(Pack pack, int passage) => suras[int.parse(pack.refs[passage].split('.').first) - 1];
 
+/// Fixed Hafs reading divisions in the Medina mushaf.
+enum QuranDivision {
+  juz(juzStarts),
+  hizb(hizbStarts),
+  page(medinaPageStarts);
+
+  const QuranDivision(this.starts);
+  final List<(int, int)> starts;
+
+  /// The one-based location of an ayah.
+  int numberAt(int sura, int ayah) =>
+      starts.lastIndexWhere((at) => at.$1 < sura || (at.$1 == sura && at.$2 <= ayah)) + 1;
+}
+
+QuranDivision? quranDivisionNamed(String name) {
+  if (_juz.hasMatch(name)) return QuranDivision.juz;
+  if (_hizb.hasMatch(name)) return QuranDivision.hizb;
+  if (_page.hasMatch(name)) return QuranDivision.page;
+  return null;
+}
+
+/// Resolve one location even before the chosen edition has been installed.
+(int, int)? quranDestination(String input) {
+  final text = quranDigits(input).trim();
+  final named = _named.firstMatch(text);
+  final word = named?[1]?.trim() ?? '';
+  final numbers = named == null ? text : named[2] ?? '';
+  if (quranDivisionNamed(word) case final division?) {
+    final n = int.tryParse(numbers) ?? 0;
+    return n >= 1 && n <= division.starts.length ? division.starts[n - 1] : null;
+  }
+  final parts = numbers.split(RegExp('[:,.]'));
+  final chapter = word.isEmpty || _sura.hasMatch(word)
+      ? int.tryParse(parts.removeAt(0))
+      : suraNamed(word)?.number;
+  if (chapter == null || chapter < 1 || chapter > suras.length || parts.length > 1) return null;
+  final ayah = numbers.isEmpty || parts.isEmpty ? 1 : int.tryParse(parts.single);
+  if (ayah == null || ayah < 1 || ayah > suras[chapter - 1].verses) return null;
+  return (chapter, ayah);
+}
+
 /// The passages of the Quran that [ref] names in words: `Al-Baqara 255`,
 /// `Sura 2:255-257`, `البقرة`, or `Juz 30`.
 List<int> resolveQuran(Pack pack, String ref) {
   final m = _named.firstMatch(ref.trim());
   if (m == null) return const [];
   final word = m[1]!.trim(), numbers = m[2]?.replaceAll(RegExp('[:,]'), '.');
-  if (_juz.hasMatch(word)) {
+  if (quranDivisionNamed(word) case final division?) {
+    final starts = division.starts;
     final n = int.tryParse(numbers ?? '') ?? 0;
-    if (n < 1 || n > juzStarts.length) return const [];
-    int start((int, int) at) => pack.find('${at.$1}.${at.$2}').firstOrNull ?? 0;
-    final to = n == juzStarts.length ? pack.passageCount : start(juzStarts[n]);
-    return [for (var p = start(juzStarts[n - 1]); p < to; p++) p];
+    if (n < 1 || n > starts.length) return const [];
+    int? start((int, int) at) => pack.find('${at.$1}.${at.$2}').firstOrNull;
+    final from = start(starts[n - 1]);
+    final to = n == starts.length ? pack.passageCount : start(starts[n]);
+    if (from == null || to == null) return const [];
+    return [for (var p = from; p < to; p++) p];
   }
   if (_sura.hasMatch(word)) return numbers == null ? const [] : pack.resolve(numbers);
+  final extended = _resolveExtendedQuranDivision(pack, word, numbers);
+  if (extended.isNotEmpty) return extended;
   final sura = suraNamed(word);
   if (sura == null) return const [];
   return pack.resolve(numbers == null ? '${sura.number}' : '${sura.number}.$numbers');
@@ -220,7 +270,27 @@ List<int> resolveQuran(Pack pack, String ref) {
 
 final _named = RegExp(r'^(\D+?)\s*(\d[\d.:,\-–\s]*)?$');
 final _juz = RegExp(r"^(juz['ʾʼ’]?|dschuz['ʾʼ’]?|جزء|الجزء)$", caseSensitive: false);
+final _hizb = RegExp(r'^(hizb|ḥizb|حزب|الحزب)$', caseSensitive: false);
+final _page = RegExp(r'^(page|seite|mushaf|p\.|صفحة|الصفحة)$', caseSensitive: false);
 final _sura = RegExp(r'^(s[uū]rah?|sure|sourate|سورة)$', caseSensitive: false);
+
+/// Accept Arabic and Persian numerals in references and the chapter browser.
+String quranDigits(String input) =>
+    input.replaceAllMapped(RegExp('[٠-٩۰-۹]'), (m) => (m[0]!.codeUnitAt(0) & 15).toString());
+
+/// Filter without changing the order selected by the reader.
+Iterable<Sura> filterSuras(Iterable<Sura> all, String query) {
+  final text = quranDigits(query).trim();
+  if (text.isEmpty) return all;
+  final match = _named.firstMatch(text);
+  final word = match?[1]?.trim() ?? '';
+  if (word.isEmpty || _sura.hasMatch(word)) {
+    final number = (match?[2] ?? text).split(RegExp('[.:,]')).first;
+    return all.where((s) => s.number.toString() == number);
+  }
+  final key = _key(word);
+  return all.where((s) => _key(s.name).contains(key) || _key(s.arabic).contains(key));
+}
 
 /// The chapter called [name], in Arabic or in one of the usual spellings with
 /// Latin letters: `al-Baqara`, `Baqarah`, `Ya-Sin`, `Yaseen`.
@@ -277,7 +347,7 @@ typedef AyahSpan = ({int sura, int first, int last});
 final _span = RegExp(r'^([1-9]\d{0,2})[:.]([1-9]\d{0,2})(?:[-–]([1-9]\d{0,2}))?$');
 
 AyahSpan? ayahSpan(String ref) {
-  final m = _span.firstMatch(ref.trim());
+  final m = _span.firstMatch(quranDigits(ref).trim());
   if (m == null) return null;
   final s = int.parse(m[1]!), a = int.parse(m[2]!), b = int.parse(m[3] ?? m[2]!);
   if (s > suras.length || b < a || b > suras[s - 1].verses) return null;

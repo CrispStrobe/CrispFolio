@@ -8,6 +8,7 @@ import 'package:folio_import/folio_import.dart';
 
 import 'import_text.dart';
 import 'library.dart';
+import 'witness_ocr.dart';
 
 /// A file of the user. [name] may have folders in front.
 typedef UserFile = ({String name, Uint8List bytes});
@@ -85,7 +86,7 @@ Iterable<UserFile> unzipped(Iterable<UserFile> files, {int maxBytes = _maxArchiv
     }
     // Packed the same way each time, so that a file is known again.
     out.add((
-      name: f.name,
+      name: _bundleName(f.name),
       bytes: ZipEncoder().encodeBytes(archive, level: 0, modified: DateTime(2000)),
     ));
   }
@@ -94,6 +95,16 @@ Iterable<UserFile> unzipped(Iterable<UserFile> files, {int maxBytes = _maxArchiv
     for (final f in all)
       if (!done.contains(f) && (out.isEmpty || !besideDictionary(f.name))) f,
   ];
+}
+
+String _bundleName(String name) {
+  final normalized = _path(name);
+  if (normalized.toLowerCase().endsWith('/otype.tf')) {
+    final parent = normalized.substring(0, normalized.length - '/otype.tf'.length);
+    final dir = parent.split('/').last;
+    if (dir.isNotEmpty) return '$dir.zip';
+  }
+  return name;
 }
 
 /// Whether [name] is that of the licence or the instructions which come with a
@@ -108,6 +119,15 @@ bool besideDictionary(String name) => RegExp(
 /// names which others belong to it.
 bool Function(String name)? belongingTo(UserFile f) {
   final name = _path(f.name).toLowerCase();
+  if (name == 'otype.tf' || name.endsWith('/otype.tf')) {
+    final slash = name.lastIndexOf('/');
+    final dir = slash < 0 ? '' : name.substring(0, slash + 1);
+    return (other) {
+      final path = _path(other).toLowerCase();
+      if (!path.endsWith('.tf') || !path.startsWith(dir)) return false;
+      return !path.substring(dir.length).contains('/');
+    };
+  }
   if (name.endsWith('.ifo')) {
     final stem = _starDictStem(f.name);
     return (other) => _starDictStem(other) == stem;
@@ -149,10 +169,23 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     }
     archive = TarDecoder().decodeBytes(tar);
   }
+  // Keep the bundle name, omit indexes and other binary resources.
+  final bundle = RegExp(
+    r'^(.*\.dictionary)/Contents/(?:Resources/)?Body\.data$',
+    caseSensitive: false,
+  );
+  final bundles = <String>{};
+  for (final part in archive) {
+    final match = bundle.firstMatch(part.name);
+    if (match == null || !part.isFile || part.name.startsWith('__MACOSX/')) continue;
+    bundles.add(match[1]!);
+  }
   var total = 0;
   for (final part in archive) {
     final name = part.name.split('/').last;
     if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
+    final bundleName = bundle.firstMatch(part.name)?[1];
+    if (bundleName == null && bundles.any((b) => part.name.startsWith('$b/'))) continue;
     if (part.size > maxBytes - total) {
       throw UserError('${f.name} is too large to unpack');
     }
@@ -161,7 +194,7 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     if (total > maxBytes) {
       throw UserError('${f.name} is too large to unpack');
     }
-    yield (name: part.name, bytes: Uint8List.fromList(content));
+    yield (name: bundleName ?? part.name, bytes: Uint8List.fromList(content));
   }
 }
 
@@ -191,7 +224,18 @@ String? _zipFormat(Archive archive) {
     if (names.any((n) => n.toLowerCase().endsWith('.ifo'))) return 'stardict';
     if (names.any((n) => n.toLowerCase().endsWith('.conf'))) return 'sword';
   }
-  return names.contains('META-INF/container.xml') ? 'epub' : null;
+  if (names.contains('META-INF/container.xml')) return 'epub';
+  var otypeCount = 0;
+  var hasOslots = false;
+  for (final p in archive) {
+    if (!p.isFile || p.name.startsWith('__MACOSX/')) continue;
+    final base = p.name.split('/').last;
+    if (base.startsWith('.')) continue;
+    final lower = base.toLowerCase();
+    if (lower == 'otype.tf') otypeCount++;
+    if (lower == 'oslots.tf') hasOslots = true;
+  }
+  return otypeCount == 1 && hasOslots ? 'tf' : null;
 }
 
 bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
@@ -199,6 +243,12 @@ bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
   if (_isFolioFile(f)) return 'folio';
+  final fileName = f.name.toLowerCase();
+  if (fileName.endsWith(witnessOcrSuffix)) return 'witness-ocr';
+  if (fileName.endsWith('.fdb')) return 'dictan';
+  if (fileName.endsWith('.dictionary') || fileName.split('/').last == 'body.data') {
+    return 'dictunifier';
+  }
   if (isSpreadsheetFile(f.bytes)) return _tableFormat(readText(f.name, f.bytes));
   if (_isZip(f.bytes)) {
     return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
@@ -209,7 +259,21 @@ String formatOf(UserFile f) {
   }
   if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));
-  if (guess == 'qac' || guess == 'collation') return guess;
+  if (const {
+    'qac',
+    'eqtb',
+    'shamela',
+    'tuk-tei',
+    'syriaca-tei',
+    'tanzil-xml',
+    'tanzil-txt',
+    'qul-json',
+    'alquran-cloud',
+    'quran-csv',
+    'collation',
+  }.contains(guess)) {
+    return guess;
+  }
   final ending = f.name.split('.').last.toLowerCase();
   return switch (ending) {
     'md' || 'markdown' when guess == 'text' => 'markdown',
@@ -250,6 +314,7 @@ class CorpusImport {
     this.prefix = '',
     this.again = false,
     this.replace = true,
+    this.preserveGraph = false,
   });
 
   final Library library;
@@ -271,8 +336,18 @@ class CorpusImport {
   /// name before. Otherwise both stay.
   final bool replace;
 
+  /// Whether TEI, ALTO, and PAGE XML imports also write native `FOLIO1` `graph.*` sections.
+  final bool preserveGraph;
+
   /// The text that [file] would replace.
   PackInfo? earlier(UserFile file) {
+    if (_isWitnessOcr(file)) {
+      try {
+        return _ids[WitnessOcrJob.parse(readText(file.name, file.bytes)).info.id];
+      } on FormatException {
+        return null;
+      }
+    }
     if (_isPack(file)) {
       try {
         return _ids[Pack.open(file.bytes).info.id];
@@ -307,7 +382,24 @@ class CorpusImport {
 
   bool _isPack(UserFile file) => format == 'folio' || (format == 'auto' && _isFolioFile(file));
 
+  bool _isWitnessOcr(UserFile file) =>
+      format == 'witness-ocr' ||
+      (format == 'auto' && file.name.toLowerCase().endsWith(witnessOcrSuffix));
+
   Imported _add(UserFile file) {
+    if (_isWitnessOcr(file)) {
+      final job = WitnessOcrJob.parse(readText(file.name, file.bytes));
+      final revision = 'sha256:${sha256.convert(file.bytes)}';
+      if (_ids[job.info.id]?.revision == revision && !again) {
+        return Imported(file.name, same: job.info.id);
+      }
+      final id = _free(job.info.id, fixed: replace);
+      final converted = job.toPack(id: id, revision: revision);
+      if (converted.pack.tokenCount == 0) throw UserError('No text found in this file');
+      final bytes = converted.pack.build();
+      _taken.add(id);
+      return Imported(file.name, packs: [bytes], warnings: converted.warnings);
+    }
     if (_isPack(file)) {
       final pack = Pack.open(file.bytes);
       final base = pack.info.id;
@@ -332,9 +424,12 @@ class CorpusImport {
     }
     // Avoid expanding a large typed byte buffer into a list of boxed integers.
     final leading = own['base'] ?? facts['base'];
-    final input = footnotes == null && leading == null
+    final input = footnotes == null && leading == null && !preserveGraph
         ? file.bytes
-        : [...file.bytes, ...utf8.encode('${footnotes ?? ''}${leading ?? ''}')];
+        : [
+            ...file.bytes,
+            ...utf8.encode('${footnotes ?? ''}${leading ?? ''}${preserveGraph ? ':graph' : ''}'),
+          ];
     final revision = 'sha256:${sha256.convert(input)}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
     final kind = format != 'auto'
@@ -362,12 +457,31 @@ class CorpusImport {
         );
       case 'tmx':
         parallel = readTmx(readText(file.name, file.bytes));
+      case 'dictan':
+        dictionary = true;
+        (make, about) = readDictan(file.bytes);
+      case 'dictunifier':
+        dictionary = true;
+        final pair = RegExp(
+          r'_(lat|la|de|grc|gr)-[a-z]+\.dictionary$',
+          caseSensitive: false,
+        ).firstMatch(short);
+        if (pair != null) {
+          final code = pair[1]!.toLowerCase();
+          about = {'language': code == 'gr' ? 'grc' : code};
+        }
+        make = (info) => importDictUnifier(file.bytes, info);
       case 'stardict' || 'sword':
         if (!_isZip(file.bytes)) throw UserError('Choose all files of ${file.name} together');
         final parts = {
           for (final p in ZipDecoder().decodeBytes(file.bytes)) p.name: p.readBytes()!,
         };
         (make, about) = kind == 'sword' ? readSword(parts) : readStarDict(parts);
+      case 'tf':
+        if (!_isZip(file.bytes)) {
+          throw UserError('Bundle .tf feature files (including otype.tf and oslots.tf) in a .zip');
+        }
+        make = (info) => importTextFabricZip(file.bytes, info);
       default:
         final source = readText(file.name, file.bytes);
         if (kind == 'qac') about = const {'language': 'ar'};
@@ -386,6 +500,7 @@ class CorpusImport {
           codes: codes,
           footnotes: footnotes,
           base: leading,
+          preserveGraph: preserveGraph,
         );
     }
     // Names such as `lat-deu` say which language is explained.

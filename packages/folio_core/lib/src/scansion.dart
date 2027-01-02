@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'corpus_graph.dart';
+import 'licence.dart';
 import 'pack.dart';
 import 'unicode.dart';
 
@@ -565,6 +567,10 @@ final _glideU = RegExp(r'^(?:ad|as|con|dis|per|in)?su(?:a[dv]|as[aeiou]|et)');
 final _glideI = RegExp(
   r'^(?:ab|ad|con|dis|in|ob|sub|trans|pro|re)(?=i(?:ect|ung|unx|unc|ug|ur|us|ac))',
 );
+
+/// Lexical vowel evidence shared with the optional Latin reading preview.
+/// Do not infer vowel length from a heavy syllable or a metrical foot.
+String? latinScansionQuantity(String plain) => _quantityHints[plain];
 
 // Small original quantity lexicon. Unmarked letters stay ambiguous, including
 // inflectional endings and common variants. No reference or verse is a key.
@@ -1245,4 +1251,326 @@ HexameterLineScan? scansionOf(Pack pack, int passage) {
     if (decoded is Map<String, Object?>) return HexameterLineScan.fromJson(decoded);
   }
   return null;
+}
+
+// ---------------------------------------------------------------------------
+// Prosody-Layer CQL & CorpusGraph Stand-Off Overlays (DH-44)
+// ---------------------------------------------------------------------------
+
+/// Summary statistics from compiling a hexameter or Arabic *arūḍ* prosody layer
+/// over a [Pack] (DH-44).
+class ProsodyOverlaySummary {
+  const ProsodyOverlaySummary({
+    required this.metreSystem,
+    required this.passagesScanned,
+    required this.passagesResolved,
+    required this.annotatedTokens,
+    required this.overlayBytes,
+    this.meterCounts = const {},
+    this.footKindCounts = const {},
+    this.caesuraFootCounts = const {},
+  });
+
+  final String metreSystem;
+  final int passagesScanned;
+  final int passagesResolved;
+  final int annotatedTokens;
+  final Uint8List overlayBytes;
+  final Map<String, int> meterCounts;
+  final Map<String, int> footKindCounts;
+  final Map<String, int> caesuraFootCounts;
+
+  Map<String, Object?> toJson() => {
+    'metre_system': metreSystem,
+    'passages_scanned': passagesScanned,
+    'passages_resolved': passagesResolved,
+    'annotated_tokens': annotatedTokens,
+    'overlay_bytes': overlayBytes.length,
+    if (meterCounts.isNotEmpty) 'meters': meterCounts,
+    if (footKindCounts.isNotEmpty) 'foot_kinds': footKindCounts,
+    if (caesuraFootCounts.isNotEmpty) 'caesura_feet': caesuraFootCounts,
+  };
+}
+
+/// Scans a Greek or Latin [pack] for dactylic hexameter (preferring checked
+/// stored `scansion` annotations over automatic scans) and emits a non-destructive
+/// stand-off `.folio-layer` [GraphOverlay] exposing `verse_line` nodes and token
+/// slot features (`metre_foot`, `metre_kind`, `metre_pattern`, `metre_caesura`,
+/// `metre_elision`) for `GraphQuery` (DH-44).
+ProsodyOverlaySummary buildHexameterProsodyOverlay(
+  Pack pack, {
+  String? overlayId,
+  Licence? licence,
+  String? attribution,
+  bool mixedText = false,
+  String? baseSha256,
+}) {
+  final lang = pack.info.language.toLowerCase().split('-').first;
+  final cleanId = (overlayId?.trim().isNotEmpty ?? false)
+      ? overlayId!.trim()
+      : '${pack.info.id}.prosody';
+  final overlayInfo = PackInfo(
+    id: cleanId,
+    title: '${pack.info.title} (Hexameter prosody overlay)',
+    language: pack.info.language,
+    licence: licence ?? Licence.parse('CC0-1.0'),
+    attribution: attribution ?? 'CrispFolio local hexameter scansion',
+    source: 'crispfolio:hexameter',
+  );
+  final builder = GraphOverlayBuilder(
+    info: overlayInfo,
+    baseId: pack.info.id,
+    baseSha256: baseSha256,
+    tokenCount: pack.tokenCount,
+  );
+
+  var resolved = 0;
+  var annotatedTokens = 0;
+  final footKindCounts = <String, int>{};
+  final caesuraFootCounts = <String, int>{};
+
+  for (var p = 0; p < pack.passageCount; p++) {
+    final start = pack.start(p), end = pack.end(p);
+    if (end <= start) continue;
+    final line = pack.passageText(p).trim();
+    if (line.isEmpty || line.length > 300 || line.contains(RegExp(r'[\r\n]'))) continue;
+    HexameterLineScan? scan;
+    try {
+      scan = scansionOf(pack, p);
+      if (scan == null || scan.sourceText.trim() != line) {
+        scan = switch (lang) {
+          'grc' => scanGreekHexameter(line, ref: pack.refs[p], mixedText: mixedText),
+          'la' || 'lat' => scanLatinHexameter(
+            line,
+            ref: pack.refs[p],
+            language: pack.info.language,
+            mixedText: mixedText,
+          ),
+          _ => null,
+        };
+      }
+    } catch (_) {
+      scan = null;
+    }
+    if (scan == null || !scan.resolved) continue;
+    resolved++;
+
+    final slots = [for (var t = start; t < end; t++) t];
+    final lineNode = builder.graph.addNode('verse_line', slots);
+    builder.graph.setNodeFeature('metre', lineNode, 'hexameter', description: 'Metrical system');
+    builder.graph.setNodeFeature(
+      'metre_pattern',
+      lineNode,
+      scan.formattedPattern,
+      description: 'Hexameter foot quantity pattern',
+    );
+    if (scan.firstFourScheme.isNotEmpty) {
+      builder.graph.setNodeFeature(
+        'metre_scheme',
+        lineNode,
+        scan.firstFourScheme,
+        description: 'First four feet D/S scheme',
+      );
+    }
+    if (scan.caesuraFoot case final cf?) {
+      final key = '$cf';
+      caesuraFootCounts.update(key, (v) => v + 1, ifAbsent: () => 1);
+      builder.graph.setNodeFeature('caesura_foot', lineNode, key, description: 'Main caesura foot');
+    }
+
+    // Map per-word foot kind / foot number / elision / caesura onto token slots.
+    final wordFootNum = <int, int>{};
+    final wordFootKind = <int, String>{};
+    for (final foot in scan.feet) {
+      footKindCounts.update(foot.kind.name, (v) => v + 1, ifAbsent: () => 1);
+      for (final syl in foot.syllables) {
+        wordFootNum.putIfAbsent(syl.wordIndex, () => foot.number);
+        wordFootKind.putIfAbsent(syl.wordIndex, () => foot.kind.name);
+      }
+    }
+    final elidedWords = {for (final e in scan.elisions) e.fromWord};
+    final caesuraWord = scan.suggestedCaesura?.wordIndex;
+
+    final spanLen = end - start;
+    for (var wi = 0; wi < spanLen; wi++) {
+      final tok = start + wi;
+      final fNum = wordFootNum[wi];
+      final fKind = wordFootKind[wi];
+      if (fNum != null) {
+        builder.graph.setNodeFeature(
+          'metre_foot',
+          tok,
+          '$fNum',
+          description: 'Hexameter foot (1-6)',
+        );
+        annotatedTokens++;
+      }
+      if (fKind != null) {
+        builder.graph.setNodeFeature(
+          'metre_kind',
+          tok,
+          fKind,
+          description: 'Hexameter foot kind (dactyl/spondee/trochee)',
+        );
+      }
+      if (elidedWords.contains(wi)) {
+        builder.graph.setNodeFeature('metre_elision', tok, 'yes', description: 'Elided word end');
+      }
+      if (caesuraWord != null && wi == caesuraWord) {
+        builder.graph.setNodeFeature(
+          'metre_caesura',
+          tok,
+          'yes',
+          description: 'Token immediately before main caesura',
+        );
+      }
+    }
+  }
+
+  return ProsodyOverlaySummary(
+    metreSystem: 'hexameter',
+    passagesScanned: pack.passageCount,
+    passagesResolved: resolved,
+    annotatedTokens: annotatedTokens,
+    overlayBytes: builder.build(),
+    meterCounts: resolved > 0 ? {'hexameter': resolved} : const {},
+    footKindCounts: footKindCounts,
+    caesuraFootCounts: caesuraFootCounts,
+  );
+}
+
+/// Compiles Arabic *arūḍ* metre reports (one JSON map per verse line from
+/// `folio arud` / `crisp-arud`) into a non-destructive stand-off `.folio-layer`
+/// [GraphOverlay] exposing `verse_line` nodes (`arud_meter`, `arud_form`,
+/// `arud_ending`, `arud_status`) and per-token `arud_hemistich` (`first`/`second`)
+/// and `arud_meter` slot features (DH-44).
+ProsodyOverlaySummary buildArudProsodyOverlay(
+  Pack pack,
+  List<Map<String, Object?>> reports, {
+  String? overlayId,
+  Licence? licence,
+  String? attribution,
+  String? baseSha256,
+}) {
+  final cleanId = (overlayId?.trim().isNotEmpty ?? false)
+      ? overlayId!.trim()
+      : '${pack.info.id}.arud';
+  final overlayInfo = PackInfo(
+    id: cleanId,
+    title: '${pack.info.title} (Arabic arud prosody overlay)',
+    language: pack.info.language,
+    licence: licence ?? Licence.parse('CC0-1.0'),
+    attribution: attribution ?? 'CrispFolio local Arabic arud scansion',
+    source: 'crispfolio:arud',
+  );
+  final builder = GraphOverlayBuilder(
+    info: overlayInfo,
+    baseId: pack.info.id,
+    baseSha256: baseSha256,
+    tokenCount: pack.tokenCount,
+  );
+
+  final count = pack.passageCount < reports.length ? pack.passageCount : reports.length;
+  var resolved = 0;
+  var annotatedTokens = 0;
+  final meterCounts = <String, int>{};
+
+  for (var p = 0; p < count; p++) {
+    final start = pack.start(p), end = pack.end(p);
+    if (end <= start) continue;
+    final row = reports[p];
+    final status = (row['status'] as String?) ?? '';
+    final matches = row['matches'] as List<Object?>? ?? const [];
+    if (status != 'exact' || matches.isEmpty) continue;
+    final firstMatch = matches.first;
+    if (firstMatch is! Map<String, Object?>) continue;
+    final meterName = (firstMatch['name'] as String?)?.trim() ?? '';
+    if (meterName.isEmpty) continue;
+    resolved++;
+    meterCounts.update(meterName, (v) => v + 1, ifAbsent: () => 1);
+
+    final slots = [for (var t = start; t < end; t++) t];
+    final lineNode = builder.graph.addNode('verse_line', slots);
+    builder.graph.setNodeFeature('metre', lineNode, 'arud', description: 'Arabic arud system');
+    builder.graph.setNodeFeature(
+      'arud_meter',
+      lineNode,
+      meterName,
+      description: 'Arabic bahr name',
+    );
+    if (firstMatch['form'] case final String form when form.isNotEmpty) {
+      builder.graph.setNodeFeature('arud_form', lineNode, form, description: 'Arud form/darb');
+    }
+    if (row['ending'] case final String ending when ending.isNotEmpty) {
+      builder.graph.setNodeFeature('arud_ending', lineNode, ending, description: 'Rhyme/ending');
+    }
+    if (firstMatch['first'] case final String f1 when f1.isNotEmpty) {
+      builder.graph.setNodeFeature('arud_first', lineNode, f1, description: 'First hemistich feet');
+    }
+    if (firstMatch['second'] case final String f2 when f2.isNotEmpty) {
+      builder.graph.setNodeFeature(
+        'arud_second',
+        lineNode,
+        f2,
+        description: 'Second hemistich feet',
+      );
+    }
+
+    final mid = start + ((end - start) ~/ 2);
+    for (var t = start; t < end; t++) {
+      builder.graph.setNodeFeature('arud_meter', t, meterName, description: 'Arabic bahr name');
+      builder.graph.setNodeFeature(
+        'arud_hemistich',
+        t,
+        t < mid ? 'first' : 'second',
+        description: 'Verse hemistich (sadr / ajuz)',
+      );
+      annotatedTokens++;
+    }
+  }
+
+  return ProsodyOverlaySummary(
+    metreSystem: 'arud',
+    passagesScanned: count,
+    passagesResolved: resolved,
+    annotatedTokens: annotatedTokens,
+    overlayBytes: builder.build(),
+    meterCounts: meterCounts,
+  );
+}
+
+/// Materializes queryable CQP prosody token layers (`metre_foot`, `metre_kind`,
+/// `metre_caesura`, `metre_elision` for Greek/Latin hexameter, or `arud_meter`,
+/// `arud_hemistich` for Arabic *arūḍ*) onto a new [PackBuilder] derived from
+/// [pack], enabling CQP queries such as `[metre_kind="dactyl"] [metre_caesura="yes"]`
+/// or `[arud_meter="al-tawil" & arud_hemistich="first"]` (DH-44).
+PackBuilder addProsodyLayersToPack(
+  Pack pack, {
+  bool mixedText = false,
+  List<Map<String, Object?>>? arudReports,
+}) {
+  final summary = arudReports != null
+      ? buildArudProsodyOverlay(pack, arudReports)
+      : buildHexameterProsodyOverlay(pack, mixedText: mixedText);
+  final overlay = GraphOverlay.open(summary.overlayBytes);
+  final graph = CorpusGraph.of(pack, overlays: [overlay]);
+  final builder = PackBuilder.from(pack);
+  final n = pack.tokenCount;
+
+  final layerNames = arudReports != null
+      ? const ['arud_meter', 'arud_hemistich']
+      : const ['metre_foot', 'metre_kind', 'metre_caesura', 'metre_elision'];
+  for (final name in layerNames) {
+    final col = List<String>.filled(n, '');
+    var any = false;
+    for (var t = 0; t < n; t++) {
+      final v = graph.featureValue(name, t);
+      if (v != null && v.isNotEmpty) {
+        col[t] = v;
+        any = true;
+      }
+    }
+    if (any) builder.layer(name, col);
+  }
+  return builder;
 }

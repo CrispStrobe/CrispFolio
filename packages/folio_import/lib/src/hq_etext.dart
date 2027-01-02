@@ -25,17 +25,32 @@ Future<ImportResult> importHqEtext(
     throw const FormatException('Missing or invalid edition revision');
   }
   final [path, digest] = fields;
-  if (!RegExp(
-        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
-      ).hasMatch(path) ||
-      !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
+  // The DCGAS supplement omits the usual /works/ component. Permit only
+  // its edition-specific TEI layout, with matching catalogue ID and language.
+  final supplement = RegExp(
+    r'^authors/(?:aristotle|galen)/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\.xml$',
+  ).firstMatch(path);
+  // Full DCGAS witnesses use the standard author/work/source layout.
+  // Greek XML is accepted only with an exact DCGAS edition ID and language.
+  final dcgas =
+      supplement ??
+      RegExp(
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\.xml$',
+      ).firstMatch(path);
+  final validPath = dcgas != null
+      ? info.id == 'dcgas.${dcgas[1]}' && info.language == dcgas[2]
+      : !info.id.startsWith('dcgas.') &&
+            RegExp(
+              r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
+            ).hasMatch(path);
+  if (!validPath || !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid edition path or checksum');
   }
   final scholarly = RegExp(
     r'^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\.txt$',
   ).hasMatch(path);
   final language = path.split('/').last.split('-').first;
-  final sourceId = path.split('/')[4];
+  final sourceId = supplement?[1] ?? path.split('/')[4];
   if (scholarly && (!sourceId.endsWith('-$language') || language != info.language)) {
     throw const FormatException('Scholarly witness language mismatch');
   }
@@ -44,7 +59,7 @@ Future<ImportResult> importHqEtext(
     throw const FormatException('Judaica witness language mismatch');
   }
   final languages = switch (path.split('.').last) {
-    'xml' => const {'ar', 'la'},
+    'xml' => dcgas == null ? const {'ar', 'la'} : {language},
     'json' =>
       independentJudaica ? const {'he', 'en', 'de', 'fr', 'ar', 'jrb', 'arc'} : const {'he', 'arc'},
     _ => scholarly ? {language} : const {'ar'},

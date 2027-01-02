@@ -8,9 +8,9 @@ class TierTests(unittest.TestCase):
     def test_allowed_and_blocked(self):
         for licence in ("CC0-1.0", "CC-BY-4.0", "MIT", "MPL-2.0"):
             self.assertEqual(tier(licence), "A")
-        for licence in ("GPL-2.0-only", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0"):
+        for licence in ("GPL-2.0-only", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0", "LicenseRef-CC-BY-NC-SA-3.0-US"):
             self.assertEqual(tier(licence), "B")
-        for licence in ("CC-BY-ND-4.0", "CC-BY-NC-ND-4.0", "research-only", "unknown", None):
+        for licence in ("CC-BY-ND-4.0", "CC-BY-NC-ND-4.0", "research-only", "unknown", "CC-BY-NC-SA-3.0-US", None):
             self.assertEqual(tier(licence), "excluded")
 
     def test_b_requires_optin_and_is_not_store_eligible(self):

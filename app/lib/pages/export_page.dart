@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
@@ -15,9 +16,18 @@ import '../words/words.dart';
 
 /// Saves a text as a file, with other texts beside it.
 class ExportPage extends StatefulWidget {
-  const ExportPage(this.info, {super.key});
+  const ExportPage(
+    this.info, {
+    super.key,
+    this.initialFormat,
+    this.pickAlignmentJson,
+    this.onSaveFile,
+  });
 
   final PackInfo info;
+  final String? initialFormat;
+  final Future<String?> Function()? pickAlignmentJson;
+  final Future<bool> Function(String name, Uint8List bytes, {Rect? from})? onSaveFile;
 
   @override
   State<ExportPage> createState() => _ExportPageState();
@@ -25,7 +35,10 @@ class ExportPage extends StatefulWidget {
 
 class _ExportPageState extends State<ExportPage> {
   late final Shelf _shelf = ShelfScope.of(context);
-  String _format = 'docx';
+  late String _format = exportFormats.containsKey(widget.initialFormat)
+      ? widget.initialFormat!
+      : 'docx';
+  bool _keepLocalEdits = true;
   late final _beside = {
     for (final id in [?_shelf.beside[widget.info.id]])
       if (_others.any((p) => p.id == id)) id,
@@ -143,7 +156,8 @@ class _ExportPageState extends State<ExportPage> {
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
       final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
-      if (await saveFile(name, bytes, from: from)) {
+      final saver = widget.onSaveFile ?? saveFile;
+      if (await saver(name, bytes, from: from)) {
         _shelf.notices.say(
           [
             tr('{0} is ready', [name]),
@@ -151,6 +165,76 @@ class _ExportPageState extends State<ExportPage> {
           ].join('. '),
         );
       }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = explain(e));
+      } else {
+        _shelf.notices.say(explain(e), kind: NoticeKind.error);
+      }
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
+  Future<void> _exportAlignment() async {
+    if (_beside.length != 1) return;
+    setState(() {
+      _working = true;
+      _error = null;
+    });
+    try {
+      final doc = await _shelf.exportAlignmentExchange(widget.info.id, _beside.single);
+      final name = '${idFrom(widget.info.title)}.alignment.json';
+      final bytes = Uint8List.fromList(utf8.encode(doc.encodeJson(pretty: true)));
+      if (!mounted) return;
+      final box = _button.currentContext?.findRenderObject() as RenderBox?;
+      final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+      final saver = widget.onSaveFile ?? saveFile;
+      if (await saver(name, bytes, from: from)) {
+        _shelf.notices.say(tr('{0} is ready', [name]));
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = explain(e));
+      } else {
+        _shelf.notices.say(explain(e), kind: NoticeKind.error);
+      }
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
+  Future<void> _importAlignment() async {
+    setState(() {
+      _working = true;
+      _error = null;
+    });
+    try {
+      final String? jsonText;
+      if (widget.pickAlignmentJson != null) {
+        jsonText = await widget.pickAlignmentJson!();
+      } else {
+        final file = await openFile(
+          acceptedTypeGroups: const [
+            XTypeGroup(label: 'JSON', extensions: ['json']),
+          ],
+        );
+        jsonText = file == null ? null : utf8.decode(await file.readAsBytes());
+      }
+      if (jsonText == null || jsonText.trim().isEmpty) return;
+      final result = await _shelf.importAlignmentExchange(
+        jsonText,
+        policy: _keepLocalEdits
+            ? AlignmentConflictResolution.keepReaderEdits
+            : AlignmentConflictResolution.keepIncoming,
+      );
+      if (!mounted) return;
+      _shelf.notices.say(
+        tr('Imported {0} alignment units ({1} conflicts)', [
+          result.document.units.length,
+          result.conflicts.length,
+        ]),
+      );
     } catch (e) {
       if (mounted) {
         setState(() => _error = explain(e));
@@ -255,7 +339,17 @@ class _ExportPageState extends State<ExportPage> {
           ),
         ],
       ],
-      if (_beside.length == 1 && _format != 'tei' && !_keepsLayout)
+      if (_beside.length == 1 &&
+          !const {
+            'tei',
+            'tei-ms',
+            'tei-ling',
+            'conllu',
+            'typst',
+            'reledmac',
+            'web-edition',
+          }.contains(_format) &&
+          !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _sentences,
@@ -300,6 +394,32 @@ class _ExportPageState extends State<ExportPage> {
           label: Text(_working ? tr('Working') : tr('Save')),
         ),
       ),
+      if (_others.isNotEmpty) ...[
+        const SizedBox(height: 20),
+        SectionTitle(tr('Alignment exchange')),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _keepLocalEdits,
+          title: Text(tr('Keep local reader edits on conflict')),
+          onChanged: _working ? null : (v) => setState(() => _keepLocalEdits = v),
+        ),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: !_working && _beside.length == 1 ? _exportAlignment : null,
+              icon: const Icon(Icons.ios_share),
+              label: Text(tr('Export alignment (JSON)')),
+            ),
+            OutlinedButton.icon(
+              onPressed: _working ? null : _importAlignment,
+              icon: const Icon(Icons.file_open_outlined),
+              label: Text(tr('Import alignment (JSON)')),
+            ),
+          ],
+        ),
+      ],
     ],
   );
 }

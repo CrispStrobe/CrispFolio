@@ -1,0 +1,154 @@
+{
+  "experiment": "munich",
+  "config": {
+    "direction": "rtl",
+    "base_dir": "R",
+    "max_width": 832,
+    "batch_size": 4,
+    "arms": [
+      {
+        "name": "small-continued",
+        "initial": "pilot-small",
+        "epochs": 8,
+        "lrate": "0.00003"
+      },
+      {
+        "name": "medium-adapted",
+        "initial": "base-medium",
+        "epochs": 6,
+        "lrate": "0.00008"
+      }
+    ]
+  },
+  "status": "complete",
+  "input_sha256": {
+    "development.zip": "30a4b8d5e42fcda3f66abbdd2bfa5e1972a28c3f48f0c545581b9e3b80c8484e"
+  },
+  "weights": {
+    "base-medium": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+    "base-small": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+    "pilot-small": "919974e552c02978dc3f4ef6d298fce21f4a78c94c38a7a1a8af9f7529117b4f"
+  },
+  "arms": {
+    "small-continued": {
+      "selected": "best_0.9896.safetensors",
+      "sha256": "385df42e9288b0fddd59541ce3b8015ae83251b95c00f7628ae7be3071606bbd",
+      "status": "complete"
+    },
+    "medium-adapted": {
+      "selected": "best_0.9905.safetensors",
+      "sha256": "e604209f1d5a54d86c2ede1cbf1b94533d4e12cada7e5e0d00f656b0f22869df",
+      "status": "complete"
+    }
+  },
+  "device": "Tesla T4",
+  "versions": {
+    "kraken": "7.3",
+    "lightning": "2.6.6",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "safetensors": "0.8.0"
+  },
+  "selected_lines": {
+    "train": 401,
+    "validation": 85
+  },
+  "evaluation": "One reserved Munich folio with unadjudicated blind Sol reference; no-marker is a subset.",
+  "panels": {
+    "munich": {
+      "base-medium": {
+        "lines": 57,
+        "nfc_edits": 200,
+        "nfc_characters": 1547,
+        "cer_nfc_pct": 12.93,
+        "cer_nfd_pct": 12.93,
+        "wer_nfd_pct": 25.0,
+        "exact_nfd_pct": 22.81
+      },
+      "base-small": {
+        "lines": 57,
+        "nfc_edits": 208,
+        "nfc_characters": 1547,
+        "cer_nfc_pct": 13.45,
+        "cer_nfd_pct": 13.45,
+        "wer_nfd_pct": 29.22,
+        "exact_nfd_pct": 15.79
+      },
+      "pilot-small": {
+        "lines": 57,
+        "nfc_edits": 198,
+        "nfc_characters": 1547,
+        "cer_nfc_pct": 12.8,
+        "cer_nfd_pct": 12.8,
+        "wer_nfd_pct": 25.32,
+        "exact_nfd_pct": 24.56
+      },
+      "small-continued": {
+        "lines": 57,
+        "nfc_edits": 195,
+        "nfc_characters": 1547,
+        "cer_nfc_pct": 12.61,
+        "cer_nfd_pct": 12.61,
+        "wer_nfd_pct": 23.7,
+        "exact_nfd_pct": 26.32
+      },
+      "medium-adapted": {
+        "lines": 57,
+        "nfc_edits": 223,
+        "nfc_characters": 1547,
+        "cer_nfc_pct": 14.41,
+        "cer_nfd_pct": 14.41,
+        "wer_nfd_pct": 25.32,
+        "exact_nfd_pct": 24.56
+      }
+    },
+    "munich-no-marker": {
+      "base-medium": {
+        "lines": 40,
+        "nfc_edits": 67,
+        "nfc_characters": 1040,
+        "cer_nfc_pct": 6.44,
+        "cer_nfd_pct": 6.44,
+        "wer_nfd_pct": 16.28,
+        "exact_nfd_pct": 32.5
+      },
+      "base-small": {
+        "lines": 40,
+        "nfc_edits": 80,
+        "nfc_characters": 1040,
+        "cer_nfc_pct": 7.69,
+        "cer_nfd_pct": 7.69,
+        "wer_nfd_pct": 22.33,
+        "exact_nfd_pct": 22.5
+      },
+      "pilot-small": {
+        "lines": 40,
+        "nfc_edits": 68,
+        "nfc_characters": 1040,
+        "cer_nfc_pct": 6.54,
+        "cer_nfd_pct": 6.54,
+        "wer_nfd_pct": 16.74,
+        "exact_nfd_pct": 35.0
+      },
+      "small-continued": {
+        "lines": 40,
+        "nfc_edits": 67,
+        "nfc_characters": 1040,
+        "cer_nfc_pct": 6.44,
+        "cer_nfd_pct": 6.44,
+        "wer_nfd_pct": 15.81,
+        "exact_nfd_pct": 37.5
+      },
+      "medium-adapted": {
+        "lines": 40,
+        "nfc_edits": 93,
+        "nfc_characters": 1040,
+        "cer_nfc_pct": 8.94,
+        "cer_nfd_pct": 8.94,
+        "wer_nfd_pct": 17.67,
+        "exact_nfd_pct": 35.0
+      }
+    }
+  },
+  "result_zip_sha256": "cc002e39065b36fd666169f68b0b36c61dc9d8f33d5e70acd11388e06b5b6ff9"
+}

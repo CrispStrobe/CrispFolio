@@ -1,0 +1,34 @@
+name: Reviewed learning readers and practice
+on:
+  push:
+    branches: [learn-readers-20261229]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        if: always()
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - name: Check delayed recall and progress
+        if: always()
+        run: |
+          dart pub get
+          cd packages/folio_core
+          dart test test/learning_progress_test.dart test/learning_test.dart -r expanded
+      - name: Check learner interface
+        if: always()
+        run: |
+          cd app
+          flutter pub get
+          dart analyze lib/data/learning_voice.dart lib/data/learning_profiles.dart lib/pages/learn_page.dart test/learn_page_test.dart
+      - name: Test learning flow
+        if: always()
+        run: cd app && flutter test --no-pub -r expanded test/learn_page_test.dart test/learning_session_test.dart test/learning_storage_io_test.dart test/learning_voice_native_test.dart test/learning_speech_platform_test.dart

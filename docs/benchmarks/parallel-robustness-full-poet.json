@@ -1,0 +1,832 @@
+{
+  "schema": "parallel-robustness-receipt-v1",
+  "split": "full-poet",
+  "audit": {
+    "manifestSha256": "4560658a3d840d882088a592551b57e3c7ce33dd6e80aaf4eb60614dee2acafd",
+    "encodingSha256": "75bb42358926b0ae7c49a93c2a5328c5823fdfcc6694b5d5635bfec5bdeb3714",
+    "vectorSha256": "9227a48c53e79366eaed6ea9b2d5c66894f1ff96dd79d9a877e3a472c6af02a9",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 324,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "rule": "Development only: compare baseline-preserving extensions and robust two-view repair, with raw floor, margins, and overlap census; require no loss of correct edges or increase in wrong/absent edges in any scenario, strict aggregate gain. Freeze on development and apply to untouched works. If no qualifying policy, keep baseline; no reader promotion.",
+  "windowWidth": 24,
+  "maxWindowsPerUnit": null,
+  "gridSize": 688,
+  "eligiblePolicies": 0,
+  "selected": null,
+  "developmentReceiptSha256": null,
+  "safe": true,
+  "gain": 0,
+  "qualified": false,
+  "panels": [
+    {
+      "id": "Poet",
+      "pair": "grc-deu",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 32,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/poet/aristotle-reader/grc.json",
+          "bytes": 151770,
+          "sha256": "ba5566550ed4c9a1ce6a2d56f06c42f32648c6f8f45ece009bbc3b5c80298d6c",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Kassel, Aristotelis De Arte Poetica (OCT, 1966)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/poet/project-gutenberg/de-pg16880.json",
+          "bytes": 103650,
+          "sha256": "2c76ff6a59866ac6c448767b31a930541c28f61cd3150f2ea1826fb1e42ff820",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #16880; Alfred Gudemann (1862–1942), public domain; split by Bekker marginalia",
+          "edition": "Über die Dichtkunst; tr. Alfred Gudemann (1862–1942), 1921"
+        }
+      ],
+      "selectedRefs": [
+        "1447a",
+        "1449a",
+        "1451a",
+        "1453b",
+        "1455b",
+        "1458a",
+        "1460a",
+        "1462b"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "panel": "Poet",
+      "scenario": "intact",
+      "sourceUnits": 8,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 8,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "baselineLinks": [
+        [
+          "1447a",
+          "1447a"
+        ],
+        [
+          "1449a",
+          "1449a"
+        ],
+        [
+          "1451a",
+          "1451a"
+        ],
+        [
+          "1453b",
+          "1453b"
+        ],
+        [
+          "1455b",
+          "1455b"
+        ],
+        [
+          "1458a",
+          "1458a"
+        ],
+        [
+          "1460a",
+          "1460a"
+        ],
+        [
+          "1462b",
+          "1462b"
+        ]
+      ],
+      "goldRanks": [
+        {
+          "ref": "1447a",
+          "rank": 1
+        },
+        {
+          "ref": "1449a",
+          "rank": 1
+        },
+        {
+          "ref": "1451a",
+          "rank": 1
+        },
+        {
+          "ref": "1453b",
+          "rank": 1
+        },
+        {
+          "ref": "1455b",
+          "rank": 1
+        },
+        {
+          "ref": "1458a",
+          "rank": 1
+        },
+        {
+          "ref": "1460a",
+          "rank": 1
+        },
+        {
+          "ref": "1462b",
+          "rank": 1
+        }
+      ],
+      "extension": {
+        "gold": 8,
+        "correct": 8,
+        "accepted": 8,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "source-omissions",
+      "sourceUnits": 6,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 6,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 6,
+        "correct": 5,
+        "accepted": 5,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "target-omissions",
+      "sourceUnits": 8,
+      "targetUnits": 6,
+      "methods": {
+        "balanced": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 6,
+        "correct": 6,
+        "accepted": 6,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "contiguous-omission",
+      "sourceUnits": 8,
+      "targetUnits": 5,
+      "methods": {
+        "balanced": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 5,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 5,
+        "correct": 5,
+        "accepted": 5,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "adjacent-swaps",
+      "sourceUnits": 8,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 8,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 8,
+        "correct": 8,
+        "accepted": 8,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "global-permutation",
+      "sourceUnits": 8,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 8,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 8,
+        "correct": 8,
+        "accepted": 8,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "target-corruption",
+      "sourceUnits": 8,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 8,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 8,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 8,
+          "correct": 2,
+          "accepted": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 8,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 8,
+        "correct": 1,
+        "accepted": 2,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "both-corrupted",
+      "sourceUnits": 8,
+      "targetUnits": 8,
+      "methods": {
+        "balanced": {
+          "gold": 8,
+          "correct": 2,
+          "accepted": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 8,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 8,
+          "correct": 2,
+          "accepted": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 8,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 8,
+        "correct": 2,
+        "accepted": 2,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "mixed",
+      "sourceUnits": 6,
+      "targetUnits": 6,
+      "methods": {
+        "balanced": {
+          "gold": 4,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 4,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "blend": {
+          "gold": 4,
+          "correct": 1,
+          "accepted": 2,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 4,
+        "correct": 1,
+        "accepted": 2,
+        "wrong": 1,
+        "absentSource": 1,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Poet",
+      "scenario": "disjoint",
+      "sourceUnits": 4,
+      "targetUnits": 4,
+      "methods": {
+        "balanced": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "centroid": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "trimmed": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "window-scaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "blend": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        }
+      },
+      "extension": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 2,
+        "wrong": 2,
+        "absentSource": 2,
+        "absentTarget": 2
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    }
+  ]
+}

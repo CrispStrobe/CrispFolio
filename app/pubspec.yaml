@@ -1,12 +1,14 @@
 name: crispfolio
 description: Read, search and check classical texts.
 publish_to: none
-version: 0.2.0+2
+version: 0.4.0+4
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
+  archive: ^4.0.0
+  audioplayers: ^6.8.1
   crypto: ^3.0.0
   file_selector: ^1.0.0
   flutter:
@@ -29,6 +31,8 @@ dependencies:
 
 # The packages name each other by version, as they will once published.
 dependency_overrides:
+  crisp_language:
+    path: ../packages/crisp_language
   folio_analysis:
     path: ../packages/folio_analysis
   folio_core:
@@ -48,8 +52,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon.png
+    - assets/georges-1843-sample.xml
     - assets/engines.txt
+    - assets/crispasr.json
+    - assets/pokka_credits.md
+    - assets/crispfolio.txt
     - assets/medieval_sources.json
+    - assets/eiw_quran_coverage.json.gz
+    - assets/eiw_evidence_links.json
     - assets/drey_proof.json
     - assets/historical_arabic_judaica_facsimiles.json
     - assets/fonts/OFL-alegreyasans.txt
@@ -94,6 +104,12 @@ flutter:
     - family: Noto Sans Thai
       fonts:
         - asset: assets/fonts/NotoSansThai.ttf
+    - family: Edition Titles
+      fonts:
+        - asset: assets/fonts/EditionTitles.ttf
+    - family: Edition Kana Hangul
+      fonts:
+        - asset: assets/fonts/EditionKanaHangul.ttf
     - family: Noto Sans Coptic
       fonts:
         - asset: assets/fonts/NotoSansCoptic-Regular.ttf

@@ -1,0 +1,79 @@
+name: STUDY-14 paired scale regression
+
+on:
+  workflow_call:
+    inputs:
+      large:
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'packages/folio_core/lib/src/study_scale_diff.dart'
+      - 'packages/folio_core/lib/src/sidecar_index.dart'
+      - 'packages/folio_core/lib/src/query.dart'
+      - 'packages/folio_core/lib/src/graph_query.dart'
+      - 'packages/folio_core/lib/src/research_reuse.dart'
+      - 'packages/folio_core/lib/src/text_reuse.dart'
+      - 'tool/study14_scale_*'
+      - 'tool/test_study14_scale_compare.py'
+      - '.github/workflows/study14-scale-regression.yml'
+  workflow_dispatch:
+    inputs:
+      large:
+        description: 'Also measure 2 million tokens (more memory/time)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  BASELINE: d08452253c260da02eefdd59051c4210e649c29b
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASELINE }}
+          path: baseline
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Test comparator
+        working-directory: candidate
+        run: PYTHONPATH=tool python -m unittest tool/test_study14_scale_compare.py -v
+      - name: Resolve both revisions
+        run: |
+          (cd baseline && dart pub get)
+          (cd candidate && dart pub get)
+      - name: Measure pinned baseline and current revision on the same runner
+        env:
+          LARGE: ${{ inputs.large || false }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/scale-report"
+          scales=100000,1000000
+          if [ "$LARGE" = "true" ]; then scales=100000,1000000,2000000; fi
+          printf '%s\n' "$scales" > scale-report/scales.txt
+          cp candidate/tool/study14_scale_regression.dart baseline/tool/study14_scale_regression.dart
+          (cd baseline && dart run tool/study14_scale_regression.dart "$scales" "$GITHUB_WORKSPACE/scale-report/baseline.json")
+          (cd candidate && dart run tool/study14_scale_regression.dart "$scales" "$GITHUB_WORKSPACE/scale-report/candidate.json")
+      - name: Compare exact outputs; report performance changes
+        run: |
+          python candidate/tool/study14_scale_compare.py scale-report/baseline.json scale-report/candidate.json scale-report/comparison.json \
+            --scales "$(cat scale-report/scales.txt)" --baseline-commit "$(git -C baseline rev-parse HEAD)" --candidate-commit "$(git -C candidate rev-parse HEAD)"
+      - name: Upload paired receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study14-paired-scale
+          path: scale-report/
+          if-no-files-found: warn
+          retention-days: 90

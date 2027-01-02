@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from verify_creuzer_variants import (
-    SUPPLEMENT, audit, digest, joined_proof, tokens, verify_scans,
+    SUPPLEMENT, audit, digest, joined_proof, line_map, print_audit, print_lines, tokens, verify_scans,
 )
 
 
@@ -48,6 +48,27 @@ class TestCreuzerVariants(unittest.TestCase):
             (directory/'leaf37.jp2').write_bytes(b'wrong image')
             with self.assertRaisesRegex(ValueError, 'wrong Creuzer image'):
                 verify_scans(directory, self.rows)
+
+    def test_print_lines_and_splits(self):
+        layout = line_map()
+        for row, count in zip(self.rows, [13, 4, 2], strict=True):
+            pages = layout[str(row['proposition'])]['supplement']
+            lines = print_lines(row['text'], pages)
+            self.assertEqual(len(lines), count)
+            self.assertEqual({line['page'] for line in lines}, {row['page']})
+            joined = ' '.join(line['reading'] for line in lines).replace('- ', '')
+            self.assertEqual(joined, ' '.join(row['text'].split()))
+        lines = print_lines(self.rows[1]['text'], layout['57']['supplement'])
+        self.assertTrue(lines[2]['reading'].endswith('εἶ-'))
+        self.assertEqual(lines[3]['reading'], 'δος ὤν.')
+
+    def test_invalid_line_map_and_wrong_export(self):
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            print_audit(b'wrong export')
+        for ends, splits in [([1], {}), ([1, 1], {}), ([3], {}),
+                             ([1, 2], {'0': 'wrong'}), ([2], {'0': 'εἶ'})]:
+            with self.assertRaises(ValueError):
+                print_lines('εἶδος ὤν.', [dict(page=92, first=3, ends=ends, splits=splits)])
 
     def test_requires_pinned_witnesses_before_collation(self):
         with self.assertRaisesRegex(ValueError, 'digest mismatch'):

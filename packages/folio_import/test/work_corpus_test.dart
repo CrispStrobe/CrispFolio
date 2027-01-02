@@ -19,6 +19,111 @@ void main() {
     root = here!.resolve('../../../');
   });
 
+  test('related-work navigation resolves reviewed corpus works exactly', () async {
+    final corpus = corpusOf(
+      await corpusTexts(
+        collections.where(
+          (c) => const {
+            'perseus-greek',
+            'perseus-latin',
+            'first1k',
+            'latin-library',
+            'vetera-novis',
+          }.contains(c.id),
+        ),
+      ),
+    );
+    final targets = [
+      lookupScholarlyWork('work:aristotle/metaphysics')!,
+      lookupScholarlyWork('work:thomas-aquinas/summa-contra-gentiles')!,
+    ];
+    for (final target in targets) {
+      final matches = catalogueWorksForAuthority(corpus, target);
+      expect(matches, isNotEmpty, reason: target.id);
+      for (final work in matches) {
+        expect(lookupScholarlyAuthor(work.author)?.id, target.authorId);
+        expect(lookupScholarlyWork(work.title, author: work.author)?.id, target.id);
+      }
+    }
+    const absent = ScholarlyWorkRecord(
+      id: 'work:aristotle/absent',
+      authorId: 'author:aristotle',
+      preferredTitle: 'Metaphysics',
+      originalLanguage: 'grc',
+    );
+    expect(catalogueWorksForAuthority(corpus, absent), isEmpty);
+  });
+
+  test('Islamicate authorities unite scripts without merging attributed authors', () async {
+    const ids = {'alcorpus', 'dcgas', 'hq-arabic', 'scta', 'arabic-wikisource', 'latin-wikisource'};
+    final sources = collections.where((c) => ids.contains(c.id));
+    final corpus = corpusOf(await corpusTexts(sources));
+    final farabi = corpus.authors.singleWhere((a) => a.author == 'Al-Farabi');
+    final rushd = corpus.authors.singleWhere((a) => a.author == 'Ibn Rushd');
+    for (final spelling in ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي']) {
+      expect(farabi.matchesName(spelling), isTrue);
+    }
+    for (final spelling in ['Ibn Rusd', 'Ibn Rušd', 'Averroes', 'ابن رشد', 'אבן רשד']) {
+      expect(rushd.matchesName(spelling), isTrue);
+    }
+    expect(
+      farabi.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll([
+        'hq-arabic.97152818',
+        'alcorpus-fara-int.ar',
+        'alcorpus-fara-int.la',
+        'dcgas.dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1',
+        'arabic-wikisource.farabi-huruf',
+        'latin-wikisource.alfarabi-de-intellectu',
+      ]),
+    );
+    expect(
+      rushd.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll(['alcorpus-aver-lcan.la', 'scta.cnag1q', 'arabic-wikisource.ibn-rushd-fasl']),
+    );
+    expect(knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'), isNot('Ibn Rushd'));
+    expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
+    final farabiAuthority = catalogueSearchAuthority('الفارابي')!;
+    final rushdAuthority = catalogueSearchAuthority('Ibn Rusd')!;
+    expect(matchesCatalogueAuthority('Alpharabius', farabiAuthority), isTrue);
+    expect(matchesCatalogueAuthority('anonymous (perhaps al-Fārābī)', farabiAuthority), isFalse);
+    expect(matchesCatalogueAuthority('Averroes', rushdAuthority), isTrue);
+    expect(matchesCatalogueAuthority('Abū Muḥammad ʿAbdallāh Ibn Rušd', rushdAuthority), isFalse);
+    expect(catalogueSearchAuthority('Ibn Ezra'), isNull);
+    final all = [for (final source in sources) ...await worksOf(source)];
+    final search = WorkSearchIndex(all);
+    for (final query in [
+      'Alfarabi',
+      'Ibn Rusd',
+      'Averroes',
+      'ابن رشد',
+      'De intellectu',
+      'Virtuous City',
+      'الفارابي',
+      'alcorpus-aver-mcanprio.ar',
+    ]) {
+      expect(
+        search.search(query).map((w) => w.id),
+        orderedEquals(worksWith(all, query).map((w) => w.id)),
+      );
+    }
+    for (final aliases in [
+      ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד', 'אבן רושד'],
+    ]) {
+      final expected = search.search(aliases.first).map((w) => w.row).toList();
+      expect(expected, isNotEmpty);
+      for (final alias in aliases) {
+        expect(search.search(alias).map((w) => w.row), orderedEquals(expected));
+        expect(worksWith(all, alias).map((w) => w.row), orderedEquals(expected));
+      }
+    }
+    expect(
+      search.search('Alfarabi Virtuous City').map((w) => w.id),
+      contains('hq-arabic.97152818'),
+    );
+  });
+
   test('commentaries lead back to the work without becoming translations', () async {
     const ids = {'sefaria-classics', 'hq-hebrew', 'sefaria-vocalized'};
     final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
@@ -241,7 +346,10 @@ void main() {
     expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
     expect(
       corpus.authors.map((a) => a.author).toSet().intersection({
-        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Hincmarus Remensis',
+        'Liudprand of Cremona',
+        'Ruotger',
+        'Salvian of Marseille', //
         'Theganus', 'Victor Vitensis',
       }),
       isEmpty,
@@ -261,7 +369,9 @@ void main() {
       expect(
         ids('Aristotle', 'Parts of Animals'),
         containsAll([
-          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
+          'alcorpus-aris-anim2.ar',
+          'alcorpus-aris-anim2.la',
+          'tlg0086.tlg030.1st1k-grc1', //
         ]),
       );
       // Called *On the Use of Breathing* there, but it is the book on the pulse.
@@ -285,20 +395,65 @@ void main() {
       expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
       expect(
         authors.keys.toSet().intersection({
-          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
-          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+          'Reichenau (collection)',
+          'Petrus Lombardus',
+          'Bernardus Claraevallensis',
+          'al-Ġazālī', //
+          'Claudius Ptolemaeus',
+          'Pseudo-Thomas',
+          'Lotario dei Segni',
+          'Vicentius Lerinensis',
         }),
         isEmpty,
       );
       expect(
         ids("Qur'an", "Qur'an"),
         unorderedEquals([
+          'quran-wikisource',
+          'quran-uthmani',
+          'quran-simple-clean',
+          'quran-uthmani-min',
+          'quran-de-rwwad',
+          'quran-de-aburida',
+          'quran-es-montada-eu',
+          'quran-es-montada-latin',
+          'quran-fa-ih',
+          'quran-fr-montada',
+          'quran-hi-omari',
+          'quran-id-affairs',
+          'quran-id-complex',
+          'quran-id-sabiq',
+          'quran-pt-nasr',
+          'quran-tr-rwwad',
+          'quran-tr-shaban',
+          'quran-ur-junagarhi',
+          'quran-zh-makin',
+          'quran-zh-suliman',
+          'quran-bs-rwwad',
+          'quran-hr-rwwad',
+          'quran-ja-saeedsato',
+          'quran-nl-center',
+          'quran-sq-rwwad',
+          'quran-sr-rwwad',
+          'quran-sv-rwwad',
+          'quran-tl-rwwad',
+          'quran-en-palmer',
+          'quran-en-sale',
+          'quran-en-yusuf-ali',
+          'quran-ru-sablukov',
+          'quran-ru-krachkovsky',
+          'quran-ur-kanzuliman',
+          'quran-ur-mahmudulhasan',
+          'quran-nl-keyzer',
+          'quran-fr-hameedullah',
           'bubenheim',
           'eebo.quran-ross',
           'pickthall',
           'quran',
           'rodwell',
           'wikisource-fr.quran-savary',
+          'world-literature.pg2800', // Rodwell, Gutenberg edition
+          'world-literature.pg7440', // Sale
         ]),
       );
       expect(
@@ -501,6 +656,375 @@ void main() {
       }
     }
     expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test(
+    'speculative philosophy works pair across scripts, collections and editions (PAIR-01)',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      WorkGroup<CorpusText> work(String id) => corpus.authors
+          .expand((a) => a.works)
+          .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+      // al-Ghazali: al-Munqidh min al-dalal (Arabic Wikisource + pack + Field 1909 English)
+      expect(
+        work('arabic-wikisource.ghazali-munqidh'),
+        same(work('wikisource.al-ghazali-confessions')),
+      );
+      expect(work('arabic-wikisource.ghazali-munqidh'), same(work('munqidh')));
+      expect(work('arabic-wikisource.ghazali-tahafut'), same(work('openiti-tahafut')));
+      expect(work('arabic-wikisource.ghazali-mustasfa'), same(work('openiti-mustasfa')));
+      expect(work('arabic-wikisource.ghazali-miyar'), same(work('openiti-miyar-ilm')));
+
+      // Alcinous Didaskalikos (First1K Greek under TLG Albinus + Vetera Novis Greek/English)
+      expect(
+        work('tlg0693.tlg001.1st1k-grc1'),
+        same(work('vetera-library-a.alcinous-didaskalikos-en')),
+      );
+      expect(work('tlg0693.tlg001.1st1k-grc1').author, 'Alcinous');
+      expect(work('tlg0693.tlg002.1st1k-grc1').author, 'Albinus');
+
+      // Anselm of Canterbury (SCTA + Vetera Novis + LTA)
+      expect(work('scta.anselmmonologion'), same(work('vetera-library-a.anselm-monologion-en')));
+      expect(work('scta.aqaa4a').author, 'Anselm of Canterbury');
+      expect(work('author-expansion.lta-69460-158-3228').author, 'Anselm of Canterbury');
+
+      // Maimonides Guide for the Perplexed (JRB + HE + FR + Latin Dux neutrorum)
+      expect(
+        work('sefaria-classics.guide-for-the-perplexed'),
+        same(work('maimonides-dux-1520-bamberg')),
+      );
+      expect(
+        work('otzar-etext-a.guide-munk-1856-jrb'),
+        same(work('judaica-etext-a.sefaria-tc-b3d4934366b6-fr')),
+      );
+
+      // Pseudo-Aristotle Liber de causis (Neoplatonic + ALCorpus + DCGAS + Vetera Novis)
+      expect(work('neoplatonic.causis-ar'), same(work('alcorpus-ps-aris-caus.ar')));
+      expect(work('neoplatonic.causis-la'), same(work('vetera-library-a.liber-de-causis-en')));
+
+      // Plotinus Enneades (Greek + English MacKenna + French Bouillet + Guthrie 4-vol English)
+      expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('wikisource.plotinus-enneads')));
+      expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('wikisource-fr.plotinus-enneades')));
+      expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('classical-history.pg42930')));
+
+      // Proclus: Elements of Theology (GRC + EN + Arabic), Platonic Theology, In Cratylum
+      expect(
+        work('neoplatonic.elements-creuzer'),
+        same(work('dcgas.dcgas-2025-procl-institutiotheologica-transl-ar1')),
+      );
+      expect(work('wikisource.proclus-platonic-theology'), same(work('classical-history.pg77393')));
+      expect(
+        work('vetera-novis.proclus-in-platonis-cratylum'),
+        same(work('neoplatonic.cratylus-taylor')),
+      );
+
+      // Ibn Rushd: Bidaya, Prior Analytics, Parva naturalia
+      expect(work('arabic-wikisource.ibn-rushd-bidaya'), same(work('openiti-bidaya')));
+      expect(work('alcorpus-aver-mcanprio.la'), same(work('arabic-wikisource.ibn-rushd-qiyas')));
+      expect(
+        work('alcorpus-aver-epparv.la'),
+        same(work('dcgas.dcgas-2025-ibnrushd-arist-desensuetsensib-comm-talkhis-ar1')),
+      );
+
+      // John of Damascus: On Holy Images (EN) + Orationes de imaginibus (GRC/LA)
+      expect(work('pg94.orationes-de-imaginibus'), same(work('classical-history.pg49917')));
+    },
+  );
+
+  test(
+    'already-hosted HF speculative philosophy texts pair with existing witnesses (PAIR-02)',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      WorkGroup<CorpusText> work(String id) => corpus.authors
+          .expand((a) => a.works)
+          .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+      // Maimonides Guide for the Perplexed: Friedländer EN pairs with JRB, HE, FR, LA
+      expect(
+        work('speculative-philosophy-a.maimonides-guide-friedlander'),
+        same(work('sefaria-classics.guide-for-the-perplexed')),
+      );
+
+      // Leibniz Monadologie: DE pairs with FR La Monadologie
+      expect(
+        work('speculative-philosophy-a.leibniz-monadologie-de'),
+        same(work('french-thought.leibniz-monadologie')),
+      );
+
+      // Ibn Tufayl Hayy ibn Yaqzan: Ockley & Bronnle EN pair with Arabic & 1686 Ashwell EN
+      expect(
+        work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+        same(work('speculative-philosophy-a.ibn-tufayl-hayy-bronnle')),
+      );
+      expect(
+        work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+        same(work('hq-arabic.90463596')),
+      );
+      expect(
+        work('speculative-philosophy-a.ibn-tufayl-hayy-ockley'),
+        same(work('eebo.ibn-tufayl-hayy')),
+      );
+
+      // Plotinus Enneades: Kiefer 1905 DE vols 1-2 pair with Greek & English Enneads
+      expect(
+        work('speculative-philosophy-b.plotinus-enneads-kiefer-1'),
+        same(work('tlg2000.tlg001.1st1k-grc1')),
+      );
+      expect(
+        work('speculative-philosophy-b.plotinus-enneads-kiefer-2'),
+        same(work('tlg2000.tlg001.1st1k-grc1')),
+      );
+
+      // Philo BKV German translations pair with Greek & English originals
+      expect(
+        work('speculative-philosophy-a.philo-de-opificio-mundi-de'),
+        same(work('tlg0018.tlg001.1st1k-grc1')),
+      );
+      expect(
+        work('speculative-philosophy-a.philo-de-abrahamo-de'),
+        same(work('tlg0018.tlg020.1st1k-grc1')),
+      );
+
+      // Pseudo-Dionysius BKV German translations pair with Greek/Latin/English
+      expect(
+        work('speculative-philosophy-a.dionysius-celestial-hierarchy-de'),
+        same(work('wikisource.dionysius-areopagita-de-caelesti-hierarchia')),
+      );
+      expect(
+        work('speculative-philosophy-a.dionysius-ecclesiastical-hierarchy-de'),
+        same(work('pg3.de-ecclesiastica-hierarchia')),
+      );
+      expect(
+        work('speculative-philosophy-a.dionysius-ecclesiastical-hierarchy-de'),
+        same(work('scta.dionysiusecclesiastica')),
+      );
+
+      // Origen BKV German translations pair with existing Greek/English
+      expect(
+        work('speculative-philosophy-a.origen-contra-celsum-de'),
+        same(work('tlg2042.tlg001.perseus-grc1')),
+      );
+      expect(
+        work('speculative-philosophy-a.origen-de-principiis-de'),
+        same(work('fathers.origen-first-principles')),
+      );
+
+      // Kant BBAW Latin-German pairs stand together
+      expect(
+        work('speculative-philosophy-b.kant-meditationes-de-igne-la'),
+        same(work('speculative-philosophy-b.kant-meditationes-de-igne-de')),
+      );
+      expect(
+        work('speculative-philosophy-b.kant-nova-dilucidatio-la'),
+        same(work('speculative-philosophy-b.kant-nova-dilucidatio-de')),
+      );
+      expect(
+        work('speculative-philosophy-b.kant-monadologia-physica-la'),
+        same(work('speculative-philosophy-b.kant-monadologia-physica-de')),
+      );
+
+      // Ibn Rushd: Fasl al-maqal & Tahafut al-tahafut Arabic witnesses present
+      expect(work('speculative-philosophy-b.averroes-fasl-ar-ws').author, 'Ibn Rushd');
+      expect(work('speculative-philosophy-b.averroes-tahafut-ar-openiti').author, 'Ibn Rushd');
+      expect(work('speculative-philosophy-a.averroes-poetics-la').author, 'Ibn Rushd');
+    },
+  );
+
+  test('PAIR-03 Wave 3A published witnesses pair across languages and volumes', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Aquinas Summa contra Gentiles: Rickaby 1905 EN pairs with Latin Books I-IV
+    expect(
+      work('speculative-philosophy-a.aquinas-scg-rickaby-1905'),
+      same(work('vetera-novis.summa-contra-gentiles-liber-primus')),
+    );
+
+    // Eriugena Periphyseon: Noack 1870 DE pairs with Migne PL 122 Latin
+    expect(
+      work('speculative-philosophy-a.eriugena-periphyseon-noack-1870'),
+      same(work('migne-carolingian.eriugena-de-divisione-naturae')),
+    );
+
+    // Proclus Euclid Commentary: Vol. 2 (PG 79455) pairs with Vol. 1 (PG 74253)
+    expect(
+      work('speculative-philosophy-a.proclus-euclid-vol2-taylor'),
+      same(work('classical-history.pg74253')),
+    );
+
+    // Leibniz Monadology: trilingual fr (Bertrand & Piat) + de (PG 39441) + en (Latta 1898)
+    expect(
+      work('speculative-philosophy-b.leibniz-monadology-latta-en'),
+      same(work('french-thought.leibniz-monadologie')),
+    );
+    expect(
+      work('speculative-philosophy-a.leibniz-monadologie-piat-fr'),
+      same(work('speculative-philosophy-a.leibniz-monadologie-de')),
+    );
+
+    // Hegel multi-volume works group together cleanly
+    expect(
+      work('speculative-philosophy-a.hegel-wissenschaft-logik-1-de'),
+      same(work('speculative-philosophy-a.hegel-wissenschaft-logik-2-de')),
+    );
+    expect(
+      work('speculative-philosophy-a.hegel-history-philosophy-1-en'),
+      same(work('speculative-philosophy-a.hegel-history-philosophy-3-en')),
+    );
+
+    // al-Ghazali: Ayyuha l-walad pairs with Arabic Wikisource 2023; Mishkat present
+    expect(
+      work('speculative-philosophy-b.ghazali-ayyuha-al-walad-ar'),
+      same(work('arabic-wikisource.ghazali-walad')),
+    );
+    expect(work('speculative-philosophy-b.ghazali-mishkat-ar').author, 'Al-Ghazali');
+  });
+
+  test('PAIR-03 Wave 3B published witnesses pair across languages and volumes', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Leibniz Monadologie (Nolen 1881 FR) pairs 1:1 with Latta 1898 EN
+    expect(
+      work('speculative-philosophy-b.leibniz-monadologie-nolen-fr'),
+      same(work('speculative-philosophy-b.leibniz-monadology-latta-en')),
+    );
+
+    // Spinoza Ethica (LA) and Tractatus de intellectus emendatione (LA) pair with Elwes EN
+    expect(
+      work('speculative-philosophy-b.spinoza-ethica-la'),
+      same(work('philosophy-translations.pg3800')),
+    );
+    expect(
+      work('speculative-philosophy-b.spinoza-tie-la'),
+      same(work('philosophy-translations.pg1016')),
+    );
+
+    // Descartes Meditationes (Adam & Tannery LA) pairs with Molyneux 1680 EN
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-at-la'),
+      same(work('eebo.descartes-meditations-molyneux')),
+    );
+
+    // Plotinus MacKenna Enneads I-V group together cleanly with Kiefer DE
+    expect(
+      work('speculative-philosophy-b.plotinus-ennead-1-mackenna-en'),
+      same(work('speculative-philosophy-b.plotinus-ennead-5-mackenna-en')),
+    );
+    expect(
+      work('speculative-philosophy-b.plotinus-ennead-1-mackenna-en'),
+      same(work('speculative-philosophy-b.plotinus-enneads-kiefer-1')),
+    );
+
+    // Meister Eckhart Sermons (Field 1909 EN), al-Ghazali Alchemy of Happiness (Field 1909 EN),
+    // and John Duns Scotus Quaestiones subtilissimae in Metaphysicen (LA) present under canonical authors
+    expect(work('speculative-philosophy-b.eckhart-sermons-field-en').author, 'Meister Eckhart');
+    expect(
+      work('speculative-philosophy-b.ghazali-alchemy-of-happiness-field-en').author,
+      'Al-Ghazali',
+    );
+    expect(
+      work('speculative-philosophy-b.duns-scotus-quaestiones-metaphysicen-la').author,
+      'John Duns Scotus',
+    );
+  });
+
+  test(
+    'PAIR-03 Wave 3C published originals pair across Greek, Latin, Arabic and English',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      WorkGroup<CorpusText> work(String id) => corpus.authors
+          .expand((a) => a.works)
+          .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+      // Plotinus Greek Enneads I-VI pair directly with MacKenna EN and Kiefer DE
+      for (var i = 1; i <= 5; i++) {
+        expect(
+          work('speculative-philosophy-b.plotinus-ennead-$i-grc'),
+          same(work('speculative-philosophy-b.plotinus-ennead-$i-mackenna-en')),
+        );
+      }
+      expect(
+        work('speculative-philosophy-b.plotinus-ennead-6-grc'),
+        same(work('speculative-philosophy-b.plotinus-ennead-1-grc')),
+      );
+
+      // Boethius De Trinitate, Spinoza TTP, al-Ghazali al-Maqsad, Anselm De libertate arbitrii,
+      // and John of Damascus Expositio fidei orthodoxae resolve under canonical authors
+      expect(
+        work('speculative-philosophy-b.boethius-de-trinitate-la'),
+        same(work('lta-annotated.64690-064-6953')),
+      );
+      expect(work('speculative-philosophy-b.spinoza-ttp-la').author, 'Benedictus de Spinoza');
+      expect(work('speculative-philosophy-b.ghazali-maqsad-al-asna-ar').author, 'Al-Ghazali');
+      expect(
+        work('speculative-philosophy-b.anselm-de-libertate-arbitrii-la').author,
+        'Anselm of Canterbury',
+      );
+      expect(
+        work('speculative-philosophy-b.john-of-damascus-de-fide-orthodoxa-grc').author,
+        'John of Damascus',
+      );
+    },
+  );
+
+  test('PAIR-03 Wave 3D works pair across Greek, Latin, French, English and German', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Complete 5-work Corpus Dionysiacum pairs across grc, la, en, fr, de
+    expect(
+      work('speculative-philosophy-b.dionysius-celestial-hierarchy-darboy-fr'),
+      same(work('pg3.de-caelesti-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-parker-en'),
+      same(work('pg3.de-ecclesiastica-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-darboy-fr'),
+      same(work('pg3.de-ecclesiastica-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-divine-names-darboy-fr'),
+      same(work('pg3.de-divinis-nominibus')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-mystical-theology-darboy-fr'),
+      same(work('pg3.de-mystica-theologia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-epistles-parker-en'),
+      same(work('pg3.epistolae')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-epistles-darboy-fr'),
+      same(work('pg3.epistolae')),
+    );
+
+    // Descartes Meditations (Luynes FR) pairs directly with Adam & Tannery LA and Molyneux EN
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-luynes-fr'),
+      same(work('speculative-philosophy-b.descartes-meditationes-at-la')),
+    );
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-luynes-fr'),
+      same(work('eebo.descartes-meditations-molyneux')),
+    );
+
+    // Anselm De veritate and Aquinas De unitate intellectus resolve under canonical authors
+    expect(work('speculative-philosophy-b.anselm-de-veritate-la').author, 'Anselm of Canterbury');
+    expect(
+      work('speculative-philosophy-b.aquinas-de-unitate-intellectus-la').author,
+      'Thomas Aquinas',
+    );
   });
 }
 

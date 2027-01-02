@@ -27,14 +27,33 @@ final List<Command> _textCommands = [
   Command(
     'usage',
     'edition_usage',
-    'Screen usage rights from installed edition metadata, without sending or returning text.',
-    const [_text],
+    'Screen usage rights and edition-specific provider grant status from metadata, without sending or returning text.',
+    const [
+      _text,
+      Param(
+        'provider',
+        'Optional provider ID to screen against reviewed edition-specific grants (default: local)',
+      ),
+    ],
     (library, a) async {
+      final textId = a['text'] as String;
+      final providerId = (a['provider'] as String? ?? 'local').trim();
       final provider = LocalPassageProvider(list: () => library.packs, open: library.open);
-      if (!library.packs.any((p) => p.id == a['text'])) {
+      if (!library.packs.any((p) => p.id == textId)) {
         throw UserError('No such installed edition');
       }
-      return (await provider.usage(a['text'] as String)).toJson();
+      final report = (await provider.usage(textId)).toJson();
+      final now = DateTime.now().toUtc();
+      final permission = providerId.isEmpty || providerId == 'local'
+          ? ProviderPermissionDecision(
+              provider: 'local',
+              edition: textId,
+              status: ProviderPermissionStatus.active,
+              reason: 'Installed local edition requires no remote provider grant.',
+              checkedAt: now,
+            )
+          : ProviderPermissionRegistry().evaluate(providerId, textId, now: now);
+      return {...report, 'providerPermission': permission.toJson()};
     },
     (r) => const JsonEncoder.withIndent('  ').convert(r),
   ),
@@ -110,6 +129,32 @@ final List<Command> _textCommands = [
     showCorpus,
   ),
   Command(
+    'editions',
+    'find_editions',
+    'Lists editions and translations of a work or edition using the corpus grouping. '
+        'An exact edition ID also returns its stored alignments. Corpus membership '
+        'describes the work; alignment evidence describes corresponding passages.',
+    const [
+      _text,
+      Param('language', 'Only editions in this language, such as la or he'),
+      Param('installed', 'Only editions already installed', fallback: 'no'),
+      Param('published', 'Include the published alignment catalogue', fallback: 'yes'),
+    ],
+    _findEditions,
+    (r) => [
+      showCorpus(r),
+      for (final pair in _list(r, 'stored_alignments'))
+        'Stored · ${pair['source_edition_id']} ↔ ${pair['target_edition_id']} · '
+            '${pair['paragraph_units']} paragraph units, ${pair['sentence_units']} sentence units, '
+            '${pair['word_units']} word units',
+      for (final pair in _list(r, 'published_alignments'))
+        'Published · ${pair['source_edition_id']} ↔ ${pair['target_edition_id']} · '
+            '${pair['paragraph_units_aligned']} paragraph groups',
+      if (r['published_alignments_unavailable'] == true)
+        'Published alignment catalogue unavailable.',
+    ].join('\n'),
+  ),
+  Command(
     'read',
     'read_passage',
     'Shows a passage, or a whole chapter, with notes, variant readings and page numbers. With '
@@ -142,6 +187,10 @@ final List<Command> _textCommands = [
         '(lemma:λεγω&morph:V-A*, strong:G3056, gloss:"to kill"), text=λόγος is exact spelling, '
         'iustitia~ also finds medieval and early modern spellings (iusticia), '
         'iustitia~1 or ~2 also words with that many wrong letters, as in scanned texts. '
+        'CQP sequences support /regex/ literals ([lemma=/^λογ.*/]), parenthesized alternation '
+        'and unbounded NFA quantifiers (([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]), labeled '
+        'agreement and CorpusGraph dependency constraints (a:[pos="ADJ"] b:[pos="NOUN"] :: '
+        'a.Case == b.Case, dep(v, n, "obj")), and within s|clause|<tag> boundaries. '
         'Long passages are shortened to the words around the first match.',
     const [
       Param(

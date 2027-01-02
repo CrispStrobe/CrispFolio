@@ -10,6 +10,9 @@ import 'library.dart';
 import 'link_models.dart';
 import 'models.dart';
 
+bool supportsMorphology(String a, String b) =>
+    {familyOf(a), familyOf(b)}.containsAll({'latin', 'german'});
+
 /// Fingerprint both complete inputs (including segmentation and any helper
 /// editions). Never reuse an inference whose model revision is unknown.
 String? alignmentFingerprint(
@@ -17,8 +20,9 @@ String? alignmentFingerprint(
   Uint8List target,
   List<(Uint8List, Uint8List)> helpers,
   WordLinkModel? model,
-  MeaningSearchModel? semantic,
-) {
+  MeaningSearchModel? semantic, {
+  bool morphology = false,
+}) {
   if ((model != null && model.sha256 == null) || (semantic != null && semantic.sha256 == null)) {
     return null;
   }
@@ -28,6 +32,7 @@ String? alignmentFingerprint(
         utf8.encode(
           jsonEncode([
             'alignment-v1',
+            if (morphology) 'latin-german-v1',
             hash(source),
             hash(target),
             model?.id,
@@ -108,6 +113,7 @@ List<(PackInfo, PackInfo)> _worksWithTranslation(
   // A copy divided like the original is better than the translation itself.
   for (final p in [...packs.where(matched), ...packs.where((p) => !matched(p))]) {
     if (p.references == source.references &&
+        !isVeteraSectionWitness(p) &&
         _sameLanguage(p.language, translation.language) &&
         // What a machine has translated is no example.
         !p.id.endsWith('-machine')) {
@@ -117,7 +123,9 @@ List<(PackInfo, PackInfo)> _worksWithTranslation(
   final author = work.split('.').first;
   final out = [
     for (final p in packs)
-      if (p.references == source.references && _sameLanguage(p.language, source.language))
+      if (p.references == source.references &&
+          !isVeteraSectionWitness(p) &&
+          _sameLanguage(p.language, source.language))
         if (_workOf(p.id) case final w when w != work)
           if (translations[w] case final t? when t.id != p.id) (p, t),
   ];
@@ -131,12 +139,16 @@ String _workOf(String id) =>
     id.split('-as-').last.replaceFirst(RegExp(r'\.(?:[\w-]+-[a-z]{3}\d*|[a-z]{2})$'), '');
 
 /// Whether the same references name the same places in both texts.
-bool sameWork(PackInfo a, PackInfo b) =>
-    a.references == b.references &&
-    (a.references == 'bible' ||
-        sharesWrootChunks(a, b) ||
-        _isQuran(a) && _isQuran(b) ||
-        _workOf(a.id) == _workOf(b.id));
+bool sameWork(PackInfo a, PackInfo b) {
+  // The generic CTS heuristic strips the entire slug of IDs ending in -grc.
+  if (isSourceRecensionPair(a, b)) return sharesSourceRecension(a, b);
+  if (isVeteraSectionPair(a, b)) return sharesVeteraSections(a, b);
+  return a.references == b.references &&
+      (a.references == 'bible' ||
+          sharesWrootChunks(a, b) ||
+          _isQuran(a) && _isQuran(b) ||
+          _workOf(a.id) == _workOf(b.id));
+}
 
 bool _isQuran(PackInfo i) =>
     i.references == 'plain' && (i.source.contains('quran') || i.source.contains('tanzil'));
@@ -177,7 +189,12 @@ class TranslationLinks {
   /// [TextMatcher.similarity] before [learn], and known places as its
   /// [TextMatcher.anchors]. After that it tells how sure the result is.
   TextMatcher? get matcher => _matcher;
-  late TextMatcher? _matcher = dividedAlike(_source, _translation)
+  // Keep the upstream boundaries. If there are no shared VN sections,
+  // TextAligner will report that instead of manufacturing a redivision.
+  late TextMatcher? _matcher =
+      isSourceRecensionPair(_source.info, _translation.info) ||
+          isVeteraSectionPair(_source.info, _translation.info) ||
+          dividedAlike(_source, _translation)
       ? null
       : TextMatcher(_source, _translation, helpers: _helpers);
 
@@ -188,6 +205,7 @@ class TranslationLinks {
 
   /// A requested model can align even editions sharing Strong's numbers.
   bool useNumbers = true;
+  bool morphology = false;
 
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
@@ -218,6 +236,7 @@ class TranslationLinks {
                 _translation,
                 info: info.withNotes([
                   ...others,
+                  if (morphology && judged.isEmpty) '${note}morphology',
                   if (judged.isNotEmpty) '$note${model!.credit} · ${model.matching.name}',
                 ]),
               )
@@ -251,7 +270,13 @@ class TranslationLinks {
       }
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
-    _aligner = TextAligner(_source, _translation, helpers: _helpers, useNumbers: useNumbers);
+    _aligner = TextAligner(
+      _source,
+      _translation,
+      helpers: _helpers,
+      useNumbers: useNumbers && !morphology,
+      morphology: morphology,
+    );
   }
 
   /// The translation with the links, once all is done.
@@ -288,3 +313,22 @@ Uint8List? withLinksOf(Uint8List now, Uint8List linked, String source) {
 
 /// Id of the copy of [translation] that is divided like [source].
 String matchedId(String source, String translation) => '$translation-as-$source';
+
+/// Safe discovery of stored bilingual evidence in installed editions.
+/// A direct edition link is explicit. Language-wide links or Strong numbers
+/// only apply to the same work/reference system, not arbitrary numbered texts.
+bool storedConcordancePair(
+  PackInfo source,
+  Set<String> sourceLayers,
+  PackInfo target,
+  Set<String> targetLayers,
+) {
+  if (source.id == target.id || source.language == target.language) return false;
+  if (targetLayers.contains(linkLayer(source.id)) || sourceLayers.contains(linkLayer(target.id))) {
+    return true;
+  }
+  return sameWork(source, target) &&
+      (targetLayers.contains(wordLinkLayer(source.language)) ||
+          sourceLayers.contains(wordLinkLayer(target.language)) ||
+          (sourceLayers.contains('strong') && targetLayers.contains('strong')));
+}

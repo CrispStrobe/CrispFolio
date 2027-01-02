@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="la">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Dux neutrorum I.30 §2 · normalized 1520 print sample</title>
+        <author>Moses Maimonides</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>CrispFolio editorial pilot for the Paris 1520 printing. Scan sources are credited in the witness list.</p>
+        <availability><licence target="LicenseRef-NoC-NC-1.0">As recorded for the source witness packs, <ref target="https://rightsstatements.org/vocab/NoC-NC/1.0/">No Copyright – Non-Commercial Use Only 1.0</ref>.</licence></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <listWit>
+          <witness xml:id="bamberg">Bamberg, .5 C 11#2, f. XIr, CrispFolio 21.45
+            <ref target="https://www.digitale-sammlungen.de/en/view/bsb11396763?page=21">MDZ scan 21</ref>
+          </witness>
+          <witness xml:id="munich">Munich, f. XIr, CrispFolio 23.45
+            <ref target="https://www.digitale-sammlungen.de/en/view/bsb10140241?page=23">MDZ scan 23</ref>
+          </witness>
+          <witness xml:id="regensburg">Regensburg, f. XIr, CrispFolio 25.45
+            <ref target="https://www.digitale-sammlungen.de/en/view/bsb11059947?page=25">MDZ scan 25</ref>
+          </witness>
+          <witness xml:id="paris">Paris, BnF A-588, f. XIr, CrispFolio 27a.45
+            <ref target="https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f27.image">Gallica scan 27</ref>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Abbreviations are expanded, spelling and punctuation normalized, and broken words joined.
+          The paragraph follows the Bamberg printing. The abbreviation at i30-2-vinorum was checked
+          directly in all four copies. The four copies transmit the same setting at this locus.</p>
+      </editorialDecl>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="book" n="I">
+        <div type="chapter" n="30">
+          <ab n="2"><pb n="XIr" facs="https://www.digitale-sammlungen.de/en/view/bsb11396763?page=21"/>Sunt et quaedam quae probantur homini esse impossibilia ut sciantur ab eo, nec invenit animam suam cupidam sciendi ea, quoniam cognoscit esse impossibile ut sciat ea. Nec habet portam per quam intret ad sciendum ea. Sicut ignoramus astrorum numerum, utrum sint paria an imparia, et ignoramus numerum <seg xml:id="i30-2-vinorum" corresp="#bamberg #munich #regensburg #paris"><choice><abbr>vinoꝝ</abbr><expan>vinorum</expan></choice></seg> et metallorum et plantarum et similium.</ab>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

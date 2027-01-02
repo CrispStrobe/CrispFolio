@@ -1,175 +1,130 @@
-# Reading with CrispNLP
+# Offline NLP, Diacritics & Verse Scansion
 
-Open a passage and select **Predict word classes with CrispNLP** or use **Dictionaries → On this device → Analyse text without a book**. Choose the appropriate language and approve the model download. Predictions belong to the passage you supplied. The reader keeps the edition, its vowel marks and its existing annotations intact.
+CrispFolio provides offline morphological analysis, dependency syntax, named-entity recognition, vocalization/diacritics restoration, and poetic metre scanning across the **Reader App** and **CLI (`folio`)**. Automatic predictions never alter your underlying edition text and are always kept visibly separate from editorial annotations.
 
-For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
+---
 
-## Biblical Hebrew
+## 1. Predicting Word Classes & Syntax with CrispNLP
 
-In a Hebrew passage or in **Analyse text without a book**, open **Choose prediction model** and select **CrispNLP v3 (Biblical Hebrew)**. Approve its separate 9 MB download. The reader keeps the edition's original spelling and reports suggested word classes alongside the text. Standard Hebrew remains available in the same menu.
+### In the Reader App (Web & Desktop)
+See the [tested Arabic example](TRY_IT.md#2-arabic-syntax) and [browser checkpoint list](MODELS.md#passage-analysis). The browser supports selected Arabic, Greek and Latin models. Hebrew, Persian and specialist tafsīr checkpoints in the table below require desktop support. For display-only suggestions see [Fonts](FONTS.md).
 
-From the Linux preview directory, try
+1. Open a supported passage and select **Predict word classes with CrispNLP** in the study pane (or open **Dictionaries → On this device → Analyse text without a book** to paste arbitrary text).
+2. Choose the language and specialized model variant if applicable (for example, **Classical/General Arabic**, **Qurʾanic Arabic**, **General Hebrew**, or **Biblical Hebrew**).
+3. Approve the one-time checksum-verified model download. Subsequent analyses run completely offline on your device.
+4. Expand **Syntax** to inspect dependency arrows pointing to each word’s governor, or **CAMeL Morph readings** (when configured on desktop for Arabic) to compare classical vs. modern vocalization, lemma, and root candidates.
 
-```sh
-bin/folio get nlp-he-v3-biblical
-printf '%s\n' 'וַיְהִי דְבַר יְהוָה אֶל יוֹנָה' | bin/folio nlp he-biblical
-```
-
-The [Biblical Hebrew evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-biblical/README.md) measured limited stem-tag agreement on pointed Jonah. The model remains experimental. Try the same checkpoint in the [browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical).
-
-### 31 books
-
-For biblical passages choose **CrispNLP v3 (Biblical Hebrew, 31 books)**. This 11 MB option learns from 31 books and uses separate embeddings for additional vowel marks. The [training report](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-library/README.md) compares both spelling views in five reserved books and documents the MACULA Hebrew and Open Scriptures credits. Its scores cover selected stem classes on supplied words. The previous downloads keep their own cache entries.
+### On the Command Line (`folio nlp`)
+Build or install the optional `crisp-ar` desktop helper (`native/build.sh nlp <linux|macos|windows>`) and set `CRISPNLP_EXECUTABLE` if it is not bundled beside `folio`.
 
 ```sh
-bin/folio get nlp-he-v3-biblical-library
-printf '%s\n' 'וַיְהִי דְבַר יְהוָה אֶל יוֹנָה' | bin/folio nlp he-biblical-library
+# 1. Download a model once
+folio get nlp-ar-v3-continued
+
+# 2. Pipe UTF-8 text (up to 64 KiB) to get JSON tokens, POS, dependencies, segments & byte offsets
+printf '%s\n' 'سافر محمد من دمشق إلى بغداد.' | folio nlp ar
+
+# Optional for vocalized Arabic: predict on unpointed text while keeping original UTF-8 byte offsets
+printf '%s\n' 'إِذَا جَآءَ نَصْرُ ٱللَّهِ' | folio nlp ar --without-vowels
 ```
 
-### Broader books
+With a helper that supports literal Arabic component POS, the Reader shows each clitic with its predicted tag. The CLI pairs `segment_pos` with `segments` in order. The token's `start` and `end` still cover the written word in UTF-8 bytes. The paired tags apply when the pieces reproduce that word exactly. [Shared Arabic fixture and benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-joint-review/README.md)
 
-Select **CrispNLP v3 (Biblical Hebrew, broader books)** to try the separate 9 MB model trained with Genesis, Exodus and 1 Samuel. For the command line, use a build with `he-biblical-broader` in its model catalogue.
+### Available CrispNLP Models
+
+| Language / Domain | Download ID (`folio get <id>`) | CLI Target (`folio nlp <target>`) | Best For |
+|---|---|---|---|
+| **Arabic (General / Classical)** | `nlp-ar-v3-continued` | `ar` | Classical & modern Arabic POS, syntax, and NER |
+| **Qurʾanic Arabic (Contextual)** | `nlp-ar-v3-tafsir-encoder` | `ar-tafsir-encoder` | Vocalized Qurʾanic prose & tafsīr |
+| **Qurʾanic Arabic (Standard)** | `nlp-ar-v3-tafsir` | `ar-tafsir` | Earlier Qurʾanic checkpoint |
+| **Hebrew (General)** | `nlp-he-v3-distilled` | `he` | Modern & pointed rabbinic/general Hebrew (preserves niqqud) |
+| **Biblical Hebrew (Clitics)** | `nlp-he-v3-biblical-clitics` | `he-biblical-clitics` | Segment-level clitic splits + `segment_pos` |
+| **Biblical Hebrew (Expanded POS)** | `nlp-he-v3-biblical-expanded` | `he-biblical-expanded` | Expanded tagset including particles, participles & names |
+| **Biblical Hebrew (31 books + names)** | `nlp-he-v3-biblical-library-names` | `he-biblical-library-names` | 31-book model with STEPBible proper-name lexicon |
+| **Biblical Hebrew (31 books)** | `nlp-he-v3-biblical-library` | `he-biblical-library` | 31-book model with vowel-mark embeddings |
+| **Biblical Hebrew (Broader / Base)** | `nlp-he-v3-biblical-broader`, `nlp-he-v3-biblical` | `he-biblical-broader`, `he-biblical` | Compact 9 MB Biblical Hebrew checkpoints |
+| **Ancient Greek, Persian, Latin** | Run `folio get` to list available `nlp-*` IDs | `grc`, `fa`, `la` | Offline POS & dependency syntax |
+
+---
+
+## 2. Tagging Whole Books (`folio analyse`, `folio lemmas`, `folio tag-external`)
+
+- **Built-in pure-Dart taggers:** Tag an entire installed book locally (or copy verified annotations from another edition of the same work):
+  ```sh
+  folio analyse my-latin                        # run installed local model (LatinCy, odyCy, spaCy, greCy)
+  folio analyse perseus-plato --from=glaux-plato # transfer morphology from an analysed edition of the same work
+  folio lemmas my-greek                         # assign dictionary forms (lemmas) only
+  folio meanings sblgnt --for=en                # attach contextual UBS senses and semantic domains
+  ```
+- **External CoNLL-U pipelines:** Pipe any pack through **UDPipe**, **Stanza**, **spaCy**, **CLTK**, **TreeTagger**, **COMBO**, or any custom command, saving either directly or as a non-destructive `.folio-layer` overlay:
+  ```sh
+  folio tag-external my-latin --backend=udpipe --model=latin-perseus.udpipe --as-overlay
+  folio eval-ud --predicted=my-latin --gold=gold-latin --format=markdown
+  ```
+
+---
+
+## 3. Restoring Vocalization & Accents (`folio marks`, `folio add-marks`, `folio choose-reading`)
+
+Add Hebrew niqqud, Arabic vowel signs, or Greek accents to unpointed text using corpus transfer from installed vocalized editions plus optional local models — while leaving the base letters untouched:
 
 ```sh
-bin/folio get nlp-he-v3-biblical-broader
-printf '%s\n' 'וַיְהִי דְבַר יְהוָה אֶל יוֹנָה' | bin/folio nlp he-biblical-broader
+# Mark a short phrase or single passage
+folio marks --words="בראשית ברא אלהים" --language=hbo
+folio marks --text=ar-bare --ref=1.1 --case_endings=yes
+
+# Store marks alongside a whole text without modifying base characters
+folio add-marks ar-bare --model=marks-tashkeel
+folio read ar-bare 1.1 --marks=yes --case_endings=no
+
+# Inspect and override doubtful vocalization readings
+folio choose-reading ar-bare 1.1
+folio choose-reading ar-bare 1.1 --reading="الْكِتَابُ" --everywhere=yes
+
+# Audit mark & case-ending provenance across an edition
+folio marks-evidence --text=ar-bare
 ```
 
-In the [held-out comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-broader-books/README.md), coarse agreement rose from 64.38% to 75.59% on pointed Jonah and from 62.85% to 70.62% on pointed Esther. These figures cover selected stem classes on supplied words. Use the general Hebrew checkpoint for modern writing.
+---
 
-## Qurʾanic Arabic
-
-Choose **CrispNLP v3 (Qurʾanic Arabic, contextual)** from the Arabic model picker in the reader or in **Analyse text without a book**, then approve its 14 MB download. The contextual release was validated with the runtime bundled in the Linux preview. For general Arabic, choose the standard Arabic model.
+## 4. Offline Word Inspection & Verse Scansion (`folio inspect`, `folio metre`, `folio arud`)
 
 ```sh
-folio get nlp-ar-v3-tafsir-encoder
-printf '%s\n' 'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ' | folio nlp ar-tafsir-encoder
+# Inspect folding, transliteration, possible Arabic roots, or Greek/Latin hexameter offline (no pack needed)
+folio inspect ar 'وَالْكِتَابُ'
+folio inspect la 'Arma virumque cano, Troiae qui primus ab oris'
+
+# Scan Greek or Latin hexameter in an installed edition
+folio metre aeneid 1.1-5
+
+# Scan vowelled classical Arabic poetry metre (requires optional crisp-arud on PATH or $CRISP_ARUD_EXECUTABLE)
+printf '%s\n' 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ' | folio arud
 ```
 
-The [contextual model release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-tafsir-encoder) reports 87.79% coarse nominal and finite-verb agreement on 8,560 pointed targets across 22 reserved surahs. The earlier Tafsir model scored 77.10% on those targets.
+For historical benchmark numbers and model release evaluations, see [HISTORY.md](HISTORY.md) and the upstream [CrispEmbed validation reports](https://github.com/CrispStrobe/CrispEmbed).
 
-The earlier **CrispNLP v3 (Qurʾanic Arabic)** remains available in the picker and through `folio get nlp-ar-v3-tafsir` and `folio nlp ar-tafsir`. See the [earlier Tafsir Center evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-tafsir/README.md).
+## Optional classical Arabic morphology on desktop
 
-## Linux preview
-
-The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) includes the command line, graphical app, neural parser and Arabic verse scanner. Use an Ubuntu 24.04 x86-64 system with AVX2, GTK 3, and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
-
-This preview includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-5/crispnlp-linux.md) includes package verification and startup commands.
+For the standalone `crisp-ar` helper, configure these variables before starting
+the desktop reader or CLI. Point them to an existing local [proofing-bin
+bundle](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272/proofing-bin).
+The Arabic CrispNLP model is still required.
 
 ```sh
-bin/folio get nlp-ar-v3-continued
-printf '%s\n' 'سافر محمد من دمشق إلى بغداد.' | bin/folio nlp ar
+export CRISPNLP_CLASSICAL=1 CRISPEMBED_AR_MORPH=1
+export CRISPNLP_AR_MANIFEST=/absolute/path/to/proofing-bin/manifest.json
+export CRISPNLP_AR_SHA256=357540af897af5dd2a0f7fc84518cc875c4481e3e566c30ca0a5043a52290f71
+# Optional hint for selecting among analyses
+export CRISPNLP_AR_ICHKIL=/absolute/path/to/ichkil-q8_0.gguf
 ```
 
-Look for محمد as a person and دمشق and بغداد as places. The CLI reports UTF-8 byte offsets. Unset `CRISPNLP_EXECUTABLE` if it points to an older helper. The updated helper finds more names and makes more false positive predictions. On modern Arabic IAHLT text, entity token F1 rose from 80.03% to 81.61% while precision fell from 86.91% to 83.66%. Review suggested names in historical prose separately.
+The optional file is [Ichkil 0.3 Q8](https://huggingface.co/cstr/ichkil-GGUF/blob/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf),
+the same weights as `marks-arabic`. The app checks its SHA-256 before launching
+the helper. An invalid configured path or digest stops the request. Unset
+`CRISPNLP_AR_ICHKIL` to disable the hints. These settings have no effect on
+browser models or the separate full `crispnlp` executable.
 
-The [new dependency decoder](https://github.com/CrispStrobe/CrispEmbed/blob/639e6d40d/docs/validation/nlp/trees/README.md) picks a complete tree for the predicted root. Hebrew name suggestions recover more named tokens, with more false positives. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` before launch to reproduce the previous decoder. The POS models are unchanged. Keep suggestions separate from the source text.
-
-## Choose a model and check a reading
-
-Open **Choose prediction model** beside the prediction button. The menu shows
-the model ID, size and download status. A choice applies to that language in the
-reader and pasted text and survives a restart. Changing it clears the current
-prediction. Download and removal apply only to the selected file.
-
-Arabic **Predict without vowel marks** runs on a temporary copy. It omits
-attached vowel signs, shadda, sukun and superscript alif, while retaining
-hamza, madda and the original letters. In the CLI, append `--without-vowels`
-to `folio nlp ar`. JSON records the model ID and, when changed, the input mode
-and each token’s `modelText`. The `text`, `start` and `end` fields always refer
-to the original UTF-8 bytes.
-
-Use **Compare with edition tags** when the edition supplies word classes or
-morphology. Each row covers one complete written word. A plus sign separates
-the edition’s segments. The two tag sets can use different conventions.
-Partial matches and incomplete segment labels are omitted. See the
-[Arabic sample](READING_BENCHMARKS.md#arabic-passage-predictions) for the limits of this comparison.
-
-Saved menu choices override the environment defaults for their language.
-
-## Default models
-
-The CLI and desktop select the same five Q8 models by default. Existing installations may need a one-time download of the selected files. The new [Arabic file](https://huggingface.co/cstr/CrispNLP-GGUF/tree/534282385c96b41eda3925255e86c92f7f6634fc/followup) is a separate download from the previous distilled Arabic model. In a terminal with the standalone `crisp-ar` helper configured, install the five active models and analyze a short sentence.
-
-```sh
-folio get nlp-ar-v3-continued nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled nlp-grc-v3-expanded
-printf 'وقال الفيلسوف إن العقل جوهر.' | folio nlp ar
-```
-
-| Language | Default file | Supplied-token POS | Raw span and POS F1 |
-| --- | --- | ---: | ---: |
-| Arabic | `ar_v3_continued-q8_0.gguf` | 94.79% | 94.75% |
-| Ancient Greek | `grc_v3_expanded-q8_0.gguf` | 87.50% | 87.44% |
-| Hebrew | `he_v3_distilled-q8_0.gguf` | 91.81% | 90.82% |
-| Persian | `fa_v3_distilled-q8_0.gguf` | 93.10% | 93.04% |
-| Latin | `la_v3_distilled-q8_0.gguf` | 96.07% | 95.50% |
-
-[Continued training](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-continued) improved Arabic POS by 0.82 points on PADT. The Persian follow-up was inconclusive. Greek keeps the expanded model because the new candidate regressed. The improvement over the previous Hebrew variant is uncertain. Only Latin clears 95% here. Review unfamiliar genres separately. See the [paired measurements](https://github.com/CrispStrobe/CrispEmbed/blob/crispnlp-v3-distilled/docs/validation/nlp/distilled/README.md) for the earlier comparison. Run CrispEmbed's `check_apps.py` with the selected files to compare desktop CLI output against native inference.
-
-Model selection is shared by the desktop and CLI. Restart after changing the setting. Older downloads remain available and no analysis starts a download.
-
-| `CRISPNLP_REFINED` | Selection |
-| --- | --- |
-| Unset | Continued Arabic, expanded Greek and distilled Hebrew, Persian and Latin |
-| `2` | Distilled Arabic, Hebrew, Persian and Latin with expanded Greek |
-| `1` | Expanded Greek, component Hebrew and the original Arabic, Persian and Latin |
-| `0` | Original compact models for all five languages |
-
-Set `CRISPEMBED_ARABIC_NLP=0` to disable the local document pipeline entirely.
-
-## Original compact comparison (setting 0)
-
-| Model | Held-out test | POS | Exact span and POS F1 |
-| --- | --- | ---: | ---: |
-| nlp-ar-v3 | PADT | 85.58% | 85.55% |
-| nlp-grc-v3 | Perseus | 85.25% | 85.20% |
-| nlp-he-v3 | IAHLT Knesset | 90.62% | 89.74% |
-| nlp-fa-v3 | PerDT | 92.46% | 92.38% |
-| nlp-la-v3 | ITTB | 95.72% | 95.18% |
-
-These [Q8 results](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs/validation/nlp/v3/README.md) measure two different tasks. POS uses supplied boundaries and includes punctuation. The raw comparison requires both the correct text span and tag. Only Latin exceeds 95% here. Review unfamiliar names and ambiguous grammatical splits, especially in historical prose. Parliamentary Hebrew does not validate biblical readings, and ITTB does not cover the full range of Latin authors.
-
-## Improving the collections
-
-Keep source readings separate from predictions. Review disagreements in Quranic and hadith passages, Arabic philosophy and theology, Greek particles, Hebrew affixes and Persian names. Group parallel editions, quotations and repeated narrations before splitting works. Keep less permissive material for allowed independent cross-checks. The [source plan](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs/nlp-source-priorities.md) records specific candidate editions and exclusions.
-
-## Earlier Greek and Hebrew variants
-
-Set `CRISPNLP_REFINED=1` before starting the desktop app or CLI. Then use the usual model download action. The [separate files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement) preserve the original downloads. Set `CRISPNLP_REFINED=0` to return to the original models. Arabic, Persian and Latin are unchanged.
-
-Expanded Greek Q8 scored 87.50% POS on Perseus, up from 85.25%. Hebrew with component supervision scored 91.27% on Knesset, up from 90.62%. The Hebrew improvement remains uncertain. Both are below 95%. See [the paired comparison](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/docs/validation/nlp/refinement/README.md).
-
-```sh
-export CRISPNLP_REFINED=1
-folio get nlp-grc-v3-expanded nlp-he-v3-components
-printf 'Ὁ παῖς γράφει.' | folio nlp grc
-printf 'הכנסת דנה בהצעה.' | folio nlp he
-```
-
-On hosted Linux the compiled commands matched standalone C++ on all 37 sample tokens across five languages with each setting. To repeat the [comparison](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py), put the five original Q8 files and both experimental Q8 files in the same model directory. Run the following from the CrispEmbed feature checkout, then repeat with `--original`.
-
-```sh
-python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio /path/to/crispoffice --refined
-```
-
-## Verification
-
-The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
-
-Run these tests explicitly from the repository root. Set `FOLIO_HOME` to
-the CLI library containing the five language models and `meaning`. Set
-`CRISPNLP_EXECUTABLE` to the absolute path of `crisp-ar` and
-`CRISPEMBED_LIBRARY` to the native shared library. Make sure its runtime
-dependencies are available to the loader.
-
-```sh
-dart test -j 1 packages/folio_tools/test/crisp_nlp_live.dart
-dart test -j 1 packages/folio_tools/test/crisp_embed_live.dart
-```
-
-The first test validates UTF-8 spans and exercises a CLI pipe. Run it again
-with `CRISPNLP_REFINED=1` after installing the two optional weights.
-The second checks native encoder selection, a temporary index and retrieval
-from a two-verse range. These checks do not download data or change books.
-
-See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.
+The neural POS applies to the written token. The CAMeL line shows the
+candidate lemma, stem category and vocalized form. Clitics can make the two
+categories differ. Vowel hints influence candidate choice without replacing
+the edition text or the neural tag. See the [contrast test](ARABIC-RESOURCE-REVIEW.md#paired-context-check).

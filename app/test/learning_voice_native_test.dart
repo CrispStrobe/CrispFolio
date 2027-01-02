@@ -21,7 +21,7 @@ void main() {
       }
       return true;
     });
-    expect(await localVoices('grc'), [('local-el', 'Device Greek')]);
+    expect(await localVoices('grc'), [('local-el', 'Device Greek · el')]);
     expect(calls.single.arguments, {'language': 'el'});
     expect(await speak('grc', 'local-el', 'λόγος'), isTrue);
     expect(calls.last.arguments, {'language': 'el', 'voice': 'local-el', 'word': 'λόγος'});

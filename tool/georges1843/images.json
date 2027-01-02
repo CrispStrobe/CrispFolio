@@ -1,0 +1,62 @@
+{
+  "383.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180101",
+    "columns": "383-384",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28180101",
+    "sha256": "a909050903c1cd018996466bf117ee0f686299251719fa3c304dfed4432b3916"
+  },
+  "775.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180297",
+    "columns": "775-776",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28180297",
+    "sha256": "bc823dfdb5f7fea24711c195d2a7920e40e1fb384172b679dbaba07faba4c04b"
+  },
+  "creo.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404",
+    "columns": "989-990",
+    "url": "https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg",
+    "sha256": "b849cf9ad2ba24e8369d2562b06ea2adeec868a82379ef8e4d5d8df0300c6819"
+  },
+  "1139.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180479",
+    "columns": "1139-1140",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28180479",
+    "sha256": "4373479453ef7d7ac26c2d504a60229bebf8db2d162a7973094d959354adb7d3"
+  },
+  "1157.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180488",
+    "columns": "1157-1158",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28180488",
+    "sha256": "22a275aecfcf60d51bfd6a9cdca9e935ced1fbd45c3cd2770371eed931724a1c"
+  },
+  "115.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28180910/canvas/28180979",
+    "columns": "115-116",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28180979",
+    "sha256": "bb396a3ce1f0c32bedee8046068196109fda9e429defad1e7e499c9232b26d01"
+  },
+  "363.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28180910/canvas/28181103",
+    "columns": "363-364",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28181103",
+    "sha256": "443f7b5125475d9517b7933e21a309040ea97875d2f035f4c78b22327629d818"
+  },
+  "791.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28180910/canvas/28181317",
+    "columns": "791-792",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28181317",
+    "sha256": "d0c40b7dc0763adff677bbda8240a9593cecbd5da22ff53cbe324504c850986b"
+  },
+  "1513.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28180910/canvas/28181678",
+    "columns": "1513-1514",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28181678",
+    "sha256": "d0cb8de2e5759748c4a97656d3c422bb7a59917f188df840eb46f2cea830f7bc"
+  },
+  "1729.jpg": {
+    "canvas": "https://www.e-rara.ch/i3f/v20/28180910/canvas/28181786",
+    "columns": "1729-1730",
+    "url": "https://www.e-rara.ch/download/webcache/1000/28181786",
+    "sha256": "df61e053ea384ec5bc84da2cec130a3b5ea629b027fe22aa35b87817afc3fe1a"
+  }
+}

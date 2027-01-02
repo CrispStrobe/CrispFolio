@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "data_sha256": "30a4b8d5e42fcda3f66abbdd2bfa5e1972a28c3f48f0c545581b9e3b80c8484e",
+  "target": "Hebrew manuscript AI-assisted training pilot",
+  "training_labels": "Sol/DeepSeek/Kraken agreement; no scholarly approval",
+  "evaluation_reference": "Blind Sol image reading of 57 physical lines, with separate fixed crop geometry. Unadjudicated.",
+  "device": "Tesla T4",
+  "versions": {
+    "kraken": "7.3",
+    "torch": "2.14.0",
+    "safetensors": "0.8.0",
+    "transformers": "5.24.1",
+    "lightning": "2.6.6"
+  },
+  "selected_lines": {
+    "train": 401,
+    "validation": 85
+  },
+  "trained_sha256": "919974e552c02978dc3f4ef6d298fce21f4a78c94c38a7a1a8af9f7529117b4f",
+  "strict_nfc_results": {
+    "all": {
+      "base-small": {
+        "lines": 57,
+        "edits": 208,
+        "characters": 1547,
+        "exact": 9,
+        "cer_pct": 13.4454
+      },
+      "tuned-small": {
+        "lines": 57,
+        "edits": 198,
+        "characters": 1547,
+        "exact": 14,
+        "cer_pct": 12.799
+      }
+    },
+    "marked-unclear": {
+      "base-small": {
+        "lines": 17,
+        "edits": 128,
+        "characters": 507,
+        "exact": 0,
+        "cer_pct": 25.2465
+      },
+      "tuned-small": {
+        "lines": 17,
+        "edits": 130,
+        "characters": 507,
+        "exact": 0,
+        "cer_pct": 25.641
+      }
+    },
+    "right": {
+      "base-small": {
+        "lines": 28,
+        "edits": 100,
+        "characters": 718,
+        "exact": 3,
+        "cer_pct": 13.9276
+      },
+      "tuned-small": {
+        "lines": 28,
+        "edits": 90,
+        "characters": 718,
+        "exact": 7,
+        "cer_pct": 12.5348
+      }
+    },
+    "no-marker": {
+      "base-small": {
+        "lines": 40,
+        "edits": 80,
+        "characters": 1040,
+        "exact": 9,
+        "cer_pct": 7.6923
+      },
+      "tuned-small": {
+        "lines": 40,
+        "edits": 68,
+        "characters": 1040,
+        "exact": 14,
+        "cer_pct": 6.5385
+      }
+    },
+    "left": {
+      "base-small": {
+        "lines": 29,
+        "edits": 108,
+        "characters": 829,
+        "exact": 6,
+        "cer_pct": 13.0277
+      },
+      "tuned-small": {
+        "lines": 29,
+        "edits": 108,
+        "characters": 829,
+        "exact": 7,
+        "cer_pct": 13.0277
+      }
+    }
+  },
+  "base_weights_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+  "safeguards": [
+    "20 training and five validation folios are disjoint",
+    "f. 49r absent from training and validation",
+    "both arms predicted all 57 fixed crop IDs"
+  ],
+  "training": {
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "schedule": "constant",
+    "warmup_steps": 0,
+    "max_width": 832,
+    "training_normalization": "NFD",
+    "base_direction": "R",
+    "selected_export": "best_0.9883.safetensors"
+  }
+}

@@ -15,7 +15,7 @@ class WithheldRegisterTests(unittest.TestCase):
         from vetera_catalogue import digest
         published = sum(len(reg['works']) for _, raw, reg in releases() if digest(raw) in pins())
         self.assertEqual(self.data['inventory_states']['published-verified'], published)
-        self.assertEqual(self.data['uninspected_candidates'], self.data['inventory_states']['candidate'])
+        self.assertEqual(self.data['uninspected_candidates'], self.data['inventory_states'].get('candidate', 0))
         self.assertGreaterEqual(len(self.rows), 58)
         self.assertTrue(all(r['catalogue_state'] != 'published-verified' for r in self.rows.values()))
 

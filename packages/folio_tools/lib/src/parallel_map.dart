@@ -12,7 +12,7 @@ String parallelMapName(String a, String b) =>
     '${sha256.convert(utf8.encode(jsonEncode([a, b])))}.parallel';
 
 Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
-  1,
+  3,
   ...sha256.convert(source.bytes).bytes,
   ...sha256.convert(target.bytes).bytes,
   ...sha256.convert(rows).bytes,
@@ -34,8 +34,11 @@ Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
       passage >= count ||
       target.tokenCount == 0 ||
       count > 4096 ||
+      index._teaching ||
+      index._study ||
+      index._judaica ||
       index._reference ||
-      index._shared ||
+      index.usesEditorialAddresses ||
       index._editorialPair) {
     return (result: index.at(passage), replacement: null);
   }

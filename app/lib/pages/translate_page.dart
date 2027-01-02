@@ -1,10 +1,13 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../data/model_catalogue.dart';
 import '../parts/common.dart';
 import '../parts/model_offer.dart';
+import '../parts/service_settings.dart';
 import '../words/words.dart';
 
 Map<String, String> get _languages => {
@@ -55,6 +58,7 @@ class _TranslatePageState extends State<TranslatePage> {
 
   /// Chosen backend id (`'model:<id>'` or `'service'`), or null for default.
   String? _backend;
+  bool _tryBible = false;
   late final _glossary = TextEditingController(text: _shelf.glossary);
   late final _wishes = TextEditingController(text: _shelf.wishes);
 
@@ -62,13 +66,17 @@ class _TranslatePageState extends State<TranslatePage> {
   late final Map<String, String> _offered = {
     for (final MapEntry(:key, :value) in _languages.entries)
       if (key != _pack.info.language &&
-          (_modelsFor(key).isNotEmpty || _shelf.machinesFor(_pack.info, key).isNotEmpty))
+          (!_shelf.offlineOnly ||
+              _modelsFor(key, experiments: true).isNotEmpty ||
+              _shelf.machinesFor(_pack.info, key).isNotEmpty))
         key: value,
   };
 
-  List<TranslationModel> _modelsFor(String target) => [
+  List<TranslationModel> _modelsFor(String target, {bool experiments = false}) => [
     for (final m in models)
-      if (m.fits(_pack.info, target) && _shelf.canHold(m)) m,
+      if ((m.fits(_pack.info, target) || experiments && m.experimentalFor(_pack.info, target)) &&
+          _shelf.canHold(m))
+        m,
   ];
 
   @override
@@ -77,7 +85,7 @@ class _TranslatePageState extends State<TranslatePage> {
     if (_asked) return;
     _asked = true;
     WidgetsBinding.instance.addPostFrameCallback((_) => _try(_shelf.loadModels));
-    _look();
+    if (_offered.isNotEmpty) _look();
   }
 
   @override
@@ -198,16 +206,18 @@ class _TranslatePageState extends State<TranslatePage> {
         children: [
           Message(
             tr(
-              'No model that runs here is good enough for this text. In a browser only Arabic can be '
-              'translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command '
-              'line offers a larger model for other texts. You can also set up a service with your '
-              'own key in the settings.',
+              'No compatible local model is available for this text. Check the translation service settings.',
             ),
           ),
         ],
       );
     }
-    final fitting = _modelsFor(_target);
+    final fitting = _modelsFor(_target, experiments: _tryBible);
+    final trial = models
+        .where((m) => m.experimentalFor(_pack.info, _target) && _shelf.canHold(m))
+        .firstOrNull;
+    bool relevant(TranslationModel m) =>
+        m.fits(_pack.info, _target) || m.experimentalFor(_pack.info, _target);
     final machines = _shelf.machinesFor(_pack.info, _target);
     final service = machines.whereType<TranslationService>().firstOrNull;
     final installed = _shelf.installedModels;
@@ -224,19 +234,42 @@ class _TranslatePageState extends State<TranslatePage> {
       for (final m in fitting)
         if (!installed.contains(m.id))
           ('model:${m.id}', '${trMessage(m.title)} (${m.megabytes} MB)', m, null),
+      for (final alternative in _shelf.oneOffServices)
+        (
+          'once:${alternative.kind.name}',
+          '${alternative.host} (${tr('Service')})',
+          null,
+          alternative,
+        ),
     ];
     final selected = options.where((o) => o.$1 == _backend).firstOrNull ?? options.firstOrNull;
     final running = _shelf.translating[_pack.info.id];
     return PageFrame(
       title: tr('Machine translation'),
       children: [
-        Text(_pack.info.shownTitle, style: theme.titleLarge),
-        Message(
-          tr(
-            'A machine translation can be wrong in any place and still sound right. Use it to find '
-            'your way in the original, not to quote.',
-          ),
-          icon: Icons.warning_amber_outlined,
+        Row(
+          children: [
+            Expanded(child: Text(_pack.info.shownTitle, style: theme.titleLarge)),
+            IconButton(
+              tooltip: tr('Machine translation'),
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  scrollable: true,
+                  content: Text(
+                    tr(
+                      'A machine translation can be wrong in any place and still sound right. Use it to find '
+                      'your way in the original, not to quote.',
+                    ),
+                  ),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
         SectionTitle(tr('Into')),
         Align(
@@ -250,6 +283,8 @@ class _TranslatePageState extends State<TranslatePage> {
                 : (language) {
                     setState(() {
                       _target = language;
+                      _tryBible = false;
+                      _backend = null;
                       _state = null;
                       if (!_offersScope(_scope)) _scope = _usual;
                     });
@@ -258,6 +293,22 @@ class _TranslatePageState extends State<TranslatePage> {
             options: [for (final MapEntry(:key, :value) in _offered.entries) (key, value)],
           ),
         ),
+        if (trial != null)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('Try the Bible model')),
+            subtitle: Text(
+              tr('Experimental for Ancient Greek outside the Bible. It may invent verses.'),
+            ),
+            value: _tryBible,
+            onChanged: running != null
+                ? null
+                : (enabled) => setState(() {
+                    _tryBible = enabled;
+                    _backend = enabled ? 'model:${trial.id}' : null;
+                    if (enabled) _scope = _Scope.passage;
+                  }),
+          ),
         if (options.isNotEmpty && selected != null) ...[
           SectionTitle(tr('Backend')),
           Row(
@@ -281,6 +332,12 @@ class _TranslatePageState extends State<TranslatePage> {
                         },
                 ),
               ),
+              if (!_shelf.offlineOnly)
+                IconButton(
+                  tooltip: tr('Set up a service'),
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: running != null ? null : () => showTranslationServices(context),
+                ),
               if (selected.$3 case final model?) ...[
                 const SizedBox(width: 4),
                 IconButton(
@@ -292,6 +349,17 @@ class _TranslatePageState extends State<TranslatePage> {
             ],
           ),
         ],
+        if (selected?.$4 case final TranslationService backend
+            when backend.usesModernGreek(_pack.info.language))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              tr(
+                '{0} receives Ancient Greek as Modern Greek (el). Check the result against a published translation.',
+                [backend.host],
+              ),
+            ),
+          ),
         if (_state case final s? when s.done.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -433,15 +501,36 @@ class _TranslatePageState extends State<TranslatePage> {
               ),
             ),
         ],
-        if (models.any((m) => m.fits(_pack.info, _target) && !_shelf.canHold(m)))
+        if (models.any((m) => relevant(m) && !_shelf.canHold(m)))
           ExpansionTile(
             title: Text(tr('Models unavailable on this device')),
             children: [
               for (final m in models)
-                if (m.fits(_pack.info, _target) && !_shelf.canHold(m))
+                if (relevant(m) && !_shelf.canHold(m))
                   ListTile(
                     title: Text(trMessage(m.title)),
-                    subtitle: Text('${m.megabytes} MB · ${m.licence}'),
+                    subtitle: Text(
+                      [
+                        '${m.megabytes} MB · ${m.licence}',
+                        if (m.experimentalFor(_pack.info, _target))
+                          tr(
+                            'Experimental for Ancient Greek outside the Bible. It may invent verses.',
+                          ),
+                        if (_shelf.forStore && !m.storeSafe)
+                          tr('Licence unavailable in this distribution')
+                        else if (kIsWeb) ...[
+                          if (browserModelRequirement(m, 1) == BrowserModelRequirement.nativeHelper)
+                            tr('Requires the native translation runtime on desktop')
+                          else if (browserModelRequirement(m, 1) ==
+                              BrowserModelRequirement.translationConversion)
+                            tr('Requires desktop conversion of translation weights'),
+                          if (m.kept >= browserTranslationLimitMB)
+                            tr(
+                              'Browser translation models must use less than 200 MB after conversion.',
+                            ),
+                        ],
+                      ].join('\n'),
+                    ),
                     trailing: const Icon(Icons.info_outline),
                     onTap: () => showModelAbout(context, m),
                   ),

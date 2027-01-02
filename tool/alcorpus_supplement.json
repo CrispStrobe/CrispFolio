@@ -1,0 +1,663 @@
+{
+  "licence": "CC-BY-SA-4.0",
+  "records": [
+    {
+      "authors": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "works_path": "authors/aristotle/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-aver-mcint.ar",
+          "alcorpus-aver-mcint.la"
+        ],
+        "relation_from_alcorpus": "commentary-on",
+        "scope": "base work, not Averroes commentary",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De interpretatione"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ ἑρμηνείας"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb Arisṭūṭālīs Bārī Armīnīyās ay fī l-ʿibārah"
+          }
+        ],
+        "author": "aristotle",
+        "bibliography": "Die Hermeneutik des Aristoteles in der arabischen Übersetzung des Isḥaḳ ibn Ḥonain Aristotle Isidor Pollak Kommissionsverlag F. A. Brockhaus Leipzig 1-34 1913 Abhandlungen für die Kunde des Morgenlandes 13 1 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 1 39-60 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 179r-191v",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Digital Divide Data"
+            ],
+            "role": "transcription"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "correction, normalisation, XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Die Hermeneutik des Aristoteles in der arabischen Übersetzung des Isḥaḳ ibn Ḥonain Aristotle Isidor Pollak Kommissionsverlag F. A. Brockhaus Leipzig 1-34 1913 Abhandlungen für die Kunde des Morgenlandes 13 1 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 1 39-60 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 179r-191v; transcription: Digital Divide Data; correction, normalisation, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd partially marked; hamzah partially marked; tanwīn alif partially marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added missing tanwīn alif; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "id": "aristotle/int/dcgas-2025-arist-deinterpret-transl-ar1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "base work, not Averroes commentary; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-arist-deinterpret-transl-ar1",
+        "tier": "B",
+        "title": "De Interpretatione",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/arist_deinterpret-transl-ar1.xml",
+        "work": "int",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "aristotle",
+        "bytes": 78253,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Die Hermeneutik des Aristoteles in der arabischen Übersetzung des Isḥaḳ ibn Ḥonain Aristotle Isidor Pollak Kommissionsverlag F. A. Brockhaus Leipzig 1-34 1913 Abhandlungen für die Kunde des Morgenlandes 13 1 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 1 39-60 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 179r-191v; transcription: Digital Divide Data; correction, normalisation, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "aristotle/int/dcgas-2025-arist-deinterpret-transl-ar1/ar-tei",
+        "language": "ar",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "base work, not Averroes commentary; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/aristotle/int/dcgas-2025-arist-deinterpret-transl-ar1/ar-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "613dde689c496a1a95284a67f71673e508f71e186e706ba1fb9f5d5e1f9a090c",
+        "source": "dcgas-2025-arist-deinterpret-transl-ar1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/arist_deinterpret-transl-ar1.xml",
+        "tier": "B",
+        "variant": "ar-tei",
+        "work": "int"
+      },
+      "works": {
+        "author": "aristotle",
+        "directory": "authors/aristotle/works/int",
+        "id": "aristotle/int",
+        "title": "De Interpretatione",
+        "work": "int"
+      }
+    },
+    {
+      "authors": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "works_path": "authors/aristotle/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-aver-mcpoet.la"
+        ],
+        "relation_from_alcorpus": "commentary-on",
+        "scope": "base work, not Averroes commentary",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "Ars Poetica"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ ποιητικῆς"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb fī l-šiʿr"
+          }
+        ],
+        "author": "aristotle",
+        "bibliography": "Analecta Orientalia ad Poeticam Aristoteleam Aristotle David S. Margoliouth D. Nutt London 1-76 1887 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 11 238-276 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 131r-146v",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Digital Divide Data"
+            ],
+            "role": "transcription"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "correction, XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Analecta Orientalia ad Poeticam Aristoteleam Aristotle David S. Margoliouth D. Nutt London 1-76 1887 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 11 238-276 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 131r-146v; transcription: Digital Divide Data; correction, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd unmarked; hamzah unmarked; tanwīn alif unmarked; final yāʾ undotted. Transcript without any changes and normalisation. Printed edition and transcript unpunctuated.",
+        "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "base work, not Averroes commentary; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-arist-poetica-transl-ar1",
+        "tier": "B",
+        "title": "Poetics",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/arist_poetica-transl-ar1.xml",
+        "work": "poet",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "aristotle",
+        "bytes": 112394,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Analecta Orientalia ad Poeticam Aristoteleam Aristotle David S. Margoliouth D. Nutt London 1-76 1887 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 11 238-276 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 131r-146v; transcription: Digital Divide Data; correction, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar1/ar-tei",
+        "language": "ar",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "base work, not Averroes commentary; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/aristotle/poet/dcgas-2025-arist-poetica-transl-ar1/ar-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "378fa4fddc18185e8c221fc2084672893d9a3fc205178bfd52ab4f0c36978e1c",
+        "source": "dcgas-2025-arist-poetica-transl-ar1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/arist_poetica-transl-ar1.xml",
+        "tier": "B",
+        "variant": "ar-tei",
+        "work": "poet"
+      },
+      "works": {
+        "author": "aristotle",
+        "directory": "authors/aristotle/works/poet",
+        "id": "aristotle/poet",
+        "title": "Poetics",
+        "work": "poet"
+      }
+    },
+    {
+      "authors": {
+        "id": "galen",
+        "name": "Galen",
+        "works_path": "authors/galen/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-galen-crisi.la"
+        ],
+        "relation_from_alcorpus": "translation-of",
+        "scope": "whole work",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De crisibus"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ κρίσεων"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb al-buḥrān"
+          }
+        ],
+        "author": "galen",
+        "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 9 550-768 1825",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Perseus Digital Library"
+            ],
+            "role": "transcription, XML tagging"
+          },
+          {
+            "names": [
+              "Gregory R. Crane"
+            ],
+            "role": "XML tagging"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 9 550-768 1825; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Data entry, transcript proofread and corrected. Punctuation of the printed edition preserved.",
+        "id": "galen/de-crisibus/dcgas-2025-gal-decris-orig-gr1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-gal-decris-orig-gr1",
+        "tier": "B",
+        "title": "On Crises",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_decris-orig-gr1.xml",
+        "work": "de-crisibus",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "galen",
+        "bytes": 473593,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 9 550-768 1825; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "galen/de-crisibus/dcgas-2025-gal-decris-orig-gr1/grc-tei",
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/galen/de-crisibus/dcgas-2025-gal-decris-orig-gr1/grc-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "4b911fb6685c32ed2d59de828c849f87fb002537435ec20d3caeb8dce17e641f",
+        "source": "dcgas-2025-gal-decris-orig-gr1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_decris-orig-gr1.xml",
+        "tier": "B",
+        "variant": "grc-tei",
+        "work": "de-crisibus"
+      },
+      "works": {
+        "author": "galen",
+        "directory": "authors/galen/works/de-crisibus",
+        "id": "galen/de-crisibus",
+        "title": "On Crises",
+        "work": "de-crisibus"
+      }
+    },
+    {
+      "authors": {
+        "id": "galen",
+        "name": "Galen",
+        "works_path": "authors/galen/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-galen-elem.la"
+        ],
+        "relation_from_alcorpus": "translation-of",
+        "scope": "whole work",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De elementis secundum Hippocratem"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ τῶν καθ’ Ἱπποκράτην στοιχείων"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb Ǧālīnūs fī l-usṭuqussāt ʿalā raʾī Abuqrāṭ"
+          }
+        ],
+        "author": "galen",
+        "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 413-508 1821",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Perseus Digital Library"
+            ],
+            "role": "transcription, XML tagging"
+          },
+          {
+            "names": [
+              "Gregory R. Crane"
+            ],
+            "role": "XML tagging"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 413-508 1821; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Data entry, transcript proofread and corrected. Punctuation of the printed edition preserved.",
+        "id": "galen/de-elementis/dcgas-2025-gal-deelem-orig-gr1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-gal-deelem-orig-gr1",
+        "tier": "B",
+        "title": "On the Elements",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_deelem-orig-gr1.xml",
+        "work": "de-elementis",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "galen",
+        "bytes": 184439,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 413-508 1821; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "galen/de-elementis/dcgas-2025-gal-deelem-orig-gr1/grc-tei",
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/galen/de-elementis/dcgas-2025-gal-deelem-orig-gr1/grc-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "b1a11c6fd199dd458cc3bb025ed0b365eff71fba199a5f276a73139b89fb3b77",
+        "source": "dcgas-2025-gal-deelem-orig-gr1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_deelem-orig-gr1.xml",
+        "tier": "B",
+        "variant": "grc-tei",
+        "work": "de-elementis"
+      },
+      "works": {
+        "author": "galen",
+        "directory": "authors/galen/works/de-elementis",
+        "id": "galen/de-elementis",
+        "title": "On the Elements",
+        "work": "de-elementis"
+      }
+    },
+    {
+      "authors": {
+        "id": "galen",
+        "name": "Galen",
+        "works_path": "authors/galen/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-galen-elem.la"
+        ],
+        "relation_from_alcorpus": "translation-of",
+        "scope": "whole work",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De elementis secundum Hippocratem"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ τῶν καθ’ Ἱπποκράτην στοιχείων"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb Ǧālīnūs fī l-usṭuqussāt ʿalā raʾī Abuqrāṭ"
+          }
+        ],
+        "author": "galen",
+        "bibliography": "Kitāb Ǧālīnūs fī l-usṭuqussāt ʿalā raʾī Abuqrāṭ Galen Muḥammad Salīm Sālim al-Hayʾah al-miṣrīyah al-ʿāmmah li-l-kitāb Cairo 9-140 1986 Muntaḫabāt al-Iskandarānīyīn 5 Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Leipzig Cnobloch 1 413-508 1821",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Digital Divide Data"
+            ],
+            "role": "transcription"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "correction, normalisation, XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Kitāb Ǧālīnūs fī l-usṭuqussāt ʿalā raʾī Abuqrāṭ Galen Muḥammad Salīm Sālim al-Hayʾah al-miṣrīyah al-ʿāmmah li-l-kitāb Cairo 9-140 1986 Muntaḫabāt al-Iskandarānīyīn 5 Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Leipzig Cnobloch 1 413-508 1821; transcription: Digital Divide Data; correction, normalisation, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Transcript proofread and corrected. Errors of the printed edition corrected. Printed edition: no vocalisation or tašdīd; tanwīn alif unmarked; final yāʾ undotted. Transcript: added tašdīd; added tanwīn alif except on tāʾ marbūṭah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "id": "galen/de-elementis/dcgas-2025-gal-deelem-transl-ar1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-gal-deelem-transl-ar1",
+        "tier": "B",
+        "title": "On the Elements",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_deelem-transl-ar1.xml",
+        "work": "de-elementis",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "galen",
+        "bytes": 175628,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Kitāb Ǧālīnūs fī l-usṭuqussāt ʿalā raʾī Abuqrāṭ Galen Muḥammad Salīm Sālim al-Hayʾah al-miṣrīyah al-ʿāmmah li-l-kitāb Cairo 9-140 1986 Muntaḫabāt al-Iskandarānīyīn 5 Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Leipzig Cnobloch 1 413-508 1821; transcription: Digital Divide Data; correction, normalisation, XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "galen/de-elementis/dcgas-2025-gal-deelem-transl-ar1/ar-tei",
+        "language": "ar",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/galen/de-elementis/dcgas-2025-gal-deelem-transl-ar1/ar-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "f501cd46489f11e5f5b7eb548758e6d95482b41c1802291f493b947191a57ba0",
+        "source": "dcgas-2025-gal-deelem-transl-ar1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_deelem-transl-ar1.xml",
+        "tier": "B",
+        "variant": "ar-tei",
+        "work": "de-elementis"
+      },
+      "works": {
+        "author": "galen",
+        "directory": "authors/galen/works/de-elementis",
+        "id": "galen/de-elementis",
+        "title": "On the Elements",
+        "work": "de-elementis"
+      }
+    },
+    {
+      "authors": {
+        "id": "galen",
+        "name": "Galen",
+        "works_path": "authors/galen/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-galen-simplmed1-5.la",
+          "alcorpus-galen-simplmed6.la"
+        ],
+        "relation_from_alcorpus": "translation-fragment-of",
+        "scope": "Greek whole work; Latin books 1–5 and 6 separately",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De simplicium medicamentorum temperamentis ac facultatibus"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ κράσεως καὶ δυνάμεως τῶν ἁπλῶν φαρμάκων"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb al-adwiyah al-mufradah"
+          }
+        ],
+        "author": "galen",
+        "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 11 379-892 1826 12 1-377 1826",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Perseus Digital Library"
+            ],
+            "role": "transcription, XML tagging"
+          },
+          {
+            "names": [
+              "Gregory R. Crane"
+            ],
+            "role": "XML tagging"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 11 379-892 1826 12 1-377 1826; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Data entry, transcript proofread and corrected. Punctuation of the printed edition preserved.",
+        "id": "galen/de-simplicium-medicamentorum/dcgas-2025-gal-desimplmedtempetfac-orig-gr1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "Greek whole work; Latin books 1–5 and 6 separately; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-gal-desimplmedtempetfac-orig-gr1",
+        "tier": "B",
+        "title": "On Simple Medicines",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_desimplmedtempetfac-orig-gr1.xml",
+        "work": "de-simplicium-medicamentorum",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "galen",
+        "bytes": 1902679,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 11 379-892 1826 12 1-377 1826; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "galen/de-simplicium-medicamentorum/dcgas-2025-gal-desimplmedtempetfac-orig-gr1/grc-tei",
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "Greek whole work; Latin books 1–5 and 6 separately; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/galen/de-simplicium-medicamentorum/dcgas-2025-gal-desimplmedtempetfac-orig-gr1/grc-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "794faea09e07ae35d9e7a68b8f0e28edc88dc4c6f92e0c1e32ea7c0ba8741d47",
+        "source": "dcgas-2025-gal-desimplmedtempetfac-orig-gr1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_desimplmedtempetfac-orig-gr1.xml",
+        "tier": "B",
+        "variant": "grc-tei",
+        "work": "de-simplicium-medicamentorum"
+      },
+      "works": {
+        "author": "galen",
+        "directory": "authors/galen/works/de-simplicium-medicamentorum",
+        "id": "galen/de-simplicium-medicamentorum",
+        "title": "On Simple Medicines",
+        "work": "de-simplicium-medicamentorum"
+      }
+    },
+    {
+      "authors": {
+        "id": "galen",
+        "name": "Galen",
+        "works_path": "authors/galen/works"
+      },
+      "relationship": {
+        "alcorpus_editions": [
+          "alcorpus-galen-complexion.la"
+        ],
+        "relation_from_alcorpus": "translation-of",
+        "scope": "whole work",
+        "status": "work-level only"
+      },
+      "sources": {
+        "alternate_titles": [
+          {
+            "lang": "la",
+            "title": "De temperamentis"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ κράσεων"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb al-mizāǧ"
+          }
+        ],
+        "author": "galen",
+        "bibliography": "Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 509-694 1821",
+        "collection": "dcgas-supplement",
+        "contributors": [
+          {
+            "names": [
+              "Perseus Digital Library"
+            ],
+            "role": "transcription, XML tagging"
+          },
+          {
+            "names": [
+              "Gregory R. Crane"
+            ],
+            "role": "XML tagging"
+          },
+          {
+            "names": [
+              "Uwe Vagelpohl"
+            ],
+            "role": "XML tagging"
+          }
+        ],
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 509-694 1821; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "editorial": "Data entry, transcript proofread and corrected. Punctuation of the printed edition preserved.",
+        "id": "galen/de-temperamentis/dcgas-2025-gal-detemp-orig-gr1",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "publisher": "A Digital Corpus for Graeco-Arabic Studies (DCGAS)",
+        "quality": "scholarly-tei",
+        "rights": {
+          "evidence": "Individual TEI publicationStmt/availability/licence",
+          "uri": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "source": "dcgas-2025-gal-detemp-orig-gr1",
+        "tier": "B",
+        "title": "On the Temperaments",
+        "url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_detemp-orig-gr1.xml",
+        "work": "de-temperamentis",
+        "year": "2025"
+      },
+      "variants": {
+        "author": "galen",
+        "bytes": 378563,
+        "credit": "A Digital Corpus for Graeco-Arabic Studies (DCGAS) (2025); Claudii Galeni Opera Omnia Galen Karl Gottlob Kühn Cnobloch Leipzig 1 509-694 1821; transcription, XML tagging: Perseus Digital Library; XML tagging: Gregory R. Crane; XML tagging: Uwe Vagelpohl; https://creativecommons.org/licenses/by-sa/4.0/",
+        "format": "xml",
+        "id": "galen/de-temperamentis/dcgas-2025-gal-detemp-orig-gr1/grc-tei",
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "notes": "whole work; original scholarly TEI, optional Tier B. Relation is work-level only.",
+        "path": "authors/galen/de-temperamentis/dcgas-2025-gal-detemp-orig-gr1/grc-tei.xml",
+        "quality": "scholarly-tei",
+        "sha256": "ce03bfc7b39e9de7b94620d578bf15d17169f877c13181856da0df262e859e27",
+        "source": "dcgas-2025-gal-detemp-orig-gr1",
+        "source_url": "https://www.graeco-arabic-studies.org/fileadmin/user_upload/xml_files/gal_detemp-orig-gr1.xml",
+        "tier": "B",
+        "variant": "grc-tei",
+        "work": "de-temperamentis"
+      },
+      "works": {
+        "author": "galen",
+        "directory": "authors/galen/works/de-temperamentis",
+        "id": "galen/de-temperamentis",
+        "title": "On the Temperaments",
+        "work": "de-temperamentis"
+      }
+    }
+  ],
+  "schema": 1,
+  "tier": "B"
+}

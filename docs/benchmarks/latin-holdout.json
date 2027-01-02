@@ -1,0 +1,134 @@
+{
+  "source": "https://github.com/annachiaraclementelli/6th-century-gold-standard-UD/tree/6c3d7028a921bf4e1e38a0e0fda94976ed12bd30",
+  "runtime": {
+    "crispnlp.mjs": "d28c73d7d63c2028150eb1cd096df29ca1d0d188c7999080e18ddc6a97dba727",
+    "crispnlp.wasm": "bd4296aee1c3f401016c6e49f777294237012387bc8e01d7cb96c3a902530640"
+  },
+  "model": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+  "sentences": 498,
+  "excluded": {
+    "Benreg.done.conllu": 3,
+    "Eugippio.done.conllu": 0,
+    "cassiod.done.conllu": 0,
+    "gregregtok.done.conllu": 1,
+    "Oedipus": 2,
+    "Phoenissae": 0
+  },
+  "syntax": [
+    {
+      "file": "Benreg.done.conllu",
+      "sentences": 42,
+      "skipped": 0,
+      "tokens": 563,
+      "pos": 496,
+      "uas": 374,
+      "las": 218
+    },
+    {
+      "file": "Eugippio.done.conllu",
+      "sentences": 22,
+      "skipped": 2,
+      "tokens": 580,
+      "pos": 494,
+      "uas": 308,
+      "las": 163
+    },
+    {
+      "file": "cassiod.done.conllu",
+      "sentences": 45,
+      "skipped": 0,
+      "tokens": 581,
+      "pos": 518,
+      "uas": 343,
+      "las": 167
+    },
+    {
+      "file": "gregregtok.done.conllu",
+      "sentences": 46,
+      "skipped": 0,
+      "tokens": 569,
+      "pos": 514,
+      "uas": 351,
+      "las": 167
+    }
+  ],
+  "circse218": "51be34d895fcc372c04a44bba20fbec9463c76fc1e3297b0a7acd4262cbfe4b5",
+  "morphology": [
+    {
+      "work": "Oedipus",
+      "sha256": "a98986dd7bc682d74ec3d357705834d99648bc7e2f64e22261fa9a3179a9ff9e",
+      "strict": {
+        "first": 872,
+        "lower": 556,
+        "featureGap": 385,
+        "lemmaGap": 122,
+        "firstLemma": 1629,
+        "previousContext": 891,
+        "rules": 898,
+        "context": 897,
+        "gains": 7,
+        "losses": 1,
+        "rareCandidates": 0,
+        "rareMatches": 0,
+        "unknownGuesses": 4,
+        "unknownLemma": 2,
+        "unknownMatch": 0
+      },
+      "mapped": {
+        "first": 948,
+        "lower": 563,
+        "featureGap": 302,
+        "lemmaGap": 122,
+        "firstLemma": 1629,
+        "previousContext": 967,
+        "rules": 974,
+        "context": 973,
+        "gains": 7,
+        "losses": 1,
+        "rareCandidates": 0,
+        "rareMatches": 0,
+        "unknownGuesses": 4,
+        "unknownLemma": 2,
+        "unknownMatch": 0
+      }
+    },
+    {
+      "work": "Phoenissae",
+      "sha256": "d79bceef7893aa442de6291d5666cf2a7e4b329c6d5940a52fdee1745536696a",
+      "strict": {
+        "first": 631,
+        "lower": 388,
+        "featureGap": 226,
+        "lemmaGap": 76,
+        "firstLemma": 1149,
+        "previousContext": 642,
+        "rules": 644,
+        "context": 644,
+        "gains": 3,
+        "losses": 1,
+        "rareCandidates": 1,
+        "rareMatches": 1,
+        "unknownGuesses": 4,
+        "unknownLemma": 1,
+        "unknownMatch": 1
+      },
+      "mapped": {
+        "first": 674,
+        "lower": 389,
+        "featureGap": 182,
+        "lemmaGap": 76,
+        "firstLemma": 1149,
+        "previousContext": 685,
+        "rules": 687,
+        "context": 687,
+        "gains": 3,
+        "losses": 1,
+        "rareCandidates": 1,
+        "rareMatches": 1,
+        "unknownGuesses": 4,
+        "unknownLemma": 1,
+        "unknownMatch": 1
+      }
+    }
+  ]
+}

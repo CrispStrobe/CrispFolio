@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Phase 0 benchmark harness for medieval manuscript HTR (CrispFolio / FH-0).
 
-Compares line-level HTR models and optional BYOK LLM expansion on two splits:
+Compares line-level HTR models and optional BYOK LLM expansion on reference panels:
   - Split A (in-domain sanity check): ÖNB Cod. 4135 & 4680 (Zenodo 14524944,
     CC-BY-4.0, CATMuS diplomatic ground truth). Note: these codices appear in
     kraken-ppocrv6-medium's training corpus and must not be read as held-out
     results for that model.
-  - Split B (held-out): un-transcribed manuscripta.at codices fetched via IIIF
-    Presentation manifests (e.g. https://manuscripta.at/diglit/iiif/AT5000-1018/manifest.json).
+  - Unverified sources and held-out panels. Assign held-out status only after
+    verifying exposure for the models being compared.
 
-Core commands (extract-gt, fetch-split-a, fetch-iiif, score, self-test) use
-only the Python standard library. Model runners import kraken / transformers /
-torch / PIL lazily when invoked.
+Core commands use the Python standard library. Line cropping uses Pillow.
+Model runners load Kraken, Transformers, or PyTorch as needed.
 """
 
 from __future__ import annotations
@@ -32,7 +31,10 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from typing import Any, Iterable
+from typing import TYPE_CHECKING, Any, Iterable
+
+if TYPE_CHECKING:
+    from PIL import Image
 
 ZENODO_ONB_RECORD = "14524944"
 ZENODO_API_URL = f"https://zenodo.org/api/records/{ZENODO_ONB_RECORD}"
@@ -110,7 +112,7 @@ class LineRecord:
     polygon: list[tuple[int, int]] = dataclasses.field(default_factory=list)
     bbox: tuple[int, int, int, int] | None = None
     image: str = ""
-    split: str = "held-out"
+    split: str = "unverified"
     source: str = ""
     expanded: str = ""
 
@@ -151,14 +153,14 @@ def _bbox_from_points(pts: list[tuple[int, int]]) -> tuple[int, int, int, int] |
 
 
 def classify_split(identifier: str, explicit: str | None = None) -> str:
-    """Classify a manuscript identifier as 'in-domain' (known Kraken training) or 'held-out'."""
-    if explicit in ("in-domain", "held-out"):
+    """Identify known PP-OCRv6 training codices, with explicit split overrides."""
+    if explicit in ("in-domain", "held-out", "unverified"):
         return explicit
     folded = identifier.lower().replace("ö", "o")
     for marker in KRAKEN_TRAINING_CODICES:
         if marker in folded:
             return "in-domain"
-    return "held-out"
+    return "unverified"
 
 
 def parse_alto_xml(xml_text: str, folio: str = "", source: str = "") -> list[LineRecord]:
@@ -277,14 +279,15 @@ def parse_page_xml(xml_text: str, folio: str = "", source: str = "") -> list[Lin
             custom = region.attrib.get("custom", "")
             m = re.search(r"structure\s*\{\s*type:([^;}\s]+)", custom)
             region_type = m.group(1) if m else "MainZone"
-        line_num = 0
-        for child in region:
-            if _local_name(child.tag) != "TextLine":
-                continue
-            line_num += 1
+        lines = [child for child in region if _local_name(child.tag) == "TextLine"]
+        order = [re.search(r"readingOrder\s*\{\s*index:\s*(\d+)", line.get("custom", ""))
+                 for line in lines]
+        if all(order) and len({int(entry.group(1)) for entry in order}) == len(lines):
+            lines = [line for _, line in sorted(zip(order, lines), key=lambda pair: int(pair[0].group(1)))]
+        for line_num, child in enumerate(lines, 1):
             polygon: list[tuple[int, int]] = []
             baseline: list[tuple[int, int]] = []
-            text = ""
+            readings = []
             for sub in child:
                 name = _local_name(sub.tag)
                 if name == "Coords":
@@ -294,7 +297,9 @@ def parse_page_xml(xml_text: str, folio: str = "", source: str = "") -> list[Lin
                 elif name == "TextEquiv":
                     for uni in sub:
                         if _local_name(uni.tag) == "Unicode" and uni.text is not None:
-                            text = uni.text.strip()
+                            index = sub.get("index", "")
+                            readings.append((int(index) if index.isdecimal() else 0, uni.text.strip()))
+            text = min(readings, key=lambda reading: reading[0])[1] if readings else ""
             records.append(
                 LineRecord(
                     id=child.attrib.get("id", f"{folio_label}_{region_id}_{line_num}"),
@@ -556,7 +561,7 @@ def score_predictions(
 
 
 def crop_line_image(
-    page_image_path: pathlib.Path,
+    img: Image.Image,
     record: LineRecord,
     out_path: pathlib.Path,
     mode: str = "band",
@@ -565,7 +570,6 @@ def crop_line_image(
     """Crop a single line image using either clean rectangular band or polygon masking."""
     from PIL import Image, ImageDraw
 
-    img = Image.open(page_image_path).convert("RGB")
     w, h = img.size
     bbox = record.bbox or _bbox_from_points(record.polygon or record.baseline)
     if bbox is None:
@@ -684,28 +688,38 @@ def cmd_extract_gt(args: argparse.Namespace) -> int:
                 recs = parse_xml_gt(xf.read_text(encoding="utf-8"), source=str(xf))
             except (ET.ParseError, ValueError):
                 continue
+            page_image = None
+            if recs and img_dir and crops_dir and recs[0].image:
+                src_img = img_dir / recs[0].image
+                if src_img.exists():
+                    from PIL import Image
+
+                    with Image.open(src_img) as source:
+                        page_image = source.convert("RGB")
             for rec in recs:
+                if args.source:
+                    rec.source = args.source
                 if args.split:
                     rec.split = args.split
                 if not rec.text and not args.keep_empty:
                     continue
-                if img_dir and crops_dir and rec.image:
-                    src_img = img_dir / rec.image
-                    if src_img.exists():
-                        crop_path = crops_dir / rec.folio / f"{rec.id}.png"
-                        crop_line_image(src_img, rec, crop_path, mode=args.crop_mode)
-                        rec.image = str(crop_path)
+                if page_image is not None and crops_dir is not None:
+                    crop_path = crops_dir / rec.folio / f"{rec.id}.png"
+                    crop_line_image(page_image, rec, crop_path, mode=args.crop_mode)
+                    rec.image = str(crop_path)
                 fh.write(json.dumps(rec.to_dict(), ensure_ascii=False) + "\n")
                 total += 1
     print(f"Extracted {total} ground-truth lines from {len(xml_files)} XML files -> {out_jsonl}")
     return 0
 
 
-def _run_model(model_key: str, records: list[dict[str, Any]], device: str) -> list[dict[str, Any]]:
+def _run_model(
+    model_key: str, records: list[dict[str, Any]], device: str, weights: str | None, direction: str
+) -> list[dict[str, Any]]:
     spec = MODELS[model_key]
     runner = spec["runner"]
     if runner == "kraken":
-        return _run_kraken_ppocrv6(spec, records, device)
+        return _run_kraken_ppocrv6(spec, records, device, weights, direction)
     if runner == "trocr":
         return _run_trocr(spec, records, device)
     if runner == "tridis":
@@ -716,22 +730,39 @@ def _run_model(model_key: str, records: list[dict[str, Any]], device: str) -> li
 
 
 def _run_kraken_ppocrv6(
-    spec: dict[str, Any], records: list[dict[str, Any]], device: str
+    spec: dict[str, Any], records: list[dict[str, Any]], device: str, weights: str | None, direction: str
 ) -> list[dict[str, Any]]:
-    from huggingface_hub import hf_hub_download
-    from kraken.lib import models as kraken_models
+    import torch
+    from kraken.configs import RecognitionInferenceConfig
+    from kraken.containers import BBoxLine, Segmentation
+    from kraken.ketos.util import to_ptl_device
+    from kraken.tasks import RecognitionTaskModel
     from PIL import Image
 
-    weights = hf_hub_download(repo_id=spec["repo"], filename=spec["file"])
-    net = kraken_models.load_any(weights, device=device)
+    if weights is None:
+        from huggingface_hub import hf_hub_download
+
+        weights = hf_hub_download(repo_id=spec["repo"], filename=spec["file"])
+    model = RecognitionTaskModel.load_model(pathlib.Path(weights))
+    accelerator, devices = to_ptl_device("cuda:0" if device == "cuda" else device)
+    config = model.resolve_config(RecognitionInferenceConfig(
+        accelerator=accelerator, device=devices, batch_size=1, num_line_workers=0,
+        bidi_reordering="R" if direction == "rtl" else "L",
+    ))
+    model.net.prepare_for_inference(config)
+    text_direction = "horizontal-rl" if direction == "rtl" else "horizontal-lr"
     outputs = []
-    for rec in records:
-        t0 = time.perf_counter()
-        img = Image.open(rec["image"]).convert("RGB")
-        # Direct line prediction via Kraken's loaded recognition model.
-        preds = list(net.predict_string(img)) if hasattr(net, "predict_string") else [""]
-        dt_ms = (time.perf_counter() - t0) * 1000.0
-        outputs.append({**rec, "prediction": "".join(preds), "latency_ms": round(dt_ms, 2)})
+    with torch.inference_mode():
+        for rec in records:
+            t0 = time.perf_counter()
+            with Image.open(rec["image"]) as source:
+                img = source.convert("RGB")
+            line = BBoxLine(id=rec["id"], bbox=(0, 0, img.width, img.height), text_direction=text_direction)
+            segmentation = Segmentation(type="bbox", imagename=None, text_direction=text_direction,
+                                        script_detection=False, lines=[line])
+            prediction = next(model.net.predict(im=img, segmentation=segmentation)).prediction
+            dt_ms = (time.perf_counter() - t0) * 1000.0
+            outputs.append({**rec, "prediction": prediction, "latency_ms": round(dt_ms, 2)})
     return outputs
 
 
@@ -891,6 +922,8 @@ def _expand_openai_compat(
 
 
 def cmd_run(args: argparse.Namespace) -> int:
+    if args.weights is not None and MODELS.get(args.model, {}).get("runner") != "kraken":
+        raise ValueError("--weights is only supported by the Kraken runner")
     records = [
         json.loads(line)
         for line in pathlib.Path(args.gt).read_text(encoding="utf-8").splitlines()
@@ -912,7 +945,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             with_crops=args.with_crops,
         )
     else:
-        preds = _run_model(args.model, records, device=args.device)
+        preds = _run_model(args.model, records, args.device, args.weights, args.direction)
 
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -941,11 +974,69 @@ def format_markdown_table(results: dict[str, dict[str, Any]]) -> str:
     return "\n".join(rows)
 
 
+def index_lines(path: pathlib.Path) -> dict[tuple[str, str, str], dict[str, Any]]:
+    indexed = {}
+    with path.open(encoding="utf-8") as file:
+        for number, line in enumerate(file, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            source, folio, line_id = (row.get(field) for field in ("source", "folio", "id"))
+            if not all(isinstance(part, str) and part.strip() for part in (source, folio, line_id)):
+                raise ValueError(f"{path}:{number}: expected a source, folio, and line ID")
+            key = (source, folio, line_id)
+            if key in indexed:
+                raise ValueError(f"{path}:{number}: duplicate line identity {key!r}")
+            indexed[key] = row
+    return indexed
+
+
+def score_fixed_references(
+    references: dict[tuple[str, str, str], dict[str, Any]],
+    predictions: dict[tuple[str, str, str], dict[str, Any]],
+    ref_field: str,
+) -> dict[str, Any]:
+    if extra := predictions.keys() - references.keys():
+        raise ValueError(f"{len(extra)} predictions outside the reference panel, e.g. {min(extra)!r}")
+    pairs = []
+    missing: dict[str, int] = {}
+    for key, reference in references.items():
+        split = reference.get("split", "unverified")
+        if not isinstance(split, str) or not split.strip() or split == "all":
+            raise ValueError(f"{key!r}: invalid reference split {split!r}")
+        text = reference.get(ref_field)
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"{key!r}: missing reference {ref_field}")
+        prediction = predictions.get(key)
+        if prediction is None:
+            missing[split] = missing.get(split, 0) + 1
+            pairs.append((split, text, "", None))
+        else:
+            output = prediction.get("prediction")
+            if not isinstance(output, str):
+                raise ValueError(f"{key!r}: prediction must be a string")
+            pairs.append((split, text, output, prediction.get("latency_ms")))
+    scored = score_predictions(pairs)
+    for split, result in scored.items():
+        result["missing_lines"] = sum(missing.values()) if split == "all" else missing.get(split, 0)
+    return scored
+
+
 def cmd_score(args: argparse.Namespace) -> int:
     ref_field = "expanded" if args.target == "expanded" else "text"
     all_results: dict[str, dict[str, Any]] = {}
+    references = None
+    if args.references:
+        references = index_lines(pathlib.Path(args.references))
+        if not references:
+            raise ValueError("The reference panel has no lines")
     for pred_file in args.predictions:
         path = pathlib.Path(pred_file)
+        if path.stem in all_results:
+            raise ValueError(f"Duplicate run name: {path.stem}")
+        if references is not None:
+            all_results[path.stem] = score_fixed_references(references, index_lines(path), ref_field)
+            continue
         rows = [
             json.loads(line)
             for line in path.read_text(encoding="utf-8").splitlines()
@@ -953,7 +1044,7 @@ def cmd_score(args: argparse.Namespace) -> int:
         ]
         pairs = [
             (
-                r.get("split", "held-out"),
+                r.get("split", "unverified"),
                 r.get(ref_field) or r.get("text", ""),
                 r.get("prediction", ""),
                 r.get("latency_ms"),
@@ -963,6 +1054,9 @@ def cmd_score(args: argparse.Namespace) -> int:
         all_results[path.stem] = score_predictions(pairs)
 
     print(format_markdown_table(all_results))
+    if references is not None:
+        for run, metrics in all_results.items():
+            print(f"{run}: {metrics['all']['missing_lines']}/{len(references)} reference lines missing, scored as deletions")
     if args.json_out:
         pathlib.Path(args.json_out).write_text(json.dumps(all_results, indent=2), encoding="utf-8")
     return 0
@@ -1027,7 +1121,7 @@ class _SelfTests(unittest.TestCase):
         </PcGts>"""
         recs = parse_page_xml(sample, source="Melk Cod. 546")
         self.assertEqual([r.text for r in recs], ["prima columna", "secunda columna"])
-        self.assertEqual(recs[0].split, "held-out")
+        self.assertEqual(recs[0].split, "unverified")
         self.assertEqual(recs[1].region_type, "MainZone-Col2")
 
     def test_iiif_v2_and_v3_parsing(self) -> None:
@@ -1111,6 +1205,30 @@ class _SelfTests(unittest.TestCase):
         self.assertEqual(s["held-out"]["hallucination_pct"], 100.0)
         self.assertEqual(s["all"]["lines"], 2)
 
+    def test_fixed_references_ignore_prediction_gold_and_count_omissions(self) -> None:
+        right = ("codex", "32v", "l01")
+        left = ("codex", "32v", "l02")
+        references = {right: {"text": "ab", "split": "held-out"}, left: {"text": "cd", "split": "held-out"}}
+        predictions = {left: {"prediction": "cd", "text": "fake", "split": "in-domain"}}
+        score = score_fixed_references(references, predictions, "text")
+        self.assertEqual(score["held-out"]["missing_lines"], 1)
+        self.assertEqual(score["all"]["cer_nfd_pct"], 50)
+        self.assertNotIn("in-domain", score)
+        with self.assertRaisesRegex(ValueError, "outside the reference panel"):
+            score_fixed_references(references, {("other", "32v", "l02"): predictions[left]}, "text")
+        with self.assertRaisesRegex(ValueError, "missing reference expanded"):
+            score_fixed_references(references, predictions, "expanded")
+
+    def test_index_lines_rejects_duplicate_identity(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            path = pathlib.Path(root) / "lines.jsonl"
+            row = json.dumps({"source": "codex", "folio": "32v", "id": "l01"})
+            path.write_text(f"{row}\n{row}\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate line identity"):
+                index_lines(path)
+
 
 def cmd_self_test(_: argparse.Namespace) -> int:
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(_SelfTests)
@@ -1134,7 +1252,7 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--pages", default="", help="Folio range ('1r-5v') or comma list ('1r,2v')")
     pi.add_argument("--limit", type=int, default=10, help="Max folios when --pages is omitted")
     pi.add_argument("--max-height", type=int, default=2200, help="IIIF image height cap (px)")
-    pi.add_argument("--split", choices=["in-domain", "held-out"], default=None)
+    pi.add_argument("--split", choices=["in-domain", "held-out", "unverified"], default=None)
     pi.add_argument("--force", action="store_true")
     pi.set_defaults(func=cmd_fetch_iiif)
 
@@ -1144,7 +1262,8 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--images-dir", default="", help="Optional directory with page images")
     pe.add_argument("--crops-dir", default="", help="Optional output directory for cropped lines")
     pe.add_argument("--crop-mode", choices=["band", "polygon-mask"], default="band")
-    pe.add_argument("--split", choices=["in-domain", "held-out"], default=None)
+    pe.add_argument("--source", help="Stable source ID when exporting annotations for one manuscript")
+    pe.add_argument("--split", choices=["in-domain", "held-out", "unverified"], default=None)
     pe.add_argument("--keep-empty", action="store_true")
     pe.set_defaults(func=cmd_extract_gt)
 
@@ -1158,6 +1277,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pr.add_argument("--out", required=True, help="Output predictions JSONL")
     pr.add_argument("--device", default="cpu", help="Torch/Kraken device (cpu, cuda, mps)")
+    pr.add_argument("--weights", help="Local Kraken 7 model checkpoint, e.g. a Colab fine-tune")
+    pr.add_argument("--direction", choices=["ltr", "rtl"], default="ltr", help="Kraken line text direction")
     pr.add_argument("--limit", type=int, default=0, help="Optional line cap for smoke tests")
     pr.add_argument("--endpoint", default="https://api.openai.com/v1/chat/completions")
     pr.add_argument("--remote-model", default="gpt-4o")
@@ -1167,6 +1288,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     ps = sub.add_parser("score", help="Compute CER/WER/exact/hallucination table by split")
     ps.add_argument("predictions", nargs="+", help="One or more prediction JSONL files")
+    ps.add_argument("--references", help="Frozen GT JSONL joined by source, folio and line ID")
     ps.add_argument("--target", choices=["diplomatic", "expanded"], default="diplomatic")
     ps.add_argument("--json-out", default="", help="Optional path for JSON metrics")
     ps.set_defaults(func=cmd_score)

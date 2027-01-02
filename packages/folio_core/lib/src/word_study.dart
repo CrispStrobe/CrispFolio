@@ -9,6 +9,8 @@ library;
 import 'dart:typed_data';
 
 import 'fold.dart';
+import 'latin_morphology.dart';
+import 'latin_verbs.dart';
 import 'pack.dart';
 import 'strongs.dart';
 
@@ -28,6 +30,10 @@ Map<String, List<int>> _foldedIndex(Layer layer, String language) => _foldedTerm
 /// One sample occurrence of the studied word.
 typedef StudySample = ({String ref, String form, String pos, String morph, int token});
 
+/// Stored features of one spelling. Mixed Hebrew and Aramaic editions can
+/// switch morphology scheme within a verse.
+typedef FormReading = ({String language, String pos, String morph});
+
 /// Grammatical and distributional profile of one lemma or Strong's number in a
 /// single [Pack].
 class WordStudy {
@@ -36,6 +42,7 @@ class WordStudy {
     required this.byStrong,
     required this.total,
     required this.forms,
+    this.readings = const {},
     required this.pos,
     required this.features,
     required this.sections,
@@ -54,6 +61,10 @@ class WordStudy {
   /// Distinct written surface forms, ordered most frequent first.
   final Map<String, int> forms;
 
+  /// Reading frequencies per form across all matches, independent of the
+  /// limit on sample passages. Empty for unannotated words.
+  final Map<String, Map<FormReading, int>> readings;
+
   /// Part-of-speech distribution, ordered most frequent first.
   final Map<String, int> pos;
 
@@ -67,9 +78,59 @@ class WordStudy {
   final List<StudySample> samples;
 }
 
-/// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
-/// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
-/// or [query] looks like a Strong's number (`G3056`, `H7225`).
+// One entry per distinct spelling and candidate lemma, never per token.
+// Built on demand and released with the edition, including in the web reader.
+typedef _LatinIndex = ({Map<String, List<int>> forms, Uint8List ambiguous});
+final _latinIndexes = Expando<Future<_LatinIndex>>();
+
+Future<_LatinIndex> _indexLatin(Layer text) async {
+  await ensureLatinMorphologyLoaded();
+  final index = <String, List<int>>{};
+  final slice = Stopwatch()..start();
+  final terms = text.terms;
+  final ambiguous = Uint8List(terms.length);
+  for (var id = 0; id < terms.length; id++) {
+    final form = terms[id];
+    final lemmas = {for (final r in latinReadings(form)) fold(r.lemma, 'la')};
+    if (lemmas.length > 1) ambiguous[id] = 1;
+    for (final lemma in lemmas) {
+      (index[lemma] ??= []).add(id);
+    }
+    if (slice.elapsedMilliseconds >= 8) {
+      await Future<void>.delayed(Duration.zero);
+      slice.reset();
+    }
+  }
+  return (forms: index, ambiguous: ambiguous);
+}
+
+/// Ambiguity concerns distinct dictionary lemmas, not different parses of one verb.
+enum LatinFormGroup { all, singleLemma, multipleLemmas }
+
+/// Possible Latin forms in editions without supplied lemma data. Each token
+/// counts once even when its spelling admits several parses of the same lemma.
+Future<WordStudy> studyLatinForms(
+  Pack pack,
+  String lemma, {
+  int maxSamples = 10,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
+}) async {
+  final text = pack.layer('text')!;
+  final index = await (_latinIndexes[text] ??= _indexLatin(text));
+  return _studyWord(
+    pack,
+    lemma,
+    byForm: true,
+    maxSamples: maxSamples,
+    candidates: index.forms[fold(lemma.trim(), 'la')] ?? const [],
+    ambiguous: index.ambiguous,
+    group: group,
+    guessedEdition: guessedEdition,
+  );
+}
+
+/// Grammatical breakdown for a supplied lemma, form or Strong's number.
 /// [distinctPassages] samples one occurrence per passage while counting all.
 WordStudy studyWord(
   Pack pack,
@@ -77,6 +138,26 @@ WordStudy studyWord(
   bool? byStrong,
   bool byForm = false,
   int maxSamples = 10,
+  bool distinctPassages = false,
+}) => _studyWord(
+  pack,
+  query,
+  byStrong: byStrong,
+  byForm: byForm,
+  maxSamples: maxSamples,
+  distinctPassages: distinctPassages,
+);
+
+WordStudy _studyWord(
+  Pack pack,
+  String query, {
+  bool? byStrong,
+  bool byForm = false,
+  required int maxSamples,
+  List<int>? candidates,
+  Uint8List? ambiguous,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
   bool distinctPassages = false,
 }) {
   final trimmed = query.trim();
@@ -102,7 +183,9 @@ WordStudy studyWord(
 
   final wanted = useStrong ? trimmed.toUpperCase() : fold(trimmed, pack.info.language);
   final List<int> ids;
-  if (useStrong) {
+  if (candidates != null) {
+    ids = candidates;
+  } else if (useStrong) {
     final isWanted = strongMatcher(wanted);
     if (isWanted == null) {
       ids = const [];
@@ -132,6 +215,8 @@ WordStudy studyWord(
   final textLayer = pack.layer('text');
   final posLayer = pack.layer('pos');
   final morphLayer = pack.layer('morph');
+  final languages = pack.layer('lang');
+  final readings = <String, Map<FormReading, int>>{};
 
   var total = 0;
   String? canonical;
@@ -147,7 +232,17 @@ WordStudy studyWord(
   var ref = '';
   var section = '';
 
+  final supplied = candidates == null || guessedEdition ? null : pack.layer('lemma');
+  final guesses = supplied == null ? null : pack.layer('guess');
   void visit(int t) {
+    if (ambiguous != null) {
+      final lemma = guesses?.value(t).isNotEmpty == true ? '' : supplied?.value(t).trim() ?? '';
+      if (lemma.isNotEmpty && fold(lemma, 'la') != wanted) return;
+      if (group != LatinFormGroup.all) {
+        final unresolved = lemma.isEmpty && ambiguous[keyLayer.id(t)] != 0;
+        if (unresolved != (group == LatinFormGroup.multipleLemmas)) return;
+      }
+    }
     if (t >= pEnd) {
       if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {
         p++;
@@ -160,7 +255,11 @@ WordStudy studyWord(
     }
 
     total++;
-    canonical ??= useStrong ? wanted : keyLayer.value(t).trim();
+    canonical ??= candidates != null
+        ? trimmed
+        : useStrong
+        ? wanted
+        : keyLayer.value(t).trim();
 
     final form = textLayer?.value(t).trim() ?? '';
     if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);
@@ -169,6 +268,11 @@ WordStudy studyWord(
     if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
 
     final morph = morphLayer?.value(t).trim() ?? '';
+    if (form.isNotEmpty && (pos.isNotEmpty || morph.isNotEmpty)) {
+      final lang = languages?.value(t) ?? '';
+      final reading = (language: lang.isEmpty ? pack.info.language : lang, pos: pos, morph: morph);
+      readings.putIfAbsent(form, () => {}).update(reading, (n) => n + 1, ifAbsent: () => 1);
+    }
     if (morph.isNotEmpty) {
       for (final part in morph.split('|')) {
         final eq = part.indexOf('=');
@@ -231,6 +335,7 @@ WordStudy studyWord(
     byStrong: useStrong,
     total: total,
     forms: sortedDesc(forms),
+    readings: readings,
     pos: sortedDesc(posCounts),
     features: sortedFeatures,
     sections: sortedDesc(sections),
@@ -293,4 +398,42 @@ Map<String, Object?> studyContext(Pack pack, StudySample hit) {
     ])
       if (pack.layer(key)?.value(t) case final value? when value.isNotEmpty) key: value,
   };
+}
+
+/// Exact analysis across lemmas, scoped to the anchor's language and POS.
+/// Match column IDs, so long UD bundles are not decoded per occurrence.
+Future<List<StudySample>> sameParseOccurrences(Pack pack, int anchor) async {
+  final morph = pack.layer('morph');
+  if (morph == null || anchor < 0 || anchor >= pack.tokenCount) return const [];
+  final code = morph.value(anchor);
+  if (code.trim().isEmpty || code == '_') return const [];
+  final pos = pack.layer('pos'), lang = pack.layer('lang'), text = pack.layer('text')!;
+  final type = pos?.id(anchor), parse = morph.id(anchor);
+  String language(int t) {
+    final l = lang?.value(t) ?? '';
+    return l.isEmpty ? pack.info.language : l;
+  }
+
+  final target = language(anchor);
+  final hits = <StudySample>[];
+  final list = morph.indexed ? Uint32List(morph.count(parse)) : null;
+  if (list != null) morph.positions(parse, list, 0);
+  for (var i = 0; i < (list?.length ?? pack.tokenCount); i++) {
+    if (i > 0 && i % 4096 == 0) await Future<void>.delayed(Duration.zero);
+    final t = list?[i] ?? i;
+    if (morph.id(t) != parse ||
+        pos?.id(t) != type ||
+        language(t) != target ||
+        text.value(t).isEmpty) {
+      continue;
+    }
+    hits.add((
+      token: t,
+      ref: pack.refs[pack.passageOf(t)],
+      form: text.value(t),
+      pos: pos?.value(t) ?? '',
+      morph: code,
+    ));
+  }
+  return hits;
 }

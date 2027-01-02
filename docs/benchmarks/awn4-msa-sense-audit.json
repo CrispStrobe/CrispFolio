@@ -1,0 +1,828 @@
+{
+  "source": {
+    "repository": "https://github.com/Salah-Sal/arabic-wordnet-v4",
+    "commit": "3d244b30a0e4a8807bc7509cac32342ad5a4e86d",
+    "doi": "10.5281/zenodo.18759165",
+    "file": "awn4.xml.gz",
+    "bytes": 11846394,
+    "sha256": "bd24bee99026ecc773cf51f3dc58979d8424092a49dc80f90b938fb44d32a085",
+    "licence": "CC-BY-4.0 (with OEWN 2024 CC BY 4.0 and Princeton WordNet 3.0/3.1 notices; Gemini 3 Pro AI-assisted disclosure in NOTICE)"
+  },
+  "lexicon_header": {
+    "id": "awn4",
+    "label": "Arabic WordNet 4.1",
+    "language": "arb",
+    "email": "Salah.Abdo.Tech@gmail.com",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "version": "4.1",
+    "url": "https://github.com/Salah-Sal/arabic-wordnet-v4",
+    "citation": "Abdo, S. (2026). Arabic WordNet 4.0. https://github.com/Salah-Sal/arabic-wordnet-v4",
+    "description": "Arabic translation of Open English WordNet containing 120630 synsets. Translations generated with AI assistance (Google Gemini 3 Pro Preview for core synsets, Anthropic Claude for satellite adjectives).",
+    "source": "Derived from Open English WordNet 2024 (https://en-word.net/), which is based on Princeton WordNet 3.0",
+    "rights": "CC BY 4.0. Attribution required to Open English WordNet and Princeton WordNet.",
+    "publisher": "Salah Abdo",
+    "contributor": "Salah Abdo",
+    "date": "2026-03-04"
+  },
+  "counts": {
+    "lexical_entries": 136041,
+    "senses": 184238,
+    "synsets": 120630,
+    "synsets_with_ili": 117414,
+    "definitions": 120630,
+    "examples": 35483,
+    "xml_nodes_marked_unreviewed_or_ai": 0,
+    "synsets_with_english_suffix_calque_pattern": 23
+  },
+  "evaluation_summary": {
+    "probed_terms": 20,
+    "terms_found": 20,
+    "multi_pos_unvocalized_homographs": 6,
+    "english_morphology_calque_hits": 1,
+    "translated_oewn_example_leakage_hits": 5,
+    "xml_carries_inline_ai_markers": false,
+    "decision": "Accept strictly as an optional Tier A Modern Standard Arabic semantic index (arabic-wordnet-v4.1) with edition boundaries preserved: (1) mark all AI-assisted definitions unreviewed because raw WN-LMF XML carries 0 inline AI markers; (2) withhold all 35,483 synthetic/translated OEWN examples from attested example fields; (3) preserve full Salah Abdo, OEWN 2024, Princeton WordNet 3.0/3.1, and Gemini 3 Pro notices; (4) never merge with classical lexica (Lane, Lisān al-ʿArab, Qāmūs) or ChainBank root evidence."
+  },
+  "probes": [
+    {
+      "term": "عقل",
+      "register": "classical_and_msa",
+      "sense_count": 6,
+      "poses": [
+        "n",
+        "v"
+      ],
+      "flags": [
+        "unvocalized_multi_pos_homograph:n/v"
+      ],
+      "classical_note": "Classical falsafa/kalām distinguishes ʿaql (active/material intellect) and verbal ʿaqala (to bind/comprehend).",
+      "samples": [
+        {
+          "synset_id": "awn4-05619057-n",
+          "ili": "i66397",
+          "pos": "n",
+          "definition": "ما هو مسؤول عن أفكار المرء ومشاعره ووظائف الدماغ الواعية؛ مقر ملكة العقل",
+          "example": "شرد ذهنه"
+        },
+        {
+          "synset_id": "awn4-05622930-n",
+          "ili": "i66417",
+          "pos": "n",
+          "definition": "الحس السليم والفهم",
+          "example": "لديها دهاء اجتماعي كبير"
+        },
+        {
+          "synset_id": "awn4-05625839-n",
+          "ili": "i66431",
+          "pos": "n",
+          "definition": "القدرة العقلية",
+          "example": "لديه الكثير من الذكاء ولكنه يفتقر للحس السليم"
+        },
+        {
+          "synset_id": "awn4-05626632-n",
+          "ili": "i66434",
+          "pos": "n",
+          "definition": "المعرفة والقدرة الفكرية",
+          "example": "هو يقرأ لتحسين عقله"
+        }
+      ]
+    },
+    {
+      "term": "علم",
+      "register": "classical_and_msa",
+      "sense_count": 7,
+      "poses": [
+        "n",
+        "v"
+      ],
+      "flags": [
+        "english_morphology_calque:awn4-06007902-n",
+        "unvocalized_multi_pos_homograph:n/v"
+      ],
+      "classical_note": "Unvocalized علم conflates ʿilm (knowledge/discipline) with ʿalam (flag/proper name/signpost).",
+      "samples": [
+        {
+          "synset_id": "awn4-05683749-n",
+          "ili": "i66744",
+          "pos": "n",
+          "definition": "امتلاك المعرفة بـ",
+          "example": "لم يكن لديه وعي بأخطائه"
+        },
+        {
+          "synset_id": "awn4-06007902-n",
+          "ili": "i68332",
+          "pos": "n",
+          "definition": "كلمة غير رسمية (مستخلصة من الكلمات التي تنتهي بهذه اللاحقة) لأي فرع غير محدد من المعرفة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-06008975-n",
+          "ili": "i68339",
+          "pos": "n",
+          "definition": "فرع معين من المعرفة العلمية",
+          "example": "علم الوراثة"
+        },
+        {
+          "synset_id": "awn4-06888144-n",
+          "ili": "i72624",
+          "pos": "n",
+          "definition": "قطعة مستطيلة من القماش تستخدم كجهاز للإشارة",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "حكمة",
+      "register": "classical_and_msa",
+      "sense_count": 10,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Classical ḥikma denotes philosophy/wisdom (Ibn Sīnā, Ibn Rushd).",
+      "samples": [
+        {
+          "synset_id": "awn4-01139776-n",
+          "ili": "i41362",
+          "pos": "n",
+          "definition": "إدارة ماكرة أو ذكية للشؤون العامة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-04897307-n",
+          "ili": "i62686",
+          "pos": "n",
+          "definition": "سمة استخدام المعرفة والخبرة مع الحس السليم والبصيرة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-04897556-n",
+          "ili": "i62687",
+          "pos": "n",
+          "definition": "سمة تكوين الآراء عن طريق التمييز والتقييم",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-04899989-n",
+          "ili": "i62699",
+          "pos": "n",
+          "definition": "حسن التقدير في الشؤون العملية",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "وجود",
+      "register": "classical_and_msa",
+      "sense_count": 4,
+      "poses": [
+        "n"
+      ],
+      "flags": [
+        "translated_oewn_example_leakage:awn4-13980887-n"
+      ],
+      "classical_note": "Classical metaphysics uses wujūd for ontological being/existence (wājib al-wujūd).",
+      "samples": [
+        {
+          "synset_id": "awn4-05925768-n",
+          "ili": "i67930",
+          "pos": "n",
+          "definition": "الانطباع بأن شيئًا ما موجود",
+          "example": "شعر بوجود قوة شريرة"
+        },
+        {
+          "synset_id": "awn4-08660207-n",
+          "ili": "i82376",
+          "pos": "n",
+          "definition": "القرب المباشر لشخص أو شيء ما",
+          "example": "احمر وجهها خجلاً في حضرته"
+        },
+        {
+          "synset_id": "awn4-13977471-n",
+          "ili": "i110269",
+          "pos": "n",
+          "definition": "حالة أو حقيقة الوجود",
+          "example": "وجهة نظر بدأت تظهر للوجود تدريجياً"
+        },
+        {
+          "synset_id": "awn4-13980887-n",
+          "ili": "i110283",
+          "pos": "n",
+          "definition": "حالة الوجود الحاضر؛ الوجود الحالي",
+          "example": "اختبر وجود غاز الرادون"
+        }
+      ]
+    },
+    {
+      "term": "جوهر",
+      "register": "classical_and_msa",
+      "sense_count": 10,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Classical falsafa uses jawhar for Aristotelian ousia/substance vs. ʿaraḍ (accident).",
+      "samples": [
+        {
+          "synset_id": "awn4-05830006-n",
+          "ili": "i67473",
+          "pos": "n",
+          "definition": "المثال الأكثر نموذجية أو تمثيلاً لنوع ما",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-05858194-n",
+          "ili": "i67613",
+          "pos": "n",
+          "definition": "الجودة الأساسية أو الطابع المميز لشيء ما",
+          "example": "نسيج الحياة في نابولي"
+        },
+        {
+          "synset_id": "awn4-05928460-n",
+          "ili": "i67944",
+          "pos": "n",
+          "definition": "الفكرة المقصودة",
+          "example": "ما معنى هذا المثل؟"
+        },
+        {
+          "synset_id": "awn4-05929717-n",
+          "ili": "i67950",
+          "pos": "n",
+          "definition": "الجزء المختار أو الأكثر أهمية أو حيوية في فكرة أو تجربة ما",
+          "example": "جوهر حجة المدعي العام"
+        }
+      ]
+    },
+    {
+      "term": "برهان",
+      "register": "classical_and_msa",
+      "sense_count": 4,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Classical logic uses burhān for apodeictic demonstration (Posterior Analytics).",
+      "samples": [
+        {
+          "synset_id": "awn4-05833063-n",
+          "ili": "i67489",
+          "pos": "n",
+          "definition": "أي دليل واقعي يساعد في إثبات حقيقة شيء ما",
+          "example": "إذا كان لديك أي دليل على ما تقوله، فالآن هو الوقت المناسب لتقديمه"
+        },
+        {
+          "synset_id": "awn4-06656171-n",
+          "ili": "i71392",
+          "pos": "n",
+          "definition": "دلالة تجعل شيئاً ما واضحاً أو جلياً",
+          "example": "ارتجافه كان دليلاً على خوفه"
+        },
+        {
+          "synset_id": "awn4-06660359-n",
+          "ili": "i71412",
+          "pos": "n",
+          "definition": "سلسلة رسمية من البيانات تبين أنه إذا كان شيء ما صحيحاً، فإن شيئاً آخر يتبعه بالضرورة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-06661335-n",
+          "ili": "i71418",
+          "pos": "n",
+          "definition": "دليل قوي على شيء ما",
+          "example": "كان فوزه السهل برهاناً على مهارته"
+        }
+      ]
+    },
+    {
+      "term": "نفس",
+      "register": "classical_and_msa",
+      "sense_count": 7,
+      "poses": [
+        "a",
+        "n"
+      ],
+      "flags": [
+        "unvocalized_multi_pos_homograph:a/n"
+      ],
+      "classical_note": "Unvocalized نفس conflates nafs (soul/psyche, anima), nafas (breath), and MSA adjectival 'same'.",
+      "samples": [
+        {
+          "synset_id": "awn4-01413922-a",
+          "ili": "i7698",
+          "pos": "a",
+          "definition": "مساوٍ في المقدار أو القيمة",
+          "example": "مبالغ مماثلة"
+        },
+        {
+          "synset_id": "awn4-02070074-a",
+          "ili": "i11316",
+          "pos": "a",
+          "definition": "متشابه بشكل وثيق أو قابل للمقارنة في النوع أو الجودة أو الكمية أو الدرجة",
+          "example": "ستائر من نفس لون الجدران"
+        },
+        {
+          "synset_id": "awn4-02075880-a",
+          "ili": "i11339",
+          "pos": "a",
+          "definition": "متطابق في الهوية (هو الشخص أو الشيء ذاته)",
+          "example": "نفس الرجل الذي رأيته أمس"
+        },
+        {
+          "synset_id": "awn4-05683445-n",
+          "ili": "i66742",
+          "pos": "n",
+          "definition": "وعيك بهويتك الخاصة",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "عدل",
+      "register": "classical_and_msa",
+      "sense_count": 5,
+      "poses": [
+        "n",
+        "v"
+      ],
+      "flags": [
+        "unvocalized_multi_pos_homograph:n/v"
+      ],
+      "classical_note": "Unvocalized عدل conflates noun ʿadl (justice/probity) with Form II verb ʿaddala (modify/realign).",
+      "samples": [
+        {
+          "synset_id": "awn4-04857348-n",
+          "ili": "i62476",
+          "pos": "n",
+          "definition": "صفة كون الشخص عادلاً أو منصفاً",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-00169614-v",
+          "ili": "i22559",
+          "pos": "v",
+          "definition": "جعل الشيء أقل حدة أو قسوة أو تطرفاً",
+          "example": "من فضلك عدل هذه الرسالة لجعلها أكثر تهذيباً"
+        },
+        {
+          "synset_id": "awn4-00170189-v",
+          "ili": "i22560",
+          "pos": "v",
+          "definition": "عدل درجة حرارة شيء ما",
+          "example": "لطف الجو"
+        },
+        {
+          "synset_id": "awn4-00466058-v",
+          "ili": "i24043",
+          "pos": "v",
+          "definition": "حاذى من جديد أو بشكل أفضل",
+          "example": "أعاد الجراح محاذاة فكي بعد الحادث"
+        }
+      ]
+    },
+    {
+      "term": "قياس",
+      "register": "classical_and_msa",
+      "sense_count": 5,
+      "poses": [
+        "n"
+      ],
+      "flags": [
+        "translated_oewn_example_leakage:awn4-00652419-n"
+      ],
+      "classical_note": "Classical logic & uṣūl al-fiqh use qiyās for syllogism and juristic analogy.",
+      "samples": [
+        {
+          "synset_id": "awn4-00652419-n",
+          "ili": "i38848",
+          "pos": "n",
+          "definition": "رسم مقارنة لإظهار التشابه في بعض النواحي",
+          "example": "يقدم تشغيل الكمبيوتر مماثلة مثيرة للاهتمام لعمل الدماغ"
+        },
+        {
+          "synset_id": "awn4-00796669-n",
+          "ili": "i39582",
+          "pos": "n",
+          "definition": "ارتداء الملابس لمعرفة ما إذا كانت مناسبة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-00998911-n",
+          "ili": "i40622",
+          "pos": "n",
+          "definition": "فعل أو عملية تعيين أرقام للظواهر وفقًا لقاعدة",
+          "example": "تمت القياسات بعناية"
+        },
+        {
+          "synset_id": "awn4-01007226-n",
+          "ili": "i40667",
+          "pos": "n",
+          "definition": "فعل القياس أو الترتيب أو التعديل وفقًا لمقياس",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "صلاة",
+      "register": "classical_and_msa",
+      "sense_count": 3,
+      "poses": [
+        "n"
+      ],
+      "flags": [
+        "translated_oewn_example_leakage:awn4-01044000-n"
+      ],
+      "classical_note": "Classical fiqh distinguishes ritual ṣalāt from general supplication (duʿāʾ).",
+      "samples": [
+        {
+          "synset_id": "awn4-01044000-n",
+          "ili": "i40861",
+          "pos": "n",
+          "definition": "فعل التواصل مع إله (خاصة كطلب أو في العبادة أو الندم أو الشكر)",
+          "example": "جثا الكاهن على ركبتيه في صلاة"
+        },
+        {
+          "synset_id": "awn4-06467660-n",
+          "ili": "i70385",
+          "pos": "n",
+          "definition": "نص ثابت يستخدم في الصلاة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-07203790-n",
+          "ili": "i74432",
+          "pos": "n",
+          "definition": "توسل خاشع لإله",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "كتاب",
+      "register": "msa_general",
+      "sense_count": 3,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "High-frequency MSA and classical noun.",
+      "samples": [
+        {
+          "synset_id": "awn4-02873453-n",
+          "ili": "i50953",
+          "pos": "n",
+          "definition": "أشياء مادية تتكون من عدد من الصفحات مجلدة معاً",
+          "example": "استخدم كتاباً كبيراً كمصد للباب"
+        },
+        {
+          "synset_id": "awn4-06406508-n",
+          "ili": "i70092",
+          "pos": "n",
+          "definition": "قسم رئيسي من عمل مكتوب طويل",
+          "example": "سفر إشعياء"
+        },
+        {
+          "synset_id": "awn4-06422547-n",
+          "ili": "i70180",
+          "pos": "n",
+          "definition": "عمل مكتوب أو مؤلف تم نشره (مطبوع على صفحات مجلدة معاً)",
+          "example": "أقرأ كتاباً جيداً في الاقتصاد"
+        }
+      ]
+    },
+    {
+      "term": "طريق",
+      "register": "msa_general",
+      "sense_count": 8,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Attested across classical and MSA prose (pl. ṭuruq).",
+      "samples": [
+        {
+          "synset_id": "awn4-00174852-n",
+          "ili": "i36326",
+          "pos": "n",
+          "definition": "طريقة أو وسيلة لتحقيق شيء ما",
+          "example": "الطريق إلى الشهرة"
+        },
+        {
+          "synset_id": "awn4-00313517-n",
+          "ili": "i37052",
+          "pos": "n",
+          "definition": "رحلة أو ممر",
+          "example": "هم في الطريق"
+        },
+        {
+          "synset_id": "awn4-00416689-n",
+          "ili": "i37589",
+          "pos": "n",
+          "definition": "مسار للسلوك",
+          "example": "طريق الفضيلة"
+        },
+        {
+          "synset_id": "awn4-04103160-n",
+          "ili": "i58206",
+          "pos": "n",
+          "definition": "طريق مفتوح (عام عادة) للسفر أو النقل",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "مبدأ",
+      "register": "msa_general",
+      "sense_count": 6,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Used in both classical philosophy (archē) and MSA.",
+      "samples": [
+        {
+          "synset_id": "awn4-05801218-n",
+          "ili": "i67331",
+          "pos": "n",
+          "definition": "(قانون) شرح للأسباب الأساسية (خاصة شرح عمل جهاز ما من حيث قوانين الطبيعة)",
+          "example": "الأساس المنطقي لعقوبة الإعدام"
+        },
+        {
+          "synset_id": "awn4-05881099-n",
+          "ili": "i67733",
+          "pos": "n",
+          "definition": "حقيقة أو قانون أو افتراض أساسي",
+          "example": "مبادئ الديمقراطية"
+        },
+        {
+          "synset_id": "awn4-05882839-n",
+          "ili": "i67738",
+          "pos": "n",
+          "definition": "قاعدة أو قانون يتعلق بظاهرة طبيعية أو وظيفة نظام معقد",
+          "example": "مبدأ حفظ الكتلة"
+        },
+        {
+          "synset_id": "awn4-05922132-n",
+          "ili": "i67915",
+          "pos": "n",
+          "definition": "تعميم أساسي يُقبل على أنه صحيح ويمكن استخدامه كأساس للاستدلال أو السلوك",
+          "example": "مبادئهم في التأليف ميزت جميع أعمالهم"
+        }
+      ]
+    },
+    {
+      "term": "معنى",
+      "register": "msa_general",
+      "sense_count": 2,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Core term in Arabic semantics, balāgha, and kalām (maʿnā).",
+      "samples": [
+        {
+          "synset_id": "awn4-05177763-n",
+          "ili": "i64151",
+          "pos": "n",
+          "definition": "صفة امتلاك قيمة أو أهمية كبيرة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-05928460-n",
+          "ili": "i67944",
+          "pos": "n",
+          "definition": "الفكرة المقصودة",
+          "example": "ما معنى هذا المثل؟"
+        }
+      ]
+    },
+    {
+      "term": "مكتبة",
+      "register": "msa_general",
+      "sense_count": 7,
+      "poses": [
+        "n"
+      ],
+      "flags": [
+        "translated_oewn_example_leakage:awn4-03666235-n"
+      ],
+      "classical_note": "Modern MSA noun; good test for OEWN translated example leakage.",
+      "samples": [
+        {
+          "synset_id": "awn4-02874241-n",
+          "ili": "i50957",
+          "pos": "n",
+          "definition": "قطعة أثاث ذات أرفف لتخزين الكتب",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-02874886-n",
+          "ili": "i50962",
+          "pos": "n",
+          "definition": "متجر تباع فيه الكتب",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-03665990-n",
+          "ili": "i55650",
+          "pos": "n",
+          "definition": "مستودع بُني لاحتواء الكتب والمواد الأخرى للقراءة والدراسة",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-03666235-n",
+          "ili": "i55651",
+          "pos": "n",
+          "definition": "غرفة تُحفظ فيها الكتب",
+          "example": "تناولوا البراندي في المكتبة"
+        }
+      ]
+    },
+    {
+      "term": "قانون",
+      "register": "msa_general",
+      "sense_count": 6,
+      "poses": [
+        "n"
+      ],
+      "flags": [
+        "translated_oewn_example_leakage:awn4-00612411-n"
+      ],
+      "classical_note": "Classical qānūn (canon/medical canon, Ibn Sīnā) vs. MSA legal profession.",
+      "samples": [
+        {
+          "synset_id": "awn4-00612411-n",
+          "ili": "i38638",
+          "pos": "n",
+          "definition": "المهنة العلمية التي يتم إتقانها من خلال الدراسة العليا في كلية الحقوق والمسؤولة عن النظام القضائي",
+          "example": "درس القانون في جامعة ييل"
+        },
+        {
+          "synset_id": "awn4-05879538-n",
+          "ili": "i67725",
+          "pos": "n",
+          "definition": "قاعدة أو مجموعة قواعد للسلوك متأصلة في الطبيعة البشرية وضرورية أو ملزمة للمجتمع البشري",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-05881589-n",
+          "ili": "i67735",
+          "pos": "n",
+          "definition": "تعميم يصف حقائق أو أحداث متكررة في الطبيعة",
+          "example": "قوانين الديناميكا الحرارية"
+        },
+        {
+          "synset_id": "awn4-06544086-n",
+          "ili": "i70795",
+          "pos": "n",
+          "definition": "وثيقة قانونية تدون نتيجة مداولات لجنة أو جمعية أو هيئة تشريعية",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "شريعة",
+      "register": "msa_general",
+      "sense_count": 2,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Tests alignment between OEWN natural law and Islamic sharīʿa synsets.",
+      "samples": [
+        {
+          "synset_id": "awn4-05879538-n",
+          "ili": "i67725",
+          "pos": "n",
+          "definition": "قاعدة أو مجموعة قواعد للسلوك متأصلة في الطبيعة البشرية وضرورية أو ملزمة للمجتمع البشري",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-08472840-n",
+          "ili": "i81493",
+          "pos": "n",
+          "definition": "قانون مستمد من القرآن وتعاليم ومثال النبي محمد",
+          "example": "الشريعة قابلة للتطبيق على المسلمين فقط"
+        }
+      ]
+    },
+    {
+      "term": "رحمة",
+      "register": "msa_general",
+      "sense_count": 7,
+      "poses": [
+        "n"
+      ],
+      "flags": [],
+      "classical_note": "Frequent Quranic and MSA noun.",
+      "samples": [
+        {
+          "synset_id": "awn4-01073335-n",
+          "ili": "i41029",
+          "pos": "n",
+          "definition": "التساهل والرحمة التي يظهرها تجاه المخالفين شخص أو وكالة مكلفة بإقامة العدل",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-01229984-n",
+          "ili": "i41820",
+          "pos": "n",
+          "definition": "تخفيف الكرب؛ إظهار لطف كبير تجاه المكروبين",
+          "example": "كان توزيع الطعام والملابس على ضحايا الفيضان عملاً من أعمال الرحمة"
+        },
+        {
+          "synset_id": "awn4-01261259-n",
+          "ili": "i42000",
+          "pos": "n",
+          "definition": "الرأفة أو الرحمة التي تظهر لخصم مهزوم",
+          "example": "استسلم لكنه طلب الأمان"
+        },
+        {
+          "synset_id": "awn4-04848476-n",
+          "ili": "i62431",
+          "pos": "n",
+          "definition": "لطف رقيق مدفوع بشعور من المودة",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "قلب",
+      "register": "msa_general",
+      "sense_count": 17,
+      "poses": [
+        "n",
+        "v"
+      ],
+      "flags": [
+        "unvocalized_multi_pos_homograph:n/v"
+      ],
+      "classical_note": "Unvocalized قلب conflates qalb (heart) and verbal noun qalb (inverting/reversing).",
+      "samples": [
+        {
+          "synset_id": "awn4-00235759-n",
+          "ili": "i36644",
+          "pos": "n",
+          "definition": "تغيير من حالة إلى الحالة المعاكسة",
+          "example": "كان هناك انعكاس في الوظيفة اللاإرادية"
+        },
+        {
+          "synset_id": "awn4-00336479-n",
+          "ili": "i37173",
+          "pos": "n",
+          "definition": "عملية القلب من الداخل إلى الخارج",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-00336640-n",
+          "ili": "i37174",
+          "pos": "n",
+          "definition": "القلب رأساً على عقب؛ الوضع على النهاية",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-00340602-n",
+          "ili": "i37195",
+          "pos": "n",
+          "definition": "فعل عكس الترتيب أو المكان",
+          "example": null
+        }
+      ]
+    },
+    {
+      "term": "خلق",
+      "register": "msa_general",
+      "sense_count": 3,
+      "poses": [
+        "n",
+        "v"
+      ],
+      "flags": [
+        "unvocalized_multi_pos_homograph:n/v"
+      ],
+      "classical_note": "Unvocalized خلق conflates khalq (creation), khuluq (moral character), and verb khalaqa (create).",
+      "samples": [
+        {
+          "synset_id": "awn4-00910190-n",
+          "ili": "i40180",
+          "pos": "n",
+          "definition": "الفعل البشري المتمثل في الإيجاد أو الابتكار",
+          "example": null
+        },
+        {
+          "synset_id": "awn4-07343542-n",
+          "ili": "i75206",
+          "pos": "n",
+          "definition": "الحدث الذي وقع في بداية شيء ما",
+          "example": "منذ إنشائها كانت الخطة محكوماً عليها بالفشل"
+        },
+        {
+          "synset_id": "awn4-01643749-v",
+          "ili": "i29942",
+          "pos": "v",
+          "definition": "الإبداع بوسائل فنية",
+          "example": "أبدع قصيدة"
+        }
+      ]
+    }
+  ]
+}

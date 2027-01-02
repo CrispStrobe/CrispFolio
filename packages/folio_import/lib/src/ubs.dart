@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Reads a dictionary of the United Bible Societies: of the Greek New
@@ -38,10 +39,29 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
   for (final e in _list(jsonDecode(_plain(entries)))) {
     final lemma = _composed(e['Lemma'] as String);
     final strong = [for (final s in (e['StrongCodes'] as List? ?? const [])) s as String];
-    pack.passage(strong.firstOrNull ?? 'N${e['MainId']}');
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': lemma}));
-    pack.token(lemma, after: '', layers: {'lemma': lemma, 'strong': strong.join(' ')});
-    for (final form in _list(e['BaseForms'])) {
+    final baseForms = _list(e['BaseForms']).toList();
+    final rawPosList = <String>[
+      for (final form in baseForms)
+        for (final p in (form['PartsOfSpeech'] as List? ?? const []))
+          if ('$p'.trim().isNotEmpty) '$p'.trim(),
+    ];
+    final normPosList = <String>{
+      for (final p in rawPosList)
+        if (normalizeLexiconPos(p) case final np when np.isNotEmpty) np,
+    }.toList();
+    final posStr = normPosList.join(', ');
+    final entryStart = pack.tokenCount;
+    final ref = pack.passage(strong.firstOrNull ?? 'N${e['MainId']}');
+    pack.annotations.add(Annotation('head', entryStart, entryStart, {'text': lemma}));
+    pack.token(
+      lemma,
+      after: '',
+      layers: {'lemma': lemma, 'strong': strong.join(' '), if (posStr.isNotEmpty) 'pos': posStr},
+    );
+    final lexicalSenses = <LexicalSenseRecord>[];
+    final entryNotes = <String>[];
+    var lexicalOrder = 0;
+    for (final form in baseForms) {
       final kind = (form['PartsOfSpeech'] as List? ?? const []).join(', ');
       if (kind.isNotEmpty) line(kind);
       var number = 0;
@@ -67,19 +87,36 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
         final places = [
           for (final r in (m['LEXReferences'] as List? ?? const [])) ?_place(r as String),
         ]..sort();
+        final entryCode = (m['LEXEntryCode'] as String? ?? '').trim();
         pack.append('\n');
         final start = pack.tokenCount;
-        write(
-          '$number. ${[glosses, definition].where((s) => s.isNotEmpty).join(': ')}'
-          '${domain.isEmpty ? '' : ' [${[?m['LEXEntryCode'] as String?, domain].join(' ')}]'}',
-        );
+        final fullSense =
+            '$number. ${[glosses, definition].where((s) => s.isNotEmpty).join(': ')}'
+            '${domain.isEmpty ? '' : ' [${[if (entryCode.isNotEmpty) entryCode, domain].join(' ')}]'}';
+        write(fullSense);
         pack.annotations.add(
           Annotation('sense', start, pack.tokenCount, {
+            if (entryCode.isNotEmpty) 'id': entryCode,
             'gloss': glosses,
             if (domain.isNotEmpty) 'domain': domain,
             if (places.isNotEmpty) 'places': SensePlaces.write(places),
           }),
         );
+        final senseDef = [glosses, definition].where((s) => s.isNotEmpty).join(': ');
+        if (senseDef.isNotEmpty) {
+          lexicalOrder++;
+          lexicalSenses.add(
+            LexicalSenseRecord(
+              id: entryCode.isNotEmpty ? entryCode : '$ref.s$lexicalOrder',
+              order: lexicalOrder,
+              definition: senseDef,
+              labels: [
+                if (kind.isNotEmpty && baseForms.length > 1) kind,
+                if (domain.isNotEmpty) domain,
+              ],
+            ),
+          );
+        }
         if (sense?['Comments'] case final String comment when comment.trim().isNotEmpty) {
           line(_marks(comment));
         }
@@ -88,9 +125,21 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
     for (final n in _list(e['Notes'])) {
       final text = _marks(n['Content'] as String? ?? '');
       // Translators have left some of their placeholders.
-      if (text.isNotEmpty && !text.startsWith('NEW NOTE')) line('Note: $text');
+      if (text.isNotEmpty && !text.startsWith('NEW NOTE')) {
+        line('Note: $text');
+        entryNotes.add('Note: $text');
+      }
     }
     pack.append('\n');
+    addLexicalAnnotation(
+      pack,
+      start: entryStart,
+      ref: ref,
+      headword: lemma,
+      partOfSpeech: posStr.isNotEmpty ? posStr : null,
+      senses: lexicalSenses,
+      notes: entryNotes,
+    );
   }
   return result;
 }

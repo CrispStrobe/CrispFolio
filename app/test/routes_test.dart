@@ -1,7 +1,13 @@
 import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/routes.dart';
+import 'package:crispfolio/data/secrets.dart';
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/parts/offers.dart';
+import 'package:crispfolio/parts/reader_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -66,6 +72,74 @@ void main() {
     );
   });
 
+  test('catalogue share URLs preserve the deployment path and encoded filter parameters', () {
+    final state = CatalogueFilterState(
+      query: 'أرسطو & Plato + 1',
+      groupBy: 'work',
+      collectionId: ':catalogue',
+      arabicCoverage: const CatalogueArabicCoverage(
+        metric: 'letters',
+        min: 25,
+        max: 75,
+        excludeOcr: true,
+      ),
+      dateCoverage: HistoricalDateCoverage.known,
+      dateThrough: HistoricalYear(1, HistoricalDateEra.bce),
+    );
+    final link = catalogueShareUrl(
+      Uri.parse('https://example.org/reader/?unused=1#/read/plato'),
+      state,
+    );
+    expect(link.path, '/reader/');
+    expect(link.hasQuery, isFalse);
+    final parsed = parseFolioRoute(link.fragment) as CatalogueRoute;
+    expect(parsed.filter.toQueryParameters(), state.toQueryParameters());
+    expect(parseFolioRoute('/catalogue?df=100001:ce'), isA<CatalogueRoute>());
+    expect(parseFolioRoute('/catalogue?df=3:ce&dt=2:ce'), isA<CatalogueRoute>());
+    expect(parseFolioRoute('/catalogue?q=%FF'), isA<HomeTabRoute>());
+  });
+
+  testWidgets('catalogue link opens the filtered catalogue and backs to HomePage', (tester) async {
+    final state = CatalogueFilterState(
+      query: 'Plato Republic',
+      dateCoverage: HistoricalDateCoverage.known,
+      dateFrom: HistoricalYear(400, HistoricalDateEra.bce),
+      dateThrough: HistoricalYear(300, HistoricalDateEra.bce),
+    );
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    await show(tester, shelf, desktop, route: state.toShareUri().toString());
+
+    expect(find.byType(CollectionsPage), findsOneWidget);
+    expect(find.text('Historical dates · Death year'), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+    final copied = find.byKey(const ValueKey('copy-catalogue-filter-link'));
+    expect(copied, findsOneWidget);
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        clipboard = (call.arguments as Map<Object?, Object?>)['text'] as String;
+      }
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tapVisible(tester, copied);
+    final parsed = parseFolioRoute(Uri.parse(clipboard!).fragment) as CatalogueRoute;
+    expect(parsed.filter.toQueryParameters(), state.toQueryParameters());
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('deep link to /read/<id>/<ref> opens passage and backs to HomePage', (tester) async {
     final shelf = await shelfWith([greek()]);
     tester.view
@@ -94,6 +168,71 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
     expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('shared Genesis link downloads the companion before opening both editions', (
+    tester,
+  ) async {
+    final installed = <String>[];
+    final shelf = Shelf(
+      MemoryStorage(),
+      secrets: MemorySecretStore(),
+      openModels: (_) => FakeModels(),
+      downloader: (ticket, onBytes, {cancel}) async {
+        final edition = entryOf(ticket).info();
+        installed.add(edition.id);
+        final verses = importVerseLines(
+          edition.id == 'luther' ? 'Am Anfang' : 'In principio',
+          'GEN 1:1',
+          edition,
+        );
+        return (bytes: verses.pack.build(), warnings: const <String, int>{});
+      },
+    );
+    addTearDown(shelf.dispose);
+    await shelf.load();
+    await show(tester, shelf, desktop, route: '/read/vulgata,luther/GEN.1.1');
+    expect(installed, isEmpty);
+    await tapVisible(tester, find.text('Download and compare'));
+    expect(installed, ['luther', 'vulgata']);
+    expect(find.byTooltip('Choose edition for column 1'), findsOneWidget);
+    expect(find.byTooltip('Choose edition for column 2'), findsOneWidget);
+    expect(find.textContaining('In principio', findRichText: true), findsWidgets);
+    expect(find.textContaining('Am Anfang', findRichText: true), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('edition menus replace one column and swap the base at the current verse', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      greek(),
+      for (final id in ['one', 'two', 'three'])
+        importVerseLines('first-$id\nsecond-$id', 'JHN 1:1\nJHN 1:2', info(id, 'la', 'bible')),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/one,two,gnt/JHN.1.2');
+    Future<void> choose(String column, String id) async {
+      await tester.tap(find.byKey(ValueKey('column-$column')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.ancestor(
+          of: find.text('Title of $id (la)'),
+          matching: find.bySubtype<CheckedPopupMenuItem<Object?>>(),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await choose('two', 'three');
+    expect(find.byKey(const ValueKey('column-two')), findsNothing);
+    expect(find.byKey(const ValueKey('column-gnt')), findsOneWidget);
+    expect(shelf.beside['one'], 'three');
+    await choose('one', 'three');
+    expect(shelf.beside['three'], 'one');
+    expect(find.byKey(const ValueKey('column-gnt')), findsOneWidget);
+    expect(find.textContaining('second-three', findRichText: true), findsWidgets);
+    expect(tester.widget<ReaderBar>(find.byType(ReaderBar)).current.value, 1);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('multi-column Bible deep link /read/a,b,c/REF opens parallel columns', (
@@ -363,7 +502,7 @@ void main() {
 
       // Chapter browsing should include the rest of the chapter, preserving
       // the commentary's own numbering on its links.
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+      await selectStudyTask(tester, 'Notes');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Browse chapter notes'));
       await tester.pumpAndSettle();
@@ -421,7 +560,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Cited range: John 1:1–3'), findsOneWidget);
       expect(find.textContaining('The text "missing-parallel" is not installed'), findsWidgets);
-      expect(find.textContaining('In principio', findRichText: true), findsNothing);
+      // A selected range still lists partial matches in study. No substitute
+      // may appear in the reading columns or in the reader's active pair.
+      expect(find.byKey(const ValueKey('column-vul')), findsNothing);
+      final latin = find.textContaining('In principio', findRichText: true);
+      expect(latin, findsOneWidget);
+      expect(find.ancestor(of: latin, matching: find.byType(DetailView)), findsOneWidget);
 
       // 3. Missing ref in installed edition reports explicitly.
       await tester.pumpWidget(

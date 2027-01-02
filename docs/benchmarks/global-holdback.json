@@ -1,0 +1,47 @@
+{
+  "totals": {
+    "base": {
+      "gold": 300,
+      "correct": 250,
+      "wrong": 41,
+      "addedCorrect": 99,
+      "lostCorrect": 10,
+      "newWrong": 39,
+      "negativeWrong": 0,
+      "cases": 20,
+      "manyGold": 279,
+      "manyCorrect": 235,
+      "removedWrong": 15
+    },
+    "hybrid": {
+      "gold": 300,
+      "correct": 163,
+      "wrong": 17,
+      "addedCorrect": 2,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "negativeWrong": 0,
+      "cases": 20,
+      "manyGold": 279,
+      "manyCorrect": 149,
+      "removedWrong": 0
+    }
+  },
+  "changes": {
+    "thab-ann/separated-0-2": [
+      [
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      [],
+      [],
+      []
+    ]
+  }
+}

@@ -1,0 +1,1195 @@
+{
+  "schema": 1,
+  "base_revision": "814be38be344f3dd50b5c589ea5f90740e915a71",
+  "scope": "Only explicit many-to-one source addresses checked against pinned Lieberman edition; not semantic alignments or reviewed links.",
+  "pairs": [
+    {
+      "commentary": "sefaria-otz-6c3800362a80",
+      "commentary_title": "Brief Commentary on Bava Batra",
+      "commentary_sha256": "8f436ceac61d0a6459c7b47de18f61daf853312c7d5bad5ca0f59e9eef0dd4ee",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Bava_Batra",
+      "base_titles": [
+        "Tosefta Bava Batra (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-batra/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-batra/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "f088228c4b6e12afbecdaecf4c1b88940ed127c336a50fa504061a994a526fec",
+      "comment_segments": 220,
+      "mapped_candidates": 220,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 115,
+      "base_refs": 174,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-99fe77d8249b",
+      "commentary_title": "Brief Commentary on Bava Kamma",
+      "commentary_sha256": "7fb0e56ce085fd27be7cddcdd6fac34b6634b56d7cdf6ebac691fbfa444aa883",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Bava_Kamma",
+      "base_titles": [
+        "Tosefta Bava Kamma (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-kamma/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-kamma/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "65d1e8697a16af8b05a46a83168f1c90506dd5e3e7ddf9e4b2a6e2aecbf6c64f",
+      "comment_segments": 232,
+      "mapped_candidates": 232,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 116,
+      "base_refs": 218,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-87c2e58e7324",
+      "commentary_title": "Brief Commentary on Bava Metzia",
+      "commentary_sha256": "42d5162dce5c6ec220fcf9c0f06eb3c0409885f8cb207a7e48741fefa7304e20",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Bava_Metzia",
+      "base_titles": [
+        "Tosefta Bava Metzia (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-metzia/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-metzia/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ce2e1d8df39dbb4f6836b40f7e9716b0077960e4f8d7f23994d95a93bd72cf7",
+      "comment_segments": 375,
+      "mapped_candidates": 375,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 179,
+      "base_refs": 285,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-4d944360e4d9",
+      "commentary_title": "Brief Commentary on Beitzah",
+      "commentary_sha256": "15872c95f858c02594326f51402f878b8b164201ce9cf1083faa1e51466feef6",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Beitzah",
+      "base_titles": [
+        "Tosefta Beitzah (Lieberman)"
+      ],
+      "base_variant": "tosefta/beitzah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/beitzah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "f91ba69dfb12f5f5f05966303a3cf1694e160d647e3db56cc37d7d66d31ca98b",
+      "comment_segments": 166,
+      "mapped_candidates": 166,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 65,
+      "base_refs": 74,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-5c0dd420642c",
+      "commentary_title": "Brief Commentary on Berakhot",
+      "commentary_sha256": "4863f92dc2b509bb925d06a9439548445a26cf4fbc8fcd2cba9c64f4e39d0c7a",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Berakhot",
+      "base_titles": [
+        "Tosefta Berakhot (Lieberman)"
+      ],
+      "base_variant": "tosefta/berakhot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/berakhot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "ae5f2b2fe2effa96dec5629426b4dbd00f221e74bdb215fabc172cb2ea5a5131",
+      "comment_segments": 188,
+      "mapped_candidates": 188,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 100,
+      "base_refs": 140,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-8844cf65ebc2",
+      "commentary_title": "Brief Commentary on Bikkurim",
+      "commentary_sha256": "4f5957968359244cc5520a582aca3bd998b32b5a864def4e4395cdde2d90fadf",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Bikkurim",
+      "base_titles": [
+        "Tosefta Bikkurim (Lieberman)"
+      ],
+      "base_variant": "tosefta/bikkurim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bikkurim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "cf073580029b6ce6b35db61507d236d2315775a1444ce94df02117fa2780103b",
+      "comment_segments": 51,
+      "mapped_candidates": 51,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 18,
+      "base_refs": 23,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-3bf692b50521",
+      "commentary_title": "Brief Commentary on Chagigah",
+      "commentary_sha256": "1340d0cfb1563ccba82843044647eb15ae81385b6f2bb1062ef1451674360ccf",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Chagigah",
+      "base_titles": [
+        "Tosefta Chagigah (Lieberman)"
+      ],
+      "base_variant": "tosefta/chagigah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/chagigah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2cde737f4e9e320ed8c80babc9cbcef19dc914a96b8073d6815bc775a7847329",
+      "comment_segments": 101,
+      "mapped_candidates": 101,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 43,
+      "base_refs": 57,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-85225f4c951c",
+      "commentary_title": "Brief Commentary on Challah",
+      "commentary_sha256": "18b376ae77fa14ea5a95a4db751456325cb6c2efe53cfa5c3074a7ce95c9f165",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Challah",
+      "base_titles": [
+        "Tosefta Challah (Lieberman)"
+      ],
+      "base_variant": "tosefta/challah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/challah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "104be265cbd6b3dc09927d8b9e12987dd5c6edae98b4f93f0fecf7c15543a244",
+      "comment_segments": 57,
+      "mapped_candidates": 57,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 21,
+      "base_refs": 24,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-fe451410dfc7",
+      "commentary_title": "Brief Commentary on Demai",
+      "commentary_sha256": "947a94857334ca97c8d887dad63df733d0afc41d78dfe48850570b99705725d2",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Demai",
+      "base_titles": [
+        "Tosefta Demai (Lieberman)"
+      ],
+      "base_variant": "tosefta/demai/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/demai/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "44ec7bd6deca721cb997c2c0fefe8b7cac9b8fc3c855353445d765218c4cf1c1",
+      "comment_segments": 417,
+      "mapped_candidates": 417,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 156,
+      "base_refs": 180,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f4df06c2535b",
+      "commentary_title": "Brief Commentary on Eruvin",
+      "commentary_sha256": "4e888e312df8787f6886383f93f66ba5091c6ce40bb034ababf43e3dc8217836",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Eruvin",
+      "base_titles": [
+        "Tosefta Eruvin (Lieberman)"
+      ],
+      "base_variant": "tosefta/eruvin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/eruvin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "fd8acccdf37129e24858e15d0dcbe3b98e64ea61d574ee7e2daecd207a65d5e3",
+      "comment_segments": 340,
+      "mapped_candidates": 340,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 138,
+      "base_refs": 159,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9b5f598dee6a",
+      "commentary_title": "Brief Commentary on Gittin",
+      "commentary_sha256": "dd44cec080441efa60d8a24cfaea9b76c7348be3c2682f42395d59bf900b970c",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Gittin",
+      "base_titles": [
+        "Tosefta Gittin (Lieberman)"
+      ],
+      "base_variant": "tosefta/gittin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/gittin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0f1d4ec1c8d923c022e0fee6234c54c0e3f1f38486edfb39a461ab0bc97d50b9",
+      "comment_segments": 134,
+      "mapped_candidates": 134,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 59,
+      "base_refs": 83,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-88a30bdc17c1",
+      "commentary_title": "Brief Commentary on Ketubot",
+      "commentary_sha256": "bdc3a76dcf010f9839ddbc6992d18d63c1df9ebd7d40e0f9c54d215213a25d8b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Ketubot",
+      "base_titles": [
+        "Tosefta Ketubot (Lieberman)"
+      ],
+      "base_variant": "tosefta/ketubot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/ketubot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "c1034a33f6d572d4d6bbf093595e289d0e804674da0fc2f006e19bdb41459188",
+      "comment_segments": 237,
+      "mapped_candidates": 237,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 79,
+      "base_refs": 100,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f4c07f369c23",
+      "commentary_title": "Brief Commentary on Kiddushin",
+      "commentary_sha256": "4be5476d2891086c8825eca03dc8b92b2b1f4e72abf09b2193237165ea219fba",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Kiddushin",
+      "base_titles": [
+        "Tosefta Kiddushin (Lieberman)"
+      ],
+      "base_variant": "tosefta/kiddushin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/kiddushin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "78dd8bc71136a917f998b8fb25fbeda4a486f69712d17c863d179110fd8fdd69",
+      "comment_segments": 87,
+      "mapped_candidates": 87,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 40,
+      "base_refs": 73,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-2ec2055113d3",
+      "commentary_title": "Brief Commentary on Kilayim",
+      "commentary_sha256": "2daaf48b8235620e9ad693685f14085404797e8e4ad21c7b9737843dd738043e",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Kilayim",
+      "base_titles": [
+        "Tosefta Kilayim (Lieberman)"
+      ],
+      "base_variant": "tosefta/kilayim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/kilayim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "a30477729ec09c45c3c8d7b20fea0cabedd4b9e476dd92390654c27d6a315bf3",
+      "comment_segments": 201,
+      "mapped_candidates": 201,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 81,
+      "base_refs": 92,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9d6a41c2a497",
+      "commentary_title": "Brief Commentary on Maaser Sheni",
+      "commentary_sha256": "955a15125f50b998196535f5eb11cda7c9a984bcb860a76780af0365872fa176",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Maaser_Sheni",
+      "base_titles": [
+        "Tosefta Maaser Sheni (Lieberman)"
+      ],
+      "base_variant": "tosefta/maaser-sheni/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/maaser-sheni/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ccf6cd48dca2a5c01ae5bc5fcbedf66596f044fa24624e25d2150789469a459",
+      "comment_segments": 243,
+      "mapped_candidates": 243,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 86,
+      "base_refs": 100,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-b1f6d95bd3d8",
+      "commentary_title": "Brief Commentary on Maasrot",
+      "commentary_sha256": "52f5e204f7fd18a9c244703dc9972f8399f122b31797a78d802c2d3dcca6fdb2",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Maasrot",
+      "base_titles": [
+        "Tosefta Maasrot (Lieberman)"
+      ],
+      "base_variant": "tosefta/maasrot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/maasrot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "b221a89c71b385fd772c234e65699b220281cb9caf5d217a59bc40491d90f050",
+      "comment_segments": 143,
+      "mapped_candidates": 143,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 47,
+      "base_refs": 49,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9415e6d860d2",
+      "commentary_title": "Brief Commentary on Megillah",
+      "commentary_sha256": "8056cc07c86fa2f2adfc3b009cdfabebb6d08017b6a50468aeeb5ba976b7f62c",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Megillah",
+      "base_titles": [
+        "Tosefta Megillah (Lieberman)"
+      ],
+      "base_variant": "tosefta/megillah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/megillah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2f74c4422c27679681ad9bbdb02aa258ddc5162ccccd52e20416642386323042",
+      "comment_segments": 69,
+      "mapped_candidates": 69,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 41,
+      "base_refs": 80,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-dbf099d1afe4",
+      "commentary_title": "Brief Commentary on Moed Katan",
+      "commentary_sha256": "f6e0a3ff1ee7e2676868919d74035ca35697eb4d896de03ae7074414352608cc",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Moed_Katan",
+      "base_titles": [
+        "Tosefta Moed Katan (Lieberman)"
+      ],
+      "base_variant": "tosefta/moed-katan/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/moed-katan/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "261d946a46a52e3f74970dcf94c1e92271e9f1c59ba90e2d8ee62f72c7c30dc0",
+      "comment_segments": 52,
+      "mapped_candidates": 52,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 23,
+      "base_refs": 29,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-47e317591886",
+      "commentary_title": "Brief Commentary on Nazir",
+      "commentary_sha256": "ac631dd1a044c5e3fb4c9172d9cfbdb380ad6f3d1205a5947bef3a7a4eed3b51",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Nazir",
+      "base_titles": [
+        "Tosefta Nazir (Lieberman)"
+      ],
+      "base_variant": "tosefta/nazir/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/nazir/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "8094175746224876fffbd13574399cfec07a4cc511b42ee1b0bb55e3de57e9fb",
+      "comment_segments": 127,
+      "mapped_candidates": 127,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 44,
+      "base_refs": 61,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-3252398f4de1",
+      "commentary_title": "Brief Commentary on Nedarim",
+      "commentary_sha256": "87e8e7ae1d570d2bbbac3e24a199e062631240f036b53c35e476c2cb436694ba",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Nedarim",
+      "base_titles": [
+        "Tosefta Nedarim (Lieberman)"
+      ],
+      "base_variant": "tosefta/nedarim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/nedarim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "b8f72bf5b4496e01050310ff3aee32a9488b031571e4cd882f8cf55ed8f467a0",
+      "comment_segments": 113,
+      "mapped_candidates": 113,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 40,
+      "base_refs": 53,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-78c8f29a7931",
+      "commentary_title": "Brief Commentary on Orlah",
+      "commentary_sha256": "96671c24f238dc185b63db5d55acba5ed2a67b15649b4da0c5641ca94e85bdb7",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Orlah",
+      "base_titles": [
+        "Tosefta Orlah (Lieberman)"
+      ],
+      "base_variant": "tosefta/orlah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/orlah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "72484d355ddd953b1e1f77da0e47c8d995892c2ef2a619f3aac45494c3c1dbcb",
+      "comment_segments": 20,
+      "mapped_candidates": 20,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 8,
+      "base_refs": 8,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-293d26c5ff98",
+      "commentary_title": "Brief Commentary on Peah",
+      "commentary_sha256": "5286e1bdb231c26fddfd57a99e53093001dbf55bf89fe5a1ef7f9a0efceb6909",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Peah",
+      "base_titles": [
+        "Tosefta Peah (Lieberman)"
+      ],
+      "base_variant": "tosefta/peah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/peah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "93976c0c867c83ff09790505c21b33105b6533bb95dbdb326a6783347135c1b8",
+      "comment_segments": 158,
+      "mapped_candidates": 158,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 61,
+      "base_refs": 71,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-fd2076c136af",
+      "commentary_title": "Brief Commentary on Pesachim",
+      "commentary_sha256": "e634c3f5257fe21dfa7c57aac6f83df7a9bcd3131b77bc44174755dd0c9a5728",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Pesachim",
+      "base_titles": [
+        "Tosefta Pesachim (Lieberman)"
+      ],
+      "base_variant": "tosefta/pesachim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/pesachim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "e38a61816bd4435249b3b3424461b553d3135a37ed17bdaa06bb2da007e16d51",
+      "comment_segments": 308,
+      "mapped_candidates": 308,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 134,
+      "base_refs": 167,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-6a55327e64f3",
+      "commentary_title": "Brief Commentary on Rosh Hashanah",
+      "commentary_sha256": "c7de5732da2ea2b24652f55b60a91b040db06f4e2e071a7967ee7342f05b1396",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Rosh_Hashanah",
+      "base_titles": [
+        "Tosefta Rosh Hashanah (Lieberman)"
+      ],
+      "base_variant": "tosefta/rosh-hashanah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/rosh-hashanah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "4553dde71d3df9d9c36af674e5fe8d532f814e2320ab9307a270016855e2ba17",
+      "comment_segments": 85,
+      "mapped_candidates": 85,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 31,
+      "base_refs": 36,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-e38ea6da4612",
+      "commentary_title": "Brief Commentary on Shabbat",
+      "commentary_sha256": "f7b1aa5177c80d9716d3b9cb5764a20f949c2cb08c155d180decac406bad489d",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Shabbat",
+      "base_titles": [
+        "Tosefta Shabbat (Lieberman)"
+      ],
+      "base_variant": "tosefta/shabbat/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/shabbat/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "740aae5308b4e00a7e3609776d42b9378baa01ec9f45654508bbe8287e321de6",
+      "comment_segments": 493,
+      "mapped_candidates": 493,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 235,
+      "base_refs": 349,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-e3d719e53a6e",
+      "commentary_title": "Brief Commentary on Shekalim",
+      "commentary_sha256": "3dc6339af650e2c690ec939925f760d5214d36b1e080c90667d2b3016d6cc51b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Shekalim",
+      "base_titles": [
+        "Tosefta Shekalim (Lieberman)"
+      ],
+      "base_variant": "tosefta/shekalim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/shekalim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "9f49218b06f0f4d99cefbab61f86efdd4a46992f60fe00be38bca9a902d8ac38",
+      "comment_segments": 114,
+      "mapped_candidates": 114,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 43,
+      "base_refs": 57,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9a9da73ededa",
+      "commentary_title": "Brief Commentary on Sheviit",
+      "commentary_sha256": "34838c2afc8d23d5c46f8dca1f8271c6d0a0478ca4512396220946f0f665079b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Sheviit",
+      "base_titles": [
+        "Tosefta Sheviit (Lieberman)"
+      ],
+      "base_variant": "tosefta/sheviit/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sheviit/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "1b83a21be777c4defed65d9bb2acb302e723d05658f22697c02807336705042a",
+      "comment_segments": 337,
+      "mapped_candidates": 337,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 130,
+      "base_refs": 157,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-b5a971d89c86",
+      "commentary_title": "Brief Commentary on Sotah",
+      "commentary_sha256": "24d7863d46e0dcf5170918e8b912ebad68a4e49a49131842191f33ff39faaf04",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Sotah",
+      "base_titles": [
+        "Tosefta Sotah (Lieberman)"
+      ],
+      "base_variant": "tosefta/sotah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sotah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2baf8590f04d8fa29859ccfe8cbe1b024374592e2e6d05b5f4b952ee5a2fa73c",
+      "comment_segments": 158,
+      "mapped_candidates": 158,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 94,
+      "base_refs": 193,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-a6167ec5af92",
+      "commentary_title": "Brief Commentary on Sukkah",
+      "commentary_sha256": "d95de5e3ed02e79d5c2b18963c3765d3f0c494c8106892e0d59471f6fbae1bad",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Sukkah",
+      "base_titles": [
+        "Tosefta Sukkah (Lieberman)"
+      ],
+      "base_variant": "tosefta/sukkah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sukkah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "efb20e5971f184228dd8320e480ef19531f7f9c28b6fbce39bd4d0f443bbb8cb",
+      "comment_segments": 102,
+      "mapped_candidates": 102,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 51,
+      "base_refs": 68,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-825ef32cdf16",
+      "commentary_title": "Brief Commentary on Taanit",
+      "commentary_sha256": "cf7de2040ba2ad1b53f2d0cf3bda8eb11be493b54c290530df9a95e72f821581",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Taanit",
+      "base_titles": [
+        "Tosefta Taanit (Lieberman)"
+      ],
+      "base_variant": "tosefta/taanit/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/taanit/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ebee87d47354d57ebfcb7aa2cbcf8f0992cc2447b3b0e78624d1fd27b785398",
+      "comment_segments": 66,
+      "mapped_candidates": 66,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 32,
+      "base_refs": 44,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-6e6fabacdc37",
+      "commentary_title": "Brief Commentary on Terumot",
+      "commentary_sha256": "34530d83221f2faa3d44ae1c00c37f2f70d26d9a378598c035960126bbb0b713",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Terumot",
+      "base_titles": [
+        "Tosefta Terumot (Lieberman)"
+      ],
+      "base_variant": "tosefta/terumot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/terumot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "3e9a3133ae4127bb9f84ab5948ac9a76c3c25f98e5745916b2bda01596affff0",
+      "comment_segments": 486,
+      "mapped_candidates": 486,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 153,
+      "base_refs": 172,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-01eceec44696",
+      "commentary_title": "Brief Commentary on Yevamot",
+      "commentary_sha256": "1abd27c6306f00ccfc34780104e1aeb1de0441e687c31023edbc58f483917c17",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Yevamot",
+      "base_titles": [
+        "Tosefta Yevamot (Lieberman)"
+      ],
+      "base_variant": "tosefta/yevamot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/yevamot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "5f1572a825a86bae9b10b8097281c52f8feeb3c668dcc56e8ebccdecc8cbfdd6",
+      "comment_segments": 228,
+      "mapped_candidates": 228,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 80,
+      "base_refs": 114,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-8ab31e643ab7",
+      "commentary_title": "Brief Commentary on Yoma",
+      "commentary_sha256": "d9572b16616d36ec1366c57ba987107363779137ab4e26bb4a52c5dd91c8810a",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Brief_Commentary_on_Yoma",
+      "base_titles": [
+        "Tosefta Yoma (Lieberman)"
+      ],
+      "base_variant": "tosefta/yoma/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/yoma/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "cec1fdd39fc17e7e77b58c21113e1ea2f7877c8bd32aa4e106eb845b8a494728",
+      "comment_segments": 139,
+      "mapped_candidates": 139,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 58,
+      "base_refs": 76,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-026069f933fd",
+      "commentary_title": "Tosefta Kifshutah on Bava Batra",
+      "commentary_sha256": "f24d2115cf91da0ac2a63328dc89683434997cf16dba716283fe866eeb548a2d",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Bava_Batra",
+      "base_titles": [
+        "Tosefta Bava Batra (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-batra/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-batra/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "f088228c4b6e12afbecdaecf4c1b88940ed127c336a50fa504061a994a526fec",
+      "comment_segments": 613,
+      "mapped_candidates": 613,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 171,
+      "base_refs": 174,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-73a22c2ab00a",
+      "commentary_title": "Tosefta Kifshutah on Bava Kamma",
+      "commentary_sha256": "942eae778d5475bc4af1e33c1ff4d9c626f617558da1e4b9c266aaf3db4814a2",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Bava_Kamma",
+      "base_titles": [
+        "Tosefta Bava Kamma (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-kamma/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-kamma/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "65d1e8697a16af8b05a46a83168f1c90506dd5e3e7ddf9e4b2a6e2aecbf6c64f",
+      "comment_segments": 871,
+      "mapped_candidates": 871,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 217,
+      "base_refs": 218,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-d911cdfde5e5",
+      "commentary_title": "Tosefta Kifshutah on Bava Metzia",
+      "commentary_sha256": "047fac7686f5ce04e8a517565339bfaae2522e860b84aa5468eae4fd84567343",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Bava_Metzia",
+      "base_titles": [
+        "Tosefta Bava Metzia (Lieberman)"
+      ],
+      "base_variant": "tosefta/bava-metzia/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bava-metzia/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ce2e1d8df39dbb4f6836b40f7e9716b0077960e4f8d7f23994d95a93bd72cf7",
+      "comment_segments": 942,
+      "mapped_candidates": 942,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 282,
+      "base_refs": 285,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9c2c67459876",
+      "commentary_title": "Tosefta Kifshutah on Beitzah",
+      "commentary_sha256": "88dca815cb375f928833137acdef97523deb8fb8a5d6e56c5966f2cec52db3fa",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Beitzah",
+      "base_titles": [
+        "Tosefta Beitzah (Lieberman)"
+      ],
+      "base_variant": "tosefta/beitzah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/beitzah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "f91ba69dfb12f5f5f05966303a3cf1694e160d647e3db56cc37d7d66d31ca98b",
+      "comment_segments": 273,
+      "mapped_candidates": 273,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 73,
+      "base_refs": 74,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f94b42b6974f",
+      "commentary_title": "Tosefta Kifshutah on Berakhot",
+      "commentary_sha256": "c45d3b6624b1a6d27e9292d0db9ccbc941aad1316d916030b0185076bdb19c3b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Berakhot",
+      "base_titles": [
+        "Tosefta Berakhot (Lieberman)"
+      ],
+      "base_variant": "tosefta/berakhot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/berakhot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "ae5f2b2fe2effa96dec5629426b4dbd00f221e74bdb215fabc172cb2ea5a5131",
+      "comment_segments": 610,
+      "mapped_candidates": 610,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 137,
+      "base_refs": 140,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f43cd2d1db59",
+      "commentary_title": "Tosefta Kifshutah on Bikkurim",
+      "commentary_sha256": "61d81c7d06fa7c4ff8ed21e4f85dd9b565448d7ea2ce8da479b65dd806b8c6d4",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Bikkurim",
+      "base_titles": [
+        "Tosefta Bikkurim (Lieberman)"
+      ],
+      "base_variant": "tosefta/bikkurim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/bikkurim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "cf073580029b6ce6b35db61507d236d2315775a1444ce94df02117fa2780103b",
+      "comment_segments": 127,
+      "mapped_candidates": 127,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 23,
+      "base_refs": 23,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-dcc751349787",
+      "commentary_title": "Tosefta Kifshutah on Chagigah",
+      "commentary_sha256": "48eb00abc2e3c5cf7ca727225a333278187e0b08874cca2dae3272518a3ee03b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Chagigah",
+      "base_titles": [
+        "Tosefta Chagigah (Lieberman)"
+      ],
+      "base_variant": "tosefta/chagigah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/chagigah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2cde737f4e9e320ed8c80babc9cbcef19dc914a96b8073d6815bc775a7847329",
+      "comment_segments": 212,
+      "mapped_candidates": 212,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 57,
+      "base_refs": 57,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-73aecb11a7dc",
+      "commentary_title": "Tosefta Kifshutah on Challah",
+      "commentary_sha256": "c6454694e5b5818fc62985d052e0737fb108a9f02df51a1a5e91506ccbdc2a5b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Challah",
+      "base_titles": [
+        "Tosefta Challah (Lieberman)"
+      ],
+      "base_variant": "tosefta/challah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/challah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "104be265cbd6b3dc09927d8b9e12987dd5c6edae98b4f93f0fecf7c15543a244",
+      "comment_segments": 109,
+      "mapped_candidates": 109,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 24,
+      "base_refs": 24,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-6f99eafab85a",
+      "commentary_title": "Tosefta Kifshutah on Demai",
+      "commentary_sha256": "a87fecac927292281c90f50709672fd75c30b758a11abe0060840bb3484d37dc",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Demai",
+      "base_titles": [
+        "Tosefta Demai (Lieberman)"
+      ],
+      "base_variant": "tosefta/demai/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/demai/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "44ec7bd6deca721cb997c2c0fefe8b7cac9b8fc3c855353445d765218c4cf1c1",
+      "comment_segments": 698,
+      "mapped_candidates": 698,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 178,
+      "base_refs": 180,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-af01cb91e248",
+      "commentary_title": "Tosefta Kifshutah on Eruvin",
+      "commentary_sha256": "bf770940be72a8eddd8fbf9a88841159967cfcddffd33a3f90c05dc5c5fc7e2b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Eruvin",
+      "base_titles": [
+        "Tosefta Eruvin (Lieberman)"
+      ],
+      "base_variant": "tosefta/eruvin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/eruvin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "fd8acccdf37129e24858e15d0dcbe3b98e64ea61d574ee7e2daecd207a65d5e3",
+      "comment_segments": 662,
+      "mapped_candidates": 662,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 159,
+      "base_refs": 159,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-27a9efa4a5bb",
+      "commentary_title": "Tosefta Kifshutah on Gittin",
+      "commentary_sha256": "f25e7ef581c4d1e200739158062978fcf12f4503f77332eaa69af6206fcaffcf",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Gittin",
+      "base_titles": [
+        "Tosefta Gittin (Lieberman)"
+      ],
+      "base_variant": "tosefta/gittin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/gittin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0f1d4ec1c8d923c022e0fee6234c54c0e3f1f38486edfb39a461ab0bc97d50b9",
+      "comment_segments": 294,
+      "mapped_candidates": 294,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 83,
+      "base_refs": 83,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f65f22d5cd0e",
+      "commentary_title": "Tosefta Kifshutah on Ketubot",
+      "commentary_sha256": "fb0db9ddef14c4259b0d90749099994901eb1be694122ee9be72509af16e21e5",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Ketubot",
+      "base_titles": [
+        "Tosefta Ketubot (Lieberman)"
+      ],
+      "base_variant": "tosefta/ketubot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/ketubot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "c1034a33f6d572d4d6bbf093595e289d0e804674da0fc2f006e19bdb41459188",
+      "comment_segments": 478,
+      "mapped_candidates": 478,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 100,
+      "base_refs": 100,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-85882fe7bad1",
+      "commentary_title": "Tosefta Kifshutah on Kiddushin",
+      "commentary_sha256": "e3b295a7edcaab01906557b414d3ca511af209d3cbc08820348e510fe9aba96c",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Kiddushin",
+      "base_titles": [
+        "Tosefta Kiddushin (Lieberman)"
+      ],
+      "base_variant": "tosefta/kiddushin/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/kiddushin/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "78dd8bc71136a917f998b8fb25fbeda4a486f69712d17c863d179110fd8fdd69",
+      "comment_segments": 223,
+      "mapped_candidates": 223,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 71,
+      "base_refs": 73,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-a38552d46973",
+      "commentary_title": "Tosefta Kifshutah on Kilayim",
+      "commentary_sha256": "e46c2eb482e6f5c9649fbf91071c79700d7a19ba3236fa587464f9b220604818",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Kilayim",
+      "base_titles": [
+        "Tosefta Kilayim (Lieberman)"
+      ],
+      "base_variant": "tosefta/kilayim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/kilayim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "a30477729ec09c45c3c8d7b20fea0cabedd4b9e476dd92390654c27d6a315bf3",
+      "comment_segments": 381,
+      "mapped_candidates": 381,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 92,
+      "base_refs": 92,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-672d24dbac9b",
+      "commentary_title": "Tosefta Kifshutah on Maaser Sheni",
+      "commentary_sha256": "626c349997a1a98235cc7e50b66ba210dbb4d08a54757a57c6eb3f311bb3015f",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Maaser_Sheni",
+      "base_titles": [
+        "Tosefta Maaser Sheni (Lieberman)"
+      ],
+      "base_variant": "tosefta/maaser-sheni/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/maaser-sheni/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ccf6cd48dca2a5c01ae5bc5fcbedf66596f044fa24624e25d2150789469a459",
+      "comment_segments": 507,
+      "mapped_candidates": 507,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 99,
+      "base_refs": 100,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-cf5d341f7c53",
+      "commentary_title": "Tosefta Kifshutah on Maasrot",
+      "commentary_sha256": "fdc22f11329150de071c2b086eef08cee05d51c4490c29d08b01d8bc3c8e4c0f",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Maasrot",
+      "base_titles": [
+        "Tosefta Maasrot (Lieberman)"
+      ],
+      "base_variant": "tosefta/maasrot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/maasrot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "b221a89c71b385fd772c234e65699b220281cb9caf5d217a59bc40491d90f050",
+      "comment_segments": 277,
+      "mapped_candidates": 277,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 49,
+      "base_refs": 49,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-2640702935a7",
+      "commentary_title": "Tosefta Kifshutah on Megillah",
+      "commentary_sha256": "5e124cf15bfa080140e157d7d20405a325f18023e822e7d761e6bab103f4b171",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Megillah",
+      "base_titles": [
+        "Tosefta Megillah (Lieberman)"
+      ],
+      "base_variant": "tosefta/megillah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/megillah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2f74c4422c27679681ad9bbdb02aa258ddc5162ccccd52e20416642386323042",
+      "comment_segments": 241,
+      "mapped_candidates": 241,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 80,
+      "base_refs": 80,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-1ea77b200c2e",
+      "commentary_title": "Tosefta Kifshutah on Moed Katan",
+      "commentary_sha256": "c3ca9c6a490de428aa75710ea9774705495e2a3b43b99cb6bfb3fc5b6974d934",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Moed_Katan",
+      "base_titles": [
+        "Tosefta Moed Katan (Lieberman)"
+      ],
+      "base_variant": "tosefta/moed-katan/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/moed-katan/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "261d946a46a52e3f74970dcf94c1e92271e9f1c59ba90e2d8ee62f72c7c30dc0",
+      "comment_segments": 89,
+      "mapped_candidates": 89,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 29,
+      "base_refs": 29,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-255afc3cd067",
+      "commentary_title": "Tosefta Kifshutah on Nazir",
+      "commentary_sha256": "19583e90f8c0b2897fcabfd79c7efd40c5a0b0bee7ab2f161cb3e390289ba37e",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Nazir",
+      "base_titles": [
+        "Tosefta Nazir (Lieberman)"
+      ],
+      "base_variant": "tosefta/nazir/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/nazir/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "8094175746224876fffbd13574399cfec07a4cc511b42ee1b0bb55e3de57e9fb",
+      "comment_segments": 263,
+      "mapped_candidates": 263,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 61,
+      "base_refs": 61,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-442e3aba1b54",
+      "commentary_title": "Tosefta Kifshutah on Nedarim",
+      "commentary_sha256": "9520040823d70be58f92dd0e58d79b81eb53240f6984d629e56de1549714ebd0",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Nedarim",
+      "base_titles": [
+        "Tosefta Nedarim (Lieberman)"
+      ],
+      "base_variant": "tosefta/nedarim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/nedarim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "b8f72bf5b4496e01050310ff3aee32a9488b031571e4cd882f8cf55ed8f467a0",
+      "comment_segments": 217,
+      "mapped_candidates": 217,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 52,
+      "base_refs": 53,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-e0cd51a6f140",
+      "commentary_title": "Tosefta Kifshutah on Orlah",
+      "commentary_sha256": "3086ed80ea7c868f148ad6c5b778c421c8ca3cc662f98fac188cf57df9a17ef2",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Orlah",
+      "base_titles": [
+        "Tosefta Orlah (Lieberman)"
+      ],
+      "base_variant": "tosefta/orlah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/orlah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "72484d355ddd953b1e1f77da0e47c8d995892c2ef2a619f3aac45494c3c1dbcb",
+      "comment_segments": 40,
+      "mapped_candidates": 40,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 8,
+      "base_refs": 8,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-3e1e699ae4ae",
+      "commentary_title": "Tosefta Kifshutah on Peah",
+      "commentary_sha256": "ec520a2438ce54b89e917d336526c4ad728c257c0638c0e2bfc6979e8aa11d71",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Peah",
+      "base_titles": [
+        "Tosefta Peah (Lieberman)"
+      ],
+      "base_variant": "tosefta/peah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/peah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "93976c0c867c83ff09790505c21b33105b6533bb95dbdb326a6783347135c1b8",
+      "comment_segments": 311,
+      "mapped_candidates": 311,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 70,
+      "base_refs": 71,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-a5432a8b3f6e",
+      "commentary_title": "Tosefta Kifshutah on Pesachim",
+      "commentary_sha256": "207fd49132a0192ba2841f7d6b1c1192e0b5beac31fe611f688d0847498f3e9e",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Pesachim",
+      "base_titles": [
+        "Tosefta Pesachim (Lieberman)"
+      ],
+      "base_variant": "tosefta/pesachim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/pesachim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "e38a61816bd4435249b3b3424461b553d3135a37ed17bdaa06bb2da007e16d51",
+      "comment_segments": 633,
+      "mapped_candidates": 633,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 163,
+      "base_refs": 167,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-9c9c8a7bb0cd",
+      "commentary_title": "Tosefta Kifshutah on Rosh Hashanah",
+      "commentary_sha256": "a3305dd3f5b0c750600a547b96980d359d9e58d4e7cdec284873cf86e63f2039",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Rosh_Hashanah",
+      "base_titles": [
+        "Tosefta Rosh Hashanah (Lieberman)"
+      ],
+      "base_variant": "tosefta/rosh-hashanah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/rosh-hashanah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "4553dde71d3df9d9c36af674e5fe8d532f814e2320ab9307a270016855e2ba17",
+      "comment_segments": 155,
+      "mapped_candidates": 155,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 36,
+      "base_refs": 36,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-1cbd533ae96c",
+      "commentary_title": "Tosefta Kifshutah on Shabbat",
+      "commentary_sha256": "01fb90ec468e5ade76a3028f8f6063438e98e857fc286e0ee3bf3e7b4420270b",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Shabbat",
+      "base_titles": [
+        "Tosefta Shabbat (Lieberman)"
+      ],
+      "base_variant": "tosefta/shabbat/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/shabbat/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "740aae5308b4e00a7e3609776d42b9378baa01ec9f45654508bbe8287e321de6",
+      "comment_segments": 1349,
+      "mapped_candidates": 1349,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 341,
+      "base_refs": 349,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-0ccaac145dc0",
+      "commentary_title": "Tosefta Kifshutah on Shekalim",
+      "commentary_sha256": "22f6e219aebefbd03ee9d3812094a6bfd4fe9a596a41f722a9c942698ea15ce2",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Shekalim",
+      "base_titles": [
+        "Tosefta Shekalim (Lieberman)"
+      ],
+      "base_variant": "tosefta/shekalim/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/shekalim/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "9f49218b06f0f4d99cefbab61f86efdd4a46992f60fe00be38bca9a902d8ac38",
+      "comment_segments": 255,
+      "mapped_candidates": 255,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 57,
+      "base_refs": 57,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-7a3a22a63683",
+      "commentary_title": "Tosefta Kifshutah on Sheviit",
+      "commentary_sha256": "a5abe00c2f30c59180f9da75090b80adf691e77d0661f7814a98dc4f13b90399",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Sheviit",
+      "base_titles": [
+        "Tosefta Sheviit (Lieberman)"
+      ],
+      "base_variant": "tosefta/sheviit/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sheviit/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "1b83a21be777c4defed65d9bb2acb302e723d05658f22697c02807336705042a",
+      "comment_segments": 631,
+      "mapped_candidates": 631,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 155,
+      "base_refs": 157,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-54558bbefc3b",
+      "commentary_title": "Tosefta Kifshutah on Sotah",
+      "commentary_sha256": "45bf08b8b12d30f62e23dbab27990c338be871eca1ea98a835b39817b6945928",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Sotah",
+      "base_titles": [
+        "Tosefta Sotah (Lieberman)"
+      ],
+      "base_variant": "tosefta/sotah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sotah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "2baf8590f04d8fa29859ccfe8cbe1b024374592e2e6d05b5f4b952ee5a2fa73c",
+      "comment_segments": 695,
+      "mapped_candidates": 695,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 185,
+      "base_refs": 193,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-1b8e6f698405",
+      "commentary_title": "Tosefta Kifshutah on Sukkah",
+      "commentary_sha256": "e73020bcfd6fcdb6fe3d444260fa0b68fcd58d2c9cc6fe87a3ab5e9ddce64d23",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Sukkah",
+      "base_titles": [
+        "Tosefta Sukkah (Lieberman)"
+      ],
+      "base_variant": "tosefta/sukkah/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/sukkah/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "efb20e5971f184228dd8320e480ef19531f7f9c28b6fbce39bd4d0f443bbb8cb",
+      "comment_segments": 267,
+      "mapped_candidates": 267,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 66,
+      "base_refs": 68,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-5b49161df45d",
+      "commentary_title": "Tosefta Kifshutah on Taanit",
+      "commentary_sha256": "ad2b939bc8d974b644dfe504c4ddf9269aa5a103273a01d58a7340060ad7a2d9",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Taanit",
+      "base_titles": [
+        "Tosefta Taanit (Lieberman)"
+      ],
+      "base_variant": "tosefta/taanit/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/taanit/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "0ebee87d47354d57ebfcb7aa2cbcf8f0992cc2447b3b0e78624d1fd27b785398",
+      "comment_segments": 185,
+      "mapped_candidates": 185,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 44,
+      "base_refs": 44,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-861c104e59e6",
+      "commentary_title": "Tosefta Kifshutah on Terumot",
+      "commentary_sha256": "e6b80655ed2c95414bd73e03e5f4daa745d65bb07810c8c1a843e7ccc2a61d14",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Terumot",
+      "base_titles": [
+        "Tosefta Terumot (Lieberman)"
+      ],
+      "base_variant": "tosefta/terumot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/terumot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "3e9a3133ae4127bb9f84ab5948ac9a76c3c25f98e5745916b2bda01596affff0",
+      "comment_segments": 939,
+      "mapped_candidates": 939,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 171,
+      "base_refs": 172,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-8595e06a1d73",
+      "commentary_title": "Tosefta Kifshutah on Yevamot",
+      "commentary_sha256": "6e83535843a6c8b51674d2b99523d99354415a1dbf578a86132ef0b185398406",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Yevamot",
+      "base_titles": [
+        "Tosefta Yevamot (Lieberman)"
+      ],
+      "base_variant": "tosefta/yevamot/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/yevamot/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "5f1572a825a86bae9b10b8097281c52f8feeb3c668dcc56e8ebccdecc8cbfdd6",
+      "comment_segments": 729,
+      "mapped_candidates": 729,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 114,
+      "base_refs": 114,
+      "review_status": "unreviewed-explicit-address-candidates"
+    },
+    {
+      "commentary": "sefaria-otz-f1d4895838a1",
+      "commentary_title": "Tosefta Kifshutah on Yoma",
+      "commentary_sha256": "e2e58e9d883345d448aeab50c602a374be384ed2d72bd441aead1d2a799222ca",
+      "source_index_url": "https://www.sefaria.org/api/v2/raw/index/Tosefta_Kifshutah_on_Yoma",
+      "base_titles": [
+        "Tosefta Yoma (Lieberman)"
+      ],
+      "base_variant": "tosefta/yoma/sefaria-tosefta-lieberman/he-json",
+      "base_path": "authors/tosefta/works/yoma/sefaria-tosefta-lieberman/he-json.json",
+      "base_sha256": "cec1fdd39fc17e7e77b58c21113e1ea2f7877c8bd32aa4e106eb845b8a494728",
+      "comment_segments": 381,
+      "mapped_candidates": 381,
+      "unmatched_comment_segments": 0,
+      "matched_base_refs": 76,
+      "base_refs": 76,
+      "review_status": "unreviewed-explicit-address-candidates"
+    }
+  ]
+}

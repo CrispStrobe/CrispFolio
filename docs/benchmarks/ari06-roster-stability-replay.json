@@ -1,0 +1,2292 @@
+{
+ "inputs": {
+  "development": "eca6643b7151e50df81ce207972d77e895bf2d38f8045d81f30e29236a376110",
+  "qualification": "70a446163f380d104456da4e3f5a595b5ed149d71ac69aae5a9f6f52c11a0ae0"
+ },
+ "panels": {
+  "development": {
+   "full": {
+    "cases": {
+     "previous-development/full/complete": {
+      "additions": [],
+      "baselineCorrect": 4,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-development/full/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/full/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-development/full/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/full/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/full/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/full/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/full/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-development/full/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-qualification/full/complete": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 2,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "previous-qualification/full/omit-source-0": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-qualification/full/omit-source-1": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-qualification/full/omit-source-2": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-qualification/full/omit-source-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-qualification/full/omit-target-0": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "previous-qualification/full/omit-target-1": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-qualification/full/omit-target-2": {
+      "additions": [
+       [
+        "alcorpus-albu-abbr",
+        "alcorpus-albu-abbr"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "previous-qualification/full/omit-target-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": true,
+    "summary": {
+     "baselineCorrect": 42,
+     "baselineWrong": 63,
+     "cases": 18,
+     "correct": 56,
+     "gainedCorrect": 14,
+     "gold": 56,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 63
+    }
+   },
+   "partial": {
+    "cases": {
+     "previous-development/source-first-half/complete": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/source-first-half/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/source-first-half/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/source-first-half/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/source-first-half/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/source-first-half/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/source-first-half/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "previous-development/source-first-half/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/source-first-half/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-development/target-last-half/complete": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ],
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-source-0": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ],
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-source-1": {
+      "additions": [
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-source-2": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ],
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-source-3": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/target-last-half/omit-target-0": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ],
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-target-1": {
+      "additions": [
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-development/target-last-half/omit-target-2": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ],
+       [
+        "alcorpus-avic-qual",
+        "alcorpus-avic-qual"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/target-last-half/omit-target-3": {
+      "additions": [
+       [
+        "alcorpus-avic-met",
+        "alcorpus-avic-met"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/source-first-half/complete": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 2,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/source-first-half/omit-source-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/source-first-half/omit-source-1": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/source-first-half/omit-source-2": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/source-first-half/omit-source-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/source-first-half/omit-target-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/source-first-half/omit-target-1": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/source-first-half/omit-target-2": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/source-first-half/omit-target-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ],
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 2,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/target-last-half/complete": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/target-last-half/omit-source-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/target-last-half/omit-source-1": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/target-last-half/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/target-last-half/omit-source-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/target-last-half/omit-target-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/target-last-half/omit-target-1": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/target-last-half/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "previous-qualification/target-last-half/omit-target-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anpost",
+        "alcorpus-aris-anpost"
+       ]
+      ],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": true,
+    "summary": {
+     "baselineCorrect": 56,
+     "baselineWrong": 56,
+     "cases": 36,
+     "correct": 91,
+     "gainedCorrect": 35,
+     "gold": 112,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 56
+    }
+   },
+   "short": {
+    "cases": {
+     "previous-development/short-source/complete": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-source/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/complete": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-development/short-target/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/complete": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-source-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-source-2": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-source-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-target-0": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-target-2": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-source/omit-target-3": {
+      "additions": [
+       [
+        "alcorpus-aris-anim3",
+        "alcorpus-aris-anim3"
+       ]
+      ],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 1,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-target/complete": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-target/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "previous-qualification/short-target/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "previous-qualification/short-target/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": true,
+    "summary": {
+     "baselineCorrect": 0,
+     "baselineWrong": 7,
+     "cases": 36,
+     "correct": 7,
+     "gainedCorrect": 7,
+     "gold": 112,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 7
+    }
+   },
+   "span": {
+    "cases": {
+     "avic-generation/complete": {
+      "additions": [],
+      "baselineCorrect": 6,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 6,
+      "gainedCorrect": 0,
+      "gold": 6,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "avic-generation/disjoint": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "avic-generation/source-omissions": {
+      "additions": [],
+      "baselineCorrect": 4,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "avic-generation/target-omissions": {
+      "additions": [],
+      "baselineCorrect": 4,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "causis-replay/complete": {
+      "additions": [],
+      "baselineCorrect": 10,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 10,
+      "gainedCorrect": 0,
+      "gold": 12,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "causis-replay/disjoint": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "causis-replay/source-omissions": {
+      "additions": [],
+      "baselineCorrect": 6,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 6,
+      "gainedCorrect": 0,
+      "gold": 8,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "causis-replay/target-omissions": {
+      "additions": [],
+      "baselineCorrect": 7,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 7,
+      "gainedCorrect": 0,
+      "gold": 8,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "chapter-confirmation/complete": {
+      "additions": [],
+      "baselineCorrect": 5,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 5,
+      "gainedCorrect": 0,
+      "gold": 7,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "chapter-confirmation/disjoint": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "chapter-confirmation/source-omissions": {
+      "additions": [],
+      "baselineCorrect": 4,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 4,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "chapter-confirmation/target-omissions": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "meteorology-confirmation/complete": {
+      "additions": [],
+      "baselineCorrect": 11,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 11,
+      "gainedCorrect": 0,
+      "gold": 12,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "meteorology-confirmation/disjoint": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "meteorology-confirmation/source-omissions": {
+      "additions": [],
+      "baselineCorrect": 8,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 8,
+      "gainedCorrect": 0,
+      "gold": 8,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "meteorology-confirmation/target-omissions": {
+      "additions": [],
+      "baselineCorrect": 8,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 8,
+      "gainedCorrect": 0,
+      "gold": 8,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": false,
+    "summary": {
+     "baselineCorrect": 76,
+     "baselineWrong": 9,
+     "cases": 16,
+     "correct": 76,
+     "gainedCorrect": 0,
+     "gold": 85,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 9
+    }
+   }
+  },
+  "qualification": {
+   "full": {
+    "cases": {
+     "fresh/full/complete": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 8,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 8
+     },
+     "fresh/full/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "fresh/full/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 7,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 7
+     },
+     "fresh/full/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 6,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 6
+     },
+     "fresh/full/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 6,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 6
+     },
+     "fresh/full/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 3,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 3,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "fresh/full/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "fresh/full/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 7,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 7
+     },
+     "fresh/full/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 2,
+      "baselineWrong": 7,
+      "cases": 1,
+      "correct": 2,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 7
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": false,
+    "summary": {
+     "baselineCorrect": 21,
+     "baselineWrong": 56,
+     "cases": 9,
+     "correct": 21,
+     "gainedCorrect": 0,
+     "gold": 28,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 56
+    }
+   },
+   "partial": {
+    "cases": {
+     "fresh/source-first-half/complete": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/source-first-half/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/source-first-half/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 2,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 2
+     },
+     "fresh/source-first-half/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/target-last-half/complete": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 7,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 7
+     },
+     "fresh/target-last-half/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 6,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 6
+     },
+     "fresh/target-last-half/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 6,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 6
+     },
+     "fresh/target-last-half/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 5,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 5
+     },
+     "fresh/target-last-half/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "fresh/target-last-half/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "fresh/target-last-half/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 4,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 4
+     },
+     "fresh/target-last-half/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 6,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 6
+     },
+     "fresh/target-last-half/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 7,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 7
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": false,
+    "summary": {
+     "baselineCorrect": 14,
+     "baselineWrong": 63,
+     "cases": 18,
+     "correct": 14,
+     "gainedCorrect": 0,
+     "gold": 56,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 63
+    }
+   },
+   "short": {
+    "cases": {
+     "fresh/short-source/complete": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-source/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-source/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 1,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 1,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-source/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 1
+     },
+     "fresh/short-target/complete": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 4,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-source-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-source-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-source-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-source-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-target-0": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-target-1": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-target-2": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     },
+     "fresh/short-target/omit-target-3": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 3,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 0
+     }
+    },
+    "exactSafe": true,
+    "positiveRecall": false,
+    "summary": {
+     "baselineCorrect": 7,
+     "baselineWrong": 7,
+     "cases": 18,
+     "correct": 7,
+     "gainedCorrect": 0,
+     "gold": 56,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 7
+    }
+   },
+   "span": {
+    "cases": {
+     "Bos-milestones/complete": {
+      "additions": [
+       [
+        "14:16",
+        "17:18"
+       ]
+      ],
+      "baselineCorrect": 11,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 11,
+      "gainedCorrect": 0,
+      "gold": 17,
+      "lostCorrect": 0,
+      "newWrong": 1,
+      "wrong": 1
+     },
+     "Bos-milestones/disjoint": {
+      "additions": [],
+      "baselineCorrect": 0,
+      "baselineWrong": 3,
+      "cases": 1,
+      "correct": 0,
+      "gainedCorrect": 0,
+      "gold": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "wrong": 3
+     },
+     "Bos-milestones/source-omissions": {
+      "additions": [
+       [
+        "14:16",
+        "17:18"
+       ]
+      ],
+      "baselineCorrect": 9,
+      "baselineWrong": 1,
+      "cases": 1,
+      "correct": 9,
+      "gainedCorrect": 0,
+      "gold": 11,
+      "lostCorrect": 0,
+      "newWrong": 1,
+      "wrong": 2
+     },
+     "Bos-milestones/target-omissions": {
+      "additions": [
+       [
+        "14:16",
+        "17:18"
+       ]
+      ],
+      "baselineCorrect": 10,
+      "baselineWrong": 0,
+      "cases": 1,
+      "correct": 10,
+      "gainedCorrect": 0,
+      "gold": 11,
+      "lostCorrect": 0,
+      "newWrong": 1,
+      "wrong": 1
+     }
+    },
+    "exactSafe": false,
+    "positiveRecall": false,
+    "summary": {
+     "baselineCorrect": 30,
+     "baselineWrong": 4,
+     "cases": 4,
+     "correct": 30,
+     "gainedCorrect": 0,
+     "gold": 39,
+     "lostCorrect": 0,
+     "newWrong": 3,
+     "wrong": 7
+    }
+   }
+  }
+ },
+ "readerPromotion": false,
+ "rule": "Unanimous newly proposed edge in every eligible distinct recomputation, at least two other rosters; preserve exact baseline.",
+ "schema": "ari06-roster-stability-replay-v1",
+ "scope": "Retrospective on both previously examined pooled receipts; not new qualification."
+}

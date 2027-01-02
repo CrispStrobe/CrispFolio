@@ -1,0 +1,7 @@
+// Made by tool/generate_works.py. Do not change by hand.
+
+const rows = r'''
+ittb.ud-dev	la	3197	Thomas Aquinas (Index Thomisticus Treebank)	Index Thomisticus Treebank — development set	UD Latin-ITTB v2.19 · 2,101 sentences, 29,888 tokens · first 2,101 sentences of the Summa contra Gentiles	ittb/la_ittb-ud-dev.conllu	CC-BY-NC-SA-3.0	Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore (Marco Passarotti, Daniel Zeman, Berta González Saavedra, Flavio Massimiliano Cecchini); Universal Dependencies release r2.19; CC BY-NC-SA 3.0
+ittb.ud-test	la	3184	Thomas Aquinas (Index Thomisticus Treebank)	Index Thomisticus Treebank — test set	UD Latin-ITTB v2.19 · 2,101 sentences, 29,842 tokens · next 2,101 sentences of the Summa contra Gentiles	ittb/la_ittb-ud-test.conllu	CC-BY-NC-SA-3.0	Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore (Marco Passarotti, Daniel Zeman, Berta González Saavedra, Flavio Massimiliano Cecchini); Universal Dependencies release r2.19; CC BY-NC-SA 3.0
+ittb.ud-train	la	41135	Thomas Aquinas (Index Thomisticus Treebank)	Index Thomisticus Treebank — training set	UD Latin-ITTB v2.19 · 22,775 sentences, 390,787 tokens · remaining Summa contra Gentiles books and the concordances of forma	ittb/la_ittb-ud-train.conllu	CC-BY-NC-SA-3.0	Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore (Marco Passarotti, Daniel Zeman, Berta González Saavedra, Flavio Massimiliano Cecchini); Universal Dependencies release r2.19; CC BY-NC-SA 3.0
+''';

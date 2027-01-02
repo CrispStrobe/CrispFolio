@@ -1,0 +1,339 @@
+{
+  "mode": "qualification",
+  "rule": "Select on historical and separate development rosters only. For each roster test intact, each one-target omission, each one-source omission, and every disjoint pair of source and target subsets with >=2 candidates where possible. Require zero false in every case; maximize correct on intact rosters then all cases, stable grid ties. A zero-recall policy is not qualified. Full development recall required for qualification. Never use catalogue identity as passage alignment or overlap evidence.",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "audits": {
+    "qualification": {
+      "manifestSha256": "56981c35d099f9024460b8d29c28404b4dccf4d3d27f17ace77cf204163b8436",
+      "unitsSha256": "83cd8f947b9c5b966c16fc6158e8e1f648ba1720e33346047be5ea779c650103",
+      "vectorSha256": "0648ae8c1f5b810aea19ca0791ae346f30ba646bf955e859b5787f5e5fe8f7a8",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "uniqueVectors": 240,
+      "truncatedVectors": 0
+    }
+  },
+  "selected": {
+    "score": "balancedTop1",
+    "method": "direct",
+    "rawFloor": 0.86,
+    "margin": 0.0
+  },
+  "developmentQualified": false,
+  "developmentReceiptSha256": "bda0543164877683ef1b903c5598a89b5bc88e3fb20a183c102451a46d3e45b7",
+  "summary": {
+    "intactGold": 5,
+    "intactCorrect": 2,
+    "gold": 45,
+    "correct": 18,
+    "false": 7,
+    "falseOmission": 1,
+    "falseDisjoint": 6
+  },
+  "scenarios": {
+    "qualification/intact": {
+      "gold": 5,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/sourceOmission-0": {
+      "gold": 4,
+      "correct": 1,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/targetOmission-0": {
+      "gold": 4,
+      "correct": 1,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/sourceOmission-1": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/targetOmission-1": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/sourceOmission-2": {
+      "gold": 4,
+      "correct": 1,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ]
+      ]
+    },
+    "qualification/targetOmission-2": {
+      "gold": 4,
+      "correct": 1,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/sourceOmission-3": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/targetOmission-3": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/sourceOmission-4": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/targetOmission-4": {
+      "gold": 4,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-averiunior-int",
+          "alcorpus-averiunior-int"
+        ],
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-avic-qual"
+        ]
+      ]
+    },
+    "qualification/disjoint-0,1": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,2": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-0,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-1,2": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-1,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-1,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-2,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-2,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-3,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,1,2": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-0,1,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,1,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,2,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-0,2,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-0,3,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-1,2,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-1,2,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-avic-qual",
+          "alcorpus-gazali-maqasid"
+        ]
+      ]
+    },
+    "qualification/disjoint-1,3,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    },
+    "qualification/disjoint-2,3,4": {
+      "gold": 0,
+      "correct": 0,
+      "false": 0,
+      "accepted": []
+    }
+  },
+  "gateQualified": false,
+  "readerPromotion": false
+}

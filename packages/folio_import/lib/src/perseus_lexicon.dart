@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 import 'package:xml/xml_events.dart';
@@ -31,7 +33,10 @@ class PerseusLexicon {
     for (final m in _entry.allMatches(source)) {
       final Iterable<XmlEvent> events;
       try {
-        events = parseEvents(m[0]!, entityMapping: const XmlDefaultEntityMapping.html5()).toList();
+        events = parseEvents(
+          _perseusEntities(m[0]!),
+          entityMapping: const XmlDefaultEntityMapping.html5(),
+        ).toList();
       } on XmlException {
         result.warn('damaged article left out');
         continue;
@@ -52,8 +57,11 @@ class PerseusLexicon {
     final first = events.whereType<XmlStartElementEvent>().first;
     final headword = _headword(_attribute(first, 'key') ?? '');
     if (headword.isEmpty) return result.warn('article without a headword left out');
+    final entryId = _attribute(first, 'id')?.trim();
     final senses = <_Sense>[_Sense('', 0)];
     final spellings = <String>[];
+    String? rawPos;
+    var hasGen = false;
     // With the meaning that they belong to.
     final translations = <(int, String)>[], others = <(int, String)>[];
     // Which elements are open, and whether what they hold is Greek in Beta Code.
@@ -89,7 +97,7 @@ class PerseusLexicon {
             ),
           );
         }
-        if (name == 'orth' || _translation(name)) said.clear();
+        if (name == 'orth' || name == 'pos' || name == 'gen' || _translation(name)) said.clear();
         final language = _attribute(event, 'lang');
         open.add((
           name,
@@ -103,6 +111,10 @@ class PerseusLexicon {
         if (_hidden.contains(name)) hidden--;
         final text = _line('$said');
         if (name == 'orth') spellings.add(text);
+        if (name == 'pos' && rawPos == null && senses.length == 1 && text.isNotEmpty) {
+          rawPos = text;
+        }
+        if (name == 'gen' && senses.length == 1 && text.isNotEmpty) hasGen = true;
         if (cited case (final number, final address) when name == 'bibl' && hidden == 0) {
           places[number] = _places.place(address, _line('$printed'));
           senses.last.text.write(_closes);
@@ -131,22 +143,88 @@ class PerseusLexicon {
     }
     _heads.add(fold(headword, _language));
     final gloss = _gloss(senses, translations);
-    _write(headword, lines, gloss.isEmpty ? _gloss(senses, others) : gloss);
+    final posSource = rawPos ?? (hasGen ? 'noun' : '');
+    final pos = normalizeLexiconPos(posSource);
+    final preamble = _cited(_line(senses.first.text.toString()), places).$1.trim();
+    final lexicalSenses = <LexicalSenseRecord>[];
+    var order = 0;
+    for (final sense in senses) {
+      if (sense.level == 0) continue;
+      final definition = _cited(_line(sense.text.toString()), places).$1.trim();
+      if (definition.isEmpty) continue;
+      order++;
+      lexicalSenses.add(
+        LexicalSenseRecord(
+          id: entryId != null && entryId.isNotEmpty ? '$entryId.s$order' : '$headword.s$order',
+          order: order,
+          definition: definition,
+          labels: [if (sense.label.trim().isNotEmpty) sense.label.trim()],
+        ),
+      );
+    }
+    final notes = <String>[
+      if (lexicalSenses.isNotEmpty && preamble.isNotEmpty && preamble != headword) preamble,
+    ];
+    _write(
+      headword,
+      lines,
+      gloss.isEmpty ? _gloss(senses, others) : gloss,
+      entryId: entryId,
+      pos: pos,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawPos?.isNotEmpty == true ? rawPos : null),
+      senses: lexicalSenses,
+      notes: notes,
+    );
     for (final s in spellings.skip(1)) {
       if (_spelling(s, headword) case final other?) _others.add((other, headword));
     }
   }
 
-  void _write(String headword, List<(String, List<CitedPlace>)> lines, String gloss) {
-    final pack = result.pack..passage(headword.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': headword}));
+  void _write(
+    String headword,
+    List<(String, List<CitedPlace>)> lines,
+    String gloss, {
+    String? entryId,
+    String pos = '',
+    String? partOfSpeech,
+    List<LexicalSenseRecord> senses = const [],
+    List<String> notes = const [],
+  }) {
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(headword.replaceAll(' ', '_'));
+    pack.annotations.add(
+      Annotation('head', start, start, {
+        'text': headword,
+        if (entryId != null && entryId.isNotEmpty) 'entryId': entryId,
+      }),
+    );
     pack.token(
       headword,
       after: '\n',
-      layers: {'lemma': headword, if (gloss.isNotEmpty) 'gloss': gloss},
+      layers: {
+        'lemma': headword,
+        if (pos.isNotEmpty) 'pos': pos,
+        if (gloss.isNotEmpty) 'gloss': gloss,
+        if (entryId != null && entryId.isNotEmpty) 'entry-id': entryId,
+      },
     );
     for (final (text, places) in lines) {
       pack.token(text, after: '\n', layers: {placesLayer: writePlaces(places)});
+    }
+    if (senses.isNotEmpty) {
+      final record = LexicalEntryRecord(
+        id: ref,
+        headword: headword,
+        language: pack.info.language,
+        partOfSpeech: partOfSpeech,
+        senses: senses,
+        notes: notes,
+        structure: 'explicit',
+      );
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {'json': jsonEncode(record.toJson())}),
+      );
     }
   }
 
@@ -179,6 +257,17 @@ class PerseusLexicon {
   }
 }
 
+/// Imports a single-file Perseus P4 XML lexicon (such as Charlton T. Lewis,
+/// *An Elementary Latin Dictionary*, 1890) using [PerseusLexicon].
+ImportResult importElementaryLewis(String source, PackInfo info) {
+  final lexicon = PerseusLexicon(info)..add(source);
+  final result = lexicon.finish();
+  if (result.pack.passageCount == 0) {
+    throw const FormatException('No dictionary entries found in Perseus XML');
+  }
+  return result;
+}
+
 class _Sense {
   _Sense(this.label, this.level);
 
@@ -187,7 +276,12 @@ class _Sense {
   final text = StringBuffer();
 }
 
-final _entry = RegExp(r'<entryFree\b.*?</entryFree>', dotAll: true);
+final _entry = RegExp(r'<(entry(?:Free)?)\b.*?</\1>', dotAll: true);
+
+/// Perseus P4 DTD entities absent from HTML5 (metrical ictus-macron and
+/// Roman apostrophus reversed C).
+String _perseusEntities(String xml) =>
+    xml.replaceAll('&acutemacr;', '\u00AF\u0301').replaceAll('&cj;', '\u2183');
 
 /// What readers do not need: remarks on the file, and misprints that are corrected.
 const _hidden = {'note', 'sic', 'figure'};
@@ -258,6 +352,7 @@ List<String> _lines(List<_Sense> senses) {
   var before = '';
   for (final (i, s) in senses.indexed) {
     var label = s.label.trim().replaceAll(RegExp(r'[().]'), '');
+    if (label == '0') label = '';
     if (label.isNotEmpty) {
       final next = senses.skip(i + 1).where((o) => o.level <= s.level).firstOrNull;
       final first = label == 'A' || label == 'I' || label == '1';

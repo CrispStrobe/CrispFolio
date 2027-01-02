@@ -11,10 +11,13 @@ class LearningLink {
     this.relation,
     this.relatedLanguage,
     this.related,
-    this.source,
-  );
+    this.source, {
+    this.entryId,
+    this.relatedId,
+  });
   final String language, lemma, relatedLanguage, related, source;
   final LexicalRelation relation;
+  final String? entryId, relatedId;
 
   Map<String, String> toJson() => {
     'language': language,
@@ -23,15 +26,57 @@ class LearningLink {
     'related_language': relatedLanguage,
     'related': related,
     'source': source,
+    'entry_id': ?entryId,
+    'related_id': ?relatedId,
   };
 }
 
+final Map<(String, String), List<LearningLink>> _learningLinksIndex = () {
+  final index = <(String, String), List<LearningLink>>{};
+  for (final link in learningLinks) {
+    final left = (link.language, compose(link.lemma));
+    final right = (link.relatedLanguage, compose(link.related));
+    (index[left] ??= []).add(link);
+    if (right != left) (index[right] ??= []).add(link);
+  }
+  return {
+    for (final entry in index.entries) entry.key: List<LearningLink>.unmodifiable(entry.value),
+  };
+}();
+
+// Separate index so a bare lemma, edition-local key or reviewed sense cannot
+// inadvertently receive a numbered dictionary relation.
+final Map<(String, String), List<LearningLink>> _numberedLinks = () {
+  const source =
+      'https://github.com/morphgnt/strongs-dictionary-xml/blob/'
+      'dd6758b82f46b620804a8ea677d715844679eea1/strongsgreek.xml';
+  final index = <(String, String), List<LearningLink>>{};
+  for (final row in const LineSplitter().convert(_greekDerivations)) {
+    final parts = row.split(' ');
+    final link = LearningLink(
+      'grc',
+      parts[1],
+      LexicalRelation.derivative,
+      'grc',
+      parts[3],
+      '$source#L${parts[4]}',
+      entryId: parts[0],
+      relatedId: parts[2],
+    );
+    (index[(parts[0], compose(parts[1]))] ??= []).add(link);
+    (index[(parts[2], compose(parts[3]))] ??= []).add(link);
+  }
+  return index;
+}();
+
 extension LearningLinks on LearningKey {
-  Iterable<LearningLink> get lexicalLinks => learningLinks.where(
-    (link) =>
-        (language == link.language && compose(lemma) == link.lemma) ||
-        (language == link.relatedLanguage && compose(lemma) == link.related),
-  );
+  Iterable<LearningLink> get lexicalLinks sync* {
+    final name = compose(lemma);
+    yield* _learningLinksIndex[(language, name)] ?? const <LearningLink>[];
+    if (language == 'grc' && lexicalId.startsWith('G')) {
+      yield* _numberedLinks[(lexicalId, name)] ?? const <LearningLink>[];
+    }
+  }
 }
 
 // Independently selected facts only. See the exact entry for the analysis.
@@ -212,5 +257,77 @@ const learningLinks = <LearningLink>[
     'ar',
     'يَوْم',
     'https://en.wiktionary.org/w/index.php?oldid=93733861&title=%D7%99%D7%95%D7%9D#Hebrew',
+  ),
+  LearningLink(
+    'grc',
+    'ἀπόστολος',
+    LexicalRelation.derivative,
+    'grc',
+    'ἀποστέλλω',
+    'https://biblehub.com/greek/652.htm',
+  ),
+  LearningLink(
+    'grc',
+    'ἀποστέλλω',
+    LexicalRelation.compound,
+    'grc',
+    'στέλλω',
+    'https://biblehub.com/greek/649.htm',
+  ),
+  LearningLink(
+    'grc',
+    'Βαπτιστής',
+    LexicalRelation.derivative,
+    'grc',
+    'βαπτίζω',
+    'https://biblehub.com/greek/910.htm',
+  ),
+  LearningLink(
+    'grc',
+    'γραφή',
+    LexicalRelation.derivative,
+    'grc',
+    'γράφω',
+    'https://biblehub.com/greek/1124.htm',
+  ),
+  LearningLink(
+    'grc',
+    'διδαχή',
+    LexicalRelation.derivative,
+    'grc',
+    'διδάσκω',
+    'https://biblehub.com/greek/1322.htm',
+  ),
+  LearningLink(
+    'grc',
+    'μήτηρ',
+    LexicalRelation.cognate,
+    'la',
+    'mater',
+    'https://en.wiktionary.org/wiki/%CE%BC%CE%AE%CF%84%CE%B7%CF%81#Ancient_Greek',
+  ),
+  LearningLink(
+    'grc',
+    'τρεῖς',
+    LexicalRelation.cognate,
+    'la',
+    'tres',
+    'https://en.wiktionary.org/wiki/%CF%84%CF%81%CE%B5%E1%BF%96%CF%82#Ancient_Greek',
+  ),
+  LearningLink(
+    'grc',
+    'ἑπτά',
+    LexicalRelation.cognate,
+    'la',
+    'septem',
+    'https://en.wiktionary.org/wiki/%E1%BC%91%CF%80%CF%84%CE%AC#Ancient_Greek',
+  ),
+  LearningLink(
+    'grc',
+    'ὀκτώ',
+    LexicalRelation.cognate,
+    'la',
+    'octo',
+    'https://en.wiktionary.org/wiki/%E1%BD%80%CE%BA%CF%84%CF%8E#Ancient_Greek',
   ),
 ];

@@ -1,0 +1,475 @@
+{
+  "modelVectorSha256": "c6a02fc704847b1bec023d69c44a27c3d25a6c316649c7f15d119179caf04a34",
+  "realScenarios": {
+    "lat/intact": [
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 76,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.001189,
+        "streamingSeconds": 0.02285
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 76,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000788,
+        "streamingSeconds": 0.002906
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 76,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 73728,
+        "denseSeconds": 0.000596,
+        "streamingSeconds": 0.001229
+      }
+    ],
+    "lat/targetOmissions": [
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 61,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000502,
+        "streamingSeconds": 0.015066
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 61,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000551,
+        "streamingSeconds": 0.004619
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 61,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 58368,
+        "denseSeconds": 0.002364,
+        "streamingSeconds": 0.002982
+      }
+    ],
+    "lat/sourceOmissions": [
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 62,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000874,
+        "streamingSeconds": 0.015608
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 62,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000629,
+        "streamingSeconds": 0.003123
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 62,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 58368,
+        "denseSeconds": 0.0012,
+        "streamingSeconds": 0.002084
+      }
+    ],
+    "lat/bothStaggered": [
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 47,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000627,
+        "streamingSeconds": 0.012749
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 47,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000459,
+        "streamingSeconds": 0.00157
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 47,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 46816,
+        "denseSeconds": 0.000473,
+        "streamingSeconds": 0.000914
+      }
+    ],
+    "lat/disjointForward": [
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 19,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000182,
+        "streamingSeconds": 0.005791
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 19,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000194,
+        "streamingSeconds": 0.000793
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 19,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 18432,
+        "denseSeconds": 0.000284,
+        "streamingSeconds": 0.000479
+      }
+    ],
+    "lat/disjointReverse": [
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000154,
+        "streamingSeconds": 0.007298
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.00043,
+        "streamingSeconds": 0.002117
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 18432,
+        "denseSeconds": 0.000239,
+        "streamingSeconds": 0.000539
+      }
+    ],
+    "ara/intact": [
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 87,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000464,
+        "streamingSeconds": 0.019025
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 87,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000829,
+        "streamingSeconds": 0.002711
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 87,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 73728,
+        "maximumSingleScoreTileBytes": 73728,
+        "denseSeconds": 0.001366,
+        "streamingSeconds": 0.001736
+      }
+    ],
+    "ara/targetOmissions": [
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000475,
+        "streamingSeconds": 0.022007
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000775,
+        "streamingSeconds": 0.002425
+      },
+      {
+        "sourceUnits": 96,
+        "targetUnits": 76,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 58368,
+        "denseSeconds": 0.00064,
+        "streamingSeconds": 0.001211
+      }
+    ],
+    "ara/sourceOmissions": [
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000704,
+        "streamingSeconds": 0.018154
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000404,
+        "streamingSeconds": 0.001699
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 96,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 70,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 58368,
+        "maximumSingleScoreTileBytes": 58368,
+        "denseSeconds": 0.000436,
+        "streamingSeconds": 0.000718
+      }
+    ],
+    "ara/bothStaggered": [
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 54,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000348,
+        "streamingSeconds": 0.013442
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 54,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.003355,
+        "streamingSeconds": 0.00997
+      },
+      {
+        "sourceUnits": 76,
+        "targetUnits": 77,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 54,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 46816,
+        "maximumSingleScoreTileBytes": 46816,
+        "denseSeconds": 0.000448,
+        "streamingSeconds": 0.001128
+      }
+    ],
+    "ara/disjointForward": [
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 25,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000505,
+        "streamingSeconds": 0.005877
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 25,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.000836,
+        "streamingSeconds": 0.000877
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 25,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 18432,
+        "denseSeconds": 0.000289,
+        "streamingSeconds": 0.001491
+      }
+    ],
+    "ara/disjointReverse": [
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 7,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 392,
+        "denseSeconds": 0.000212,
+        "streamingSeconds": 0.005079
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 32,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 8192,
+        "denseSeconds": 0.00019,
+        "streamingSeconds": 0.000707
+      },
+      {
+        "sourceUnits": 48,
+        "targetUnits": 48,
+        "dimension": 384,
+        "tile": 128,
+        "equalEdges": 21,
+        "edgeSetsIdentical": true,
+        "denseMatrixBytes": 18432,
+        "maximumSingleScoreTileBytes": 18432,
+        "denseSeconds": 0.000156,
+        "streamingSeconds": 0.001382
+      }
+    ]
+  },
+  "syntheticScale": {
+    "sourceUnits": 2048,
+    "targetUnits": 3072,
+    "dimension": 384,
+    "tile": 128,
+    "equalEdges": 1425,
+    "edgeSetsIdentical": true,
+    "denseMatrixBytes": 50331648,
+    "maximumSingleScoreTileBytes": 131072,
+    "denseSeconds": 0.810559,
+    "streamingSeconds": 0.525456
+  },
+  "syntheticSeed": 20261229,
+  "note": "Exact edge equivalence for tested matrices; exhaustive tiled algorithm remains quadratic; tile bytes not peak memory or mobile latency."
+}

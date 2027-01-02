@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "samples_sha256": "9a92ed69500e767567d9bbfaf93655a54d263e556a8c7abf6d06645f0a2d4187",
+  "scope": "Image-first draft differences. Visual rechecks followed comparison and are not independent. No accuracy or gold claim.",
+  "coordinates": "Zero-based Greek token offsets, end exclusive. PDF pages one-based.",
+  "totals": {
+    "proclus.xml": {
+      "print_tokens": 729,
+      "tokens": 729,
+      "polytonic_edits": 8,
+      "unmarked_edits": 6,
+      "after_visual_recheck_edits": 0
+    },
+    "alex.xml": {
+      "print_tokens": 967,
+      "tokens": 967,
+      "polytonic_edits": 3,
+      "unmarked_edits": 2,
+      "after_visual_recheck_edits": 0
+    },
+    "old.xml": {
+      "print_tokens": 967,
+      "tokens": 967,
+      "polytonic_edits": 3,
+      "unmarked_edits": 2,
+      "after_visual_recheck_edits": 0
+    },
+    "first.xml": {
+      "print_tokens": 967,
+      "tokens": 968,
+      "polytonic_edits": 17,
+      "unmarked_edits": 8,
+      "after_visual_recheck_edits": 14
+    }
+  },
+  "samples": [
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 28,
+      "page": 9,
+      "lines": "3–22",
+      "print_tokens": 149,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            1827,
+            1976
+          ],
+          "sections": [
+            "section-93155",
+            "section-93156",
+            "section-93157"
+          ],
+          "tokens": 149,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 50,
+      "page": 31,
+      "lines": "5–28 (τὰ μὲν … προφέρεται)",
+      "print_tokens": 201,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            7506,
+            7707
+          ],
+          "sections": [
+            "section-93204"
+          ],
+          "tokens": 201,
+          "polytonic_edits": 2,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 79,
+      "page": 60,
+      "lines": "9–25",
+      "print_tokens": 155,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            14309,
+            14464
+          ],
+          "sections": [
+            "section-93243"
+          ],
+          "tokens": 155,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 100,
+      "page": 81,
+      "lines": "6–22 (Ῥείη … ἀπεργαζόμενος)",
+      "print_tokens": 143,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            19347,
+            19490
+          ],
+          "sections": [
+            "section-93276",
+            "section-93277"
+          ],
+          "tokens": 143,
+          "polytonic_edits": 3,
+          "unmarked_edits": 3,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 28,
+      "page": 2,
+      "lines": "1–24",
+      "print_tokens": 267,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            185,
+            452
+          ],
+          "sections": [
+            "section-93393"
+          ],
+          "tokens": 267,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            185,
+            452
+          ],
+          "sections": [
+            "section-93393"
+          ],
+          "tokens": 267,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            187,
+            454
+          ],
+          "sections": [],
+          "tokens": 267,
+          "polytonic_edits": 3,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 3,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                0,
+                1
+              ],
+              "witness_range": [
+                187,
+                188
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                62,
+                63
+              ],
+              "witness_range": [
+                249,
+                250
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                256,
+                257
+              ],
+              "witness_range": [
+                443,
+                444
+              ],
+              "marks_only": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 50,
+      "page": 24,
+      "lines": "10–27",
+      "print_tokens": 213,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            6581,
+            6794
+          ],
+          "sections": [
+            "section-93402"
+          ],
+          "tokens": 213,
+          "polytonic_edits": 2,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            6581,
+            6794
+          ],
+          "sections": [
+            "section-93402"
+          ],
+          "tokens": 213,
+          "polytonic_edits": 2,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            6605,
+            6818
+          ],
+          "sections": [],
+          "tokens": 213,
+          "polytonic_edits": 3,
+          "unmarked_edits": 2,
+          "after_visual_recheck_edits": 1,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                113,
+                114
+              ],
+              "witness_range": [
+                6718,
+                6719
+              ],
+              "marks_only": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 79,
+      "page": 53,
+      "lines": "9–24 (Περὶ … διαστήματος)",
+      "print_tokens": 162,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            15383,
+            15545
+          ],
+          "sections": [
+            "section-93414"
+          ],
+          "tokens": 162,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            15383,
+            15545
+          ],
+          "sections": [
+            "section-93414"
+          ],
+          "tokens": 162,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            15392,
+            15554
+          ],
+          "sections": [],
+          "tokens": 162,
+          "polytonic_edits": 3,
+          "unmarked_edits": 2,
+          "after_visual_recheck_edits": 3,
+          "differences": [
+            {
+              "operation": "insert",
+              "sample_range": [
+                7,
+                7
+              ],
+              "witness_range": [
+                15399,
+                15400
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "delete",
+              "sample_range": [
+                11,
+                12
+              ],
+              "witness_range": [
+                15404,
+                15404
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                89,
+                90
+              ],
+              "witness_range": [
+                15481,
+                15482
+              ],
+              "marks_only": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 135,
+      "page": 109,
+      "lines": "1–18",
+      "print_tokens": 186,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            31639,
+            31825
+          ],
+          "sections": [
+            "section-93443",
+            "section-93444"
+          ],
+          "tokens": 186,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            31639,
+            31825
+          ],
+          "sections": [
+            "section-93443",
+            "section-93444"
+          ],
+          "tokens": 186,
+          "polytonic_edits": 0,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            31618,
+            31804
+          ],
+          "sections": [],
+          "tokens": 186,
+          "polytonic_edits": 1,
+          "unmarked_edits": 0,
+          "after_visual_recheck_edits": 1,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                53,
+                54
+              ],
+              "witness_range": [
+                31671,
+                31672
+              ],
+              "marks_only": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 66,
+      "page": 47,
+      "lines": "1–11 (συγγενομένην … Ὅμηρον)",
+      "print_tokens": 81,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            11223,
+            11304
+          ],
+          "sections": [
+            "section-93227",
+            "section-93228"
+          ],
+          "tokens": 81,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 97,
+      "page": 71,
+      "lines": "2–14 (οὐδὲ … συναίτιον)",
+      "print_tokens": 139,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            20574,
+            20713
+          ],
+          "sections": [
+            "section-93423"
+          ],
+          "tokens": 139,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            20574,
+            20713
+          ],
+          "sections": [
+            "section-93423"
+          ],
+          "tokens": 139,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            20578,
+            20718
+          ],
+          "sections": [],
+          "tokens": 140,
+          "polytonic_edits": 7,
+          "unmarked_edits": 4,
+          "after_visual_recheck_edits": 6,
+          "differences": [
+            {
+              "operation": "insert",
+              "sample_range": [
+                33,
+                33
+              ],
+              "witness_range": [
+                20611,
+                20612
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                44,
+                45
+              ],
+              "witness_range": [
+                20623,
+                20624
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                51,
+                53
+              ],
+              "witness_range": [
+                20630,
+                20632
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                80,
+                81
+              ],
+              "witness_range": [
+                20659,
+                20660
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                129,
+                130
+              ],
+              "witness_range": [
+                20708,
+                20709
+              ],
+              "marks_only": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "separate_targeted_check": {
+    "edition": "wendland-1901",
+    "pdf_page": 70,
+    "page": 44,
+    "line": 7,
+    "print_reading": "αὑτοῖς",
+    "body_substitutions": 1,
+    "witnesses": {
+      "first.xml": {
+        "token": 12687,
+        "section": null,
+        "matches_print": false
+      },
+      "old.xml": {
+        "token": 12668,
+        "section": "section-93410",
+        "matches_print": false
+      },
+      "alex.xml": {
+        "token": 12668,
+        "section": "section-93410",
+        "matches_print": true
+      }
+    }
+  }
+}

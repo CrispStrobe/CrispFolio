@@ -1,56 +1,103 @@
-# Local transcription
+# Local OCR & Manuscript Transcription
 
-Open the scans in Import or Batch OCR. Preview the page order and check the first printed page. The chosen language drives [browser recognition](WEB_OCR.md). Use German Fraktur for historic German print. On native builds open Settings → OCR models to install a recognizer, or point the GGUF fields at existing files. Run local OCR creates a diplomatic line edition and a separate reading edition grouped by region and column. The latter is a snapshot. Later corrections in one edition do not propagate to the other.
+CrispFolio runs optical character recognition (OCR) and handwritten text recognition (HTR) **offline on your own device** without uploading scans to external servers. (Optional remote two-pass LLM OCR is a separate opt-in command/action with its own consent prompt.)
 
-The local route sends no scan to an OCR service. Model downloads contact Hugging Face on native devices and the app origin on the web. Remote two-pass OCR remains a separate action with its own consent dialog.
+- For zero-install print OCR directly in the web app, see [Browser OCR](WEB_OCR.md).
+- For historical prints, Fraktur, Arabic/Hebrew/Greek books, and medieval manuscripts on desktop or CLI, use the native local workflow below.
 
-## Choosing a model
+---
 
-| Use | Model | Requirements |
-| --- | --- | --- |
-| First general print trial | PaddleOCR-VL 1.8 F16 | 2.39 GB weights, full page |
-| Historical Latin print | Lector 2B v1 or 4B v2 | 1.45–9.09 GB, enable Lector at launch |
-| Arabic print | Qari 2B Q4_K | 1.73 GB, full page |
-| Independent experimental reading | MiniCPM-OCR 1.0 Q8 | 1.53 GB, enable MiniCPM at launch |
-| Layout regions | Heron F32 | 169 MB, optional alongside a full-page recognizer |
-| Historical print, above all Fraktur | Eynollah text lines and OCR GGUF | 128 MB, convert it yourself |
-| Small line recognizers | Tesseract LSTM GGUF | Kraken BLLA or Eynollah segmenter for whole pages or pre-existing line boxes |
+## 1. Quick Start in the Reader App
 
-Sizes cover weights only. Leave room for the rendered page, working memory, the model cache and the OS. Use a single smaller model first on memory-constrained hardware. Downloads stream into a temporary file. Only a pinned byte count and SHA-256 match allows installation. Locally selected custom files are user-managed. Remove an unselected managed copy from its model card. Permissions and licences for source scans remain separate.
+1. Open **Import** or **Batch OCR** and select your page scans (PNG, JPEG, TIFF, PDF, or an IIIF manifest).
+2. Preview page order, check the first printed page, and select the document language (choose **German Fraktur** for historic German print).
+3. On native desktop builds, open **Settings → OCR models** to download a verified GGUF recognizer or point to local `.gguf` files on disk.
+4. Click **Run local OCR**. CrispFolio saves:
+   - a strictly **diplomatic line edition** (preserving original line breaks, coordinates, and readings), and
+   - an optional separate **reading edition** grouped by region and column (a snapshot — later edits to one do not alter the other).
 
-Native libraries must be built with the pinned CrispEmbed revision from the native build scripts. Lector and MiniCPM are opt-in upstream. Launch the executable from an environment with the indicated variables set before startup. The manager lists missing flags. For example, for Lector Q8 use
+---
+
+## Compare two transcriptions
+
+Use the [practice page and reference](WEB_OCR.md#practice-with-a-known-transcription) for an initial check. Save the original line output before correction. On a historical page select one ordinary line and one difficult region such as a marginal addition. Transcribe each independently from the image. Compare the same regions with each recognizer, preserving model ID, crop, decoding settings and image reference.
+
+| Disagreement | First check | Editorial record |
+|---|---|---|
+| An entire line is absent | Inspect the line polygons and reading order | Mark the uncovered region and record any new segmentation |
+| Long ſ appears as f | Enlarge the glyph and compare the same type elsewhere | Retain the diplomatic reading and document any normalisation separately |
+| A Hebrew point or Greek breathing is absent | Check resolution, crop and the printed original | Record uncertainty rather than silently supplying a likely sign |
+
+A line recognizer and a whole-page model can differ because of layout as well as character recognition. Evaluate segmentation separately where possible. See the [historical OCR evaluation](OCR_BENCHMARK.md) and [Hebrew HTR notes](HEBREW_MANUSCRIPT_HTR.md).
+
+## 2. Choosing a Local Recognizer Model
+
+| Use Case | Recommended Model | Approximate Weight Size & Notes |
+|---|---|---|
+| General print (first trial) | **PaddleOCR-VL 1.8 F16** | ~2.4 GB, full-page recognizer |
+| Historical Latin print | **Lector 2B v1** or **4B v2** (`f16` / `q8_0` / `q4_k`) | 1.45–9.09 GB, full-page; requires Lector env flags |
+| Arabic print | **Qari 2B Q4_K** | ~1.73 GB, full-page recognizer |
+| Independent experimental print | **MiniCPM-OCR 1.0 Q8** | ~1.53 GB; requires `CRISPEMBED_MINICPM_OCR=1` |
+| Layout region detection | **Heron F32** | ~169 MB, optional alongside full-page recognizers |
+| Historical print & Fraktur | **Eynollah** text-line + OCR GGUF | ~128 MB; finds columns, preserves `ſ`, outputs baselines |
+| Compact line OCR / HTR | **Tesseract LSTM** / **Kraken** / **TrOCR** GGUF | Pair with a **Kraken BLLA** or **Eynollah** line segmenter |
+
+Leave extra RAM beyond weight size for page decoding and OS overhead. Managed downloads verify exact byte length and SHA-256 checksums before installation.
+
+---
+
+## 3. Command-Line Transcription (`folio transcribe`)
+
+`folio transcribe` produces a strictly diplomatic pack with per-line bounding geometry, confidence scores, and doubt annotations. Completed folios are cached locally so interrupted runs resume automatically.
+
+### Key Parameters
+
+| Parameter | Default | Description |
+|---|---|---|
+| `<inputs…>` *(required)* | — | Image file(s), scan folder, or IIIF manifest |
+| `--id` *(required)* | — | Pack ID for the resulting diplomatic edition |
+| `--recognizer` | `$FOLIO_HTR_RECOGNIZER` | Path to a recognizer `.gguf` file or cached Lector alias (`lector-4b-v2-q8_0`) |
+| `--segmenter` | `$FOLIO_HTR_SEGMENTER` | Line segmenter `.gguf` (Kraken BLLA or Eynollah text-line); omit for full-page VLMs |
+| `--layout-model` | *(none)* | Optional Heron `.gguf` for full-page layout region annotations |
+| `--engine` | `auto` | `auto`, `ppocrv6`, `trocr`, `qwen35`, `qwen2vl`, `tesseract`, `eynollah`, `lector2b`, `lector4b`, `paddleocr-vl`, `minicpm`, or `llm` |
+| `--crop` | `band` | Line cropping mode: `band`, `polygon-mask`, or `baseline` (Kraken-style dewarping) |
+| `--folios` | *(all)* | Select a folio subset, e.g. `1r-10v,12r` |
+| `--doubt` | `0.75` | Confidence threshold below which lines are flagged for review |
+| `--redo` | `nothing` | Resume behavior: `nothing`, `doubtful` (re-run flagged lines), or `all` (`--again`) |
+| `--threads` | `4` | CPU threads for native inference |
+| `--library` | `$CRISPEMBED_LIBRARY` | Path to the native CrispEmbed shared library |
+| `--download-recognizer` | off | Allow downloading a missing managed Lector GGUF |
+| `--title` / `--author` / `--language` / `--licence` / `--attribution` | *(optional)* | Standard edition metadata |
+| `--json` | off | Emit a machine-readable summary |
+
+### Examples
 
 ```sh
-export CRISPEMBED_QWEN35_OCR=1 CRISPEMBED_LECTOR_OCR=1 CRISPEMBED_QWEN35_QUANT=1
-folio transcribe page.png --id=latin --recognizer=lector-4b-v2-q8_0
-```
-
-For MiniCPM set `CRISPEMBED_MINICPM_OCR=1` in place of the Lector flag. The upstream experimental LightOnOCR-3-4B format 5 cannot be loaded by this revision. A Lector model must use its trained prompt. For other native page models use the local path, optionally with Heron.
-
-```sh
-folio transcribe scans/ --id=print --recognizer=/models/paddleocr-vl-1.8-f16.gguf \
+# 1. Full-page print OCR with PaddleOCR-VL + optional Heron layout detection
+folio transcribe scans/ --id=print-1850 \
+  --recognizer=/models/paddleocr-vl-1.8-f16.gguf \
   --layout-model=/models/layout-heron-f32.gguf
+
+# 2. Historical Latin print with Lector (opt-in env flags required before startup)
+export CRISPEMBED_QWEN35_OCR=1 CRISPEMBED_LECTOR_OCR=1 CRISPEMBED_QWEN35_QUANT=1
+folio transcribe page.png --id=latin-1520 --recognizer=lector-4b-v2-q8_0
+
+# 3. Historical Fraktur or multi-script line OCR (Eynollah or Kraken BLLA + line GGUF)
+folio transcribe scans/ --id=fraktur-1819 \
+  --segmenter=/models/eynollah-textline.gguf \
+  --recognizer=/models/eynollah-ocr.gguf \
+  --crop=baseline
+
+# 4. Opt-in remote two-pass LLM OCR (requires a service configured via `folio services`)
+folio transcribe scans/ --id=ms-draft --engine=llm --service=openrouter
 ```
 
-To prepare native line weights with Python, use the matching CrispEmbed checkout with numpy and gguf installed. Its converter also writes the source URL, digest, converted digest and licence. These files belong in a user model folder. Keep the licence and receipts.
+---
 
-```sh
-python3 ../CrispEmbed/tools/prepare_historical_lines.py /models/lines deu_latf lat grc ara heb syr deu
-folio transcribe scans/ --id=fraktur --recognizer=/models/lines/deu_latf.gguf --segmenter=/models/blla.gguf
-```
+## 4. Resuming, Dual-Model Comparison & Side-by-Side Proofreading
 
-Eynollah, the segmentation and reading program of the OCR-D project, had 0.7 % wrong characters on four pages of 1819 where Tesseract's `deu_latf` had 8.8 %. [Convert its two models](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/eynollah.md), then choose the text line model as segmenter and the OCR model as recognizer. It finds the columns itself, keeps `ſ` and gives every line an outline and a baseline. It needs a CrispEmbed library newer than the one `native/build.sh` pins today: set `CRISPEMBED_SOURCE` to a newer checkout to build one.
-
-```sh
-folio transcribe scans/ --id=print --segmenter=/models/textline.gguf --recognizer=/models/ocr.gguf
-```
-
-## Resuming and checking
-
-Stop takes effect between pages. For a retry, open the same scans in the same order with the same options. One interrupted batch is retained per storage location. Its local checkpoints contain raw recognized text, geometry and model names. Successfully importing a local batch clears them. Discard saved OCR progress removes them without deleting imported editions. Matching uses page bytes, slot, engine configuration and local file metadata. Discard progress if externally replacing a model while preserving metadata.
-
-Select a second recognizer in Settings and enable comparison in Batch OCR. The first model finishes all pages before the second loads. The comparison keeps differing readings and insertions for review. Alignment follows line order and can be ambiguous if segmentation differs. Use Next doubtful to inspect disagreements, empty lines and low-confidence lines. Confidence below 0.8 is a review heuristic. Approve only after checking the scan. Use as draft replaces the current editor contents and requires saving. Arabic root hints are estimates.
-
-Edit lines, in the scan controls of the proofreading view, corrects where the lines of a page stand. Drag the points of a baseline, or of the outline. Divide, join, add or delete lines, change what kind of region they belong to and tap them in reading order. Divided lines share their text at the nearest space, so check it afterwards. Local OCR can then read a single line again. It follows the outline and baseline you set with Eynollah and with Kraken models, and takes the box around the line with all others. On the command line, `--crop=baseline` does the same for whole pages. The reading text made from a batch does not change with the lines.
-
-The proofreading export menu uses the saved diplomatic text. JSON preserves full engine records, original readings and alternatives. TEI, ALTO and PAGE XML support interchange. PAGE XML keeps regions, their kind and the reading order, and Kraken can [train on it](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/kraken-fine-tuning.md). Full-page transcripts can lack true line boxes. Heron regions are independent layout observations and cannot establish where each word was printed. Keep the original scans separately. See the [Drey comparison](OCR_BENCHMARK.md) for measured accuracy and limitations.
+- **Stop & resume:** Stopping a batch takes effect cleanly between pages. Reopen the same scans in the same order with the same options to resume from the checkpoint, or choose **Discard saved OCR progress** to clear checkpoints without deleting imported editions.
+- **Dual-recognizer comparison:** Select a second recognizer in **Settings** and enable comparison in **Batch OCR**. Differing readings and insertions are preserved for side-by-side review. Use **Next doubtful** to jump through disagreements, empty lines, and low-confidence lines (`< 0.8`).
+- **Editing line baselines & regions:** In the scan controls of the proofreading view, open **Edit lines** to drag baseline or polygon points, split/join/add/delete lines, change region types, reorder reading order, and re-run local OCR on a single corrected line.
+- **Exporting proofread transcriptions:** Export your diplomatic edition to **TEI XML**, **ALTO XML**, **PAGE XML** (preserving regions, baselines, and reading order for Kraken fine-tuning), or **JSON** (keeping full engine records and alternative readings).
+- **Deriving a normalized reading layer:** Keep your diplomatic text untouched and run `folio screen` + `folio expand` to create a separate, reversible normalized `edition` layer (see [Scholarly Tools](SCHOLARLY_TOOLS.md#6-manuscript-shelfmarks--diplomatic-sync-folio-shelfmarks-folio-diplomatic-folio-expand-folio-screen)).

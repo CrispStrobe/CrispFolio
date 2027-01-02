@@ -1,0 +1,202 @@
+{
+  "schema": "crispfolio-intertext-benchmark-v1",
+  "description": "Held-out cross-tradition reception & anti-parallelomania benchmark: 12 attested high-rarity positive parallels across Hebrew Bible, NT, Apocrypha, Rabbinic, Syriac, and Quran paired with 10 generic monotheistic-trope hard negative decoys.",
+  "positives": [
+    {
+      "id": "pos-01-camel-needle",
+      "split": "test",
+      "motif": "camel-needle",
+      "query_ref": "quran:7:40",
+      "query_lang": "en",
+      "query": "Nor shall they enter the Garden until the camel passes through the eye of a needle.",
+      "target_ref": "bible:MAT.19.24",
+      "target_lang": "en",
+      "target": "Again I say unto you, It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God."
+    },
+    {
+      "id": "pos-02-saving-one-life",
+      "split": "test",
+      "motif": "saving-one-life",
+      "query_ref": "quran:5:32",
+      "query_lang": "en",
+      "query": "We prescribed for the Children of Israel that whosoever killeth a single soul, it shall be as if he had killed all mankind, and whoso saveth one life, it shall be as if he had saved all humankind.",
+      "target_ref": "sefaria:Mishnah_Sanhedrin.4.5",
+      "target_lang": "en",
+      "target": "Whoever destroys a single soul, Scripture accounts it as if he had destroyed an entire world; and whoever preserves one life, it is as if he preserved an entire world."
+    },
+    {
+      "id": "pos-03-seven-sleepers",
+      "split": "test",
+      "motif": "seven-sleepers",
+      "query_ref": "quran:18:10-25",
+      "query_lang": "en",
+      "query": "When the youths fled to the cave for refuge, We sealed up their hearing in slumber for a number of years, then We raised them up to know which of the two parties calculated the time they tarried.",
+      "target_ref": "http://syriaca.org/work/1148",
+      "target_lang": "en",
+      "target": "The seven sleepers, youths of Ephesus, took refuge in the cave from the persecution and fell into a miraculous slumber for centuries before awakening to buy food with ancient coins."
+    },
+    {
+      "id": "pos-04-alexander-barrier",
+      "split": "test",
+      "motif": "alexander-barrier",
+      "query_ref": "quran:18:94-96",
+      "query_lang": "en",
+      "query": "Gog and Magog are spreading corruption in the land; bring me blocks of iron until he leveled it between the two cliffs, then pour molten copper over it as a barrier.",
+      "target_ref": "http://syriaca.org/work/8599",
+      "target_lang": "en",
+      "target": "The two-horned Alexander built a great gate of iron and molten copper between the mountains as a barrier to hold back the nations of Gog and Magog."
+    },
+    {
+      "id": "pos-05-clay-birds",
+      "split": "test",
+      "motif": "clay-birds",
+      "query_ref": "quran:3:49",
+      "query_lang": "en",
+      "query": "I fashion for you out of clay the likeness of a bird, then I breathe into it and it becomes a living bird by permission.",
+      "target_ref": "urn:cts:greekLit:tlg1443.infancyThomas:2.2",
+      "target_lang": "en",
+      "target": "The child Jesus took soft clay and fashioned twelve sparrows and clapped his hands, and the clay birds came alive and flew away."
+    },
+    {
+      "id": "pos-06-abraham-idols",
+      "split": "test",
+      "motif": "abraham-idols-fire",
+      "query_ref": "quran:21:58-69",
+      "query_lang": "en",
+      "query": "He smashed the idols into fragments except the largest of them; they cast him into the furnace, and We said O fire be cool and safe for Abraham.",
+      "target_ref": "sefaria:Bereishit_Rabbah.38.13",
+      "target_lang": "en",
+      "target": "Abraham took a stick and smashed all the idols into fragments and placed the stick in the hand of the largest idol; Nimrod cast him into the fiery furnace and he was delivered."
+    },
+    {
+      "id": "pos-07-sinai-canopy",
+      "split": "test",
+      "motif": "sinai-canopy",
+      "query_ref": "quran:7:171",
+      "query_lang": "en",
+      "query": "And when We shook the mountain over them as if it were a canopy and they thought it was about to fall upon them.",
+      "target_ref": "sefaria:Shabbat.88a",
+      "target_lang": "en",
+      "target": "The Holy One overturned Mount Sinai above Israel like a tub or canopy over them at the covenant."
+    },
+    {
+      "id": "pos-08-psalm-zabur",
+      "split": "test",
+      "motif": "righteous-inherit-earth",
+      "query_ref": "quran:21:105",
+      "query_lang": "en",
+      "query": "And verily We have written in the Psalms (Zabur) after the Reminder: My righteous servants shall inherit the earth.",
+      "target_ref": "sefaria:Psalms.37.29",
+      "target_lang": "en",
+      "target": "The righteous shall inherit the earth and dwell therein forever, as written in the Psalms."
+    },
+    {
+      "id": "pos-09-jonah-gourd",
+      "split": "test",
+      "motif": "jonah-fish-gourd",
+      "query_ref": "quran:37:142-146",
+      "query_lang": "en",
+      "query": "Then the great fish swallowed Jonah while he was blameworthy, and We cast him onto the bare shore and caused a gourd plant to grow over him.",
+      "target_ref": "bible:JON.1.17-4.6",
+      "target_lang": "en",
+      "target": "A great fish swallowed Jonah for three days, and afterward a gourd plant grew up over Jonah to provide shade."
+    },
+    {
+      "id": "pos-10-burning-bush",
+      "split": "test",
+      "motif": "burning-bush-tuwa",
+      "query_ref": "quran:20:10-12",
+      "query_lang": "en",
+      "query": "When Moses saw a fire he said wait here; then he was called: remove your sandals, for you are in the sacred valley of Tuwa.",
+      "target_ref": "bible:EXO.3.2-5",
+      "target_lang": "en",
+      "target": "Moses saw the burning bush aflame with fire, and the voice called: take off your sandals from your feet, for the place where you stand is holy ground."
+    },
+    {
+      "id": "pos-11-anti-nicene-unity",
+      "split": "test",
+      "motif": "anti-nicene-unity",
+      "query_ref": "quran:112:1-4",
+      "query_lang": "en",
+      "query": "Say: He is One, the Eternal; He neither begets nor is begotten, and there is none equal unto Him.",
+      "target_ref": "urn:cts:greekLit:tlg2042.nicene:1",
+      "target_lang": "en",
+      "target": "We believe in One God, and one Son, begotten not made, equal in substance to the Father."
+    },
+    {
+      "id": "pos-12-syriac-liturgy-cognates",
+      "split": "test",
+      "motif": "semitic-liturgy-cognates",
+      "query_ref": "quran:liturgy-cluster",
+      "query_lang": "ar",
+      "query": "الْقُرْآنُ وَالْفُرْقَانُ وَالصَّلَاةُ وَالزَّكَاةُ وَالْمَلَكُوتُ وَالسَّكِينَةُ",
+      "target_ref": "http://syriaca.org/work/8503",
+      "target_lang": "syr",
+      "target": "ܩܪܝܢܐ ܘܦܘܪܩܢܐ ܘܨܠܘܬܐ ܘܙܟܘܬܐ ܘܡܠܟܘܬܐ ܘܫܟܝܢܬܐ"
+    }
+  ],
+  "hard_negatives": [
+    {
+      "id": "neg-01-generic-praise",
+      "kind": "monotheistic-trope",
+      "query": "Praise be to God the Lord of heaven and earth, the Merciful and Compassionate.",
+      "candidate": "Give thanks and praise unto the Lord God of heaven and earth, for His mercy endureth forever."
+    },
+    {
+      "id": "neg-02-generic-judgment",
+      "kind": "monotheistic-trope",
+      "query": "On the Day of Judgment every soul shall stand before the Lord of truth and righteousness.",
+      "candidate": "The Lord God shall judge the people of the earth in truth and righteousness on the great day."
+    },
+    {
+      "id": "neg-03-generic-light-darkness",
+      "kind": "monotheistic-trope",
+      "query": "God brings the believers out of darkness into light by His word and mercy.",
+      "candidate": "The word of the Lord is a light in the darkness for the hearts of righteous men."
+    },
+    {
+      "id": "neg-04-generic-creation",
+      "kind": "monotheistic-trope",
+      "query": "God created the heavens and the earth and all that is between them in truth.",
+      "candidate": "The Lord King of glory made heaven and earth and every good thing for His servants."
+    },
+    {
+      "id": "neg-05-generic-wicked-righteous",
+      "kind": "monotheistic-trope",
+      "query": "Truly the righteous servants shall have a good reward while the wicked people face evil.",
+      "candidate": "The way of righteous men is known to God, but the way of the wicked people perishes in evil."
+    },
+    {
+      "id": "neg-06-generic-arabic-hebrew-trope",
+      "kind": "semitic-monotheistic-trope",
+      "query_lang": "ar",
+      "target_lang": "hbo",
+      "query": "اللَّهُ رَبُّ الْيَوْمِ وَالْأَرْضِ وَالسَّمَاءِ",
+      "candidate": "אלהים רב יום ארץ שמים"
+    },
+    {
+      "id": "neg-07-generic-heart-hand",
+      "kind": "monotheistic-trope",
+      "query": "They believed in their hearts and raised their hands in praise to the Lord.",
+      "candidate": "With pure hearts and lifted hands the people praised God their King all the day."
+    },
+    {
+      "id": "neg-08-generic-water-fire",
+      "kind": "monotheistic-trope",
+      "query": "He sends down water from heaven to revive the dead earth for mankind.",
+      "candidate": "The Lord sends rain and water from heaven upon the earth and fire upon the wicked."
+    },
+    {
+      "id": "neg-09-generic-covenant-obedience",
+      "kind": "monotheistic-trope",
+      "query": "O people believe in God and obey the Lord and walk in the straight way.",
+      "candidate": "Hear O people the words of the Lord your God and walk in His good way all your days."
+    },
+    {
+      "id": "neg-10-generic-mercy-forgive",
+      "kind": "monotheistic-trope",
+      "query": "Verily God is forgiving and merciful to His servants who believe.",
+      "candidate": "The Lord is gracious and merciful, full of compassion toward all His servants."
+    }
+  ]
+}

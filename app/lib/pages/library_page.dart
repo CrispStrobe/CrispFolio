@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -11,6 +11,7 @@ import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/parsha.dart';
 import '../data/shelf.dart';
+import '../parts/arabic_dictionary.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -25,6 +26,7 @@ import 'import_page.dart';
 import 'lookup_page.dart';
 import 'marks_page.dart';
 import 'medieval_sources_page.dart';
+import 'quran_home_page.dart';
 import 'reader_page.dart';
 import 'search_all_page.dart';
 import 'sessions_page.dart';
@@ -65,6 +67,8 @@ class _LibraryPageState extends State<LibraryPage> {
   final _field = TextEditingController();
   String _query = '';
   ArabicCoverageFilter? _coverage;
+  Future<ReaderCatalogue>? _collectionPreview;
+  bool? _previewForStore;
 
   Shelf? _cacheShelf;
   List<ShelfItem>? _cacheItems;
@@ -249,15 +253,92 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 
+  Future<ReaderCatalogue> _previewCorpus(Shelf shelf) {
+    final restricted = storeBuild || shelf.forStore;
+    if (_previewForStore != restricted || _collectionPreview == null) {
+      _previewForStore = restricted;
+      _collectionPreview = readerCatalogue(shelf);
+    }
+    return _collectionPreview!;
+  }
+
+  Widget _collectionAuthors(Shelf shelf, String query) => FutureBuilder<ReaderCatalogue>(
+    future: _previewCorpus(shelf),
+    builder: (context, snapshot) {
+      Widget retry() => ListTile(
+        title: Text(tr('Some editions could not be loaded.')),
+        trailing: TextButton(
+          onPressed: () => setState(() => _collectionPreview = null),
+          child: Text(tr('Retry')),
+        ),
+      );
+      if (snapshot.data case final result?) {
+        final corpus = result.corpus;
+        final authority = catalogueSearchAuthority(query);
+        bool exact(AuthorGroup<CorpusText> a) => authority == null
+            ? plainName(a.author) == plainName(query)
+            : matchesCatalogueAuthority(a.author, authority);
+        final authors = [
+          for (final author in corpus.authors)
+            if (author.author.isNotEmpty &&
+                (exact(author) || author.matchesName(query, localized: shownAuthor(author.author))))
+              if (_coverage == null)
+                author
+              else
+                AuthorGroup<CorpusText>(
+                  author: author.author,
+                  spellings: author.spellings,
+                  works: [
+                    for (final work in author.works)
+                      if (work.variants.any((t) => _coverage!.matches(t.language, t.id))) work,
+                  ],
+                ),
+        ].where((a) => a.works.isNotEmpty).toList();
+        final primary = authors.where(exact).toList();
+        if (authors.isEmpty) return result.partial ? retry() : const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionTitle(tr('Matching collection authors')),
+            for (final author in primary) AuthorTile(author),
+            for (final author in authors.where((a) => !exact(a)).take(5)) AuthorTile(author),
+            if (result.partial) retry(),
+          ],
+        );
+      }
+      return snapshot.hasError ? retry() : const LinearProgressIndicator();
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final locale = FolioWords.of(context).language;
     final shelf = ShelfScope.of(context);
     final q = _query.trim();
+    void searchCollections(String query) {
+      if (query.trim().isEmpty) return;
+      final route = MaterialPageRoute<void>(
+        builder: (_) => CollectionsPage(initialQuery: query.trim(), byAuthor: true),
+      );
+      unawaited(Navigator.of(context).push(route));
+    }
+
     final snap = _snapshot(shelf, locale);
     final allTexts = snap.allTexts;
     final texts = snap.texts;
+    final showArabicDictionaries =
+        q.isEmpty ||
+        '${tr('Arabic dictionaries and examples')} Arabic ChainBank Camel Morph WordNet Tatoeba العربية'
+            .toLowerCase()
+            .contains(q.toLowerCase());
     final otherTexts = snap.otherTexts;
+    final quranHome = TextButton.icon(
+      icon: const Icon(Icons.format_list_numbered, size: 20),
+      label: Text(tr('Quran by sura')),
+      onPressed: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const QuranHomePage())),
+    );
     final browse = LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -318,7 +399,9 @@ class _LibraryPageState extends State<LibraryPage> {
         ExpansionTile(
           key: ValueKey(q.isNotEmpty),
           tilePadding: EdgeInsets.zero,
-          title: Text(tr('Texts to download')),
+          title: Text(
+            q.isEmpty ? tr('Texts to download') : tr('Individual downloads outside collections'),
+          ),
           initiallyExpanded: q.isNotEmpty,
           children: [for (final e in otherTexts) OfferTile(e)],
         ),
@@ -345,6 +428,7 @@ class _LibraryPageState extends State<LibraryPage> {
           child: TextField(
             controller: _field,
             onChanged: (v) => setState(() => _query = v),
+            onSubmitted: searchCollections,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               labelText: tr('Filter library or search sources'),
@@ -373,9 +457,12 @@ class _LibraryPageState extends State<LibraryPage> {
               title: Text(label),
               leading: const Icon(Icons.menu_book_outlined),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      key == 'quran' ? const QuranHomePage() : ScriptureSources(type: key),
+                ),
+              ),
             ),
           if (allTexts.isNotEmpty)
             ListTile(
@@ -395,13 +482,10 @@ class _LibraryPageState extends State<LibraryPage> {
             leading: const Icon(Icons.travel_explore),
             title: Text(tr('Search collections for "{0}"', [q])),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              final route = MaterialPageRoute<void>(
-                builder: (_) => CollectionsPage(initialQuery: q, byAuthor: true),
-              );
-              unawaited(Navigator.of(context).push(route));
-            },
+            onTap: () => searchCollections(q),
           ),
+          if (q.length >= 2 && (kIsWeb || catalogueSearchAuthority(q) != null))
+            _collectionAuthors(shelf, q),
         ],
         if (q.isEmpty &&
             (MediaQuery.sizeOf(context).height < 720 ||
@@ -411,10 +495,16 @@ class _LibraryPageState extends State<LibraryPage> {
             leading: const Icon(Icons.explore_outlined),
             title: Text(tr('Browse')),
             subtitle: Text(tr('Religious scriptures and sources')),
-            children: [browse, ...offers],
+            children: [quranHome, browse, ...offers],
           )
         else if (q.isEmpty) ...[
-          SectionTitle(tr('Browse')),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: SectionTitle(tr('Browse'))),
+              Flexible(flex: 2, child: quranHome),
+            ],
+          ),
           browse,
           ...offers,
         ],
@@ -469,7 +559,13 @@ class _LibraryPageState extends State<LibraryPage> {
                 shelf.sessions.favoriteAssets.isNotEmpty ||
                 shelf.sessions.downloadQueue.isNotEmpty))
           const SessionsTile(),
-        if (snap.resourceGroups.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
+        if (snap.resourceGroups.isNotEmpty || showArabicDictionaries)
+          SectionTitle(tr('Dictionaries and notes')),
+        if (showArabicDictionaries)
+          ArabicDictionaryDownloads(
+            key: ValueKey(('arabic-dictionaries', q.isNotEmpty)),
+            expanded: q.isNotEmpty,
+          ),
         for (final group in snap.resourceGroups)
           ExpansionTile(
             key: ValueKey((group.title, q.isNotEmpty)),
@@ -994,6 +1090,19 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         }
       }
       if (rows.isEmpty) continue;
+      if (type == 'quran' && widget.type == null) {
+        rows.insert(
+          0,
+          ListTile(
+            leading: const Icon(Icons.format_list_numbered),
+            title: Text(tr('Quran by sura')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const QuranHomePage())),
+          ),
+        );
+      }
       if (widget.type != null) {
         groups.addAll(rows);
       } else {

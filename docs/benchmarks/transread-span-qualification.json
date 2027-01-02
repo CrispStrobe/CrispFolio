@@ -1,0 +1,79 @@
+{
+  "schema": "span-gold-receipt-v1",
+  "split": "qualification",
+  "goldSha256": "4e127398c8a98ee72f381f5be6772882373a9f05954b0022969ea9ea0a6345a6",
+  "predictionSha256": "9401d891d63bcfe70e01be09306ccced0bda543d976860dd471a86a4344a977b",
+  "policySha256": "c44c04a77746767c71c07c8e5beca2a5a427341c8763b2cbb40bcaf96acfc5a8",
+  "metrics": {
+    "sureEdges": 52,
+    "possibleOnlyEdges": 15,
+    "acceptedEdges": 50,
+    "judgedEdges": 50,
+    "unjudgedEdges": 0,
+    "falseEdges": 0,
+    "sureHits": 43,
+    "possibleOnlyHits": 7,
+    "absentEdges": 0,
+    "precisionJudged": 1.0,
+    "precisionLowerBound": 1.0,
+    "sureRecall": 0.8269230769230769,
+    "judgedCoverage": 1.0,
+    "units": {
+      "source": {
+        "absent": {
+          "units": 1,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": 0.0
+        },
+        "covered": {
+          "units": 63,
+          "linked": 49,
+          "supported": 49,
+          "linkedRate": 0.7777777777777778
+        },
+        "partial": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        },
+        "unknown": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        }
+      },
+      "target": {
+        "absent": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        },
+        "covered": {
+          "units": 63,
+          "linked": 49,
+          "supported": 49,
+          "linkedRate": 0.7777777777777778
+        },
+        "partial": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        },
+        "unknown": {
+          "units": 1,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": 0.0
+        }
+      }
+    }
+  },
+  "developmentGoldSha256": "67e2f9909da7baa6a827a0cc4c6dce76061eee36a48523217025bf7e4e13ff79",
+  "developmentPredictionSha256": "f65673d0a6be0f4129e3c718bb711a4a0c282fe168acec68ee9e48231bfb2fdd",
+  "developmentReceiptSha256": "d199c3008cc87440461b1cc88e9dc7a0324764b730c19c183a832f8c3a2c5ba8"
+}

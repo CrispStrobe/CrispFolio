@@ -1,0 +1,1107 @@
+{
+  "stage": "development",
+  "rule": "Preserve raw reciprocal links exactly. Only normalized reciprocal links with both endpoints unoccupied, raw full-pool bilateral rank and loss support, absolute raw score and shared reciprocal overlap anchors may be added. Zero additional wrong links per development scenario; stable grid ties. Replay examined distinct verse panels without fitting. No qualification or reader promotion.",
+  "gridSize": 432,
+  "selected": null,
+  "audits": {
+    "variants": {
+      "manifestSha256": "2468762244772b204bd6ec787c964da1fdce897621c3bf63dd1def8d3e3dc060",
+      "unitsSha256": "07336b4901c252dc5ad9ba609b5b3145cfd7690a6093fe265caeb7832f24929c",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "6a8e13b541388c3b735448042ea54e5b55b96c21c2c5f60f85908535b16c3638",
+      "uniqueVectors": 157,
+      "truncatedVectors": 0
+    },
+    "bible-job16": {
+      "manifestSha256": "6e9c6e9df7c432e238e1e21aacaa5a29b807342659d2180aedc6475a1bf87732",
+      "unitsSha256": "01a3b2f66e6b5687df2987a3556a352978db2ac4a3a31cc64b4aa37148f6cedf",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "a4f7bd4b083e1074d2a11b9c8a7d0706d2884b3fe1f97525a17d42109b44f39c",
+      "uniqueVectors": 35,
+      "truncatedVectors": 0
+    },
+    "bible-num20": {
+      "manifestSha256": "59eaeddeaa59c73fa34e169de50010def0955e18de2722edc3b98533512de754",
+      "unitsSha256": "06f63bb837ac9e09735046e9ca2a39fe8508433135377db0bda121bc52146dcc",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "2c8b6ebe320d49be04da345c6502fad57478597016f6e36db5d0fc788ddc0a9d",
+      "uniqueVectors": 35,
+      "truncatedVectors": 0
+    },
+    "bible-amos6": {
+      "manifestSha256": "4980b1d4e33ac66546dd014190e60d04232dcfdd7160f79ef373c6327306950a",
+      "unitsSha256": "94f4a4d10ee06db572a0e03c338a907d2926ac28d3b5b93c39accf9e9c4f1395",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "297a06762555cfd8f9ab1d31fc335fb07487ff01b2c8c30a338f783397a1ac2a",
+      "uniqueVectors": 47,
+      "truncatedVectors": 0
+    }
+  },
+  "eligiblePolicies": 360,
+  "raw": {
+    "gold": 133,
+    "correct": 53,
+    "false": 71,
+    "absentSourceEdges": 43,
+    "absentTargetEdges": 41,
+    "splitGoldEdges": 30,
+    "splitCorrectEdges": 0
+  },
+  "normalized": {
+    "gold": 133,
+    "correct": 84,
+    "false": 47,
+    "absentSourceEdges": 38,
+    "absentTargetEdges": 37,
+    "splitGoldEdges": 30,
+    "splitCorrectEdges": 10
+  },
+  "rescued": {
+    "gold": 133,
+    "correct": 53,
+    "false": 71,
+    "absentSourceEdges": 43,
+    "absentTargetEdges": 41,
+    "splitGoldEdges": 30,
+    "splitCorrectEdges": 0
+  },
+  "addedCorrect": 0,
+  "addedWrong": 0,
+  "lostCorrect": 0,
+  "removedWrong": 0,
+  "normalizedOnlyGold": 36,
+  "normalizedOnlyWrong": 27,
+  "blockedByRawEndpointsGold": 26,
+  "unoccupiedCandidateGold": 10,
+  "strictSafety": true,
+  "qualifies": false,
+  "readerPromotion": false,
+  "scenarios": {
+    "bible-job16/intact": {
+      "raw": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-job16/sourceOmissions": {
+      "raw": {
+        "gold": 9,
+        "correct": 2,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 2,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-job16/targetOmissions": {
+      "raw": {
+        "gold": 9,
+        "correct": 2,
+        "false": 4,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 2,
+        "false": 4,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-job16/bothStaggered": {
+      "raw": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-job16/disjointForward": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-job16/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-job16/reversedTarget": {
+      "raw": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-num20/intact": {
+      "raw": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/sourceOmissions": {
+      "raw": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 4,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/targetOmissions": {
+      "raw": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 4,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 4,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/bothStaggered": {
+      "raw": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 2,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/disjointForward": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-num20/reversedTarget": {
+      "raw": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 1,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 1,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-amos6/intact": {
+      "raw": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 6,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-amos6/sourceOmissions": {
+      "raw": {
+        "gold": 9,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 5,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-amos6/targetOmissions": {
+      "raw": {
+        "gold": 9,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 9,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 5,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-amos6/bothStaggered": {
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 3,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "bible-amos6/disjointForward": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-amos6/disjointReverse": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "bible-amos6/reversedTarget": {
+      "raw": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "rescued": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 6,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 3,
+      "normalizedOnlyWrong": 0,
+      "blockedByRawEndpointsGold": 2,
+      "unoccupiedCandidateGold": 1
+    },
+    "cross-work/bible-job16-bible-num20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/bible-job16-bible-amos6": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 5,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/bible-num20-bible-job16": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 2,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 1,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/bible-num20-bible-amos6": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/bible-amos6-bible-job16": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 1,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 2,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    },
+    "cross-work/bible-amos6-bible-num20": {
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "normalized": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "rescued": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "sharedAnchors": 0,
+      "addedCorrect": 0,
+      "addedWrong": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "normalizedOnlyGold": 0,
+      "normalizedOnlyWrong": 3,
+      "blockedByRawEndpointsGold": 0,
+      "unoccupiedCandidateGold": 0
+    }
+  }
+}

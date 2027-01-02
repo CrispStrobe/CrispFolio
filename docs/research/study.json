@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "text": "lab-target",
+  "reference": "lab-reference",
+  "steps": [
+    {"op": "coverage"},
+    {"op": "richness", "layer": "lemma", "window": 5},
+    {"op": "features", "id": "pos", "layer": "pos", "unit": "passage"},
+    {"op": "features", "id": "voice", "layer": "morph:Voice", "unit": "part"},
+    {"op": "keyness", "layer": "morph:Voice"},
+    {"op": "kwic", "query": "[pos=\"VERB\" & morph=\"Voice=Pass\"] [pos=\"ADP\" & lemma=\"a\"]"},
+    {"op": "collocations", "query": "lemma:puer", "window": 3, "min_freq": 1},
+    {"op": "sketch", "word": "puer"},
+    {"op": "ngrams", "layer": "lemma", "n": 2, "min_freq": 1},
+    {"op": "reuse", "mode": "verbatim", "feature": "surface", "ocr_tolerance": 0, "winnow_window": 1, "marking": "unmarked_or_unknown"}
+  ],
+  "checks": [
+    {"id": "opening-nouns", "table": "pos", "where": {"ref": "A.1", "value": "NOUN"}, "column": "count", "equals": 3},
+    {"id": "closing-active-rate", "table": "voice", "where": {"ref": "B", "value": "Act"}, "column": "per_10k", "equals": 10000},
+    {"id": "passive-count", "table": "keyness", "where": {"value": "Pass"}, "column": "count", "equals": 1},
+    {"id": "reference-passives", "table": "keyness", "where": {"value": "Pass"}, "column": "reference_count", "equals": 0},
+    {"id": "passive-rate", "table": "keyness", "where": {"value": "Pass"}, "column": "per_10k", "equals": 3333.3333333333, "tolerance": 0.000001},
+    {"id": "passive-keyness", "table": "keyness", "where": {"value": "Pass"}, "column": "signed_g2", "equals": 1.5876494966, "tolerance": 0.000001},
+    {"id": "active-keyness", "table": "keyness", "where": {"value": "Act"}, "column": "signed_g2", "equals": -1.5876494966, "tolerance": 0.000001},
+    {"id": "passive-log-ratio", "table": "keyness", "where": {"value": "Pass"}, "column": "log2_ratio", "equals": 1.5849625007, "tolerance": 0.000001},
+    {"id": "passive-phrase", "table": "kwic", "where": {"ref": "A.1", "node": "Amatur a"}, "column": "total_hits", "equals": 1},
+    {"id": "passive-subject", "table": "sketch", "where": {"ref": "A.1", "word": "amo", "basis": "dependency"}, "column": "count", "equals": 1},
+    {"id": "shared-passage", "table": "reuse", "where": {"target_ref": "A.1", "source_ref": "R.1"}, "column": "marking", "equals": "unknown"},
+    {"id": "no-closing-match", "table": "reuse", "where": {"target_ref": "B.1"}, "rows": 0}
+  ]
+}

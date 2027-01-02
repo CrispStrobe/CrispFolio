@@ -7,5 +7,16 @@ import 'learning_voice_stub.dart'
 /// sent to a service, and an unavailable historical tradition is never faked.
 Future<List<(String, String)>> localLearningVoices(String language) async =>
     platform.localVoices(language);
-Future<bool> speakLearningWord(String language, String voice, String word) async =>
-    platform.speak(language, voice, word);
+Future<bool> speakLearningWord(
+  String language,
+  String voice,
+  String word, {
+  required bool Function() stillActive,
+}) async {
+  if (!stillActive() || voice.isEmpty || word.trim().isEmpty) return false;
+  // The installed offline voices can change while the chooser is open.
+  // Never fall back to a default service when the requested voice disappears.
+  final available = await localLearningVoices(language);
+  if (!stillActive() || !available.any((item) => item.$1 == voice)) return false;
+  return platform.speak(language, voice, word);
+}

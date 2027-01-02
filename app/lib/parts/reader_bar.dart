@@ -108,7 +108,10 @@ class _ReaderBarState extends State<ReaderBar> {
     _place.value = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
     _share.value = last == 0 ? 100 : (100 * shown / last).round();
     final section = _sectionIndex.at(shown);
-    _section.value = (fraction: section.fraction, minutes: section.estimatedMinutesLeft);
+    // Quantize to 1% steps (matching the tooltip percentage and 90px bar width)
+    // so Tooltip + LinearProgressIndicator do not rebuild on every verse.
+    final quantized = (section.fraction * 100).round() / 100.0;
+    _section.value = (fraction: quantized, minutes: section.estimatedMinutesLeft);
     if (_held case final held?) {
       _sliderValue.value = held;
     } else if (last <= 500 || passage == 0 || passage == last) {
@@ -173,7 +176,11 @@ class _ReaderBarState extends State<ReaderBar> {
     final previous = ValueListenableBuilder<int?>(
       valueListenable: _beforeTarget,
       builder: (_, target, _) => step(
-        chapters ? tr('Previous chapter') : tr('Previous part'),
+        isQuran(widget.pack)
+            ? tr('Previous sura')
+            : chapters
+            ? tr('Previous chapter')
+            : tr('Previous part'),
         Icons.chevron_left,
         target == null ? null : () => widget.onJump(target),
       ),
@@ -181,7 +188,11 @@ class _ReaderBarState extends State<ReaderBar> {
     final next = ValueListenableBuilder<int?>(
       valueListenable: _afterTarget,
       builder: (_, target, _) => step(
-        chapters ? tr('Next chapter') : tr('Next part'),
+        isQuran(widget.pack)
+            ? tr('Next sura')
+            : chapters
+            ? tr('Next chapter')
+            : tr('Next part'),
         Icons.chevron_right,
         target == null ? null : () => widget.onJump(target),
       ),
@@ -211,11 +222,6 @@ class _ReaderBarState extends State<ReaderBar> {
                 ),
               ),
             ),
-            if (!wide && widget.machine)
-              Text(
-                tr('Machine translation'),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
-              ),
           ],
         ),
       ),
@@ -227,6 +233,7 @@ class _ReaderBarState extends State<ReaderBar> {
           back,
           previous,
           Expanded(child: position),
+          if (widget.machine) step(tr('Machine translation'), Icons.translate, widget.onWarn),
           next,
           PopupMenuButton<VoidCallback>(
             tooltip: tr('More places and facts'),
@@ -277,7 +284,7 @@ class _ReaderBarState extends State<ReaderBar> {
           TextButton.icon(
             style: TextButton.styleFrom(foregroundColor: theme.colorScheme.tertiary),
             onPressed: widget.onWarn,
-            icon: const Icon(Icons.warning_amber, size: 18),
+            icon: const Icon(Icons.info_outline, size: 18),
             label: Text(tr('Machine translation')),
           ),
       ],

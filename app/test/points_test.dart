@@ -145,9 +145,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Word by word').last);
       await tester.pumpAndSettle();
-      expect(find.text('كِتَاب'), findsOneWidget);
-      expect(find.text('kitāb'), findsOneWidget);
-      expect(find.text('كِتَابٌ'), findsNothing);
+      expect(interlinearRects(tester, 'كِتَاب'), hasLength(1));
+      expect(interlinearRects(tester, 'kitāb'), hasLength(1));
+      expect(interlinearRects(tester, 'كِتَابٌ'), isEmpty);
 
       // Re-enabling restores them.
       await tester.tap(find.byTooltip('Options'));
@@ -155,8 +155,8 @@ void main() {
       await tester.tap(find.text('Case endings').last);
       await tester.pumpAndSettle();
       expect(shelf.showCaseEndings, isTrue);
-      expect(find.text('كِتَابٌ'), findsOneWidget);
-      expect(find.text('kitābun'), findsOneWidget);
+      expect(interlinearRects(tester, 'كِتَابٌ'), hasLength(1));
+      expect(interlinearRects(tester, 'kitābun'), hasLength(1));
 
       // Setting persists across reload.
       await tester.tap(find.byTooltip('Options'));
@@ -202,6 +202,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('missing vowel data leaves the word pane uncluttered', (tester) async {
+    final text = PackBuilder(info('unmarked', 'ar', 'plain'))
+      ..passage('1.5')
+      ..token('كتاب')
+      ..layer(markedLayer, ['كتاب'])
+      ..layer(marksLayer, ['?']);
+    await show(tester, await shelfWith([ImportResult(text)]), desktop, route: '/read/unmarked/1.5');
+    await tapWord(tester, 'كتاب');
+    expect(find.byTooltip('Copy word'), findsOneWidget);
+    expect(find.textContaining('never seen with points'), findsNothing);
+    expect(find.textContaining('Vowel marks via'), findsNothing);
+    expect(find.textContaining('Review next vocalization'), findsNothing);
+  });
+
   testWidgets('one choice serves all doubtful places with the word', (tester) async {
     final b =
         PackBuilder(
@@ -245,14 +259,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(_shown(tester), [other, noun, noun]);
 
-    // On to the next doubt, and from the last one back to the first.
-    await tester.tap(find.text('Next doubtful word (2 more in this section)'));
+    // Review is only exposed when explicitly editing.
+    expect(find.textContaining('Review next vocalization'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    await tapVisible(tester, find.byTooltip(RegExp('automatic vowel or accent score below 90%')));
+    expect(find.textContaining('Next match · '), findsOneWidget);
+    expect(_shown(tester), [other, noun, noun]);
+    await tapVisible(tester, find.text('Close'));
+    await tester.tap(find.text('Review next vocalization (2)'));
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
-    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (70 %)'));
-    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
     await tester.tapOnText(
@@ -271,10 +294,13 @@ void main() {
     expect(_shown(tester), [other, other, other]);
     expect(find.textContaining('Read it like this'), findsNothing);
 
-    expect(find.textContaining('Next doubtful word'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    expect(find.textContaining('Review next vocalization'), findsNothing);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
 
     // The way back.
-    await tester.tap(find.text(noun));
+    await tapVisible(tester, find.text(noun));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Read it like this at the 2 other places that you changed'));
     await tester.pumpAndSettle();

@@ -1,0 +1,973 @@
+{
+  "audit": {
+    "dimension": 384,
+    "encodingSha256": "4258d4d978f21932ab2025344da1a649fcb18e0a1c076b85ef00cf412f2eeac3",
+    "manifestSha256": "7542acd315ee6ac807439797feb601b7ea0c36dd78218255fb8e9ebc652d66e6",
+    "modelLicence": "MIT",
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "truncated": 0,
+    "vectorSha256": "b5364c5f902f989f2f54cad3dbb60f7a35fb5a6395e86f76a36c17c745f3419a",
+    "vectors": 379
+  },
+  "inputs": {
+    "averiunior-int.ar": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "a32b29243ec724e25fad471926c9143a67cd4ebb909c73db26773afdb84271c7",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-averiunior-0296ff17ca/works/alcorpus-averiunior-int/alcorpus-v040-ar/ar-tei.xml"
+    },
+    "averiunior-int.la": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "dd3a3b0bf003889cfb785d4f894e477ffce83a0b68ba3523e4cdcb2452f7eb91",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-averiunior-0296ff17ca/works/alcorpus-averiunior-int/alcorpus-v040-la/la-tei.xml"
+    },
+    "avic-cantica.ar": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "418795c98e0884569bfad869367b5c6246d461f8e0ef678aaeddfbff6a2a8330",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-cantica/alcorpus-v040-ar/ar-tei.xml"
+    },
+    "avic-cantica.la": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "e691badc8f7e34017dda3e5def1cead363e6894b58fa3b600ca2de04abe0685c",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-cantica/alcorpus-v040-la/la-tei.xml"
+    },
+    "mesue-aph-a.la": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "6397d0c2b4facef56356877f4eaf0997230c45a66812013971fa7032bc84714d",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph-a/alcorpus-v040-la/la-tei.xml"
+    },
+    "mesue-aph.ar": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "7b98aa0d492a9de53105f8951393096cf6d18dd2f270db3424ecf0ef20e9892d",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph/alcorpus-v040-ar/ar-tei.xml"
+    },
+    "thab-almag.ar": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "a507ab0ff465d91c74cbd2f2ad8cbd5863c6dd8d8a388037978e9a13ff676348",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-thab-23d9422839/works/alcorpus-thab-almag/alcorpus-v040-ar/ar-tei.xml"
+    },
+    "thab-almag.la": {
+      "licence": "CC-BY-SA-4.0",
+      "sha256": "9f7132805f390efbc5c8b8145ef638a131400e5a3b8dca32b8b7a2b9ecc32829",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-thab-23d9422839/works/alcorpus-thab-almag/alcorpus-v040-la/la-tei.xml"
+    }
+  },
+  "panels": {
+    "Cantica": {
+      "changes": {
+        "swap-1-1to3": {
+          "relative": {
+            "correct": [
+              [
+                0,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                0,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "swap-3-1to3": {
+          "relative": {
+            "correct": [
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "swap-4-1to3": {
+          "relative": {
+            "correct": [
+              [
+                3,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                3,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "swap-4-3to1": {
+          "relative": {
+            "correct": [
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-1-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                1,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                1,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-3-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-4-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                4,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                4,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-4-3to1": {
+          "bracketed": {
+            "correct": [
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        }
+      },
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 129,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 1,
+          "newWrong": 0,
+          "wrong": 8
+        },
+        "bracketed": {
+          "addedCorrect": 7,
+          "correct": 136,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 1,
+          "newWrong": 0,
+          "wrong": 8
+        },
+        "relative": {
+          "addedCorrect": 14,
+          "correct": 143,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 1,
+          "newWrong": 0,
+          "wrong": 8
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 7,
+          "correct": 143,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 1,
+          "newWrong": 0,
+          "wrong": 8
+        }
+      },
+      "tripleHits": {}
+    },
+    "Introduction": {
+      "changes": {
+        "swap-1-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                0,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                0,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "swap-1-3to1": {
+          "bracketed": {
+            "correct": [
+              [
+                3,
+                0
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                3,
+                0
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-1-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                1,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                1,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-1-3to1": {
+          "bracketed": {
+            "correct": [
+              [
+                3,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                3,
+                1
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        }
+      },
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 136,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 2,
+          "newWrong": 0,
+          "wrong": 6
+        },
+        "bracketed": {
+          "addedCorrect": 4,
+          "correct": 140,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 2,
+          "newWrong": 0,
+          "wrong": 6
+        },
+        "relative": {
+          "addedCorrect": 4,
+          "correct": 140,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 2,
+          "newWrong": 0,
+          "wrong": 6
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 140,
+          "gold": 176,
+          "lostCorrect": 0,
+          "negativeWrong": 2,
+          "newWrong": 0,
+          "wrong": 6
+        }
+      },
+      "tripleHits": {}
+    },
+    "MesueA": {
+      "changes": {
+        "swap-1-1to3": {
+          "relative": {
+            "correct": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "swap-7-3to1": {
+          "relative": {
+            "correct": [
+              [
+                8,
+                6
+              ],
+              [
+                9,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relativeVsBracketed": {
+            "correct": [
+              [
+                8,
+                6
+              ],
+              [
+                9,
+                6
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-1-1to3": {
+          "bracketed": {
+            "correct": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        },
+        "triple-7-3to1": {
+          "bracketed": {
+            "correct": [
+              [
+                8,
+                7
+              ],
+              [
+                9,
+                7
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          },
+          "relative": {
+            "correct": [
+              [
+                8,
+                7
+              ],
+              [
+                9,
+                7
+              ]
+            ],
+            "lost": [],
+            "wrong": []
+          }
+        }
+      },
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 177,
+          "gold": 251,
+          "lostCorrect": 0,
+          "negativeWrong": 3,
+          "newWrong": 0,
+          "wrong": 23
+        },
+        "bracketed": {
+          "addedCorrect": 4,
+          "correct": 181,
+          "gold": 251,
+          "lostCorrect": 0,
+          "negativeWrong": 3,
+          "newWrong": 0,
+          "wrong": 23
+        },
+        "relative": {
+          "addedCorrect": 8,
+          "correct": 185,
+          "gold": 251,
+          "lostCorrect": 0,
+          "negativeWrong": 3,
+          "newWrong": 0,
+          "wrong": 23
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 4,
+          "correct": 185,
+          "gold": 251,
+          "lostCorrect": 0,
+          "negativeWrong": 3,
+          "newWrong": 0,
+          "wrong": 23
+        }
+      },
+      "tripleHits": {}
+    },
+    "actions": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {
+        "baseline": [
+          [
+            2,
+            16
+          ]
+        ],
+        "bracketed": [
+          [
+            2,
+            16
+          ]
+        ],
+        "relative": [
+          [
+            2,
+            16
+          ]
+        ],
+        "relativeVsBracketed": [
+          [
+            2,
+            16
+          ]
+        ]
+      }
+    },
+    "actionsOmitted": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 16,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 16,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 16,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 16,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {}
+    },
+    "actionsReverse": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 3,
+          "gold": 19,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {
+        "baseline": [
+          [
+            16,
+            2
+          ]
+        ],
+        "bracketed": [
+          [
+            16,
+            2
+          ]
+        ],
+        "relative": [
+          [
+            16,
+            2
+          ]
+        ],
+        "relativeVsBracketed": [
+          [
+            16,
+            2
+          ]
+        ]
+      }
+    },
+    "crossWork": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 0,
+          "gold": 0,
+          "lostCorrect": 0,
+          "negativeWrong": 27,
+          "newWrong": 0,
+          "wrong": 27
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 0,
+          "gold": 0,
+          "lostCorrect": 0,
+          "negativeWrong": 27,
+          "newWrong": 0,
+          "wrong": 27
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 0,
+          "gold": 0,
+          "lostCorrect": 0,
+          "negativeWrong": 27,
+          "newWrong": 0,
+          "wrong": 27
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 0,
+          "gold": 0,
+          "lostCorrect": 0,
+          "negativeWrong": 27,
+          "newWrong": 0,
+          "wrong": 27
+        }
+      },
+      "tripleHits": {}
+    },
+    "visibility": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {
+        "baseline": [],
+        "bracketed": [],
+        "relative": [],
+        "relativeVsBracketed": []
+      }
+    },
+    "visibilityOmitted": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 9,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 9,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 9,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 9,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {}
+    },
+    "visibilityReverse": {
+      "changes": {},
+      "totals": {
+        "baseline": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "bracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relative": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        },
+        "relativeVsBracketed": {
+          "addedCorrect": 0,
+          "correct": 2,
+          "gold": 12,
+          "lostCorrect": 0,
+          "negativeWrong": 0,
+          "newWrong": 0,
+          "wrong": 0
+        }
+      },
+      "tripleHits": {
+        "baseline": [],
+        "bracketed": [],
+        "relative": [],
+        "relativeVsBracketed": []
+      }
+    }
+  }
+}

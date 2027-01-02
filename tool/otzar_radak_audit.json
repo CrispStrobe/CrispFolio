@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "selected": 21,
+  "reviewed": 21,
+  "decisions": [
+    {
+      "title": "Radak on Amos",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Amos/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "b079ce537df164269cb5a71b9d95cd949e27a6ef949690144375d09e501fef26",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Ezekiel",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Ezekiel/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Ezekiel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "ceb99d877dfe4c40729bafea3f48567bc0dd065ead266c72be58a1632f4f0dea",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Habakkuk",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Habakkuk/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Habakkuk?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "1a8120ef8dc2d2952b7942c5c3b76b9eec51c41773217f9f390be827b4f97dbd",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Haggai",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Haggai/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Haggai?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "77c46bbd0e88785024c9fb46064fe4b4572defe2b914d6ed61babf3ac7379f65",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Hosea",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Hosea/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Hosea?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "f811fe03f090af3fa9343b1e41bdabcee0d1c5db3c32e59e83c1142714e094b2",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on I Kings",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Kings/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "b1f4693cad9ec8b5f2e9ee1cb24793a42bb8363549af830ad85b137d84e212c0",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on I Samuel",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Samuel/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "5cde9c1adade869fdd87dfa50f0f7d7aca1f455967e4b564cfd2d1869e07dbba",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on II Kings",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Kings/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "6edad0e9b779701ff14104b4fc3d845f37e611057a3a5f0946c2db1774a60cba",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on II Samuel",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Samuel/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "a4d0a901c5b460618f2aa323778be98b698bc684476b1a8fa8faf221a18832f0",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Isaiah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Isaiah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Isaiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "18cb56f16eeddb0faa7fd1aff56249bb82cdb38a1d8824106e14057cf88e0191",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Jeremiah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jeremiah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jeremiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "de2a31a90803220725689035de2f2af7eb20d5dece2c03eb702ad2bf8a310106",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Joel",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joel/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "59cf8089f1dd627309274b057865b3a6db6c8692b7679c3fabbafb40eef6258c",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Jonah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jonah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jonah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "4b585f337410886a8e69e59d04cf850a09c80fe08218ea707e186ae153b38332",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Joshua",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joshua/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joshua?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "bfe4b4aa512c1caf1b480e03f53c73afdd56c75c2cd2aad61df2709cbb712274",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Judges",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Judges/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Judges?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "8d0433e32531f7680cc5d2cf55faab6c2f5d37341647fa90276be3c074443b0a",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Malachi",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Malachi/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Malachi?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "93acf1846ff0826b75470eb6b4e0b8c8accf09e586571e02dc65347db879e932",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Micah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Micah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Micah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "ef41a222080bf281c469c243519c6df27c2d73bea6d616605b662d3395d8c6c5",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Nahum",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Nahum/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Nahum?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "51b5bb1cdb183a5980a98e2a19e14ff42f66fc65053f38578bf92b41acabb5dc",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Obadiah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Obadiah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Obadiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "3c00d1fb7404cd68b6122f02b1983b55cf334b1641ac3d6a153eea4b69b82cda",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Zechariah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zechariah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zechariah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "ca630ea38bfd17a4da7d491281ce1a277472502afc6eb73cc52e07c58e585242",
+      "all_sections_equal": true
+    },
+    {
+      "title": "Radak on Zephaniah",
+      "version": "Radak on Nach",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zephaniah/Hebrew/Radak%20on%20Nach.json",
+      "status": "staged",
+      "live_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zephaniah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "sha256": "5a5bc4a329faf27eed62efc948c2267abff3c1d93df820d8556e68ea03ea97c2",
+      "all_sections_equal": true
+    }
+  ]
+}

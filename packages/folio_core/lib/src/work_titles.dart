@@ -27,8 +27,16 @@ const workTitles = <String, Map<String, List<String>>>{
   'Aelian': {
     'Varia Historia': ['Various History'],
   },
+  'Al-Farabi': {
+    'On the Intellect': ['De intellectu et intellecto'],
+  },
   'Al-Ghazali': {
+    'Iḥyāʾ ʿulūm al-dīn': ['Iḥyāʾ ʿulūm al-dīn, books 1–28'],
     'Kimiya-ye Saʿadat': ['The Alchemy of Happiness'],
+    'Miʿyār al-ʿilm': ['معيار العلم · Miʿyār al-ʿilm'],
+    'Tahāfut al-falāsifa': ['تهافت الفلاسفة · Tahāfut al-falāsifa'],
+    'al-Munqidh min al-ḍalāl': ['al-Munqiḏ min al-ḍalāl'],
+    'al-Mustaṣfā': ['المستصفى · al-Mustaṣfā'],
   },
   'Albert the Great': {
     'Commentarius in Libros Sententiarum': ['Commentarii in I Sententiarum'],
@@ -36,6 +44,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Albinus': {
     'Introductio in Platonem': ["Introduction to Plato's Dialogues"],
+  },
+  'Alcinous': {
+    'Didaskalikos': ['Epitome doctrinae Platonicae sive Διδασκαλικός'],
   },
   'Alcuin': {
     'De rhetorica et virtutibus': ['Disputatio de Rhetorica'],
@@ -737,6 +748,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Defense of Palamedes': ['Testimonia'],
     'Encomium of Helen': ['Testimonium'],
   },
+  'Gottfried Wilhelm Leibniz': {
+    'La Monadologie': ['Monadologie'],
+  },
   'Grattius': {
     'Cynegetica': ['Cynegeticon'],
   },
@@ -897,6 +911,16 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epodi': ['Epodes'],
     'Satires': ['Sermonum'],
   },
+  'Ibn Rushd': {
+    'Bidāyat al-muǧtahid': [
+      'بداية المجتهد ونهاية المقتصد · Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid',
+    ],
+    'Epitome on Parva naturalia': ['Talḫīṣ kitāb al-ḥāss wa-l-maḥsūs'],
+    'Middle Commentary on Prior Analytics': ['Talḫīṣ al-qiyās'],
+  },
+  'Ibn Ṭufayl': {
+    'Ḥayy ibn Yaqẓān': ['حي بن يقظان', 'Hayy ibn Yaqdhan'],
+  },
   'Ignatius of Antioch': {
     'Epistulae interpolatae et epistulae suppositiciae (recensio longior) [Sp.]': [
       'Epistolae interpolatae',
@@ -1052,6 +1076,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Fons scientiae (Pege gnoseos), pars III: Expositio fidei': [
       'An Exact Exposition of the Orthodox Faith',
     ],
+    'Orationes de imaginibus I-III': ['St John Damascene on Holy Images'],
   },
   'John the Deacon': {
     'Vita S. Gregorii Magni': ['Vita [Joanne Diacono]'],
@@ -1209,6 +1234,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Minucius Felix': {
     'Octavius': ['The Octavius'],
   },
+  'Moses Maimonides': {
+    'Guide for the Perplexed': ['Dux neutrorum', 'Führer der Unschlüssigen'],
+  },
   'Muhammad Iqbal': {
     'Asrar-e Khodi': ['The Secrets of the Self'],
   },
@@ -1352,6 +1380,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Pliny, the Younger': {
     'Panegyricus': ['Panegyric to Trajan'],
   },
+  'Plotinus': {
+    'Enneades': ['Enneads', 'Plotinos: Complete Works'],
+  },
   'Plutarch': {
     'Agis and Cleomenes': ['Agis et Cleomenes', 'Agis', 'Cleomenes'],
     'Amatoriae Narrationes': ['Love Stories'],
@@ -1390,6 +1421,11 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Proba': {
     'Cento': ['Centones Virgiliani Ad Testimonium Veteris Et Novi Testamenti'],
+  },
+  'Proclus': {
+    'Elements of Theology': ['Proclus Arabus'],
+    'In Platonis Cratylum commentaria': ['Additional Notes on the Cratylus'],
+    'Platonic Theology': ['The Six Books of Proclus on the Theology of Plato'],
   },
   'Procopius': {
     'De Bellis': ['History of the Wars'],
@@ -1629,6 +1665,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Summa Theologiae, Prima Pars': [
       'Summa Theologica, Prima Pars Quaestio',
       'Summa Theologica, Prima Pars',
+      'Summa Theologica, Prologus',
     ],
   },
   'Thomas More': {
@@ -1789,6 +1826,11 @@ const textAuthors = <String, String>{
   // The same songs in two languages.
   'wikisource-de.edda': 'Edda',
   'wikisource-fr.edda': 'Edda',
+  // Historically printed under Albinus in TLG, now attributed to Alcinous.
+  'tlg0693.tlg001.1st1k-grc1': 'Alcinous',
+  // SCTA uses bare "Anselm" for Anselm of Canterbury.
+  'scta.anselmmonologion': 'Anselm of Canterbury',
+  'scta.aqaa4a': 'Anselm of Canterbury',
 };
 
 /// Texts that have the number of another work, or the title of another one or of a

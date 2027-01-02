@@ -1,0 +1,297 @@
+{
+  "scope": "Unselected p1 Upaniṣads in the 1938 and 1948 editions. Review only. No reader offers.",
+  "held": [
+    {
+      "url": "https://ambuda.org/texts/yogarajopanishat/",
+      "sha256": "e7bac190323a71ada2a3821d58ee546c15bb3d307506b8ce228463438b50f697",
+      "reasons": [
+        "Review markup for unclear"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/acamanopanishat/",
+      "sha256": "7698ae390b491d1f2599705db7c9f407972751ba3beac8c382aeee57ed8fe6d6",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/arsheyopanishat/",
+      "sha256": "b1fd07900b1dbb12818132500aee824b25c73e40c5f6b5f331e4c9681a2bc95d",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/itihasopanishat/",
+      "sha256": "2cb0f822d09bd9faaaa5693ddd7646769677ebf8bbe045525b87437d11c99d23",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Review markup for ellipsis",
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/cakshushopanishat/",
+      "sha256": "5dafaaa8553dfa8093e45109387cb8077f7d650bcb658afe1086c5b8e954585e",
+      "reasons": [
+        "Unresolved or bracketed readings",
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/chagaleyopanishat/",
+      "sha256": "cb3996667bf96a5d70a7b98f51c5dbe3afba1856f36bde96512ea03b3a3a9425",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Review markup for ellipsis",
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/katyayanopanishat/",
+      "sha256": "9adf2fc7db1a8c9dbd385bcfb222210fe57f84e7631768a2189e9a724e1abdde",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/gopicandanopanishat/",
+      "sha256": "364418e115e7c84ee392fcae18559bc95d3ceabe194cea2e933ab77433758e09",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/tulasyupanishat/",
+      "sha256": "60d1e275502be2e6c1f42256318148eb04656ce3347b8744eeb83ce1faf9a44f",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/naradopanishat/",
+      "sha256": "e093338d8d6ccbc0cb534e36b0f8dbb4e866b24601824663c2c295a46664494d",
+      "reasons": [
+        "Review markup for ellipsis",
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/nrsimhashatcakropanishat/",
+      "sha256": "92ceaf55811fd473fbebc15de9de87655b1fa8524e10d442af15813de29a4ece",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/herambopanishat/",
+      "sha256": "c8a0a165cfd1b1687013657576244d99823671b93c99063dc284fd37ba7437b4",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/kamarajakilitoddharopanishat/",
+      "sha256": "4e13bfb69049ec3ee2a87ff08bea6d403eeff477c90b7889a46c707145dd859e",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/mrtyulangulopanishat/",
+      "sha256": "ab658908f1cc6f08339ed61a743874c2b5d5d05e8ebae2faba3a95e1b2392035",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/rudropanishat/",
+      "sha256": "a822c59ac72bc2980c8a76cc67c7117727713b7538d41cdb5ca5e95c95fa8d90",
+      "reasons": [
+        "Review markup for supplied"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/vajrapanjaropanishat/",
+      "sha256": "86835c549efc1ce940bcb9294c89b3b7493aa361d5cd9e7fd1615a33db64dd92",
+      "reasons": [
+        "Review markup for ellipsis"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/pranavopanishat-2/",
+      "sha256": "2494de9e01e575cdd7f274662807ab2e4dcd64cba2d92dbd24866436fb6abc74",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/bashkalamantropanishat/",
+      "sha256": "de934afce8136842c82d9ef0e4b6cd0da5bb57c0578f88b08d830b6906b7cec8",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/atharvanadvitiyopanishat/",
+      "sha256": "da610226e22e06e29658ddfb594a51b5044ce85c0b65a14b84dd1498735051a8",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/pitambaropanishat/",
+      "sha256": "73783a525bca408efa9646536a9cbb628f1eafefbc7914223fd4e254768ccd84",
+      "reasons": [
+        "Review markup for unclear"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/sumukhyupanishat/",
+      "sha256": "8159bca3539cbd5efb21f6cbeeb200f49ac29ac5e403b9ef61fe509e2c08421b",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/gayatrirahasyopanishat/",
+      "sha256": "e35a39e4bb148f1c2fcfba648446dbaba6749d3510568d3cd1c150728650755d",
+      "reasons": [
+        "Check missing or nonstandard ending"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/shrikrshnapurushottamasiddhantopanishat/",
+      "sha256": "7c2928654a251186a473d1407857a04515536bc859733598746d81261d200427",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/radhopanishat/",
+      "sha256": "66789f35bcde0c834bd8dc5e0c91f48fb014d21b3d448cb316d59d9c9412eeb6",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Unresolved or bracketed readings",
+        "Review markup for unclear"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/parayanopanishat/",
+      "sha256": "af64bcc3bfbfd241311c5f8f234d6a9a6426dddc6cf48112e772d7df3cc54d47",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/bilvopanishat/",
+      "sha256": "93fa1f1565c126d1fe73dbfae884f5ad702e14d67fd15fa8d9dfcac2c1791762",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/mathamnayopanishat/",
+      "sha256": "0048732ecb85f784c4aaa800b61ab3273da9ec8c31ee97b93b96308523ed7a3d",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/langulopanishat/",
+      "sha256": "454518c0a169fae6b95b1b5d2305660bbe269566659cd9ade99ae9cdc8000381",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Unresolved or bracketed readings",
+        "Review markup for note"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/sankarshanopanishat/",
+      "sha256": "2868f9e0da8cfe3e7ef4e76e133ff25580a2b7558c1831bb7e1f1a19d501b741",
+      "reasons": [
+        "Unresolved or bracketed readings",
+        "Review markup for ellipsis"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/sudarshanopanishat/",
+      "sha256": "cf783c61dae76054eca5bb63eff7a5dabdcf59785736e268cac8875c32126c06",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/shaunakopanishat/",
+      "sha256": "ad3449643b2775742d20522823a615b926a88cfccc742c0dce9ccaeb261f2828",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Review markup for unclear"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/siddhantashikhopanishat/",
+      "sha256": "9bdc0fc15594c909b8807a23f4e204ad8411ca77b19c5e42ddc4d0dcc2532439",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/shivasankalpopanishat/",
+      "sha256": "ffd8f7b9961dcf7f137a2854a2518aff7bd9f796241d5edea6fd9bc7d4166824",
+      "reasons": [
+        "Unresolved or bracketed readings",
+        "Review markup for supplied"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/hamsopanishat/",
+      "sha256": "04ba66ef6c22b07f1e9445ed9ab6782ceae055e37444e5a1e6b2a0363adf8e7f",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/kalisamtaranopanishat/",
+      "sha256": "e70b961ff92803dfb3673e23de515a6287fd9dee77d4de1c41b9f98dc20aea59",
+      "reasons": [
+        "Check nonstandard attribution"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/devyupanishat/",
+      "sha256": "944a1d38615413eebf08a73194c947d361a8cded0a44dea1010fdd11b4538761",
+      "reasons": [
+        "Unresolved or bracketed readings"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/suryatapinyupanishat/",
+      "sha256": "31e6bf4c1ac6ca6bc7a15483f2d0330916f357276707894f80bd83a79575a4d1",
+      "reasons": [
+        "Unresolved or bracketed readings",
+        "Review markup for ellipsis"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/narayanapurvatapiniyopanishat/",
+      "sha256": "02a86a234dd66ed0d141edcf0134b81bdd020325ed3d2d48aabef0a966983d7a",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation",
+        "Review markup for note"
+      ]
+    },
+    {
+      "url": "https://ambuda.org/texts/siddhantasaropanishat/",
+      "sha256": "257170e74ea441d08a3247fc3ec34535943e4e351da5c0c96fe84f5ece1b4987",
+      "reasons": [
+        "Latin letters in the Sanskrit body require collation"
+      ]
+    }
+  ]
+}

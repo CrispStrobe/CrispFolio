@@ -1,0 +1,500 @@
+{
+  "schema": "ari06-natural-boundary-receipt-v1",
+  "transread_revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "encoder_model": {
+    "repository": "cstr/multilingual-e5-small-GGUF",
+    "revision": "178420da727e544c2689e89b6648b205ad176eda",
+    "file": "multilingual-e5-small-q8_0.gguf",
+    "bytes": 131624960,
+    "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "prompt": "passage: ",
+    "dimension": 384
+  },
+  "local_artifacts": {
+    "natural-run": {
+      "inputs.json": {
+        "bytes": 233855,
+        "sha256": "44143a9077486dfe9a2b69dfdd8d0a31755e66b5f427469ba34cfcfd6c613917"
+      },
+      "gold.json": {
+        "bytes": 53119,
+        "sha256": "eaa88520e6fa5f652b2e3c11c6b0dd6d84b90889e5d3e8e4c9d64e27903251a1"
+      },
+      "vectors.jsonl": {
+        "bytes": 5594663,
+        "sha256": "40c93c39bcccdf097872cb32a934416a66a718e1bb6ba653c19af71d7e93d56a"
+      },
+      "unique_vectors": 695,
+      "truncated_vectors": 0
+    },
+    "natural-confirm": {
+      "inputs.json": {
+        "bytes": 43023,
+        "sha256": "a57b5eca15531ee53580e15560fbba7bee59d8e2abdb45e343e77f95d6bfe910"
+      },
+      "gold.json": {
+        "bytes": 10374,
+        "sha256": "818e1cd378ce82cfeeb9afeed3592be665eab52bb6993ce5ccefdf4606836cc7"
+      },
+      "vectors.jsonl": {
+        "bytes": 1014417,
+        "sha256": "72010a162f199ac69b1efe3ad8760ac941376d6393269f44a1eb5e6405ae5bfa"
+      },
+      "unique_vectors": 126,
+      "truncated_vectors": 0
+    }
+  },
+  "results": {
+    "vector_sha256": "40c93c39bcccdf097872cb32a934416a66a718e1bb6ba653c19af71d7e93d56a",
+    "confirmation_vector_sha256": "72010a162f199ac69b1efe3ad8760ac941376d6393269f44a1eb5e6405ae5bfa",
+    "gate_policy": [
+      0.0,
+      0.0,
+      0.0,
+      1,
+      false,
+      0.15
+    ],
+    "fallback_policy": [
+      0.15,
+      0.01
+    ],
+    "fallback_development": {
+      "parent_only": {
+        "present:compatible": 213,
+        "present:natural_absent": 2,
+        "present:unknown": 7,
+        "present:wrong_boundary": 21
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 213,
+        "present:wrong_boundary": 4
+      },
+      "fallback_lost": 0
+    },
+    "fallback_qualification": {
+      "parent_only": {
+        "present:compatible": 273,
+        "present:natural_absent": 9,
+        "present:unknown": 14,
+        "present:wrong_boundary": 34
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 273,
+        "present:natural_absent": 5,
+        "present:unknown": 5,
+        "present:wrong_boundary": 7
+      },
+      "fallback_lost": 0
+    },
+    "development": {
+      "nearest": {
+        "focused_decoy:parent_absent": 64,
+        "missing_work:parent_absent": 256,
+        "present:compatible": 213,
+        "present:cross_work": 13,
+        "present:natural_absent": 2,
+        "present:unknown": 7,
+        "present:wrong_boundary": 21
+      },
+      "reciprocal": {
+        "focused_decoy:parent_absent": 10,
+        "missing_work:parent_absent": 70,
+        "present:compatible": 191,
+        "present:cross_work": 6,
+        "present:unknown": 1,
+        "present:wrong_boundary": 2
+      },
+      "gated": {
+        "present:compatible": 213,
+        "present:wrong_boundary": 4
+      },
+      "lost_compatible": 0,
+      "new_wrong": 0
+    },
+    "qualification": {
+      "nearest": {
+        "focused_decoy:parent_absent": 288,
+        "missing_work:parent_absent": 384,
+        "present:compatible": 273,
+        "present:cross_work": 54,
+        "present:natural_absent": 9,
+        "present:unknown": 14,
+        "present:wrong_boundary": 34
+      },
+      "reciprocal": {
+        "focused_decoy:parent_absent": 60,
+        "missing_work:parent_absent": 132,
+        "present:compatible": 254,
+        "present:cross_work": 35,
+        "present:natural_absent": 3,
+        "present:unknown": 3,
+        "present:wrong_boundary": 5
+      },
+      "gated": {
+        "present:compatible": 271,
+        "present:natural_absent": 3,
+        "present:unknown": 4,
+        "present:wrong_boundary": 5
+      },
+      "lost_compatible": 2,
+      "new_wrong": 0
+    },
+    "per_work": {
+      "Emma": {
+        "nearest": {
+          "focused_decoy:parent_absent": 192,
+          "missing_work:parent_absent": 192,
+          "present:compatible": 113,
+          "present:cross_work": 31,
+          "present:natural_absent": 8,
+          "present:unknown": 14,
+          "present:wrong_boundary": 26
+        },
+        "reciprocal": {
+          "focused_decoy:parent_absent": 41,
+          "missing_work:parent_absent": 65,
+          "present:compatible": 104,
+          "present:cross_work": 21,
+          "present:natural_absent": 2,
+          "present:unknown": 3,
+          "present:wrong_boundary": 4
+        },
+        "gated": {
+          "present:compatible": 111,
+          "present:natural_absent": 2,
+          "present:unknown": 4,
+          "present:wrong_boundary": 2
+        },
+        "lost_compatible": 2,
+        "new_wrong": 0
+      },
+      "LesTravailleursDeLaMer": {
+        "nearest": {
+          "focused_decoy:parent_absent": 96,
+          "missing_work:parent_absent": 192,
+          "present:compatible": 160,
+          "present:cross_work": 23,
+          "present:natural_absent": 1,
+          "present:wrong_boundary": 8
+        },
+        "reciprocal": {
+          "focused_decoy:parent_absent": 19,
+          "missing_work:parent_absent": 67,
+          "present:compatible": 150,
+          "present:cross_work": 14,
+          "present:natural_absent": 1,
+          "present:wrong_boundary": 1
+        },
+        "gated": {
+          "present:compatible": 160,
+          "present:natural_absent": 1,
+          "present:wrong_boundary": 3
+        },
+        "lost_compatible": 0,
+        "new_wrong": 0
+      }
+    },
+    "boundaries": {
+      "baseline_policy": [
+        0.82,
+        0.0,
+        1
+      ],
+      "span_policy": [
+        0.74,
+        0.075,
+        3
+      ],
+      "conservative_extension_policy": [
+        0.76,
+        0.0
+      ],
+      "development": {
+        "JaneEyre": {
+          "new_wrong": 5,
+          "lost_compatible": 0,
+          "extension_new_wrong": 0,
+          "extension_lost_compatible": 0,
+          "baseline": {
+            "exact": 32,
+            "expected": 48,
+            "predicted": 48,
+            "exact_multi": 0,
+            "expected_multi": 16,
+            "uncertain": 0,
+            "correct_edges": 48,
+            "wrong_edges": 0,
+            "absent_units": 0
+          },
+          "span": {
+            "exact": 42,
+            "expected": 48,
+            "predicted": 50,
+            "exact_multi": 11,
+            "expected_multi": 16,
+            "uncertain": 0,
+            "correct_edges": 62,
+            "wrong_edges": 5,
+            "absent_units": 4
+          },
+          "extension": {
+            "exact": 40,
+            "expected": 48,
+            "predicted": 48,
+            "exact_multi": 8,
+            "expected_multi": 16,
+            "uncertain": 0,
+            "correct_edges": 57,
+            "wrong_edges": 0,
+            "absent_units": 0
+          }
+        },
+        "VoyageAuCentreDeLaTerre": {
+          "new_wrong": 1,
+          "lost_compatible": 0,
+          "extension_new_wrong": 0,
+          "extension_lost_compatible": 0,
+          "baseline": {
+            "exact": 52,
+            "expected": 59,
+            "predicted": 59,
+            "exact_multi": 0,
+            "expected_multi": 7,
+            "uncertain": 0,
+            "correct_edges": 59,
+            "wrong_edges": 0,
+            "absent_units": 0
+          },
+          "span": {
+            "exact": 56,
+            "expected": 59,
+            "predicted": 58,
+            "exact_multi": 6,
+            "expected_multi": 7,
+            "uncertain": 1,
+            "correct_edges": 66,
+            "wrong_edges": 1,
+            "absent_units": 1
+          },
+          "extension": {
+            "exact": 54,
+            "expected": 59,
+            "predicted": 59,
+            "exact_multi": 2,
+            "expected_multi": 7,
+            "uncertain": 0,
+            "correct_edges": 62,
+            "wrong_edges": 0,
+            "absent_units": 0
+          }
+        }
+      },
+      "qualification": {
+        "Emma": {
+          "new_wrong": 12,
+          "lost_compatible": 0,
+          "extension_new_wrong": 2,
+          "extension_lost_compatible": 0,
+          "baseline": {
+            "exact": 45,
+            "expected": 64,
+            "predicted": 67,
+            "exact_multi": 0,
+            "expected_multi": 18,
+            "uncertain": 1,
+            "correct_edges": 66,
+            "wrong_edges": 1,
+            "absent_units": 0
+          },
+          "span": {
+            "exact": 46,
+            "expected": 64,
+            "predicted": 68,
+            "exact_multi": 8,
+            "expected_multi": 18,
+            "uncertain": 2,
+            "correct_edges": 83,
+            "wrong_edges": 13,
+            "absent_units": 10
+          },
+          "extension": {
+            "exact": 46,
+            "expected": 64,
+            "predicted": 67,
+            "exact_multi": 3,
+            "expected_multi": 18,
+            "uncertain": 1,
+            "correct_edges": 69,
+            "wrong_edges": 3,
+            "absent_units": 2
+          }
+        },
+        "LesTravailleursDeLaMer": {
+          "new_wrong": 9,
+          "lost_compatible": 0,
+          "extension_new_wrong": 2,
+          "extension_lost_compatible": 0,
+          "baseline": {
+            "exact": 61,
+            "expected": 81,
+            "predicted": 81,
+            "exact_multi": 0,
+            "expected_multi": 19,
+            "uncertain": 0,
+            "correct_edges": 81,
+            "wrong_edges": 0,
+            "absent_units": 0
+          },
+          "span": {
+            "exact": 69,
+            "expected": 81,
+            "predicted": 84,
+            "exact_multi": 9,
+            "expected_multi": 19,
+            "uncertain": 0,
+            "correct_edges": 95,
+            "wrong_edges": 9,
+            "absent_units": 3
+          },
+          "extension": {
+            "exact": 66,
+            "expected": 81,
+            "predicted": 80,
+            "exact_multi": 7,
+            "expected_multi": 19,
+            "uncertain": 1,
+            "correct_edges": 88,
+            "wrong_edges": 2,
+            "absent_units": 0
+          }
+        }
+      },
+      "confirmation": {
+        "AlicesAdventuresInWonderland": {
+          "new_wrong": 1,
+          "lost_compatible": 2,
+          "extension_new_wrong": 0,
+          "extension_lost_compatible": 0,
+          "baseline": {
+            "exact": 27,
+            "expected": 43,
+            "predicted": 45,
+            "exact_multi": 0,
+            "expected_multi": 16,
+            "uncertain": 1,
+            "correct_edges": 44,
+            "wrong_edges": 1,
+            "absent_units": 0
+          },
+          "span": {
+            "exact": 38,
+            "expected": 43,
+            "predicted": 43,
+            "exact_multi": 12,
+            "expected_multi": 16,
+            "uncertain": 4,
+            "correct_edges": 65,
+            "wrong_edges": 1,
+            "absent_units": 0
+          },
+          "extension": {
+            "exact": 33,
+            "expected": 43,
+            "predicted": 45,
+            "exact_multi": 6,
+            "expected_multi": 16,
+            "uncertain": 1,
+            "correct_edges": 53,
+            "wrong_edges": 1,
+            "absent_units": 0
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "nearest": {
+        "focused_decoy:parent_absent": 128,
+        "missing_work:parent_absent": 128,
+        "present:compatible": 86,
+        "present:cross_work": 20,
+        "present:unknown": 13,
+        "present:wrong_boundary": 9
+      },
+      "reciprocal": {
+        "focused_decoy:parent_absent": 29,
+        "missing_work:parent_absent": 56,
+        "present:compatible": 73,
+        "present:cross_work": 13,
+        "present:unknown": 2
+      },
+      "gated": {
+        "present:compatible": 83,
+        "present:unknown": 4,
+        "present:wrong_boundary": 3
+      },
+      "lost_compatible": 3,
+      "new_wrong": 0
+    },
+    "fallback_confirmation": {
+      "parent_only": {
+        "present:compatible": 86,
+        "present:unknown": 13,
+        "present:wrong_boundary": 9
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 85,
+        "present:unknown": 4,
+        "present:wrong_boundary": 3
+      },
+      "fallback_lost": 1
+    },
+    "short_parent_16": {
+      "qualification": {
+        "parent_only": {
+          "focused_decoy:parent_absent": 240,
+          "missing_work:parent_absent": 327,
+          "present:compatible": 273,
+          "present:cross_work": 45,
+          "present:natural_absent": 9,
+          "present:unknown": 14,
+          "present:wrong_boundary": 34
+        },
+        "parent_lost": 0,
+        "fallback": {
+          "focused_decoy:parent_absent": 99,
+          "missing_work:parent_absent": 86,
+          "present:compatible": 272,
+          "present:cross_work": 13,
+          "present:natural_absent": 6,
+          "present:unknown": 7,
+          "present:wrong_boundary": 11
+        },
+        "fallback_lost": 1
+      },
+      "confirmation": {
+        "parent_only": {
+          "focused_decoy:parent_absent": 96,
+          "missing_work:parent_absent": 118,
+          "present:compatible": 86,
+          "present:cross_work": 18,
+          "present:unknown": 13,
+          "present:wrong_boundary": 9
+        },
+        "parent_lost": 0,
+        "fallback": {
+          "focused_decoy:parent_absent": 32,
+          "missing_work:parent_absent": 28,
+          "present:compatible": 85,
+          "present:cross_work": 1,
+          "present:unknown": 6,
+          "present:wrong_boundary": 3
+        },
+        "fallback_lost": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,695 @@
+[
+  {
+    "id": "ghazali-munqidh-ar-en",
+    "work": "al-Munqidh min al-ḍalāl",
+    "author": "Al-Ghazali",
+    "sourceId": "arabic-wikisource.ghazali-munqidh",
+    "targetId": "wikisource.al-ghazali-confessions"
+  },
+  {
+    "id": "alcinous-didaskalikos-grc-en",
+    "work": "Didaskalikos",
+    "author": "Alcinous",
+    "sourceId": "tlg0693.tlg001.1st1k-grc1",
+    "targetId": "vetera-library-a.alcinous-didaskalikos-en"
+  },
+  {
+    "id": "proclus-elementatio-physica-grc-en",
+    "work": "Elementatio physica",
+    "author": "Proclus",
+    "sourceId": "vetera-library-a.elementatio-physica-proclus-grc",
+    "targetId": "vetera-library-a.elementatio-physica-proclus-en"
+  },
+  {
+    "id": "liber-de-causis-ar-la",
+    "work": "Liber de causis",
+    "author": "Pseudo-Aristotle",
+    "sourceId": "neoplatonic.causis-ar",
+    "targetId": "neoplatonic.causis-la"
+  },
+  {
+    "id": "cusanus-de-docta-ignorantia-la-en",
+    "work": "De docta ignorantia",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-docta-ignorantia-la-section-view",
+    "targetId": "vetera-library-a.de-docta-ignorantia-en"
+  },
+  {
+    "id": "dionysius-mystica-grc-en",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.mystical-theology-grc-section-view",
+    "targetId": "vetera-library-a.mystical-theology-en"
+  },
+  {
+    "id": "dionysius-mystica-grc-la",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.mystical-theology-grc-section-view",
+    "targetId": "vetera-library-a.mystical-theology-la"
+  },
+  {
+    "id": "philo-de-opificio-mundi-grc-en",
+    "work": "De Opificio Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg001.1st1k-grc1",
+    "targetId": "tlg0018.tlg001.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-opificio-mundi-grc-de",
+    "work": "De Opificio Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg001.1st1k-grc1",
+    "targetId": "speculative-philosophy-a.philo-de-opificio-mundi-de"
+  },
+  {
+    "id": "kant-monadologia-physica-la-de",
+    "work": "Monadologia physica",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-monadologia-physica-la",
+    "targetId": "speculative-philosophy-b.kant-monadologia-physica-de"
+  },
+  {
+    "id": "kant-meditationes-de-igne-la-de",
+    "work": "Meditationes de igne",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-meditationes-de-igne-la",
+    "targetId": "speculative-philosophy-b.kant-meditationes-de-igne-de"
+  },
+  {
+    "id": "maimonides-eight-chapters-he-en",
+    "work": "Eight Chapters (Shemonah Peraqim)",
+    "author": "Maimonides",
+    "sourceId": "otzar-etext-a.sefaria-otz-008ae031071f",
+    "targetId": "wikisource.moses-maimonides-eight-chapters"
+  },
+  {
+    "id": "maimonides-eight-chapters-he-fr",
+    "work": "Eight Chapters (Shemonah Peraqim)",
+    "author": "Maimonides",
+    "sourceId": "otzar-etext-a.sefaria-otz-008ae031071f",
+    "targetId": "otzar-etext-a.sefaria-otz-2b7f31807a2a"
+  },
+  {
+    "id": "dionysius-divine-names-grc-en",
+    "work": "De divinis nominibus",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.on-the-divine-names-grc-section-view",
+    "targetId": "vetera-library-a.on-the-divine-names-en"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-en",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.the-celestial-hierarchy-grc-section-view",
+    "targetId": "vetera-library-a.the-celestial-hierarchy-en"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-la",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.the-celestial-hierarchy-grc-section-view",
+    "targetId": "vetera-library-a.the-celestial-hierarchy-la"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-en",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "vetera-library-a.de-visione-dei-en"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-es",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "vetera-library-a.de-visione-dei-es"
+  },
+  {
+    "id": "anselm-proslogion-la-en",
+    "work": "Proslogion",
+    "author": "Anselm of Canterbury",
+    "sourceId": "vetera-library-b.anselm-proslogion-la-section-view",
+    "targetId": "vetera-library-a.anselm-proslogion-en"
+  },
+  {
+    "id": "anselm-monologion-la-en",
+    "work": "Monologion",
+    "author": "Anselm of Canterbury",
+    "sourceId": "vetera-library-b.anselm-monologion-la-section-view",
+    "targetId": "vetera-library-a.anselm-monologion-en"
+  },
+  {
+    "id": "philo-de-abrahamo-grc-en",
+    "work": "De Abrahamo",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg020.1st1k-grc1",
+    "targetId": "tlg0018.tlg020.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-decalogo-grc-en",
+    "work": "De decalogo",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg023.1st1k-grc1",
+    "targetId": "tlg0018.tlg023.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-vita-contemplativa-grc-en",
+    "work": "De vita contemplativa",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg028.1st1k-grc1",
+    "targetId": "tlg0018.tlg028.1st1k-eng1"
+  },
+  {
+    "id": "kant-nova-dilucidatio-la-de",
+    "work": "Principiorum primorum cognitionis metaphysicae nova dilucidatio",
+    "author": "Immanuel Kant",
+    "sourceId": "speculative-philosophy-b.kant-nova-dilucidatio-la",
+    "targetId": "speculative-philosophy-b.kant-nova-dilucidatio-de"
+  },
+  {
+    "id": "leibniz-monadologie-fr-en",
+    "work": "La Monadologie",
+    "author": "Gottfried Wilhelm Leibniz",
+    "sourceId": "speculative-philosophy-b.leibniz-monadologie-nolen-fr",
+    "targetId": "speculative-philosophy-b.leibniz-monadology-latta-en"
+  },
+  {
+    "id": "spinoza-tie-la-en",
+    "work": "Tractatus de intellectus emendatione",
+    "author": "Benedictus de Spinoza",
+    "sourceId": "speculative-philosophy-b.spinoza-tie-la",
+    "targetId": "philosophy-translations.pg1016"
+  },
+  {
+    "id": "descartes-meditationes-la-en",
+    "work": "Meditationes de prima philosophia",
+    "author": "René Descartes",
+    "sourceId": "speculative-philosophy-b.descartes-meditationes-at-la",
+    "targetId": "eebo.descartes-meditations-molyneux"
+  },
+  {
+    "id": "aquinas-super-librum-de-causis-la-en",
+    "work": "Super librum de causis expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.super-librum-de-causis-la-section-view",
+    "targetId": "vetera-library-a.super-librum-de-causis-en"
+  },
+  {
+    "id": "aquinas-peri-hermeneias-la-en",
+    "work": "In libros Peri hermeneias expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-peri-hermeneias-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-peri-hermeneias-expositio-en"
+  },
+  {
+    "id": "aquinas-de-generatione-la-en",
+    "work": "In libros De generatione et corruptione expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-de-generatione-et-corruptione-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-de-generatione-et-corruptione-expositio-en"
+  },
+  {
+    "id": "dionysius-divine-names-grc-la",
+    "work": "De divinis nominibus",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-library-a.on-the-divine-names-grc-section-view",
+    "targetId": "vetera-library-a.on-the-divine-names-la"
+  },
+  {
+    "id": "porphyry-isagoge-grc-la",
+    "work": "Isagoge",
+    "author": "Porphyry",
+    "sourceId": "vetera-library-b.porphyry-isagoge-grc-section-view",
+    "targetId": "vetera-library-b.porphyry-isagoge-la"
+  },
+  {
+    "id": "anselm-cur-deus-homo-la-en",
+    "work": "Cur Deus Homo",
+    "author": "Anselm of Canterbury",
+    "sourceId": "vetera-library-b.anselm-cur-deus-homo-la-section-view",
+    "targetId": "vetera-library-b.anselm-cur-deus-homo-en"
+  },
+  {
+    "id": "boethius-consolatio-la-en",
+    "work": "De consolatione philosophiae",
+    "author": "Boethius",
+    "sourceId": "vetera-library-a.boethius-consolation-of-philosophy-la-section-view",
+    "targetId": "vetera-library-a.boethius-consolation-of-philosophy-en"
+  },
+  {
+    "id": "john-of-damascus-dormition-la-en",
+    "work": "Homilies on the Dormition of the Blessed Virgin Mary",
+    "author": "John of Damascus",
+    "sourceId": "vetera-library-a.on-the-dormition-of-mary-la-section-view",
+    "targetId": "vetera-library-a.on-the-dormition-of-mary-en"
+  },
+  {
+    "id": "philo-de-cherubim-grc-en",
+    "work": "De Cherubim",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg003.1st1k-grc1",
+    "targetId": "tlg0018.tlg003.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-gigantibus-grc-en",
+    "work": "De Gigantibus",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg007.1st1k-grc1",
+    "targetId": "tlg0018.tlg007.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-deus-immutabilis-grc-en",
+    "work": "Quod Deus Sit Immutabilis",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg008.1st1k-grc1",
+    "targetId": "tlg0018.tlg008.1st1k-eng1"
+  },
+  {
+    "id": "aquinas-meteorologica-la-en",
+    "work": "In libros Meteorologicorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-meteorologicorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-meteorologicorum-expositio-en"
+  },
+  {
+    "id": "aquinas-ephesians-la-en",
+    "work": "Super Epistolam ad Ephesios lectura",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.super-epistolam-ad-ephesios-la-section-view",
+    "targetId": "vetera-library-a.super-epistolam-ad-ephesios-en"
+  },
+  {
+    "id": "cajetan-in-de-ente-et-essentia-la-en",
+    "work": "In De ente et essentia D. Thomae Aquinatis commentaria",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.cajetan-in-de-ente-et-essentia-la-section-view",
+    "targetId": "vetera-library-a.cajetan-in-de-ente-et-essentia-en"
+  },
+  {
+    "id": "cajetan-peri-hermeneias-la-en",
+    "work": "Commentaria in reliquum libri secundi Peri hermeneias",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-la-section-view",
+    "targetId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-en"
+  },
+  {
+    "id": "philo-de-sacrificiis-grc-en",
+    "work": "De Sacrificiis Abelis Et Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg004.1st1k-grc1",
+    "targetId": "tlg0018.tlg004.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-deterius-grc-en",
+    "work": "Quod Deterius Potiori Insidiari Soleat",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg005.1st1k-grc1",
+    "targetId": "tlg0018.tlg005.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-posteritate-caini-grc-en",
+    "work": "De Posteritate Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg006.1st1k-grc1",
+    "targetId": "tlg0018.tlg006.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-agricultura-grc-en",
+    "work": "De Agricultura",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg009.1st1k-grc1",
+    "targetId": "tlg0018.tlg009.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-plantatione-grc-en",
+    "work": "De Plantatione",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg010.1st1k-grc1",
+    "targetId": "tlg0018.tlg010.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-ebrietate-grc-en",
+    "work": "De Ebrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg011.1st1k-grc1",
+    "targetId": "tlg0018.tlg011.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-sobrietate-grc-en",
+    "work": "De Sobrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg012.1st1k-grc1",
+    "targetId": "tlg0018.tlg012.1st1k-eng1"
+  },
+  {
+    "id": "plotinus-ennead-1-grc-en",
+    "work": "Enneades, Ennead I",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-1-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-1-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-2-grc-en",
+    "work": "Enneades, Ennead II",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-2-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-2-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-3-grc-en",
+    "work": "Enneades, Ennead III",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-3-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-3-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-4-grc-en",
+    "work": "Enneades, Ennead IV",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-4-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-4-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-5-grc-en",
+    "work": "Enneades, Ennead V",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-5-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-5-mackenna-en"
+  },
+  {
+    "id": "spinoza-ethica-la-en",
+    "work": "Ethica",
+    "author": "Benedictus de Spinoza",
+    "sourceId": "speculative-philosophy-b.spinoza-ethica-la",
+    "targetId": "philosophy-translations.pg3800"
+  },
+  {
+    "id": "aquinas-posterior-analytics-la-en",
+    "work": "In libros Posteriorum analyticorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-en"
+  },
+  {
+    "id": "aquinas-de-caelo-la-en",
+    "work": "In libros De caelo et mundo expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-en"
+  },
+  {
+    "id": "liber-de-causis-la-en",
+    "work": "Liber de causis",
+    "author": "Pseudo-Aristotle",
+    "sourceId": "vetera-library-a.liber-de-causis-la-section-view",
+    "targetId": "vetera-library-a.liber-de-causis-en"
+  },
+  {
+    "id": "albertus-perihermenias-la-en",
+    "work": "Perihermenias",
+    "author": "Albert the Great",
+    "sourceId": "vetera-library-a.perihermenias-la-section-view",
+    "targetId": "vetera-library-a.perihermenias-en"
+  },
+  {
+    "id": "alan-of-lille-theologicae-regulae-la-en",
+    "work": "Theologicae regulae",
+    "author": "Alan of Lille",
+    "sourceId": "vetera-library-a.theologicae-regulae-la-section-view",
+    "targetId": "vetera-library-a.theologicae-regulae-en"
+  },
+  {
+    "id": "bonaventure-lignum-vitae-la-en",
+    "work": "Lignum vitae",
+    "author": "Bonaventure",
+    "sourceId": "vetera-library-a.lignum-vitae-la-section-view",
+    "targetId": "vetera-library-a.lignum-vitae-en"
+  },
+  {
+    "id": "bernard-de-gratia-la-en",
+    "work": "De Gratia et Libero Arbitrio",
+    "author": "Bernard of Clairvaux",
+    "sourceId": "vetera-library-a.de-gratia-et-libero-arbitrio-la-section-view",
+    "targetId": "vetera-library-a.de-gratia-et-libero-arbitrio-en"
+  },
+  {
+    "id": "augustine-de-spiritu-et-littera-la-en",
+    "work": "De spiritu et littera",
+    "author": "Augustine of Hippo",
+    "sourceId": "vetera-library-a.de-spiritu-et-littera-la-section-view",
+    "targetId": "vetera-library-a.de-spiritu-et-littera-en"
+  },
+  {
+    "id": "banez-concordia-liberi-arbitrii-la-en",
+    "work": "Tractatus de vera et legitima concordia liberi arbitrii",
+    "author": "Domingo Báñez",
+    "sourceId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-la-section-view",
+    "targetId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-en"
+  },
+  {
+    "id": "boethius-de-trinitate-la-en",
+    "work": "De Trinitate",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa025.perseus-lat1",
+    "targetId": "stoa0058.stoa025.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-hebdomadibus-la-en",
+    "work": "Quomodo substantiae bonae sint (De hebdomadibus)",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa003.perseus-lat1",
+    "targetId": "stoa0058.stoa003.perseus-eng1"
+  },
+  {
+    "id": "boethius-contra-eutychen-la-en",
+    "work": "Contra Eutychen et Nestorium",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa023.perseus-lat1",
+    "targetId": "stoa0058.stoa023.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-fide-catholica-la-en",
+    "work": "De fide catholica",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa006.perseus-lat1",
+    "targetId": "stoa0058.stoa006.perseus-eng1"
+  },
+  {
+    "id": "boethius-utrum-pater-la-en",
+    "work": "Utrum Pater et Filius et Spiritus Sanctus de divinitate substantialiter praedicentur",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa028.perseus-lat1",
+    "targetId": "stoa0058.stoa028.perseus-eng1"
+  },
+  {
+    "id": "philo-quis-rerum-divinarum-heres-grc-en",
+    "work": "Quis Rerum Divinarum Heres Sit",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg015.1st1k-grc1",
+    "targetId": "tlg0018.tlg015.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-aeternitate-mundi-grc-en",
+    "work": "De Aeternitate Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg029.1st1k-grc1",
+    "targetId": "tlg0018.tlg029.1st1k-eng1"
+  },
+  {
+    "id": "dionysius-divine-names-grc-fr",
+    "work": "De divinis nominibus",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.on-the-divine-names",
+    "targetId": "speculative-philosophy-b.dionysius-divine-names-darboy-fr"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-fr",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.the-celestial-hierarchy",
+    "targetId": "speculative-philosophy-b.dionysius-celestial-hierarchy-darboy-fr"
+  },
+  {
+    "id": "dionysius-mystical-theology-grc-fr",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.mystical-theology",
+    "targetId": "speculative-philosophy-b.dionysius-mystical-theology-darboy-fr"
+  },
+  {
+    "id": "dionysius-ecclesiastical-hierarchy-en-fr",
+    "work": "De ecclesiastica hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-parker-en",
+    "targetId": "speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-darboy-fr"
+  },
+  {
+    "id": "dionysius-epistles-en-fr",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "speculative-philosophy-b.dionysius-epistles-parker-en",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-darboy-fr"
+  },
+  {
+    "id": "dionysius-epistles-grc-en",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "pg3.epistolae",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-parker-en"
+  },
+  {
+    "id": "dionysius-epistles-grc-fr",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "pg3.epistolae",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-darboy-fr"
+  },
+  {
+    "id": "descartes-meditationes-la-fr",
+    "work": "Meditationes de prima philosophia",
+    "author": "René Descartes",
+    "sourceId": "speculative-philosophy-b.descartes-meditationes-at-la",
+    "targetId": "speculative-philosophy-b.descartes-meditationes-luynes-fr"
+  },
+  {
+    "id": "descartes-meditationes-fr-en",
+    "work": "Meditationes de prima philosophia",
+    "author": "René Descartes",
+    "sourceId": "speculative-philosophy-b.descartes-meditationes-luynes-fr",
+    "targetId": "eebo.descartes-meditations-molyneux"
+  },
+  {
+    "id": "philo-de-confusione-linguarum-grc-en",
+    "work": "De Confusione Linguarum",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg013.1st1k-grc1",
+    "targetId": "tlg0018.tlg013.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-migratione-abrahami-grc-en",
+    "work": "De Migratione Abrahami",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg014.1st1k-grc1",
+    "targetId": "tlg0018.tlg014.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-congressu-grc-en",
+    "work": "De Congressu Eruditionis Gratia",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg016.1st1k-grc1",
+    "targetId": "tlg0018.tlg016.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-fuga-et-inventione-grc-en",
+    "work": "De Fuga Et Inventione",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg017.1st1k-grc1",
+    "targetId": "tlg0018.tlg017.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-mutatione-nominum-grc-en",
+    "work": "De Mutatione Nominum",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg018.1st1k-grc1",
+    "targetId": "tlg0018.tlg018.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-praemiis-et-poenis-grc-en",
+    "work": "De Praemiis Et Poenis",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg026.1st1k-grc1",
+    "targetId": "tlg0018.tlg026.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-omnis-probus-grc-en",
+    "work": "Quod Omnis Probus Liber Sit",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg027.1st1k-grc1",
+    "targetId": "tlg0018.tlg027.1st1k-eng1"
+  },
+  {
+    "id": "albinus-introduction-to-plato-grc-en",
+    "work": "Introduction to Plato's Dialogues",
+    "author": "Albinus",
+    "sourceId": "vetera-library-b.albinus-introduction-to-plato-grc-section-view",
+    "targetId": "vetera-library-a.albinus-introduction-to-plato-en"
+  },
+  {
+    "id": "porphyry-isagoge-grc-en",
+    "work": "Isagoge",
+    "author": "Porphyry",
+    "sourceId": "vetera-commentaries-b.porphyry-isagoge-grc",
+    "targetId": "vetera-commentaries-a.porphyry-isagoge-en"
+  },
+  {
+    "id": "porphyry-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias expositio per interrogationem et responsionem",
+    "author": "Porphyry",
+    "sourceId": "vetera-commentaries-b.porphyry-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.porphyry-in-categorias-en"
+  },
+  {
+    "id": "dexippus-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias dubitationes et solutiones",
+    "author": "Dexippus",
+    "sourceId": "vetera-commentaries-b.dexippus-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.dexippus-in-categorias-en"
+  },
+  {
+    "id": "ammonius-in-categorias-grc-en",
+    "work": "In Aristotelis Categorias commentarius",
+    "author": "Ammonius Hermiae",
+    "sourceId": "vetera-commentaries-b.ammonius-in-categorias-grc",
+    "targetId": "vetera-commentaries-a.ammonius-in-categorias-en"
+  },
+  {
+    "id": "syrianus-in-metaphysica-grc-en",
+    "work": "In Aristotelis Metaphysica commentaria",
+    "author": "Syrianus",
+    "sourceId": "vetera-commentaries-b.syrianus-in-metaphysica-grc",
+    "targetId": "vetera-commentaries-a.syrianus-in-metaphysica-en"
+  },
+  {
+    "id": "aristotle-metaphysica-grc-en",
+    "work": "Metaphysica",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-a.aristotelis-metaphysica-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-metaphysica-en"
+  },
+  {
+    "id": "aristotle-de-anima-grc-en",
+    "work": "De Anima",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotle-de-anima-grc-section-view",
+    "targetId": "vetera-library-a.aristotle-de-anima-en"
+  },
+  {
+    "id": "aristotle-categories-grc-en",
+    "work": "Categories",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotle-categories-grc-section-view",
+    "targetId": "vetera-library-a.aristotle-categories-en"
+  },
+  {
+    "id": "aristotle-peri-hermeneias-grc-en",
+    "work": "Peri hermeneias",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-peri-hermeneias-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-peri-hermeneias-en"
+  },
+  {
+    "id": "aristotle-de-generatione-grc-en",
+    "work": "De generatione et corruptione",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-de-generatione-et-corruptione-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-de-generatione-et-corruptione-en"
+  },
+  {
+    "id": "aristotle-de-mundo-grc-en",
+    "work": "De mundo",
+    "author": "Aristotle",
+    "sourceId": "vetera-library-b.aristotelis-de-mundo-grc-section-view",
+    "targetId": "vetera-library-a.aristotelis-de-mundo-en"
+  }
+]

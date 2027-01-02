@@ -1,0 +1,104 @@
+{
+  "developmentSha256": "f8a28aaeace77dc13ac872a8df23e7e2623d2962db052871ddfc1b1f89ae098e",
+  "adapterSha256": "85fa065f06e132990d9799cdaf2f140a0096b5bd962f6972fd7688d883d925fa",
+  "identity": {
+    "scorerSha256": "c36cd414076b8471cb4e8c3d2824609fc257084050a0d584d67f9e23f71bcd88",
+    "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+    "limit": 128,
+    "devPins": {
+      "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+        "bytes": 182094,
+        "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+        "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+      },
+      "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+        "bytes": 185412,
+        "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+        "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+      },
+      "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+        "bytes": 7974,
+        "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+        "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+        "bytes": 489419,
+        "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+        "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+        "bytes": 468837,
+        "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+        "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+        "bytes": 31445,
+        "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+        "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+      }
+    },
+    "lexicon": {
+      "rows": 490,
+      "works": [
+        "JaneEyre",
+        "VoyageAuCentreDeLaTerre"
+      ],
+      "associations": 47,
+      "associationSha256": "adc963b38bc22be2b139b25ad90450f62e6b308aad16872cd4eabedd1a51ce9e"
+    }
+  },
+  "guards": {
+    "stricterResidualLexical": {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    "twoBracketLexical": {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    }
+  }
+}

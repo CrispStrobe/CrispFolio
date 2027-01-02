@@ -4,12 +4,14 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../parts/deferred_page.dart';
 import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../parts/typed.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'reuse_page.dart' deferred as reuse_page;
 import 'search_page.dart';
 
 /// Words that stand together again and again in a text, or more often than in
@@ -136,129 +138,178 @@ class _PhrasesPageState extends State<PhrasesPage> {
           item.info,
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Phrases'), overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        title: Text(tr('Phrases'), overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: 'Text reuse',
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => unawaited(
+              pushDeferredPage<void>(
+                context,
+                load: reuse_page.loadLibrary,
+                builder: (_) => reuse_page.ReusePage(pack: _pack),
+              ),
+            ),
+          ),
+        ],
+      ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
-            children: [
-              Typed(
-                _find,
-                languages: [info.language],
-                (direction) => TextField(
-                  controller: _find,
-                  textDirection: direction,
-                  onSubmitted: (_) => ArabicTyping.finish(_find),
-                  style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
-                  decoration: InputDecoration(
-                    labelText: tr('Find a phrase'),
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: ScriptKeysButton.forLanguages(_find, [info.language]),
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Typed(
+                        _find,
+                        languages: [info.language],
+                        (direction) => TextField(
+                          controller: _find,
+                          textDirection: direction,
+                          onSubmitted: (_) => ArabicTyping.finish(_find),
+                          style: readingStyle(
+                            context,
+                            info.language,
+                            19,
+                            typed: true,
+                          ).copyWith(height: 1.3),
+                          decoration: InputDecoration(
+                            labelText: tr('Find a phrase'),
+                            prefixIcon: const Icon(Icons.search),
+                            suffixIcon: ScriptKeysButton.forLanguages(_find, [info.language]),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          DropdownMenu<String>(
+                            label: Text(tr('Phrases from')),
+                            initialSelection: _scope,
+                            requestFocusOnTap: false,
+                            dropdownMenuEntries: [
+                              DropdownMenuEntry(value: 'text', label: tr('This text')),
+                              DropdownMenuEntry(value: 'all', label: tr('All installed texts')),
+                            ],
+                            onSelected: (value) {
+                              if (value == null || value == _scope) return;
+                              _scope = value;
+                              _scheduleCount();
+                            },
+                          ),
+                          DropdownMenu<int?>(
+                            label: Text(tr('Length')),
+                            initialSelection: _length,
+                            requestFocusOnTap: false,
+                            dropdownMenuEntries: [
+                              DropdownMenuEntry(value: null, label: tr('All lengths')),
+                              for (final n in const [2, 3, 4, 5])
+                                DropdownMenuEntry(value: n, label: tr('{0} words', [n])),
+                            ],
+                            onSelected: (n) => setState(() {
+                              _length = n;
+                              _choose();
+                            }),
+                          ),
+                          DropdownMenu<int>(
+                            label: Text(tr('Minimum count')),
+                            initialSelection: _least,
+                            requestFocusOnTap: false,
+                            dropdownMenuEntries: [
+                              for (final n in const [2, 3, 5, 10, 20])
+                                DropdownMenuEntry(value: n, label: '$n'),
+                            ],
+                            onSelected: (n) => setState(() {
+                              _least = n!;
+                              _choose();
+                            }),
+                          ),
+                          DropdownMenu<PhraseOrder>(
+                            label: Text(tr('Sort by')),
+                            initialSelection: _order,
+                            requestFocusOnTap: false,
+                            dropdownMenuEntries: [
+                              DropdownMenuEntry(
+                                value: PhraseOrder.score,
+                                label: tr('Distinctiveness'),
+                              ),
+                              DropdownMenuEntry(
+                                value: PhraseOrder.frequency,
+                                label: tr('Frequency'),
+                              ),
+                              DropdownMenuEntry(value: PhraseOrder.length, label: tr('Length')),
+                              DropdownMenuEntry(
+                                value: PhraseOrder.alphabet,
+                                label: tr('Alphabetical'),
+                              ),
+                            ],
+                            onSelected: (o) => setState(() {
+                              _order = o!;
+                              _choose();
+                            }),
+                          ),
+                          if (_scope == 'text' && others.isNotEmpty)
+                            DropdownMenu<String?>(
+                              label: Text(tr('Compare with')),
+                              initialSelection: _other,
+                              requestFocusOnTap: false,
+                              dropdownMenuEntries: [
+                                DropdownMenuEntry(value: null, label: tr('No other text')),
+                                for (final o in others)
+                                  DropdownMenuEntry(value: o.id, label: o.shownTitle),
+                              ],
+                              onSelected: (id) {
+                                if (id == _other) return;
+                                _other = id;
+                                _scheduleCount();
+                              },
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        _scope == 'text' && _other != null
+                            ? tr('More frequent here than in the other text.')
+                            : tr('Recurrent phrases'),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 8),
+                      if (_error case final error?)
+                        Text(explain(error))
+                      else if (_scope == 'all' ? _allCorpus == null : _statistics == null)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 20),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else if (_shown.isEmpty)
+                        Text(tr('No recurring phrase found.')),
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  DropdownMenu<String>(
-                    label: Text(tr('Phrases from')),
-                    initialSelection: _scope,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(value: 'text', label: tr('This text')),
-                      DropdownMenuEntry(value: 'all', label: tr('All installed texts')),
-                    ],
-                    onSelected: (value) {
-                      if (value == null || value == _scope) return;
-                      _scope = value;
-                      _scheduleCount();
-                    },
+              if (_error == null &&
+                  (_scope == 'all' ? _allCorpus != null : _statistics != null) &&
+                  _shown.isNotEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+                  sliver: SliverList.builder(
+                    itemCount: _shown.length,
+                    itemBuilder: (_, i) =>
+                        _PhraseRow(_pack, _shown[i], compared: _scope == 'text' && _other != null),
                   ),
-                  DropdownMenu<int?>(
-                    label: Text(tr('Length')),
-                    initialSelection: _length,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(value: null, label: tr('All lengths')),
-                      for (final n in const [2, 3, 4, 5])
-                        DropdownMenuEntry(value: n, label: tr('{0} words', [n])),
-                    ],
-                    onSelected: (n) => setState(() {
-                      _length = n;
-                      _choose();
-                    }),
-                  ),
-                  DropdownMenu<int>(
-                    label: Text(tr('Minimum count')),
-                    initialSelection: _least,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      for (final n in const [2, 3, 5, 10, 20])
-                        DropdownMenuEntry(value: n, label: '$n'),
-                    ],
-                    onSelected: (n) => setState(() {
-                      _least = n!;
-                      _choose();
-                    }),
-                  ),
-                  DropdownMenu<PhraseOrder>(
-                    label: Text(tr('Sort by')),
-                    initialSelection: _order,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(value: PhraseOrder.score, label: tr('Distinctiveness')),
-                      DropdownMenuEntry(value: PhraseOrder.frequency, label: tr('Frequency')),
-                      DropdownMenuEntry(value: PhraseOrder.length, label: tr('Length')),
-                      DropdownMenuEntry(value: PhraseOrder.alphabet, label: tr('Alphabetical')),
-                    ],
-                    onSelected: (o) => setState(() {
-                      _order = o!;
-                      _choose();
-                    }),
-                  ),
-                  if (_scope == 'text' && others.isNotEmpty)
-                    DropdownMenu<String?>(
-                      label: Text(tr('Compare with')),
-                      initialSelection: _other,
-                      requestFocusOnTap: false,
-                      dropdownMenuEntries: [
-                        DropdownMenuEntry(value: null, label: tr('No other text')),
-                        for (final o in others) DropdownMenuEntry(value: o.id, label: o.shownTitle),
-                      ],
-                      onSelected: (id) {
-                        if (id == _other) return;
-                        _other = id;
-                        _scheduleCount();
-                      },
-                    ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                _scope == 'text' && _other != null
-                    ? tr('More frequent here than in the other text.')
-                    : tr('Recurrent phrases'),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 8),
-              if (_error case final error?)
-                Text(explain(error))
-              else if (_scope == 'all' ? _allCorpus == null : _statistics == null)
-                const Padding(
-                  padding: EdgeInsets.only(top: 20),
-                  child: Center(child: CircularProgressIndicator()),
                 )
-              else if (_shown.isEmpty)
-                Text(tr('No recurring phrase found.'))
               else
-                for (final item in _shown)
-                  _PhraseRow(_pack, item, compared: _scope == 'text' && _other != null),
+                const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
             ],
           ),
         ),

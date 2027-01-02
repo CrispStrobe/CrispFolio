@@ -2,6 +2,441 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'CrispEmbed Semitic Reception (Q8_0, 768-d, anti-parallelomania E5-base)': 'CrispEmbed Semitische Rezeption (Q8_0, 768 Dimensionen, E5-base mit Filter für Scheinparallelen)',
+  "Copy Markdown report": "Markdown-Bericht kopieren",
+  "Copy RDF/Turtle": "RDF/Turtle kopieren",
+  "Copy TEI <linkGrp>": "TEI <linkGrp> kopieren",
+  "Copy GraphML": "GraphML kopieren",
+  "Copy Graphviz DOT": "Graphviz DOT kopieren",
+  "{0} chars": "{0} Zeichen",
+  "Merged {0} nodes & {1} edges ({2}).": "{0} Knoten und {1} Kanten übernommen ({2}).",
+  "Import error: {0}": "Fehler beim Import · {0}",
+  "Nodes: {0} · Typed edges: {1} · Chains: {2} · Guardrail alerts: {3}":
+      "Knoten {0} · Klassifizierte Kanten {1} · Ketten {2} · Warnungen {3}",
+  "Distinctive: {0} · Common tropes: {1} · Parallelomania risk: {2}":
+      "Markante Parallelen {0} · Verbreitete Motive {1} · Risiko einer Überinterpretation {2}",
+  "rarity {0}": "Seltenheit {0}",
+  "{0} hops": "Schritte {0}",
+  "Direct quotation": "Wörtliches Zitat",
+  "Allusion": "Anspielung",
+  "Polemical reworking": "Polemische Umarbeitung",
+  "Shared oral / liturgical motif": "Gemeinsames mündliches oder liturgisches Motiv",
+  "Exegetical reception (Tafsīr / Isrāʾīliyyāt)": "Exegetische Rezeption (Tafsīr / Isrāʾīliyyāt)",
+  "Semitic lexical cognate / loanword": "Semitische Wortverwandtschaft oder Entlehnung",
+  "Geʿez": "Altäthiopisch",
+  "pre-quranic": "Vorkoranisch",
+  "post-quranic": "Nachkoranisch",
+  "contemporaneous": "Zeitgenössisch",
+  "uncertain": "Ungewiss",
+  "curated-lexicon": "Geprüfter Lexikoneintrag",
+  "phonological-skeleton": "Lautgerüst",
+  "low": "gering",
+  "moderate": "mittel",
+  "high": "hoch",
+  "parallelomania": "Überinterpretation von Parallelen",
+  "oralityVsWritten": "Mündliche oder schriftliche Überlieferung",
+  "anachronism": "Anachronismus",
+  "undatedStratum": "Undatierte Schicht",
+  "info": "Hinweis",
+  "warning": "Warnung",
+  "critical": "Kritisch",
+  "Low motif rarity ({0}) on \"{1}\". Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.": "Das Motiv „{1}“ ist verbreitet (Seltenheit {0}). Prüfen Sie, ob besondere Wörter oder Erzähldetails die Parallele über gängige monotheistische Motive hinaus stützen.",
+  "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, allusion, or polemical_reworking unless verbatim written transmission is established.": "Die sprachübergreifende Verbindung ({0} → {1}) ist als wörtliches Zitat erfasst. In der Spätantike war Arabien mehrsprachig und stark von mündlicher Überlieferung geprägt. Erwägen Sie ein gemeinsames mündliches Motiv, eine Anspielung oder eine polemische Umarbeitung, solange eine wörtliche schriftliche Überlieferung unbelegt ist.",
+  "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Post-7th-century Rabbinic or apocryphal redactions may reflect Islamic influence rather than serving as a pre-Quranic source.": "Möglicher Anachronismus. „{0}“ ({1}) ist jünger als „{2}“ ({3}). Rabbinische oder apokryphe Fassungen nach dem 7. Jahrhundert können islamische Einflüsse aufweisen. Prüfen Sie die Datierung, bevor Sie sie als vorkoranische Quellen einordnen.",
+  "Dating stratum uncertain on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Die Datierung von {0} → {1} ist unsicher. Geben Sie die frühest- und spätestmögliche Datierung an, bevor Sie auf die Überlieferungsrichtung schließen.",
+  "No Semitic cognate cluster detected between the supplied segments.":
+      "Zwischen den Textstellen wurde keine Gruppe verwandter semitischer Wörter gefunden.",
+  "High parallelomania risk: only ubiquitous monotheistic/basic Semitic roots matched. Do not treat shared baseline vocabulary as evidence of textual dependence.": "Hohes Risiko einer Überinterpretation. Nur weitverbreitete monotheistische Begriffe oder semitische Grundwurzeln stimmen überein. Gemeinsamer Grundwortschatz belegt keine textliche Abhängigkeit.",
+  "Moderate parallelomania risk: only one distinctive cognate matched alongside common vocabulary. Corroborate with narrative motifs, syntax, and historical dating strata.": "Mittleres Risiko einer Überinterpretation. Neben häufigen Wörtern wurde nur eine auffällige Wortverwandtschaft gefunden. Prüfen Sie Erzählmotive, Syntax und Datierung.",
+  "Distinctive Semitic cognate cluster detected; lexical echoes still reflect shared late-antique linguistic/liturgical circulation rather than direct written copying.": "Eine markante Gruppe verwandter semitischer Wörter wurde gefunden. Diese Anklänge sprechen für sprachlichen oder liturgischen Austausch in der Spätantike. Sie belegen keine direkte Abschrift.",
+  "Digest mismatch for {0}: {1} != {2}":
+      "Die Prüfsumme für {0} weicht ab. Ermittelt wurde {1}, erwartet wurde {2}.",
+  "No sentences found in EQTB CoNLL-X input":
+      "Keine Sätze in den EQTB-Daten im Format CoNLL-X gefunden.",
+  "Expected passim JSONL or TSV with id1, id2, s1/text1, s2/text2":
+      "Passim benötigt JSONL oder TSV mit id1, id2, s1/text1 und s2/text2.",
+  "Expected JSON list or {\"ayat\": [...]} for OpenSLR SLR132":
+      "OpenSLR SLR132 benötigt eine JSON-Liste oder {\"ayat\": [...]}.",
+  "No valid OpenSLR SLR132 ayah cues found":
+      "Keine gültigen Zeitmarken für Verse in OpenSLR SLR132 gefunden.",
+  "Expected QUL audio alignment JSON with \"verses\" list":
+      "Für die QUL-Audiozuordnung wird JSON mit einer Liste „verses“ benötigt.",
+  "Invalid Quran recording or timing data": "Koranaufnahme oder Zeitangaben ungültig.",
+  "No valid QUL audio alignment cues found":
+      "Keine gültigen Zeitmarken für die QUL-Audiozuordnung gefunden.",
+  "Expected <quran> root element in Tanzil XML":
+      "In Tanzil-XML muss <quran> das Wurzelelement sein.",
+  "Invalid sura index in Tanzil XML: {0}":
+      "Die Surennummer {0} in der Tanzil-XML-Datei ist ungültig.",
+  "Invalid aya in Tanzil XML at sura {0}": "Ungültiger Vers in Sure {0} der Tanzil-XML-Datei.",
+  "No ayahs found in Tanzil XML": "Keine Verse in der Tanzil-XML-Datei gefunden.",
+  "Invalid Tanzil text row {0}": "Die Zeile {0} im Tanzil-Text ist ungültig.",
+  "Invalid sura/ayah at Tanzil row {0}":
+      "Ungültige Sure oder Versnummer in Zeile {0} der Tanzil-Datei.",
+  "No ayahs found in Tanzil text": "Keine Verse im Tanzil-Text gefunden.",
+  "Expected a JSON object for QUL export": "Für den QUL-Export wird ein JSON-Objekt erwartet.",
+  "No valid Quran ayahs found in QUL JSON":
+      "Keine gültigen Koranverse in der QUL-JSON-Datei gefunden.",
+  "Expected JSON object for AlQuran Cloud export":
+      "Für den Export aus AlQuran Cloud wird ein JSON-Objekt erwartet.",
+  "Missing data.surahs array in AlQuran Cloud JSON":
+      "In der JSON-Datei von AlQuran Cloud fehlt die Liste data.surahs.",
+  "No ayahs found in AlQuran Cloud JSON":
+      "Keine Verse in der JSON-Datei von AlQuran Cloud gefunden.",
+  "Expected a non-empty JSON list of Quran ayahs":
+      "Die JSON-Liste muss mindestens einen Koranvers enthalten.",
+  "No valid ayahs found in Quran JSON list": "Keine gültigen Verse in der JSON-Liste gefunden.",
+  "Expected header + rows in Quran CSV":
+      "Die Koran-CSV-Datei benötigt eine Kopfzeile und Datenzeilen.",
+  "Quran CSV must contain sura, ayah, and text columns":
+      "Die Koran-CSV-Datei benötigt die Spalten sura, ayah und text.",
+  "No valid ayahs found in Quran CSV": "Keine gültigen Verse in der Koran-CSV-Datei gefunden.",
+  "Invalid BnF Gallica ARK \"{0}\" (expected e.g. btv1b8415207g)":
+      "Ungültige ARK-Kennung „{0}“ für BnF Gallica. Geben Sie eine Kennung wie btv1b8415207g ein.",
+  "Invalid BnF Gallica ARK \"{0}\"": "Ungültige ARK-Kennung „{0}“ für BnF Gallica.",
+  "Invalid QDL/BL object ID \"{0}\"": "Ungültige Objektkennung „{0}“ für QDL/BL.",
+  "Invalid CUDL identifier \"{0}\" (expected e.g. MS-ADD-01125)":
+      "Ungültige CUDL-Kennung „{0}“. Geben Sie eine Kennung wie MS-ADD-01125 ein.",
+  "Invalid CUDL identifier \"{0}\"": "Ungültige CUDL-Kennung „{0}“.",
+  "Invalid Corpus Coranicum manuscript ID \"{0}\"":
+      "Ungültige Handschriftenkennung „{0}“ für Corpus Coranicum.",
+  "Expected QUL word-by-word JSON object":
+      "Für die Wortansicht von QUL wird ein JSON-Objekt erwartet.",
+  "Expected Shamela JSON list or {\"pages\": [...]}":
+      "Für Shamela wird eine JSON-Liste oder {\"pages\": [...]} erwartet.",
+  "No pages with body text found in Shamela JSON":
+      "Keine Seiten mit Fließtext in der Shamela-JSON-Datei gefunden.",
+  "Unsupported Semitic language \"{0}\". Use ar, hbo, arc, syr, or gez.":
+      "Die semitische Sprache „{0}“ wird nicht unterstützt. Wählen Sie ar, hbo, arc, syr oder gez.",
+  "Edition \"{0}\" is not permitted in store/MCP scope.":
+      "Die Ausgabe „{0}“ ist für Store oder MCP nicht zugelassen.",
+  "Provide either \"query\" text or \"text\" + \"ref\" of an installed passage.":
+      "Geben Sie den Suchtext in „query“ oder eine installierte Passage mit „text“ und „ref“ an.",
+  "Invalid Quran reference \"{0}\" (expected e.g. \"1:4\" or \"2:255\")":
+      "Ungültige Koranstelle „{0}“. Gültige Angaben sind z. B. „1:4“ oder „2:255“.",
+  "Unsupported resource URI \"{0}\"": "Die Ressourcen-URI „{0}“ wird nicht unterstützt.",
+  "Enhanced Quranic Treebank (EQTB CoNLL-X)": "Erweiterte Koran-Baumbank (EQTB CoNLL-X)",
+  "Shamela classical library book (JSON export)":
+      "Buch aus der klassischen Bibliothek Shamela (JSON-Export)",
+  "Corpus Coranicum TUK intertext (TEI-XML)": "Vergleichstext aus Corpus Coranicum TUK (TEI-XML)",
+  "Syriaca.org / Digital Syriac Corpus (TEI-XML)":
+      "Syriaca.org / Digitales syrisches Korpus (TEI-XML)",
+  "Tanzil Quran XML": "Koran von Tanzil (XML)",
+  "Tanzil Quran text (sura|ayah|text)": "Korantext von Tanzil (Sure|Vers|Text)",
+  "QUL Quran JSON (verse or word-by-word)":
+      "Koran von QUL im JSON-Format (Vers oder Wort für Wort)",
+  "AlQuran Cloud JSON": "AlQuran Cloud (JSON)",
+  "Quran dataset (CSV/TSV)": "Korandatensatz (CSV/TSV)",
+  "Tanzil Quran Text (Uthmani XML / TXT)": "Korantext von Tanzil (Uthmani XML / TXT)",
+  "Tanzil Quran Text (Simple / Simple Clean)": "Korantext von Tanzil (Simple / Simple Clean)",
+  "QUL Word-by-Word & Mushaf Layout (JSON)": "QUL Wort für Wort und Muṣḥaf-Seitenlayout (JSON)",
+  "Quranic Arabic Corpus (Morphology 0.4 & Treebank)":
+      "Quranic Arabic Corpus (Morphologie 0.4 und Baumbank)",
+  "AlQuran Cloud Edition Export (JSON)": "Export einer Ausgabe aus AlQuran Cloud (JSON)",
+  "Community Quran Dataset (malekverse / quRan / gaitco CSV)":
+      "Korandaten aus der Community (malekverse / quRan / gaitco CSV)",
+  "Enhanced Quranic Treebank (EQTB CoNLL-X · Iʿrāb + Taqdīr)":
+      "Erweiterte Koran-Baumbank (EQTB CoNLL-X · Iʿrāb und Taqdīr)",
+  "Shamela Classical Library Export (shamela.ws / Al-Miftah JSON)":
+      "Export aus der klassischen Bibliothek Shamela (shamela.ws / Al-Miftah JSON)",
+  "Corpus Coranicum — Texte aus der Umwelt des Korans (TUK TEI-XML)":
+      "Corpus Coranicum — Texte aus der Umwelt des Korans (TUK TEI-XML)",
+  "Oxford–BYU Digital Syriac Corpus (Syriaca.org TEI-XML)":
+      "Digitales syrisches Korpus Oxford–BYU (Syriaca.org TEI-XML)",
+  "Meccan": "Mekkanisch",
+  "Medinan": "Medinensisch",
+  'Expected Tesserae anchor profile JSON': 'Tesserae-Ankerprofil im JSON-Format erwartet',
+  'Expected topic vocabulary profile JSON': 'Wortschatzprofil im JSON-Format erwartet',
+  'Expected profile JSON object': 'Profil als JSON-Objekt erwartet',
+  '{0} lacks the requested lemma layer': 'Die angeforderte Lemmaebene fehlt in {0}',
+  '{0} lacks the requested POS layer': 'Die angeforderte Wortartebene fehlt in {0}',
+  'anchor_profile requires mode=tesserae': 'anchor_profile benötigt mode=tesserae',
+  'Incomplete Quran chapter list': 'Die Liste der Suren ist unvollständig.',
+  'Unexpected Quran numbering at sura {0}': 'Unerwartete Nummerierung bei Sure {0}.',
+  'Missing or misplaced ayah {0}.{1}': 'Vers {0}.{1} fehlt oder steht an der falschen Stelle.',
+  "{0}: Unknown text format \"{1}\". Available: {2}":
+      "{0} · Unbekanntes Textformat „{1}“. Verfügbar sind {2}",
+  "Graph query for {0}: {1}": "Graphabfrage für {0} · {1}",
+  "exclude_terms conflicts with lexical_profile":
+      "exclude_terms und lexical_profile schließen sich aus",
+  "Clipboard has no lexical profile JSON":
+      "Die Zwischenablage enthält kein lexikalisches Profil im JSON-Format",
+  "No Hebrew WordNet lemmas": "Keine Lemmata im hebräischen WordNet",
+  "exclude_terms must be an array of up to 1000 individual words":
+      "exclude_terms muss eine Liste mit höchstens 1000 einzelnen Wörtern sein",
+  // Research recipes and analysis results
+  'Expected non-empty "{0}"': '„{0}“ darf nicht leer sein.',
+  'Use an array of reference IDs for common_source_ids':
+      'Für common_source_ids eine Liste mit IDs der Referenztexte angeben.',
+  'Expected integer "{0}" in {1}..{2}': 'Für „{0}“ eine ganze Zahl von {1} bis {2} eingeben.',
+  'Expected "{0}" between 0 and 1': 'Für „{0}“ einen Wert zwischen 0 und 1 eingeben.',
+  'Expected an object for "{0}"': 'Für „{0}“ wird ein Objekt erwartet.',
+  'Unknown option "{0}"': 'Unbekannte Option „{0}“',
+  'Choose run, recipe, methods or verify': 'run, recipe, methods oder verify wählen.',
+  'Expected 1 to 256 research checks': '1 bis 256 Prüfungen angeben.',
+  'Rename the analysis table "checks" to use research checks':
+      'Für Prüfungen die Tabelle „checks“ umbenennen.',
+  'Expected an object at check {0}': 'Für Prüfung {0} ein Objekt angeben.',
+  'Give check {0} a unique simple id': 'Prüfung {0} braucht eine eindeutige einfache ID.',
+  'Unknown result table "{0}"': 'Unbekannte Ergebnistabelle „{0}“.',
+  'Expected a nonnegative row count for "{0}"': 'Die Zeilenzahl für „{0}“ darf nicht negativ sein.',
+  'Expected a scalar "equals" value for "{0}"':
+      'Für „{0}“ einen skalaren Wert unter „equals“ angeben.',
+  'Invalid numeric tolerance for "{0}"': 'Ungültige Toleranz für „{0}“.',
+  'Invalid check field "{0}" in "{1}"': 'Ungültiges Prüffeld „{0}“ in „{1}“.',
+  'Add checks to the recipe before verification':
+      'Vor der Überprüfung Prüfungen zum Rezept hinzufügen.',
+  'Failed research checks: {0}': 'Fehlgeschlagene Prüfungen: {0}',
+  'Research checks passed · {0}/{1}': 'Prüfungen bestanden · {0}/{1}',
+  'View checks': 'Prüfungen ansehen',
+  'Count after filters and limits': 'Anzahl nach Filtern und Begrenzung',
+  'Add check': 'Prüfung hinzufügen',
+  'Add row check': 'Zeilenzahl prüfen',
+  'Matched {0} rows, expected one': '{0} Treffer, einer erwartet',
+  'Cannot filter an empty table': 'Leere Tabelle nicht filterbar',
+  'Expected': 'Erwartet',
+  'Observed': 'Beobachtet',
+  'Passed': 'Bestanden',
+  'Failed': 'Fehlgeschlagen',
+  'Choose either a table or a report format':
+      'Entweder eine Tabelle oder ein Berichtsformat wählen.',
+  'Expected a version 1 research recipe': 'Ein Analyserezept der Version 1 wird erwartet.',
+  'Expected 1 to 32 analysis steps': '1 bis 32 Analyseschritte angeben.',
+  'Invalid review for {0}': 'Ungültige Bewertung für {0}',
+  'Choose disjoint target and reference texts':
+      'Kein Text darf zugleich Ziel- und Referenztext sein.',
+  'Edition "{0}" is unavailable in this build':
+      'Die Ausgabe „{0}“ ist in dieser App-Version nicht verfügbar.',
+  'The installed texts differ from the pinned recipe':
+      'Die installierten Texte weichen von den im Rezept festgelegten Fassungen ab.',
+  'Expected an object at step {0}': 'Bei Schritt {0} wird ein Objekt erwartet.',
+  'Give each table a unique simple id. Check "{0}"':
+      'Jede Tabelle braucht eine eigene einfache ID. „{0}“ prüfen.',
+  'Research cancelled': 'Analyse abgebrochen',
+  'Step {0}: {1}': 'Schritt {0} – {1}',
+  'Choose a table from {0}': 'Eine Tabelle aus {0} wählen.',
+  'Set "reference" for {0}': 'Für {0} das Feld „reference“ angeben.',
+  '{0} lacks indexed lemmas': '{0} enthält keine indexierten Lemmata.',
+  'Use one target for semantic retrieval': 'Für die semantische Suche nur einen Zieltext wählen.',
+  'Unknown analysis "{0}"': 'Unbekannte Analyse „{0}“',
+  'Choose a JSON recipe or a saved run':
+      'Ein JSON-Rezept oder einen gespeicherten Durchlauf wählen.',
+  'Choose a version 1 recipe': 'Ein Rezept der Version 1 wählen.',
+  'Expected a JSON recipe': 'Ein JSON-Rezept wird erwartet.',
+  'Expected a list of steps': 'Eine Liste von Schritten wird erwartet.',
+  'Edit the reference in the recipe to change an existing comparison':
+      'Um den Vergleich zu ändern, den Referenztext im Rezept bearbeiten.',
+  'Choose a reference text first': 'Zuerst einen Referenztext wählen.',
+  'Enter a graph query': 'Eine Graph-Abfrage eingeben.',
+  'Search by meaning is not available here': 'Die semantische Suche ist hier nicht verfügbar.',
+  'Choose a starting passage in the target (zero-based) and count 1–1000':
+      'Startstelle im Zieltext (ab 0) und Anzahl der Stellen (1–1000) wählen.',
+  'Choose 1–50 neighbors and a positive result limit':
+      '1 bis 50 Nachbarn und eine positive Höchstzahl von Treffern wählen.',
+  'Choose a minimum cosine from 0 to 1':
+      'Als Mindestwert für den Kosinus einen Wert von 0 bis 1 wählen.',
+  'Choose at least one source distinct from the target':
+      'Mindestens eine vom Zieltext verschiedene Quelle wählen.',
+  'No usable directions here. Choose passages of at least three tokens.':
+      'Keine verwendbaren Vektoren. Stellen mit mindestens drei Tokens wählen.',
+  'Different vector dimensions for {0} and {1}':
+      'Die Vektoren für {0} und {1} haben unterschiedliche Dimensionen.',
+  'First finish folio prepare {0} --model={1}': 'Zuerst folio prepare {0} --model={1} abschließen.',
+  '{0} needs at least two pieces for centred cosine similarity':
+      'Für die zentrierte Kosinusähnlichkeit braucht {0} mindestens zwei Segmente.',
+  'Stored directions do not match the text of {0}':
+      'Die gespeicherten Vektoren passen nicht zum Text von {0}.',
+  'Different packs share id {0}': 'Mehrere Textpakete haben die ID {0}.',
+  'Choose {0}, or morph:Feature (e.g. morph:Voice)':
+      '{0} oder morph:Feature wählen (z. B. morph:Voice).',
+  'Choose pack, part or passage as the feature unit':
+      'Als Einheit für die Merkmale pack, part oder passage wählen.',
+  'A pooled reference comparison requires unit pack':
+      'Für den Gesamtvergleich mit der Referenz die Einheit pack wählen.',
+  'Use a separate semantic step for embedding retrieval':
+      'Für die Vektorsuche einen eigenen Schritt vom Typ semantic verwenden.',
+  '{0} lacks layer "{1}"': 'In {0} fehlt die Ebene „{1}“.',
+  'Unknown marking filter "{0}"': 'Unbekannter Filter für Zitatmarkierungen „{0}“',
+  'Reuse limit must be positive': 'Die Höchstzahl der Parallelstellen muss positiv sein.',
+  'Reuse match outside the requested target and source sets':
+      'Die Parallelstelle liegt außerhalb der gewählten Ziel- oder Quelltexte.',
+  'Invalid reuse score or token span':
+      'Ungültiger Ähnlichkeitswert oder Tokenbereich der Parallelstelle',
+  'Choose {0} from {1}': 'Für {0} einen Wert aus {1} wählen.',
+  "Invalid Sophocles file": "Ungültige Sophocles-Datei",
+  "Invalid Sophocles entry": "Ungültiger Sophocles-Eintrag",
+  "Invalid Thayer entry": "Ungültiger Thayer-Eintrag",
+  "Invalid Thayer file": "Ungültige Thayer-Datei",
+  "Invalid Ramminger entry": "Ungültiger Ramminger-Eintrag",
+  "Invalid Ramminger entry: {0}": "Ungültiger Ramminger-Eintrag: {0}",
+  "Invalid Ramminger file": "Ungültige Ramminger-Datei",
+  "Invalid Autenrieth entry": "Ungültiger Autenrieth-Eintrag",
+  "Invalid Autenrieth entry: {0}": "Ungültiger Autenrieth-Eintrag: {0}",
+  "Invalid Autenrieth dictionary": "Ungültiges Autenrieth-Wörterbuch",
+  "Unknown witness OCR job schema": "Unbekanntes Schema für den OCR-Auftrag des Textzeugen",
+  "Expected unique pages in increasing scan order":
+      "Eindeutige Seiten in aufsteigender Scanreihenfolge erwartet",
+  "The witness OCR job has no pages": "Der OCR-Auftrag enthält keine Seiten",
+  "Run this witness OCR job before importing it": "OCR-Auftrag vor dem Import ausführen",
+  "Witness OCR XML checksum failed": "XML-Prüfsumme der OCR stimmt nicht",
+  "Expected ALTO or PAGE XML in witness OCR result": "ALTO- oder PAGE-XML im OCR-Ergebnis erwartet",
+  "Witness OCR artifact page count differs from the job":
+      "Seitenzahl im OCR-Ergebnis weicht vom Auftrag ab",
+  "Unexpected, duplicate or out-of-order OCR page":
+      "Unerwartete, doppelte oder falsch sortierte OCR-Seite",
+  "Witness OCR completed {0} of {1} pages": "OCR für {0} von {1} Seiten abgeschlossen",
+  "Expected an object for {0}": "Objekt für {0} erwartet",
+  "Expected a list for {0}": "Liste für {0} erwartet",
+  "Missing {0} in witness OCR job": "{0} fehlt im OCR-Auftrag des Textzeugen",
+  "Expected a public HTTP URL for {0}": "Öffentliche HTTP-URL für {0} erwartet",
+  "Invalid {0} in witness OCR job": "Ungültiger Wert für {0} im OCR-Auftrag",
+  "The OCR worker returned a result for a different job":
+      "OCR-Ergebnis gehört zu einem anderen Auftrag",
+  "This layer is unavailable in this edition of the app.":
+      "Diese Ebene ist in dieser App-Version nicht verfügbar.",
+  "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther from Project Gutenberg, plus 4518 early modern English theology and philosophy works from EEBO-TCP": "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman und Luther aus dem Projekt Gutenberg sowie 4518 englische Werke zu Theologie und Philosophie der Frühen Neuzeit aus EEBO-TCP",
+  "Greek and Roman history and literature in English":
+      "Griechische und römische Geschichte und Literatur auf Englisch",
+  "Public-domain English translations of Greek, Roman, late-antique and early medieval history, literature, philosophy, medicine and theology from Project Gutenberg": "Gemeinfreie englische Übersetzungen griechischer, römischer, spätantiker und frühmittelalterlicher Werke zu Geschichte, Literatur, Philosophie, Medizin und Theologie aus dem Projekt Gutenberg",
+  "World literature in English": "Weltliteratur auf Englisch",
+  "Public-domain English translations of medieval and world classics, epics, romances and travel literature from Project Gutenberg": "Gemeinfreie englische Übersetzungen mittelalterlicher Werke, Klassiker der Weltliteratur, Epen, Romane und Reiseberichte aus dem Projekt Gutenberg",
+  "Albanian": "Albanisch",
+  "Bosnian": "Bosnisch",
+  "Chinese": "Chinesisch",
+  "Croatian": "Kroatisch",
+  "Hindi": "Hindi",
+  "Indonesian": "Indonesisch",
+  "Japanese": "Japanisch",
+  "Russian": "Russisch",
+  "Serbian": "Serbisch",
+  "Swedish": "Schwedisch",
+  "Tagalog": "Tagalog",
+  "Ancient Egyptian": "Altägyptisch",
+  "Old Persian": "Altpersisch",
+  "Hittite": "Hethitisch",
+  "Old Irish": "Altirisch",
+  "Old Saxon": "Altsächsisch",
+  "Old East Slavic": "Altostslawisch",
+  "Old Occitan": "Altokzitanisch",
+  "Middle Irish": "Mittelirisch",
+  "Middle Welsh": "Mittelwalisisch",
+  "Classical Nahuatl": "Klassisches Nahuatl",
+  "Middle Dutch": "Mittelniederländisch",
+  "Pali": "Pali",
+  "Old French": "Altfranzösisch",
+  "Middle French": "Mittelfranzösisch",
+  "Old Norse": "Altnordisch",
+  "Akkadian": "Akkadisch",
+  "Sumerian": "Sumerisch",
+  "Ugaritic": "Ugaritisch",
+  'This layer belongs to a different edition.': 'Diese Ebene gehört zu einer anderen Ausgabe.',
+  'This annotation layer is already attached.': 'Diese Annotationsebene ist bereits verknüpft.',
+  "Incomplete reader index": "Unvollständiger Textindex",
+  "Different reader index revision": "Abweichende Version des Textindex",
+  "The published reader catalogue is unavailable.":
+      "Der veröffentlichte Lesekatalog ist nicht verfügbar.",
+  "CRISPNLP_AR_ICHKIL requires the absolute path to the verified Ichkil Q8 model":
+      "CRISPNLP_AR_ICHKIL erfordert den absoluten Pfad zum geprüften Ichkil-Q8-Modell",
+  "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
+      "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
+  "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
+  "Unsupported dataset e-text": "Nicht unterstütztes Textformat im Datensatz",
+  "Incomplete OpenITI header": "Unvollständiger OpenITI-Kopfbereich",
+  "Invalid Sedra table": "Ungültige Sedra-Tabelle",
+  "Invalid Sedra file": "Ungültige Sedra-Datei",
+  "A prophet.": "Ein Prophet.",
+  "Prophecy or prophethood, the office or gift of a prophet.":
+      "Prophetie oder Prophetentum, das Amt oder die Gabe eines Propheten.",
+  "News or tidings. The derived verbs نَبَّأَ and أَنْبَأَ mean “to inform”.":
+      "Nachricht oder Kunde. Die abgeleiteten Verben نَبَّأَ und أَنْبَأَ bedeuten „mitteilen“.",
+  "A message, a letter or a treatise.": "Eine Botschaft, ein Brief oder eine Abhandlung.",
+  "To send or dispatch.": "Senden oder entsenden.",
+  "A messenger or envoy.": "Ein Bote oder Gesandter.",
+  "Error or departure from the right path.": "Irrtum oder Abweichen vom rechten Weg.",
+  "To go astray or lose the way.": "Irregehen oder den Weg verlieren.",
+  "Certainty, knowledge free from doubt.": "Gewissheit, Wissen ohne Zweifel.",
+  "To be certain of something.": "Einer Sache gewiss sein.",
+  "The true nature or essence of a thing.": "Die wahre Natur oder das Wesen einer Sache.",
+  "To be true or established.": "Wahr sein oder feststehen.",
+  "A proof or logical demonstration.": "Ein Beweis oder eine logische Herleitung.",
+  "To demonstrate or establish by proof.": "Durch einen Beweis darlegen.",
+  "A guide, an indication or evidence.": "Ein Wegweiser, ein Hinweis oder ein Beleg.",
+  "To point out or show the way.": "Auf etwas hinweisen oder den Weg zeigen.",
+  "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
+  "Latin and French editions, historical English translations and selections.":
+      "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
+  "Missing or ambiguous Ambuda verse number":
+      "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
+  "Expected rows": "Zeilen erwartet",
+  "Empty dataset": "Leerer Datensatz",
+  "Unexpected Macaulay 7.35 boundary": "Unerwartete Abschnittsgrenze bei Macaulay 7.35",
+  "Unexpected Yoga book boundary": "Unerwartete Buchgrenze in der Yoga-Ausgabe",
+  "Unexpected Yoga sūtra sequence": "Unerwartete Folge von Yoga-Sūtras",
+  "Incomplete Yoga edition": "Unvollständige Yoga-Ausgabe",
+  "Unexpected Gutenberg identifier": "Unerwartete Gutenberg-Kennung",
+  "Gold passage boundaries must not be rematched":
+      "Die geprüften Abschnittsgrenzen müssen erhalten bleiben.",
+  "Passage count changed": "Die Anzahl der Abschnitte hat sich geändert.",
+  "Passage coordinates changed at row {0}":
+      "Die Abschnittsposition hat sich in Zeile {0} geändert.",
+  "Token coordinates changed at row {0}": "Die Wortposition hat sich in Zeile {0} geändert.",
+  "Expected non-empty array": "Eine Liste mit mindestens einem Eintrag wird erwartet.",
+  "Row {0}: {1}": "Zeile {0} · {1}",
+  "Unverified teaching reader: {0}": "Das Lesebuch {0} konnte nicht verifiziert werden.",
+  "Invalid reader reference in {0}": "Ungültige Stellenangabe im Lesebuch {0}.",
+  "Incomplete reader: {0}": "Das Lesebuch {0} ist unvollständig.",
+  'This edition is missing from the catalogue.': 'Diese Ausgabe fehlt im Katalog.',
+  "Herodotus · Macaulay": "Herodot · Macaulay",
+  "Historical English translation with section references and translator’s notes.":
+      "Historische englische Übersetzung mit Abschnittsangaben und Anmerkungen des Übersetzers.",
+  "Sanskrit philosophy · Ambuda": "Sanskrit-Philosophie · Ambuda",
+  "Devanagari texts from historical editions. First proofing pass.":
+      "Texte in Devanagari aus historischen Ausgaben. Einmal korrekturgelesen.",
+  "Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts":
+      "Sanskrit-Philosophie und Dichtung · SARIT und Ancient Buddhist Texts",
+  "IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.": "IAST-Ausgaben, Kommentare und Cowells englische Übersetzung des Buddhacarita. Optional in Stufe B.",
+  "CC BY-SA 3.0 or 4.0 per edition": "Je nach Ausgabe CC BY-SA 3.0 oder 4.0",
+  "Unknown Buddhacarita verse boundary": "Unbekannte Versgrenze im Buddhacarita",
+  "Repeated TEI boundary {0}": "Doppelte TEI-Grenzmarke {0}",
+  "Repeated Buddhacarita address {0}": "Doppelte Stellenangabe im Buddhacarita {0}",
+  "Missing or repeated Cowell address": "Fehlende oder doppelte Stellenangabe bei Cowell",
+  "Invalid Cowell correspondence": "Ungültige Stellenzuordnung bei Cowell",
+  "Empty Cowell passage": "Leere Textstelle bei Cowell",
+  "Historical translation with separately credited additions":
+      "Historische Übersetzung mit gesondert ausgewiesenen Zusätzen",
+  "Historical translation with separately credited additions (partial)":
+      "Historische Übersetzung mit gesondert ausgewiesenen Zusätzen (Auszug)",
+  "Invalid learner file": "Ungültige Lernprofildatei.",
+  "Review session changed": "Die Lerneinheit hat sich geändert.",
+  "Revealed answer requires assisted review":
+      "Die Lösung wurde angezeigt. Bitte als Übung mit Hilfe bewerten.",
+  "Review card changed": "Die Lernkarte hat sich geändert.",
+  "Missing review passage": "Die Textstelle für die Wiederholung fehlt.",
+  "Review evidence changed": "Die Daten für die Wiederholung haben sich geändert.",
+  "Historical transcription differs from checked source":
+      "Die historische Transkription weicht von der geprüften Quelle ab.",
+  "Invalid Early Islamic Works reading row": "Ungültige Textzeile in Early Islamic Works.",
+  "Incomplete Early Islamic Works reading": "Der Text aus Early Islamic Works ist unvollständig.",
+  "Early Islamic Works catalogue changed": "Der Katalog von Early Islamic Works hat sich geändert.",
+  "Invalid Early Islamic Works catalogue row":
+      "Ungültiger Eintrag im Katalog von Early Islamic Works.",
+  "Incomplete catalogue": "Der Katalog ist unvollständig.",
+  "Invalid principal forms header": "Ungültiger Spaltenkopf der Stammformen",
+  "Invalid principal form or duplicate identifier": "Ungültige Stammform oder doppelte Kennung",
+  "Empty or non-Arabic form": "Leere oder nichtarabische Form",
+  "Empty principal forms": "Keine Stammformen vorhanden",
+  "Forms and dictionary disagree": "Formen und Wörterbuch stimmen nicht überein",
+  "Missing parent in dictionary": "Grundwort fehlt im Wörterbuch",
+  "Unsupported compact licence for {0}":
+      "Nicht unterstützte Lizenz für das kompakte Wörterbuch {0}",
+  "Download failed for {0} (HTTP {1})": "Download von {0} fehlgeschlagen (HTTP {1})",
+  "Oversized file {0}": "Datei {0} zu groß",
+  "Truncated file {0}": "Unvollständige Datei {0}",
+  "Dictionary is not installed: {0}": "Wörterbuch {0} nicht installiert",
+  "Missing or truncated data for {0}": "Fehlende oder unvollständige Daten für {0}",
+  "Stored data changed for {0}": "Gespeicherte Daten von {0} wurden verändert",
+  "Range outside {0}": "Bereich außerhalb von {0}",
+  "Expected ChainBank v1.3 and a valid page": "ChainBank v1.3 und eine gültige Seite erforderlich",
   "ReF: diplomatic German theology and mysticism excerpts":
       "ReF · Diplomatische Auszüge zur deutschen Theologie und Mystik",
   "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Lesarten aus Handschriften und frühen Drucken, unter anderem von Seuse, Tauler, Merswin, Bucer und Luther",
@@ -29,9 +464,25 @@ const germanMessages = {
   "Invalid GLTP ref/text row: {0}": "Ungültige GLTP-Zeile mit Stellenangabe und Text: {0}",
   "Incomplete GLTP edition": "Unvollständige GLTP-Ausgabe",
   "Reformed & Puritan Library": "Reformierte & Puritanische Bibliothek",
-  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 48 EEBO-TCP-Klassiker (Stufe A).",
+  "Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 331 EEBO-/Evans-/ECCO-TCP-Klassiker (Stufe A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
+  "Speculative Philosophy & Theology (Public Domain)":
+      "Spekulative Philosophie und Theologie (Gemeinfrei)",
+  "Public-domain parallel witnesses of Maimonides, Philo, Pseudo-Dionysius, Origen, Leibniz, Ibn Sīnā, Ibn Ṭufayl and Ibn Rushd (Tier A).": "Gemeinfreie Parallelzeugen zu Maimonides, Philon, Pseudo-Dionysios, Origenes, Leibniz, Ibn Sīnā, Ibn Ṭufayl und Ibn Rushd (Stufe A).",
+  "Speculative Philosophy & Theology (Open Licences)":
+      "Spekulative Philosophie und Theologie (Offene Lizenzen)",
+  "CC BY-SA and CC BY-NC-SA parallel witnesses of Plotinus (Kiefer 1905), Kant (BBAW Latin–German), and Ibn Rushd (Tier B).": "Parallelzeugen unter CC BY-SA und CC BY-NC-SA zu Plotin (Kiefer 1905), Kant (BBAW Latein–Deutsch) und Ibn Rushd (Stufe B).",
+  "Each edition is hash-verified against its pinned snapshot in cstr/crispfolio-sources.": "Jede Ausgabe wird per Prüfsumme gegen ihren festen Stand in cstr/crispfolio-sources überprüft.",
+  "Optional Tier B downloads under CC BY-SA 4.0 or CC BY-NC-SA 4.0; omitted from store builds.": "Optionale Downloads der Stufe B unter CC BY-SA 4.0 oder CC BY-NC-SA 4.0; nicht in Store-Builds enthalten.",
+  "CC BY-SA 4.0 or CC BY-NC-SA 4.0 by edition": "CC BY-SA 4.0 oder CC BY-NC-SA 4.0 je nach Ausgabe",
+  "Early Modern Philosophy & Natural Philosophy":
+      "Philosophie und Naturphilosophie der Frühen Neuzeit",
+  "271 CC0 EEBO/ECCO/Evans-TCP classics: Bradwardine, Ockham, Julian of Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galileo, Hobbes, Locke, Boyle, Newton’s Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law and more (Tier A).": "271 CC0-Klassiker aus EEBO/ECCO/Evans-TCP: Bradwardine, Ockham, Julian von Norwich, Hilton, Morus, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galilei, Hobbes, Locke, Boyle, Newtons Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law und weitere (Stufe A).",
+  "Creeds, Catechisms & Conciliar Sources": "Glaubensbekenntnisse, Katechismen und Konzilsquellen",
+  "Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism (1687), Sarpi’s Council of Trent (1629), Harmony of the Confessions (1586), Augsburg Confession (1536), Zwingli’s Fidei Ratio (1548), 1549 Book of Common Prayer, Thirty-Nine Articles, Books of Homilies and Synod of Dort (Tier A).": "Denzinger–Bannwart Enchiridion Symbolorum (1911, gemeinfrei), der Römische Katechismus (1687), Sarpis Konzil von Trient (1629), Harmonia Confessionum (1586), Augsburger Bekenntnis (1536), Zwinglis Fidei Ratio (1548), Book of Common Prayer von 1549, Neununddreißig Artikel, Homilienbücher und Synode von Dordrecht (Stufe A).",
+  "Public domain or CC0 1.0 by edition": "Gemeinfrei oder CC0 1.0 je nach Ausgabe",
+  "Denzinger–Bannwart (11th ed., Herder, 1911) is unproofread Internet Archive DjVu OCR; post-1963 Schönmetzer (DS) additions are excluded.": "Denzinger–Bannwart (11. Aufl., Herder, 1911) ist unkorrigierte DjVu-OCR des Internet Archive; Zusätze von Schönmetzer (DS) ab 1963 sind ausgeschlossen.",
   "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
   "Historical translations sourced independently of Vetera Novis":
       "Historische Übersetzungen aus von Vetera Novis unabhängigen Quellen",
@@ -100,6 +551,7 @@ const germanMessages = {
   "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
   "Missing or repeated commentary section ID":
       "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Empty structural heading": "Leere Abschnittsüberschrift",
   "Empty commentary section": "Leerer Kommentarabschnitt",
   "No commentary sections": "Keine Kommentarabschnitte",
   "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",
@@ -232,6 +684,11 @@ const germanMessages = {
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (Biblisches Hebräisch)',
   'CrispNLP v3 (Biblical Hebrew, broader books)': 'CrispNLP v3 (Biblisches Hebräisch, mehr Bücher)',
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher)',
+  'CrispNLP v3 (Biblical Hebrew, 31 books, names)':
+      'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher, Eigennamen)',
+  'CrispNLP v3 (Biblical Hebrew, expanded POS)':
+      'CrispNLP v3 (Biblisches Hebräisch, erweiterte Wortklassen)',
+  'CrispNLP v3 (Biblical Hebrew, clitics)': 'CrispNLP v3 (Biblisches Hebräisch, Klitika)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
@@ -244,6 +701,15 @@ const germanMessages = {
   'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
   'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
   "Invalid learner index": "Ungültiges Verzeichnis der Lernprofile",
+  'Invalid HebrewStrong identifier': 'Ungültige HebrewStrong-Nummer',
+  'Invalid HebrewStrong entry: {0}': 'Ungültiger HebrewStrong-Eintrag: {0}',
+  'Invalid Abbott-Smith dictionary': 'Ungültiges Abbott-Smith-Wörterbuch',
+  'Dictionary verification failed: {0}': 'Prüfung des Wörterbuchs fehlgeschlagen: {0}',
+  'Incomplete dictionary: {0}': 'Unvollständiges Wörterbuch: {0}',
+  'Missing TEI <body> in Elyot 1538 XML': 'TEI-<body> fehlt im Elyot-1538-XML',
+  'No dictionary entries found in Elyot 1538 XML':
+      'Keine Wörterbucheinträge im Elyot-1538-XML gefunden',
+  'No dictionary entries found in Perseus XML': 'Keine Wörterbucheinträge im Perseus-XML gefunden',
   "Unverified Dodson XML": "Die XML-Datei des Dodson-Wörterbuchs konnte nicht verifiziert werden.",
   "Incomplete Dodson entry: {0}": "Unvollständiger Eintrag im Dodson-Wörterbuch: {0}",
   "Incomplete Dodson lexicon": "Das Dodson-Wörterbuch ist unvollständig.",
@@ -291,8 +757,19 @@ const germanMessages = {
       'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
-  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
-      'Editionen des Latin Text Archive und kritische und diplomatische Texte von Peter Gracilis',
+  'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis, aus CESURA Textor und digilibLT sowie vorläufige OCR-Texte historischer Werke',
+  'Biblical commentaries and expositions': 'Bibelkommentare und Auslegungen',
+  'Historical English commentaries on books of the Bible':
+      'Historische englische Kommentare zu den Büchern der Bibel',
+  'Christian sermons and addresses': 'Christliche Predigten und Ansprachen',
+  'Historical sermons, homilies and addresses in English':
+      'Historische Predigten, Homilien und Ansprachen auf Englisch',
+  'Reader references follow the headings and paragraphs of each edition.':
+      'Die Stellenangaben folgen den Überschriften und Absätzen der jeweiligen Ausgabe.',
+  'Scholarly historical e-texts': 'Wissenschaftliche historische E-Texte',
+  'Latin, Middle Dutch, Middle Low German and Middle English texts, including labelled historical translations':
+      'Texte auf Latein, Mittelniederländisch, Mittelniederdeutsch und Mittelenglisch, '
+      'einschließlich gekennzeichneter historischer Übersetzungen',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
@@ -330,6 +807,8 @@ const germanMessages = {
   'unjoined line/page-break hyphen': 'Trennstrich am Zeilen- oder Seitenende, nicht zusammengefügt',
   'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Schrift ({0}) konnte nicht geladen werden: HTTP {1}',
+  'Font digest mismatch for {0} (expected {1}, got {2})':
+      'Prüfsumme der Schrift {0} stimmt nicht überein (erwartet {1}, erhalten {2})',
   'BIOSE has extra sentences in {0}': 'BIOSE enthält zusätzliche Sätze in {0}',
   'BIOSE words do not match CoNLL-U in {0}':
       'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',
@@ -369,9 +848,32 @@ const germanMessages = {
   'TEI XML, also dictionaries': 'TEI-XML, auch Wörterbücher',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI-XML (Wörterbücher: TEI Lex-0)',
   'TEI XML (diplomatic manuscript)': 'TEI-XML (diplomatische Handschrift)',
+  'TEI XML (linguistic <w> annotations)': 'TEI-XML (linguistische <w>-Annotationen)',
+  'Universal Dependencies (CoNLL-U)': 'Universal Dependencies (CoNLL-U)',
+  'Typst critical edition (PDF source)': 'Kritische Ausgabe in Typst (PDF-Quelle)',
+  'LaTeX reledmac critical edition': 'Kritische Ausgabe in LaTeX (reledmac)',
+  'Standalone interactive web edition (HTML)': 'Eigenständige interaktive Web-Ausgabe (HTML)',
   'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE-XML (HTR)',
   'Lector Markdown (OCR/HTR)': 'Lector-Markdown (OCR/HTR)',
+  'Dictionary (Dictan .fdb)': 'Wörterbuch (Dictan .fdb)',
+  'Dictionary (DictUnifier Body.data)': 'Wörterbuch (DictUnifier Body.data)',
+  'Unsupported DictUnifier Body.data header': 'Nicht unterstützter DictUnifier-Dateikopf',
+  'Incomplete DictUnifier Body.data section': 'Unvollständiger DictUnifier-Datenabschnitt',
+  'Missing dictionary block {0}': 'Wörterbuchblock {0} fehlt',
+  'Invalid dictionary block {0}': 'Ungültiger Wörterbuchblock {0}',
+  'Cannot unpack dictionary block {0}': 'Wörterbuchblock {0} lässt sich nicht entpacken',
+  'Wrong size for dictionary block {0}': 'Falsche Größe des Wörterbuchblocks {0}',
+  'Missing record size in block {0}': 'Größenangabe in Block {0} fehlt',
+  'Invalid record size in block {0}': 'Ungültige Datensatzgröße in Block {0}',
+  'Unexpected data after the last dictionary block':
+      'Unerwartete Daten nach dem letzten Wörterbuchblock',
+  'Incomplete or invalid dictionary record': 'Unvollständiger oder ungültiger Wörterbucheintrag',
+  'Expected one d:entry per dictionary record': 'Pro Wörterbucheintrag wird ein d:entry erwartet',
+  'Missing headword or definition': 'Stichwort oder Definition fehlt',
+  'Invalid or unsupported Dictan FDB dictionary':
+      'Ungültiges oder nicht unterstütztes Dictan-Wörterbuch',
+  'Unsupported SQLite integer': 'Nicht unterstützte SQLite-Ganzzahl',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
   'TUSTEP': 'TUSTEP',
@@ -494,7 +996,7 @@ const germanMessages = {
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
   'Graeco-Arabic Studies': 'Griechisch-arabische Studien',
-  '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn': '15 wissenschaftliche arabische TEI-Ausgaben: der Fihrist, Aristoteles, Proklos, Porphyrios und Ḥunayn',
+  '330 scholarly TEI editions (110 Arabic, 220 Greek): philosophy, medicine, mathematics and historical translations': '330 wissenschaftliche TEI-Ausgaben aus Philosophie, Medizin, Mathematik und historischer Übersetzungsliteratur (110 arabisch, 220 griechisch)',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
   'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of all volumes': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0), mit dem Latein aller Bände',
@@ -554,7 +1056,6 @@ const germanMessages = {
   'Political philosophy in English': 'Politische Philosophie auf Englisch',
   'Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and Engels, Paine and Wollstonecraft': 'Gemeinfreie Texte zur politischen Philosophie von Machiavelli, Hobbes, Locke, Smith, Mill, Marx und Engels, Paine und Wollstonecraft',
   'Early modern philosophy and theology': 'Philosophie und Theologie der frühen Neuzeit',
-  'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther in public-domain editions': 'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman und Luther in gemeinfreien Ausgaben',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der Kirchenväter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine, Nikolaus von Kues sowie Kirchenväter aus der Bibliothek der Kirchenväter (Ambrosius, Athanasius, Augustinus und weitere) in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
@@ -575,7 +1076,7 @@ const germanMessages = {
   'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
   'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds': 'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
   'SCTA: scholastic commentaries': 'SCTA: scholastische Kommentare',
-  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)': 'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
+  'Scholastic commentaries, questions and treatises in Latin, Spanish and German from the Scholastic Commentaries and Texts Archive (SCTA)': 'Scholastische Kommentare, Quästionen und Traktate auf Latein, Spanisch und Deutsch aus dem Scholastic Commentaries and Texts Archive (SCTA)',
 
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',
@@ -696,7 +1197,7 @@ const germanMessages = {
   'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba’s Torat HaBayit, poems of the Middle Ages and others': 'Jalkut Schimoni, Menorat HaMaor, der Maharal, Nefesch HaChajim, Meschech Chochma, Keduschat Levi, Torat HaBajit des Raschba, Gedichte des Mittelalters und andere',
   'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.': 'Dies ist die hebräische Wikisource vom Dezember 2023. Freiwillige haben die Bücher abgeschrieben, und nicht alle Seiten sind Korrektur gelesen. Einige Verweise, etwa auf Seiten des Talmuds, fehlen in unserer Quelle.',
   'Persian books from Wikisource': 'Persische Bücher aus Wikisource',
-  'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi': 'Zinat al-Madschales, eine Sammlung von Erzählungen und Geschichte von 1595, und zwei Werke über die Kalifen und die Schia von Schah Waliullah und Schah ʿAbd al-ʿAziz aus Delhi',
+  'ʿAttar’s Tadhkirat al-Awliyaʾ, Nasrallah Monshi’s Kalila wa Dimna, Tafsir-e Qurʾan-e Pak, Narshakhi’s Tarikh-e Bokhara, Zinat al-Majales, Shah Waliallah, Shah ʿAbd al-ʿAziz, Shaykh Ahmad al-Ahsaʾi, Nasafi and classical histories': 'ʿAttars Tadhkirat al-Awliyaʾ, Nasrallah Monschis Kalila wa Dimna, Tafsir-e Qurʾan-e Pak, Narschachis Tarikh-e Bokhara, Zinat al-Madschales, Schah Waliullah, Schah ʿAbd al-ʿAziz, Scheich Ahmad al-Ahsaʾi, Nasafi und klassische Geschichtswerke',
   'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Dies ist die persische Wikisource vom Dezember 2023. Freiwillige haben die Bücher eingestellt, ohne die gedruckte Ausgabe zu nennen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften kennzeichnet ein Programm.',
   'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.': 'Die beiden Werke aus Delhi sind Streitschriften sunnitischer Gelehrter des 18. Jahrhunderts gegen die Schia.',
   'Modern Greek works from Wikisource': 'Neugriechische Werke aus Wikisource',
@@ -780,6 +1281,45 @@ const germanMessages = {
       'in der Modellantwort wurde kein gültiges JSON-Objekt gefunden',
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
+  '{0} is not a valid gzip archive.': '{0} ist kein gültiges gzip-Archiv.',
+  'Unsafe stand-off alignment pair key "{0}"':
+      'Unsicherer Paarschlüssel für externe Ausrichtung „{0}“',
+  'Stand-off alignment input is empty.': 'Die Eingabe für die externe Ausrichtung ist leer.',
+  'Invalid stand-off alignment payload: expected JSON or gzipped .align.json.gz bytes.':
+      'Ungültige externe Ausrichtungsdaten: JSON oder komprimierte .align.json.gz-Daten erwartet.',
+  'Stand-off alignment JSON must be an object.':
+      'Das JSON einer externen Ausrichtung muss ein Objekt sein.',
+  'Stand-off alignment provenance must name two distinct valid edition IDs (got "{0}" and "{1}").': 'Die Herkunftsdaten der externen Ausrichtung müssen zwei verschiedene gültige Ausgaben-IDs nennen (erhalten: „{0}“ und „{1}“).',
+  'Stand-off catalog revision must be an immutable 40-character hex commit SHA (got "{0}").': 'Die Katalogrevision der externen Ausrichtung muss ein unveränderlicher 40-stelliger Hex-Commit-SHA sein (erhalten: „{0}“).',
+  'Remote stand-off alignment entry is missing "id".':
+      'Dem Katalogeintrag der externen Ausrichtung fehlt „id“.',
+  'Remote stand-off alignment "{0}" has invalid edition pair ("{1}", "{2}").':
+      'Die externe Ausrichtung „{0}“ hat ein ungültiges Ausgabenpaar („{1}“, „{2}“).',
+  'Remote stand-off alignment "{0}" has unsafe path "{1}".':
+      'Die externe Ausrichtung „{0}“ hat einen unsicheren Pfad „{1}“.',
+  'Remote stand-off alignment "{0}" has invalid sha256 "{1}".':
+      'Die externe Ausrichtung „{0}“ hat eine ungültige SHA-256-Prüfsumme „{1}“.',
+  'Remote stand-off alignment "{0}" has invalid byte size {1}.':
+      'Die externe Ausrichtung „{0}“ hat eine ungültige Dateigröße ({1} Bytes).',
+  'Unsupported stand-off alignment index schemaVersion: {0}':
+      'Nicht unterstützte schemaVersion im Index externer Ausrichtungen: {0}',
+  'Stand-off alignment index is missing "alignments" list.':
+      'Dem Index externer Ausrichtungen fehlt die Liste „alignments“.',
+  'Each entry in "alignments" must be a JSON object.':
+      'Jeder Eintrag in „alignments“ muss ein JSON-Objekt sein.',
+  'Failed to download stand-off alignment index ({0}): HTTP {1}.':
+      'Der Index externer Ausrichtungen ({0}) konnte nicht geladen werden: HTTP {1}.',
+  'Stand-off alignment index must be a JSON object.':
+      'Der Index externer Ausrichtungen muss ein JSON-Objekt sein.',
+  'Failed to download stand-off alignment "{0}" ({1}): HTTP {2}.':
+      'Die externe Ausrichtung „{0}“ ({1}) konnte nicht geladen werden: HTTP {2}.',
+  'Byte-length mismatch for stand-off alignment "{0}": expected {1} bytes, got {2}.': 'Dateigröße der externen Ausrichtung „{0}“ stimmt nicht überein: erwartet {1} Bytes, erhalten {2}.',
+  'SHA-256 mismatch for stand-off alignment "{0}": expected {1}, got {2}.': 'SHA-256-Prüfsumme der externen Ausrichtung „{0}“ stimmt nicht überein: erwartet {1}, erhalten {2}.',
+  'Stand-off alignment "{0}" provenance pair ({1} <-> {2}) does not match catalog entry ({3} <-> {4}).': 'Das Herkunftspaar der externen Ausrichtung „{0}“ ({1} <-> {2}) stimmt nicht mit dem Katalogeintrag ({3} <-> {4}) überein.',
+  'This library does not support persistent stand-off alignments.':
+      'Diese Bibliothek unterstützt keine dauerhaft gespeicherten externen Ausrichtungen.',
+  'Cannot download published stand-off alignments in offline mode.':
+      'Veröffentlichte externe Ausrichtungen können im Offline-Modus nicht heruntergeladen werden.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
   "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
   "Too many pages": "Zu viele Seiten",
@@ -896,6 +1436,7 @@ const germanMessages = {
   'Bad state: The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
   'The model is not on this device': 'Das Modell ist nicht auf diesem Gerät',
   'The model file is incomplete': 'Die Datei des Modells ist unvollständig',
+  'External NLP backend "{0}" timed out': 'Zeitüberschreitung beim externen NLP-Backend „{0}“',
 
   // Files that cannot be read
   'No readable TEI text or sourceDoc lines':
@@ -1024,6 +1565,8 @@ const germanMessages = {
   'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
   'Individually licensed multilingual editions and source section views (Tier A).':
       'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten nach Quellenabschnitten (Stufe A).',
+  'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection':
+      'Gemeinfrei, CC BY, CC BY-SA oder CC BY-NC-SA je nach Auswahl',
   'Public domain, CC0 or CC BY by edition': 'Gemeinfrei, CC0 oder CC BY je nach Ausgabe',
   'Vetera Novis · multilingual editions (restricted open)':
       'Vetera Novis · mehrsprachige Ausgaben (eingeschränkt offen)',
@@ -1043,6 +1586,44 @@ const germanMessages = {
       'Hebräische E-Texte mit nichtkommerziellen oder Share-Alike-Lizenzen',
   'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
   'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
+  'Text-Fabric corpus (.tf directory or ZIP)': 'Text-Fabric-Korpus (.tf-Ordner oder ZIP)',
+  'Witness OCR job result': 'OCR-Ergebnis für einen Textzeugen',
+  'Text-Fabric corpus (.tf ZIP archive)': 'Text-Fabric-Korpus (.tf-ZIP-Archiv)',
+  'Empty .tf file "{0}"': 'Leere .tf-Datei „{0}“',
+  'Expected @node, @edge or @config in "{0}", found "{1}"':
+      '@node, @edge oder @config in „{0}“ erwartet, „{1}“ gefunden',
+  'Text-Fabric corpus requires otype.tf (@node)':
+      'Ein Text-Fabric-Korpus benötigt otype.tf (@node)',
+  'Text-Fabric corpus requires oslots.tf (@edge)':
+      'Ein Text-Fabric-Korpus benötigt oslots.tf (@edge)',
+  'otype.tf does not define node 1 (slotType)': 'otype.tf definiert Knoten 1 (slotType) nicht',
+  'Text-Fabric corpus has zero slots': 'Das Text-Fabric-Korpus enthält keine Slots',
+  'LLM response did not contain a JSON object':
+      'Die Antwort des Sprachmodells enthielt kein JSON-Objekt',
+  'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
+  'Expected JSON array': 'JSON-Liste erwartet',
+  'Unsafe sidecar filename "{0}"': 'Unsicherer Sidecar-Dateiname „{0}“',
+  'Unsafe study job id "{0}"': 'Unsichere Studienauftragskennung „{0}“',
+  'Corrupt study job checkpoint for "{0}"': 'Beschädigter Prüfpunkt für Studienauftrag „{0}“',
+  'Invalid job_id "{0}"': 'Ungültige Auftragskennung „{0}“',
+  'Invalid study job id "{0}"': 'Ungültige Studienauftragskennung „{0}“',
+  'Provide --recipe or an existing --job_id':
+      'Bitte --recipe oder eine vorhandene --job_id angeben',
+  'Stale': 'Veraltet',
+  'Commentary map input is empty.': 'Die Kommentarkarte enthält keine Daten.',
+  'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Ungültige Kommentarkarte: Erwartet werden JSON- oder gzip-komprimierte .commentary-map.json.gz-Daten.',
+  'Unsafe commentary map id "{0}"': 'Unsichere Kommentarkarten-Kennung „{0}“',
+  'Voice pack file missing: {0}': 'Datei im Sprachpaket fehlt: {0}',
+  'SHA-256 mismatch for {0}': 'Die SHA-256-Prüfsumme für {0} stimmt nicht überein.',
+  'Duplicate tensor or invalid shape for {0}':
+      'Doppelter Tensor oder ungültige Dimensionen für {0}',
+  'Expected 120 vocabulary entries': 'Das Vokabular muss 120 Einträge enthalten.',
+  'Invalid vocabulary index': 'Ungültiger Index im Vokabular',
+  'Invalid vocabulary character': 'Ungültiges Zeichen im Vokabular',
+  'Invalid row width for {0}': 'Ungültige Zeilenbreite für {0}',
+  'Unsupported NPY version for {0}': 'Nicht unterstützte NPY-Version für {0}',
+  'Unsupported NPY layout for {0}': 'Nicht unterstützte NPY-Datenanordnung für {0}',
+  'Incorrect tensor size for {0}': 'Falsche Tensorgröße für {0}',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
@@ -1099,6 +1680,10 @@ const germanGrammar = {
   'verb': 'Verb',
   'adverb': 'Adverb',
   'conjunction': 'Konjunktion',
+  'subordinating conjunction': 'unterordnende Konjunktion',
+  'restrictive particle': 'Restriktivpartikel',
+  'interrogative particle': 'Fragepartikel',
+  'negative particle': 'Negationspartikel',
   'conditional particle': 'Konditionalpartikel',
   'particle': 'Partikel',
   'preposition': 'Präposition',
@@ -1110,6 +1695,7 @@ const germanGrammar = {
   'noun, indeclinable': 'Substantiv, undeklinierbar',
   'numeral, indeclinable': 'Zahlwort, undeklinierbar',
   'noun': 'Substantiv',
+  'letter': 'Buchstabe',
   'proper noun': 'Eigenname',
   'proper name': 'Eigenname',
   'adjective': 'Adjektiv',
@@ -1150,6 +1736,22 @@ const germanGrammar = {
   'superlative': 'Superlativ',
   'absolute superlative': 'Elativ',
   'contracted with καί': 'mit καί verschmolzen',
+  'Aeolic': 'äolisch',
+  'Doric': 'dorisch',
+  'Homeric': 'homerisch',
+  'Ionic': 'ionisch',
+  'epic': 'episch',
+  'poetic': 'poetisch',
+  'prose': 'Prosa',
+  'alphabetic Greek': 'alphabetisches Griechisch',
+  'indeclinable': 'undeklinierbar',
+  'possessor': 'Possessor',
+  'abbreviation': 'Abkürzung',
+  'verbal noun': 'Verbalsubstantiv',
+  'personal pronoun (object)': 'Personalpronomen (Objekt)',
+  'personal pronoun (subject)': 'Personalpronomen (Subjekt)',
+  'verb, imperative': 'Verb, Imperativ',
+  'pronominal suffix': 'Pronominalsuffix',
   'Attic form': 'attische Form',
   'with particle': 'mit Partikel',
   'with suffix': 'mit Suffix',

@@ -17,13 +17,14 @@ import '../data/notices.dart';
 import '../data/scan_proof.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/folio_scan.dart';
 import '../parts/ocr_exports.dart';
 import '../parts/offers.dart' show getEntry;
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart';
+import 'batch_ocr_page.dart' deferred as batch_ocr_page;
 import 'contribute_page.dart';
 
 part 'proofread_editions.dart';
@@ -363,6 +364,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     if (_selected case final span?) {
       if (_localImages[span.page] case final bytes?) return bytes;
       if (_proof!.localId != null) return shelf.scans.read(_proof!, span.page);
+      if (shelf.offlineOnly) return null;
       final response = await client.get(_proof!.image(span.page));
       return response.statusCode == 200 ? response.bodyBytes : null;
     }
@@ -372,6 +374,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
           .firstOrNull;
       if (page == null) return null;
       if (_localImages[page.folio] case final bytes?) return bytes;
+      if (shelf.offlineOnly) return null;
       if (page.imageUrl case final uri?) {
         final proxy = shelf.iiifProxyEndpoint.trim();
         final target = proxy.isNotEmpty
@@ -442,6 +445,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
               ),
         kind: NoticeKind.warning,
       );
+      return;
+    }
+    if (shelf.offlineOnly && chosen != OcrBackendChoice.crispEmbed) {
+      shelf.notices.say(tr('Offline-only mode is enabled'), kind: NoticeKind.warning);
       return;
     }
     final service = shelf.service;
@@ -574,96 +581,9 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!mounted || _dirty) return;
     }
     final shelf = ShelfScope.of(context);
-    // The fields are still there while the dialog closes, so they keep their own text.
-    var find = '', replaceWith = '', protectedTerms = '';
-    var wholeWord = false;
-    var caseSensitive = true;
-    var includeProofread = false;
-
-    BulkCorrectionPreview computePreview() => previewBulkCorrection(
-      _pack,
-      find: find,
-      replace: replaceWith,
-      wholeWord: wholeWord,
-      caseSensitive: caseSensitive,
-      includeProofread: includeProofread,
-      protectedTerms: protectedTerms.split(','),
-    );
-
     final confirmed = await showDialog<BulkCorrectionPreview>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final preview = computePreview();
-          return AlertDialog(
-            title: Text(tr('Bulk find & replace')),
-            content: SizedBox(
-              width: 440,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextField(
-                      decoration: InputDecoration(labelText: tr('Find')),
-                      onChanged: (v) => setDialogState(() => find = v),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      decoration: InputDecoration(labelText: tr('Replace with')),
-                      onChanged: (v) => setDialogState(() => replaceWith = v),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: tr('Protected terms (comma-separated)'),
-                      ),
-                      onChanged: (v) => setDialogState(() => protectedTerms = v),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: wholeWord,
-                      title: Text(tr('Whole words only')),
-                      onChanged: (v) => setDialogState(() => wholeWord = v ?? false),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: caseSensitive,
-                      title: Text(tr('Case sensitive')),
-                      onChanged: (v) => setDialogState(() => caseSensitive = v ?? true),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: includeProofread,
-                      title: Text(tr('Include already proofread passages')),
-                      onChanged: (v) => setDialogState(() => includeProofread = v ?? false),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
-                        preview.matchCount,
-                        preview.skippedProofread,
-                        preview.skippedProtected,
-                      ]),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-              FilledButton(
-                onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
-                child: Text(tr('Apply ({0})', [preview.matchCount])),
-              ),
-            ],
-          );
-        },
-      ),
+      builder: (_) => _BulkReplaceDialog(pack: _pack),
     );
     if (confirmed == null || !mounted) return;
 
@@ -692,8 +612,40 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   (Pack, OcrConfusions)? _vocabulary;
+  (Pack, int, List<ProofreadRevision>, String)? _passageCache;
+  (Pack, int, String, List<DiffSegment>)? _diffCache;
+  (Pack, int, String, List<({String from, String to})>)? _suggestionsCache;
 
   static final _ocrWordRe = RegExp(r'[\p{L}\p{M}]{3,}', unicode: true);
+
+  ({List<ProofreadRevision> history, String rawOcr}) _passageMeta() {
+    if (_passageCache case (final pack, final passage, final history, final rawOcr)
+        when identical(pack, _pack) && passage == _passage) {
+      return (history: history, rawOcr: rawOcr);
+    }
+    final state = _pack.passageCount > 0
+        ? proofreadStateOf(_pack, _passage)
+        : const ProofreadState(status: ProofreadStatus.unproofread);
+    final history = _pack.passageCount == 0
+        ? const <ProofreadRevision>[]
+        : proofreadHistoryOf(_pack, _passage);
+    final rawOcr =
+        state.rawOcr ?? (_pack.passageCount > 0 ? _pack.passageText(_passage).trim() : '');
+    _passageCache = (_pack, _passage, history, rawOcr);
+    return (history: history, rawOcr: rawOcr);
+  }
+
+  List<DiffSegment> _diffFor(String rawOcr) {
+    final text = _editor.text;
+    if (_diffCache case (final pack, final passage, final cachedText, final diff)
+        when identical(pack, _pack) && passage == _passage && cachedText == text) {
+      return diff;
+    }
+    final trimmed = text.trim();
+    final diff = rawOcr != trimmed ? proofreadDiff(rawOcr, trimmed) : const <DiffSegment>[];
+    _diffCache = (_pack, _passage, text, diff);
+    return diff;
+  }
 
   /// Collects a lightweight offline reference vocabulary from the pack's
   /// already-proofread passages and recurring forms (≥ 2 occurrences) so
@@ -707,41 +659,94 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Set<String> _collectVocabulary() {
-    final counts = <String, int>{};
-    final trusted = <String>{};
-    final lemma = _pack.layer('lemma');
     final textLayer = _pack.layer('text');
-    if (textLayer == null) return const {};
-    for (var p = 0; p < _pack.passageCount; p++) {
+    if (textLayer == null || _pack.passageCount == 0) return const {};
+    final lemma = _pack.layer('lemma');
+    final vocab = <String>{};
+
+    // Passages with a `proofread` annotation are the only ones whose status can
+    // be `proofread` or `validated`.
+    final proofPassages = <int>{};
+    if (_pack.tokenCount > 0) {
+      for (final a in _pack.annotations) {
+        if (a.type != 'proofread') continue;
+        final from = _pack.passageOf(a.start < _pack.tokenCount ? a.start : _pack.tokenCount - 1);
+        final to = a.end > a.start ? _pack.passageOf(a.end - 1) : from;
+        for (var p = from; p <= to; p++) {
+          proofPassages.add(p);
+        }
+        if (a.end == a.start && from > 0 && a.start == _pack.start(from)) {
+          proofPassages.add(from - 1);
+        }
+      }
+    }
+
+    if (textLayer.indexed) {
+      final seenOnce = <String>{};
+      for (var id = 0; id < textLayer.terms.length; id++) {
+        final w = textLayer.terms[id].trim();
+        if (w.length < 3 || w.contains('ſ')) continue;
+        final c = textLayer.count(id);
+        if (c >= 2 || (c == 1 && !seenOnce.add(w))) {
+          vocab.add(w);
+        } else if (c == 1 && lemma != null) {
+          final pos = textLayer.firstPositions(id, 1);
+          if (pos.isNotEmpty && lemma.value(pos.first).trim().isNotEmpty) vocab.add(w);
+        }
+      }
+      for (final p in proofPassages) {
+        final st = proofreadStateOf(_pack, p).status;
+        if (st != ProofreadStatus.proofread && st != ProofreadStatus.validated) continue;
+        for (var t = _pack.start(p); t < _pack.end(p); t++) {
+          final w = textLayer.value(t).trim();
+          if (w.length >= 3 && !w.contains('ſ')) vocab.add(w);
+        }
+      }
+      return vocab;
+    }
+
+    final counts = <String, int>{};
+    final verifiedProof = <int>{};
+    for (final p in proofPassages) {
       final st = proofreadStateOf(_pack, p).status;
-      final isProof = st == ProofreadStatus.proofread || st == ProofreadStatus.validated;
+      if (st == ProofreadStatus.proofread || st == ProofreadStatus.validated) {
+        verifiedProof.add(p);
+      }
+    }
+    for (var p = 0; p < _pack.passageCount; p++) {
+      final isProof = verifiedProof.contains(p);
       final from = _pack.start(p), to = _pack.end(p);
       for (var t = from; t < to; t++) {
         final w = textLayer.value(t).trim();
         if (w.length < 3 || w.contains('ſ')) continue;
         counts[w] = (counts[w] ?? 0) + 1;
-        if (isProof || (lemma?.value(t).trim().isNotEmpty ?? false)) trusted.add(w);
+        if (isProof || (lemma?.value(t).trim().isNotEmpty ?? false)) vocab.add(w);
       }
     }
-    return {
-      ...trusted,
-      for (final MapEntry(:key, :value) in counts.entries)
-        if (value >= 2) key,
-    };
+    for (final MapEntry(:key, :value) in counts.entries) {
+      if (value >= 2) vocab.add(key);
+    }
+    return vocab;
   }
 
   /// Finds up to 5 high-signal confusion-pair OCR correction suggestions for
   /// tokens currently in the editor.
   List<({String from, String to})> _liveSuggestions() {
+    final text = _editor.text;
+    if (_suggestionsCache case (final pack, final passage, final cachedText, final cached)
+        when identical(pack, _pack) && passage == _passage && cachedText == text) {
+      return cached;
+    }
     final vocabulary = _packVocabulary();
     final seen = <String>{};
     final out = <({String from, String to})>[];
-    for (final m in _ocrWordRe.allMatches(_editor.text)) {
+    for (final m in _ocrWordRe.allMatches(text)) {
       final word = m[0]!;
       if (!seen.add(word)) continue;
       if (vocabulary.of(word) case final to?) out.add((from: word, to: to));
       if (out.length >= 5) break;
     }
+    _suggestionsCache = (_pack, _passage, text, out);
     return out;
   }
 
@@ -807,20 +812,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
 
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final summary = _summary;
-    final history = _pack.passageCount == 0
-        ? <ProofreadRevision>[]
-        : proofreadHistoryOf(_pack, _passage);
+    final (:history, :rawOcr) = _passageMeta();
     final proof = _proof;
     final selected = _selected;
     final source = selected == null ? null : proof?.page(selected.page);
-    final state = _pack.passageCount > 0
-        ? proofreadStateOf(_pack, _passage)
-        : const ProofreadState(status: ProofreadStatus.unproofread);
-    final rawOcr =
-        state.rawOcr ?? (_pack.passageCount > 0 ? _pack.passageText(_passage).trim() : '');
-    final diff = rawOcr != _editor.text.trim()
-        ? proofreadDiff(rawOcr, _editor.text.trim())
-        : const <DiffSegment>[];
+    final diff = _diffFor(rawOcr);
 
     final evidence = _pack
         .annotationsOf(_passage)
@@ -1095,9 +1091,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   leadingIcon: const Icon(Icons.document_scanner_outlined, size: 18),
                   onPressed: _runningOcr || _saving
                       ? null
-                      : () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => BatchOcrPage(
+                      : () => unawaited(
+                          pushDeferredPage<void>(
+                            context,
+                            load: batch_ocr_page.loadLibrary,
+                            builder: (_) => batch_ocr_page.BatchOcrPage(
                               language: _pack.info.language,
                               httpClient: widget.httpClient,
                             ),
@@ -1448,4 +1446,239 @@ class _ProofreadPageState extends State<ProofreadPage> {
       ),
     );
   }
+}
+
+class _BulkReplaceDialog extends StatefulWidget {
+  const _BulkReplaceDialog({required this.pack});
+
+  final Pack pack;
+
+  @override
+  State<_BulkReplaceDialog> createState() => _BulkReplaceDialogState();
+}
+
+class _BulkReplaceDialogState extends State<_BulkReplaceDialog> {
+  // The fields are still there while the dialog closes, so they keep their own text.
+  String _find = '', _replaceWith = '', _protectedTerms = '';
+  bool _wholeWord = false, _caseSensitive = true, _includeProofread = false;
+  Timer? _debounce;
+
+  (String, bool, bool)? _candidateKey;
+  RegExp? _candidatePattern;
+  List<({int passage, String text, bool proofread})> _candidates = const [];
+  BulkCorrectionPreview _preview = const BulkCorrectionPreview(
+    find: '',
+    replace: '',
+    matches: [],
+    skippedProofread: 0,
+    skippedProtected: 0,
+  );
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _recomputePreview() {
+    if (_find.isEmpty) {
+      _preview = BulkCorrectionPreview(
+        find: '',
+        replace: _replaceWith,
+        matches: const [],
+        skippedProofread: 0,
+        skippedProtected: 0,
+      );
+      return;
+    }
+    final key = (_find, _wholeWord, _caseSensitive);
+    if (_candidateKey != key) {
+      final escaped = RegExp.escape(_find);
+      final pattern = RegExp(
+        _wholeWord ? '(?<![\\p{L}\\p{M}\\p{N}_])$escaped(?![\\p{L}\\p{M}\\p{N}_])' : escaped,
+        caseSensitive: _caseSensitive,
+        unicode: true,
+      );
+      final found = <({int passage, String text, bool proofread})>[];
+      for (var p = 0; p < widget.pack.passageCount; p++) {
+        final text = widget.pack.passageText(p).trim();
+        if (!pattern.hasMatch(text)) continue;
+        final status = proofreadStateOf(widget.pack, p).status;
+        found.add((
+          passage: p,
+          text: text,
+          proofread: status == ProofreadStatus.proofread || status == ProofreadStatus.validated,
+        ));
+      }
+      _candidateKey = key;
+      _candidatePattern = pattern;
+      _candidates = found;
+    }
+
+    final pattern = _candidatePattern!;
+    final protected = [
+      for (final term in _protectedTerms.split(','))
+        if (term.trim().isNotEmpty)
+          RegExp(
+            '(?<![\\p{L}\\p{M}\\p{N}_])${RegExp.escape(term.trim())}(?![\\p{L}\\p{M}\\p{N}_])',
+            caseSensitive: _caseSensitive,
+            unicode: true,
+          ),
+    ];
+    final matches = <BulkCorrectionMatch>[];
+    var skippedProofread = 0;
+    var skippedProtected = 0;
+
+    for (final c in _candidates) {
+      if (!_includeProofread && c.proofread) {
+        skippedProofread++;
+        continue;
+      }
+      final protectedSpans = <(int, int)>[
+        for (final re in protected)
+          for (final m in re.allMatches(c.text)) (m.start, m.end),
+      ];
+      final buf = StringBuffer();
+      var cursor = 0;
+      var passageChanged = false;
+      for (final m in pattern.allMatches(c.text)) {
+        final hitsProtected = protectedSpans.any((s) => m.start < s.$2 && m.end > s.$1);
+        if (hitsProtected) {
+          skippedProtected++;
+          continue;
+        }
+        buf
+          ..write(c.text.substring(cursor, m.start))
+          ..write(_replaceWith);
+        cursor = m.end;
+        passageChanged = true;
+      }
+      if (!passageChanged) continue;
+      buf.write(c.text.substring(cursor));
+      final after = buf.toString();
+      if (after.trim() == c.text) continue;
+      matches.add(
+        BulkCorrectionMatch(
+          passage: c.passage,
+          ref: widget.pack.refs[c.passage],
+          before: c.text,
+          after: after,
+        ),
+      );
+    }
+    _preview = BulkCorrectionPreview(
+      find: _find,
+      replace: _replaceWith,
+      matches: matches,
+      skippedProofread: skippedProofread,
+      skippedProtected: skippedProtected,
+    );
+  }
+
+  void _schedulePreview({bool immediate = false}) {
+    _debounce?.cancel();
+    _debounce = null;
+    if (immediate || _find.isEmpty || widget.pack.passageCount <= 250) {
+      setState(_recomputePreview);
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 200), () {
+      _debounce = null;
+      if (mounted) setState(_recomputePreview);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(tr('Bulk find & replace')),
+    content: SizedBox(
+      width: 440,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              decoration: InputDecoration(labelText: tr('Find')),
+              onChanged: (v) {
+                _find = v;
+                _schedulePreview();
+              },
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              decoration: InputDecoration(labelText: tr('Replace with')),
+              onChanged: (v) {
+                _replaceWith = v;
+                _schedulePreview();
+              },
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              decoration: InputDecoration(labelText: tr('Protected terms (comma-separated)')),
+              onChanged: (v) {
+                _protectedTerms = v;
+                _schedulePreview();
+              },
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _wholeWord,
+              title: Text(tr('Whole words only')),
+              onChanged: (v) {
+                _wholeWord = v ?? false;
+                _schedulePreview(immediate: true);
+              },
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _caseSensitive,
+              title: Text(tr('Case sensitive')),
+              onChanged: (v) {
+                _caseSensitive = v ?? true;
+                _schedulePreview(immediate: true);
+              },
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _includeProofread,
+              title: Text(tr('Include already proofread passages')),
+              onChanged: (v) {
+                _includeProofread = v ?? false;
+                _schedulePreview(immediate: true);
+              },
+            ),
+            const SizedBox(height: 6),
+            Text(
+              tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
+                _preview.matchCount,
+                _preview.skippedProofread,
+                _preview.skippedProtected,
+              ]),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(
+        onPressed: _preview.matchCount == 0
+            ? null
+            : () {
+                if (_debounce != null) {
+                  _debounce!.cancel();
+                  _debounce = null;
+                  _recomputePreview();
+                }
+                if (_preview.matchCount > 0) Navigator.pop(context, _preview);
+              },
+        child: Text(tr('Apply ({0})', [_preview.matchCount])),
+      ),
+    ],
+  );
 }

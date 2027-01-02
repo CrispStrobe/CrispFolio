@@ -1,0 +1,92 @@
+name: STUDY-13 independent historical reuse
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study13_epic_retrieval*'
+      - 'tool/test_study13_epic_retrieval.py'
+      - 'tool/study18_anchor_ablation.*'
+      - 'tool/study19_blind_review.py'
+      - 'tool/test_study19_blind_review.py'
+      - 'docs/research/study19-adjudication.md'
+      - 'packages/folio_core/lib/src/reuse_eval.dart'
+      - 'packages/folio_core/lib/src/text_reuse.dart'
+      - '.github/workflows/study13-epic-retrieval.yml'
+permissions:
+  contents: read
+jobs:
+  epic-retrieval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Install pinned external engine and Parquet reader
+        run: python -m pip install 'pyarrow==20.0.0' 'passim @ git+https://github.com/dasmiq/passim.git@878ccb3c396e814cf5110d1575ab823c21fa74c9'
+      - name: Resolve Dart packages
+        run: dart pub get
+      - name: Freeze independent benchmark and query selection
+        run: python tool/study13_epic_retrieval.py prepare study13-epic-output
+      - name: Run a separate positive execution control with identical parameters
+        env:
+          SPARK_SUBMIT_ARGS: '--master local[2] --driver-memory 3g --conf spark.ui.enabled=false'
+          SPARK_LOCAL_IP: '127.0.0.1'
+        run: |
+          seriatim --output-format json --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 6 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/control.jsonl study13-epic-output/control-passim
+      - name: Require all synthetic controls before evaluating historical queries
+        run: python tool/study13_epic_retrieval.py control study13-epic-output
+      - name: Rank candidate verses with CrispFolio
+        run: dart run tool/study13_epic_retrieval.dart study13-epic-output
+      - name: Run actual Passim character alignments
+        env:
+          SPARK_SUBMIT_ARGS: '--master local[2] --driver-memory 3g --conf spark.ui.enabled=false'
+          SPARK_LOCAL_IP: '127.0.0.1'
+        run: |
+          seriatim --output-format json --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 6 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/input.jsonl study13-epic-output/passim
+      - name: Inspect synthetic control outputs (never archive historical source texts)
+        if: ${{ !cancelled() }}
+        run: |
+          find study13-epic-output/control-passim -type f -path '*/align.json/*' -printf '%p %s bytes\n' || true
+          find study13-epic-output/passim -type f -path '*/align.json/*' -printf '%f %s bytes\n' || true
+      - name: Evaluate known-positive retrieval at equal review budget
+        run: python tool/study13_epic_retrieval.py compare study13-epic-output
+      - name: Fixed anchor-policy ablations at the identical review budget
+        run: |
+          dart run tool/study18_anchor_ablation.dart study13-epic-output
+          python tool/study18_anchor_ablation.py study13-epic-output
+      - name: Prepare blinded human review packet (no synthetic labels)
+        run: |
+          PYTHONPATH=tool python -m unittest discover -s tool -p 'test_study19_blind_review.py'
+          python tool/study19_blind_review.py prepare study13-epic-output/anchor-receipt.json study19-review
+      - name: Archive only the blinded reference-ID panel and blank template
+        uses: actions/upload-artifact@v4
+        with:
+          name: study19-blind-review-panel
+          path: |
+            study19-review/blind-panel.json
+            study19-review/reviewer-template.json
+      - name: Archive benchmark receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study13-epic-retrieval
+          path: |
+            study13-epic-output/receipt.json
+            study13-epic-output/anchor-receipt.json
+            study13-epic-output/folio.json
+            study13-epic-output/control-receipt.json
+            study13-epic-output/control.jsonl
+            study13-epic-output/control-passim/align.json/part-*
+          if-no-files-found: warn

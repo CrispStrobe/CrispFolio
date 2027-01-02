@@ -33,6 +33,18 @@ void main() {
     expect(c.entry(w).info().licence.storeSafe, isFalse);
   });
 
+  test('Bywater and Rackham begin the exchange lemma in the next column', () {
+    final same = links(michael, '1.p26').first;
+    expect((same.printed, same.line, same.ref), ('1131a9', '1131a10', '1131a'));
+    final across = links(michael, '1.p69');
+    expect(across.map((x) => x.id), [greek, english]);
+    for (final l in across) {
+      expect((l.printed, l.line, l.ref), ('1133a33', '1133b1', '1133b'));
+      expect(links(l.id, '1133a').any((x) => x.ref == '1.p69'), isFalse);
+      expect(links(l.id, '1133b').where((x) => x.ref == '1.p69'), hasLength(1));
+    }
+  });
+
   test('all 13 VN ranges keep their own starts, including two spanning lines', () {
     final vn = veteraCommentariesAt(greek, '1129a', '1130b');
     expect(vn, hasLength(13));

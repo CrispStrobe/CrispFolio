@@ -1,4 +1,7 @@
-import 'package:flutter/rendering.dart' show RenderWrap, WrapParentData;
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/rendering.dart' show RenderWrap, SemanticsBinding, WrapParentData;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +22,10 @@ class InterlinearText extends StatefulWidget {
     this.translation,
     this.originals,
     this.transliteration = true,
+    this.lemmas = false,
+    this.morphology = false,
+    this.syntax = false,
+    this.estimated = false,
     this.glosses = true,
     this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
@@ -53,7 +60,7 @@ class InterlinearText extends StatefulWidget {
   /// interlinear text.
   final OriginalWords? originals;
   final double size;
-  final bool transliteration, glosses;
+  final bool transliteration, glosses, lemmas, morphology, syntax, estimated;
 
   /// Whether words stand with the points or accents that a program added.
   final ScoreLimits scoreLimits;
@@ -82,25 +89,73 @@ class InterlinearText extends StatefulWidget {
 
   @override
   State<InterlinearText> createState() => _InterlinearTextState();
+
+  /// Returns global screen rectangles of painted interlinear lines equal to
+  /// [text] under [root], for widget tests inspecting the canvas-painted grid.
+  static List<Rect> lineRectsOf(Element root, String text) {
+    final out = <Rect>[];
+    void visit(Element e) {
+      final ro = e.renderObject;
+      if (ro is _RenderInterlinearGrid && ro.attached && ro.hasSize) {
+        ro.collectLineRects(text, out);
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    visit(root);
+    return out;
+  }
 }
 
 typedef _CachedUnit = ({
   String sourceWord,
   String? latin,
+  String? lemma,
+  String? form,
+  String? syntax,
   String? gloss,
   String rendered,
   String sounds,
   bool doubtfulMarks,
 });
 
+typedef _UnitEntry = ({List<InterlinearUnit> units, List<_CachedUnit> strings});
+
+// A long-lived source must not retain entire translations after a switch.
+final _translationKeys = Expando<Object>();
+
+/// Persistent per-pack cache of precomputed interlinear unit strings so
+/// scrolling back through previously visited verses avoids recomputing
+/// transliterations, glosses, and translation text.
+final _interlinearUnitCaches = Expando<Map<Object, _UnitEntry>>();
+const _interlinearUnitCacheMax = 512;
+
 class _InterlinearTextState extends State<InterlinearText> {
   static const _unitPadding = EdgeInsets.symmetric(horizontal: 5, vertical: 2);
   static const _highlightRadius = BorderRadius.all(Radius.circular(6));
+
+  @override
+  void initState() {
+    super.initState();
+    SemanticsBinding.instance.addSemanticsEnabledListener(_semanticsChanged);
+  }
+
+  // Web accessibility can be enabled after the first canvas frame. Rebuild
+  // mounted rows so each word immediately exposes its own tap action.
+  void _semanticsChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    SemanticsBinding.instance.removeSemanticsEnabledListener(_semanticsChanged);
+    super.dispose();
+  }
 
   Pack? _cachedPack;
   List<InterlinearUnit>? _cachedUnitsInput;
   Pack? _cachedTranslation;
   OriginalWords? _cachedOriginals;
+  (bool, bool, bool, bool, String)? _grammar;
   bool _cachedTransliteration = false,
       _cachedGlosses = false,
       _cachedPoints = false,
@@ -112,7 +167,14 @@ class _InterlinearTextState extends State<InterlinearText> {
     if (identical(a, b)) return true;
     if (a == null || a.length != b.length) return false;
     for (var i = 0; i < a.length; i++) {
-      if (a[i].from != b[i].from || a[i].to != b[i].to || a[i].sure != b[i].sure) return false;
+      final left = a[i], right = b[i];
+      if (left.from != right.from ||
+          left.to != right.to ||
+          left.sure != right.sure ||
+          !listEquals(left.words, right.words) ||
+          !listEquals(left.again, right.again)) {
+        return false;
+      }
     }
     return true;
   }
@@ -122,7 +184,15 @@ class _InterlinearTextState extends State<InterlinearText> {
     final units = widget.units;
     final other = widget.translation;
     final originals = widget.originals;
-    if (identical(_cachedPack, pack) &&
+    final grammar = (
+      widget.lemmas,
+      widget.morphology,
+      widget.syntax,
+      widget.estimated,
+      widget.glosses ? appLanguage : '',
+    );
+    if (_grammar == grammar &&
+        identical(_cachedPack, pack) &&
         _sameUnits(_cachedUnitsInput, units) &&
         identical(_cachedTranslation, other) &&
         identical(_cachedOriginals, originals) &&
@@ -133,63 +203,112 @@ class _InterlinearTextState extends State<InterlinearText> {
         _cachedHasSourceScores == hasSourceScores) {
       return;
     }
-    final sourceText = pack.layer('text')!;
-    final sourceAfter = pack.layer('after')!;
-    final otherText = other?.layer('text');
-    final otherStripCase =
-        other != null && !widget.caseEndings && hasCaseEndings(other.info.language);
-    final hasMarksLayer = widget.points && pack.hasLayer(marksLayer);
     final points = widget.points, caseEndings = widget.caseEndings;
-    final out = <_CachedUnit>[];
-    for (final u in units) {
-      final latin = widget.transliteration
-          ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
-          : null;
-      final gloss = widget.glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
-      final String rendered;
-      if (other == null) {
-        rendered = '';
-      } else if (originals != null) {
-        rendered = originals.text(u, caseEndings: caseEndings);
-      } else if (u.words.isEmpty) {
-        rendered = '';
-      } else if (u.words.length == 1 && !otherStripCase) {
-        rendered = otherText!.value(u.words.first);
-      } else {
-        rendered = u.translationText(other, caseEndings: caseEndings);
-      }
-      final sounds = widget.transliteration
-          ? originals?.line(u, OriginalLine.transliteration, caseEndings: caseEndings) ?? ''
-          : '';
-      var doubtfulMarks = false;
-      if (hasMarksLayer && !hasSourceScores) {
-        for (var t = u.from; t < u.to; t++) {
-          if (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false) {
-            doubtfulMarks = true;
-            break;
+    final packCache = _interlinearUnitCaches[pack] ??= <Object, _UnitEntry>{};
+    final cacheKey = (
+      units.isEmpty ? -1 : units.first.from,
+      units.isEmpty ? -1 : units.last.to,
+      units.length,
+      other == null ? null : (_translationKeys[other] ??= Object()),
+      originals == null ? null : (_translationKeys[originals.original] ??= Object()),
+      widget.transliteration,
+      grammar,
+      widget.glosses,
+      points,
+      caseEndings,
+      hasSourceScores,
+    );
+    // Equal span and column count do not imply equal alignment. A reader
+    // can move a link without changing the source or translated edition.
+    final hit = packCache[cacheKey];
+    var out = hit != null && _sameUnits(hit.units, units) ? hit.strings : null;
+    if (out == null) {
+      final sourceText = pack.layer('text')!;
+      final sourceAfter = pack.layer('after')!;
+      final otherText = other?.layer('text');
+      final otherStripCase = other != null && !caseEndings && hasCaseEndings(other.info.language);
+      final hasMarksLayer = points && pack.hasLayer(marksLayer);
+      final built = <_CachedUnit>[];
+      for (final u in units) {
+        final latin = widget.transliteration
+            ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
+            : null;
+        final gloss = widget.glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
+        final String rendered;
+        if (other == null) {
+          rendered = '';
+        } else if (originals != null) {
+          rendered = originals.text(u, caseEndings: caseEndings);
+        } else if (u.words.isEmpty) {
+          rendered = '';
+        } else if (u.words.length == 1 && !otherStripCase) {
+          rendered = otherText!.value(u.words.first);
+        } else {
+          rendered = u.translationText(other, caseEndings: caseEndings);
+        }
+        final sounds = widget.transliteration
+            ? originals?.line(u, OriginalLine.transliteration, caseEndings: caseEndings) ?? ''
+            : '';
+        var doubtfulMarks = false;
+        if (hasMarksLayer && !hasSourceScores) {
+          for (var t = u.from; t < u.to; t++) {
+            if (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false) {
+              doubtfulMarks = true;
+              break;
+            }
           }
         }
+        final String sourceWord;
+        if (hasSourceScores) {
+          sourceWord = '';
+        } else if (points || !caseEndings) {
+          sourceWord = markedText(
+            pack,
+            u.from,
+            u.to,
+            marks: points,
+            caseEndings: caseEndings,
+          ).trim();
+        } else if (u.to == u.from + 1) {
+          final w = sourceText.value(u.from), g = sourceAfter.value(u.from).trimRight();
+          sourceWord = (g.isEmpty ? w : '$w$g').trim();
+        } else {
+          sourceWord = u.text(pack).trim();
+        }
+        String line(String Function(int) read) {
+          final labels = [for (var i = u.from; i < u.to; i++) read(i)];
+          return labels.map((label) => label.isEmpty ? '–' : label).join(' + ');
+        }
+
+        built.add((
+          sourceWord: sourceWord,
+          latin: latin,
+          lemma: widget.lemmas
+              ? line((i) => inlineLemma(pack, i, estimated: widget.estimated))
+              : null,
+          form: widget.morphology
+              ? line((i) => inlineForm(pack, i, estimated: widget.estimated))
+              : null,
+          syntax: widget.syntax
+              ? line((i) => inlineSyntax(pack, i, estimated: widget.estimated))
+              : null,
+          gloss:
+              gloss ??
+              (widget.glosses && !pack.hasLayer('gloss') && familyOf(pack.info.language) == 'latin'
+                  ? line((i) => inlineLatinGloss(pack, i, appLanguage))
+                  : null),
+          rendered: rendered,
+          sounds: sounds,
+          doubtfulMarks: doubtfulMarks,
+        ));
       }
-      final String sourceWord;
-      if (hasSourceScores) {
-        sourceWord = '';
-      } else if (points || !caseEndings) {
-        sourceWord = markedText(pack, u.from, u.to, marks: points, caseEndings: caseEndings).trim();
-      } else if (u.to == u.from + 1) {
-        final w = sourceText.value(u.from), g = sourceAfter.value(u.from).trimRight();
-        sourceWord = (g.isEmpty ? w : '$w$g').trim();
-      } else {
-        sourceWord = u.text(pack).trim();
+      if (packCache.length >= _interlinearUnitCacheMax) {
+        packCache.remove(packCache.keys.first);
       }
-      out.add((
-        sourceWord: sourceWord,
-        latin: latin,
-        gloss: gloss,
-        rendered: rendered,
-        sounds: sounds,
-        doubtfulMarks: doubtfulMarks,
-      ));
+      packCache[cacheKey] = (units: units, strings: built);
+      out = built;
     }
+    _grammar = grammar;
     _cachedPack = pack;
     _cachedUnitsInput = units;
     _cachedTranslation = other;
@@ -246,29 +365,181 @@ class _InterlinearTextState extends State<InterlinearText> {
     final hasMarked = widget.marked.isNotEmpty;
     final markedBg = hasMarked ? (widget.markedColor ?? markColor(context)) : null;
     final sel = widget.selected;
+    final dependency = widget.syntax && sel != null && sel.$2 == sel.$1 + 1
+        ? inlineHead(pack, sel.$1)
+        : null;
     _ensureCachedUnits(hasSourceScores);
+
+    bool isChosen(InterlinearUnit u) {
+      if (sel != null && u.from < sel.$2 && u.to > sel.$1) return true;
+      if (dependency != null && dependency >= u.from && dependency < u.to) return true;
+      if (hasCounterparts) {
+        for (var t = u.from; t < u.to; t++) {
+          if (widget.counterparts.contains(t)) return true;
+        }
+      }
+      return false;
+    }
+
+    bool isMarked(InterlinearUnit u) {
+      if (!hasMarked) return false;
+      for (final m in widget.marked) {
+        if (u.from < m.end && u.to > m.start) return true;
+      }
+      return false;
+    }
+
+    void addUnitLines(int index, List<Widget> target) {
+      final u = units[index];
+      final cached = _cachedUnits[index];
+      target.add(
+        hasSourceScores
+            ? _sourceScored(
+                pack,
+                u,
+                source,
+                direction,
+                sourceScoreReader,
+                sourceAfter,
+                hasMarksLayer,
+                colors,
+                scaler,
+              )
+            : Text(
+                cached.sourceWord,
+                style: cached.doubtfulMarks ? mutedSource : source,
+                textDirection: direction,
+                textScaler: scaler,
+              ),
+      );
+      if (cached.latin != null) {
+        target.add(
+          Text(cached.latin!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
+        );
+      }
+      if (cached.lemma case final lemma?) {
+        target.add(Text(lemma, style: small, textDirection: direction, textScaler: scaler));
+      }
+      for (final tag in [?cached.form, ?cached.syntax]) {
+        target.add(Text(tag, style: small, textDirection: TextDirection.ltr, textScaler: scaler));
+      }
+      if (cached.gloss != null) {
+        target.add(
+          Text(cached.gloss!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
+        );
+      }
+      if (other != null) {
+        target.add(
+          _translation(
+            other,
+            u,
+            cached.rendered,
+            below!,
+            mutedBelow!,
+            otherDirection,
+            otherScoreReader,
+            otherAfter,
+            colors,
+            scaler,
+          ),
+        );
+      }
+      if (cached.sounds.isNotEmpty) {
+        target.add(
+          Text(cached.sounds, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
+        );
+      }
+    }
+
+    // Fast path: when neither the learning overlay, screen-reader semantics,
+    // nor per-word confidence scores are active, paint all interlinear lines
+    // directly inside a single LeafRenderObjectWidget backed by a shared LRU
+    // TextPainter cache (eliminating ~90 Text/RichText/RenderParagraph subtrees
+    // and SelectionArea registrations per verse).
+    final useCanvasGrid =
+        widget.learningProfile == null &&
+        !SemanticsBinding.instance.semanticsEnabled &&
+        !hasSourceScores &&
+        otherScoreReader == null;
+    if (useCanvasGrid) {
+      List<bool>? unsureFlags;
+      List<Color?>? highlightColors;
+      int? revealIndex;
+      final request = widget.reveal;
+      final hasTranslation = other != null;
+      for (var i = 0; i < units.length; i++) {
+        final u = units[i];
+        if (hasTranslation && !u.sure && _cachedUnits[i].rendered.isNotEmpty) {
+          (unsureFlags ??= List<bool>.filled(units.length, false))[i] = true;
+        }
+        if (isChosen(u)) {
+          (highlightColors ??= List<Color?>.filled(units.length, null))[i] =
+              colors.primaryContainer;
+        } else if (isMarked(u)) {
+          (highlightColors ??= List<Color?>.filled(units.length, null))[i] = markedBg;
+        }
+        if (request != null && request.pending && request.token >= u.from && request.token < u.to) {
+          revealIndex = i;
+        }
+      }
+      final columnDirection = Directionality.of(context);
+      BuildContext? gridContext;
+      final grid = SelectionContainer.disabled(
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.translucent,
+          onTapUp: (details) {
+            final ctx = gridContext;
+            if (ctx == null || !ctx.mounted) return;
+            final ro = ctx.findRenderObject();
+            if (ro is! _RenderInterlinearGrid || !ro.hasSize) return;
+            final idx = ro.unitIndexAt(details.localPosition);
+            if (idx != null) widget.onWord(units[idx].from);
+          },
+          child: Builder(
+            builder: (ctx) {
+              gridContext = ctx;
+              if (revealIndex case final rIdx?) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!ctx.mounted || !request!.pending) return;
+                  final ro = ctx.findRenderObject();
+                  if (ro is _RenderInterlinearGrid && ro.hasSize) {
+                    if (ro.rectOfUnit(rIdx) case final rect?) {
+                      request.show(ctx, ro, rect);
+                    }
+                  }
+                });
+              }
+              return _InterlinearGrid(
+                units: _cachedUnits,
+                unsureFlags: unsureFlags,
+                highlightColors: highlightColors,
+                hasTranslation: hasTranslation,
+                sourceStyle: source,
+                mutedSourceStyle: mutedSource,
+                smallStyle: small,
+                belowStyle: below,
+                mutedBelowStyle: mutedBelow,
+                unsureColor: colors.tertiary,
+                direction: direction,
+                otherDirection: otherDirection,
+                columnDirection: columnDirection,
+                textScaler: scaler,
+              );
+            },
+          ),
+        ),
+      );
+      final wrapped = widget.cursor
+          ? MouseRegion(cursor: SystemMouseCursors.click, child: grid)
+          : grid;
+      return wrapped;
+    }
 
     Widget unit(int index) {
       final u = units[index];
-      final cached = _cachedUnits[index];
-      var chosen = sel != null && u.from < sel.$2 && u.to > sel.$1;
-      if (!chosen && hasCounterparts) {
-        for (var t = u.from; t < u.to; t++) {
-          if (widget.counterparts.contains(t)) {
-            chosen = true;
-            break;
-          }
-        }
-      }
-      var found = false;
-      if (hasMarked) {
-        for (final m in widget.marked) {
-          if (u.from < m.end && u.to > m.start) {
-            found = true;
-            break;
-          }
-        }
-      }
+      final chosen = isChosen(u);
+      final found = !chosen && isMarked(u);
 
       // In an interlinear unit containing multiple written tokens, use the
       // least certain status; selection/search retain their own priority.
@@ -290,8 +561,8 @@ class _InterlinearTextState extends State<InterlinearText> {
         LearningStatus.mastered => Colors.green.withValues(alpha: .18),
         LearningStatus.declared => Colors.blue.withValues(alpha: .18),
         LearningStatus.learning => Colors.amber.withValues(alpha: .25),
-        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
-        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+        LearningStatus.unknown => Colors.grey.withValues(alpha: .20),
+        LearningStatus.unanalysed => null,
         null => null,
       };
       final learningLabel = switch (learning) {
@@ -302,49 +573,12 @@ class _InterlinearTextState extends State<InterlinearText> {
         LearningStatus.unanalysed => tr('unanalysed'),
         null => null,
       };
+      final lines = <Widget>[];
+      addUnitLines(index, lines);
       final Widget column = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (hasSourceScores)
-            _sourceScored(
-              pack,
-              u,
-              source,
-              direction,
-              sourceScoreReader,
-              sourceAfter,
-              hasMarksLayer,
-              colors,
-              scaler,
-            )
-          else
-            Text(
-              cached.sourceWord,
-              style: cached.doubtfulMarks ? mutedSource : source,
-              textDirection: direction,
-              textScaler: scaler,
-            ),
-          if (cached.latin != null)
-            Text(cached.latin!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
-          if (cached.gloss != null)
-            Text(cached.gloss!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
-          if (other != null)
-            _translation(
-              other,
-              u,
-              cached.rendered,
-              below!,
-              mutedBelow!,
-              otherDirection,
-              otherScoreReader,
-              otherAfter,
-              colors,
-              scaler,
-            ),
-          if (cached.sounds.isNotEmpty)
-            Text(cached.sounds, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
-        ],
+        children: lines,
       );
       final Widget padded = Padding(padding: _unitPadding, child: column);
       final Widget box = chosen || found || learningColor != null
@@ -384,38 +618,43 @@ class _InterlinearTextState extends State<InterlinearText> {
     // RenderWrap's direct children only on tap, avoiding ~25 TapGestureRecognizers
     // and RenderPointerListeners per interlinear verse.
     BuildContext? wrapContext;
-    final grid = GestureDetector(
-      excludeFromSemantics: true,
-      behavior: HitTestBehavior.translucent,
-      onTapUp: (details) {
-        final ctx = wrapContext;
-        if (ctx == null || !ctx.mounted) return;
-        final wrap = ctx.findRenderObject();
-        if (wrap is! RenderWrap || !wrap.hasSize) return;
-        final pos = details.localPosition;
-        var child = wrap.firstChild;
-        for (var i = 0; child != null && i < units.length; i++) {
-          final data = child.parentData! as WrapParentData;
-          if (child.hasSize && (data.offset & child.size).contains(pos)) {
-            widget.onWord(units[i].from);
-            return;
+    final grid = SelectionContainer.disabled(
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        behavior: HitTestBehavior.translucent,
+        onTapUp: (details) {
+          final ctx = wrapContext;
+          if (ctx == null || !ctx.mounted) return;
+          final wrap = ctx.findRenderObject();
+          if (wrap is! RenderWrap || !wrap.hasSize) return;
+          final pos = details.localPosition;
+          var child = wrap.firstChild;
+          for (var i = 0; child != null && i < units.length; i++) {
+            final data = child.parentData! as WrapParentData;
+            if (child.hasSize && (data.offset & child.size).contains(pos)) {
+              widget.onWord(units[i].from);
+              return;
+            }
+            child = data.nextSibling;
           }
-          child = data.nextSibling;
-        }
-      },
-      child: Builder(
-        builder: (ctx) {
-          wrapContext = ctx;
-          return Wrap(
-            textDirection: direction,
-            spacing: 6,
-            runSpacing: 10,
-            children: [for (var i = 0; i < units.length; i++) unit(i)],
-          );
         },
+        child: Builder(
+          builder: (ctx) {
+            wrapContext = ctx;
+            return Wrap(
+              textDirection: direction,
+              spacing: 6,
+              runSpacing: 10,
+              children: [for (var i = 0; i < units.length; i++) unit(i)],
+            );
+          },
+        ),
       ),
     );
-    return widget.cursor ? MouseRegion(cursor: SystemMouseCursors.click, child: grid) : grid;
+    final wrapped = widget.cursor
+        ? MouseRegion(cursor: SystemMouseCursors.click, child: grid)
+        : grid;
+    return wrapped;
   }
 
   Widget _sourceScored(
@@ -548,4 +787,447 @@ class _InterlinearTextState extends State<InterlinearText> {
     );
     return ranges.isEmpty ? text : ScoreHints(ranges: ranges, child: text);
   }
+}
+
+typedef _PainterKey = (String, TextStyle, TextDirection, TextScaler, double, Color?);
+
+/// Shared bounded LRU cache of laid-out [TextPainter]s for interlinear word
+/// lines. Reuses shaped paragraphs across verses (stopwords, transliterations,
+/// punctuation) and disposes evicted native paragraphs to bound memory.
+class _InterlinearPainterCache {
+  static const _maxEntries = 2048;
+  static final _entries = <_PainterKey, TextPainter>{};
+
+  static TextPainter obtain(
+    String text,
+    TextStyle style,
+    TextDirection dir,
+    TextScaler scaler,
+    double maxWidth,
+    Color? unsureColor,
+  ) {
+    // A fractional width change can wrap a line and move the hit targets.
+    final key = (text, style, dir, scaler, maxWidth, unsureColor);
+    final hit = _entries.remove(key);
+    if (hit != null) {
+      _entries[key] = hit;
+      return hit;
+    }
+    final span = unsureColor == null
+        ? TextSpan(text: text, style: style)
+        : TextSpan(
+            style: style,
+            children: [
+              TextSpan(text: text),
+              TextSpan(
+                text: ' ?',
+                style: TextStyle(color: unsureColor),
+              ),
+            ],
+          );
+    final painter = TextPainter(text: span, textDirection: dir, textScaler: scaler)
+      ..layout(maxWidth: maxWidth);
+    if (_entries.length >= _maxEntries) {
+      final oldestKey = _entries.keys.first;
+      _entries.remove(oldestKey)?.dispose();
+    }
+    _entries[key] = painter;
+    return painter;
+  }
+}
+
+typedef _RawLine = ({
+  String text,
+  TextStyle style,
+  TextDirection dir,
+  Color? unsureColor,
+  double w,
+  double h,
+});
+
+typedef _LaidOutLine = ({
+  String text,
+  TextStyle style,
+  TextDirection dir,
+  Color? unsureColor,
+  Offset offset,
+  double width,
+  double height,
+});
+
+class _InterlinearGrid extends LeafRenderObjectWidget {
+  const _InterlinearGrid({
+    required this.units,
+    required this.unsureFlags,
+    required this.highlightColors,
+    required this.hasTranslation,
+    required this.sourceStyle,
+    required this.mutedSourceStyle,
+    required this.smallStyle,
+    required this.belowStyle,
+    required this.mutedBelowStyle,
+    required this.unsureColor,
+    required this.direction,
+    required this.otherDirection,
+    required this.columnDirection,
+    required this.textScaler,
+  });
+
+  final List<_CachedUnit> units;
+  final List<bool>? unsureFlags;
+  final List<Color?>? highlightColors;
+  final bool hasTranslation;
+  final TextStyle sourceStyle, mutedSourceStyle, smallStyle;
+  final TextStyle? belowStyle, mutedBelowStyle;
+  final Color unsureColor;
+  final TextDirection direction, otherDirection, columnDirection;
+  final TextScaler textScaler;
+
+  @override
+  _RenderInterlinearGrid createRenderObject(BuildContext context) => _RenderInterlinearGrid(
+    units: units,
+    unsureFlags: unsureFlags,
+    highlightColors: highlightColors,
+    hasTranslation: hasTranslation,
+    sourceStyle: sourceStyle,
+    mutedSourceStyle: mutedSourceStyle,
+    smallStyle: smallStyle,
+    belowStyle: belowStyle,
+    mutedBelowStyle: mutedBelowStyle,
+    unsureColor: unsureColor,
+    direction: direction,
+    otherDirection: otherDirection,
+    columnDirection: columnDirection,
+    textScaler: textScaler,
+  );
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderInterlinearGrid renderObject) {
+    renderObject.update(
+      units: units,
+      unsureFlags: unsureFlags,
+      highlightColors: highlightColors,
+      hasTranslation: hasTranslation,
+      sourceStyle: sourceStyle,
+      mutedSourceStyle: mutedSourceStyle,
+      smallStyle: smallStyle,
+      belowStyle: belowStyle,
+      mutedBelowStyle: mutedBelowStyle,
+      unsureColor: unsureColor,
+      direction: direction,
+      otherDirection: otherDirection,
+      columnDirection: columnDirection,
+      textScaler: textScaler,
+    );
+  }
+}
+
+/// Lays out and paints grouped interlinear word lines directly on [Canvas]
+/// inside a single leaf RenderObject, using [_InterlinearPainterCache] so
+/// warm scrolling performs zero paragraph shaping and zero child widget mounts.
+class _RenderInterlinearGrid extends RenderBox {
+  _RenderInterlinearGrid({
+    required this._units,
+    required this._unsureFlags,
+    required this._highlightColors,
+    required this._hasTranslation,
+    required this._sourceStyle,
+    required this._mutedSourceStyle,
+    required this._smallStyle,
+    required this._belowStyle,
+    required this._mutedBelowStyle,
+    required this._unsureColor,
+    required this._direction,
+    required this._otherDirection,
+    required this._columnDirection,
+    required this._textScaler,
+  });
+
+  static const _spacing = 6.0;
+  static const _runSpacing = 10.0;
+  static const _padH = 5.0;
+  static const _padV = 2.0;
+  static const _radius = Radius.circular(6);
+
+  List<_CachedUnit> _units;
+  List<bool>? _unsureFlags;
+  List<Color?>? _highlightColors;
+  bool _hasTranslation;
+  TextStyle _sourceStyle, _mutedSourceStyle, _smallStyle;
+  TextStyle? _belowStyle, _mutedBelowStyle;
+  Color _unsureColor;
+  TextDirection _direction, _otherDirection, _columnDirection;
+  TextScaler _textScaler;
+
+  double _childMaxW = double.infinity;
+  List<Rect> _unitRects = const [];
+  List<_LaidOutLine> _lines = const [];
+  double? _firstBaseline;
+
+  void update({
+    required List<_CachedUnit> units,
+    required List<bool>? unsureFlags,
+    required List<Color?>? highlightColors,
+    required bool hasTranslation,
+    required TextStyle sourceStyle,
+    required TextStyle mutedSourceStyle,
+    required TextStyle smallStyle,
+    required TextStyle? belowStyle,
+    required TextStyle? mutedBelowStyle,
+    required Color unsureColor,
+    required TextDirection direction,
+    required TextDirection otherDirection,
+    required TextDirection columnDirection,
+    required TextScaler textScaler,
+  }) {
+    final layoutChanged =
+        !listEquals(_units, units) ||
+        !listEquals(_unsureFlags, unsureFlags) ||
+        _hasTranslation != hasTranslation ||
+        _sourceStyle != sourceStyle ||
+        _mutedSourceStyle != mutedSourceStyle ||
+        _smallStyle != smallStyle ||
+        _belowStyle != belowStyle ||
+        _mutedBelowStyle != mutedBelowStyle ||
+        _unsureColor != unsureColor ||
+        _direction != direction ||
+        _otherDirection != otherDirection ||
+        _columnDirection != columnDirection ||
+        _textScaler != textScaler;
+    final paintChanged = !listEquals(_highlightColors, highlightColors);
+    _units = units;
+    _unsureFlags = unsureFlags;
+    _highlightColors = highlightColors;
+    _hasTranslation = hasTranslation;
+    _sourceStyle = sourceStyle;
+    _mutedSourceStyle = mutedSourceStyle;
+    _smallStyle = smallStyle;
+    _belowStyle = belowStyle;
+    _mutedBelowStyle = mutedBelowStyle;
+    _unsureColor = unsureColor;
+    _direction = direction;
+    _otherDirection = otherDirection;
+    _columnDirection = columnDirection;
+    _textScaler = textScaler;
+    if (layoutChanged) {
+      markNeedsLayout();
+    } else if (paintChanged) {
+      markNeedsPaint();
+    }
+  }
+
+  int? unitIndexAt(Offset pos) {
+    for (var i = 0; i < _unitRects.length; i++) {
+      if (_unitRects[i].contains(pos)) return i;
+    }
+    return null;
+  }
+
+  Rect? rectOfUnit(int index) => index >= 0 && index < _unitRects.length ? _unitRects[index] : null;
+
+  void collectLineRects(String query, List<Rect> out) {
+    final transform = getTransformTo(null);
+    for (final line in _lines) {
+      final matches = line.text == query || (line.unsureColor != null && '${line.text} ?' == query);
+      if (matches) {
+        final local = Rect.fromLTWH(line.offset.dx, line.offset.dy, line.width, line.height);
+        out.add(MatrixUtils.transformRect(transform, local));
+      }
+    }
+  }
+
+  @override
+  void performLayout() {
+    final unitCount = _units.length;
+    if (unitCount == 0) {
+      _unitRects = const [];
+      _lines = const [];
+      _firstBaseline = null;
+      size = constraints.constrain(Size.zero);
+      return;
+    }
+    final maxW = constraints.maxWidth;
+    final childMaxW = maxW.isFinite ? math.max(0.0, maxW - _padH * 2) : double.infinity;
+    _childMaxW = childMaxW;
+
+    final contentW = List<double>.filled(unitCount, 0);
+    final unitW = List<double>.filled(unitCount, 0);
+    final unitH = List<double>.filled(unitCount, 0);
+    final lineStarts = List<int>.filled(unitCount + 1, 0);
+    final rawLines = <_RawLine>[];
+    double? firstBaseline;
+
+    void addLine(String text, TextStyle style, TextDirection dir, Color? unsure) {
+      final painter = _InterlinearPainterCache.obtain(
+        text,
+        style,
+        dir,
+        _textScaler,
+        childMaxW,
+        unsure,
+      );
+      firstBaseline ??= _padV + painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+      rawLines.add((
+        text: text,
+        style: style,
+        dir: dir,
+        unsureColor: unsure,
+        w: painter.width,
+        h: painter.height,
+      ));
+    }
+
+    for (var u = 0; u < unitCount; u++) {
+      final cached = _units[u];
+      final startIdx = rawLines.length;
+      lineStarts[u] = startIdx;
+      addLine(
+        cached.sourceWord,
+        cached.doubtfulMarks ? _mutedSourceStyle : _sourceStyle,
+        _direction,
+        null,
+      );
+      if (cached.latin case final latin?) {
+        addLine(latin, _smallStyle, TextDirection.ltr, null);
+      }
+      if (cached.lemma case final lemma?) addLine(lemma, _smallStyle, _direction, null);
+      if (cached.form case final form?) addLine(form, _smallStyle, TextDirection.ltr, null);
+      if (cached.syntax case final syntax?) addLine(syntax, _smallStyle, TextDirection.ltr, null);
+      if (cached.gloss case final gloss?) {
+        addLine(gloss, _smallStyle, TextDirection.ltr, null);
+      }
+      if (_hasTranslation) {
+        final rendered = cached.rendered;
+        final unsure = _unsureFlags != null && _unsureFlags![u];
+        addLine(
+          rendered.isEmpty ? '–' : rendered,
+          rendered.isEmpty ? _mutedBelowStyle! : _belowStyle!,
+          _otherDirection,
+          unsure ? _unsureColor : null,
+        );
+      }
+      if (cached.sounds.isNotEmpty) {
+        addLine(cached.sounds, _smallStyle, TextDirection.ltr, null);
+      }
+      var cw = 0.0;
+      var ch = 0.0;
+      for (var k = startIdx; k < rawLines.length; k++) {
+        final l = rawLines[k];
+        if (l.w > cw) cw = l.w;
+        ch += l.h;
+      }
+      contentW[u] = cw;
+      unitW[u] = cw + _padH * 2;
+      unitH[u] = ch + _padV * 2;
+    }
+    lineStarts[unitCount] = rawLines.length;
+    _firstBaseline = firstBaseline;
+
+    final runStarts = <int>[];
+    final runEnds = <int>[];
+    final runHeights = <double>[];
+    var runStart = 0;
+    var runW = 0.0;
+    var runH = 0.0;
+    var maxRunW = 0.0;
+    for (var u = 0; u < unitCount; u++) {
+      final w = unitW[u], h = unitH[u];
+      if (u > runStart && maxW.isFinite && runW + _spacing + w > maxW) {
+        runStarts.add(runStart);
+        runEnds.add(u);
+        runHeights.add(runH);
+        if (runW > maxRunW) maxRunW = runW;
+        runStart = u;
+        runW = w;
+        runH = h;
+      } else {
+        if (u > runStart) runW += _spacing;
+        runW += w;
+        if (h > runH) runH = h;
+      }
+    }
+    runStarts.add(runStart);
+    runEnds.add(unitCount);
+    runHeights.add(runH);
+    if (runW > maxRunW) maxRunW = runW;
+
+    var totalH = 0.0;
+    for (var r = 0; r < runHeights.length; r++) {
+      if (r > 0) totalH += _runSpacing;
+      totalH += runHeights[r];
+    }
+    final width = maxW.isFinite ? maxW : maxRunW;
+    size = constraints.constrain(Size(width, totalH));
+
+    final rects = List<Rect>.filled(unitCount, Rect.zero);
+    final laidOut = <_LaidOutLine>[];
+    var y = 0.0;
+    final rtlRun = _direction == TextDirection.rtl;
+    final rtlCol = _columnDirection == TextDirection.rtl;
+    for (var r = 0; r < runStarts.length; r++) {
+      if (r > 0) y += _runSpacing;
+      final start = runStarts[r], end = runEnds[r];
+      var x = rtlRun ? size.width : 0.0;
+      for (var u = start; u < end; u++) {
+        final uw = unitW[u], uh = unitH[u], cw = contentW[u];
+        final left = rtlRun ? (x -= uw) : x;
+        if (rtlRun) {
+          x -= _spacing;
+        } else {
+          x += uw + _spacing;
+        }
+        rects[u] = Rect.fromLTWH(left, y, uw, uh);
+        var cy = y + _padV;
+        final fromLine = lineStarts[u], toLine = lineStarts[u + 1];
+        for (var k = fromLine; k < toLine; k++) {
+          final l = rawLines[k];
+          final cx = rtlCol ? left + _padH + (cw - l.w) : left + _padH;
+          laidOut.add((
+            text: l.text,
+            style: l.style,
+            dir: l.dir,
+            unsureColor: l.unsureColor,
+            offset: Offset(cx, cy),
+            width: l.w,
+            height: l.h,
+          ));
+          cy += l.h;
+        }
+      }
+      y += runHeights[r];
+    }
+    _unitRects = rects;
+    _lines = laidOut;
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final canvas = context.canvas;
+    if (_highlightColors case final highlights?) {
+      Paint? paint;
+      for (var i = 0; i < _unitRects.length && i < highlights.length; i++) {
+        final color = highlights[i];
+        if (color == null) continue;
+        (paint ??= Paint()).color = color;
+        canvas.drawRRect(RRect.fromRectAndRadius(_unitRects[i].shift(offset), _radius), paint);
+      }
+    }
+    for (final line in _lines) {
+      final painter = _InterlinearPainterCache.obtain(
+        line.text,
+        line.style,
+        line.dir,
+        _textScaler,
+        _childMaxW,
+        line.unsureColor,
+      );
+      painter.paint(canvas, offset + line.offset);
+    }
+  }
+
+  @override
+  bool hitTestSelf(Offset position) => true;
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) => _firstBaseline;
 }

@@ -779,6 +779,53 @@ done > "$work/guard-all.jsonl"
 "$work/guard-bench" "$work/guard-all.jsonl" --dump | sha256sum
 ```
 
+## Homeric lines embedded in Plato
+
+The offline benchmark locates whole Homeric lines in six pinned CC0
+Plato Reader dialogues by John H. Boyer. Reference schemes come from
+David Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+Iliad and Odyssey (CC BY 4.0). Retain both credits with derived fixtures.
+Only checksums and scripts are distributed here.
+
+We match at least five consecutive words after folding case, accents
+and final sigma. Section boundaries, speaker markers and marked gaps
+interrupt matching. Repeated Homeric lines must agree on the scheme.
+The scanner receives Plato's words with accents and without punctuation.
+Neither predictions nor reference quantities select the boundaries.
+
+| Measurement | Ordinary | Mixed |
+| --- | ---: | ---: |
+| Exact first five feet / 36 occurrences | 34 | 33 |
+| Exact / 33 distinct texts | 31 | 30 |
+| Resolved / 36 occurrences | 35 | 34 |
+| Resolved after a one-word shift / 61 windows | 11 | 5 |
+
+Three occurrences came from Phaedo, 31 from Republic and two from
+Symposium. Each shifted window keeps the same width and stays within
+its section and speech. We exclude other matched spans. Five of the 33
+exact mixed readings had a plausible shifted neighbour. These controls
+can include parts of adjacent verses. They test boundary ambiguity,
+not prose acceptance. Textual matching misses adaptations, fragments
+and lines spanning sections, so this sample cannot measure quotation
+discovery recall. Keep automatic boundary selection experimental.
+
+Run from the root with Python 3, curl and the Dart packages installed.
+
+```sh
+work=$(mktemp -d)
+rev=f6bef505cf1e977965a31dbbe545a1c726bb13e1
+for title in euthyphro apology crito phaedo symposium republic; do
+  curl -fsSL "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$rev/authors/plato/works/$title/plato-reader/grc.json" -o "$work/$title.json" || exit 1
+done
+for poem in iliad odyssey; do
+  for book in $(seq 24); do
+    curl -fsSL "https://hypotactic.com/latin/$poem$book.html" -o "$work/$poem$book.html" || exit 1
+  done
+done
+python3 tool/prepare_quotations.py "$work" > "$work/quotes.jsonl" || exit 1
+dart run packages/folio_tools/tool/evaluate_quotations.dart "$work/quotes.jsonl"
+```
+
 ## Competing readings and quotation checks
 
 The earlier PR #62 holdout uses five more SHA-256 pinned files from David
@@ -1140,4 +1187,56 @@ done
 cd packages/folio_tools
 dart run tool/evaluate_plato.dart "$work"
 dart run tool/evaluate_pauses.dart
+```
+
+## Latin dictionary and frequency audit
+
+The six evaluation splits above contain 22,990 lines. These are repeat
+measurements. The optional frequency tie-break trained on the original
+`la` split reduced exact ordinary readings from 21,963 to 21,915
+(29 gained, 77 lost) and mixed readings from 21,743 to 21,698
+(29 gained, 74 lost). The reader keeps the default order.
+
+On the lost lines, using quantity votes alone preserved every correct
+pattern. Combining votes with frequency preserved only 56 of 77 ordinary
+and 52 of 74 mixed. The seven earlier losses on `latin_quantity` show why.
+References are source row numbers. The final column gives the combined
+result in both modes unless they differ.
+
+| Row | Gold and votes alone | Frequency alone | Combined |
+| --- | --- | --- | --- |
+| silius2.455 | SDSDD | SDDSD | SDDSD |
+| thebaid2.457 | SDDDD | DSDDD | SDDDD |
+| thebaid2.555 | SDDDD | DDSDD | SDDDD ordinary, mixed abstains |
+| thebaid2.721 | DSDSD | DDSSD | DSDSD |
+| juvenal2.160 | DSSDD | DSDSD | DSDSD |
+| vflaccus2.525 | SDSSD | DSSSD | SDSSD |
+| vflaccus2.644 | SSDSD | DSSSD | SSDSD |
+
+The compact export retains identical values for all 9,077 spellings,
+the Hypotactic credit and any author exclusion. Keep the full export
+for evidence audits. On Linux with Dart 3.14.5 AOT, eleven alternating
+fresh process runs per format gave the following medians.
+
+| Measure | Full | Compact |
+| --- | ---: | ---: |
+| JSON bytes | 1,389,214 | 194,993 |
+| Read and decode | 151.8 ms | 11.1 ms |
+| Process RSS increase | 22.1 MiB | 2.1 MiB |
+
+RSS includes temporary allocations and runtime overhead. These figures
+do not establish retained heap size or mobile performance. To reproduce
+from the repository root after preparing the six splits and full hints,
+run the following. The audit emits extra results only for lines changed
+by frequency. Each output row includes both votes alone and combined.
+
+```sh
+python3 tool/latin_evidence.py "$work" --compact > "$work/compact.json"
+dart compile exe packages/folio_tools/tool/benchmark_latin_guard.dart -o "$work/guard-bench"
+for i in $(seq 11); do
+  for f in hints compact; do
+    "$work/guard-bench" "$work/$f.json" --load-only
+  done
+done
+dart run packages/folio_tools/tool/evaluate_ranking.dart la "$work" --audit 2>"$work/changed.jsonl"
 ```

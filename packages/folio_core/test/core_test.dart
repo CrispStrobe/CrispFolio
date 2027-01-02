@@ -76,6 +76,9 @@ void main() {
       'CC-BY-SA-4.0',
       'CC-BY-NC-4.0',
       'CC-BY-NC-SA-3.0',
+      'LicenseRef-CC-BY-NC-SA-3.0-US',
+      'LicenseRef-CC-BY-NC-SA-2.5-IT',
+      'LicenseRef-CC-BY-NC-SA-3.0-IT',
       'CC-BY-NC-SA-4.0',
       'LicenseRef-Unknown',
       'LicenseRef-QuranEnc',
@@ -88,7 +91,15 @@ void main() {
   });
 
   test('corpus tiers distinguish extended open from excluded', () {
-    for (final id in ['GPL-2.0-only', 'CC-BY-SA-4.0', 'CC-BY-NC-4.0', 'ODbL-1.0']) {
+    for (final id in [
+      'GPL-2.0-only',
+      'CC-BY-SA-4.0',
+      'CC-BY-NC-4.0',
+      'ODbL-1.0',
+      'LicenseRef-CC-BY-NC-SA-3.0-US',
+      'LicenseRef-CC-BY-NC-SA-2.5-IT',
+      'LicenseRef-CC-BY-NC-SA-3.0-IT',
+    ]) {
       final lic = Licence.parse(id);
       expect(lic.corpusTier, CorpusTier.b);
       expect(lic.availableInCorpus(forStore: false), isTrue);
@@ -97,6 +108,17 @@ void main() {
     expect(Licence.parse('MPL-2.0').corpusTier, CorpusTier.a);
     expect(Licence.parse('LicenseRef-Unknown').openCorpus, isFalse);
     expect(Licence.parse('LicenseRef-QuranEnc').openCorpus, isFalse);
+  });
+
+  test('digilibLT Italian port stays exact and outside store builds', () {
+    for (final version in ['2.5', '3.0']) {
+      final expected = 'LicenseRef-CC-BY-NC-SA-$version-IT';
+      final c = classifyLicenceUri('https://creativecommons.org/licenses/by-nc-sa/$version/it/');
+      expect(c.licence?.id, expected);
+      expect(c.licence?.storeSafe, isFalse);
+      expect(c.licence?.openCorpus, isTrue);
+      expect(classifyLicenceUri(expected).licence?.id, expected);
+    }
   });
 
   group('references', () {

@@ -1,0 +1,43 @@
+name: Publish Wave 2 classical lexica (Smith & Hall, Steingass 1884, Kazimirski)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-classical-lexica-wave2
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python classical lexicon unit tests
+        run: python3 -m unittest tool/test_classical_lexica_tei.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Build and smoke-verify all 3 Wave 2 lexicon packs
+        run: >-
+          python3 tool/publish_classical_lexica_wave2.py
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Publish to cstr/crispfolio-sources and verify read-back
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_classical_lexica_wave2.py
+          --stage "$RUNNER_TEMP/stage"
+          --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

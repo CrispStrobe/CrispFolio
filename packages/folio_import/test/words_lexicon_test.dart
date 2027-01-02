@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -52,7 +54,7 @@ void main() {
     );
     expect(p.passageText(0), 'puella girl; maiden');
     expect(p.token(0), allOf(containsPair('lemma', 'puella'), containsPair('pos', 'N')));
-    final head = p.annotationsOf(0).single;
+    final head = p.annotationsOf(0).singleWhere((a) => a.type == 'head');
     expect(head.type, 'head');
     expect(head.data, {'text': 'puella', 'morph': 'N 1 F', 'gloss': 'girl; maiden'});
   });
@@ -103,4 +105,71 @@ void main() {
     );
     expect(p.passageText(1), 'melior Comparative of bonus: good, honest');
   });
+
+  test('derived WORDS articles preserve cardinal, ordinal, adverb and compound keys', () {
+    String row(String stems, String tags, String gloss) {
+      final fields = stems.split(' ').map((s) => s.padRight(19)).join().padRight(76);
+      return '$fields${tags.padRight(24)}X X X A O $gloss';
+    }
+
+    final result = importWordsLexicon(
+      [
+        row('tr terti tern ter', 'NUM 1 3 X 3', 'three;'),
+        row('septem septim septen sept', 'NUM 2 0 X 7', 'seven;'),
+        row('septim', 'NUM 2 0 ORD 7', 'seven;'),
+        row('un prim singul semel', 'NUM 1 1 X 1', 'one;'),
+        row('uter utr', 'ADJ 1 4 POS', 'which of two;'),
+        row('uter utr', 'ADJ 1 4 POS', '|(w/que) each of two;'),
+        row('Thren Thren', 'N 2 1 M T', 'throne;'),
+        row('thron thron', 'N 2 1 M T', 'Lamentations (pl. of Jeremiah); elegy;'),
+        row('zzz zzz memin zzz', 'V 2 1 PERFDEF', 'remember;'),
+        row('zzz zzz od os', 'V 3 1 PERFDEF', 'hate;'),
+        row('vol vel volu zzz', 'V 6 2 X', 'wish;'),
+      ].join('\n'),
+      info(),
+    );
+    final p = Pack.open(result.pack.build());
+    final articles = [for (var i = 0; i < p.passageCount; i++) p.passageText(i)];
+    expect(
+      articles,
+      containsAll([
+        'tres three;',
+        'tertius 3rd',
+        'ter 3 times',
+        'septimus 7th',
+        'semel once',
+        'uter which of two;',
+        'uterque each of two;',
+        'thronus throne;',
+        'threnus Lamentations (pl. of Jeremiah); elegy;',
+        'memini remember;',
+        'odi hate;',
+        'volo wish;',
+      ]),
+    );
+    expect(articles.where((a) => a.startsWith('septimus ')), hasLength(1));
+  });
+
+  // Optional integration check against the same digest-verified source the
+  // reader downloads. Do not fetch a 6 MB dictionary for ordinary unit tests.
+  if (Platform.environment['FOLIO_DICTLINE'] case final path?) {
+    test('verified WORDS catalogue pack indexes Vulgate lemma candidates', () async {
+      final result = await entryOf('whitaker-la').build((uri, {range}) => File(path).readAsBytes());
+      final pack = Pack.open(result.pack.build());
+      final layer = pack.layer('lemma~')!;
+      final sought =
+          'tertius septimus semel bis ter sexcenti uterque alter memini odi volo thronus threnus pretium holocaustum tribulatio ephi hin gomor batus anterior interior prior intimus pessimus summus proximus intra turibulum heredito superumerale Magdalena rugio pertranseo decet libet licet oportet piget pudet paenitet poenitet taedet miseret misceo stercus haereo heres reperio zelus zelo quartusdecimus quintadecimus sextusdecimus octavodecimus'
+              .split(' ');
+      final entries = {for (final lemma in sought) fold(lemma, 'la'): <String>[]};
+      for (var p = 0; p < pack.passageCount; p++) {
+        entries[layer.value(pack.start(p))]?.add(pack.passageText(p));
+      }
+      for (final e in entries.entries) {
+        expect(e.value, isNotEmpty, reason: e.key);
+      }
+      expect(entries['thronus'], ['thronus throne;']);
+      expect(entries['septimus'], ['septimus 7th']);
+      expect(entries['tertius'], contains('tertius 3rd'));
+    });
+  }
 }

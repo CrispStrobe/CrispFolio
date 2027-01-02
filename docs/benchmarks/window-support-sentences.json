@@ -1,0 +1,987 @@
+{
+  "schema": "parallel-window-support-v1",
+  "rule": "Full windows; test relative per-case safety versus balanced reciprocal links, including no correct loss and no added wrong/absent links. Require positive aggregate correct gain. Select fewest disjoint/cross-work false links, then highest correct gain, then fewest total wrong links, then stable grid order. Freeze once; no reader promotion.",
+  "split": "qualification",
+  "audit": {
+    "manifestSha256": "8554b713bce0d52599012fdb45d25258b84bf62d1f839bb70fc4828363605d62",
+    "encodingSha256": "78f6e54c608554670e7c2fccca09d9a2003544d7fb14b9ca4a4f8ed75d315dfc",
+    "vectorSha256": "93ee2cee859232b6668f39b80e4eeae65d93d9e0982c71fbb9c63820d29d3cd6",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 111,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "gridSize": 8640,
+  "eligiblePolicies": null,
+  "developmentReceiptSha256": "887d8486b08fdf4c4ea1fdcee1b7bc9480df4a9d15683d28f26ea55b349a6479",
+  "selected": {
+    "method": "scaled",
+    "rawFloor": 0.84,
+    "directionalFraction": 0.2,
+    "supportView": "both",
+    "minimumAnchors": 2,
+    "minimumCoverage": 0.0,
+    "multiscale": false,
+    "fallback": "abstain",
+    "repair": "repair"
+  },
+  "baseline": {
+    "safe": true,
+    "gold": 246,
+    "correct": 182,
+    "wrong": 27,
+    "negativeWrong": 6
+  },
+  "result": {
+    "safe": true,
+    "gold": 246,
+    "correct": 183,
+    "wrong": 24,
+    "negativeWrong": 3,
+    "cases": [
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 12,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 7,
+          "accepted": 10,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 2
+        },
+        "selected": {
+          "gold": 12,
+          "correct": 7,
+          "accepted": 10,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 2
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 11,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 3
+        },
+        "rawScaled": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 11,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 2
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 12,
+          "correct": 9,
+          "accepted": 10,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 12,
+          "correct": 9,
+          "accepted": 10,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 11,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 11,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 11,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 11,
+          "correct": 7,
+          "accepted": 9,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 12,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 12,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 16,
+          "correct": 6,
+          "accepted": 9,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 6,
+          "accepted": 9,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 16,
+          "correct": 7,
+          "accepted": 9,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 1,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 11,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 9,
+          "accepted": 11,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 9,
+          "wrong": 4,
+          "absentSource": 2,
+          "absentTarget": 3
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 9,
+          "wrong": 4,
+          "absentSource": 2,
+          "absentTarget": 3
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 8,
+          "wrong": 3,
+          "absentSource": 1,
+          "absentTarget": 3
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 9,
+          "wrong": 3,
+          "absentSource": 1,
+          "absentTarget": 3
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-eng",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": -3,
+          "absentSource": -3,
+          "absentTarget": -3
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 16,
+          "correct": 15,
+          "accepted": 15,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 9,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 2
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        }
+      },
+      {
+        "panel": "ugarit-new-grc-lat",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        }
+      }
+    ]
+  },
+  "qualified": true,
+  "readerPromotion": false,
+  "panels": [
+    {
+      "id": "ugarit-new-grc-eng",
+      "pair": "grc-eng",
+      "labelKind": "independent paired sentences, disjoint rows; same annotation source",
+      "availablePairs": 242,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-eng/grc-eng-goldstandards.json",
+          "bytes": 167981,
+          "sha256": "20f274234b87e05aa04b43f3f7f4a3069e24d792856bfd01f0c5cc5622e2ce45",
+          "licence": "CC-BY-SA-4.0 annotations; local-only text",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "1",
+        "18",
+        "38",
+        "56",
+        "74",
+        "91",
+        "109",
+        "126",
+        "145",
+        "162",
+        "180",
+        "197",
+        "216",
+        "236",
+        "254",
+        "272"
+      ]
+    },
+    {
+      "id": "ugarit-new-grc-lat",
+      "pair": "grc-lat",
+      "labelKind": "independent paired sentences, disjoint rows; same annotation source",
+      "availablePairs": 76,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-lat/grc-lat-goldstandards.json",
+          "bytes": 51376,
+          "sha256": "281ba6e9b0e49d08c21d0b3b303b76c700dda9f8c098579521395a102a362978",
+          "licence": "CC-BY-SA-4.0 (annotations; local-only text)",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "1",
+        "7",
+        "14",
+        "20",
+        "27",
+        "33",
+        "40",
+        "46",
+        "53",
+        "59",
+        "66",
+        "72",
+        "79",
+        "85",
+        "92",
+        "98"
+      ]
+    }
+  ]
+}

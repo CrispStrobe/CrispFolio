@@ -1,0 +1,711 @@
+{
+  "credit": "Arabic and Latin Corpus v0.4.0, Dag Nikolaus Hasse et al.; https://doi.org/10.5281/zenodo.21065898",
+  "licence": "CC-BY-SA-4.0",
+  "pairs": [
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-abeng-simplmed.ar",
+      "source_sha256": "f129117b19fde52a09d75a51d7599bd10595dde32ed13e0b8f29c6c164bb29f5",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-abeng-simplmed.la",
+      "target_sha256": "a367ffdfd1e23eb182fdaffc962de90ea7649bd29d74167ae48fd4e9dd365eeb",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albat-stellarum.ar",
+      "source_sha256": "38008f751122ddaea63423d3a03cdf3ffa76a474a09dfdab59997d1822058bda",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albat-stellarum.la",
+      "target_sha256": "a23205b498d9271ff69e9466092f53dd98a4bd19498bfdc859c1432080abafe4",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albu-abbr.ar",
+      "source_sha256": "c1717306501e38bd2ea52505116f1d81db60f4644eda09605bb20eeb5cb2989d",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albu-abbr.la",
+      "target_sha256": "0fed47b405bd7e36b24b247183a7b4ecb5bff414fd47cdbd3951c6be877d3c42",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "label-only": 3
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albu-coni.ar",
+      "source_sha256": "c6c48600cb590d3037552ada0edb8acf4120c69f9bea914cd55616666453c4ff",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albu-coni.la",
+      "target_sha256": "310130cc8b6b183844798c7441faf8d968e9c13a39917105f192ea33a3baf4e3",
+      "unique_paragraph_pairs": 3,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albu-intro.ar",
+      "source_sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albu-intro-her.la",
+      "target_sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albu-intro.ar",
+      "source_sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albu-intro-js.la",
+      "target_sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-albucasis-chirurgia.ar",
+      "source_sha256": "7efc2848c2af119984c46efa663676192014ebe18fe03962152f1d5c7538d4eb",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-albucasis-chirurgia.la",
+      "target_sha256": "fdab5aedc97800947988de810ecc58cb32142baa58af1bbc7e464066a4c9a4e4",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "label-only": 28
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-alcab-intro.ar",
+      "source_sha256": "7c5d99b61b0d3a67e7585c141e5e721b97cf6e0c220fe6468ed99c373138234f",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-alcab-intro.la",
+      "target_sha256": "a8cd4ebe94022a2b695683d70cf7dd630e13dfb82f4850622b8f897725e91e9a",
+      "unique_paragraph_pairs": 28,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "competing-paragraph": 7
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-alex-sens.ar",
+      "source_sha256": "5d2977c88ee96d7175e31ffbd7bd868d0281edb728e08821ef5a5e74d9248236",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-alex-sens.la",
+      "target_sha256": "8d3b22c568f42581b35284276a8dde8f74035d671e6f8207778e1ee3f16eeba5",
+      "unique_paragraph_pairs": 7,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-algorismi-algebra.ar",
+      "source_sha256": "67313fc47f530a4c92dd3ca6118688365ec39d65fc2171aa7169514ef140cc61",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-algorismi-algebra-gc.la",
+      "target_sha256": "2a941ea9e1966d690d87bdb079446039849eb54f40cec63d8f69c6a17923fb79",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-algorismi-algebra.ar",
+      "source_sha256": "67313fc47f530a4c92dd3ca6118688365ec39d65fc2171aa7169514ef140cc61",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-algorismi-algebra-rc.la",
+      "target_sha256": "783eaf314e34486f2216ed26bed95eca15f216d03a91b1cfc3e82327ec60ad9d",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-alhaz-conf.ar",
+      "source_sha256": "8543b923798b245403cabf4ed34e2876024d33a05d7768a8148cb3d264d41e6a",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-alhaz-conf.la",
+      "target_sha256": "203f3aea946214e69961add76079d83961e401de2ed22b2563624d6fd7335cf0",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "ambiguous-occurrence": 3,
+        "competing-paragraph": 353,
+        "reciprocal-coordinate-candidate": 36
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-alhaz-opt.ar",
+      "source_sha256": "83b353dee55c7273e72ffdfc8f94dc071eb9ab4fed0c4aea620390a17045c6d0",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-alhaz-opt.la",
+      "target_sha256": "3d5e4baf5cfc0d7b45d5b9869983f08cd91bec85eab5f1039f0c2a0a5651686e",
+      "unique_paragraph_pairs": 392,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-alpet-celorum.ar",
+      "source_sha256": "88835682ec1f845e73368e0ba6dfc37451f216cdf88d849fe857e22c1b4cd9f3",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-alpet-celorum.la",
+      "target_sha256": "6023eb9969f68ba1ebf871210105833d0240ba411000a74d206ad42928458a4d",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "ambiguous-occurrence": 425
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aris-anim2.ar",
+      "source_sha256": "2c465133f5712b71c68005baa8327892ffa4d4424b0f9446a5b0508b08115c85",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aris-anim2.la",
+      "target_sha256": "d312fdc538b9df8c54a03621d6b744255764d04a323a20f2c12e308048b13c2d",
+      "unique_paragraph_pairs": 425,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "ambiguous-occurrence": 312,
+        "competing-paragraph": 60
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aris-anim3.ar",
+      "source_sha256": "3fbc81fdb95113220fd5c7b51f4c137be04ceda92e7214ff03278efd8b4b492b",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aris-anim3.la",
+      "target_sha256": "061fd5ed75c05ccac4a159c11b9694e699a7a75457544814582f6ac44dfd3056",
+      "unique_paragraph_pairs": 372,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aris-anpost.ar",
+      "source_sha256": "55f4df98d1cf27e1ec921b7e5d4c137a5e332df08bd04db0f1ee9ed4bec7f7b0",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aris-anpost.la",
+      "target_sha256": "5c93e76bca9568e109665bf53ce4369ed608967c663049cac94d1ca4bab00043",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aris-meteora.ar",
+      "source_sha256": "19f3d3d0f4b516fc2ae299ec236535eb4cc52a46ae42547cb5b67260313dfcb6",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aris-meteora.la",
+      "target_sha256": "bed29c863591acbdbd18738c5c6b1a18eedf6f340a88a7865c378f6e0427fec6",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aver-colliget.ar",
+      "source_sha256": "876ec8801c079c395ac860314bc0983419404b578799eb4db81c03d9f5ff50da",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aver-colliget.la",
+      "target_sha256": "c980a42903d84def2ec3fdcca40c5c460709d70f4f55e9b4e47d2de60db6ca8a",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "competing-paragraph": 2,
+        "reciprocal-coordinate-candidate": 1
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aver-epparv.ar",
+      "source_sha256": "d314c07e1baee395b2ba452c81d0c7d60328e7a7d217da75b8d8080e256bd780",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aver-epparv.la",
+      "target_sha256": "adead85957304d4696e1da0a4d9c88b488f4e50c29d58f55865e487bc6d9c680",
+      "unique_paragraph_pairs": 3,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "ambiguous-occurrence": 5,
+        "competing-paragraph": 107,
+        "label-only": 27
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aver-mcanprio.ar",
+      "source_sha256": "1e134841c7bfdce1c04c2b0e8407146f1a3f5632bebb43f72ebbcfe8773a099b",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aver-mcanprio.la",
+      "target_sha256": "983a3dc041b771fc0afe1bb684272264340fe9949a43dbf1960c126f60c2086a",
+      "unique_paragraph_pairs": 139,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "competing-paragraph": 2,
+        "label-only": 33,
+        "reciprocal-coordinate-candidate": 62
+      },
+      "reviewed_label_check": {
+        "other_unreviewed": 0,
+        "recovered": 62,
+        "reference": 96
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-aver-mcint.ar",
+      "source_sha256": "b3e35e26a29d58b07857a0e96cc120fb805340bbbad5004c5e10e86f5c82f2db",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-aver-mcint.la",
+      "target_sha256": "c2c7d7128d6c611849893e866a2b4b03ad9a5e7778c507d82eb37fd6a8afc6ff",
+      "unique_paragraph_pairs": 97,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-averiunior-int.ar",
+      "source_sha256": "a32b29243ec724e25fad471926c9143a67cd4ebb909c73db26773afdb84271c7",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-averiunior-int.la",
+      "target_sha256": "dd3a3b0bf003889cfb785d4f894e477ffce83a0b68ba3523e4cdcb2452f7eb91",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "ambiguous-occurrence": 1,
+        "competing-paragraph": 160,
+        "reciprocal-coordinate-candidate": 89
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-an.ar",
+      "source_sha256": "590ff60803a766513bea7dbd0f205175ddf1467cb5fa5d67951c6fbb1f84478a",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-an.la",
+      "target_sha256": "ca54c0314c0b5cdfb0fd85f26df72c61430dd59447edde2f0f5fddb5621461a3",
+      "unique_paragraph_pairs": 250,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-caelo.ar",
+      "source_sha256": "28e397af2652631124e9f010b6855ac6aee24aa83eb45ccd2741a3c01f4ce1aa",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-caelo.la",
+      "target_sha256": "3cdef9371f41f8e5ff1bcd7998c99170e900a48c2316a9d720841e10a92106b7",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-canon.ar",
+      "source_sha256": "014e2f398f5de417a7d692471eb3f34682d754d6c0d44e6ddb76ccf369010b96",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-canon.la",
+      "target_sha256": "162ec25767e6dd211aaaf644cc2a46bfbd807f1482b8ae74a74704b2f8a602b6",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-cantica.ar",
+      "source_sha256": "418795c98e0884569bfad869367b5c6246d461f8e0ef678aaeddfbff6a2a8330",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-cantica.la",
+      "target_sha256": "e691badc8f7e34017dda3e5def1cead363e6894b58fa3b600ca2de04abe0685c",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-gen.ar",
+      "source_sha256": "3306aea0e3b73dbf538913fcf8cba4e8f61f2a034a3a17e03256d99d3729bf26",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-gen.la",
+      "target_sha256": "59dce0eded9941d34066d2479f72a69670b8d1d5f71215803a3748a00d925ef8",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-log.ar",
+      "source_sha256": "88e1bca03aadb2ce6a1ce170329c3305983e5b456734d21b65d43aaaa3342976",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-log.la",
+      "target_sha256": "3426132a254bb686be26bd1e0f8cad1d577d7bd90581d3bfccf32c9059b39269",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "competing-paragraph": 115,
+        "crossing": 14,
+        "reciprocal-coordinate-candidate": 302
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-met.ar",
+      "source_sha256": "3835933f5bdc6c30abf4f4d80a24180de651252e20a23f32077319274f6a6340",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-met.la",
+      "target_sha256": "962eed322d0d1626d1e45847752ddd6668cd8ab513e8b08a73e975293312bd84",
+      "unique_paragraph_pairs": 431,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-qual.ar",
+      "source_sha256": "0e87f2bd709f591b8a7b129b4ea36ca2172033d025c47b75c7641c17597599ce",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-qual.la",
+      "target_sha256": "1c5875eda0274511709b6909a59464f8006c60c3d1bb8364221fa8b4fc9fa769",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-avic-vircord.ar",
+      "source_sha256": "9fa7287180bea2ad9b38c11df6cd47d9d98bac74a59747f81e4faec8c9444631",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-vircord.la",
+      "target_sha256": "5dabd93a77448b6c064fc4bd4dea850ae9098e8176316af7bf88023c0c8d1cf4",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "chapters 2–9 only",
+      "source": "alcorpus-avic-vircord.ar",
+      "source_sha256": "9fa7287180bea2ad9b38c11df6cd47d9d98bac74a59747f81e4faec8c9444631",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-avic-speccord.la",
+      "target_sha256": "f503fec356a31e1555fa3cf1981e4033e1722a76d065bd21a3796adf770d158e",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "explicit partial-translation catalogue record"
+    },
+    {
+      "counts": {
+        "reciprocal-coordinate-candidate": 1
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-fara-int.ar",
+      "source_sha256": "7ad45d592ef8b16de289aef05e35f52138e4b8e3476f11e12a42fe062a995ce4",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-fara-int.la",
+      "target_sha256": "1bc8577d18d22b2aaab176a099c0c259635cf4cb084283705927be40762c9ba0",
+      "unique_paragraph_pairs": 1,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "competing-paragraph": 89,
+        "reciprocal-coordinate-candidate": 27
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-fara-scien.ar",
+      "source_sha256": "989da2e0923c502f79bf8110fdfff4130f40db7d6a8bb8db99f8e05f6458e1e0",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-fara-scien-gc.la",
+      "target_sha256": "ed3c968370451adbe8482b3e4d57dd031b115b1dc3de4710840585aad758e5c6",
+      "unique_paragraph_pairs": 116,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-gazali-maqasid.ar",
+      "source_sha256": "750fedf670dc52768ff533f4c00b66bd6288dcb091846eca218e66eb79a3afb5",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-gazali-maqasid.la",
+      "target_sha256": "b1f4801d99f42c5d41c5a6eb1f977b5a1638db1a8fc90a521a529aef4716a594",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "logic only",
+      "source": "alcorpus-gazali-maqasid.ar",
+      "source_sha256": "750fedf670dc52768ff533f4c00b66bd6288dcb091846eca218e66eb79a3afb5",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-gazali-maqasid-log.la",
+      "target_sha256": "4b2454a5dd7ec31d53047e3366fc065336ee953b8dc76d8ebef58866994ec170",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "explicit partial-translation catalogue record"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-ibntum-unione.ar",
+      "source_sha256": "c9be6838d6f1330e7386a77bd70f0ac0eead6c6d570a891a44ba3cf7e84ce8fd",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-ibntum-unione.la",
+      "target_sha256": "a9c5eca46e232a9e86be9f40ac6d77f76c93ffb7b4b58cc046a2cf07996a4dd3",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-jazzar-obl.ar",
+      "source_sha256": "1a04a96c435caaecfacec3091ad6febd1c67ac6ff2bc237f2d4d7c70c3f0725b",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-jazzar-obl.la",
+      "target_sha256": "4203a5c81b018196e6e70959472fbae7d1807d43b7add8c0ba06faa30c3ed16e",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-juzjani-prol.ar",
+      "source_sha256": "6131e26bc973945dbe17dd72e9fd4c942bf2782760e9399f482f2a27b51490df",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-juzjani-prol.la",
+      "target_sha256": "fbd9344ec455f2a7058c62780b6e0b4e856a085fbe94a907ebdf2361660404fb",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-kindi-grad.ar",
+      "source_sha256": "6d3415d63b2e4e69232c4d59cb48d6219d154f5a911f5eca8008cd73ff31cfcc",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-kindi-grad.la",
+      "target_sha256": "2e9371ea91543f597bb693445e71be905cab775ae5e024335c1acafc40c3e2b5",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-kindi-int.ar",
+      "source_sha256": "7cd90c00a758657ccafc747954772387ea788c10c7d7c6a8ae42a4701e9bd8d6",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-kindi-int-dg.la",
+      "target_sha256": "2f646eaedc7ec607052c9ef863ea2e24d83f65009b40cbb4be531734b256e5db",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-kindi-int.ar",
+      "source_sha256": "7cd90c00a758657ccafc747954772387ea788c10c7d7c6a8ae42a4701e9bd8d6",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-kindi-int-gc.la",
+      "target_sha256": "896c88791882467131b43691b228c9c4f6b0635406d4ed453cce50dfad703198",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-kindi-som.ar",
+      "source_sha256": "ad6e7fb0ef7c365bf6b45ace5ce019f2fc70d9cb2294328f609acc1c833c5857",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-kindi-som.la",
+      "target_sha256": "657c74b836bd3e871e9de3fb4f189a07b6abe423b1d3f45b371b451f4fc6dee4",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {
+        "label-only": 134
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-mesue-aph.ar",
+      "source_sha256": "7b98aa0d492a9de53105f8951393096cf6d18dd2f270db3424ecf0ef20e9892d",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-mesue-aph-a.la",
+      "target_sha256": "6397d0c2b4facef56356877f4eaf0997230c45a66812013971fa7032bc84714d",
+      "unique_paragraph_pairs": 134,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {
+        "crossing": 4,
+        "label-only": 129
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-mesue-aph.ar",
+      "source_sha256": "7b98aa0d492a9de53105f8951393096cf6d18dd2f270db3424ecf0ef20e9892d",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-mesue-aph-b.la",
+      "target_sha256": "921fcdd561fc15d0439ae7cbeca043511768de0ab7c1633483220d334b2757ac",
+      "unique_paragraph_pairs": 133,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {
+        "label-only": 255
+      },
+      "scope": "whole-work candidate",
+      "source": "alcorpus-nico-plan.ar",
+      "source_sha256": "8bb1d88b66c6c15eb38544ef89859a203c81f9361b4b5185149c6c9d3e0adfe0",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-nico-plan.la",
+      "target_sha256": "5bd12191d9106af8c31021b4b89b34fa63d6fe82504c95886aecfc7a156f8ad0",
+      "unique_paragraph_pairs": 255,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-ps-aris-caus.ar",
+      "source_sha256": "d27d8ddc9d601e43a0ecb6bc3efd3c41861d47fc381a22459c56fd25fcb0316a",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-ps-aris-caus.la",
+      "target_sha256": "e05a8709f3cbbfe7b6616984536b8c9ad11edb4ecfef267b9893605f04142698",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-ps-fara-flos.ar",
+      "source_sha256": "daf132114c4d338334701a487aa7c76efa1901b371cdafec385965a468ba8b48",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-ps-fara-flos.la",
+      "target_sha256": "315d6a6145c4bf238941bf8852825b914df6267033ec85b63d8b4ccabcd9a147",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-rhaz-alman.ar",
+      "source_sha256": "43b3cee98c631d6e4ba7b00267e43eeb131d4060db3d63604e5357491cfd7f37",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-rhaz-alman-b.la",
+      "target_sha256": "30698f165aa948771fd11c475da68dc6d45ef80b66fe0f24747d26b21d7c8092",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-rhaz-aph.ar",
+      "source_sha256": "d6c8a3dd31783566e6012fb54a1d0973388529f01fa682498d9dbb6e50044923",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-rhaz-aph.la",
+      "target_sha256": "d109851246abf7eed6ea4730a2b534da7eb86cb5991f2385f27b5c7fb1e86c22",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-rhaz-intro.ar",
+      "source_sha256": "a282059501598cd907e8d48739728ee18f3cf981e846da7615197242fcbced79",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-rhaz-intro.la",
+      "target_sha256": "0b5ee2ff4417713c1618522690f755fbc1e08de1e58de4c3b876ab4645cb3378",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-saffar-astrolab.ar",
+      "source_sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-saffar-astrolab-js.la",
+      "target_sha256": "b21bfb8c3c7006c3895d95f6396842c29e52586c7642b6c1d87697ae7b2bd8b5",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-saffar-astrolab.ar",
+      "source_sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-saffar-astrolab-pt.la",
+      "target_sha256": "b0b7d02dac9f89b115c89bd78d401fa65d44521e949fae4e5dd3e9c73026003b",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "reviewed alternate translation suffix"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-thab-almag.ar",
+      "source_sha256": "a507ab0ff465d91c74cbd2f2ad8cbd5863c6dd8d8a388037978e9a13ff676348",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-thab-almag.la",
+      "target_sha256": "9f7132805f390efbc5c8b8145ef638a131400e5a3b8dca32b8b7a2b9ecc32829",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-thab-ann.ar",
+      "source_sha256": "391599a33573f4ce1020c8c1b0c2b9fd99b0c086041c3bbc3688907fd09a7edd",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-thab-ann.la",
+      "target_sha256": "3b8df182d6a6a5935c018900aa5de1f0fc41d59f7f4dbf95efccaa958a76e2d8",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-theod-habit.ar",
+      "source_sha256": "9fd8e2b3c622bb6f4a249317a03eb8709ef4c2e347a165996cd534c9501b6900",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-theod-habit.la",
+      "target_sha256": "87ef74fbaa591597eb7b096754e127c08e848c434be0588513dc7341e365c023",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    },
+    {
+      "counts": {},
+      "scope": "whole-work candidate",
+      "source": "alcorpus-zahel-elect.ar",
+      "source_sha256": "29510b8d96221aa1d0b4720dd3c5371194daa4761bc1ba2cef019c46d4ead02f",
+      "status": "research-only-not-gold",
+      "target": "alcorpus-zahel-elect.la",
+      "target_sha256": "8d9722061b7919c637bf167b6ee9a4d9e647e23679054ff79247c4fe14280645",
+      "unique_paragraph_pairs": 0,
+      "work_evidence": "shared upstream stem"
+    }
+  ],
+  "reader_promotion": false,
+  "schema": 1,
+  "source_revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "summary": {
+    "counts": {
+      "ambiguous-occurrence": 746,
+      "competing-paragraph": 895,
+      "crossing": 18,
+      "label-only": 609,
+      "reciprocal-coordinate-candidate": 518
+    },
+    "pairs": 58,
+    "pairs_with_candidates": 7,
+    "witnesses": 109
+  },
+  "tier": "B"
+}

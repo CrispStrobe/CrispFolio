@@ -16,6 +16,8 @@ from mirror_medieval_texts import REPO, TABLES, fetch, jsonl, load_jsonl, snapsh
 ROOT = Path(__file__).parent
 REGISTRY = ROOT / 'medieval_etexts.json'
 SAL_URL = 'https://www.salamanca.school/data/sal-tei-corpus.zip'
+# Complete publisher editions that are absent from the bulk ZIP.
+SAL_INDIVIDUAL = {'W0012', 'W0027'}
 MGH_URL = 'https://data.mgh.de/openmgh/'
 SAL_PROJECT_RIGHTS = 'https://www.salamanca.school/project.html'
 BY = 'https://creativecommons.org/licenses/by/4.0'
@@ -230,12 +232,16 @@ def append_catalog(tables, manifest, meta):
 def acquire(registry, output, cached=None):
     rows=registry['editions']
     sal = None
-    if any(m['provider'] == 'salamanca' for m in rows):
+    if any(m['provider'] == 'salamanca' and m['id'] not in SAL_INDIVIDUAL for m in rows):
         sal=zipfile.ZipFile(cached/'sal.zip' if cached else io.BytesIO(fetch(SAL_URL,'salamanca.school')))
     for meta in rows:
         id=meta['id']
         if meta['provider']=='salamanca':
-            raw=archive_member(sal,id+'.xml')
+            if id in SAL_INDIVIDUAL:
+                url = f'https://www.salamanca.school/data/{id}/{id}.xml'
+                raw = (cached / f'{id}.xml').read_bytes() if cached else fetch(url, 'salamanca.school')
+            else:
+                raw=archive_member(sal,id+'.xml')
         else:
             if not re.fullmatch(r'bsb\d{8}',id):
                 raise ValueError('invalid MGH ID')

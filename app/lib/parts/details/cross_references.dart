@@ -16,15 +16,28 @@ class _CrossReferencesState extends State<_CrossReferences> {
   int? _texts;
   bool _all = false;
 
+  void _refresh(Shelf shelf) {
+    _texts = shelf.packs.length;
+    _places = shelf.packs.any((p) => p.references == crossReferences)
+        ? crossReferencesOf(shelf, widget.pack, widget.passage)
+        : SynchronousFuture(const <CrossReferencePlace>[]);
+  }
+
+  @override
+  void didUpdateWidget(_CrossReferences oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.passage != widget.passage) {
+      _all = false;
+      _refresh(ShelfScope.read(context));
+    }
+  }
+
   /// Looks again when a Bible or the cross-references were downloaded.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final shelf = ShelfScope.of(context), texts = shelf.packs.length;
-    if (texts != _texts) {
-      _places = crossReferencesOf(shelf, widget.pack, widget.passage);
-    }
-    _texts = texts;
+    final shelf = ShelfScope.of(context);
+    if (shelf.packs.length != _texts) _refresh(shelf);
   }
 
   @override

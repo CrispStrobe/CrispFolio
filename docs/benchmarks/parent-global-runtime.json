@@ -1,0 +1,144 @@
+{
+  "confirmation": {
+    "edges": {
+      "ar-la": {
+        "either-hybrid": {
+          "differentEdgeDecisions": 3,
+          "differentScenarios": 3,
+          "scenarios": 54
+        },
+        "globalBase": {
+          "differentEdgeDecisions": 12,
+          "differentScenarios": 5,
+          "scenarios": 54
+        },
+        "hybrid": {
+          "differentEdgeDecisions": 3,
+          "differentScenarios": 3,
+          "scenarios": 54
+        },
+        "overlap": {
+          "differentEdgeDecisions": 4,
+          "differentScenarios": 4,
+          "scenarios": 54
+        },
+        "selected-recover": {
+          "differentEdgeDecisions": 5,
+          "differentScenarios": 5,
+          "scenarios": 54
+        },
+        "selected-veto": {
+          "differentEdgeDecisions": 3,
+          "differentScenarios": 3,
+          "scenarios": 54
+        }
+      },
+      "grc-eng": {
+        "either-hybrid": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 54
+        },
+        "globalBase": {
+          "differentEdgeDecisions": 67,
+          "differentScenarios": 22,
+          "scenarios": 54
+        },
+        "hybrid": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 54
+        },
+        "overlap": {
+          "differentEdgeDecisions": 17,
+          "differentScenarios": 9,
+          "scenarios": 54
+        },
+        "selected-recover": {
+          "differentEdgeDecisions": 9,
+          "differentScenarios": 9,
+          "scenarios": 54
+        },
+        "selected-veto": {
+          "differentEdgeDecisions": 9,
+          "differentScenarios": 9,
+          "scenarios": 54
+        }
+      }
+    },
+    "mean": 0.9993169520325953,
+    "vectors": 463,
+    "worst": 0.9678044196174289
+  },
+  "holdout": {
+    "edges": {
+      "ar-la": {
+        "either-hybrid": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 80
+        },
+        "globalBase": {
+          "differentEdgeDecisions": 50,
+          "differentScenarios": 16,
+          "scenarios": 80
+        },
+        "hybrid": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 80
+        },
+        "overlap": {
+          "differentEdgeDecisions": 1,
+          "differentScenarios": 1,
+          "scenarios": 80
+        },
+        "selected-recover": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 80
+        },
+        "selected-veto": {
+          "differentEdgeDecisions": 0,
+          "differentScenarios": 0,
+          "scenarios": 80
+        }
+      },
+      "grc-eng": {
+        "either-hybrid": {
+          "differentEdgeDecisions": 2,
+          "differentScenarios": 2,
+          "scenarios": 80
+        },
+        "globalBase": {
+          "differentEdgeDecisions": 36,
+          "differentScenarios": 19,
+          "scenarios": 80
+        },
+        "hybrid": {
+          "differentEdgeDecisions": 2,
+          "differentScenarios": 2,
+          "scenarios": 80
+        },
+        "overlap": {
+          "differentEdgeDecisions": 7,
+          "differentScenarios": 7,
+          "scenarios": 80
+        },
+        "selected-recover": {
+          "differentEdgeDecisions": 3,
+          "differentScenarios": 3,
+          "scenarios": 80
+        },
+        "selected-veto": {
+          "differentEdgeDecisions": 2,
+          "differentScenarios": 2,
+          "scenarios": 80
+        }
+      }
+    },
+    "mean": 0.9995898006701911,
+    "vectors": 628,
+    "worst": 0.9909252091676307
+  }
+}

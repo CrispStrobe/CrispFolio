@@ -1,0 +1,530 @@
+{
+  "source": "Sefaria index/versions API, 2026-12-29",
+  "authors": [
+    {
+      "title": "Responsa of Rema",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Responsa_of_Rema",
+      "authors": [
+        "moses-isserles-(rema)"
+      ],
+      "claimed": "Moses Isserles",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 4",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_4",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Maharik",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Maharik",
+      "authors": [
+        "joseph-colon"
+      ],
+      "claimed": "Joseph Colon",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Ohev Yisrael",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ohev_Yisrael",
+      "authors": [
+        "avraham-yehoshua-heshel"
+      ],
+      "claimed": "Abraham Joshua Heshel of Apta",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Maggid Devarav leYaakov",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Maggid_Devarav_leYaakov",
+      "authors": [
+        "dov-baer-of-mezeritch-(maggid-of-mezeritch)"
+      ],
+      "claimed": "Dov Ber of Mezeritch",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Noda BiYehudah I",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Noda_BiYehudah_I",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "claimed": "Ezekiel Landau",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Tiferet Shlomo",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Tiferet_Shlomo",
+      "authors": [
+        "shlomo-hakohen-rabinowicz"
+      ],
+      "claimed": "Shlomo Rabinowicz of Radomsk",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Noda BiYehudah II",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Noda_BiYehudah_II",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "claimed": "Ezekiel Landau",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Peri HaAretz",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Peri_HaAretz",
+      "authors": [
+        "menachem-mendel-of-vitebsk"
+      ],
+      "claimed": "Menachem Mendel of Vitebsk",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Maharit",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Maharit",
+      "authors": [
+        "yosef-trani"
+      ],
+      "claimed": "Joseph Trani (Maharit)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRan",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRan",
+      "authors": [
+        "nissim-of-gerona-(ran)"
+      ],
+      "claimed": "Nissim of Gerona",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuva MeAhava Part I",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuva_MeAhava_Part_I",
+      "authors": [
+        "elazar-fleckeles"
+      ],
+      "claimed": "Eleazar Fleckeles",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 1",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_1",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Bayit Chadash",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Bayit_Chadash",
+      "authors": [
+        "yoel-ben-shmuel-sirkes"
+      ],
+      "claimed": "Joel Sirkes",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Ya'arot Devash II",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ya%27arot_Devash_II",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "claimed": "Jonathan Eybeschutz",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Min HaShamayim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Min_HaShamayim",
+      "authors": [
+        "jacob-of-marvege"
+      ],
+      "claimed": "Jacob of Marvege",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Maharil",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Maharil",
+      "authors": [
+        "yaakov-levi-moelin"
+      ],
+      "claimed": "Jacob Moellin (Maharil)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Rabbi Akiva Eiger",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Rabbi_Akiva_Eiger",
+      "authors": [
+        "akiva-eiger"
+      ],
+      "claimed": "Akiva Eiger",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Beit Aharon",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Beit_Aharon",
+      "authors": [
+        "aaron-ben-asher-perlow-of-karlin"
+      ],
+      "claimed": "Aaron Perlow of Karlin",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Terumat HaDeshen",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Terumat_HaDeshen",
+      "authors": [
+        "israel-isserlin"
+      ],
+      "claimed": "Israel Isserlein",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Zera Kodesh",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Zera_Kodesh",
+      "authors": [
+        "naftali-tzvi-horowitz"
+      ],
+      "claimed": "Naftali Tzvi Horowitz of Ropshitz",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Toldot Yaakov Yosef",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Toldot_Yaakov_Yosef",
+      "authors": [
+        "jacob-joseph-of-polonne"
+      ],
+      "claimed": "Jacob Joseph of Polonne",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Degel Machaneh Ephraim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Degel_Machaneh_Ephraim",
+      "authors": [
+        "moshe-chaim-ephraim-of-sudilkov"
+      ],
+      "claimed": "Moses Hayyim Ephraim of Sudilkov",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRosh",
+      "authors": [
+        "rosh"
+      ],
+      "claimed": "Asher ben Jehiel",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Divrei Emet",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Divrei_Emet",
+      "authors": [
+        "jacob-isaac-horowitz"
+      ],
+      "claimed": "Jacob Isaac Horowitz of Lublin",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 5",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_5",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Maharam",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Maharam",
+      "authors": [
+        "maharam-of-rothenburg"
+      ],
+      "claimed": "Meir of Rothenburg",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRi Migash",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRi_Migash",
+      "authors": [
+        "joseph-ibn-migash"
+      ],
+      "claimed": "Joseph ibn Migash",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 2",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_2",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Peri Tzadik",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Peri_Tzadik",
+      "authors": [
+        "tzadok-hakohen-of-lublin"
+      ],
+      "claimed": "Zadok ha-Kohen of Lublin",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Responsa Maharashdam",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Responsa_Maharashdam",
+      "authors": [
+        "samuel-de-medina"
+      ],
+      "claimed": "Samuel de Medina",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRivash",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRivash",
+      "authors": [
+        "isaac-ben-sheshet-perfet"
+      ],
+      "claimed": "Isaac ben Sheshet Perfet (Rivash)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaGeonim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaGeonim",
+      "authors": [],
+      "claimed": "Geonic responsa (anthology; Nathan Coronel edition)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot Maharshal",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_Maharshal",
+      "authors": [
+        "maharshal"
+      ],
+      "claimed": "Solomon Luria",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 3",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_3",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Maor VaShemesh",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Maor_VaShemesh",
+      "authors": [
+        "kalonymus-kalman-epstein"
+      ],
+      "claimed": "Kalonymus Kalman Epstein",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Responsa Rav Pealim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Responsa_Rav_Pealim",
+      "authors": [
+        "yosef-hayyim"
+      ],
+      "claimed": "Yosef Hayyim",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Shevet Musar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Shevet_Musar",
+      "authors": [
+        "eliyahu-hakohen-haitamri"
+      ],
+      "claimed": "Elijah ha-Kohen of Smyrna",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Responsa Maharam of Padua",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Responsa_Maharam_of_Padua",
+      "authors": [
+        "maharam-of-padua"
+      ],
+      "claimed": "Meir Katzenellenbogen (Maharam of Padua)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Responsa Chatam Sofer",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Responsa_Chatam_Sofer",
+      "authors": [
+        "moses-sofer"
+      ],
+      "claimed": "Moses Sofer (Hatam Sofer)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Yesod VeShoresh HaAvodah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Yesod_VeShoresh_HaAvodah",
+      "authors": [
+        "alexander-ziskind-of-grodno"
+      ],
+      "claimed": "Alexander Ziskind of Grodno",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Tzidkat HaTzadik",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Tzidkat_HaTzadik",
+      "authors": [
+        "tzadok-hakohen-of-lublin"
+      ],
+      "claimed": "Zadok ha-Kohen of Lublin",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Avodat Yisrael",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Avodat_Yisrael",
+      "authors": [
+        "israel-hopstein-of-kozhnitz"
+      ],
+      "claimed": "Israel Hopstein of Kozhnitz",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 6",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRadbaz_Volume_6",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "claimed": "David ibn Zimra (Radbaz)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Sefer HaTashbetz",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaTashbetz",
+      "authors": [
+        "shimon-ben-tzemach-duran"
+      ],
+      "claimed": "Simeon ben Zemah Duran",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Shivchei HaBesht",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Shivchei_HaBesht",
+      "authors": [
+        "dov-ber-ben-samuel"
+      ],
+      "claimed": "Dov Ber ben Samuel",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    },
+    {
+      "title": "Yismach Moshe",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Yismach_Moshe",
+      "authors": [
+        "moshe-teitelbaum-of-ujhel"
+      ],
+      "claimed": "Moses Teitelbaum of Ujhel",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+    }
+  ],
+  "hold": [
+    {
+      "title": "Teshuvot Bayit Chadash",
+      "version": "Frankfurt am Main, 1697",
+      "reason": "Only 45 nonempty segments / 4,678 Hebrew words versus 922 segments in selected Ostroh witness; scope not identified."
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "version": "Teshuvot HaRosh, Venice, 1607",
+      "reason": "Only two segments / 100 Hebrew words; tiny excerpt."
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "version": "Teshuvot HaRosh, Vilna, 1885 -- typed",
+      "reason": "Only 37 nonempty segments / 2,618 Hebrew words; excerpt scope unresolved."
+    },
+    {
+      "title": "Teshuvot Maharshal",
+      "version": "Teshuvot Maharshal, Fürth, 1768",
+      "reason": "Only eight nonempty segments / 685 Hebrew words; excerpt scope unresolved."
+    },
+    {
+      "title": "Responsa Chatam Sofer",
+      "version": "Pressburg, 1855 [typed]",
+      "reason": "Only nine nonempty segments / 835 Hebrew words; excerpt scope unresolved."
+    }
+  ],
+  "quality_corrections": [
+    {
+      "id": "menasseh-ben-israel/nishmat-chayyim/sefaria-otz-1b1e0901d8d1/he-json",
+      "sha256": "6c5c1dd5f6ddc16488c6b10c781461a1ae7dda1f02cb2610bb34f29cc108f8d4",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Nishmat%20Chayyim/Hebrew/Warsaw%2C%201876.json",
+      "quality": "ocr",
+      "evidence": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+    },
+    {
+      "id": "joseph-karo/avkat-rokhel/sefaria-otz-b0d1d82c8b40/he-json",
+      "sha256": "9d82bcd9bfa228e8fa97a647469d3d9f9a2dc67a31139af0255207ba9d6e388c",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Avkat%20Rokhel/Hebrew/Leipzig%2C%201859.json",
+      "quality": "ocr",
+      "evidence": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+    },
+    {
+      "id": "abraham-ibn-ezra/ibn-ezra-hakatzar-on-exodus/sefaria-otz-00c138d710ad/he-json",
+      "sha256": "72a50ebd44bc867cc058c1170cdf6a5c25644dee23329770b0d7d9b725d93723",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Ibn%20Ezra/Torah/Ibn%20Ezra%20HaKatzar%20on%20Exodus/Hebrew/Prague%2C%201840.json",
+      "quality": "ocr",
+      "evidence": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+    },
+    {
+      "id": "jacob-hagiz/halakhot-ketanot/sefaria-otz-d61e9ec67fca/he-json",
+      "sha256": "54d641f7994deb99c0578a2b70eca584b6baff4da83b88e4a9a0a4ad2279b810",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Halakhot%20Ketanot/Hebrew/Krakow%2C%201897.json",
+      "quality": "ocr",
+      "evidence": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+    }
+  ]
+}

@@ -50,6 +50,93 @@ Pack _analysedGreek() {
 }
 
 void main() {
+  test('same morphology keeps language and word class separate across lemmas', () async {
+    final builder = PackBuilder(_analysedGreek().info)..passage('1');
+    for (final (word, pos, lang) in [
+      ('λόγος', 'NOUN', 'grc'),
+      ('θεός', 'NOUN', 'grc'),
+      ('θεός', 'PROPN', 'grc'),
+      ('Deus', 'NOUN', 'la'),
+    ]) {
+      builder.token(
+        word,
+        after: ' ',
+        layers: {'pos': pos, 'lang': lang, 'morph': 'Case=Nom|Number=Sing'},
+      );
+    }
+    final hits = await sameParseOccurrences(Pack.open(builder.build()), 0);
+    expect(hits.map((h) => h.form), ['λόγος', 'θεός']);
+    expect((await sameParseOccurrences(_analysedGreek(), 0)).map((h) => h.token), [0, 2]);
+  });
+
+  test('Latin form candidates preserve spelling and count each token once', () async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'gen',
+              title: 'Genesis',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+              references: 'bible',
+            ),
+          )
+          ..passage('GEN.1.1')
+          ..token('creavit', after: ' ')
+          ..token('creata', after: ' ')
+          ..token('terra', after: ' ')
+          ..token('creavit', layers: {'lemma': 'another'}, after: ' ')
+          ..passage('GEN.1.2')
+          ..token('Creavitque');
+    final pack = Pack.open(b.build());
+    final study = await studyLatinForms(pack, 'creo');
+    expect(study.target, 'creo');
+    expect(study.forms, {'creavit': 1, 'creata': 1, 'Creavitque': 1});
+    expect(study.samples.map((s) => s.token), [0, 1, 4]);
+    expect((await studyLatinForms(pack, 'creo', maxSamples: 1)).samples, hasLength(1));
+    expect(studyWord(pack, 'creo').total, 0);
+  });
+
+  test('Latin homographs resolve per token and ignore guessed lemmas', () async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'la',
+              title: 'Latin',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+            ),
+          )
+          ..passage('REV.3.14')
+          ..token('creaturae', layers: {'lemma': 'creatura'})
+          ..passage('2')
+          ..token('creaturæ')
+          ..token('creatura', layers: {'lemma': 'creo'})
+          ..token('creatura', layers: {'lemma': 'creatura'})
+          ..token('creatura', layers: {'lemma': 'creatura', 'guess': '1'})
+          ..token('creavit')
+          ..token('legimus');
+    final pack = Pack.open(b.build());
+    Future<List<int>> hits(String lemma, LatinFormGroup group, {bool guessed = false}) async =>
+        (await studyLatinForms(
+          pack,
+          lemma,
+          group: group,
+          guessedEdition: guessed,
+        )).samples.map((s) => s.token).toList();
+    const single = LatinFormGroup.singleLemma, shared = LatinFormGroup.multipleLemmas;
+    expect(await hits('creo', single), [2, 5]);
+    expect(await hits('creatura', single), [0, 3]);
+    expect(await hits('creo', shared), [1, 4]);
+    expect(await hits('creatura', shared), [1, 4]);
+    expect(await hits('creo', shared, guessed: true), [0, 1, 2, 3, 4]);
+    expect(await hits('lego', single), [6]);
+    expect(await hits('lego', shared), isEmpty);
+  });
+
   test('Arabic concordance separates supplied roots, vocalized lemmas and estimates', () async {
     final builder =
         PackBuilder(
@@ -72,7 +159,10 @@ void main() {
           ..token('النبي')
           ..token('الأنبياء')
           ..token('كَتَبَ')
-          ..token('كُتُب');
+          ..token('كُتُب')
+          ..token('النُّبُوَّةِ', layers: {'lemma': 'النب', 'guess': 'yes', 'root': 'نبو'})
+          ..token('وَبِالنُّبُوءَةِ')
+          ..token('النب', layers: {'root': 'نبأ'});
     final pack = Pack.open(builder.build());
     Future<List<int>> positions(ArabicKey key, int token) async => [
       for (final hit in await key.occurrences(pack, token)) hit.token,
@@ -86,6 +176,10 @@ void main() {
     expect(ArabicKey.possibleRoot.at(pack, 2), 'كتب');
     expect(ArabicKey.possibleRoot.at(pack, 4), isNull);
     expect(await positions(ArabicKey.headword, 5), [5, 6]);
+    expect(await positions(ArabicKey.headword, 9), [9, 10]);
+    expect(await positions(ArabicKey.lexiconRoot, 9), [5, 6, 9, 10]);
+    expect(await positions(ArabicKey.root, 9), [9]);
+    expect(await positions(ArabicKey.lexiconRoot, 11), isEmpty);
   });
 
   test('ranked concordance preserves repeated words, scopes and context boundaries', () {
@@ -110,6 +204,12 @@ void main() {
     expect(study.total, 4);
     expect(study.forms, {'λόγος': 2, 'λόγον': 1, 'λόγων': 1});
     expect(study.pos, {'NOUN': 4});
+    final complete = studyWord(pack, 'λογος', maxSamples: 0);
+    expect(complete.samples, isEmpty);
+    expect(complete.readings['λόγος'], {
+      (language: 'grc', pos: 'NOUN', morph: 'Case=Nom|Number=Sing'): 2,
+    });
+    expect(complete.readings['λόγον']!.keys.single.morph, 'Case=Acc|Number=Sing');
     expect(study.features['Case'], {'Nom': 2, 'Acc': 1, 'Gen': 1});
     expect(study.features['Number'], {'Sing': 3, 'Plur': 1});
     expect(study.sections, {'JHN': 2, 'ROM': 2});

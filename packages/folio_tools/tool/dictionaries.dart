@@ -17,6 +17,10 @@ const _acai =
     'https://codeload.github.com/BibleAquifer/ACAI/tar.gz/d63ac077f8dcfaebc53ec26c483b85928341ea6c';
 
 const _perseus = 'https://codeload.github.com/PerseusDL/lexica/tar.gz/$perseusLexica';
+const _elementaryLewis =
+    'https://raw.githubusercontent.com/PerseusDL/lexica/'
+    '1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/'
+    'viaf2845558/viaf001/viaf2845558.viaf001.xml';
 
 /// Where the entries of each dictionary come from, by its id.
 const sources = {
@@ -25,6 +29,40 @@ const sources = {
   'wikt-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
   'wikt-he': '$_made/dictionary/Hebrew/kaikki.org-dictionary-Hebrew.jsonl.gz',
   'wikt-fa': '$_made/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl.gz',
+  'wikt-sa': '$_made/dictionary/Sanskrit/kaikki.org-dictionary-Sanskrit.jsonl.gz',
+  'wikt-enm': '$_made/dictionary/Middle%20English/kaikki.org-dictionary-MiddleEnglish.jsonl.gz',
+  'wikt-dum': '$_made/dictionary/Middle%20Dutch/kaikki.org-dictionary-MiddleDutch.jsonl.gz',
+  'wikt-el': '$_made/dictionary/Greek/kaikki.org-dictionary-Greek.jsonl.gz',
+  'wikt-el-de': '$_made/dewiktionary/Neugriechisch/kaikki.org-dictionary-Neugriechisch.jsonl.gz',
+  'wikt-pi': '$_made/dictionary/Pali/kaikki.org-dictionary-Pali.jsonl.gz',
+  'wikt-got': '$_made/dictionary/Gothic/kaikki.org-dictionary-Gothic.jsonl.gz',
+  'wikt-non': '$_made/dictionary/Old%20Norse/kaikki.org-dictionary-OldNorse.jsonl.gz',
+  'wikt-fro': '$_made/dictionary/Old%20French/kaikki.org-dictionary-OldFrench.jsonl.gz',
+  'wikt-frm': '$_made/dictionary/Middle%20French/kaikki.org-dictionary-MiddleFrench.jsonl.gz',
+  'wikt-akk': '$_made/dictionary/Akkadian/kaikki.org-dictionary-Akkadian.jsonl.gz',
+  'wikt-sux': '$_made/dictionary/Sumerian/kaikki.org-dictionary-Sumerian.jsonl.gz',
+  'wikt-uga': '$_made/dictionary/Ugaritic/kaikki.org-dictionary-Ugaritic.jsonl.gz',
+  'wikt-ang':
+      'https://kaikki.org/dictionary/Old%20English/kaikki.org-dictionary-OldEnglish.jsonl.gz',
+  'wikt-egy': 'https://kaikki.org/dictionary/Egyptian/kaikki.org-dictionary-Egyptian.jsonl.gz',
+  'wikt-peo':
+      'https://kaikki.org/dictionary/Old%20Persian/kaikki.org-dictionary-OldPersian.jsonl.gz',
+  'wikt-hit': 'https://kaikki.org/dictionary/Hittite/kaikki.org-dictionary-Hittite.jsonl.gz',
+  'wikt-sga': 'https://kaikki.org/dictionary/Old%20Irish/kaikki.org-dictionary-OldIrish.jsonl.gz',
+  'wikt-osx': 'https://kaikki.org/dictionary/Old%20Saxon/kaikki.org-dictionary-OldSaxon.jsonl.gz',
+  'wikt-cu':
+      'https://kaikki.org/dictionary/Old%20Church%20Slavonic/kaikki.org-dictionary-OldChurchSlavonic.jsonl.gz',
+  'wikt-orv':
+      'https://kaikki.org/dictionary/Old%20East%20Slavic/kaikki.org-dictionary-OldEastSlavic.jsonl.gz',
+  'wikt-pro':
+      'https://kaikki.org/dictionary/Old%20Occitan/kaikki.org-dictionary-OldOccitan.jsonl.gz',
+  'wikt-mga':
+      'https://kaikki.org/dictionary/Middle%20Irish/kaikki.org-dictionary-MiddleIrish.jsonl.gz',
+  'wikt-wlm':
+      'https://kaikki.org/dictionary/Middle%20Welsh/kaikki.org-dictionary-MiddleWelsh.jsonl.gz',
+  'wikt-nci':
+      'https://kaikki.org/dictionary/Classical%20Nahuatl/kaikki.org-dictionary-ClassicalNahuatl.jsonl.gz',
+  'wikt-tr': '$_made/dictionary/Turkish/kaikki.org-dictionary-Turkish.jsonl.gz',
   'wikt-syc': '$_made/dictionary/Classical%20Syriac/kaikki.org-dictionary-ClassicalSyriac.jsonl.gz',
   'wikt-arc': '$_made/dictionary/Aramaic/kaikki.org-dictionary-Aramaic.jsonl.gz',
   'wikt-cop': '$_made/dictionary/Coptic/kaikki.org-dictionary-Coptic.jsonl.gz',
@@ -35,6 +73,8 @@ const sources = {
   'wikt-de': '$_made/dewiktionary/Deutsch/kaikki.org-dictionary-Deutsch.jsonl.gz',
   'wikt-la-de': '$_made/dewiktionary/Latein/kaikki.org-dictionary-Latein.jsonl.gz',
   'wikt-grc-de': '$_made/dewiktionary/Altgriechisch/kaikki.org-dictionary-Altgriechisch.jsonl.gz',
+  'wikt-tr-de': '$_made/dewiktionary/Türkisch/kaikki.org-dictionary-Türkisch.jsonl.gz',
+  'wikt-ar-de': '$_made/dewiktionary/Arabisch/kaikki.org-dictionary-Arabisch.jsonl.gz',
   'inflection-grc': '$_made/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl.gz',
   'inflection-la': '$_made/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl.gz',
   'inflection-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
@@ -46,6 +86,7 @@ const sources = {
   'acai-pt': _acai,
   'lsj-full': _perseus,
   'lewis-short': _perseus,
+  'elementary-lewis': _elementaryLewis,
   'odenet': _odenet,
   'oewn': _oewn,
 };
@@ -140,6 +181,10 @@ Future<void> _make(String id, String folder) async {
         if (f.isFile && RegExp(r'^[^/]+/\w+/json/[^/]+\.json$').hasMatch(f.name))
           utf8.decode(f.readBytes()!),
     ], info);
+  } else if (id == 'elementary-lewis') {
+    final import = PerseusLexicon(info);
+    import.add(await _read(file).transform(utf8.decoder).join());
+    result = import.finish();
   } else if (sources[id] == _perseus) {
     final path = RegExp(
       id == 'lsj-full'

@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "lane": "CAT-11",
+  "pipeline": "crisp_pure_dart_arabic_morph",
+  "model_download_mb": 0,
+  "mandatory_corpus_download_gb": 0,
+  "delivery_architecture": "On-demand per-work .folio packs (zero mandatory 10 GB bulk download; optional offline CAMeL reranking documented in tool/arabic_camelbert/README.md).",
+  "accuracy_summary": {
+    "total_cases": 30,
+    "root_exact_matches": 24,
+    "root_accuracy": 0.8,
+    "proclitic_checks": 16,
+    "proclitic_exact_matches": 15,
+    "clitic_search_expansion_checks": 6,
+    "clitic_search_expansion_hits": 4,
+    "by_category": {
+      "clitic_segmentation": {
+        "cases": 8,
+        "root_exact_matches": 7,
+        "proclitic_checks": 8,
+        "proclitic_matches": 7
+      },
+      "alternate_readings": {
+        "cases": 8,
+        "root_exact_matches": 7,
+        "proclitic_checks": 0,
+        "proclitic_matches": 0
+      },
+      "archaic_philosophical": {
+        "cases": 8,
+        "root_exact_matches": 7,
+        "proclitic_checks": 8,
+        "proclitic_matches": 8
+      },
+      "ocr_and_tatweel": {
+        "cases": 6,
+        "root_exact_matches": 3,
+        "proclitic_checks": 0,
+        "proclitic_matches": 0
+      }
+    }
+  },
+  "cpu_benchmark": {
+    "tokens_analyzed": 50000,
+    "elapsed_ms": 164.34,
+    "us_per_token": 3.287,
+    "tokens_per_second": 304253,
+    "root_query_10k_pack_us": 1638.9,
+    "root_query_hits": 200,
+    "sink_checksum": 151666
+  },
+  "storage_benchmark_10k_tokens": {
+    "tokens": 10000,
+    "plain_pack_bytes": 85132,
+    "plain_pack_gzip_bytes": 3406,
+    "morph_indexed_pack_bytes": 206052,
+    "morph_indexed_pack_gzip_bytes": 5208,
+    "morph_overhead_ratio": 2.42,
+    "morph_bytes_per_token": 20.61,
+    "morph_gzip_bytes_per_token": 0.52,
+    "estimated_100k_token_work_raw_mb": 1.97,
+    "estimated_100k_token_work_gzip_mb": 0.05
+  },
+  "camel_comparison_reference": {
+    "readme": "tool/arabic_camelbert/README.md",
+    "held_out_readings": 1002,
+    "finding": "Full offline CAMeL candidate lists improved coverage over top-6 cutoffs (38->49 Munqidh, 22->35 Hayy), while frozen CAMeLBERT-CA context gave negligible cross-work top-1 lift (9/40 vs 10/40) relative to its ~436 MB neural checkpoint; keep Crisp pure-Dart rule/clitic pipeline as zero-download default and optional offline CAMeL annotation strictly per-edition."
+  },
+  "cases": [
+    {
+      "category": "clitic_segmentation",
+      "surface": "وبالعلم",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "و+ب+ال+علم",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": false
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "والكتاب",
+      "expected_root": "كتب",
+      "observed_root": "كتب",
+      "root_match": true,
+      "segmentation": "و+ال+كتاب",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": true
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "كالكتاب",
+      "expected_root": "كتب",
+      "observed_root": "كتب",
+      "root_match": true,
+      "segmentation": "ك+ال+كتاب",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": true
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "بالحكمة",
+      "expected_root": "حكم",
+      "observed_root": "حكم",
+      "root_match": true,
+      "segmentation": "ب+ال+حكم+ة",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": true
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "فالعقل",
+      "expected_root": "عقل",
+      "observed_root": "عقل",
+      "root_match": true,
+      "segmentation": "ف+ال+عقل",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": true
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "وكتبهم",
+      "expected_root": "كتب",
+      "observed_root": "كتب",
+      "root_match": true,
+      "segmentation": "و+كتب+هم",
+      "proclitic_match": true,
+      "clitic_search_expansion_hit": false
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "بعلومهم",
+      "expected_root": "علم",
+      "observed_root": "بعل",
+      "root_match": false,
+      "segmentation": "بعلوم+هم",
+      "proclitic_match": false
+    },
+    {
+      "category": "clitic_segmentation",
+      "surface": "وسيذكرون",
+      "expected_root": "ذكر",
+      "observed_root": "ذكر",
+      "root_match": true,
+      "segmentation": "و+س+يذكرون",
+      "proclitic_match": true
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "الْعِلْمِ",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "ال+علم"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "الْعَلَمُ",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "ال+علم"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "أَعْلَمَ",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "اعلم"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "اعلم",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "اعلم"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "سَأَلَ",
+      "expected_root": "سال",
+      "observed_root": "سال",
+      "root_match": true,
+      "segmentation": "سال"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "الْحِكْمَةُ",
+      "expected_root": "حكم",
+      "observed_root": "حكم",
+      "root_match": true,
+      "segmentation": "ال+حكم+ة"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "الرحمٰن",
+      "expected_root": "رحم",
+      "observed_root": "رحم",
+      "root_match": true,
+      "segmentation": "ال+رحمن"
+    },
+    {
+      "category": "alternate_readings",
+      "surface": "المؤمنون",
+      "expected_root": "امن",
+      "observed_root": "ومن",
+      "root_match": false,
+      "segmentation": "ال+مومن+ون"
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "الموجودات",
+      "expected_root": "وجد",
+      "observed_root": "وجد",
+      "root_match": true,
+      "segmentation": "ال+موجود+ات",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "والاستحالة",
+      "expected_root": "حول",
+      "observed_root": "حال",
+      "root_match": false,
+      "segmentation": "و+ال+استحال+ة",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "المتصورات",
+      "expected_root": "صور",
+      "observed_root": "صور",
+      "root_match": true,
+      "segmentation": "ال+متصور+ات",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "الاستنباط",
+      "expected_root": "نبط",
+      "observed_root": "نبط",
+      "root_match": true,
+      "segmentation": "ال+استنباط",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "كالممكنات",
+      "expected_root": "مكن",
+      "observed_root": "مكن",
+      "root_match": true,
+      "segmentation": "ك+ال+ممكن+ات",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "الاستدلال",
+      "expected_root": "دلل",
+      "observed_root": "دلل",
+      "root_match": true,
+      "segmentation": "ال+استدلال",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "والبرهان",
+      "expected_root": "برهن",
+      "observed_root": "برهن",
+      "root_match": true,
+      "segmentation": "و+ال+برهان",
+      "proclitic_match": true
+    },
+    {
+      "category": "archaic_philosophical",
+      "surface": "العلل",
+      "expected_root": "علل",
+      "observed_root": "علل",
+      "root_match": true,
+      "segmentation": "ال+علل",
+      "proclitic_match": true
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "العـــلم",
+      "expected_root": "علم",
+      "observed_root": "علم",
+      "root_match": true,
+      "segmentation": "ال+علم"
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "والكتـــاب",
+      "expected_root": "كتب",
+      "observed_root": "كتب",
+      "root_match": true,
+      "segmentation": "و+ال+كتاب"
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "الموجوذات",
+      "expected_root": "وجد",
+      "observed_root": "وجذ",
+      "root_match": false,
+      "segmentation": "ال+موجوذ+ات"
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "بالحكمه",
+      "expected_root": "حكم",
+      "observed_root": "حكم",
+      "root_match": true,
+      "segmentation": "ب+ال+حكم+ه"
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "العفل",
+      "expected_root": "عقل",
+      "observed_root": "عفل",
+      "root_match": false,
+      "segmentation": "ال+عفل"
+    },
+    {
+      "category": "ocr_and_tatweel",
+      "surface": "البرهاں",
+      "expected_root": "برهن",
+      "observed_root": "بره",
+      "root_match": false,
+      "segmentation": "ال+برها"
+    }
+  ]
+}

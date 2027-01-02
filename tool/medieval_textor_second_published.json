@@ -1,0 +1,26 @@
+{
+  "revision": "a9875db4059a596cf291aedd8eb2df94b96674ed",
+  "receipt": "audit/medieval_7db349c562f2d5d21a79c86416e3a0a45a0d8ba1eb9113969d86d8f5dcfac52b.json",
+  "files": [
+    {
+      "id": "medieval-tei-research.textor-castellano-venetiane-pacis",
+      "author": "Castellano da Bassano",
+      "title": "Poema Venetiane pacis inter Ecclesiam et Imperatorem",
+      "edition": "CESURA Textor digital edition",
+      "url": "https://www.cesura.info/textor/castellano-venetiane-pacis",
+      "path": "authors/castellano-da-bassano/works/poema-venetiane-pacis/cesura-textor/la-tei.xml.gz",
+      "sha256": "139c7fe880819a480e3a28552fe3223235d65cb031c54d87c180651494532831",
+      "bytes": 41821,
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "language": "la",
+      "credit": "Michele Vescovo (digital ed.); Giovanni Monticolo (1900–1901 base ed.); CESURA Textor, CC BY-NC-SA 4.0; https://doi.org/10.5281/zenodo.25013504",
+      "notes": "Both books, 1,233 numbered verses; historical Monticolo edition, 1900–1901, pp. 485–519; Textor revised the earlier digital reading. Original Latin track only; excludes introduction, metrical analysis and standOff. Digital edition licence retained; not a new critical edition. Structural checks, not independent token-level collation.",
+      "components": 1,
+      "verses": 1233,
+      "uncompressed_bytes": 128591,
+      "uncompressed_sha256": "f7646ed31c402d8aaa751dfb78fb60b196c29e7388625e6453a3690cb82cced3",
+      "source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82"
+    }
+  ]
+}

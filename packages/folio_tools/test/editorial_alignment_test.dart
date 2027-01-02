@@ -144,6 +144,25 @@ void main() {
     expect(index.atToken(greek.tokenCount).choices, isEmpty);
   });
 
+  test('scroll uses the visible word on either side of chapter boundaries', () {
+    for (final (a, b) in [(greek, peters), (peters, greek)]) {
+      final map = registeredEditorialAlignment(a, b)!;
+      final index = ParallelScrollIndex(a, b);
+      for (final cut in map.source.skip(1)) {
+        for (final token in [cut.token - 1, cut.token]) {
+          final projection = map.project(token)!;
+          final place = index.at(a.passageOf(token), token)!;
+          expect(place.method, 'chapter');
+          expect(place.token, projection.token);
+          expect(place.passage, b.passageOf(projection.token));
+          expect(place.token, inInclusiveRange(projection.start, projection.end - 1));
+        }
+      }
+    }
+    final incomplete = _greek(omit: true);
+    expect(ParallelScrollIndex(incomplete, peters).at(0, 0, allowEstimated: true), isNull);
+  });
+
   test('comparison exports label estimates and refuse synthetic translation coordinates', () {
     final jsonl = utf8.decode(exportText(greek, 'jsonl', beside: [peters], passages: [0]));
     final row = jsonDecode(jsonl.trim()) as Map<String, dynamic>;
@@ -158,9 +177,9 @@ void main() {
       throwsA(isA<UserError>()),
     );
     for (final (a, b) in [(greek, peters), (peters, greek)]) {
-      final tei = XmlDocument.parse(
-        utf8.decode(exportText(a, 'tei', beside: [b], passages: [0, 1])),
-      );
+      final teiText = utf8.decode(exportText(a, 'tei', beside: [b], passages: [0, 1]));
+      expect(validateTeiExport(teiText).issues, isEmpty);
+      final tei = XmlDocument.parse(teiText);
       final documents = tei
           .findAllElements('text')
           .where((e) => e.getAttribute('n') != null)
@@ -188,7 +207,9 @@ void main() {
         );
       }
     }
-    expect(utf8.decode(exportText(peters, 'tei', passages: [0])), contains('n="1.1.1"'));
+    final singlePetersTei = utf8.decode(exportText(peters, 'tei', passages: [0]));
+    expect(validateTeiExport(singlePetersTei).issues, isEmpty);
+    expect(singlePetersTei, contains('n="1.1.1"'));
   });
 
   test('missing, duplicate or unreviewed sources cannot create chapter alignment', () {

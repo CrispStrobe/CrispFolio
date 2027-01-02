@@ -1,19 +1,56 @@
+import 'pack.dart';
+import 'quran.dart';
+import 'refs.dart';
+import 'work_identity.dart';
+
+/// Scholarly link kind distinguishing a thematic comparison from quotation or
+/// historical reception (`PARITY-03`).
+enum ThemeRelationKind {
+  /// Independent passages sharing a comparative topic (no claim of dependence).
+  sharedTopic,
+
+  /// Direct quotation or verbatim textual citation.
+  quotation,
+
+  /// Documented historical reception, translation, or commentary lineage.
+  reception,
+}
+
+/// Editorial review status of a comparative topic anchor (`PARITY-03`).
+enum ThemeReviewStatus {
+  /// Curated editorial starting point awaiting second-reader verification.
+  editorialCandidate,
+
+  /// Verified against full editions by a second reader.
+  reviewed,
+}
+
 /// Independent editorial starting points for comparative reading.
 /// These links identify a topic, not a quotation or historical dependence.
 class ThemeAnchor {
-  const ThemeAnchor(this.edition, this.ref, this.context, this.rationale);
+  const ThemeAnchor(
+    this.edition,
+    this.ref,
+    this.context,
+    this.rationale, {
+    this.relation = ThemeRelationKind.sharedTopic,
+    this.review = ThemeReviewStatus.editorialCandidate,
+  });
+
   final String edition;
   final String ref;
   final String context;
   final String rationale;
+  final ThemeRelationKind relation;
+  final ThemeReviewStatus review;
 
   Map<String, Object?> toJson() => {
     'edition': edition,
     'ref': ref,
     'context': context,
     'rationale': rationale,
-    'relation': 'sharedTopic',
-    'review': 'editorialCandidate',
+    'relation': relation.name,
+    'review': review.name,
   };
 }
 
@@ -28,6 +65,84 @@ class ThematicDossier {
     'title': title,
     'anchors': [for (final anchor in anchors) anchor.toJson()],
   };
+}
+
+/// A thematic dossier matched from a specific passage, paired with the other
+/// anchors in the same dossier for comparative navigation (`PARITY-03`).
+class PassageTopicMatch {
+  const PassageTopicMatch({
+    required this.dossier,
+    required this.matchedAnchor,
+    required this.relatedAnchors,
+  });
+
+  final ThematicDossier dossier;
+  final ThemeAnchor matchedAnchor;
+  final List<ThemeAnchor> relatedAnchors;
+
+  Map<String, Object?> toJson() => {
+    'topicId': dossier.id,
+    'topicTitle': dossier.title,
+    'relation': matchedAnchor.relation.name,
+    'review': matchedAnchor.review.name,
+    'matchedAnchor': matchedAnchor.toJson(),
+    'relatedAnchors': [for (final a in relatedAnchors) a.toJson()],
+  };
+}
+
+/// Finds thematic dossiers anchored at [passage] in [pack] (matching exact
+/// edition/ref, canonical Bible verse across sibling editions, or Quran
+/// sura.ayah across sibling Quran editions) (`PARITY-03`).
+List<PassageTopicMatch> topicsForPassage(
+  Pack pack,
+  int passage, {
+  List<ThematicDossier> dossiers = thematicDossiers,
+}) {
+  if (passage < 0 || passage >= pack.passageCount) return const [];
+  final ref = pack.refs[passage].trim();
+  if (ref.isEmpty) return const [];
+  final isBible = pack.info.references == 'bible';
+  final bibleCode = isBible ? verseCode(ref) : null;
+  final quran = isQuran(pack) || pack.info.author == quranAuthor;
+  final quranKey = quran ? _normalizeQuranRef(ref) : null;
+
+  final out = <PassageTopicMatch>[];
+  for (final dossier in dossiers) {
+    ThemeAnchor? matched;
+    for (final anchor in dossier.anchors) {
+      if (anchor.edition == pack.info.id && anchor.ref == ref) {
+        matched = anchor;
+        break;
+      }
+      if (bibleCode != null && verseCode(anchor.ref) == bibleCode) {
+        matched = anchor;
+        break;
+      }
+      if (quranKey != null &&
+          anchor.context == 'Quran' &&
+          _normalizeQuranRef(anchor.ref) == quranKey) {
+        matched = anchor;
+        break;
+      }
+    }
+    if (matched == null) continue;
+    out.add(
+      PassageTopicMatch(
+        dossier: dossier,
+        matchedAnchor: matched,
+        relatedAnchors: [
+          for (final a in dossier.anchors)
+            if (!identical(a, matched)) a,
+        ],
+      ),
+    );
+  }
+  return out;
+}
+
+String? _normalizeQuranRef(String raw) {
+  final m = RegExp(r'^0*(\d+)[.:]0*(\d+)$').firstMatch(raw.trim());
+  return m == null ? null : '${m[1]}.${m[2]}';
 }
 
 /// Citations use the numbering of the named edition.

@@ -15,15 +15,16 @@ from urllib.parse import urlparse
 from mirror_hq_etext import TABLES, REPO, jsonl, load_jsonl, verify
 from mirror_hq_hebrew import get, stats
 
-REGISTRY = Path(__file__).with_name("torahcloud_editions.json")
+from tc_rights import CORRECTIONS, REGISTRY, effective
 LICENCES = {
     "Public Domain": "LicenseRef-Public-Domain", "PD": "LicenseRef-Public-Domain",
-    "CC0": "CC0-1.0", "CC-BY": "CC-BY-4.0", "CC-BY-SA": "CC-BY-SA-4.0",
+    "CC0": "CC0-1.0", **CORRECTIONS,
     "CC-BY-NC": "CC-BY-NC-4.0", "CC-BY-NC-SA": "CC-BY-NC-SA-4.0",
 }
 
 
 def validate_row(r):
+    r = effective(r)
     if r["source_license"] not in LICENCES or r["licence"] != LICENCES[r["source_license"]]:
         raise ValueError("unapproved licence")
     tier = "B" if "-NC" in r["licence"] or "-SA" in r["licence"] else "A"
@@ -83,6 +84,7 @@ def checked(r, raw, versions):
 
 
 def records(r):
+    r = effective(r)
     validate_row(r)
     a, w, s, v = (r[k] for k in ("author", "work", "source_id", "variant"))
     directory = f"authors/{a}/works/{w}"
@@ -94,12 +96,12 @@ def records(r):
         "sources": {"id": f"{a}/{w}/{s}", "author": a, "work": w, "source": s, "title": r["title"],
                     "original_title": r["heTitle"], "edition": r["version"], "publisher": "Sefaria",
                     "licence": r["licence"], "credit": r["credit"], "url": r["source_url"],
-                    "notes": notes, "quality": "transcription", "collection": "torahcloud-independent-judaica",
+                    "notes": notes, "quality": r.get("quality", "transcription"), "collection": "torahcloud-independent-judaica",
                     "rights": {"pass": True, "api": r["api"], "label": r["source_license"],
                                "version_source": r["version_source"], "tier": r["tier"]}},
         "variants": {"id": ident, "author": a, "work": w, "source": s, "variant": v, "language": r["language"],
                      "format": "json", "path": r["path"], "licence": r["licence"], "credit": r["credit"],
-                     "bytes": r["bytes"], "sha256": r["sha256"], "quality": "transcription",
+                     "bytes": r["bytes"], "sha256": r["sha256"], "quality": r.get("quality", "transcription"),
                      "notes": notes, "source_url": r["source_url"], "pointing": r["pointing"],
                      "tier": r["tier"], "nonempty_segments": r["nonempty_segments"], "empty_segments": r["empty_segments"]},
     }

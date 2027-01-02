@@ -1,0 +1,2958 @@
+{
+  "checked": "2026-12-29",
+  "hf_parent_reviewed": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
+  "scope": [
+    "Jewish Thought",
+    "Kabbalah",
+    "Musar",
+    "Reference"
+  ],
+  "titles": 104,
+  "counts": {
+    "held: unknown or unapproved rights": 40,
+    "existing exact HF edition": 67,
+    "candidate: edition-specific Tier A": 16,
+    "held: source share-alike conflicts with PD label": 2,
+    "candidate: edition-specific Tier B": 12,
+    "reserved in pending/published OTZ registry": 3
+  },
+  "rows": [
+    {
+      "title": "Ahavat David",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ahavat_David",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ahavat_David",
+      "editions": [
+        {
+          "version": "Ahavat David, Livorno 1799",
+          "source": "https://beta.nli.org.il/he/books/NNL_ALEPH001156938/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ahavat%20David/Hebrew/Ahavat%20David%2C%20Livorno%201799.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Ahavat Yisrael",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ahavat_Yisrael",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ahavat_Yisrael",
+      "editions": [
+        {
+          "version": "Piotrkow, 1928",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001960668/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ahavat%20Yisrael/Hebrew/Piotrkow%2C%201928.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Akeidat Yitzchak",
+      "authors": [
+        "isaac-ben-moses-arama"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Akeidat_Yitzchak",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Akeidat_Yitzchak",
+      "editions": [
+        {
+          "version": "Akeidat Yitzchak, Pressburg 1849",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Akeidat%20Yitzchak/Hebrew/Akeidat%20Yitzchak%2C%20Pressburg%201849.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Asarah Perakim LeRamchal",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramchal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Asarah_Perakim_LeRamchal",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Asarah_Perakim_LeRamchal",
+      "editions": [
+        {
+          "version": "Assarah Perakim -- Torat Emet",
+          "source": "http://www.ateret4u.com/online/f_01919.html#HtmpReportNum0001_L2",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Asarah%20Perakim%20LeRamchal/Hebrew/Assarah%20Perakim%20--%20Torat%20Emet.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "authors": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Avodat_HaKodesh_%28Ibn_Gabbai%29",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Avodat_HaKodesh_%28Ibn_Gabbai%29",
+      "editions": [
+        {
+          "version": "Avodat HaKodesh",
+          "source": "http://www.hebrew.grimoar.cz/ben_gabbai/avodat_hakodes.htm",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Avodat%20HaKodesh%20%28Ibn%20Gabbai%29/Hebrew/Avodat%20HaKodesh.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%A2%D7%91%D7%95%D7%93%D7%AA_%D7%94%D7%A7%D7%93%D7%A9_(%D7%90%D7%91%D7%9F_%D7%92%D7%91%D7%90%D7%99)/%D7%94%D7%A7%D7%93%D7%9E%D7%94",
+          "source_licence": "",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Avodat%20HaKodesh%20%28Ibn%20Gabbai%29/Hebrew/Wikisource.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Ayin Zokher",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "categories": [
+        "Reference",
+        "Encyclopedic Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ayin_Zokher",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ayin_Zokher",
+      "editions": [
+        {
+          "version": "Yair Ozen, Livorno 1792",
+          "source": "http://beta.nli.org.il/he/books/NNL_ALEPH001156825/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Encyclopedic%20Works/Ayin%20Zokher/Hebrew/Yair%20Ozen%2C%20Livorno%201792.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Be'er HaGolah",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Be%27er_HaGolah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Be%27er_HaGolah",
+      "editions": [
+        {
+          "version": "Be'er HaGolah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2002",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002605581/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Be%27er%20HaGolah/Hebrew/Be%27er%20HaGolah%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%202002.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        }
+      ]
+    },
+    {
+      "title": "Bechinat Olam",
+      "authors": [
+        "yedayah-hapenini"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Bechinat_Olam",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Bechinat_Olam",
+      "editions": [
+        {
+          "version": "Bechinat Olam, Vilna 1879",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990020506360205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Bechinat%20Olam/Hebrew/Bechinat%20Olam%2C%20Vilna%201879.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Beit Elohim",
+      "authors": [
+        "moshe-ben-yosef-di-trani"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Beit_Elohim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Beit_Elohim",
+      "editions": [
+        {
+          "version": "Warsaw, 1872",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001013444/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Beit%20Elohim/Hebrew/Warsaw%2C%201872.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Beur HaGra on Sifra DeTzniuta",
+      "authors": [
+        "vilna-gaon"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Beur_HaGra_on_Sifra_DeTzniuta",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Beur_HaGra_on_Sifra_DeTzniuta",
+      "editions": [
+        {
+          "version": "Wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%92%D7%A8%22%D7%90_%D7%A2%D7%9C_%D7%A1%D7%A4%D7%A8%D7%90_%D7%93%D7%A6%D7%A0%D7%99%D7%A2%D7%95%D7%AA%D7%90",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Beur%20HaGra%20on%20Sifra%20DeTzniuta/Hebrew/Wikisource.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Chesed LeAvraham",
+      "authors": [
+        "abraham-azulai"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Chesed_LeAvraham",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Chesed_LeAvraham",
+      "editions": [
+        {
+          "version": "Chesed le-Avraham -- grimoar",
+          "source": "http://www.hebrew.grimoar.cz/azulaj/chesed_le-avraham.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Chesed%20LeAvraham/Hebrew/Chesed%20le-Avraham%20--%20grimoar.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Cheshbon HaNefesh",
+      "authors": [
+        "menachem-mendel-lefin"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Cheshbon_HaNefesh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Cheshbon_HaNefesh",
+      "editions": [
+        {
+          "version": "Warsaw, 1894",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001984112/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>\n",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Cheshbon%20HaNefesh/Hebrew/Warsaw%2C%201894.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Chovat HaTalmidim",
+      "authors": [
+        "kalonymus-kalman-shapira"
+      ],
+      "categories": [
+        "Musar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Chovat_HaTalmidim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Chovat_HaTalmidim",
+      "editions": [
+        {
+          "version": "Chovat HaTalmidim, Warsaw 1932",
+          "source": "https://he.wikisource.org/wiki/חובת_התלמידים",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Chovat%20HaTalmidim/Hebrew/Chovat%20HaTalmidim%2C%20Warsaw%201932.json",
+          "status": "held: source share-alike conflicts with PD label",
+          "decision": "hold post-1930 edition / modern editorial rights; seek historical or directly licensed source"
+        }
+      ]
+    },
+    {
+      "title": "Da'at Tevunot",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramchal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Da%27at_Tevunot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Da%27at_Tevunot",
+      "editions": [
+        {
+          "version": "ספר דעת תבונות",
+          "source": "http://mobile.tora.ws/",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Da%27at%20Tevunot/Hebrew/%D7%A1%D7%A4%D7%A8%20%D7%93%D7%A2%D7%AA%20%D7%AA%D7%91%D7%95%D7%A0%D7%95%D7%AA.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Davar BeItto",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Davar_BeItto",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Davar_BeItto",
+      "editions": [
+        {
+          "version": "Warsaw, 1895",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001960742/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Davar%20BeItto/Hebrew/Warsaw%2C%201895.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Derashot HaRan",
+      "authors": [
+        "nissim-of-gerona-(ran)"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Derashot_HaRan",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Derashot_HaRan",
+      "editions": [
+        {
+          "version": "wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%93%D7%A8%D7%A9%D7%95%D7%AA_%D7%94%D7%A8%22%D7%9F_%D7%95",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Derashot%20HaRan/Hebrew/wikisource.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Derech Etz Chayim (Ramchal)",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramchal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Derech_Etz_Chayim_%28Ramchal%29",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Derech_Etz_Chayim_%28Ramchal%29",
+      "editions": [
+        {
+          "version": "Derech Etz Chayim - Wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%A7%D7%9C%22%D7%97_%D7%A4%D7%AA%D7%97%D7%99_%D7%97%D7%9B%D7%9E%D7%94/%D7%94%D7%A7%D7%93%D7%9E%D7%94",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Derech%20Etz%20Chayim%20%28Ramchal%29/Hebrew/Derech%20Etz%20Chayim%20-%20Wikisource.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Derekh Hashem",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Derekh_Hashem",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Derekh_Hashem",
+      "editions": [
+        {
+          "version": "Handwritten Manuscript EH 47 C 32. 1896",
+          "source": "http://etshaimmanuscripts.nl/eh_47_c_32/",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Derekh%20Hashem/Hebrew/Handwritten%20Manuscript%20EH%2047%20C%2032.%201896.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Devash LeFi",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "categories": [
+        "Reference",
+        "Encyclopedic Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Devash_LeFi",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Devash_LeFi",
+      "editions": [
+        {
+          "version": "Livorno, 1801",
+          "source": "http://beta.nli.org.il/he/books/NNL_ALEPH001156963/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Encyclopedic%20Works/Devash%20LeFi/Hebrew/Livorno%2C%201801.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Duties of the Heart",
+      "authors": [
+        "bachya-ibn-pekuda"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim",
+        "Duties of the Heart"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Duties_of_the_Heart",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Duties_of_the_Heart",
+      "editions": [
+        {
+          "version": "Sefaria Vocalized Edition",
+          "source": "https://www.sefaria.org/",
+          "source_licence": "CC0",
+          "actual_language": "he",
+          "version_notes": "Translation of Rabbi Judah ibn Tibbon",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Duties%20of%20the%20Heart/Hebrew/Sefaria%20Vocalized%20Edition.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Chovat Halevavot, Warsaw 1875",
+          "source": "http://www.toratemetfreeware.com/online/f_01972.html?dyn",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "Translation of Rabbi Judah ibn Tibbon",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Duties%20of%20the%20Heart/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Chovat Halevavot, Amsterdam 1768.",
+          "source": "https://books.google.co.il/books?id=u-NjAAAAcAAJ&lpg=PT488&ots=r4MvCsurfg&dq=%D7%91%D7%A0%D7%95%D7%99%20%D7%9E%D7%98%D7%A4%D7%94%20%D7%A1%D7%A8%D7%95%D7%97%D7%94&pg=PT2#v=onepage&q&f=false",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Duties%20of%20the%20Heart/Hebrew/Chovat%20Halevavot%2C%20Amsterdam%201768..json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Eight Chapters",
+      "authors": [
+        "rambam"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Eight_Chapters",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Eight_Chapters",
+      "editions": [
+        {
+          "version": "The Eight Chapters of Maimonides on Ethics, by Joseph I Gorfinkle",
+          "source": "https://archive.org/stream/eightchaptersofm00maim#page/156/mode/2up",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Eight%20Chapters/Hebrew/The%20Eight%20Chapters%20of%20Maimonides%20on%20Ethics%2C%20by%20Joseph%20I%20Gorfinkle.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A4%D7%A8%D7%A7%D7%99%D7%9D_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Eight%20Chapters/Hebrew/Wikisource.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "For the Perplexed of the Generation",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Modern",
+        "Rav Kook"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/For_the_Perplexed_of_the_Generation",
+      "index": "https://www.sefaria.org/api/v2/raw/index/For_the_Perplexed_of_the_Generation",
+      "editions": [
+        {
+          "version": "Harav Kook- leNevuchai Hazeman ",
+          "source": "http://kavvanah.files.wordpress.com/2010/05/kook-nevuchai.pdf",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/For%20the%20Perplexed%20of%20the%20Generation/Hebrew/Harav%20Kook-%20leNevuchai%20Hazeman%20.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Gevurot Hashem",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Gevurot_Hashem",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Gevurot_Hashem",
+      "editions": [
+        {
+          "version": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Gevurot%20Hashem/Hebrew/Gevurot%20Hashem%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%202015-2020.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        },
+        {
+          "version": "OYW",
+          "source": "http://mobile.tora.ws",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Gevurot%20Hashem/Hebrew/OYW.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Guide for the Perplexed",
+      "authors": [
+        "rambam"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Guide_for_the_Perplexed",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Guide_for_the_Perplexed",
+      "editions": [
+        {
+          "version": "Makbili Edition, Mif'al Mishneh Torah, 2024",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990047768710205171/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "Edition 4. Editor: Rabbi Dr. Yohai Makbili. Translation: Dr. Hillel Gershuni",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Makbili%20Edition%2C%20Mif%27al%20Mishneh%20Torah%2C%202024.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Moreh Nevuchim, translated by Ibn Tibon",
+          "source": "http://mobile.tora.ws/",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Moreh%20Nevuchim%2C%20translated%20by%20Ibn%20Tibon.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Moreh Nevuchim, Ibn Tibon Introduction",
+          "source": "https://he.wikisource.org/",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Moreh%20Nevuchim%2C%20Ibn%20Tibon%20Introduction.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Judeo Arabic, Paris, 1856 [jrb]",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001771769/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "jrb",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Judeo%20Arabic%2C%20Paris%2C%201856%20%5Bjrb%5D.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "stale export unknown; replaced with eight exact licensed live responses, text equality checked",
+          "live_provider": "guide-munk-1856-jrb",
+          "sha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7",
+          "bytes": 1369469,
+          "nonempty_segments": 1454
+        }
+      ]
+    },
+    {
+      "title": "HaEmunot veHaDeot",
+      "authors": [
+        "saadia-gaon"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/HaEmunot_veHaDeot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/HaEmunot_veHaDeot",
+      "editions": [
+        {
+          "version": "Emunot we-Deot; Leipzig, 1864.",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990020276490205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "Translation of Rabbi Judah ibn Tibbon",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/HaEmunot%20veHaDeot/Hebrew/Emunot%20we-Deot%3B%20Leipzig%2C%201864..json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Heikhalot Rabbati",
+      "authors": [],
+      "categories": [
+        "Kabbalah"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Heikhalot_Rabbati",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Heikhalot_Rabbati",
+      "editions": [
+        {
+          "version": "Wertheimer edition",
+          "source": "http://www.hebrew.grimoar.cz/merkava/hechalot_rabati.htm",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Heikhalot%20Rabbati/Hebrew/Wertheimer%20edition.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Horeb",
+      "authors": [
+        "samson-raphael-hirsch"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Horeb",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Horeb",
+      "editions": [
+        {
+          "version": "Vilna, 1895",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001855379/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Horeb/Hebrew/Vilna%2C%201895.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Iggeret HaGra",
+      "authors": [
+        "vilna-gaon"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Iggeret_HaGra",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Iggeret_HaGra",
+      "editions": [
+        {
+          "version": "Iggeret HaGra -- Wikisource",
+          "source": "https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%92%D7%A8%22%D7%90",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Iggeret%20HaGra/Hebrew/Iggeret%20HaGra%20--%20Wikisource.json",
+          "status": "held: source share-alike conflicts with PD label",
+          "decision": "independent page-pinned CC BY-SA 4.0 alternative staged; do not relabel or upload this Sefaria copy",
+          "alternative": "iggeret-hagra-wikisource"
+        }
+      ]
+    },
+    {
+      "title": "Iggeret HaRamban",
+      "authors": [
+        "ramban"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Iggeret_HaRamban",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Iggeret_HaRamban",
+      "editions": [
+        {
+          "version": "HeWiki",
+          "source": "https://he.wikisource.org/wiki/%D7%90%D7%92%D7%A8%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9F",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Iggeret%20HaRamban/Hebrew/HeWiki.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Kad HaKemach",
+      "authors": [
+        "bachya-ben-asher"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kad_HaKemach",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kad_HaKemach",
+      "editions": [
+        {
+          "version": "Kad HaKemach, Warsaw 1872",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001784725",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Kad%20HaKemach/Hebrew/Kad%20HaKemach%2C%20Warsaw%201872.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Kalach Pitchei Chokhmah",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramchal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kalach_Pitchei_Chokhmah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kalach_Pitchei_Chokhmah",
+      "editions": [
+        {
+          "version": "Kalach Pitchei Chokhmah -- grimoar",
+          "source": "http://www.hebrew.grimoar.cz/luzzato/kalach_pitchej_chochma.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramchal/Kalach%20Pitchei%20Chokhmah/Hebrew/Kalach%20Pitchei%20Chokhmah%20--%20grimoar.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Kav HaYashar",
+      "authors": [
+        "tzvi-hirsch-kaidanover"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kav_HaYashar",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kav_HaYashar",
+      "editions": [
+        {
+          "version": "Kav HaYashar, Metsudah Publications, 2007",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002580221",
+          "source_licence": "CC-BY",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Kav%20HaYashar/Hebrew/Kav%20HaYashar%2C%20Metsudah%20Publications%2C%202007.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Kav Hayashar. Frankfurt a.m., 1705",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001726368",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Kav%20HaYashar/Hebrew/Kav%20Hayashar.%20Frankfurt%20a.m.%2C%201705.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "held: 10 sections / 800 Hebrew-script words, empty author preface; tiny unidentified historical excerpt"
+        }
+      ]
+    },
+    {
+      "title": "Kuntres Chovat HaShemirah",
+      "authors": [],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kuntres_Chovat_HaShemirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kuntres_Chovat_HaShemirah",
+      "editions": [
+        {
+          "version": "Poltava, 1918",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001341023/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Kuntres%20Chovat%20HaShemirah/Hebrew/Poltava%2C%201918.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Kuntres Sefat Tamim",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kuntres_Sefat_Tamim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kuntres_Sefat_Tamim",
+      "editions": [
+        {
+          "version": "Warsaw, 1890",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001960766/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Kuntres%20Sefat%20Tamim/Hebrew/Warsaw%2C%201890.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Kuzari",
+      "authors": [
+        "yehuda-halevi"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Kuzari",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Kuzari",
+      "editions": [
+        {
+          "version": "Sefer haKuzari - Project Ben-Yehuda",
+          "source": "https://bybe.benyehuda.org/read/7575",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "Translation of Rabbi Judah ibn Tibbon",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Sefer%20haKuzari%20-%20Project%20Ben-Yehuda.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Yehudah Even Shmuel, 1973",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002175111/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Yehudah%20Even%20Shmuel%2C%201973.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Kitab al Khazari [jrb]",
+          "source": "http://www.cs.toronto.edu/~yuvalf/kuzari.html",
+          "source_licence": "Public Domain",
+          "actual_language": "jrb",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH003427370/NLI",
+          "source_licence": "CC-BY",
+          "actual_language": "ar",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ma'amar Mezakeh HaRabim",
+      "authors": [
+        "yosef-yozel-horowitz"
+      ],
+      "categories": [
+        "Musar",
+        "Modern"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_Mezakeh_HaRabim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Mezakeh_HaRabim",
+      "editions": [
+        {
+          "version": "Piotrków, 1924",
+          "source": "https://www.nli.org.il/he/books/NNL01",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Modern/Ma%27amar%20Mezakeh%20HaRabim/Hebrew/Piotrk%C3%B3w%2C%201924.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "3beb994cded7d0f2bbf24dedb94a8f4ddaf68b629758d20163649566eee54533",
+          "bytes": 58477,
+          "nonempty_segments": 59,
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "title": "Ma'amar Torat HaBayit",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_Torat_HaBayit",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Torat_HaBayit",
+      "editions": [
+        {
+          "version": "Piotrkow, 1907",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001291361/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Torat%20HaBayit/Hebrew/Piotrkow%2C%201907.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "d455684db32df59256bd8c614455f8800b2559c389a071b1d1c91f88d7c71d64",
+          "bytes": 219277,
+          "nonempty_segments": 65,
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "title": "Ma'amar Tzipita LeYeshuah",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_Tzipita_LeYeshuah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Tzipita_LeYeshuah",
+      "editions": [
+        {
+          "version": "Tzipita L'Yeshuah -- Torat Emet",
+          "source": "http://www.ateret4u.com/online/f_01800.html",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Tzipita%20LeYeshuah/Hebrew/Tzipita%20L%27Yeshuah%20--%20Torat%20Emet.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Ma'amar al Yishmael",
+      "authors": [
+        "rashba1"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_al_Yishmael",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_al_Yishmael",
+      "editions": [
+        {
+          "version": "Ma'amar al Yishmael",
+          "source": "https://www.sefaria.org",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Ma%27amar%20al%20Yishmael/Hebrew/Ma%27amar%20al%20Yishmael.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Ma'arekhet HaElokut",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27arekhet_HaElokut",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ma%27arekhet_HaElokut",
+      "editions": [
+        {
+          "version": "Sefer Maarechet ha-Elohut",
+          "source": "http://www.hebrew.grimoar.cz/anonym/maarechet_ha-elokut.htm",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Ma%27arekhet%20HaElokut/Hebrew/Sefer%20Maarechet%20ha-Elohut.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Machberet Menachem",
+      "authors": [
+        "menahem-ibn-saruq"
+      ],
+      "categories": [
+        "Reference",
+        "Grammar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Machberet_Menachem",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Machberet_Menachem",
+      "editions": [
+        {
+          "version": "Mahberet Menahem, London, 1854.",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001092125",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Grammar/Machberet%20Menachem/Hebrew/Mahberet%20Menahem%2C%20London%2C%201854..json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Maggid Meisharim",
+      "authors": [
+        "joseph-karo"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Maggid_Meisharim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Maggid_Meisharim",
+      "editions": [
+        {
+          "version": "Maggid Meisharim - Torat Emet",
+          "source": "http://www.toratemetfreeware.com/online/f_01180.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Maggid%20Meisharim/Hebrew/Maggid%20Meisharim%20-%20Torat%20Emet.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Matteh Dan",
+      "authors": [
+        "david-nieto"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Matteh_Dan",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Matteh_Dan",
+      "editions": [
+        {
+          "version": "Warsaw, 1865",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002002507/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>\n",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Matteh%20Dan/Hebrew/Warsaw%2C%201865.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Menorat HaMaor",
+      "authors": [
+        "yisrael-ben-yosef-alnaqua"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Menorat_HaMaor",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Menorat_HaMaor",
+      "editions": [
+        {
+          "version": "Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001242736/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Menorat%20HaMaor/Hebrew/Menorat%20HaMaor%2C%20Alnakawa%2C%20H.G.%20Enelow%20ed.%20N.Y.%201929-1934.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Mesillat Yesharim",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Mesillat_Yesharim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Mesillat_Yesharim",
+      "editions": [
+        {
+          "version": "Sefaria Vocalized Edition",
+          "source": "https://www.sefaria.org/",
+          "source_licence": "CC0",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Mesillat%20Yesharim/Hebrew/Sefaria%20Vocalized%20Edition.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Shechem Messilat Yesharim",
+          "source": "http://www.shechem.org/torah/mesyesh/hindex.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Mesillat%20Yesharim/Hebrew/Shechem%20Messilat%20Yesharim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Mivchar HaPeninim",
+      "authors": [
+        "solomon-ibn-gabirol"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Mivchar_HaPeninim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Mivchar_HaPeninim",
+      "editions": [
+        {
+          "version": "Mivchar Hapeninim, London 1859",
+          "source": "https://beta.nli.org.il/he/books/NNL_ALEPH001866572/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Mivchar%20HaPeninim/Hebrew/Mivchar%20Hapeninim%2C%20London%201859.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Nefesh HaChayim",
+      "authors": [
+        "chaim-of-volozhin"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Nefesh_HaChayim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Nefesh_HaChayim",
+      "editions": [
+        {
+          "version": "Vilna, 1874",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Nefesh%20HaChayim/Hebrew/Vilna%2C%201874.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ner Mitzvah",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ner_Mitzvah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ner_Mitzvah",
+      "editions": [
+        {
+          "version": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Ner%20Mitzvah/Hebrew/Ner%20Mitzvah%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%202012.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        }
+      ]
+    },
+    {
+      "title": "Netivot Olam",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Netivot_Olam",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Netivot_Olam",
+      "editions": [
+        {
+          "version": "Netivot Olam, Netiv Hatorah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH003379908/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Netivot%20Olam/Hebrew/Netivot%20Olam%2C%20Netiv%20Hatorah%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%202012.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        },
+        {
+          "version": "OYW",
+          "source": "http://mobile.tora.ws",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Netivot%20Olam/Hebrew/OYW.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Netivot Olam, Netiv Hateshuva, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990017429390205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Netivot%20Olam/Hebrew/Netivot%20Olam%2C%20Netiv%20Hateshuva%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%201997.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        }
+      ]
+    },
+    {
+      "title": "Netzach Yisrael",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Netzach_Yisrael",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Netzach_Yisrael",
+      "editions": [
+        {
+          "version": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Netzach%20Yisrael/Hebrew/Netzach%20Yisrael%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%201997.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        }
+      ]
+    },
+    {
+      "title": "Nineteen Letters",
+      "authors": [
+        "samson-raphael-hirsch"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Nineteen_Letters",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Nineteen_Letters",
+      "editions": [
+        {
+          "version": "Iggerot Tzfun, Vilna 1890",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001855369",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Nineteen%20Letters/Hebrew/Iggerot%20Tzfun%2C%20Vilna%201890.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Nishmat Chayyim",
+      "authors": [
+        "menasseh-ben-israel"
+      ],
+      "categories": [
+        "Jewish Thought"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Nishmat_Chayyim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Nishmat_Chayyim",
+      "editions": [
+        {
+          "version": "Warsaw, 1876",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990020073790205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Nishmat%20Chayyim/Hebrew/Warsaw%2C%201876.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ohr HaChammah on Zohar",
+      "authors": [
+        "abraham-azulai"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ohr_HaChammah_on_Zohar",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ohr_HaChammah_on_Zohar",
+      "editions": [
+        {
+          "version": "Ohr Hachama, Peremyshl, 1896-1898",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Ohr%20HaChammah%20on%20Zohar/Hebrew/Ohr%20Hachama%2C%20Peremyshl%2C%201896-1898.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ohr Hashem",
+      "authors": [
+        "hasdai-ben-avraham-crescas"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ohr_Hashem",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ohr_Hashem",
+      "editions": [
+        {
+          "version": "Vienna, 1859",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990018940210205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Ohr%20Hashem/Hebrew/Vienna%2C%201859.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ohr Ne'erav",
+      "authors": [
+        "moses-cordovero"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramak"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ohr_Ne%27erav",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ohr_Ne%27erav",
+      "editions": [
+        {
+          "version": "Or Neerav -- grimoar",
+          "source": "http://www.ktav.com/index.php/moses-cordovero-s-introduction-to-kabbalah.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramak/Ohr%20Ne%27erav/Hebrew/Or%20Neerav%20--%20grimoar.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold undated or unverified upstream text provenance (historical witnesses preferred); use existing dated alternatives where already covered"
+        },
+        {
+          "version": "Or Neerav, Furth 1701.",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001323856 ",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramak/Ohr%20Ne%27erav/Hebrew/Or%20Neerav%2C%20Furth%201701..json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ohr Yisrael",
+      "authors": [
+        "israel-salanter"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ohr_Yisrael",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ohr_Yisrael",
+      "editions": [
+        {
+          "version": "Ohr Yisrael haMenukad, Jerusalem 1997",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001743348",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ohr%20Yisrael/Hebrew/Ohr%20Yisrael%20haMenukad%2C%20Jerusalem%201997.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Ohr Yisrael, Vilna 1900",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001844232",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ohr%20Yisrael/Hebrew/Ohr%20Yisrael%2C%20Vilna%201900.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "On Resurrection of the Dead",
+      "authors": [
+        "menasseh-ben-israel"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/On_Resurrection_of_the_Dead",
+      "index": "https://www.sefaria.org/api/v2/raw/index/On_Resurrection_of_the_Dead",
+      "editions": []
+    },
+    {
+      "title": "Orchot Chaim L'HaRosh",
+      "authors": [
+        "rosh"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Orchot_Chaim_L%27HaRosh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Orchot_Chaim_L%27HaRosh",
+      "editions": [
+        {
+          "version": "Orchot Chaim -- TE",
+          "source": "http://www.ateret4u.com/online/f_01675.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Orchot%20Chaim%20L%27HaRosh/Hebrew/Orchot%20Chaim%20--%20TE.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Orchot Tzadikim",
+      "authors": [],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Orchot_Tzadikim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Orchot_Tzadikim",
+      "editions": [
+        {
+          "version": "Orchot Tzadikim -- Vocalized",
+          "source": "http://he.wikisource.org/wiki/%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA_%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "This edition was prepared based on manuscripts and printed editions based on the methodology explained at <a href=\"https://he.wikisource.org/wiki/ויקיטקסט:ספר_המידות_(אורחות_צדיקים)\">wikisource</a>.",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Orchot%20Tzadikim/Hebrew/Orchot%20Tzadikim%20--%20Vocalized.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Torat Emet 357",
+          "source": "http://he.wikisource.org/wiki/%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA_%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "This edition was prepared based on manuscripts and printed editions based on the methodology explained at <a href=\"https://he.wikisource.org/wiki/ויקיטקסט:ספר_המידות_(אורחות_צדיקים)\">wikisource</a>.",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Orchot%20Tzadikim/Hebrew/Torat%20Emet%20357.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "independent page-pinned CC BY-SA 4.0 alternative staged; do not relabel or upload this Sefaria copy",
+          "alternative": "orchot-tzadikim-wikisource"
+        },
+        {
+          "version": "Wikitext",
+          "source": "https://he.wikisource.org/wiki/%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA_%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D_%D7%A1%D7%99%D7%9E%D7%A0%D7%99_%D7%A1%D7%A4%D7%A8_%D7%94%D7%9E%D7%99%D7%93%D7%95%D7%AA",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Orchot%20Tzadikim/Hebrew/Wikitext.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "independent page-pinned CC BY-SA 4.0 alternative staged; do not relabel or upload this Sefaria copy",
+          "alternative": "orchot-tzadikim-wikisource"
+        }
+      ]
+    },
+    {
+      "title": "Orot",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Modern",
+        "Rav Kook"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Orot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Orot",
+      "editions": [
+        {
+          "version": "Wikisource",
+          "source": "http://he.wikisource.org",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/Orot/Hebrew/Wikisource.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "seek independently pinned Hebrew Wikisource pages retaining CC BY-SA 4.0 and edit history; do not infer digital PD from print date"
+        }
+      ]
+    },
+    {
+      "title": "Orot HaKodesh",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Modern",
+        "Rav Kook"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Orot_HaKodesh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Orot_HaKodesh",
+      "editions": [
+        {
+          "version": "Orot HaKodesh -- Wikitext",
+          "source": "http://he.wikisource.org/wiki/%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%94%D7%A7%D7%95%D7%93%D7%A9_%D7%90",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/Orot%20HaKodesh/Hebrew/Orot%20HaKodesh%20--%20Wikitext.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "hold post-1930 edition / modern editorial rights; seek historical or directly licensed source"
+        }
+      ]
+    },
+    {
+      "title": "Parashat Derakhim",
+      "authors": [
+        "judah-rosanes"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Parashat_Derakhim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Parashat_Derakhim",
+      "editions": [
+        {
+          "version": "Jerusalem, 2005",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002656089/NLI",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Parashat%20Derakhim/Hebrew/Jerusalem%2C%202005.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Pardes Rimmonim",
+      "authors": [
+        "moses-cordovero"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Ramak"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Pardes_Rimmonim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Pardes_Rimmonim",
+      "editions": [
+        {
+          "version": "Pardes Rimonim",
+          "source": "http://www.hebrew.grimoar.cz/kordovero/pardes_rimonim.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramak/Pardes%20Rimmonim/Hebrew/Pardes%20Rimonim.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold undated or unverified upstream text provenance (historical witnesses preferred); use existing dated alternatives where already covered"
+        },
+        {
+          "version": "Pardes Rimonim, Koretz, 1780.",
+          "source": "http://dlib.rsl.ru/01006686897",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramak/Pardes%20Rimmonim/Hebrew/Pardes%20Rimonim%2C%20Koretz%2C%201780..json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "oi",
+          "source": "url",
+          "source_licence": "",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Ramak/Pardes%20Rimmonim/Hebrew/oi.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Pele Yoetz",
+      "authors": [
+        "eliezer-papo"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Pele_Yoetz",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Pele_Yoetz",
+      "editions": [
+        {
+          "version": "Torat Emet",
+          "source": "http://www.ateret4u.com/online/f_01643.html#HtmpReportNum0016_L2",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Pele%20Yoetz/Hebrew/Torat%20Emet.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "16d3ef47d8bbab9319c9453e5b4c7ec25f49773497f568b484c70335aaad92b1",
+          "bytes": 2157495,
+          "nonempty_segments": 1777,
+          "tier": "B"
+        }
+      ]
+    },
+    {
+      "title": "Pri Etz Chaim",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Pri_Etz_Chaim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Pri_Etz_Chaim",
+      "editions": [
+        {
+          "version": "Pri Etz Chaim",
+          "source": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Pri%20Etz%20Chaim/Hebrew/Pri%20Etz%20Chaim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Recanati on the Torah",
+      "authors": [
+        "recanati"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Recanati_on_the_Torah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Recanati_on_the_Torah",
+      "editions": [
+        {
+          "version": "Recanati on the Torah",
+          "source": "http://www.hebrew.grimoar.cz/rekanati_al_ha-torah.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Recanati%20on%20the%20Torah/Hebrew/Recanati%20on%20the%20Torah.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Reshit Chokhmah",
+      "authors": [
+        "eliyahu-de-vidas"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Reshit_Chokhmah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Reshit_Chokhmah",
+      "editions": [
+        {
+          "version": "Hamesorah Publishers, Jerusalem 2005",
+          "source": "http://sefaria.org",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Reshit%20Chokhmah/Hebrew/Hamesorah%20Publishers%2C%20Jerusalem%202005.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "hold modern publisher edition (2005) until direct provenance and authorization clarified"
+        }
+      ]
+    },
+    {
+      "title": "Seder HaDorot",
+      "authors": [
+        "yechiel-heilprin"
+      ],
+      "categories": [
+        "Reference",
+        "Encyclopedic Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Seder_HaDorot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Seder_HaDorot",
+      "editions": [
+        {
+          "version": "Warsaw, 1878-1882",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990017909520205171/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Encyclopedic%20Works/Seder%20HaDorot/Hebrew/Warsaw%2C%201878-1882.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Sefer Etz Chaim",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_Etz_Chaim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_Etz_Chaim",
+      "editions": [
+        {
+          "version": "Sefer Etz Chaim",
+          "source": "http://www.hebrew.grimoar.cz/vital/ec_chajim.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sefer%20Etz%20Chaim/Hebrew/Sefer%20Etz%20Chaim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer HaBahir",
+      "authors": [],
+      "categories": [
+        "Kabbalah"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_HaBahir",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaBahir",
+      "editions": [
+        {
+          "version": "Wikisource Sefer HaBahir",
+          "source": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8_%D7%94%D7%91%D7%94%D7%99%D7%A8",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20HaBahir/Hebrew/Wikisource%20Sefer%20HaBahir.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "independent page-pinned CC BY-SA 4.0 alternative staged; do not relabel or upload this Sefaria copy",
+          "alternative": "sefer-habahir-wikisource"
+        },
+        {
+          "version": "Torat Emet Sefer HaBahir",
+          "source": "http://www.ateret4u.com/online/f_01182.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20HaBahir/Hebrew/Torat%20Emet%20Sefer%20HaBahir.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer HaIkkarim",
+      "authors": [
+        "joseph-albo"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_HaIkkarim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaIkkarim",
+      "editions": [
+        {
+          "version": "Sefer Ha-'ikkarim",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001187491",
+          "source_licence": "CC-BY",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Sefer%20HaIkkarim/Hebrew/Sefer%20Ha-%27ikkarim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer HaKanah",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_HaKanah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaKanah",
+      "editions": [
+        {
+          "version": "Sefer HaKana",
+          "source": "http://www.hebrew.grimoar.cz/anonym/sefer_ha-kana.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Sefer%20HaKanah/Hebrew/Sefer%20HaKana.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer HaYirah",
+      "authors": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_HaYirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaYirah",
+      "editions": [
+        {
+          "version": "Sefer HaYirah, Vilna 1886",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH997009165661505171/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sefer%20HaYirah/Hebrew/Sefer%20HaYirah%2C%20Vilna%201886.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Sefer HeArukh",
+      "authors": [
+        "natan-ben-yehiel"
+      ],
+      "categories": [
+        "Reference",
+        "Dictionary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_HeArukh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_HeArukh",
+      "editions": [
+        {
+          "version": "Sefer HeArukh, Lublin 1883",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990020213750205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Dictionary/Sefer%20HeArukh/Hebrew/Sefer%20HeArukh%2C%20Lublin%201883.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer Yetzirah",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_Yetzirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_Yetzirah",
+      "editions": [
+        {
+          "version": "Sefer Yetzirah, Warsaw 1884",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "aa79471a8877b471364ab206e87a3f24523c7ff083e2af8f109bd998580e8866",
+          "bytes": 17310,
+          "nonempty_segments": 48,
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "title": "Sha'ar HaGemul of the Ramban",
+      "authors": [
+        "ramban"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27ar_HaGemul_of_the_Ramban",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaGemul_of_the_Ramban",
+      "editions": [
+        {
+          "version": "שער הגמול - רמב''ן",
+          "source": "http://mobile.tora.ws/index.html?bgf=lnn(500152,0,0)",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27ar%20HaGemul%20of%20the%20Ramban/Hebrew/%D7%A9%D7%A2%D7%A8%20%D7%94%D7%92%D7%9E%D7%95%D7%9C%20-%20%D7%A8%D7%9E%D7%91%27%27%D7%9F.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'ar HaGilgulim",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27ar_HaGilgulim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaGilgulim",
+      "editions": [
+        {
+          "version": "Shaar HaGilgulim",
+          "source": "http://www.hebrew.grimoar.cz/vital/saar_ha-gilgulim.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27ar%20HaGilgulim/Hebrew/Shaar%20HaGilgulim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'ar HaKavanot",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27ar_HaKavanot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaKavanot",
+      "editions": [
+        {
+          "version": "Shaar HaKavanot",
+          "source": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27ar%20HaKavanot/Hebrew/Shaar%20HaKavanot.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'ar HaPesukim",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27ar_HaPesukim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaPesukim",
+      "editions": [
+        {
+          "version": "Shaar HaPesukim",
+          "source": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27ar%20HaPesukim/Hebrew/Shaar%20HaPesukim.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'ar Ruach HaKodesh",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27ar_Ruach_HaKodesh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27ar_Ruach_HaKodesh",
+      "editions": [
+        {
+          "version": "Jerusalem, 1863",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990018959310205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27ar%20Ruach%20HaKodesh/Hebrew/Jerusalem%2C%201863.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'arei Kedusha",
+      "authors": [
+        "chaim-vital"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Arizal and Chaim Vital"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27arei_Kedusha",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Kedusha",
+      "editions": [
+        {
+          "version": "Shaarei Kedusha",
+          "source": "http://www.hebrew.grimoar.cz/vital/saare_kedusa.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27arei%20Kedusha/Hebrew/Shaarei%20Kedusha.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold undated or unverified upstream text provenance (historical witnesses preferred); use existing dated alternatives where already covered"
+        }
+      ]
+    },
+    {
+      "title": "Sha'arei Orah",
+      "authors": [
+        "yosef-giqatillah"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27arei_Orah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Orah",
+      "editions": [
+        {
+          "version": "Shaarei Orah, grimoar",
+          "source": "http://www.hebrew.grimoar.cz/gikatalia/saare_ora.htm",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Sha%27arei%20Orah/Hebrew/Shaarei%20Orah%2C%20grimoar.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sha'arei Teshuvah",
+      "authors": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27arei_Teshuvah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Teshuvah",
+      "editions": [
+        {
+          "version": "Sefaria Vocalized Edition",
+          "source": "https://www.sefaria.org/",
+          "source_licence": "CC0",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Sefaria%20Vocalized%20Edition.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Torat Emet",
+          "source": "http://www.toratemetfreeware.com/online/f_01645.html",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Torat%20Emet.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "e8911d8b8282368cfbf046f4cd48a44e94adff1e3bcf0dbddd0b9bc5aa297cdd",
+          "bytes": 360163,
+          "nonempty_segments": 339,
+          "tier": "B"
+        },
+        {
+          "version": "Wikisource Edition",
+          "source": "https://he.wikisource.org/wiki/%D7%A9%D7%A2%D7%A8%D7%99_%D7%AA%D7%A9%D7%95%D7%91%D7%94_(%D7%92%D7%99%D7%A8%D7%95%D7%A0%D7%93%D7%99)",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Wikisource%20Edition.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Sha'arei Tzedek",
+      "authors": [
+        "yosef-giqatillah"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27arei_Tzedek",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Tzedek",
+      "editions": [
+        {
+          "version": "Shaarei Tzedek",
+          "source": "http://www.hebrew.grimoar.cz/gikatalia/saare_cedek.htm",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Sha%27arei%20Tzedek/Hebrew/Shaarei%20Tzedek.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Shekel HaKodesh",
+      "authors": [
+        "joseph-kimchi"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shekel_HaKodesh",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shekel_HaKodesh",
+      "editions": [
+        {
+          "version": "Shekel Hakodesh, London 1919",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002034753",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Shekel%20HaKodesh/Hebrew/Shekel%20Hakodesh%2C%20London%201919.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Shemirat HaLashon",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shemirat_HaLashon",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shemirat_HaLashon",
+      "editions": [
+        {
+          "version": "Shemirat HaLashon -- Torat Emet 370",
+          "source": "http://www.ateret4u.com/online/f_01605.html",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shemirat%20HaLashon/Hebrew/Shemirat%20HaLashon%20--%20Torat%20Emet%20370.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Shemonah Kevatzim",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Modern",
+        "Rav Kook"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shemonah_Kevatzim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shemonah_Kevatzim",
+      "editions": [
+        {
+          "version": "Rav Kook public files",
+          "source": "Yehoshua Kahan collection",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/Shemonah%20Kevatzim/Hebrew/Rav%20Kook%20public%20files.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Shmonah Kevatzim -- Wikisource",
+          "source": "http://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A7%D7%91%D7%A6%D7%99%D7%9D_%D7%A7%D7%95%D7%91%D7%A5_%D7%94#.D7.A7.D7.96",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/Shemonah%20Kevatzim/Hebrew/Shmonah%20Kevatzim%20--%20Wikisource.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Selected Paragraphs from Arfilei Tohar, trans. Yaacov Dovid Shulman",
+          "source": "http://orot-yerushalaim.org/books/Arfilei_Tohar.pdf",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Modern/Rav%20Kook/Shemonah%20Kevatzim/Hebrew/Selected%20Paragraphs%20from%20Arfilei%20Tohar%2C%20trans.%20Yaacov%20Dovid%20Shulman.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Shenei Luchot HaBerit",
+      "authors": [
+        "isaiah-halevi-horovitz"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shenei_Luchot_HaBerit",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shenei_Luchot_HaBerit",
+      "editions": [
+        {
+          "version": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part I",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001881900",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shenei%20Luchot%20HaBerit/Hebrew/Shenei%20Luchot%20HaBrit%2C%20based%20on%20Amsterdam%2C%201698%20ed.%20Part%20I.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part II",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001881900",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shenei%20Luchot%20HaBerit/Hebrew/Shenei%20Luchot%20HaBrit%2C%20based%20on%20Amsterdam%2C%201698%20ed.%20Part%20II.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001881900",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shenei%20Luchot%20HaBerit/Hebrew/Shenei%20Luchot%20HaBrit%2C%20based%20on%20Amsterdam%2C%201698%20ed.%20Part%20III.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Shevet Musar",
+      "authors": [
+        "eliyahu-hakohen-haitamri"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shevet_Musar",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shevet_Musar",
+      "editions": [
+        {
+          "version": "Shevet Musar, Wilhermsdorf 1738",
+          "source": "https://he.wikisource.org/wiki/%D7%A9%D7%91%D7%98_%D7%9E%D7%95%D7%A1%D7%A8",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shevet%20Musar/Hebrew/Shevet%20Musar%2C%20Wilhermsdorf%201738.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "independent page-pinned CC BY-SA 4.0 alternative staged; do not relabel or upload this Sefaria copy",
+          "alternative": "shevet-musar-wikisource"
+        },
+        {
+          "version": "Shevet Musar, Fiyorda, 1761",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001188109",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shevet%20Musar/Hebrew/Shevet%20Musar%2C%20Fiyorda%2C%201761.json",
+          "status": "reserved in pending/published OTZ registry"
+        }
+      ]
+    },
+    {
+      "title": "Shomer Emunim",
+      "authors": [
+        "joseph-ben-emanuel-ergas1"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Other Kabbalah Works"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Shomer_Emunim",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Shomer_Emunim",
+      "editions": [
+        {
+          "version": "Vilna, 1875",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011794490205171/NLI",
+          "source_licence": "",
+          "actual_language": "he",
+          "version_notes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Shomer%20Emunim/Hebrew/Vilna%2C%201875.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Talmud Eser HaSefirot",
+      "authors": [
+        "yehuda-ashlag"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Baal HaSulam"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Talmud_Eser_HaSefirot",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Talmud_Eser_HaSefirot",
+      "editions": [
+        {
+          "version": "Jerusalem, 1956-1966",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990005320620205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Baal%20HaSulam/Talmud%20Eser%20HaSefirot/Hebrew/Jerusalem%2C%201956-1966.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold post-1930 edition / modern editorial rights; seek historical or directly licensed source"
+        },
+        {
+          "version": "Sefaria Community Translation, Persian [fa]",
+          "source": "https://www.sefaria.org",
+          "source_licence": "",
+          "actual_language": "fa",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Baal%20HaSulam/Talmud%20Eser%20HaSefirot/Hebrew/Sefaria%20Community%20Translation%2C%20Persian%20%5Bfa%5D.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "The Improvement of the Moral Qualities",
+      "authors": [
+        "solomon-ibn-gabirol"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/The_Improvement_of_the_Moral_Qualities",
+      "index": "https://www.sefaria.org/api/v2/raw/index/The_Improvement_of_the_Moral_Qualities",
+      "editions": [
+        {
+          "version": "Tikkun Middot HaNefesh, Jerusalem 1996",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990013590980205171/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/The%20Improvement%20of%20the%20Moral%20Qualities/Hebrew/Tikkun%20Middot%20HaNefesh%2C%20Jerusalem%201996.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "The Wars of the Lord",
+      "authors": [
+        "ralbag"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/The_Wars_of_the_Lord",
+      "index": "https://www.sefaria.org/api/v2/raw/index/The_Wars_of_the_Lord",
+      "editions": [
+        {
+          "version": "Milhamot Hashem, Leipzig, 1866",
+          "source": "https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%97%D7%9E%D7%95%D7%AA_%D7%94%27_(%D7%A8%D7%9C%D7%91%22%D7%92)",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/The%20Wars%20of%20the%20Lord/Hebrew/Milhamot%20Hashem%2C%20Leipzig%2C%201866.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Tiferet Yisrael",
+      "authors": [
+        "maharal"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim",
+        "Maharal"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Tiferet_Yisrael",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Tiferet_Yisrael",
+      "editions": [
+        {
+          "version": "Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002042478/NLI",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Tiferet%20Yisrael/Hebrew/Tiferet%20Yisrael%2C%20with%20footnotes%20and%20annotations%20by%20Rabbi%20Yehoshua%20D.%20Hartman%2C%20Machon%20Yerushalyim%2C%202010.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "hold modern named editorial notes; contradictory rights among same publisher/annotator versions, seek independent publisher permission or historical transcription"
+        },
+        {
+          "version": "Tiferet Yisrael",
+          "source": "http://mobile.tora.ws/",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Maharal/Tiferet%20Yisrael/Hebrew/Tiferet%20Yisrael.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Tikkunei Zohar",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Tikkunei_Zohar",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Tikkunei_Zohar",
+      "editions": [
+        {
+          "version": "Constantinople, 1740",
+          "source": "https://margalya.com/pages/tz",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Constantinople%2C%201740.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "bca355d2897d22430dae83b3e3d833d83a86a60333cfb98e403638306da760d8",
+          "bytes": 482956,
+          "nonempty_segments": 1991,
+          "tier": "B"
+        },
+        {
+          "version": "Tikkunei Zohar - Vocalized",
+          "source": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Tikkunei%20Zohar%20-%20Vocalized.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Hebrew Wikipedia",
+          "source": "https://he.wikipedia.org/wiki/%D7%A4%D7%AA%D7%99%D7%97%D7%AA_%D7%90%D7%9C%D7%99%D7%94%D7%95_%D7%94%D7%A0%D7%91%D7%99%D7%90#:~:text=%D7%95%D6%B7%D7%90%D6%B2%D7%91%D6%B8%D7%94%D6%B8%D7%9F%20%D7%A7%D6%B7%D7%93%D6%B4%D6%BC%D7%99%D7%A9%D6%B4%D7%81%D7%99%D7%9F%20%D7%A2%D6%B4%D7%9E%D6%B5%D6%BC%D7%99%D7%94%D6%BC.-,%D7%AA%D7%A8%D7%92%D7%95%D7%9D%20%D7%9C%D7%A2%D7%91%D7%A8%D7%99%D7%AA,%D7%90%D7%99%D7%9F%20%D7%9E%D7%97%D7%A9%D7%91%D7%94%20%D7%AA%D7%95%D7%A4%D7%A1%D7%AA%20%D7%91%D7%9A%20%D7%9B%D7%9C%D7%9C.",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Hebrew%20Wikipedia.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Tomer Devorah",
+      "authors": [
+        "moses-cordovero"
+      ],
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Tomer_Devorah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Tomer_Devorah",
+      "editions": [
+        {
+          "version": "Torat Emet",
+          "source": "http://www.ateret4u.com/online/f_01658.html#HtmpReportNum0000_L2",
+          "source_licence": "CC-BY-NC",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Tomer%20Devorah/Hebrew/Torat%20Emet.json",
+          "status": "candidate: edition-specific Tier B",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "e8a6c6c1685c6942d308ae6488e27da96ece582dcedfcb4938ae216c276470ed",
+          "bytes": 150990,
+          "nonempty_segments": 133,
+          "tier": "B"
+        }
+      ]
+    },
+    {
+      "title": "Torat HaOlah",
+      "authors": [
+        "moses-isserles-(rema)"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Torat_HaOlah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Torat_HaOlah",
+      "editions": [
+        {
+          "version": "Torat HaOlah, based on Prague, 1570 and Lemberg, 1858 editions ",
+          "source": "https://he.wikisource.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A2%D7%95%D7%9C%D7%94",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Torat%20HaOlah/Hebrew/Torat%20HaOlah%2C%20based%20on%20Prague%2C%201570%20and%20Lemberg%2C%201858%20editions%20.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Treatise on Logic",
+      "authors": [
+        "rambam"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Treatise_on_Logic",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Treatise_on_Logic",
+      "editions": [
+        {
+          "version": "Milot Higayon, Warsaw, 1928",
+          "source": "https://he.wikisource.org/wiki/%D7%9E%D7%99%D7%9C%D7%95%D7%AA_%D7%94%D7%92%D7%99%D7%95%D7%9F",
+          "source_licence": "CC-BY-SA",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Moroccan Arabic Translation [ary]",
+          "source": "Personal work",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Moroccan%20Arabic%20Translation%20%5Bary%5D.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "The Beit Dakira Arabic translation [ar]",
+          "source": "Personal Work",
+          "source_licence": "unknown",
+          "actual_language": "ar",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/The%20Beit%20Dakira%20Arabic%20translation%20%5Bar%5D.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Ya'arot Devash I",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ya%27arot_Devash_I",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ya%27arot_Devash_I",
+      "editions": [
+        {
+          "version": "Yaarot Devash -- OYW",
+          "source": "http://mobile.tora.ws/index.html?bgf=lnn(500121,0,0)",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ya%27arot%20Devash%20I/Hebrew/Yaarot%20Devash%20--%20OYW.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "hold undated or unverified upstream text provenance (historical witnesses preferred); use existing dated alternatives where already covered"
+        }
+      ]
+    },
+    {
+      "title": "Ya'arot Devash II",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ya%27arot_Devash_II",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ya%27arot_Devash_II",
+      "editions": [
+        {
+          "version": "Józefów, 1866",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011676280205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ya%27arot%20Devash%20II/Hebrew/J%C3%B3zef%C3%B3w%2C%201866.json",
+          "status": "reserved in pending/published OTZ registry"
+        }
+      ]
+    },
+    {
+      "title": "Yesod Mora VeSod HaTorah",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Yesod_Mora_VeSod_HaTorah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Yesod_Mora_VeSod_HaTorah",
+      "editions": [
+        {
+          "version": "Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931",
+          "source": "http://web.archive.org/web/20050215061139/http://www.geocities.com/proppentrecker/mora.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra%27el%2C%20Jerusalem%201931.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Yesod VeShoresh HaAvodah",
+      "authors": [
+        "alexander-ziskind-of-grodno"
+      ],
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Yesod_VeShoresh_HaAvodah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Yesod_VeShoresh_HaAvodah",
+      "editions": [
+        {
+          "version": "Warsaw, 1875",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011988730205171/NLI",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Yesod%20VeShoresh%20HaAvodah/Hebrew/Warsaw%2C%201875.json",
+          "status": "reserved in pending/published OTZ registry"
+        }
+      ]
+    },
+    {
+      "title": "Zohar",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Zohar",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Zohar",
+      "editions": [
+        {
+          "version": "Vocalized Zohar, Israel 2013",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Zohar/Hebrew/Vocalized%20Zohar%2C%20Israel%202013.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Sulam Edition, Jerusalem 1945",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001329911/NLI",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Zohar/Hebrew/Sulam%20Edition%2C%20Jerusalem%201945.json",
+          "status": "held: unknown or unapproved rights"
+        },
+        {
+          "version": "Hebrew Translation",
+          "source": "http://www.toratemetfreeware.com/online/d_root__106_kabala.html",
+          "source_licence": "unknown",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Zohar/Hebrew/Hebrew%20Translation.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    },
+    {
+      "title": "Zohar Chadash",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Zohar_Chadash",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Zohar_Chadash",
+      "editions": [
+        {
+          "version": "Zohar Chadash",
+          "source": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
+          "source_licence": "Public Domain",
+          "actual_language": "he",
+          "version_notes": "",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Zohar%20Chadash/Hebrew/Zohar%20Chadash.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    }
+  ],
+  "related_yetzirah": [
+    {
+      "title": "HaGra on Sefer Yetzirah Gra Version",
+      "authors": [
+        "vilna-gaon"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/HaGra_on_Sefer_Yetzirah_Gra_Version",
+      "index": "https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version",
+      "editions": [
+        {
+          "version": "Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/HaGra%20on%20Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Pri Yitzhak on Sefer Yetzirah Gra Version",
+      "authors": [
+        "yitzchak-bar-yekutiel-zalman"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Pri_Yitzhak_on_Sefer_Yetzirah_Gra_Version",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Pri_Yitzhak_on_Sefer_Yetzirah_Gra_Version",
+      "editions": [
+        {
+          "version": "Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Pri%20Yitzhak%20on%20Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "candidate: edition-specific Tier A",
+          "decision": "staged exact export and live licence verified",
+          "sha256": "f446aaae50bce74f10cafef74929df39b1138586bdd10e5456bb74807586a3e5",
+          "bytes": 123345,
+          "nonempty_segments": 122,
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "title": "Ra'avad on Sefer Yetzirah",
+      "authors": [
+        "yosef-ben-sholom-ashkenazi"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ra%27avad_on_Sefer_Yetzirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ra%27avad_on_Sefer_Yetzirah",
+      "editions": [
+        {
+          "version": "Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Ra%27avad%20on%20Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Ramban on Sefer Yetzirah",
+      "authors": [
+        "ramban"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Ramban_on_Sefer_Yetzirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Ramban_on_Sefer_Yetzirah",
+      "editions": [
+        {
+          "version": "Ramban on Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Ramban%20on%20Sefer%20Yetzirah/Hebrew/Ramban%20on%20Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Rasag on Sefer Yetzirah",
+      "authors": [
+        "saadia-gaon"
+      ],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Rasag_on_Sefer_Yetzirah",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Rasag_on_Sefer_Yetzirah",
+      "editions": [
+        {
+          "version": "Rasage on Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Rasag%20on%20Sefer%20Yetzirah/Hebrew/Rasage%20on%20Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "existing exact HF edition"
+        }
+      ]
+    },
+    {
+      "title": "Sefer Yetzirah Gra Version",
+      "authors": [],
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah"
+      ],
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_Yetzirah_Gra_Version",
+      "index": "https://www.sefaria.org/api/v2/raw/index/Sefer_Yetzirah_Gra_Version",
+      "editions": [
+        {
+          "version": "Sefer Yetzirah, Warsaw 1884",
+          "source_licence": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+          "status": "existing exact HF edition"
+        },
+        {
+          "version": "Sefer Yetzirah The Book of Creation",
+          "source_licence": "unknown",
+          "source": "Kaplan, Aryeh. \"Sefer Yetzirah The Book of Creation: In Theory and Practice\". Samuel Weiser, Inc. York Beach, ME, 1990.",
+          "version_notes": "",
+          "actual_language": "he",
+          "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%20The%20Book%20of%20Creation.json",
+          "status": "held: unknown or unapproved rights"
+        }
+      ]
+    }
+  ],
+  "staged": {
+    "variants": 13,
+    "tier_counts": {
+      "A": 5,
+      "B": 8
+    },
+    "bytes": 7505536,
+    "nonempty_segments": 8404,
+    "hebrew_script_words": 811890,
+    "wiki_pages": 88
+  }
+}

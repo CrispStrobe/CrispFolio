@@ -1,0 +1,2125 @@
+{
+  "checked": "2026-12-30",
+  "scope": "Targeted exact edition metadata samples, not a bulk catalogue or rights determination for unreviewed siblings. Acceptance only in individual audit.",
+  "samples": [
+    {
+      "family": "Benayahu",
+      "count": 1,
+      "title": "Benayahu on Berakhot",
+      "version": "[fr]",
+      "authors": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "unknown",
+          "versionSource": "fr",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Chakham Tzvi",
+      "count": 1,
+      "title": "Chakham Tzvi",
+      "version": "Sefaria Responsa Anthology",
+      "authors": [
+        "zvi-ashkenazi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Chiddushei HaRim",
+      "count": 3,
+      "title": "Chiddushei HaRim on Bava Batra",
+      "version": "Warsaw, 1880",
+      "authors": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Chiddushei HaRim",
+      "count": 2,
+      "title": "Chiddushei HaRim on Ketubot",
+      "version": "Warsaw, 1875",
+      "authors": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1875",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862820205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Chidushei Halachot",
+      "count": 1,
+      "title": "Chidushei Halachot on Yevamot; Alternate Version",
+      "version": "Vilna Edition",
+      "authors": [
+        "maharsha"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Eliyahu Rabbah",
+      "count": 12,
+      "title": "Eliyahu Rabbah on Mishnah Kelim",
+      "version": "Vilna, 1901",
+      "authors": [
+        "vilna-gaon"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna, 1901",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH003488483/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "HaElef Lekha Shlomo",
+      "count": 1,
+      "title": "HaElef Lekha Shlomo",
+      "version": "Sefaria Responsa Anthology",
+      "authors": [
+        "shlomo-kluger"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Haggahot Ya'avetz",
+      "count": 36,
+      "title": "Haggahot Ya'avetz on Arakhin",
+      "version": "Vilna Edition",
+      "authors": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+          "versionNotes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Hasagot HaRa'avad",
+      "count": 5,
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Foreign Worship and Customs of the Nations",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "authors": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Kaf HaChayim",
+      "count": 1,
+      "title": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "version": "[fr]",
+      "authors": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "unknown",
+          "versionSource": "v",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Mahari Weil",
+      "count": 1,
+      "title": "Mahari Weil",
+      "version": "Sefaria Responsa Anthology",
+      "authors": [
+        "yaakov-weil"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Marot HaTzoveot",
+      "count": 6,
+      "title": "Marot HaTzoveot on I Kings",
+      "version": "Warsaw, 1862",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1862",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012681690205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Meiri",
+      "count": 28,
+      "title": "Meiri on Avodah Zarah",
+      "version": "Meiri on Shas",
+      "authors": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Meiri on Shas",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "http://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Meiri",
+      "count": 1,
+      "title": "Meiri on Berakhot",
+      "version": "[fr]",
+      "authors": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "unknown",
+          "versionSource": "fr",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Melammed Lehoil Part I",
+      "count": 1,
+      "title": "Melammed Lehoil Part I",
+      "version": "Frankfurt am Main, 1926-1932",
+      "authors": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Melammed Lehoil Part II",
+      "count": 1,
+      "title": "Melammed Lehoil Part II",
+      "version": "Sefaria Responsa Anthology",
+      "authors": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Melammed Lehoil Part II",
+      "count": 1,
+      "title": "Melammed Lehoil Part II",
+      "version": "Frankfurt am Main, 1926-1932",
+      "authors": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Melammed Lehoil Part III",
+      "count": 1,
+      "title": "Melammed Lehoil Part III",
+      "version": "Frankfurt am Main, 1926-1932",
+      "authors": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Mordechai",
+      "count": 1,
+      "title": "Mordechai on Bava Batra",
+      "version": "Vilna Edition",
+      "authors": [
+        "mordechai1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Otzar Midrashim",
+      "count": 2,
+      "title": "Otzar Midrashim",
+      "version": "Otzar Midrashim, New York, 1915",
+      "authors": [
+        "judah-david-eisenstein"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Otzar Midrashim, New York, 1915",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+          "versionNotes": "",
+          "unreleased": ""
+        },
+        {
+          "versionTitle": "Otzar Midrashim, New York, 1915",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Rabbeinu Chananel",
+      "count": 1,
+      "title": "Rabbeinu Chananel on Shabbat",
+      "version": "Vilna Edition",
+      "authors": [
+        "rabeinu-chananel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Rashba",
+      "count": 1,
+      "title": "Rashba on Berakhot",
+      "version": "[fr]",
+      "authors": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "unknown",
+          "versionSource": "r",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Shem MiShmuel",
+      "count": 1,
+      "title": "Shem MiShmuel",
+      "version": "[fr]",
+      "authors": [
+        "shmuel-bornsztain-of-sochatchov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Sirilio",
+      "count": 12,
+      "title": "Sirilio on Jerusalem Talmud Berakhot",
+      "version": "Jerusalem, 1934-1967",
+      "authors": [
+        "solomon-sirilio"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1934-1967",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990020935830205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Targum Jonathan",
+      "count": 5,
+      "title": "Targum Jonathan on Deuteronomy",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Teshuvot haRashba part I",
+      "count": 1,
+      "title": "Teshuvot haRashba part I",
+      "version": "Sefaria Responsa Anthology",
+      "authors": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Tosafot HaRosh",
+      "count": 1,
+      "title": "Tosafot HaRosh on Berakhot",
+      "version": "[fr]",
+      "authors": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "[fr]",
+          "language": "en",
+          "actualLanguage": "fr",
+          "license": "unknown",
+          "versionSource": "v",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Tosafot HaRosh",
+      "count": 2,
+      "title": "Tosafot HaRosh on Horayot",
+      "version": "Talmud Bavli, Vilna 1883 ed.",
+      "authors": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Talmud Bavli, Vilna 1883 ed.",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Tosafot Yeshanim",
+      "count": 3,
+      "title": "Tosafot Yeshanim on Keritot",
+      "version": "Vilna Edition",
+      "authors": [
+        "tosafot"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Tziyyun LeNefesh Chayyah",
+      "count": 6,
+      "title": "Tziyyun LeNefesh Chayyah on Chagigah",
+      "version": "Warsaw, 1901",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1901",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012188870205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Tziyyun LeNefesh Chayyah",
+      "count": 3,
+      "title": "Tziyyun LeNefesh Chayyah on Chullin",
+      "version": "Warsaw, 1891",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1891",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012189030205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Yam shel Shelomoh",
+      "count": 5,
+      "title": "Yam shel Shelomoh on Beitzah",
+      "version": "Shtettin, 1861",
+      "authors": [
+        "maharshal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Shtettin, 1861",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990019795110205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Ahavat David",
+      "count": 1,
+      "title": "Ahavat David",
+      "version": "Ahavat David, Livorno 1799",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Ahavat David, Livorno 1799",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001156938/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Ahavat Yehonatan",
+      "count": 1,
+      "title": "Ahavat Yehonatan",
+      "version": "Warsaw, 1871",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1871",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001167212/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Ahavat Yisrael",
+      "count": 1,
+      "title": "Ahavat Yisrael",
+      "version": "Piotrkow, 1928",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Piotrkow, 1928",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001960668/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Avodat HaKodesh (Ibn Gabbai)",
+      "count": 1,
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "version": "Wikisource",
+      "authors": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A2%D7%91%D7%95%D7%93%D7%AA_%D7%94%D7%A7%D7%93%D7%A9_(%D7%90%D7%91%D7%9F_%D7%92%D7%91%D7%90%D7%99)/%D7%94%D7%A7%D7%93%D7%9E%D7%94",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Beit HaLevi on Torah",
+      "count": 1,
+      "title": "Beit HaLevi on Torah",
+      "version": "Beit Halevi al HaTorah, Warsaw, 1884",
+      "authors": [
+        "joseph-dov-halevi-soloveitchik"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Beit Halevi al HaTorah, Warsaw, 1884",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002023030",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Chakham Tzvi",
+      "count": 1,
+      "title": "Chakham Tzvi",
+      "version": "Hakham Tzvi, Lviv, 1900",
+      "authors": [
+        "zvi-ashkenazi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Hakham Tzvi, Lviv, 1900",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001835624 ",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Chanukat HaTorah",
+      "count": 1,
+      "title": "Chanukat HaTorah",
+      "version": "Piotrków, 1900",
+      "authors": [
+        "heschel-of-cracow"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Piotrków, 1900",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001091549/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Chatam Sofer on Torah",
+      "count": 1,
+      "title": "Chatam Sofer on Torah",
+      "version": "Chatam Sofer on Torah, Bratislava, 1879-1893",
+      "authors": [
+        "moses-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chatam Sofer on Torah, Bratislava, 1879-1893",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH990020365340205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Chelkat Mechokek on Job",
+      "count": 1,
+      "title": "Chelkat Mechokek on Job",
+      "version": "Chelkat Mechokek, Warsaw 1876",
+      "authors": [
+        "moses-alshikh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chelkat Mechokek, Warsaw 1876",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001273118&context=L&lang=iw_IL",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Cheshbon HaNefesh",
+      "count": 1,
+      "title": "Cheshbon HaNefesh",
+      "version": "Warsaw, 1894",
+      "authors": [
+        "menachem-mendel-lefin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1894",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001984112/NLI",
+          "versionNotes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>\n",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Chiddushei HaRim on Gittin",
+      "count": 1,
+      "title": "Chiddushei HaRim on Gittin",
+      "version": "Warsaw, 1878",
+      "authors": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1878",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Chiddushei HaRim on Shevuot",
+      "count": 1,
+      "title": "Chiddushei HaRim on Shevuot",
+      "version": "Warsaw, 1881",
+      "authors": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1881",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862850205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Chovat HaTalmidim",
+      "count": 1,
+      "title": "Chovat HaTalmidim",
+      "version": "Chovat HaTalmidim, Warsaw 1932",
+      "authors": [
+        "kalonymus-kalman-shapira"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chovat HaTalmidim, Warsaw 1932",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/חובת_התלמידים",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Davar BeItto",
+      "count": 1,
+      "title": "Davar BeItto",
+      "version": "Warsaw, 1895",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1895",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001960742/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Divrei David on Rashi",
+      "count": 1,
+      "title": "Divrei David on Rashi",
+      "version": "Warsaw, 1882",
+      "authors": [
+        "david-halevi-segal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1882",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990018701770205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Ein Ayah",
+      "count": 1,
+      "title": "Ein Ayah",
+      "version": "Ein Ayah Wikitext",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Ein Ayah Wikitext",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "http://he.wikisource.org/wiki/%D7%A2%D7%99%D7%9F_%D7%90%D7%99%D7%94/%D7%94%D7%A7%D7%93%D7%9E%D7%94",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "HaElef Lekha Shlomo",
+      "count": 1,
+      "title": "HaElef Lekha Shlomo",
+      "version": "HaElef Lekha Shlomo, Biłgoraj, 1933",
+      "authors": [
+        "shlomo-kluger"
+      ],
+      "versions": [
+        {
+          "versionTitle": "HaElef Lekha Shlomo, Biłgoraj, 1933",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002057698/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Haflaah on Ketubot",
+      "count": 1,
+      "title": "Haflaah on Ketubot",
+      "version": "Sefer Hafla'ah, Lemberg, 1860",
+      "authors": [
+        "pinchas-horowitz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Hafla'ah, Lemberg, 1860",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL01",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "generic holding-library URL; exact edition provenance required"
+    },
+    {
+      "family": "Horeb",
+      "count": 1,
+      "title": "Horeb",
+      "version": "Vilna, 1895",
+      "authors": [
+        "samson-raphael-hirsch"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna, 1895",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001855379/NLI",
+          "versionNotes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "count": 1,
+      "title": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "version": "Kaf Hachayim, Orach Chayim vol. I-IV, Jerusalem 1910-1933",
+      "authors": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kaf Hachayim, Orach Chayim vol. I-IV, Jerusalem 1910-1933",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001365916",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "count": 1,
+      "title": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "version": "Kaf Hachayim, Orach Chayim vol. V-VIII, Jerusalem 1910-1933",
+      "authors": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kaf Hachayim, Orach Chayim vol. V-VIII, Jerusalem 1910-1933",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001365916",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Kuntres Chovat HaShemirah",
+      "count": 1,
+      "title": "Kuntres Chovat HaShemirah",
+      "version": "Poltava, 1918",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Poltava, 1918",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001341023/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Kuntres Sefat Tamim",
+      "count": 1,
+      "title": "Kuntres Sefat Tamim",
+      "version": "Warsaw, 1890",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1890",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001960766/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Levush HaOrah",
+      "count": 1,
+      "title": "Levush HaOrah",
+      "version": "Wrocław, 1860",
+      "authors": [
+        "mordechai-jaffe"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Wrocław, 1860",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990019368280205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Likutei Moharan",
+      "count": 1,
+      "title": "Likutei Moharan",
+      "version": "Likutei Moharan -- Wikisource",
+      "authors": [
+        "nachman-of-breslov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Likutei Moharan -- Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99_%D7%9E%D7%95%D7%94%D7%A8%22%D7%9F",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Amos",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Amos",
+      "version": "Malbim on Amos--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Amos--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Habakkuk",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Habakkuk",
+      "version": "Malbim on Habakkuk--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Habakkuk--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Haggai",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Haggai",
+      "version": "Malbim on Haggai--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Haggai--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Hosea",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Hosea",
+      "version": "Malbim on Hosea--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Hosea--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Job",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Job",
+      "version": "Malbim on Job -- Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Job -- Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%90%D7%99%D7%95%D7%91",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Joel",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Joel",
+      "version": "Malbim on Joel--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Joel--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Malachi",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Malachi",
+      "version": "Malbim on Malachi--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Malachi--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Micah",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Micah",
+      "version": "Malbim on Micah--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Micah--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Nahum",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Nahum",
+      "version": "Malbim on Nahum--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Nahum--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Obadiah",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Obadiah",
+      "version": "Malbim on Obadiah--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Obadiah--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Proverbs",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Proverbs",
+      "version": "Malbim on Proverbs--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Proverbs--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim Beur Hamilot on Zephaniah",
+      "count": 1,
+      "title": "Malbim Beur Hamilot on Zephaniah",
+      "version": "Malbim Beur Hamilot on Zephaniah--Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim Beur Hamilot on Zephaniah--Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Malbim on Leviticus",
+      "count": 1,
+      "title": "Malbim on Leviticus",
+      "version": "Malbim on Vayikra – Wikisource",
+      "authors": [
+        "malbim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Malbim on Vayikra – Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94:%D7%94%D7%AA%D7%95%D7%A8%D7%94_%D7%95%D7%94%D7%9E%D7%A6%D7%95%D7%94_%D7%A2%D7%9C_%D7%95%D7%99%D7%A7%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Matteh Dan",
+      "count": 1,
+      "title": "Matteh Dan",
+      "version": "Warsaw, 1865",
+      "authors": [
+        "david-nieto"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1865",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002002507/NLI",
+          "versionNotes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>\n",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Meiri on Berakhot",
+      "count": 1,
+      "title": "Meiri on Berakhot",
+      "version": "Wikisource",
+      "authors": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%90%D7%99%D7%A8%D7%99_%D7%A2%D7%9C_%D7%94%D7%A9%22%D7%A1/%D7%91%D7%A8%D7%9B%D7%95%D7%AA",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Meiri on Eruvin",
+      "count": 1,
+      "title": "Meiri on Eruvin",
+      "version": "Chidushei HaMeiri on Eruvin, Warsaw 1914",
+      "authors": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chidushei HaMeiri on Eruvin, Warsaw 1914",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001776964/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Menot HaLevi on Esther",
+      "count": 1,
+      "title": "Menot HaLevi on Esther",
+      "version": "Lemberg, 1911",
+      "authors": [
+        "shlomo-halevi-alkabetz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Lemberg, 1911",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012250790205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Meshekh Chokhmah",
+      "count": 1,
+      "title": "Meshekh Chokhmah",
+      "version": "Riga, 1927",
+      "authors": [
+        "meir-simha-hakohen-dvinsk"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Riga, 1927",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001971607",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Nachalat Ya'akov",
+      "count": 1,
+      "title": "Nachalat Ya'akov",
+      "version": "Lamberg, 1887",
+      "authors": [
+        "yaakov-lorberbaum"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Lamberg, 1887",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990019358960205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "OCR deferred, high-quality text priority"
+    },
+    {
+      "family": "Orot",
+      "count": 1,
+      "title": "Orot",
+      "version": "Wikisource",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "CC-BY-SA",
+          "versionSource": "http://he.wikisource.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Orot HaKodesh",
+      "count": 1,
+      "title": "Orot HaKodesh",
+      "version": "Orot HaKodesh -- Wikitext",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Orot HaKodesh -- Wikitext",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "CC-BY-SA",
+          "versionSource": "http://he.wikisource.org/wiki/%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%94%D7%A7%D7%95%D7%93%D7%A9_%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Rav Peninim on Proverbs",
+      "count": 1,
+      "title": "Rav Peninim on Proverbs",
+      "version": "Rav Peninim, Warsaw 1876",
+      "authors": [
+        "moses-alshikh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Rav Peninim, Warsaw 1876",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001268232&context=L&lang=iw_IL",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Ritva on Nedarim",
+      "count": 1,
+      "title": "Ritva on Nedarim",
+      "version": "Vilna, 1884",
+      "authors": [
+        "ritva"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna, 1884",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH003807843/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Seder HaDorot",
+      "count": 1,
+      "title": "Seder HaDorot",
+      "version": "Warsaw, 1878-1882",
+      "authors": [
+        "yechiel-heilprin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1878-1882",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017909520205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Sefer HaBahir",
+      "count": 1,
+      "title": "Sefer HaBahir",
+      "version": "Wikisource Sefer HaBahir",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Wikisource Sefer HaBahir",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "CC-BY-SA",
+          "versionSource": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8_%D7%94%D7%91%D7%94%D7%99%D7%A8",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "separate Wikisource edition and exact licence review required; no Sefaria relabelling"
+    },
+    {
+      "family": "Sefer HaYirah",
+      "count": 1,
+      "title": "Sefer HaYirah",
+      "version": "Sefer HaYirah, Vilna 1886",
+      "authors": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer HaYirah, Vilna 1886",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH997009165661505171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Sheilat Yaavetz",
+      "count": 1,
+      "title": "Sheilat Yaavetz",
+      "version": "Sheilat Yaavetz, Altona, 1738-1759",
+      "authors": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sheilat Yaavetz, Altona, 1738-1759",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001282387/NLI",
+          "versionNotes": "\n<!--\nשים לב: התבנית הזאת דורשת התאמה לקובץ index של הספר העומד לפירסום. זה כולל תיקון:\n\n1. השנים בשורה של זכויות יוצרים - \"Copyright (C) 2018 - 2019\",\n2. הקטע \"הקדשות\",\n3. הקישור לנוסח המלא של הרישיון \"GNU Free Documentation License\" - למטה \"/GNU_FDL/\".\n\n\nNote: this template requires adoption according to the index file of the book being published. It includes correction of:\n\n1. the years in the Copyright line - \"Copyright (C) 2018 - 2019\",\n2. the section \"הקדשות\" (\"Dedications\"),\n3. the link on the full text of the \"GNU Free Documentation License\" - below \"/GNU_FDL/\".\n\n-->\n\n<p dir=\"rtl\">\nבאדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\n<br>\nגם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\n</p>\n<p dir=\"rtl\">\n<big><strong>זכויות יוצרים</strong></big>\n<br><br>\nכל הזכויות שמורות ל\"פנינים\". הספרים מתפרסמים תחת הרישיון החופשי GNU Free Documentation License (גרסה 1.3 עם Invariant Sections, Front-Cover Text, Back-Cover Text):\n</p>\n<p dir=\"ltr\">Copyright (C) 2018 - 2019  Pninim <a href=\"https://pninim.org\">https://pninim.org</a><br><br>\nPermission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 published by the Free Software Foundation;<br>\nwith Invariant Sections being \"הקדשות\", \"פרויקט פנינים\",</p>\n<p dir=\"ltr\">one Front-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a>\",\n</p>\n<p dir=\"ltr\">and one Back-Cover Text:</p>\n<p dir=\"rtl\">\n\"באדיבות פנינים - הספרייה החופשית <a href=\"https://pninim.org\">pninim.org</a><br>\n גם אתם יכולים לסייע להרחבתה - דרך קופת הצדקה שלכם - ע\"י תמיכה באברכים נזקקים שהם השוקדים על בנייתה\".\n</p>\n<p dir=\"ltr\">A copy of the license is included in the section entitled \"<a href=\"/GNU_FDL/\">GNU Free Documentation License</a>\".</p>\n\n<div dir=\"rtl\">\n<p>\n<big><strong>פרויקט פנינים</strong></big>\n</p>\n<p>\nהמטרה של המיזם היא לאפשר לתלמידי חכמים נזקקים להתפרנס בכבוד תוך כדי יצירת ערך מוסף לכלל הציבור. תומכי הפרויקט זוכים לעשות צדקה בגדר של \"מטיל בכיס\" (שבת סג.) שהיא מעולה ממתנה (נהמא דכיסופא = \"לחם של בושה\") ואפילו מהלוואה.\n</p>\n<p>\nבמסגרתם הלימודית אברכים מכל רחבי הארץ עובדים על יצירת מאגר תורני ממוחשב שניתן להשתמש בו ללא תמורה (ואפילו למטרות מסחריות, בכפוף לתנאי הרישיון). ספרים עתיקים נסרקים ועוברים תהליך המרה מתמונה למסמך תמליל ממוחשב. לאחר מכן, כל טקסט עובר הגהה קפדנית - ומתפרסם לכלל הציבור באמצעות גישה מקוונת חופשית.\n</p>\n<p>\nלפרטים נוספים נא בקרו באתרנו: <a href=\"https://pninim.org\">pninim.org</a>\n</p>\nסטיות מנוסח המקור צוינו כדלהלן:\n<ul>\n<li>קטעים שלדעת העורך ראוי להחסירם מוסגרו בטילדות ~ ~</li>\n<li>קטעים שלדעת העורך ראוי להוסיפם מוסגרו בסוגריים מסולסלים { }</li>\n</ul>\n<p>\nבמקרה ומצאתם טעות או אי דיוק כלשהו - נבקש בכל לשון של בקשה להודיע לנו על כך בכתובת: <a href=\"mailto:contact@pninim.org\">contact@pninim.org</a>\n</p>\n<p>\n<big><strong>הקדשות</strong></big>\n</p>\n<ul>\n<li>להצלחתו ולהצלחת בני משפחתו של התורם החפץ בעילום שמו ברוחניות ובגשמיות בתוך שאר עם ישראל</li>\n<li>לע\"נ אברהם בן דוד</li>\n<li>לע\"נ חנה בת אהרן</li>\n<li>להצלחת א.פ. בכל ענייניו</li>\n<li>נחמה בת שרה, רפואה שלמה</li>\n<li>לע\"נ אורי בן איליה</li>\n<li>לע\"נ ברוניה בת לזר</li>\n<li>דוד בן אברהם, תשובה שלמה</li>\n<li>לע\"נ יהודה בן שמואל</li>\n<li>לע\"נ אסתר בת לב</li>\n<li>לע\"נ חיה אסתר בת יעל</li>\n<li>טוביה בן מרים, רפואה שלמה בתוך שאר ח\"י</li>\n<li>אלעזר בן אסתר, רפואה שלמה בתוך שאר ח\"י</li>\n<li>לע\"נ הרוגי מירון</li>\n</ul>\n</div>\n",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Shem MiShmuel",
+      "count": 1,
+      "title": "Shem MiShmuel",
+      "version": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "authors": [
+        "shmuel-bornsztain-of-sochatchov"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL01",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "generic holding-library URL; exact edition provenance required"
+    },
+    {
+      "family": "Shemonah Kevatzim",
+      "count": 1,
+      "title": "Shemonah Kevatzim",
+      "version": "Shmonah Kevatzim -- Wikisource",
+      "authors": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Shmonah Kevatzim -- Wikisource",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "http://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A7%D7%91%D7%A6%D7%99%D7%9D_%D7%A7%D7%95%D7%91%D7%A5_%D7%94#.D7.A7.D7.96",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Shomer Emunim",
+      "count": 1,
+      "title": "Shomer Emunim",
+      "version": "Vilna, 1875",
+      "authors": [
+        "joseph-ben-emanuel-ergas1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna, 1875",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011794490205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Sifra",
+      "count": 1,
+      "title": "Sifra",
+      "version": "Venice 1545",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Venice 1545",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Tanna DeBei Eliyahu Rabbah",
+      "count": 1,
+      "title": "Tanna DeBei Eliyahu Rabbah",
+      "version": "OYW segmentation according to Warsaw 1880",
+      "authors": [],
+      "versions": [],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Targum Jonathan on Deuteronomy",
+      "count": 1,
+      "title": "Targum Jonathan on Deuteronomy",
+      "version": "Targum Jonathan on Deuteronomy",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Targum Jonathan on Deuteronomy",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://toratemetfreeware.com/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "upstream grant conflict; hold"
+    },
+    {
+      "family": "Targum Jonathan on Exodus",
+      "count": 1,
+      "title": "Targum Jonathan on Exodus",
+      "version": "Targum Jonathan on Exodus",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Targum Jonathan on Exodus",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://toratemetfreeware.com/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "upstream grant conflict; hold"
+    },
+    {
+      "family": "Targum Jonathan on Genesis",
+      "count": 1,
+      "title": "Targum Jonathan on Genesis",
+      "version": "Targum Jonathan on Genesis",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Targum Jonathan on Genesis",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://toratemetfreeware.com/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "upstream grant conflict; hold"
+    },
+    {
+      "family": "Targum Jonathan on Leviticus",
+      "count": 1,
+      "title": "Targum Jonathan on Leviticus",
+      "version": "Targum Jonathan on Leviticus",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Targum Jonathan on Leviticus",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://toratemetfreeware.com/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "upstream grant conflict; hold"
+    },
+    {
+      "family": "Targum Jonathan on Numbers",
+      "count": 1,
+      "title": "Targum Jonathan on Numbers",
+      "version": "Targum Jonathan on Numbers",
+      "authors": [],
+      "versions": [
+        {
+          "versionTitle": "Targum Jonathan on Numbers",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://toratemetfreeware.com/",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "upstream grant conflict; hold"
+    },
+    {
+      "family": "Teshuvot Maharsham Volume I",
+      "count": 1,
+      "title": "Teshuvot Maharsham Volume I",
+      "version": "Warsaw, 1902",
+      "authors": [
+        "sholom-mordechai-schwadron-(maharsham)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1902",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011984330205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Teshuvot Maharsham Volume II",
+      "count": 1,
+      "title": "Teshuvot Maharsham Volume II",
+      "version": "Piotrkow, 1904",
+      "authors": [
+        "sholom-mordechai-schwadron-(maharsham)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Piotrkow, 1904",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011984330205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Teshuvot Maharsham Volume III",
+      "count": 1,
+      "title": "Teshuvot Maharsham Volume III",
+      "version": "Satmar, 1910",
+      "authors": [
+        "sholom-mordechai-schwadron-(maharsham)"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Satmar, 1910",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011984330205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Teshuvot Meshiv Davar",
+      "count": 1,
+      "title": "Teshuvot Meshiv Davar",
+      "version": "Warsaw, 1894",
+      "authors": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1894",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990018565950205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Teshuvot haRashba part I",
+      "count": 1,
+      "title": "Teshuvot haRashba part I",
+      "version": "Teshuvot haRashba I, Wien 1812",
+      "authors": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Teshuvot haRashba I, Wien 1812",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "http://www.sefaria.org",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "sample only; see individual stage decisions"
+    },
+    {
+      "family": "Tiferet Yehonatan on Torah",
+      "count": 1,
+      "title": "Tiferet Yehonatan on Torah",
+      "version": "Warsaw, 1873",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1873",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011674530205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Tosafot HaRosh on Berakhot",
+      "count": 1,
+      "title": "Tosafot HaRosh on Berakhot",
+      "version": "Warsaw, 1863",
+      "authors": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1863",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012791810205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    },
+    {
+      "family": "Tziyyun LeNefesh Chayyah on Berakhot",
+      "count": 1,
+      "title": "Tziyyun LeNefesh Chayyah on Berakhot",
+      "version": "Prague, 1791",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Prague, 1791",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012189010205171/NLI",
+          "versionNotes": "",
+          "unreleased": ""
+        }
+      ],
+      "review_status": "unapproved or unknown exact grant; hold"
+    }
+  ]
+}

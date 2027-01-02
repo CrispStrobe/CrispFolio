@@ -94,6 +94,10 @@ class Licence {
     Licence('CC-BY-2.0-FR', Distribution.download),
     // Etalab Open Licence 2.0 (e.g. data.bnf.fr, Biblissima authority exports).
     Licence('LicenseRef-Etalab-2.0', Distribution.download),
+    // UK Open Government Licence v3.0 (e.g. British Library / Qatar Digital Library).
+    Licence('LicenseRef-OGL-UK-3.0', Distribution.download),
+    // OMW Hebrew requires the full University of Haifa notice with each copy.
+    Licence('LicenseRef-Hebrew-WordNet', Distribution.download),
     // Whitaker's WORDS: a permissive notice of its own, not an SPDX licence.
     Licence('LicenseRef-WORDS', Distribution.download),
     // Open-Hadith-Data database: share-alike database terms, never in store builds.
@@ -103,7 +107,31 @@ class Licence {
     Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
     Licence('CC-BY-NC-SA-3.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    // U.S.-ported grant (Alpheios), not the SPDX unported 3.0 licence.
+    Licence(
+      'LicenseRef-CC-BY-NC-SA-3.0-US',
+      Distribution.download,
+      shareAlike: true,
+      nonCommercial: true,
+    ),
+    // Original Italian-ported digilibLT grants (not unported 2.5/3.0).
+    Licence(
+      'LicenseRef-CC-BY-NC-SA-2.5-IT',
+      Distribution.download,
+      shareAlike: true,
+      nonCommercial: true,
+    ),
+    Licence(
+      'LicenseRef-CC-BY-NC-SA-3.0-IT',
+      Distribution.download,
+      shareAlike: true,
+      nonCommercial: true,
+    ),
     Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    // RightsStatements.org No Copyright - Non-Commercial Use Only (e.g. BSB MDZ
+    // Google public-private partnership scans): Tier B opt-in only, requires
+    // library/call-number/URN/"digitized by Google" attribution; never store builds.
+    Licence('LicenseRef-NoC-NC-1.0', Distribution.download, nonCommercial: true),
     // Unchanged, with credit to QuranEnc.com and the version.
     Licence('LicenseRef-QuranEnc', Distribution.download, noDerivatives: true),
     Licence('LicenseRef-Tanzil-Verbatim', Distribution.download, noDerivatives: true),

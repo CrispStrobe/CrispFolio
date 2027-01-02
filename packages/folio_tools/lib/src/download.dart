@@ -67,9 +67,10 @@ Future<Download> download(
         );
       }
       cancel?.throwIfCancelled();
-      if (expectedSha256 != null) {
+      final pins = <String>[?entry.madeSha256, ?expectedSha256];
+      if (pins.isNotEmpty) {
         final actual = sha256.convert(raw).toString();
-        if (actual != expectedSha256.toLowerCase()) {
+        if (pins.any((pin) => actual != pin.toLowerCase())) {
           throw UserError('Checksum mismatch for $address');
         }
       }

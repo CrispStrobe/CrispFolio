@@ -1,0 +1,29 @@
+name: Arabico-Latin round 9
+on:
+  workflow_run:
+    workflows: ["Arabico-Latin round 8"]
+    types: [completed]
+    branches: [data/arabico-latin-round8-20270101]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-vetera-library-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0 pypdf==6.21.4
+      - name: Acquire missing historic Latin witness, publish and verify
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/publish_arabico_latin_round9.py --publish

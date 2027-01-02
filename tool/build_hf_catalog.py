@@ -729,6 +729,14 @@ def main() -> int:
     restore_alcorpus(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_dcgas_arabic import restore as restore_dcgas
     restore_dcgas(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from alcorpus_supplement import restore as restore_alcorpus_supplement
+    restore_alcorpus_supplement(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from dcgas_full import restore as restore_dcgas_full
+    restore_dcgas_full(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from publish_hallberg_scta import restore as restore_hallberg_scta
+    restore_hallberg_scta(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from hallberg_mixed import restore as restore_hallberg_mixed
+    restore_hallberg_mixed(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_scholarly_tei import restore as restore_scholarly
     restore_scholarly(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vetera_commentaries import restore as restore_vetera_commentaries
@@ -739,8 +747,24 @@ def main() -> int:
     restore_neoplatonic(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_replacements import restore as restore_vn_replacements
     restore_vn_replacements(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_cowell import restore as restore_mtp_cowell
+    from mirror_mtp_sarit import restore as restore_mtp_sarit
+    from mirror_mtp_ambuda import restore as restore_mtp_ambuda
+    from mirror_mtp_shankara import restore as restore_mtp_shankara
+    from mirror_mtp_venkatesha import restore as restore_mtp_venkatesha
+    from publish_mtp_macaulay import restore as restore_mtp_macaulay
+    for restore in (restore_mtp_sarit, restore_mtp_cowell, restore_mtp_ambuda, restore_mtp_shankara, restore_mtp_venkatesha, restore_mtp_macaulay):
+        restore(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from spiritual_texts import restore as restore_spiritual_texts
+    restore_spiritual_texts(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_spanish import restore as restore_vn_spanish
     restore_vn_spanish(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_hymns import restore as restore_mtp_hymns
+    restore_mtp_hymns(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_indic_pg import restore as restore_indic_pg
+    restore_indic_pg(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_indic_sarit import restore as restore_indic_sarit
+    restore_indic_sarit(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
@@ -941,8 +965,11 @@ translation had damaged them, with a list of all changes.
 
 ## Rights and attribution
 
-Every source record carries its licence and credit. Project Gutenberg e-texts are
-kept verbatim with their Project Gutenberg licence; BKV texts retain their source
+Every source record carries its licence and credit. Most Project Gutenberg e-texts are
+kept verbatim with their Project Gutenberg licence. The historical Indic PG batches
+retain the public-domain reading text and credits, remove the Project Gutenberg
+header/footer at explicit markers, normalize line endings, and preserve original
+Git blob hashes and edition scope in `audit/indic-pg-*.json`. BKV texts retain their source
 note; Vetera Novis transcriptions are used under their per-work PD/CC0/CC BY/CC
 BY-SA terms; Edition Deutscher Idealismus TEI is CC BY 4.0 with attribution to
 Giuliano Infantino and the respective edition/version. This repository is a

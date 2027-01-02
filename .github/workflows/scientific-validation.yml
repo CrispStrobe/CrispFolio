@@ -1,0 +1,136 @@
+name: Scientific validation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scientific-validation.yml'
+      - 'tool/scientific_validation_report.py'
+      - 'tool/test_scientific_validation_report.py'
+  schedule:
+    - cron: '25 3 * * 1'
+    - cron: '35 3 2 * *'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Evidence suite (release may also be run before publishing)'
+        type: choice
+        options: [weekly, monthly, release]
+        default: weekly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scientific-validation-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.schedule || inputs.suite || 'default' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      suite: ${{ steps.suite.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose and test the protocol
+        id: suite
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          REQUESTED: ${{ inputs.suite }}
+        run: |
+          case "$EVENT:$SCHEDULE:$REQUESTED" in
+            release:*) suite=release ;;
+            'schedule:35 3 2 * *:'|workflow_dispatch::monthly) suite=monthly ;;
+            workflow_dispatch::release) suite=release ;;
+            *) suite=weekly ;;
+          esac
+          echo "name=$suite" >> "$GITHUB_OUTPUT"
+          PYTHONPATH=tool python -B -m unittest tool/test_scientific_validation_report.py tool/test_scientific_blind_reviewer.py -v
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Format and check generated mathematical properties
+        run: |
+          dart format packages/folio_core/test/scientific_statistics_properties_test.dart
+          git diff --binary -- packages/folio_core/test/scientific_statistics_properties_test.dart > "$RUNNER_TEMP/scientific-format.patch"
+          dart test packages/folio_core/test/scientific_statistics_properties_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: scientific-format
+          path: ${{ runner.temp }}/scientific-format.patch
+      - name: Require committed formatting
+        run: git diff --exit-code -- packages/folio_core/test/scientific_statistics_properties_test.dart
+  cqp:
+    needs: select
+    uses: ./.github/workflows/study12-cqp.yml
+  quanteda:
+    needs: select
+    uses: ./.github/workflows/study12-quanteda-keyness.yml
+  paired_scale:
+    needs: select
+    uses: ./.github/workflows/study14-scale-regression.yml
+    with:
+      large: ${{ needs.select.outputs.suite != 'weekly' }}
+  grammar:
+    needs: select
+    if: needs.select.outputs.suite != 'weekly'
+    uses: ./.github/workflows/study12-ud-baseline.yml
+  latin_reuse:
+    needs: select
+    if: needs.select.outputs.suite != 'weekly'
+    uses: ./.github/workflows/study13-epic-retrieval.yml
+  greek_reuse:
+    needs: select
+    if: needs.select.outputs.suite != 'weekly'
+    uses: ./.github/workflows/study19-pta-holdout.yml
+  historical_scale:
+    needs: select
+    if: needs.select.outputs.suite != 'weekly'
+    uses: ./.github/workflows/study14-historical-scale.yml
+  report:
+    needs: [select, cqp, quanteda, paired_scale, grammar, latin_reuse, greek_reuse, historical_scale]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: validation-artifacts
+          pattern: 'study*'
+          merge-multiple: false
+      - name: Verify receipts and write the scientific report
+        if: always()
+        id: summarize
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          SUITE: ${{ needs.select.outputs.suite || 'weekly' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          results=$(python -c 'import json,os; print(json.dumps({k:v["result"] for k,v in json.loads(os.environ["NEEDS"]).items() if k != "select"}))')
+          python tool/scientific_validation_report.py --artifacts validation-artifacts \
+            --statuses "$results" --suite "$SUITE" --commit "$GITHUB_SHA" --run-url "$RUN_URL" --out validation-report
+      - name: Add evidence summary to Actions
+        if: always()
+        run: |
+          if [[ -f validation-report/report.md ]]; then
+            cat validation-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Scientific validation report could not be generated.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scientific-validation-${{ needs.select.outputs.suite }}
+          path: validation-report/
+          if-no-files-found: error
+          retention-days: 90

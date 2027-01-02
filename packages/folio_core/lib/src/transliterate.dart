@@ -2,7 +2,7 @@ import 'fold.dart';
 import 'marks_layer.dart';
 import 'unicode.dart';
 
-const _translitCacheMax = 512;
+const _translitCacheMax = 4096;
 final _translitCache = <(String, String, bool), String>{};
 
 /// Latin letters for [text], or null for languages without a rule. Greek

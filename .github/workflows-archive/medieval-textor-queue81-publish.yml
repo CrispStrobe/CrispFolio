@@ -1,0 +1,40 @@
+name: Publish reviewed Textor batch
+on:
+  push:
+    branches: [textor-queue81-publish-20261230, textor-queue137-publish-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/textor-queue81-publish-20261230' || github.ref == 'refs/heads/textor-queue137-publish-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Choose exact reviewed batch
+        run: |
+          case "$GITHUB_REF_NAME" in
+            textor-queue81-publish-20261230) echo 'TEXTOR_BATCH=queue81' >> "$GITHUB_ENV" ;;
+            textor-queue137-publish-20261230) echo 'TEXTOR_BATCH=queue137' >> "$GITHUB_ENV" ;;
+            *) exit 1 ;;
+          esac
+      - run: |
+          python tool/acquire_textor_queue81.py --batch "$TEXTOR_BATCH" --cache /tmp/textor
+          python tool/mirror_textor_expanded.py --batch "$TEXTOR_BATCH" --cache /tmp/textor --stage /tmp/stage
+      - name: Publish gated originals and verify every file
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: |
+          receipt=$(find /tmp/stage/audit -name '*.json' -printf 'audit/%f\n')
+          python tool/mirror_textor_expanded.py --batch "$TEXTOR_BATCH" --publish-stage /tmp/stage --receipt "$receipt"

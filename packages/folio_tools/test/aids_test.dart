@@ -32,18 +32,104 @@ void main() {
     expect(droppedVowel('grc', 'δ', ' '), '');
   });
 
-  test('each language is offered what fits it', () {
+  test('each language is offered what fits it', () async {
     List<String> ids(PackInfo text, AidKind kind, [List<String> readers = const ['de', 'en']]) => [
       for (final a in aidsFor(text, readers: readers))
         if (a.kind == kind) a.id,
     ];
     final latin = _info('la-x-medieval');
-    expect(ids(latin, AidKind.dictionary), ['wikt-la-de', 'whitaker-la', 'lewis-short', 'wikt-la']);
+    const encyclopedias = [
+      'camena-pena-lobel-1571',
+      'camena-giovio-1596',
+      'camena-lycosthenes-parabolae-1602',
+      'camena-rossi-1645',
+      'camena-lonitzer-1551',
+      'camena-cartari-1581',
+      'camena-dupuy-1634',
+      'camena-pexenfelder-juridica-1704',
+      'camena-lauterbach-compendium',
+      'camena-lotichius-1625',
+      'camena-beze-1580',
+      'camena-reusner-1719',
+      'camena-junius-appendix-1606',
+      'camena-kahl-appendix-1612',
+      'camena-jonston-1650',
+      'camena-sj-privilegia-1615',
+      'camena-bartholin-1660',
+      'camena-pexenfelder-apparatus-1670',
+      'camena-zwinger-1724',
+    ];
+    expect(ids(latin, AidKind.dictionary), [
+      'wikt-la-de',
+      'whitaker-la',
+      'lewis-short',
+      'elementary-lewis',
+      'elyot-1538',
+      'ramminger-nlw',
+      'wikt-la',
+      'freedict-lat-deu',
+      'freedict-lat-eng',
+      'ingerslev-de',
+      'georges-1843',
+      'doederlein-synonymes',
+      'doederlein-synonymes-fr',
+      'quicherat-1892-ocr',
+      'latin-wordnet',
+      'camena-gesner-1749',
+      'camena-nolte-1744',
+      'camena-junius-1606',
+      'camena-dausque-1677',
+      'camena-hackspan-1664',
+      'camena-kahl-1612',
+      'camena-hofmann-nomenclator-1698',
+      'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
+      'camena-teissier-1686',
+      'camena-alegambe-1643',
+      'camena-lycosthenes-1602',
+      ...encyclopedias,
+      'ducange-1736-ocr',
+      'forcellini-devit-ocr',
+      'forcellini-1828',
+    ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
       'lewis-short',
+      'elementary-lewis',
+      'elyot-1538',
+      'ramminger-nlw',
       'wikt-la',
       'wikt-la-de',
+      'freedict-lat-deu',
+      'freedict-lat-eng',
+      'ingerslev-de',
+      'georges-1843',
+      'doederlein-synonymes',
+      'doederlein-synonymes-fr',
+      'quicherat-1892-ocr',
+      'latin-wordnet',
+      'camena-gesner-1749',
+      'camena-nolte-1744',
+      'camena-junius-1606',
+      'camena-dausque-1677',
+      'camena-hackspan-1664',
+      'camena-kahl-1612',
+      'camena-hofmann-nomenclator-1698',
+      'camena-ducange-1710',
+      'camena-tixier-1607',
+      'camena-weinrich-1677',
+      'camena-koenig-1678',
+      'camena-manutius-adagia-1603',
+      'camena-teissier-1686',
+      'camena-alegambe-1643',
+      'camena-lycosthenes-1602',
+      ...encyclopedias,
+      'ducange-1736-ocr',
+      'forcellini-devit-ocr',
+      'forcellini-1828',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
@@ -56,6 +142,7 @@ void main() {
       attribution: 'A',
       source: 's',
     );
+    await commentariesFor(tractate('berakhot'));
     expect(ids(tractate('berakhot'), AidKind.commentary), [
       'talmud-commentaries.rashi.berakhot',
       'talmud-commentaries.tosafot.berakhot',
@@ -72,7 +159,21 @@ void main() {
         'talmud-acharonim.$who.berakhot',
     ]);
     final hebrew = _info('hbo', 'bible');
-    expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
+    expect(
+      ids(hebrew, AidKind.dictionary),
+      containsAll([
+        'hebrew-strong',
+        'bdb',
+        'bdb-unabridged',
+        'fuerst-1867-en',
+        'gesenius-hebrew-en',
+        'gesenius-tregelles-en',
+        'gesenius-buhl-de',
+        'gesenius-buhl-en',
+        'wikt-he',
+        'wikt-arc',
+      ]),
+    );
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
     expect(ids(hebrew, AidKind.meanings, ['fr', 'en']), ['ubs-hebrew-fr']);
@@ -81,21 +182,124 @@ void main() {
       isNot(contains(startsWith('ubs-hebrew'))),
     );
     expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
+    expect(
+      ids(_info('grc'), AidKind.dictionary),
+      containsAll([
+        'strongs-greek',
+        'pape-1864-ocr',
+        'bretschneider-1840-ocr',
+        'alexandre-1861-ocr',
+      ]),
+    );
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     // The Bible needs fewer words than Homer.
-    expect(ids(_info('grc'), AidKind.dictionary).take(3), ['wikt-grc-de', 'lsj-full', 'wikt-grc']);
-    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(2), ['tbesg', 'lsj']);
+    expect(ids(_info('grc'), AidKind.dictionary).take(3), [
+      'wikt-grc-de',
+      'wikt-el-de',
+      'thayer-grc',
+    ]);
+    expect(
+      ids(_info('grc'), AidKind.dictionary, ['en']),
+      containsAllInOrder(['lsj-full', 'wikt-grc', 'dodson-greek-lexicon']),
+    );
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(4), [
+      'abbott-smith',
+      'tbesg',
+      'lsj',
+      'thayer-grc',
+    ]);
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
-    expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
+    expect(
+      ids(_info('de'), AidKind.dictionary),
+      containsAll([
+        'wikt-de',
+        'odenet',
+        'gesenius-buhl-index-de',
+        'freedict-deu-lat',
+        'wahrmund-1870-ocr',
+      ]),
+    );
+    expect(
+      ids(_info('en'), AidKind.dictionary),
+      containsAll([
+        'horae-latinae',
+        'freedict-eng-lat',
+        'smith-hall-1871-ocr',
+        'smith-hall-en-la',
+        'steingass-1882-en-ar-ocr',
+      ]),
+    );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
-    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    expect(ids(_info('fa'), AidKind.dictionary), [
+      'wikt-fa',
+      'dehkhoda-fa-en',
+      'steingass-1892-fa-ocr',
+      'steingass-1892-ocr',
+      'sen-1841-ocr',
+      'barb-1886-ocr',
+      'sen-fa-en',
+      'zenker-1866-ocr',
+      'vullers-1855-ocr',
+      'vullers-1864-vol2-ocr',
+    ]);
+    expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
+    expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
+    expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
+    expect(
+      ids(_info('el'), AidKind.dictionary),
+      containsAll([
+        'wikt-el',
+        'wikt-el-de',
+        'freedict-ell-lat',
+        'freedict-ell-deu',
+        'freedict-ell-eng',
+      ]),
+    );
+    expect(
+      ids(_info('tr'), AidKind.dictionary),
+      containsAll(['wikt-tr', 'wikt-tr-de', 'freedict-tur-deu', 'freedict-tur-eng']),
+    );
+    expect(ids(_info('ota'), AidKind.dictionary), containsAll(['wikt-ota', 'redhouse-ota-en']));
+    expect(ids(_info('pi'), AidKind.dictionary), ['wikt-pi']);
+    expect(ids(_info('got'), AidKind.dictionary), ['wikt-got']);
+    expect(ids(_info('non'), AidKind.dictionary), ['wikt-non']);
+    expect(ids(_info('fro'), AidKind.dictionary), ['wikt-fro']);
+    expect(ids(_info('frm'), AidKind.dictionary), ['wikt-frm']);
+    expect(ids(_info('akk'), AidKind.dictionary), ['wikt-akk']);
+    expect(ids(_info('sux'), AidKind.dictionary), ['wikt-sux']);
+    expect(ids(_info('uga'), AidKind.dictionary), ['wikt-uga']);
+    expect(ids(_info('ang'), AidKind.dictionary), ['wikt-ang']);
+    expect(ids(_info('egy'), AidKind.dictionary), ['wikt-egy']);
+    expect(ids(_info('peo'), AidKind.dictionary), ['wikt-peo']);
+    expect(ids(_info('hit'), AidKind.dictionary), ['wikt-hit']);
+    expect(ids(_info('sga'), AidKind.dictionary), ['wikt-sga']);
+    expect(ids(_info('osx'), AidKind.dictionary), ['wikt-osx']);
+    expect(ids(_info('cu'), AidKind.dictionary), ['wikt-cu']);
+    expect(ids(_info('orv'), AidKind.dictionary), ['wikt-orv']);
+    expect(ids(_info('pro'), AidKind.dictionary), ['wikt-pro']);
+    expect(ids(_info('mga'), AidKind.dictionary), ['wikt-mga']);
+    expect(ids(_info('wlm'), AidKind.dictionary), ['wikt-wlm']);
+    expect(ids(_info('nci'), AidKind.dictionary), ['wikt-nci']);
     if (!storeBuild) {
-      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
+      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(4), [
         'lane-ar',
+        'qamus-ar',
         'lisan-ar',
         'arabic-chainbank',
       ]);
+      expect(ids(_info('ar'), AidKind.dictionary), contains('qamus-ilc-pilot'));
+      expect(ids(_info('ar'), AidKind.dictionary), contains('wahrmund-ar-de'));
+      expect(ids(_info('ar'), AidKind.dictionary), contains('freedict-ara-eng'));
     }
+    expect(
+      ids(_info('ar'), AidKind.dictionary),
+      containsAll([
+        'steingass-1884-ocr',
+        'kazimirski-1860-ocr',
+        'freytag-1837-ocr',
+        'wahrmund-1887-ar-de-ocr',
+      ]),
+    );
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.
     expect(ids(_info('hbo'), AidKind.points), [
@@ -255,6 +459,21 @@ void main() {
     ).pack.build();
     final parts = TextAnalysis(text, '').parts(3);
     expect(parts, [(0, 28), (28, 56), (56, 80)]);
+  });
+
+  test('edition model aliases preserve language boundaries', () {
+    for (final (tag, code) in [
+      ('deu-DE', 'de'),
+      ('FRa', 'fr'),
+      ('eng_GB', 'en'),
+      ('lat', 'la'),
+      ('heb', 'he'),
+    ]) {
+      expect(analysisFor(_info(tag)).map((m) => m.id), analysisFor(_info(code)).map((m) => m.id));
+      expect(analysisFor(_info(tag)), isNotEmpty);
+    }
+    expect(analysisFor(_info('el')), isEmpty);
+    expect(analysisFor(_info('arc')), isEmpty);
   });
 
   test('Hebrew is analysed by a model of another kind', () async {

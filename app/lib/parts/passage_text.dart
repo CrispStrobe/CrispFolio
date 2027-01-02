@@ -10,6 +10,19 @@ import 'citations.dart';
 import 'word_score.dart';
 import 'token_reveal.dart';
 
+/// Wraps an inline editorial or footnote marker with Unicode Left-to-Right
+/// Isolate (`U+2066` … `U+2069`) when embedded inside RTL scripts (Arabic,
+/// Hebrew, Persian) so brackets, digits, and signs never flip or reorder.
+String isolateBidiMarker(String marker, {required bool rtl}) =>
+    rtl ? '\u2066$marker\u2069' : marker;
+
+String? _footnoteMarkerLabel(Annotation a) {
+  if (a.type != 'footnote' && a.type != 'note') return null;
+  final raw = (a.data['marker'] ?? a.data['n'])?.trim();
+  if (raw != null && raw.isNotEmpty) return raw;
+  return a.type == 'footnote' ? '*' : null;
+}
+
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
 /// inline citations can be tapped.
 class PassageText extends StatefulWidget {
@@ -37,9 +50,11 @@ class PassageText extends StatefulWidget {
     this.places = false,
     this.suggestedLines = const [],
     this.citations = const [],
+    this.termHighlights = const [],
     this.onWord,
     this.onCitation,
     this.cursor = true,
+    this.handleTap = true,
     this.passage,
     this.colors,
     this.markedColor,
@@ -94,12 +109,21 @@ class PassageText extends StatefulWidget {
 
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
+
+  /// Optional character ranges (relative to `pack.passageText(passage)`) of
+  /// philosophical terminology matches to render with a subtle dotted underline.
+  final List<({int start, int end})> termHighlights;
   final void Function(int token)? onWord;
   final void Function(ResolvedCitation citation)? onCitation;
 
   /// Whether to wrap interactive text in a [MouseRegion] with a click cursor.
   /// Callers that already provide a row-level [MouseRegion] can set this false.
   final bool cursor;
+
+  /// Whether this widget mounts its own [GestureDetector] for taps. Scrolling
+  /// lists with a single list-level tap handler can set this false and dispatch
+  /// hits via [dispatchTapAt].
+  final bool handleTap;
 
   /// Optional pre-resolved passage index for [from], avoiding binary search.
   final int? passage;
@@ -114,6 +138,26 @@ class PassageText extends StatefulWidget {
 
   @override
   State<PassageText> createState() => _PassageTextState();
+
+  /// Dispatches a tap at [globalPosition] to the first matching [PassageText]
+  /// descendant under [root], returning whether a word or citation was hit.
+  static bool dispatchTapAt(Element root, Offset globalPosition) {
+    var handled = false;
+    void visit(Element e) {
+      if (handled) return;
+      if (e is StatefulElement) {
+        final state = e.state;
+        if (state is _PassageTextState) {
+          handled = state._tapAtGlobal(globalPosition);
+          return;
+        }
+      }
+      e.visitChildren(visit);
+    }
+
+    visit(root);
+    return handled;
+  }
 }
 
 /// What to show before the words of [pack] from [from] up to [to] at which a column or a leaf begins.
@@ -146,7 +190,9 @@ typedef _PlainKey = (int, int, String, bool, bool, bool, bool, int);
 // Let the cache go with its book. A global map keyed by Pack retains all
 // of the book's text and indexes after the shelf evicts the book.
 final _plainCaches = Expando<Map<_PlainKey, String>>();
-const _plainCacheMax = 128;
+const _plainCacheMax = 512;
+
+typedef _HighlightRange = ({int start, int end, Color color});
 
 class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and its rendered length.
@@ -160,6 +206,8 @@ class _PassageTextState extends State<PassageText> {
 
   List<TextSpan> _spans = const [];
   List<(int, int, WordScore)> _ranges = const [];
+  List<_HighlightRange> _highlights = const [];
+  bool _onPlainPath = false;
   TextSpan? _rootSpan;
   TextStyle? _rootStyle;
 
@@ -187,6 +235,7 @@ class _PassageTextState extends State<PassageText> {
       _builtPlaces = false;
   List<LineProjection> _builtSuggestedLines = const [];
   List<ResolvedCitation> _builtCitations = const [];
+  List<({int start, int end})> _builtTermHighlights = const [];
   String _builtLanguage = '';
 
   List<int>? _counterpartsInStretch() {
@@ -266,25 +315,38 @@ class _PassageTextState extends State<PassageText> {
     }
   }
 
+  bool _tapAtGlobal(Offset globalPosition) {
+    if (widget.onWord == null && widget.onCitation == null) return false;
+    final box = _findParagraph();
+    if (box == null || !box.attached || !box.hasSize) return false;
+    final local = box.globalToLocal(globalPosition);
+    if (!box.size.contains(local)) return false;
+    return _tapAtBox(box, local);
+  }
+
   void _tap(TapUpDetails details) {
     final box = _findParagraph();
     if (box == null) return;
-    final offset = box.getPositionForOffset(details.localPosition).offset;
+    _tapAtBox(box, details.localPosition);
+  }
+
+  bool _tapAtBox(RenderParagraph box, Offset localPosition) {
+    final offset = box.getPositionForOffset(localPosition).offset;
     if (widget.onCitation != null) {
       for (final range in _citationRanges) {
         if (offset < range.start || offset > range.end) continue;
         final boxes = box.getBoxesForSelection(
           TextSelection(baseOffset: range.start, extentOffset: range.end),
         );
-        if (boxes.any((b) => b.toRect().inflate(4).contains(details.localPosition))) {
+        if (boxes.any((b) => b.toRect().inflate(4).contains(localPosition))) {
           widget.onCitation!(range.citation);
-          return;
+          return true;
         }
       }
     }
-    if (widget.onWord == null) return;
+    if (widget.onWord == null) return false;
     _ensureOffsets();
-    if (_offsets.isEmpty) return;
+    if (_offsets.isEmpty) return false;
     // Binary search for the last token whose start offset <= [offset].
     var lo = 0, hi = _offsets.length;
     while (lo < hi) {
@@ -303,11 +365,69 @@ class _PassageTextState extends State<PassageText> {
       final boxes = box.getBoxesForSelection(
         TextSelection(baseOffset: _offsets[i], extentOffset: end),
       );
-      if (boxes.any((b) => b.toRect().inflate(6).contains(details.localPosition))) {
+      if (boxes.any((b) => b.toRect().inflate(6).contains(localPosition))) {
         widget.onWord!(widget.from + i);
-        return;
+        return true;
       }
     }
+    return false;
+  }
+
+  void _updatePlainHighlights(
+    ColorScheme colors,
+    Color markedColor,
+    (int, int)? effectiveSelected,
+    List<int>? effectiveCounterparts,
+  ) {
+    if (effectiveSelected == null && effectiveCounterparts == null && widget.marked.isEmpty) {
+      _highlights = const [];
+      return;
+    }
+    _ensureOffsets();
+    final from = widget.from, to = widget.to;
+    final hasCounterparts = effectiveCounterparts != null;
+    final hasMarked = widget.marked.isNotEmpty;
+    Color? colorOf(int token) {
+      if (effectiveSelected case final s? when token >= s.$1 && token < s.$2) {
+        return colors.primaryContainer;
+      }
+      if (hasCounterparts && widget.counterparts.contains(token)) return colors.secondaryContainer;
+      if (hasMarked && widget.marked.any((m) => token >= m.start && token < m.end)) {
+        return markedColor;
+      }
+      return null;
+    }
+
+    final out = <_HighlightRange>[];
+    int? runStart;
+    int runEnd = 0;
+    Color? runColor;
+    for (var t = from; t < to; t++) {
+      final c = colorOf(t);
+      final i = t - from;
+      final start = _offsets[i];
+      final end = start + _wordLengths[i];
+      if (c == null) {
+        if (runColor != null) {
+          out.add((start: runStart!, end: runEnd, color: runColor));
+          runColor = null;
+          runStart = null;
+        }
+      } else if (c == runColor) {
+        runEnd = end;
+      } else {
+        if (runColor != null) {
+          out.add((start: runStart!, end: runEnd, color: runColor));
+        }
+        runColor = c;
+        runStart = start;
+        runEnd = end;
+      }
+    }
+    if (runColor != null) {
+      out.add((start: runStart!, end: runEnd, color: runColor));
+    }
+    _highlights = out;
   }
 
   void _rebuildSpans(
@@ -351,31 +471,38 @@ class _PassageTextState extends State<PassageText> {
         ? passageEnd
         : pack.end(pack.passageOf(widget.to - 1));
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    final pageLabels = <int, Set<String>>{};
+    for (final a in pack.pagesIn(widget.from, widget.to)) {
+      final label = (a.data['printed_folio'] ?? a.data['n'] ?? '').trim();
+      if (label.isNotEmpty) (pageLabels[a.start] ??= {}).add(label);
+    }
     final isAristotle = widget.places && hasBekkerColumns(pack);
     final hasPlaces = widget.places && passage != null && pack.places.isNotEmpty;
     final hasCitations = widget.citations.isNotEmpty && passage != null;
+    final hasTermHighlights = widget.termHighlights.isNotEmpty && passage != null;
     final doubted = widget.points && pack.hasLayer(marksLayer);
     var hasSpecialAnnotation = false;
     for (final a in annotations) {
-      if (a.type == stateMark || isStruckOut(a)) {
+      if (a.type == stateMark || isStruckOut(a) || _footnoteMarkerLabel(a) != null) {
         hasSpecialAnnotation = true;
         break;
       }
     }
 
-    if (!hasSpecialAnnotation &&
-        effectiveSelected == null &&
-        effectiveCounterparts == null &&
-        widget.marked.isEmpty &&
+    if (pageLabels.isEmpty &&
+        !hasSpecialAnnotation &&
         !hasCitations &&
+        !hasTermHighlights &&
         !widget.diplomatic &&
         scoreReader == null &&
         widget.learningProfile == null &&
         !isAristotle &&
         !hasPlaces &&
         !doubted) {
-      // Fast plain-text path: skip highlight/annotation maps and defer token
-      // offset arrays until this stretch is actually tapped or revealed.
+      // Fast plain-text path: keep a single TextSpan and paint selection,
+      // counterpart, and search highlights behind the paragraph so tapping a
+      // word avoids TextSpan/RenderParagraph relayout and SelectionContainer
+      // fragment churn.
       if (_citationRanges.isNotEmpty) _citationRanges.clear();
       _offsetsReady = false;
       _builtEnd = end;
@@ -420,10 +547,12 @@ class _PassageTextState extends State<PassageText> {
         }
         cache[cacheKey] = plain;
       }
+      _onPlainPath = true;
       _spans = [TextSpan(text: plain)];
       _ranges = const [];
       _rootSpan = null;
       _rootStyle = null;
+      _updatePlainHighlights(colors, markedColor, effectiveSelected, effectiveCounterparts);
       _builtPack = pack;
       _builtFrom = from;
       _builtTo = to;
@@ -431,9 +560,9 @@ class _PassageTextState extends State<PassageText> {
       _builtFontSize = widget.style.fontSize;
       _builtColors = colors;
       _builtMarkedColor = markedColor;
-      _builtSelected = null;
-      _builtCounterparts = null;
-      _builtMarked = const [];
+      _builtSelected = effectiveSelected;
+      _builtCounterparts = effectiveCounterparts;
+      _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
       _builtScoreSource = widget.scoreSource;
       _builtLearningProfile = widget.learningProfile;
       _builtScoreLimits = widget.scoreLimits;
@@ -449,10 +578,13 @@ class _PassageTextState extends State<PassageText> {
           ? const []
           : List.of(widget.suggestedLines);
       _builtCitations = const [];
+      _builtTermHighlights = const [];
       _builtLanguage = appLanguage;
       return;
     }
 
+    _onPlainPath = false;
+    _highlights = const [];
     _offsetsReady = true;
     _builtEnd = end;
     // In the text of a manuscript or a stage: where it is not that of the edition, and where nobody knows.
@@ -475,8 +607,8 @@ class _PassageTextState extends State<PassageText> {
         LearningStatus.mastered => Colors.green.withValues(alpha: .18),
         LearningStatus.declared => Colors.blue.withValues(alpha: .18),
         LearningStatus.learning => Colors.amber.withValues(alpha: .25),
-        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
-        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+        LearningStatus.unknown => Colors.grey.withValues(alpha: .20),
+        LearningStatus.unanalysed => null,
       };
     }
 
@@ -541,13 +673,19 @@ class _PassageTextState extends State<PassageText> {
         }
       }
     }
-    final places = hasPlaces ? _placesIn(pack, widget.from, widget.to) : null;
+    final places = hasPlaces ? _placesIn(pack, widget.from, widget.to) : <int, String>{};
+    for (final MapEntry(key: token, value: labels) in pageLabels.entries) {
+      places.update(token, (mark) {
+        return {...labels, mark}.join(' · ');
+      }, ifAbsent: () => labels.join(' · '));
+    }
     final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
     _offsets.clear();
     _wordLengths.clear();
     _citationRanges.clear();
     var rawPos = 0;
-    if (hasCitations) {
+    final trackRawPos = hasCitations || hasTermHighlights;
+    if (trackRawPos) {
       final passageStart = pack.start(passage);
       rawPos = widget.from == passageStart
           ? 0
@@ -575,21 +713,41 @@ class _PassageTextState extends State<PassageText> {
     Color? color;
     var doubtful = false;
     ResolvedCitation? activeCitation;
-    void flush(Color? next, {bool nextDoubtful = false, ResolvedCitation? nextCitation}) {
+    var activeTerm = false;
+    void flush(
+      Color? next, {
+      bool nextDoubtful = false,
+      ResolvedCitation? nextCitation,
+      bool nextTerm = false,
+    }) {
       if (run.isNotEmpty) {
         final linkColor = activeCitation == null
             ? null
             : citationColor(context, activeCitation!.citation.kind);
+        final termUnderline = linkColor == null && activeTerm;
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null && !doubtful && linkColor == null && scoreColor == null
+            style:
+                color == null &&
+                    !doubtful &&
+                    linkColor == null &&
+                    !termUnderline &&
+                    scoreColor == null
                 ? null
                 : TextStyle(
                     backgroundColor: color,
                     color: linkColor ?? scoreColor ?? (doubtful ? colors.onSurfaceVariant : null),
-                    decoration: linkColor == null ? null : TextDecoration.underline,
-                    decorationColor: linkColor?.withValues(alpha: 0.7),
+                    decoration: linkColor != null || termUnderline
+                        ? TextDecoration.underline
+                        : null,
+                    decorationStyle: termUnderline ? TextDecorationStyle.dotted : null,
+                    decorationColor: linkColor != null
+                        ? linkColor.withValues(alpha: 0.7)
+                        : termUnderline
+                        ? colors.tertiary.withValues(alpha: 0.85)
+                        : null,
+                    decorationThickness: termUnderline ? 1.6 : null,
                   ),
           ),
         );
@@ -598,12 +756,22 @@ class _PassageTextState extends State<PassageText> {
       color = next;
       doubtful = nextDoubtful;
       activeCitation = nextCitation;
+      activeTerm = nextTerm;
     }
 
-    void writePlain(String s, Color? bg, bool doubt, ResolvedCitation? citation) {
+    void writePlain(
+      String s,
+      Color? bg,
+      bool doubt,
+      ResolvedCitation? citation, [
+      bool isTerm = false,
+    ]) {
       if (s.isEmpty) return;
-      if (bg != color || doubt != doubtful || !identical(citation, activeCitation)) {
-        flush(bg, nextDoubtful: doubt, nextCitation: citation);
+      if (bg != color ||
+          doubt != doubtful ||
+          !identical(citation, activeCitation) ||
+          isTerm != activeTerm) {
+        flush(bg, nextDoubtful: doubt, nextCitation: citation, nextTerm: isTerm);
       }
       if (citation != null) {
         citationStarts.putIfAbsent(citation, () => length);
@@ -614,25 +782,62 @@ class _PassageTextState extends State<PassageText> {
     }
 
     void writePiece(String shown, int rawLen, Color? bg, bool doubt) {
-      if (!hasCitations || shown.isEmpty) {
+      if (!trackRawPos || shown.isEmpty) {
         writePlain(shown, bg, doubt, null);
         rawPos += rawLen;
         return;
       }
       final pieceRawStart = rawPos;
       final pieceRawEnd = rawPos + rawLen;
-      var cursor = 0;
-      for (final r in widget.citations) {
-        final c = r.citation;
-        if (c.end <= pieceRawStart || c.start >= pieceRawEnd) continue;
-        final s = (c.start - pieceRawStart).clamp(0, shown.length);
-        final e = (c.end - pieceRawStart).clamp(0, shown.length);
-        if (e <= s) continue;
-        if (s > cursor) writePlain(shown.substring(cursor, s), bg, doubt, null);
-        writePlain(shown.substring(s, e), bg, doubt, r);
-        cursor = e;
+      final points = <int>{0, shown.length};
+      var hasOverlap = false;
+      if (hasCitations) {
+        for (final r in widget.citations) {
+          final c = r.citation;
+          if (c.end <= pieceRawStart || c.start >= pieceRawEnd) continue;
+          hasOverlap = true;
+          points.add((c.start - pieceRawStart).clamp(0, shown.length));
+          points.add((c.end - pieceRawStart).clamp(0, shown.length));
+        }
       }
-      if (cursor < shown.length) writePlain(shown.substring(cursor), bg, doubt, null);
+      if (hasTermHighlights) {
+        for (final h in widget.termHighlights) {
+          if (h.end <= pieceRawStart || h.start >= pieceRawEnd) continue;
+          hasOverlap = true;
+          points.add((h.start - pieceRawStart).clamp(0, shown.length));
+          points.add((h.end - pieceRawStart).clamp(0, shown.length));
+        }
+      }
+      if (!hasOverlap) {
+        writePlain(shown, bg, doubt, null);
+        rawPos = pieceRawEnd;
+        return;
+      }
+      final sorted = points.toList()..sort();
+      for (var i = 0; i + 1 < sorted.length; i++) {
+        final s = sorted[i], e = sorted[i + 1];
+        if (e <= s) continue;
+        final rawAt = pieceRawStart + s;
+        ResolvedCitation? cite;
+        if (hasCitations) {
+          for (final r in widget.citations) {
+            if (rawAt >= r.citation.start && rawAt < r.citation.end) {
+              cite = r;
+              break;
+            }
+          }
+        }
+        var isTerm = false;
+        if (cite == null && hasTermHighlights) {
+          for (final h in widget.termHighlights) {
+            if (rawAt >= h.start && rawAt < h.end) {
+              isTerm = true;
+              break;
+            }
+          }
+        }
+        writePlain(shown.substring(s, e), bg, doubt, cite, isTerm);
+      }
       rawPos = pieceRawEnd;
     }
 
@@ -650,7 +855,7 @@ class _PassageTextState extends State<PassageText> {
     final fontSize = widget.style.fontSize ?? 16;
 
     for (var t = widget.from; t < widget.to; t++) {
-      if (places?[t] case final place?) {
+      if (places[t] case final place?) {
         flush(null);
         // With spaces that do not end a line within it.
         final shown = '${place.replaceAll(' ', '\u00a0')}\u2002';
@@ -710,7 +915,7 @@ class _PassageTextState extends State<PassageText> {
         flush(null);
         scoreColor = score.color(colors, widget.scoreLimits);
       }
-      writePiece(rendered, hasCitations ? rawText.value(t).length : 0, next, doubt);
+      writePiece(rendered, trackRawPos ? rawText.value(t).length : 0, next, doubt);
       if (score != null) {
         if (widget.scoreColors || widget.scoreLabels) flush(null);
         scoreColor = null;
@@ -722,6 +927,16 @@ class _PassageTextState extends State<PassageText> {
         ranges.add((_offsets.last, length, score));
       }
       final gapColor = next != null && t + 1 < widget.to && colorOf(t + 1) == next ? next : null;
+      if (annotations.isNotEmpty) {
+        for (final a in annotations) {
+          final label = _footnoteMarkerLabel(a);
+          if (label == null) continue;
+          final anchorToken = a.end > a.start ? a.end - 1 : a.start;
+          if (anchorToken == t) {
+            writePlain(isolateBidiMarker('[$label]', rtl: pack.info.rightToLeft), null, true, null);
+          }
+        }
+      }
       final rawGap = after.value(t);
       var gap = rawGap;
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
@@ -729,13 +944,23 @@ class _PassageTextState extends State<PassageText> {
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
     }
     if (hasWithout && widget.to == end && without[end] != null) {
-      writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
+      writePlain(
+        ' ${isolateBidiMarker(without[end]!, rtl: pack.info.rightToLeft)}',
+        colors.tertiaryContainer,
+        false,
+        null,
+      );
     }
     if (widget.to == end) {
       if (pointNotes?[end] case final notesAtEnd?) {
         for (final a in notesAtEnd) {
           if (a.type == 'gap') {
-            writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+            writePlain(
+              ' ${isolateBidiMarker(formatLeidenGap(a.data), rtl: pack.info.rightToLeft)}',
+              null,
+              true,
+              null,
+            );
           }
         }
       }
@@ -778,6 +1003,9 @@ class _PassageTextState extends State<PassageText> {
         ? const []
         : List.of(widget.suggestedLines);
     _builtCitations = widget.citations.isEmpty ? const [] : List.of(widget.citations);
+    _builtTermHighlights = widget.termHighlights.isEmpty
+        ? const []
+        : List.of(widget.termHighlights);
     _builtLanguage = appLanguage;
   }
 
@@ -789,17 +1017,12 @@ class _PassageTextState extends State<PassageText> {
     final effectiveSelected = _selectedInStretch();
     final effectiveCounterparts = _counterpartsInStretch();
 
-    final cacheHit =
+    final textCacheHit =
         identical(_builtPack, pack) &&
         _builtFrom == widget.from &&
         _builtTo == widget.to &&
         _builtLead == widget.lead &&
         _builtFontSize == widget.style.fontSize &&
-        _builtColors == colors &&
-        _builtMarkedColor == markedColor &&
-        _builtSelected == effectiveSelected &&
-        listEquals(_builtCounterparts, effectiveCounterparts) &&
-        listEquals(_builtMarked, widget.marked) &&
         _builtScoreSource == widget.scoreSource &&
         identical(_builtLearningProfile, widget.learningProfile) &&
         _builtScoreLimits == widget.scoreLimits &&
@@ -813,10 +1036,29 @@ class _PassageTextState extends State<PassageText> {
         _builtPlaces == widget.places &&
         listEquals(_builtSuggestedLines, widget.suggestedLines) &&
         listEquals(_builtCitations, widget.citations) &&
+        listEquals(_builtTermHighlights, widget.termHighlights) &&
         _builtLanguage == appLanguage;
 
-    if (!cacheHit) {
+    final highlightCacheHit =
+        _builtColors == colors &&
+        _builtMarkedColor == markedColor &&
+        _builtSelected == effectiveSelected &&
+        listEquals(_builtCounterparts, effectiveCounterparts) &&
+        listEquals(_builtMarked, widget.marked);
+
+    if (!textCacheHit) {
       _rebuildSpans(context, colors, markedColor, effectiveSelected, effectiveCounterparts);
+    } else if (!highlightCacheHit) {
+      if (_onPlainPath) {
+        _updatePlainHighlights(colors, markedColor, effectiveSelected, effectiveCounterparts);
+        _builtColors = colors;
+        _builtMarkedColor = markedColor;
+        _builtSelected = effectiveSelected;
+        _builtCounterparts = effectiveCounterparts;
+        _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
+      } else {
+        _rebuildSpans(context, colors, markedColor, effectiveSelected, effectiveCounterparts);
+      }
     }
 
     if (_rootSpan == null || _rootStyle != widget.style) {
@@ -827,16 +1069,19 @@ class _PassageTextState extends State<PassageText> {
     }
 
     final registrar = widget.selectionRegistrar ?? SelectionContainer.maybeOf(context);
-    final paragraph = RichText(
-      text: _rootSpan!,
-      textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-      textScaler: widget.textScaler ?? MediaQuery.textScalerOf(context),
-      selectionRegistrar: registrar,
-      selectionColor: registrar == null
-          ? null
-          : widget.selectionColor ??
-                DefaultSelectionStyle.of(context).selectionColor ??
-                colors.primary.withValues(alpha: 0.3),
+    final Widget paragraph = _HighlightParagraph(
+      highlights: _highlights,
+      child: RichText(
+        text: _rootSpan!,
+        textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+        textScaler: widget.textScaler ?? MediaQuery.textScalerOf(context),
+        selectionRegistrar: registrar,
+        selectionColor: registrar == null
+            ? null
+            : widget.selectionColor ??
+                  DefaultSelectionStyle.of(context).selectionColor ??
+                  colors.primary.withValues(alpha: 0.3),
+      ),
     );
     if (widget.reveal case final request?
         when request.pending && request.token >= widget.from && request.token < widget.to) {
@@ -858,7 +1103,7 @@ class _PassageTextState extends State<PassageText> {
       });
     }
     final content = _ranges.isEmpty ? paragraph : ScoreHints(ranges: _ranges, child: paragraph);
-    if (widget.onWord == null && widget.onCitation == null) return content;
+    if (!widget.handleTap || (widget.onWord == null && widget.onCitation == null)) return content;
     final tappable = GestureDetector(
       // Screen readers reach the words through the details of the passage.
       excludeFromSemantics: true,
@@ -868,5 +1113,54 @@ class _PassageTextState extends State<PassageText> {
     return widget.cursor
         ? MouseRegion(cursor: SystemMouseCursors.click, child: tappable)
         : tappable;
+  }
+}
+
+/// Paints background highlight rectangles behind a [RenderParagraph] without
+/// altering its [TextSpan] tree, avoiding relayout, reshaping, and
+/// [SelectionContainer] fragment churn when selection or counterparts change.
+class _HighlightParagraph extends SingleChildRenderObjectWidget {
+  const _HighlightParagraph({required this.highlights, required super.child});
+
+  final List<_HighlightRange> highlights;
+
+  @override
+  _RenderHighlightParagraph createRenderObject(BuildContext context) =>
+      _RenderHighlightParagraph(highlights);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderHighlightParagraph renderObject) {
+    renderObject.highlights = highlights;
+  }
+}
+
+class _RenderHighlightParagraph extends RenderProxyBox {
+  _RenderHighlightParagraph(this._highlights);
+
+  List<_HighlightRange> _highlights;
+  set highlights(List<_HighlightRange> value) {
+    if (listEquals(_highlights, value)) return;
+    _highlights = value;
+    markNeedsPaint();
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final c = child;
+    if (c == null) return;
+    if (_highlights.isNotEmpty && c is RenderParagraph) {
+      final canvas = context.canvas;
+      final paint = Paint();
+      for (final h in _highlights) {
+        paint.color = h.color;
+        final boxes = c.getBoxesForSelection(
+          TextSelection(baseOffset: h.start, extentOffset: h.end),
+        );
+        for (final b in boxes) {
+          canvas.drawRect(b.toRect().shift(offset), paint);
+        }
+      }
+    }
+    context.paintChild(c, offset);
   }
 }

@@ -1,0 +1,151 @@
+[
+  {
+    "volume":"28179890", "page":"28180404", "region":[0,0,1000,1900],
+    "sha256":"b849cf9ad2ba24e8369d2562b06ea2adeec868a82379ef8e4d5d8df0300c6819",
+    "articles":[
+      {"explicit":{"I":[2,3,4],"I.b":[0,1]},"start":"tl513-7","end":"tl513-27","head":"crĕo","lemma":"creo","pos":"VERB","grammar":"avi, atum, are",
+       "senses":[
+        ["I","hervorbringen, erschaffen",["genus humanum","fruges","fimum aliud creat herbas","natura creat imitatores et narratores facetos","censet artis maxime proprium esse, creare et gignere"]],
+        ["I.b","zeugen, gebären",["is Aenean Silviam creat","pueris beata creandis uxor"]],
+        ["I.2","erzeugen, bereiten, verursachen",["alci voluptatem","alci periculum","errorem","seditionem"]],
+        ["II","erwählen",["consules","praetores","tribunos plebis","regem","dictatorem"]]
+       ]},
+      {"explicit":{},"start":"tl513-28","end":"tl513-34","head":"Crĕo od. Crĕon","lemma":"Creo","pos":"PROPN","grammar":"tis, m.",
+       "senses":[
+        ["1","König von Korinth",[]],
+        ["2","Bruder der Jokaste, zu Theben",[]],
+        ["3","der in Amphitruos Abwesenheit zu Theben herrschende Reichsverweser",[]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910", "page":"28180943", "region":[885,510,750,2160],
+    "sha256":"13a7f32e9e794ea10d239ae5740beb6413fbe7b1e8ed92d8d44e11fc4d1625bd",
+    "articles":[
+      {"explicit":{},"start":"tl32-77","end":"tl32-87","head":"1. lēgo","lemma":"lego","pos":"VERB","grammar":"avi, atum, are",
+       "senses":[
+        ["1","wohin als Gesandten senden",["alqm"]],
+        ["2","einen zum Legaten machen",["alqm sibi"]],
+        ["3","einem etwas auftragen",["alci negotium"]],
+        ["4","durch ein Testament verfügen, hinterlassen, vermachen",["alci pecuniam","alci alqd ab alqo"]]
+       ]},
+      {"explicit":{"I.2.a":[1,2,3],"I.2.c":[1],"I.3":[1],"II.2":[1,2],"II.2.b":[1]},"start":"tl32-88","end":"tl32-137","head":"2. lĕgo","lemma":"lego","pos":"VERB","grammar":"lēgi, lectum, ĕre",
+       "senses":[
+        ["I","sammeln",["nuces","spolia caesorum","flores","poma ab arboribus","alci capillos","ancoras"]],
+        ["I.2.a","aufwinden, zusammen wickeln",["vela","Parcae extrema fila legunt","fila legere","stamen legere"]],
+        ["I.2.b","diebischer Weise wegnehmen, stehlen",["sacrum","sacra Divum","omnia viscatis manibus"]],
+        ["I.2.c","durchgehen, durchwandern",["saltus","luna coelum freno propiore legit","vestigia alcjs","tortos orbes","aequor","oram Italiae","oram litoris primi"]],
+        ["I.3","auslesen, aussuchen, wählen",["soceros","vir virum legit","judices","milites","alqm in senatum","in patres","alqm in judices","dictatorem","magistrum equitum","conditiones"]],
+        ["II.1","beschauen, betrachten",["omnes adversos"]],
+        ["II.2","lesen",["libros","legi apud Clitomachum","male legere"]],
+        ["II.2.a","vom Lehrer, etwas mit Erklärungen begleiten",[]],
+        ["II.2.b","herlesen, ablesen, vorlesen",["orationes","senatum legere"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28179890", "page":"28180072", "region":[175,210,1450,2460],
+    "sha256":"4ad81aa7d7b5c32a73da2ebc460632591dba6e13c79e7d1a2c04d7dc7053a8cb",
+    "articles":[
+      {"explicit":{"1":[0,1],"3":[0,1,2,3,4],"4":[0,1,2,3,4,5],"4.b":[0,1,2,3,4,5,6,7],"5":[0,1,2],"5.b":[0,1]},"start":"tl181-25","end":"tl181-99","head":"ănĭma","lemma":"anima","pos":"NOUN","grammar":"ae, f.",
+       "senses":[
+        ["1","die Luft, der Luftzug, Lufthauch, Wind",["impellunt animae lintea Thraciae","anima reviviscit"]],
+        ["2","die Luft, als Naturelement",[]],
+        ["3","die eingeathmete Luft, der Athem, Hauch",["animam ducere","animam recipe","anima foetida","animae gravitas","anima deficit"]],
+        ["4","der Lebenshauch, die Lebenskraft, der Lebensgeist, die Seele",["neque in homine inesse animum vel animam nec in bestia","morte animae carent","vos meae carissimae animae","animae, quales neque candidiores terra tulit","egregiae animae","anima amphorae"]],
+        ["4.b","das thierische, physische Leben",["anima se privare","animam relinquam potius","animam edere","animam agere","dum anima est","purpuream vomit animam","sanguineae animae","animam debere"]],
+        ["5","die vernünftige Seele des Menschen, der Geist",["anima rationis consiliique particeps","ingenii facinora, sicut anima, immortalia sunt","animae morte carent"]],
+        ["5.b","die Willenskraft, die Entschlossenheit, der Muth",["servientium animae","imbelles animae"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28179890", "page":"28180202", "region":[910,458,701,200],
+    "sha256":"7d6488dad67f6be5beae925b63a7e0b7ede0cab1d795adbf3def2bac360281e3",
+    "articles":[
+      {"explicit":{},"start":"tl311-78","end":"tl311-80","head":"1. caelum","lemma":"caelum","pos":"NOUN","grammar":"i, n.",
+       "senses":[["","der Meißel, Grabstichel des Ciseleurs",[]]]},
+      {"explicit":{},"start":"tl311-81","end":"tl311-81","head":"2. caelum","lemma":"caelum","pos":"NOUN","grammar":"i, n.",
+       "senses":[["","der Himmel",[]]]}
+    ]
+  },
+  {
+    "volume":"28180910", "page":"28180979", "region":[205,230,1440,2460],
+    "sha256":"afc4586b352716cc1fc468e27ebd684a40c1a1d70a545cab1e1cb12972384c74",
+    "articles":[
+      {"explicit":{"I":[1,2,3],"I.a":[0,1],"I.2":[0,1,2,3,4],"I.2.b":[2],"I.3":[0,1,2,3],"I.3.b":[0,1,2],"I.4":[0,1],"II.1":[0,1,2,3,4],"II.2":[0],"II.3":[1],"II.4":[0,1,2,3],"II.5":[0]},"start":"tl68-65","end":"tl68-119","head":"lux","lemma":"lux","pos":"NOUN","grammar":"lūcis, f.",
+       "senses":[
+        ["I","das in der Natur verbreitete Licht, die ausgeströmte Lichtmasse, das Sonnenlicht",["solis","lux aestiva","luce clarius","sub luce maligna"]],
+        ["I.a","jeder leuchtende Himmelskörper",["lux publica mundi","illae quae fulgent luces"]],
+        ["I.b","Licht, Glanz",["lychnorum","gemmae"]],
+        ["I.2","des Tages Licht, der Tag",["ante lucem","ad lucem","prima lux","in luci","cum luci simul"]],
+        ["I.2.b","der Tag als Zeitabschnitt",["centesima","natalis","his lucibus"]],
+        ["I.3","das Lebenslicht",["lucem intueri","in lucem suscipi","lucem aspicere","luce privare"]],
+        ["I.3.b","das Leben selbst",["corpora luce carentia","lucem propriam accipere","lux mea"]],
+        ["I.4","das Sehen od. die Augen",["damnum lucis ademptae","sicca luce"]],
+        ["II.1","der Anblick Aller, die Sichtbarkeit, das Publicum, die große Welt",["benefacta in luce collocari volunt","Isocrates luce forensi caruit","lucem non aspicere","res occultas in lucem proferre","familiam e tenebris in lucem vocavit"]],
+        ["II.2","die Erleuchtung, Aufklärung",["sententiae auctoris lucem desiderant"]],
+        ["II.3","die Ermunterung, Belebung, das Leben",["liberalitatis","lux affulsit civitati"]],
+        ["II.4","die Hülfe, Rettung, das Heil",["lucem dispicere coepistis","lucem afferre reip.","lucem ingenii porrigere civibus","hanc urbem, lucem orbis terrarum"]],
+        ["II.5","die Ansehnlichkeit",["genus sine luce"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28179890", "page":"28180053", "region":[205,1145,725,1520],
+    "sha256":"7471eeca3fa1321cb129908ecbad0d506d14dacb4ebaa34d6140f4e01bfd513b",
+    "continued":{"region":[934,235,700,1100],"sha256":"e629f3627b23ae11f8884ea81cb5495b25818ee65a1aadbf4d94f78b871baa4f"},
+    "articles":[
+      {"explicit":{"1.a":[0,1,2,3],"1.c":[0,1],"2":[0,1,2,3,4,5],"2.dah":[0,1,2,3,4,5],"3":[0,1,2,3,4,5],"3.b":[0,1,2]},"start":"tl162-30","end":"tl162-102","head":"ămo","lemma":"amo","pos":"VERB","grammar":"āvi, ātum, are",
+       "senses":[
+        ["1.a","lieben, liebhaben",["eum a me non diligi solum, verum etiam amari","Non quo quemquam plus amem aut plus diligam","Tu fac, quod facis, ut me ames teque amari a me scias","dii te ament, Megadore"]],
+        ["1.b","Jmd. lieben, in Jmd. verliebt seyn",["alqm"]],
+        ["1.c","in sich verliebt, für sich eingenommen seyn",["amare se","quin teque et tua amares"]],
+        ["2","Jmd. für etwas sich verpflichtet wissen, verpflichtet, verbunden seyn, Dank wissen",["ecquid nos amas de vicina isthac","de raudusculo multum te amo","Ergo amo te","merito te amo","Credo igitur hunc me non amare","At ego me amavi"]],
+        ["2.dah","sey so gut, ich bitte sehr",["amabo, adjuta me","amabo, quid ait","cura, amabo te, Ciceronem","amabo te, advola","amabo te, ut transeas","amabo te, ne assignes"]],
+        ["3","etwas lieben, gern haben, Gefallen an etwas finden",["amavi amorem tuum","prout ipse amabat literas","amat otia","amat janua limen","Nilus amet alveum suum","hic ames dici pater atque princeps"]],
+        ["3.b","etwas gern thun, zu thun gewohnt seyn, pflegen",["quae ira fieri amat","sicut in tali re fieri amat","ut apud Deum fieri amat"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910", "page":"28181821", "region":[150,2330,700,320],
+    "sha256":"542b1a8925fe23ea5719c006daf8773015cb57252cc6afcad34db538312a9961",
+    "continued":{"region":[860,241,730,2360],"sha256":"661e571914d864742765f52261ef18e11852a85c2d9951fca223ef4503e437f2"},
+    "articles":[
+      {"explicit":{"II.1":[0,1,2,3],"II.2":[0]},"start":"tl910-64","end":"tl910-78","head":"1. vŏlo","lemma":"volo","pos":"VERB","grammar":"avi, atum, are",
+       "senses":[
+        ["I","fliegen, durch Hülfe der Flügel",[]],
+        ["II.1","durch die Luft od. in die Höhe sich schnell bewegen, fliegen",["fulmina volant","volat vapor ad auras","volat ventus","tela volantia"]],
+        ["II.2","von jeder schnellen Bewegung, fliegen",["volat currus","navis","literae","aetas","fama","hora"]]
+       ]},
+      {"explicit":{"1":[0,1,2,3,4,5,6,7,8,9,10],"2":[0,1,2,3,4,5,6,7,8,9,10],"2.a":[0],"2.b":[0,1,2,3,4],"2.c":[0,1,2,3,4],"3":[0],"4":[0,1,2],"5":[0],"6":[0]},"start":"tl910-79","end":"tl910-138","head":"2. vŏlo","lemma":"volo","pos":"VERB","grammar":"vŏlui, velle",
+       "senses":[
+        ["1","wollen, Willens seyn, geneigt seyn, den Willen haben",["voluit esse Stoicus","velle alqm secum esse","volo me esse judicem","volo esse judex","noli velle ducere","nolite id velle","audes velle fallere","nunquam te fallere velit","volo factum","volo vos oratos","nunc illos commonitos velim"]],
+        ["2","wollen, gern sehen, auch begehren, wünschen",["volo, uti mihi respondeas","volo, hoc contingat","quid vis faciam","quam vellem","quam velim","vivere, ut velis","volenti mihi est","plebi militia volenti putabatur","ceteris in verba Vespasiani adigi volentibus fuit","sic tibi persuadeas velim","te ita existimare volo"]],
+        ["2.a","etwas von Jmdm. verlangen",["si quid se velit"]],
+        ["2.b","Jmdm. etwas zu sagen haben, mit Jmdm. sprechen wollen",["te volo","paucis te volo","centuriones me velle","numquid vis","numquid me vis"]],
+        ["2.c","was hat das zu bedeuten?",["quid sibi vult","quid ille sibi vult","quid tibi vis","quid illae sibi statuae volunt","nec intellexi, quid sibi verba ista vellent"]],
+        ["3","wollen, verlangen, befehlen, verordnen",["velitis jubeatis"]],
+        ["4","wollen, günstig seyn",["alci bene velle","velle alcjs causa","alci male velle"]],
+        ["5","wollen, glauben, vorgeben, behaupten, sagen",["quod minus illi volunt"]],
+        ["6","wollen, können",["versibus exponi non vult"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910", "page":"28181103", "region":[152,510,790,1460],
+    "sha256":"5b4819854f0919232e7d29c692022bb870aeac5b50e7a0c6d34a831d1fbf02a9",
+    "articles":[
+      {"explicit":{"I":[0,1,2,3,4,5,6,7],"I.2.a":[0],"I.2.b":[0,1],"I.3.b":[0],"I.3.c":[0],"I.3.g":[0]},"start":"tl192-13","end":"tl192-45","head":"nox","lemma":"nox","pos":"NOUN","grammar":"noctis, f.",
+       "senses":[
+        ["I","die Nacht, oft auch der Abend",["de nocte","multa nocte","de multa nocte","ad multam noctem","prima nocte","initio noctis","nocte media","de nocte media"]],
+        ["I.2.a","die nächtliche Ruhe, der Schlaf",["noctem accipit"]],
+        ["I.2.b","die Arbeit bei Nacht, die Nachtarbeit",["hac nostras exsolvat imagine noctes","noctes Atticae"]],
+        ["I.3.b","die Dunkelheit, Finsterniß",["mei versus aliquantum noctis habebunt"]],
+        ["I.3.c","die Dunkelheit im Staate, d. i. Verwirrung, traurige Umstände",["reip. offusa nox esset"]],
+        ["I.3.g","die Unterwelt",["ire per umbram noctemque profundam"]]
+       ]}
+    ]
+  }
+]

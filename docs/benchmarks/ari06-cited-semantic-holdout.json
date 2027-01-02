@@ -1,0 +1,416 @@
+{
+ "cases": {
+  "alcorpus-albu-intro-her.la/complete": {
+   "addedCorrect": [
+    [
+     "32:32",
+     "32:32"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 11,
+   "baselineWrong": 6,
+   "correct": 12,
+   "gainedCorrect": 1,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 6
+  },
+  "alcorpus-albu-intro-her.la/disjoint": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 0,
+   "baselineWrong": 7,
+   "correct": 0,
+   "gainedCorrect": 0,
+   "gold": 0,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 7
+  },
+  "alcorpus-albu-intro-her.la/source-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 10,
+   "baselineWrong": 4,
+   "correct": 10,
+   "gainedCorrect": 0,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 4
+  },
+  "alcorpus-albu-intro-her.la/split-arabic": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 8,
+   "baselineWrong": 2,
+   "correct": 8,
+   "gainedCorrect": 0,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 2
+  },
+  "alcorpus-albu-intro-her.la/split-arabic-missing-coarse": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 4,
+   "baselineWrong": 3,
+   "correct": 4,
+   "gainedCorrect": 0,
+   "gold": 20,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  },
+  "alcorpus-albu-intro-her.la/split-arabic-missing-fine": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 6,
+   "baselineWrong": 3,
+   "correct": 6,
+   "gainedCorrect": 0,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  },
+  "alcorpus-albu-intro-her.la/split-disjoint": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 0,
+   "baselineWrong": 5,
+   "correct": 0,
+   "gainedCorrect": 0,
+   "gold": 0,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 5
+  },
+  "alcorpus-albu-intro-her.la/split-latin": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 7,
+   "baselineWrong": 4,
+   "correct": 7,
+   "gainedCorrect": 0,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 4
+  },
+  "alcorpus-albu-intro-her.la/split-latin-missing-coarse": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 4,
+   "baselineWrong": 2,
+   "correct": 4,
+   "gainedCorrect": 0,
+   "gold": 20,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 2
+  },
+  "alcorpus-albu-intro-her.la/split-latin-missing-fine": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 7,
+   "baselineWrong": 4,
+   "correct": 7,
+   "gainedCorrect": 0,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 4
+  },
+  "alcorpus-albu-intro-her.la/target-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 9,
+   "baselineWrong": 5,
+   "correct": 9,
+   "gainedCorrect": 0,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 5
+  },
+  "alcorpus-albu-intro-js.la/complete": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 20,
+   "baselineWrong": 1,
+   "correct": 20,
+   "gainedCorrect": 0,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la/disjoint": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 0,
+   "baselineWrong": 9,
+   "correct": 0,
+   "gainedCorrect": 0,
+   "gold": 0,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 9
+  },
+  "alcorpus-albu-intro-js.la/source-omissions": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 15,
+   "baselineWrong": 3,
+   "correct": 15,
+   "gainedCorrect": 0,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  },
+  "alcorpus-albu-intro-js.la/split-arabic": {
+   "addedCorrect": [
+    [
+     "979:979",
+     "978:979"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 12,
+   "baselineWrong": 2,
+   "correct": 13,
+   "gainedCorrect": 1,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 2
+  },
+  "alcorpus-albu-intro-js.la/split-arabic-missing-coarse": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 8,
+   "baselineWrong": 1,
+   "correct": 8,
+   "gainedCorrect": 0,
+   "gold": 20,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la/split-arabic-missing-fine": {
+   "addedCorrect": [
+    [
+     "979:979",
+     "978:979"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 9,
+   "baselineWrong": 2,
+   "correct": 10,
+   "gainedCorrect": 1,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 2
+  },
+  "alcorpus-albu-intro-js.la/split-disjoint": {
+   "addedCorrect": [],
+   "addedWrong": [],
+   "baselineCorrect": 0,
+   "baselineWrong": 3,
+   "correct": 0,
+   "gainedCorrect": 0,
+   "gold": 0,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  },
+  "alcorpus-albu-intro-js.la/split-latin": {
+   "addedCorrect": [
+    [
+     "978:979",
+     "978:978"
+    ],
+    [
+     "844:845",
+     "845:845"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 13,
+   "baselineWrong": 0,
+   "correct": 15,
+   "gainedCorrect": 2,
+   "gold": 32,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 0
+  },
+  "alcorpus-albu-intro-js.la/split-latin-missing-coarse": {
+   "addedCorrect": [
+    [
+     "844:845",
+     "845:845"
+    ],
+    [
+     "926:927",
+     "926:926"
+    ],
+    [
+     "1229:1230",
+     "1229:1229"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 7,
+   "baselineWrong": 3,
+   "correct": 10,
+   "gainedCorrect": 3,
+   "gold": 20,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  },
+  "alcorpus-albu-intro-js.la/split-latin-missing-fine": {
+   "addedCorrect": [
+    [
+     "844:845",
+     "845:845"
+    ],
+    [
+     "978:979",
+     "978:978"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 10,
+   "baselineWrong": 1,
+   "correct": 12,
+   "gainedCorrect": 2,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 1
+  },
+  "alcorpus-albu-intro-js.la/target-omissions": {
+   "addedCorrect": [
+    [
+     "1230:1230",
+     "1230:1230"
+    ]
+   ],
+   "addedWrong": [],
+   "baselineCorrect": 14,
+   "baselineWrong": 3,
+   "correct": 15,
+   "gainedCorrect": 1,
+   "gold": 24,
+   "lostCorrect": 0,
+   "newWrong": 0,
+   "wrong": 3
+  }
+ },
+ "developmentReceiptSha256": "4d63a3ee1f78d5fd44d5d44f9ed9a63aa67c08f43a4d426b57fcc7585a7065bd",
+ "holdout": {
+  "inputSha256": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+  "packs": {
+   "alcorpus-albu-intro-her.la": {
+    "packSha256": "ae7c74ae0416899e0d2a2845b2a4d79d60a989c0d39eeb6cb5d0d345a6fb33b5",
+    "sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df"
+   },
+   "alcorpus-albu-intro-js.la": {
+    "packSha256": "3aa0bb1a1b3078fef6e95f50e505a13d728ccdbc8b84f23fe69d1f370cfc90d7",
+    "sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304"
+   },
+   "alcorpus-albu-intro.ar": {
+    "packSha256": "05e45c4e92d1aeee285ee79f5d08a2cf58a5dae5648500d9d231e5dd2999e0bf",
+    "sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5"
+   }
+  },
+  "panels": {
+   "alcorpus-albu-intro-her.la": {
+    "arabic": "alcorpus-albu-intro.ar",
+    "eligibleBlocks": 45,
+    "rows": 48,
+    "sampleBlocks": [
+     "32:33",
+     "112:113",
+     "169:170",
+     "173:174",
+     "179:180",
+     "186:187",
+     "195:196",
+     "210:211",
+     "214:215",
+     "222:223",
+     "228:229",
+     "234:235",
+     "242:243",
+     "246:247",
+     "278:279",
+     "406:407"
+    ],
+    "translator": "Hermann of Carinthia"
+   },
+   "alcorpus-albu-intro-js.la": {
+    "arabic": "alcorpus-albu-intro.ar",
+    "eligibleBlocks": 184,
+    "rows": 48,
+    "sampleBlocks": [
+     "21:22",
+     "275:276",
+     "545:546",
+     "705:706",
+     "786:787",
+     "844:845",
+     "869:870",
+     "898:899",
+     "926:927",
+     "978:979",
+     "1006:1007",
+     "1032:1033",
+     "1058:1059",
+     "1087:1088",
+     "1229:1230",
+     "1393:1394"
+    ],
+    "translator": "John of Seville"
+   }
+  },
+  "receiptSha256": "d5fec1aeb44a1234c8b98a626aa544f3d3d16e41be8337f468b2132abd3bbd4e",
+  "truncatedVectors": 0,
+  "uniqueVectors": 190,
+  "vectorSha256": "46bcc3f10a940f65ec78554c0281270f85a1aeb5750a79ceec80089b892eb837"
+ },
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "normalizedTextOverlap": 0,
+ "qualified": true,
+ "readerPromotion": false,
+ "schema": "ari06-cited-semantic-transfer-v1",
+ "scope": "Editorially bounded retrieval proxy; asymmetric segmentation and missing partners synthetic; no word-level or natural absence gold.",
+ "selected": {
+  "cosine": 0.68,
+  "family": "lexical",
+  "gap": 0.005,
+  "lexCount": 1,
+  "rankGap": 0.005,
+  "unionGain": 0.0
+ },
+ "stage": "holdout",
+ "summary": {
+  "baselineCorrect": 174,
+  "baselineWrong": 73,
+  "correct": 185,
+  "gainedCorrect": 11,
+  "gold": 464,
+  "lostCorrect": 0,
+  "newWrong": 0,
+  "wrong": 73
+ }
+}

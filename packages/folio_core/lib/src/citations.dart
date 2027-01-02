@@ -4,6 +4,8 @@ import 'numbering.dart';
 import 'pack.dart';
 import 'refs.dart';
 
+part 'hebrew_citations.dart';
+
 /// Broad category of an inline citation, matching the colour groups of
 /// scholarly citation graphs (Scripture, classical/patristic, scholastic).
 enum CitationKind { scripture, classical, scholastic }
@@ -657,8 +659,8 @@ bool _mayMatchScripture(String text) {
 /// Finds explicit biblical, scholastic, and classical/patristic citations in
 /// [text], sorted by offset with non-overlapping spans.
 List<InlineCitation> findCitations(String text) {
-  final found = <InlineCitation>[];
-  // All forms end with one, and most passages of most texts have none.
+  final found = _hebrewCitations(text).toList();
+  // Latin-script patterns require a digit. Hebrew references do not.
   if (!_hasAsciiDigit(text)) return found;
 
   // 1. Scholastic: Summa Theologiae.
@@ -1089,11 +1091,13 @@ class CitationMatcher {
   List<String> _places(InlineCitation citation, PackInfo target) {
     final ref = citation.targetRef;
     if (citation.kind == CitationKind.scripture) {
-      final from = _inNumbering(ref, target).firstOrNull;
+      // A Hebrew citation embedded in English prose still uses Tanakh numbering.
+      final hebrew = _lettersHe.hasMatch(citation.display);
+      final from = _inNumbering(ref, target, hebrew).firstOrNull;
       if (from == null) return const [];
       final to = citation.targetEndRef == null
           ? null
-          : _inNumbering(citation.targetEndRef!, target).lastOrNull;
+          : _inNumbering(citation.targetEndRef!, target, hebrew).lastOrNull;
       // The last verse of a range can be missing in an edition.
       return [if (to != null) '$from-$to', from];
     }
@@ -1118,11 +1122,12 @@ class CitationMatcher {
     return const [];
   }
 
-  List<String> _inNumbering(String ref, PackInfo target) {
-    if (_counting == target.numbering) return [ref];
+  List<String> _inNumbering(String ref, PackInfo target, bool hebrew) {
+    final counting = hebrew ? null : _counting;
+    if (counting == target.numbering) return [ref];
     final there = Numbering.named(target.numbering);
     return [
-      for (final r in Numbering.named(_counting)?.toOriginal(ref) ?? [ref])
+      for (final r in Numbering.named(counting)?.toOriginal(ref) ?? [ref])
         ...(there?.fromOriginal(r) ?? [r]),
     ];
   }

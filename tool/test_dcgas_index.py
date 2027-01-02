@@ -6,6 +6,8 @@ import unittest
 
 from dcgas_index import records, rows, ROOT, AUDIT, AUDIT_SHA256, REVISION, update_coverage
 from mirror_dcgas_arabic import sha
+from alcorpus_supplement_index import rows as supplement_rows
+from dcgas_full_reader import rows as full_rows
 
 
 class DCGASIndexTests(unittest.TestCase):
@@ -15,8 +17,27 @@ class DCGASIndexTests(unittest.TestCase):
         raw = (ROOT / 'tool/dcgas_arabic_works.json').read_bytes()
         self.assertEqual(sha(raw), AUDIT_SHA256)
         self.assertEqual(len(items), 15)
-        self.assertEqual(len({r[0] for r in reader}), 15)
-        for (ident, a, w, s, v), line in zip(items, reader, strict=True):
+        supplement = list(supplement_rows())
+        self.assertEqual(len(supplement), 7)
+        self.assertEqual(len(reader), 330)
+        self.assertEqual(len({r[0] for r in reader}), 330)
+        self.assertEqual(reader[len(items):22], supplement)
+        self.assertEqual(reader[22:], list(full_rows()))
+        self.assertEqual(len(reader[22:]), 308)
+        self.assertEqual(sum(r[1] == "ar" for r in reader), 110)
+        self.assertEqual(sum(r[7] == "CC-BY-4.0" for r in reader), 1)
+        self.assertTrue(all(r[6].endswith("|c6459f543b665bd194b032e5097f57e5444a57a6") for r in reader[22:]))
+        self.assertEqual({r[0] for r in reader if r[7] == "CC-BY-4.0"}, {"dcgas.dcgas-2025-gal-inhippaphor-transl-ar1"})
+        full = json.loads((ROOT / "tool/dcgas_full_reader.json").read_bytes())
+        self.assertEqual(full["receipt_sha256"], "1f279e2ada68cac993d12cb34d7b733a3ff0363958faed3b17cb022356558258")
+        pin = json.loads((ROOT / "tool/dcgas_full_pins.json").read_bytes())
+        self.assertEqual({(r["variants"]["sha256"], r["variants"]["bytes"]) for r in full["records"]},
+                         {(p["sha256"], p["bytes"]) for p in pin["pins"]})
+        coverage = list(map(json.loads, (ROOT / "tool/dcgas_full_coverage.jsonl").read_text().splitlines()))
+        self.assertEqual(len(coverage), 92)
+        expected_ar = {r[0]: r[6].split("|")[:2] for r in reader[22:] if r[1] == "ar"}
+        self.assertEqual({r["reader"]: [r["path"], r["sha256"]] for r in coverage}, expected_ar)
+        for (ident, a, w, s, v), line in zip(items, reader[:len(items)], strict=True):
             self.assertEqual(line[0], ident)
             self.assertEqual(line[6], '|'.join([v['path'], v['sha256'], REVISION]))
             self.assertEqual(line[7], 'CC-BY-SA-4.0')

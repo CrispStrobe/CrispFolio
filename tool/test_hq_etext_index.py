@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 import hq_etext_index as index
+from judaica_rights_holds import holds, pinned_held
 
 
 class HQReaderIndexTests(unittest.TestCase):
@@ -17,22 +18,35 @@ class HQReaderIndexTests(unittest.TestCase):
         dense_pin=json.loads((index.ROOT/"tool/hq_arabic_dense_revision.json").read_text())
         added+=[dict(x,revision=dense_pin["revision"]) for x in dense["books"]]
         plain=json.loads((index.ROOT/"tool/arabic_plain_index.json").read_text())
+        registry = json.loads((index.ROOT / "tool/hallberg_scta_reader.json").read_text())
+        extra_books = [dict(record["variants"], revision=registry["revision"])
+                       for record in registry["records"]
+                       if "/hindawi-hallberg-" in record["variants"]["path"]]
+        self.assertEqual(len(extra_books), 1449)
+        mixed = json.loads((index.ROOT / "tool/hallberg_mixed_reader.json").read_text())
+        mixed_books = [dict(record["variants"], revision=mixed["revision"])
+                       for record in mixed["records"]]
+        self.assertEqual(len(mixed_books), 4)
+        self.assertEqual({v["licence"] for v in mixed_books},
+                         {"CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0"})
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain,140),
-            ("hq-hebrew",he["works"],14),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books+mixed_books,140+1449+4),
+            ("hq-hebrew",[x for x in he["works"] if not pinned_held(holds(index.ROOT/"tool"),"hq-hebrew."+x["id"],x)],13),
         ):
             rows=list(index.rows(name))
             self.assertEqual(len(rows),expected)
             self.assertEqual(len({r[0] for r in rows}),expected)
             self.assertEqual({r[6] for r in rows},{x["path"]+"|"+x["sha256"]+("|"+x["revision"] if "revision" in x else "") for x in sources})
-            self.assertTrue(all(r[7] in ("CC-BY-4.0","LicenseRef-Public-Domain") and r[8] for r in rows))
+            by_pin = {v["path"]: v["licence"] for v in mixed_books} if name == "hq-arabic" else {}
+            self.assertTrue(all(r[7] in ("CC-BY-4.0","LicenseRef-Public-Domain")
+                                or by_pin.get(r[6].split("|")[0]) == r[7] for r in rows))
+            self.assertTrue(all(r[8] for r in rows))
             self.assertEqual(sum(r[1]=="arc" for r in rows),2 if name=="hq-hebrew" else 0)
 
     def test_generated_dart_rows_match(self):
         for name in ("hq-arabic","hq-hebrew"):
-            path=index.ROOT/"packages/folio_import/lib/src/works"/(name.replace("-","_")+".g.dart")
-            content=path.read_text().split("r'''\n",1)[1].rsplit("\n''';",1)[0]
-            self.assertEqual(content.splitlines(),["\t".join(r) for r in index.rows(name)])
+            from hq_reader_files import generated_rows
+            self.assertEqual(generated_rows(name), ["\t".join(r) for r in index.rows(name)])
 
 
 

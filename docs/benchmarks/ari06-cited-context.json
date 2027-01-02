@@ -1,0 +1,896 @@
+{
+ "grid": [
+  [
+   [
+    0.1,
+    0.025,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 7,
+    "wrong": 15
+   }
+  ],
+  [
+   [
+    0.1,
+    0.025,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 7,
+    "wrong": 15
+   }
+  ],
+  [
+   [
+    0.1,
+    0.025,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 7,
+    "wrong": 15
+   }
+  ],
+  [
+   [
+    0.1,
+    0.05,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 4,
+    "wrong": 12
+   }
+  ],
+  [
+   [
+    0.1,
+    0.05,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 4,
+    "wrong": 12
+   }
+  ],
+  [
+   [
+    0.1,
+    0.05,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 4,
+    "wrong": 12
+   }
+  ],
+  [
+   [
+    0.1,
+    0.1,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 7,
+    "gainedCorrect": 1,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.1,
+    0.1,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 7,
+    "gainedCorrect": 1,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.1,
+    0.1,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 7,
+    "gainedCorrect": 1,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.2,
+    0.025,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 12,
+    "gainedCorrect": 6,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 12,
+    "wrong": 20
+   }
+  ],
+  [
+   [
+    0.2,
+    0.025,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 12,
+    "gainedCorrect": 6,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 12,
+    "wrong": 20
+   }
+  ],
+  [
+   [
+    0.2,
+    0.025,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 12,
+    "gainedCorrect": 6,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 12,
+    "wrong": 20
+   }
+  ],
+  [
+   [
+    0.2,
+    0.05,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 6,
+    "wrong": 14
+   }
+  ],
+  [
+   [
+    0.2,
+    0.05,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 6,
+    "wrong": 14
+   }
+  ],
+  [
+   [
+    0.2,
+    0.05,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 6,
+    "wrong": 14
+   }
+  ],
+  [
+   [
+    0.2,
+    0.1,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.2,
+    0.1,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.2,
+    0.1,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 8,
+    "gainedCorrect": 2,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 9
+   }
+  ],
+  [
+   [
+    0.35,
+    0.025,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 19,
+    "gainedCorrect": 13,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 16,
+    "wrong": 24
+   }
+  ],
+  [
+   [
+    0.35,
+    0.025,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 20,
+    "gainedCorrect": 14,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 18,
+    "wrong": 26
+   }
+  ],
+  [
+   [
+    0.35,
+    0.025,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 20,
+    "gainedCorrect": 14,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 18,
+    "wrong": 26
+   }
+  ],
+  [
+   [
+    0.35,
+    0.05,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 16,
+    "gainedCorrect": 10,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 10,
+    "wrong": 18
+   }
+  ],
+  [
+   [
+    0.35,
+    0.05,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 17,
+    "gainedCorrect": 11,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 12,
+    "wrong": 20
+   }
+  ],
+  [
+   [
+    0.35,
+    0.05,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 17,
+    "gainedCorrect": 11,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 12,
+    "wrong": 20
+   }
+  ],
+  [
+   [
+    0.35,
+    0.1,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 10,
+    "gainedCorrect": 4,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 2,
+    "wrong": 10
+   }
+  ],
+  [
+   [
+    0.35,
+    0.1,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 3,
+    "wrong": 11
+   }
+  ],
+  [
+   [
+    0.35,
+    0.1,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 3,
+    "wrong": 11
+   }
+  ],
+  [
+   [
+    0.5,
+    0.025,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 20,
+    "gainedCorrect": 14,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 17,
+    "wrong": 25
+   }
+  ],
+  [
+   [
+    0.5,
+    0.025,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 21,
+    "gainedCorrect": 15,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 19,
+    "wrong": 27
+   }
+  ],
+  [
+   [
+    0.5,
+    0.025,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 21,
+    "gainedCorrect": 15,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 19,
+    "wrong": 27
+   }
+  ],
+  [
+   [
+    0.5,
+    0.05,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 17,
+    "gainedCorrect": 11,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 11,
+    "wrong": 19
+   }
+  ],
+  [
+   [
+    0.5,
+    0.05,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 18,
+    "gainedCorrect": 12,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 13,
+    "wrong": 21
+   }
+  ],
+  [
+   [
+    0.5,
+    0.05,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 18,
+    "gainedCorrect": 12,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 13,
+    "wrong": 21
+   }
+  ],
+  [
+   [
+    0.5,
+    0.1,
+    0.1
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 10,
+    "gainedCorrect": 4,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 2,
+    "wrong": 10
+   }
+  ],
+  [
+   [
+    0.5,
+    0.1,
+    0.25
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 3,
+    "wrong": 11
+   }
+  ],
+  [
+   [
+    0.5,
+    0.1,
+    0.5
+   ],
+   {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 11,
+    "gainedCorrect": 5,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 3,
+    "wrong": 11
+   }
+  ]
+ ],
+ "panels": {
+  "development": {
+   "cases": {
+    "alcorpus-aver-mcint/complete": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 68,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-aver-mcint/disjoint": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 2,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 2
+    },
+    "alcorpus-aver-mcint/source-omissions": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 0,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 45,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-aver-mcint/target-omissions": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 0,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 45,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-fara-int/complete": {
+     "additions": [],
+     "baselineCorrect": 2,
+     "baselineWrong": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 30,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-fara-int/disjoint": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-fara-int/source-omissions": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 20,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-fara-int/target-omissions": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 0,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 20,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-jazzar-obl/complete": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 17,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-jazzar-obl/disjoint": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-jazzar-obl/source-omissions": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 11,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-jazzar-obl/target-omissions": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 11,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    }
+   },
+   "qualified": false,
+   "summary": {
+    "baselineCorrect": 6,
+    "baselineWrong": 8,
+    "correct": 6,
+    "gainedCorrect": 0,
+    "gold": 267,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 8
+   },
+   "works": {
+    "alcorpus-aver-mcint": {
+     "excludedEmpty": [],
+     "nonemptyRanges": 68
+    },
+    "alcorpus-fara-int": {
+     "excludedEmpty": [],
+     "nonemptyRanges": 30
+    },
+    "alcorpus-jazzar-obl": {
+     "excludedEmpty": [],
+     "nonemptyRanges": 17
+    }
+   }
+  },
+  "holdout": {
+   "cases": {
+    "alcorpus-alex-sens/complete": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 0,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 58,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-alex-sens/disjoint": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-alex-sens/source-omissions": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 38,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-alex-sens/target-omissions": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 38,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 1
+    },
+    "alcorpus-juzjani-prol/complete": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 5,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-juzjani-prol/disjoint": {
+     "additions": [],
+     "baselineCorrect": 0,
+     "baselineWrong": 0,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-juzjani-prol/source-omissions": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    },
+    "alcorpus-juzjani-prol/target-omissions": {
+     "additions": [],
+     "baselineCorrect": 1,
+     "baselineWrong": 0,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "wrong": 0
+    }
+   },
+   "qualified": false,
+   "summary": {
+    "baselineCorrect": 4,
+    "baselineWrong": 2,
+    "correct": 4,
+    "gainedCorrect": 0,
+    "gold": 145,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 2
+   },
+   "works": {
+    "alcorpus-alex-sens": {
+     "excludedEmpty": [],
+     "nonemptyRanges": 58
+    },
+    "alcorpus-juzjani-prol": {
+     "excludedEmpty": [],
+     "nonemptyRanges": 5
+    }
+   }
+  }
+ },
+ "readerPromotion": false,
+ "referenceScope": "Exclusive citation-bounded segmentation; IDs only used for scoring; synthetic omissions, not natural absence or unrestricted passage gold.",
+ "schema": "ari06-cited-context-v1",
+ "selected": null
+}

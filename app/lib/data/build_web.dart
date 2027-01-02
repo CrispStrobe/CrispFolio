@@ -9,6 +9,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'build.dart';
+import 'crisp_nlp_web.dart';
 import 'model_catalogue.dart' show browserModelRequirement;
 import 'office_web.dart';
 import 'storage.dart';
@@ -95,6 +96,7 @@ List<JSAny?> _linkValues(LinkJob job) => [
   job.directions?.source.toJS,
   job.directions?.translation.toJS,
   (job.directions?.width ?? 0).toJS,
+  job.morphology.toJS,
   for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
 ];
 
@@ -140,7 +142,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
 
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
-class _BrowserModels implements ModelStore {
+class _BrowserModels implements ModelStore, ArabicEditionPredictor {
   _BrowserModels(this._storage);
 
   final Storage _storage;
@@ -304,8 +306,16 @@ class _BrowserModels implements ModelStore {
   );
 
   @override
+  Future<Json> predictArabic(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel,
+    String candidates,
+  ) => predictBrowserNlp(_storage, model, text, cancel, candidates: candidates);
+
+  @override
   Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      throw UserError('CrispNLP requires the desktop app.');
+      predictBrowserNlp(_storage, model, text, cancel);
 
   @override
   bool get linksFast => false;

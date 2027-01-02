@@ -1,0 +1,251 @@
+{
+  "checked": "2026-12-31",
+  "source": "nigelmsipa/thayers-greek-lexicon-dataset data/thayer_lexicon.jsonl (CC0 digitization; 1889 print public domain)",
+  "scan": "Internet Archive greekenglishlexi00grimuoft (1889)",
+  "raw_rows": 6134,
+  "unique_ids": 5916,
+  "unique_id_lemma_groups": 5927,
+  "ids_with_multiple_rows": 183,
+  "collapsed_continuation_or_duplicate_rows": 207,
+  "empty_text_rows_recovered_from_grammar": [
+    "G792",
+    "T0307",
+    "T0317"
+  ],
+  "sample_size": 25,
+  "sample_with_matching_4gram": 23,
+  "sample_match_ratio": 0.92,
+  "note": "Presence of at least one normalized 4-word shingle in the Internet Archive OCR is a diagnostic recovery check, not proof of correct sense boundaries or a precision measurement. All entries remain needs_review; continuation rows are merged by id and lemma and differing lemmas remain separate.",
+  "sample": [
+    {
+      "id": "T0001",
+      "lemma": "Α, α, ἄλφα",
+      "print_pages": [
+        "1"
+      ],
+      "matched_4gram": true,
+      "match": "the first letter of"
+    },
+    {
+      "id": "G26",
+      "lemma": "ἀγάπη",
+      "print_pages": [
+        "4"
+      ],
+      "matched_4gram": true,
+      "match": "a purely bibl and"
+    },
+    {
+      "id": "G71",
+      "lemma": "ἄγω",
+      "print_pages": [
+        "10",
+        "9"
+      ],
+      "matched_4gram": true,
+      "match": "more rarely 1 aor"
+    },
+    {
+      "id": "G792",
+      "lemma": "ἀστήρ",
+      "print_pages": [
+        "81",
+        "82"
+      ],
+      "matched_4gram": true,
+      "match": "fr r star prob"
+    },
+    {
+      "id": "G1803",
+      "lemma": "ἕξ",
+      "print_pages": [
+        "220"
+      ],
+      "matched_4gram": false,
+      "match": null
+    },
+    {
+      "id": "G1803",
+      "lemma": "ἐξ",
+      "print_pages": [
+        "220"
+      ],
+      "matched_4gram": true,
+      "match": "mt xvii 1 lk"
+    },
+    {
+      "id": "G2412",
+      "lemma": "ἱεροπρεπής",
+      "print_pages": [
+        "298",
+        "299"
+      ],
+      "matched_4gram": true,
+      "match": "befitting men places actions"
+    },
+    {
+      "id": "G3056",
+      "lemma": "λόγος",
+      "print_pages": [
+        "380"
+      ],
+      "matched_4gram": true,
+      "match": "prop a collecting collection"
+    },
+    {
+      "id": "G5450",
+      "lemma": "φυσιωσις",
+      "print_pages": [
+        "661"
+      ],
+      "matched_4gram": true,
+      "match": "etc see the exx"
+    },
+    {
+      "id": "G5450",
+      "lemma": "φυσίωσις",
+      "print_pages": [
+        "661"
+      ],
+      "matched_4gram": true,
+      "match": "q v vulg inflatio"
+    },
+    {
+      "id": "G5599",
+      "lemma": "ὦ",
+      "print_pages": [
+        "678"
+      ],
+      "matched_4gram": true,
+      "match": "an interjection prefixed to"
+    },
+    {
+      "id": "G227",
+      "lemma": "ἀληθής",
+      "print_pages": [
+        "27"
+      ],
+      "matched_4gram": true,
+      "match": "1 true jn iv"
+    },
+    {
+      "id": "T0181",
+      "lemma": "ἀν-ίστημι",
+      "print_pages": [
+        "47"
+      ],
+      "matched_4gram": true,
+      "match": "i transitively in the"
+    },
+    {
+      "id": "G675",
+      "lemma": "Ἄππιος",
+      "print_pages": [
+        "70"
+      ],
+      "matched_4gram": true,
+      "match": "appius a roman praenomen"
+    },
+    {
+      "id": "T0420",
+      "lemma": "ἀ-χρεῖος",
+      "print_pages": [
+        "91"
+      ],
+      "matched_4gram": true,
+      "match": "useless good for nothing"
+    },
+    {
+      "id": "G1113",
+      "lemma": "γογγυστής",
+      "print_pages": [
+        "120"
+      ],
+      "matched_4gram": true,
+      "match": "a murmurer vulg augustine"
+    },
+    {
+      "id": "G1325",
+      "lemma": "δίδωμι",
+      "print_pages": [
+        "145",
+        "146",
+        "147"
+      ],
+      "matched_4gram": true,
+      "match": "to give a absolutely"
+    },
+    {
+      "id": "G1539",
+      "lemma": "ἑκάστοτε",
+      "print_pages": [
+        "192"
+      ],
+      "matched_4gram": true,
+      "match": "at every time always"
+    },
+    {
+      "id": "T0793",
+      "lemma": "ἔν-ειμι",
+      "print_pages": [
+        "215"
+      ],
+      "matched_4gram": true,
+      "match": "what is within i"
+    },
+    {
+      "id": "T0966",
+      "lemma": "ἐπι-λύω",
+      "print_pages": [
+        "240"
+      ],
+      "matched_4gram": true,
+      "match": "a properly to unloose"
+    },
+    {
+      "id": "G2180",
+      "lemma": "Ἐφέσιος",
+      "print_pages": [
+        "264"
+      ],
+      "matched_4gram": true,
+      "match": "an ephesian i e"
+    },
+    {
+      "id": "G2421",
+      "lemma": "Ἰεσσαί",
+      "print_pages": [
+        "300"
+      ],
+      "matched_4gram": true,
+      "match": "jesse the father of"
+    },
+    {
+      "id": "T1191",
+      "lemma": "κατα-λαμβάνω",
+      "print_pages": [
+        "331"
+      ],
+      "matched_4gram": true,
+      "match": "to lay hold of"
+    },
+    {
+      "id": "T1308",
+      "lemma": "Κολασσαεύς",
+      "print_pages": [
+        "353"
+      ],
+      "matched_4gram": false,
+      "match": null
+    },
+    {
+      "id": "G3077",
+      "lemma": "λύπη",
+      "print_pages": [
+        "383"
+      ],
+      "matched_4gram": true,
+      "match": "sorrow pain grief of"
+    }
+  ]
+}

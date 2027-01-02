@@ -1,0 +1,132 @@
+{
+  "checked": "2026-12-29",
+  "editions": [
+    {
+      "id": "Buzcv2",
+      "title": "Quaestiones in analytica posteriora",
+      "author": "Jean Buridan",
+      "language": "la",
+      "kilobytes": 644,
+      "author_id": "jean-buridan",
+      "url": "https://scta.info/api/corpus/v1/texts/Buzcv2?format=xml",
+      "bytes": 588727,
+      "sha256": "575c111c5d132590690df8c6c2bd66aac4329d2b7fda02da4aad92adadd307f7",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 44
+      },
+      "held": []
+    },
+    {
+      "id": "alalal",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Albert the Great",
+      "language": "la",
+      "kilobytes": 15914,
+      "author_id": "albert-the-great",
+      "url": "https://scta.info/api/corpus/v1/texts/alalal?format=xml",
+      "bytes": 25410381,
+      "sha256": "0c4897f6f1e33d131d4bdf43ea87b7c4b3bde308563f50b65e971b9b7bf68144",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 2556
+      },
+      "held": []
+    },
+    {
+      "id": "albertusdeanima",
+      "title": "De Anima",
+      "author": "Albert the Great",
+      "language": "la",
+      "kilobytes": 1513,
+      "author_id": "albert-the-great",
+      "url": "https://scta.info/api/corpus/v1/texts/albertusdeanima?format=xml",
+      "bytes": 1533041,
+      "sha256": "08d0a1a2c2d2bc73bbd6b106654619b5faf2d891d02dab92108f4ed8c95e336f",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 147
+      },
+      "held": []
+    },
+    {
+      "id": "bonaventurecommentary",
+      "title": "Bonaventure Commentary",
+      "author": "Bonaventure",
+      "language": "la",
+      "kilobytes": 18157,
+      "author_id": "bonaventure",
+      "url": "https://scta.info/api/corpus/v1/texts/bonaventurecommentary?format=xml",
+      "bytes": 19108905,
+      "sha256": "c759b75d5087211470e2e456837e8c9edb9eb5404adbd83b7ed9b7f8bf2da192",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 2202
+      },
+      "held": []
+    },
+    {
+      "id": "gbs333",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Gabriel Biel",
+      "language": "la",
+      "kilobytes": 10685,
+      "author_id": "gabriel-biel",
+      "url": "https://scta.info/api/corpus/v1/texts/gbs333?format=xml",
+      "bytes": 14951569,
+      "sha256": "3bafa7c64b4dba472f6820ffcf69d204375da5ea15814d0221cdf6cf1e6ed45a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 445
+      },
+      "held": []
+    },
+    {
+      "id": "hx2hx3",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Herveus Natalis",
+      "language": "la",
+      "kilobytes": 3460,
+      "author_id": "herveus-natalis",
+      "url": "https://scta.info/api/corpus/v1/texts/hx2hx3?format=xml",
+      "bytes": 4594359,
+      "sha256": "e53b156533dfe6e55848156760c6a5ec169ddf72586982269948927752d93833",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 175
+      },
+      "held": []
+    },
+    {
+      "id": "kzz7yh",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Ricardus de Mediavilla",
+      "language": "la",
+      "kilobytes": 3207,
+      "author_id": "richard-of-middleton",
+      "url": "https://scta.info/api/corpus/v1/texts/kzz7yh?format=xml",
+      "bytes": 21826268,
+      "sha256": "122af7a0d1be5fc254435db9166d8c2d886baf18b44232c0f4499063f5f7f4c4",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 939
+      },
+      "held": []
+    },
+    {
+      "id": "mhy5ty",
+      "title": "Expositio in Librum De Mystica Theologia",
+      "author": "Petrus Hispanus",
+      "language": "la",
+      "kilobytes": 41,
+      "author_id": "petrus-hispanus",
+      "url": "https://scta.info/api/corpus/v1/texts/mhy5ty?format=xml",
+      "bytes": 42905,
+      "sha256": "ab05f546f4f0f64cdfb674055ea1302654e0215a230e3a53912caa4834ff79d8",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 6
+      },
+      "held": []
+    }
+  ],
+  "holds": {
+    "summahalensis": "Conflicting legacy ND notice",
+    "beq3sc": "1 components failed rights or nonempty body checks. Entire corpus withheld.",
+    "holcotcommentary": "1 components failed rights or nonempty body checks. Entire corpus withheld.",
+    "lombardsententia": "178 components failed rights or nonempty body checks. Entire corpus withheld.",
+    "olivicommentary": "21 components failed rights or nonempty body checks. Entire corpus withheld."
+  }
+}

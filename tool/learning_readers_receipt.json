@@ -1,0 +1,85 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "revision": "6ddf0c138650867e0f6bc6dcecba6fe0a94c5f9e",
+  "run": 52468619115,
+  "tier": "B",
+  "licence": "CC-BY-NC-4.0",
+  "verification": "Publisher byte comparison plus independent Git blob ID and length checks at this revision.",
+  "files": [
+    {
+      "path": "learning/tier-b/coy-first-greek-reader-exocortex/headings.json",
+      "oid": "5231998f9258db21718dd04f1c0f91ccf187b180",
+      "size": 17998
+    },
+    {
+      "path": "learning/tier-b/coy-first-greek-reader-exocortex/readings.tsv",
+      "oid": "8d34d5bd6a08cca0495df3f6ab9bef3ae8e210ad",
+      "size": 223678
+    },
+    {
+      "path": "learning/tier-b/coy-first-greek-reader-exocortex/source.json",
+      "oid": "327d95f8665e00c6898d8d837ce7d565ccee5028",
+      "size": 1423
+    },
+    {
+      "path": "learning/tier-b/mayor-first-greek-reader-exocortex/headings.json",
+      "oid": "a2cfb2a23771d24df1225ee1adfcafd0caaa628c",
+      "size": 10426
+    },
+    {
+      "path": "learning/tier-b/mayor-first-greek-reader-exocortex/readings.tsv",
+      "oid": "b4907e4993636a410c7467d8379e8b5e9ecc7d66",
+      "size": 442481
+    },
+    {
+      "path": "learning/tier-b/mayor-first-greek-reader-exocortex/source.json",
+      "oid": "847d52ab6fb0df2e009a66c37ba6c08ad1d6ee3a",
+      "size": 1509
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-boy-at-home-exocortex/headings.json",
+      "oid": "b08f246527168ac61d6dcfaa388f9a16ad803e17",
+      "size": 7607
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-boy-at-home-exocortex/readings.tsv",
+      "oid": "3940c98c88d2d070399e0ae3c4d100363784dee1",
+      "size": 384965
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-boy-at-home-exocortex/source.json",
+      "oid": "b2211b03f718c0d7bd01bd8cbb09adff5efeeb58",
+      "size": 1465
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-reader-exocortex/headings.json",
+      "oid": "6e4e63e012d0db2fb6966f90f81ebf7d8926038a",
+      "size": 37024
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-reader-exocortex/readings.tsv",
+      "oid": "e2c0d546e74c364dc82a6170bd48ccaf1f33cf14",
+      "size": 354574
+    },
+    {
+      "path": "learning/tier-b/rouse-greek-reader-exocortex/source.json",
+      "oid": "96de18170b88683bf0ca3d7a0e42bf0582f9a325",
+      "size": 1372
+    },
+    {
+      "path": "learning/tier-b/smith-first-greek-reading-book-exocortex/headings.json",
+      "oid": "60ee285caeebe1666a8cc948c9e338a9e7df7c07",
+      "size": 7003
+    },
+    {
+      "path": "learning/tier-b/smith-first-greek-reading-book-exocortex/readings.tsv",
+      "oid": "92fa270bffe76c3946423dfe7f01ed4ae2274b52",
+      "size": 265909
+    },
+    {
+      "path": "learning/tier-b/smith-first-greek-reading-book-exocortex/source.json",
+      "oid": "fa99ee70a280c8d422cc10beae9a1172aaf8e044",
+      "size": 1440
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import 'hash.dart';
 import 'msgpack.dart';
 import 'vectors.dart';
 
+const _useSimd = bool.fromEnvironment('dart.library.io');
+
 /// Numbers in rows and columns, in blocks if there are more dimensions.
 class Matrix {
   const Matrix(this.shape, this.numbers);
@@ -122,16 +124,22 @@ class Affine {
   /// Results for [n] vectors, each [stride] numbers after the last.
   Float32List apply(Float32List x, int n) {
     final y = Float32List(n * stride);
+    applyInto(x, n, y);
+    return y;
+  }
+
+  /// Writes results for [n] vectors into [y], each [stride] numbers after the
+  /// last.
+  void applyInto(Float32List x, int n, Float32List y) {
     if (n > 0) _tiles.multiply(x, n, y);
     final bias = _bias;
-    if (bias == null) return y;
+    if (bias == null) return;
     for (var i = 0; i < n; i++) {
       final at = i * stride;
       for (var r = 0; r < rows; r++) {
         y[at + r] += bias[r];
       }
     }
-    return y;
   }
 }
 
@@ -143,17 +151,21 @@ class MaxoutNorm {
       pieces = maxout.matrix('b').shape[1],
       width = maxout.matrix('b').shape[0],
       _scale = norm.matrix('G').numbers,
-      _shift = norm.matrix('b').numbers;
+      _shift = norm.matrix('b').numbers {
+    _row = Float64List(width);
+  }
 
   final Affine _affine;
   final Float32List _scale, _shift;
   final int pieces, width;
+  late final Float64List _row;
 
   int get columns => _affine.columns;
 
-  /// Adds the results for [n] vectors to [out] from [at] on.
-  void addTo(Float32List out, int at, Float32List x, int n) {
-    final y = _affine.apply(x, n), row = Float64List(width);
+  /// Adds the results for [n] vectors to [out] from [at] on, using [base] (or
+  /// [out] itself) as the residual input.
+  void addTo(Float32List out, int at, Float32List x, int n, {Float32List? base}) {
+    final y = _affine.apply(x, n), row = _row, source = base ?? out;
     for (var i = 0; i < n; i++) {
       var from = i * _affine.stride, sum = 0.0;
       for (var o = 0; o < width; o++) {
@@ -174,7 +186,7 @@ class MaxoutNorm {
       final by = 1 / _root(squares / width + 1e-8);
       final to = at + i * width;
       for (var o = 0; o < width; o++) {
-        out[to + o] += (row[o] - mean) * by * _scale[o] + _shift[o];
+        out[to + o] = source[to + o] + ((row[o] - mean) * by * _scale[o] + _shift[o]);
       }
     }
   }
@@ -183,21 +195,41 @@ class MaxoutNorm {
 double _root(double x) => Float64x2.splat(x).sqrt().x;
 
 class _Embedding {
-  _Embedding(ModelNode node, this.column)
-    : _matrix = node.matrix('E'),
-      _seed = node.attribute('seed')! as int;
+  _Embedding(ModelNode node, this.column) : _seed = node.attribute('seed')! as int {
+    final matrix = node.matrix('E');
+    _count = matrix.shape[0];
+    _width = matrix.shape[1];
+    _numbers = matrix.numbers;
+    _numbers4 =
+        _useSimd && _width & 3 == 0 && _numbers.offsetInBytes & 15 == 0 && _numbers.length & 3 == 0
+        ? Float32x4List.sublistView(_numbers)
+        : null;
+  }
 
-  final Matrix _matrix;
+  late final int _count, _width;
+  late final Float32List _numbers;
+  late final Float32x4List? _numbers4;
   final int _seed;
 
   /// Which feature of a word is looked up.
   final Feature column;
-  final _rows = List.filled(4, 0);
+  final _rows = Int32List(4);
 
-  void write(Hash64 id, Float32List out, int at) {
-    final [count, width] = _matrix.shape;
-    final numbers = _matrix.numbers;
-    embeddingRows(id, _seed, count, _rows, 0);
+  void write(Hash64 id, Float32List out, int at, [Float32x4List? out4]) {
+    final width = _width;
+    embeddingRows(id, _seed, _count, _rows, 0);
+    final numbers4 = _numbers4;
+    if (numbers4 != null && out4 != null && at & 3 == 0) {
+      final quads = width >> 2;
+      final a = _rows[0] * quads, b = _rows[1] * quads;
+      final c = _rows[2] * quads, d = _rows[3] * quads;
+      final to = at >> 2;
+      for (var i = 0; i < quads; i++) {
+        out4[to + i] = numbers4[a + i] + numbers4[b + i] + numbers4[c + i] + numbers4[d + i];
+      }
+      return;
+    }
+    final numbers = _numbers;
     final a = _rows[0] * width, b = _rows[1] * width, c = _rows[2] * width, d = _rows[3] * width;
     for (var i = 0; i < width; i++) {
       out[at + i] = numbers[a + i] + numbers[b + i] + numbers[c + i] + numbers[d + i];
@@ -259,17 +291,17 @@ class Tok2Vec {
     // The encoder sees rows of zeros before the first word and after the last,
     // which take part in the computation.
     final around = _window * _layers.length, all = n + 2 * around;
-    final out = Float32List(all * width);
+    var curr = Float32List(all * width);
     for (var from = 0; from < n; from += _chunk) {
       final end = from + _chunk < n ? from + _chunk : n;
       final x = _embed(words, from, end);
-      _mix.addTo(out, (around + from) * width, x, end - from);
+      _mix.addTo(curr, (around + from) * width, x, end - from);
       yield null;
     }
+    var next = _layers.isEmpty ? curr : Float32List(all * width);
     for (final layer in _layers) {
       final step = layer.columns;
       // A chunk needs a row of the one before as it was.
-      final old = Float32List.fromList(out);
       for (var from = 0; from < all; from += _chunk) {
         final end = from + _chunk < all ? from + _chunk : all;
         final x = Float32List((end - from) * step);
@@ -277,22 +309,28 @@ class Tok2Vec {
           for (var w = 0; w <= 2 * _window; w++) {
             final other = i + w - _window, to = (i - from) * step + w * width;
             if (other < 0 || other >= all) continue;
-            x.setRange(to, to + width, old, other * width);
+            x.setRange(to, to + width, curr, other * width);
           }
         }
-        layer.addTo(out, from * width, x, end - from);
+        layer.addTo(next, from * width, x, end - from, base: curr);
         yield null;
       }
+      final swap = curr;
+      curr = next;
+      next = swap;
     }
-    done(Float32List.sublistView(out, around * width, (around + n) * width));
+    done(Float32List.sublistView(curr, around * width, (around + n) * width));
   }
 
   Float32List _embed(List<WordFeatures> words, int from, int end) {
     final n = end - from, step = _mix.columns, out = Float32List(n * step);
+    final out4 = _useSimd && out.offsetInBytes & 15 == 0 && out.length & 3 == 0
+        ? Float32x4List.sublistView(out)
+        : null;
     for (var i = 0; i < n; i++) {
       var at = i * step;
       for (final embedding in _embeddings) {
-        embedding.write(words[from + i][embedding.column], out, at);
+        embedding.write(words[from + i][embedding.column], out, at, out4);
         at += width;
       }
     }

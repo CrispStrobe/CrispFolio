@@ -71,14 +71,14 @@ void main() {
     await tester.pumpAndSettle();
     await tapWord(tester, 'Arma');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('The sentence as a tree'));
+    await tester.tap(find.byTooltip('The sentence as a tree'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Arma  object', findRichText: true), findsOneWidget);
     expect(find.text('from arma', findRichText: true), findsOneWidget);
     await tester.tap(find.text('cano', findRichText: true).last);
     await tester.pumpAndSettle();
-    expect(find.text('from cano', findRichText: true), findsOneWidget);
-    expect(find.text('Hide the sentence'), findsOneWidget);
+    expect(find.textContaining('1st person, singular'), findsOneWidget);
+    expect(find.byTooltip('Hide the sentence'), findsOneWidget);
   });
 
   test('bookmarks, notes and reading places round-trip and merge safely via JSON backup', () async {

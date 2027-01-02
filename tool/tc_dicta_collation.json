@@ -1,0 +1,47 @@
+{
+  "comparison": "Distinct 48-Hebrew-letter shingles after stripping markup and non-Hebrew-letter code points. High overlap is consistent with related witnesses and does not prove exact edition identity.",
+  "sefaria_source": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Siftei%20Kohen%20on%20Torah/Hebrew/Warsaw%2C%201883.json",
+  "sefaria_source_sha256": "40c9628d12bf016f4514bb90bf8769462c46514ee9db358708861193369bd325",
+  "rows": [
+    {
+      "book": "sifteikohenbereshit",
+      "dicta_letters": 446089,
+      "sefaria_letters": 428966,
+      "common_48grams": 423996,
+      "dicta_distinct": 445925,
+      "sefaria_distinct": 428802
+    },
+    {
+      "book": "sifteikohenshemot",
+      "dicta_letters": 732191,
+      "sefaria_letters": 708556,
+      "common_48grams": 704283,
+      "dicta_distinct": 732019,
+      "sefaria_distinct": 708384
+    },
+    {
+      "book": "sifteikohenvayikra",
+      "dicta_letters": 419002,
+      "sefaria_letters": 397924,
+      "common_48grams": 395536,
+      "dicta_distinct": 418855,
+      "sefaria_distinct": 397777
+    },
+    {
+      "book": "sifteikohenbamidbar",
+      "dicta_letters": 518877,
+      "sefaria_letters": 497669,
+      "common_48grams": 493303,
+      "dicta_distinct": 518779,
+      "sefaria_distinct": 497571
+    },
+    {
+      "book": "sifteikohendevarim",
+      "dicta_letters": 517269,
+      "sefaria_letters": 511005,
+      "common_48grams": 509616,
+      "dicta_distinct": 517208,
+      "sefaria_distinct": 510944
+    }
+  ]
+}

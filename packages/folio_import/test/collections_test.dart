@@ -35,6 +35,235 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('web dataset tickets are discoverable by stable pack ID', () async {
+    const id = 'dataset-etext.test-edition';
+    final work = Work('$id\tla\t5\tHomer\tIliad\ted. Test');
+    setReaderIndexLoader((source) async => source == 'dataset-etext' ? [work] : null);
+    try {
+      expect((await worksOf(datasetEtextCollection)).single.id, id);
+      expect((await findEntry(id))?.info().id, id);
+    } finally {
+      setReaderIndexLoader(null);
+    }
+  });
+
+  test('Van Dyck dataset slices preserve pointing and resolve USFM Bible references', () async {
+    Future<Pack> read(String code, String text) async {
+      final path = 'authors/bible/works/van-dyck-${code.toLowerCase()}/ebible-van-dyck/ar-vpl.txt';
+      final bytes = utf8.encode(text);
+      final cells = [
+        'dataset-etext.test-vpl',
+        'ar',
+        '1',
+        'Bible',
+        'Test',
+        'Van Dyck',
+        '$path|${'a' * 40}|${sha256.convert(bytes)}',
+        'LicenseRef-Public-Domain',
+        'eBible',
+        'bible',
+        '',
+        'eng',
+        'ebible-van-dyck',
+        '',
+        '',
+        'vpl',
+      ];
+      final entry = entryOf('dataset-etext\t${cells.join('\t')}');
+      return Pack.open((await entry.build(Files({path: bytes}).call)).pack.build());
+    }
+
+    for (final (source, usfm) in [
+      ('GEN', 'GEN'),
+      ('SOL', 'SNG'),
+      ('EZE', 'EZK'),
+      ('JOE', 'JOL'),
+      ('NAH', 'NAM'),
+      ('MAR', 'MRK'),
+      ('JOH', 'JHN'),
+      ('PHI', 'PHP'),
+      ('JAM', 'JAS'),
+      ('1JO', '1JN'),
+      ('2JO', '2JN'),
+      ('3JO', '3JN'),
+    ]) {
+      final pack = await read(source, '$source 1:1 فِي ٱلْبَدْءِ\r\n$source 1:3 كَلِمَة\r\n');
+      expect(pack.info.references, 'bible');
+      expect(pack.info.numbering, 'eng');
+      expect(refsOf(pack), ['$usfm.1.1', '$usfm.1.3']);
+      expect(pack.passageText(0), 'فِي ٱلْبَدْءِ');
+    }
+    for (final text in ['EXO 1:1 أ', 'GEN 1:1 أ\nGEN 1:1 ب', 'GEN 1:0 أ', '1:1 أ']) {
+      await expectLater(read('GEN', text), throwsFormatException);
+    }
+  });
+
+  test('web dataset tickets verify bytes and open both text and TEI', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (name, text) in [
+      ('reading.txt', 'A historical reading.'),
+      ('reading-tei.xml', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+      ('reading-tei.xml.gz', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = name.endsWith('.gz')
+          ? Uint8List.fromList(gzip.encode(utf8.encode(text)))
+          : utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final work = at('$path|$revision|$digest', language: 'la');
+      final entry = entryOf('dataset-etext\t${work.row}');
+      final files = Files({path: bytes});
+      final imported = await entry.build(files.call);
+      expect(imported.pack.tokenCount, greaterThan(0));
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
+  test('dataset tickets reuse source-specific historical text importers', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (parser, name, text) in [
+      ('bkv', 'de-txt.txt', 'Source: Bibliothek der Kirchenväter\nI. Kapitel\nEin Text.'),
+      (
+        'tei-cited',
+        'en-a12345.xml',
+        '<TEI><text><body><p>A printed passage.</p></body></text></TEI>',
+      ),
+      (
+        'alto',
+        'la-alto.xml',
+        '<alto><Layout><Page PHYSICAL_IMG_NR="1"><PrintSpace>'
+            '<TextBlock ID="b1"><TextLine ID="l1"><String CONTENT="Verbum" WC="0.9"/>'
+            '<SP/><String CONTENT="bonum" WC="0.9"/></TextLine></TextBlock>'
+            '</PrintSpace></Page></Layout></alto>',
+      ),
+      ('sefaria', 'he-json.json', '{"text":[["שלום עולם"]],"sectionNames":["Chapter","Verse"]}'),
+      (
+        'openiti',
+        'ar-openiti-markdown.txt',
+        '######OpenITI#\n#META# 020.BookTITLE :: Test\n#META#Header#End#\n'
+            '### | مقدمة\n# هذا نص عربي.\n~~ من كتاب الحكمة. PageV01P003',
+      ),
+      (
+        'gutenberg',
+        'en-pg123.txt',
+        '*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\n'
+            'A historical reading.\n\n*** END OF THE PROJECT GUTENBERG EBOOK TEST ***',
+      ),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final cells = at(
+        '$path|$revision|$digest',
+        language: parser == 'openiti' ? 'ar' : 'la',
+      ).row.split('\t');
+      while (cells.length < 15) {
+        cells.add('');
+      }
+      cells.add(parser);
+      if (parser == 'openiti') cells[7] = 'CC-BY-NC-SA-4.0';
+      final entry = entryOf('dataset-etext\t${cells.join('\t')}');
+      final imported = await entry.build(Files({path: bytes}).call);
+      expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
+      if (parser == 'bkv') {
+        expect(Pack.open(imported.pack.build()).passageText(0), 'I. Kapitel');
+      }
+      if (parser == 'openiti') {
+        expect(entry.info().licence.availableInCorpus(forStore: true), isFalse);
+        expect(entry.info().licence.availableInCorpus(forStore: false), isTrue);
+      }
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
+  test('scholarly e-text shelf is activated only by verified pins', () async {
+    if (!generated_index.hasScholarlyEtexts) {
+      expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);
+      return;
+    }
+    final collection = named('scholarly-etexts');
+    expect(collection.title, 'Scholarly historical e-texts');
+    expect(collection.about, contains('labelled historical translations'));
+    final works = await worksOf(collection);
+    expect(works, hasLength(677));
+    expect(works.map((w) => w.id).toSet(), hasLength(works.length));
+    final ilias = works.singleWhere((w) => w.id == 'scholarly-etexts.croala-kunic-r-ilias-libri');
+    expect(ilias.language, 'la');
+    expect(ilias.edition, contains('Cunichius'));
+    expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm', 'gml', 'nld'});
+    expect(works.where((w) => w.language == 'la'), hasLength(146));
+    expect(works.where((w) => w.language == 'dum'), hasLength(58));
+    expect(works.where((w) => w.language == 'enm'), hasLength(391));
+    expect(works.where((w) => w.language == 'gml'), hasLength(81));
+    expect(works.where((w) => w.language == 'nld'), hasLength(1));
+    for (final work in works) {
+      final [path, revision, digest] = work.place.split('|');
+      final entry = collection.entry(work);
+      expect(entry.info().licence.availableInCorpus(forStore: true), isTrue);
+      expect(entry.info().notes, contains(work.description));
+      expect(path, endsWith('/${work.language}-tei.xml.gz'));
+      expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+      expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+      final files = Files({path: 'corrupt'});
+      await expectLater(entry.build(files.call), throwsFormatException);
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+    }
+    final w = works.first;
+    final [path, revision, _] = w.place.split('|');
+    final sample = Uint8List.fromList(
+      gzip.encode(utf8.encode('<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>')),
+    );
+    final cells = w.row.split('\t');
+    cells[6] = '$path|$revision|${sha256.convert(sample)}';
+    final files = Files({path: sample});
+    final imported = await collection.entry(Work(cells.join('\t'))).build(files.call);
+    expect(imported.pack.tokenCount, greaterThan(0));
+    expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+  });
+
+  test('Gutenberg sermons and commentaries open the pinned text and retain its source', () async {
+    for (final (id, count) in const [('christian-commentaries', 116), ('christian-sermons', 150)]) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      expect(works, hasLength(count));
+      expect(works.map((work) => work.id).toSet(), hasLength(count));
+      for (final work in works) {
+        final [path, revision, digest] = work.place.split('|');
+        final entry = collection.entry(work);
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(
+          entry.info().source,
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+        );
+        expect(
+          entry.info().notes.any((note) => note.contains('Project Gutenberg License')),
+          isTrue,
+        );
+        final files = Files({path: 'corrupted'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, entry.info().source);
+      }
+
+      final work = works.first;
+      final fields = work.row.split('\t');
+      final [path, revision, _] = work.place.split('|');
+      const sample =
+          '*** START OF THE PROJECT GUTENBERG EBOOK FIXTURE ***\n\n'
+          'CHAPTER I\n\nThis paragraph belongs to the edition.\n\n'
+          '*** END OF THE PROJECT GUTENBERG EBOOK FIXTURE ***';
+      fields[6] = '$path|$revision|${sha256.convert(utf8.encode(sample))}';
+      final result = await collection
+          .entry(Work(fields.join('\t')))
+          .build(Files({path: sample}).call);
+      final pack = Pack.open(result.pack.build());
+      expect(pack.passageCount, greaterThan(0));
+      expect(pack.info.revision, revision);
+      expect(pack.info.source, work.sourceUrl);
+    }
+  });
+
   test('a Greek commentary cannot be relabelled as a human translation', () async {
     final collection = named('vetera-commentaries-b');
     final fields = (await worksOf(collection)).first.row.split('\t');
@@ -82,7 +311,7 @@ void main() {
   test(
     'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
     () async {
-      for (final (tier, expectedCount) in [('a', 65), ('b', 7)]) {
+      for (final (tier, expectedCount) in [('a', 350), ('b', 7)]) {
         final collection = named('reformed-library-$tier');
         final works = await worksOf(collection);
         expect(works, hasLength(expectedCount), reason: collection.id);
@@ -103,6 +332,53 @@ void main() {
           expect(files.asked.single, endsWith('/resolve/$revision/$path'));
         }
       }
+    },
+  );
+
+  test(
+    'Early Modern Philosophy TCP and Creeds & Conciliar Sources enforce Tier A pins and Wikisource expansions are indexed',
+    () async {
+      final collection = named('early-modern-tcp');
+      final works = await worksOf(collection);
+      expect(works, hasLength(271));
+      expect(works.where((w) => w.language == 'la'), hasLength(10));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.id, 'CC0-1.0', reason: work.id);
+        expect(info.licence.availableInCorpus(forStore: true), isTrue, reason: work.id);
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
+      final creeds = named('creeds-and-councils');
+      final creedWorks = await worksOf(creeds);
+      expect(creedWorks, hasLength(12));
+      expect(creedWorks.where((w) => w.language == 'la'), hasLength(1));
+      for (final work in creedWorks) {
+        final entry = creeds.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.id, anyOf('CC0-1.0', 'LicenseRef-Public-Domain'), reason: work.id);
+        expect(info.licence.availableInCorpus(forStore: true), isTrue, reason: work.id);
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
+      expect(await worksOf(named('persian-wikisource')), hasLength(13));
+      expect(await worksOf(named('latin-wikisource')), hasLength(115));
+      expect(await worksOf(named('hebrew-wikisource')), hasLength(59));
+      final greekWorks = await worksOf(named('greek-wikisource'));
+      expect(greekWorks, hasLength(62));
+      expect(greekWorks.where((w) => w.language == 'grc'), hasLength(7));
+      expect(await worksOf(named('arabic-wikisource')), hasLength(259));
     },
   );
 
@@ -157,11 +433,64 @@ void main() {
     await expectLater(entry.build(corrupt.call), throwsFormatException);
   });
 
-  test('private Quran files are checked and stay outside corpus downloads', () {
-    for (final id in ['quran', 'bubenheim']) {
+  test('provider gap labels stay visible but have no lexical tokens', () {
+    final info = quranEditions.singleWhere((e) => e.info().id == 'quran-en-palmer').info();
+    final imported = importQuran(
+      '[{"id":1,"verses":[{"id":1,"text":"missing"},{"id":2,"text":"Not identifiable"},{"id":3,"text":"Mercy"}]}]',
+      info,
+    );
+    final pack = Pack.open(imported.pack.build());
+    expect(pack.passageText(1), '[Not identifiable]');
+    expect(pack.start(0), pack.start(2));
+    expect(pack.tokenCount, 1);
+    expect(imported.warnings['Missing ayah text'], 2);
+    expect(info.notes, isNotEmpty);
+  });
+
+  test('collated QuranEnc editions retain the publisher notice and private import route', () {
+    const sources = {
+      'bs-rwwad': 'bosnian_rwwad',
+      'hr-rwwad': 'croatian_rwwad',
+      'ja-saeedsato': 'japanese_saeedsato',
+      'nl-center': 'dutch_center',
+      'sq-rwwad': 'albanian_rwwad',
+      'sr-rwwad': 'serbian_rwwad',
+      'sv-rwwad': 'swedish_rwwad',
+      'tl-rwwad': 'tagalog_rwwad',
+    };
+    for (final MapEntry(key: file, value: key) in sources.entries) {
+      final id = 'quran-$file';
+      final info = quranEditions.singleWhere((entry) => entry.info().id == id).info();
+      expect(info.licence.corpusTier, CorpusTier.excluded);
+      expect(info.language, file.split('-').first);
+      expect(info.source, 'https://quranenc.com/en/browse/$key/');
+      expect(localQuranSource(id)?.path, '/translations/$file/quran.json');
+      final version = info.attribution.split('version ').last;
+      final notice = info.notes.first;
+      expect(notice, contains('# Translation ID: $key\r\n'));
+      expect(notice, contains('https://quranenc.com/check/$key/v$version-csv.1\r\n'));
+      expect(notice, contains("PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!"));
+    }
+  });
+
+  test('private Quran files are checked and stay outside corpus downloads', () async {
+    final private = quranEditions.where((e) => !e.info().licence.openCorpus);
+    expect(private, hasLength(30));
+    expect(
+      private.map((e) => e.info().language),
+      containsAll(['de', 'fr', 'es', 'fa', 'tr', 'zh', 'pt', 'ur', 'hi', 'id']),
+    );
+    for (final entry in private) {
+      final info = entry.info(), id = info.id;
+      if (info.licence.id == 'LicenseRef-QuranEnc') {
+        expect(info.attribution, contains('version'));
+        expect(info.translator, isNotEmpty);
+      }
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));
       expect(catalogue.singleWhere((e) => e.info().id == id).info().licence.openCorpus, isFalse);
       expect(() => importLocalQuran(id, utf8.encode('[]')), throwsFormatException);
+      final corrupt = Files({localQuranSource(id)!.path: 'corrupted'});
+      await expectLater(entry.build(corrupt.call), throwsFormatException);
     }
     expect(localQuranSource('pickthall'), isNull);
   });
@@ -205,16 +534,34 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 140),
-      ('dcgas', 15),
-      ('hq-hebrew', 14),
+      ('hq-arabic', 140 + 1449 + 4),
+      ('dcgas', 330),
+      ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
       ('quran-studies', 50),
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);
-      expect(works, hasLength(count));
+      expect(works, hasLength(count), reason: name);
+      if (name == 'dcgas') {
+        expect(works.map((w) => w.id).toSet(), hasLength(330));
+        expect(works.where((w) => w.language == 'grc'), hasLength(220));
+        expect(works.where((w) => w.language == 'ar'), hasLength(110));
+        expect(works.where((w) => w.licence == 'CC-BY-4.0'), hasLength(1));
+        expect(
+          works.where((w) => w.place.endsWith('|7780b56659e0eac7a17d02d2bcab84089e188b96')),
+          hasLength(15),
+        );
+        expect(
+          works.where((w) => w.place.endsWith('|c6459f543b665bd194b032e5097f57e5444a57a6')),
+          hasLength(308),
+        );
+        expect(
+          works.where((w) => w.place.endsWith('|28097b188caa1bbda270974d8320280b7fda93f0')),
+          hasLength(7),
+        );
+      }
       for (final work in works) {
         final fields = work.place.split('|');
         final path = fields[0], digest = fields[1];
@@ -227,10 +574,29 @@ void main() {
         expect(entry.info().licence.id, work.licence);
         if (name == 'dcgas') {
           expect(fields, hasLength(3));
-          expect(revision, '7780b56659e0eac7a17d02d2bcab84089e188b96');
-          expect(path, endsWith('/ar-tei.xml'));
-          expect(entry.info().licence.corpusTier, CorpusTier.b);
-          expect(entry.info().licence.storeSafe, isFalse);
+          const additions = {
+            'dcgas.dcgas-2025-arist-deinterpret-transl-ar1',
+            'dcgas.dcgas-2025-arist-poetica-transl-ar1',
+            'dcgas.dcgas-2025-gal-decris-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-transl-ar1',
+            'dcgas.dcgas-2025-gal-desimplmedtempetfac-orig-gr1',
+            'dcgas.dcgas-2025-gal-detemp-orig-gr1',
+          };
+          expect(
+            revision,
+            additions.contains(work.id)
+                ? '28097b188caa1bbda270974d8320280b7fda93f0'
+                : revision == '7780b56659e0eac7a17d02d2bcab84089e188b96'
+                ? revision
+                : 'c6459f543b665bd194b032e5097f57e5444a57a6',
+            reason: work.id,
+          );
+          expect(work.language, anyOf('grc', 'ar'));
+          expect(path, endsWith('/${work.language}-tei.xml'));
+          final isTierA = work.id == 'dcgas.dcgas-2025-gal-inhippaphor-transl-ar1';
+          expect(entry.info().licence.corpusTier, isTierA ? CorpusTier.a : CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isTierA);
         }
         if (name == 'arabic-vocalized' &&
             (path.startsWith('authors/al-tusi/works/') ||
@@ -478,9 +844,13 @@ void main() {
     final pack = Pack.open(r.pack.build());
     expect(pack.passageText(0), 'ΕΥΘ. τί νεώτερον;\nΣΩ. οὔτοι γε.\nΕΥΘ. τί φῄς;');
     expect(
-      {for (final a in pack.annotations) a.data['n'] ?? a.type: pack.token(a.start)['text']},
+      {
+        for (final a in pack.annotations)
+          if (a.type != teiStructureType) a.data['n'] ?? a.type: pack.token(a.start)['text'],
+      },
       {'2a': 'ΕΥΘ', 'note': 'γε', '2b': 'φῄς'},
     );
+    expect(StructureIndex.of(pack).byTag('said').map((s) => s.attributes['who']), ['#a', '#b']);
   });
 
   test('a table of contents does not take the numbers of the text', () {
@@ -642,7 +1012,15 @@ void main() {
 
   test('the library of Sefaria has works of one file or of many', () async {
     final law = await worksOf(named('hebrew-law'));
-    expect(law, hasLength(184));
+    expect(law, hasLength(180));
+    // Keep editions pending rights review out of the reader and commentary list.
+    const held = {
+      'hebrew-law.ben-ish-hai-laws',
+      'hebrew-law.biur-halacha',
+      'hebrew-law.mateh-efrayim',
+      'hebrew-law.shev-shmateta',
+    };
+    expect(law.map((work) => work.id).where(held.contains), isEmpty);
     final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
     final one = await named('hebrew-law').entry(tur).build((uri, {range}) async {
       expect(uri.path, contains('/Tur/Hebrew/Orach%20Chaim'));
@@ -658,12 +1036,12 @@ void main() {
     expect(refs.take(2), ['Berakhot.1.1.1', 'Shabbat.1.1.1']);
 
     final mishnah = catalogue.singleWhere((e) => e.info().id == 'mishnah').info();
-    final comments = commentariesOn(mishnah);
+    final comments = await commentariesFor(mishnah);
     expect(comments, hasLength(18));
     final avot = comments.singleWhere((e) => e.info().id == 'mishnah-commentaries.gra-on-avot');
     final gra = await avot.build((uri, {range}) async => utf8.encode('{"text":[[["משה","קבל"]]]}'));
     final pack = Pack.open(gra.pack.build());
-    final jerusalem = commentariesOn(
+    final jerusalem = await commentariesFor(
       [
         for (final w in await worksOf(named('sefaria')))
           if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
@@ -827,7 +1205,7 @@ void main() {
     var beside = 0;
     late List<CatalogueEntry> onWomen;
     for (final w in await worksOf(named('mishneh-torah'))) {
-      final comments = commentariesOn(named('mishneh-torah').entry(w).info());
+      final comments = await commentariesFor(named('mishneh-torah').entry(w).info());
       beside += comments.length;
       if (w.id == 'mishneh-torah.nashim') onWomen = comments;
     }
@@ -867,14 +1245,14 @@ void main() {
     expect(
       [
         for (final part in ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mishpat'])
-          commentariesOn(
+          (await commentariesFor(
             [
               for (final w in await worksOf(named('sefaria-classics')))
                 if (w.id == 'sefaria-classics.$part') named('sefaria-classics').entry(w).info(),
             ].single,
-          ).length,
+          )).length,
       ],
-      [16, 14, 8, 16],
+      [15, 14, 8, 16],
     );
     // Those that are placed by the text beside them stand beside it, and no others.
     final parts = [
@@ -892,7 +1270,6 @@ void main() {
         for (final w in law)
           if (RegExp(r'^=.*\|[^=|]+=Halakhah/(?:Shulchan%20Arukh|Tur)/').hasMatch(w.place) ||
               // These have the numbers of the sections themselves.
-              w.id == 'hebrew-law.biur-halacha' ||
               RegExp(
                 r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-choshen-mishpat$',
               ).hasMatch(w.id) ||
@@ -1103,6 +1480,7 @@ void main() {
         expect(work.place, matches(r'^=Talmud/Bavli/.*/Hebrew/.*\.json$'));
       }
       PackInfo tractate(String name) => talmud.firstWhere((t) => t.id == 'sefaria.bavli.$name');
+      await commentariesFor(tractate('bava-batra'));
       List<String> on(String name) => [
         for (final e in commentariesOn(tractate(name))) e.info().id.split('.').skip(1).join('.'),
       ];
@@ -1705,8 +2083,55 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(215));
-      expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
+      expect(scta, hasLength(210 + 9));
+      final additions = scta.where((work) => work.id.startsWith('scta.research-'));
+      expect(additions, hasLength(9));
+      for (final work in additions) {
+        final [path, revision, digest] = work.place.split('|');
+        expect(path, endsWith('/scta-research-reading/${work.language}-tei.xml'));
+        expect(revision, '63167d63524d9b3913e9d940604723d6752b368c');
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(named('scta').entry(work).info().licence.storeSafe, isFalse);
+      }
+      final ids = scta.map((w) => w.id).toSet();
+      expect(ids, hasLength(scta.length));
+      for (final held in const [
+        'scta.wodehamlectura',
+        'scta.qda',
+        'scta.anconacommentary',
+        'scta.turrettinusinstitutio',
+        'scta.gilesromaquodlibeta',
+        'scta.mirecourtcommentary',
+        'scta.picoapologia',
+        'scta.melanderdeanima',
+      ]) {
+        expect(ids, isNot(contains(held)));
+      }
+      for (final pair in const {
+        'scta.gd13aa': '1/3',
+        'scta.hispanusdeanima': '45/215',
+        'scta.rothwellcommentary': '49/99',
+      }.entries) {
+        expect(
+          scta.singleWhere((w) => w.id == pair.key).edition,
+          contains('(${pair.value} components,'),
+        );
+      }
+      expect(scta.any((w) => w.id == 'scta.dinkelsbuhllectura'), isFalse);
+      final partial = scta.singleWhere((w) => w.id == 'scta.hiltalingencommentary');
+      expect(partial.edition, contains('27/35'));
+      expect(partial.place, startsWith('authors/'));
+      final alias = bonaventure.singleWhere((w) => w.id == 'bonaventure.sentences-scta');
+      final witness = scta.singleWhere((w) => w.id == 'scta.bonaventurecommentary');
+      expect(alias.place, witness.place);
+      await expectLater(
+        named('bonaventure').entry(alias).build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          return utf8.encode('Different TEI');
+        }),
+        throwsFormatException,
+      );
+      expect(ids, isNot(contains('scta.summahalensis')));
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
         named('bonaventure').entry(bonaventure.first).info().licence.id,
@@ -1785,9 +2210,9 @@ void main() {
     expect(bresil.title, 'Le langaige du Bresil');
     expect(bresil.place, 'wikisource-fr/langaige-du-bresil.xml');
   });
-  test('Early modern collection holds its fourteen Project Gutenberg works', () async {
+  test('Early modern collection holds 4553 works across Project Gutenberg and EEBO-TCP', () async {
     final works = await worksOf(named('early-modern-thought'));
-    expect(works, hasLength(14));
+    expect(works, hasLength(4553));
     expect(
       works.map((w) => w.id),
       containsAll([
@@ -1805,14 +2230,40 @@ void main() {
         'early-modern-thought.pg24526',
         'early-modern-thought.pg1911',
         'early-modern-thought.pg274',
+        'early-modern-thought.eebo-a62548',
+        'early-modern-thought.eebo-b01212',
+        'early-modern-thought.eebo-a37083',
+        'early-modern-thought.eebo-a17698',
+        'early-modern-thought.eebo-a20958',
+        'early-modern-thought.eebo-a20950',
+        'early-modern-thought.eebo-a20943',
+        'early-modern-thought.eebo-a57095',
+        'early-modern-thought.eebo-a36867',
+        'early-modern-thought.eebo-a36878',
+        'early-modern-thought.eebo-b21445',
+        'early-modern-thought.eebo-a36877',
+        'early-modern-thought.eebo-a47576',
+        'early-modern-thought.eebo-a40293',
+        'early-modern-thought.eebo-b23173',
+        'early-modern-thought.eebo-a40215',
+        'early-modern-thought.eebo-a40324',
+        'early-modern-thought.eebo-b23126',
+        'early-modern-thought.eebo-a40236',
+        'early-modern-thought.eebo-a40146',
       ]),
     );
-    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final pg = works.where((w) => w.id.startsWith('early-modern-thought.pg'));
+    expect(pg, hasLength(35));
+    expect(pg.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final eebo = works.where((w) => w.id.startsWith('early-modern-thought.eebo-'));
+    expect(eebo, hasLength(4518));
+    expect(eebo.every((w) => w.licence == 'CC0-1.0'), isTrue);
     expect(
       named('early-modern-thought').entry(works.first).info().licence.id,
       'LicenseRef-Public-Domain',
     );
   });
+
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
       for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
@@ -1888,19 +2339,41 @@ void main() {
   test('SCTA verified reading texts preserve grants and pinned URLs', () async {
     final collection = named('scta');
     final works = await worksOf(collection);
+    const storeIds = {
+      'scta.ans3av',
+      'scta.augustinedecivitatedei',
+      'scta.augustinedetrinitate',
+      'scta.ctd99a',
+      'scta.dionysiusangelica',
+      'scta.dionysiusecclesiastica',
+      'scta.faw3vv',
+      'scta.gd13aa',
+      'scta.gratiandecretum',
+      'scta.hispanusangelica',
+      'scta.hispanusecclesiastica',
+      'scta.liberextra',
+      'scta.lombardsententia-by',
+      'scta.lombardsententia-pd',
+      'scta.olivicommentary-pd',
+      'scta.vargasdeanima',
+    };
+    expect(works.map((w) => w.id), containsAll(storeIds));
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.openCorpus, isTrue);
-      expect(entry.info().licence.storeSafe, isFalse);
-      if (!work.place.startsWith('authors/')) {
-        expect(work.id, isNot(anyOf('scta.plaoulcommentary', 'scta.plaoulreportatio')));
-        continue;
-      }
+      final permissive = storeIds.contains(work.id);
+      expect(entry.info().licence.storeSafe, permissive);
+      expect(work.place, startsWith('authors/'));
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
-      expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
+      expect(
+        entry.info().licence.id,
+        permissive
+            ? anyOf('LicenseRef-Public-Domain', 'CC-BY-4.0')
+            : anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'),
+      );
       await expectLater(
         entry.build((uri, {range}) async {
           expect(uri.host, 'huggingface.co');
@@ -2088,7 +2561,7 @@ void main() {
     if (!generated_index.hasLtaExpansion) return;
     final collection = available.single;
     final works = await worksOf(collection);
-    expect(works, hasLength(49));
+    expect(works, hasLength(142));
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.id, 'CC-BY-NC-4.0');
@@ -2125,11 +2598,24 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 13 : 49));
+      final textorCount = works
+          .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
+          .length;
+      expect(textorCount, store ? 0 : 144);
+      final digilibCount = works
+          .where((w) => w.id.startsWith('medieval-tei-research.digiliblt-'))
+          .length;
+      expect(digilibCount, store ? 0 : 349);
+      expect(works, hasLength(store ? 13 : 193 + digilibCount));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
+        final textor = work.id.startsWith('medieval-tei-research.textor-');
+        final digilib = work.id.startsWith('medieval-tei-research.digiliblt-');
+        if (textor || digilib) {
+          expect(work.place, contains('|'));
+        }
         if (work.place.contains('|')) {
           final [path, revision, digest] = work.place.split('|');
           if (work.id.startsWith('medieval-tei.leipzig-')) {
@@ -2137,8 +2623,199 @@ void main() {
           }
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
-          expect(path, endsWith('-tei.xml'));
-          if (work.id.startsWith('medieval-tei-research.lta-')) {
+          expect(path, endsWith(textor || digilib ? '-tei.xml.gz' : '-tei.xml'));
+          if (textor) {
+            expect(
+              revision,
+              const {
+                    'medieval-tei-research.textor-anonymus-de-philosophia-et-de-partibus-eius',
+                    'medieval-tei-research.textor-anthimus-ad-theodoricum-regem-francorum-epi',
+                    'medieval-tei-research.textor-bartholomaeus-de-neocastro-historia-sicula',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-differentiis-topicis',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-sophisticis-elenchis-liber-aris',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-syllogismo-categorico',
+                    'medieval-tei-research.textor-boethius-anicius-manli-in-categorias-aristotelis-commenta',
+                    'medieval-tei-research.textor-boethius-anicius-manli-introductio-ad-syllogismos-cathego',
+                    'medieval-tei-research.textor-boethius-anicius-manli-peri-hermeneias-liber-aristotelis',
+                    'medieval-tei-research.textor-boethius-de-hypotheticis-syllogismis',
+                    'medieval-tei-research.textor-boethius-porphyrii-isagoge-e-graeco-uersa',
+                    'medieval-tei-research.textor-calcidius-timaeus-a-calcidio-translatus-comm',
+                    'medieval-tei-research.textor-cassiodorus-anecdoton-holderi-quod-dicitur-sci',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
+                    'medieval-tei-research.textor-gesta-romanorum-oesterley',
+                    'medieval-tei-research.textor-guarino-veronese-epistolario',
+                    'medieval-tei-research.textor-hippocrates-latinus-aphorismi',
+                    'medieval-tei-research.textor-iohannes-antonius-campanus-de-vita-et-gestis-braccii',
+                    'medieval-tei-research.textor-johannes-bassianus-libellus-de-ordine-iudiciorum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
+                    'medieval-tei-research.textor-marius-victorinus-de-definitionibus',
+                    'medieval-tei-research.textor-matthaeus-de-griffonibus-memoriale-historicum',
+                    'medieval-tei-research.textor-niccolo-da-calvi-vita-innocentii-iv',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-ps-augustinus-paraphrasis-themistiana',
+                    'medieval-tei-research.textor-quaestiones-dominorum-bononiensium',
+                    'medieval-tei-research.textor-questiones-in-schola-bulgari',
+                    'medieval-tei-research.textor-reuchlin-epistolae',
+                    'medieval-tei-research.textor-robertus-ursus-de-obsidione-tiphernatum',
+                    'medieval-tei-research.textor-versus-de-verona',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
+                    'medieval-tei-research.textor-walter-map-de-nugis-curialium',
+                  }.contains(work.id)
+                  ? '5afcad242b111270e3e2e35490fd12c4bbb246cd'
+                  : const {
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
+                      'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
+                      'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
+                      'medieval-tei-research.textor-adamo-di-brema-gesta-hammaburgensis',
+                      'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                      'medieval-tei-research.textor-anselmus-de-orto-iuris-civilis-instrumentum',
+                      'medieval-tei-research.textor-authenticarum-collectio-antiqua',
+                      'medieval-tei-research.textor-autperto-vita-paldonis-tatonis-tasonis',
+                      'medieval-tei-research.textor-catalogi-regum-langobardorum-et-italicorum',
+                      'medieval-tei-research.textor-chronicon-patriarcharum-gradensium',
+                      'medieval-tei-research.textor-enrico-di-livonia-chronicon-livoniae',
+                      'medieval-tei-research.textor-ex-miraculis-sancti-antonini-surrentini',
+                      'medieval-tei-research.textor-ex-vitis-sanctorum-sabini-et-pardi',
+                      'medieval-tei-research.textor-facio-de-viris-illustribus',
+                      'medieval-tei-research.textor-fundatio-monasterii-sancti-salvatoris-montis-amiati',
+                      'medieval-tei-research.textor-gesta-abbatum-fontanellensium',
+                      'medieval-tei-research.textor-gesta-episcoporum-neapolitanorum',
+                      'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
+                      'medieval-tei-research.textor-giovanni-porta-de-coronatione-karoli-iv',
+                      'medieval-tei-research.textor-giovanni-viktring-liber-certarum-historiarum',
+                      'medieval-tei-research.textor-historiae-langobardorum-fabulosae',
+                      'medieval-tei-research.textor-hugo-de-porta-ravennate-summula-de-pugna',
+                      'medieval-tei-research.textor-hugolinus-summa-super-usibus-feudorum',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-i-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-i-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-ii-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-ii-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iii',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iv-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iv-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-v-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-v-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-vi-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-vi-2',
+                      'medieval-tei-research.textor-irnerio-formularium-tabellionum',
+                      'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                      'medieval-tei-research.textor-liber-de-apparitione-sancti-michaelis',
+                      'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                      'medieval-tei-research.textor-pauli-historiae-langobardorum-continuationes',
+                      'medieval-tei-research.textor-pillio-da-medicina-libellus-de-preparatoriis-litium',
+                      'medieval-tei-research.textor-roffredus-beneventanus-summula-de-pugna',
+                      'medieval-tei-research.textor-summa-de-actionibus',
+                      'medieval-tei-research.textor-summa-notariae-aretina',
+                      'medieval-tei-research.textor-summa-notariae-bellunese',
+                      'medieval-tei-research.textor-translationes-beneventi-factae',
+                      'medieval-tei-research.textor-vaccella-argumenta-et-contraria-ad-lombardam',
+                      'medieval-tei-research.textor-vita-barbati-episcopi-beneventani',
+                    }.contains(work.id)
+                  ? 'ccb2b3bcd1be9980beeaa55f290e594f3383810c'
+                  : const {
+                      'medieval-tei-research.textor-einardo-vita-karoli-magni',
+                      'medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis',
+                    }.contains(work.id)
+                  ? '9772ace90617b4035abc137215760517485fa674'
+                  : const {
+                      'medieval-tei-research.textor-arnolfo-milano-liber-gestorum-recentium',
+                      'medieval-tei-research.textor-cosma-di-praga-chronica-boemorum',
+                      'medieval-tei-research.textor-eugippio-vita-severini',
+                      'medieval-tei-research.textor-gregorio-di-tours-libri-historiarum',
+                      'medieval-tei-research.textor-koelner-weltchronik',
+                      'medieval-tei-research.textor-ratperto-casus-sancti-galli',
+                      'medieval-tei-research.textor-ruotgero-vita-brunonis',
+                      'medieval-tei-research.textor-vita-sancti-heinrici-regis',
+                      'medieval-tei-research.textor-wipone-gesta-chuonradi',
+                    }.contains(work.id)
+                  ? '74c68449a87dbbed515f0a9394afa4a4224fdfea'
+                  : const {
+                      'medieval-tei-research.textor-annales-mettenses-priores',
+                      'medieval-tei-research.textor-annales-quedlinburgenses',
+                      'medieval-tei-research.textor-annales-xantenses-et-vedastini',
+                      'medieval-tei-research.textor-carmen-de-bello-saxonico',
+                      'medieval-tei-research.textor-ebendorfer-chronica-austriae',
+                      'medieval-tei-research.textor-ebendorfer-chronica-pontificum-romanorum',
+                      'medieval-tei-research.textor-enrico-taube-chronica',
+                      'medieval-tei-research.textor-giovanni-di-winterthur-chronica',
+                      'medieval-tei-research.textor-levold-northof-chronica-comitum-de-marka',
+                      'medieval-tei-research.textor-liutprando-cremona-opera',
+                      'medieval-tei-research.textor-lorenzo-amalfi-opera',
+                      'medieval-tei-research.textor-ottone-frisinga-gesta-friderici',
+                      'medieval-tei-research.textor-thietmar-merseburg-chronicon',
+                    }.contains(work.id)
+                  ? '404b428d970a667676d0bf4b6fe56fef23f729d7'
+                  : const {
+                      'medieval-tei-research.textor-alberto-de-bezanis-cronica',
+                      'medieval-tei-research.textor-annales-fuldenses',
+                      'medieval-tei-research.textor-annales-regni-francorum',
+                      'medieval-tei-research.textor-benzone-alba-ad-heinricum',
+                      'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-i-basso',
+                      'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-iv-piavento',
+                      'medieval-tei-research.textor-boncompagno-da-signa-liber-x-tabularum',
+                      'medieval-tei-research.textor-boncompagno-da-signa-notule-auree',
+                      'medieval-tei-research.textor-boncompagno-da-signa-palma',
+                      'medieval-tei-research.textor-boncompagno-da-signa-tractatus-virtutum-siena',
+                      'medieval-tei-research.textor-codagnello-annales-placentini',
+                      'medieval-tei-research.textor-cronache-bavaresi-del-xiv-secolo',
+                      'medieval-tei-research.textor-erchemperto-historia-langobardorum-beneventanorum',
+                      'medieval-tei-research.textor-grassis-oratio',
+                      'medieval-tei-research.textor-mattia-di-neuenburg-chronica',
+                      'medieval-tei-research.textor-ottone-frisinga-chronica',
+                      'medieval-tei-research.textor-ottone-san-biagio-chronica',
+                      'medieval-tei-research.textor-patrizi-de-gerendo-magistratu',
+                    }.contains(work.id)
+                  ? 'f8b561983712ce52f11e0f7c4c0444aaeae9e581'
+                  : work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
+                  ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'
+                  : 'b301fcce3887a985ce3d57c1ee50253cd07c84cd',
+            );
+            expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+            expect(
+              entry.info().licence.id,
+              const {
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
+                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
+                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
+                    'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
+                    'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
+                    'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
+                    'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
+                  }.contains(work.id)
+                  ? 'CC-BY-SA-4.0'
+                  : 'CC-BY-NC-SA-4.0',
+            );
+            expect(work.language, 'la');
+          } else if (digilib) {
+            expect(
+              entry.info().licence.id,
+              anyOf('LicenseRef-CC-BY-NC-SA-2.5-IT', 'LicenseRef-CC-BY-NC-SA-3.0-IT'),
+            );
+            expect(work.language, 'la');
+            expect(entry.info().licence.nonCommercial, isTrue);
+            expect(entry.info().licence.shareAlike, isTrue);
+          } else if (work.id.startsWith('medieval-tei-research.lta-')) {
             expect(entry.info().licence.id, 'CC-BY-NC-4.0');
             expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
           } else {
@@ -2163,6 +2840,62 @@ void main() {
       }
     }
   });
+  test('Textor verifies compressed bytes and separates original documents', () async {
+    final collection = named('medieval-tei-research');
+    final work = (await worksOf(
+      collection,
+    )).singleWhere((w) => w.id == 'medieval-tei-research.textor-dante-epistole');
+    final [path, revision, _] = work.place.split('|');
+    const xml =
+        '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+        '<TEI><text><body><div n="1"><p>Prima epistola.</p></div></body></text></TEI>'
+        '<TEI><text><body><div n="1"><p>Secunda epistola.</p></div></body></text></TEI>'
+        '</teiCorpus>';
+    final bytes = Uint8List.fromList(gzip.encode(utf8.encode(xml)));
+    final cells = work.row.split('\t');
+    cells[6] = '$path|$revision|${sha256.convert(bytes)}';
+    final entry = collection.entry(Work(cells.join('\t')));
+    final pack = Pack.open(
+      (await entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return bytes;
+      })).pack.build(),
+    );
+    expect(pack.info.revision, revision);
+    expect(pack.passageCount, 2);
+    expect(refsOf(pack).toSet(), hasLength(2));
+    // A different, well-formed gzip edition still fails the compressed hash.
+    await expectLater(
+      entry.build(
+        (uri, {range}) async =>
+            Uint8List.fromList(gzip.encode(utf8.encode(xml.replaceFirst('Prima', 'Alia')))),
+      ),
+      throwsFormatException,
+    );
+  });
+
+  test('Salamanca individual editions open as three store-safe Latin volumes', () async {
+    final collection = named('salamanca');
+    final works = await worksOf(collection);
+    const files = {
+      'salamanca.w0012': 'francisco-suarez/works/salamanca-w0012/salamanca/la-tei.xml',
+      'salamanca.w0027-v01': 'augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v01.xml',
+      'salamanca.w0027-v02': 'augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v02.xml',
+    };
+    for (final item in files.entries) {
+      final work = works.singleWhere((w) => w.id == item.key);
+      expect(work.language, 'la');
+      final entry = collection.entry(work);
+      expect(entry.info().licence.storeSafe, isTrue);
+      final source = Files({
+        'f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc/authors/${item.value}':
+            '<TEI><text><body><p>De legibus.</p></body></text></TEI>',
+      });
+      final built = await entry.build(source.call);
+      expect(Pack.open(built.pack.build()).passageText(0), 'De legibus.');
+    }
+  });
+
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {
       final collection = named(id);
@@ -2432,7 +3165,8 @@ void main() {
     expect(tosefta.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
     expect(named('tosefta').entry(tosefta.first).info().licence.storeSafe, isTrue);
     final classics = await worksOf(named('sefaria-classics'));
-    expect(classics, hasLength(10));
+    expect(classics, hasLength(9));
+    expect(classics.map((w) => w.id), isNot(contains('sefaria-classics.eight-chapters')));
     expect(classics.every((w) => w.language == 'he'), isTrue);
     expect(classics.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     expect(named('sefaria-classics').entry(classics.first).info().licence.storeSafe, isTrue);

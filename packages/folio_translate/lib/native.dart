@@ -452,16 +452,16 @@ class NativeMatcher implements Closeable {
   /// After how long without work the model leaves the memory.
   final Duration idle;
 
-  late final _worker = _NativeWorker(_work, (library, model, threads, idle, matching));
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
   @override
   Future<void> close() => _worker.close();
 
   /// See [WordMatcher.judge].
-  Stream<Float32List> judge(List<SentencePair> pairs) async* {
+  Stream<Float32List> judge(List<SentencePair> pairs, {WordMatching? matching}) async* {
     for (final pair in pairs) {
-      final answer = await _worker.call(pair);
+      final answer = await _worker.call((pair, matching ?? this.matching));
       if (answer is! Float32List) throw FormatException('${(answer as List).first}');
       yield answer;
     }
@@ -469,8 +469,7 @@ class NativeMatcher implements Closeable {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, threads, idle, matching) =
-        config as (String, String, int, Duration, WordMatching);
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -548,16 +547,16 @@ class NativeMatcher implements Closeable {
       );
     });
 
-    await _serve<SentencePair>(
+    await _serve<(SentencePair, WordMatching)>(
       handshake,
       idle,
       model: model,
       open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
       close: closeSession,
-      answer: (session, pair) => WordMatcher.compareWords(
-        read(session, pair.source),
-        read(session, pair.target),
-        matching: matching,
+      answer: (session, request) => WordMatcher.compareWords(
+        read(session, request.$1.source),
+        read(session, request.$1.target),
+        matching: request.$2,
       ),
     );
   }
@@ -773,6 +772,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       if (needLayout && !has('crispembed_layout', ['init', 'detect', 'free'])) return false;
       final prefix = switch (recognizer) {
         HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr',
+        HtrRecognizerKind.greekCompact => 'greek_compact_ocr',
         HtrRecognizerKind.trocr => 'math_ocr',
         HtrRecognizerKind.eynollah => 'eynollah_ocr',
         HtrRecognizerKind.qwen35 ||
@@ -785,6 +785,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       return has(prefix, ['init', 'free']) &&
           has(prefix, switch (recognizer) {
             HtrRecognizerKind.auto ||
+            HtrRecognizerKind.greekCompact ||
             HtrRecognizerKind.ppocrv6 => ['recognize_raw_with_confidence'],
             HtrRecognizerKind.tesseract => ['recognize', 'mean_confidence'],
             HtrRecognizerKind.eynollah => ['set_page', 'line', 'baseline_path', 'last_error'],
@@ -1019,14 +1020,16 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
     try {
       switch (resolvedKind) {
-        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6:
+        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 || HtrRecognizerKind.greekCompact:
+          final compact = resolvedKind == HtrRecognizerKind.greekCompact;
+          final prefix = compact ? 'greek_compact_ocr' : 'ppocrv6_ocr';
           recInit = code
               .lookupFunction<
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
-              >('ppocrv6_ocr_init');
+              >('${prefix}_init');
           recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-            'ppocrv6_ocr_free',
+            '${prefix}_free',
           );
           final recRaw = code
               .lookupFunction<
@@ -1048,11 +1051,14 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                   Pointer<Int>,
                   Pointer<Float>,
                 )
-              >('ppocrv6_ocr_recognize_raw_with_confidence');
+              >('${prefix}_recognize_raw_with_confidence');
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
             final outLen = arena<Int>()..value = 0;
             final meanConf = arena<Float>()..value = -1.0;
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
+            if (compact && txtPtr == nullptr) {
+              throw StateError('Greek Compact could not read this line ($cw × $ch).');
+            }
             final text = txtPtr == nullptr
                 ? ''
                 : utf8.decode(

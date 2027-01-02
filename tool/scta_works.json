@@ -1,6 +1,6 @@
 {
   "source": "https://reader.lombardpress.org/",
-  "checked": "2026-12-24",
+  "checked": "2026-12-31",
   "note": "Snapshot of works the LombardPress Reader lists with download=true. Works with download=false (127) are omitted. Sizes are rough estimates of the SCTA API XML download.",
   "reader_works_total": 341,
   "reader_download_true": 214,
@@ -60,8 +60,7 @@
       "title": "Summa Halensis",
       "author": "Alexander of Hales",
       "language": "la",
-      "kilobytes": 20349,
-      "excluded_reason": "Legacy XML notice is CC BY-NC-ND 3.0, conflicting with the corpus CC BY-NC-SA 4.0; held back until settled."
+      "kilobytes": 31149
     },
     {
       "id": "at8va9",
@@ -348,7 +347,7 @@
       "title": "De unico vocationis modo",
       "author": "Bartolomé de las Casas",
       "language": "la",
-      "kilobytes": 1
+      "kilobytes": 2
     },
     {
       "id": "la30px",
@@ -544,7 +543,7 @@
       "title": "Institutio theologiae elencticiae",
       "author": "Franciscus Turrettinus",
       "language": "la",
-      "kilobytes": 225
+      "kilobytes": 173
     },
     {
       "id": "ccc7yd",
@@ -1377,7 +1376,7 @@
       "title": "Introductio ad logicam vulgo dialecticam",
       "author": "Stefan Yavorskyi",
       "language": "la",
-      "kilobytes": 1
+      "kilobytes": 25
     },
     {
       "id": "y789tt",

@@ -10,6 +10,8 @@ import 'match_texts.dart';
 import 'numbering.dart';
 import 'marks_layer.dart';
 import 'pack.dart';
+import 'standoff_alignment.dart';
+import 'speakers.dart';
 
 /// A stretch of tokens; [to] is exclusive.
 typedef Stretch = ({int from, int to});
@@ -44,6 +46,10 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
         for (final span in map.spans(pack.start(passage), pack.end(passage)))
           AlignedLine((from: span.from, to: span.to), map.beside(other, span.from, span.to)),
       ];
+    }
+    if (StandoffAlignment.of(pack, other)?.alignedLinesFor(pack, passage, other)
+        case final lines?) {
+      return lines;
     }
     if (FacingColumns.of(pack, other) case final facing?) {
       final from = pack.start(passage), to = pack.end(passage), there = facing.beside(from, to);
@@ -102,24 +108,60 @@ final _divided = Expando<({Pack pack, int first, Map<int, List<AlignedLine>> lin
 /// most of it gets the translation.
 Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<AlignedLine> lines) {
   final out = {for (final p in passages) p: <AlignedLine>[]};
+  var sorted = true;
+  for (var k = 1; k < passages.length; k++) {
+    if (pack.start(passages[k]) < pack.start(passages[k - 1])) {
+      sorted = false;
+      break;
+    }
+  }
   var last = passages.first;
+  var pi = 0;
+  var prevFrom = -1;
   for (final line in lines) {
     final source = line.source;
     if (source == null) {
       out[last]!.add(line);
       continue;
     }
-    final pieces = [
-      for (final p in passages)
-        if (math.max(source.from, pack.start(p)) < math.min(source.to, pack.end(p)))
-          (
-            p: p,
-            s: (from: math.max(source.from, pack.start(p)), to: math.min(source.to, pack.end(p))),
-          ),
-    ];
-    final most = pieces.reduce((a, b) => _letters(pack, b.s) > _letters(pack, a.s) ? b : a);
-    for (final piece in pieces) {
-      out[piece.p]!.add(AlignedLine(piece.s, piece == most ? line.other : const []));
+    if (sorted && source.from < prevFrom) sorted = false;
+    prevFrom = source.from;
+    final pieces = <({int p, Stretch s})>[];
+    if (sorted) {
+      while (pi < passages.length && pack.end(passages[pi]) <= source.from) {
+        pi++;
+      }
+      for (var pj = pi; pj < passages.length && pack.start(passages[pj]) < source.to; pj++) {
+        final p = passages[pj];
+        final from = math.max(source.from, pack.start(p));
+        final to = math.min(source.to, pack.end(p));
+        if (from < to) pieces.add((p: p, s: (from: from, to: to)));
+      }
+    } else {
+      for (final p in passages) {
+        final from = math.max(source.from, pack.start(p));
+        final to = math.min(source.to, pack.end(p));
+        if (from < to) pieces.add((p: p, s: (from: from, to: to)));
+      }
+    }
+    if (pieces.length == 1) {
+      final piece = pieces.first;
+      out[piece.p]!.add(AlignedLine(piece.s, line.other));
+      last = piece.p;
+      continue;
+    }
+    var mostIdx = 0;
+    var bestLetters = _letters(pack, pieces.first.s);
+    for (var k = 1; k < pieces.length; k++) {
+      final letters = _letters(pack, pieces[k].s);
+      if (letters > bestLetters) {
+        bestLetters = letters;
+        mostIdx = k;
+      }
+    }
+    for (var k = 0; k < pieces.length; k++) {
+      final piece = pieces[k];
+      out[piece.p]!.add(AlignedLine(piece.s, k == mostIdx ? line.other : const []));
     }
     last = pieces.last.p;
   }
@@ -132,6 +174,7 @@ List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
       pack,
       other,
     )?.beside(other, pack.start(passage), pack.end(passage)) ??
+    StandoffAlignment.of(pack, other)?.partBesideFor(pack, passage, other) ??
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
     (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
@@ -149,6 +192,10 @@ List<int> beginningBeside(Pack pack, int passage, Pack other) {
       for (final s in map.beside(other, pack.start(passage), pack.end(passage)))
         if (other.start(other.passageOf(s.from)) == s.from) other.passageOf(s.from),
     ];
+  }
+  if (StandoffAlignment.of(pack, other)?.beginningBesideFor(pack, passage, other)
+      case final passages?) {
+    return passages;
   }
   if (FacingColumns.of(pack, other) case final facing?) {
     return [
@@ -199,16 +246,40 @@ List<AlignedLine> _align(
   final verse =
       mine.any((s) => _verse(pack, s)) &&
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
-  final a = mine.length == 1
-      ? _sentences(pack, mine.first, verse: verse)
-      : [for (final s in mine) ..._sentences(pack, s, verse: verse)];
+  // Speaker changes survive even when the translation omits line breaks.
+  // Use matching turns as anchors only when both sides agree on their count.
+  final dialogue = pack.hasLayer(speakerLayer) || other?.hasLayer(speakerLayer) == true;
+  List<Stretch> split(Pack book, List<Stretch> ranges, {bool turnsOnly = false}) => [
+    for (final range in ranges)
+      ..._sentences(
+        book,
+        range,
+        verse: verse,
+        dialogue: dialogue || turnsOnly,
+        turnsOnly: turnsOnly,
+      ),
+  ];
+  if (other != null &&
+      mine.length == 1 &&
+      whole.length == 1 &&
+      !linked(pack, other) &&
+      (dialogue ||
+          !verse && _startsWithLabel(pack, mine.single) && _startsWithLabel(other, whole.single))) {
+    final left = split(pack, mine, turnsOnly: true), right = split(other, whole, turnsOnly: true);
+    if (left.length > 1 &&
+        left.length == right.length &&
+        (dialogue || _matchingTurns(pack, left, other, right))) {
+      return [
+        for (final (i, turn) in left.indexed) AlignedLine(turn, [right[i]]),
+      ];
+    }
+  }
+  final a = split(pack, mine);
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
   if (a.length == 1) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
-  final b = whole.length == 1
-      ? _sentences(other, whole.first, verse: verse)
-      : [for (final s in whole) ..._sentences(other, s, verse: verse)];
+  final b = split(other, whole);
   if (b.length == 1 || a.length * b.length > 400000) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
@@ -217,7 +288,7 @@ List<AlignedLine> _align(
   // much that says. Use a compact flat grid for typical verses to avoid map
   // allocations and hash lookups.
   final cells = a.length * b.length;
-  final Float64List? dense = cells <= 256 ? Float64List(cells) : null;
+  final Float64List? dense = cells <= 4096 ? Float64List(cells) : null;
   final Map<int, double>? sparse = dense == null ? <int, double>{} : null;
   var anyShared = false;
   void share(int i, int j, double much) {
@@ -292,7 +363,7 @@ _Begins _beginning(Pack pack, Stretch s) {
   }
   final here = alongside(pack, passage, other);
   if (here.isEmpty) return const (before: [], after: []);
-  bool missing(int q) => alongside(other, q, pack).isEmpty;
+  bool missing(int q) => !hasAlongside(other, q, pack);
   bool near(int q, int to) => _sameSection(other.refs[q], other.refs[to]);
   var first = here.first, last = first;
   for (var i = 1; i < here.length; i++) {
@@ -415,6 +486,8 @@ bool _hasStop(String s) {
     switch (s.codeUnitAt(i)) {
       case 0x2E || // .
           0x3B || // ;
+          0x037E || // Greek question mark
+          0x0387 || // Greek ano teleia
           0x3A || // :
           0x21 || // !
           0x3F || // ?
@@ -440,18 +513,66 @@ bool _verse(Pack pack, Stretch s) {
   return false;
 }
 
-List<Stretch> _sentences(Pack pack, Stretch s, {required bool verse}) {
+// Short speech labels in editions without speaker metadata. Restrict this
+// heuristic to dialogue pairs, and require a boundary and a following speech.
+final _siglum = RegExp(r'^\p{Lu}\p{L}{1,5}$', unicode: true);
+final _capital = RegExp(r'^\p{Lu}', unicode: true);
+
+bool _startsWithLabel(Pack pack, Stretch s) =>
+    s.to - s.from >= 2 &&
+    _isPointSpace(pack.layer('after')!.value(s.from)) &&
+    _siglum.hasMatch(pack.layer('text')!.value(s.from));
+
+/// Without encoded speakers, require a repeated speaker and the same sequence
+/// of distinct labels on both sides, even across scripts (e.g. A B A).
+bool _matchingTurns(Pack a, List<Stretch> left, Pack b, List<Stretch> right) {
+  if (left.length < 3) return false;
+  final source = <String, int>{}, target = <String, int>{};
+  for (var i = 0; i < left.length; i++) {
+    if (!_startsWithLabel(a, left[i]) || !_startsWithLabel(b, right[i])) return false;
+    final x = a.layer('text')!.value(left[i].from);
+    final y = b.layer('text')!.value(right[i].from);
+    if ((source[x] ??= i) != (target[y] ??= i)) return false;
+  }
+  return source.length > 1 && source.length < left.length;
+}
+
+List<Stretch> _sentences(
+  Pack pack,
+  Stretch s, {
+  required bool verse,
+  required bool dialogue,
+  required bool turnsOnly,
+}) {
   final text = pack.layer('text')!, after = pack.layer('after')!, out = <Stretch>[];
+  final speakers = pack.layer(speakerLayer);
+  bool sign(int i) {
+    if (i + 1 >= s.to || !_isPointSpace(after.value(i)) || !_siglum.hasMatch(text.value(i))) {
+      return false;
+    }
+    if (i == s.from || _hasBreak(after.value(i - 1))) return true;
+    final before = after.value(i - 1);
+    return (_hasStop(before) || before.contains(',')) && _capital.hasMatch(text.value(i + 1));
+  }
+
   var from = s.from;
   for (var t = s.from; t + 1 < s.to; t++) {
     final gap = after.value(t);
-    // After one or two words, a stop is more often an abbreviation or a number.
-    final ends =
-        t - from >= 2 &&
-        _hasStop(gap) &&
-        _hasSpace(gap) &&
-        !_abbreviated(text.value(t), gap, pack.info.language);
-    if (!ends && !(verse && _hasBreak(gap))) continue;
+    final turn =
+        dialogue &&
+        (speakers != null
+            ? speakers.value(t) != speakers.value(t + 1) && speakers.value(t + 1).isNotEmpty
+            : sign(t + 1));
+    if (!turn) {
+      if (turnsOnly || (dialogue && sign(t))) continue;
+      // A question can be a single word in a rapid exchange.
+      final ends =
+          (t - from >= 2 || dialogue && (gap.contains('?') || gap.contains(';'))) &&
+          _hasStop(gap) &&
+          _hasSpace(gap) &&
+          !_abbreviated(text.value(t), gap, pack.info.language);
+      if (!ends && !(verse && _hasBreak(gap))) continue;
+    }
     out.add((from: from, to: t + 1));
     from = t + 1;
   }
@@ -659,7 +780,8 @@ List<({int a, int b, int c, int d})> _match(
   final choice = Int32List((n + 1) * width);
   for (var i = 0; i <= n; i++) {
     for (var j = i == 0 ? 1 : 0; j <= m; j++) {
-      for (final (k, (up, back, cost)) in kinds.indexed) {
+      for (var k = 0; k < kinds.length; k++) {
+        final (up, back, cost) = kinds[k];
         if (up > i || back > j) continue;
         var value = best[(i - up) * width + j - back] - cost;
         if (up == 0) {

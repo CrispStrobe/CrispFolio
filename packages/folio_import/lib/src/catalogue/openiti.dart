@@ -1,5 +1,9 @@
 part of '../catalogue.dart';
 
+const _eiwOpenItiMirror =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5/';
+
 // Optional Tier B downloads only. No corpus bytes or prebuilt packs in the app.
 CatalogueEntry _openItiReading({
   required String id,
@@ -10,9 +14,21 @@ CatalogueEntry _openItiReading({
   required String file,
   required String digest,
   required int size,
+  String? mirror,
+  String? mirrorRevision,
+  String? editionLabel,
+  String? sourceReview,
+  String? sourceCredit,
 }) {
   final [writer, work, _, ...] = file.split('.');
   final path = 'OpenITI/$repo/$revision/data/$writer/$writer.$work/$file';
+  final download = mirror == null
+      ? raw(path)
+      : Uri.parse(
+          mirrorRevision == null
+              ? '$_eiwOpenItiMirror$mirror'
+              : 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$mirrorRevision/$mirror',
+        );
   return CatalogueEntry(
     size / 1000000,
     () => PackInfo(
@@ -20,13 +36,18 @@ CatalogueEntry _openItiReading({
       title: title,
       author: author,
       language: 'ar',
-      edition: 'OpenITI · $file',
+      edition: editionLabel ?? 'OpenITI · $file',
+      revision: revision,
+      notes: [?sourceReview],
       licence: Licence.parse('CC-BY-NC-SA-4.0'),
-      attribution: 'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
+      attribution: [
+        'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
+        ?sourceCredit,
+      ].join(' · '),
       source: 'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',
     ),
     (info, fetch) async {
-      final bytes = await fetch.bytes(raw(path));
+      final bytes = await fetch.bytes(download);
       if (bytes.length != size || sha256.convert(bytes).toString() != digest) {
         throw FormatException('The text differs from the verified copy of ${info.title}');
       }
@@ -35,7 +56,229 @@ CatalogueEntry _openItiReading({
   );
 }
 
+const _reviewedOpenItiRelease = 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c';
+const _graecoArabicCredit =
+    'A Digital Corpus for Graeco-Arabic Studies · https://www.graeco-arabic-studies.org/';
+
 final _openItiReadings = [
+  ..._eiwReviewedOpenItiReadings,
+  if (!storeBuild) ...[
+    _openItiReading(
+      id: 'poetics-matta-margoliouth',
+      author: 'Aristotle, trans. Abū Bišr Mattā ibn Yūnus',
+      title: 'كتاب الشعر · Poetics (Arabic, 1887)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0328AbuBishrIbnYunus.KitabAristutalisFiShicr.GRAR000015-ara1',
+      digest: '3aa152224cde4c161dfc2ca5e5917b9691b8c7424c70f98097c9466ad9d1825b',
+      size: 106860,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Abū Bišr Mattā’s translation from Syriac, ed. D. S. Margoliouth, 1887, pp. 1–76.',
+    ),
+    _openItiReading(
+      id: 'shifa-shir-margoliouth',
+      author: 'Ibn Sīnā',
+      title: 'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0428IbnSina.ShifaShicr.GRAR000034-ara1.mARkdown',
+      digest: 'a3176e244636bee5c2b98835d00b701c2d87b225cbe8236bc097919b4683b782',
+      size: 90801,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview: 'The poetics section of al-Šifāʾ, ed. D. S. Margoliouth, 1887, pp. 80–112.',
+    ),
+    _openItiReading(
+      id: 'hippocrates-prognostic-klamroth',
+      author: 'Hippocrates, attributed Arabic translator Ḥunayn ibn Isḥāq',
+      title: 'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0259HunaynIbnIshaq.TaqdimatMacrifaLiAbuqrat.GRAR000053-ara1',
+      digest: '36d6de14a2e4e455c055ab368b162a87b3c8242ea25fd7573383e53989a9feb1',
+      size: 52304,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Arabic excerpts preserved by al-Yaʿqūbī, ed. Martin Klamroth, ZDMG 40 (1886), pp. 189–233.',
+    ),
+    _openItiReading(
+      id: 'hippocrates-oath-mueller',
+      author: 'Hippocrates, attributed Arabic translator Ḥubayš or ʿĪsā ibn Yaḥyā',
+      title: 'عهد أبقراط · Hippocratic Oath (Arabic, 1882)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0300HubayshIbnHasan.CahdAbuqrat.GRAR000051-ara1',
+      digest: 'cdda6610817b6f245de2f6200b6e3464fa8d376b99b27e1203438584ec8e03dd',
+      size: 3004,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Arabic oath preserved in Ibn Abī Uṣaybiʿa, ed. August Müller, 1882, vol. 1, pp. 25–26.',
+    ),
+    _openItiReading(
+      id: 'aphorisms-houtsma',
+      author: 'Hippocrates, attributed Arabic translator al-Biṭrīq',
+      title: 'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)',
+      repo: 'RELEASE',
+      file: '0200YahyaIbnBitriq.FusulAbuqrat.GRAR000050-ara1',
+      digest: '6a2ef988d0d4d7b10525bf6670e779a4670548f68cd00dde7cc9887a47427157',
+      sourceReview:
+          'Arabic Aphorisms excerpts preserved by al-Yaʿqūbī. M. T. Houtsma, 1883, vol. 1, pp. 107–116.',
+      revision: _reviewedOpenItiRelease,
+      size: 20080,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'aphorisms-tytler',
+      author: 'Hippocrates, trans. Ḥunayn ibn Isḥāq',
+      title: 'فصول أبقراط · Aphorisms (Arabic, 1832)',
+      repo: 'RELEASE',
+      file: '0259HunaynIbnIshaq.FusulAbuqrat.GRAR000052-ara1',
+      digest: 'b78669bf261b557630ed06ab82f4a03ea0e07b1fa6447d1f3067d326ac768c3f',
+      sourceReview:
+          'Medieval Arabic translation of the Hippocratic Aphorisms. John Tytler, 1832, pp. 1–65.',
+      revision: _reviewedOpenItiRelease,
+      size: 92337,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'hunayn-galen-letter',
+      author: 'Ḥunayn ibn Isḥāq',
+      title: 'رسالة حنين في كتب جالينوس · Letter on Galen (1925)',
+      repo: 'RELEASE',
+      file: '0259HunaynIbnIshaq.RisalaFiMaTurjima.GRAR000054-ara1',
+      digest: 'ab25ba8e74764a3fd222c3935a8161eb198815bc6b8bb1f990a9e3dd1f35a5ab',
+      sourceReview:
+          'Arabic body of the letter on Syriac and Arabic translations of Galen. Gotthelf Bergsträsser, 1925, Arabic pp. 1–53.',
+      revision: _reviewedOpenItiRelease,
+      size: 116691,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'conics-nix',
+      author: 'Apollonius of Perga, Arabic version associated with Ṯābit ibn Qurra',
+      title: 'المخروطات · Conics, Book V (Arabic, 1889)',
+      repo: 'RELEASE',
+      file: '0288ThabitIbnQurra.AbluniyusFiMakhrutat.GRAR000011-ara1',
+      digest: 'd9389172fdb09c334d01617c1296bd4e76bebc50eda09b202a2e04a3e1847a63',
+      sourceReview:
+          'Arabic definitions and text of Book V as printed in the excerpt. Ludwig Nix, 1889, pp. 4–16.',
+      revision: _reviewedOpenItiRelease,
+      size: 25578,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'interpretation-pollak',
+      author: 'Aristotle, trans. Isḥāq ibn Ḥunayn',
+      title: 'العبارة · On Interpretation (Arabic, 1913)',
+      repo: 'RELEASE',
+      file: '0298IshaqIbnHunayn.AristuFiCibara.GRAR000025-ara1',
+      digest: 'e8deaabf8109fd5c4d2f56eea6789e87fd3ee5c29aa1d77f7a3fe4b106d6f7b2',
+      sourceReview: 'Arabic translation of On Interpretation. Isidor Pollak, 1913, pp. 1–34.',
+      revision: _reviewedOpenItiRelease,
+      size: 69683,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'categories-zenker',
+      author: 'Aristotle, trans. Isḥāq ibn Ḥunayn',
+      title: 'المقولات · Categories (Arabic, 1846)',
+      repo: 'RELEASE',
+      file: '0298IshaqIbnHunayn.MaqulatLiAristutalis.GRAR000019-ara1',
+      digest: 'b2b15cad9f08c23e57619ca3c8ca8c5ab1501e1e9de9a4fc91ffddd5fa302409',
+      sourceReview: 'Arabic translation of the Categories. Julius Theodor Zenker, 1846.',
+      revision: _reviewedOpenItiRelease,
+      size: 96742,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-1',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book I (1897)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000056-ara1',
+      digest: '19645fd09bb89121ebe726088e6973857e3b0c9eeaae84ddd7eca35f373623bf',
+      sourceReview:
+          'Arabic commentary on Book I with the translation attributed to al-Ḥajjāj. R. O. Besthorn and J. L. Heiberg, 1897.',
+      revision: _reviewedOpenItiRelease,
+      size: 193091,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-2',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book II (1900)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000057-ara1',
+      digest: '0624c5b4bc7dc12a60d465e4b2927ab7929b0df56f36b67e82935774780809a2',
+      sourceReview:
+          'Arabic commentary on Book II with the translation attributed to al-Ḥajjāj. R. O. Besthorn and J. L. Heiberg, 1900.',
+      revision: _reviewedOpenItiRelease,
+      size: 77949,
+      sourceCredit: _graecoArabicCredit,
+    ),
+    _openItiReading(
+      id: 'nayrizi-elements-3',
+      author: 'al-Nayrīzī',
+      title: 'شرح أصول إقليدس · Elements commentary, Book III (1905)',
+      repo: 'RELEASE',
+      file: '0310AbuCabbasNayrizi.SharhUsulLiUqlidis.GRAR000058-ara1',
+      digest: 'bf28f42b53c72a27e468b97d1ae506206d33e77cc623dfaeb41377ed9fc136f4',
+      sourceReview:
+          'Arabic commentary on Book III; the OpenITI version note mislabels it as Book II. R. O. Besthorn and J. L. Heiberg, 1905.',
+      revision: _reviewedOpenItiRelease,
+      size: 154586,
+      sourceCredit: _graecoArabicCredit,
+    ),
+  ],
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-asl',
+      author: 'Muḥammad ibn al-Ḥasan al-Šaybānī',
+      title: 'كتاب الأصل · Kitāb al-Aṣl',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+      mirror: 'authors/al-shaybani/works/al-asl/eiw-openiti-bb0f57311ee2/original.txt',
+      digest: 'bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773',
+      size: 13241456,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-umm',
+      author: 'Muḥammad ibn Idrīs al-Šāfiʿī',
+      title: 'الأم · al-Umm',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0204Shafici.Umm.JK000147-ara1',
+      mirror: 'authors/al-shafii/works/al-umm/eiw-openiti-9e5e2a1c82a5/original.txt',
+      digest: '9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff',
+      size: 10828604,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-gharib-hadith',
+      author: 'Abū ʿUbayd al-Qāsim ibn Sallām',
+      title: 'غريب الحديث · Ġarīb al-ḥadīṯ',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+      mirror: 'authors/abu-ubayd/works/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/original.txt',
+      digest: '3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637',
+      size: 1505848,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-rassi-nasara',
+      author: 'al-Qāsim al-Rassī',
+      title: 'الرد على النصارى · al-Radd ʿalā l-Naṣārā',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
+      mirror:
+          'authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt',
+      digest: '7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0',
+      size: 93145,
+    ),
   _openItiReading(
     id: 'fihrist',
     author: 'Ibn al-Nadīm',

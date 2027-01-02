@@ -290,6 +290,8 @@ class _Data {
       throw const FormatException(_missing);
     }
     final wide = _packed || _large, width = wide ? 8 : 6, view = ByteData.sublistView(index);
+    final zdx = _packed ? _named((n) => n.endsWith('.zdx')) : null;
+    final zdt = _packed ? _named((n) => n.endsWith('.zdt')) : null;
     for (var at = 0; at + width <= index.length; at += width) {
       final from = view.getUint32(at, Endian.little);
       final size = wide
@@ -299,12 +301,10 @@ class _Data {
       final entry = Uint8List.sublistView(words, from, from + size);
       final end = entry.indexOf(10);
       if (end < 0) continue;
-      final word = _text(Uint8List.sublistView(entry, 0, end)).replaceAll(RegExp(r'[\\\r]+$'), '');
+      final word = _text(Uint8List.sublistView(entry, 0, end)).replaceAll(_trailingSlashOrCr, '');
       var article = Uint8List.sublistView(entry, end + 1);
       if (_packed) {
         if (article.length < 8) continue;
-        final zdx = _named((n) => n.endsWith('.zdx'));
-        final zdt = _named((n) => n.endsWith('.zdt'));
         if (zdx == null || zdt == null) throw const FormatException(_missing);
         final where = ByteData.sublistView(article);
         final block = _block('dict', where.getUint32(0, Endian.little), zdx, zdt, 8);
@@ -365,35 +365,57 @@ Iterable<(_Book, int, int, (Object, String Function())?)> _walk(
 }
 
 final _tag = RegExp(r'<(/?)([A-Za-z]\w*)([^<>]*?)(/?)>|[^<]+|<');
+final _trailingSlashOrCr = RegExp(r'[\\\r]+$');
+final _attrPatterns = <String, RegExp>{};
+final _entityRef = RegExp(r'&(?:#(\d+)|#x([0-9a-fA-F]+)|(\w+));');
+final _strongCode = RegExp(r'([GH])0*(\d+)([a-z]?)');
+final _trailingWord = RegExp(r'([^\s\\*]+)([^\w\\]*)$', unicode: true);
+final _usfmEscape = RegExp(r'[\\|]');
+final _gbfStrong = RegExp(r'^W[GH]\d+');
+final _strongPrefix = RegExp(r'^[GH]\d');
+final _lemmaAttr = RegExp(r'lemma(?:\.\w+)?:(\S+)');
+final _morphAttr = RegExp(r'(?:robinson|packard|oshm):(\S+)');
+final _lineBreaks = RegExp(
+  r'^(p|lb|br|div|title|item|list|ul|li|l|lg|sense|def|etym|tr|row|entry|entryfree|h\d)$',
+  caseSensitive: false,
+);
+final _lineMarked = RegExp(r'<(p|lb|br|div|title|item|def|sense)\b', caseSensitive: false);
+final _spaces = RegExp(r'\s+');
+final _singleNewline = RegExp(r'(?<!\n)\n(?!\n)[ \t]*');
+final _wordTokens = RegExp(r'(\S+)(\s*)');
+final _standaloneBackslash = RegExp(r'(?<=\s)\\(?=\s)');
+final _dictLink = RegExp(r'^@LINK\s+(.+?)\s*$');
+final _orthHead = RegExp(r'<orth\b[^>]*>([^<]+)</orth>');
+final _plainHead = RegExp(r'^\d+\s+(\S+)');
 
 String? _attribute(String tag, String name) {
-  final m = RegExp('\\b$name\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')').firstMatch(tag);
+  final pattern = _attrPatterns[name] ??= RegExp('\\b$name\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')');
+  final m = pattern.firstMatch(tag);
   return m?[1] ?? m?[2];
 }
 
-String _signs(String text) =>
-    text.replaceAllMapped(RegExp(r'&(?:#(\d+)|#x([0-9a-fA-F]+)|(\w+));'), (m) {
-      if (m[1] != null || m[2] != null) {
-        final code = m[1] != null ? int.tryParse(m[1]!) : int.tryParse(m[2]!, radix: 16);
-        if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
-          return m[0]!;
-        }
-        return String.fromCharCode(code);
-      }
-      return const {
-            'amp': '&',
-            'lt': '<',
-            'gt': '>',
-            'quot': '"',
-            'apos': "'",
-            'nbsp': '\u00A0',
-          }[m[3]] ??
-          m[0]!;
-    });
+String _signs(String text) => text.replaceAllMapped(_entityRef, (m) {
+  if (m[1] != null || m[2] != null) {
+    final code = m[1] != null ? int.tryParse(m[1]!) : int.tryParse(m[2]!, radix: 16);
+    if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
+      return m[0]!;
+    }
+    return String.fromCharCode(code);
+  }
+  return const {
+        'amp': '&',
+        'lt': '<',
+        'gt': '>',
+        'quot': '"',
+        'apos': "'",
+        'nbsp': '\u00A0',
+      }[m[3]] ??
+      m[0]!;
+});
 
 /// `G976` as `G0976`, the way our dictionaries write it.
 String? _strong(String code) {
-  final m = RegExp(r'([GH])0*(\d+)([a-z]?)').firstMatch(code);
+  final m = _strongCode.firstMatch(code);
   return m == null || m[2] == '0' ? null : '${m[1]}${m[2]!.padLeft(4, '0')}${m[3]}';
 }
 
@@ -453,9 +475,10 @@ ImportResult _bible(_Data data, List<_Book> books, PackInfo info, {required bool
       : verse;
   void numbered(String attributes) {
     // Older formats put the number behind its word.
-    final m = RegExp(r'([^\s\\*]+)([^\w\\]*)$', unicode: true).firstMatch(verse.toString());
-    if (m == null || attributes.isEmpty) return;
+    if (attributes.isEmpty) return;
     final all = verse.toString();
+    final m = _trailingWord.firstMatch(all);
+    if (m == null) return;
     verse
       ..clear()
       ..write('${all.substring(0, m.start)}\\w ${m[1]}|$attributes\\w*${m[2]}');
@@ -464,12 +487,12 @@ ImportResult _bible(_Data data, List<_Book> books, PackInfo info, {required bool
   for (final m in _tag.allMatches(source)) {
     final name = m[2], tag = m[0]!;
     if (name == null) {
-      to().write(_signs(tag).replaceAll(RegExp(r'[\\|]'), ' '));
+      to().write(_signs(tag).replaceAll(_usfmEscape, ' '));
       continue;
     }
     final closes = m[1] == '/', empty = m[4] == '/';
     if (gbf) {
-      if (RegExp(r'^W[GH]\d+').hasMatch(name)) {
+      if (_gbfStrong.hasMatch(name)) {
         if (_strong(name) case final s? when note == 0) numbered('strong="$s"');
       } else if (name == 'RF') {
         note++;
@@ -516,16 +539,12 @@ ImportResult _bible(_Data data, List<_Book> books, PackInfo info, {required bool
           final lemma = _attribute(tag, 'lemma') ?? '';
           final numbers = [
             for (final part in lemma.split(' '))
-              if (part.toLowerCase().startsWith('strong:') || RegExp(r'^[GH]\d').hasMatch(part))
+              if (part.toLowerCase().startsWith('strong:') || _strongPrefix.hasMatch(part))
                 ?_strong(part),
           ];
-          final own = original
-              ? RegExp(r'lemma(?:\.\w+)?:(\S+)').firstMatch(lemma)?.group(1)
-              : null;
+          final own = original ? _lemmaAttr.firstMatch(lemma)?.group(1) : null;
           final form = original
-              ? RegExp(
-                  r'(?:robinson|packard|oshm):(\S+)',
-                ).firstMatch(_attribute(tag, 'morph') ?? '')?.group(1)
+              ? _morphAttr.firstMatch(_attribute(tag, 'morph') ?? '')?.group(1)
               : null;
           attributes = [
             if (numbers.isNotEmpty) 'strong="${numbers.join(' ')}"',
@@ -557,27 +576,22 @@ ImportResult _bible(_Data data, List<_Book> books, PackInfo info, {required bool
 /// The lines of an article or comment without its marks.
 List<String> _lines(String source) {
   final out = StringBuffer();
-  final breaks = RegExp(
-    r'^(p|lb|br|div|title|item|list|ul|li|l|lg|sense|def|etym|tr|row|entry|entryfree|h\d)$',
-    caseSensitive: false,
-  );
-  final marked = RegExp(r'<(p|lb|br|div|title|item|def|sense)\b', caseSensitive: false);
-  final text = marked.hasMatch(source)
-      ? source.replaceAll(RegExp(r'\s+'), ' ')
+  final text = _lineMarked.hasMatch(source)
+      ? source.replaceAll(_spaces, ' ')
       // Plain text has its lines, and an empty one between paragraphs.
-      : source.replaceAll(RegExp(r'\r'), '').replaceAll(RegExp(r'(?<!\n)\n(?!\n)[ \t]*'), ' ');
+      : source.replaceAll('\r', '').replaceAll(_singleNewline, ' ');
   for (final m in _tag.allMatches(text)) {
     if (m[2] == null) {
       out.write(_signs(m[0]!));
     } else if (m[2] == 'note' && m[4]!.isEmpty) {
       out.write(m[1] == '/' ? ']' : ' [');
-    } else if (breaks.hasMatch(m[2]!)) {
+    } else if (_lineBreaks.hasMatch(m[2]!)) {
       out.write('\n');
     }
   }
   return [
     for (final l in '$out'.split('\n'))
-      if (l.replaceAll(RegExp(r'\s+'), ' ').trim() case final line when line.isNotEmpty) line,
+      if (l.replaceAll(_spaces, ' ').trim() case final line when line.isNotEmpty) line,
   ];
 }
 
@@ -597,14 +611,14 @@ ImportResult _commentary(_Data data, List<_Book> books, PackInfo info, Set<Strin
     // backslashes. They are formatting, not words in the quotation.
     final lines = _lines(
       info.id == 'geneva-notes' && info.source.endsWith('/sigeneva.zip')
-          ? source.replaceAll(RegExp(r'(?<=\s)\\(?=\s)'), '')
+          ? source.replaceAll(_standaloneBackslash, '')
           : source,
     );
     if (lines.isEmpty) return;
     pack.passage(from == to ? from : '$from-$to');
     pack.token(info.title, after: '\n', layers: {'lemma': info.title});
     for (final line in lines) {
-      final words = RegExp(r'(\S+)(\s*)').allMatches(line).toList();
+      final words = _wordTokens.allMatches(line).toList();
       for (final (i, w) in words.indexed) {
         pack.token(w[1]!, after: i == words.length - 1 ? '\n' : w[2]!);
       }
@@ -661,15 +675,15 @@ ImportResult _dictionary(List<(String, String)> entries, PackInfo info, List<Str
       ? 'H'
       : null;
   for (final (key, source) in entries) {
-    final link = RegExp(r'^@LINK\s+(.+?)\s*$').firstMatch(source.trim());
+    final link = _dictLink.firstMatch(source.trim());
     var lines = link == null ? _lines(source) : ['→ ${link[1]}'];
     var word = key.trim();
     final number = letter == null ? null : _strong('$letter${word.replaceFirst(letter, '')}');
     if (letter != null) {
       if (number == null) continue;
       // The headword is marked, or stands behind the number.
-      final marked = RegExp(r'<orth\b[^>]*>([^<]+)</orth>').firstMatch(source)?[1];
-      final plain = lines.isEmpty ? null : RegExp(r'^\d+\s+(\S+)').firstMatch(lines.first)?[1];
+      final marked = _orthHead.firstMatch(source)?[1];
+      final plain = lines.isEmpty ? null : _plainHead.firstMatch(lines.first)?[1];
       word = _signs(marked ?? plain ?? number).trim();
     } else if (word == word.toUpperCase() && word.length > 1) {
       // Older modules have their words in capitals only.

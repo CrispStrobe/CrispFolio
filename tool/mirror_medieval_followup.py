@@ -141,43 +141,99 @@ def verify_batch(rows):
     print('Independent verification passed', len(rows), revision, flush=True)
 
 
+def stage_files(rows, output):
+    """Materialize validated files locally without requiring an HF write token."""
+    for _, v, raw in rows:
+        path = output / v['path']
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        if path.stat().st_size != v['bytes'] or sha(path.read_bytes()) != v['sha256']:
+            raise ValueError('staged payload checksum mismatch: ' + v['path'])
+        print('Staged', v['path'], v['bytes'], v['sha256'])
+    print(
+        json.dumps(
+            {'staged': len(rows), 'bytes': sum(v['bytes'] for _, v, _ in rows), 'output': str(output)},
+            ensure_ascii=False,
+        )
+    )
+
+
 def main():
-    from huggingface_hub import HfApi
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--stage', type=Path, help='validate and write locally without publishing')
+    parser.add_argument('--only', action='append', choices=('berlin', 'scta', 'blb'),
+                        help='restrict work to the selected acquisition category')
+    args = parser.parse_args()
     registry = json.loads(REGISTRY.read_text())
     allowlist = {w['id'] for w in json.loads(REGISTRY.with_name('scta_works.json').read_text())['works'] if not w.get('excluded_reason')}
+    categories = set(args.only or (['scta'] if args.stage else ['berlin', 'scta', 'blb']))
+    if args.stage:
+        rows = []
+        if 'berlin' in categories:
+            for meta in registry['berlin']:
+                try:
+                    rows.extend(berlin(meta, fetch(meta['url'], 'labcontent.sbb.berlin')))
+                except HELD as e:
+                    print('Held Berlin', meta['edition'], str(e), flush=True)
+        if 'scta' in categories:
+            for meta in registry['scta']:
+                try:
+                    rows.extend(scta(meta, fetch(meta['url'], 'scta.info'), allowlist))
+                except HELD as e:
+                    print('Held SCTA', meta['id'], str(e), flush=True)
+        if 'blb' in categories:
+            for item in registry['blb']['candidates']:
+                ident = item['source'][4:]
+                try:
+                    new = reichenau(item)
+                except HELD as e:
+                    print('Held BLB', ident, str(e), flush=True)
+                    continue
+                rows.extend(new)
+                print('Acquired BLB', ident, sum(v['bytes'] for _, v, _ in new), flush=True)
+        if not rows:
+            raise SystemExit('No files staged')
+        stage_files(rows, args.stage)
+        return
+    from huggingface_hub import HfApi
     existing = HfApi().list_repo_files(REPO, repo_type='dataset')
     blb = {m[1] for p in existing if (m := re.search(r'/blb-(\d+)/[^/]+-ocr\.txt$', p))}
     rows = []
-    for meta in registry['berlin']:
-        try:
-            rows.extend(berlin(meta, fetch(meta['url'], 'labcontent.sbb.berlin')))
-        except HELD as e:
-            print('Held Berlin', meta['edition'], str(e), flush=True)
-    for meta in registry['scta']:
-        try:
-            rows.extend(scta(meta, fetch(meta['url'], 'scta.info'), allowlist))
-        except HELD as e:
-            print('Held SCTA', meta['id'], str(e), flush=True)
+    if 'berlin' in categories:
+        for meta in registry['berlin']:
+            try:
+                rows.extend(berlin(meta, fetch(meta['url'], 'labcontent.sbb.berlin')))
+            except HELD as e:
+                print('Held Berlin', meta['edition'], str(e), flush=True)
+    if 'scta' in categories:
+        for meta in registry['scta']:
+            try:
+                rows.extend(scta(meta, fetch(meta['url'], 'scta.info'), allowlist))
+            except HELD as e:
+                print('Held SCTA', meta['id'], str(e), flush=True)
     if rows:
         verify_batch(rows)
-    rows = []; size = 0
-    for item in registry['blb']['candidates']:
-        ident = item['source'][4:]
-        if ident in blb:
-            print('Already mirrored', ident, flush=True)
-            continue
-        try:
-            new = reichenau(item)
-        except HELD as e:
-            print('Held BLB', ident, str(e), flush=True)
-            continue
-        amount = sum(v['bytes'] for _, v, _ in new)
-        if rows and (size + amount > 350_000_000 or len(rows) >= 30):
-            verify_batch(rows); rows = []; size = 0
-        rows.extend(new); size += amount
-        print('Acquired BLB', ident, amount, flush=True)
-    if rows:
-        verify_batch(rows)
+    if 'blb' in categories:
+        rows = []; size = 0
+        for item in registry['blb']['candidates']:
+            ident = item['source'][4:]
+            if ident in blb:
+                print('Already mirrored', ident, flush=True)
+                continue
+            try:
+                new = reichenau(item)
+            except HELD as e:
+                print('Held BLB', ident, str(e), flush=True)
+                continue
+            amount = sum(v['bytes'] for _, v, _ in new)
+            if rows and (size + amount > 350_000_000 or len(rows) >= 30):
+                verify_batch(rows); rows = []; size = 0
+            rows.extend(new); size += amount
+            print('Acquired BLB', ident, amount, flush=True)
+        if rows:
+            verify_batch(rows)
 
 
 if __name__ == '__main__':

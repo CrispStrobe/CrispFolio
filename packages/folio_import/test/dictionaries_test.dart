@@ -15,6 +15,62 @@ PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
 );
 
 void main() {
+  test('Arabic TEI exposes only unambiguous roots and keeps credits out of senses', () {
+    final pack = Pack.open(
+      importTeiDictionary(
+        '<TEI><entry><form><orth>كَتَبَ</orth></form>'
+        '<gramGrp><pos>verb</pos><gram type="root">ك ت ب</gram></gramGrp>'
+        '<sense><def>كتب</def><note>credit</note></sense></entry>'
+        '<entry><form><orth>نبي</orth></form><gramGrp>'
+        '<gram type="root">ن ب و</gram><gram type="root">ن ب ء</gram></gramGrp>'
+        '<sense><def>نبي</def></sense></entry></TEI>',
+        qamusInfo(),
+      ).pack.build(),
+    );
+    expect(pack.layer('root')!.value(0), 'كتب');
+    expect(pack.layer('root')!.value(pack.start(1)), isEmpty);
+    expect(pack.layer('teiSense')!.value(2), '1');
+    expect(pack.layer('teiSense')!.value(3), isEmpty);
+    expect(pack.passageText(0), contains('credit'));
+  });
+
+  test('only explicit senses survive as selectable lines across nested TEI', () {
+    final pack = Pack.open(
+      importTeiDictionary(
+        '<TEI><entry n="homograph"><form><orth>test</orth></form>'
+        '<def>direct</def><sense><note> </note><def>first</def><def>second</def>'
+        '<cit type="example"><quote>quotation</quote></cit>'
+        '<sense><cit type="trans"><quote>translation</quote></cit></sense>'
+        '</sense><note>source</note></entry></TEI>',
+        _info('la'),
+      ).pack.build(),
+    );
+    expect(pack.annotationsOf(0).first.data['articleLabel'], 'homograph');
+    expect(
+      [
+        for (var i = 0; i < pack.end(0); i++)
+          if (pack.layer('teiSense')!.value(i) == '1') pack.layer('text')!.value(i),
+      ],
+      ['direct', 'first', 'second', '– translation'],
+    );
+  });
+  test('local TEI imports keep numbered homographs and their definitions separate', () {
+    const source =
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<entry n="test,¹"><form><orth xml:lang="la">test</orth></form>'
+        '<sense><def>first</def><def>second</def></sense></entry>'
+        '<entry n="test (2)"><form><orth xml:lang="la">test</orth></form>'
+        '<sense><def>other</def></sense></entry></body></text></TEI>';
+    expect(isTeiDictionary(source), isTrue);
+    expect(teiDictionaryLanguage(source), 'la');
+    final result = importTeiDictionary(source, _info('la'));
+    expect(result.warnings, isEmpty);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 2);
+    expect(pack.text(0, pack.end(0)), 'test\nfirst\nsecond');
+    expect(pack.text(pack.start(1), pack.end(1)), 'test\nother');
+  });
+
   test('Arabic lexical imports retain root, sense and verb-pattern evidence', () {
     final chain = importArabicChainBank(
       'PAR_LEMMA_AR,PAR_POS,ROOT,LEMMA_Ar,POS,GLOSS\n'
@@ -44,6 +100,30 @@ void main() {
     ], _info('ar'));
     final verbPack = Pack.open(verbs.pack.build());
     expect(verbPack.text(0, verbPack.end(0)), contains('فعَل يفعُل · transitive'));
+  });
+
+  test('Hebrew WordNet retains distinct senses, definitions and qualified links', () {
+    final pack = Pack.open(
+      importHebrewWordNet(
+        [
+          '00002684-n\theb:lemma\t!חֵפֶץ',
+          '00002684-n\theb:lemma\tאוֹבְּיֶקְט',
+          '00002684-n\theb:def\t0\tדבר',
+          '00002685-n\theb:lemma\tחֵפֶץ',
+          '00002685-n\theb:def\t0\tרצון',
+          '00002686-v\theb:lemma\tGAP!',
+          '00002687-a\theb:lemma\tPSEUDOGAP!',
+        ].join('\n'),
+        _info('he'),
+      ).pack.build(),
+    );
+    expect(pack.refs, hasLength(3));
+    expect(pack.layer('lemma')!.value(0), 'חֵפֶץ');
+    expect(pack.layer('synonyms')!.value(0), 'אוֹבְּיֶקְט');
+    expect(pack.layer('approximateMapping')!.value(0), '1');
+    expect(pack.passageText(0), contains('דבר'));
+    expect(pack.passageText(2), contains('רצון'));
+    expect(pack.passageText(2), isNot(contains('≈')));
   });
 
   test('Lane preserves vocalized headwords, root headings, and sense divisions', () async {
@@ -361,6 +441,40 @@ void main() {
       expect(senses[1].data.containsKey('ili'), isFalse);
       expect(senses[1].data.containsKey('definition_status'), isFalse);
       expect(senses[1].data.containsKey('other_language'), isFalse);
+    },
+  );
+
+  test(
+    'wordnet propagates lexicon-level dc:description AI disclosure to unlabelled definitions',
+    () {
+      const awnHeaderAiXml = '''
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+<Lexicon id="awn4" label="Arabic WordNet 4.1" language="arb" version="4.1"
+         license="https://creativecommons.org/licenses/by/4.0/"
+         dc:description="Arabic translation of Open English WordNet. Translations generated with AI assistance (Google Gemini 3 Pro Preview, Anthropic Claude)."
+         dc:rights="CC BY 4.0. Attribution required to Open English WordNet and Princeton WordNet.">
+  <LexicalEntry id="awn-e1">
+    <Lemma writtenForm="عقل" partOfSpeech="n"/>
+    <Sense id="awn-s1" synset="awn4-05619057-n"/>
+  </LexicalEntry>
+  <Synset id="awn4-05619057-n" ili="i66397">
+    <Definition>مقر ملكة العقل</Definition>
+  </Synset>
+</Lexicon>
+</LexicalResource>''';
+
+      final net = Wordnet(awnHeaderAiXml);
+      expect(net.lexiconUnreviewed, isTrue);
+      expect(net.dcRights, contains('Princeton WordNet'));
+
+      final pack = Pack.open(importWordnet(net, _info('ar')).pack.build());
+      final idx = pack.find('عقل').single;
+      expect(pack.passageText(idx), contains('مقر ملكة العقل [unreviewed]'));
+      final ann = pack.annotations.singleWhere(
+        (a) => a.type == 'wordnet' && pack.passageOf(a.start) == idx,
+      );
+      expect(ann.data['definition_status'], 'unreviewed');
+      expect(ann.data['rights'], contains('Princeton WordNet'));
     },
   );
 }

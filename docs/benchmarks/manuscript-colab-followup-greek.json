@@ -1,0 +1,89 @@
+{
+  "experiment": "greek",
+  "config": {
+    "direction": "ltr",
+    "base_dir": "L",
+    "max_width": 1600,
+    "batch_size": 4,
+    "arms": [
+      {
+        "name": "medium-adapted",
+        "initial": "base-medium",
+        "epochs": 2,
+        "lrate": "0.00005"
+      }
+    ]
+  },
+  "status": "complete",
+  "input_sha256": {
+    "development.zip": "12ddb55d1b0982d69ff2a153dcca98ddf6999e5da3841dcaf093a4586cee7e61",
+    "test.zip": "5c899defb1fc30cc668068178058ec2aeacf1ed8ab1b1fac379b180b4e83b46c",
+    "dresden.zip": "37d86f2d2ef0c191eb3388f3c0d902a7903885e179ae5d4f43df2f5e9a67ecb4"
+  },
+  "weights": {
+    "base-medium": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+  },
+  "arms": {
+    "medium-adapted": {
+      "selected": "best_0.9262.safetensors",
+      "sha256": "89d523af3cbb664134904ef7e38c79bc2a4b6fce72995ca4fad1fd7d9184bda0",
+      "status": "complete"
+    }
+  },
+  "device": "Tesla T4",
+  "versions": {
+    "kraken": "7.3",
+    "lightning": "2.6.6",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "safetensors": "0.8.0"
+  },
+  "selected_lines": {
+    "train": 1702,
+    "validation": 228
+  },
+  "evaluation": "Publisher EPARCHOS re-split, with known base exposure, and distinct Dresden A.151 crop transfer.",
+  "panels": {
+    "eparchos": {
+      "base-medium": {
+        "lines": 228,
+        "nfc_edits": 3787,
+        "nfc_characters": 11372,
+        "cer_nfc_pct": 33.3,
+        "cer_nfd_pct": 27.67,
+        "wer_nfd_pct": 87.42,
+        "exact_nfd_pct": 0.0
+      },
+      "medium-adapted": {
+        "lines": 228,
+        "nfc_edits": 967,
+        "nfc_characters": 11372,
+        "cer_nfc_pct": 8.5,
+        "cer_nfd_pct": 6.88,
+        "wer_nfd_pct": 34.94,
+        "exact_nfd_pct": 7.89
+      }
+    },
+    "dresden": {
+      "base-medium": {
+        "lines": 61,
+        "nfc_edits": 1018,
+        "nfc_characters": 2247,
+        "cer_nfc_pct": 45.3,
+        "cer_nfd_pct": 41.62,
+        "wer_nfd_pct": 100.84,
+        "exact_nfd_pct": 0.0
+      },
+      "medium-adapted": {
+        "lines": 61,
+        "nfc_edits": 1249,
+        "nfc_characters": 2247,
+        "cer_nfc_pct": 55.59,
+        "cer_nfd_pct": 52.42,
+        "wer_nfd_pct": 100.0,
+        "exact_nfd_pct": 0.0
+      }
+    }
+  },
+  "result_zip_sha256": "261d095efe8919b6f89c6ecdb389109828b0b516e4beacbd5bcc538694f4a87f"
+}

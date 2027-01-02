@@ -6,6 +6,7 @@ import 'fold.dart';
 import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
+import 'standoff_alignment.dart';
 
 /// A word of a translation and the word of the source it renders, as token
 /// positions. [sure] is false where a program was in doubt.
@@ -57,18 +58,28 @@ String? linkLayerBetween(Pack source, Pack translation) {
 /// not a program.
 bool linkedByPeople(Pack source, Pack translation) =>
     switch (linkLayerBetween(source, translation)) {
-      null => false,
+      null => StandoffAlignment.of(source, translation)?.isEditorial ?? false,
       final layer => layer != linkLayer(source.info.id),
     };
 
 /// Whether words of these two texts can be shown side by side.
-bool linked(Pack a, Pack b) => hasLinks(a, b) || (FacingColumns.of(a, b)?.linksWords ?? false);
+bool linked(Pack a, Pack b) =>
+    hasLinks(a, b) ||
+    (StandoffAlignment.of(a, b)?.hasWordLinks ?? false) ||
+    (FacingColumns.of(a, b)?.linksWords ?? false);
 
 /// Whether one of these texts has links to the other in it, which can be corrected.
 bool hasLinks(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
 
 final _linksOfCache = Expando<Expando<Map<int, List<TextLink>>>>();
-const _linksOfCacheMax = 64;
+const _linksOfCacheMax = 256;
+
+/// Clears cached [linksOf] results between [a] and [b] in both directions when
+/// a stand-off alignment is registered or unregistered.
+void clearLinksCacheFor(Pack a, Pack b) {
+  _linksOfCache[a]?[b]?.clear();
+  _linksOfCache[b]?[a]?.clear();
+}
 
 /// Links between the words of [passage] of [source] and those of
 /// [translation], in the order of the translation.
@@ -88,7 +99,13 @@ List<TextLink> linksOf(Pack source, int passage, Pack translation) {
 List<TextLink> _computeLinksOf(Pack source, int passage, Pack translation) {
   final name = linkLayerBetween(source, translation);
   if (name == null) {
-    if (linkLayerBetween(translation, source) == null) return _facing(source, passage, translation);
+    if (linkLayerBetween(translation, source) == null) {
+      if (StandoffAlignment.of(source, translation)?.wordLinksFor(source, passage, translation)
+          case final standoff?) {
+        return standoff;
+      }
+      return _facing(source, passage, translation);
+    }
     return [
       for (final l in _stored(translation, source, passage))
         (source: l.word, word: l.source, sure: l.sure),
@@ -102,6 +119,20 @@ List<TextLink> _computeLinksOf(Pack source, int passage, Pack translation) {
       for (final l in _stored(source, translation, p))
         if (l.source >= from && l.source < to) l,
   ];
+}
+
+/// Concordance evidence prefers an explicit edition link over a generic
+/// language/Strong layer in the opposite direction. Never synthesize facing
+/// column links when neither edition has a stored link layer.
+List<TextLink> concordanceLinksOf(Pack source, int passage, Pack target) {
+  if (!hasLinks(source, target)) return const [];
+  if (!target.hasLayer(linkLayer(source.info.id)) && source.hasLayer(linkLayer(target.info.id))) {
+    return [
+      for (final l in _stored(target, source, passage))
+        (source: l.word, word: l.source, sure: l.sure),
+    ]..sort((a, b) => a.word.compareTo(b.word));
+  }
+  return linksOf(source, passage, target);
 }
 
 /// The links between columns that face each other, which nobody has to prepare.
@@ -332,22 +363,46 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
   // Written words of this edition, and the words the translator had.
   final words = <({int from, int to, String form})>[];
   final forms = source.layer('form')!, after = source.layer('after')!;
+  var pStart = 0, pEnd = 0;
   for (var i = 0; i < tokens.length;) {
+    final first = tokens[i];
+    if (first < pStart || first >= pEnd) {
+      final p = source.passageOf(first);
+      pStart = source.start(p);
+      pEnd = source.end(p);
+    }
     var j = i;
-    final form = StringBuffer(forms.value(tokens[i]));
     while (after.value(tokens[j]).isEmpty &&
         j + 1 < tokens.length &&
-        source.passageOf(tokens[j]) == source.passageOf(tokens[j + 1])) {
-      form.write(forms.value(tokens[++j]));
+        tokens[j + 1] >= pStart &&
+        tokens[j + 1] < pEnd) {
+      j++;
     }
-    words.add((from: tokens[i], to: tokens[j] + 1, form: form.toString()));
+    final String form;
+    if (j == i) {
+      form = forms.value(first);
+    } else {
+      final buf = StringBuffer(forms.value(first));
+      for (var k = i + 1; k <= j; k++) {
+        buf.write(forms.value(tokens[k]));
+      }
+      form = buf.toString();
+    }
+    words.add((from: first, to: tokens[j] + 1, form: form));
     i = j + 1;
   }
   final wanted = <int, String>{};
+  final refs = <(int, int)>[];
   for (var t = start; t < end; t++) {
-    for (final item in layer.value(t).split(' ')) {
+    final raw = layer.value(t);
+    if (raw.isEmpty) continue;
+    for (final item in raw.split(' ')) {
       final colon = item.indexOf(':');
-      if (colon > 0) wanted[int.parse(item.substring(0, colon))] = item.substring(colon + 1);
+      if (colon > 0) {
+        final num = int.parse(item.substring(0, colon));
+        wanted[num] = item.substring(colon + 1);
+        refs.add((t, num));
+      }
     }
   }
   final numbers = wanted.keys.toList()..sort();
@@ -359,14 +414,11 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
     for (final (i, n) in numbers.indexed)
       if (place[i] != null) n: words[place[i]!],
   };
-  for (var t = start; t < end; t++) {
-    for (final item in layer.value(t).split(' ')) {
-      final colon = item.indexOf(':');
-      final word = colon > 0 ? found[int.parse(item.substring(0, colon))] : null;
-      if (word == null) continue;
-      for (var s = word.from; s < word.to; s++) {
-        out.add((source: s, word: t, sure: true));
-      }
+  for (final (t, num) in refs) {
+    final word = found[num];
+    if (word == null) continue;
+    for (var s = word.from; s < word.to; s++) {
+      out.add((source: s, word: t, sure: true));
     }
   }
   return out;
@@ -377,7 +429,7 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
 /// two agreements, as when an edition spells a word differently.
 List<int?> matchSequences(List<String> a, List<String> b) {
   final width = b.length + 1;
-  final best = List.filled((a.length + 1) * width, 0);
+  final best = Int32List((a.length + 1) * width);
   for (var i = a.length - 1; i >= 0; i--) {
     for (var j = b.length - 1; j >= 0; j--) {
       final skipA = best[(i + 1) * width + j], skipB = best[i * width + j + 1];
@@ -423,7 +475,7 @@ List<TextLink> _byNumber(Pack source, Pack translation, int passage) {
   final tokens = linkPlaces(source, translation, passage);
   final start = translation.start(passage);
   final links = [
-    for (final places in linksInNumbers(source, translation, passage))
+    for (final places in _linksInNumbers(source, translation, passage, tokens))
       [for (final p in places) (p, true)],
   ];
   attachSmallWords(translation, start, links, commonWords(translation));
@@ -455,9 +507,11 @@ List<int> linkPlaces(Pack source, Pack translation, int passage) {
 
 /// For each word of [passage] of [translation], the places of the words with
 /// the same Strong's number among those of the source, from 0.
-List<List<int>> linksInNumbers(Pack source, Pack translation, int passage) {
+List<List<int>> linksInNumbers(Pack source, Pack translation, int passage) =>
+    _linksInNumbers(source, translation, passage, linkPlaces(source, translation, passage));
+
+List<List<int>> _linksInNumbers(Pack source, Pack translation, int passage, List<int> tokens) {
   final numbers = source.layer('strong')!, numbered = translation.layer('strong')!;
-  final tokens = linkPlaces(source, translation, passage);
   final there = <String, List<int>>{};
   for (final (i, t) in tokens.indexed) {
     for (final n in numbers.value(t).split(' ')) {
@@ -510,19 +564,26 @@ List<List<int>> linksInNumbers(Pack source, Pack translation, int passage) {
 List<int?> _inOrder(List<double> a, List<double> b) {
   // As many pairs as possible come first, then their distance.
   final width = b.length + 1;
-  final cost = List.filled((a.length + 1) * width, 0.0);
-  final pairs = List.filled((a.length + 1) * width, 0);
-  for (var i = a.length; i >= 0; i--) {
-    for (var j = b.length; j >= 0; j--) {
+  final size = (a.length + 1) * width;
+  final cost = Float64List(size);
+  final pairs = Int32List(size);
+  for (var i = a.length - 1; i >= 0; i--) {
+    for (var j = b.length - 1; j >= 0; j--) {
       final at = i * width + j;
-      if (i == a.length || j == b.length) continue;
-      final both = (cost[at + width + 1] + (a[i] - b[j]).abs(), pairs[at + width + 1] + 1);
-      var best = both;
-      for (final other in [(cost[at + width], pairs[at + width]), (cost[at + 1], pairs[at + 1])]) {
-        if (other.$2 > best.$2 || other.$2 == best.$2 && other.$1 < best.$1) best = other;
+      var bestCost = cost[at + width + 1] + (a[i] - b[j]).abs();
+      var bestPairs = pairs[at + width + 1] + 1;
+      final skipACost = cost[at + width], skipAPairs = pairs[at + width];
+      if (skipAPairs > bestPairs || (skipAPairs == bestPairs && skipACost < bestCost)) {
+        bestCost = skipACost;
+        bestPairs = skipAPairs;
       }
-      cost[at] = best.$1;
-      pairs[at] = best.$2;
+      final skipBCost = cost[at + 1], skipBPairs = pairs[at + 1];
+      if (skipBPairs > bestPairs || (skipBPairs == bestPairs && skipBCost < bestCost)) {
+        bestCost = skipBCost;
+        bestPairs = skipBPairs;
+      }
+      cost[at] = bestCost;
+      pairs[at] = bestPairs;
     }
   }
   final out = List<int?>.filled(a.length, null);
@@ -543,9 +604,55 @@ List<int?> _inOrder(List<double> a, List<double> b) {
 /// often have no word of their own in the source.
 Set<int> commonWords(Pack pack) => _common[pack] ??= () {
   final forms = pack.layer('form')!;
-  final ids = [for (var i = 0; i < forms.terms.length; i++) i]
-    ..sort((a, b) => forms.count(b).compareTo(forms.count(a)));
-  return ids.take(100).toSet();
+  final n = forms.terms.length;
+  if (n <= 100) return {for (var i = 0; i < n; i++) i};
+  if (n <= 256) {
+    final ids = [for (var i = 0; i < n; i++) i]
+      ..sort((a, b) => forms.count(b).compareTo(forms.count(a)));
+    return ids.take(100).toSet();
+  }
+  // Min-heap of size 100 ordered by (count asc, id desc) so the root is the
+  // weakest entry and smaller ids win ties, matching stable descending sort.
+  const k = 100;
+  final topIds = Int32List(k);
+  final topCounts = Int32List(k);
+  for (var i = 0; i < k; i++) {
+    topIds[i] = i;
+    topCounts[i] = forms.count(i);
+  }
+  void siftDown(int idx) {
+    final id = topIds[idx], c = topCounts[idx];
+    var i = idx;
+    while (true) {
+      var child = (i << 1) + 1;
+      if (child >= k) break;
+      final right = child + 1;
+      if (right < k &&
+          (topCounts[right] < topCounts[child] ||
+              (topCounts[right] == topCounts[child] && topIds[right] > topIds[child]))) {
+        child = right;
+      }
+      if (c < topCounts[child] || (c == topCounts[child] && id > topIds[child])) break;
+      topIds[i] = topIds[child];
+      topCounts[i] = topCounts[child];
+      i = child;
+    }
+    topIds[i] = id;
+    topCounts[i] = c;
+  }
+
+  for (var i = (k >> 1) - 1; i >= 0; i--) {
+    siftDown(i);
+  }
+  for (var i = k; i < n; i++) {
+    final c = forms.count(i);
+    // Since i > every id currently in the heap, a tie cannot beat any existing entry.
+    if (c <= topCounts[0]) continue;
+    topIds[0] = i;
+    topCounts[0] = c;
+    siftDown(0);
+  }
+  return {for (var i = 0; i < k; i++) topIds[i]};
 }();
 
 final _common = Expando<Set<int>>();

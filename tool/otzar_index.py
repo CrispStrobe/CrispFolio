@@ -1,11 +1,13 @@
 """Generate reader rows only after verified immutable HF readback."""
-import hashlib, json, re
+import hashlib, json, re, runpy
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
-BATCHES=("otzar","otzar_followup","otzar_alternatives")
+BATCHES=("otzar","otzar_followup","otzar_alternatives","tc_dicta_ocr","otzar_rabbinic","otzar_thought","otzar_recursive","otzar_section","otzar_biur","otzar_gap","otzar_next","otzar_radak","otzar_historical","otzar_licensed","otzar_tosefta","otzar_beeri","otzar_beeri_odf","otzar_commentary_recovery","otzar_commentary_followup")
 def rows(collection,root=ROOT):
     if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
+    rights=runpy.run_path(str(ROOT/"judaica_rights_holds.py"))
+    held=rights["holds"](root)
     seen=set()
     for batch in BATCHES:
         receipt=root/(batch+"_revision.json")
@@ -19,15 +21,19 @@ def rows(collection,root=ROOT):
         for r in records:
             if r["id"] in seen:raise ValueError("duplicate Otzar edition across published batches")
             seen.add(r["id"])
-        yield from batch_rows(collection,records,pin)
+        yield from batch_rows(collection,records,pin,held,rights["pinned_held"])
 
-def batch_rows(collection,records,pin):
+def batch_rows(collection,records,pin,held=None,is_held=None):
     for r in records:
         if r.get("reader_registered"):continue
         typ="otzar-dicta" if r["provider"]=="dicta" else "otzar-etext-"+r["tier"].lower()
         if typ!=collection:continue
+        if is_held and is_held(held,collection+"."+r["id"],r):continue
         point=r["pointing"];total=point["hebrew_script_words"]
-        description=f"{r['scope']} Quality: {r['quality']}; niqqud: {r['pointing_provenance']}. "
+        ocr=r["provider"]=="sefaria" and bool(re.search(r"\bOCR\b",r.get("version_notes",""),re.I))
+        quality="ocr" if ocr else r["quality"]
+        pointing="source-supplied OCR; not independently reviewed" if ocr else r["pointing_provenance"]
+        description=f"{r['scope']} Quality: {quality}; niqqud: {pointing}. "
         if total:description+=f"Vowel-marked Hebrew-script words: {point['marked_vowel_words']}/{total} ({100*point['marked_vowel_words']/total:.2f}%)."
         if r["provider"]=="dicta":description+=f" {r['source_pages']} source pages; generated marks are not reference gold."
         edition=r["version"]+(" · "+("pointed" if r["pointed"] else "unpointed") if r["provider"]=="dicta" else "")

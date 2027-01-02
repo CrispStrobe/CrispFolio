@@ -38,7 +38,7 @@ def get(url, host, cap=50_000_000, user_agent=None):
     if p.scheme!="https" or p.hostname!=host or p.username or p.password:
         raise ValueError("unexpected URL")
     # Refuse redirects: exact source host, no fallback mirror.
-    proc=subprocess.run(["curl","-fsS","--max-time","120","--max-filesize",str(cap),
+    proc=subprocess.run(["curl","-fsS","--retry","2","--retry-delay","1","--retry-max-time","30","--max-time","120","--max-filesize",str(cap),
                          "--proto","=https",*(["--user-agent",user_agent] if user_agent else []),url],capture_output=True,check=True)
     if not proc.stdout or len(proc.stdout)>cap: raise ValueError("invalid download size")
     return proc.stdout
@@ -78,6 +78,42 @@ def source_paths(paths):
             if c:out.add(c)
     return out
 
+def edition_source_paths(row):
+    """Deduplicate a pinned live witness against an explicitly compared export.
+
+    A stale export is a discovery alias, never authority to redistribute its
+    bytes. Require positive complete text comparison and an exact old digest.
+    """
+    out=set()
+    source=canonical(row.get("source_url"))
+    if source:out.add(source)
+    comparison=row.get("source_text_comparison") or {}
+    alias=canonical(comparison.get("stale_export_url"))
+    if (alias and comparison.get("all_sections_equal") is True
+            and re.fullmatch(r"[a-f0-9]{64}",comparison.get("stale_export_sha256") or "")):
+        out.add(alias)
+    return out
+
+def registered_source_paths(paths):
+    """Only accepted, hash-pinned registry rows reserve an edition path.
+
+    A source URL in an audit, held/unacquired list, or rights citation is not
+    evidence that an edition has been acquired. The exact payload path and
+    digest are mandatory, even for an unpublished pending registry.
+    """
+    out=set()
+    for path in paths:
+        if not path.exists(): continue
+        data=json.loads(path.read_text())
+        if not isinstance(data,dict): continue
+        for row in data.get("works",[]):
+            if (isinstance(row,dict) and isinstance(row.get("path"),str)
+                    and row["path"].startswith("authors/")
+                    and re.fullmatch(r"[a-f0-9]{64}",row.get("sha256") or "")
+                    and isinstance(row.get("bytes"),int) and row["bytes"]>0):
+                out.update(edition_source_paths(row))
+    return out
+
 def catalog_coverage(page, books, local, remote, pending):
     links={unquote(urlsplit(html.unescape(u)).path[1:]).replace("_"," ")
            for u in re.findall(r'href="(https://www.sefaria.org/[^"]+)"',page)}
@@ -98,16 +134,29 @@ def catalog_coverage(page, books, local, remote, pending):
             "version_path_counts":dict(counts),
             "note":"Exact URL path matches, not proof of completeness or rights; catalogue metadata not mirrored."}
 
+def index_structure(index):
+    """Stable structural evidence, not a claim of reviewed commentary links."""
+    def node(n):
+        return {k:n[k] for k in ("key","depth","sectionNames","addressTypes") if k in n} | (
+            {"nodes":[node(x) for x in n["nodes"]]} if "nodes" in n else {})
+    return dict(base_text_titles=index.get("base_text_titles", []),
+                base_text_mapping=index.get("base_text_mapping"),
+                index_schema=node(index.get("schema") or {}))
+
 def verified_sefaria(row, raw, versions):
     data=json.loads(raw)
     expected={"title":row["title"],"versionTitle":row["version"],"language":row["export_language"],"license":row["source_license"]}
     if any(data.get(k)!=v for k,v in expected.items()):raise ValueError("export metadata mismatch")
     v=[x for x in versions if x.get("versionTitle")==row["version"] and x.get("language")==row["export_language"]]
-    if len(v)!=1 or v[0].get("license")!=row["source_license"] or (v[0].get("actualLanguage") or v[0]["language"])!=row["language"]:
+    if len(v)!=1 or v[0].get("unreleased") or v[0].get("license")!=row["source_license"] or (v[0].get("actualLanguage") or v[0]["language"])!=row["language"]:
         raise ValueError("live licence or language mismatch")
     if v[0].get("versionSource")!=row["version_source"] or v[0].get("versionNotes","")!=row["version_notes"]:
         raise ValueError("source version provenance changed")
     if LICENSES.get(row["source_license"])!=row["licence"]:raise ValueError("unapproved licence")
+    if structure:=row.get("source_structure"):
+        if (structure["section_names"]!=data.get("sectionNames") or structure["address_types"]!=data.get("addressTypes")
+            or data.get("versionSource")!=row["version_source"]):
+            raise ValueError("export reference schema or provenance changed")
     if not data.get("sectionNames") and not (isinstance(data.get("text"),dict) and isinstance(data.get("schema"),dict)):
         raise ValueError("no recognized reference structure")
     ss=list(segments(data["text"]))
@@ -145,8 +194,18 @@ def pair_info(a,b):
             "equal_hebrew_letter_pages":sum(bare(a[n])==bare(b[n]) for n in a),
             "pair_status":"page matched; not verified equivalent by word or meaning"}
 
+def selected_dicta_pages(row,pages):
+    """Apply an explicit, reviewed partial-page inventory; never infer offsets."""
+    selection=row.get("dicta_page_selection")
+    if not selection:return pages
+    full=selection["archive_page_ids"]; keep=selection["retained_page_ids"]
+    if (full!=sorted(pages) or not keep or keep!=sorted(set(keep))
+        or not set(keep)<=set(full) or selection["excluded_page_ids"]!=sorted(set(full)-set(keep))):
+        raise ValueError("reviewed partial page inventory changed")
+    return {n:pages[n] for n in keep}
+
 def dicta_payload(row,raw):
-    p=safe_pages(raw,row["provider_id"],row["pointed"])
+    p=selected_dicta_pages(row,safe_pages(raw,row["provider_id"],row["pointed"]))
     # Preserve page numbers: blanks retain omitted source page numbers, and all
     # actual source page IDs are separately recorded, never claim complete print.
     data={"title":row["title"],"heTitle":row["heTitle"],"language":"he",
@@ -162,8 +221,8 @@ def stage(inputs,output,repo,batch=None):
     exclusions={(r["title"],r["version"]):r["reason"] for r in review["hold"]}
     books=json.loads((inputs/"sefaria-books.json").read_text())["books"]
     remote=source_paths([inputs/"sources.jsonl",inputs/"variants.jsonl"])
-    local=source_paths(p for p in repo.glob("*.json") if p.name not in {stem+"editions.json",stem+"coverage.json"})
-    pending=source_paths([inputs/"tc.json"])
+    local=registered_source_paths(p for p in repo.glob("*editions.json") if p.name not in {stem+"editions.json","torahcloud_editions.json"})
+    pending=registered_source_paths([inputs/"tc.json"])
     coverage=catalog_coverage((inputs/"otzar.html").read_text(),books,local,remote,pending)
     d=json.loads((inputs/"dicta.json").read_text())
     coverage["dicta_manifest"]={"records":len(d),"paired_urls":sum(bool(x.get("textFileURL") and x.get("nikudMetegFileURL")) for x in d),"category_counts":dict(Counter(x["categoryEnglish"] for x in d))}
@@ -191,7 +250,7 @@ def stage(inputs,output,repo,batch=None):
             if not lic:raise ValueError("uncleared licence "+str(v.get("license")))
             if v.get("unreleased"):raise ValueError("unreleased version")
             language=v.get("actualLanguage") or v["language"]
-            if language not in {"he","en","arc","de","fr","la","ar","es"}:raise ValueError("unsupported language")
+            if language not in {"he","en","arc","de","fr","la","ar","es","jrb"}:raise ValueError("unsupported language")
             raw=get(b["json_url"],"storage.googleapis.com");data=json.loads(raw)
             if sha(raw) in existing_shas:raise ValueError("existing exact HF bytes")
             wid=slug(title); sid="sefaria-otz-"+sha(b["json_url"].encode())[:12]
@@ -202,9 +261,12 @@ def stage(inputs,output,repo,batch=None):
                      credit=f"{name}; {title}; {v['versionTitle']}; Sefaria and edition contributors; {lic}; {v.get('versionSource')}; {b['json_url']}",
                      rights_evidence=LICENSE_MAP,scope="Edition as supplied; no independent proofreading or completeness claim.")
             row.update(verified_sefaria(row,raw,vv))
+            if re.search(r"\bOCR\b",row["version_notes"],re.I):
+                row["quality"]="ocr"
+                row["pointing_provenance"]="source supplied OCR; not independent reference gold"
+                row["scope"]="Source version notes identify OCR; edition-specific Sefaria licence, not the general Dicta download licence. No independent proofreading."
             return row,raw
         except Exception as e:return {"title":title,"version":b["versionTitle"],"status":str(e)[:250]},None
-    with ThreadPoolExecutor(max_workers=5) as executor:results=list(executor.map(acquire,jobs))
     rows=[]
     seen_hashes=set(existing_shas)
     seen_paths=set()
@@ -229,9 +291,10 @@ def stage(inputs,output,repo,batch=None):
         seen_hashes.add(row["sha256"]);seen_paths.add(row["path"])
         p=output/row["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
         rows.append(row)
-    for r,raw in results:
-        if raw is not None:add(r,raw)
-        else:held.append(r)
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        for r,raw in executor.map(acquire,jobs):
+            if raw is not None:add(r,raw)
+            else:held.append(r)
     def acquire_dicta(drow):
         book=drow["fileName"]
         author,name,wid,year=dicta_targets[book]
@@ -273,12 +336,12 @@ def stage(inputs,output,repo,batch=None):
     coverage["held"]=held
     coverage["hf_parent_reviewed"]=(inputs/"hf-rev").read_text().strip()
     coverage["staged"]={"editions":len(rows),"tier_counts":dict(Counter(r["tier"] for r in rows)),"bytes":sum(r["bytes"] for r in rows)}
-    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows}))
+    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows,**({"quality_corrections":review["quality_corrections"]} if review.get("quality_corrections") else {})}))
     (repo/(stem+"coverage.json")).write_bytes(dump(coverage))
     print(json.dumps({k:v for k,v in coverage.items() if k!="held"},ensure_ascii=False,indent=2))
     print("held",len(held),flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--inputs",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--repo",type=Path,default=ROOT)
-    p.add_argument("--batch",choices=["followup"])
+    p.add_argument("--batch",choices=["followup","rabbinic","thought"])
     a=p.parse_args();stage(a.inputs,a.output,a.repo,a.batch)

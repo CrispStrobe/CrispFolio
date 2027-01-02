@@ -476,53 +476,128 @@ ScreenReport screenPack(
     counts[kind] = (counts[kind] ?? 0) + 1;
   }
 
+  final checkAbbrev = active.contains(ScreenKind.abbrevMark);
+  final checkLongS = active.contains(ScreenKind.longS);
+  final checkLigature = active.contains(ScreenKind.ligature);
+  final checkStrayScript = active.contains(ScreenKind.strayScript);
+  final checkHyphen = active.contains(ScreenKind.hyphenSeam);
+  final checkCapitalV = active.contains(ScreenKind.capitalV) && latinLike;
+
+  // Precompute per-term findings once across the vocabulary instead of running
+  // regular expressions and script scans on every token occurrence.
+  final termCount = target.terms.length;
+  // 0 = clean, 1 = skipped (empty or allowed), 2 = has _TermScreen entry.
+  final termFlags = Uint8List(termCount);
+  final termInfo = List<_TermScreen?>.filled(termCount, null);
+  for (var id = 0; id < termCount; id++) {
+    final word = target.terms[id];
+    if (word.isEmpty || allow.contains(word)) {
+      termFlags[id] = 1;
+      continue;
+    }
+
+    (String, String)? abbrev;
+    var needsAfterQ = false;
+    if (checkAbbrev) {
+      final (found, checkAfterQ) = _findAbbrevWord(word, latinLike: latinLike, isLatin: isLatin);
+      abbrev = found;
+      needsAfterQ = checkAfterQ;
+    }
+    final longS = checkLongS && word.contains('\u017F');
+    final ligature = checkLigature ? (_ligatureRe.firstMatch(word)?[0]) : null;
+    final strayScript = checkStrayScript ? _mixedScriptsDetail(word) : null;
+    final hyphen = checkHyphen ? _wordHyphenSeam(word) : null;
+    String? capitalV;
+    if (checkCapitalV) {
+      final normalised = _normaliseCapitalVWord(word);
+      if (normalised != word) {
+        capitalV = 'vocalic V in capitals (→ $normalised)';
+      }
+    }
+
+    if (abbrev != null ||
+        needsAfterQ ||
+        longS ||
+        ligature != null ||
+        strayScript != null ||
+        hyphen != null ||
+        capitalV != null) {
+      termFlags[id] = 2;
+      termInfo[id] = _TermScreen(
+        word: word,
+        abbrev: abbrev,
+        needsAfterQ: needsAfterQ,
+        longS: longS,
+        ligature: ligature,
+        strayScript: strayScript,
+        hyphen: hyphen,
+        capitalV: capitalV,
+      );
+    }
+  }
+
   for (var p = 0; p < pack.passageCount; p++) {
     final ref = pack.refs[p];
     final start = pack.start(p);
     final end = pack.end(p);
+    final lastToken = end - 1;
     for (var t = start; t < end; t++) {
-      final word = target.value(t);
-      if (word.isEmpty || allow.contains(word)) continue;
-      final after = afterLayer?.value(t) ?? '';
-
-      if (active.contains(ScreenKind.abbrevMark)) {
-        final found = _findAbbrevMark(word, after, latinLike: latinLike, isLatin: isLatin);
-        if (found != null) {
-          add(p, t, ref, word, ScreenKind.abbrevMark, found.$1, found.$2);
+      final id = target.id(t);
+      final flag = termFlags[id];
+      if (flag == 1) continue;
+      if (flag == 0) {
+        if (checkHyphen && t == lastToken && afterLayer != null) {
+          final seam = _afterHyphenSeam(afterLayer.value(t));
+          if (seam != null) {
+            add(
+              p,
+              t,
+              ref,
+              target.terms[id],
+              ScreenKind.hyphenSeam,
+              seam,
+              'unjoined line/page-break hyphen',
+            );
+          }
         }
+        continue;
       }
 
-      if (active.contains(ScreenKind.longS) && word.contains('\u017F')) {
+      final info = termInfo[id]!;
+      final word = info.word;
+      if (info.needsAfterQ) {
+        if (afterLayer != null && afterLayer.value(t).startsWith(';')) {
+          add(p, t, ref, word, ScreenKind.abbrevMark, 'q;', 'enclitic q; abbreviation');
+        } else if (info.abbrev case final abbrev?) {
+          add(p, t, ref, word, ScreenKind.abbrevMark, abbrev.$1, abbrev.$2);
+        }
+      } else if (info.abbrev case final abbrev?) {
+        add(p, t, ref, word, ScreenKind.abbrevMark, abbrev.$1, abbrev.$2);
+      }
+
+      if (info.longS) {
         add(p, t, ref, word, ScreenKind.longS, '\u017F', 'long s (ſ)');
       }
 
-      if (active.contains(ScreenKind.ligature)) {
-        final match = _ligatureRe.firstMatch(word);
-        if (match != null) {
-          add(p, t, ref, word, ScreenKind.ligature, match[0]!, 'typographic ligature');
-        }
+      if (info.ligature case final lig?) {
+        add(p, t, ref, word, ScreenKind.ligature, lig, 'typographic ligature');
       }
 
-      if (active.contains(ScreenKind.strayScript)) {
-        final scripts = _wordScripts(word);
-        if (scripts.length > 1) {
-          final joined = scripts.join('+');
-          add(p, t, ref, word, ScreenKind.strayScript, word, 'mixed scripts ($joined)');
-        }
+      if (info.strayScript case final detail?) {
+        add(p, t, ref, word, ScreenKind.strayScript, word, detail);
       }
 
-      if (active.contains(ScreenKind.hyphenSeam)) {
-        final seam = _hyphenSeam(word, after, isPassageEnd: t == end - 1);
+      if (info.hyphen case final seam?) {
+        add(p, t, ref, word, ScreenKind.hyphenSeam, seam, 'unjoined line/page-break hyphen');
+      } else if (checkHyphen && t == lastToken && afterLayer != null) {
+        final seam = _afterHyphenSeam(afterLayer.value(t));
         if (seam != null) {
           add(p, t, ref, word, ScreenKind.hyphenSeam, seam, 'unjoined line/page-break hyphen');
         }
       }
 
-      if (active.contains(ScreenKind.capitalV) && latinLike) {
-        final normalised = _normaliseCapitalVWord(word);
-        if (normalised != word) {
-          add(p, t, ref, word, ScreenKind.capitalV, word, 'vocalic V in capitals (→ $normalised)');
-        }
+      if (info.capitalV case final detail?) {
+        add(p, t, ref, word, ScreenKind.capitalV, word, detail);
       }
     }
   }
@@ -569,12 +644,22 @@ List<SpellingCandidate> spellingCandidates(
   }
   final lang = pack.info.language;
   final counts = <String, int>{};
-  for (var t = 0; t < pack.tokenCount; t++) {
-    final raw = target.value(t);
+  final termCount = target.terms.length;
+  Uint32List? rawCounts;
+  if (!target.indexed) {
+    rawCounts = Uint32List(termCount);
+    for (var t = 0; t < pack.tokenCount; t++) {
+      rawCounts[target.id(t)]++;
+    }
+  }
+  for (var id = 0; id < termCount; id++) {
+    final n = target.indexed ? target.count(id) : rawCounts![id];
+    if (n == 0) continue;
+    final raw = target.terms[id];
     if (raw.length < 3 || allow.contains(raw) || !_wordLettersRe.hasMatch(raw)) continue;
     final low = raw.toLowerCase();
     if (allow.contains(low)) continue;
-    counts[low] = (counts[low] ?? 0) + 1;
+    counts[low] = (counts[low] ?? 0) + n;
   }
 
   final groups = <String, List<(String, int)>>{};
@@ -732,76 +817,104 @@ String _normaliseCapitalVWord(String word) {
   return changed ? String.fromCharCodes(codes) : word;
 }
 
-(String, String)? _findAbbrevMark(
-  String word,
-  String after, {
+class _TermScreen {
+  const _TermScreen({
+    required this.word,
+    required this.abbrev,
+    required this.needsAfterQ,
+    required this.longS,
+    required this.ligature,
+    required this.strayScript,
+    required this.hyphen,
+    required this.capitalV,
+  });
+
+  final String word;
+  final (String, String)? abbrev;
+  final bool needsAfterQ;
+  final bool longS;
+  final String? ligature;
+  final String? strayScript;
+  final String? hyphen;
+  final String? capitalV;
+}
+
+/// Evaluates the word-only portion of abbreviation screening and reports
+/// whether an enclitic `q`/`Q` + `;` check against `after` is still needed.
+((String, String)?, bool) _findAbbrevWord(
+  String word, {
   required bool latinLike,
   required bool isLatin,
 }) {
   final ext = _abbrevExtRe.firstMatch(word);
-  if (ext != null) return (ext[0]!, 'medieval abbreviation glyph');
+  if (ext != null) return ((ext[0]!, 'medieval abbreviation glyph'), false);
   if (word.contains('q;') || word.contains('Q;')) {
-    return ('q;', 'enclitic q; abbreviation');
+    return (('q;', 'enclitic q; abbreviation'), false);
   }
-  if ((word.endsWith('q') || word.endsWith('Q')) && after.startsWith(';')) {
-    return ('q;', 'enclitic q; abbreviation');
-  }
-  if (!latinLike) return null;
+  final endsWithQ = word.endsWith('q') || word.endsWith('Q');
+  if (!latinLike) return (null, endsWithQ);
   final comb = _latinCombiningRe.firstMatch(word);
-  if (comb != null) return (comb[0]!, 'combining nasal/abbreviation bar');
+  if (comb != null) return ((comb[0]!, 'combining nasal/abbreviation bar'), endsWithQ);
   final nasal = _nasalVowelRe.firstMatch(word);
-  if (nasal != null) return (nasal[0]!, 'nasal/macron abbreviation vowel');
+  if (nasal != null) return ((nasal[0]!, 'nasal/macron abbreviation vowel'), endsWithQ);
   if (isLatin) {
     final latOnly = _latinOnlyAbbrevRe.firstMatch(word);
-    if (latOnly != null) return (latOnly[0]!, 'medieval Latin abbreviation glyph');
+    if (latOnly != null) return ((latOnly[0]!, 'medieval Latin abbreviation glyph'), endsWithQ);
   }
-  return null;
+  return (null, endsWithQ);
 }
 
-List<String> _wordScripts(String word) {
-  final seen = <String>{};
-  for (final rune in word.runes) {
-    final script = _letterScript(rune);
-    if (script != null) seen.add(script);
-  }
-  return seen.toList()..sort();
-}
+// Script bitmask in alphabetical order: arabic, cyrillic, greek, hebrew, latin.
+const _scriptNames = ['arabic', 'cyrillic', 'greek', 'hebrew', 'latin'];
 
-String? _letterScript(int rune) {
-  if ((rune >= 0x0041 && rune <= 0x005A) ||
-      (rune >= 0x0061 && rune <= 0x007A) ||
-      (rune >= 0x00C0 && rune <= 0x024F && rune != 0x00D7 && rune != 0x00F7) ||
-      (rune >= 0x1E00 && rune <= 0x1EFF)) {
-    return 'latin';
+String? _mixedScriptsDetail(String word) {
+  var mask = 0;
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if ((c >= 0x0041 && c <= 0x005A) ||
+        (c >= 0x0061 && c <= 0x007A) ||
+        (c >= 0x00C0 && c <= 0x024F && c != 0x00D7 && c != 0x00F7) ||
+        (c >= 0x1E00 && c <= 0x1EFF)) {
+      mask |= 1 << 4;
+    } else if ((c >= 0x0370 && c <= 0x03FF) || (c >= 0x1F00 && c <= 0x1FFF)) {
+      mask |= 1 << 2;
+    } else if (c >= 0x0400 && c <= 0x052F) {
+      mask |= 1 << 1;
+    } else if (c >= 0x05D0 && c <= 0x05EA) {
+      mask |= 1 << 3;
+    } else if ((c >= 0x0621 && c <= 0x064A) || (c >= 0x0671 && c <= 0x06D3)) {
+      mask |= 1 << 0;
+    }
   }
-  if ((rune >= 0x0370 && rune <= 0x03FF) || (rune >= 0x1F00 && rune <= 0x1FFF)) {
-    return 'greek';
+  if ((mask & (mask - 1)) == 0) return null;
+  final buf = StringBuffer('mixed scripts (');
+  var first = true;
+  for (var bit = 0; bit < _scriptNames.length; bit++) {
+    if ((mask & (1 << bit)) != 0) {
+      if (!first) buf.write('+');
+      buf.write(_scriptNames[bit]);
+      first = false;
+    }
   }
-  if (rune >= 0x0400 && rune <= 0x052F) {
-    return 'cyrillic';
-  }
-  if (rune >= 0x05D0 && rune <= 0x05EA) {
-    return 'hebrew';
-  }
-  if ((rune >= 0x0621 && rune <= 0x064A) || (rune >= 0x0671 && rune <= 0x06D3)) {
-    return 'arabic';
-  }
-  return null;
+  buf.write(')');
+  return buf.toString();
 }
 
 const _hyphenChars = {'-', '\u2010', '\u2011', '\u2E17'};
 
-String? _hyphenSeam(String word, String after, {required bool isPassageEnd}) {
+String? _wordHyphenSeam(String word) {
   if (word.length > 1) {
     final last = word[word.length - 1];
     if (_hyphenChars.contains(last)) return last;
   }
-  if (isPassageEnd) {
-    final trimmed = after.trim();
-    if (trimmed.isNotEmpty) {
-      final last = trimmed[trimmed.length - 1];
-      if (_hyphenChars.contains(last)) return last;
-    }
+  return null;
+}
+
+String? _afterHyphenSeam(String after) {
+  final trimmed = after.trim();
+  if (trimmed.isNotEmpty) {
+    final last = trimmed[trimmed.length - 1];
+    if (_hyphenChars.contains(last)) return last;
   }
   return null;
 }

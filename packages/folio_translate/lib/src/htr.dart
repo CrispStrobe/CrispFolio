@@ -224,7 +224,10 @@ enum HtrRecognizerKind {
   eynollah,
 
   /// Experimental MiniCPM-OCR. Requires both MiniCPM and Qwen3.5 runtime gates.
-  minicpm;
+  minicpm,
+
+  /// Polytonic Greek compact x1 CTC line recognizer.
+  greekCompact;
 
   /// Whether this recognizer natively transcribes a full page image without
   /// needing a separate Kraken BLLA line segmenter.
@@ -380,6 +383,32 @@ const List<OcrModelSpec> knownOcrModels = [
     maxSide: 2048,
     notes: 'Lightweight CPU Arabic line OCR GGUF.',
   ),
+  OcrModelSpec(
+    id: 'openiti-aocp-arabic-print',
+    name: 'OpenITI AOCP Classical Arabic Print (Kraken)',
+    repository: 'OpenITI/arabic_ocr_data',
+    revision: 'main',
+    licence: 'CC-BY-4.0',
+    scripts: ['ar', 'fa'],
+    kind: HtrRecognizerKind.ppocrv6,
+    maxSide: 2048,
+    notes:
+        'OpenITI AOCP / MAKHZAN classical Arabic & Persian print/lithograph HTR; '
+        'use baseline line crops and verify CER against held-out tafsir/print pages.',
+  ),
+  OcrModelSpec(
+    id: 'openiti-makhzan-arabic-ms',
+    name: 'OpenITI MAKHZAN Arabic Manuscript HTR (Kraken, Naskh/Maghribi/Early)',
+    repository: 'OpenITI/MAKHZAN',
+    revision: 'main',
+    licence: 'CC-BY-4.0',
+    scripts: ['ar'],
+    kind: HtrRecognizerKind.ppocrv6,
+    maxSide: 2048,
+    notes:
+        'OpenITI MAKHZAN manuscript HTR benchmark & Kraken baseline pipeline '
+        '(Naskh/Maghribi; early Hijazi/Kufic rasm transcription remains experimental/needs_review).',
+  ),
 ];
 
 /// Reads a single string metadata entry [targetKey] from the prefix of a GGUF
@@ -477,6 +506,7 @@ HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
       .toLowerCase();
   if (arch == 'eynollah_ocr') return HtrRecognizerKind.eynollah;
   if (arch == 'minicpm_ocr') return HtrRecognizerKind.minicpm;
+  if (arch == 'greek_compact') return HtrRecognizerKind.greekCompact;
   if (arch == 'trocr') return HtrRecognizerKind.trocr;
   if (arch == 'tesseract_lstm' || arch == 'tesseract') return HtrRecognizerKind.tesseract;
   if (arch == 'qwen2vl' || arch == 'qwen2_vl' || arch == 'qwen2_5_vl' || arch == 'qwen3vl') {

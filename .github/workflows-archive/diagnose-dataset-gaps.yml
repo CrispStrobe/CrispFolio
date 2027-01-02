@@ -1,0 +1,61 @@
+name: Diagnose remaining dataset reader gaps
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths: ['.github/workflows/diagnose-dataset-gaps.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e2b9370c860162a69618e9a3313a6a57a9f052af
+          persist-credentials: false
+      - run: |
+          python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
+          cat index-check/dataset-index/summary.json
+          python3 - <<'PY'
+          import sys, collections, json, re
+          sys.path.insert(0,'tool')
+          from build_dataset_index import dataset_rows, reader_rows, additional_reader_rows, ROOT, FALLBACK_LICENCES
+          rev=json.load(open('index-check/dataset-index/summary.json'))['revision']
+          a,w,v,s=(dataset_rows(rev,t) for t in ('authors','works','variants','sources'))
+          rr=reader_rows(ROOT/'packages/folio_import/lib/src/works')
+          extra=additional_reader_rows(a,w,s,v,rr,rev)
+          mapped={r.split('\t')[6].split('|')[0] for _,r in rr+extra if len(r.split('\t'))>6}
+          sm={r['id']:r for r in s}; am={r['id']:r for r in a}; wm={r['id']:r for r in w}
+          stats=collections.Counter(); examples={}; authors=collections.Counter()
+          for r in v:
+            p=r['path']; form=r.get('format','')
+            if p in mapped: continue
+            if form.lower() in ('pdf','jpg','png'): continue
+            sr=sm.get('/'.join((r['author'],r['work'],r['source'])),{})
+            lic=FALLBACK_LICENCES.get(r.get('licence'))
+            clean=re.sub(r'^[a-z]{2,3}(?:-[a-zA-Z0-9]+)?(?=[.-])','LANG',p.rsplit('/',1)[-1])
+            reason=[]
+            if not lic: reason.append('rights')
+            if not sr: reason.append('source')
+            if lic!=FALLBACK_LICENCES.get(sr.get('licence')): reason.append('licence-mismatch')
+            if not r.get('credit'): reason.append('credit')
+            if not(r.get('rights_basis') or sr.get('rights')): reason.append('rights-evidence')
+            if not r.get('quality'): reason.append('quality')
+            if not re.fullmatch(r'[a-f0-9]{64}',r.get('sha256') or ''): reason.append('sha')
+            if not (r.get('author') in am and '/'.join((r['author'],r['work'])) in wm): reason.append('identity')
+            k=(form,clean,str(r.get('licence')),','.join(reason) or 'parser-or-other')
+            stats[k]+=1
+            if k not in examples:
+              examples[k]={'path':p,'source':r['source'],'quality':r.get('quality'),'source_quality':sr.get('quality'),'notes':str(r.get('notes',''))[:240]}
+            if re.search(r'farabi|averro|rushd',r['author'],re.I): authors[(r['author'],form,','.join(reason) or 'parser-or-other')]+=1
+          print('REMAINING UNMAPPED',len(v)-sum(r['path'] in mapped for r in v))
+          print('UNMAPPED FORMATS',collections.Counter((r.get('format'), r.get('licence')) for r in v if r['path'] not in mapped))
+          print('TOP GAP GROUPS')
+          for k,n in stats.most_common(100): print(n,json.dumps(k,ensure_ascii=False),json.dumps(examples[k],ensure_ascii=False))
+          print('AUTHOR GAPS',authors)
+          print('AUTHOR READERS')
+          for r in v:
+            if re.search(r'farabi|averro|rushd',r['author'],re.I):
+              print('MAPPED' if r['path'] in mapped else 'UNMAPPED', r['path'], r.get('licence'), r.get('quality'))
+          PY

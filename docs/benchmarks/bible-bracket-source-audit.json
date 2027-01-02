@@ -1,0 +1,211 @@
+{
+  "bible-job16": {
+    "source": "STEPBible TVTMS; eBible.org Van Dyck and Clementine Vulgate",
+    "referenceLicence": "CC-BY-4.0",
+    "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+    "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+    "editionLicence": "Public Domain",
+    "editions": {
+      "ar": "https://ebible.org/details.php?id=arb-vd",
+      "la": "https://ebible.org/details.php?id=latVUC"
+    },
+    "sourceSha256": {
+      "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+      "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+      "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+    },
+    "passage": "JOB 16:1\u20139",
+    "naturalSplit": [
+      "4",
+      [
+        "4",
+        "5"
+      ]
+    ],
+    "manifestSha256": "6e9c6e9df7c432e238e1e21aacaa5a29b807342659d2180aedc6475a1bf87732",
+    "unitsSha256": "01a3b2f66e6b5687df2987a3556a352978db2ac4a3a31cc64b4aa37148f6cedf",
+    "referenceEdges": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "4",
+        "5"
+      ],
+      [
+        "5",
+        "6"
+      ],
+      [
+        "6",
+        "7"
+      ],
+      [
+        "7",
+        "8"
+      ],
+      [
+        "8",
+        "9"
+      ],
+      [
+        "9",
+        "10"
+      ]
+    ],
+    "uniqueWindows": 35,
+    "referenceType": "Published conditional versification mapping and verified chapter-final counts; not annotated translation spans",
+    "windowWidthWords": 8
+  },
+  "bible-num20": {
+    "source": "STEPBible TVTMS; eBible.org Van Dyck and Clementine Vulgate",
+    "referenceLicence": "CC-BY-4.0",
+    "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+    "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+    "editionLicence": "Public Domain",
+    "editions": {
+      "ar": "https://ebible.org/details.php?id=arb-vd",
+      "la": "https://ebible.org/details.php?id=latVUC"
+    },
+    "sourceSha256": {
+      "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+      "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+      "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+    },
+    "passage": "NUM 20:22\u201329",
+    "naturalSplit": [
+      "28",
+      [
+        "28",
+        "29"
+      ]
+    ],
+    "manifestSha256": "59eaeddeaa59c73fa34e169de50010def0955e18de2722edc3b98533512de754",
+    "unitsSha256": "06f63bb837ac9e09735046e9ca2a39fe8508433135377db0bda121bc52146dcc",
+    "referenceEdges": [
+      [
+        "22",
+        "22"
+      ],
+      [
+        "23",
+        "23"
+      ],
+      [
+        "24",
+        "24"
+      ],
+      [
+        "25",
+        "25"
+      ],
+      [
+        "26",
+        "26"
+      ],
+      [
+        "27",
+        "27"
+      ],
+      [
+        "28",
+        "28"
+      ],
+      [
+        "28",
+        "29"
+      ],
+      [
+        "29",
+        "30"
+      ]
+    ],
+    "uniqueWindows": 35,
+    "referenceType": "Published conditional versification mapping and verified chapter-final counts; not annotated translation spans",
+    "windowWidthWords": 8
+  },
+  "bible-amos6": {
+    "source": "STEPBible TVTMS; eBible.org Van Dyck and Clementine Vulgate",
+    "referenceLicence": "CC-BY-4.0",
+    "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+    "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+    "editionLicence": "Public Domain",
+    "editions": {
+      "ar": "https://ebible.org/details.php?id=arb-vd",
+      "la": "https://ebible.org/details.php?id=latVUC"
+    },
+    "sourceSha256": {
+      "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+      "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+      "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+    },
+    "passage": "AMO 6:6\u201314",
+    "naturalSplit": [
+      "10",
+      [
+        "10",
+        "11"
+      ]
+    ],
+    "manifestSha256": "4980b1d4e33ac66546dd014190e60d04232dcfdd7160f79ef373c6327306950a",
+    "unitsSha256": "94f4a4d10ee06db572a0e03c338a907d2926ac28d3b5b93c39accf9e9c4f1395",
+    "referenceEdges": [
+      [
+        "6",
+        "6"
+      ],
+      [
+        "7",
+        "7"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "9",
+        "9"
+      ],
+      [
+        "10",
+        "10"
+      ],
+      [
+        "10",
+        "11"
+      ],
+      [
+        "11",
+        "12"
+      ],
+      [
+        "12",
+        "13"
+      ],
+      [
+        "13",
+        "14"
+      ],
+      [
+        "14",
+        "15"
+      ]
+    ],
+    "uniqueWindows": 47,
+    "referenceType": "Published conditional versification mapping and verified chapter-final counts; not annotated translation spans",
+    "windowWidthWords": 8
+  }
+}

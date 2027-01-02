@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "dataset_id": "crispfolio-study-13-reuse-budget-v1",
+  "version": "1.0.0",
+  "evidence_kind": "syntheticRegression",
+  "licence": "CC0-1.0",
+  "attribution": "CrispFolio STUDY-13 Multi-Stratum Adjudicated Evaluation Panel (CC0-1.0)",
+  "split": "held_out",
+  "vector_model": "pinned-8d-concept-unit-vectors-v1",
+  "exclusions": [
+    "Shared-source sibling pair (shared_source_1) is tracked separately from positive direct borrowing and hard-negative false positives.",
+    "Built-in CC0 panel exercises all STUDY-13 strata offline; supply an external held-out adjudicated JSON + Passim export for empirical corpus claims."
+  ],
+  "passages": [
+    {
+      "pack_id": "src_sapientia_la",
+      "ref": "1.1",
+      "language": "la",
+      "role": "source",
+      "title": "De Sapientia Antiqua (CC0 Held-Out Source)",
+      "author": "Auctor Primus",
+      "text": "Sapientia prima illuminat intellectum humanum et ordinat rationem ad veritatem perpetuam.",
+      "vector": [0.92, 0.05, 0.35, 0.10, 0.04, 0.00, 0.05, 0.00]
+    },
+    {
+      "pack_id": "src_sapientia_la",
+      "ref": "1.2",
+      "language": "la",
+      "role": "source",
+      "title": "De Sapientia Antiqua (CC0 Held-Out Source)",
+      "author": "Auctor Primus",
+      "text": "Iustitia vera servat pacem civitatis et defendit populum contra iniuriam tyrannorum.",
+      "vector": [0.06, 0.94, 0.05, 0.04, 0.32, 0.00, 0.02, 0.00]
+    },
+    {
+      "pack_id": "src_sapientia_la",
+      "ref": "2.1",
+      "language": "la",
+      "role": "source",
+      "title": "De Sapientia Antiqua (CC0 Held-Out Source)",
+      "author": "Auctor Primus",
+      "text": "Anima rationalis contemplatur formas aeternas sine corporeo organo per lumen intellectus.",
+      "vector": [0.22, 0.04, 0.95, 0.12, 0.03, 0.00, 0.04, 0.00]
+    },
+    {
+      "pack_id": "src_sapientia_la",
+      "ref": "2.2",
+      "language": "la",
+      "role": "source",
+      "title": "De Sapientia Antiqua (CC0 Held-Out Source)",
+      "author": "Auctor Primus",
+      "text": "Ordo universi procedit ab uno principio immobili quod movet omnia sicut desideratum.",
+      "vector": [0.14, 0.03, 0.12, 0.96, 0.05, 0.00, 0.04, 0.00]
+    },
+    {
+      "pack_id": "src_chronica_la",
+      "ref": "3.1",
+      "language": "la",
+      "role": "source",
+      "title": "Chronica Scholastica (CC0 Distractor Source)",
+      "author": "Auctor Secundus",
+      "text": "Incipit liber tertius in nomine domini nostri amen explicit prologus caput primum.",
+      "vector": [0.02, 0.02, 0.02, 0.02, 0.02, 0.99, 0.02, 0.02]
+    },
+    {
+      "pack_id": "src_chronica_la",
+      "ref": "3.2",
+      "language": "la",
+      "role": "source",
+      "title": "Chronica Scholastica (CC0 Distractor Source)",
+      "author": "Auctor Secundus",
+      "text": "Ratio dialectica dividit syllogismum demonstrativum per figuras et modos in schola logicorum.",
+      "vector": [0.58, 0.08, 0.44, 0.10, 0.06, 0.02, 0.03, 0.66]
+    },
+    {
+      "pack_id": "src_psalter_common_la",
+      "ref": "Ps.110.10",
+      "language": "la",
+      "role": "shared_antecedent",
+      "title": "Shared Antecedent Proverbium (CC0 Control)",
+      "author": "Fons Communis",
+      "text": "Initium sapientiae timor domini intellectus bonus omnibus facientibus eum.",
+      "vector": [0.30, 0.04, 0.18, 0.06, 0.04, 0.05, 0.93, 0.00]
+    },
+    {
+      "pack_id": "src_sibling_commentary_la",
+      "ref": "4.1",
+      "language": "la",
+      "role": "source",
+      "title": "Commentarium Fratris (CC0 Shared-Source Control)",
+      "author": "Auctor Tertius",
+      "text": "Nam scriptum est initium sapientiae timor domini intellectus bonus omnibus facientibus eum.",
+      "vector": [0.31, 0.04, 0.19, 0.06, 0.04, 0.06, 0.92, 0.00]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.1",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Hic dicendum quod sapientia prima illuminat intellectum humanum et ordinat rationem ad veritatem perpetuam.",
+      "vector": [0.91, 0.05, 0.36, 0.11, 0.04, 0.01, 0.05, 0.00]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.4",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Incipit liber tertius in nomine domini nostri amen explicit prologus caput primum.",
+      "vector": [0.02, 0.02, 0.02, 0.02, 0.02, 0.99, 0.02, 0.02]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.2",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Ivftitia vera fervat pacem ciuitatis et defendit popvlvm contra inivriam tyrannorvm.",
+      "vector": [0.06, 0.93, 0.05, 0.04, 0.33, 0.00, 0.02, 0.00]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.3",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Mens incorporea species immutabiles absque instrumento sensibili claritate mentis intuetur.",
+      "vector": [0.23, 0.04, 0.94, 0.13, 0.03, 0.00, 0.04, 0.01]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.5",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Syllogismus dialecticus in schola disputatur sed alia quaestio de grammatica proponitur.",
+      "vector": [0.55, 0.08, 0.42, 0.10, 0.06, 0.02, 0.03, 0.69]
+    },
+    {
+      "pack_id": "tgt_tractatus_la",
+      "ref": "T.6",
+      "language": "la",
+      "role": "target",
+      "title": "Tractatus Posterior (CC0 Held-Out Target)",
+      "author": "Magister Quartus",
+      "text": "Sicut legitur initium sapientiae timor domini intellectus bonus omnibus facientibus eum.",
+      "vector": [0.30, 0.04, 0.18, 0.06, 0.04, 0.05, 0.93, 0.00]
+    },
+    {
+      "pack_id": "tgt_translation_en",
+      "ref": "E.1",
+      "language": "en",
+      "role": "target",
+      "title": "English Philosophical Treatise (CC0 Cross-Lingual Target)",
+      "author": "Translator Quintus",
+      "text": "The order of the universe proceeds from one unmoved first principle which moves all things as desired.",
+      "vector": [0.15, 0.03, 0.12, 0.95, 0.05, 0.00, 0.04, 0.00]
+    },
+    {
+      "pack_id": "tgt_translation_en",
+      "ref": "E.2",
+      "language": "en",
+      "role": "target",
+      "title": "English Philosophical Treatise (CC0 Cross-Lingual Target)",
+      "author": "Translator Quintus",
+      "text": "First wisdom illuminates the human intellect and directs reason toward perpetual truth.",
+      "vector": [0.91, 0.05, 0.36, 0.10, 0.04, 0.00, 0.05, 0.00]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "lat_verbatim_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.1",
+      "source_pack": "src_sapientia_la",
+      "source_ref": "1.1",
+      "stratum": "verbatim",
+      "judgment": "positive",
+      "target_start": 3,
+      "target_end": 14,
+      "source_start": 0,
+      "source_end": 11,
+      "adjudication_note": "Direct Latin quotation after scholastic introducer \"Hic dicendum quod\"."
+    },
+    {
+      "case_id": "lat_ocr_noise_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.2",
+      "source_pack": "src_sapientia_la",
+      "source_ref": "1.2",
+      "stratum": "ocr_noise",
+      "judgment": "positive",
+      "target_start": 0,
+      "target_end": 11,
+      "source_start": 0,
+      "source_end": 11,
+      "adjudication_note": "Historical print OCR deformation (u/v, i/j, long-s/f) of Latin source."
+    },
+    {
+      "case_id": "lat_paraphrase_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.3",
+      "source_pack": "src_sapientia_la",
+      "source_ref": "2.1",
+      "stratum": "paraphrase",
+      "judgment": "positive",
+      "adjudication_note": "Conceptual Latin paraphrase with synonym substitution (no exact token span)."
+    },
+    {
+      "case_id": "tr_pair_la_en_1",
+      "target_pack": "tgt_translation_en",
+      "target_ref": "E.1",
+      "source_pack": "src_sapientia_la",
+      "source_ref": "2.2",
+      "stratum": "translated_pair",
+      "judgment": "positive",
+      "adjudication_note": "Latin->English translated parallel (ARI-06 cross-lingual stratum)."
+    },
+    {
+      "case_id": "tr_pair_la_en_2",
+      "target_pack": "tgt_translation_en",
+      "target_ref": "E.2",
+      "source_pack": "src_sapientia_la",
+      "source_ref": "1.1",
+      "stratum": "translated_pair",
+      "judgment": "positive",
+      "adjudication_note": "Latin->English translated parallel of wisdom/intellect source."
+    },
+    {
+      "case_id": "hn_boilerplate_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.4",
+      "source_pack": "src_chronica_la",
+      "source_ref": "3.1",
+      "stratum": "boilerplate",
+      "judgment": "hard_negative",
+      "adjudication_note": "Generic incipit/explicit liturgical formula; not literary borrowing."
+    },
+    {
+      "case_id": "hn_topical_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.5",
+      "source_pack": "src_chronica_la",
+      "source_ref": "3.2",
+      "stratum": "topical_overlap",
+      "judgment": "hard_negative",
+      "adjudication_note": "Shared scholastic logic vocabulary without passage reuse."
+    },
+    {
+      "case_id": "shared_source_1",
+      "target_pack": "tgt_tractatus_la",
+      "target_ref": "T.6",
+      "source_pack": "src_sibling_commentary_la",
+      "source_ref": "4.1",
+      "stratum": "shared_source",
+      "judgment": "shared_source",
+      "common_source_id": "src_psalter_common_la::Ps.110.10",
+      "adjudication_note": "Both witnesses independently quote Ps. 110:10; excluded from direct borrowing."
+    }
+  ]
+}

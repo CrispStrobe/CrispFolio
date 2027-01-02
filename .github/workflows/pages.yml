@@ -36,6 +36,8 @@ jobs:
         with:
           ref: gh-pages
           fetch-depth: 1
+      - name: Identify the Pages artifact
+        run: git rev-parse HEAD > pages-revision.txt
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,9893 @@
+{
+  "stage": "development",
+  "revision": "4cb0097dfa1217623223382eb8de8bc716c507b7",
+  "modelRevision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "modelPins": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "sourcePins": {
+    "LaBarbeBleue_BlueBeard": {
+      "sha256": "388206ee21521cd5047a9150806d66f163f7eff0cc1015371cbdc07b38428e88",
+      "bytes": 2631753,
+      "file": "BarbeBleue_BlueBeard.ali.xml"
+    },
+    "ChatBotte_MasterCat": {
+      "sha256": "cfdab161b0383fa0bd8d1cb9430ae95c1e8d7d6e28b42a5070bbf44d98275949",
+      "bytes": 2191179,
+      "file": "ChatBotte_MasterCat.ali.xml"
+    }
+  },
+  "annotations": {
+    "LaBarbeBleue_BlueBeard": {
+      "leafPairs": 1522,
+      "multiTokenLeafPairs": 371,
+      "emptyChunks": 1,
+      "chunks": 68
+    },
+    "ChatBotte_MasterCat": {
+      "leafPairs": 1453,
+      "multiTokenLeafPairs": 280,
+      "chunks": 52
+    }
+  },
+  "encoding": {
+    "count": 7904,
+    "maxTokens": 50,
+    "runtime": "1.23.2",
+    "inputSha256": "4f81f7500844bba9cbe1c07e28705f4e4451760c5af89c4e5ae638081a01dc2a",
+    "vectorSha256": "1408cd580de36b4d661057c8d2d997279e8b6fbc141a9132d6d59b823caff73d",
+    "seconds": 17.0
+  },
+  "baseline": [
+    0.76,
+    0.01
+  ],
+  "selected": [
+    3,
+    0.1,
+    0.84,
+    0.01,
+    0.015
+  ],
+  "grid": [
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 218,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 60,
+        "uniqueMultiTokenSource": 17,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 218,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 60,
+        "uniqueMultiTokenSource": 17,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 158,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 45,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 158,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 45,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.1,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 220,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 61,
+        "uniqueMultiTokenSource": 18,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 233,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 64,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 237,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 65,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 218,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 60,
+        "uniqueMultiTokenSource": 17,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 218,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 60,
+        "uniqueMultiTokenSource": 17,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 231,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 63,
+        "uniqueMultiTokenSource": 19,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 158,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 45,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 158,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 45,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.2,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 162,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 46,
+        "uniqueMultiTokenSource": 8,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 527,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 140,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 527,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 140,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 595,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 157,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 595,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 157,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 607,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 160,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 607,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 160,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 527,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 140,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 527,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 140,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 595,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 157,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 595,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 157,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 607,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 160,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 607,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 160,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 525,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 139,
+        "uniqueMultiTokenSource": 37,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 525,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 139,
+        "uniqueMultiTokenSource": 37,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 593,
+        "newWrong": 17,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 156,
+        "uniqueMultiTokenSource": 46,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 593,
+        "newWrong": 17,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 156,
+        "uniqueMultiTokenSource": 46,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 593,
+        "newWrong": 19,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 156,
+        "uniqueMultiTokenSource": 46,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 593,
+        "newWrong": 19,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 156,
+        "uniqueMultiTokenSource": 46,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 387,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 106,
+        "uniqueMultiTokenSource": 19,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 387,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 106,
+        "uniqueMultiTokenSource": 19,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 410,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 113,
+        "uniqueMultiTokenSource": 22,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 410,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 113,
+        "uniqueMultiTokenSource": 22,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 410,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 113,
+        "uniqueMultiTokenSource": 22,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.1,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 410,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 113,
+        "uniqueMultiTokenSource": 22,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 575,
+        "newWrong": 8,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 150,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 559,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 147,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 648,
+        "newWrong": 43,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 168,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 627,
+        "newWrong": 39,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 164,
+        "uniqueMultiTokenSource": 48,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 660,
+        "newWrong": 54,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 171,
+        "uniqueMultiTokenSource": 51,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 639,
+        "newWrong": 49,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 167,
+        "uniqueMultiTokenSource": 50,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 575,
+        "newWrong": 8,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 150,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 559,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 147,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 648,
+        "newWrong": 43,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 168,
+        "uniqueMultiTokenSource": 49,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 627,
+        "newWrong": 39,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 164,
+        "uniqueMultiTokenSource": 48,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 660,
+        "newWrong": 54,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 171,
+        "uniqueMultiTokenSource": 51,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 639,
+        "newWrong": 49,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 167,
+        "uniqueMultiTokenSource": 50,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 573,
+        "newWrong": 7,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 149,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 557,
+        "newWrong": 4,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 146,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 646,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 167,
+        "uniqueMultiTokenSource": 48,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 625,
+        "newWrong": 31,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 163,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 646,
+        "newWrong": 38,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 167,
+        "uniqueMultiTokenSource": 48,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 625,
+        "newWrong": 33,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 163,
+        "uniqueMultiTokenSource": 47,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 423,
+        "newWrong": 7,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 114,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 413,
+        "newWrong": 4,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 112,
+        "uniqueMultiTokenSource": 20,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 446,
+        "newWrong": 7,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 121,
+        "uniqueMultiTokenSource": 23,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 436,
+        "newWrong": 4,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 119,
+        "uniqueMultiTokenSource": 23,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 446,
+        "newWrong": 7,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 121,
+        "uniqueMultiTokenSource": 23,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.2,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 436,
+        "newWrong": 4,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 119,
+        "uniqueMultiTokenSource": 23,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 841,
+        "newWrong": 28,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 216,
+        "uniqueMultiTokenSource": 62,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 841,
+        "newWrong": 26,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 216,
+        "uniqueMultiTokenSource": 62,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 954,
+        "newWrong": 81,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 244,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 954,
+        "newWrong": 74,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 244,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 972,
+        "newWrong": 117,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 250,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 969,
+        "newWrong": 107,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 249,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 841,
+        "newWrong": 28,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 216,
+        "uniqueMultiTokenSource": 62,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 841,
+        "newWrong": 26,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 216,
+        "uniqueMultiTokenSource": 62,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 954,
+        "newWrong": 81,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 244,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 954,
+        "newWrong": 74,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 244,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 972,
+        "newWrong": 117,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 250,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 969,
+        "newWrong": 107,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 249,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 839,
+        "newWrong": 27,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 215,
+        "uniqueMultiTokenSource": 61,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 839,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 215,
+        "uniqueMultiTokenSource": 61,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 950,
+        "newWrong": 72,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 242,
+        "uniqueMultiTokenSource": 73,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 950,
+        "newWrong": 65,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 242,
+        "uniqueMultiTokenSource": 73,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 956,
+        "newWrong": 99,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 245,
+        "uniqueMultiTokenSource": 73,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 953,
+        "newWrong": 89,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 244,
+        "uniqueMultiTokenSource": 73,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 643,
+        "newWrong": 22,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 166,
+        "uniqueMultiTokenSource": 36,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 643,
+        "newWrong": 21,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 166,
+        "uniqueMultiTokenSource": 36,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 671,
+        "newWrong": 29,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 174,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 671,
+        "newWrong": 28,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 174,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 672,
+        "newWrong": 29,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 175,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.1,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 672,
+        "newWrong": 28,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 175,
+        "uniqueMultiTokenSource": 39,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 917,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 233,
+        "uniqueMultiTokenSource": 64,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 880,
+        "newWrong": 30,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 225,
+        "uniqueMultiTokenSource": 64,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1035,
+        "newWrong": 99,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 262,
+        "uniqueMultiTokenSource": 78,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 993,
+        "newWrong": 88,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 253,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1054,
+        "newWrong": 136,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 268,
+        "uniqueMultiTokenSource": 80,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1008,
+        "newWrong": 121,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 258,
+        "uniqueMultiTokenSource": 79,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 917,
+        "newWrong": 35,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 233,
+        "uniqueMultiTokenSource": 64,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 880,
+        "newWrong": 30,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 225,
+        "uniqueMultiTokenSource": 64,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1035,
+        "newWrong": 99,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 262,
+        "uniqueMultiTokenSource": 78,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 993,
+        "newWrong": 88,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 253,
+        "uniqueMultiTokenSource": 77,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1054,
+        "newWrong": 136,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 268,
+        "uniqueMultiTokenSource": 80,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1008,
+        "newWrong": 121,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 258,
+        "uniqueMultiTokenSource": 79,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 915,
+        "newWrong": 34,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 232,
+        "uniqueMultiTokenSource": 63,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 878,
+        "newWrong": 29,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 224,
+        "uniqueMultiTokenSource": 63,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1031,
+        "newWrong": 90,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 260,
+        "uniqueMultiTokenSource": 76,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 989,
+        "newWrong": 79,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 251,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1038,
+        "newWrong": 118,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 263,
+        "uniqueMultiTokenSource": 76,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 992,
+        "newWrong": 103,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 253,
+        "uniqueMultiTokenSource": 75,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 701,
+        "newWrong": 29,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 181,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 675,
+        "newWrong": 25,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 174,
+        "uniqueMultiTokenSource": 38,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 729,
+        "newWrong": 36,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 189,
+        "uniqueMultiTokenSource": 41,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 703,
+        "newWrong": 32,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 182,
+        "uniqueMultiTokenSource": 41,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 731,
+        "newWrong": 36,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 190,
+        "uniqueMultiTokenSource": 41,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        4,
+        0.2,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 704,
+        "newWrong": 32,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 183,
+        "uniqueMultiTokenSource": 41,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2060,
+        "newWrong": 117,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 505,
+        "uniqueMultiTokenSource": 134,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2016,
+        "newWrong": 108,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 497,
+        "uniqueMultiTokenSource": 133,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2365,
+        "newWrong": 316,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 576,
+        "uniqueMultiTokenSource": 164,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2304,
+        "newWrong": 247,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 564,
+        "uniqueMultiTokenSource": 161,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2458,
+        "newWrong": 444,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 601,
+        "uniqueMultiTokenSource": 173,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2359,
+        "newWrong": 314,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 580,
+        "uniqueMultiTokenSource": 166,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2060,
+        "newWrong": 117,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 505,
+        "uniqueMultiTokenSource": 134,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2016,
+        "newWrong": 108,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 497,
+        "uniqueMultiTokenSource": 133,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2365,
+        "newWrong": 316,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 576,
+        "uniqueMultiTokenSource": 164,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2304,
+        "newWrong": 247,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 564,
+        "uniqueMultiTokenSource": 161,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2458,
+        "newWrong": 444,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 601,
+        "uniqueMultiTokenSource": 173,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2359,
+        "newWrong": 314,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 580,
+        "uniqueMultiTokenSource": 166,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2058,
+        "newWrong": 115,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 504,
+        "uniqueMultiTokenSource": 133,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2014,
+        "newWrong": 107,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 496,
+        "uniqueMultiTokenSource": 132,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2361,
+        "newWrong": 299,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 574,
+        "uniqueMultiTokenSource": 162,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2300,
+        "newWrong": 233,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 562,
+        "uniqueMultiTokenSource": 159,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2419,
+        "newWrong": 399,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 591,
+        "uniqueMultiTokenSource": 165,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2330,
+        "newWrong": 287,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 572,
+        "uniqueMultiTokenSource": 160,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1553,
+        "newWrong": 79,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 386,
+        "uniqueMultiTokenSource": 79,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1520,
+        "newWrong": 75,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 379,
+        "uniqueMultiTokenSource": 78,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1614,
+        "newWrong": 126,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 401,
+        "uniqueMultiTokenSource": 82,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1578,
+        "newWrong": 100,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 393,
+        "uniqueMultiTokenSource": 81,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1615,
+        "newWrong": 133,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 402,
+        "uniqueMultiTokenSource": 82,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.1,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1579,
+        "newWrong": 106,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 394,
+        "uniqueMultiTokenSource": 81,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2149,
+        "newWrong": 125,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 521,
+        "uniqueMultiTokenSource": 137,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2058,
+        "newWrong": 112,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 505,
+        "uniqueMultiTokenSource": 136,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2459,
+        "newWrong": 337,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 593,
+        "uniqueMultiTokenSource": 168,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2346,
+        "newWrong": 262,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 572,
+        "uniqueMultiTokenSource": 164,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2553,
+        "newWrong": 466,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 617,
+        "uniqueMultiTokenSource": 177,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.76,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2401,
+        "newWrong": 329,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 588,
+        "uniqueMultiTokenSource": 169,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2149,
+        "newWrong": 125,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 521,
+        "uniqueMultiTokenSource": 137,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2058,
+        "newWrong": 112,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 505,
+        "uniqueMultiTokenSource": 136,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2459,
+        "newWrong": 337,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 593,
+        "uniqueMultiTokenSource": 168,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2346,
+        "newWrong": 262,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 572,
+        "uniqueMultiTokenSource": 164,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2553,
+        "newWrong": 466,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 617,
+        "uniqueMultiTokenSource": 177,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.8,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2401,
+        "newWrong": 329,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 588,
+        "uniqueMultiTokenSource": 169,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2147,
+        "newWrong": 123,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 520,
+        "uniqueMultiTokenSource": 136,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2056,
+        "newWrong": 111,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 504,
+        "uniqueMultiTokenSource": 135,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2455,
+        "newWrong": 320,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 591,
+        "uniqueMultiTokenSource": 166,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2342,
+        "newWrong": 248,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 570,
+        "uniqueMultiTokenSource": 162,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2514,
+        "newWrong": 421,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 607,
+        "uniqueMultiTokenSource": 169,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.84,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 2372,
+        "newWrong": 302,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 580,
+        "uniqueMultiTokenSource": 163,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.01,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1624,
+        "newWrong": 87,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 401,
+        "uniqueMultiTokenSource": 82,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.01,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1555,
+        "newWrong": 79,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 387,
+        "uniqueMultiTokenSource": 81,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.025,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1685,
+        "newWrong": 134,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 416,
+        "uniqueMultiTokenSource": 85,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.025,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1613,
+        "newWrong": 104,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 401,
+        "uniqueMultiTokenSource": 84,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.05,
+        0.005
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1687,
+        "newWrong": 141,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 417,
+        "uniqueMultiTokenSource": 85,
+        "safe": false
+      }
+    },
+    {
+      "policy": [
+        8,
+        0.2,
+        0.88,
+        0.05,
+        0.015
+      ],
+      "totals": {
+        "gold": 17610,
+        "baselineCorrect": 4651,
+        "baselineWrong": 1610,
+        "newCorrect": 1614,
+        "newWrong": 110,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 402,
+        "uniqueMultiTokenSource": 84,
+        "safe": false
+      }
+    }
+  ],
+  "report": {
+    "totals": {
+      "gold": 17610,
+      "baselineCorrect": 4651,
+      "baselineWrong": 1610,
+      "newCorrect": 525,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 139,
+      "uniqueMultiTokenSource": 37,
+      "safe": true
+    },
+    "perWork": {
+      "LaBarbeBleue_BlueBeard": {
+        "gold": 8996,
+        "baselineCorrect": 2516,
+        "baselineWrong": 874,
+        "newCorrect": 280
+      },
+      "ChatBotte_MasterCat": {
+        "gold": 8614,
+        "baselineCorrect": 2135,
+        "baselineWrong": 736,
+        "newCorrect": 245
+      }
+    },
+    "changes": [
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "missing_member",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        0,
+        "mixed",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "missing_member",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        2,
+        1,
+        "mixed",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        2,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        4,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        4,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        4,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        4,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        4,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        4,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        4,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        4,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        4,
+        1,
+        "mixed",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        4,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        7,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        7,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        7,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        7,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        8,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        8,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        8,
+        0,
+        "missing_member",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        8,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        8,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        8,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        8,
+        1,
+        "missing_member",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        8,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        12,
+        0,
+        "mixed",
+        38,
+        "LaBarbeBleue_BlueBeard",
+        12,
+        38,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        0,
+        "intact",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        0,
+        "intact",
+        22,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        22,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        0,
+        "missing_member",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        0,
+        "missing_member",
+        22,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        22,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "intact",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "intact",
+        22,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        22,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "missing_member",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "missing_member",
+        22,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        22,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "mixed",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        13,
+        1,
+        "mixed",
+        22,
+        "LaBarbeBleue_BlueBeard",
+        13,
+        22,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        0,
+        "mixed",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        14,
+        1,
+        "mixed",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        14,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        15,
+        1,
+        "mixed",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        15,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        16,
+        0,
+        "intact",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        16,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        16,
+        0,
+        "missing_member",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        16,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        16,
+        1,
+        "intact",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        16,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        16,
+        1,
+        "missing_member",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        16,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        0,
+        "intact",
+        51,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        51,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        0,
+        "intact",
+        52,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        52,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        0,
+        "missing_member",
+        51,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        51,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        0,
+        "missing_member",
+        52,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        52,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        1,
+        "intact",
+        51,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        51,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        1,
+        "intact",
+        52,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        52,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        1,
+        "missing_member",
+        51,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        51,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        17,
+        1,
+        "missing_member",
+        52,
+        "LaBarbeBleue_BlueBeard",
+        17,
+        52,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "missing_member",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "missing_member",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "mixed",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        0,
+        "mixed",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        1,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        1,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        1,
+        "missing_member",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        1,
+        "missing_member",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        18,
+        1,
+        "mixed",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        18,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        19,
+        0,
+        "intact",
+        18,
+        "LaBarbeBleue_BlueBeard",
+        19,
+        18,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        19,
+        1,
+        "intact",
+        18,
+        "LaBarbeBleue_BlueBeard",
+        19,
+        18,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        21,
+        0,
+        "intact",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        21,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        21,
+        0,
+        "mixed",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        21,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        21,
+        1,
+        "intact",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        21,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        21,
+        1,
+        "mixed",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        21,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        0,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        0,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        0,
+        "missing_member",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        1,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        1,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        22,
+        1,
+        "missing_member",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        22,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        0,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        0,
+        "intact",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        0,
+        "missing_member",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        0,
+        "missing_member",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "intact",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "missing_member",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "missing_member",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "mixed",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        25,
+        1,
+        "mixed",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        25,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        27,
+        0,
+        "intact",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        27,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        27,
+        0,
+        "missing_member",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        27,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        27,
+        1,
+        "intact",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        27,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        27,
+        1,
+        "missing_member",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        27,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        27,
+        1,
+        "mixed",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        27,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        28,
+        0,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        28,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        28,
+        0,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        28,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        28,
+        1,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        28,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        28,
+        1,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        28,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        29,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        29,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        29,
+        0,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        29,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        29,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        29,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        29,
+        1,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        29,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        33,
+        0,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        33,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        33,
+        0,
+        "missing_member",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        33,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        33,
+        1,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        33,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        33,
+        1,
+        "missing_member",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        33,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        36,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        36,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        36,
+        0,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        36,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        36,
+        0,
+        "mixed",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        36,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        36,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        36,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        36,
+        1,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        36,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        0,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        0,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        0,
+        "mixed",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        1,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        1,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        1,
+        "mixed",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        38,
+        1,
+        "mixed",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        38,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        0,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        0,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        0,
+        "missing_member",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        0,
+        "mixed",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        1,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        1,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        1,
+        "missing_member",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        1,
+        "missing_member",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        40,
+        1,
+        "mixed",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        40,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        42,
+        0,
+        "intact",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        42,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        42,
+        0,
+        "missing_member",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        42,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        42,
+        0,
+        "mixed",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        42,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        42,
+        1,
+        "intact",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        42,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        42,
+        1,
+        "missing_member",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        42,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        43,
+        0,
+        "intact",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        43,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        43,
+        0,
+        "missing_member",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        43,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        43,
+        1,
+        "intact",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        43,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        43,
+        1,
+        "missing_member",
+        13,
+        "LaBarbeBleue_BlueBeard",
+        43,
+        13,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        43,
+        1,
+        "mixed",
+        6,
+        "LaBarbeBleue_BlueBeard",
+        43,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        0,
+        "intact",
+        53,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        53,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        0,
+        "missing_member",
+        53,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        53,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        0,
+        "mixed",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        1,
+        "intact",
+        53,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        53,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        1,
+        "missing_member",
+        53,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        53,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        44,
+        1,
+        "mixed",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        44,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        0,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        0,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        0,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        1,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        1,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        46,
+        1,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        46,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "intact",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "missing_member",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "mixed",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        0,
+        "mixed",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "intact",
+        10,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        10,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "intact",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "missing_member",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "mixed",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        48,
+        1,
+        "mixed",
+        21,
+        "LaBarbeBleue_BlueBeard",
+        48,
+        21,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        0,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        0,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        1,
+        "intact",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        49,
+        1,
+        "missing_member",
+        5,
+        "LaBarbeBleue_BlueBeard",
+        49,
+        5,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "intact",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "intact",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "intact",
+        16,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        16,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "intact",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "intact",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "missing_member",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "missing_member",
+        16,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        16,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "missing_member",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "missing_member",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "mixed",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "mixed",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        0,
+        "mixed",
+        26,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        26,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "intact",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "intact",
+        14,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        14,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "intact",
+        16,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        16,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "intact",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "intact",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "missing_member",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "missing_member",
+        16,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        16,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "missing_member",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "missing_member",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "mixed",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        50,
+        1,
+        "mixed",
+        25,
+        "LaBarbeBleue_BlueBeard",
+        50,
+        25,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "missing_member",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "missing_member",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "mixed",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        0,
+        "mixed",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        1,
+        "intact",
+        7,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        7,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        1,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        1,
+        "intact",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        1,
+        "missing_member",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        51,
+        1,
+        "missing_member",
+        11,
+        "LaBarbeBleue_BlueBeard",
+        51,
+        11,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        53,
+        0,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        53,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        53,
+        0,
+        "missing_member",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        53,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        53,
+        1,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        53,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        53,
+        1,
+        "missing_member",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        53,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        53,
+        1,
+        "mixed",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        53,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        54,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        54,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        54,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        54,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        0,
+        "intact",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        0,
+        "missing_member",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        0,
+        "mixed",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        1,
+        "intact",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        1,
+        "missing_member",
+        8,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        8,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        55,
+        1,
+        "mixed",
+        17,
+        "LaBarbeBleue_BlueBeard",
+        55,
+        17,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        0,
+        "intact",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        0,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        0,
+        "missing_member",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        0,
+        "mixed",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        "intact",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        "intact",
+        4,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        4,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        "missing_member",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        "mixed",
+        1,
+        "LaBarbeBleue_BlueBeard",
+        58,
+        1,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        0,
+        "intact",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        0,
+        "missing_member",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        0,
+        "mixed",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        1,
+        "intact",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        61,
+        1,
+        "missing_member",
+        23,
+        "LaBarbeBleue_BlueBeard",
+        61,
+        23,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        62,
+        0,
+        "mixed",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        62,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "intact",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "intact",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "missing_member",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "missing_member",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "mixed",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        0,
+        "mixed",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "intact",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "intact",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "missing_member",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "missing_member",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "mixed",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        65,
+        1,
+        "mixed",
+        15,
+        "LaBarbeBleue_BlueBeard",
+        65,
+        15,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        0,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        0,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        0,
+        "mixed",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        1,
+        "intact",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        1,
+        "missing_member",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        66,
+        1,
+        "mixed",
+        3,
+        "LaBarbeBleue_BlueBeard",
+        66,
+        3,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        0,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        0,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        0,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        1,
+        "intact",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        1,
+        "intact",
+        9,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        9,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        67,
+        1,
+        "missing_member",
+        2,
+        "LaBarbeBleue_BlueBeard",
+        67,
+        2,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        68,
+        0,
+        "intact",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        68,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        68,
+        0,
+        "missing_member",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        68,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        68,
+        1,
+        "intact",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        68,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        68,
+        1,
+        "missing_member",
+        12,
+        "LaBarbeBleue_BlueBeard",
+        68,
+        12,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        0,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        0,
+        "intact",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        0,
+        "missing_member",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        0,
+        "mixed",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        0,
+        "mixed",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        1,
+        "intact",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        1,
+        "intact",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        1,
+        "missing_member",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        1,
+        "mixed",
+        20,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        20,
+        true
+      ],
+      [
+        "LaBarbeBleue_BlueBeard",
+        69,
+        1,
+        "mixed",
+        37,
+        "LaBarbeBleue_BlueBeard",
+        69,
+        37,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        1,
+        0,
+        "mixed",
+        3,
+        "ChatBotte_MasterCat",
+        1,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        5,
+        0,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        5,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        5,
+        0,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        5,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        5,
+        1,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        5,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        5,
+        1,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        5,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        6,
+        0,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        6,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        6,
+        0,
+        "missing_member",
+        17,
+        "ChatBotte_MasterCat",
+        6,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        6,
+        1,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        6,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        6,
+        1,
+        "missing_member",
+        17,
+        "ChatBotte_MasterCat",
+        6,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        6,
+        1,
+        "mixed",
+        17,
+        "ChatBotte_MasterCat",
+        6,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        7,
+        0,
+        "intact",
+        21,
+        "ChatBotte_MasterCat",
+        7,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        7,
+        0,
+        "missing_member",
+        21,
+        "ChatBotte_MasterCat",
+        7,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        7,
+        1,
+        "intact",
+        21,
+        "ChatBotte_MasterCat",
+        7,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        7,
+        1,
+        "missing_member",
+        21,
+        "ChatBotte_MasterCat",
+        7,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        8,
+        0,
+        "intact",
+        35,
+        "ChatBotte_MasterCat",
+        8,
+        35,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        8,
+        0,
+        "missing_member",
+        35,
+        "ChatBotte_MasterCat",
+        8,
+        35,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        8,
+        1,
+        "intact",
+        35,
+        "ChatBotte_MasterCat",
+        8,
+        35,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        8,
+        1,
+        "missing_member",
+        35,
+        "ChatBotte_MasterCat",
+        8,
+        35,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        8,
+        1,
+        "mixed",
+        35,
+        "ChatBotte_MasterCat",
+        8,
+        35,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        9,
+        0,
+        "mixed",
+        36,
+        "ChatBotte_MasterCat",
+        9,
+        36,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        9,
+        1,
+        "mixed",
+        38,
+        "ChatBotte_MasterCat",
+        9,
+        38,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        10,
+        0,
+        "intact",
+        22,
+        "ChatBotte_MasterCat",
+        10,
+        22,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        10,
+        0,
+        "missing_member",
+        22,
+        "ChatBotte_MasterCat",
+        10,
+        22,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        10,
+        1,
+        "intact",
+        22,
+        "ChatBotte_MasterCat",
+        10,
+        22,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        10,
+        1,
+        "missing_member",
+        22,
+        "ChatBotte_MasterCat",
+        10,
+        22,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        12,
+        0,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        12,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        12,
+        0,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        12,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        12,
+        1,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        12,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        12,
+        1,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        12,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        0,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        0,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        14,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        0,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        0,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        14,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        0,
+        "mixed",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        14,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        14,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        "mixed",
+        1,
+        "ChatBotte_MasterCat",
+        14,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        16,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "intact",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        16,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "missing_member",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        16,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "mixed",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        0,
+        "mixed",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        16,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "intact",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        16,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "missing_member",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        16,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "mixed",
+        11,
+        "ChatBotte_MasterCat",
+        16,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        16,
+        1,
+        "mixed",
+        12,
+        "ChatBotte_MasterCat",
+        16,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        0,
+        "intact",
+        4,
+        "ChatBotte_MasterCat",
+        20,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        0,
+        "intact",
+        12,
+        "ChatBotte_MasterCat",
+        20,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        0,
+        "missing_member",
+        4,
+        "ChatBotte_MasterCat",
+        20,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        0,
+        "missing_member",
+        12,
+        "ChatBotte_MasterCat",
+        20,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        1,
+        "intact",
+        4,
+        "ChatBotte_MasterCat",
+        20,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        1,
+        "intact",
+        12,
+        "ChatBotte_MasterCat",
+        20,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        1,
+        "missing_member",
+        4,
+        "ChatBotte_MasterCat",
+        20,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        20,
+        1,
+        "missing_member",
+        12,
+        "ChatBotte_MasterCat",
+        20,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "intact",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "missing_member",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "mixed",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        0,
+        "mixed",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "intact",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "intact",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "missing_member",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "missing_member",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "mixed",
+        13,
+        "ChatBotte_MasterCat",
+        21,
+        13,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        21,
+        1,
+        "mixed",
+        14,
+        "ChatBotte_MasterCat",
+        21,
+        14,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        22,
+        0,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        22,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        22,
+        1,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        22,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        0,
+        "intact",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        0,
+        "intact",
+        51,
+        "ChatBotte_MasterCat",
+        24,
+        51,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        0,
+        "missing_member",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        0,
+        "missing_member",
+        51,
+        "ChatBotte_MasterCat",
+        24,
+        51,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        0,
+        "mixed",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        1,
+        "intact",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        1,
+        "intact",
+        51,
+        "ChatBotte_MasterCat",
+        24,
+        51,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        1,
+        "missing_member",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        1,
+        "missing_member",
+        51,
+        "ChatBotte_MasterCat",
+        24,
+        51,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        24,
+        1,
+        "mixed",
+        39,
+        "ChatBotte_MasterCat",
+        24,
+        39,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        25,
+        0,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        25,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        25,
+        0,
+        "missing_member",
+        17,
+        "ChatBotte_MasterCat",
+        25,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        25,
+        1,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        25,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        25,
+        1,
+        "missing_member",
+        17,
+        "ChatBotte_MasterCat",
+        25,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        25,
+        1,
+        "mixed",
+        17,
+        "ChatBotte_MasterCat",
+        25,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        26,
+        0,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        26,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        26,
+        1,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        26,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "intact",
+        6,
+        "ChatBotte_MasterCat",
+        27,
+        6,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "intact",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "intact",
+        29,
+        "ChatBotte_MasterCat",
+        27,
+        29,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "intact",
+        46,
+        "ChatBotte_MasterCat",
+        27,
+        46,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "missing_member",
+        6,
+        "ChatBotte_MasterCat",
+        27,
+        6,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "missing_member",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "missing_member",
+        46,
+        "ChatBotte_MasterCat",
+        27,
+        46,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "mixed",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        0,
+        "mixed",
+        29,
+        "ChatBotte_MasterCat",
+        27,
+        29,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "intact",
+        6,
+        "ChatBotte_MasterCat",
+        27,
+        6,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "intact",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "intact",
+        29,
+        "ChatBotte_MasterCat",
+        27,
+        29,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "intact",
+        46,
+        "ChatBotte_MasterCat",
+        27,
+        46,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "missing_member",
+        6,
+        "ChatBotte_MasterCat",
+        27,
+        6,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "missing_member",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "missing_member",
+        46,
+        "ChatBotte_MasterCat",
+        27,
+        46,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "mixed",
+        7,
+        "ChatBotte_MasterCat",
+        27,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        27,
+        1,
+        "mixed",
+        29,
+        "ChatBotte_MasterCat",
+        27,
+        29,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        0,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        28,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        0,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        0,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        28,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        0,
+        "missing_member",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        0,
+        "mixed",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        1,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        28,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        1,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        1,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        28,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        1,
+        "missing_member",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        28,
+        1,
+        "mixed",
+        5,
+        "ChatBotte_MasterCat",
+        28,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        0,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        29,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        0,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        29,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        0,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        29,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        0,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        29,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        1,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        29,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        1,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        29,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        1,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        29,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        29,
+        1,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        29,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        0,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        0,
+        "intact",
+        18,
+        "ChatBotte_MasterCat",
+        30,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        0,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        0,
+        "missing_member",
+        18,
+        "ChatBotte_MasterCat",
+        30,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        "intact",
+        18,
+        "ChatBotte_MasterCat",
+        30,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        30,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        0,
+        "intact",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        0,
+        "missing_member",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        0,
+        "mixed",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        1,
+        "intact",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        1,
+        "missing_member",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        31,
+        1,
+        "mixed",
+        16,
+        "ChatBotte_MasterCat",
+        31,
+        16,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        32,
+        0,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        32,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        32,
+        1,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        32,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        32,
+        1,
+        "mixed",
+        5,
+        "ChatBotte_MasterCat",
+        32,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        32,
+        1,
+        "mixed",
+        9,
+        "ChatBotte_MasterCat",
+        32,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        0,
+        "intact",
+        20,
+        "ChatBotte_MasterCat",
+        34,
+        20,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        0,
+        "intact",
+        25,
+        "ChatBotte_MasterCat",
+        34,
+        25,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        0,
+        "missing_member",
+        20,
+        "ChatBotte_MasterCat",
+        34,
+        20,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        0,
+        "missing_member",
+        25,
+        "ChatBotte_MasterCat",
+        34,
+        25,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        1,
+        "intact",
+        20,
+        "ChatBotte_MasterCat",
+        34,
+        20,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        1,
+        "intact",
+        25,
+        "ChatBotte_MasterCat",
+        34,
+        25,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        1,
+        "missing_member",
+        20,
+        "ChatBotte_MasterCat",
+        34,
+        20,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        34,
+        1,
+        "missing_member",
+        25,
+        "ChatBotte_MasterCat",
+        34,
+        25,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        0,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        35,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        0,
+        "intact",
+        19,
+        "ChatBotte_MasterCat",
+        35,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        0,
+        "missing_member",
+        19,
+        "ChatBotte_MasterCat",
+        35,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        0,
+        "mixed",
+        17,
+        "ChatBotte_MasterCat",
+        35,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        0,
+        "mixed",
+        19,
+        "ChatBotte_MasterCat",
+        35,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        1,
+        "intact",
+        17,
+        "ChatBotte_MasterCat",
+        35,
+        17,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        1,
+        "intact",
+        19,
+        "ChatBotte_MasterCat",
+        35,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        35,
+        1,
+        "missing_member",
+        19,
+        "ChatBotte_MasterCat",
+        35,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        0,
+        "intact",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        0,
+        "missing_member",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        0,
+        "mixed",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        1,
+        "intact",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        1,
+        "missing_member",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        1,
+        "mixed",
+        26,
+        "ChatBotte_MasterCat",
+        36,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        36,
+        1,
+        "mixed",
+        33,
+        "ChatBotte_MasterCat",
+        36,
+        33,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        39,
+        0,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        39,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        39,
+        0,
+        "missing_member",
+        5,
+        "ChatBotte_MasterCat",
+        39,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        39,
+        1,
+        "intact",
+        5,
+        "ChatBotte_MasterCat",
+        39,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        39,
+        1,
+        "missing_member",
+        5,
+        "ChatBotte_MasterCat",
+        39,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        39,
+        1,
+        "mixed",
+        5,
+        "ChatBotte_MasterCat",
+        39,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "intact",
+        10,
+        "ChatBotte_MasterCat",
+        41,
+        10,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "intact",
+        18,
+        "ChatBotte_MasterCat",
+        41,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "missing_member",
+        18,
+        "ChatBotte_MasterCat",
+        41,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        0,
+        "mixed",
+        10,
+        "ChatBotte_MasterCat",
+        41,
+        10,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "intact",
+        1,
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "intact",
+        10,
+        "ChatBotte_MasterCat",
+        41,
+        10,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "intact",
+        18,
+        "ChatBotte_MasterCat",
+        41,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "missing_member",
+        1,
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "missing_member",
+        18,
+        "ChatBotte_MasterCat",
+        41,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        41,
+        1,
+        "mixed",
+        18,
+        "ChatBotte_MasterCat",
+        41,
+        18,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        0,
+        "intact",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        0,
+        "missing_member",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        0,
+        "mixed",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        1,
+        "intact",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        1,
+        "missing_member",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        42,
+        1,
+        "mixed",
+        24,
+        "ChatBotte_MasterCat",
+        42,
+        24,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        0,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        0,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        0,
+        "mixed",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "intact",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "missing_member",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "missing_member",
+        7,
+        "ChatBotte_MasterCat",
+        43,
+        7,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "missing_member",
+        10,
+        "ChatBotte_MasterCat",
+        43,
+        10,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "missing_member",
+        12,
+        "ChatBotte_MasterCat",
+        43,
+        12,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        43,
+        1,
+        "mixed",
+        2,
+        "ChatBotte_MasterCat",
+        43,
+        2,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        0,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        44,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        0,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        44,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        0,
+        "missing_member",
+        8,
+        "ChatBotte_MasterCat",
+        44,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        0,
+        "missing_member",
+        9,
+        "ChatBotte_MasterCat",
+        44,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        1,
+        "intact",
+        8,
+        "ChatBotte_MasterCat",
+        44,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        1,
+        "intact",
+        9,
+        "ChatBotte_MasterCat",
+        44,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        1,
+        "missing_member",
+        8,
+        "ChatBotte_MasterCat",
+        44,
+        8,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        44,
+        1,
+        "missing_member",
+        9,
+        "ChatBotte_MasterCat",
+        44,
+        9,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        0,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        0,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        0,
+        "mixed",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        1,
+        "intact",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        1,
+        "missing_member",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        45,
+        1,
+        "mixed",
+        11,
+        "ChatBotte_MasterCat",
+        45,
+        11,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        46,
+        0,
+        "intact",
+        27,
+        "ChatBotte_MasterCat",
+        46,
+        27,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        46,
+        0,
+        "missing_member",
+        27,
+        "ChatBotte_MasterCat",
+        46,
+        27,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        46,
+        1,
+        "intact",
+        27,
+        "ChatBotte_MasterCat",
+        46,
+        27,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        46,
+        1,
+        "missing_member",
+        27,
+        "ChatBotte_MasterCat",
+        46,
+        27,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        48,
+        0,
+        "missing_member",
+        6,
+        "ChatBotte_MasterCat",
+        48,
+        6,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        0,
+        "intact",
+        21,
+        "ChatBotte_MasterCat",
+        49,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        0,
+        "intact",
+        26,
+        "ChatBotte_MasterCat",
+        49,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        0,
+        "missing_member",
+        26,
+        "ChatBotte_MasterCat",
+        49,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        0,
+        "mixed",
+        21,
+        "ChatBotte_MasterCat",
+        49,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        1,
+        "intact",
+        21,
+        "ChatBotte_MasterCat",
+        49,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        1,
+        "intact",
+        26,
+        "ChatBotte_MasterCat",
+        49,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        1,
+        "missing_member",
+        26,
+        "ChatBotte_MasterCat",
+        49,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        1,
+        "mixed",
+        21,
+        "ChatBotte_MasterCat",
+        49,
+        21,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        49,
+        1,
+        "mixed",
+        26,
+        "ChatBotte_MasterCat",
+        49,
+        26,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "intact",
+        3,
+        "ChatBotte_MasterCat",
+        50,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "intact",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "missing_member",
+        3,
+        "ChatBotte_MasterCat",
+        50,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "missing_member",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "mixed",
+        3,
+        "ChatBotte_MasterCat",
+        50,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        0,
+        "mixed",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        1,
+        "intact",
+        3,
+        "ChatBotte_MasterCat",
+        50,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        1,
+        "intact",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        1,
+        "missing_member",
+        3,
+        "ChatBotte_MasterCat",
+        50,
+        3,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        1,
+        "missing_member",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        50,
+        1,
+        "mixed",
+        4,
+        "ChatBotte_MasterCat",
+        50,
+        4,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        52,
+        1,
+        "missing_member",
+        5,
+        "ChatBotte_MasterCat",
+        52,
+        5,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        52,
+        1,
+        "missing_member",
+        6,
+        "ChatBotte_MasterCat",
+        52,
+        6,
+        true
+      ]
+    ]
+  },
+  "readerPromotion": false
+}

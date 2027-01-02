@@ -57,7 +57,7 @@ ImportResult importNeoplatonic(String source, PackInfo info) {
       addPassage(result.pack, n, reading);
       // Keep the new reading outside the original text, search and quotation.
       if (info.id == 'neoplatonic.elements-creuzer' && creuzerNotes.containsKey(n)) {
-        final (base, page, continuation) = creuzerNotes[n]!;
+        final (base, citation, continuation) = creuzerNotes[n]!;
         final proof = paragraphs.skip(1).join('\n\n');
         if (sha256.convert(utf8.encode(proof)).toString() != base) {
           throw const FormatException('Creuzer proof differs from the checked selection');
@@ -65,7 +65,8 @@ ImportResult importNeoplatonic(String source, PackInfo info) {
         final last = result.pack.tokenCount - 1;
         result.pack.annotations.add(
           Annotation('note', last, last, {
-            'source': 'Creuzer 1822, p. $page · CrispFolio · AI transcription awaiting review',
+            'n': 'Creuzer 1822, $citation · AI transcription awaiting review',
+            'source': 'Creuzer 1822, $citation · CrispFolio · AI transcription awaiting review',
             'text': continuation,
           }),
         );
@@ -153,6 +154,11 @@ Map<(String, String), List<NeoplatonicLink>> _buildLinks() {
 /// Only attested endpoints. Unsupported references, notes and unreviewed
 /// paragraphs have no fallback based on order or string similarity.
 List<NeoplatonicLink> neoplatonicLinks(String id, String ref, {required bool forStore}) {
+  if (!id.startsWith('neoplatonic.') &&
+      !id.startsWith('vetera-') &&
+      !id.startsWith('tlg0059.tlg031.')) {
+    return const [];
+  }
   final links = _links[(id, ref)];
   if (links == null) return const [];
   return [

@@ -1,0 +1,1362 @@
+{
+  "checked": "2027-01-01",
+  "engine": "Tesseract 5.3.4 LSTM (--oem 1 --psm 6) + vertical ink-projection column segmentation",
+  "status": "needs_review",
+  "pilot_pages": [
+    {
+      "lexicon_id": "kazimirski-1860",
+      "item_id": "dictionnairearab01bibeuoft",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "NOT_IN_COPYRIGHT",
+      "iiif_url": "https://iiif.archive.org/iiif/dictionnairearab01bibeuoft$60/full/1600,/0/default.jpg",
+      "image_bytes": 575965,
+      "image_sha256": "0d0ee4d4d7e10195c634e92622e61d2cd5f4a7bdc8054f25d6277b620bc1f234",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt mixes partial Arabic with garbled Latin; ara+fra column OCR recovers Arabic roots.",
+      "image_size": [
+        1600,
+        2578
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+fra",
+      "total_script_counts": {
+        "latin": 1829,
+        "arabic": 106,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            827,
+            2578
+          ],
+          "line_count": 37,
+          "script_counts": {
+            "latin": 910,
+            "arabic": 54,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "50 ‏م‎",
+            "‎— ‏ل‎ Jusqu'à quelle quantité? —",
+            "‏أن‎ AU L ch Jusqu'à ce que. 2. Vers,",
+            "auprès, chez, avec mouvement. 3 fr",
+            "auprès de, sans mouvement; ex. ‏حجن‎ Ï",
+            "‏ددعو ننى اليم‎ Le à! as Le cachot"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            827,
+            0,
+            1600,
+            2578
+          ],
+          "line_count": 39,
+          "script_counts": {
+            "latin": 919,
+            "arabic": 52,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "ال",
+            "‎FER‏",
+            "‎Arriver tout, près,‏ (أهم ‎mère. 2. (n. d'acl.‏",
+            "‎s'approcher. IL. F | pour Fe Faire faire,‏",
+            "‎ordonner qu’on fasse. 111. 1. Être clair,‏",
+            "‎manifeste, évident. 2, Être proche, se‏"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "freytag-1837",
+      "item_id": "bub_gb_4QRaHXuTzAUC",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_4QRaHXuTzAUC$60/full/1600,/0/default.jpg",
+      "image_bytes": 273174,
+      "image_sha256": "1882134b449c24ce982bdd1a13f1d0a1c98229e3ce491b3aa6d294e3be530345",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt drops most Arabic roots; ara+lat column OCR recovers vocalized Arabic alongside Latin.",
+      "image_size": [
+        1600,
+        2006
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+lat",
+      "total_script_counts": {
+        "latin": 1794,
+        "arabic": 169,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            742,
+            2006
+          ],
+          "line_count": 47,
+          "script_counts": {
+            "latin": 888,
+            "arabic": 94,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "m",
+            "5. [P $- »",
+            "‎Pi. e Assecla:Tsequax ; studiose pe-‏ تببعة ‎lem.‏ تبيع",
+            "‎teus quaerensve; Adiutor, tutor; Debitor, qui pecu-‏",
+            "‎niam debet.‏",
+            "‎9.. M"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            742,
+            0,
+            1600,
+            2006
+          ],
+          "line_count": 46,
+          "script_counts": {
+            "latin": 906,
+            "arabic": 75,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "3 E",
+            "M F. ‏يج‎ (ab xz formatum novum verbum) Couver-",
+            "Ld",
+            "tit se;",
+            "\"c E regione, ex adverso tui.",
+            "S o- ‏عه‎"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "vullers-1855",
+      "item_id": "bub_gb_jJQA79bq2EEC",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_jJQA79bq2EEC$60/full/1600,/0/default.jpg",
+      "image_bytes": 371939,
+      "image_sha256": "89bc320ff0778d99aa63a234636415889a95727b2cd3d9c7c5a4e1e89b670d5b",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt has 0 Arabic/Persian characters; fas+lat column OCR recovers Persian-script lemmas.",
+      "image_size": [
+        1600,
+        2418
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+lat",
+      "total_script_counts": {
+        "latin": 1267,
+        "arabic": 510,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            744,
+            2418
+          ],
+          "line_count": 43,
+          "script_counts": {
+            "latin": 668,
+            "arabic": 234,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "]5 امد",
+            "‎appropinquatio, accessus ۵۰‏ آمد آمد",
+            "‎et R.‏",
+            "‎adventitius,‏ (آهدن ‎v.‏ ) آمدان ‎s.‏ آمدانه",
+            "‎accidentalis, casunlis M.‏",
+            "آمد وشد .8 آمد ورفت .5 آمد شد ‎JA s.‏ رفت"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            744,
+            0,
+            1600,
+            2418
+          ],
+          "line_count": 43,
+          "script_counts": {
+            "latin": 599,
+            "arabic": 276,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            ": Qul",
+            "‏بد آمدن‎ MM mali ominis esse Wilk. Chr.",
+            "‏بکار آمدن‎ utilitatem afferre, prodesse",
+            "Gul. 18. Spieg. Chr. 141. — ‏بچه کار‎",
+            "‏آیدت‎ »quid tibi prodest* Gul. ۰",
+            "‎oriri, nasci Spieg. Chr. 55.‏ بوجود آمدن"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "steingass-fa-1892",
+      "item_id": "EkdF_persian-english-dictionary-f.-steingass",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "CC0-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/EkdF_persian-english-dictionary-f.-steingass$60/full/1600,/0/default.jpg",
+      "image_bytes": 607774,
+      "image_sha256": "9748ef5c8448e6e0c24cffb4bd0e35c1c8306e37908914d98ddcfe0b3e66cb5f",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "IA djvu.txt has 0 Persian-script characters (romanized only); fas+eng column OCR recovers Persian script.",
+      "image_size": [
+        1600,
+        2204
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+eng",
+      "total_script_counts": {
+        "latin": 2875,
+        "arabic": 359,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            688,
+            2204
+          ],
+          "line_count": 67,
+          "script_counts": {
+            "latin": 1500,
+            "arabic": 179,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "‎ie‏ اسپ",
+            "‎ispahbad khwura, Speech.‏ آمی‌بد خورة",
+            "‎leat ispichib, A town in Turkistan.‏",
+            "‎isped (S. sweta), White, colourless.‏ آسیید",
+            "‎ispahir, A sort of willow, the‏ اسییدار",
+            "‎aspen.‏"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            688,
+            0,
+            1600,
+            2204
+          ],
+          "line_count": 67,
+          "script_counts": {
+            "latin": 1375,
+            "arabic": 180,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "و سانش ر وا",
+            "‎(pl. of sitr), Veils.‏ 0۵/۳ استار ‎A‏",
+            "‎istir (from @. oraryp 7), Four; a‏ استار",
+            "‎weight of 43 miskals, or 65 drams.‏",
+            "‎istdr-bad, The‏ استارباد ‎alt istoribad,‏",
+            "‎city ۶ ۰‏"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "payne-smith-1903",
+      "item_id": "ACompendiousSyriacDictionary",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "LicenseRef-Public-Domain",
+      "iiif_url": "https://iiif.archive.org/iiif/ACompendiousSyriacDictionary$60/full/1600,/0/default.jpg",
+      "image_bytes": 495042,
+      "image_sha256": "c2a9b22614180089c067b0fa61620c274d084cb5b3622613a0f3264063e37b27",
+      "primary_script": "syriac",
+      "ia_djvu_baseline_note": "IA djvu.txt already has Syriac+English; syr+eng column OCR isolates 2-column reading order cleanly.",
+      "image_size": [
+        1300,
+        1733
+      ],
+      "columns": 2,
+      "tesseract_langs": "syr+eng",
+      "total_script_counts": {
+        "latin": 2209,
+        "arabic": 0,
+        "syriac": 549,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            671,
+            1733
+          ],
+          "line_count": 47,
+          "script_counts": {
+            "latin": 1068,
+            "arabic": 0,
+            "syriac": 339,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "¦ ܒܨܝܪܐܝܬ",
+            "‎rt. ip. adv. fess, very little, too‏ ܒܨܺܝܪܳܐܝܺܬ݂",
+            "‎they held low‏ ܒܨܺܝܪܳܐܝܺܬ݂ ܐܚܺܝܕ݂ܺܝܢ ܗ̱ܘܰܘ ‎Uitile;‏",
+            "‎opinions,‏",
+            "‎tt. 3. £. feumess, meanness, paucity,‏ ܒܨܺܝܪܽܘܬܐ",
+            "‎want or scarcity of‏ ܒܨܺܝܪܽܘܬ ܡܶܛܪܳܐ ‎deficiency;‏"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            671,
+            0,
+            1300,
+            1733
+          ],
+          "line_count": 49,
+          "script_counts": {
+            "latin": 1141,
+            "arabic": 0,
+            "syriac": 210,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "52 ‏ܒܩܪܐ‎",
+            "‎particle; ‏ܡܶܢ ܪ̈ܰܒܿܳܐ‎ BS a part of the whole;",
+            "the little finger.",
+            "Ibis rt. ‏ܐܡ ܒܨܐ‎ no pl. search, inquiry, ques-",
+            "tion, ecamination ; 9 She question the 14th 3",
+            "‏ܪܰܫܪܳܪܳܐ‎ Ihe the search for truth."
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "castell-1669",
+      "item_id": "HEBHEPT_DBS_HS",
+      "leaf": 80,
+      "tier": "A",
+      "licence": "LicenseRef-Public-Domain",
+      "iiif_url": "https://iiif.archive.org/iiif/HEBHEPT_DBS_HS$80/full/1600,/0/default.jpg",
+      "image_bytes": 751329,
+      "image_sha256": "0388ac559be2cf2047709406ddceda86fb42ec611c94b9faac53fae2d64db326",
+      "primary_script": "hebrew",
+      "ia_djvu_baseline_note": "IA djvu.txt ran Hebrew-only OCR across all 3 columns; 3-column polyglot OCR restores Latin+Semitic structure.",
+      "image_size": [
+        1600,
+        2437
+      ],
+      "columns": 3,
+      "tesseract_langs": "heb+syr+ara+lat",
+      "total_script_counts": {
+        "latin": 4513,
+        "arabic": 198,
+        "syriac": 111,
+        "hebrew": 221,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            469,
+            2437
+          ],
+          "line_count": 84,
+          "script_counts": {
+            "latin": 984,
+            "arabic": 91,
+            "syriac": 58,
+            "hebrew": 65,
+            "greek": 0
+          },
+          "sample_lines": [
+            "T",
+            "PT c\"",
+            "j ‏ܚܒ‎ * MN",
+            "AR. GJ * ‏ܗ‎ 35 45 51",
+            "P ‏ܡ‎ €x 5 2»  £$-8-",
+            "6o 75) 183 9 ‏לשל‎"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            469,
+            0,
+            940,
+            2437
+          ],
+          "line_count": 84,
+          "script_counts": {
+            "latin": 1827,
+            "arabic": 60,
+            "syriac": 17,
+            "hebrew": 56,
+            "greek": 0
+          },
+          "sample_lines": [
+            "i",
+            "517 1898",
+            "20. 19. Ad-coégit. \"Pro. 6. 7, Gal. 2. 14. lll. |",
+            "+4. cea. Num.25.3. lV. 7 V.",
+            "Conjunxit, fubj- Redegit, coégit. 6. Eccli.",
+            "13. 8. impofuit /estium C.5. 14. Intulit i4 (ac-"
+          ]
+        },
+        {
+          "column": 3,
+          "box": [
+            940,
+            0,
+            1600,
+            2437
+          ],
+          "line_count": 83,
+          "script_counts": {
+            "latin": 1702,
+            "arabic": 47,
+            "syriac": 36,
+            "hebrew": 100,
+            "greek": 0
+          },
+          "sample_lines": [
+            "nre 189, 9",
+            "+ ‏ܩܦ‎ 2 * - +4",
+            "c» ‏لزيى: 10 © ,ل و‎ 1",
+            "‏ܦܐ ܘܐ‎ + LT] ÷ ‏ܗܘܐ‎",
+            "‎355, J'iz 599 13 cJ 4",
+            "‏ܩ ܨ $ ܫ ܡܚ‎ £ 4 3 -"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "pape-1864-v1",
+      "item_id": "marburg-2023-0075",
+      "leaf": 80,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://archiv.ub.uni-marburg.de/eb/2023/0075/jpg/def/0080.jpg",
+      "image_bytes": 1318134,
+      "image_sha256": "90abb51deeaa6cfdd8a61df80e0ec39f9cd5920bb7b016a6853095f00493bc3a",
+      "primary_script": "greek",
+      "ia_djvu_baseline_note": "Marburg PDM METS supplies high-res scans with no ALTO; 2-column grc+frk+deu recovers Greek headwords + Fraktur German.",
+      "image_size": [
+        1899,
+        2811
+      ],
+      "columns": 2,
+      "tesseract_langs": "grc+frk+deu",
+      "total_script_counts": {
+        "latin": 2906,
+        "arabic": 0,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 1394
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            1026,
+            2811
+          ],
+          "line_count": 68,
+          "script_counts": {
+            "latin": 1305,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 760
+          },
+          "sample_lines": [
+            "| 62 Αἴτημα",
+            "| ϑόντα, τὸν δὲ μὴ ἀποδώσοντα αἰτεῖν), βασιληΐην,",
+            "| Her. 9, 54; u. δεῖ. häufig bei Attikern: μέτρια καὶ",
+            "| δίκαια, Ar. Nub. 1121; τἀγαϑὰ παρὰ τῶν ϑεῶν,",
+            "| Xen. Cyr. 1, 6, 5; wie ὅσα οὗτος αἰτεῖταν παρ᾽ ἡμῶν,",
+            "| Alex. bei B. A. 81; ἔχ τινος, Theoer. 17, 187; — mit"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            1026,
+            0,
+            1899,
+            2811
+          ],
+          "line_count": 68,
+          "script_counts": {
+            "latin": 1601,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 634
+          },
+          "sample_lines": [
+            "Αἴτιος '",
+            "' \"Fs Gott",
+            "vor Tıvd, Jemand beſchuldigen, Her. 8, 99. ἐν αἰτίᾳ | αἴτιο",
+            "ἔχειν τινά, 5,106; Thuc. 1,35. mit folgendem &g, | 182;",
+            "2,59; dem ἐν αἰτίᾳ eivas entgegenſteht, Xen. Cyr. aue",
+            "5, 3, 50 u. öfter; auch αὐτέεις ἐνέχεσϑαι, Plat. Crit ΠΝ"
+          ]
+        }
+      ],
+      "status": "needs_review",
+      "attribution": "UB Marburg, Wilhelm Pape Handwörterbuch der griechischen Sprache (1864), Vol. I, PDM 1.0."
+    },
+    {
+      "lexicon_id": "pape-1864-v2",
+      "item_id": "marburg-2023-0070",
+      "leaf": 80,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://archiv.ub.uni-marburg.de/eb/2023/0070/jpg/def/0080.jpg",
+      "image_bytes": 1305998,
+      "image_sha256": "cca51e229f1882334b9e85ed1e3ee8bc92f604f97b6c643471f0aa5cab367320",
+      "primary_script": "greek",
+      "ia_djvu_baseline_note": "Marburg PDM Vol. II scan (no ALTO); 2-column grc+frk+deu recovers polytonic Greek + Fraktur German.",
+      "image_size": [
+        1932,
+        2876
+      ],
+      "columns": 2,
+      "tesseract_langs": "grc+frk+deu",
+      "total_script_counts": {
+        "latin": 2617,
+        "arabic": 0,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 1133
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            1084,
+            2876
+          ],
+          "line_count": 73,
+          "script_counts": {
+            "latin": 1303,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 557
+          },
+          "sample_lines": [
+            "if A .----------..«.«« «τα. “«{«{Φ{0ΦΩ a.",
+            "| 4\"!",
+            "\"ER",
+            "Li 22 Λύτρον",
+            "1 ἢ λύτρον, τό, Wſegeld, Sühnung, αὕματος, Aesch.",
+            "a | ſj Ch. 47; δεῖ. im plur., Plat. Rep. III, 393, ἃ; Thuc."
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            1084,
+            0,
+            1932,
+            2876
+          ],
+          "line_count": 66,
+          "script_counts": {
+            "latin": 1314,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 576
+          },
+          "sample_lines": [
+            "Λύω",
+            "Avxvo-käla, ἡ, das Anzünden u. Brennen der de",
+            "ter, Lampen, bei Her. 2, 62 ein Feſt in Sais, wobei",
+            "die ganze Nacht durch Lichter brannten, eine Art Ilus",
+            "mination, D. C. 76, 16; vgl. Jacobs Ach. Tat. Ρ.",
+            "759."
+          ]
+        }
+      ],
+      "status": "needs_review",
+      "attribution": "UB Marburg, Wilhelm Pape Handwörterbuch der griechischen Sprache (1864), Vol. II, PDM 1.0."
+    },
+    {
+      "lexicon_id": "wahrmund-1898-ar-de",
+      "item_id": "handwrterbuchde00wahrgoog",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "NOT_IN_COPYRIGHT",
+      "iiif_url": "https://iiif.archive.org/iiif/handwrterbuchde00wahrgoog$60/full/1600,/0/default.jpg",
+      "image_bytes": 508776,
+      "image_sha256": "32628b86a04835071b39fcc21e82db42f1dee5eb4fae028fcc377dd0a66abfb1",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Arabic->German (3rd ed. 1898, NOT_IN_COPYRIGHT); 2-column ara+frk+deu segments Arabic headwords and Fraktur German.",
+      "image_size": [
+        1600,
+        2929
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+frk+deu",
+      "total_script_counts": {
+        "latin": 1093,
+        "arabic": 306,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            776,
+            2929
+          ],
+          "line_count": 34,
+          "script_counts": {
+            "latin": 464,
+            "arabic": 177,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "41 أدواة",
+            "8120) adawät pl v. 810).",
+            "sol Adub pi v. vd.",
+            "‎&dwire |‏ أدورة ‎Adwur, dd’ur u.‏ أدور",
+            "‎pl r. „D. |‏",
+            "‎ädwas polirt, glänzend; = |‏ أدوس"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            776,
+            0,
+            1600,
+            2929
+          ],
+          "line_count": 39,
+          "script_counts": {
+            "latin": 629,
+            "arabic": 129,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            ", ‏أن‎",
+            "‎seine Schulden abtragen ‏تاديت)‎",
+            "‏د و(له من حقه اى قضيقد‎ |",
+            "Einen um Hilfe bitten 5",
+            "‏انا استعدى‎ aule) ; Einem sein",
+            "Vermögen mit Gewalt nehmen"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "wahrmund-1870-de-ar",
+      "item_id": "bub_gb_-xJRAAAAcAAJ",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_-xJRAAAAcAAJ$60/full/1600,/0/default.jpg",
+      "image_bytes": 402584,
+      "image_sha256": "628b4d24c380d34f013fa4bea1d710989805574a9ad1e5401332f54f4897f7b0",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "German->Arabic Vol. II (1870, PDM 1.0); 2-column frk+deu+ara segments Fraktur German headwords and Arabic glosses.",
+      "image_size": [
+        1600,
+        2562
+      ],
+      "columns": 2,
+      "tesseract_langs": "frk+deu+ara",
+      "total_script_counts": {
+        "latin": 1394,
+        "arabic": 288,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            734,
+            2562
+          ],
+          "line_count": 40,
+          "script_counts": {
+            "latin": 620,
+            "arabic": 162,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "Antimon 4",
+            "Antimon s. n. ‏ككل‎ kahl; us“",
+            "‏أصفيانى‎ köhl ißfahänij ; Ass}",
+            "itmid, ütmud; ru) =",
+            "hädschar er-räsücht.",
+            "Antipathie 8. f. siehe Abneigung."
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            734,
+            0,
+            1600,
+            2562
+          ],
+          "line_count": 40,
+          "script_counts": {
+            "latin": 774,
+            "arabic": 126,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "13 Antworten",
+            "‎muhibbkum dschä'al 1a -‏ القلوب",
+            "‎küm kitäbſan] ila bender Madräs,‏",
+            "‎wa mä rädscha“ minkum dschawäb,‏",
+            "‎wa’l-‘ümde el qulüb Zuer Freund‏",
+            "‎(der Schreiber) hat ein Schreiben‏"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "sen-1841-fa-en",
+      "item_id": "bub_gb_3T1bAAAAQAAJ",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_3T1bAAAAQAAJ$60/full/1600,/0/default.jpg",
+      "image_bytes": 443959,
+      "image_sha256": "a514f90feb0ecd78ede3b3f84d47b316f7cc2b4f7a8b9626de90a6d446b18bdc",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Ramdhun Sen 1841 Persian-English (complete 1 vol., PDM 1.0); 2-column fas+eng recovers Persian script + English.",
+      "image_size": [
+        1600,
+        2450
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+eng",
+      "total_script_counts": {
+        "latin": 1804,
+        "arabic": 335,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            724,
+            2450
+          ],
+          "line_count": 45,
+          "script_counts": {
+            "latin": 922,
+            "arabic": 173,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "۲",
+            "‏جام‎ jdm, a cup, or goblet, a mirror.",
+            "‏جام گوهر‎ jamigauhar, lip of mistress,",
+            "‏جامد‎ jdmid, an indeclinable noun,",
+            "underived, primitive ; congealed.",
+            "‏جامع‎ jdmia, a compiler, a collector ;"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            724,
+            0,
+            1600,
+            2450
+          ],
+          "line_count": 45,
+          "script_counts": {
+            "latin": 882,
+            "arabic": 162,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "58 [",
+            "‏جانی‎ 44, a lover, a friend, soul.",
+            "‏جاودان‎ jdviddn, eternal, always,",
+            "| ‏جاوذانی‎ sdvidéni, eternity,",
+            "‏جاودد‎ saved, eternal, always,",
+            "| ‏چاه‎ jah, magnificence, dignity, rank."
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "steingass-1884-ar-en",
+      "item_id": "steingass-the-students-arabic-english-dictionary",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/steingass-the-students-arabic-english-dictionary$60/full/1600,/0/default.jpg",
+      "image_bytes": 603805,
+      "image_sha256": "896d255759709f0684666c4867309b143e5479f1353ef7dd438563104af762c7",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Steingass 1884 Student's Arabic-English Dictionary (complete 1 vol., PDM 1.0); 2-column ara+eng recovers Arabic + English.",
+      "image_size": [
+        1601,
+        2522
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+eng",
+      "total_script_counts": {
+        "latin": 1875,
+        "arabic": 313,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            782,
+            2522
+          ],
+          "line_count": 52,
+          "script_counts": {
+            "latin": 943,
+            "arabic": 168,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "reves) an é",
+            "tity; wanting more; wanting",
+            "or using a large amount.",
+            "\\ Sol istikrd’, hiring, renting.",
+            "‎istikrdh, detesting, aversion,‏ استكراة",
+            "‎abhorrence, contempt.‏"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            782,
+            0,
+            1601,
+            2522
+          ],
+          "line_count": 50,
+          "script_counts": {
+            "latin": 932,
+            "arabic": 145,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "‎istimkdn, capability ; taking‏ استمكان",
+            "‎hold of ; consolidation.‏",
+            "‎istimldk, taking possession.‏ استملاك",
+            "‎istimldl, disgust, bad hu-‏ استملال",
+            "‎mour.‏",
+            "‎istimndn, asking a favour.‏ استمنان"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "zenker-1866-fa-de",
+      "item_id": "bub_gb_lw1FAAAAYAAJ",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_lw1FAAAAYAAJ$60/full/1600,/0/default.jpg",
+      "image_bytes": 466093,
+      "image_sha256": "f21a638f08ebb643e66aaac5fbe9e831a7e93da8a5eb4ba1119de6b0cc20e60f",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Zenker 1866-76 Turkish-Arabic-Persian -> German/French (Vol. I PDM 1.0; Vol. II bub_gb_6wxFAAAAYAAJ PDM 1.0) closes the Persian->German gap.",
+      "image_size": [
+        1600,
+        2180
+      ],
+      "columns": 3,
+      "tesseract_langs": "fas+frk+deu+fra",
+      "total_script_counts": {
+        "latin": 4422,
+        "arabic": 507,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            576,
+            2180
+          ],
+          "line_count": 65,
+          "script_counts": {
+            "latin": 1494,
+            "arabic": 152,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "U zim,",
+            "a ‏ذ اعل‎ zur. [Partie. v. ss] Adj.",
+            "négligent, oublieux. | unachtsam, unbeküm-",
+            "mert, vergessend, träg. — oLmax, oublier,",
+            "négliger. | unbekürhmert sein, vergessen (m.",
+            "۸:۸۸ pad ME ‏عوائب آمورنی‎"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            576,
+            0,
+            1006,
+            2180
+          ],
+          "line_count": 62,
+          "script_counts": {
+            "latin": 1515,
+            "arabic": 194,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "451",
+            "| bensmittel; Zufuhr des Proviants oder der Le-",
+            "|bensmittel, => xrunk, faire des provisions. |",
+            "Proviant machen. — Aausax, intercepter les",
+            "vieres. | die Zufuhr abschneiden. Ast ‏پر‎",
+            "‎a. bd Jemandes Lebensmittel neh-"
+          ]
+        },
+        {
+          "column": 3,
+          "box": [
+            1006,
+            0,
+            1600,
+            2180
+          ],
+          "line_count": 69,
+          "script_counts": {
+            "latin": 1413,
+            "arabic": 161,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "‎un.‏ ذکر",
+            "]= 1 درو ‎ME zınwn, par‏",
+            "‎st xo ‏بوقاریسی‎ nues ۰",
+            "teur, ble, cime, sommet, faite. | Höhe,",
+            "Spitze, Giebel, Gipfel, das Hôchste einer Sache.",
+            "1995 derGipfel der Ausschweifung, höchste"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "wahrmund-1886-fa-de",
+      "item_id": "bub_gb_2PlBAAAAYAAJ",
+      "leaf": 40,
+      "tier": "A",
+      "licence": "PDM-1.0",
+      "iiif_url": "https://iiif.archive.org/iiif/bub_gb_2PlBAAAAYAAJ$40/full/1600,/0/default.jpg",
+      "image_bytes": 264299,
+      "image_sha256": "42547d0b065f932c96c9618df37fdbbe4c0a10f4ce97a233111a87c605f3e02c",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Wahrmund 1886 Persisch-deutsches Glossar (PDM 1.0); dedicated Persian->German Tier A witness.",
+      "image_size": [
+        1600,
+        2548
+      ],
+      "columns": 1,
+      "tesseract_langs": "fas+frk+deu",
+      "total_script_counts": {
+        "latin": 659,
+        "arabic": 4,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            1600,
+            2548
+          ],
+          "line_count": 29,
+          "script_counts": {
+            "latin": 659,
+            "arabic": 4,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "33",
+            "fyrjst: fyrystäd senden, | gerä(j): gerajid sich",
+            "schicken. neigen, streben.",
+            "fyryet& Engel. 045 = garüra. >",
+            "fyIn& Unruhe, Aufruhr, | gerd Staub.",
+            "Wirrsal, Zwist. gard: gerdid und gaet"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "smith-hall-1871-en-la",
+      "item_id": "copiouscriticale00smit",
+      "leaf": 60,
+      "tier": "A",
+      "licence": "NOT_IN_COPYRIGHT",
+      "iiif_url": "https://iiif.archive.org/iiif/copiouscriticale00smit$60/full/1600,/0/default.jpg",
+      "image_bytes": 876360,
+      "image_sha256": "a449266d6ac00242e15d5bda3fab06e8543dd71eafe58650f476036bdc2555b3",
+      "primary_script": "latin",
+      "ia_djvu_baseline_note": "Smith & Hall 1871 Copious and Critical English-Latin Dictionary (NOT_IN_COPYRIGHT); 2-column eng+lat scan.",
+      "image_size": [
+        1600,
+        2594
+      ],
+      "columns": 2,
+      "tesseract_langs": "eng+lat",
+      "total_script_counts": {
+        "latin": 8071,
+        "arabic": 0,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            888,
+            2594
+          ],
+          "line_count": 101,
+          "script_counts": {
+            "latin": 4880,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "APPARITION APPEARANC I",
+            "MUMS ADS) A YT SMS ee Eo Se ee",
+            "hic speciem prae se fert boni viri, Cic.: fore the eyes): not a bird a.d |",
+            "V. FEIGNEDLY. ‘to be seen during the plague),",
+            "apparition: |. Appearance: q. v. | comparebat avis, Lucr.: @ spee",
+            "M. 4 ghost, phantom. J. simü- | scarcely as (i. e. is almost lost)"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            888,
+            0,
+            1600,
+            2594
+          ],
+          "line_count": 100,
+          "script_counts": {
+            "latin": 3191,
+            "arabic": 0,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "2 APPETITE",
+            "dec TT",
+            "i.e. was | Caes.: ana. of virtue, s. virtutis, Cic.:",
+            "nec ulla | free in a., specie liber, Liv.. v. APPA*",
+            "which | RENTLY. 9. frons, tis, f.: Pompey",
+            "amongst | cultivates the friendship of Scaurus,"
+          ]
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "lexicon_id": "vullers-1864-v2-mdz",
+      "item_id": "bsb10522330",
+      "leaf": 61,
+      "tier": "B",
+      "licence": "LicenseRef-NoC-NC-1.0",
+      "iiif_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10522330_00061/full/1600,/0/default.jpg",
+      "image_bytes": 477739,
+      "image_sha256": "c6ddfcb6d0168129f757c2404b0e83c157a90fc83420ae92393f916883507888",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Tier B (MDZ NoC-NC 1.0, non-commercial only) closes the missing Vullers Vol. II (1864) volume alongside Tier A Vol. I & 1867 Suppl.",
+      "image_size": [
+        1600,
+        2465
+      ],
+      "columns": 2,
+      "tesseract_langs": "fas+lat",
+      "total_script_counts": {
+        "latin": 1376,
+        "arabic": 648,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            733,
+            2465
+          ],
+          "line_count": 45,
+          "script_counts": {
+            "latin": 660,
+            "arabic": 316,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            ": 5:",
+            "e»",
+            "‏ربسود ورقنی ۵ ای اعوی وحشیء رمید:‎ B",
+            "Inde composita : ‏رچمی رمیده‎ qui ex horto",
+            "aufugit et ‏رخانه رمیده‎ qui ex domo au-",
+            "fugit ۰"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            733,
+            0,
+            1600,
+            2465
+          ],
+          "line_count": 46,
+          "script_counts": {
+            "latin": 716,
+            "arabic": 332,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "۱ ۲",
+            "e?",
+            "‏رنجن‎ venter laxus, mollis (sou: ‏(شکم فرم‎",
+            "SHL.; (Rl ‏مصئه 7 اسیال‎ exemplo.",
+            "‏اون‎ Use P",
+            "nd (suff. ‏ور‎ coll. Instit. ling. pers. t. I,"
+          ]
+        }
+      ],
+      "status": "needs_review",
+      "attribution": "Bayerische Staatsbibliothek München, urn:nbn:de:bvb:12-bsb10522330-4, digitized by Google (NoC-NC 1.0, Tier B non-commercial only)."
+    },
+    {
+      "lexicon_id": "freytag-1830-v1-mdz",
+      "item_id": "bsb10521901",
+      "leaf": 61,
+      "tier": "B",
+      "licence": "LicenseRef-NoC-NC-1.0",
+      "iiif_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10521901_00061/full/1600,/0/default.jpg",
+      "image_bytes": 514975,
+      "image_sha256": "6ac69c5e23782be44389a5cdcc3c413fc17d2309d08bc225f1e85280dea2f0db",
+      "primary_script": "arabic",
+      "ia_djvu_baseline_note": "Tier B (MDZ NoC-NC 1.0, non-commercial only) covers unabridged 4-vol. Freytag 1830-37 alongside Tier A 1837 abridgment.",
+      "image_size": [
+        1600,
+        2199
+      ],
+      "columns": 2,
+      "tesseract_langs": "ara+lat",
+      "total_script_counts": {
+        "latin": 1935,
+        "arabic": 154,
+        "syriac": 0,
+        "hebrew": 0,
+        "greek": 0
+      },
+      "column_results": [
+        {
+          "column": 1,
+          "box": [
+            0,
+            0,
+            756,
+            2199
+          ],
+          "line_count": 47,
+          "script_counts": {
+            "latin": 926,
+            "arabic": 55,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "ENS MEE",
+            "^ VIE E que",
+            "ERU MEL",
+            "EE — 0c",
+            "Nec e X 25 1 EP",
+            "‏للش ا ميا ا‎"
+          ]
+        },
+        {
+          "column": 2,
+          "box": [
+            756,
+            0,
+            1600,
+            2199
+          ],
+          "line_count": 56,
+          "script_counts": {
+            "latin": 1009,
+            "arabic": 99,
+            "syriac": 0,
+            "hebrew": 0,
+            "greek": 0
+          },
+          "sample_lines": [
+            "s ‏افق‎ | :",
+            "Du qc joa 1 : i imt E",
+            "| o ‏أشران‎ Admodmmaleis, bens. ‏نبب ب‎",
+            "5 5 7 ‏قنك غدء8‎ >",
+            "| ERE et S i. g. 8/31, n tonis mte",
+            "‏ل مه‎ SERLU inel si d"
+          ]
+        }
+      ],
+      "status": "needs_review",
+      "attribution": "Bayerische Staatsbibliothek München, urn:nbn:de:bvb:12-bsb10521901-8, digitized by Google (NoC-NC 1.0, Tier B non-commercial only)."
+    }
+  ]
+}

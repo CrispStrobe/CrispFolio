@@ -1,3 +1,5 @@
+import 'package:crispfolio/data/diacritics_fonts.dart';
+import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/phrases_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/parts/script_keys.dart';
@@ -143,15 +145,36 @@ void main() {
   testWidgets('Beta Code inserts converted Greek when submitted with Enter', (tester) async {
     final field = TextEditingController();
     addTearDown(field.dispose);
+    final shelf = await shelfWith(const []);
+    addTearDown(shelf.dispose);
+    shelf.greekLetters = GreekLetters.polytonic;
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, ['grc']))),
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, ['grc']))),
+      ),
     );
     await tester.tap(find.byType(ScriptKeysButton));
     await tester.pumpAndSettle();
     await choose(tester, 'Choose a keyboard', 'Greek, Beta Code');
     await tester.enterText(find.byType(TextField), 'a)/nqrwpos');
+    await tester.pump();
+    final preview = tester.widget<Text>(find.text('ἄνθρωπος'));
+    expect(preview.style?.fontFamily, 'Gentium Plus');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(field.text, 'ἄνθρωπος');
+  });
+
+  testWidgets('Judaeo-Arabic texts offer the Hebrew screen keyboard', (tester) async {
+    final field = TextEditingController();
+    addTearDown(field.dispose);
+    final button = ScriptKeysButton.forLanguages(field, ['jrb']);
+    expect(button, isNotNull);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: button)));
+    await tester.tap(find.byType(ScriptKeysButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('א'));
+    expect(field.text, 'א');
   });
 }

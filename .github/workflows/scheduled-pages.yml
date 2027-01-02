@@ -1,0 +1,199 @@
+name: Refresh GitHub Pages from main
+
+# Scheduled GitHub Pages build and deployment (at most every 8 hours, or on
+# manual workflow_dispatch).
+#
+# Runs only when web/app/package sources changed on main since the last
+# published gh-pages build, or when gh-pages itself received new content (such
+# as versioned reading assets) since the last Pages deployment. Running upload
+# and deploy in one job with cancel-in-progress: false needs only one runner
+# and always lets an in-flight deploy finish.
+
+on:
+  schedule:
+    - cron: '0 */8 * * *'
+  workflow_dispatch:
+    inputs:
+      check_speech:
+        description: 'Check the speech catalog and run Arabic synthesis before publishing'
+        type: boolean
+        default: false
+      force:
+        description: 'Force rebuild and deploy even if no changes are detected'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.50.4'
+
+jobs:
+  deploy:
+    if: github.event_name != 'schedule' || vars.SCHEDULED_PAGES == 'true'
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whether web sources or gh-pages changed
+        id: check
+        run: |
+          set -euo pipefail
+          force="${{ inputs.force == true }}"
+          need_build="false"
+          need_deploy_existing="false"
+          dataset_revision=$(python3 tool/build_dataset_index.py --revision-only)
+          echo "DATASET_REVISION=$dataset_revision" >> "$GITHUB_ENV"
+
+          if [ "$force" = "true" ]; then
+            need_build="true"
+            echo "Forced rebuild and deployment requested."
+          else
+            if ! git fetch -q origin gh-pages; then
+              need_build="true"
+              echo "gh-pages branch does not exist yet; building."
+            else
+              gh_pages_sha=$(git rev-parse FETCH_HEAD)
+              published=$(git show "$gh_pages_sha:version.json" | jq -r '.commit // empty' || true)
+              published_dataset=$(git show "$gh_pages_sha:version.json" | jq -r '.datasetRevision // empty' || true)
+              if [ "$published_dataset" != "$dataset_revision" ]; then
+                need_build="true"
+                echo "Dataset changed from $published_dataset to $dataset_revision; rebuilding."
+              elif [[ ! "$published" =~ ^[0-9a-f]{40}$ ]] || ! git rev-parse -q --verify "$published^{commit}" >/dev/null 2>&1; then
+                need_build="true"
+                echo "Published commit '$published' not found; building."
+              elif [ "$published" = "$(git rev-parse --short HEAD)" ] || [ "$(git rev-parse "$published^{commit}")" = "$(git rev-parse HEAD)" ]; then
+                echo "Web app already built from current HEAD ($published)."
+              elif git merge-base --is-ancestor HEAD "$published^{commit}"; then
+                echo "gh-pages ($published) is already ahead of HEAD; skipping rebuild."
+              elif ! git diff --quiet "$published^{commit}..HEAD" -- \
+                app packages pubspec.yaml pubspec.lock \
+                tool/build_web.sh tool/deploy_web.sh tool/web_release.py tool/web_startup.py tool/model_inventory.dart tool/build_dataset_index.py \
+                tool/reader_quality.py tool/scholarly_reader_pins.json tool/bkv_readers.sha256 tool/hf_clearance.json tool/arabic_vocalized_works.json tool/arabico_latin_round3.json tool/arabico_latin_round4_openiti.json; then
+                need_build="true"
+                echo "Web app sources changed since $published; rebuilding."
+              else
+                echo "No web app source changes since $published."
+              fi
+
+              if [ "$need_build" = "false" ]; then
+                # A queued or failed deployment can have a newer creation
+                # time than the branch. Only the live artifact proves delivery.
+                url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pages-revision.txt"
+                if live=$(curl -fsSL --max-time 20 --retry 2 "$url?check=$GITHUB_RUN_ID") && [ "$live" = "$gh_pages_sha" ]; then
+                  echo "Pages already serves $gh_pages_sha."
+                else
+                  need_deploy_existing="true"
+                  echo "Refresh the live artifact from gh-pages without a rebuild."
+                fi
+              fi
+            fi
+          fi
+
+          echo "need_build=$need_build" >> "$GITHUB_OUTPUT"
+          echo "need_deploy_existing=$need_deploy_existing" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.need_build == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        if: steps.check.outputs.need_build == 'true'
+        run: |
+          dart pub get
+          (cd app && flutter pub get)
+
+      - name: Test reader speech and Arabic WASM playback
+        if: steps.check.outputs.need_build == 'true' && inputs.check_speech
+        run: |
+          uptime
+          free -h
+          nice -n 19 node --test tool/test_read_aloud.mjs
+          nice -n 19 node tool/check_pokka_worker.mjs
+          cd app
+          nice -n 19 flutter test -j 1 --no-pub -r expanded \
+            test/{speech_assets,read_aloud,asset_store,words}_test.dart \
+            --name '^(?!the packages still say)'
+
+      - name: Configure git
+        if: steps.check.outputs.need_build == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Retain the previous catalogue for translation coverage checks
+        if: steps.check.outputs.need_build == 'true'
+        run: |
+          if git fetch -q origin gh-pages && git cat-file -e FETCH_HEAD:dataset-index/catalog.json; then
+            git show FETCH_HEAD:dataset-index/catalog.json > "$RUNNER_TEMP/previous-catalog.json"
+            echo "FOLIO_PREVIOUS_CATALOG=$RUNNER_TEMP/previous-catalog.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build and publish to gh-pages
+        id: publish
+        if: steps.check.outputs.need_build == 'true'
+        run: nice -n 10 ./tool/deploy_web.sh
+
+      - name: Checkout existing gh-pages
+        if: steps.check.outputs.need_build != 'true' && steps.check.outputs.need_deploy_existing == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+          path: _gh_pages
+
+      - name: Identify the existing Pages artifact
+        if: steps.check.outputs.need_build != 'true' && steps.check.outputs.need_deploy_existing == 'true'
+        run: git -C _gh_pages rev-parse HEAD > _gh_pages/pages-revision.txt
+
+      - name: Upload Pages artifact (fresh build)
+        if: steps.publish.outputs.published == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+
+      - name: Upload Pages artifact (existing gh-pages)
+        if: steps.check.outputs.need_build != 'true' && steps.check.outputs.need_deploy_existing == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _gh_pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.publish.outputs.published == 'true' || (steps.check.outputs.need_build != 'true' && steps.check.outputs.need_deploy_existing == 'true')
+        uses: actions/deploy-pages@v4
+
+      - name: Check published editions, Greek analysis, spacing and mobile Quran navigation
+        if: steps.deployment.outcome == 'success'
+        env:
+          READER_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
+          npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
+          failed=0
+          node tool/catalogue_smoke.mjs || failed=1
+          node tool/reader_plato_smoke.mjs "$READER_URL" || failed=1
+          node tool/reader_latin_smoke.mjs "$READER_URL" || failed=1
+          FOLIO_MOBILE=1 node tool/reader_quran_smoke.mjs "$READER_URL" || failed=1
+          node tool/reader_quran_smoke.mjs "$READER_URL" || failed=1
+          exit "$failed"

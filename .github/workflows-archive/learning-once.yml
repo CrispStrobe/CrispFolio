@@ -1,0 +1,30 @@
+name: Check learning UI once
+on:
+  push:
+    branches: [learning-check-20261229]
+    paths: [.github/workflows/learning-once.yml]
+permissions:
+  contents: read
+jobs:
+  learning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: flutter pub get
+        working-directory: app
+      - name: Check changed app files
+        working-directory: app
+        run: flutter analyze --no-pub lib/pages/learn_page.dart lib/data/shelf.dart lib/data/learning_voice*.dart test/learn_page_test.dart test/learning_speech_platform_test.dart
+      - name: Test learning, profiles and speech
+        if: always()
+        working-directory: app
+        run: flutter test --no-pub -j 1 test/learn_page_test.dart test/learning_voice_native_test.dart test/learning_speech_platform_test.dart

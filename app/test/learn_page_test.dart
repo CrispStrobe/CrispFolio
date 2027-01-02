@@ -41,6 +41,50 @@ Future<void> openStudy(WidgetTester tester, Shelf shelf, {Pack? initial}) async 
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('guided practice starts a supported drill without changing preferences', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([greek()]);
+    await openStudy(tester, shelf, initial: await shelf.open('gnt'));
+    final semantics = tester.ensureSemantics();
+    await tester.tap(find.byKey(const ValueKey('learning-menu')));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Guided practice'));
+    expect(find.textContaining('Review boxes'), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.descendant(of: find.byType(SimpleDialog), matching: find.text('Word → meaning')),
+    );
+    expect(shelf.study.pendingSession!.skill, LearningSkill.recognition);
+    await tester.ensureVisible(find.byKey(const ValueKey('learning-answer')));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('Word → meaning · 1/4')), findsWidgets);
+    semantics.dispose();
+  });
+
+  testWidgets('restart resumes the second question without losing revealed state', (tester) async {
+    final files = MemoryStorage();
+    final first = await shelfWith([greek()], storage: files);
+    await openStudy(tester, first, initial: await first.open('gnt'));
+    await tapVisible(tester, find.text('Start review session'));
+    await tester.enterText(find.byKey(const ValueKey('learning-answer')), 'word');
+    await tapVisible(tester, find.text('Check'));
+    await tapVisible(tester, find.text('Show answer'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    first.dispose();
+
+    final second = await shelfWith([], storage: files);
+    await openStudy(tester, second);
+    await tapVisible(tester, find.text('Resume review · 2/4'));
+    expect(second.study.pendingSession!.correct, 1);
+    expect(find.byKey(const ValueKey('learning-answer')), findsNothing);
+    await tapVisible(tester, find.text('Continue (assisted)'));
+    expect(second.study.pendingSession!.cursor, 2);
+    expect(second.study.pendingSession!.correct, 1);
+  });
+
   test('legacy progress, named profiles and overlay survive independent shelf loads', () async {
     final store = MemoryStorage();
     const key = LearningKey('grc', 'λόγος', 'G3056');
@@ -260,8 +304,16 @@ void main() {
       await tester.tap(find.text('Text').last);
       await tester.pumpAndSettle();
       await tapWord(tester, 'ἀρχῇ');
-      expect(find.text('Vocabulary status: declared'), findsOneWidget);
-      await tapVisible(tester, find.text('Learn this word'));
+      expect(find.textContaining('Vocabulary status'), findsNothing);
+      final icon = tester.widget<Icon>(
+        find.descendant(
+          of: find.byTooltip('Learn this word'),
+          matching: find.byIcon(Icons.school_outlined),
+        ),
+      );
+      expect(icon.color, Colors.blue);
+      expect(icon.semanticLabel, 'declared');
+      await tapVisible(tester, find.byTooltip('Learn this word'));
       expect(find.byType(LearnPage), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('ἀρχή · beginning'),
@@ -269,6 +321,11 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('ἀρχή · beginning'), findsOneWidget);
+      await tester.tap(find.text('ἀρχή · beginning'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(RegExp('Device pronunciation · ἀρχή')), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.textContaining('1 declared known'),
         -200,

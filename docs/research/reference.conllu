@@ -1,0 +1,16 @@
+# sent_id = R.1
+# text = Hic stat puer qui historias narrat.
+1	Hic	hic	ADV	_	_	2	advmod	_	_
+2	stat	sto	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	puer	puer	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_
+4	qui	qui	PRON	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	6	nsubj	_	_
+5	historias	historia	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	6	obj	_	_
+6	narrat	narro	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	acl:relcl	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = R.2
+# text = Mater legit.
+1	Mater	mater	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_
+2	legit	lego	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	_	_	2	punct	_	_
+

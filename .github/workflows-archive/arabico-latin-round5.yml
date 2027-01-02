@@ -1,0 +1,31 @@
+name: Arabico-Latin round 5
+on:
+  push:
+    branches:
+      - data/arabico-latin-round5-20270101
+    paths:
+      - '.github/workflows/arabico-latin-round5.yml'
+      - 'tool/arabico_latin_round5.json'
+      - 'tool/publish_arabico_latin_round5.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-vetera-library-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
+      - name: Acquire missing witnesses, publish and verify
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/publish_arabico_latin_round5.py --publish

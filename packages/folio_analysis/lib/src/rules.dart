@@ -231,22 +231,71 @@ class AttributeRuler implements Component {
         'attrs': final Map<Object?, Object?> changes,
         'index': final int index,
       }) {
-        _rules.add((
-          [
-            for (final pattern in patterns)
-              [
-                for (final token in pattern! as List<Object?>)
-                  _Pattern(token! as Map<Object?, Object?>),
-              ],
-          ],
+        final ruleIndex = _ruleActions.length;
+        final builtPatterns = <(List<_Pattern>, List<Object?>)>[
+          for (final pattern in patterns)
+            () {
+              final raw = pattern! as List<Object?>;
+              return ([for (final token in raw) _Pattern(token! as Map<Object?, Object?>)], raw);
+            }(),
+        ];
+        _ruleActions.add((
           {for (final MapEntry(:key, :value) in changes.entries) _settable(key): value! as String},
           index,
         ));
+        for (final (pattern, raw) in builtPatterns) {
+          _indexPattern(ruleIndex, pattern, raw);
+        }
       }
     }
   }
 
-  final List<(List<List<_Pattern>>, Map<String, String>, int)> _rules = [];
+  final List<(Map<String, String>, int)> _ruleActions = [];
+  final Map<String, List<(int, List<_Pattern>)>> _byOrth = {};
+  final Map<String, List<(int, List<_Pattern>)>> _byLower = {};
+  final Map<String, List<(int, List<_Pattern>)>> _byTag = {};
+  final Map<String, List<(int, List<_Pattern>)>> _byPos = {};
+  final List<(int, List<_Pattern>)> _fallback = [];
+
+  static Set<String>? _exactStrings(Object? wanted) {
+    if (wanted is String) return {wanted};
+    if (wanted is Map<Object?, Object?> && wanted.containsKey('IN')) {
+      final list = wanted['IN']! as List<Object?>;
+      final out = <String>{};
+      for (final item in list) {
+        if (item is String) out.add(item);
+      }
+      if (out.length <= 32) return out;
+    }
+    return null;
+  }
+
+  void _indexPattern(int ruleIndex, List<_Pattern> pattern, List<Object?> rawPattern) {
+    final entry = (ruleIndex, pattern);
+    if (pattern.isEmpty) {
+      _fallback.add(entry);
+      return;
+    }
+    final first = rawPattern.first! as Map<Object?, Object?>;
+    bool indexInto(Map<String, List<(int, List<_Pattern>)>> bucket, Object? key) {
+      if (!first.containsKey(key)) return false;
+      final values = _exactStrings(first[key]);
+      if (values == null) return false;
+      for (final value in values) {
+        (bucket[value] ??= []).add(entry);
+      }
+      return true;
+    }
+
+    if (indexInto(_byOrth, 'ORTH') ||
+        indexInto(_byOrth, 'TEXT') ||
+        indexInto(_byLower, 'LOWER') ||
+        indexInto(_byTag, 'TAG') ||
+        indexInto(_byPos, 'POS')) {
+      return;
+    }
+    _fallback.add(entry);
+  }
 
   static String _settable(Object? name) => switch (name) {
     'TAG' || 'POS' || 'MORPH' || 'LEMMA' || 'DEP' => name! as String,
@@ -257,23 +306,36 @@ class AttributeRuler implements Component {
   Iterable<void> run(Document document) sync* {
     final words = document.words;
     final found = <(int, int)>[];
-    for (var i = 0; i < words.length; i++) {
-      for (final (r, (patterns, _, _)) in _rules.indexed) {
-        for (final pattern in patterns) {
-          if (i + pattern.length > words.length) continue;
-          var fits = true;
-          for (var k = 0; fits && k < pattern.length; k++) {
-            fits = pattern[k].fits(words[i + k]);
-          }
-          if (fits) found.add((r, i));
+    final hasOrth = _byOrth.isNotEmpty;
+    final hasLower = _byLower.isNotEmpty;
+    final hasTag = _byTag.isNotEmpty;
+    final hasPos = _byPos.isNotEmpty;
+
+    void check(List<(int, List<_Pattern>)>? candidates, int i) {
+      if (candidates == null) return;
+      for (final (r, pattern) in candidates) {
+        if (i + pattern.length > words.length) continue;
+        var fits = true;
+        for (var k = 0; fits && k < pattern.length; k++) {
+          fits = pattern[k].fits(words[i + k]);
         }
+        if (fits) found.add((r, i));
       }
+    }
+
+    for (var i = 0; i < words.length; i++) {
+      final word = words[i];
+      if (hasOrth) check(_byOrth[word.text], i);
+      if (hasLower) check(_byLower[lower(word.text)], i);
+      if (hasTag) check(_byTag[word.tag], i);
+      if (hasPos) check(_byPos[word.pos], i);
+      if (_fallback.isNotEmpty) check(_fallback, i);
       if (i % 200 == 199) yield null;
     }
     // Later rules have the last word.
     found.sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     for (final (r, at) in found) {
-      final (_, changes, index) = _rules[r];
+      final (changes, index) = _ruleActions[r];
       final word = words[at + index];
       changes.forEach((name, value) {
         switch (name) {

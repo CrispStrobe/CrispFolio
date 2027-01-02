@@ -1,6 +1,7 @@
+import json
 import unittest
 
-from latin_evidence import consensus, observations
+from latin_evidence import consensus, export, observations
 
 
 def sample(*parts):
@@ -10,6 +11,14 @@ def sample(*parts):
 
 
 class LatinEvidenceTest(unittest.TestCase):
+    def test_compact_preserves_attribution_and_exclusions(self):
+        data = dict(hints={'arma': 'armă'}, evidence={'arma.3': {}},
+                    source='credit', excluded=['Vergil'])
+        compact = json.loads(export(data, compact=True))
+        self.assertEqual(compact, dict(hints=data['hints'], source='credit', excluded=['Vergil']))
+        self.assertEqual(json.loads(export(data)), data)
+        self.assertIn('evidence', data)
+
     def test_only_single_nuclei_with_evidence(self):
         line = sample(('long', 'Rē'), ('short', 'gi'), ('short', 'na'))
         self.assertEqual(list(observations(line)), [('regina', 1, 'ē'), ('regina', 3, 'ĭ')])

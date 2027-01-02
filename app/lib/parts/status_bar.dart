@@ -68,15 +68,18 @@ class StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notices = ShelfScope.read(context).notices;
+    final shelf = ShelfScope.of(context);
+    final notices = shelf.notices;
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) {
         final theme = Theme.of(context), notice = notices.current;
         final wide = !(compact ?? MediaQuery.sizeOf(context).width < 720);
         // On phones the message gets a line of its own, so that the controls
-        // stay within reach.
-        if (!wide && controls.isEmpty && notice == null) return const SizedBox.shrink();
+        // stay within reach. Also keep offline-only availability visible.
+        if (!wide && controls.isEmpty && notice == null && !shelf.offlineOnly) {
+          return const SizedBox.shrink();
+        }
         return Material(
           color: theme.colorScheme.surfaceContainer,
           child: Container(
@@ -114,6 +117,7 @@ class StatusBar extends StatelessWidget {
                                       child: Row(children: facts),
                                     ),
                             ),
+                            const _AvailabilityStatusButton(),
                             const _QueueStatusButton(),
                             if (notices.past.isNotEmpty) const _PastNotices(),
                             TextButton(
@@ -124,14 +128,61 @@ class StatusBar extends StatelessWidget {
                         ),
                       ),
                     )
-                  else if (controls.isNotEmpty)
-                    Row(children: controls),
+                  else if (controls.isNotEmpty || shelf.offlineOnly)
+                    Row(
+                      children: [
+                        ...controls,
+                        if (shelf.offlineOnly) ...[
+                          const Spacer(),
+                          const _AvailabilityStatusButton(),
+                        ],
+                      ],
+                    ),
                 ],
               ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _AvailabilityStatusButton extends StatelessWidget {
+  const _AvailabilityStatusButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final offline = shelf.offlineOnly;
+    final label = offline ? tr('Offline-only') : tr('Online');
+    final tooltip = offline ? tr('Switch to online mode') : tr('Switch to offline-only mode');
+    final color = offline
+        ? Theme.of(context).colorScheme.tertiary
+        : Theme.of(context).colorScheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      label: '$label · $tooltip',
+      child: Tooltip(
+        message: tooltip,
+        child: TextButton.icon(
+          key: const ValueKey('status-bar-availability'),
+          style: TextButton.styleFrom(
+            foregroundColor: color,
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          onPressed: () {
+            final next = !offline;
+            unawaited(shelf.setOfflineOnly(next));
+            shelf.notices.say(
+              next ? tr('Offline-only mode is enabled') : tr('Online access enabled'),
+            );
+          },
+          icon: Icon(offline ? Icons.cloud_off_outlined : Icons.cloud_done_outlined, size: 16),
+          label: Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color)),
+        ),
+      ),
     );
   }
 }

@@ -20,14 +20,29 @@ import 'library.dart';
 import 'link_models.dart';
 import 'marks.dart';
 import 'meaning.dart';
+import 'mmap.dart';
 import 'models.dart';
 import 'services.dart';
+import 'commentary_map_store.dart';
+import 'commentary_map_store_io.dart';
+import 'sidecar_manager.dart';
+import 'sidecar_manager_io.dart';
+import 'standoff_alignment_store.dart';
+import 'standoff_alignment_store_io.dart';
+import 'study_job_store.dart';
+import 'study_job_store_io.dart';
 import 'whole_texts.dart' show Listener;
 
 /// Packs stored as `<id>.folio` in one folder.
 class FolderLibrary
     implements
         WritableLibrary,
+        SearchScopeLibrary,
+        GraphOverlayLibrary,
+        SidecarIndexLibrary,
+        StudyJobLibrary,
+        StandoffAlignmentLibrary,
+        CommentaryMapLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -37,8 +52,12 @@ class FolderLibrary
         ServiceLibrary,
         Listener,
         Closeable {
-  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
-    : _open = PackCache<Pack>(maxBytes: cacheBytes);
+  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024, this.useMmap = true})
+    : _open = PackCache<Pack>(maxBytes: cacheBytes),
+      sidecarStore = FolderSidecarStore(folder),
+      studyJobStore = FolderStudyJobStore(folder),
+      standoffAlignmentStore = FolderStandoffAlignmentStore(folder),
+      commentaryMapStore = FolderCommentaryMapStore(folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -48,7 +67,49 @@ class FolderLibrary
   }
 
   final Directory folder;
+  final bool useMmap;
   final PackCache<Pack> _open;
+
+  @override
+  final SidecarStore sidecarStore;
+
+  @override
+  final StudyJobStore studyJobStore;
+
+  @override
+  final StandoffAlignmentStore standoffAlignmentStore;
+
+  @override
+  final CommentaryMapStore commentaryMapStore;
+
+  SearchScopeStore? _searchScopes;
+
+  File get _searchScopesFile => File('${folder.path}/search_scopes.json');
+
+  @override
+  SearchScopeStore get searchScopes {
+    if (_searchScopes case final existing?) return existing;
+    final store = SearchScopeStore();
+    if (_searchScopesFile.existsSync()) {
+      try {
+        final decoded = jsonDecode(_searchScopesFile.readAsStringSync());
+        if (decoded is Map<Object?, Object?>) {
+          store.restore(decoded.cast<String, Object?>());
+        }
+      } on FormatException {
+        // Recover cleanly from a corrupt local file rather than blocking CLI/MCP.
+      }
+    }
+    return _searchScopes = store;
+  }
+
+  @override
+  Future<void> saveSearchScopes() async {
+    folder.createSync(recursive: true);
+    _searchScopesFile.writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(searchScopes.toJson())}\n',
+    );
+  }
 
   @override
   Future<CompactLexicalResult> lookupCompact(
@@ -179,7 +240,8 @@ class FolderLibrary
     }
     // Its other language may come to stand beside it.
     if (sameVolume(id).isNotEmpty) await WordPairs.load();
-    return Pack.open(await file.readAsBytes());
+    final mapped = useMmap ? mmapReadOnlyFile(file.path) : null;
+    return Pack.open(mapped ?? await file.readAsBytes());
   }
 
   @override
@@ -195,6 +257,27 @@ class FolderLibrary
   @override
   Future<Pack> openTransient(String id) async => _open.get(id) ?? await _readPack(id);
 
+  /// Reads only the `FOLIO1` prefix and JSON header of [id] to return its
+  /// stored layer names without mapping or allocating token/index arrays.
+  Future<Set<String>> inspectLayerNames(String id) async {
+    final cached = _open.get(id);
+    if (cached != null) return cached.layerNames.toSet();
+    final file = _file(id);
+    if (!file.existsSync()) {
+      throw UserError('No text "$id".');
+    }
+    final raf = await file.open();
+    try {
+      final lazy = await LazyPackReader.open((offset, length) async {
+        await raf.setPosition(offset);
+        return raf.read(length);
+      });
+      return lazy.layerNames.toSet();
+    } finally {
+      await raf.close();
+    }
+  }
+
   @override
   Future<void> store(Uint8List bytes) async => save(PackInfo.peek(bytes)!.id, bytes);
 
@@ -206,6 +289,49 @@ class FolderLibrary
     part.renameSync(target.path);
     _stored[id] = (_stored[id] ?? 0) + 1;
     _open.remove(id);
+  }
+
+  Directory _overlaysDir(String textId) {
+    _checkId(textId);
+    return Directory('${folder.path}/overlays/$textId');
+  }
+
+  File _overlayFile(String textId, String overlayId) {
+    _checkId(textId);
+    _checkId(overlayId);
+    return File('${folder.path}/overlays/$textId/$overlayId.folio-layer');
+  }
+
+  @override
+  Future<List<GraphOverlay>> overlaysOf(String textId) async {
+    final dir = _overlaysDir(textId);
+    if (!dir.existsSync()) return const [];
+    final sorted =
+        dir.listSync().whereType<File>().where((f) => f.path.endsWith('.folio-layer')).toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    final out = <GraphOverlay>[];
+    for (final f in sorted) {
+      final mapped = useMmap ? mmapReadOnlyFile(f.path) : null;
+      out.add(GraphOverlay.open(mapped ?? await f.readAsBytes()));
+    }
+    return out;
+  }
+
+  @override
+  Future<void> saveOverlay(String textId, Uint8List bytes) async {
+    final overlay = GraphOverlay.open(bytes);
+    final target = _overlayFile(textId, overlay.info.id);
+    target.parent.createSync(recursive: true);
+    final part = File('${target.path}.part')..writeAsBytesSync(bytes, flush: true);
+    part.renameSync(target.path);
+  }
+
+  @override
+  Future<bool> deleteOverlay(String textId, String overlayId) async {
+    final target = _overlayFile(textId, overlayId);
+    if (!target.existsSync()) return false;
+    target.deleteSync();
+    return true;
   }
 
   /// Where the model [id] is or would be.
@@ -287,9 +413,9 @@ class FolderLibrary
     final path = modelFile(model.id).path, processors = Platform.numberOfProcessors;
     if (matchingLibrary case final library?) {
       final matcher = _matchers[model.id] ??= NativeMatcher(library, path, threads: _nativeThreads);
-      return matcher.judge(pairs);
+      return matcher.judge(pairs, matching: model.matching);
     }
-    return matchWords(path, pairs, workers: processors.clamp(1, 4));
+    return matchWords(path, pairs, workers: processors.clamp(1, 4), matching: model.matching);
   }
 
   @override

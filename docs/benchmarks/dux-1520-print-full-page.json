@@ -1,0 +1,209 @@
+{
+  "work": "Dux neutrorum, Paris 1520 print",
+  "reference": {
+    "id": "bamberg-214",
+    "reference": "dux-1520-bamberg-214.diplomatic.txt",
+    "sha256": "ca9ffb17e83e0ec3168aa987207e8e09919599006a8bbb14ccae2f8326d8e713",
+    "scope": "whole-page",
+    "split": "unverified",
+    "lines": 49,
+    "geometry_reference_pages": 0,
+    "review": "One image review with OCR prefill, covering the running title and 48 body lines. Retains long s, visible abbreviation marks and ligatures, and the printed break mark as ¬. Excludes bleed-through.",
+    "qualification": "Stock training exposure is unverified. Keep this page across all copies out of internal training. Requires a second review before use for production qualification."
+  },
+  "scorer": "tool/htr_page_score.py",
+  "normalization": "NFC and NFD, with collapsed whitespace. Whole-page text in reading order.",
+  "results": [
+    {
+      "copy": "bamberg",
+      "scan": 214,
+      "correspondence": "reference image",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00214/full/,2400/0/default.jpg",
+      "image_sha256": "ba88bf0f21c53c9274314536eec6632c7ea331d39dbf85642b7257dfa722234e",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 20,
+        "nfc_cer": 0.005039052658100277,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 20,
+        "nfd_cer": 0.005037783375314861
+      }
+    },
+    {
+      "copy": "munich",
+      "scan": 216,
+      "correspondence": "same printed page, visually matched",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00216/full/,2400/0/default.jpg",
+      "image_sha256": "34d986c7ba175a786bed3ba64be817e2feca09d57e0cc40e6eb1eba2cc08e843",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 33,
+        "nfc_cer": 0.008314436885865457,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 33,
+        "nfd_cer": 0.00831234256926952
+      }
+    },
+    {
+      "copy": "regensburg",
+      "scan": 218,
+      "correspondence": "same printed page, visually matched",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00218/full/,2400/0/default.jpg",
+      "image_sha256": "8c7e78325217218b172aafeaec79830ec53d86053723abce6bc598962e6b5f8e",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 31,
+        "nfc_cer": 0.00781053162005543,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 31,
+        "nfd_cer": 0.0078085642317380355
+      }
+    },
+    {
+      "copy": "paris",
+      "scan": 222,
+      "correspondence": "same printed page, visually matched to Bamberg scan 214 on the Gallica PDF image",
+      "source": "https://openapi.bnf.fr/presentation/iiif/gallica/1.0.0/presentation/v3/ark:/12148/bpt6k8703449v/f222/alto.xml",
+      "recognizer": "Gallica provider ALTO",
+      "score": {
+        "prediction_lines": 74,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 866,
+        "nfc_cer": 0.218190980095742,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 890,
+        "nfd_cer": 0.22418136020151133
+      }
+    },
+    {
+      "copy": "paris",
+      "scan": 222,
+      "correspondence": "same printed page, visually matched to Bamberg scan 214 on the Gallica PDF image",
+      "source": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f222.image",
+      "source_pdf": {
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f9.image/f1n264.pdf?download=1",
+        "page": 224,
+        "pdf_sha256": "9ebca3c5abfeff14929ee74ec6b85ba9cd3d043e371cad1c9c0ec00d6c29273c"
+      },
+      "image_sha256": "5eb6c81d52cd54827501f27f71b13a2a517ca93d1d5175911bfb2ea17d9e7e2f",
+      "recognizer": "Kraken PP-OCRv6 small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "engine": "Kraken 7.3, Colab Nvidia T4 GPU",
+      "layout": "Tesseract body and running head",
+      "layout_sha256": "96497749acafe91c116bb99bbabaae733c3b1726691fa1c18cd76bc15a08552f",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_edits": 528,
+        "nfc_reference_characters": 3969,
+        "nfc_cer": 0.1330309901738473,
+        "nfd_edits": 528,
+        "nfd_reference_characters": 3970,
+        "nfd_cer": 0.13299748110831233
+      }
+    },
+    {
+      "copy": "paris",
+      "scan": 222,
+      "correspondence": "same printed page, visually matched to Bamberg scan 214 on the Gallica PDF image",
+      "source": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f222.image",
+      "source_pdf": {
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f9.image/f1n264.pdf?download=1",
+        "page": 224,
+        "pdf_sha256": "9ebca3c5abfeff14929ee74ec6b85ba9cd3d043e371cad1c9c0ec00d6c29273c"
+      },
+      "image_sha256": "5eb6c81d52cd54827501f27f71b13a2a517ca93d1d5175911bfb2ea17d9e7e2f",
+      "recognizer": "Kraken PP-OCRv6 medium",
+      "recognizer_sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+      "engine": "Kraken 7.3, Colab Nvidia T4 GPU",
+      "layout": "Tesseract body and running head",
+      "layout_sha256": "96497749acafe91c116bb99bbabaae733c3b1726691fa1c18cd76bc15a08552f",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_edits": 530,
+        "nfc_reference_characters": 3969,
+        "nfc_cer": 0.13353489543965735,
+        "nfd_edits": 530,
+        "nfd_reference_characters": 3970,
+        "nfd_cer": 0.13350125944584382
+      }
+    },
+    {
+      "copy": "paris",
+      "scan": 222,
+      "correspondence": "same printed page, visually matched to Bamberg scan 214 on the Gallica PDF image",
+      "source": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f222.image",
+      "source_pdf": {
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f9.image/f1n264.pdf?download=1",
+        "page": 224,
+        "pdf_sha256": "9ebca3c5abfeff14929ee74ec6b85ba9cd3d043e371cad1c9c0ec00d6c29273c"
+      },
+      "image_sha256": "5eb6c81d52cd54827501f27f71b13a2a517ca93d1d5175911bfb2ea17d9e7e2f",
+      "recognizer": "Kraken PP-OCRv6 small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "engine": "Kraken 7.3, Colab Nvidia T4 GPU",
+      "layout": "49 lines transferred from Bamberg 214 and recognized on Paris pixels",
+      "registration_sha256": "dac23f2220cfc3d51d62d7ecce87fbb11d0e17281ec920a0122cb48f4561150c",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_edits": 34,
+        "nfc_reference_characters": 3969,
+        "nfc_cer": 0.008566389518770472,
+        "nfd_edits": 34,
+        "nfd_reference_characters": 3970,
+        "nfd_cer": 0.008564231738035265
+      }
+    },
+    {
+      "copy": "paris",
+      "scan": 222,
+      "correspondence": "same printed page, visually matched to Bamberg scan 214 on the Gallica PDF image",
+      "source": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f222.image",
+      "source_pdf": {
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f9.image/f1n264.pdf?download=1",
+        "page": 224,
+        "pdf_sha256": "9ebca3c5abfeff14929ee74ec6b85ba9cd3d043e371cad1c9c0ec00d6c29273c"
+      },
+      "image_sha256": "5eb6c81d52cd54827501f27f71b13a2a517ca93d1d5175911bfb2ea17d9e7e2f",
+      "recognizer": "Kraken PP-OCRv6 medium",
+      "recognizer_sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+      "engine": "Kraken 7.3, Colab Nvidia T4 GPU",
+      "layout": "49 lines transferred from Bamberg 214 and recognized on Paris pixels",
+      "registration_sha256": "dac23f2220cfc3d51d62d7ecce87fbb11d0e17281ec920a0122cb48f4561150c",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_edits": 25,
+        "nfc_reference_characters": 3969,
+        "nfc_cer": 0.0062988158226253465,
+        "nfd_edits": 25,
+        "nfd_reference_characters": 3970,
+        "nfd_cer": 0.006297229219143577
+      }
+    }
+  ],
+  "paris_pilot": {
+    "scans": [
+      37,
+      222
+    ],
+    "qualification": "Development only. Scan 222 uses a reference from the same printed setting with one review. Scan 37 has no scored transcription. The BnF provider score includes all 74 emitted lines. The Kraken scores cover the running head and 48 detected body lines.",
+    "observations": "On scan 222, several Tesseract crops cut off glyphs or cross into adjacent lines. The number of detected lines matches the reference count even with merged, split, or omitted lines. Scan 37 has a large body-line gap warning. No model was selected for release.",
+    "registration": {
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00214/full/max/0/default.jpg",
+      "inliers": 265,
+      "p50_working_pixels": 0.942672610282898,
+      "p95_working_pixels": 2.273711729049681,
+      "reference_image_sha256": "ba88bf0f21c53c9274314536eec6632c7ea331d39dbf85642b7257dfa722234e",
+      "reference_layout_sha256": "703d1d318fb82270670c78af38b8a8311c952b91cbd34d74c582f4e1074db620",
+      "scope": "Same boxes for both models. Layout alone was transferred. OCR used Paris raster pixels. The single cross-copy reference remains provisional."
+    }
+  }
+}

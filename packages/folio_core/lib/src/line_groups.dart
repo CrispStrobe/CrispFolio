@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'numbering.dart';
 import 'pack.dart';
+import 'vetera_sections.dart';
+import 'source_recensions.dart';
 
 /// A stretch of one text and the one that renders it, as tokens.
 typedef LineGroup = ({int from, int to, int otherFrom, int otherTo});
@@ -55,7 +57,12 @@ class LineGroups {
   }
 
   static LineGroups? _find(Pack pack, Pack other) {
-    if (identical(pack, other)) return null;
+    // A missing source section is an omission, never part of a nearby paragraph.
+    if (identical(pack, other) ||
+        isVeteraSectionPair(pack.info, other.info) ||
+        isSourceRecensionPair(pack.info, other.info)) {
+      return null;
+    }
     for (final p in [pack, other]) {
       // Verses of the Bible are counted elsewhere, and a remark on a line does not go on to the next one.
       if (!const {'plain', 'numbers'}.contains(p.info.references) || p.passageCount < 3) {

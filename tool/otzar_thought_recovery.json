@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "status": "Recovery evidence only; not a publication receipt or active reader registry. Executor went offline after local validation.",
+  "hf_parent_reviewed": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
+  "audit": {
+    "titles": 104,
+    "version_records": 140,
+    "existing_exact_hf": 67,
+    "reserved_otzar": 3,
+    "candidate_tier_a": 16,
+    "candidate_tier_b": 12,
+    "unknown_or_conflicting_rights": 42,
+    "related_sefer_yetzirah": {
+      "titles": 6,
+      "already_present": 5,
+      "selected": "Pri Yitzhak on Sefer Yetzirah Gra Version",
+      "unknown_edition": "Sefer Yetzirah The Book of Creation (Kaplan, 1990)"
+    }
+  },
+  "locally_staged": {
+    "variants": 13,
+    "tier_a": 5,
+    "tier_b": 8,
+    "bytes": 7505536,
+    "nonempty_source_segments": 8404,
+    "hebrew_script_words": 811890,
+    "wikisource_pages": 88
+  },
+  "guide": {
+    "provider": "sefaria-live",
+    "id": "guide-munk-1856-jrb",
+    "title": "Guide for the Perplexed",
+    "reader_title": "Guide for the Perplexed (Judaeo-Arabic)",
+    "heTitle": "מורה נבוכים",
+    "author": "moses-maimonides",
+    "author_name": "Moses Maimonides",
+    "work": "guide-for-the-perplexed",
+    "source_id": "sefaria-live-munk-1856",
+    "variant": "jrb-json",
+    "language": "jrb",
+    "export_language": "he",
+    "language_family": "arabic",
+    "version": "Judeo Arabic, Paris, 1856 [jrb]",
+    "source_license": "Public Domain",
+    "licence": "LicenseRef-Public-Domain",
+    "tier": "A",
+    "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001771769/NLI",
+    "version_notes": "",
+    "api": "https://www.sefaria.org/api/texts/versions/Guide_for_the_Perplexed",
+    "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+    "quality": "transcription",
+    "categories": [
+      "Jewish Thought",
+      "Rishonim"
+    ],
+    "pointing_provenance": "source supplied; not independently reviewed",
+    "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Guide_for_the_Perplexed",
+    "source_author_topics": [
+      "rambam"
+    ],
+    "discovery": "direct Otzar Sefaria link",
+    "scope": "Munk's historical Judeo-Arabic edition, begun Paris 1856. Eight original-language sections retrieved from current explicit public-domain API, including letter, preface, three introductions and three parts. Ibn Tibbon's translator introduction is absent, as expected. No fallback or independent proofreading.",
+    "edition_review": "The stale bulk JSON labels this version unknown; live version-specific API explicitly labels each of eight sections Public Domain and all text arrays match the stale export. New payload constructed only from live licensed responses; no language fallback.",
+    "path": "authors/moses-maimonides/works/guide-for-the-perplexed/sefaria-live-munk-1856/jrb-json.json",
+    "schema": {
+      "enTitle": "Guide for the Perplexed",
+      "heTitle": "מורה נבוכים",
+      "nodes": [
+        {
+          "enTitle": "Introduction of Ibn Tibon",
+          "heTitle": "פתיחת אבן תיבון"
+        },
+        {
+          "enTitle": "Letter to R Joseph son of Judah",
+          "heTitle": "איגרת אל ר' יוסף ש\"ץ ב\"ר יהודה"
+        },
+        {
+          "enTitle": "Prefatory Remarks",
+          "heTitle": "פתיחת הרמב\"ם"
+        },
+        {
+          "enTitle": "Part 1",
+          "heTitle": "חלק א'",
+          "nodes": [
+            {
+              "enTitle": "Introduction",
+              "heTitle": "הקדמה"
+            },
+            {
+              "enTitle": "",
+              "heTitle": ""
+            }
+          ]
+        },
+        {
+          "enTitle": "Part 2",
+          "heTitle": "חלק ב'",
+          "nodes": [
+            {
+              "enTitle": "Introduction",
+              "heTitle": "הקדמה"
+            },
+            {
+              "enTitle": "",
+              "heTitle": ""
+            }
+          ]
+        },
+        {
+          "enTitle": "Part 3",
+          "heTitle": "חלק ג'",
+          "nodes": [
+            {
+              "enTitle": "Introduction",
+              "heTitle": "הקדמה"
+            },
+            {
+              "enTitle": "",
+              "heTitle": ""
+            }
+          ]
+        }
+      ]
+    },
+    "parts": [
+      {
+        "path": [
+          "Letter to R Joseph son of Judah"
+        ],
+        "ref": "Guide for the Perplexed, Letter to R Joseph son of Judah",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Letter_to_R_Joseph_son_of_Judah?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "60b124a5f7762a3bdd383ee7f85722dc0ce06949f499882c36d66a8f129eee4d",
+        "segments": 4
+      },
+      {
+        "path": [
+          "Prefatory Remarks"
+        ],
+        "ref": "Guide for the Perplexed, Prefatory Remarks",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Prefatory_Remarks?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "e221b26dd791debf5e5ac52b65401ff1fe32ff3e55901639e2a0268fd5b462fc",
+        "segments": 28
+      },
+      {
+        "path": [
+          "Part 1",
+          "Introduction"
+        ],
+        "ref": "Guide for the Perplexed, Part 1, Introduction",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_1%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "4b1748233b6e24b884a29a777c177190c03ed13fc34e7ff5557c2490f4bee38a",
+        "segments": 15
+      },
+      {
+        "path": [
+          "Part 1",
+          ""
+        ],
+        "ref": "Guide for the Perplexed, Part 1",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_1?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "92eb1eea0b3062c7d380362dc597dddd53860d33d8f377464514cbdc93f819db",
+        "segments": 534
+      },
+      {
+        "path": [
+          "Part 2",
+          "Introduction"
+        ],
+        "ref": "Guide for the Perplexed, Part 2, Introduction",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_2%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "6db7c00f5910176b7ec6dec371c0c910a9ed39af1745c261c176fe852725bdbb",
+        "segments": 37
+      },
+      {
+        "path": [
+          "Part 2",
+          ""
+        ],
+        "ref": "Guide for the Perplexed, Part 2",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_2?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "060038094650a9aea2059021b72af93b741c2f537084007130fda001405cd73c",
+        "segments": 379
+      },
+      {
+        "path": [
+          "Part 3",
+          "Introduction"
+        ],
+        "ref": "Guide for the Perplexed, Part 3, Introduction",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_3%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "11a628cbfb5db2e78e4cc4756ffb7c92fe46f01dc53a5d6e3f2a1686e3b40fcb",
+        "segments": 6
+      },
+      {
+        "path": [
+          "Part 3",
+          ""
+        ],
+        "ref": "Guide for the Perplexed, Part 3",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_3?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+        "text_sha256": "bc2d71d1f9c2828abb67844f2fe18695b1a28a6d8ce4abf40e599359de7da397",
+        "segments": 451
+      }
+    ],
+    "absent_parts": [
+      {
+        "path": [
+          "Introduction of Ibn Tibon"
+        ],
+        "ref": "Guide for the Perplexed, Introduction of Ibn Tibon",
+        "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Introduction_of_Ibn_Tibon?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default"
+      }
+    ],
+    "source_url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Letter_to_R_Joseph_son_of_Judah?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+    "credit": "Moses Maimonides; Judeo-Arabic text, Salomon Munk, historical Paris 1856 edition; Sefaria and edition contributors; Public Domain; https://www.nli.org.il/he/books/NNL_ALEPH001771769/NLI; exact section references and hashes in sourceParts.",
+    "required_sections": {
+      "Letter to R Joseph son of Judah": 4,
+      "Prefatory Remarks": 28,
+      "Part 1": 549,
+      "Part 2": 416,
+      "Part 3": 457
+    },
+    "source_text_comparison": {
+      "stale_export_sha256": "601847e4aff5525db16e3199b245efc12d64d3a886231f9134754bf535858762",
+      "stale_export_licence": "unknown",
+      "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Judeo%20Arabic%2C%20Paris%2C%201856%20%5Bjrb%5D.json",
+      "all_sections_equal": true
+    },
+    "nonempty_segments": 1454,
+    "empty_segments": 0,
+    "pointing": {
+      "hebrew_script_words": 168363,
+      "marked_vowel_words": 2063,
+      "meteg_words": 0,
+      "cantillation_words": 0
+    },
+    "bytes": 1369469,
+    "sha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7"
+  },
+  "sefaria_exports": [
+    {
+      "title": "Ma'amar Mezakeh HaRabim",
+      "version": "Piotrków, 1924",
+      "category": "Musar/Modern",
+      "tier": "A",
+      "author": "Joseph Yozel Horowitz",
+      "words": 6300,
+      "segments": 59,
+      "bytes": 58477,
+      "scope": "All 11 chapters; NLI URL generic, exact print shelfmark not independently verified.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Modern/Ma%27amar%20Mezakeh%20HaRabim/Hebrew/Piotrk%C3%B3w%2C%201924.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Ma'amar Torat HaBayit",
+      "version": "Piotrkow, 1907",
+      "category": "Musar/Acharonim",
+      "tier": "A",
+      "author": "Israel Meir Kagan",
+      "words": 23676,
+      "segments": 65,
+      "bytes": 219277,
+      "scope": "Preface, 15 chapters, addenda.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Torat%20HaBayit/Hebrew/Piotrkow%2C%201907.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Sefer Yetzirah",
+      "version": "Sefer Yetzirah, Warsaw 1884",
+      "category": "Kabbalah/Sefer Yetzirah",
+      "tier": "A",
+      "author": "Anonymous",
+      "words": 1786,
+      "segments": 48,
+      "bytes": 17310,
+      "scope": "Six chapters.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Pri Yitzhak on Sefer Yetzirah Gra Version",
+      "version": "Sefer Yetzirah, Warsaw 1884",
+      "category": "Kabbalah/Sefer Yetzirah/Commentary",
+      "tier": "A",
+      "author": "Yitzhak bar Yekutiel Zalman",
+      "words": 14313,
+      "segments": 122,
+      "bytes": 123345,
+      "scope": "Six chapters, commentary; re-confirm exact URL from export index.",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Pele Yoetz",
+      "version": "Torat Emet",
+      "category": "Musar/Acharonim",
+      "tier": "B",
+      "author": "Eliezer Papo",
+      "words": 234622,
+      "segments": 1777,
+      "bytes": 2157495,
+      "scope": "Introduction, body, supplement. Exact Sefaria CC-BY-NC label.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Pele%20Yoetz/Hebrew/Torat%20Emet.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Sha'arei Teshuvah",
+      "version": "Torat Emet",
+      "category": "Musar/Rishonim",
+      "tier": "B",
+      "author": "Jonah of Gerona",
+      "words": 39546,
+      "segments": 339,
+      "bytes": 360163,
+      "scope": "Four chapters. Exact Sefaria CC-BY-NC label.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Torat%20Emet.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Tikkunei Zohar",
+      "version": "Constantinople, 1740",
+      "category": "Kabbalah/Zohar",
+      "tier": "B",
+      "author": "Anonymous",
+      "words": 44749,
+      "segments": 1991,
+      "bytes": 482956,
+      "scope": "Partial: 93 of 125 supplied folio-side slots; Margalya CC-BY-NC version.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Constantinople%2C%201740.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    },
+    {
+      "title": "Tomer Devorah",
+      "version": "Torat Emet",
+      "category": "Musar/Rishonim",
+      "tier": "B",
+      "author": "Moses Cordovero",
+      "words": 9323,
+      "segments": 133,
+      "bytes": 150990,
+      "scope": "Ten chapters; exact CC-BY-NC label.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Tomer%20Devorah/Hebrew/Torat%20Emet.json",
+      "status": "locally validated before environment disconnect; recover exact payload hash and restage before publication"
+    }
+  ],
+  "independent_wikisource": [
+    {
+      "title": "Shevet Musar",
+      "index": "שבט מוסר",
+      "index_revision": 954633,
+      "pages": 53,
+      "blocks": 800,
+      "words": 184440,
+      "bytes": 1733174,
+      "scope": "Author preface and all 52 chapters; no publisher prefaces, approbations or subject index; base print not established.",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "index_url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8&oldid=954633",
+      "status": "All listed text-bearing pages were fetched and normalized during local staging. Recover the exact per-page oldids/digests from the original workspace or re-review before publication."
+    },
+    {
+      "title": "Sefer HaBahir",
+      "index": "ספר הבהיר",
+      "index_revision": 1409145,
+      "pages": 5,
+      "blocks": 202,
+      "words": 15760,
+      "bytes": 140061,
+      "scope": "Amsterdam 1651, five unvocalized source parts; alternate pointed/aggregate views excluded.",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "index_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8&oldid=1409145",
+      "status": "All listed text-bearing pages were fetched and normalized during local staging. Recover the exact per-page oldids/digests from the original workspace or re-review before publication."
+    },
+    {
+      "title": "Orchot Tzadikim",
+      "index": "אורחות צדיקים",
+      "index_revision": 3017606,
+      "pages": 29,
+      "blocks": 1388,
+      "words": 67141,
+      "bytes": 674108,
+      "scope": "Preface and 28 gates in printed-order table. Manuscript-corrected community edition explicitly not fully proofread.",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "index_url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D&oldid=3017606",
+      "status": "All listed text-bearing pages were fetched and normalized during local staging. Recover the exact per-page oldids/digests from the original workspace or re-review before publication."
+    },
+    {
+      "title": "Iggeret HaGra",
+      "index": "אגרת הגר\"א",
+      "index_revision": 2872950,
+      "pages": 1,
+      "blocks": 26,
+      "words": 1871,
+      "bytes": 18711,
+      "scope": "Single letter with variants; Sefaria PD conflicts with Wikisource's source licence.",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "index_url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%92%D7%A8%D7%AA+%D7%94%D7%92%D7%A8%22%D7%90&oldid=2872950",
+      "status": "All listed text-bearing pages were fetched and normalized during local staging. Recover the exact per-page oldids/digests from the original workspace or re-review before publication."
+    }
+  ],
+  "verified_existing": {
+    "author": "Abba Mari ben Moses",
+    "title": "Minchat Kenaot",
+    "edition": "Minhat Kenaot, Pressburg, 1838.",
+    "path": "authors/abba-mari-ben-moses/works/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json.json",
+    "sha256": "a6cec641ae4e93d9c81752a1ebeda2db788fee3a47cbf2a0e27ef13bcbe2f422",
+    "bytes": 834965,
+    "licence": "LicenseRef-Public-Domain",
+    "reader": "hebrew-thought.minchat-kenaot"
+  },
+  "holds": [
+    "Kav HaYashar, Frankfurt 1705: only 800 words / 10 segments, empty author preface.",
+    "Recent Hartman annotated Maharal versions labelled PD; obtain explicit publisher rights or separate historical source.",
+    "Talmud Eser HaSefirot, Jerusalem 1956–1966 and post-1930 editorial rights; verify independently.",
+    "Orot HaKodesh modern editorial history; no historic-author-only PD inference.",
+    "Undated Grimoar/OYW provenance for Ohr Ne'erav, Pardes Rimmonim, Sha'arei Kedusha, Ya'arot Devash I.",
+    "Reshit Chokhmah, Hamesorah Publishers 2005 and the Tiferet Yisrael Hartman annotated NC edition: verify publisher rights.",
+    "Iggeret HaGra direct reader currently labelled PD despite a Hebrew Wikisource source; withhold store tier until corrected and use pinned CC BY-SA alternative; investigate Beur HaGra and Torat HaOlah existing HF source labels separately.",
+    "Unknown licence versions remain withheld."
+  ],
+  "pending_fourth": {
+    "pr": 200,
+    "run": 52408417087,
+    "candidates": 50,
+    "reader_verification": "pending",
+    "do_not_start_concurrent_hf_job": true
+  }
+}

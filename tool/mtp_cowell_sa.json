@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "batch": "mtp-cowell-sa-b01",
+  "works": [
+    {
+      "url": "https://ancient-buddhist-texts.net/Texts-and-Translations/Buddhacarita/Buddhacarita.epub",
+      "epub_sha256": "d9044881ad653773814c8d6d9445b1233065572d9dd668dfa4f331411c3ab04b",
+      "rights": "https://ancient-buddhist-texts.net/Miscellaneous/Copyright-Notice.htm",
+      "licence": "CC-BY-SA-3.0",
+      "sarit_revision": "c648de6fdd6fa63c507e2b52744348be9e38d445",
+      "bytes": 211135,
+      "sha256": "15d523d4b96786205334447d7393d27cf3fb38db42f69814a20b9fb18a9d5cff",
+      "links": 1009,
+      "language": "sa"
+    }
+  ]
+}

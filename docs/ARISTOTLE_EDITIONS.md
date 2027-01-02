@@ -219,12 +219,27 @@ TEI export with distinct references.
 ### Independent panes, sentence proposals and lexical evidence
 
 The reader can open two independent, lazily rendered edition panes from
-**Compare with an installed text**. Locking follows the last manually scrolled
-pane at scroll end, not at every pixel. Only an editorial/reference match or a
-supported sentence proposal moves the other pane; an unsupported position is
-reported and left alone. Citations and same-language witness collation can be
-opened directly from either pane. The existing detailed reader remains the
-place for word confidence, manual correction and interlinear annotations.
+**Compare with an installed text**. Turn on **Synchronize after scrolling**
+to follow the last pane you moved. Under **Scroll options**, select
+**Follow visible words while scrolling** for continuous updates. The
+source position uses the rendered paragraph’s UTF-16 token range at a
+reading line 14% down the viewport, including right-to-left text. The
+target reveals the actual rendered token or, for passage-only evidence, the
+passage. Updates are throttled to 80 ms, coalesced after layout, and guarded
+against programmatic feedback and stale jumps. Only unambiguous stored sure
+word links (not necessarily independently reviewed), an explicit saved passage
+link, editorial/reference matches or supported sentence proposals are used by
+default. **Allow estimated paragraph alignment** adds structural, lexical
+landmark and passage-length sequence estimates, not the unrestricted
+whole-text proportional fallback. The visible token rather than the passage
+midpoint determines the structural estimate. Missing or ambiguous chapter
+groups remain unmapped in either direction; registered editorial chapter bounds
+are preserved. These positions are explicitly labeled estimates, not new word
+links. An unsupported position leaves the other pane alone. Citations and
+same-language witness collation can be opened directly from either pane. The
+existing detailed reader remains the place for word confidence, manual
+correction and interlinear annotations. Physical-device responsiveness and
+independent translation accuracy still require measurement.
 
 **Refine sentence suggestions** runs the existing sentence matcher within a
 bounded window (at most 6,000 tokens per edition). Registered chapter pairs
@@ -242,8 +257,17 @@ The bilingual concordance looks up a folded form or lemma in the selected
 linked editions, in either direction. Attestations retain edition IDs, actual
 passage references, and token positions; doubt is excluded by default and
 counted separately when requested. A multi-pair core query can filter by
-source author; the reader's current interface is pair-scoped. It performs no
-new word alignment and does not infer a dictionary from chapter boundaries.
+source author. The all-text search and the pair reader now open a library
+concordance with source/target language and author filters. It inventories
+installed target layer names, reads candidate pairs sequentially, and searches
+folded form and lemma postings (legacy lemma layers are normalized by distinct
+term). Direct edition links are preferred over generic language/Strong layers;
+generic links are eligible only within compatible works. Capped examples retain
+both edition IDs and guarded passage-local anchors; counts include all examined
+linked editions, not independent translations. Unreadable editions are reported,
+and cancellation discards unfinished results. It performs no new word alignment
+and does not infer a dictionary from chapter boundaries. Large-library timing
+and memory on physical devices still need measurement.
 
 On the immutable Greek and Peters payloads above, the existing projection
 check reproduced 571/581 vs 345/581 held-out English-to-Greek chapter matches,
@@ -261,3 +285,10 @@ as fragments and licences scoped to their editions. It is a reading
 comparison, not a diplomatic export of the secondary edition's apparatus.
 Estimated rows remain unavailable as TMX translation units. Single-edition
 TEI remains independent and retains the original apparatus.
+
+## Independent alignment evaluation
+
+See [ARI-06 word-alignment benchmarks](ALIGNMENT_BENCHMARKS.md) for verified
+external Ugarit labels in three Greek language pairs, both directions,
+position baseline and direction agreement. These are transductive lexical
+results, not independent sentence-alignment or Bekker-position accuracy.

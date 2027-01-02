@@ -1,0 +1,67 @@
+name: Publish selected multilingual Otzar sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [corpus/otzar-section]
+    paths:
+      - .github/workflows/otzar-section-publish.yml
+      - tool/otzar_section_editions.json
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-hf-hq-etext-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0' 'lxml==6.1.1'
+      - run: python -m unittest discover -s tool -p 'test_otzar*.py'
+      - name: Preflight latest HF catalog
+        run: |
+          PYTHONPATH=tool python - <<'PY'
+          import json
+          from pathlib import Path
+          from huggingface_hub import HfApi,hf_hub_download
+          import otzar_publish as o
+          registry=Path('tool/otzar_section_editions.json')
+          rows=json.loads(registry.read_bytes())['works']
+          revision=HfApi().repo_info(o.REPO,repo_type='dataset').sha
+          def remote(p):
+              return Path(hf_hub_download(o.REPO,p,repo_type='dataset',revision=revision)).read_bytes()
+          from otzar_bundle import apply_rights_holds
+          tables={t:o.read_table(remote(f'catalog/{t}.jsonl')) for t in o.TABLES}
+          manifest=o.read_table(remote('manifest.jsonl'))
+          o.merge(tables,manifest,rows)
+          apply_rights_holds(tables,manifest,json.loads(registry.read_bytes())['rights_holds'])
+          print('Preflight passed:',revision,len(rows))
+          PY
+      - name: Reacquire every immutable source page
+        run: python tool/otzar_publish.py --registry tool/otzar_section_editions.json --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit"
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Verify reader packs from exact bytes
+        run: |
+          dart compile kernel tool/verify_otzar_packs.dart -o "$RUNNER_TEMP/verify.dill"
+          dart "$RUNNER_TEMP/verify.dill" tool/otzar_section_editions.json "$RUNNER_TEMP/otzar"
+      - name: Publish one leased HF commit and verify every file
+        run: python tool/otzar_publish.py --registry tool/otzar_section_editions.json --cached --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit" --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - name: Pin verified reader editions
+        run: |
+          cp "$RUNNER_TEMP/otzar/receipt.json" tool/otzar_section_revision.json
+          python tool/generate_works.py . otzar-etext-b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/otzar_section_revision.json packages/folio_import/lib/src/works/otzar_etext_b.g.dart
+          git commit -m "Pin two source-section Otzar witnesses and legacy rights hold [skip ci]"
+          git push origin HEAD:corpus/otzar-section

@@ -1,0 +1,76 @@
+{
+  "schema": "span-gold-receipt-v1",
+  "split": "development",
+  "goldSha256": "67e2f9909da7baa6a827a0cc4c6dce76061eee36a48523217025bf7e4e13ff79",
+  "predictionSha256": "f65673d0a6be0f4129e3c718bb711a4a0c282fe168acec68ee9e48231bfb2fdd",
+  "policySha256": "c44c04a77746767c71c07c8e5beca2a5a427341c8763b2cbb40bcaf96acfc5a8",
+  "metrics": {
+    "sureEdges": 18,
+    "possibleOnlyEdges": 15,
+    "acceptedEdges": 31,
+    "judgedEdges": 31,
+    "unjudgedEdges": 0,
+    "falseEdges": 1,
+    "sureHits": 17,
+    "possibleOnlyHits": 13,
+    "absentEdges": 1,
+    "precisionJudged": 0.967741935483871,
+    "precisionLowerBound": 0.967741935483871,
+    "sureRecall": 0.9444444444444444,
+    "judgedCoverage": 1.0,
+    "units": {
+      "source": {
+        "absent": {
+          "units": 4,
+          "linked": 1,
+          "supported": 0,
+          "linkedRate": 0.25
+        },
+        "covered": {
+          "units": 28,
+          "linked": 27,
+          "supported": 27,
+          "linkedRate": 0.9642857142857143
+        },
+        "partial": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        },
+        "unknown": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        }
+      },
+      "target": {
+        "absent": {
+          "units": 1,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": 0.0
+        },
+        "covered": {
+          "units": 30,
+          "linked": 27,
+          "supported": 27,
+          "linkedRate": 0.9
+        },
+        "partial": {
+          "units": 0,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": null
+        },
+        "unknown": {
+          "units": 1,
+          "linked": 0,
+          "supported": 0,
+          "linkedRate": 0.0
+        }
+      }
+    }
+  }
+}

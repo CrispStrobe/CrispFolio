@@ -40,13 +40,8 @@ class TeiStates {
           ];
           _moved.add((e, parts));
           places.addAll(parts);
-      }
-    }
-    for (final e in document.descendantElements) {
-      final id = _id(e);
-      if (id != null &&
-          const {'person', 'bibl', 'biblStruct', 'editor', 'org'}.contains(e.localName)) {
-        _people[id] = _described(e, StateKind.editor);
+        case 'person' || 'bibl' || 'biblStruct' || 'editor' || 'org':
+          if (_id(e) case final id?) _people[id] = _described(e, StateKind.editor);
       }
     }
   }
@@ -94,8 +89,13 @@ class TeiStates {
     return plain.substring(plain.lastIndexOf('#') + 1);
   }
 
+  static final _pointerSep = RegExp(r'[\s,;]+');
+  static final _url = RegExp(r'\S+://[^\s#]+(?=\s|$)');
+  static final _nonSpace = RegExp(r'\S');
+  static final _refSep = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
   static List<String> pointers(String? value) => [
-    for (final p in (value ?? '').split(RegExp(r'[\s,;]+'))) ?_pointer(p),
+    for (final p in (value ?? '').split(_pointerSep)) ?_pointer(p),
   ];
 
   static bool _isRevision(XmlElement e) =>
@@ -153,6 +153,7 @@ class TeiStates {
       name: _name(e),
       siglum: siglum == null || siglum == own || siglum.isEmpty ? null : siglum,
       base: base,
+      sourceLinks: _sourceLinks(e),
       // What an own export says of a witness that was compared as a whole.
       collated: e.childElements.any(
         (c) => c.localName == 'note' && c.getAttribute('type') == 'collated',
@@ -173,6 +174,28 @@ class TeiStates {
   }
 
   static final _spaces = RegExp(r'\s+');
+
+  static List<String> _sourceLinks(XmlElement entry) {
+    final links = <String>{};
+    for (final reference in entry.descendantElements) {
+      if (!const {'ref', 'ptr'}.contains(reference.localName) ||
+          reference.ancestorElements
+              .takeWhile((element) => element != entry)
+              .any(
+                (element) =>
+                    const {'listWit', 'listBibl', 'listChange'}.contains(element.localName),
+              )) {
+        continue;
+      }
+      for (final target in (reference.getAttribute('target') ?? '').split(_spaces)) {
+        final url = Uri.tryParse(target);
+        if (url != null && (url.scheme == 'https' || url.scheme == 'http') && url.host.isNotEmpty) {
+          links.add(target);
+        }
+      }
+    }
+    return List.unmodifiable(links);
+  }
 
   /// What an entry says, without the lists in it.
   static String? _name(XmlElement e) {
@@ -364,7 +387,7 @@ class TeiStates {
     final kind = of('type'), hand = _pointer(of('hand'));
     final wit = _sigla(of('wit'));
     // The address of a passage that is quoted is nobody who reads something.
-    final source = _sigla(of('source')?.replaceAll(RegExp(r'\S+://[^\s#]+(?=\s|$)'), ''));
+    final source = _sigla(of('source')?.replaceAll(_url, ''));
     // In the transcription of one manuscript the hands are the witnesses.
     if (hand != null && wit.isEmpty) {
       _add(TextState(hand, kind: StateKind.hand));
@@ -713,7 +736,7 @@ class TeiStates {
   String _wordsIn(PackBuilder pack, int start, int end) => [
     for (var t = start; t < end; t++) ...[
       (_words ??= pack.words)[t],
-      if (t + 1 < end) pack.after(t).contains(RegExp(r'\S')) ? pack.after(t) : ' ',
+      if (t + 1 < end) pack.after(t).contains(_nonSpace) ? pack.after(t) : ' ',
     ],
   ].join();
 
@@ -744,8 +767,7 @@ class TeiStates {
     );
   }
 
-  static String _plainRef(String ref) =>
-      ref.trim().toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '.');
+  static String _plainRef(String ref) => ref.trim().toLowerCase().replaceAll(_refSep, '.');
 
   Map<String, (int, int)>? _byRef;
   Map<String, (int, int)> _passages(PackBuilder pack) =>
@@ -774,14 +796,15 @@ List<TextState> handsAmong(Map<String, TextState> states, {Iterable<String>? use
     final m = _handOf.firstMatch(id);
     final base = m?[1];
     if (base == null || !(all.contains(base) || _number.hasMatch(base))) continue;
-    final n = int.tryParse(RegExp(r'\d+$').firstMatch(m![2]!)?[0] ?? '') ?? 0;
-    final before = '$base${m[2]!.replaceAll(RegExp(r'\d+$'), '')}${n - 1}';
+    final n = int.tryParse(_trailingDigits.firstMatch(m![2]!)?[0] ?? '') ?? 0;
+    final before = '$base${m[2]!.replaceAll(_trailingDigits, '')}${n - 1}';
     out[id] = TextState(
       id,
       kind: StateKind.hand,
       base: n > 1 && all.contains(before) ? before : base,
       siglum: out[id]?.siglum,
       collated: out[id]?.collated ?? false,
+      sourceLinks: out[id]?.sourceLinks ?? const [],
     );
     out.putIfAbsent(base, () => TextState(base));
   }
@@ -790,6 +813,7 @@ List<TextState> handsAmong(Map<String, TextState> states, {Iterable<String>? use
 
 final _handOf = RegExp(r'^(.+?)(\*+|ac|pc|[Cc]\d*)$');
 final _number = RegExp(r'^[PL]?\d+$');
+final _trailingDigits = RegExp(r'\d+$');
 
 /// The mark [m] on the words of a passage, and where it begins and ends among the characters if
 /// that is not where the words do.
@@ -808,19 +832,50 @@ Annotation exactMark(
   while (from < to && _aBlank.hasMatch(text[from])) {
     from++;
   }
-  final a = spans.indexWhere((s) => s.end > from && s.start < to);
-  if (from < to && a >= 0) {
-    final b = spans.lastIndexWhere((s) => s.end > from && s.start < to), start = spans[a].start;
-    return Annotation(m.type, first + a, first + b + 1, {
-      ...m.data,
-      if (from != start || to != spans[b].end) ...{
-        'from': '${from - start}',
-        'to': '${to - start}',
-      },
-    });
+  if (from < to) {
+    // First index where `spans[i].end > from`.
+    var lo = 0, hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (spans[mid].end <= from) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    if (lo < spans.length && spans[lo].start < to) {
+      final a = lo;
+      // Last index >= a where `spans[i].start < to`.
+      var bLo = a, bHi = spans.length;
+      while (bLo < bHi) {
+        final mid = (bLo + bHi) >> 1;
+        if (spans[mid].start < to) {
+          bLo = mid + 1;
+        } else {
+          bHi = mid;
+        }
+      }
+      final b = bLo - 1, start = spans[a].start;
+      return Annotation(m.type, first + a, first + b + 1, {
+        ...m.data,
+        if (from != start || to != spans[b].end) ...{
+          'from': '${from - start}',
+          'to': '${to - start}',
+        },
+      });
+    }
   }
   // Before a word, or after one if the text goes on with a comma or ends.
-  var w = spans.lastIndexWhere((s) => s.start <= from);
+  var wLo = 0, wHi = spans.length;
+  while (wLo < wHi) {
+    final mid = (wLo + wHi) >> 1;
+    if (spans[mid].start <= from) {
+      wLo = mid + 1;
+    } else {
+      wHi = mid;
+    }
+  }
+  var w = wLo - 1;
   if (w + 1 < spans.length &&
       (w < 0 || from > spans[w].end) &&
       text.substring(from, spans[w + 1].start).trim().isEmpty) {

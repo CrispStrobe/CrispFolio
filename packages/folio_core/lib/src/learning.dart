@@ -10,7 +10,9 @@ import 'pack.dart';
 import 'passage_token_anchor.dart';
 import 'unicode.dart';
 
+part 'learning_authorities.dart';
 part 'learning_practice.dart';
+part 'learning_progress.dart';
 part 'learning_relations.dart';
 
 enum LearningSkill {
@@ -28,6 +30,122 @@ enum LearningOutcome { correct, incorrect, assisted, selfAssessed }
 
 enum LearningStatus { unknown, learning, mastered, declared, unanalysed }
 
+typedef _KeyTuple = (String, String, String);
+typedef _ReviewTuple = (String, String, String, LearningSkill, String);
+
+String _encodeKey(_KeyTuple key) => jsonEncode([key.$1, key.$2, key.$3]);
+
+String _encodeReview(_ReviewTuple key) =>
+    jsonEncode([_encodeKey((key.$1, key.$2, key.$3)), key.$4.name, key.$5]);
+
+final _packLearningCache = Expando<_PackLearningCache>();
+
+_PackLearningCache _cacheFor(Pack pack) => _packLearningCache[pack] ??= _PackLearningCache(pack);
+
+class _PackLearningCache {
+  _PackLearningCache(this.pack)
+    : lemma = pack.layer('lemma'),
+      guess = pack.layer('guess'),
+      strong = pack.layer('strong'),
+      sense = pack.layer('learningSense'),
+      pos = pack.layer('pos');
+
+  final Pack pack;
+  final Layer? lemma, guess, strong, sense, pos;
+  // Opened lazily so LearningKey.at on the first word tap does not eagerly
+  // initialize syntax/gloss/root layers that key resolution does not read.
+  late final Layer? gloss = pack.layer('gloss');
+  late final Layer? text = pack.layer('text');
+  late final Layer? root = pack.layer('root');
+  late final Layer? morph = pack.layer('morph');
+  late final Layer? relation = pack.layer('relation');
+  late final Layer? subject = pack.layer('subject');
+  late final Layer? head = pack.layer('head');
+
+  late final List<String?> _composedLemmas = List<String?>.filled(lemma!.terms.length, null);
+  late final List<bool?> _isGuess = List<bool?>.filled(guess!.terms.length, null);
+  late final List<String?> _trimmedStrong = List<String?>.filled(strong!.terms.length, null);
+  late final List<bool?> _validStrong = List<bool?>.filled(strong!.terms.length, null);
+  late final List<String?> _trimmedSense = List<String?>.filled(sense!.terms.length, null);
+  late final List<String?> _validSenseId = List<String?>.filled(sense!.terms.length, null);
+  final Map<(int, int, int), String> _editionLexicalIds = {};
+
+  LearningKey? keyAt(int token) {
+    final lemmaLayer = lemma;
+    if (lemmaLayer == null) return null;
+    final lemmaId = lemmaLayer.id(token);
+    final composed = _composedLemmas[lemmaId] ??= () {
+      final raw = lemmaLayer.terms[lemmaId].trim();
+      return raw.isEmpty ? '' : compose(raw);
+    }();
+    if (composed.isEmpty) return null;
+    final guessLayer = guess;
+    if (guessLayer != null) {
+      final guessId = guessLayer.id(token);
+      final skipped = _isGuess[guessId] ??= () {
+        final value = guessLayer.terms[guessId].trim();
+        return value.isNotEmpty && value != 'false' && value != '0';
+      }();
+      if (skipped) return null;
+    }
+    final strongLayer = strong;
+    final int strongId;
+    final String strongValue;
+    if (strongLayer == null) {
+      strongId = -1;
+      strongValue = '';
+    } else {
+      strongId = strongLayer.id(token);
+      strongValue = _trimmedStrong[strongId] ??= strongLayer.terms[strongId].trim();
+    }
+    // A curated, namespace-qualified identity is an explicit pack assertion.
+    // The human-readable 'sense' layer is not an identifier. A malformed
+    // supplied ID must never fall back to a portable Strong number.
+    final senseLayer = sense;
+    final int senseId;
+    final String senseValue;
+    if (senseLayer == null) {
+      senseId = -1;
+      senseValue = '';
+    } else {
+      senseId = senseLayer.id(token);
+      senseValue = _trimmedSense[senseId] ??= senseLayer.terms[senseId].trim();
+    }
+    final String lexicalId;
+    if (senseValue.isNotEmpty) {
+      final cachedSense = _validSenseId[senseId] ??= LearningKey._senseId.hasMatch(senseValue)
+          ? jsonEncode(['sense', senseValue])
+          : '';
+      if (cachedSense.isNotEmpty) {
+        lexicalId = cachedSense;
+      } else {
+        final posLayer = pos;
+        final posId = posLayer == null ? -1 : posLayer.id(token);
+        lexicalId = _editionLexicalIds[(posId, strongId, senseId)] ??= jsonEncode([
+          'edition',
+          pack.info.id,
+          posLayer == null ? '' : posLayer.terms[posId],
+          strongValue,
+          senseValue,
+        ]);
+      }
+    } else if (strongLayer != null &&
+        (_validStrong[strongId] ??= LearningKey._strongId.hasMatch(strongValue))) {
+      lexicalId = strongValue;
+    } else {
+      final posLayer = pos;
+      final posId = posLayer == null ? -1 : posLayer.id(token);
+      lexicalId = _editionLexicalIds[(posId, strongId, senseId)] ??= jsonEncode([
+        'edition',
+        pack.info.id,
+        posLayer == null ? '' : posLayer.terms[posId],
+        strongValue,
+      ]);
+    }
+    return LearningKey(pack.info.language, composed, lexicalId);
+  }
+}
+
 /// A stable lexical identity. Strong numbers are only used when supplied;
 /// no guess that a same-spelled lemma in another edition has the same sense.
 class LearningKey {
@@ -35,35 +153,12 @@ class LearningKey {
   final String language, lemma, lexicalId;
 
   String get id => jsonEncode([language, lemma, lexicalId]);
+  _KeyTuple get _tuple => (language, lemma, lexicalId);
 
   static final _strongId = RegExp(r'^[GH][0-9]+[a-z]?$');
   static final _senseId = RegExp(r'^[a-z][a-z0-9._-]{1,63}:[A-Za-z0-9._~/-]{1,128}$');
 
-  static LearningKey? at(Pack pack, int token) {
-    final lemma = pack.layer('lemma')?.value(token).trim() ?? '';
-    if (lemma.isEmpty) return null;
-    final guess = pack.layer('guess')?.value(token).trim() ?? '';
-    if (guess.isNotEmpty && guess != 'false' && guess != '0') return null;
-    final strong = pack.layer('strong')?.value(token).trim() ?? '';
-    // A curated, namespace-qualified identity is an explicit pack assertion.
-    // The human-readable 'sense' layer is not an identifier. A malformed
-    // supplied ID must never fall back to a portable Strong number.
-    final sense = pack.layer('learningSense')?.value(token).trim() ?? '';
-    final lexicalId = sense.isNotEmpty
-        ? (_senseId.hasMatch(sense)
-              ? jsonEncode(['sense', sense])
-              : jsonEncode([
-                  'edition',
-                  pack.info.id,
-                  pack.layer('pos')?.value(token) ?? '',
-                  strong,
-                  sense,
-                ]))
-        : _strongId.hasMatch(strong)
-        ? strong
-        : jsonEncode(['edition', pack.info.id, pack.layer('pos')?.value(token) ?? '', strong]);
-    return LearningKey(pack.info.language, compose(lemma), lexicalId);
-  }
+  static LearningKey? at(Pack pack, int token) => _cacheFor(pack).keyAt(token);
 }
 
 /// One edition-local attestation, kept separate from the durable learning key.
@@ -119,6 +214,7 @@ class LearningInflection {
 class LearningWord {
   LearningWord(this.key);
   final LearningKey key;
+  late final String _keyId = key.id;
   int count = 0;
   final Map<String, int> glosses = {};
   final Map<String, int> forms = {};
@@ -148,13 +244,30 @@ class LearningWord {
     yield* examples.where((e) => !identical(e, source));
   }
 
+  String? _cachedGloss;
+  int _cachedGlossEntries = -1;
+  int _cachedGlossWordCount = -1;
+
   String get gloss {
-    final choices = glosses.keys.toList()
-      ..sort((a, b) {
-        final n = glosses[b]!.compareTo(glosses[a]!);
-        return n == 0 ? a.compareTo(b) : n;
-      });
-    return choices.firstOrNull ?? '';
+    if (glosses.isEmpty) return '';
+    if (glosses.length == 1) return glosses.keys.first;
+    final cached = _cachedGloss;
+    if (cached != null && _cachedGlossEntries == glosses.length && _cachedGlossWordCount == count) {
+      return cached;
+    }
+    String? best;
+    var bestCount = -1;
+    for (final entry in glosses.entries) {
+      if (best == null ||
+          entry.value > bestCount ||
+          (entry.value == bestCount && entry.key.compareTo(best) < 0)) {
+        best = entry.key;
+        bestCount = entry.value;
+      }
+    }
+    _cachedGlossEntries = glosses.length;
+    _cachedGlossWordCount = count;
+    return _cachedGloss = best!;
   }
 }
 
@@ -188,23 +301,32 @@ class LearningCoverage {
 /// merged editions. Missing lemma tokens are in the denominator, not mastered.
 class LearningDeck extends LearningVocabulary {
   LearningDeck(this.pack, {Iterable<int>? passages}) {
-    final relation = pack.layer('relation');
-    final subject = pack.layer('subject');
+    final cache = _cacheFor(pack);
+    final relation = cache.relation;
+    final subject = cache.subject;
+    final glossLayer = cache.gloss;
+    final textLayer = cache.text;
+    final rootLayer = cache.root;
+    final posLayer = cache.pos;
+    final morphLayer = cache.morph;
     final selected = passages == null
         ? Iterable<int>.generate(pack.passageCount)
         : (passages.toSet().toList()..sort());
     for (final p in selected) {
       if (p < 0 || p >= pack.passageCount) throw RangeError.index(p, pack.refs);
-      for (var t = pack.start(p); t < pack.end(p); t++) {
+      final pStart = pack.start(p), pEnd = pack.end(p);
+      for (var t = pStart; t < pEnd; t++) {
         total++;
-        final key = LearningKey.at(pack, t);
+        final key = cache.keyAt(t);
         if (key == null) continue;
-        final word = _words.putIfAbsent(key.id, () => LearningWord(key));
+        final word = _byTuple.putIfAbsent(key._tuple, () => LearningWord(key));
         word.count++;
         analysed++;
-        String value(String layer) => pack.layer(layer)?.value(t).trim() ?? '';
-        final gloss = value('gloss'), form = value('text'), root = value('root');
-        final pos = value('pos'), morph = value('morph');
+        final gloss = glossLayer?.value(t).trim() ?? '';
+        final form = textLayer?.value(t).trim() ?? '';
+        final root = rootLayer?.value(t).trim() ?? '';
+        final pos = posLayer?.value(t).trim() ?? '';
+        final morph = morphLayer?.value(t).trim() ?? '';
         final formKey = (form, pos, morph);
         final tagged = form.isNotEmpty && (pos.isNotEmpty || morph.isNotEmpty);
         final existing = word._inflections[formKey];
@@ -212,9 +334,14 @@ class LearningDeck extends LearningVocabulary {
         if (gloss.isNotEmpty) word.glosses.update(gloss, (n) => n + 1, ifAbsent: () => 1);
         if (form.isNotEmpty) word.forms.update(form, (n) => n + 1, ifAbsent: () => 1);
         if (root.isNotEmpty) word.roots.add(root);
-        final pointer = int.tryParse(subject?.value(t) ?? '');
-        final syntax =
-            pointer != null && pointer != t && pointer >= pack.start(p) && pointer < pack.end(p)
+        final int? pointer;
+        if (subject != null) {
+          final rawSubject = subject.value(t);
+          pointer = rawSubject.isEmpty ? null : int.tryParse(rawSubject);
+        } else {
+          pointer = null;
+        }
+        final syntax = pointer != null && pointer != t && pointer >= pStart && pointer < pEnd
             ? _subjectMarker
             : relation?.value(t).trim() ?? '';
         final newSyntax =
@@ -274,39 +401,43 @@ class LearningDeck extends LearningVocabulary {
   /// Same unmarked spelling, different actual edition forms. Exact attested
   /// forms are the answers, not a judgement of every possible grammatical form.
   Iterable<LearningExercise> _diacriticExercises() sync* {
-    final groups = <String, Map<String, LearningExample>>{};
+    final groups = <String, Set<String>>{};
+    final candidates = <(LearningWord, LearningExample, String, String)>[];
+    final buf = <int>[];
     for (final w in words) {
       for (final e in w.examples) {
         final exact = compose(e.form);
         if (exact.isEmpty) continue;
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
-        groups.putIfAbsent(unmarked, () => {})[exact] = e;
+        buf.clear();
+        decomposeWithoutMarks(exact, buf);
+        final unmarked = String.fromCharCodes(buf);
+        (groups[unmarked] ??= {}).add(exact);
+        candidates.add((w, e, exact, unmarked));
       }
     }
-    for (final w in words) {
-      for (final e in w.examples) {
-        final exact = compose(e.form);
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
-        final alternatives = groups[unmarked];
-        if (alternatives == null || alternatives.length < 2) continue;
-        final p = pack.passageOf(e.token);
-        final before = pack.start(p), after = pack.end(p);
-        final prompt = [
-          for (var i = math.max(before, e.token - 6); i < math.min(after, e.token + 7); i++)
-            i == e.token ? '____' : pack.layer('text')!.value(i),
-        ].join(' ');
-        yield LearningExercise(
-          w.key,
-          LearningSkill.diacritics,
-          prompt,
-          exact,
-          e.ref,
-          alternatives.keys.toList()..sort(),
-          source: e,
-          contextId: _context(e, e.token - before, exact),
-          edition: pack.info.id,
-        );
-      }
+    final text = _cacheFor(pack).text;
+    final sortedOptions = <String, List<String>>{};
+    for (final (w, e, exact, unmarked) in candidates) {
+      final alternatives = groups[unmarked]!;
+      if (alternatives.length < 2) continue;
+      final p = pack.passageOf(e.token);
+      final before = pack.start(p), after = pack.end(p);
+      final prompt = [
+        for (var i = math.max(before, e.token - 6); i < math.min(after, e.token + 7); i++)
+          i == e.token ? '____' : text!.value(i),
+      ].join(' ');
+      final options = sortedOptions[unmarked] ??= List.unmodifiable(alternatives.toList()..sort());
+      yield LearningExercise(
+        w.key,
+        LearningSkill.diacritics,
+        prompt,
+        exact,
+        e.ref,
+        options,
+        source: e,
+        contextId: _context(e, e.token - before, exact),
+        edition: pack.info.id,
+      );
     }
   }
 
@@ -316,7 +447,7 @@ class LearningDeck extends LearningVocabulary {
   Iterable<LearningExercise> _clozeExercises() sync* {
     final candidates = <LearningExercise>[];
     final answers = <String, Set<String>>{};
-    final text = pack.layer('text');
+    final text = _cacheFor(pack).text;
     if (text == null) return;
     for (final word in words) {
       for (final example in word.examples) {
@@ -394,15 +525,27 @@ abstract class LearningVocabulary {
   Iterable<LearningExercise> contextualExercises(LearningSkill skill);
 
   int total = 0, analysed = 0;
-  final Map<String, LearningWord> _words = {};
+  final Map<_KeyTuple, LearningWord> _byTuple = {};
+  late final Map<String, LearningWord> _byId = {for (final w in _byTuple.values) w._keyId: w};
   late final List<LearningWord> words = List.unmodifiable(
-    _words.values.toList()..sort((a, b) {
+    _byTuple.values.toList()..sort((a, b) {
       final n = b.count.compareTo(a.count);
-      return n == 0 ? a.key.id.compareTo(b.key.id) : n;
+      return n == 0 ? a._keyId.compareTo(b._keyId) : n;
     }),
   );
 
-  LearningWord? word(String id) => _words[id];
+  late final Map<(String, String), List<LearningWord>> _byRoot = () {
+    final map = <(String, String), List<LearningWord>>{};
+    for (final w in words) {
+      final lang = w.key.language;
+      for (final root in w.roots) {
+        (map[(lang, root)] ??= []).add(w);
+      }
+    }
+    return map;
+  }();
+
+  LearningWord? word(String id) => _byId[id];
 
   LearningCoverage coverage(LearningProfile profile) {
     var mastered = 0, declared = 0, learning = 0, unknownTypes = 0;
@@ -422,6 +565,21 @@ abstract class LearningVocabulary {
     return LearningCoverage(total, analysed, mastered, declared, learning, unknownTypes);
   }
 
+  // Word keys and deck membership are fixed. Count before applying profile
+  // filters so saving one of two homonyms cannot make it unambiguous.
+  late final List<LearningWord> _unambiguous = () {
+    final seen = <(String, String)>{}, repeated = <(String, String)>{};
+    for (final word in words) {
+      final key = (word.key.language, word.key.lemma);
+      if (!seen.add(key)) repeated.add(key);
+    }
+    if (repeated.isEmpty) return words;
+    return [
+      for (final word in words)
+        if (!repeated.contains((word.key.language, word.key.lemma))) word,
+    ];
+  }();
+
   /// Next cards: all due playable cards first, then a bounded number of new
   /// ones, ordered by payoff. An unavailable gloss is not a guessed answer.
   List<LearningWord> session(
@@ -433,58 +591,73 @@ abstract class LearningVocabulary {
     bool savedOnly = false,
   }) {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
-    final due = <LearningWord>[], fresh = <LearningWord>[];
-    final glossCounts = <String, int>{}, lemmaCounts = <String, int>{};
-    String lemmaKey(LearningWord w) => jsonEncode([w.key.language, w.key.lemma]);
-    for (final w in words) {
-      lemmaCounts.update(lemmaKey(w), (n) => n + 1, ifAbsent: () => 1);
-    }
+    final due = <(LearningWord, LearningReview)>[], fresh = <LearningWord>[];
+    final glossCounts = <String, int>{};
     if (skill == LearningSkill.production) {
       for (final w in words) {
         final g = compose(w.gloss.trim()).toLowerCase();
         if (g.isNotEmpty) glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
       }
     }
-    for (final word in words) {
+    for (final word in _unambiguous) {
       if (savedOnly && !profile.saved(word.key)) continue;
-      if (word.gloss.isEmpty || lemmaCounts[lemmaKey(word)] != 1) continue;
+      if (word.gloss.isEmpty) continue;
       if (skill == LearningSkill.production &&
           glossCounts[compose(word.gloss.trim()).toLowerCase()] != 1) {
         continue;
       }
       final r = profile.review(word.key, skill);
       if (r == null) {
-        if (skill != LearningSkill.recognition || !profile.isDeclared(word.key)) fresh.add(word);
+        if (fresh.length < newLimit &&
+            (skill != LearningSkill.recognition || !profile.isDeclared(word.key))) {
+          fresh.add(word);
+        }
       } else if (!r.due.isAfter(now)) {
-        due.add(word);
+        due.add((word, r));
       }
     }
     due.sort((a, b) {
-      final n = profile.review(a.key, skill)!.due.compareTo(profile.review(b.key, skill)!.due);
+      final n = a.$2.due.compareTo(b.$2.due);
       if (n != 0) return n;
-      final ease = profile
-          .review(a.key, skill)!
-          .easinessFactor
-          .compareTo(profile.review(b.key, skill)!.easinessFactor);
+      final ease = a.$2.easinessFactor.compareTo(b.$2.easinessFactor);
       if (ease != 0) return ease;
-      final frequency = b.count.compareTo(a.count);
-      return frequency == 0 ? a.key.id.compareTo(b.key.id) : frequency;
+      final frequency = b.$1.count.compareTo(a.$1.count);
+      return frequency == 0 ? a.$1._keyId.compareTo(b.$1._keyId) : frequency;
     });
-    return [...due, ...fresh.take(newLimit)].take(limit).toList();
+    return [for (final (word, _) in due) word, ...fresh].take(limit).toList();
   }
 
   /// Relations attested by a supplied root layer only. A shared spelling or
   /// a similar stem is not by itself evidence of historical derivation.
-  List<LearningWord> family(LearningWord word) => word.roots.isEmpty
-      ? const []
-      : words
-            .where(
-              (w) =>
-                  w != word &&
-                  w.key.language == word.key.language &&
-                  w.roots.any(word.roots.contains),
-            )
-            .toList();
+  List<LearningWord> family(LearningWord word) {
+    if (word.roots.isEmpty) return const [];
+    final lang = word.key.language;
+    if (word.roots.length == 1) {
+      final group = _byRoot[(lang, word.roots.first)];
+      if (group == null) return const [];
+      return [
+        for (final w in group)
+          if (w != word) w,
+      ];
+    }
+    final matches = <LearningWord>{};
+    for (final root in word.roots) {
+      final group = _byRoot[(lang, root)];
+      if (group == null) continue;
+      for (final w in group) {
+        if (w != word) matches.add(w);
+      }
+    }
+    if (matches.isEmpty) return const [];
+    final list = matches.toList();
+    if (list.length > 1) {
+      list.sort((a, b) {
+        final n = b.count.compareTo(a.count);
+        return n == 0 ? a._keyId.compareTo(b._keyId) : n;
+      });
+    }
+    return list;
+  }
 
   /// Inspect every playable representative once, keep overdue reviews ahead
   /// of fresh prompts, and avoid returning already reviewed future cards.
@@ -498,29 +671,27 @@ abstract class LearningVocabulary {
     bool multipleChoice = true,
   }) {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
-    final due = <LearningExercise>[], fresh = <LearningExercise>[];
-    final seen = <String>{};
-    LearningReview? review(LearningExercise e) =>
-        profile.review(e.key, e.skill, contextId: e.contextId);
+    final due = <(LearningExercise, LearningReview)>[], fresh = <LearningExercise>[];
+    final seen = <(String, String, String, String)>{};
     for (final e in contextualExercises(skill)) {
       if (savedOnly && !profile.saved(e.key)) continue;
-      if (!seen.add(jsonEncode([e.key.id, e.contextId]))) continue;
-      final r = review(e);
+      if (!seen.add((e.key.language, e.key.lemma, e.key.lexicalId, e.contextId))) continue;
+      final r = profile.review(e.key, e.skill, contextId: e.contextId);
       if (r == null) {
         if (fresh.length < newLimit) fresh.add(e);
       } else if (!r.due.isAfter(now)) {
-        due.add(e);
+        due.add((e, r));
       }
     }
     due.sort((a, b) {
-      final n = review(a)!.due.compareTo(review(b)!.due);
+      final n = a.$2.due.compareTo(b.$2.due);
       if (n != 0) return n;
-      final ease = review(a)!.easinessFactor.compareTo(review(b)!.easinessFactor);
+      final ease = a.$2.easinessFactor.compareTo(b.$2.easinessFactor);
       if (ease != 0) return ease;
-      return a.contextId.compareTo(b.contextId);
+      return a.$1.contextId.compareTo(b.$1.contextId);
     });
     return [
-      for (final e in [...due, ...fresh].take(limit))
+      for (final e in [for (final (exercise, _) in due) exercise, ...fresh].take(limit))
         if (multipleChoice || e.options.isEmpty)
           e
         else
@@ -556,7 +727,7 @@ class LearningCollection extends LearningVocabulary {
       total += deck.total;
       analysed += deck.analysed;
       for (final word in deck.words) {
-        final target = _words.putIfAbsent(word.key.id, () => LearningWord(word.key));
+        final target = _byTuple.putIfAbsent(word.key._tuple, () => LearningWord(word.key));
         target.count += word.count;
         for (final e in word.glosses.entries) {
           target.glosses.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
@@ -675,6 +846,9 @@ class LearningReview {
   LearningReview({required this.due});
   DateTime due;
   int successes = 0, failures = 0, assisted = 0, selfAssessed = 0, streak = 0;
+  // Observed only since this counter was introduced. Never infer delayed recall
+  // from a streak, an imported interval or an aggregate count of successes.
+  int delayedAttempts = 0, delayedCorrect = 0;
   int? lastDay;
   DateTime? lastAttempt;
   double easinessFactor = 2.5;
@@ -696,6 +870,14 @@ class LearningReview {
       throw ArgumentError('Review time precedes last attempt');
     }
     final first = lastDay != today;
+    if (lastAttempt != null &&
+        first &&
+        !now.isBefore(due) &&
+        now.difference(lastAttempt!) >= const Duration(hours: 24) &&
+        outcome != LearningOutcome.selfAssessed) {
+      delayedAttempts++;
+      if (outcome == LearningOutcome.correct) delayedCorrect++;
+    }
     lastDay = today;
     lastAttempt = now;
     switch (outcome) {
@@ -729,6 +911,18 @@ class LearningReview {
     }
   }
 
+  LearningReview clone() => LearningReview(due: due)
+    ..successes = successes
+    ..failures = failures
+    ..assisted = assisted
+    ..selfAssessed = selfAssessed
+    ..delayedAttempts = delayedAttempts
+    ..delayedCorrect = delayedCorrect
+    ..streak = streak
+    ..lastDay = lastDay
+    ..lastAttempt = lastAttempt
+    ..easinessFactor = easinessFactor;
+
   Map<String, Object?> toJson() => {
     'due': due.toIso8601String(),
     'successes': successes,
@@ -737,6 +931,10 @@ class LearningReview {
     'self_assessed': selfAssessed,
     'streak': streak,
     'ease': easinessFactor,
+    if (delayedAttempts > 0) ...{
+      'delayed_attempts': delayedAttempts,
+      'delayed_correct': delayedCorrect,
+    },
     'last_day': lastDay,
     'last': lastAttempt?.toIso8601String(),
   };
@@ -753,12 +951,17 @@ class LearningReview {
       ..failures = count('failures')
       ..assisted = count('assisted')
       ..selfAssessed = count('self_assessed')
+      ..delayedAttempts = json.containsKey('delayed_attempts') ? count('delayed_attempts') : 0
+      ..delayedCorrect = json.containsKey('delayed_correct') ? count('delayed_correct') : 0
       ..streak = count('streak')
       ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
       ..lastDay = json['last_day'] as int?
       ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
     if ((review.lastAttempt != null && review.lastDay != _day(review.lastAttempt!)) ||
         review.streak > review.successes ||
+        review.delayedCorrect > review.delayedAttempts ||
+        review.delayedCorrect > review.successes ||
+        review.delayedAttempts - review.delayedCorrect > review.failures + review.assisted ||
         !review.easinessFactor.isFinite ||
         review.easinessFactor < 1.3) {
       throw const FormatException('Invalid review evidence');
@@ -808,19 +1011,19 @@ class LearningPreferences {
 /// Local, transportable profile. Explicit declaration is not measured mastery.
 /// Unknown/malformed versions fail closed instead of overwriting progress.
 class LearningProfile {
-  final Map<String, LearningReview> _reviews = {};
-  final Set<String> _declared = {};
-  final Set<String> _saved = {};
-  bool saved(LearningKey key) => _saved.contains(key.id);
+  final Map<_ReviewTuple, LearningReview> _reviews = {};
+  final Set<_KeyTuple> _declared = {};
+  final Set<_KeyTuple> _saved = {};
+  bool saved(LearningKey key) => _saved.contains(key._tuple);
   void saveWord(LearningKey key, bool save) {
     if (save) {
-      _saved.add(key.id);
+      _saved.add(key._tuple);
     } else {
-      _saved.remove(key.id);
+      _saved.remove(key._tuple);
     }
   }
 
-  final Map<String, String> _mnemonics = {};
+  final Map<_KeyTuple, String> _mnemonics = {};
 
   LearningPreferences _preferences = const LearningPreferences();
   LearningPreferences get preferences => _preferences;
@@ -831,71 +1034,83 @@ class LearningProfile {
     _preferences = value;
   }
 
-  String? mnemonic(LearningKey key) => _mnemonics[key.id];
+  String? mnemonic(LearningKey key) => _mnemonics[key._tuple];
   void setMnemonic(LearningKey key, String value) {
     if (value.trim().isEmpty) {
-      _mnemonics.remove(key.id);
+      _mnemonics.remove(key._tuple);
     } else {
-      _mnemonics[key.id] = value.trim();
+      _mnemonics[key._tuple] = value.trim();
     }
   }
 
-  String _id(LearningKey key, LearningSkill skill, String contextId) =>
-      jsonEncode([key.id, skill.name, contextId]);
+  _ReviewTuple _reviewKey(LearningKey key, LearningSkill skill, String contextId) =>
+      (key.language, key.lemma, key.lexicalId, skill, contextId);
 
   LearningReview? review(LearningKey key, LearningSkill skill, {String contextId = ''}) =>
-      _reviews[_id(key, skill, contextId)];
+      _reviews[_reviewKey(key, skill, contextId)];
 
-  bool isDeclared(LearningKey key) => _declared.contains(key.id);
+  bool isDeclared(LearningKey key) => _declared.contains(key._tuple);
 
   void declare(LearningKey key, bool known) {
     if (known) {
-      _declared.add(key.id);
+      _declared.add(key._tuple);
     } else {
-      _declared.remove(key.id);
+      _declared.remove(key._tuple);
     }
   }
 
   LearningStatus status(LearningKey? key) {
     if (key == null) return LearningStatus.unanalysed;
-    if (review(key, LearningSkill.recognition)?.mastered == true) return LearningStatus.mastered;
+    final r = review(key, LearningSkill.recognition);
+    if (r?.mastered == true) return LearningStatus.mastered;
     if (isDeclared(key)) return LearningStatus.declared;
-    return review(key, LearningSkill.recognition) == null
-        ? LearningStatus.unknown
-        : LearningStatus.learning;
+    return r == null ? LearningStatus.unknown : LearningStatus.learning;
   }
 
   void enroll(LearningKey key, DateTime now) {
     _reviews.putIfAbsent(
-      _id(key, LearningSkill.recognition, ''),
+      _reviewKey(key, LearningSkill.recognition, ''),
       () => LearningReview(due: now.toUtc()),
     );
   }
 
   void answer(LearningExercise exercise, LearningOutcome outcome, DateTime now) {
-    final id = _id(exercise.key, exercise.skill, exercise.contextId);
+    final id = _reviewKey(exercise.key, exercise.skill, exercise.contextId);
     final state = _reviews.putIfAbsent(id, () => LearningReview(due: now.toUtc()));
     state.answer(outcome, now);
+  }
+
+  LearningProfile clone() {
+    final copy = LearningProfile().._preferences = _preferences;
+    copy._declared.addAll(_declared);
+    copy._saved.addAll(_saved);
+    copy._mnemonics.addAll(_mnemonics);
+    for (final entry in _reviews.entries) {
+      copy._reviews[entry.key] = entry.value.clone();
+    }
+    return copy;
   }
 
   /// Aggregate private review progress without leaking lexical IDs or notes.
   /// A contextual card is counted separately from vocabulary recognition.
   Map<String, Object?> summary(DateTime now) {
     final skills = <String, Object?>{};
-    final bySkill = <String, List<LearningReview>>{};
+    final bySkill = <LearningSkill, List<LearningReview>>{};
     for (final entry in _reviews.entries) {
-      final parts = jsonDecode(entry.key) as List;
-      (bySkill[parts[1] as String] ??= []).add(entry.value);
+      (bySkill[entry.key.$4] ??= []).add(entry.value);
     }
     for (final skill in LearningSkill.values) {
       var scheduled = 0, due = 0, mastered = 0, correct = 0, missed = 0;
       var assisted = 0, selfAssessed = 0;
-      for (final review in bySkill[skill.name] ?? const <LearningReview>[]) {
+      var delayedAttempts = 0, delayedCorrect = 0;
+      for (final review in bySkill[skill] ?? const <LearningReview>[]) {
         scheduled++;
         if (!review.due.isAfter(now)) due++;
         if (review.mastered) mastered++;
         correct += review.successes;
         missed += review.failures;
+        delayedAttempts += review.delayedAttempts;
+        delayedCorrect += review.delayedCorrect;
         assisted += review.assisted;
         selfAssessed += review.selfAssessed;
       }
@@ -907,19 +1122,29 @@ class LearningProfile {
         'incorrect': missed,
         'assisted': assisted,
         'self_assessed': selfAssessed,
+        'delayed_attempts': delayedAttempts,
+        'delayed_correct': delayedCorrect,
       };
     }
     return {'skills': skills, 'declared': _declared.length};
   }
 
-  Map<String, Object?> toJson() => {
-    'version': 1,
-    'preferences': _preferences.toJson(),
-    'declared': _declared.toList()..sort(),
-    if (_saved.isNotEmpty) 'saved': _saved.toList()..sort(),
-    'mnemonics': {for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key]},
-    'reviews': {for (final key in _reviews.keys.toList()..sort()) key: _reviews[key]!.toJson()},
-  };
+  Map<String, Object?> toJson() {
+    final declared = [for (final key in _declared) _encodeKey(key)]..sort();
+    final saved = [for (final key in _saved) _encodeKey(key)]..sort();
+    final mnemonics = [for (final e in _mnemonics.entries) (_encodeKey(e.key), e.value)]
+      ..sort((a, b) => a.$1.compareTo(b.$1));
+    final reviews = [for (final e in _reviews.entries) (_encodeReview(e.key), e.value.toJson())]
+      ..sort((a, b) => a.$1.compareTo(b.$1));
+    return {
+      'version': 1,
+      'preferences': _preferences.toJson(),
+      'declared': declared,
+      if (saved.isNotEmpty) 'saved': saved,
+      'mnemonics': {for (final (key, value) in mnemonics) key: value},
+      'reviews': {for (final (key, value) in reviews) key: value},
+    };
+  }
 
   factory LearningProfile.fromJson(Map<String, Object?> json) {
     if (json['version'] != 1) throw const FormatException('Unsupported learning profile version');
@@ -932,51 +1157,57 @@ class LearningProfile {
     final saved = json['saved'] ?? const <Object>[];
     if (saved is! List) throw const FormatException('Invalid saved vocabulary');
     for (final value in saved) {
-      if (value is! String || !_validKey(value)) {
-        throw const FormatException('Invalid saved vocabulary');
-      }
-      profile._saved.add(value);
+      if (value is! String) throw const FormatException('Invalid saved vocabulary');
+      final parsed = _parseKey(value);
+      if (parsed == null) throw const FormatException('Invalid saved vocabulary');
+      profile._saved.add(parsed);
     }
     final declared = json['declared'] as List;
     final reviews = json['reviews'] as Map;
     for (final value in declared) {
-      if (value is! String || !_validKey(value)) {
-        throw const FormatException('Invalid vocabulary ID');
-      }
-      profile._declared.add(value);
+      if (value is! String) throw const FormatException('Invalid vocabulary ID');
+      final parsed = _parseKey(value);
+      if (parsed == null) throw const FormatException('Invalid vocabulary ID');
+      profile._declared.add(parsed);
     }
     for (final entry in (json['mnemonics'] as Map? ?? {}).entries) {
       final key = entry.key, value = entry.value;
-      if (key is! String || !_validKey(key) || value is! String) {
-        throw const FormatException('Invalid mnemonic');
-      }
-      profile._mnemonics[key] = value;
+      if (key is! String || value is! String) throw const FormatException('Invalid mnemonic');
+      final parsed = _parseKey(key);
+      if (parsed == null) throw const FormatException('Invalid mnemonic');
+      profile._mnemonics[parsed] = value;
     }
+    final skillsByName = LearningSkill.values.asNameMap();
     for (final entry in reviews.entries) {
       final key = entry.key as String;
       final parts = jsonDecode(key) as List;
-      if (parts.length != 3 ||
-          parts[0] is! String ||
-          !_validKey(parts[0] as String) ||
-          LearningSkill.values.asNameMap()[parts[1]] == null ||
-          parts[2] is! String) {
+      if (parts.length != 3 || parts[0] is! String || parts[2] is! String) {
         throw const FormatException('Invalid review ID');
       }
-      profile._reviews[key] = LearningReview.fromJson(
-        Map<String, Object?>.from(entry.value as Map),
-      );
+      final parsedKey = _parseKey(parts[0] as String);
+      final skill = skillsByName[parts[1]];
+      if (parsedKey == null || skill == null) {
+        throw const FormatException('Invalid review ID');
+      }
+      profile._reviews[(parsedKey.$1, parsedKey.$2, parsedKey.$3, skill, parts[2] as String)] =
+          LearningReview.fromJson(Map<String, Object?>.from(entry.value as Map));
     }
     return profile;
   }
+
+  /// Isolated copy for local edits. External input must still use fromJson.
+  /// Avoid sorting and reparsing every lexical ID and date on each grade.
+  LearningProfile copyForEdit() => clone();
+
   LearningProfile();
 
-  static bool _validKey(String raw) {
+  static _KeyTuple? _parseKey(String raw) {
     final v = jsonDecode(raw);
-    return v is List &&
-        v.length == 3 &&
-        v.every((x) => x is String) &&
-        (v[0] as String).isNotEmpty &&
-        (v[1] as String).isNotEmpty;
+    if (v is! List || v.length != 3 || v[0] is! String || v[1] is! String || v[2] is! String) {
+      return null;
+    }
+    final lang = v[0] as String, lemma = v[1] as String, lexicalId = v[2] as String;
+    return lang.isEmpty || lemma.isEmpty ? null : (lang, lemma, lexicalId);
   }
 }
 
@@ -1071,7 +1302,7 @@ String learningDeckTsv(LearningVocabulary deck, {bool stableIdentity = false}) {
     byId[_learningTsvId(word.key)] = word;
   }
   var enrolled = 0, unmatched = 0, ambiguous = 0;
-  final seen = <String>{};
+  final seen = <_KeyTuple>{};
   final lines = const LineSplitter().convert(input);
   final stable = lines.contains('#columns:$_stableTsvColumns');
   String glossKey(String value) => compose(_learningTsvText(value).trim()).toLowerCase();
@@ -1098,7 +1329,7 @@ String learningDeckTsv(LearningVocabulary deck, {bool stableIdentity = false}) {
       ambiguous++;
       continue;
     }
-    if (seen.add(matches.single.key.id)) {
+    if (seen.add(matches.single.key._tuple)) {
       profile.enroll(matches.single.key, now);
       enrolled++;
     }

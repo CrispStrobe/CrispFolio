@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "provenance": {
+    "direction": "source-to-target",
+    "sourceEditionId": "maimonides-guide-weiss",
+    "targetEditionId": "otzar-etext-a.guide-munk-1856-jrb",
+    "sourceLanguage": "de",
+    "targetLanguage": "jrb",
+    "sourceRevision": "sha256:99899fd4cf20d527b821e1279303fd92a9851c82aaac80cf17195af7ffa6fef3",
+    "targetRevision": "sha256:2abe6dc1b75fc4ca5ec9c238b5439f9a1ccadedb6ce71c2a62b4f6e946ec71c6",
+    "sourceSha256": "99899fd4cf20d527b821e1279303fd92a9851c82aaac80cf17195af7ffa6fef3",
+    "targetSha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7",
+    "segmentation": "paragraph",
+    "settings": {
+      "method": "cross-edition-passage-comparison",
+      "coverage": "Selected paragraphs in the opening of the preface",
+      "revalidateSourceSpans": true,
+      "targetCompatibleRevisions": ["84a2cb41a89dd5444d6227a3e72b358062667895"]
+    }
+  },
+  "units": [
+    {
+      "id": "hidden-parables",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.17",
+          "text": "Dieses Buch hat aber auch noch eine zweite Aufgabe, nämlich die sehr dunkeln Gleichnisse zu erklären, die in den Prophetenbüchern vorkommen, ohne daß sie als Gleichnisse ausdrücklich bezeichnet werden, die aber die Unwissenden und diejenigen, denen es an Überlegung mangelt, nach ihrem Wortsinn auffassen, als hätten sie keinen tieferen Inhalt. Betrachtet nun diese Gleichnisse einer, der die Wahrheit kennt, und faßt sie wörtlich auf*2), so wird er gleichfalls in arge Verlegenheit geraten. Wenn wir ihm jedoch das Gleichnis erklären, oder ihn darauf aufmerksam machen, daß es ein Gleichnis ist, so wird er dem entgehen und von dieser Ungewißheit befreit werden. Deshalb habe ich dieses Buch „Führer der Unschlüssigen‘‘ genannt."
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.6"
+        }
+      ],
+      "origin": "automatic"
+    },
+    {
+      "id": "scope-of-the-treatise",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.18",
+          "text": "Ich behaupte jedoch nicht, daß dieses Buch denen, die es verstehen, alle Zweifel bannen wird, wohl aber, daß es die wichtigsten zum größten Teile beseitigen wird. Der vernünftige Leser wird auch weder verlangen noch erwarten, daß ich bei der Erörterung irgend eines Gegenstandes diesen bis zu Ende ausführe oder bei dem Versuche, den Gedanken eines Gleichnisses zu erklären, alles erschöpfend auseinandersetze, was in diesem Gleichnis gesagt worden ist. Das kann ein Verständiger nicht einmal mündlich dem gegenüber, mit dem er von Angesicht zu Angesicht spricht, geschweige denn in einem von ihm verfaßten Buche. Denn dieses wäre sonst die Zielscheibe der Angriffe jedes sich für weise haltenden Toren, der die Pfeile"
+        },
+        {
+          "ref": "1.intro.19",
+          "text": "dagegen richtete, die abzuschnellen seine Unßissenheit ihn veranlaßt."
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.7"
+        }
+      ],
+      "origin": "automatic"
+    },
+    {
+      "id": "creation-and-chariot",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.20",
+          "text": "Schon in unseren Werken über den Talmud*®) erläuterten wir manche Grundsätze dieser Art und regten zum Denken über viele derartige Gegenstände an. Wir erwähnten dort, daß Ma’ße& B’reschit**) die Naturwissenschaft, hingegen Ma’ß& Merkhabha ®5) die Metaphysik bedeute. Wir erklärten dort auch den Ausspruch unserer Lehrer: „Man unterrichte über Merkhabha sogar einen einzelnen Schüler nur dann, wenn er ein Gelehrter ist und die Sache aus eigener Einsicht versteht. In diesem Falle darf man ihm die Hauptsachen ®*) mitteilen‘ ?”), Daher wirst du von mir nur die Hauptsachen fordern dürfen, und auch diese sind in dem vorliegenden Werke nicht geordnet und nicht in logischer Folge gegeben, sondern zerstreut und mit anderen Gegenständen, die ich zu erklären wünschte, vermengt, weil es meine Absicht war, daß die Wahrheit zwar durch diese Erläuterungen sichtbar werde, sich dann aber wieder der allgemeinen Kenntnis entziehe. Ich wollte nicht in ungeziemender Weise der Absicht Gottes zuwiderhandeln, die es so eingerichtet hat, daß die Wahrheiten, die sich insbesondere auf die Erkenntnis Gottes beziehen, der großen Menge vorenthalten bleiben nach dem Spruche: „Das Geheimnis Gottes ist für die, die ihn fürchten“ (Ps. 25, 14)."
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.8"
+        }
+      ],
+      "origin": "automatic"
+    },
+    {
+      "id": "teaching-natural-science",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.21",
+          "text": "Wisse jedoch, daß man auch gewisse Prinzipien der Naturwissenschaft nicht in der Weise allgemein bekannt machen darf, daß man sie so, wie sie an sich sind, ausdrücklich erörtert. Du kennst ja den Ausspruch der Weisen: „Man trage Maße B’reschit nicht vor zwei Jüngern vor‘ 22), Wenn nun jemand alle diese Dinge in einem Buche abhandelt, dann ist es so, als"
+        },
+        {
+          "ref": "1.intro.22",
+          "text": "ob er sie Tausenden von Menschen gepredigt hätte. Deshalb sind auch diese Dinge in den Büchern der Prophetie nur in Bildern dargestellt, und deshalb haben unsere Lehrer von ihnen"
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.9",
+          "startToken": 0,
+          "endToken": 53
+        }
+      ],
+      "origin": "automatic"
+    },
+    {
+      "id": "parables-and-the-flashes",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.23",
+          "text": "nur in Gleichnissen und Allegorien gesprochen, indem sie sich hierin nach der Methode der Heiligen Schrift richteten, weil ja zwischen diesen Dingen und der Metaphysik ein inniger Zusammenhang besteht. Auch sie gehören zu den Geheimnissen der theologischen Wissenschaft. Du darfst auch nicht glauben, daß diese wichtigen Geheimnisse irgend jemand von uns bis zu ihrem letzten Ende bekannt sind. Dem ist nicht so. Vielmehr leuchtet uns nur manchmal die Wahrheit hervor, so daß wir meinen, es ist Tag; dann aber entziehen Materie®®) und Lebensweise®°) sie wieder unseren Blicken, so daß wir wieder infinsterer Nachtsind, fast wie zuvor. Wir gleichen dann einem, dem dann und wann ein Blitz aufleuchtet, während er in dichter, nächtlicher Finsternis weilt. Es gibt aber nun Leute, denen der Blitz einmal nach dem andern mit geringer Unterbrechung aufleuchtet, so daß sie fast in einem beständigen, ununterbrochenen Lichte weilen und ihnen die Nacht zum Tage wird. Dies ist die Stufe des größten der Propheten, zu dem Gott sprach: „Du aber bleibe hier bei mir!“ (Deut. 5, 33), oder von dem gesagt wird, daß „die Haut seines Antlitzes strahlte‘ (Exod. 34, 29) 1). Ferner gibt es solche, denen es nur ein einziges Mal in ihrer ganzen Nacht aufblitzt. Dies ist die Stufe derjenigen, von denen gesagt wird: „Sie weissagten, fuhren aber nicht fort“ (Num. 11,25). Es gibt andere, denen zwischen Blitz und Blitz längere oder kürzere Abstände sind, aber auch solche, die niemals zu der Stufe gelangen, daß ihre Finsternis je durch ein Licht erhellt würde, sondern höchstens durch einen reinen und durchsichtigen Körper, wie z. B. Steine oder Körper, die in finsterer Nacht leuchten®?), wenn auch ihr Licht nur schwach ist und uns®®) gleichfalls nicht immer erg sondern leuchtet und verschwindet,"
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.9",
+          "startToken": 53,
+          "endToken": 73
+        },
+        {
+          "ref": "Prefatory Remarks.10"
+        },
+        {
+          "ref": "Prefatory Remarks.11"
+        },
+        {
+          "ref": "Prefatory Remarks.12",
+          "startToken": 0,
+          "endToken": 35
+        }
+      ],
+      "origin": "automatic",
+      "note": "The German OCR paragraph starts at the parables and ends before the comparison to the flame of the turning sword."
+    },
+    {
+      "id": "turning-sword-and-the-degrees",
+      "granularity": "paragraph",
+      "source": [
+        {
+          "ref": "1.intro.24",
+          "text": "wie die „sich verändernde Flamme des Schwertes‘ (Gen. 3, 24), Solcherart verschieden sind die Grade der Vollkommenen. Diejenigen aber, die überhaupt kein Licht sehen, auch nicht Einen Tag, sondern in der Finsternis umhertappen, sind diejenigen, von denen gesagt wird: „Sie erkennen und verstehen nichts, im Finstern wandeln sie“ (Ps. 82, 5). Ihnen bleibt die Wahrheit gänzlich verborgen, ungeachtet der Stärke ihres Erscheinens, und von ihnen wird gesagt: „Sie sehen das Licht nicht, welches hell am Firmament leuchtet“ (ljob 36, 21), Und dies ist die große Masse, mit welcher uns zu befassen in diesem Buche kein Anlaß ist."
+        }
+      ],
+      "target": [
+        {
+          "ref": "Prefatory Remarks.12",
+          "startToken": 35,
+          "endToken": 39
+        },
+        {
+          "ref": "Prefatory Remarks.13"
+        }
+      ],
+      "origin": "automatic"
+    }
+  ]
+}

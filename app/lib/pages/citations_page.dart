@@ -10,6 +10,16 @@ import 'reader_page.dart';
 
 enum _Direction { outgoing, incoming }
 
+typedef _CitationsView = ({
+  Map<String, PackInfo> packsById,
+  _Direction direction,
+  Set<CitationKind> kinds,
+  CitationKind? activeKind,
+  List<MapEntry<String, int>> works,
+  String? activeWork,
+  List<CitationEdge> shown,
+});
+
 /// Verified outgoing citations and incoming backlinks ("cited by") for one
 /// text across the installed library.
 class CitationsPage extends StatefulWidget {
@@ -29,11 +39,67 @@ class _CitationsPageState extends State<CitationsPage> {
   _Direction? _direction;
   CitationKind? _kind;
   String? _work;
+  (CitationIndex, _Direction?, CitationKind?, String?, List<PackInfo>, String, _CitationsView)?
+  _viewCache;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _index ??= loadCitationIndex(ShelfScope.of(context), widget.pack);
+  }
+
+  _CitationsView _viewFor(CitationIndex index, List<PackInfo> packs) {
+    final language = appLanguage;
+    final cached = _viewCache;
+    if (cached != null &&
+        identical(cached.$1, index) &&
+        cached.$2 == _direction &&
+        cached.$3 == _kind &&
+        cached.$4 == _work &&
+        identical(cached.$5, packs) &&
+        cached.$6 == language) {
+      return cached.$7;
+    }
+    final packsById = {for (final p in packs) p.id: p};
+    final direction =
+        _direction ??
+        (index.outgoing.isEmpty && index.incoming.isNotEmpty
+            ? _Direction.incoming
+            : _Direction.outgoing);
+    final all = direction == _Direction.outgoing ? index.outgoing : index.incoming;
+    final kinds = {for (final e in all) e.kind};
+    final activeKind = _kind != null && kinds.contains(_kind) ? _kind : null;
+    final byKind = activeKind == null
+        ? all
+        : [
+            for (final e in all)
+              if (e.kind == activeKind) e,
+          ];
+
+    final workCounts = <String, int>{};
+    for (final e in byKind) {
+      final id = direction == _Direction.outgoing ? e.toPack : e.fromPack;
+      workCounts[id] = (workCounts[id] ?? 0) + 1;
+    }
+    final works = workCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final activeWork = _work != null && workCounts.containsKey(_work) ? _work : null;
+    final shown = activeWork == null
+        ? byKind
+        : [
+            for (final e in byKind)
+              if ((direction == _Direction.outgoing ? e.toPack : e.fromPack) == activeWork) e,
+          ];
+    final view = (
+      packsById: packsById,
+      direction: direction,
+      kinds: kinds,
+      activeKind: activeKind,
+      works: works,
+      activeWork: activeWork,
+      shown: shown,
+    );
+    _viewCache = (index, _direction, _kind, _work, packs, language, view);
+    return view;
   }
 
   void _jumpToRef(String ref) {
@@ -51,7 +117,6 @@ class _CitationsPageState extends State<CitationsPage> {
     final shelf = ShelfScope.of(context);
     final info = widget.pack.info;
     final theme = Theme.of(context);
-    final packsById = {for (final p in shelf.packs) p.id: p};
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Citations'))),
@@ -61,32 +126,8 @@ class _CitationsPageState extends State<CitationsPage> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
           child: Later<CitationIndex>(_index!, explain: explain, (index) {
-            final direction =
-                _direction ??
-                (index.outgoing.isEmpty && index.incoming.isNotEmpty
-                    ? _Direction.incoming
-                    : _Direction.outgoing);
-            final all = direction == _Direction.outgoing ? index.outgoing : index.incoming;
-            final kinds = {for (final e in all) e.kind};
-            final activeKind = _kind != null && kinds.contains(_kind) ? _kind : null;
-            final byKind = [
-              for (final e in all)
-                if (activeKind == null || e.kind == activeKind) e,
-            ];
-
-            final workCounts = <String, int>{};
-            for (final e in byKind) {
-              final id = direction == _Direction.outgoing ? e.toPack : e.fromPack;
-              workCounts[id] = (workCounts[id] ?? 0) + 1;
-            }
-            final works = workCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-            final activeWork = _work != null && workCounts.containsKey(_work) ? _work : null;
-            final shown = [
-              for (final e in byKind)
-                if (activeWork == null ||
-                    (direction == _Direction.outgoing ? e.toPack : e.fromPack) == activeWork)
-                  e,
-            ];
+            final (:packsById, :direction, :kinds, :activeKind, :works, :activeWork, :shown) =
+                _viewFor(index, shelf.packs);
 
             return ListView.builder(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),

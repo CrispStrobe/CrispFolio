@@ -17,14 +17,15 @@ import urllib.request
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from publish_vetera_library import releases, record, validated, PIN
-from vetera_catalogue import digest
+from vetera_catalogue import digest, key
 from licence_tiers import tier
 from verify_vetera_library_alignment import sections, alignment
 
 REPO='https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
 REV=re.compile(r'[a-f0-9]{40}\Z')
 SHA=re.compile(r'[a-f0-9]{64}\Z')
-LABELS={'provisional-ai-translation':'Provisional AI working translation',
+LABELS={'mixed-translation-review-required':'Historical translation with separately credited additions',
+        'provisional-ai-translation':'Provisional AI working translation',
         'historical-translation-review-required':'Historical translation; transcription unreviewed',
         'digital-edition-review-required':'Historical digital edition; transcription unreviewed'}
 
@@ -66,6 +67,28 @@ def verify(raw,read):
     return len(seen)
 
 
+def library_original(row, root=ROOT):
+    """Reuse the actual pinned edition when it already has a section reader."""
+    h = row['original_registry_sha256']
+    revision = pins(root).get(h)
+    if not revision:
+        raise ValueError('unpublished VN companion')
+    for _, raw, reg in releases(root):
+        if digest(raw) != h:
+            continue
+        for work in reg['works']:
+            if (work['slug'] != row['slug'] or work['language'] != row['original_language']
+                    or work['language'] != work['original_language']):
+                continue
+            v = record(work)['variants']
+            expected = dict(licence=v['licence'], credit=v['credit'], path=v['path'],
+                            hf_revision=revision, sha256=v['sha256'])
+            if row.get('parallel_original_evidence') != expected:
+                raise ValueError('VN companion evidence differs')
+            return dict(v, slug=work['slug'], file=v['path'])
+    raise ValueError('missing VN companion edition')
+
+
 def parallel_origins(path,reg,root=ROOT):
     """Use old edition receipts for section-view companions, never relicense them."""
     alignment_file=root/'vetera_library_alignment.json' if path.name=='vetera_library_release.json' else path.with_name(path.stem+'-alignment.json')
@@ -75,7 +98,13 @@ def parallel_origins(path,reg,root=ROOT):
     old={o['slug']:o for o in json.loads((root/'vetera_novis_works.json').read_bytes())['works']}
     for r in reg['works']:
         if r['language']==r['original_language']:continue
-        a=by[(r['slug'],r['language'])];o=old[r['slug']];coverage=r['coverage']
+        a=by[(r['slug'],r['language'])];coverage=r['coverage']
+        if 'original_registry_sha256' in r:
+            o=library_original(r,root)
+            if a['old_revision'] != r['parallel_original_evidence']['hf_revision']:
+                raise ValueError('wrong VN companion revision')
+        else:
+            o=old[r['slug']]
         from vn_legacy_holds import held
         if held(o):raise ValueError('held legacy original cannot be a parallel companion')
         if (a['old_file'],a['old_sha256'],a['original_language'],a['new_sha256'])!=(o['file'],o['sha256'],o['language'],r['metadata']['sha256']) or not REV.fullmatch(a['old_revision']):raise ValueError('invalid original alignment pin')
@@ -105,6 +134,7 @@ def rows(collection,root=ROOT):
                    s['notes']+' VN witness kind: '+kind+'. '+str(v['sections'])+' source sections.',v['source_url']]
             yield clean_cells(cells)
         for r,o,a in parallel_origins(path,reg,root):
+            if 'original_registry_sha256' in r:continue
             coll='vetera-library-'+str(tier(o['licence'])).lower()
             if coll!=collection:continue
             ident=(o['slug'],o['language'])
@@ -137,11 +167,82 @@ def verify_remote(registry,rev,root=ROOT):
         if any(a[f]!=actual[f] for f in ('shared','left_only','right_only','ordered')):raise ValueError('old VN alignment differs')
     existing=pins(root)
     if h in existing and existing[h]!=rev:raise ValueError('refusing to alter existing immutable pin')
-    existing[h]=rev
-    pin=root/PIN.name;tmp=pin.with_suffix('.tmp')
-    tmp.write_text(json.dumps({'schema':1,'releases':[{'registry_sha256':k,'hf_revision':v} for k,v in sorted(existing.items())]},indent=2)+'\n')
-    tmp.replace(pin)
+    if h not in existing:
+        pin=root/PIN.name
+        obj=json.loads(pin.read_bytes()) if pin.exists() else {'schema':1,'releases':[]}
+        obj['releases'].append({
+            'registry_sha256':h, 'hf_revision':rev,
+            'verification':'Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs',
+        })
+        obj['releases'].sort(key=lambda entry:entry['registry_sha256'])
+        tmp=pin.with_suffix('.tmp')
+        tmp.write_text(json.dumps(obj,indent=2)+'\n')
+        tmp.replace(pin)
     print('Independently verified',count,'VN witnesses at',rev)
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--registry',type=Path,required=True);p.add_argument('--revision',required=True);a=p.parse_args();verify_remote(a.registry,a.revision)
+def sync_inventory(root=ROOT, *, check=False):
+    """Advance only reviewed entries covered by an existing immutable pin."""
+    dest = root / 'vetera_library_inventory.json'
+    inventory = json.loads(dest.read_bytes())
+    indexed = {key(r): r for r in inventory['rows']}
+    if len(indexed) != len(inventory['rows']):
+        raise ValueError('duplicate VN inventory identity')
+    verified = pins(root)
+    covered = set()
+    changed = 0
+    for _, raw, reg in releases(root):
+        revision = verified.pop(digest(raw), None)
+        if revision is None:
+            continue
+        for work in reg['works']:
+            ident = key(work)
+            covered.add(ident)
+            info = indexed.get(ident, {}).get('inspection', {})
+            meta = work['metadata']
+            if info.get('state') not in ('reviewed-for-publication', 'published-verified'):
+                raise ValueError(f'not an approved inventory entry: {ident}')
+            fields = {'licence': 'licence', 'bytes': 'bytes', 'sections': 'section_count',
+                      'sources': 'sources'}
+            if any(info.get(k) != meta[v] for k, v in fields.items()):
+                raise ValueError(f'inventory evidence differs: {ident}')
+            if info.get('hf_revision', revision) != revision:
+                raise ValueError(f'different inventory revision: {ident}')
+            if info['state'] != 'published-verified' or 'hf_revision' not in info:
+                info.update(state='published-verified', hf_revision=revision)
+                changed += 1
+    if verified:
+        raise ValueError('VN publication pin has no reviewed registry')
+    for ident, entry in indexed.items():
+        if entry.get('inspection', {}).get('state') == 'published-verified' and ident not in covered:
+            raise ValueError(f'no release pin for verified inventory entry: {ident}')
+    if changed:
+        if check:
+            raise ValueError(f'{changed} published VN entries await inventory update')
+        # Preserve acquisition dates, holds, and all other catalogue fields.
+        tmp = dest.with_suffix('.tmp')
+        tmp.write_text(json.dumps(inventory, ensure_ascii=False, separators=(',', ':')) + '\n',
+                       encoding='utf-8')
+        tmp.replace(dest)
+    return changed
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registry', type=Path)
+    parser.add_argument('--revision')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--sync-inventory', action='store_true',
+                      help='Reconcile reviewed entries using verified pins only')
+    mode.add_argument('--check-inventory', action='store_true',
+                      help='Offline check of inventory entries against verified pins')
+    args = parser.parse_args()
+    if args.registry or args.revision:
+        if not (args.registry and args.revision):
+            parser.error('specify --registry and --revision together')
+        if args.check_inventory:
+            parser.error('--check-inventory is offline')
+        verify_remote(args.registry, args.revision)
+    elif not (args.sync_inventory or args.check_inventory):
+        parser.error('specify a release and revision or an inventory operation')
+    if args.sync_inventory or args.check_inventory:
+        print('Updated', sync_inventory(check=args.check_inventory), 'VN inventory entries')

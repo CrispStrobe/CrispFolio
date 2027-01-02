@@ -1,5 +1,5 @@
 /// Lightweight pure-Dart morphological segmenter and triliteral/quadriliteral
-/// root extractor for Classical and Quranic Arabic (MIT, zero model files,
+/// root extractor for Classical and Quranic Arabic (zero model files,
 /// offline and store-safe).
 ///
 /// Segments attached proclitics (conjunctions, prepositions, definite article,
@@ -51,25 +51,66 @@ class ArabicMorph {
   String get segmentation => [...proclitics, stem, ...enclitics].join('+');
 }
 
-final _arabicLetters = RegExp(r'[\u0621-\u064A\u0671]');
-final _diacritics = RegExp(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+bool _isArabicDiacritic(int c) =>
+    c >= 0x0610 &&
+    c <= 0x06ED &&
+    (c <= 0x061A || (c >= 0x064B && c <= 0x065F) || c == 0x0640 || c == 0x0670 || c >= 0x06D6);
+
+String _stripArabicDiacritics(String word) {
+  final out = StringBuffer();
+  var changed = false;
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (_isArabicDiacritic(c)) {
+      changed = true;
+      continue;
+    }
+    out.writeCharCode(c);
+  }
+  return changed ? out.toString() : word;
+}
 
 /// Whether [word] contains Arabic script letters.
-bool isArabicWord(String word) => _arabicLetters.hasMatch(word);
+bool isArabicWord(String word) {
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if ((c >= 0x0621 && c <= 0x064A) || c == 0x0671) return true;
+  }
+  return false;
+}
 
 /// Strips Arabic diacritics, Quranic annotation marks, and tatweel, and
 /// normalises alif/hamza carriers and alif maqsura for morphological lookup.
 String normalizeArabic(String word) {
-  final bare = word.replaceAll(_diacritics, '').trim();
   final out = StringBuffer();
-  for (final code in bare.runes) {
-    out.write(switch (code) {
-      0x0622 || 0x0623 || 0x0625 || 0x0671 => 'ا', // آ أ إ ٱ -> ا
-      0x0649 => 'ي', // ى -> ي
-      0x0624 => 'و', // ؤ -> و
-      0x0626 => 'ي', // ئ -> ي
-      _ => String.fromCharCode(code),
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (_isArabicDiacritic(c)) continue;
+    out.writeCharCode(switch (c) {
+      0x0622 || 0x0623 || 0x0625 || 0x0671 => 0x0627, // آ أ إ ٱ -> ا
+      0x0649 || 0x0626 => 0x064A, // ى ئ -> ي
+      0x0624 => 0x0648, // ؤ -> و
+      _ => c,
     });
+  }
+  return out.toString().trim();
+}
+
+/// Single-pass equivalent of `normalizeArabic(word).replaceAll(_arabicNonLetters, '')`.
+String _normalizeArabicLetters(String word) {
+  final out = StringBuffer();
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (c == 0x0671) {
+      out.writeCharCode(0x0627);
+    } else if (c >= 0x0621 && c <= 0x064A && c != 0x0640) {
+      out.writeCharCode(switch (c) {
+        0x0622 || 0x0623 || 0x0625 => 0x0627, // آ أ إ -> ا
+        0x0649 || 0x0626 => 0x064A, // ى ئ -> ي
+        0x0624 => 0x0648, // ؤ -> و
+        _ => c,
+      });
+    }
   }
   return out.toString();
 }
@@ -133,6 +174,9 @@ const _irregularRoots = <String, (String root, String pos)>{
   'كان': ('كون', 'VERB'),
   'كانوا': ('كون', 'VERB'),
   'يكون': ('كون', 'VERB'),
+  // Form VIII assimilates the initial wāw to the infixed tāʾ.
+  'اتسع': ('وسع', 'VERB'),
+  'يتسع': ('وسع', 'VERB'),
   'كن': ('كون', 'VERB'),
   'ناس': ('انس', 'NOUN'),
   'انسان': ('انس', 'NOUN'),
@@ -148,6 +192,16 @@ const _irregularRoots = <String, (String root, String pos)>{
   'ايه': ('ايي', 'NOUN'),
   'ايات': ('ايي', 'NOUN'),
   'شيء': ('شيء', 'NOUN'),
+};
+
+// Parsed only as part of the corresponding irregular verb reading.
+// Do not extrapolate person or mood from an initial letter alone.
+List<String> _irregularFeatures(String form) => switch (form) {
+  'قال' || 'كان' || 'اتسع' => const ['Aspect=Perf', 'Person=3', 'Gender=Masc', 'Number=Sing'],
+  'قالوا' || 'كانوا' => const ['Aspect=Perf', 'Person=3', 'Gender=Masc', 'Number=Plur'],
+  'يقول' || 'يكون' || 'يتسع' => const ['Aspect=Imp', 'Person=3', 'Gender=Masc', 'Number=Sing'],
+  'قل' || 'كن' => const ['Mood=Imp', 'Person=2', 'Gender=Masc', 'Number=Sing'],
+  _ => const [],
 };
 
 /// A vocalized entry used where spelling alone cannot recover the root.
@@ -181,6 +235,91 @@ const _prophet = (
   laneHeadword: 'نبي',
 );
 
+// Short study glosses for al-Munqidh. Headwords checked against the
+// Alpheios Lane entries, s.v. رسل، ضل، يقن، حق، برهن، دل. Expand doubled
+// radicals in the analysis. Lane redirects برهان under بره to برهن.
+const _message = (
+  headword: 'رِسَالَة',
+  root: 'رسل',
+  rootWord: 'أَرْسَلَ',
+  pos: 'NOUN',
+  gloss: 'A message, a letter or a treatise.',
+  rootGloss: 'To send or dispatch.',
+  laneHeadword: 'رسالة',
+);
+
+const _messenger = (
+  headword: 'رَسُول',
+  root: 'رسل',
+  rootWord: 'أَرْسَلَ',
+  pos: 'NOUN',
+  gloss: 'A messenger or envoy.',
+  rootGloss: 'To send or dispatch.',
+  laneHeadword: 'رسول',
+);
+
+const _error = (
+  headword: 'ضَلَالَة',
+  root: 'ضلل',
+  rootWord: 'ضَلَّ',
+  pos: 'NOUN',
+  gloss: 'Error or departure from the right path.',
+  rootGloss: 'To go astray or lose the way.',
+  laneHeadword: 'ضلالة',
+);
+
+const _certainty = (
+  headword: 'يَقِين',
+  root: 'يقن',
+  rootWord: 'أَيْقَنَ',
+  pos: 'NOUN',
+  gloss: 'Certainty, knowledge free from doubt.',
+  rootGloss: 'To be certain of something.',
+  laneHeadword: 'يقين',
+);
+
+const _reality = (
+  headword: 'حَقِيقَة',
+  root: 'حقق',
+  rootWord: 'حَقَّ',
+  pos: 'NOUN',
+  gloss: 'The true nature or essence of a thing.',
+  rootGloss: 'To be true or established.',
+  laneHeadword: 'حقيقة',
+);
+
+const _proof = (
+  headword: 'بُرْهَان',
+  root: 'برهن',
+  rootWord: 'بَرْهَنَ',
+  pos: 'NOUN',
+  gloss: 'A proof or logical demonstration.',
+  rootGloss: 'To demonstrate or establish by proof.',
+  laneHeadword: 'برهان',
+);
+
+const _guide = (
+  headword: 'دَلِيل',
+  root: 'دلل',
+  rootWord: 'دَلَّ',
+  pos: 'NOUN',
+  gloss: 'A guide, an indication or evidence.',
+  rootGloss: 'To point out or show the way.',
+  laneHeadword: 'دليل',
+);
+
+const _pluralNouns = {
+  'انبياء',
+  'نبيون',
+  'نبيين',
+  'رسايل',
+  'ضلالات',
+  'حقايق',
+  'براهين',
+  'ادلة',
+  'دلايل',
+};
+
 // Lane, Arabic–English Lexicon, s.v. نبأ, records the hamzated and
 // assimilated forms. The alternative derivation of نَبِيّ is from نبو
 // (“elevation”). Keep that distinction when interpreting this root.
@@ -192,25 +331,48 @@ const _lexemes = <String, ArabicLexeme>{
   'انبياء': _prophet,
   'نبيون': _prophet,
   'نبيين': _prophet,
+  'رسالة': _message,
+  'رسايل': _message,
+  'رسول': _messenger,
+  'ضلالة': _error,
+  'ضلالات': _error,
+  'يقين': _certainty,
+  'حقيقة': _reality,
+  'حقايق': _reality,
+  'برهان': _proof,
+  'براهين': _proof,
+  'دليل': _guide,
+  'ادلة': _guide,
+  'دلايل': _guide,
 };
 
 final _arabicNonLetters = RegExp(r'[^\u0621-\u064A]');
 final _nounPrefix = RegExp(r'^[وف]?(?:[بك]?ال|لل)');
 
+/// One possible nominal spelling after a definite article and any attached
+/// conjunction or preposition. Pass a conservatively folded Arabic token.
+/// Leave the letters of the stem untouched, including hamza seats and ى.
+String? arabicArticleCandidate(String folded) {
+  final prefix = _nounPrefix.matchAsPrefix(folded);
+  if (prefix == null || folded.length - prefix.end < 3 || _arabicNonLetters.hasMatch(folded)) {
+    return null;
+  }
+  final stem = folded.substring(prefix.end);
+  return _closedClass.containsKey('ال$stem') ? null : stem;
+}
+
 ArabicLexeme? _lexeme(String normalized) =>
     _lexemes[normalized] ?? _lexemes[normalized.replaceFirst(_nounPrefix, '')];
 
 /// Looks up forms of entries whose vocalized headwords and roots are attested.
-ArabicLexeme? arabicLexeme(String word) =>
-    _lexeme(normalizeArabic(word).replaceAll(_arabicNonLetters, ''));
+ArabicLexeme? arabicLexeme(String word) => _lexeme(_normalizeArabicLetters(word));
 
 /// Analyses a single Classical or Quranic Arabic [word] into proclitics, stem,
 /// enclitics, inferred coarse POS/features, and estimated consonantal root.
 ///
 /// Returns null if [word] contains no Arabic letters.
 ArabicMorph? analyzeArabicWord(String word) {
-  if (!isArabicWord(word)) return null;
-  final norm = normalizeArabic(word).replaceAll(_arabicNonLetters, '');
+  final norm = _normalizeArabicLetters(word);
   if (norm.isEmpty) return null;
 
   if (_closedClass[norm] case final closed?) {
@@ -243,7 +405,11 @@ ArabicMorph? analyzeArabicWord(String word) {
       enclitics: const [],
       root: irr.$1,
       pos: irr.$2,
-      features: [if (proclitics.contains('ب')) 'Prep=ب', if (proclitics.contains('ل')) 'Prep=ل'],
+      features: [
+        ..._irregularFeatures(norm),
+        if (proclitics.contains('ب')) 'Prep=ب',
+        if (proclitics.contains('ل')) 'Prep=ل',
+      ],
     );
   }
 
@@ -259,7 +425,8 @@ ArabicMorph? analyzeArabicWord(String word) {
     final rest = stem.substring(1);
     // Avoid splitting triliteral roots starting with و/ف unless followed by
     // definite article, preposition, imperfect prefix, or long stem (>= 4).
-    if (rest.startsWith('ال') ||
+    if (_irregularRoots[rest]?.$2 == 'VERB' ||
+        rest.startsWith('ال') ||
         rest.startsWith('لل') ||
         rest.startsWith('ب') && rest.length >= 4 ||
         rest.startsWith('ك') && rest.length >= 4 ||
@@ -292,6 +459,7 @@ ArabicMorph? analyzeArabicWord(String word) {
     pos = 'NOUN';
     stem = stem.substring(2);
   } else if (stem.length >= 4 &&
+      !_lexemes.containsKey(stem) &&
       (stem.startsWith('ب') || stem.startsWith('ل') || stem.startsWith('ك'))) {
     // Only strip bare single-letter preposition when the stem is >= 4 chars
     // and the remainder is a known noun/root shape (e.g. باسم, لرب, ككتاب).
@@ -323,7 +491,7 @@ ArabicMorph? analyzeArabicWord(String word) {
       enclitics: enclitics,
       root: irr.$1,
       pos: pos ?? irr.$2,
-      features: features,
+      features: [...features, if ((pos ?? irr.$2) == 'VERB') ..._irregularFeatures(stem)],
     );
   }
 
@@ -339,8 +507,8 @@ ArabicMorph? analyzeArabicWord(String word) {
       pos: entry.pos,
       features: [
         ...features,
-        stem == 'نبوة' || stem == 'نبوءة' ? 'Gender=Fem' : 'Gender=Masc',
-        const {'انبياء', 'نبيون', 'نبيين'}.contains(stem) ? 'Number=Plur' : 'Number=Sing',
+        entry.headword.endsWith('ة') ? 'Gender=Fem' : 'Gender=Masc',
+        _pluralNouns.contains(stem) ? 'Number=Plur' : 'Number=Sing',
       ],
     );
   }
@@ -366,7 +534,16 @@ ArabicMorph? analyzeArabicWord(String word) {
       stem = stem.substring(0, stem.length - 2);
     } else {
       enclitics.insert(0, s);
-      features.addAll(const ['Number=Plur', 'Person=3']);
+      features.add('Aspect=Imp');
+      if (s == 'ون' && (stem.startsWith('ي') || stem.startsWith('ت'))) {
+        features.addAll([
+          'Number=Plur',
+          'Gender=Masc',
+          stem.startsWith('ي') ? 'Person=3' : 'Person=2',
+        ]);
+      } else if (s == 'ين' && stem.startsWith('ت')) {
+        features.addAll(const ['Number=Sing', 'Gender=Fem', 'Person=2']);
+      }
       pos = 'VERB';
       stem = stem.substring(0, stem.length - 2);
     }
@@ -511,12 +688,269 @@ String? camelRoot(Object? raw) =>
   final roots = <String?>{}, lemmas = <String?>{};
   for (final candidate in candidates) {
     final form = candidate['diac'];
-    if (form is! String || !sameArabicLetters(surface, form)) continue;
+    if (form is! String || !compatibleArabicReading(surface, form)) continue;
     roots.add(camelRoot(candidate['root']));
     final lex = candidate['lex'];
-    final bare = lex is String ? lex.replaceAll(_diacritics, '') : '';
+    final bare = lex is String ? _stripArabicDiacritics(lex) : '';
     lemmas.add(_headword.hasMatch(bare) ? bare : null);
     if (roots.length > 1 && lemmas.length > 1) break;
   }
   return (lemma: lemmas.singleOrNull, root: roots.singleOrNull);
+}
+
+/// Surface forms, not dictionary spellings (على → عَلَيْـ before a pronoun).
+typedef ArabicPrepPronoun = ({String host, String suffix, String number, String? gender});
+
+const _prepHosts = {
+  'مِنْ': 'من',
+  'عَنْ': 'عن',
+  'فِي': 'في',
+  'بِ': 'ب',
+  'لَ': 'ل',
+  'عَلَيْ': 'على',
+  'إِلَيْ': 'إلى',
+};
+
+/// Split a specific analyzer reading, never an unvocalized spelling alone.
+/// Only handle third-person suffixes, with kasra after kasra or yāʾ.
+ArabicPrepPronoun? arabicPrepPronoun(Map<String, dynamic> c) {
+  final form = c['diac'];
+  if (form is! String) return null;
+  final lex = c['lex'];
+  if (c['pos'] != 'prep' || lex is! String) return null;
+  final host = _prepHosts.keys.where(form.startsWith).firstOrNull;
+  if (host == null || _stripArabicDiacritics(lex) != _prepHosts[host]) return null;
+  final suffix = form.substring(host.length);
+  final front = host.endsWith('ِ') || host.endsWith('ي') || host.endsWith('يْ');
+  final h = front ? 'هِ' : 'هُ';
+  final (number, gender) = switch (suffix) {
+    'هَا' => ('singular', 'feminine'),
+    _ when suffix == h => ('singular', 'masculine'),
+    _ when suffix == '$hمَا' => ('dual', null),
+    _ when suffix == '$hمْ' || suffix == '$hم' => ('plural', 'masculine'),
+    _ when suffix == '$hنَّ' || suffix == '$hنَّ' => ('plural', 'feminine'),
+    _ => (null, null),
+  };
+  if (number == null) return null;
+  return (host: host, suffix: suffix, number: number, gender: gender);
+}
+
+/// Features of a pronoun on a particular vocalized reading. Case belongs to
+/// the pronoun, not the particle. Keep the surface boundary in أَنِّي.
+typedef ArabicPronounAnalysis = ({
+  String? prefix,
+  String host,
+  String hostClass,
+  String suffix,
+  String person,
+  String number,
+  String? gender,
+  String pronounCase,
+});
+
+/// Recognize only analyses whose lemma, part of speech and surface agree.
+/// Leave ambiguous second-person gender to the individual analyzer readings.
+ArabicPronounAnalysis? arabicPronounAnalysis(Map<String, dynamic> c) {
+  if (c['pos'] == 'prep') {
+    final reading = c['diac'];
+    if (reading is! String) return null;
+    final conjunction = const ['وَ', 'فَ'].where(reading.startsWith).firstOrNull;
+    final prep = arabicPrepPronoun(
+      conjunction == null ? c : {...c, 'diac': reading.substring(conjunction.length)},
+    );
+    if (prep == null) return null;
+    return (
+      prefix: conjunction,
+      host: prep.host,
+      hostClass: 'preposition',
+      suffix: prep.suffix,
+      person: '3rd person',
+      number: prep.number,
+      gender: prep.gender,
+      pronounCase: 'genitive',
+    );
+  }
+  final form = c['diac'];
+  final lex = c['lex'];
+  if (form is! String || lex is! String) return null;
+  final kind = switch ((lex, c['pos'])) {
+    ('أَنَّ', 'conj_sub') => 'subordinating conjunction',
+    ('إِنَّ' || 'لَٰكِنَّ', 'verb_pseudo') => 'particle',
+    _ => null,
+  };
+  if (kind == null) return null;
+  final prefix = const ['وَ', 'فَ', 'بِ', 'لِ'].where(form.startsWith).firstOrNull;
+  if ((prefix == 'بِ' || prefix == 'لِ') && lex != 'أَنَّ') return null;
+  final body = form.substring(prefix?.length ?? 0);
+  final host = body.endsWith('ي') ? lex.replaceRange(lex.length - 1, lex.length, 'ِ') : lex;
+  if (!body.startsWith(host)) return null;
+  final suffix = body.substring(host.length);
+  final (person, number, gender) = switch (suffix) {
+    'ي' when host.endsWith('ِ') => ('1st person', 'singular', null),
+    'نَا' => ('1st person', 'plural', null),
+    'هُ' => ('3rd person', 'singular', 'masculine'),
+    'هَا' => ('3rd person', 'singular', 'feminine'),
+    'هُمَا' => ('3rd person', 'dual', null),
+    'هُم' || 'هُمْ' => ('3rd person', 'plural', 'masculine'),
+    'هُنَّ' || 'هُنَّ' => ('3rd person', 'plural', 'feminine'),
+    _ => (null, null, null),
+  };
+  if (person == null || number == null) return null;
+  return (
+    prefix: prefix,
+    host: host,
+    hostClass: kind,
+    suffix: suffix,
+    person: person,
+    number: number,
+    gender: gender,
+    pronounCase: 'accusative',
+  );
+}
+
+/// High-frequency Quranic weak, hollow, defective, and assimilated stems whose
+/// triliteral root cannot be recovered reliably by regular affix stripping alone.
+///
+/// Always treated as a deterministic classical-morphology estimate — distinct
+/// from attested QAC or Tafsir Center *Ṣarf* annotations.
+const Map<String, String> _quranWeakRootTable = {
+  'قال': 'قول',
+  'قالوا': 'قول',
+  'قالت': 'قول',
+  'قل': 'قول',
+  'قلنا': 'قول',
+  'قيل': 'قول',
+  'يقول': 'قول',
+  'يقولون': 'قول',
+  'تقول': 'قول',
+  'قول': 'قول',
+  'كان': 'كون',
+  'كانوا': 'كون',
+  'كانت': 'كون',
+  'كن': 'كون',
+  'كنتم': 'كون',
+  'كنا': 'كون',
+  'يكون': 'كون',
+  'يكن': 'كون',
+  'تكن': 'كون',
+  'جاء': 'جيأ',
+  'جاءك': 'جيأ',
+  'جاءهم': 'جيأ',
+  'جيء': 'جيأ',
+  'شاء': 'شيأ',
+  'يشاء': 'شيأ',
+  'شيء': 'شيأ',
+  'اشياء': 'شيأ',
+  'راى': 'رأي',
+  'يرى': 'رأي',
+  'ترى': 'رأي',
+  'اتى': 'أتي',
+  'ياتي': 'أتي',
+  'اتوا': 'أتي',
+  'اوتوا': 'أتي',
+  'دعا': 'دعو',
+  'يدعو': 'دعو',
+  'يدعون': 'دعو',
+  'ادعوا': 'دعو',
+  'هدى': 'هدي',
+  'يهدي': 'هدي',
+  'اهدنا': 'هدي',
+  'اتقوا': 'وقي',
+  'يتق': 'وقي',
+  'متقين': 'وقي',
+  'تقوى': 'وقي',
+  'صلاة': 'صلو',
+  'صلوة': 'صلو',
+  'زكاة': 'زكو',
+  'زكوة': 'زكو',
+  'حياة': 'حيي',
+  'حيوة': 'حيي',
+  'سماء': 'سمو',
+  'سموات': 'سمو',
+  'سماوات': 'سمو',
+  'اسم': 'سمو',
+  'بسم': 'سمو',
+  'اسماء': 'سمو',
+  'اية': 'أيي',
+  'ايات': 'أيي',
+  'ايت': 'أيي',
+  'نبي': 'نبأ',
+  'نبيين': 'نبأ',
+  'انبياء': 'نبأ',
+  'امنوا': 'أمن',
+  'مؤمنين': 'أمن',
+  'مومنون': 'أمن',
+  'ايمان': 'أمن',
+  'الله': 'أله',
+  'لله': 'أله',
+  'بالله': 'أله',
+  'تالله': 'أله',
+  'والله': 'أله',
+  'فالله': 'أله',
+  'اللهم': 'أله',
+  'اله': 'أله',
+  'ابن': 'بني',
+  'بني': 'بني',
+  'بنو': 'بني',
+  'يد': 'يدي',
+  'ايدي': 'يدي',
+  'ماء': 'موه',
+  // High-frequency geminate (muḍāʿaf), hollow (aǧwaf), and Uthmani dagger-alif forms
+  'رب': 'ربب',
+  'شر': 'شرر',
+  'كل': 'كلل',
+  'حق': 'حقق',
+  'ضل': 'ضلل',
+  'ظن': 'ظنن',
+  'حب': 'حبب',
+  'حبا': 'حبب',
+  'ود': 'ودد',
+  'جنة': 'جنن',
+  'جنت': 'جنن',
+  'صفا': 'صفف',
+  'نار': 'نور',
+  'نارا': 'نور',
+  'مال': 'مول',
+  'مالا': 'مول',
+  'دار': 'دور',
+  'خير': 'خير',
+  'ليل': 'ليل',
+  'ليلا': 'ليل',
+  'يل': 'ليل',
+  'نهار': 'نهر',
+  'وجوه': 'وجه',
+  'انسن': 'أنس',
+  'انسان': 'أنس',
+  'صلحت': 'صلح',
+  'صالحات': 'صلح',
+  'ير': 'رأي',
+  'ترو': 'رأي',
+  'تواص': 'وصي',
+  'يتيم': 'يتم',
+  'يتيما': 'يتم',
+};
+
+/// Returns a disambiguated triliteral root estimate for high-frequency Quranic
+/// weak/hollow/defective forms (including with attached proclitics `و ف ب ل ك س`
+/// and definite article `ال`), or null if no high-confidence weak-root rule matches.
+String? quranWeakRootGuess(String surface) {
+  final norm = _normalizeArabicLetters(surface);
+  if (norm.isEmpty) return null;
+  if (_quranWeakRootTable[norm] case final hit?) return hit;
+  // Strip single/paired proclitics (e.g. و+قال, ف+قل, ب+اسم, ل+الله, و+ال+صلاة).
+  var rest = norm;
+  for (var step = 0; step < 2 && rest.length > 2; step++) {
+    if (rest.startsWith('ال') && rest.length > 3) {
+      rest = rest.substring(2);
+      if (_quranWeakRootTable[rest] case final hit?) return hit;
+      break;
+    }
+    if ('وفبلكس'.contains(rest[0])) {
+      rest = rest.substring(1);
+      if (_quranWeakRootTable[rest] case final hit?) return hit;
+    } else {
+      break;
+    }
+  }
+  return null;
 }

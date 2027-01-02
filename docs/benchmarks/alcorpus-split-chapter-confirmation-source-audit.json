@@ -1,0 +1,35 @@
+{
+  "work": "alcorpus-albu-abbr",
+  "split": "chapter-confirmation",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "doi": "10.5281/zenodo.21065898",
+  "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "witnessSha256": {
+    "ar": "c1717306501e38bd2ea52505116f1d81db60f4644eda09605bb20eeb5cb2989d",
+    "la": "0fed47b405bd7e36b24b247183a7b4ecb5bff414fd47cdbd3951c6be877d3c42"
+  },
+  "manifestSha256": "d343bb1968114dcb5dfac4aeb3b22bea22a011253eefb91901eb7c37185e5e88",
+  "unitsSha256": "764828c7d7d99362d3f43ee072d5e16f5bb4106f7d4fe09a0f6b8566e2c19b43",
+  "referenceIds": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "commonUniqueIds": 7,
+  "unknownOrNonuniqueIds": {
+    "ar": 0,
+    "la": 0
+  },
+  "uniqueWindows": 411,
+  "windowWidthWords": 32,
+  "editionCredits": {
+    "ar": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), The Abbreviation of the Introduction to Astrology: Together with the Medieval Latin Translation of Adelard of Bath, ed. Charles Burnett, Keiji Yamamoto and Michio Yano (Leiden/New York/Cologne, 1994).; MS London, BL, Oriental and India Office Collections, Add. 7490, ff. 119v\u2013130r.; transcribed by: Kaddour Alkassem; and: Azzam Hasan",
+    "la": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), The Abbreviation of the Introduction to Astrology: Together with the Medieval Latin Translation of Adelard of Bath, ed. Charles Burnett, Keiji Yamamoto and Michio Yano (Leiden/New York/Cologne, 1994).; MS London, BL, Sloane 2030, ff. 83r\u201387r.; translated by: Adelard of Bath; transcribed by: Anna Plate"
+  },
+  "referenceType": "Common unique editorial chapter identifiers, not human span gold; unmatched IDs unknown."
+}

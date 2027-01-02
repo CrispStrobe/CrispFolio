@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "editions": [
     {
       "provider": "salamanca",
@@ -6624,6 +6624,79 @@
           "volume": "",
           "bytes": 737172,
           "sha256": "13ed6db2ddce802dd80f96d2bc225214d760b0f9de06432b1ae9f1c7e67583a9"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0012",
+      "title": "Tractatvs De Legibvs",
+      "author": "Francisco Suárez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-08-20.",
+      "year": "1612",
+      "source_url": "https://id.salamanca.school/texts/W0012",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 30718443,
+      "original_sha256": "66c26aaad55387ca2bb4b1e3d6580012af3f21cc2a5f5a8650cf2906622f47b4",
+      "author_id": "francisco-suarez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-suarez/works/salamanca-w0012/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 30718443,
+          "sha256": "66c26aaad55387ca2bb4b1e3d6580012af3f21cc2a5f5a8650cf2906622f47b4"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0027",
+      "title": "Ivris Ecclesiastici Vniversi Libri Tres",
+      "author": "Augustinus Barbosa",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-06-24.",
+      "year": "1650",
+      "source_url": "https://id.salamanca.school/texts/W0027",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 35250988,
+      "original_sha256": "ebaa6de314c1ab7ccfe81d25998eb957539c79ed4e19521cc47b31c5c66662e8",
+      "author_id": "augustinus-barbosa",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/augustinus-barbosa/works/salamanca-w0027/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 35250988,
+          "sha256": "ebaa6de314c1ab7ccfe81d25998eb957539c79ed4e19521cc47b31c5c66662e8"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 18449332,
+          "sha256": "399e503a1e27ab8b934ac0979a4e7c0f6088858180d85c7cda68b7ebcba2b264"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 17057345,
+          "sha256": "5f6a66c1db7dfba97c6960e2f85c283329377deaf3530c1280f053c29bf88e88"
         }
       ]
     }

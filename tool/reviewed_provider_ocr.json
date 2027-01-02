@@ -1,0 +1,154 @@
+[
+  {
+    "item": "dasbuchderringst00frb",
+    "title": "Fuṣūṣ al-ḥikam (attributed)",
+    "edition": "Max Horten, Das Buch der Ringsteine Farabis (1906)",
+    "language": "de",
+    "source": "https://archive.org/details/dasbuchderringst00frb",
+    "status": "screened",
+    "quality": {
+      "pages": 552,
+      "candidate_pages": 540,
+      "review_pages": [
+        1,
+        2,
+        3,
+        531,
+        541,
+        542,
+        544,
+        547,
+        548,
+        549,
+        550,
+        552
+      ],
+      "primary_script_letters": 979908,
+      "letters": 979908,
+      "complete_screening": false,
+      "pass_gate": true,
+      "provider_text_letters": 979908,
+      "xml_to_text_letter_ratio": 1
+    },
+    "excluded_access_leaves": [
+      0,
+      553,
+      554,
+      555,
+      556,
+      557
+    ],
+    "provider_sha256": {
+      "_djvu.xml": "474ae2096943722b4c0ca710e2be32f4a94487a44f9ff9e470d879752854b7d0",
+      "_scandata.xml": "017eee369e9eb27258e4e7bf17ec14281561f277960c6a9449b8af54fbbe3077",
+      "_djvu.txt": "cb3992462f648e18786294922256b022d1c51aaa7835a5d01dfbc90b9a7804b6"
+    },
+    "reading_sha256": "372211804e66fc4b75de70af123c3c6177095a577440a72c2d33d79cf709a93b",
+    "reading_bytes": 1304677,
+    "rights_evidence": "Max Joseph Heinrich Horten (1874–1945); https://gepris-historisch.dfg.de/person/5105357",
+    "store_eligible": false,
+    "note": "Automated script/coverage screening only; not proofread, no CER or printed pagination assertion."
+  },
+  {
+    "item": "abhandlungdermus00frbduoft",
+    "title": "Ārāʾ ahl al-madīna al-fāḍila",
+    "edition": "Friedrich Dieterici, Alfarabi’s Abhandlung Der Musterstaat (Arabic edition, 1895)",
+    "language": "ar",
+    "source": "https://archive.org/details/abhandlungdermus00frbduoft",
+    "status": "screened",
+    "quality": {
+      "pages": 112,
+      "candidate_pages": 101,
+      "review_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        107,
+        109,
+        110
+      ],
+      "primary_script_letters": 94807,
+      "letters": 94807,
+      "complete_screening": false,
+      "pass_gate": true,
+      "provider_text_letters": 94807,
+      "xml_to_text_letter_ratio": 1
+    },
+    "excluded_access_leaves": [
+      0,
+      113,
+      114,
+      115,
+      116,
+      117
+    ],
+    "provider_sha256": {
+      "_djvu.xml": "271d23c82137a278e9d2b8316519b2cb6f341084139fb0b942327eb5dbbf9b15",
+      "_scandata.xml": "a2a1ea20a0fa4cb97f06dfd8f611564956ee83f985e2092d478bf1a73183efb3",
+      "_djvu.txt": "cf79cd10c538aafd41ae3894f66cc03783189a16fd934caba1351647fc7c17e1"
+    },
+    "reading_sha256": "0d9daf47a61d71d4de7a1250a0f59772f7bb4d62ad7927e15781487dc0b3095a",
+    "reading_bytes": 225908,
+    "rights_evidence": "Friedrich Heinrich Dieterici (1821–1903); https://archive.org/metadata/dermusterstaat00frbduoft",
+    "store_eligible": false,
+    "note": "Automated script/coverage screening only; not proofread, no CER or printed pagination assertion."
+  },
+  {
+    "item": "dermusterstaat00frbduoft",
+    "title": "Ārāʾ ahl al-madīna al-fāḍila",
+    "edition": "Friedrich Dieterici, Der Musterstaat (German translation, 1900)",
+    "language": "de",
+    "source": "https://archive.org/details/dermusterstaat00frbduoft",
+    "status": "screened",
+    "quality": {
+      "pages": 236,
+      "candidate_pages": 221,
+      "review_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        94,
+        231,
+        232,
+        233,
+        234,
+        236
+      ],
+      "primary_script_letters": 287296,
+      "letters": 287296,
+      "complete_screening": false,
+      "pass_gate": true,
+      "provider_text_letters": 287296,
+      "xml_to_text_letter_ratio": 1
+    },
+    "excluded_access_leaves": [
+      0,
+      237,
+      238,
+      239,
+      240,
+      241
+    ],
+    "provider_sha256": {
+      "_djvu.xml": "e4ffccf3507c56a0e6eddc130aa5c7679c695e5bee090016c61bd90ebc30635a",
+      "_scandata.xml": "4ef9a9450ff67fc34188fe0ccc0792ef354cbc315501efcb24c6352ad91dd62f",
+      "_djvu.txt": "50b2f092d5a26a2a81ebf2982f6abdc2ae68aff212f77be218c670978e9257de"
+    },
+    "reading_sha256": "a9da1b66d9eb5dd24a4d1664c72a1009c7bf6b91b9b0aa62005cc7d12052b250",
+    "reading_bytes": 370671,
+    "rights_evidence": "Friedrich Heinrich Dieterici (1821–1903); https://archive.org/metadata/dermusterstaat00frbduoft",
+    "store_eligible": false,
+    "note": "Automated script/coverage screening only; not proofread, no CER or printed pagination assertion."
+  }
+]

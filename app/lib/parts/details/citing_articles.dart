@@ -17,13 +17,28 @@ class _CitingArticlesState extends State<_CitingArticles> {
   int? _texts;
   bool _all = false;
 
+  void _refresh(Shelf shelf) {
+    _texts = shelf.packs.length;
+    _articles = shelf.packs.any((p) => p.references == 'lexicon')
+        ? articlesCiting(shelf, widget.pack, widget.passage)
+        : SynchronousFuture(const <CitingArticle>[]);
+  }
+
+  @override
+  void didUpdateWidget(_CitingArticles oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.passage != widget.passage) {
+      _all = false;
+      _refresh(ShelfScope.read(context));
+    }
+  }
+
   /// Looks again when a dictionary was downloaded.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final shelf = ShelfScope.of(context), texts = shelf.packs.length;
-    if (texts != _texts) _articles = articlesCiting(shelf, widget.pack, widget.passage);
-    _texts = texts;
+    final shelf = ShelfScope.of(context);
+    if (shelf.packs.length != _texts) _refresh(shelf);
   }
 
   @override

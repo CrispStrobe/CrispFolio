@@ -1,0 +1,17 @@
+{
+  "relationship": "script-rendering",
+  "source": {
+    "editionId": "otzar-etext-a.guide-munk-1856-jrb",
+    "language": "jrb",
+    "revision": "sha256:2abe6dc1b75fc4ca5ec9c238b5439f9a1ccadedb6ce71c2a62b4f6e946ec71c6",
+    "compatibleRevisions": ["84a2cb41a89dd5444d6227a3e72b358062667895"],
+    "sha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7"
+  },
+  "target": {
+    "editionId": "guide-arabic-munk-draft",
+    "language": "ar",
+    "revision": "sha256:e2035a9c26264668f38b247b01849f6e34684a027343ed890147d9ce8dcec558",
+    "compatibleRevisions": ["sha256:a152c08c7731a35220697ac540cfbecc974e14081e03717de6b27b569801c481"],
+    "sha256": "e2035a9c26264668f38b247b01849f6e34684a027343ed890147d9ce8dcec558"
+  }
+}

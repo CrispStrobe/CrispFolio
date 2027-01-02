@@ -3,10 +3,12 @@ part of '../export.dart';
 const _w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
 const _xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
+final _xmlControl = RegExp('[\x00-\x08\x0B\x0C\x0E-\x1F]');
+
 /// Characters that XML does not allow would make the document unreadable.
 String _run(String text, {bool right = false, String properties = ''}) =>
     '<w:r><w:rPr>$properties${right ? '<w:rtl/>' : ''}</w:rPr><w:t xml:space="preserve">'
-    '${_x(text.replaceAll(RegExp('[\x00-\x08\x0B\x0C\x0E-\x1F]'), ''))}</w:t></w:r>';
+    '${_x(text.replaceAll(_xmlControl, ''))}</w:t></w:r>';
 
 /// A line of words, each with what stands below it. With [original], the second
 /// row has the words of the original, which are read from the right if it is true.

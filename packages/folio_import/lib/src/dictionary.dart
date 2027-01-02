@@ -8,7 +8,10 @@ import 'package:html/parser.dart' as html;
 import 'package:xml/xml.dart';
 
 import 'csv_row.dart';
+import 'dictan.dart';
+import 'dictunifier.dart';
 import 'documents.dart' show About;
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Makes a dictionary of a user, article by article. One token is one line,
@@ -21,19 +24,82 @@ class _Articles {
 
   final ImportResult result;
 
-  void add(String word, Iterable<String> lines, {Map<String, String> layers = const {}}) {
+  void add(
+    String word,
+    Iterable<String> lines, {
+    Map<String, String> layers = const {},
+    Set<int> definitions = const {},
+    Map<int, ({String id, String? label})> senseMeta = const {},
+    String? label,
+    String? reviewStatus,
+    List<LexicalSenseRecord> senses = const [],
+    List<LexicalFormRecord> forms = const [],
+    List<String> notes = const [],
+    String structure = 'explicit',
+    String? partOfSpeech,
+  }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
-    final pack = result.pack..passage(head.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(head.replaceAll(' ', '_'));
+    pack.annotations.add(
+      Annotation('head', start, start, {
+        'text': head,
+        if (label != null && label.isNotEmpty) 'articleLabel': label,
+        if (reviewStatus != null && reviewStatus.isNotEmpty) 'review': reviewStatus,
+      }),
+    );
     pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
-    for (final text in body) {
-      pack.token(text, after: '\n');
+    var senseOrdinal = 0;
+    for (final (i, text) in body.indexed) {
+      final isSense = definitions.contains(i);
+      final tokenIndex = pack.tokenCount;
+      pack.token(text, after: '\n', layers: {if (isSense) 'teiSense': '1'});
+      if (isSense) {
+        senseOrdinal++;
+        final meta = senseMeta[i];
+        final senseId = (meta?.id.trim().isNotEmpty ?? false) ? meta!.id.trim() : '$senseOrdinal';
+        final cleanText = text.replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
+        final gloss = cleanText.length <= 160
+            ? cleanText
+            : '${String.fromCharCodes(cleanText.runes.take(156))}…';
+        pack.annotations.add(
+          Annotation('sense', tokenIndex, tokenIndex, {
+            'id': senseId,
+            'text': text,
+            if (gloss.isNotEmpty) 'gloss': gloss,
+            if (meta?.label != null && meta!.label!.trim().isNotEmpty) 'label': meta.label!.trim(),
+            if (reviewStatus != null && reviewStatus.isNotEmpty) 'status': 'candidate',
+          }),
+        );
+      }
+    }
+    if (senses.isNotEmpty || forms.isNotEmpty) {
+      final record = LexicalEntryRecord(
+        id: ref,
+        headword: head,
+        language: pack.info.language,
+        partOfSpeech: partOfSpeech,
+        senses: senses,
+        forms: forms,
+        notes: notes,
+        structure: structure,
+        provisional: senses.any((s) => s.provisional) || forms.any((f) => f.provisional),
+      );
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {'json': jsonEncode(record.toJson())}),
+      );
     }
   }
 }
 
-String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+final _spaces = RegExp(r'\s+');
+final _listPrefix = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $');
+final _pronBrackets = RegExp(r'^[/\[]|[/\]]$');
+final _spaceBeforePunct = RegExp(r'\s+(?=[,;])');
+
+String _line(String text) => text.replaceAll(_spaces, ' ').trim();
 
 /// Imports the Arabic headwords and root headings in Alpheios's Lane TEI.
 Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
@@ -62,7 +128,21 @@ Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
         }
         if (_line(sense.toString()).isNotEmpty) body.add(sense.toString());
         if (body.isEmpty) continue;
-        out.add(word, body, layers: {if (root != null) 'root': _line(root)});
+        final clean = [for (final text in body) _line(text)].where((t) => t.isNotEmpty).toList();
+        if (clean.isEmpty) continue;
+        out.add(
+          word,
+          clean,
+          layers: {if (root != null) 'root': _line(root)},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
       }
     }
   }
@@ -87,7 +167,22 @@ ImportResult importLisanOpenIti(Iterable<String> lines, PackInfo info) {
   void finishArticle() {
     finishParagraph();
     if (root case final word?) {
-      out.add(word, paragraphs, layers: {'root': word});
+      final clean = [for (final p in paragraphs) _line(p)].where((p) => p.isNotEmpty).toList();
+      if (clean.isNotEmpty) {
+        out.add(
+          word,
+          clean,
+          layers: {'root': word},
+          senses: [
+            for (final (i, text) in clean.indexed)
+              LexicalSenseRecord(
+                id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+                order: i + 1,
+                definition: text,
+              ),
+          ],
+        );
+      }
     }
     paragraphs.clear();
     root = null;
@@ -156,23 +251,97 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
         if (line.startsWith('Derived from: ') || line.startsWith('Derivative: '))
           line.substring(line.indexOf(': ') + 2),
     ];
-    final gloss = article.firstWhere(
-      (line) =>
-          !line.startsWith('Root: ') &&
-          !line.startsWith('Derived from: ') &&
-          !line.startsWith('Derivative: '),
-      orElse: () => '',
-    );
+    final senseLines = <String>[];
+    final metaNotes = <String>[];
+    for (final line in article) {
+      if (line.startsWith('Root: ') ||
+          line.startsWith('Derived from: ') ||
+          line.startsWith('Derivative: ')) {
+        metaNotes.add(line);
+      } else {
+        senseLines.add(line);
+      }
+    }
+    final gloss = senseLines.firstOrNull ?? '';
+    final clean = article.toList();
+    final normPos = normalizeLexiconPos(pos);
+    final wordKey = word.replaceAll(' ', '_');
     out.add(
       word,
-      article,
+      clean,
       layers: {
         if (roots[root] case final letters?) 'root': letters.replaceAll(' ', ''),
-        if (pos.isNotEmpty) 'pos': pos,
+        if (normPos.isNotEmpty) 'pos': normPos else if (pos.isNotEmpty) 'pos': pos,
         if (gloss.isNotEmpty) 'gloss': gloss,
         if (related.isNotEmpty) 'related': related.join('|'),
       },
+      partOfSpeech: pos.isNotEmpty ? pos : null,
+      notes: metaNotes,
+      senses: [
+        for (final (i, line) in senseLines.indexed)
+          LexicalSenseRecord(
+            id: '$wordKey.${pos.isEmpty ? 'x' : pos}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+          ),
+      ],
     );
+  }
+  return out.result;
+}
+
+/// OMW Hebrew. A leading ! qualifies the cross-language mapping, not
+/// the Hebrew definition. GAP and PSEUDOGAP are not lexical entries.
+ImportResult importHebrewWordNet(String source, PackInfo info) {
+  final out = _Articles(info);
+  final senses = <String, Map<String, bool>>{};
+  final definitions = <String, Set<String>>{};
+  final id = RegExp(r'^\d{8}-[nvars]$');
+  for (final line in const LineSplitter().convert(source)) {
+    final row = line.split('\t');
+    if (row.length < 3 || !id.hasMatch(row.first)) continue;
+    if (row[1] == 'heb:def' && row.length >= 4) {
+      final gloss = row.skip(3).join(' ').trim();
+      if (gloss.isNotEmpty) (definitions[row.first] ??= {}).add(gloss);
+    } else if (row[1] == 'heb:lemma') {
+      final raw = row[2].trim();
+      if (const {'GAP!', 'PSEUDOGAP!', 'GAP', 'PSEUDOGAP'}.contains(raw)) continue;
+      final word = raw.replaceFirst(RegExp(r'^!'), '').trim();
+      if (word.isNotEmpty) (senses[row.first] ??= {})[word] = raw.startsWith('!');
+    }
+  }
+  if (senses.isEmpty) throw const FormatException('No Hebrew WordNet lemmas');
+  for (final MapEntry(key: sense, value: words) in senses.entries) {
+    final pos = normalizeLexiconPos(sense.split('-').last);
+    final glosses = definitions[sense]?.toList() ?? const <String>[];
+    for (final MapEntry(key: word, value: approx) in words.entries) {
+      final synonyms = words.keys.where((w) => w != word).toList();
+      final link = 'Princeton WordNet 3.0 synset: ${approx ? "≈ " : ""}$sense';
+      out.add(
+        word,
+        [...glosses, if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join(', ')}', link],
+        layers: {
+          'synset': sense,
+          if (approx) 'approximateMapping': '1',
+          if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          if (pos.isNotEmpty) 'pos': pos,
+        },
+        definitions: {for (var i = 0; i < glosses.length; i++) i},
+        partOfSpeech: pos.isEmpty ? null : pos,
+        senses: [
+          LexicalSenseRecord(
+            id: sense,
+            order: 1,
+            definition: glosses.isNotEmpty
+                ? glosses.join(' · ')
+                : synonyms.isNotEmpty
+                ? synonyms.join(', ')
+                : link,
+            labels: [link],
+          ),
+        ],
+      );
+    }
   }
   return out.result;
 }
@@ -190,15 +359,33 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
   }
   if (senses.isEmpty) throw const FormatException('No Arabic WordNet lemmas');
   for (final MapEntry(key: sense, value: words) in senses.entries) {
+    final posCode = sense.split('-').lastOrNull ?? '';
+    final normPos = normalizeLexiconPos(posCode);
     for (final word in words) {
       final synonyms = words.where((w) => w != word).toList();
+      final lines = [
+        if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
+        'Princeton WordNet 3.0 synset: $sense',
+      ];
       out.add(
         word,
-        [
-          if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
-          'Princeton WordNet 3.0 synset: $sense',
+        lines,
+        layers: {
+          if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          'synset': sense,
+          if (normPos.isNotEmpty) 'pos': normPos,
+        },
+        partOfSpeech: normPos.isNotEmpty ? normPos : null,
+        senses: [
+          LexicalSenseRecord(
+            id: sense,
+            order: 1,
+            definition: synonyms.isNotEmpty
+                ? 'Synonyms: ${synonyms.join('، ')}'
+                : 'Princeton WordNet 3.0 synset: $sense',
+            labels: ['synset $sense'],
+          ),
         ],
-        layers: {if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|')},
       );
     }
   }
@@ -224,7 +411,44 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
   }
   if (entries.isEmpty) throw const FormatException('No Arabic verb patterns');
   for (final MapEntry(key: root, value: patterns) in entries.entries) {
-    out.add(root, patterns);
+    final lines = patterns.toList();
+    out.add(
+      root,
+      lines,
+      layers: const {'pos': 'verb'},
+      partOfSpeech: 'verb',
+      senses: [
+        for (final (i, line) in lines.indexed)
+          LexicalSenseRecord(
+            id: '${root.replaceAll(' ', '_')}.s${i + 1}',
+            order: i + 1,
+            definition: line,
+            labels: [if (line.contains(' · ')) line.split(' · ').first.trim()],
+          ),
+      ],
+    );
+  }
+  return out.result;
+}
+
+/// Local imports keep separate articles with matching headwords.
+(ImportResult Function(PackInfo), About) readDictan(Uint8List bytes) {
+  final db = Dictan(bytes);
+  ImportResult make(PackInfo info) {
+    final out = _Articles(info);
+    for (final (word, body) in db.articles()) {
+      out.add(word, _marked(body));
+    }
+    return out.result;
+  }
+
+  return (make, {'title': ?db.title, 'language': ?db.language});
+}
+
+ImportResult importDictUnifier(Uint8List bytes, PackInfo info) {
+  final out = _Articles(info);
+  for (final (word, body) in dictUnifierArticles(bytes)) {
+    out.add(word, body.split('\n'));
   }
   return out.result;
 }
@@ -355,27 +579,39 @@ const _lines = {
 List<String> _marked(String source) {
   final out = <String>[];
   final text = StringBuffer();
+  var hasNonSpace = false;
   void flush() {
-    if (text.toString().trim().isEmpty) return;
+    if (!hasNonSpace) return;
     out.add(text.toString());
     text.clear();
+    hasNonSpace = false;
   }
 
   void walk(dom.Node node, int depth) {
-    if (node is dom.Text) text.write(node.data);
+    if (node is dom.Text) {
+      text.write(node.data);
+      if (!hasNonSpace && node.data.trim().isNotEmpty) hasNonSpace = true;
+    }
     if (node is! dom.Element) return;
     final name = node.localName!;
     // The headword stands above the article already.
     if (const {'script', 'style', 'k'}.contains(name)) return;
     if (name == 'br') return flush();
     // What a number has announced stays on its line.
-    final numbered = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $').hasMatch(text.toString());
-    if (_lines.contains(name) && !numbered) flush();
+    if (_lines.contains(name) && hasNonSpace) {
+      final current = text.toString();
+      if (!_listPrefix.hasMatch(current)) {
+        out.add(current);
+        text.clear();
+        hasNonSpace = false;
+      }
+    }
     var n = 0;
     for (final child in node.nodes) {
       if (name == 'ol' && child is dom.Element && child.localName == 'li') {
         final letter = n < 26 ? String.fromCharCode(97 + n) : '${n + 1}';
         text.write(depth == 0 ? '${++n}. ' : '$letter) ');
+        hasNonSpace = true;
         if (depth > 0) n++;
       }
       walk(child, name == 'ol' ? depth + 1 : depth);
@@ -387,6 +623,80 @@ List<String> _marked(String source) {
     walk(node, 0);
   }
   flush();
+  return out;
+}
+
+const _teiTranslationCitTypes = {'trans', 'translation', 'translationEquivalent'};
+
+List<LexicalSenseRecord> _teiSenses(
+  XmlElement entry,
+  String articleId, {
+  bool provisional = false,
+}) {
+  final out = <LexicalSenseRecord>[];
+  var order = 0;
+  for (final sense in entry.descendantElements.where((e) => e.localName == 'sense')) {
+    final defParts = <String>[];
+    for (final child in sense.childElements) {
+      if (child.localName == 'def') {
+        final t = _line(child.innerText);
+        if (t.isNotEmpty) defParts.add(t);
+      } else if (child.localName == 'cit' &&
+          _teiTranslationCitTypes.contains(child.getAttribute('type'))) {
+        final trans = {
+          for (final q in child.descendantElements.where(
+            (q) => const {'quote', 'orth'}.contains(q.localName),
+          ))
+            _line(q.innerText),
+        }.where((s) => s.isNotEmpty).join(', ');
+        if (trans.isNotEmpty) defParts.add(trans);
+      }
+    }
+    if (defParts.isEmpty && sense.childElements.isEmpty) {
+      final plain = _line(sense.innerText);
+      if (plain.isNotEmpty) defParts.add(plain);
+    }
+    final definition = defParts.join('; ');
+    if (definition.isEmpty) continue;
+    order++;
+    final examples = <String>[];
+    for (final child in sense.childElements) {
+      if (child.localName == 'sense') continue;
+      if (child.localName == 'cit' &&
+          _teiTranslationCitTypes.contains(child.getAttribute('type'))) {
+        continue;
+      }
+      if (child.localName == 'quote') {
+        final text = _line(child.innerText);
+        if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+      } else {
+        for (final quote in child.descendantElements.where((e) => e.localName == 'quote')) {
+          final text = _line(quote.innerText);
+          if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+        }
+      }
+    }
+    final labels = <String>[];
+    final n = sense.getAttribute('n')?.trim() ?? '';
+    if (n.isNotEmpty) labels.add('sense $n');
+    for (final usg in sense.childElements.where(
+      (e) => e.localName == 'usg' || e.localName == 'lbl',
+    )) {
+      final text = _line(usg.innerText);
+      if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
+    }
+    final id = sense.getAttribute('xml:id')?.trim();
+    out.add(
+      LexicalSenseRecord(
+        id: id != null && id.isNotEmpty ? id : '$articleId.s$order',
+        order: order,
+        definition: definition,
+        examples: examples,
+        labels: labels,
+        provisional: provisional,
+      ),
+    );
+  }
   return out;
 }
 
@@ -414,16 +724,112 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       out.result.warn('entry without a word or text left out');
       continue;
     }
-    out.add(form.innerText, _article(e, form));
+    final definitions = <int>{};
+    final senseMeta = <int, ({String id, String? label})>{};
+    final body = _article(e, form, definitions, senseMeta);
+    final gramGroups = _named(e, {
+      'gramGrp',
+    }).followedBy(_named(e, {'form'}).expand((f) => _named(f, {'gramGrp'}))).toList();
+    final roots = gramGroups
+        .expand((group) => _named(group, {'gram'}))
+        .where((g) => g.getAttribute('type') == 'root')
+        .map((g) => g.innerText.replaceAll(_spaces, ''))
+        .toSet();
+    final pos = gramGroups
+        .expand(
+          (group) => _named(group, {
+            'pos',
+          }).followedBy(_named(group, {'gram'}).where((g) => g.getAttribute('type') == 'pos')),
+        )
+        .map((p) => _line(p.innerText))
+        .firstWhere((p) => p.isNotEmpty, orElse: () => '');
+    var reviewStatus = _named(e, {'note'})
+        .where((n) => n.getAttribute('type') == 'review')
+        .map((n) => _line(n.innerText))
+        .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    if (reviewStatus.isEmpty &&
+        _named(e, {'note'}).any((n) {
+          final lower = n.innerText.toLowerCase();
+          return lower.contains('needs_review') || lower.contains('needs review');
+        })) {
+      reviewStatus = 'needs_review';
+    }
+    final entryNotes = <String>[
+      for (final etym in _named(e, {'etym'}))
+        if (_line(etym.innerText) case final t when t.isNotEmpty) t,
+      for (final note in _named(e, {'note'}))
+        if (note.getAttribute('type') != 'review')
+          if (_line(note.innerText) case final t when t.isNotEmpty) t,
+    ];
+    String? primaryGloss;
+    if (definitions.isNotEmpty) {
+      final firstIdx = definitions.reduce((a, b) => a < b ? a : b);
+      if (firstIdx < body.length) {
+        final cleaned = _line(
+          body[firstIdx],
+        ).replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
+        if (cleaned.isNotEmpty) {
+          primaryGloss = cleaned.length <= 160
+              ? cleaned
+              : '${String.fromCharCodes(cleaned.runes.take(156))}…';
+        }
+      }
+    }
+    final entryId =
+        e.getAttribute('xml:id') ??
+        e.getAttribute('n') ??
+        'entry-${out.result.pack.passageCount + 1}';
+    final senses = _teiSenses(
+      e,
+      entryId,
+      provisional: reviewStatus.toLowerCase() == 'needs_review',
+    );
+    out.add(
+      form.innerText,
+      body,
+      layers: {
+        if (info.language == 'ar' && roots.length == 1 && _arabicRoot.hasMatch(roots.single))
+          'root': roots.single,
+        if (pos.isNotEmpty) 'pos': pos,
+        'gloss': ?primaryGloss,
+      },
+      definitions: definitions,
+      senseMeta: senseMeta,
+      label: e.getAttribute('n'),
+      reviewStatus: reviewStatus.isEmpty ? null : reviewStatus,
+      senses: senses,
+      notes: entryNotes,
+      partOfSpeech: pos.isEmpty ? null : pos,
+    );
   }
   return out.result;
 }
 
+// Preserve unusual or competing source readings in the article alone.
+final _arabicRoot = RegExp(r'^[ء-غف-ي]{3,4}$');
+
 Iterable<XmlElement> _named(XmlElement e, Set<String> names) =>
     e.childElements.where((c) => names.contains(c.localName));
 
-List<String> _article(XmlElement entry, XmlElement head) {
+List<String> _article(
+  XmlElement entry,
+  XmlElement head,
+  Set<int> definitions,
+  Map<int, ({String id, String? label})> senseMeta,
+) {
   final out = <String>[];
+  // Keep the offsets aligned with the non-empty tokens written by _Articles.
+  void writeLine(String value, {bool definition = false, String? senseId, String? senseLabel}) {
+    if (_line(value).isEmpty) return;
+    if (definition) {
+      definitions.add(out.length);
+      if (senseId != null && senseId.isNotEmpty) {
+        senseMeta[out.length] = (id: senseId, label: senseLabel);
+      }
+    }
+    out.add(value);
+  }
+
   String joined(Iterable<String> texts, [String between = ', ']) =>
       {for (final t in texts) _line(t)}.where((t) => t.isNotEmpty).join(between);
   final forms = entry.descendantElements.where((x) => x.localName == 'orth' && x != head);
@@ -432,49 +838,83 @@ List<String> _article(XmlElement entry, XmlElement head) {
       .expand((g) => g.childElements.isEmpty ? [g] : g.childElements)
       .map((g) => g.innerText);
   final sound = entry.descendantElements.where((x) => x.localName == 'pron').firstOrNull;
-  out.add(
+  writeLine(
     [
       joined(grammar),
       if (sound != null && sound.innerText.trim().isNotEmpty)
-        '[${_line(sound.innerText).replaceAll(RegExp(r'^[/\[]|[/\]]$'), '')}]',
+        '[${_line(sound.innerText).replaceAll(_pronBrackets, '')}]',
       if (joined(forms.map((f) => f.innerText)) case final more when more.isNotEmpty) '($more)',
     ].where((s) => s.isNotEmpty).join(' '),
   );
 
-  void sense(XmlElement s, String mark) {
+  void sense(XmlElement s, String mark, {String? fallbackId}) {
     final inner = _named(s, {'sense'}).toList();
-    final said = <String>[], remarks = <String>[];
+    final said = <String>[];
+    final remarks = <(String, bool)>[];
+    var hasDefinition = false;
+    final explicitId = s.getAttribute('n')?.trim();
+    final senseId = (explicitId != null && explicitId.isNotEmpty) ? explicitId : fallbackId;
+    String? senseLabel;
     if (s.childElements.isEmpty) said.add(s.innerText);
     for (final c in s.childElements) {
       switch (c.localName) {
         case 'sense':
           break;
         case 'usg' || 'gramGrp' || 'lbl' when said.isEmpty:
-          said.add('(${_line(c.innerText)})');
+          final lbl = _line(c.innerText);
+          if (lbl.isNotEmpty) {
+            senseLabel ??= lbl;
+            said.add('($lbl)');
+          }
         case 'cit'
             when const {
               'trans',
               'translation',
               'translationEquivalent',
             }.contains(c.getAttribute('type')):
+          hasDefinition =
+              hasDefinition ||
+              c.descendantElements.any(
+                (q) =>
+                    const {'quote', 'orth'}.contains(q.localName) && q.innerText.trim().isNotEmpty,
+              );
           said.add(
             '${said.isEmpty || said.last.startsWith('(') ? '' : ', '}'
             '${joined(c.descendantElements.where((q) => const {'quote', 'orth'}.contains(q.localName)).map((q) => q.innerText))}',
           );
         // Two definitions are two lines, but labels stay with what follows.
         case 'def' when said.any((t) => !t.startsWith('(')):
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), true));
         case 'def':
+          hasDefinition = hasDefinition || c.innerText.trim().isNotEmpty;
           said.add(_line(c.innerText));
         default:
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), false));
       }
     }
-    final text = said.join(' ').replaceAll(RegExp(r'\s+(?=[,;])'), '');
-    if (text.isNotEmpty) out.add('$mark$text');
-    out.addAll(remarks);
+    final text = said.join(' ').replaceAll(_spaceBeforePunct, '');
+    if (text.isNotEmpty) {
+      writeLine('$mark$text', definition: hasDefinition, senseId: senseId, senseLabel: senseLabel);
+    }
+    var subDef = 0;
+    for (final (value, definition) in remarks) {
+      if (definition) subDef++;
+      writeLine(
+        value,
+        definition: definition,
+        senseId: definition && senseId != null ? '$senseId.${subDef + 1}' : null,
+        senseLabel: senseLabel,
+      );
+    }
     for (final (i, child) in inner.indexed) {
-      sense(child, inner.length == 1 ? '– ' : '– ${i + 1}. ');
+      final childId = child.getAttribute('n')?.trim();
+      sense(
+        child,
+        inner.length == 1 ? '– ' : '– ${i + 1}. ',
+        fallbackId: (childId != null && childId.isNotEmpty)
+            ? childId
+            : (senseId != null ? '$senseId.${i + 1}' : '${i + 1}'),
+      );
     }
   }
 
@@ -483,16 +923,21 @@ List<String> _article(XmlElement entry, XmlElement head) {
   var n = 0;
   for (final c in entry.childElements) {
     if (c.localName == 'sense') {
-      sense(c, senses == 1 && c.getAttribute('n') == null ? '' : '${++n}. ');
+      final idx = ++n;
+      sense(
+        c,
+        senses == 1 && c.getAttribute('n') == null ? '' : '$idx. ',
+        fallbackId: c.getAttribute('n')?.trim().isNotEmpty == true ? c.getAttribute('n')! : '$idx',
+      );
     } else if (c.localName == 'etym') {
-      out.add('Etymology: ${_line(c.innerText)}');
+      writeLine('Etymology: ${_line(c.innerText)}');
     } else if (c.localName != 'form' && c.localName != 'gramGrp') {
-      out.add(c.innerText);
+      writeLine(c.innerText, definition: c.localName == "def");
     }
   }
   // An article may be plain text around its headword.
   for (final t in entry.children.whereType<XmlText>()) {
-    out.add(t.value);
+    writeLine(t.value);
   }
   return out;
 }
@@ -520,12 +965,39 @@ class _BibleArticles {
       return;
     }
     final head = name.trim();
-    final pack = result.pack..passage(key);
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(key);
+    pack.annotations.add(Annotation('head', start, start, {'text': head}));
     pack.token(head, after: '\n', layers: {'lemma': head});
-    for (final m in _words.allMatches(body.trim())) {
+    final cleanBody = body.trim();
+    for (final m in _words.allMatches(cleanBody)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    final lines = [
+      for (final line in cleanBody.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    final numberedIdx = [
+      for (final (i, line) in lines.indexed)
+        if (hasLeadingSenseMarker(line)) i,
+    ];
+    final bibleSenses = numberedIdx.length >= 2
+        ? [
+            for (final (i, from) in numberedIdx.indexed)
+              LexicalSenseRecord(
+                id: '$ref.s${i + 1}',
+                order: i + 1,
+                definition: lines
+                    .sublist(from, i + 1 < numberedIdx.length ? numberedIdx[i + 1] : lines.length)
+                    .join('\n'),
+              ),
+          ]
+        : [
+            if (cleanBody.isNotEmpty)
+              LexicalSenseRecord(id: '$ref.s1', order: 1, definition: cleanBody),
+          ];
+    addLexicalAnnotation(pack, start: start, ref: ref, headword: head, senses: bibleSenses);
   }
 
   ImportResult finish(int expected, int empty) {

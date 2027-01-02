@@ -1,10 +1,12 @@
 part of 'learning.dart';
 
+final _studyRefSeparator = RegExp(r'[;\r\n]');
+
 /// Each nonempty reference must resolve. Overlapping ranges count only once.
 /// A semicolon or a newline separates references. Biblical commas stay intact.
 List<int> learningPassages(Pack pack, String input) {
   final hits = <int>{};
-  for (final raw in input.split(RegExp(r'[;\r\n]'))) {
+  for (final raw in input.split(_studyRefSeparator)) {
     final ref = raw.trim();
     if (ref.isEmpty) continue;
     final found = pack.find(ref);
@@ -31,7 +33,7 @@ extension LearningReadiness on LearningVocabulary {
   LearningOverlap overlapWith(LearningVocabulary other) {
     var types = 0, left = 0, right = 0;
     for (final word in words) {
-      final match = other.word(word.key.id);
+      final match = other._byTuple[word.key._tuple];
       if (match == null) continue;
       types++;
       left += word.count;
@@ -83,18 +85,21 @@ List<LearningSection> learningSections(
     final ref = pack.refs[p].split('.').take(depth).join('.');
     (groups[ref] ??= []).add(p);
   }
+  final cache = _cacheFor(pack);
   final sections = <LearningSection>[];
   for (final group in groups.entries) {
-    final counts = <String, ({LearningKey key, int count})>{};
+    final counts = <_KeyTuple, ({LearningKey key, int count})>{};
     var total = 0, analysed = 0, mastered = 0, declared = 0, learning = 0;
     for (final p in group.value) {
-      for (var t = pack.start(p); t < pack.end(p); t++) {
-        total++;
-        final key = LearningKey.at(pack, t);
+      final pStart = pack.start(p), pEnd = pack.end(p);
+      total += pEnd - pStart;
+      for (var t = pStart; t < pEnd; t++) {
+        final key = cache.keyAt(t);
         if (key == null) continue;
         analysed++;
-        final id = key.id;
-        counts[id] = (key: key, count: (counts[id]?.count ?? 0) + 1);
+        final tuple = key._tuple;
+        final prev = counts[tuple];
+        counts[tuple] = (key: prev?.key ?? key, count: (prev?.count ?? 0) + 1);
       }
     }
     final missing = <({LearningKey key, int count})>[];
@@ -111,16 +116,23 @@ List<LearningSection> learningSections(
           missing.add(item);
       }
     }
-    missing.sort((a, b) {
-      final cmp = b.count.compareTo(a.count);
-      return cmp == 0 ? a.key.id.compareTo(b.key.id) : cmp;
-    });
+    final List<({LearningKey key, int count})> next;
+    if (suggestions == 0 || missing.isEmpty) {
+      next = const [];
+    } else {
+      final sortable = [for (final item in missing) (item: item, id: item.key.id)]
+        ..sort((a, b) {
+          final cmp = b.item.count.compareTo(a.item.count);
+          return cmp == 0 ? a.id.compareTo(b.id) : cmp;
+        });
+      next = [for (final entry in sortable.take(suggestions)) entry.item];
+    }
     sections.add(
       LearningSection(
         group.key,
         List.unmodifiable(group.value),
         LearningCoverage(total, analysed, mastered, declared, learning, missing.length),
-        missing.take(suggestions).toList(),
+        next,
       ),
     );
   }
@@ -164,7 +176,7 @@ String? _principalPart(String language, LearningInflection form) {
 Iterable<LearningExercise> _formExercises(LearningDeck deck, LearningSkill skill) sync* {
   final answers = <(String, String), Set<String>>{};
   final pools = <String, Set<String>>{};
-  final candidates = <({LearningWord word, LearningExample source, String slot})>[];
+  final candidates = <({LearningWord word, LearningExample source, String slot, String form})>[];
   for (final word in deck.words) {
     for (final f in word.inflections) {
       if (f.morph.isEmpty || f.morph == '_') continue;
@@ -175,13 +187,12 @@ Iterable<LearningExercise> _formExercises(LearningDeck deck, LearningSkill skill
       final form = compose(f.form);
       (answers[(word.key.lemma, slot)] ??= {}).add(form);
       (pools[slot] ??= {}).add(form);
-      candidates.add((word: word, source: f.source, slot: slot));
+      candidates.add((word: word, source: f.source, slot: slot, form: form));
     }
   }
   final seen = <(String, String)>{};
-  for (final (:word, :source, :slot) in candidates) {
+  for (final (:word, :source, :slot, :form) in candidates) {
     final key = (word.key.lemma, slot);
-    final form = compose(source.form);
     if (answers[key]!.length != 1 ||
         !seen.add(key) ||
         form.toLowerCase() == word.key.lemma.toLowerCase()) {
@@ -213,11 +224,12 @@ Iterable<LearningExercise> _formExercises(LearningDeck deck, LearningSkill skill
 // dependency label. Null, multiple, reflexive and cross-passage targets are
 // excluded while indexing. The marker cannot be a valid dependency label.
 const _subjectMarker = '@subject';
+final _syntaxRelationPattern = RegExp(r'^[A-Za-z][A-Za-z0-9:_-]*$');
 
 Iterable<LearningExercise> _syntaxExercises(LearningDeck deck) sync* {
   final pack = deck.pack;
-  final heads = pack.layer('head'), text = pack.layer('text');
-  final subjects = pack.layer('subject');
+  final cache = _cacheFor(pack);
+  final heads = cache.head, text = cache.text, subjects = cache.subject;
   if (text == null || (heads == null && subjects == null)) return;
   for (final word in deck.words) {
     for (final item in word._syntax.entries) {
@@ -230,7 +242,7 @@ Iterable<LearningExercise> _syntaxExercises(LearningDeck deck) sync* {
           head < start ||
           head >= end ||
           relation == 'root' ||
-          (!askSubject && !RegExp(r'^[A-Za-z][A-Za-z0-9:_-]*$').hasMatch(relation))) {
+          (!askSubject && !_syntaxRelationPattern.hasMatch(relation))) {
         continue;
       }
       final governor = text.value(head);

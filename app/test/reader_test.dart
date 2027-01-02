@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show analysisFor;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,147 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Arabic copy, declension and direct root concordance', (tester) async {
+    final text = PackBuilder(info('munqidh', 'ar', 'plain'))
+      ..passage('1.7')
+      ..token('باختياري', after: ' ')
+      ..token(
+        'وحيلتي',
+        after: '، ',
+        layers: {
+          'camelCandidates': jsonEncode([
+            for (final cas in ['g', 'n', 'a'])
+              {
+                'lex': 'حِيلَة',
+                'root': 'ح.و.ل',
+                'pos': 'noun',
+                'diac': 'وَحِيلَتِي',
+                'gen': 'f',
+                'num': 's',
+                'cas': cas,
+              },
+          ]),
+        },
+      )
+      ..token('وحتى', after: '.');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/munqidh/1.7');
+    await tapWord(tester, 'وحيلتي');
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') copied = call.arguments['text'] as String;
+      return null;
+    });
+    await tapVisible(tester, find.byTooltip('Copy word'));
+    expect(copied, 'وحيلتي');
+    await tapVisible(tester, find.byTooltip('Copy phrase'));
+    await tapVisible(tester, find.byTooltip('Extend').first);
+    await tapVisible(tester, find.byTooltip('Extend').last);
+    await tapVisible(tester, find.text('Copy'));
+    expect(copied, 'باختياري وحيلتي، وحتى');
+    expect(find.textContaining('genitive / nominative / accusative'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Declension'));
+    expect(find.byType(DataTable), findsNWidgets(2));
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.byTooltip('Root concordance · حول'));
+    expect(find.text('Root concordance · حول'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Gegenstand shows one dependency and a collapsible spaCy analysis', (tester) async {
+    final edition = info('weiss', 'de', 'plain');
+    final model = analysisFor(edition).single;
+    final text = PackBuilder(edition.withNotes(['A program analysed the words: ${model.credit}']))
+      ..passage('1.intro.27')
+      ..token('auf', after: ' ', layers: {'pos': 'ADP', 'relation': 'root'})
+      ..token(
+        'Gegenstand',
+        layers: {
+          'lemma': 'Gegenstand',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Gender=Masc|Number=Sing',
+          'head': '0',
+          'relation': 'nk',
+        },
+      );
+    final shelf = await shelfWith([ImportResult(text)]);
+    await shelf.getModel(model);
+    shelf.studyLayouts['word'] = {'word': 'closed'};
+    await show(tester, shelf, desktop, route: '/read/weiss/1.intro.27');
+    await tapWord(tester, 'Gegenstand');
+    final heading = find.text('Word analysis · spaCy');
+    final link = find.text('part of the noun phrase → auf');
+    expect(link, findsNothing);
+    await tapVisible(tester, heading);
+    expect(link, findsOneWidget);
+    expect(find.textContaining('accusative'), findsOneWidget);
+    expect(find.textContaining('Depends on:'), findsNothing);
+    expect(find.text('from Gegenstand', findRichText: true), findsNothing);
+    expect(find.textContaining('Vocabulary status'), findsNothing);
+    expect(find.text('Analysis model'), findsNothing);
+    expect(find.text('Edit UD treebank'), findsNothing);
+    expect(find.text('Add apparatus entry'), findsNothing);
+    expect(find.byTooltip('The sentence as a tree'), findsOneWidget);
+    final icon = tester.widget<Icon>(
+      find.descendant(
+        of: find.byTooltip('Learn this word'),
+        matching: find.byIcon(Icons.school_outlined),
+      ),
+    );
+    expect(icon.color, Colors.grey);
+    await tapVisible(tester, find.byTooltip('Technical metadata').first);
+    expect(find.text('words-de'), findsOneWidget);
+    await tapVisible(tester, find.text('Remove'));
+    await tapVisible(tester, find.text('Remove'));
+    expect(shelf.installedModels, isEmpty);
+    expect(link, findsOneWidget);
+    await tapVisible(tester, heading);
+    expect(link, findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('word, passage and study retain class and features without a lemma', (tester) async {
+    final text = PackBuilder(info('parse-fr', 'fr', 'bible'))
+      ..passage('GEN.1.1')
+      ..token(
+        'lisons',
+        layers: {'pos': 'VERB', 'morph': 'Tense=Pres|Mood=Ind|Person=1|Number=Plur'},
+      );
+    await show(
+      tester,
+      await shelfWith([ImportResult(text)]),
+      desktop,
+      route: '/read/parse-fr/GEN.1.1',
+    );
+    const parse = 'verb, present, indicative, 1st person, plural';
+    await tapWord(tester, 'lisons');
+    expect(find.text(parse), findsOneWidget);
+    expect(find.text('Analysis model'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)), findsWidgets);
+    expect(find.text('lisons (1)'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.text('Study current passage'));
+    await selectStudyTask(tester, 'Words');
+    await tester.pumpAndSettle();
+    expect(find.textContaining(parse), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a plain modern edition offers analysis without installing a model', (tester) async {
+    final text = PackBuilder(info('plain-de', 'de', 'plain'))
+      ..passage('1.1')
+      ..token('lesen');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/plain-de/1.1');
+    await tapWord(tester, 'lesen');
+    await tapVisible(tester, find.text('Analysis model'));
+    expect(find.text('Analyse'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in [phone, desktop]) {
     testWidgets('read, explain a word, find its forms ($size)', (tester) async {
       await show(tester, await shelfWith([greek(), lexicon()]), size);
@@ -28,7 +170,7 @@ void main() {
       expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
       expect(find.textContaining('origin, first cause'), findsOneWidget);
 
-      await tapVisible(tester, find.text('Find all forms in this text'));
+      await tapVisible(tester, find.byTooltip('Find all forms in this text'));
       expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
     });
   }
@@ -53,9 +195,9 @@ void main() {
       await tester.tap(find.text('Title of forms'));
       await tester.pumpAndSettle();
       await tapWord(tester, 'ἐπίστευσεν');
-      await tester.ensureVisible(find.text('Word study'));
+      await tester.ensureVisible(find.byTooltip('Word study'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Word study'));
+      await tester.tap(find.byTooltip('Word study'));
       await tester.pumpAndSettle();
       expect(find.text('Word study: πιστεύω · G4100'), findsOneWidget);
       expect(find.text('aorist active indicative (2)'), findsOneWidget);
@@ -155,6 +297,77 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Munqidh keeps the selected CAMeL verb and weak root in both views', (tester) async {
+    final text = PackBuilder(info('munqidh', 'ar', 'plain'))
+      ..passage('1.8')
+      ..token(
+        'يتسع',
+        after: ' ',
+        layers: {
+          'camelCandidates': jsonEncode([
+            {
+              'lex': 'ٱِتَّسَع',
+              'diac': 'يَتَّسِعُ',
+              'root': 'و.س.ع',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'a',
+              'mod': 'i',
+            },
+            {
+              'lex': 'ٱِتَّسَع',
+              'diac': 'يُتَّسَعُ',
+              'root': 'و.س.ع',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'p',
+              'mod': 'i',
+            },
+          ]),
+        },
+      )
+      ..token(
+        'قال',
+        layers: {
+          'camelCandidates': jsonEncode([
+            {
+              'lex': 'قَال',
+              'diac': 'قَالَ',
+              'root': 'ق.و.ل',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'a',
+              'mod': 'i',
+            },
+          ]),
+        },
+      );
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/munqidh/1.8');
+    await tapWord(tester, 'يتسع');
+    const parse = 'verb · imperfective · indicative · 3rd person · active · masculine · singular';
+    expect(find.text(parse), findsOneWidget);
+    expect(find.text('و س ع'), findsOneWidget);
+    expect(find.text('Suggested analyses'), findsNothing);
+    expect(find.text('VERB'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(
+      find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.text('Close'));
+    await tapWord(tester, 'قال');
+    expect(
+      find.text('verb · perfective · 3rd person · active · masculine · singular'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('indicative'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Arabic details use an attested headword over a stored guess', (tester) async {
     final pack = PackBuilder(info('prophecy', 'ar', 'plain'))
       ..passage('1.1')
@@ -173,7 +386,10 @@ void main() {
       )
       ..token('حق', after: '.')
       ..passage('2.1')
-      ..token('النب', after: '.', layers: {'lemma': 'النب'});
+      ..token('النب', after: '.', layers: {'lemma': 'النب'})
+      ..passage('3.1')
+      ..token('النبي', after: ' ')
+      ..token('وبالنبوءة', after: '.');
     await show(tester, await shelfWith([ImportResult(pack)]), desktop);
     await tester.tap(find.text('Title of prophecy'));
     await tester.pumpAndSettle();
@@ -185,8 +401,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Word by word'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('النبوة'));
-    await tester.pumpAndSettle();
+    await tapInterlinear(tester, 'النبوة');
 
     expect(find.text('نُبُوَّة'), findsOneWidget);
     expect(find.text('ن ب أ'), findsOneWidget);
@@ -195,19 +410,19 @@ void main() {
 
     expect(find.text('النُّبُوَّةُ'), findsOneWidget);
     expect(find.text('an-nubuwwatu'), findsOneWidget);
-    final candidates = find.text('CAMeL Morph readings');
-    await tester.ensureVisible(candidates);
-    await tester.tap(candidates);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('ن.ب.و'), findsOneWidget);
-    expect(find.text('النُّبُوَّةِ'), findsNothing);
-    final more = find.text('More readings');
+    expect(find.text('ن ب و'), findsOneWidget);
+    final more = find.byTooltip('Other readings');
     await tester.ensureVisible(more);
     await tester.pumpAndSettle();
     await tester.tap(more);
     await tester.pumpAndSettle();
+    expect(find.textContaining('ن.ب.و'), findsOneWidget);
     expect(find.text('النُّبُوَّةِ'), findsOneWidget);
     expect(find.text('genitive'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byTooltip('Rank readings'));
+    await tester.pumpAndSettle();
     final contextual = find.text('CAMeLBERT-CA suggestion (experimental)');
     await tester.ensureVisible(contextual);
     await tester.pumpAndSettle();
@@ -215,17 +430,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('an-nubuwwati'), findsOneWidget);
     expect(find.text('an-nubuwwatu'), findsNothing);
-    await tester.ensureVisible(candidates);
-    await tester.pumpAndSettle();
-    await tester.tap(candidates);
-    await tester.pumpAndSettle();
-
-    final study = find.text('Word study');
+    final study = find.byTooltip('Word study');
     await tester.ensureVisible(study);
     await tester.tap(study);
     await tester.pumpAndSettle();
-    expect(find.text('1 occurrences in this text'), findsOneWidget);
+    expect(find.text('1 occurrence in this text'), findsOneWidget);
     expect(find.textContaining('النبوة حق'), findsWidgets);
+    for (final (label, count) in [
+      ('Headword concordance · نُبُوَّة', 2),
+      ('Related headwords in Lane · ن ب أ', 3),
+    ]) {
+      final link = find.text(label);
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(find.text('$count of $count occurrences'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('1 occurrence in this text'), findsOneWidget);
+    }
   });
 
   testWidgets('go to a place, and continue there next time', (tester) async {

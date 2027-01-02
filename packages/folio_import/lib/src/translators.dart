@@ -286,6 +286,8 @@ const _byPrefix = {
 
 /// What the catalogues do not say, or not so that a program finds it.
 const _byId = {
+  'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell': 'Edward Byles Cowell',
+  'tlg0016.tlg001.macaulay-eng1': 'George Campbell Macaulay',
   // Bibles
   'asv': 'Philip Schaff and others',
   'bbe': 'Samuel Henry Hooke',
@@ -327,6 +329,17 @@ const _byId = {
   'wycliffe': 'John Wycliffe and others',
   'ylt': 'Robert Young',
   // The Quran
+  'quran-de-rwwad': 'Rowwad Translation Center',
+  'quran-de-aburida': 'Abu Rida',
+  'quran-en-palmer': 'E. H. Palmer',
+  'quran-en-sale': 'George Sale',
+  'quran-en-yusuf-ali': 'Abdullah Yusuf Ali',
+  'quran-ru-sablukov': 'Gordy Semyonovich Sablukov',
+  'quran-ru-krachkovsky': 'Ignaty Yulianovich Krachkovsky',
+  'quran-ur-kanzuliman': 'Ahmed Raza Khan',
+  'quran-ur-mahmudulhasan': 'Mahmud ul Hasan',
+  'quran-nl-keyzer': 'Salomo Keyzer',
+  'quran-fr-hameedullah': 'Muhammad Hamidullah',
   'bubenheim': 'Frank Bubenheim, Nadeem Elyas',
   'pickthall': 'Marmaduke Pickthall',
   'rodwell': 'John Medows Rodwell',

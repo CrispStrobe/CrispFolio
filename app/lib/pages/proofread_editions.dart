@@ -79,6 +79,10 @@ class _ProofScan extends StatelessWidget {
                   ? Image.memory(local!, fit: BoxFit.contain)
                   : proof.localId != null
                   ? _StoredPage(key: ValueKey((proof.localId, n)), proof: proof, label: n)
+                  : (ShelfScope.maybeOf(context)?.offlineOnly ?? false)
+                  ? Center(
+                      child: Text(tr('Offline-only mode is enabled'), textAlign: TextAlign.center),
+                    )
                   : Image.network(
                       proof.image(n).toString(),
                       fit: BoxFit.contain,

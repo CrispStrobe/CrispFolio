@@ -1,0 +1,803 @@
+{
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "sourcePins": {
+    "AlicesAdventuresInWonderland": {
+      "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_en.xml": {
+        "gitBlob": "39bc4c607c1f2d0f42b95441f39595dcd3d851b8",
+        "sha256": "5055d94603c99269b80b043fd84cc34fbf16e77a43a1cf32490e873fdf0799e1",
+        "bytes": 645779
+      },
+      "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_fr.xml": {
+        "gitBlob": "1771c87b1eedf0355cdc4fe9f6eac3e73de86eae",
+        "sha256": "f397fd5160d17da82f7d2aa5f8ad8c0ad8ea7637a975e29b59d5d8d85a007c5f",
+        "bytes": 657506
+      },
+      "AlicesAdventuresInWonderland_EN-FR/AlicesAdventuresInWonderland_sent_align_en-fr.xml": {
+        "gitBlob": "54e998174e4418a6693c8d28bbef3229c04e8744",
+        "sha256": "45d43292d1c0c4f4f721d46afd4c724654bb9f9bca8c47519874df92f4f7e01d",
+        "bytes": 33493
+      }
+    },
+    "DuCoteDeChezSwann": {
+      "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_en.xml": {
+        "gitBlob": "1a52326730fac8779269194ce8b86ff04ba9b555",
+        "sha256": "d2611615daf6f35bb542296ab9260f8d27017597a59f278c23df783bb615440c",
+        "bytes": 761776
+      },
+      "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_fr.xml": {
+        "gitBlob": "3a2f23d925c038ac347212ff13fe8269d481e417",
+        "sha256": "5c9579093e0f2b0d148e828899437973f67526ff0daa9e9731522a8d89282ec2",
+        "bytes": 709878
+      },
+      "DuCoteDeChezSwann_EN-FR/DuCoteDeChezSwann_sent_align_en-fr.xml": {
+        "gitBlob": "8bdbc9adc5005d85e3325a3e3bba4356273b83a6",
+        "sha256": "194e1cfb953ce6c8f106fa4bdb920365f73e3802dc3c8a7047e7383d662d7dad",
+        "bytes": 20285
+      }
+    },
+    "VingtMilleLieuesSousLesMers": {
+      "VingtMilleLieuesSousLesMers_EN-FR/cut_VingtMilleLieuesSousLesMers_en.xml": {
+        "gitBlob": "f8f1202a26144cf2395d9af5ecfe199b263063c0",
+        "sha256": "c1ce6efb5134aefb127981323eca8a52b76aded8bb797305ad9db81710ea8eec",
+        "bytes": 529822
+      },
+      "VingtMilleLieuesSousLesMers_EN-FR/cut_VingtMilleLieuesSousLesMers_fr.xml": {
+        "gitBlob": "99e5e88f3c6b0197b678bbcf7e8275c95ed803d6",
+        "sha256": "fe8dec43cb788168114c597da7d4be42baa46fea90288dc89a802e8374852e6d",
+        "bytes": 547877
+      },
+      "VingtMilleLieuesSousLesMers_EN-FR/VingtMilleLieuesSousLesMers_sent_align_en-fr.xml": {
+        "gitBlob": "139c9fc63e4827b6b5b7bfac0f40b1c731e6978a",
+        "sha256": "072b4aa14e00afd9518175416adf2930d83247d20a7e2531249cc34bcfa7d940",
+        "bytes": 33450
+      }
+    }
+  },
+  "coverage": {
+    "AlicesAdventuresInWonderland": {
+      "groups": 746,
+      "units": [
+        836,
+        941
+      ],
+      "multiGroups": 216,
+      "nullGroups": 5,
+      "nullUnits": [
+        11,
+        1
+      ],
+      "sampledPanels": [
+        10,
+        6
+      ],
+      "sampledUnits": [
+        148,
+        93
+      ]
+    },
+    "DuCoteDeChezSwann": {
+      "groups": 463,
+      "units": [
+        495,
+        492
+      ],
+      "multiGroups": 49,
+      "nullGroups": 5,
+      "nullUnits": [
+        1,
+        8
+      ],
+      "sampledPanels": [
+        3,
+        5
+      ],
+      "sampledUnits": [
+        47,
+        76
+      ]
+    },
+    "VingtMilleLieuesSousLesMers": {
+      "groups": 778,
+      "units": [
+        820,
+        781
+      ],
+      "multiGroups": 42,
+      "nullGroups": 2,
+      "nullUnits": [
+        1,
+        1
+      ],
+      "sampledPanels": [
+        6,
+        5
+      ],
+      "sampledUnits": [
+        84,
+        77
+      ]
+    }
+  },
+  "windowWidth": 16,
+  "samplePeriod": 16,
+  "guardSha256": "bce6a42f229e85224bca827fcaa99cf30a0ad3ccc4f8f83e0f1afb8e902a0391",
+  "rescueSha256": "6faf0290c7d8ae1913b56e113cbec6da543ee079744df4d275a3dcb5d146c3ab",
+  "guardPolicy": [
+    "e5",
+    0.25,
+    0.1,
+    false
+  ],
+  "rescuePolicy": [
+    3,
+    0.7,
+    0.02,
+    0.84,
+    0.025,
+    "both"
+  ],
+  "originalPolicy": [
+    3,
+    0.1,
+    0.84,
+    0.01,
+    0.015
+  ],
+  "encodings": {
+    "e5": {
+      "count": 4351,
+      "skippedOverlength": 0,
+      "maxTokens": 510,
+      "runtime": "1.23.2",
+      "batching": "stable-length-buckets-2048-token-budget-v1",
+      "inputSha256": "387bc70a41de7eae7277ea35b37172938e19f6e20216681ddd7ba5092bf4f5d0",
+      "vectorSha256": "166a6d5e4d14835d9a8775cb7fb43f39b7510c2f0c58313797ad2789f417154d",
+      "seconds": 48.95
+    },
+    "minilm": {
+      "count": 2180,
+      "skippedOverlength": 71,
+      "maxTokens": 862,
+      "runtime": "1.23.2",
+      "batching": "stable-length-buckets-2048-token-budget-v1",
+      "inputSha256": "4f978917c2ed262847765277cee340f9eccbba4c0df6d1ba6b1014bda8f90483",
+      "vectorSha256": "3bc8a262e250773488df8900f08a6f2e9a5aa0ba9d2afeae1e9e859e2f98486e",
+      "seconds": 9.96
+    },
+    "contextViewsShortened": 58,
+    "overlengthE5Unique": 1,
+    "overlengthRule": "zero vectors in both E5 views; retain indices and explicit gold denominator; no truncation"
+  },
+  "report": {
+    "totals": {
+      "fullGold": 2775,
+      "poolGold": 1840,
+      "baseCorrect": 1322,
+      "baseWrong": 116,
+      "baseNaturalNull": 11,
+      "offeredCorrect": 59,
+      "offeredWrong": 0,
+      "offeredNaturalNull": 0,
+      "guardCorrect": 43,
+      "guardWrong": 0,
+      "guardNaturalNull": 0,
+      "rescueCorrect": 0,
+      "rescueWrong": 0,
+      "rescueNaturalNull": 0,
+      "newCorrect": 43,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 16,
+      "safe": true
+    },
+    "perWork": {
+      "AlicesAdventuresInWonderland": {
+        "fullGold": 1380,
+        "poolGold": 831,
+        "baseCorrect": 442,
+        "baseWrong": 75,
+        "baseNaturalNull": 8,
+        "offeredCorrect": 19,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 16,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "DuCoteDeChezSwann": {
+        "fullGold": 595,
+        "poolGold": 423,
+        "baseCorrect": 362,
+        "baseWrong": 17,
+        "baseNaturalNull": 0,
+        "offeredCorrect": 5,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 2,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "VingtMilleLieuesSousLesMers": {
+        "fullGold": 800,
+        "poolGold": 586,
+        "baseCorrect": 518,
+        "baseWrong": 24,
+        "baseNaturalNull": 3,
+        "offeredCorrect": 35,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 25,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      }
+    },
+    "perScenario": {
+      "projected": {
+        "fullGold": 555,
+        "poolGold": 285,
+        "baseCorrect": 213,
+        "baseWrong": 21,
+        "baseNaturalNull": 0,
+        "offeredCorrect": 5,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 3,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "neighbors": {
+        "fullGold": 555,
+        "poolGold": 524,
+        "baseCorrect": 374,
+        "baseWrong": 12,
+        "baseNaturalNull": 2,
+        "offeredCorrect": 19,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 14,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "mixed": {
+        "fullGold": 555,
+        "poolGold": 524,
+        "baseCorrect": 372,
+        "baseWrong": 14,
+        "baseNaturalNull": 2,
+        "offeredCorrect": 20,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 15,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "far": {
+        "fullGold": 555,
+        "poolGold": 0,
+        "baseCorrect": 0,
+        "baseWrong": 56,
+        "baseNaturalNull": 5,
+        "offeredCorrect": 0,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 0,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      },
+      "withheld": {
+        "fullGold": 555,
+        "poolGold": 507,
+        "baseCorrect": 363,
+        "baseWrong": 13,
+        "baseNaturalNull": 2,
+        "offeredCorrect": 15,
+        "offeredWrong": 0,
+        "offeredNaturalNull": 0,
+        "guardCorrect": 11,
+        "guardWrong": 0,
+        "guardNaturalNull": 0,
+        "rescueCorrect": 0,
+        "rescueWrong": 0,
+        "rescueNaturalNull": 0
+      }
+    },
+    "changedEdges": [
+      [
+        "AlicesAdventuresInWonderland",
+        9,
+        0,
+        "mixed",
+        146,
+        "AlicesAdventuresInWonderland",
+        181,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        9,
+        0,
+        "neighbors",
+        146,
+        "AlicesAdventuresInWonderland",
+        181,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        9,
+        0,
+        "withheld",
+        146,
+        "AlicesAdventuresInWonderland",
+        181,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        16,
+        0,
+        "mixed",
+        259,
+        "AlicesAdventuresInWonderland",
+        310,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        16,
+        0,
+        "neighbors",
+        259,
+        "AlicesAdventuresInWonderland",
+        310,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        16,
+        0,
+        "withheld",
+        259,
+        "AlicesAdventuresInWonderland",
+        310,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        32,
+        1,
+        "mixed",
+        519,
+        "AlicesAdventuresInWonderland",
+        433,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        32,
+        1,
+        "neighbors",
+        519,
+        "AlicesAdventuresInWonderland",
+        433,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        32,
+        1,
+        "withheld",
+        519,
+        "AlicesAdventuresInWonderland",
+        433,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        47,
+        0,
+        "mixed",
+        764,
+        "AlicesAdventuresInWonderland",
+        873,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        47,
+        0,
+        "mixed",
+        765,
+        "AlicesAdventuresInWonderland",
+        874,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        47,
+        0,
+        "neighbors",
+        764,
+        "AlicesAdventuresInWonderland",
+        873,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        47,
+        0,
+        "withheld",
+        764,
+        "AlicesAdventuresInWonderland",
+        873,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        48,
+        0,
+        "mixed",
+        782,
+        "AlicesAdventuresInWonderland",
+        890,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        48,
+        0,
+        "neighbors",
+        782,
+        "AlicesAdventuresInWonderland",
+        890,
+        "guard",
+        true
+      ],
+      [
+        "AlicesAdventuresInWonderland",
+        48,
+        0,
+        "withheld",
+        782,
+        "AlicesAdventuresInWonderland",
+        890,
+        "guard",
+        true
+      ],
+      [
+        "DuCoteDeChezSwann",
+        30,
+        1,
+        "mixed",
+        483,
+        "DuCoteDeChezSwann",
+        486,
+        "guard",
+        true
+      ],
+      [
+        "DuCoteDeChezSwann",
+        30,
+        1,
+        "neighbors",
+        483,
+        "DuCoteDeChezSwann",
+        486,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        7,
+        0,
+        "mixed",
+        124,
+        "VingtMilleLieuesSousLesMers",
+        121,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        7,
+        0,
+        "neighbors",
+        124,
+        "VingtMilleLieuesSousLesMers",
+        121,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "mixed",
+        259,
+        "VingtMilleLieuesSousLesMers",
+        249,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "mixed",
+        262,
+        "VingtMilleLieuesSousLesMers",
+        252,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "neighbors",
+        259,
+        "VingtMilleLieuesSousLesMers",
+        249,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "neighbors",
+        262,
+        "VingtMilleLieuesSousLesMers",
+        252,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "projected",
+        258,
+        "VingtMilleLieuesSousLesMers",
+        248,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "projected",
+        259,
+        "VingtMilleLieuesSousLesMers",
+        249,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "projected",
+        262,
+        "VingtMilleLieuesSousLesMers",
+        252,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        0,
+        "withheld",
+        262,
+        "VingtMilleLieuesSousLesMers",
+        252,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "mixed",
+        260,
+        "VingtMilleLieuesSousLesMers",
+        270,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "mixed",
+        268,
+        "VingtMilleLieuesSousLesMers",
+        278,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "neighbors",
+        260,
+        "VingtMilleLieuesSousLesMers",
+        270,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "neighbors",
+        268,
+        "VingtMilleLieuesSousLesMers",
+        278,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "withheld",
+        260,
+        "VingtMilleLieuesSousLesMers",
+        270,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        16,
+        1,
+        "withheld",
+        268,
+        "VingtMilleLieuesSousLesMers",
+        278,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "mixed",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        497,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "mixed",
+        523,
+        "VingtMilleLieuesSousLesMers",
+        502,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "neighbors",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        497,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "neighbors",
+        523,
+        "VingtMilleLieuesSousLesMers",
+        502,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "withheld",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        497,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        0,
+        "withheld",
+        523,
+        "VingtMilleLieuesSousLesMers",
+        502,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        1,
+        "mixed",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        540,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        1,
+        "neighbors",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        540,
+        "guard",
+        true
+      ],
+      [
+        "VingtMilleLieuesSousLesMers",
+        32,
+        1,
+        "withheld",
+        518,
+        "VingtMilleLieuesSousLesMers",
+        540,
+        "guard",
+        true
+      ]
+    ]
+  },
+  "readerPromotion": false
+}

@@ -222,6 +222,54 @@ WORKS = {
     "ibn-al-nafis-tashrih": ("شرح تشريح القانون لابن سينا", "Ibn al-Nafīs", "Šarḥ tašrīḥ al-Qānūn", "science"),
     "kashi-miftah": ("مفتاح الحساب", "Ǧamšīd al-Kāšī", "Miftāḥ al-ḥisāb", "science"),
     "nabulusi-filaha": ("علم الملاحة في علم الفلاحة", "ʿAbd al-Ġanī al-Nābulusī", "ʿAlam al-malāḥa fī ʿilm al-filāḥa", "science"),
+    # Falsafa, kalām, comparative theology, uṣūl & Qur'anic sciences (added 2026-12-29)
+    "ibn-sina-najat": ("ابن سينا – النجاة", "Ibn Sīnā", "Kitāb al-naǧāt", "thought"),
+    "ghazali-iqtisad": ("الاقتصاد في الاعتقاد", "Abū Ḥāmid al-Ġazālī", "al-Iqtiṣād fī l-iʿtiqād", "thought"),
+    "ibn-hazm-fasl": ("الفصل في الملل والأهواء والنحل", "Ibn Ḥazm", "al-Faṣl fī l-milal wa-l-ahwāʾ wa-l-niḥal", "thought"),
+    "baqillani-intisar": ("الانتصار للقرآن", "al-Bāqillānī", "al-Intiṣār li-l-Qurʾān", "thought"),
+    "ibn-khuzayma-tawhid": ("كتاب التوحيد وإثبات صفات الرب عز وجل", "Ibn Ḫuzayma", "Kitāb al-tawḥīd wa-iṯbāt ṣifāt al-rabb", "thought"),
+    "darimi-naqd": ("نقض عثمان بن سعيد على المريسي الجهمي العنيد فيما افترى على الله في التوحيد", "ʿUṯmān ibn Saʿīd al-Dārimī", "al-Naqḍ ʿalā Bišr al-Marīsī", "thought"),
+    "ibn-manda-iman": ("كتاب الإيمان لابن منده", "Ibn Manda", "Kitāb al-īmān", "thought"),
+    "lalakai-itiqad": ("كتاب اعتقاد أهل السنة", "Abū l-Qāsim al-Lālakāʾī", "Šarḥ uṣūl iʿtiqād ahl al-sunna", "thought"),
+    "harawi-arbain-tawhid": ("كتاب الأربعين في دلائل التوحيد", "ʿAbd Allāh al-Anṣārī al-Harawī", "Kitāb al-arbaʿīn fī dalāʾil al-tawḥīd", "thought"),
+    "ibn-taymiyya-dar-taarud": ("درء تعارض العقل والنقل", "Ibn Taymiyya", "Darʾ taʿāruḍ al-ʿaql wa-l-naql", "thought"),
+    "ibn-taymiyya-jawab": ("الجواب الصحيح لمن بدل دين المسيح", "Ibn Taymiyya", "al-Ǧawāb al-ṣaḥīḥ li-man baddala dīn al-Masīḥ", "thought"),
+    "ibn-taymiyya-talbis": ("بيان تلبيس الجهمية في تأسيس بدعهم الكلامية", "Ibn Taymiyya", "Bayān talbīs al-Ǧahmiyya", "thought"),
+    "ibn-taymiyya-safadiyya": ("الصفدية", "Ibn Taymiyya", "al-Ṣafadiyya", "thought"),
+    "ibn-abi-al-izz-tahawiyya": ("شرح العقيدة الطحاوية", "Ibn Abī l-ʿIzz al-Ḥanafī", "Šarḥ al-ʿAqīda al-Ṭaḥāwiyya", "thought"),
+    "ibn-al-qayyim-madarij": ("مدارج السالكين", "Ibn Qayyim al-Ǧawziyya", "Madāriǧ al-sālikīn", "thought"),
+    "ibn-al-qayyim-shifa": ("شفاء العليل", "Ibn Qayyim al-Ǧawziyya", "Šifāʾ al-ʿalīl fī masāʾil al-qaḍāʾ wa-l-qadar wa-l-ḥikma wa-l-taʿlīl", "thought"),
+    "ibn-al-qayyim-tariq": ("طريق الهجرتين وباب السعادتين", "Ibn Qayyim al-Ǧawziyya", "Ṭarīq al-hiǧratayn wa-bāb al-saʿādatayn", "thought"),
+    "ibn-rajab-tawhid": ("كتاب التوحيد لابن رجب الحنبلي", "Ibn Raǧab al-Ḥanbalī", "Kitāb al-tawḥīd", "thought"),
+    "maqrizi-tajrid": ("تجريد التوحيد المفيد", "Taqī al-Dīn al-Maqrīzī", "Taǧrīd al-tawḥīd al-mufīd", "thought"),
+    "ibn-al-wazir-ithar": ("إيثار الحق على الخلق", "Ibn al-Wazīr al-Yamānī", "Īṯār al-ḥaqq ʿalā l-ḫalq", "thought"),
+    "suyuti-tanbia": ("تنبئة الغبي بتبرئة ابن عربي للإمام الحافظ جلال الدين السيوط", "Ǧalāl al-Dīn al-Suyūṭī", "Tanbiʾat al-ġabī bi-tabriʾat Ibn ʿArabī", "thought"),
+    "shawkani-irshad-thiqat": ("إرشاد الثقات إلى اتفاق الشرائع على التوحيد والمعاد والنبوات", "Muḥammad al-Šawkānī", "Iršād al-ṯiqāt ilā ittifāq al-šarāʾiʿ", "thought"),
+    "ibn-al-qayyim-ilam": ("إعلام الموقعين", "Ibn Qayyim al-Ǧawziyya", "Iʿlām al-muwaqqiʿīn ʿan rabb al-ʿālamīn", "law"),
+    "shawkani-irshad-fuhul": ("إرشاد الفحول - *", "Muḥammad al-Šawkānī", "Iršād al-fuḥūl ilā taḥqīq al-ḥaqq min ʿilm al-uṣūl", "law"),
+    "ibn-al-jazari-nashr": ("النشر في القراءات العشر", "Šams al-Dīn Ibn al-Ǧazarī", "al-Našr fī l-qirāʾāt al-ʿašr", "language"),
+    "yaqubi-tarikh": ("تاريخ اليعقوبي", "Aḥmad ibn Abī Yaʿqūb al-Yaʿqūbī", "Tārīḫ al-Yaʿqūbī", "history"),
+    "ghazali-wasit": ("الوسيط في المذهب", "Abū Ḥāmid al-Ġazālī", "al-Wasīṭ fī l-maḏhab", "law"),
+    "ibn-abd-al-barr-tamhid": ("التمهيد لما في الموطأ من المعاني والأسانيد", "Ibn ʿAbd al-Barr", "al-Tamhīd li-mā fī l-Muwaṭṭaʾ min al-maʿānī wa-l-asānīd (Vols. 1–8)", "hadith"),
+    "humaydi-jam": ("الجمع بين الصحيحين للحميدي", "Muḥammad ibn Futūḥ al-Ḥumaydī", "al-Ǧamʿ bayna l-Ṣaḥīḥayn", "hadith"),
+    "sanani-musannaf": ("مصنف الصنعاني", "ʿAbd al-Razzāq al-Ṣanʿānī", "al-Muṣannaf", "hadith"),
+    "ibn-taymiyya-sharh-umda": ("شرح العمدة في الفقه", "Taqī al-Dīn Ibn Taymiyya", "Šarḥ al-ʿUmda fī l-fiqh", "law"),
+    "khattabi-maalim": ("معالم السنن", "Abū Sulaymān al-Ḫaṭṭābī", "Maʿālim al-Sunan", "hadith"),
+    "ibn-al-qayyim-badai": ("بدائع الفوائد", "Ibn Qayyim al-Ǧawziyya", "Badāʾiʿ al-fawāʾid", "thought"),
+    "ibn-al-qayyim-sawaiq": ("الصواعق المرسلة", "Ibn Qayyim al-Ǧawziyya", "al-Ṣawāʿiq al-mursala ʿalā l-Ǧahmiyya wa-l-Muʿaṭṭila", "thought"),
+    "haythami-majma": ("مجمع الزوائد", "Nūr al-Dīn al-Hayṯamī", "Maǧmaʿ al-zawāʾid wa-manbaʿ al-fawāʾid", "hadith"),
+    "ibn-taymiyya-rasail-masail": ("مجموعة الرسائل والمسائل", "Taqī al-Dīn Ibn Taymiyya", "Maǧmūʿat al-rasāʾil wa-l-masāʾil", "thought"),
+    "ibn-taymiyya-iqamat-dalil": ("إقامة الدليل على إبطال التحليل", "Taqī al-Dīn Ibn Taymiyya", "Iqāmat al-dalīl ʿalā ibṭāl al-taḥlīl", "law"),
+    "ibn-kathir-qisas": ("قصص الأنبياء لابن كثير", "Ibn Kaṯīr", "Qiṣaṣ al-anbiyāʾ", "history"),
+    "ishaq-ibn-rahawayh-musnad": ("مسند إسحاق بن راهويه", "Isḥāq ibn Rāhawayh", "al-Musnad", "hadith"),
+    "ibn-al-qayyim-hashiya": ("حاشية ابن القيم", "Ibn Qayyim al-Ǧawziyya", "Ḥāšiyat Ibn al-Qayyim ʿalā Sunan Abī Dāwūd", "hadith"),
+    "zabidi-tajrid": ("التجريد الصريح لأحاديث الجامع الصحيح", "Zayn al-Dīn al-Zabīdī", "al-Taǧrīd al-ṣarīḥ li-aḥādīṯ al-Ǧāmiʿ al-ṣaḥīḥ", "hadith"),
+    "shafii-umm": ("كتاب الأم", "Muḥammad ibn Idrīs al-Šāfiʿī", "Kitāb al-Umm", "law"),
+    "dhahabi-siyar": ("سير أعلام النبلاء", "Šams al-Dīn al-Ḏahabī", "Siyar aʿlām al-nubalāʾ", "history"),
+    "ibn-taymiyya-fatawa-kubra": ("الفتاوى الكبرى", "Taqī al-Dīn Ibn Taymiyya", "al-Fatāwā l-kubrā", "law"),
+    "ibn-hajar-hady-al-sari": ("مقدمة فتح الباري", "Ibn Ḥaǧar al-ʿAsqalānī", "Hady al-sārī (Muqaddimat Fatḥ al-Bārī)", "hadith"),
+    "ibn-hajar-taqrib-tahdhib": ("تقريب التهذيب", "Ibn Ḥaǧar al-ʿAsqalānī", "Taqrīb al-Tahḏīb", "hadith"),
+    "siddiq-hasan-khan-rawda": ("الروضة الندية شرح الدرر البهية", "Ṣiddīq Ḥasan Ḫān", "al-Rawḍa al-nadiyya šarḥ al-Durar al-bahiyya", "law"),
 }
 # Ibn Kathīr's history has a page for each section, and each volume once more on a single page. The years are those of the Hijra.
 BIDAYA = "البداية والنهاية"
@@ -229,7 +277,8 @@ YEARS = ["creation to Moses", "prophets and Arabs before Islam", "to the year 2"
          "126–248", "249–405", "406–588", "589–697", "698–767"]
 ORDINALS = {"sarakhsi-mabsut", "izz-al-din-qawaid", "jassas-fusul", "shatibi-muwafaqat", "shatibi-itisam", "ibn-taymiyya-minhaj",
             "ibn-taymiyya-nubuwwat", "idrisi-nuzha", "dhahabi-tadhkira", "sibawayh-kitab", "ghazali-mustasfa", "ibn-al-nafis-tashrih",
-            "kashi-miftah"}
+            "kashi-miftah", "ibn-hazm-fasl", "ibn-taymiyya-safadiyya", "shawkani-irshad-fuhul",
+            "ghazali-wasit", "khattabi-maalim", "ibn-taymiyya-iqamat-dalil"}
 # The first two chapters of the Muqaddima have a page for each section, the others one for each chapter.
 MUQADDIMA = ("القسم الأول من المقدمة", "القسم الثاني من المقدمة", "الكتاب الأول", "الباب الأول من", "القسم الأول من تفصيل", "المقدمة ",
              "الفصل ", " - الجزء ")
@@ -238,6 +287,11 @@ LEFT = {
     "halabi-sira": r"(?!الجزء \S+$|مقدمة$)", "ibn-khaldun-muqaddima": "الباب الثالث من الكتاب الأول| - الجزء (الأول|الثاني)$|$", "ibn-rushd-bidaya": "$",
     "razi-mukhtar": "فهرس", "fayyumi-misbah": "فهرس", "dhahabi-tadhkira": "مقدمة", "ibn-al-qayyim-zad": "فهرس",
     "ibn-fadlan-rihla": ".",  # The page of the book has the whole text, the others a part of it.
+    "ibn-taymiyya-jawab": r"(?!الجزء \S+$)",  # Keep the 6-volume الجزء edition; exclude duplicate المجلد copy and indices.
+    "ibn-al-qayyim-ilam": "فهرس",
+    "haythami-majma": "فهرس",
+    "shafii-umm": "صفحات كبيرة$",
+    "siddiq-hasan-khan-rawda": ".*صفحة واحدة$",
 }
 
 # Vowel points throughout: more than eight for ten letters.
@@ -318,8 +372,8 @@ def main(folder: str) -> None:
                     half = re.search(r"\d*$", name)[0]
                     n = number(name.removesuffix(half).replace(" و ال", " وال"))
                     first = "مقدمة" in name and n is None
-                    last = "خاتمة" in name or "شيوخ" in name
-                    key.append((0 if first else 2 if last else 1, n or 0, int(half or 0)))
+                    last = "خاتمة" in name or "شيوخ" in name or "ملحق" in name
+                    key.append((0 if first else 2 if last else 1, n or 0, int(half or 0), 1 if "تتمة" in name else 0))
                 return key
             pages.sort(key=place)
         digest = hashlib.sha256()

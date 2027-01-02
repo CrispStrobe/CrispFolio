@@ -58,6 +58,28 @@ void main() {
       );
     }
   });
+  test('a structural heading keeps its ID without inserting editorial notes', () {
+    final raw = tei('en', 'translation', 'Article <hi>II</hi><note>editorial</note>', '');
+    final result = importVeteraCommentary(raw, info('en'));
+    final pack = Pack.open(result.pack.build());
+    expect(result.warnings, {'Heading-only structural section section-20': 1});
+    expect(pack.passageCount, 2);
+    expect(pack.refs[0], 'section-20');
+    expect(pack.passageText(0), 'Article II');
+    expect(pack.passageText(1), 'A B');
+    final anchor = pack.annotationsOf(0).single;
+    expect(anchor.type, 'head');
+    expect(anchor.start, 0);
+    expect(anchor.end, pack.end(0));
+    expect(pack.annotationsOf(1), isEmpty);
+    for (final bad in [
+      raw.replaceFirst('<note>editorial note</note>', ''),
+      raw.replaceFirst('Article <hi>II</hi>', ''),
+      raw.replaceFirst('<list><item>A</item><item>B</item></list>', '<note>leaf</note>'),
+    ]) {
+      expect(() => importVeteraCommentary(bad, info('en')), throwsFormatException);
+    }
+  });
   test('reject malformed reference, duplicate and foreign language', () {
     final raw = tei('grc', 'edition', 'Λόγος', 'λόγος');
     expect(() => importVeteraCommentary(raw, info('en')), throwsFormatException);

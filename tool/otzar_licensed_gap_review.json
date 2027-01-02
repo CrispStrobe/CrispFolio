@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "source_inventory": "Official Sefaria exact version metadata for remaining Otzar title gaps",
+  "checked_titles": 326,
+  "checked_editions": 630,
+  "decisions": {
+    "grant candidate; verify identity, content and scope": 350,
+    "unreleased or uncleared grant": 244,
+    "OCR or machine-generated description": 10,
+    "ambiguous or missing exact live version": 26
+  },
+  "candidate_grants": {
+    "CC0": 185,
+    "Public Domain": 104,
+    "CC-BY-NC": 16,
+    "CC-BY": 35,
+    "CC-BY-SA": 10
+  },
+  "mechon_mamre_hold": {
+    "rights_evidence": "https://mechon-mamre.org/copy.htm",
+    "reason": "Source reserves redistribution rights, so Sefaria PD labels do not establish an independent grant. No matching registered HF provenance or exact active source path identified in refreshed inventory; do not import these witnesses.",
+    "editions": [
+      {
+        "title": "Tosefta Arakhin",
+        "version": "Tosefta Arakhin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Arakhin/Hebrew/Tosefta%20Arakhin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f55.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Avodah Zarah",
+        "version": "Tosefta Avodah Zarah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Avodah%20Zarah/Hebrew/Tosefta%20Avodah%20Zarah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f48.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Bava Batra",
+        "version": "Tosefta Bava Batra - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Bava%20Batra/Hebrew/Tosefta%20Bava%20Batra%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f43.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Bava Kamma",
+        "version": "Tosefta Bava Kamma - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Bava%20Kamma/Hebrew/Tosefta%20Bava%20Kamma%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f41.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Bava Metzia",
+        "version": "Tosefta Bava Metziah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Bava%20Metzia/Hebrew/Tosefta%20Bava%20Metziah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f42.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Beitzah",
+        "version": "Tosefta - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Beitzah/Hebrew/Tosefta%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f27.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Bekhorot",
+        "version": "Tosefta Bekhorot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Bekhorot/Hebrew/Tosefta%20Bekhorot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f54.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Berakhot",
+        "version": "Tosefta B'rachot",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Berakhot/Hebrew/Tosefta%20B%27rachot.json",
+        "upstream": "http://mechon-mamre.org/b/f/f11.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Bikkurim",
+        "version": "Tosefta Bikkurim",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Bikkurim/Hebrew/Tosefta%20Bikkurim.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f1b.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Chagigah",
+        "version": "Tosefta Chagigah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Chagigah/Hebrew/Tosefta%20Chagigah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f2c.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Challah",
+        "version": "Tosefta Challah",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Challah/Hebrew/Tosefta%20Challah.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f19.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Chullin",
+        "version": "Tosefta Chullin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Chullin/Hebrew/Tosefta%20Chullin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f53.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Demai",
+        "version": "Tosefta Dem'ai",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Demai/Hebrew/Tosefta%20Dem%27ai.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f13.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Eduyot",
+        "version": "Tosefta Eduyot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Eduyot/Hebrew/Tosefta%20Eduyot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f47.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Eruvin",
+        "version": "Tosefta Eruvin",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Eruvin/Hebrew/Tosefta%20Eruvin.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f22.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Gittin",
+        "version": "Tosefta Gittin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Gittin/Hebrew/Tosefta%20Gittin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f36.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Horayot",
+        "version": "Tosefta Horayot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Horayot/Hebrew/Tosefta%20Horayot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f49.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Kelim Batra",
+        "version": "Tosefta Keilim Batra - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Batra/Hebrew/Tosefta%20Keilim%20Batra%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f61.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Kelim Kamma",
+        "version": "Tosefta Keilim Kamma - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Kamma/Hebrew/Tosefta%20Keilim%20Kamma%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f61.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Kelim Metzia",
+        "version": "Tosefta Keilim Metsia - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Kelim%20Metzia/Hebrew/Tosefta%20Keilim%20Metsia%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f61.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Keritot",
+        "version": "Tosefta Keritot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Keritot/Hebrew/Tosefta%20Keritot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f57.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Ketubot",
+        "version": "Tosefta Ketuvot -- Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Ketubot/Hebrew/Tosefta%20Ketuvot%20--%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f32.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Kiddushin",
+        "version": "Tosefta Kidushin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Kiddushin/Hebrew/Tosefta%20Kidushin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f37.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Kilayim",
+        "version": "Tosefta Kilayim",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Kilayim/Hebrew/Tosefta%20Kilayim.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f14.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Maaser Sheni",
+        "version": "Tosefta Maaser Sheini",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Maaser%20Sheni/Hebrew/Tosefta%20Maaser%20Sheini.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f18.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Maasrot",
+        "version": "Tosefta Maasrot",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Maasrot/Hebrew/Tosefta%20Maasrot.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f17.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Makhshirin",
+        "version": "Tosefta Makhshirin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Makhshirin/Hebrew/Tosefta%20Makhshirin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f68.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Makkot",
+        "version": "Tosefta Makkot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Makkot/Hebrew/Tosefta%20Makkot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f45.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Megillah",
+        "version": "Tosefta Megillah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Megillah/Hebrew/Tosefta%20Megillah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f0.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Meilah",
+        "version": "Tosefta Meilah",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Meilah/Hebrew/Tosefta%20Meilah.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f58.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Menachot",
+        "version": "Tosefta Menahot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Menachot/Hebrew/Tosefta%20Menahot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f52.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Mikvaot",
+        "version": "Tosefta Mikvaot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Mikvaot/Hebrew/Tosefta%20Mikvaot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f66.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Moed Katan",
+        "version": "Tosefta Moed Katan - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Moed%20Katan/Hebrew/Tosefta%20Moed%20Katan%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f2b.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Nazir",
+        "version": "Tosefta Nazir - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Nazir/Hebrew/Tosefta%20Nazir%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f34.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Nedarim",
+        "version": "Tosefta Nedarim - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Nedarim/Hebrew/Tosefta%20Nedarim%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f33.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Negaim",
+        "version": "Tosefta Negaim - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Negaim/Hebrew/Tosefta%20Negaim%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f63.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Niddah",
+        "version": "Tosefta Niddah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Niddah/Hebrew/Tosefta%20Niddah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f67.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Oholot",
+        "version": "Tosefta Ohalot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Oholot/Hebrew/Tosefta%20Ohalot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f62.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Oktsin",
+        "version": "Tosefta Uktsin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Oktsin/Hebrew/Tosefta%20Uktsin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f6c.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Orlah",
+        "version": "Tosefta Orlah",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Orlah/Hebrew/Tosefta%20Orlah.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f1a.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Parah",
+        "version": "Tosefta Parah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Parah/Hebrew/Tosefta%20Parah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f64.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Peah",
+        "version": "Tosefta Pei'ah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Peah/Hebrew/Tosefta%20Pei%27ah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f12.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Pesachim",
+        "version": "Tosefta Pesachim",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Pesachim/Hebrew/Tosefta%20Pesachim.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f23.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Rosh Hashanah",
+        "version": "Tosefta Rosh Hashanah  -- Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Rosh%20Hashanah/Hebrew/Tosefta%20Rosh%20Hashanah%20%20--%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f28.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Sanhedrin",
+        "version": "Tosefta Sanhedrin - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Sanhedrin/Hebrew/Tosefta%20Sanhedrin%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f44.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Shabbat",
+        "version": "Tosefta Shabbat",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Shabbat/Hebrew/Tosefta%20Shabbat.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f21.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Shekalim",
+        "version": "Tosefta Shekalim",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Shekalim/Hebrew/Tosefta%20Shekalim.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f24.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Sheviit",
+        "version": "Tosefta Shvi'it",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Sheviit/Hebrew/Tosefta%20Shvi%27it.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f15.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Shevuot",
+        "version": "Tosefta Shevuot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nezikin/Tosefta%20Shevuot/Hebrew/Tosefta%20Shevuot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f46.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Sotah",
+        "version": "Tosefta Sota - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Sotah/Hebrew/Tosefta%20Sota%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f35.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Sukkah",
+        "version": "Tosefta Sukkah",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Sukkah/Hebrew/Tosefta%20Sukkah.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f26.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Ta'anit",
+        "version": "Tosefta Ta'anit -- Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Ta%27anit/Hebrew/Tosefta%20Ta%27anit%20--%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f29.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Tahorot",
+        "version": "Tosefta Tahorot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Tahorot/Hebrew/Tosefta%20Tahorot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f65.htm",
+        "stated_grant": "unknown"
+      },
+      {
+        "title": "Tosefta Tahorot",
+        "version": "Tosefta Tohorot - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Tahorot/Hebrew/Tosefta%20Tohorot%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f65.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Temurah",
+        "version": "Tosefta Temurah - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Temurah/Hebrew/Tosefta%20Temurah%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f56.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Terumot",
+        "version": "Tosefta Terumot",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Zeraim/Tosefta%20Terumot/Hebrew/Tosefta%20Terumot.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f16.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Tevul Yom",
+        "version": "Tosefta Tevul Yom - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Tevul%20Yom/Hebrew/Tosefta%20Tevul%20Yom%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f6a.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Yadayim",
+        "version": "Tosefta Yadayim -  Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Yadayim/Hebrew/Tosefta%20Yadayim%20-%20%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f6b.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Yevamot",
+        "version": "Tosefta Yevamot -- Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Nashim/Tosefta%20Yevamot/Hebrew/Tosefta%20Yevamot%20--%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f31.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Yoma",
+        "version": "Tosefta Yoma",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Moed/Tosefta%20Yoma/Hebrew/Tosefta%20Yoma.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f25.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Zavim",
+        "version": "Tosefta Zavim - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Tahorot/Tosefta%20Zavim/Hebrew/Tosefta%20Zavim%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f69.htm",
+        "stated_grant": "Public Domain"
+      },
+      {
+        "title": "Tosefta Zevachim",
+        "version": "Tosefta Zevachim - Machon Mamre",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Vilna%20Edition/Seder%20Kodashim/Tosefta%20Zevachim/Hebrew/Tosefta%20Zevachim%20-%20Machon%20Mamre.json",
+        "upstream": "http://www.mechon-mamre.org/b/f/f51.htm",
+        "stated_grant": "Public Domain"
+      }
+    ]
+  }
+}

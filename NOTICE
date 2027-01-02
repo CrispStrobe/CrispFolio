@@ -1,3 +1,54 @@
+CrispFolio
+Copyright (c) 2026 CrispFolio contributors
+
+The first-party software and associated documentation are distributed
+under the GNU Affero General Public License version 3 with the additional
+Section 7 permission for app marketplaces in LICENSE. This covers the app,
+CLI, packages, server, native code, tools and Arabic dictionary integration.
+Source and build instructions: https://github.com/CrispStrobe/CrispFolio
+For a release, use its exact commit or the matching source archive at
+https://github.com/CrispStrobe/CrispFolio/releases.
+
+Prior distributions retain their original terms. The following notice is
+retained for portions originally distributed under MIT.
+
+MIT License
+
+Copyright (c) 2026 CrispFolio contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party software, fonts, datasets, models and editions retain their
+own terms. The marketplace permission applies only to covered software.
+
+packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart contains a
+selection of inflected forms generated and grouped by CrispFolio using
+CrispEmbed and tool/generate_arabic_paradigms.py. The source data is
+Camel Morph MSA v1.0 © 2024 New York University Abu Dhabi, CC BY 4.0.
+https://github.com/CAMeL-Lab/camel_morph#data-license
+https://creativecommons.org/licenses/by/4.0/
+CrispEmbed source revision and SHA-256
+https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272
+fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909
+Generated selection SHA-256
+40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd
+
 packages/folio_core/lib/src/unicode_data.g.dart is derived from the Unicode
 Character Database, © Unicode, Inc., under the Unicode License v3
 (https://www.unicode.org/license.txt).
@@ -76,9 +127,33 @@ Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Copt
 Noto Sans Thai, Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
+Edition Titles and Edition Kana Hangul are renamed subsets of Noto Sans SC and KR from google/fonts,
+copyright 2014-2021 Adobe, licensed under the SIL Open Font License 1.1.
+See app/assets/fonts/OFL-editiontitles.txt and tool/subset_edition_titles.py.
+
 packages/folio_tools/lib/src/font_rules and arabic_typing come from crisp-diacritics (MIT), by the
 owner of this project. The rules for Hebrew themselves are downloaded, as models are; their file is
 under the SIL Open Font License 1.1. The list of words of arabic_typing, packages/folio_tools/lib/arabic_words.xz, holds words and how
 frequent they are, counted from Wikipedia in Arabic and Moroccan Arabic (CC BY-SA 4.0), from
 "arabic_tweets_dialects" by amgadhasan (MIT) and from the Arabic Dialects Dataset by Mahmoud
 El-Haj, Paul Rayson and Mariam Aboelezz (CC BY 4.0).
+
+Latin stem and inflection data in packages/folio_core/lib/src/latin_verbs.g.dart
+Extracted from DICTLINE.GEN and INFLECTS.LAT at
+https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4
+
+WORDS, a Latin dictionary, by Colonel William Whitaker (USAF, Retired)
+
+Copyright William A. Whitaker (1936-2010)
+
+This is a free program, which means it is proper to copy it and pass
+it on to your friends. Consider it a developmental item for which
+there is no charge. However, just for form, it is Copyrighted
+(c). Permission is hereby freely given for any and all use of program
+and data. You can sell it as your own, but at least tell me.
+
+This version is distributed without obligation, but the developer
+would appreciate comments and suggestions.
+
+All parts of the WORDS system, source code and data files, are made freely
+available to anyone who wishes to use them, for whatever purpose.

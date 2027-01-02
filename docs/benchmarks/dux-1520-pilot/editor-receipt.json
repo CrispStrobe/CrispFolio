@@ -1,0 +1,23 @@
+{
+  "cli": {
+    "reviewPassages": 642,
+    "continuousBlocks": 31,
+    "pageMarkers": 12,
+    "uncertainEntries": 144,
+    "apparatusPassages": 84
+  },
+  "deployedPages": {
+    "url": "https://crispstrobe.github.io/CrispFolio/",
+    "localImportedEdition": "own-maimonides-dux-1520-pilot-review",
+    "sourceRef": "33.1",
+    "edit": {
+      "before": "tū",
+      "after": "tum"
+    },
+    "advancedTo": "33.2",
+    "savedAfterReload": true,
+    "freshBrowserProfile": true
+  },
+  "expansionPhaseApproxSeconds": 703.35,
+  "hfAuditRevision": "a87fa78a97d1f1028b15cef70af1bec10000cff7"
+}

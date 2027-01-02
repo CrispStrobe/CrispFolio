@@ -1,0 +1,104 @@
+{
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "doi": "10.5281/zenodo.21065898",
+  "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "witnessSha256": {
+    "ar": "d27d8ddc9d601e43a0ecb6bc3efd3c41861d47fc381a22459c56fd25fcb0316a",
+    "la": "e05a8709f3cbbfe7b6616984536b8c9ad11edb4ecfef267b9893605f04142698"
+  },
+  "manifestSha256": "5f8c8a8e96ca6866bc5811ee95f6dd26ec035736e9e15bc7abd5ab927cdc6b3a",
+  "chaptersSha256": "3bd727a9fb9bb812bb65f77cb69a779ba4e84824064b607207d724680b0380ce",
+  "editions": {
+    "ar": "Badawi 1955, pp. 3\u201333",
+    "la": "Pattin 1966, pp. 134\u2013203; Gerard of Cremona"
+  },
+  "referenceType": "Editorial chapter membership proxy, not word or omission gold",
+  "chapterCounts": {
+    "ar": 31,
+    "la": 32
+  },
+  "naturalSplit": {
+    "source": "4",
+    "targets": [
+      "4",
+      "4b"
+    ]
+  },
+  "goldEdges": 32,
+  "uniqueLocalWindows": 436,
+  "windowWidthWords": 32,
+  "words": {
+    "ar": 5729,
+    "la": 7200
+  },
+  "windowCounts": {
+    "ar": [
+      12,
+      4,
+      6,
+      13,
+      8,
+      7,
+      7,
+      10,
+      6,
+      3,
+      5,
+      3,
+      7,
+      3,
+      9,
+      4,
+      5,
+      6,
+      9,
+      4,
+      4,
+      5,
+      7,
+      4,
+      6,
+      2,
+      5,
+      2,
+      12,
+      6,
+      10
+    ],
+    "la": [
+      15,
+      5,
+      8,
+      9,
+      7,
+      10,
+      9,
+      9,
+      13,
+      8,
+      3,
+      6,
+      4,
+      8,
+      5,
+      10,
+      5,
+      6,
+      8,
+      12,
+      5,
+      5,
+      7,
+      9,
+      5,
+      7,
+      2,
+      6,
+      3,
+      16,
+      7,
+      10
+    ]
+  }
+}

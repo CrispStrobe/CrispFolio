@@ -1,0 +1,1699 @@
+{
+  "revision": "4cb0097dfa1217623223382eb8de8bc716c507b7",
+  "modelRevision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "modelPins": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "frozenSha256": "e3da632909f0cff3175d3657ffecb6c1b15ee5104e82f562cf8837f8b92db482",
+  "policy": [
+    4,
+    0.15,
+    0.84,
+    0.02,
+    0.015
+  ],
+  "encoding": {
+    "count": 1043,
+    "maxTokens": 135,
+    "runtime": "1.23.2",
+    "inputSha256": "8944644ec5a7e0108c4a089b24da01e72cb7d114ac339c06a9adf7d19ae1a3e9",
+    "vectorSha256": "a61977b5f2da14fb63c95fdfa5ed8f58f95e29efe01f2283d8cebc78d8cfe7c7"
+  },
+  "report": {
+    "totals": {
+      "gold": 4468,
+      "baselineCorrect": 4046,
+      "baselineWrong": 16,
+      "newCorrect": 194,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 22,
+      "safe": true
+    },
+    "perScenario": {
+      "sparse_omissions": {
+        "gold": 1380,
+        "baselineCorrect": 1250,
+        "baselineWrong": 0,
+        "newCorrect": 66,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0
+      },
+      "missing_band": {
+        "gold": 1480,
+        "baselineCorrect": 1344,
+        "baselineWrong": 0,
+        "newCorrect": 72,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0
+      },
+      "adjacent_swaps": {
+        "gold": 1608,
+        "baselineCorrect": 1452,
+        "baselineWrong": 0,
+        "newCorrect": 56,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0
+      },
+      "same_work_absent": {
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 16,
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0
+      }
+    },
+    "cases": [
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 79,
+        "baselineCorrect": 68,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 79,
+        "baselineCorrect": 68,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 85,
+        "baselineCorrect": 76,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 85,
+        "baselineCorrect": 76,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 92,
+        "baselineCorrect": 81,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 92,
+        "baselineCorrect": 81,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 8,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 6,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 79,
+        "baselineCorrect": 68,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 79,
+        "baselineCorrect": 68,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 85,
+        "baselineCorrect": 76,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 85,
+        "baselineCorrect": 76,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            4,
+            "LaDerniereClasse_TheLastLesson",
+            4
+          ],
+          [
+            48,
+            "LaDerniereClasse_TheLastLesson",
+            48
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            83,
+            "LaDerniereClasse_TheLastLesson",
+            83
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 92,
+        "baselineCorrect": 81,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 92,
+        "baselineCorrect": 81,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            2,
+            "LaDerniereClasse_TheLastLesson",
+            2
+          ],
+          [
+            30,
+            "LaDerniereClasse_TheLastLesson",
+            30
+          ],
+          [
+            32,
+            "LaDerniereClasse_TheLastLesson",
+            32
+          ],
+          [
+            63,
+            "LaDerniereClasse_TheLastLesson",
+            63
+          ],
+          [
+            90,
+            "LaDerniereClasse_TheLastLesson",
+            90
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaDerniereClasse_TheLastLesson",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 175,
+        "baselineCorrect": 157,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 175,
+        "baselineCorrect": 157,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 187,
+        "baselineCorrect": 165,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            157,
+            "LAuberge_TheInn",
+            157
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 187,
+        "baselineCorrect": 165,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            157,
+            "LAuberge_TheInn",
+            157
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 204,
+        "baselineCorrect": 180,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 204,
+        "baselineCorrect": 180,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 175,
+        "baselineCorrect": 156,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 175,
+        "baselineCorrect": 156,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 187,
+        "baselineCorrect": 165,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            157,
+            "LAuberge_TheInn",
+            157
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 187,
+        "baselineCorrect": 165,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            103,
+            "LAuberge_TheInn",
+            103
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            125,
+            "LAuberge_TheInn",
+            125
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            147,
+            "LAuberge_TheInn",
+            147
+          ],
+          [
+            157,
+            "LAuberge_TheInn",
+            157
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 204,
+        "baselineCorrect": 180,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 204,
+        "baselineCorrect": 180,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            78,
+            "LAuberge_TheInn",
+            78
+          ],
+          [
+            117,
+            "LAuberge_TheInn",
+            117
+          ],
+          [
+            119,
+            "LAuberge_TheInn",
+            119
+          ],
+          [
+            129,
+            "LAuberge_TheInn",
+            129
+          ],
+          [
+            132,
+            "LAuberge_TheInn",
+            132
+          ],
+          [
+            143,
+            "LAuberge_TheInn",
+            143
+          ],
+          [
+            166,
+            "LAuberge_TheInn",
+            166
+          ],
+          [
+            178,
+            "LAuberge_TheInn",
+            178
+          ],
+          [
+            189,
+            "LAuberge_TheInn",
+            189
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LAuberge_TheInn",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 91,
+        "baselineCorrect": 88,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 91,
+        "baselineCorrect": 88,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 98,
+        "baselineCorrect": 95,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            58,
+            "LaVision_TheVision",
+            58
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 98,
+        "baselineCorrect": 95,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            58,
+            "LaVision_TheVision",
+            58
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 106,
+        "baselineCorrect": 102,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 106,
+        "baselineCorrect": 102,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 0,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": false,
+        "gold": 91,
+        "baselineCorrect": 88,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "sparse_omissions",
+        "mixed": true,
+        "gold": 91,
+        "baselineCorrect": 88,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": false,
+        "gold": 98,
+        "baselineCorrect": 95,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            58,
+            "LaVision_TheVision",
+            58
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "missing_band",
+        "mixed": true,
+        "gold": 98,
+        "baselineCorrect": 95,
+        "baselineWrong": 0,
+        "newCorrect": [
+          [
+            58,
+            "LaVision_TheVision",
+            58
+          ]
+        ],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": false,
+        "gold": 106,
+        "baselineCorrect": 102,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "adjacent_swaps",
+        "mixed": true,
+        "gold": 106,
+        "baselineCorrect": 102,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": false,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      },
+      {
+        "work": "LaVision_TheVision",
+        "direction": 1,
+        "scenario": "same_work_absent",
+        "mixed": true,
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 2,
+        "newCorrect": [],
+        "newWrong": [],
+        "newUnknown": [],
+        "lostCorrect": []
+      }
+    ]
+  },
+  "readerPromotion": false
+}

@@ -18,3 +18,4 @@ __pycache__/
 # Local copies of the optional web document decoders.
 /app/web/scan-codecs/
 /app/web/ocr-codecs/
+/app/web/crispnlp/

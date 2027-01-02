@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import re
+import time
+import urllib.error
 import urllib.request
 
 REGISTRY = Path(__file__).with_name("learning_gltp_sources.json")
@@ -28,8 +30,22 @@ def exact_get(repo, revision, path, sha, local=None):
         data = candidate.read_bytes()
     else:
         url = f"https://raw.githubusercontent.com/{repo}/{revision}/{path}"
-        with urllib.request.urlopen(url, timeout=60) as response:
-            data = response.read(2_000_001)
+        for attempt in range(5):
+            try:
+                # A raw CDN 503 must not discard an otherwise validated batch.
+                # The fallback fetches the exact reviewed Git blob, without credentials.
+                request = url if attempt % 2 == 0 else urllib.request.Request(
+                    f"https://api.github.com/repos/{repo}/git/blobs/{sha}",
+                    headers={"Accept": "application/vnd.github.raw+json"},
+                )
+                with urllib.request.urlopen(request, timeout=45) as response:
+                    data = response.read(2_000_001)
+                break
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                if attempt == 4:
+                    raise
+                print(f"Retry {repo}/{path}: {error}", flush=True)
+                time.sleep(2 ** attempt)
     if len(data) > 2_000_000 or blob_sha(data) != sha:
         raise ValueError(f"Git blob differs: {repo}/{path}")
     return data
@@ -152,21 +168,35 @@ def main():
 
     token = os.environ["HF_TOKEN"]
     api = HfApi(token=token)
-    head = api.repo_info(REPO, repo_type="dataset", revision="main").sha
-    operations = []
-    for path, data in files.items():
-        if api.file_exists(REPO, path, repo_type="dataset", revision=head):
-            existing = Path(hf_hub_download(REPO, path, repo_type="dataset", revision=head, token=token)).read_bytes()
-            if existing != data:
-                raise ValueError(f"Refusing overwrite of differing {path}")
-        else:
-            operations.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
-    if operations:
-        commit = api.create_commit(REPO, repo_type="dataset", revision="main", parent_commit=head,
-                                   operations=operations, commit_message=message)
-        revision = commit.oid
-    else:
-        revision = head
+    from huggingface_hub.errors import HfHubHTTPError
+    for attempt in range(4):
+        head = api.repo_info(REPO, repo_type="dataset", revision="main").sha
+        present = {entry.path for entry in api.get_paths_info(
+            REPO, paths=list(files), repo_type="dataset", revision=head
+        )}
+        operations = []
+        for path, data in files.items():
+            if path in present:
+                existing = Path(hf_hub_download(
+                    REPO, path, repo_type="dataset", revision=head, token=token
+                )).read_bytes()
+                if existing != data:
+                    raise ValueError(f"Refusing overwrite of differing {path}")
+            else:
+                operations.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
+        if not operations:
+            revision = head
+            break
+        try:
+            commit = api.create_commit(REPO, repo_type="dataset", revision="main", parent_commit=head,
+                                       operations=operations, commit_message=message)
+            revision = commit.oid
+            break
+        except HfHubHTTPError as exc:
+            if attempt == 3 or exc.response is None or exc.response.status_code not in (409, 412):
+                raise
+            # Recheck paths against the new head before another append.
+            time.sleep(2 ** attempt)
     for path, data in files.items():
         actual = Path(hf_hub_download(REPO, path, repo_type="dataset", revision=revision,
                                      token=token, force_download=True)).read_bytes()

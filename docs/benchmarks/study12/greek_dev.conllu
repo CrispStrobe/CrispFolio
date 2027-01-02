@@ -1,0 +1,12 @@
+# sent_id = grc-dev-1
+1	Ὁ	ὁ	DET	_	Case=Nom|Number=Sing	2	det	_	_
+2	στρατηγὸς	στρατηγός	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+3	πόλιν	πόλις	NOUN	_	Case=Acc|Number=Sing	4	obj	_	_
+4	φυλάττει	φυλάττω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = grc-dev-2
+1	Ναῦς	ναῦς	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	θάλατταν	θάλαττα	NOUN	_	Case=Acc|Number=Sing	3	obj	_	_
+3	πλεῖ	πλέω	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	3	punct	_	_

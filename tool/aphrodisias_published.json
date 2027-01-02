@@ -1,0 +1,16 @@
+{
+  "revision": "2bad8847665253b6f98a8196359650604e5768e8",
+  "parent": null,
+  "files": [
+    {
+      "path": "aphrodisias/IAph2007inscriptionsXML.zip",
+      "bytes": 3914394,
+      "sha256": "f1172ceccc65875fed5d32e2a4bf61c72b3826d8a178ac79e27fda66e3c53d9c"
+    },
+    {
+      "path": "audit/aphrodisias_works.json",
+      "bytes": 488208,
+      "sha256": "24ddaadce3c4262888d75d5200d828597cb34f9cce91657a21c5f93619d89e11"
+    }
+  ]
+}

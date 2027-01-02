@@ -24,13 +24,16 @@ ImportResult _text(String line, PackInfo info) => ImportResult(
 );
 
 /// Shows what there is to say about the first passage of [pack].
-Future<void> _details(WidgetTester tester, Pack pack) async {
+Future<void> _details(WidgetTester tester, Pack pack, {bool word = false}) async {
   tester
       .state<NavigatorState>(find.byType(Navigator).first)
       .push(
         MaterialPageRoute<void>(
           builder: (_) => Material(
-            child: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            child: DetailView(
+              detail: word ? Detail.word(pack, 0) : Detail.passage(pack, 0),
+              onSearch: (_) {},
+            ),
           ),
         ),
       )
@@ -39,6 +42,22 @@ Future<void> _details(WidgetTester tester, Pack pack) async {
 }
 
 void main() {
+  testWidgets('word links open passage citations only on demand', (tester) async {
+    final shelf = await shelfWith([
+      _dictionary(),
+      _text('μῆνιν ἄειδε θεά', info('tlg0012.tlg001.perseus-grc2', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, phone);
+    final pack = await shelf.open('tlg0012.tlg001.perseus-grc2');
+    await _details(tester, pack, word: true);
+    expect(find.text('Cited in dictionaries'), findsNothing);
+    await tapVisible(tester, find.text('Related passages'));
+    expect(find.text('Cited in dictionaries'), findsOneWidget);
+    await tapVisible(tester, find.text('Cite passage'));
+    expect(find.byKey(const ValueKey('copy-chicago-note')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a passage names the articles that cite it', (tester) async {
     final shelf = await shelfWith([
       _dictionary(),
@@ -115,9 +134,19 @@ void main() {
             .stateList<EditableTextState>(find.byType(EditableText))
             .firstWhere((e) => e.textEditingValue.text.contains(printed));
         final at = article.textEditingValue.text.indexOf(printed);
-        final caret = article.renderEditable.getLocalRectForCaret(TextPosition(offset: at + 1));
-        await tester.tapAt(article.renderEditable.localToGlobal(caret.center));
+        final editable = article.renderEditable;
+        final position = TextPosition(offset: at + 1);
+        // Later citations can be below the scroll viewport on a narrow phone.
+        // Scroll the actual linked span into view before calculating the tap.
+        editable.showOnScreen(rect: editable.getLocalRectForCaret(position).inflate(8));
         await tester.pumpAndSettle();
+        final caret = editable.getLocalRectForCaret(position);
+        final next = editable.getLocalRectForCaret(TextPosition(offset: at + 2));
+        final point = editable.localToGlobal((caret.center + next.center) / 2);
+        expect((Offset.zero & size).contains(point), isTrue);
+        await tester.tapAt(point);
+        await tester.pumpAndSettle();
+        expect(find.text(printed), findsOneWidget);
       }
 
       Future<void> close() async {

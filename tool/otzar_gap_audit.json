@@ -1,0 +1,2959 @@
+{
+  "schema": 1,
+  "selected": 168,
+  "reviewed": 168,
+  "decisions": [
+    {
+      "title": "Abarbanel on Torah",
+      "version": "Torah Commentary of Yitzchak Abarbanel, Warsaw 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Abarbanel/Abarbanel%20on%20Torah/Hebrew/Torah%20Commentary%20of%20Yitzchak%20Abarbanel%2C%20Warsaw%201862.json",
+      "author_topics": [
+        "isaac-abarbanel"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Torah Commentary of Yitzchak Abarbanel, Warsaw 1862",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001088711",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "50eb529c87695910c699fbdbe6a72e1c6297ee7f3782f809a6d460587dd36e71"
+    },
+    {
+      "title": "Brief Commentary on Bava Batra",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nezikin/Brief%20Commentary%20on%20Bava%20Batra/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8f436ceac61d0a6459c7b47de18f61daf853312c7d5bad5ca0f59e9eef0dd4ee"
+    },
+    {
+      "title": "Brief Commentary on Bava Kamma",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nezikin/Brief%20Commentary%20on%20Bava%20Kamma/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7fb0e56ce085fd27be7cddcdd6fac34b6634b56d7cdf6ebac691fbfa444aa883"
+    },
+    {
+      "title": "Brief Commentary on Bava Metzia",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nezikin/Brief%20Commentary%20on%20Bava%20Metzia/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "42d5162dce5c6ec220fcf9c0f06eb3c0409885f8cb207a7e48741fefa7304e20"
+    },
+    {
+      "title": "Brief Commentary on Beitzah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Beitzah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "15872c95f858c02594326f51402f878b8b164201ce9cf1083faa1e51466feef6"
+    },
+    {
+      "title": "Brief Commentary on Berakhot",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Berakhot/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4863f92dc2b509bb925d06a9439548445a26cf4fbc8fcd2cba9c64f4e39d0c7a"
+    },
+    {
+      "title": "Brief Commentary on Bikkurim",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Bikkurim/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4f5957968359244cc5520a582aca3bd998b32b5a864def4e4395cdde2d90fadf"
+    },
+    {
+      "title": "Brief Commentary on Chagigah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Chagigah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1340d0cfb1563ccba82843044647eb15ae81385b6f2bb1062ef1451674360ccf"
+    },
+    {
+      "title": "Brief Commentary on Challah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Challah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "18b376ae77fa14ea5a95a4db751456325cb6c2efe53cfa5c3074a7ce95c9f165"
+    },
+    {
+      "title": "Brief Commentary on Demai",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Demai/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "947a94857334ca97c8d887dad63df733d0afc41d78dfe48850570b99705725d2"
+    },
+    {
+      "title": "Brief Commentary on Eruvin",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Eruvin/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4e888e312df8787f6886383f93f66ba5091c6ce40bb034ababf43e3dc8217836"
+    },
+    {
+      "title": "Brief Commentary on Gittin",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Gittin/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "dd44cec080441efa60d8a24cfaea9b76c7348be3c2682f42395d59bf900b970c"
+    },
+    {
+      "title": "Brief Commentary on Ketubot",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Ketubot/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bdc3a76dcf010f9839ddbc6992d18d63c1df9ebd7d40e0f9c54d215213a25d8b"
+    },
+    {
+      "title": "Brief Commentary on Kiddushin",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Kiddushin/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4be5476d2891086c8825eca03dc8b92b2b1f4e72abf09b2193237165ea219fba"
+    },
+    {
+      "title": "Brief Commentary on Kilayim",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Kilayim/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2daaf48b8235620e9ad693685f14085404797e8e4ad21c7b9737843dd738043e"
+    },
+    {
+      "title": "Brief Commentary on Maaser Sheni",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Maaser%20Sheni/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "955a15125f50b998196535f5eb11cda7c9a984bcb860a76780af0365872fa176"
+    },
+    {
+      "title": "Brief Commentary on Maasrot",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Maasrot/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "52f5e204f7fd18a9c244703dc9972f8399f122b31797a78d802c2d3dcca6fdb2"
+    },
+    {
+      "title": "Brief Commentary on Megillah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Megillah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8056cc07c86fa2f2adfc3b009cdfabebb6d08017b6a50468aeeb5ba976b7f62c"
+    },
+    {
+      "title": "Brief Commentary on Moed Katan",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Moed%20Katan/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f6e0a3ff1ee7e2676868919d74035ca35697eb4d896de03ae7074414352608cc"
+    },
+    {
+      "title": "Brief Commentary on Nazir",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Nazir/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ac631dd1a044c5e3fb4c9172d9cfbdb380ad6f3d1205a5947bef3a7a4eed3b51"
+    },
+    {
+      "title": "Brief Commentary on Nedarim",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Nedarim/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "87e8e7ae1d570d2bbbac3e24a199e062631240f036b53c35e476c2cb436694ba"
+    },
+    {
+      "title": "Brief Commentary on Orlah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Orlah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "96671c24f238dc185b63db5d55acba5ed2a67b15649b4da0c5641ca94e85bdb7"
+    },
+    {
+      "title": "Brief Commentary on Peah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Peah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5286e1bdb231c26fddfd57a99e53093001dbf55bf89fe5a1ef7f9a0efceb6909"
+    },
+    {
+      "title": "Brief Commentary on Pesachim",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Pesachim/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e634c3f5257fe21dfa7c57aac6f83df7a9bcd3131b77bc44174755dd0c9a5728"
+    },
+    {
+      "title": "Brief Commentary on Rosh Hashanah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Rosh%20Hashanah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c7de5732da2ea2b24652f55b60a91b040db06f4e2e071a7967ee7342f05b1396"
+    },
+    {
+      "title": "Brief Commentary on Shabbat",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Shabbat/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f7b1aa5177c80d9716d3b9cb5764a20f949c2cb08c155d180decac406bad489d"
+    },
+    {
+      "title": "Brief Commentary on Shekalim",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Shekalim/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3dc6339af650e2c690ec939925f760d5214d36b1e080c90667d2b3016d6cc51b"
+    },
+    {
+      "title": "Brief Commentary on Sheviit",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Sheviit/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "34838c2afc8d23d5c46f8dca1f8271c6d0a0478ca4512396220946f0f665079b"
+    },
+    {
+      "title": "Brief Commentary on Sotah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Sotah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "24d7863d46e0dcf5170918e8b912ebad68a4e49a49131842191f33ff39faaf04"
+    },
+    {
+      "title": "Brief Commentary on Sukkah",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Sukkah/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d95de5e3ed02e79d5c2b18963c3765d3f0c494c8106892e0d59471f6fbae1bad"
+    },
+    {
+      "title": "Brief Commentary on Taanit",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Taanit/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cf7de2040ba2ad1b53f2d0cf3bda8eb11be493b54c290530df9a95e72f821581"
+    },
+    {
+      "title": "Brief Commentary on Terumot",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Zeraim/Brief%20Commentary%20on%20Terumot/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "34530d83221f2faa3d44ae1c00c37f2f70d26d9a378598c035960126bbb0b713"
+    },
+    {
+      "title": "Brief Commentary on Yevamot",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Nashim/Brief%20Commentary%20on%20Yevamot/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1abd27c6306f00ccfc34780104e1aeb1de0441e687c31023edbc58f483917c17"
+    },
+    {
+      "title": "Brief Commentary on Yoma",
+      "version": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Brief%20Commentary/Seder%20Moed/Brief%20Commentary%20on%20Yoma/Hebrew/The%20Tosefta%20according%20to%20to%20codex%20Vienna.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234517/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d9572b16616d36ec1366c57ba987107363779137ab4e26bb4a52c5dd91c8810a"
+    },
+    {
+      "title": "Megillat Antiochus",
+      "version": "the Open Siddur Project",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Second%20Temple/Apocrypha/Megillat%20Antiochus/Hebrew/the%20Open%20Siddur%20Project.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "the Open Siddur Project",
+          "license": "CC-BY-SA",
+          "versionSource": "http://opensiddur.org/special-days/commemorative-days/hanukah/megillat-antiokhus/",
+          "actualLanguage": "en"
+        },
+        {
+          "versionTitle": "the Open Siddur Project",
+          "license": "CC-BY-SA",
+          "versionSource": "https://opensiddur.org/readings-and-sourcetexts/readings/jewish-readings/hanukkah-readings/megilat-antiokhos-in-the-original-aramaic-cantillated-according-to-british-library-or-5866/",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export provenance differs from current version metadata"
+    },
+    {
+      "title": "Megillat Antiochus",
+      "version": "the Open Siddur Project - Aramaic",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Second%20Temple/Apocrypha/Megillat%20Antiochus/Hebrew/the%20Open%20Siddur%20Project%20-%20Aramaic.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "the Open Siddur Project - Aramaic",
+          "license": "CC-BY-SA",
+          "versionSource": "https://opensiddur.org/readings-and-sourcetexts/readings/jewish-readings/hanukkah-readings/megilat-antiokhos-in-the-original-aramaic-cantillated-according-to-british-library-or-5866/",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "unexpected Hebrew/Aramaic identity"
+    },
+    {
+      "title": "Petach Einayim on Arakhin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Arakhin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c314a146f4c7681088b5165e25f82977e393ffb90cf6c27be3f1f2959c033350"
+    },
+    {
+      "title": "Petach Einayim on Avodah Zarah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Avodah%20Zarah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5be19f6802fb175fcbcdefff41d3c8190403bf08cdb93b8089f34ac63e9ebf47"
+    },
+    {
+      "title": "Petach Einayim on Bava Batra",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Bava%20Batra/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "04623e57450e801d6fec72871758b81fe0e6b0a1ab61ab2d1efae38db7602b61"
+    },
+    {
+      "title": "Petach Einayim on Bava Kamma",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Bava%20Kamma/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5c0a5822d06dc4344dcd0c5d6f78390bb241104897fc1283f3fbf96f16a62b9b"
+    },
+    {
+      "title": "Petach Einayim on Bava Metzia",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Bava%20Metzia/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0b93d8cc1c59ee98f28a2dd1b460d79b953ee9a59a16c7f4efe4bb89266af6cc"
+    },
+    {
+      "title": "Petach Einayim on Beitzah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Beitzah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e962d495f2bec7cc96428b351043c713b2c081c48c87a201e3aca5d96c49b750"
+    },
+    {
+      "title": "Petach Einayim on Bekhorot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Bekhorot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "99416c21b0dd5de70c3df575e5cfc59fca9f71a624b2b5365ecb49d511bbf1ba"
+    },
+    {
+      "title": "Petach Einayim on Berakhot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Berakhot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7fd66aa1c56c460215999edb2cd9c880f13037ba4d1b947f78191e7245672591"
+    },
+    {
+      "title": "Petach Einayim on Chagigah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Chagigah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6d11cb5d9c4c0e29470cc5080b31f9a1a3ba5ffc251ca34c2b37e6a48eecb591"
+    },
+    {
+      "title": "Petach Einayim on Chullin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Chullin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "88054f27acd96c0b894216cd5bc9e81a62c8a2582ff5b82b2085c714162bee72"
+    },
+    {
+      "title": "Petach Einayim on Eruvin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Eruvin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "86b54529c3461346ad16b7dcc1ab4467596e7c82c91739faaaa0030757cbeb4e"
+    },
+    {
+      "title": "Petach Einayim on Gittin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Gittin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c3877ce3215ed8aa3d7bc565b1636353b4c335e14acc9b74e5865e2e18e25647"
+    },
+    {
+      "title": "Petach Einayim on Horayot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Horayot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "76674d3da7f9769a4f8feacd4f96cca233bc580770c095890273b66b97ff1ce8"
+    },
+    {
+      "title": "Petach Einayim on Keritot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Keritot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "97d72a930ec3eefeef644807780e82014b2ce74aad33e1ecf7c45f215559b456"
+    },
+    {
+      "title": "Petach Einayim on Ketubot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Ketubot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "abe55ff855157d6f9d813cd474489c2f171fbbec9ea29c2daf586e96208bf0c6"
+    },
+    {
+      "title": "Petach Einayim on Kiddushin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Kiddushin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c3a238a00044ec24129ad70820880985ede9c87acdd1663d201b845cb831c85a"
+    },
+    {
+      "title": "Petach Einayim on Makkot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Makkot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2a7ddd80fcea460fb18dfac7646f158cf5d0884cb65e91750019a14933e25494"
+    },
+    {
+      "title": "Petach Einayim on Megillah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Megillah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "63acc910e975f1d0140bd8a6d10ebbe952b14bd9bef7f58c8bb7a156edd409ee"
+    },
+    {
+      "title": "Petach Einayim on Meilah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Meilah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b298b2bcaebfa1c310fc33f809a3ef7dd00faa76321ff215b45c5c7f92a6270c"
+    },
+    {
+      "title": "Petach Einayim on Menachot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Menachot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2c6653398131b6ec4d245a8e1eb504af855b7455339d47381e78850c576a6221"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Bikkurim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Bikkurim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e5051250f5646ebd73e0f390de66e6b98ac57815e56faf1787112c1223917cd2"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Challah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Challah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "18a1d5ec59ba8f5d0192036bd268655906b92d82624f54c21be86c0fb50c2ce3"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Demai",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Demai/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "78e7adb39c318ef302e84b52952b6bbbd0ca5f9e8a5811544611fe05c43d4c70"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Eduyot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Mishnah%20Eduyot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c4c43a7b5722b4ea4462e14bd510cc0e88c93ee8f12029f7d1d9ac4e433426eb"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Kelim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Kelim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0a3592fdad0512d2a0b2f33dc5a24f5464d7d63bd8eab6b2ad057a4fe5515445"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Kilayim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Kilayim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f968350ef8a4c1f89c7fd6b1200e59e8927962129e7edc85e4aedb41e584b4ed"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Kinnim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Mishnah%20Kinnim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a6736ac5d0bdbda8fd04adedcc548d824e96ecaaf58ee7dcdb9ccf82b5c09cb5"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Maaser Sheni",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Maaser%20Sheni/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a0aee699078714dac56eb984a7119479d9a7688c7118f9934ea60927d8a2d5a8"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Maasrot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Maasrot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f156cbece9176bf611b0442946cafff753608e6ca897e11a8a9ba9d7a169cb5f"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Makhshirin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Makhshirin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "be8ccabba8ae71eddba38548d0143725d3ed6507f86be91c9b29ef8d2e1e66e3"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Middot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Mishnah%20Middot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "aaac2cb0a68825aa48867a7be3c4c84e499dd736da47198669f9ed1708acb7cc"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Mikvaot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Mikvaot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3fa44d5e35958255472b1277b49264d9dea412a7c5400e5c3e9d3e4e8ddfb20b"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Negaim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Negaim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b4af5b87c4535021fa58acdfaaf91f9b7a23e9de55ccc2b5205c24660667ff1d"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Oholot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Oholot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f1f6650057555652e18d7eb12928c6551f8f40a0a161af43391870605f67f0fa"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Oktzin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Oktzin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Orlah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Orlah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b908a8ce008a477355a61ae2659fcba2e81947d2b9bd671c284d8621af0e84fc"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Parah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Parah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2aa8fa8eaef55bfed982dfc2b8c3646e3f24ff7012639ae365a5051e23fe87bd"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Peah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Peah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d4bc6a6f0b65b1ca0ed7462b3dbcda7d4a1e5e390fbd8f4d1f3427f3d8d3cd3b"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Shekalim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Mishnah%20Shekalim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "21a6a98010c594eea9f7e77bfb3e5ece1488bbfe6ba96ea80d5c5eee37030eed"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Sheviit",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Sheviit/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ca9a37099499ee9845ba73b8049e3709091f0a1ab6b24d3a01f0fd0c9e51c2c1"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Tahorot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Tahorot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "74d9d1648d48d0d42718315f338ffa8507c31f6ad3e714d118e3f7219dbcb297"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Terumot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Zeraim/Petach%20Einayim%20on%20Mishnah%20Terumot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c743e14238fbbf86aeaccc857e9f835f66da19796edf6baf405cc4379be70cb1"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Tevul Yom",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Tevul%20Yom/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bb3ce2b4ed31ca4753efb787c0ac869e85f584a693710695f3e18bc4dc0e8fed"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Yadayim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Yadayim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fd784f92ae29485d5c4963d0c751adfea2c99ea1cfc28f36c6f5459b52815612"
+    },
+    {
+      "title": "Petach Einayim on Mishnah Zavim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Mishnah%20Zavim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8cff9aa837f964ac4fd68ea5e8bca270ca02685041842c09de4af1680f2aa1ac"
+    },
+    {
+      "title": "Petach Einayim on Moed Katan",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Moed%20Katan/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c7a1375b985fe54db63d4d62fd74f9a5b39456bdad2581bb090ef0d6e321599f"
+    },
+    {
+      "title": "Petach Einayim on Nazir",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Nazir/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1060cc490e29f45030de573402a24cedb75f96397ca5581cbd862d6993eb6f1d"
+    },
+    {
+      "title": "Petach Einayim on Nedarim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Nedarim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "19c4cc9eb180abb62a05fdd3d3eed31f03e6c31fa0ab5978c2507c87da67dd44"
+    },
+    {
+      "title": "Petach Einayim on Niddah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Tahorot/Petach%20Einayim%20on%20Niddah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "20e1e541d9fc602b72b703bec7f15d865d4a31de61d8bd4fa79aaaaa9c078f70"
+    },
+    {
+      "title": "Petach Einayim on Pesachim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Pesachim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "09185ec36e2949b3324f6d48f7fbcde79d31ede02eecade0fcc15f261f72a178"
+    },
+    {
+      "title": "Petach Einayim on Rosh Hashanah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Rosh%20Hashanah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d522104fc008c1fb71a1e0de89e4518b85df75a787ad34e2d7d25e98f5a6a22d"
+    },
+    {
+      "title": "Petach Einayim on Sanhedrin",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Sanhedrin/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7814d9f5c4512e7b40f6cf4e5a22bf126930ee71084c2dfd218511d824d6e074"
+    },
+    {
+      "title": "Petach Einayim on Shabbat",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Shabbat/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f91ba45d8b0e479f727d785561f1cdf20cd223c2a53a1e0208ba7b27203d4af1"
+    },
+    {
+      "title": "Petach Einayim on Shevuot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nezikin/Petach%20Einayim%20on%20Shevuot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "260f37270c44853d9ae5d8cf54c7242cd76eb62f649c5223d87d46048c555a70"
+    },
+    {
+      "title": "Petach Einayim on Sotah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Sotah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "904e78ca5478e796b3d54bf1b2157a5e58f2dc610d7e20f9bff9321725c76465"
+    },
+    {
+      "title": "Petach Einayim on Sukkah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Sukkah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e355f5fff48c7d42023b78b9ac97070e497bf3c0611752f6173ed3db0ba36807"
+    },
+    {
+      "title": "Petach Einayim on Taanit",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Taanit/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ea61df41224fd705410545ee605fd331b0f1170bd7a7a27179587e0525e0e358"
+    },
+    {
+      "title": "Petach Einayim on Tamid",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Tamid/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "de54be470b36a509fc06d0338f1b29ed732a515ddd5e6b1bd7935900a9339612"
+    },
+    {
+      "title": "Petach Einayim on Temurah",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Temurah/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3111514a7348ae07fb20f827e2d562ce3891ee84e093d28a9bc8ea18d93748d0"
+    },
+    {
+      "title": "Petach Einayim on Yevamot",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Nashim/Petach%20Einayim%20on%20Yevamot/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a2b8d3329cd95ca7b737e5d909b7eec6753242577b7ed94ba428305240490017"
+    },
+    {
+      "title": "Petach Einayim on Yoma",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Moed/Petach%20Einayim%20on%20Yoma/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "11ac546fb0b25ea1c216675f0da572c6da83b89a7e067b52c9a0b0b9eb057be7"
+    },
+    {
+      "title": "Petach Einayim on Zevachim",
+      "version": "Petach Einayim, Jerusalem 1959",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Petach%20Einayim/Seder%20Kodashim/Petach%20Einayim%20on%20Zevachim/Hebrew/Petach%20Einayim%2C%20Jerusalem%201959.json",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Petach Einayim, Jerusalem 1959",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001157028",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "795269326e10408f7bd55866b3b69201a177364216beb18e2704f23f0aa2eda4"
+    },
+    {
+      "title": "Piskei Tosafot on Arakhin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Arakhin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6a26d80656857394ae354d0972a5237879f1eacbfd4f051cd10411e156f7ed70"
+    },
+    {
+      "title": "Piskei Tosafot on Avodah Zarah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Avodah%20Zarah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "946f750b186302219be9e8ac8dc2deb8944ac0bc329231f672d3347ec47d9560"
+    },
+    {
+      "title": "Piskei Tosafot on Bava Batra",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1c3ed145b77425e8c58c629ad04f60b123caa8a024a22741610139b8e9731951"
+    },
+    {
+      "title": "Piskei Tosafot on Bava Kamma",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Bava%20Kamma/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0be47928e9a3fb4c8c577d7307342419f402a9d3c5697fb157291eaff081a674"
+    },
+    {
+      "title": "Piskei Tosafot on Bava Metzia",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Bava%20Metzia/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ceea9aeced04a90aa10dc680136d696c964e6f198ed50b2272ede26985ac77a5"
+    },
+    {
+      "title": "Piskei Tosafot on Beitzah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Beitzah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "144fa1a8df2db3ff4be0683c9ea2f93741d88c297c6e8f5537b355777096d7f3"
+    },
+    {
+      "title": "Piskei Tosafot on Bekhorot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Bekhorot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8e78e04f27e205ac422343ff1f9d2fa8461c8eac8ab8d8d4319e4470b26ca5b7"
+    },
+    {
+      "title": "Piskei Tosafot on Berakhot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Zeraim/Piskei%20Tosafot%20on%20Berakhot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f982042920a6d2c7702db8cc2f004fcf90aa2494e807820660453b35c082888d"
+    },
+    {
+      "title": "Piskei Tosafot on Chagigah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Chagigah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "10c1ebf185b5ea61f47d2447235127305145c04dae82537b0ac15a8e2ba54523"
+    },
+    {
+      "title": "Piskei Tosafot on Chullin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Chullin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "190778cbfdd178edc9a337134c7765029a4c2d03d25ecf016d63c1c58e1c793e"
+    },
+    {
+      "title": "Piskei Tosafot on Eruvin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Eruvin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5350c4ad7bd023f313f230afa5b22cb49cdfbc9f66d7cbdac5d0341503e6a22d"
+    },
+    {
+      "title": "Piskei Tosafot on Gittin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Gittin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b81e6796adb83d645cf3c99b58c17d1f78ed02cd759e461f272e2d943f5a45ff"
+    },
+    {
+      "title": "Piskei Tosafot on Keritot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "699e70b430cc16234e426e1b8c5540ee06d07c39f45810849eb56d774f755ed3"
+    },
+    {
+      "title": "Piskei Tosafot on Ketubot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Ketubot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2145b63e084ea699e07227278108fc881fd7909a3c1614bbd3615367f3ca979a"
+    },
+    {
+      "title": "Piskei Tosafot on Kiddushin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Kiddushin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f1eb8d6a990f5b106d7f81c5cacf67880195dbdd908609464439f7d3676cbb1c"
+    },
+    {
+      "title": "Piskei Tosafot on Makkot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "16f321198267f0cdc73f5f0e1d236672e58f9dc17fbdf57956bf5bd9cec92e7d"
+    },
+    {
+      "title": "Piskei Tosafot on Megillah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Megillah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "be43b3835f78dcfa10c166e63f147297bc5604f96e1c7708d1efb981d8eac993"
+    },
+    {
+      "title": "Piskei Tosafot on Meilah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Meilah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2811f99208852ab5b22198341c601b9115c5dc5f8773fcbe6cee3a60daae5b6e"
+    },
+    {
+      "title": "Piskei Tosafot on Menachot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2a2475c9111e2c2b9848644244efe9b702ad6505707bf54e8c13096e6ba4b0d2"
+    },
+    {
+      "title": "Piskei Tosafot on Mishnah Kinnim",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Mishnah%20Kinnim/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5f9abc94c2b058a68ca333d1616cbf41e60e53bc0f24aa924d63493263120265"
+    },
+    {
+      "title": "Piskei Tosafot on Mishnah Middot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Mishnah%20Middot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3d2a364a447e59f9b6940042dd3bf555aa913d5cb8249495ea81185acb2b359b"
+    },
+    {
+      "title": "Piskei Tosafot on Moed Katan",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Moed%20Katan/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c7249940f2d938b79fa63fe75b3ee57f0a56329e3956d9b70191ff9cb7db58b8"
+    },
+    {
+      "title": "Piskei Tosafot on Nedarim",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c762fbfca52e14983e153f7be477a5ceea595e296e76763fb256f1499d10036e"
+    },
+    {
+      "title": "Piskei Tosafot on Niddah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Tahorot/Piskei%20Tosafot%20on%20Niddah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b1581c56754a18e15968e55294cad57babe34a6664cb8ea2a3bef28054848c10"
+    },
+    {
+      "title": "Piskei Tosafot on Pesachim",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7d8166cd15283986a15d2a46ee2a62b1063f1fe38b60553477a93bde8f20931a"
+    },
+    {
+      "title": "Piskei Tosafot on Rosh Hashanah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Rosh%20Hashanah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a8828b0c9bb5dbc802c187084a34f6f765e6fc9bc76ca4cc8fa5d3c6e8d7288b"
+    },
+    {
+      "title": "Piskei Tosafot on Sanhedrin",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Sanhedrin/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bac79a1473994773d7c08896eba9602805c8eed94558c4d0ae21ab57b53964d9"
+    },
+    {
+      "title": "Piskei Tosafot on Shabbat",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Shabbat/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2c9eac7b286152e72378b9c689d0799f9fb7898937ef616edd919ad86b7b38e2"
+    },
+    {
+      "title": "Piskei Tosafot on Shevuot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nezikin/Piskei%20Tosafot%20on%20Shevuot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4f31fab05cce321a38593c2778a7f6960b2b90265be9b173b289a5521086ee16"
+    },
+    {
+      "title": "Piskei Tosafot on Sotah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Sotah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "83368b753ed752b43f9253f4edc71e46267dc361635d8970e3f599d2ad398926"
+    },
+    {
+      "title": "Piskei Tosafot on Sukkah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Sukkah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e93982d0c7bf3dd6acfd229121671e15b583b225e3de7255f1b8f5ab45d20ee2"
+    },
+    {
+      "title": "Piskei Tosafot on Taanit",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5b670d0048b4a7115b5b32c5457b4f4c72b371970cf004ba5918713335d71d1b"
+    },
+    {
+      "title": "Piskei Tosafot on Tamid",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Tamid/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "23685999648b5e66e7d6a66e94ff448fae7804fefd57bbc597ed882064608572"
+    },
+    {
+      "title": "Piskei Tosafot on Temurah",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Temurah/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0906f776ccf624cd9fe3f9e2094792cb53bf79f6a2ec8f7a83caa007b1b51588"
+    },
+    {
+      "title": "Piskei Tosafot on Yevamot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Nashim/Piskei%20Tosafot%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "32960e9f5adfed9ec8e7048e3bfbf0bc1cbbc1146fc0ec7fc4e4e8ceb78a3083"
+    },
+    {
+      "title": "Piskei Tosafot on Yoma",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Moed/Piskei%20Tosafot%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b89f99cae738859363a119ba8136cf0148cf626b4f738b918c741e7793739729"
+    },
+    {
+      "title": "Piskei Tosafot on Zevachim",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Piskei%20Tosafot/Seder%20Kodashim/Piskei%20Tosafot%20on%20Zevachim/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "afd827784879f6f2c6dcefe57e124291dd3b056b4489fe95dba7b6bdc1c987bf"
+    },
+    {
+      "title": "Tosefta Kifshutah on Bava Batra",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nezikin/Tosefta%20Kifshutah%20on%20Bava%20Batra/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f24d2115cf91da0ac2a63328dc89683434997cf16dba716283fe866eeb548a2d"
+    },
+    {
+      "title": "Tosefta Kifshutah on Bava Kamma",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nezikin/Tosefta%20Kifshutah%20on%20Bava%20Kamma/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "942eae778d5475bc4af1e33c1ff4d9c626f617558da1e4b9c266aaf3db4814a2"
+    },
+    {
+      "title": "Tosefta Kifshutah on Bava Metzia",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nezikin/Tosefta%20Kifshutah%20on%20Bava%20Metzia/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "047fac7686f5ce04e8a517565339bfaae2522e860b84aa5468eae4fd84567343"
+    },
+    {
+      "title": "Tosefta Kifshutah on Beitzah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Beitzah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "88dca815cb375f928833137acdef97523deb8fb8a5d6e56c5966f2cec52db3fa"
+    },
+    {
+      "title": "Tosefta Kifshutah on Berakhot",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Berakhot/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c45d3b6624b1a6d27e9292d0db9ccbc941aad1316d916030b0185076bdb19c3b"
+    },
+    {
+      "title": "Tosefta Kifshutah on Bikkurim",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Bikkurim/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "61d81c7d06fa7c4ff8ed21e4f85dd9b565448d7ea2ce8da479b65dd806b8c6d4"
+    },
+    {
+      "title": "Tosefta Kifshutah on Chagigah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Chagigah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "48eb00abc2e3c5cf7ca727225a333278187e0b08874cca2dae3272518a3ee03b"
+    },
+    {
+      "title": "Tosefta Kifshutah on Challah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Challah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c6454694e5b5818fc62985d052e0737fb108a9f02df51a1a5e91506ccbdc2a5b"
+    },
+    {
+      "title": "Tosefta Kifshutah on Demai",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Demai/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a87fecac927292281c90f50709672fd75c30b758a11abe0060840bb3484d37dc"
+    },
+    {
+      "title": "Tosefta Kifshutah on Eruvin",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Eruvin/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bf770940be72a8eddd8fbf9a88841159967cfcddffd33a3f90c05dc5c5fc7e2b"
+    },
+    {
+      "title": "Tosefta Kifshutah on Gittin",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Gittin/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f25e7ef581c4d1e200739158062978fcf12f4503f77332eaa69af6206fcaffcf"
+    },
+    {
+      "title": "Tosefta Kifshutah on Ketubot",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Ketubot/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fb0db9ddef14c4259b0d90749099994901eb1be694122ee9be72509af16e21e5"
+    },
+    {
+      "title": "Tosefta Kifshutah on Kiddushin",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Kiddushin/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e3b295a7edcaab01906557b414d3ca511af209d3cbc08820348e510fe9aba96c"
+    },
+    {
+      "title": "Tosefta Kifshutah on Kilayim",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Kilayim/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e46c2eb482e6f5c9649fbf91071c79700d7a19ba3236fa587464f9b220604818"
+    },
+    {
+      "title": "Tosefta Kifshutah on Maaser Sheni",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Maaser%20Sheni/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "626c349997a1a98235cc7e50b66ba210dbb4d08a54757a57c6eb3f311bb3015f"
+    },
+    {
+      "title": "Tosefta Kifshutah on Maasrot",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Maasrot/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fdc22f11329150de071c2b086eef08cee05d51c4490c29d08b01d8bc3c8e4c0f"
+    },
+    {
+      "title": "Tosefta Kifshutah on Megillah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Megillah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5e124cf15bfa080140e157d7d20405a325f18023e822e7d761e6bab103f4b171"
+    },
+    {
+      "title": "Tosefta Kifshutah on Moed Katan",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Moed%20Katan/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c3ca9c6a490de428aa75710ea9774705495e2a3b43b99cb6bfb3fc5b6974d934"
+    },
+    {
+      "title": "Tosefta Kifshutah on Nazir",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Nazir/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "19583e90f8c0b2897fcabfd79c7efd40c5a0b0bee7ab2f161cb3e390289ba37e"
+    },
+    {
+      "title": "Tosefta Kifshutah on Nedarim",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Nedarim/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9520040823d70be58f92dd0e58d79b81eb53240f6984d629e56de1549714ebd0"
+    },
+    {
+      "title": "Tosefta Kifshutah on Orlah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Orlah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3086ed80ea7c868f148ad6c5b778c421c8ca3cc662f98fac188cf57df9a17ef2"
+    },
+    {
+      "title": "Tosefta Kifshutah on Peah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Peah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ec520a2438ce54b89e917d336526c4ad728c257c0638c0e2bfc6979e8aa11d71"
+    },
+    {
+      "title": "Tosefta Kifshutah on Pesachim",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Pesachim/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "207fd49132a0192ba2841f7d6b1c1192e0b5beac31fe611f688d0847498f3e9e"
+    },
+    {
+      "title": "Tosefta Kifshutah on Rosh Hashanah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Rosh%20Hashanah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a3305dd3f5b0c750600a547b96980d359d9e58d4e7cdec284873cf86e63f2039"
+    },
+    {
+      "title": "Tosefta Kifshutah on Shabbat",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Shabbat/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "01fb90ec468e5ade76a3028f8f6063438e98e857fc286e0ee3bf3e7b4420270b"
+    },
+    {
+      "title": "Tosefta Kifshutah on Shekalim",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Shekalim/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "22f6e219aebefbd03ee9d3812094a6bfd4fe9a596a41f722a9c942698ea15ce2"
+    },
+    {
+      "title": "Tosefta Kifshutah on Sheviit",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Sheviit/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a5abe00c2f30c59180f9da75090b80adf691e77d0661f7814a98dc4f13b90399"
+    },
+    {
+      "title": "Tosefta Kifshutah on Sotah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Sotah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "45bf08b8b12d30f62e23dbab27990c338be871eca1ea98a835b39817b6945928"
+    },
+    {
+      "title": "Tosefta Kifshutah on Sukkah",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Sukkah/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e73020bcfd6fcdb6fe3d444260fa0b68fcd58d2c9cc6fe87a3ab5e9ddce64d23"
+    },
+    {
+      "title": "Tosefta Kifshutah on Taanit",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Taanit/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ad2b939bc8d974b644dfe504c4ddf9269aa5a103273a01d58a7340060ad7a2d9"
+    },
+    {
+      "title": "Tosefta Kifshutah on Terumot",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Zeraim/Tosefta%20Kifshutah%20on%20Terumot/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e6b80655ed2c95414bd73e03e5f4daa745d65bb07810c8c1a843e7ccc2a61d14"
+    },
+    {
+      "title": "Tosefta Kifshutah on Yevamot",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Nashim/Tosefta%20Kifshutah%20on%20Yevamot/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6e83535843a6c8b51674d2b99523d99354415a1dbf578a86132ef0b185398406"
+    },
+    {
+      "title": "Tosefta Kifshutah on Yoma",
+      "version": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tosefta/Lieberman%20Edition/Commentary/Tosefta%20Kifshutah/Seder%20Moed/Tosefta%20Kifshutah%20on%20Yoma/Hebrew/Tosefta%20Kifshuta.%20Third%20Augmented%20Edition%2C%20JTS%202001.json",
+      "author_topics": [
+        "saul-lieberman"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Tosefta Kifshuta. Third Augmented Edition, JTS 2001",
+          "license": "CC-BY",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001234513/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e2e58e9d883345d448aeab50c602a374be384ed2d72bd441aead1d2a799222ca"
+    }
+  ]
+}

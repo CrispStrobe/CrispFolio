@@ -1,0 +1,109 @@
+{
+  "schema": "transread-span-benchmark-provenance-v1",
+  "sourceRepository": "https://github.com/fyvo/TransReadAlignments",
+  "sourceRevision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "annotationLicence": "CC BY-SA 4.0",
+  "credit": "Yong Xu and François Yvon (2016); Voyage initial alignment André Farkas © 2014 FarkasTranslations.com.",
+  "model": {
+    "repository": "cstr/multilingual-e5-small-GGUF",
+    "revision": "178420da727e544c2689e89b6648b205ad176eda",
+    "licence": "MIT",
+    "bytes": 131624960,
+    "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8"
+  },
+  "policySha256": "c44c04a77746767c71c07c8e5beca2a5a427341c8763b2cbb40bcaf96acfc5a8",
+  "sourceTextSpotChecks": {
+    "jane-en": {
+      "source": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+      "bytes": 1084803,
+      "sha256": "13414dee2951c3ee731d76d2ffd822016b2479c892162760c5d0eb2aa5fa7631",
+      "normalisedAlphanumericSentenceMatches": 188,
+      "eligibleSentences": 190
+    },
+    "jane-fr": {
+      "source": "https://www.gutenberg.org/cache/epub/16235/pg16235.txt",
+      "bytes": 1170164,
+      "sha256": "358c15319df5775b5e62b26da76b806ec886f0f95874be67703632b77e373332",
+      "normalisedAlphanumericSentenceMatches": 217,
+      "eligibleSentences": 217
+    },
+    "voyage-en": {
+      "source": "https://www.gutenberg.org/cache/epub/3748/pg3748.txt",
+      "bytes": 448869,
+      "sha256": "30a835c7c42a5ce55a0393d252c2248555fbac8eeb8a2de16ea9d149e8cae3c5",
+      "normalisedAlphanumericSentenceMatches": 765,
+      "eligibleSentences": 767
+    },
+    "voyage-fr": {
+      "source": "https://www.gutenberg.org/cache/epub/4791/pg4791.txt",
+      "bytes": 461113,
+      "sha256": "cc2c572afc2b2965e252ed8626c4e023b54e272f3a83594f10bc8d7bc6a9f5d6",
+      "normalisedAlphanumericSentenceMatches": 712,
+      "eligibleSentences": 715
+    }
+  },
+  "panels": {
+    "development": {
+      "work": "Charlotte Brontë: Jane Eyre",
+      "translator": "Noëmi Lesbazeilles-Souvestre",
+      "annotationRevision": "12efc3bab7667da6a2757bf14d4025452a1bc31f:95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+      "sourceSegmentationSha256": "7aa937b7ea9acc942c13729576d46bd78a764a189662a502f5c100e7f3d1a3af",
+      "targetSegmentationSha256": "0f92a4a4a1ad8ece13eb6b8049ec27580147e5e3cce10ca156ea33d74295f984",
+      "sourceUnits": 32,
+      "targetUnits": 32,
+      "uniqueWindows": 156,
+      "sequenceSha256": "0d3ce8f00c08d886bc8f430a7a0cb3e06bef02a80549808d092c6e501ffff070",
+      "input": {
+        "bytes": 15436,
+        "sha256": "f7a7c2de29442adf3f8ae74a8633d6c1c8120cd3c1a5c31c6dce4fc7dd508343"
+      },
+      "gold": {
+        "bytes": 7063,
+        "sha256": "67e2f9909da7baa6a827a0cc4c6dce76061eee36a48523217025bf7e4e13ff79"
+      },
+      "prediction": {
+        "bytes": 2565,
+        "sha256": "f65673d0a6be0f4129e3c718bb711a4a0c282fe168acec68ee9e48231bfb2fdd"
+      },
+      "vectorCache": {
+        "bytes": 1256179,
+        "sha256": "43a48e5da0ee2842cc12276859a673bd8403d855117425f90ba23ebd92d35f74"
+      },
+      "receipt": {
+        "bytes": 1854,
+        "sha256": "d199c3008cc87440461b1cc88e9dc7a0324764b730c19c183a832f8c3a2c5ba8"
+      }
+    },
+    "qualification": {
+      "work": "Jules Verne: Voyage au centre de la Terre",
+      "translator": "Frederick Amadeus Malleson",
+      "annotationRevision": "12efc3bab7667da6a2757bf14d4025452a1bc31f:b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+      "sourceSegmentationSha256": "1aaaa0f3c1b271921834dcc9d4c025b958ba245a0d1385233acba1b7adefae1a",
+      "targetSegmentationSha256": "57071c5e3fc63d44bc7290108ca6adb4f83dce5f13a91b1aed6f170bdfe13269",
+      "sourceUnits": 64,
+      "targetUnits": 64,
+      "uniqueWindows": 240,
+      "sequenceSha256": "7fd2063268e60502e71bcf8cdb468e54ea802e3c315c0155aa8e2b342afab9e0",
+      "input": {
+        "bytes": 24853,
+        "sha256": "b7ec2e2911c793ebd645380752f403cddb408146c4f900be93cac59b1217f488"
+      },
+      "gold": {
+        "bytes": 12857,
+        "sha256": "4e127398c8a98ee72f381f5be6772882373a9f05954b0022969ea9ea0a6345a6"
+      },
+      "prediction": {
+        "bytes": 4535,
+        "sha256": "9401d891d63bcfe70e01be09306ccced0bda543d976860dd471a86a4344a977b"
+      },
+      "vectorCache": {
+        "bytes": 1932185,
+        "sha256": "f47aa1243279c10aa90f3fb0d379ed38c8d177e9ba16b2b962f34ec75e20b8d0"
+      },
+      "receipt": {
+        "bytes": 2136,
+        "sha256": "72ba1b9342ebae779290db66f7a578680ac4e83f23602aab3f9401f3a1e9d1eb"
+      }
+    }
+  }
+}

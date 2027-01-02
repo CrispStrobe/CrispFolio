@@ -78,11 +78,25 @@ def instant(value):
     return parsed.astimezone(UTC)
 
 
+def day_start(day, cutoff):
+    """UTC instant for a scratch-collection review day, using host civil time."""
+    wall = (cutoff + timedelta(days=day - 1)).replace(fold=0)
+    # Choose the first occurrence of a repeated hour. When the clock jumps
+    # over the rollover, advance to the first representable local minute.
+    for _ in range(24 * 60 + 1):
+        instant_utc = wall.astimezone(UTC)
+        if instant_utc.astimezone().replace(tzinfo=None) == wall:
+            return instant_utc
+        wall = wall.replace(second=0, microsecond=0) + timedelta(minutes=1)
+    raise ValueError("No representable local review day")
+
+
 def anki_day(value, cutoff):
-    # Anki stores day offsets for review cards. Use local civil dates, even
-    # across a daylight-saving transition, with the scratch scheduler's cutoff.
-    local = value.astimezone().replace(tzinfo=None)
-    return (local.date() - cutoff.date()).days + int(local.time() >= cutoff.time())
+    local = value.astimezone()
+    candidate = (local.date() - cutoff.date()).days + 1
+    # Compare instants so the second pass through a repeated hour cannot
+    # move an already due card back to yesterday.
+    return candidate if value.astimezone(UTC) >= day_start(candidate, cutoff) else candidate - 1
 
 
 def note_fields(identity, skill, row):
@@ -260,7 +274,7 @@ def import_package(tsv, package, profile, output):
                 target = datetime.fromtimestamp(card.due, UTC)
             else:
                 day = card.due - today
-                target = (cutoff + timedelta(days=day - 1)).astimezone(UTC)
+                target = day_start(day, cutoff)
                 if current is not None:
                     original = instant(current["due"])
                     if max(0, anki_day(original, cutoff)) == max(0, day):

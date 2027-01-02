@@ -1,0 +1,1561 @@
+{
+  "repository": "https://github.com/PerseusDL/canonical-greekLit",
+  "revision": "7d430e754771db61a4ae6dc3e79965bf937623e9",
+  "licence": "CC-BY-SA-4.0",
+  "inputBytes": 200680,
+  "inputSha256": "ab2225f67a621b500db1fae607fead0b2210fc0fe3ba22f778c464734f38bfe4",
+  "model": "cstr/multilingual-e5-small-GGUF",
+  "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "modelLicence": "MIT",
+  "uniqueTextsEncoded": 502,
+  "wholeInputs": 74,
+  "uniqueLocalWindows": 428,
+  "wholeInputsTruncated": 6,
+  "localWindowsTruncated": 0,
+  "localVectorCacheSha256": "959b77a953056db35c7f4342c3d14b269f7877b8886ee9eb1ac1390ab0ddc8ab",
+  "bookOneReferences": 205,
+  "scope": "validation",
+  "sampleRefs": [
+    "1.4.1",
+    "1.4.2",
+    "1.4.3",
+    "1.4.4",
+    "1.4.5",
+    "1.4.6",
+    "1.4.7",
+    "1.4.8",
+    "1.4.9",
+    "1.4.10",
+    "1.4.11",
+    "1.4.12",
+    "1.4.13",
+    "1.4.14",
+    "1.4.15",
+    "1.4.16",
+    "1.4.17",
+    "1.4.18",
+    "1.4.19",
+    "1.6.1",
+    "1.6.2",
+    "1.6.3",
+    "1.6.4",
+    "1.6.5",
+    "1.6.6",
+    "1.6.7",
+    "1.6.8",
+    "1.6.9",
+    "1.6.10",
+    "1.6.11"
+  ],
+  "sampleReferences": 30,
+  "mergedTargetUnits": 16,
+  "protocol": "Full E5 versus 24 whitespace word windows stride 12, symmetric average of directional local maxima. Cosine and CSLS k=10; reciprocal top-one and top-two with strict cutoff ties abstaining. Merge adjacent English addresses within chapters; omit every fifth source or target unit independently. No fit or index evidence, editorial section proxies, no reader defaults.",
+  "gapPathProtocol": "Monotone 1..2 by 1..2 blocks, free omissions, CSLS k=10, strict .02 score floor per edge and .015 per extra unit penalty; all-unit strictly better outside-block guard versus unguarded. Distinct optimal match sequences within 1e-12 abstain. Fixed exploratory policy, no fitting; max 1,000,000 DP states.",
+  "results": {
+    "equalBoundaries": {
+      "intact": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 10,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 25,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 10,
+              "correctEdges": 10,
+              "falseEdges": 0,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 1.0,
+              "recall": 0.3333333333333333
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 20,
+              "correctEdges": 13,
+              "falseEdges": 7,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.65,
+              "recall": 0.43333333333333335
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 19,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 25,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 19,
+              "correctEdges": 18,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9473684210526315,
+              "recall": 0.6
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 34,
+              "correctEdges": 20,
+              "falseEdges": 14,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.5882352941176471,
+              "recall": 0.6666666666666666
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 15,
+              "correctEdges": 15,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 15,
+              "targetUnitsAbstained": 15,
+              "blocks": 15,
+              "multiUnitBlocks": 0,
+              "objective": 0.2588845812953433,
+              "requiredStates": 961,
+              "candidateBlocks": 3481,
+              "admissibleBlocks": 21,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 15,
+              "correctEdges": 15,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 15,
+              "targetUnitsAbstained": 15,
+              "blocks": 15,
+              "multiUnitBlocks": 0,
+              "objective": 0.2588845812953433,
+              "requiredStates": 961,
+              "candidateBlocks": 3481,
+              "admissibleBlocks": 16,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 21,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 28,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 20,
+              "correctEdges": 20,
+              "falseEdges": 0,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 1.0,
+              "recall": 0.6666666666666666
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 31,
+              "correctEdges": 24,
+              "falseEdges": 7,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.7741935483870968,
+              "recall": 0.8
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 26,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 29,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 25,
+              "correctEdges": 25,
+              "falseEdges": 0,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 1.0,
+              "recall": 0.8333333333333334
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 42,
+              "correctEdges": 29,
+              "falseEdges": 13,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.6904761904761905,
+              "recall": 0.9666666666666667
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 16,
+              "correctEdges": 16,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5333333333333333,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 14,
+              "targetUnitsAbstained": 14,
+              "blocks": 16,
+              "multiUnitBlocks": 0,
+              "objective": 0.20118582296745405,
+              "requiredStates": 961,
+              "candidateBlocks": 3481,
+              "admissibleBlocks": 16,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 16,
+              "correctEdges": 16,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5333333333333333,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 14,
+              "targetUnitsAbstained": 14,
+              "blocks": 16,
+              "multiUnitBlocks": 0,
+              "objective": 0.20118582296745405,
+              "requiredStates": 961,
+              "candidateBlocks": 3481,
+              "admissibleBlocks": 16,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      },
+      "targetOmissions": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 24,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 7,
+              "absentAccepted": 6
+            },
+            "reverseTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 19,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 9,
+              "correctEdges": 7,
+              "falseEdges": 2,
+              "absentSourceEdges": 1,
+              "absentTargetEdges": 0,
+              "precision": 0.7777777777777778,
+              "recall": 0.2916666666666667
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 17,
+              "correctEdges": 10,
+              "falseEdges": 7,
+              "absentSourceEdges": 2,
+              "absentTargetEdges": 0,
+              "precision": 0.5882352941176471,
+              "recall": 0.4166666666666667
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 24,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 15,
+              "absentAccepted": 6
+            },
+            "reverseTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 18,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 15,
+              "correctEdges": 13,
+              "falseEdges": 2,
+              "absentSourceEdges": 1,
+              "absentTargetEdges": 0,
+              "precision": 0.8666666666666667,
+              "recall": 0.5416666666666666
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 28,
+              "correctEdges": 17,
+              "falseEdges": 11,
+              "absentSourceEdges": 3,
+              "absentTargetEdges": 0,
+              "precision": 0.6071428571428571,
+              "recall": 0.7083333333333334
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 11,
+              "correctEdges": 11,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.4583333333333333,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 19,
+              "targetUnitsAbstained": 13,
+              "blocks": 11,
+              "multiUnitBlocks": 0,
+              "objective": 0.2063181753201626,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 25,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 11,
+              "correctEdges": 11,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.4583333333333333,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 19,
+              "targetUnitsAbstained": 13,
+              "blocks": 11,
+              "multiUnitBlocks": 0,
+              "objective": 0.2063181753201626,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 16,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 24,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 16,
+              "absentAccepted": 6
+            },
+            "reverseTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 22,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 15,
+              "correctEdges": 15,
+              "falseEdges": 0,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 1.0,
+              "recall": 0.625
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 25,
+              "correctEdges": 19,
+              "falseEdges": 6,
+              "absentSourceEdges": 1,
+              "absentTargetEdges": 0,
+              "precision": 0.76,
+              "recall": 0.7916666666666666
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 24,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 22,
+              "absentAccepted": 6
+            },
+            "reverseTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 22,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 21,
+              "correctEdges": 20,
+              "falseEdges": 1,
+              "absentSourceEdges": 1,
+              "absentTargetEdges": 0,
+              "precision": 0.9523809523809523,
+              "recall": 0.8333333333333334
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 35,
+              "correctEdges": 23,
+              "falseEdges": 12,
+              "absentSourceEdges": 5,
+              "absentTargetEdges": 0,
+              "precision": 0.6571428571428571,
+              "recall": 0.9583333333333334
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 12,
+              "correctEdges": 12,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 18,
+              "targetUnitsAbstained": 12,
+              "blocks": 12,
+              "multiUnitBlocks": 0,
+              "objective": 0.15354036646278155,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 14,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 12,
+              "correctEdges": 12,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 18,
+              "targetUnitsAbstained": 12,
+              "blocks": 12,
+              "multiUnitBlocks": 0,
+              "objective": 0.15354036646278155,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 13,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      },
+      "sourceOmissions": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 24,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 7,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 20,
+              "absentAccepted": 6
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 8,
+              "correctEdges": 7,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 1,
+              "precision": 0.875,
+              "recall": 0.2916666666666667
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 17,
+              "correctEdges": 9,
+              "falseEdges": 8,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 4,
+              "precision": 0.5294117647058824,
+              "recall": 0.375
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 24,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 13,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 20,
+              "absentAccepted": 6
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 17,
+              "correctEdges": 13,
+              "falseEdges": 4,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 3,
+              "precision": 0.7647058823529411,
+              "recall": 0.5416666666666666
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 27,
+              "correctEdges": 15,
+              "falseEdges": 12,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 5,
+              "precision": 0.5555555555555556,
+              "recall": 0.625
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 11,
+              "correctEdges": 11,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.4583333333333333,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 13,
+              "targetUnitsAbstained": 19,
+              "blocks": 11,
+              "multiUnitBlocks": 0,
+              "objective": 0.19281466536729064,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 19,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 10,
+              "correctEdges": 10,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.4166666666666667,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 14,
+              "targetUnitsAbstained": 20,
+              "blocks": 10,
+              "multiUnitBlocks": 0,
+              "objective": 0.17971345508921574,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 13,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 24,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 16,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 22,
+              "absentAccepted": 6
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 16,
+              "correctEdges": 15,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 1,
+              "precision": 0.9375,
+              "recall": 0.625
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 26,
+              "correctEdges": 18,
+              "falseEdges": 8,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 2,
+              "precision": 0.6923076923076923,
+              "recall": 0.75
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 24,
+            "targetUnits": 30,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 21,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 30,
+              "absentQueries": 6,
+              "accepted": 30,
+              "correct": 23,
+              "absentAccepted": 6
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 21,
+              "correctEdges": 20,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 1,
+              "precision": 0.9523809523809523,
+              "recall": 0.8333333333333334
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 33,
+              "correctEdges": 23,
+              "falseEdges": 10,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 4,
+              "precision": 0.696969696969697,
+              "recall": 0.9583333333333334
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 12,
+              "correctEdges": 12,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 12,
+              "targetUnitsAbstained": 18,
+              "blocks": 12,
+              "multiUnitBlocks": 0,
+              "objective": 0.15497623537419233,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 13,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 12,
+              "correctEdges": 12,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 12,
+              "targetUnitsAbstained": 18,
+              "blocks": 12,
+              "multiUnitBlocks": 0,
+              "objective": 0.15497623537419233,
+              "requiredStates": 775,
+              "candidateBlocks": 2773,
+              "admissibleBlocks": 12,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      }
+    },
+    "unequalBoundaries": {
+      "intact": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 6,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 11,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 4,
+              "correctEdges": 3,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.75,
+              "recall": 0.1
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 10,
+              "correctEdges": 6,
+              "falseEdges": 4,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.6,
+              "recall": 0.2
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 15,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 13,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 11,
+              "correctEdges": 10,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9090909090909091,
+              "recall": 0.3333333333333333
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 22,
+              "correctEdges": 16,
+              "falseEdges": 6,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.7272727272727273,
+              "recall": 0.5333333333333333
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 8,
+              "correctEdges": 8,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.26666666666666666,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 22,
+              "targetUnitsAbstained": 8,
+              "blocks": 8,
+              "multiUnitBlocks": 0,
+              "objective": 0.12435886528554131,
+              "requiredStates": 527,
+              "candidateBlocks": 1829,
+              "admissibleBlocks": 30,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 8,
+              "correctEdges": 8,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.26666666666666666,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 22,
+              "targetUnitsAbstained": 8,
+              "blocks": 8,
+              "multiUnitBlocks": 0,
+              "objective": 0.12435886528554131,
+              "requiredStates": 527,
+              "candidateBlocks": 1829,
+              "admissibleBlocks": 14,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 19,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 12,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 11,
+              "correctEdges": 10,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9090909090909091,
+              "recall": 0.3333333333333333
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 22,
+              "correctEdges": 19,
+              "falseEdges": 3,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.8636363636363636,
+              "recall": 0.6333333333333333
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 0,
+              "accepted": 30,
+              "correct": 24,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 14,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 30,
+              "acceptedEdges": 14,
+              "correctEdges": 13,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9285714285714286,
+              "recall": 0.43333333333333335
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 30,
+              "acceptedEdges": 31,
+              "correctEdges": 23,
+              "falseEdges": 8,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.7419354838709677,
+              "recall": 0.7666666666666667
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 7,
+              "correctEdges": 7,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.23333333333333334,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 23,
+              "targetUnitsAbstained": 9,
+              "blocks": 7,
+              "multiUnitBlocks": 0,
+              "objective": 0.05839352309487644,
+              "requiredStates": 527,
+              "candidateBlocks": 1829,
+              "admissibleBlocks": 11,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 30,
+              "acceptedEdges": 7,
+              "correctEdges": 7,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.23333333333333334,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 23,
+              "targetUnitsAbstained": 9,
+              "blocks": 7,
+              "multiUnitBlocks": 0,
+              "objective": 0.05839352309487644,
+              "requiredStates": 527,
+              "candidateBlocks": 1829,
+              "admissibleBlocks": 9,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      },
+      "targetOmissions": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 12,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 7,
+              "accepted": 30,
+              "correct": 3,
+              "absentAccepted": 7
+            },
+            "reverseTopOne": {
+              "queries": 12,
+              "absentQueries": 0,
+              "accepted": 12,
+              "correct": 8,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 23,
+              "acceptedEdges": 3,
+              "correctEdges": 1,
+              "falseEdges": 2,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.3333333333333333,
+              "recall": 0.043478260869565216
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 23,
+              "acceptedEdges": 6,
+              "correctEdges": 3,
+              "falseEdges": 3,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.5,
+              "recall": 0.13043478260869565
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 12,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 7,
+              "accepted": 30,
+              "correct": 11,
+              "absentAccepted": 7
+            },
+            "reverseTopOne": {
+              "queries": 12,
+              "absentQueries": 0,
+              "accepted": 12,
+              "correct": 9,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 23,
+              "acceptedEdges": 8,
+              "correctEdges": 6,
+              "falseEdges": 2,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.75,
+              "recall": 0.2608695652173913
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 23,
+              "acceptedEdges": 19,
+              "correctEdges": 13,
+              "falseEdges": 6,
+              "absentSourceEdges": 2,
+              "absentTargetEdges": 0,
+              "precision": 0.6842105263157895,
+              "recall": 0.5652173913043478
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 23,
+              "acceptedEdges": 7,
+              "correctEdges": 7,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.30434782608695654,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 23,
+              "targetUnitsAbstained": 5,
+              "blocks": 7,
+              "multiUnitBlocks": 0,
+              "objective": 0.09608525136229396,
+              "requiredStates": 403,
+              "candidateBlocks": 1357,
+              "admissibleBlocks": 35,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 23,
+              "acceptedEdges": 6,
+              "correctEdges": 6,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.2608695652173913,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 24,
+              "targetUnitsAbstained": 6,
+              "blocks": 6,
+              "multiUnitBlocks": 0,
+              "objective": 0.09097132536561701,
+              "requiredStates": 403,
+              "candidateBlocks": 1357,
+              "admissibleBlocks": 12,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 12,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 7,
+              "accepted": 30,
+              "correct": 13,
+              "absentAccepted": 7
+            },
+            "reverseTopOne": {
+              "queries": 12,
+              "absentQueries": 0,
+              "accepted": 12,
+              "correct": 9,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 23,
+              "acceptedEdges": 8,
+              "correctEdges": 7,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.875,
+              "recall": 0.30434782608695654
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 23,
+              "acceptedEdges": 18,
+              "correctEdges": 13,
+              "falseEdges": 5,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.7222222222222222,
+              "recall": 0.5652173913043478
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 0,
+            "sourceUnits": 30,
+            "targetUnits": 12,
+            "forwardTopOne": {
+              "queries": 30,
+              "absentQueries": 7,
+              "accepted": 30,
+              "correct": 17,
+              "absentAccepted": 7
+            },
+            "reverseTopOne": {
+              "queries": 12,
+              "absentQueries": 0,
+              "accepted": 12,
+              "correct": 11,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 23,
+              "acceptedEdges": 11,
+              "correctEdges": 10,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9090909090909091,
+              "recall": 0.43478260869565216
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 23,
+              "acceptedEdges": 23,
+              "correctEdges": 16,
+              "falseEdges": 7,
+              "absentSourceEdges": 1,
+              "absentTargetEdges": 0,
+              "precision": 0.6956521739130435,
+              "recall": 0.6956521739130435
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 23,
+              "acceptedEdges": 6,
+              "correctEdges": 6,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.2608695652173913,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 24,
+              "targetUnitsAbstained": 6,
+              "blocks": 6,
+              "multiUnitBlocks": 0,
+              "objective": 0.04639797386102294,
+              "requiredStates": 403,
+              "candidateBlocks": 1357,
+              "admissibleBlocks": 9,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 23,
+              "acceptedEdges": 6,
+              "correctEdges": 6,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.2608695652173913,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 24,
+              "targetUnitsAbstained": 6,
+              "blocks": 6,
+              "multiUnitBlocks": 0,
+              "objective": 0.04639797386102294,
+              "requiredStates": 403,
+              "candidateBlocks": 1357,
+              "admissibleBlocks": 7,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      },
+      "sourceOmissions": {
+        "full": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 6,
+            "sourceUnits": 24,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 3,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 11,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 3,
+              "correctEdges": 2,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.6666666666666666,
+              "recall": 0.08333333333333333
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 8,
+              "correctEdges": 4,
+              "falseEdges": 4,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.5,
+              "recall": 0.16666666666666666
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 6,
+            "sourceUnits": 24,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 10,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 12,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 10,
+              "correctEdges": 9,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9,
+              "recall": 0.375
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 18,
+              "correctEdges": 11,
+              "falseEdges": 7,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.6111111111111112,
+              "recall": 0.4583333333333333
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 8,
+              "correctEdges": 7,
+              "falseEdges": 1,
+              "precision": 0.875,
+              "recall": 0.2916666666666667,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 16,
+              "targetUnitsAbstained": 8,
+              "blocks": 8,
+              "multiUnitBlocks": 0,
+              "objective": 0.10204343382817328,
+              "requiredStates": 425,
+              "candidateBlocks": 1457,
+              "admissibleBlocks": 22,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 7,
+              "correctEdges": 6,
+              "falseEdges": 1,
+              "precision": 0.8571428571428571,
+              "recall": 0.25,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 17,
+              "targetUnitsAbstained": 9,
+              "blocks": 7,
+              "multiUnitBlocks": 0,
+              "objective": 0.10196252904083491,
+              "requiredStates": 425,
+              "candidateBlocks": 1457,
+              "admissibleBlocks": 11,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        },
+        "local": {
+          "cosine": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 6,
+            "sourceUnits": 24,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 14,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 11,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 11,
+              "correctEdges": 9,
+              "falseEdges": 2,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.8181818181818182,
+              "recall": 0.375
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 18,
+              "correctEdges": 14,
+              "falseEdges": 4,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.7777777777777778,
+              "recall": 0.5833333333333334
+            }
+          },
+          "csls": {
+            "partialSourceUnits": 0,
+            "partialTargetUnits": 6,
+            "sourceUnits": 24,
+            "targetUnits": 16,
+            "forwardTopOne": {
+              "queries": 24,
+              "absentQueries": 0,
+              "accepted": 24,
+              "correct": 18,
+              "absentAccepted": 0
+            },
+            "reverseTopOne": {
+              "queries": 16,
+              "absentQueries": 0,
+              "accepted": 16,
+              "correct": 14,
+              "absentAccepted": 0
+            },
+            "reciprocalTopOne": {
+              "goldEdges": 24,
+              "acceptedEdges": 14,
+              "correctEdges": 13,
+              "falseEdges": 1,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.9285714285714286,
+              "recall": 0.5416666666666666
+            },
+            "reciprocalTopTwo": {
+              "goldEdges": 24,
+              "acceptedEdges": 26,
+              "correctEdges": 18,
+              "falseEdges": 8,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "precision": 0.6923076923076923,
+              "recall": 0.75
+            }
+          },
+          "gapPath": {
+            "unguarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 6,
+              "correctEdges": 6,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.25,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 18,
+              "targetUnitsAbstained": 10,
+              "blocks": 6,
+              "multiUnitBlocks": 0,
+              "objective": 0.061763727820881895,
+              "requiredStates": 425,
+              "candidateBlocks": 1457,
+              "admissibleBlocks": 6,
+              "budgetExceeded": false,
+              "ambiguous": false
+            },
+            "guarded": {
+              "goldEdges": 24,
+              "acceptedEdges": 6,
+              "correctEdges": 6,
+              "falseEdges": 0,
+              "precision": 1.0,
+              "recall": 0.25,
+              "absentSourceEdges": 0,
+              "absentTargetEdges": 0,
+              "sourceUnitsAbstained": 18,
+              "targetUnitsAbstained": 10,
+              "blocks": 6,
+              "multiUnitBlocks": 0,
+              "objective": 0.061763727820881895,
+              "requiredStates": 425,
+              "candidateBlocks": 1457,
+              "admissibleBlocks": 6,
+              "budgetExceeded": false,
+              "ambiguous": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

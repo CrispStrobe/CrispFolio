@@ -1,0 +1,3480 @@
+{
+  "schema": 1,
+  "checked": "2026-12-30",
+  "scope": "All 81 exact downloaded exports. Exact scope comparison for openMGH-derived texts, historical print and provider-declared OCR quality, separate upstream rights review. Research-only; no scan images, no separate commentary/translation, no gold quality claim. Held items metadata only.",
+  "summary": {
+    "reviewed": 81,
+    "approved": 49,
+    "held": 32,
+    "kinds": {
+      "historical-print-ocr-reviewed": 13,
+      "historical-print-proofread": 4,
+      "same-base-annotated": 17,
+      "held": 32,
+      "historical-print-ocr-provisional": 3,
+      "historical-print-transcription": 1,
+      "upstream-ocr-uncollated": 11
+    }
+  },
+  "editions": [
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-acta-sicula",
+      "title": "Acta imperii inedita, I: Acta Sicula",
+      "author": "Autori vari",
+      "editors": [
+        "Eduard Winkelmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-imperii-inedita-1-winkelmann-acta-sicula&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-acta-sicula",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 5
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 627613,
+      "source_sha256": "f1f0ae158d77642220c77da4729bb5b95665202add9492a0d0c4138b050e6cd7",
+      "roles": {
+        "pagina": 1,
+        "testo": 5
+      },
+      "reader_author": "Various authors",
+      "author_id": "various-authors",
+      "work": "acta-imperii-inedita-1-winkelmann-acta-sicula",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "Winkelmann 1880",
+      "review_note": "Historical printed base: Winkelmann 1880. Cross-copy dual OCR and targeted third OCR; names and Roman numerals may be wrong. German regesta. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-kaiser-koenige",
+      "title": "Acta imperii inedita, I: Kaiser und Könige",
+      "author": "Autori vari",
+      "editors": [
+        "Eduard Winkelmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-imperii-inedita-1-winkelmann-kaiser-koenige&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-kaiser-koenige",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 13
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 1642318,
+      "source_sha256": "4a0c3dc1df3b84650cde89fe658652e862e32404aa60ebabd3fe8a64e8f7c4b4",
+      "roles": {
+        "pagina": 1,
+        "testo": 13
+      },
+      "reader_author": "Various authors",
+      "author_id": "various-authors",
+      "work": "acta-imperii-inedita-1-winkelmann-kaiser-koenige",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "Winkelmann 1880",
+      "review_note": "Historical printed base: Winkelmann 1880. Cross-copy dual OCR, targeted third OCR; fold losses partly supplied. German regesta and vernacular text. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-reichssachen",
+      "title": "Acta imperii inedita, I: Reichssachen",
+      "author": "Autori vari",
+      "editors": [
+        "Eduard Winkelmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-imperii-inedita-1-winkelmann-reichssachen&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-reichssachen",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 2
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 458988,
+      "source_sha256": "5c535030cb82082cc7b1beb2a3bbcf48999b9258e8fa965391a62ebe5513becc",
+      "roles": {
+        "pagina": 1,
+        "testo": 2
+      },
+      "reader_author": "Various authors",
+      "author_id": "various-authors",
+      "work": "acta-imperii-inedita-1-winkelmann-reichssachen",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "Winkelmann 1880",
+      "review_note": "Historical printed base: Winkelmann 1880. Cross-copy dual OCR, targeted third OCR; some Old French; German regesta. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "acta-imperii-inedita-2-winkelmann-ludwig",
+      "title": "Acta imperii inedita, II: Acta regum et imperatorum (Ludwig der Bayer)",
+      "author": "Ludovico il Bavaro",
+      "editors": [
+        "Eduard Winkelmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-imperii-inedita-2-winkelmann-ludwig&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-ludwig",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 433730,
+      "source_sha256": "6c9884f7110475f0b1b4e545071f293829727a92b8155802a0af4fd7a66d5488",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Louis the Bavarian",
+      "author_id": "louis-the-bavarian",
+      "work": "acta-imperii-inedita-2-winkelmann-ludwig",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-proofread",
+      "print_edition": "Winkelmann 1885",
+      "review_note": "Historical printed base: Winkelmann 1885. Provider reports full line-by-line reread of Latin, German and apparatus; one stain lacuna remains. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "acta-imperii-inedita-2-winkelmann-philipp-friedrich",
+      "title": "Acta imperii inedita, II: Acta regum et imperatorum (Philipp – Friedrich der Schöne)",
+      "author": "Autori vari",
+      "editors": [
+        "Eduard Winkelmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-imperii-inedita-2-winkelmann-philipp-friedrich&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-philipp-friedrich",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 14
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 994470,
+      "source_sha256": "c46f275ff9a22ae7284f3f09f5ba6bc2e8e3c3645e6a6842f64aa7ff58809efa",
+      "roles": {
+        "pagina": 1,
+        "testo": 14
+      },
+      "reader_author": "Various authors",
+      "author_id": "various-authors",
+      "work": "acta-imperii-inedita-2-winkelmann-philipp-friedrich",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "Winkelmann 1885",
+      "review_note": "Historical printed base: Winkelmann 1885. Secondary OCR and targeted scan checking; two unreadable words marked; German/French contents remain less checked. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "adamo-di-brema-gesta-hammaburgensis",
+      "title": "Gesta Hammaburgensis ecclesiae pontificum",
+      "author": "Adam Bremensis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=adamo-di-brema-gesta-hammaburgensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/adamo-di-brema-gesta-hammaburgensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 515030,
+      "source_sha256": "acee1d4038754f8c2fa7a6869cbc4f3698c27d571c094d9532bdd59a9e5c357b",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Adam of Bremen",
+      "author_id": "adam-of-bremen",
+      "work": "openmgh-bsb00000756",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9df69d6e11b6bc60c5959273b045b7c79f4a253a747471fce32621a3ee282409",
+          "textor_sha256": "acee1d4038754f8c2fa7a6869cbc4f3698c27d571c094d9532bdd59a9e5c357b",
+          "scoped_sha256": "76971502fa1c987060ea96d5da7fbf06bff84fdb4a24dd47e903185e724f7bda",
+          "scope": [
+            "Adami gesta Hamm. eccl. pont."
+          ],
+          "reference_pages": 283,
+          "textor_pages": 283,
+          "common_pages": 283,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 7,
+            "ab": 6,
+            "pb": 283,
+            "lb": 5680,
+            "w": 2756,
+            "hi": 44,
+            "cb": 20,
+            "anchor": 20
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 260,
+            "p": 274,
+            "pb": 283,
+            "placeName": 308,
+            "seg": 590,
+            "persName": 235,
+            "orgName": 433,
+            "hi": 41,
+            "date": 16,
+            "head": 3,
+            "ab": 1
+          },
+          "ref_tokens": 41772,
+          "textor_tokens": 41701,
+          "equal_tokens": 41630,
+          "boundary_equiv_ref": 142,
+          "boundary_equiv_textor": 71,
+          "anchors": 8281,
+          "max_gap": 13,
+          "reference_id": "openmgh.bsb00000756"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000756",
+          "path": "authors/adam-of-bremen/works/openmgh-bsb00000756/openmgh/la-tei.xml",
+          "sha256": "9df69d6e11b6bc60c5959273b045b7c79f4a253a747471fce32621a3ee282409"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "albert-behaim-brief-und-memorialbuch",
+      "title": "Das Brief- und Memorialbuch",
+      "author": "",
+      "editors": [
+        "Thomas Frenz, Peter Herde"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=albert-behaim-brief-und-memorialbuch&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/albert-behaim-brief-und-memorialbuch",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 1674589,
+      "source_sha256": "4603b537e7b7a40b69c4dfa13826708264eb2627442e725e08cac91b5638de3f",
+      "roles": {
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "albert-behaim-brief-und-memorialbuch",
+      "decision": "hold",
+      "review_note": "Modern 2000 MGH edition; no exact upstream grant independently established."
+    },
+    {
+      "id": "alberto-da-gandino-quaestiones-statutorum",
+      "title": "Quaestiones statutorum",
+      "author": "Albertus de Gandino",
+      "editors": [
+        "Arrigo Solmi"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=alberto-da-gandino-quaestiones-statutorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/alberto-da-gandino-quaestiones-statutorum",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 379064,
+      "source_sha256": "5bfbd97bcb52393128279ac07705b7c0c79191f352ab2642c7fa36c8d4dc9d92",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Albertus de Gandino",
+      "author_id": "albertus-de-gandino",
+      "work": "alberto-da-gandino-quaestiones-statutorum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Arrigo Solmi",
+      "review_note": "Historical printed base: BIMAe III (1901), Arrigo Solmi. Dual OCR; apparatus transcribed, about 100 note anchors approximate. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "annales-sancti-pantaleonis-coloniensis",
+      "title": "Annales S. Pantaleonis Coloniensis",
+      "author": "",
+      "editors": [
+        "Hermann Cardauns"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-sancti-pantaleonis-coloniensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-sancti-pantaleonis-coloniensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 104420,
+      "source_sha256": "d2a519c2add404590a3a77bbbb2711f2b2329cc497c05d56df3bd5a7641e6b5b",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "annales-sancti-pantaleonis-coloniensis",
+      "decision": "hold",
+      "review_note": "Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
+    },
+    {
+      "id": "anselmus-de-orto-iuris-civilis-instrumentum",
+      "title": "Iuris civilis instrumentum",
+      "author": "Anselmus de Orto",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=anselmus-de-orto-iuris-civilis-instrumentum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/anselmus-de-orto-iuris-civilis-instrumentum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 83904,
+      "source_sha256": "02e5a7abfc3886577387e3e1ec4aaebc9ba7745a5e0b2f9d106f6a854ccbb607",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Anselmo dall’Orto",
+      "author_id": "anselmo-dall-orto",
+      "work": "anselmus-de-orto-iuris-civilis-instrumentum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-provisional",
+      "print_edition": "BIMAe II (1892), Augusto Gaudenzi",
+      "review_note": "Historical printed base: BIMAe II (1892), Augusto Gaudenzi. Single OCR with systematic correction, not fully collated; no apparatus. Provider-reported review only; not independently collated.",
+      "print_editor": "Augusto Gaudenzi"
+    },
+    {
+      "id": "authenticarum-collectio-antiqua",
+      "title": "Authenticarum collectio antiqua",
+      "author": "Anonymus",
+      "editors": [
+        "Giovanni Battista Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=authenticarum-collectio-antiqua&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/authenticarum-collectio-antiqua",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 169765,
+      "source_sha256": "be3c616ca5359d99688f8f05619193472d86815077a6d7065ae4b0e77ded6eac",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "authenticarum-collectio-antiqua",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Giovanni Battista Palmieri",
+      "review_note": "Historical printed base: BIMAe III (1901), Giovanni Battista Palmieri. Dual OCR and scan-checked doubtful cases; about ten note anchors approximate. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "autperto-vita-paldonis-tatonis-tasonis",
+      "title": "Vita Paldonis, Tatonis et Tasonis",
+      "author": "Ambrosius Autpertus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=autperto-vita-paldonis-tatonis-tasonis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/autperto-vita-paldonis-tatonis-tasonis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 60734,
+      "source_sha256": "74ee8d51d224b0440cd0768bede6330e8ff4b816a2b465338b4b362bb38bf63e",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Ambrosius Autpertus",
+      "author_id": "ambrosius-autpertus",
+      "work": "autperto-vita-paldonis-tatonis-tasonis",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "74ee8d51d224b0440cd0768bede6330e8ff4b816a2b465338b4b362bb38bf63e",
+          "scoped_sha256": "489915fd49675e4fde457d8249634c9f41e39afcd78ddc1c0b4cf3a90fd4e548",
+          "scope": [
+            "Autperti Vita Paldonis, Tatonis et Tasonis Vulturnensium"
+          ],
+          "reference_pages": 10,
+          "textor_pages": 10,
+          "common_pages": 10,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 1,
+            "ab": 1,
+            "pb": 10,
+            "lb": 376,
+            "w": 118
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 16,
+            "pb": 10,
+            "head": 1,
+            "ab": 2,
+            "p": 20,
+            "seg": 39,
+            "persName": 13,
+            "placeName": 9,
+            "orgName": 3,
+            "date": 3
+          },
+          "ref_tokens": 4143,
+          "textor_tokens": 4142,
+          "equal_tokens": 4141,
+          "boundary_equiv_ref": 2,
+          "boundary_equiv_textor": 1,
+          "anchors": 827,
+          "max_gap": 5,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "caffaro-de-liberatione-civitatum-orientis",
+      "title": "De liberatione civitatum Orientis",
+      "author": "Cafarus de Caschifellone",
+      "editors": [
+        "Georg Heinrich Pertz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=caffaro-de-liberatione-civitatum-orientis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/caffaro-de-liberatione-civitatum-orientis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 76504,
+      "source_sha256": "21103de2d71ecb7623ebfcd3ba4c5b6f411b30fed5f788a6a05b6df148352f92",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Cafarus de Caschifellone",
+      "author_id": "cafarus-de-caschifellone",
+      "work": "caffaro-de-liberatione-civitatum-orientis",
+      "decision": "hold",
+      "review_note": "Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
+    },
+    {
+      "id": "catalogi-regum-langobardorum-et-italicorum",
+      "title": "Catalogi regum Langobardorum et Italicorum",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=catalogi-regum-langobardorum-et-italicorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/catalogi-regum-langobardorum-et-italicorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 8
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 151580,
+      "source_sha256": "bb1309d77755d39b931d9d67d783cb9eb16398106277cc316f2007bb82e9331f",
+      "roles": {
+        "pagina": 3,
+        "testo": 8
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "catalogi-regum-langobardorum-et-italicorum",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "bb1309d77755d39b931d9d67d783cb9eb16398106277cc316f2007bb82e9331f",
+          "scoped_sha256": "7d1e363730cdd50b4aa909001c62d781f12d238818c6c151e8ed572186f3ffa8",
+          "scope": [
+            "Cat. regum Lang. et ducum Benevent.",
+            "Cat. comitum Capuae",
+            "Cat. regum Lang. et Ital. Brixiensis et Nonantulanus",
+            "Cat. regum Lang. et Ital. Venetus. Cat. regum Lang. et Ital. Venet.",
+            "Cat. regum Lang. et Ital. Venetus. Cat. regum Lang. et Ital. Lombardus.",
+            "Cat. regum Tuscus",
+            "Cat. regum Ital. Oscelenses",
+            "Cat. imp., regum Ital., ducum Benevent. et Spolet. Farf."
+          ],
+          "reference_pages": 33,
+          "textor_pages": 33,
+          "common_pages": 33,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 15,
+            "ab": 12,
+            "pb": 33,
+            "lb": 1651,
+            "hi": 24,
+            "cb": 42,
+            "anchor": 42,
+            "w": 434
+          },
+          "textor_markup": {
+            "body": 8,
+            "div": 17,
+            "pb": 33,
+            "head": 11,
+            "ab": 5,
+            "p": 61,
+            "hi": 15,
+            "orgName": 45,
+            "placeName": 277,
+            "persName": 312,
+            "date": 64,
+            "seg": 25
+          },
+          "ref_tokens": 11381,
+          "textor_tokens": 11380,
+          "equal_tokens": 11375,
+          "changed_ref": 4,
+          "changed_textor": 4,
+          "boundary_equiv_ref": 2,
+          "boundary_equiv_textor": 1,
+          "anchors": 2158,
+          "max_gap": 17,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.965% reference / 99.965% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "chronica-monasterii-casinensis",
+      "title": "Chronica monasterii Casinensis",
+      "author": "",
+      "editors": [
+        "Hartmut Hoffmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronica-monasterii-casinensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronica-monasterii-casinensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 2568397,
+      "source_sha256": "07a67ccdc78a4a8c44af0814a4703cb9bf7891007e98fa716f8f89839bd7c81e",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "versione": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "chronica-monasterii-casinensis",
+      "decision": "hold",
+      "review_note": "Modern Hartmut Hoffmann MGH edition; OCR and automatically placed variants; exact upstream grant not established."
+    },
+    {
+      "id": "chronicon-hieronymi",
+      "title": "Eusebio-Girolamo, Chronicon",
+      "author": "Eusebio di Cesarea, Girolamo",
+      "editors": [
+        "Fulvio Delle Donne (codifica XML per Textor)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-hieronymi&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-hieronymi",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 616212,
+      "source_sha256": "37d2a0d815737f9b7a9a0595cc88bd339cb952188eca96c8d33f85bf6b416562",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Eusebius of Caesarea, Jerome",
+      "author_id": "eusebius-of-caesarea-jerome",
+      "work": "chronicon-hieronymi",
+      "decision": "hold",
+      "review_note": "Pearse 2005 digital edition, partly uncollated; unclear exact upstream licence."
+    },
+    {
+      "id": "chronicon-patriarcharum-gradensium",
+      "title": "Cronica de singulis patriarchis Novae Aquileiae",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-patriarcharum-gradensium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-patriarcharum-gradensium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 40220,
+      "source_sha256": "85548d562fe50ba7b18fd79c5038ec593e24861354ef6a977a1b9476f4a81ecf",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "chronicon-patriarcharum-gradensium",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "85548d562fe50ba7b18fd79c5038ec593e24861354ef6a977a1b9476f4a81ecf",
+          "scoped_sha256": "f968298c2b3467564cb022e400d8838531f5c3413846555e2c0494c8cb2158ca",
+          "scope": [
+            "Chron. patriarcharum Grad."
+          ],
+          "reference_pages": 5,
+          "textor_pages": 5,
+          "common_pages": 5,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 1,
+            "ab": 1,
+            "pb": 5,
+            "lb": 178,
+            "w": 54
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 17,
+            "pb": 5,
+            "head": 1,
+            "ab": 2,
+            "p": 17,
+            "persName": 54,
+            "placeName": 12,
+            "orgName": 8,
+            "seg": 9
+          },
+          "ref_tokens": 1936,
+          "textor_tokens": 1935,
+          "equal_tokens": 1934,
+          "boundary_equiv_ref": 2,
+          "boundary_equiv_textor": 1,
+          "anchors": 380,
+          "max_gap": 5,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "clemente-iv-epistole-dictamina-testo",
+      "title": "Epistole et dictamina Clementis pape quarti",
+      "author": "",
+      "editors": [
+        "Matthias Thumser"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=clemente-iv-epistole-dictamina-testo&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/clemente-iv-epistole-dictamina-testo",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 1932808,
+      "source_sha256": "77dd17e946cd3c6a1c794c8f5eee6e263152cbabe3cbec3ced2b54c671ca7bce",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "clemente-iv-epistole-dictamina-testo",
+      "decision": "hold",
+      "review_note": "Modern Matthias Thumser edition; underlying grant not established, OCR reconstruction."
+    },
+    {
+      "id": "enrico-di-livonia-chronicon-livoniae",
+      "title": "Chronicon Livoniae",
+      "author": "Henricus Lettus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=enrico-di-livonia-chronicon-livoniae&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/enrico-di-livonia-chronicon-livoniae",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 542284,
+      "source_sha256": "3de76b1aec9544260c5c171e8494811a289b7060a90303b4d23caeb3fd7540c6",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Henry of Livonia",
+      "author_id": "henry-of-livonia",
+      "work": "openmgh-bsb00000734",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "527c4bb38991c25d5ee1437142f64f8f1e7610d5344a928b0ad518d26f2dfe0a",
+          "textor_sha256": "3de76b1aec9544260c5c171e8494811a289b7060a90303b4d23caeb3fd7540c6",
+          "scoped_sha256": "61c5e44a251d21a59c7c4174b7c2160894fa85d1ecf49bf3d90652aa33c8e461",
+          "scope": [
+            "Chron. Liv."
+          ],
+          "reference_pages": 222,
+          "textor_pages": 222,
+          "common_pages": 222,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 31,
+            "ab": 31,
+            "pb": 222,
+            "lb": 6695,
+            "hi": 33,
+            "w": 1636
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 31,
+            "p": 257,
+            "pb": 222,
+            "seg": 668,
+            "placeName": 24,
+            "persName": 182,
+            "orgName": 140,
+            "hi": 15,
+            "head": 20,
+            "date": 3
+          },
+          "ref_tokens": 54001,
+          "textor_tokens": 53981,
+          "equal_tokens": 53959,
+          "changed_ref": 2,
+          "changed_textor": 2,
+          "boundary_equiv_ref": 40,
+          "boundary_equiv_textor": 20,
+          "anchors": 10748,
+          "max_gap": 6,
+          "reference_id": "openmgh.bsb00000734"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000734",
+          "path": "authors/henry-of-livonia/works/openmgh-bsb00000734/openmgh/la-tei.xml",
+          "sha256": "527c4bb38991c25d5ee1437142f64f8f1e7610d5344a928b0ad518d26f2dfe0a"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.996% reference / 99.996% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "ex-miraculis-sancti-antonini-surrentini",
+      "title": "Ex miraculis sancti Antonini abbatis Surrentini",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ex-miraculis-sancti-antonini-surrentini&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ex-miraculis-sancti-antonini-surrentini",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 31383,
+      "source_sha256": "74a139dd4d1a9886b60ebff2be5c66f453cfb1289aadce3bd32b97a27abcac9c",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "ex-miraculis-sancti-antonini-surrentini",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "74a139dd4d1a9886b60ebff2be5c66f453cfb1289aadce3bd32b97a27abcac9c",
+          "scoped_sha256": "7a95552ac76006415181c280ae707e2a1cb7403ab9940f580b5bf88239940cdf",
+          "scope": [
+            "Ex miraculis s. Antonini abb. Surrentini"
+          ],
+          "reference_pages": 3,
+          "textor_pages": 3,
+          "common_pages": 3,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 1,
+            "ab": 1,
+            "pb": 3,
+            "lb": 117,
+            "hi": 2,
+            "w": 44
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 1,
+            "pb": 3,
+            "head": 1,
+            "ab": 1,
+            "p": 6,
+            "persName": 11,
+            "placeName": 6,
+            "seg": 14,
+            "orgName": 2
+          },
+          "ref_tokens": 1297,
+          "textor_tokens": 1297,
+          "equal_tokens": 1297,
+          "anchors": 259,
+          "max_gap": 2,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "ex-vitis-sanctorum-sabini-et-pardi",
+      "title": "Ex vitis sanctorum Sabini et Pardi",
+      "author": "Anonimo e Radoino",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ex-vitis-sanctorum-sabini-et-pardi&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ex-vitis-sanctorum-sabini-et-pardi",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 34938,
+      "source_sha256": "b7df87bb444c31d22265af57fefb1b8bd56a5c57ddb3fcd23d7c3491f05108f6",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous and Radoin",
+      "author_id": "anonymous-and-radoin",
+      "work": "ex-vitis-sanctorum-sabini-et-pardi",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "b7df87bb444c31d22265af57fefb1b8bd56a5c57ddb3fcd23d7c3491f05108f6",
+          "scoped_sha256": "88db31fa3b433e7bbe16d8e3e280d7277eee485804876317bac1c568902dfe04",
+          "scope": [
+            "Ex vitis s. Sabini et s. Pardi"
+          ],
+          "reference_pages": 5,
+          "textor_pages": 5,
+          "common_pages": 5,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 3,
+            "ab": 2,
+            "pb": 5,
+            "lb": 157,
+            "hi": 2,
+            "w": 58
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 2,
+            "pb": 5,
+            "head": 2,
+            "ab": 2,
+            "p": 9,
+            "seg": 14,
+            "persName": 15,
+            "placeName": 14,
+            "orgName": 15
+          },
+          "ref_tokens": 1747,
+          "textor_tokens": 1747,
+          "equal_tokens": 1747,
+          "anchors": 349,
+          "max_gap": 1,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "facio-de-viris-illustribus",
+      "title": "De viris illustribus",
+      "author": "Bartholomaeus Facius",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509678",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=facio-de-viris-illustribus&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/facio-de-viris-illustribus",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 178283,
+      "source_sha256": "87ffc88e3d5232eed6b5c770daa6ee2c3d11c1f98f4d0e192bac3223ee51651d",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Bartholomaeus Facius",
+      "author_id": "bartholomaeus-facius",
+      "work": "facio-de-viris-illustribus",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-transcription",
+      "print_edition": "Lorenzo Mehus, Florence 1745",
+      "review_note": "Historical 1745 printed Latin reading (Mehus), section/page anchors and automated entities. Exact Textor grant; no modern edition cited as textual base. Independent collation not established."
+    },
+    {
+      "id": "federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel",
+      "title": "Ungedruckte Stauferurkunden für S. Giovanni in Fiore",
+      "author": "Fridericus II imperator",
+      "editors": [
+        "Klaus Höflinger, Joachim Spiegel"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 79721,
+      "source_sha256": "3af47d35ee12e73ec32a7b636052fa27f8f0473bf9cd1c077a76aadb7cc0c670",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Frederick II",
+      "author_id": "frederick-ii",
+      "work": "federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel",
+      "decision": "hold",
+      "review_note": "Höflinger–Spiegel 1993 edition; exact underlying grant not established."
+    },
+    {
+      "id": "fundatio-monasterii-sancti-salvatoris-montis-amiati",
+      "title": "Fundatio monasterii Sancti Salvatoris Montis Amiati",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=fundatio-monasterii-sancti-salvatoris-montis-amiati&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/fundatio-monasterii-sancti-salvatoris-montis-amiati",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 28894,
+      "source_sha256": "70ec5566575394eaa72a63ba5173fdcbea2dedd946c78be2aa13a1b1b40a136d",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "fundatio-monasterii-sancti-salvatoris-montis-amiati",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "70ec5566575394eaa72a63ba5173fdcbea2dedd946c78be2aa13a1b1b40a136d",
+          "scoped_sha256": "afa56bf710ada29debb856fad4c11a7062b24e468073a0bcc273bd38d9b6a8d2",
+          "scope": [
+            "Fundatio mon. S. Salvatoris Montis-Amiati"
+          ],
+          "reference_pages": 2,
+          "textor_pages": 2,
+          "common_pages": 2,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 1,
+            "ab": 1,
+            "pb": 2,
+            "lb": 77,
+            "w": 8
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 1,
+            "pb": 2,
+            "head": 1,
+            "ab": 3,
+            "p": 5,
+            "persName": 1,
+            "orgName": 3,
+            "seg": 18,
+            "placeName": 4
+          },
+          "ref_tokens": 882,
+          "textor_tokens": 882,
+          "equal_tokens": 882,
+          "anchors": 176,
+          "max_gap": 2,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "gesta-abbatum-fontanellensium",
+      "title": "Gesta abbatum Fontanellensium",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=gesta-abbatum-fontanellensium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/gesta-abbatum-fontanellensium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 187072,
+      "source_sha256": "79f6a60f527b37884d9f588692aa9af8296b656fb6041b1ad30ce043096a3076",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Various authors",
+      "author_id": "various-authors",
+      "work": "openmgh-bsb00000731",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "2938e24af845b5ab0d59ba2076eb2b7a6ae64ad49807f281629f01134cc584fc",
+          "textor_sha256": "79f6a60f527b37884d9f588692aa9af8296b656fb6041b1ad30ce043096a3076",
+          "scoped_sha256": "305831ec72fcbee6557c2edcb867c46c5669fd9ffe799763fbabf97d8611520e",
+          "scope": [
+            "Gesta abb. Fontan."
+          ],
+          "reference_pages": 50,
+          "textor_pages": 50,
+          "common_pages": 50,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 1,
+            "ab": 1,
+            "pb": 50,
+            "lb": 1954,
+            "w": 674,
+            "hi": 37
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 19,
+            "pb": 50,
+            "head": 1,
+            "ab": 1,
+            "p": 68,
+            "seg": 122,
+            "orgName": 42,
+            "persName": 256,
+            "placeName": 43,
+            "hi": 14,
+            "date": 19
+          },
+          "ref_tokens": 14794,
+          "textor_tokens": 14780,
+          "equal_tokens": 14768,
+          "boundary_equiv_ref": 24,
+          "boundary_equiv_textor": 12,
+          "changed_ref": 2,
+          "changed_textor": 0,
+          "anchors": 2934,
+          "max_gap": 8,
+          "reference_id": "openmgh.bsb00000731"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000731",
+          "path": "authors/various-authors/works/openmgh-bsb00000731/openmgh/la-tei.xml",
+          "sha256": "2938e24af845b5ab0d59ba2076eb2b7a6ae64ad49807f281629f01134cc584fc"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.986% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "gesta-episcoporum-neapolitanorum",
+      "title": "Gesta episcoporum Neapolitanorum",
+      "author": "Anonimi e Giovanni Diacono",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=gesta-episcoporum-neapolitanorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/gesta-episcoporum-neapolitanorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 400829,
+      "source_sha256": "05d4b6ad2f9980ad8832ffb3a4dd1086b0775adcf631b0eb9f2eeded2a203e27",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous authors and John the Deacon",
+      "author_id": "anonymous-authors-and-john-the-deacon",
+      "work": "gesta-episcoporum-neapolitanorum",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "05d4b6ad2f9980ad8832ffb3a4dd1086b0775adcf631b0eb9f2eeded2a203e27",
+          "scoped_sha256": "b37d2199bcbbeab84333a187ea098de207cc91fd45e2b4579c718315ebb48f65",
+          "scope": [
+            "Gesta ep. Neapol."
+          ],
+          "reference_pages": 66,
+          "textor_pages": 66,
+          "common_pages": 66,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 12,
+            "ab": 12,
+            "pb": 66,
+            "lb": 2833,
+            "hi": 3,
+            "w": 854
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 114,
+            "ab": 5,
+            "pb": 66,
+            "head": 10,
+            "p": 219,
+            "persName": 748,
+            "orgName": 102,
+            "placeName": 306,
+            "seg": 364,
+            "hi": 1
+          },
+          "ref_tokens": 31881,
+          "textor_tokens": 31871,
+          "equal_tokens": 31861,
+          "changed_ref": 2,
+          "changed_textor": 1,
+          "boundary_equiv_ref": 18,
+          "boundary_equiv_textor": 9,
+          "anchors": 6349,
+          "max_gap": 9,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.994% reference / 99.997% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "giacomo-da-viterbo-de-regimine-christiano",
+      "title": "De regimine Christiano",
+      "author": "Iacobus de Viterbio",
+      "editors": [
+        "Robert W. Dyson"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=giacomo-da-viterbo-de-regimine-christiano&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/giacomo-da-viterbo-de-regimine-christiano",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 446676,
+      "source_sha256": "0e73897cac3442e5182b3d066ab7abb062ee7261850ccfbe0e833eea42c3c6fb",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "James of Viterbo",
+      "author_id": "james-of-viterbo",
+      "work": "giacomo-da-viterbo-de-regimine-christiano",
+      "decision": "hold",
+      "review_note": "Dyson, Brill 2009 critical edition; underlying permission not established."
+    },
+    {
+      "id": "gioacchino-da-fiore-tractatus-super-quatuor-evangelia",
+      "title": "Tractatus super quatuor Evangelia",
+      "author": "Ioachim de Flore",
+      "editors": [
+        "Francesco Santi"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=gioacchino-da-fiore-tractatus-super-quatuor-evangelia&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/gioacchino-da-fiore-tractatus-super-quatuor-evangelia",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 741683,
+      "source_sha256": "b662b6b1ebc9d4e9e957c677885f1ea5be80d4eb79bafebc6120a005db6654a7",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Joachim of Fiore",
+      "author_id": "joachim-of-fiore",
+      "work": "gioacchino-da-fiore-tractatus-super-quatuor-evangelia",
+      "decision": "hold",
+      "review_note": "Santi, ISIME 2002; underlying permission not established."
+    },
+    {
+      "id": "giovanni-capuano-cavensium-abbatum-nomina",
+      "title": "Cavensium abbatum nomina versibus comprehensa",
+      "author": "Iohannes Capuanus monachus Cavensis",
+      "editors": [
+        "Leone Mattei-Cerasoli"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=giovanni-capuano-cavensium-abbatum-nomina&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/giovanni-capuano-cavensium-abbatum-nomina",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 7343,
+      "source_sha256": "5e74abcf25dc8ccf20d9f6958c4b1d427abbce0b8cb8f76ca0ef188f826f324f",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Iohannes Capuanus monachus Cavensis",
+      "author_id": "iohannes-capuanus-monachus-cavensis",
+      "work": "giovanni-capuano-cavensium-abbatum-nomina",
+      "decision": "hold",
+      "review_note": "Mattei-Cerasoli 1941 edition; underlying edition rights unresolved."
+    },
+    {
+      "id": "giovanni-da-viterbo-liber-de-regimine-civitatum",
+      "title": "Liber de regimine civitatum",
+      "author": "Giovanni da Viterbo",
+      "editors": [
+        "Gaetano Salvemini"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=giovanni-da-viterbo-liber-de-regimine-civitatum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/giovanni-da-viterbo-liber-de-regimine-civitatum",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 373508,
+      "source_sha256": "7b1a200a30c483d07627ce9b0de2932a1e11b27199905f64e215784f11d51e0e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "John of Viterbo",
+      "author_id": "john-of-viterbo",
+      "work": "giovanni-da-viterbo-liber-de-regimine-civitatum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-proofread",
+      "print_edition": "BIMAe III (1901), Gaetano Salvemini",
+      "review_note": "Historical printed base: BIMAe III (1901), Gaetano Salvemini. Provider reports full line-by-line reread and all 1,062 apparatus anchors checked; Latin and vernacular. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "giovanni-porta-de-coronatione-karoli-iv",
+      "title": "Liber de coronatione Karoli IV imperatoris",
+      "author": "Iohannes Porta de Annoniaco",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=giovanni-porta-de-coronatione-karoli-iv&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/giovanni-porta-de-coronatione-karoli-iv",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 3
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 436960,
+      "source_sha256": "267656e97a75027c67a282637ee1f77ff57f412fc241b544039e77a57a42c7a2",
+      "roles": {
+        "pagina": 3,
+        "testo": 3
+      },
+      "reader_author": "John Porta of Annoniaco",
+      "author_id": "john-porta-of-annoniaco",
+      "work": "openmgh-bsb00000737",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "b6fda03d0ff864eea40fafea8e5d7487e6083a467ed6def3e5d0bce7bd030a11",
+          "textor_sha256": "267656e97a75027c67a282637ee1f77ff57f412fc241b544039e77a57a42c7a2",
+          "scoped_sha256": "ad045ead852f664a9f92201b51d581886a4f2639c61465a92c63b311b575bb3a",
+          "scope": [
+            "Praef. Petri card. Ost.",
+            "Rel. Ioh. Porta",
+            "Itinerarium card."
+          ],
+          "reference_pages": 145,
+          "textor_pages": 145,
+          "common_pages": 145,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 3,
+            "ab": 3,
+            "pb": 145,
+            "lb": 4894,
+            "hi": 2817,
+            "w": 2028,
+            "cb": 2,
+            "anchor": 2
+          },
+          "textor_markup": {
+            "body": 3,
+            "div": 180,
+            "pb": 145,
+            "head": 3,
+            "p": 252,
+            "hi": 801,
+            "persName": 311,
+            "seg": 425,
+            "date": 10,
+            "placeName": 177,
+            "orgName": 31,
+            "ab": 1
+          },
+          "ref_tokens": 35975,
+          "textor_tokens": 35952,
+          "equal_tokens": 35930,
+          "boundary_equiv_ref": 45,
+          "boundary_equiv_textor": 22,
+          "anchors": 6914,
+          "max_gap": 34,
+          "reference_id": "openmgh.bsb00000737"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000737",
+          "path": "authors/john-porta-of-annoniaco/works/openmgh-bsb00000737/openmgh/la-tei.xml",
+          "sha256": "b6fda03d0ff864eea40fafea8e5d7487e6083a467ed6def3e5d0bce7bd030a11"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "giovanni-viktring-liber-certarum-historiarum",
+      "title": "Liber certarum historiarum",
+      "author": "Iohannes Victoriensis abbas",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=giovanni-viktring-liber-certarum-historiarum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/giovanni-viktring-liber-certarum-historiarum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 2
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 1823761,
+      "source_sha256": "fd7b0c774402d5d2ad051a4c0b1dd8c08aca24c2c7e05a316957260e64bc528c",
+      "roles": {
+        "pagina": 3,
+        "testo": 2
+      },
+      "reader_author": "Iohannes Victoriensis abbas",
+      "author_id": "iohannes-victoriensis-abbas",
+      "work": "giovanni-viktring-liber-certarum-historiarum",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "c1b627b6a9ee3e65924d9de208283a55587d5fa86632de91503af126a897de35",
+          "textor_sha256": "2a2043fa3af51f7af05c585cef21189d0f2fb99cff7c68a7c22b78018061ddbc",
+          "scoped_sha256": "bb5b2431222a7a37b521d59d1524fa9cb6acee75596e0d9178fd9807d86d1eeb",
+          "scope": [
+            "Ioh. Vict. hist."
+          ],
+          "reference_pages": 387,
+          "textor_pages": 387,
+          "common_pages": 387,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 104,
+            "ab": 103,
+            "pb": 387,
+            "lb": 12776,
+            "hi": 1171,
+            "w": 6146,
+            "cb": 11,
+            "anchor": 11
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 103,
+            "pb": 387,
+            "head": 9,
+            "p": 449,
+            "persName": 3225,
+            "date": 367,
+            "placeName": 1435,
+            "orgName": 747,
+            "hi": 630,
+            "seg": 1012,
+            "foreign": 2,
+            "ab": 7
+          },
+          "ref_tokens": 93036,
+          "textor_tokens": 92976,
+          "equal_tokens": 92841,
+          "boundary_equiv_ref": 181,
+          "boundary_equiv_textor": 90,
+          "changed_ref": 14,
+          "changed_textor": 45,
+          "anchors": 18065,
+          "max_gap": 72,
+          "reference_id": "openmgh.bsb00000738"
+        },
+        {
+          "reference_sha256": "09ad39d30b34e58f27fa81ff026460dfcc55886526d3b1ace815c2805c8f6f80",
+          "textor_sha256": "a181993f507135e40b6ac15b00bcb57b265c48a20637a9ece98d3d7dbb6f5bdf",
+          "scoped_sha256": "755bccb920a9ef1bae89c6d90ddb1b2de0cd6f184efeff5547968a6480a15179",
+          "scope": [
+            "Ioh. Vict. hist."
+          ],
+          "reference_pages": 237,
+          "textor_pages": 237,
+          "common_pages": 237,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 75,
+            "ab": 74,
+            "pb": 237,
+            "lb": 6843,
+            "hi": 631,
+            "w": 3228
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 74,
+            "ab": 7,
+            "pb": 237,
+            "hi": 350,
+            "p": 233,
+            "orgName": 207,
+            "persName": 1242,
+            "seg": 569,
+            "placeName": 394,
+            "date": 79,
+            "foreign": 7,
+            "head": 1
+          },
+          "ref_tokens": 48025,
+          "textor_tokens": 47962,
+          "equal_tokens": 47900,
+          "boundary_equiv_ref": 125,
+          "boundary_equiv_textor": 62,
+          "anchors": 9270,
+          "max_gap": 25,
+          "reference_id": "openmgh.bsb00000739"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000738",
+          "path": "authors/john-of-viktring/works/openmgh-bsb00000738/openmgh/la-tei.xml",
+          "sha256": "c1b627b6a9ee3e65924d9de208283a55587d5fa86632de91503af126a897de35"
+        },
+        {
+          "id": "bsb00000739",
+          "path": "authors/john-of-viktring/works/openmgh-bsb00000739/openmgh/la-tei.xml",
+          "sha256": "09ad39d30b34e58f27fa81ff026460dfcc55886526d3b1ace815c2805c8f6f80"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.985% reference / 99.952% Textor normalized tokens incl. split/join equivalence, 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "historiae-langobardorum-fabulosae",
+      "title": "Historiae Langobardorum fabulosae",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=historiae-langobardorum-fabulosae&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/historiae-langobardorum-fabulosae",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 60179,
+      "source_sha256": "f837c8608d935f21a6973ddbabbfc3748e16cd30c101c29fdfbf5d88582ba223",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "historiae-langobardorum-fabulosae",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "f837c8608d935f21a6973ddbabbfc3748e16cd30c101c29fdfbf5d88582ba223",
+          "scoped_sha256": "d0dcf819e3c93240db52a6f5133b7247887de16506adc1b4c1cacc70e5481037",
+          "scope": [
+            "Hist. Lang. fabulosae"
+          ],
+          "reference_pages": 12,
+          "textor_pages": 12,
+          "common_pages": 12,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 6,
+            "ab": 6,
+            "pb": 12,
+            "lb": 556,
+            "hi": 5,
+            "cb": 15,
+            "w": 312,
+            "anchor": 15
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 6,
+            "ab": 4,
+            "pb": 12,
+            "p": 20,
+            "hi": 3,
+            "placeName": 59,
+            "seg": 26,
+            "orgName": 34,
+            "persName": 16,
+            "head": 1
+          },
+          "ref_tokens": 3821,
+          "textor_tokens": 3818,
+          "equal_tokens": 3810,
+          "changed_ref": 11,
+          "changed_textor": 8,
+          "anchors": 743,
+          "max_gap": 17,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 99.712% reference / 99.790% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "hugo-de-porta-ravennate-summula-de-pugna",
+      "title": "Summula de pugna",
+      "author": "Hugo de Porta Ravennate",
+      "editors": [
+        "Giovanni Battista Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=hugo-de-porta-ravennate-summula-de-pugna&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/hugo-de-porta-ravennate-summula-de-pugna",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 27789,
+      "source_sha256": "15f160a4fc496dc441b66cd9315d6394c222c718b8b56ce2598f6fca4574fbb3",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Hugo de Porta Ravennate",
+      "author_id": "hugo-de-porta-ravennate",
+      "work": "hugo-de-porta-ravennate-summula-de-pugna",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe I, second edition (1913), Giovanni Battista Palmieri",
+      "review_note": "Historical printed base: BIMAe I, second edition (1913), Giovanni Battista Palmieri. Dual OCR plus targeted scan checking; textual notes only. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "hugolinus-summa-super-usibus-feudorum",
+      "title": "Summa super usibus feudorum",
+      "author": "Hugolinus presbiteri",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=hugolinus-summa-super-usibus-feudorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/hugolinus-summa-super-usibus-feudorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 59321,
+      "source_sha256": "d8b92a5982b88c8f7e2bb5dd3b9363efab1f7b737c67d96882a4d0cc9ead6ab9",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Hugolinus",
+      "author_id": "hugolinus",
+      "work": "hugolinus-summa-super-usibus-feudorum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-provisional",
+      "print_edition": "BIMAe II (1892), Augusto Gaudenzi",
+      "review_note": "Historical printed base: BIMAe II (1892), Augusto Gaudenzi. Single OCR with systematic corrections, not fully collated; no apparatus. Provider-reported review only; not independently collated.",
+      "print_editor": "Augusto Gaudenzi"
+    },
+    {
+      "id": "huillard-historia-diplomatica-i-1",
+      "title": "Historia diplomatica Friderici secundi, tomo I/1",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-i-1&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-1",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 919669,
+      "source_sha256": "439628c357daabf636bbd69e8a74fa486c0494cdccd20faeb04d7eb398ef6c92",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-i-1",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-i-2",
+      "title": "Historia diplomatica Friderici secundi, tomo I/2",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-i-2&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-2",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1627684,
+      "source_sha256": "e3d9bc8f0d040b8f8b13946715db8452ea7f62a4f7581458a8577a7937c48809",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-i-2",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-ii-1",
+      "title": "Historia diplomatica Friderici secundi, tomo II/1",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-ii-1&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-1",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1534331,
+      "source_sha256": "b063a9b4ad9878c864d3ea19aec95d4ab96673d74dc42c1c344f37b9d55d7241",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-ii-1",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-ii-2",
+      "title": "Historia diplomatica Friderici secundi, tomo II/2",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-ii-2&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-2",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 954043,
+      "source_sha256": "c759ffebb111e9f5e37f61fa57478568d74a9bdab587dde0a106818cf8d9e8a3",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-ii-2",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-iii",
+      "title": "Historia diplomatica Friderici secundi, tomo III",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-iii&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-iii",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1271498,
+      "source_sha256": "230533c4f8c4d4381a80929dcaf1037620808a63653fad5fcc6bb9456be8a61c",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-iii",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-iv-1",
+      "title": "Historia diplomatica Friderici secundi, tomo IV/1",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-iv-1&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-1",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1250493,
+      "source_sha256": "797fbe56f699fc73167bb658cd64203dc47f81c7d8134d9b1e682934e565abed",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-iv-1",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-iv-2",
+      "title": "Historia diplomatica Friderici secundi, tomo IV/2",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-iv-2&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-2",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1044250,
+      "source_sha256": "8459907e9631df8bf6886267b8921ebb7bc221d2d79eea7f4622cdfc9094c582",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-iv-2",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-v-1",
+      "title": "Historia diplomatica Friderici secundi, tomo V/1",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-v-1&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-1",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1779761,
+      "source_sha256": "1f0bb9d3d57db9097fb5bef86ee6c9718b4c9d0549f4a3638fb274bfb246c05e",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-v-1",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-v-2",
+      "title": "Historia diplomatica Friderici secundi, tomo V/2",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-v-2&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-2",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1565316,
+      "source_sha256": "7eb72844d6244e96eeffa4817775e7c24630fa8c16717e78a49c0b6f9128ad09",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-v-2",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-vi-1",
+      "title": "Historia diplomatica Friderici secundi, tomo VI/1",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-vi-1&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-1",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1384053,
+      "source_sha256": "c00ea2408db3491387f46167c4eb2c396b7df48f43b5bbfdc047bc2c8607cebb",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-vi-1",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "huillard-historia-diplomatica-vi-2",
+      "title": "Historia diplomatica Friderici secundi, tomo VI/2",
+      "author": "Fridericus II imperator et alii",
+      "editors": [
+        "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=huillard-historia-diplomatica-vi-2&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-2",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1055158,
+      "source_sha256": "5ca3b228ccb1b82536a9119443b296c7ceb2b47b824a814c05e7cf80212e46d2",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Frederick II and others",
+      "author_id": "frederick-ii-holy-roman-emperor",
+      "work": "huillard-historia-diplomatica-vi-2",
+      "decision": "publish-tier-b",
+      "kind": "upstream-ocr-uncollated",
+      "print_edition": "Huillard-Bréholles, Paris 1852–1861",
+      "upstream_credit": "Roberto Delle Donne (ed.), Mezzogiorno medievale, FedOAPress 2026, https://mezzogiornomedievale.unina.it/, doi:10.6093/978-88-6887-470-4; online text/data CC BY-NC-SA 4.0",
+      "review_note": "Provisional historical-print OCR from Mezzogiorno medievale. Automatic corrections and paragraph reconstruction only; the provider explicitly states it has not been collated. Not a high-quality text or benchmark. Online project text/data grant CC BY-NC-SA 4.0 agrees with Textor source-specific attribution; separate publication catalogue lists CC BY-SA."
+    },
+    {
+      "id": "innsbrucker-briefsammlung-testo",
+      "title": "Die Innsbrucker Briefsammlung",
+      "author": "",
+      "editors": [
+        "Josef Riedmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=innsbrucker-briefsammlung-testo&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/innsbrucker-briefsammlung-testo",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 478415,
+      "source_sha256": "0d5de1e3a11d5010b5e63ad7061e441be09d6f66255b1bfadbe7317635985432",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "innsbrucker-briefsammlung-testo",
+      "decision": "hold",
+      "review_note": "Modern Riedmann MGH edition; underlying grant not established."
+    },
+    {
+      "id": "irnerio-formularium-tabellionum",
+      "title": "Formularium tabellionum",
+      "author": "Irnerius (attribuito)",
+      "editors": [
+        "Augusto Gaudenzi, Giovanni Battista Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=irnerio-formularium-tabellionum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/irnerio-formularium-tabellionum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 213134,
+      "source_sha256": "4fa1eab729c64eefc3854a9969940f88390a29e2742884af4e0365a2b3794595",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Irnerius (attributed)",
+      "author_id": "irnerius-attributed",
+      "work": "irnerio-formularium-tabellionum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe I, second edition (1913), Gaudenzi and Palmieri",
+      "review_note": "Historical printed base: BIMAe I, second edition (1913), Gaudenzi and Palmieri. Dual OCR; glosses fully reread, some note and gloss anchors approximate. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "jacopo-bertaldo-splendor-venetorum-consuetudinum",
+      "title": "Splendor Venetorum civitatis consuetudinum",
+      "author": "Iacobus Bertaldus",
+      "editors": [
+        "Francesco Schupfer"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=jacopo-bertaldo-splendor-venetorum-consuetudinum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/jacopo-bertaldo-splendor-venetorum-consuetudinum",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 332991,
+      "source_sha256": "37f7b8b242ad1daf81e7846a49dcfaa8179ba81840adf17d60e5097a2890619b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Iacobus Bertaldus",
+      "author_id": "iacobus-bertaldus",
+      "work": "jacopo-bertaldo-splendor-venetorum-consuetudinum",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Francesco Schupfer",
+      "review_note": "Historical printed base: BIMAe III (1901), Francesco Schupfer. Dual OCR, doubtful readings checked; about twenty note anchors approximate. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "kampanische-briefsammlung-testo",
+      "title": "Die Kampanische Briefsammlung (Paris lat. 11867)",
+      "author": "",
+      "editors": [
+        "Susanne Tuczek"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=kampanische-briefsammlung-testo&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/kampanische-briefsammlung-testo",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 645443,
+      "source_sha256": "4765b5a9de8f2fbbb6eac4e4038499c9a80c9ea2c441b42908928cdef55b81a8",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "kampanische-briefsammlung-testo",
+      "decision": "hold",
+      "review_note": "Tuczek 2010 MGH edition; underlying grant not established."
+    },
+    {
+      "id": "liber-de-apparitione-sancti-michaelis",
+      "title": "Liber de apparitione sancti Michaelis in monte Gargano",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=liber-de-apparitione-sancti-michaelis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/liber-de-apparitione-sancti-michaelis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 49485,
+      "source_sha256": "cd836d1ca2c9e5ec079cbaa38b01b037edc7f258aff9af5ad104ae8993540b60",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "liber-de-apparitione-sancti-michaelis",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "cd836d1ca2c9e5ec079cbaa38b01b037edc7f258aff9af5ad104ae8993540b60",
+          "scoped_sha256": "3213c74e7f2bf6cabbeebfbb5a4f07997d700acfb3e7c2c74f8ff98f72ac6ac1",
+          "scope": [
+            "Lib. de apparitione s. Mich. in monte Gargano"
+          ],
+          "reference_pages": 5,
+          "textor_pages": 5,
+          "common_pages": 5,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 3,
+            "ab": 2,
+            "pb": 5,
+            "lb": 211,
+            "w": 56,
+            "hi": 1
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 12,
+            "pb": 5,
+            "head": 2,
+            "p": 14,
+            "persName": 34,
+            "seg": 31,
+            "placeName": 16,
+            "hi": 1,
+            "orgName": 4
+          },
+          "ref_tokens": 2446,
+          "textor_tokens": 2446,
+          "equal_tokens": 2446,
+          "anchors": 489,
+          "max_gap": 1,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "manetti-de-dignitate-et-excellentia-hominis-marcellino",
+      "title": "De dignitate et excellentia hominis",
+      "author": "Iannotius Manettus",
+      "editors": [
+        "Giuseppe Marcellino"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=manetti-de-dignitate-et-excellentia-hominis-marcellino&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/manetti-de-dignitate-et-excellentia-hominis-marcellino",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 236057,
+      "source_sha256": "d99a7a0de6b1e4c0093bbb124aebf9efb43671a4eaf484b63d7f2b4b2d400886",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Giannozzo Manetti",
+      "author_id": "giannozzo-manetti",
+      "work": "manetti-de-dignitate-et-excellentia-hominis-marcellino",
+      "decision": "hold",
+      "review_note": "Marcellino 2018 based on Leonard 1975 critical text; underlying permission not established."
+    },
+    {
+      "id": "martino-troppau-chronicon",
+      "title": "Chronicon pontificum et imperatorum",
+      "author": "",
+      "editors": [
+        "Anna-Dorothee von den Brincken"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=martino-troppau-chronicon&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/martino-troppau-chronicon",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 902177,
+      "source_sha256": "f27d7a333042c03cde31569eeffffaeb091f0c8a6c6d66cc02190c3106129d3b",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "martino-troppau-chronicon",
+      "decision": "hold",
+      "review_note": "Modern digital MGH edition, including variants; exact upstream grant not established."
+    },
+    {
+      "id": "niccolo-perotti-rudimenta-grammatices",
+      "source_sha256": "7223e7e0d5406607ff5610273f5460db2deea2679b111f0ba887df29288d19c3",
+      "source_bytes": 652743,
+      "decision": "hold",
+      "review_note": "Export has an unapproved or ambiguous licence; no reader activation.",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=niccolo-perotti-rudimenta-grammatices&data=tei&lang=en"
+    },
+    {
+      "id": "orfino-da-lodi-de-regimine-et-sapientia-potestatis",
+      "title": "De regimine et sapientia potestatis",
+      "author": "Orfinus Laudensis",
+      "editors": [
+        "Antonio Ceruti"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=orfino-da-lodi-de-regimine-et-sapientia-potestatis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/orfino-da-lodi-de-regimine-et-sapientia-potestatis",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 111868,
+      "source_sha256": "01f5c2007867bb02107d187314b24349c5e79f35824f8405faab17f77694b7cf",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Orfinus Laudensis",
+      "author_id": "orfinus-laudensis",
+      "work": "orfino-da-lodi-de-regimine-et-sapientia-potestatis",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-proofread",
+      "print_edition": "Antonio Ceruti (1869)",
+      "review_note": "Historical printed base: Antonio Ceruti (1869). Provider reports full reread of poem, rubrics and retained apparatus against print. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "pauli-historiae-langobardorum-continuationes",
+      "title": "Pauli Historiae Langobardorum continuationes",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pauli-historiae-langobardorum-continuationes&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pauli-historiae-langobardorum-continuationes",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 143896,
+      "source_sha256": "e815ad8495dced0fce871ffa5724d72b3fdd0c9d9286ea51a7d3886a18b18193",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "pauli-historiae-langobardorum-continuationes",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "e815ad8495dced0fce871ffa5724d72b3fdd0c9d9286ea51a7d3886a18b18193",
+          "scoped_sha256": "6fc595c855e1feeaf15679d81a6fa8000df72087a9945d19c7c82267987c8353",
+          "scope": [
+            "Pauli cont."
+          ],
+          "reference_pages": 22,
+          "textor_pages": 22,
+          "common_pages": 22,
+          "missing_marker_groups": [],
+          "reference_markup": {
+            "body": 1,
+            "div": 5,
+            "ab": 5,
+            "pb": 22,
+            "lb": 857,
+            "w": 218,
+            "hi": 18
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 149,
+            "ab": 2,
+            "pb": 22,
+            "head": 4,
+            "p": 157,
+            "placeName": 191,
+            "orgName": 77,
+            "persName": 232,
+            "seg": 100,
+            "hi": 17,
+            "date": 9,
+            "name": 1
+          },
+          "ref_tokens": 8982,
+          "textor_tokens": 8980,
+          "equal_tokens": 8978,
+          "boundary_equiv_ref": 4,
+          "boundary_equiv_textor": 2,
+          "anchors": 1792,
+          "max_gap": 6,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "pillio-da-medicina-libellus-de-preparatoriis-litium",
+      "title": "Libellus de preparatoriis litium et earum preambulis",
+      "author": "Pillius Medicinensis",
+      "editors": [
+        "Giovanni Battista Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pillio-da-medicina-libellus-de-preparatoriis-litium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pillio-da-medicina-libellus-de-preparatoriis-litium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 317321,
+      "source_sha256": "8a8fa5771e31718465e02e553bf8f130bf087f7a350c23750e89d5f520472b72",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Pillius Medicinensis",
+      "author_id": "pillius-medicinensis",
+      "work": "pillio-da-medicina-libellus-de-preparatoriis-litium",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Giovanni Battista Palmieri",
+      "review_note": "Historical printed base: BIMAe III (1901), Giovanni Battista Palmieri. Dual OCR; notes rechecked on scans, several dozen anchors approximate. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "pontano-aegidius",
+      "title": "Aegidius",
+      "author": "Iovianus Pontanus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509701",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pontano-aegidius&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pontano-aegidius",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 161174,
+      "source_sha256": "7aa0735cf8954e93b8d8282b38080b8c55b93b86e6182375f3e8151be25d85a0",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Iovianus Pontanus",
+      "author_id": "iovianus-pontanus",
+      "work": "pontano-aegidius",
+      "decision": "hold",
+      "review_note": "1507 princeps basis, but modern Tateo 2019 editorial corrections/numbering implicated; verify independent historical text."
+    },
+    {
+      "id": "pontano-de-fortuna",
+      "title": "De fortuna",
+      "author": "Iovianus Pontanus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509703",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pontano-de-fortuna&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pontano-de-fortuna",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 379292,
+      "source_sha256": "25f4c6a0218b914448d71cc07f83814230f92e27db3adccac5ef19caf54e8d1a",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Iovianus Pontanus",
+      "author_id": "iovianus-pontanus",
+      "work": "pontano-de-fortuna",
+      "decision": "hold",
+      "review_note": "Tateo 2012 critical edition; underlying permission not established."
+    },
+    {
+      "id": "pontano-de-principe",
+      "title": "De principe",
+      "author": "Iovianus Pontanus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509685",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pontano-de-principe&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pontano-de-principe",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 137467,
+      "source_sha256": "f3d0b10f5cde76d5ae5b3182f2e5f9cbdadee450c13447b0bece940c8fc23d30",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "commento": 1
+      },
+      "reader_author": "Iovianus Pontanus",
+      "author_id": "iovianus-pontanus",
+      "work": "pontano-de-principe",
+      "decision": "hold",
+      "review_note": "Cappelli 2003 critical edition; underlying permission not established."
+    },
+    {
+      "id": "pontano-de-sermone",
+      "title": "De sermone",
+      "author": "Iovianus Pontanus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509708",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pontano-de-sermone&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pontano-de-sermone",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 568766,
+      "source_sha256": "79724e59b0f8eefccb244f2acf46d6f7f545e4f95b9c1512cb857f4365443bb7",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Iovianus Pontanus",
+      "author_id": "iovianus-pontanus",
+      "work": "pontano-de-sermone",
+      "decision": "hold",
+      "review_note": "Modern reference edition based on manuscript and early print; exact upstream grant unresolved."
+    },
+    {
+      "id": "roffredus-beneventanus-summula-de-pugna",
+      "title": "Summula de pugna",
+      "author": "Roffredus Beneventanus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=roffredus-beneventanus-summula-de-pugna&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/roffredus-beneventanus-summula-de-pugna",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 28762,
+      "source_sha256": "6cb8eba8e22b9d05dbb364bb2e652595144f21da6bc7893538340e1eb25b5ded",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Roffredo of Benevento",
+      "author_id": "roffredo-of-benevento",
+      "work": "roffredus-beneventanus-summula-de-pugna",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-provisional",
+      "print_edition": "BIMAe II (1892), Augusto Gaudenzi",
+      "review_note": "Historical printed base: BIMAe II (1892), Augusto Gaudenzi. Single OCR with systematic correction, not fully collated; no apparatus. Provider-reported review only; not independently collated.",
+      "print_editor": "Augusto Gaudenzi"
+    },
+    {
+      "id": "saba-malaspina-chronik",
+      "title": "Chronica",
+      "author": "Saba Malaspina",
+      "editors": [
+        "Walter Koller, August Nitschke"
+      ],
+      "doi": "10.5281/zenodo.25014398",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=saba-malaspina-chronik&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/saba-malaspina-chronik",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 10
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 4436369,
+      "source_sha256": "a1717ba5abedc30af3d2ca0833ab093225d37e193db73f6f2675f59121ba9387",
+      "roles": {
+        "pagina": 4,
+        "testo": 10
+      },
+      "reader_author": "Saba Malaspina",
+      "author_id": "saba-malaspina",
+      "work": "saba-malaspina-chronik",
+      "decision": "hold",
+      "review_note": "Koller–Nitschke 1999 MGH edition; exact underlying grant not established."
+    },
+    {
+      "id": "summa-de-actionibus",
+      "title": "Summa de actionibus",
+      "author": "Anonymus",
+      "editors": [
+        "Giovanni Battista Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=summa-de-actionibus&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/summa-de-actionibus",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 71452,
+      "source_sha256": "7cd8a0cc264f76fdbc32a5ec5c804a8d76bf9318a468d2295650b1454e6ed4d9",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "summa-de-actionibus",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Giovanni Battista Palmieri",
+      "review_note": "Historical printed base: BIMAe III (1901), Giovanni Battista Palmieri. Dual OCR, discrepancies and apparatus checked against print. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "summa-notariae-aretina",
+      "title": "Summa notariae Aretii composita",
+      "author": "Anonymus",
+      "editors": [
+        "Carlo Cicognari"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=summa-notariae-aretina&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/summa-notariae-aretina",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 400162,
+      "source_sha256": "69b27612f29eadbcb84d61594bd908eb5b12d450da9a65b62fe32cb783710c0a",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "summa-notariae-aretina",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Carlo Cicognari",
+      "review_note": "Historical printed base: BIMAe III (1901), Carlo Cicognari. Dual OCR and approximately 150 doubtful readings checked. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "summa-notariae-bellunese",
+      "title": "Summa notariae Belluni composita",
+      "author": "Anonymus",
+      "editors": [
+        "Arturo Palmieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=summa-notariae-bellunese&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/summa-notariae-bellunese",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 119303,
+      "source_sha256": "5929028568fe53618a77e0adb01d8a7ccf2d2b73068e8b339674e267467036c2",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "summa-notariae-bellunese",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-ocr-reviewed",
+      "print_edition": "BIMAe III (1901), Arturo Palmieri",
+      "review_note": "Historical printed base: BIMAe III (1901), Arturo Palmieri. Dual OCR and approximately 170 doubtful readings checked. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "tll-boethius-dacia-de-mundi-aeternitate",
+      "title": "De mundi aeternitate",
+      "author": "Boethius de Dacia",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tll-boethius-dacia-de-mundi-aeternitate&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tll-boethius-dacia-de-mundi-aeternitate",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 55812,
+      "source_sha256": "e47e9faa1fe355713283e08613fc6332f0aa8887eff75cb745b2fd474781b44f",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Boethius of Dacia",
+      "author_id": "boethius-of-dacia",
+      "work": "tll-boethius-dacia-de-mundi-aeternitate",
+      "decision": "hold",
+      "review_note": "Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-boethius-dacia-de-summo-bono",
+      "title": "De summo bono",
+      "author": "Boethius de Dacia",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tll-boethius-dacia-de-summo-bono&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tll-boethius-dacia-de-summo-bono",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 18213,
+      "source_sha256": "845a568918feef49ba71adfe74dd3854b5a95cc472fd28fe70a5430deb9d9244",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Boethius of Dacia",
+      "author_id": "boethius-of-dacia",
+      "work": "tll-boethius-dacia-de-summo-bono",
+      "decision": "hold",
+      "review_note": "Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-bonaventura-itinerarium",
+      "title": "Itinerarium mentis in Deum",
+      "author": "Bonaventura de Balneoregio",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tll-bonaventura-itinerarium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tll-bonaventura-itinerarium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 76715,
+      "source_sha256": "918ada3e851f293684755c364927e07258a92c43ccc55e1dcb012ba07e325023",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Bonaventure",
+      "author_id": "bonaventure",
+      "work": "tll-bonaventura-itinerarium",
+      "decision": "hold",
+      "review_note": "Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-conches-philosophia-mundi",
+      "title": "Philosophia mundi (excerpta)",
+      "author": "Guillelmus de Conchis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tll-conches-philosophia-mundi&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tll-conches-philosophia-mundi",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 43783,
+      "source_sha256": "fddeb07bc75e17e8d45bfda29de51f52d341edf54b6419449b8d5c9753310f75",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "William of Conches",
+      "author_id": "william-of-conches",
+      "work": "tll-conches-philosophia-mundi",
+      "decision": "hold",
+      "review_note": "Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-moralium-dogma-philosophorum",
+      "title": "Moralium dogma philosophorum",
+      "author": "Guillelmus de Conchis (attr.)",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tll-moralium-dogma-philosophorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tll-moralium-dogma-philosophorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 107577,
+      "source_sha256": "fe7df0344ddc8bed6d8acc5a34bd7ef25ca3e2c2f54e77f3016ceb2630f3cb7f",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "William of Conches (attr.)",
+      "author_id": "william-of-conches-attr",
+      "work": "tll-moralium-dogma-philosophorum",
+      "decision": "hold",
+      "review_note": "Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tolomeo-lucca-historia-ecclesiastica-nova",
+      "title": "Historia ecclesiastica nova",
+      "author": "",
+      "editors": [
+        "Ottavio Clavuot"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tolomeo-lucca-historia-ecclesiastica-nova&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tolomeo-lucca-historia-ecclesiastica-nova",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 1980639,
+      "source_sha256": "126244cf65ff626b9e1b7b4a7e1888c6ae99e00a078c80777ed7adb094385e2f",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "tolomeo-lucca-historia-ecclesiastica-nova",
+      "decision": "hold",
+      "review_note": "Modern Clavuot MGH edition; underlying grant not established, OCR chapter numbering issues."
+    },
+    {
+      "id": "translationes-beneventi-factae",
+      "title": "Sanctorum translationes Beneventi factae",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=translationes-beneventi-factae&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/translationes-beneventi-factae",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 49458,
+      "source_sha256": "2dd09add96e289cbd6ecef26b4714ba526e508e7989e011864c51eb9f8354e89",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "translationes-beneventi-factae",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "2dd09add96e289cbd6ecef26b4714ba526e508e7989e011864c51eb9f8354e89",
+          "scoped_sha256": "0678f0ded637c9761e5db987eaba6cf02645626a6120cfc8cfe5f21ede026725",
+          "scope": [
+            "S. transl. Beneventi factae"
+          ],
+          "reference_pages": 9,
+          "textor_pages": 10,
+          "common_pages": 9,
+          "missing_marker_groups": [
+            {
+              "anchor": "",
+              "reference_pages": [
+                ""
+              ],
+              "textor_pages": [
+                "573"
+              ],
+              "ref_tokens": 4,
+              "textor_tokens": 4,
+              "equal_tokens": 4,
+              "anchors": 0,
+              "max_gap": 4
+            }
+          ],
+          "reference_markup": {
+            "body": 1,
+            "div": 4,
+            "ab": 4,
+            "lb": 382,
+            "hi": 5,
+            "pb": 9,
+            "w": 62
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 10,
+            "ab": 2,
+            "pb": 10,
+            "head": 3,
+            "p": 16,
+            "placeName": 27,
+            "seg": 24,
+            "orgName": 7,
+            "persName": 2,
+            "date": 1
+          },
+          "ref_tokens": 3131,
+          "textor_tokens": 3130,
+          "equal_tokens": 3129,
+          "boundary_equiv_ref": 2,
+          "boundary_equiv_textor": 1,
+          "anchors": 624,
+          "max_gap": 4,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "transmundus-epistolae-ineditae-heathcote",
+      "title": "Epistolae ineditae ex collectione Transmundi",
+      "author": "Transmundus",
+      "editors": [
+        "Sheila J. Heathcote"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=transmundus-epistolae-ineditae-heathcote&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/transmundus-epistolae-ineditae-heathcote",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 28087,
+      "source_sha256": "05945a456c6bd6ed085fc104c33f63a85852d0b9feb9d8fae71b5405c9cb04b5",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Transmundus",
+      "author_id": "transmundus",
+      "work": "transmundus-epistolae-ineditae-heathcote",
+      "decision": "hold",
+      "review_note": "Heathcote 1965 critical edition; no independently verified grant."
+    },
+    {
+      "id": "ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli",
+      "title": "Vitae quatuor priorum abbatum Cavensium",
+      "author": "Hugo Venusinus abbas",
+      "editors": [
+        "Leone Mattei-Cerasoli"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 102609,
+      "source_sha256": "cbac1bb96fe17a33e5d4d2a642cb219e77aa1863e53acf0bdcbba0a62a4148c2",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Hugo Venusinus abbas",
+      "author_id": "hugo-venusinus-abbas",
+      "work": "ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli",
+      "decision": "hold",
+      "review_note": "Mattei-Cerasoli 1941 edition; rights unresolved."
+    },
+    {
+      "id": "vaccella-argumenta-et-contraria-ad-lombardam",
+      "title": "Argumenta atque contraria ad Lombardam",
+      "author": "Vaccella",
+      "editors": [
+        "Enrico Besta"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=vaccella-argumenta-et-contraria-ad-lombardam&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/vaccella-argumenta-et-contraria-ad-lombardam",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 103295,
+      "source_sha256": "f44c841e34180535dbe0b2e8ee8744f705d333805880b5d5bc199bf9796a210e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Vaccella",
+      "author_id": "vaccella",
+      "work": "vaccella-argumenta-et-contraria-ad-lombardam",
+      "decision": "publish-tier-b",
+      "kind": "historical-print-proofread",
+      "print_edition": "BIMAe III (1901), Enrico Besta",
+      "review_note": "Historical printed base: BIMAe III (1901), Enrico Besta. Dual OCR and complete reread; doubtful passages checked; numerical citations remain uncertain. Provider-reported review only; not independently collated."
+    },
+    {
+      "id": "valla-de-falso-credita-donatione-setz",
+      "title": "De falso credita et ementita Constantini donatione",
+      "author": "Laurentius Valla",
+      "editors": [
+        "Wolfram Setz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=valla-de-falso-credita-donatione-setz&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/valla-de-falso-credita-donatione-setz",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 226131,
+      "source_sha256": "4ae117b16dc87b281abbccc92848339ab7db67a3dd68c9ce5db6b1d833588a07",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Lorenzo Valla",
+      "author_id": "lorenzo-valla",
+      "work": "valla-de-falso-credita-donatione-setz",
+      "decision": "hold",
+      "review_note": "Setz critical edition and modern editorial additions; 99.749% match to existing permissive openMGH, no material annotation gain. Keep openMGH."
+    },
+    {
+      "id": "vincenzo-di-beauvais-de-morali-principis-institutione",
+      "title": "De morali principis institutione",
+      "author": "Vincentius Bellovacensis",
+      "editors": [
+        "Robert J. Schneider"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=vincenzo-di-beauvais-de-morali-principis-institutione&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/vincenzo-di-beauvais-de-morali-principis-institutione",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 382254,
+      "source_sha256": "7042a83cb872e2fa03b20effe817ca470546b0ad7593248a719e91b7828e945e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Vincent of Beauvais",
+      "author_id": "vincent-of-beauvais",
+      "work": "vincenzo-di-beauvais-de-morali-principis-institutione",
+      "decision": "hold",
+      "review_note": "Schneider 1995 critical edition including apparatus; no independently verified grant."
+    },
+    {
+      "id": "vita-barbati-episcopi-beneventani",
+      "title": "Vita Barbati episcopi Beneventani",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=vita-barbati-episcopi-beneventani&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/vita-barbati-episcopi-beneventani",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 47299,
+      "source_sha256": "94c03f9d11b127742ffd86c68b76d802b0cb140eabc7af9abb4ff47012a264a7",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "reader_author": "Anonymous",
+      "author_id": "anonymous",
+      "work": "vita-barbati-episcopi-beneventani",
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "comparisons": [
+        {
+          "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+          "textor_sha256": "94c03f9d11b127742ffd86c68b76d802b0cb140eabc7af9abb4ff47012a264a7",
+          "scoped_sha256": "75a1406f7e77757fd4b8b6a59be5af06406aa99236e973a2ce82050f10a0c4c0",
+          "scope": [
+            "Vita Barbati ep. Benevent."
+          ],
+          "reference_pages": 8,
+          "textor_pages": 9,
+          "common_pages": 8,
+          "missing_marker_groups": [
+            {
+              "anchor": "",
+              "reference_pages": [
+                ""
+              ],
+              "textor_pages": [
+                "555"
+              ],
+              "ref_tokens": 4,
+              "textor_tokens": 4,
+              "equal_tokens": 4,
+              "anchors": 0,
+              "max_gap": 4
+            }
+          ],
+          "reference_markup": {
+            "body": 1,
+            "div": 3,
+            "ab": 3,
+            "lb": 228,
+            "pb": 8,
+            "w": 78
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 13,
+            "ab": 2,
+            "pb": 9,
+            "head": 2,
+            "p": 14,
+            "seg": 33,
+            "placeName": 10,
+            "persName": 4
+          },
+          "ref_tokens": 2558,
+          "textor_tokens": 2558,
+          "equal_tokens": 2558,
+          "anchors": 511,
+          "max_gap": 3,
+          "reference_id": "openmgh.bsb00000858"
+        }
+      ],
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "references": [
+        {
+          "id": "bsb00000858",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ],
+      "review_note": "Exact scoped openMGH reading comparison: 100.000% reference / 100.000% Textor normalized tokens incl. split/join equivalence. Adds structured sections/entity markup; not independently collated and not evidence of superior textual accuracy. Existing CC BY source remains preferred for permissive distribution."
+    },
+    {
+      "id": "wsla-paleario-de-animorum-immortalitate",
+      "title": "De animorum immortalitate libri III",
+      "author": "Aonio Paleario",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=wsla-paleario-de-animorum-immortalitate&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/wsla-paleario-de-animorum-immortalitate",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 115706,
+      "source_sha256": "587d42b2b0c7b3aaf17a78a67273562db2f2490d2039fcde0e3020d9df5d248c",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Aonius Palearius",
+      "author_id": "aonius-palearius",
+      "work": "wsla-paleario-de-animorum-immortalitate",
+      "decision": "hold",
+      "review_note": "Wikisource derivative of Sacré 1992 edition; underlying permission unresolved."
+    },
+    {
+      "id": "wsla-pomponazzi-de-immortalitate-animae",
+      "title": "Tractatus de immortalitate animae",
+      "author": "Pietro Pomponazzi",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=wsla-pomponazzi-de-immortalitate-animae&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/wsla-pomponazzi-de-immortalitate-animae",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 189678,
+      "source_sha256": "863b41f42a525bda93a547cf4e3139d72041a113de9b40314135031d13919660",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "reader_author": "Pietro Pomponazzi",
+      "author_id": "pietro-pomponazzi",
+      "work": "wsla-pomponazzi-de-immortalitate-animae",
+      "decision": "hold",
+      "review_note": "Wikisource derivative from Bibliotheca Augustana; exact base edition not identified."
+    }
+  ]
+}

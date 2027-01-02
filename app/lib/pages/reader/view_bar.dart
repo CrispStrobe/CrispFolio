@@ -1,5 +1,35 @@
 part of '../reader_page.dart';
 
+bool _hasForms(Pack pack) =>
+    pack.hasLayer('pos') || pack.hasLayer('morph') || familyOf(pack.info.language) == 'latin';
+
+Future<void> _analysisOptions(BuildContext context, Pack pack) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(tr('Word analysis')),
+    content: SizedBox(
+      width: 480,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tr(
+                'Morphology shows word class and form. Syntax shows the relation and its head. Tap a word for details.',
+              ),
+            ),
+            Text(tr('~ estimated · – unavailable')),
+            const SizedBox(height: 12),
+            ReadingAids(pack, kinds: const {AidKind.edition, AidKind.analysis}),
+          ],
+        ),
+      ),
+    ),
+    actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+  ),
+);
+
 /// Compact single-row reader toolbar with dropdowns for reading view, parallel
 /// comparison (including direct multi-column Bible editions), and display options.
 class _ViewBar extends StatelessWidget {
@@ -8,7 +38,7 @@ class _ViewBar extends StatelessWidget {
     required this.view,
     required this.compared,
     required this.others,
-    required this.suggestedBibles,
+    required this.suggestedEditions,
     required this.progress,
     this.initialProgress,
     required this.onNextReview,
@@ -17,6 +47,7 @@ class _ViewBar extends StatelessWidget {
     required this.onToggleBible,
     required this.onInstall,
     required this.onDownload,
+    required this.onGoTo,
     required this.onTranslate,
     required this.onMore,
     required this.onStates,
@@ -90,8 +121,8 @@ class _ViewBar extends StatelessWidget {
   /// Texts of the library that might stand beside this one.
   final List<PackInfo> others;
 
-  /// Core Bible editions from the catalogue not yet installed.
-  final List<CatalogueEntry> suggestedBibles;
+  /// Available downloads at the current position when the menu opens.
+  final List<CatalogueEntry> Function() suggestedEditions;
 
   /// Live progress of active word linking, if running.
   final ValueListenable<double?>? progress;
@@ -107,7 +138,7 @@ class _ViewBar extends StatelessWidget {
 
   /// Downloads the text of the same work with this id, and shows it.
   final ValueChanged<String> onDownload;
-  final VoidCallback onTranslate, onMore, onStates, onChooseAligner;
+  final VoidCallback onGoTo, onTranslate, onMore, onStates, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
 
@@ -118,6 +149,8 @@ class _ViewBar extends StatelessWidget {
   /// then language and edition say which it is.
   static String nameOf(PackInfo info, PackInfo beside) => Shelf.isMachine(info.id)
       ? tr('{0} (machine translation)', [info.shownTitle])
+      : authorGroupOf(info) == quranAuthor
+      ? info.shownEdition ?? info.author ?? info.shownTitle
       : stateOfId(info.id) != null && info.title == beside.title
       ? stateLabel(stateOfId(info.id)!.$2, info.edition!)
       : info.shownEdition != null && info.shownTitle == beside.shownTitle
@@ -250,7 +283,7 @@ class _ViewBar extends StatelessWidget {
             primary != null && rendersWordsOf(pack, primary) ||
             (pack.tokenCount > 0 &&
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
-    final glosses = byWord && pack.hasLayer('gloss');
+    final glosses = byWord && (pack.hasLayer('gloss') || familyOf(pack.info.language) == 'latin');
     final isLinked = primary != null && linked(pack, primary);
     final fittingLinkModels = primary == null
         ? const <WordLinkModel>[]
@@ -263,12 +296,18 @@ class _ViewBar extends StatelessWidget {
     final places = aristotle || allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
       (p) =>
-          hasCaseEndings(p.info.language) &&
+          !isQuran(p) &&
+          (hasCaseEndings(p.info.language) ||
+              (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language))) &&
           (!lacksMarks(p) ||
               (hasAddedMarks(p.info) && shelf.showPoints) ||
-              shelf.arabicLetters == ArabicLetters.vowels),
+              shelf.arabicLetters.addsVowels),
     );
-    final arabic = allOpen.any((p) => isArabic(p.info.language));
+    final arabic = allOpen.any(
+      (p) =>
+          (isArabic(p.info.language) && !isQuran(p)) ||
+          (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language)),
+    );
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));
     final judaeoArabic = allOpen.any((p) => isJudaeoArabic(p.info.language));
     final greek = allOpen.any((p) => isAncientGreek(p.info.language));
@@ -280,7 +319,7 @@ class _ViewBar extends StatelessWidget {
     final hasOptions =
         hasScores ||
         hasLetterScores ||
-        latin ||
+        byWord ||
         glosses ||
         points ||
         edition ||
@@ -313,6 +352,19 @@ class _ViewBar extends StatelessWidget {
           final short = room.maxWidth < (inTitle ? 420 : 560);
           return Row(
             children: [
+              if (isQuran(pack))
+                if (room.maxWidth >= 740)
+                  TextButton.icon(
+                    onPressed: onGoTo,
+                    icon: const Icon(Icons.format_list_numbered),
+                    label: Text(tr('Suras')),
+                  )
+                else
+                  IconButton(
+                    onPressed: onGoTo,
+                    tooltip: tr('Suras'),
+                    icon: const Icon(Icons.format_list_numbered),
+                  ),
               // 1. View mode dropdown
               PopupMenuButton<ReadingView>(
                 tooltip: tr('Reading view'),
@@ -340,8 +392,11 @@ class _ViewBar extends StatelessWidget {
               Flexible(
                 child: PopupMenuButton<String>(
                   tooltip: tr('Show another text beside this one'),
-                  onSelected: (id) {
-                    if (id == _machine) {
+                  onSelected: (id) async {
+                    if (id == _findEdition) {
+                      final entry = await findScriptureEdition(context, suggestedEditions());
+                      if (context.mounted && entry != null) onInstall(entry);
+                    } else if (id == _machine) {
                       onTranslate();
                     } else if (id == _more) {
                       onMore();
@@ -349,7 +404,7 @@ class _ViewBar extends StatelessWidget {
                       onStates();
                     } else if (id.startsWith(_installPrefix)) {
                       final targetId = id.substring(_installPrefix.length);
-                      final entry = suggestedBibles
+                      final entry = suggestedEditions()
                           .where((e) => e.info().id == targetId)
                           .firstOrNull;
                       if (entry != null) onInstall(entry);
@@ -386,26 +441,12 @@ class _ViewBar extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (isBible && suggestedBibles.isNotEmpty) ...[
-                      const PopupMenuDivider(),
-                      for (final e in suggestedBibles)
-                        PopupMenuItem<String>(
-                          value: '$_installPrefix${e.info().id}',
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
-                              Expanded(
-                                child: Text(
-                                  '${e.info().shownTitle} (${e.info().language})',
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                    if (!isBible) _OtherLanguages(pack.info, {for (final o in others) o.id}),
+                    if (!isBible)
+                      _OtherLanguages(pack.info, {
+                        for (final o in others) o.id,
+                        if (isQuran(pack))
+                          for (final entry in quranEditions) entry.info().id,
+                      }),
                     const PopupMenuDivider(),
                     PopupMenuItem<String>(
                       value: _machine,
@@ -428,6 +469,7 @@ class _ViewBar extends StatelessWidget {
                         ],
                       ),
                     ),
+                    ..._editionDownloads(suggestedEditions(), pack.info),
                   ],
                   child: _dropdownChip(
                     context,
@@ -476,6 +518,17 @@ class _ViewBar extends StatelessWidget {
                       case 'scoreLabels':
                         shelf.scoreLabels = !shelf.scoreLabels;
                         unawaited(shelf.saveSettings());
+                      case 'analysisOptions':
+                        unawaited(_analysisOptions(context, pack));
+                      case 'inlineLemmas':
+                        shelf.showLemmas = !shelf.showLemmas;
+                        unawaited(shelf.saveSettings());
+                      case 'inlineMorphology':
+                        shelf.showMorphology = !shelf.showMorphology;
+                        unawaited(shelf.saveSettings());
+                      case 'inlineSyntax':
+                        shelf.showSyntax = !shelf.showSyntax;
+                        unawaited(shelf.saveSettings());
                       case 'latin':
                         shelf.showTransliteration = !shelf.showTransliteration;
                         unawaited(shelf.saveSettings());
@@ -493,6 +546,12 @@ class _ViewBar extends StatelessWidget {
                       case 'places':
                         shelf.showPlaces = !shelf.showPlaces;
                         unawaited(shelf.saveSettings());
+                      case 'terms':
+                        shelf.showTerms = !shelf.showTerms;
+                        if (shelf.showTerms && !terminologyLoaded) {
+                          unawaited(shelf.ensureTerminologyReady());
+                        }
+                        unawaited(shelf.saveSettings());
                       case 'judaeoArabic':
                         shelf.showJudaeoArabicScript = !shelf.showJudaeoArabicScript;
                         unawaited(shelf.saveSettings());
@@ -507,12 +566,28 @@ class _ViewBar extends StatelessWidget {
                                 : ArabicLetters.vowels,
                           ),
                         );
+                      case 'arabicProse':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.prose
+                                ? ArabicLetters.plain
+                                : ArabicLetters.prose,
+                          ),
+                        );
                       case 'metre':
                         unawaited(
                           shelf.showArabicIn(
                             shelf.arabicLetters == ArabicLetters.metre
                                 ? ArabicLetters.plain
                                 : ArabicLetters.metre,
+                          ),
+                        );
+                      case 'arabicArud':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.arud
+                                ? ArabicLetters.plain
+                                : ArabicLetters.arud,
                           ),
                         );
                       case 'niqqud':
@@ -531,6 +606,9 @@ class _ViewBar extends StatelessWidget {
                         unawaited(shelf.saveSettings());
                       case 'heBareYhwh':
                         shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
+                        unawaited(shelf.saveSettings());
+                      case 'heDotsOnly':
+                        shelf.hebrewDotsOnly = !shelf.hebrewDotsOnly;
                         unawaited(shelf.saveSettings());
                       case 'heMishnah':
                         shelf.hebrewMishnah = !shelf.hebrewMishnah;
@@ -594,6 +672,15 @@ class _ViewBar extends StatelessWidget {
                         _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
                       if (latin)
                         _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
+                      if (byWord) ...[
+                        if (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin')
+                          _checkItem('inlineLemmas', tr('Lemma'), shelf.showLemmas),
+                        if (_hasForms(pack))
+                          _checkItem('inlineMorphology', tr('Morphology'), shelf.showMorphology),
+                        if (hasInlineSyntax(pack))
+                          _checkItem('inlineSyntax', tr('Syntax'), shelf.showSyntax),
+                        _actionItem('analysisOptions', Icons.manage_search, tr('Word analysis')),
+                      ],
                       if (glosses)
                         _checkItem(
                           'glosses',
@@ -609,6 +696,7 @@ class _ViewBar extends StatelessWidget {
                           tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
                           shelf.showPlaces,
                         ),
+                      _checkItem('terms', tr('Philosophical terms'), shelf.showTerms),
                       if (judaeoArabic)
                         _checkItem(
                           'judaeoArabic',
@@ -625,10 +713,22 @@ class _ViewBar extends StatelessWidget {
                           badge: 'Tashkeel Kitab',
                         ),
                         _checkItem(
+                          'arabicProse',
+                          tr('Classical prose vowels by the font'),
+                          shelf.arabicLetters == ArabicLetters.prose,
+                          badge: 'Crisp Tashkeel Prose',
+                        ),
+                        _checkItem(
                           'metre',
                           tr('Metre'),
                           shelf.arabicLetters == ArabicLetters.metre,
                           badge: 'Poetry Kitab',
+                        ),
+                        _checkItem(
+                          'arabicArud',
+                          tr('Metre (# separator)'),
+                          shelf.arabicLetters == ArabicLetters.arud,
+                          badge: 'Crisp Arud',
                         ),
                       ],
                       if (hebrew) ...[
@@ -656,6 +756,12 @@ class _ViewBar extends StatelessWidget {
                             tr('Leave YHWH bare'),
                             shelf.hebrewBareYhwh,
                             badge: 'ss04',
+                          ),
+                          _checkItem(
+                            'heDotsOnly',
+                            tr('Dagesh and shin dots only'),
+                            shelf.hebrewDotsOnly,
+                            badge: 'ss05',
                           ),
                           _checkItem(
                             'heMishnah',
@@ -765,6 +871,53 @@ class _ViewBar extends StatelessWidget {
   }
 }
 
+List<PopupMenuEntry<String>> _editionDownloads(List<CatalogueEntry> entries, PackInfo base) {
+  if (entries.isEmpty) return const [];
+  final options = entries.map((entry) => entry.info()).toList();
+  final titles = <String>{}, duplicate = <String>{};
+  for (final option in options) {
+    if (!titles.add(option.shownTitle)) duplicate.add(option.shownTitle);
+  }
+  String label(PackInfo option) {
+    if (authorGroupOf(option) == quranAuthor) {
+      return '${option.shownEdition ?? option.author ?? option.shownTitle} (${option.language})';
+    }
+    final title = '${option.shownTitle} (${option.language})';
+    if (duplicate.contains(option.shownTitle) || option.shownTitle == base.shownTitle) {
+      return '$title · ${option.shownEdition ?? option.id}';
+    }
+    return title;
+  }
+
+  PopupMenuItem<String> item(String value, Icon icon, String label) => PopupMenuItem(
+    value: value,
+    child: Row(
+      children: [
+        SizedBox(width: 28, child: icon),
+        Expanded(child: Text(label, maxLines: 3, overflow: TextOverflow.ellipsis)),
+      ],
+    ),
+  );
+  return [
+    const PopupMenuDivider(),
+    item(
+      _findEdition,
+      const Icon(Icons.search, size: 18),
+      '${tr('Find editions')} (${entries.length})',
+    ),
+    const PopupMenuDivider(),
+    for (final option in options)
+      item(
+        '$_installPrefix${option.id}',
+        localQuranSource(option.id) == null
+            ? Icon(Icons.download, size: 18, semanticLabel: tr('Download'))
+            : Icon(Icons.file_open_outlined, size: 18, semanticLabel: tr('Open local file')),
+        label(option),
+      ),
+  ];
+}
+
+const _findEdition = '\x00findBible';
 const _installPrefix = '\x00install:', _downloadPrefix = '\x00download:';
 
 /// Part of the menu of translations: what can be downloaded of the same work, by
@@ -777,9 +930,6 @@ class _OtherLanguages extends PopupMenuEntry<String> {
 
   /// What the menu has above this, which the texts alone tell to be of the work.
   final Set<String> listed;
-
-  /// More than these are on a page of their own.
-  static const _most = 8;
 
   @override
   double get height => 48;
@@ -821,7 +971,6 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
           !widget.listed.contains(t.id) &&
           // Another book of the same work is no translation of this one.
           !work.areApart(t.id, widget.info.id);
-      var room = _OtherLanguages._most;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -833,51 +982,48 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
                   for (final t in group.variants)
                     if (wanted(t) && t.collection?.id != source) t,
                 ]
-                case final texts when texts.isNotEmpty && room > 0) ...[
+                case final texts when texts.isNotEmpty) ...[
               const PopupMenuDivider(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: Text(trLanguage(group.language), style: theme.textTheme.labelMedium),
               ),
-              for (final t in texts.take(room))
-                () {
-                  room--;
-                  return PopupMenuItem<String>(
-                    value: shelf.has(t.id) ? t.id : '$_downloadPrefix${t.id}',
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 28,
-                          child: shelf.has(t.id)
-                              ? null
-                              : Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+              for (final t in texts)
+                PopupMenuItem<String>(
+                  value: shelf.has(t.id) ? t.id : '$_downloadPrefix${t.id}',
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 28,
+                        child: shelf.has(t.id)
+                            ? null
+                            : Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              work.partOf(t.id) == null ? t.shownVariant : t.info.shownTitle,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              [
+                                if (group.translatorOf(t) case final name?) shownTranslator(name),
+                                t.shownSource,
+                                t.licence.name,
+                                decimal(t.entry.size),
+                              ].join(' · '),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
                         ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                work.partOf(t.id) == null ? t.shownVariant : t.info.shownTitle,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              Text(
-                                [
-                                  if (group.translatorOf(t) case final name?) shownTranslator(name),
-                                  t.shownSource,
-                                  t.licence.name,
-                                  decimal(t.entry.size),
-                                ].join(' · '),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }(),
+                      ),
+                    ],
+                  ),
+                ),
             ],
         ],
       );
@@ -885,73 +1031,265 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
   );
 }
 
-/// Compact 1-line header above synchronized side-by-side columns (e.g.
-/// `Lutherbibel (de) | Biblia Sacra Vulgata (la) | Novum Testamentum Graece (grc)`).
-class _BibleColumnsHeader extends StatelessWidget {
-  const _BibleColumnsHeader({required this.base, required this.compared, required this.onRemove});
+/// Keep both selectors visible when a comparison stacks on a phone or the
+/// reader switches to an interlinear view. In columns, align them with the text.
+class _EditionSelectors extends StatelessWidget {
+  const _EditionSelectors({
+    required this.view,
+    required this.base,
+    required this.compared,
+    this.onRemove,
+    this.onIndependent,
+    required this.others,
+    required this.downloads,
+    required this.onChoose,
+  });
 
+  final ReadingView view;
   final PackInfo base;
   final List<Pack> compared;
-  final ValueChanged<String> onRemove;
+  final ValueChanged<String>? onRemove;
+  final ValueChanged<Pack>? onIndependent;
+  final List<PackInfo> others;
+  final List<CatalogueEntry> Function() downloads;
+  final void Function(String column, String selection) onChoose;
+
+  static const _independent = '\x00independent';
+  static const _close = '\x00closeColumn';
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final narrow = MediaQuery.sizeOf(context).width < 600;
+    final columns = view == ReadingView.columns;
     final gutter = narrow ? 38.0 : 60.0;
     final all = [base, for (final p in compared) p.info];
+    final gap = narrow || !columns
+        ? 12.0
+        : all.length == 2
+        ? 32.0
+        : 24.0;
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+        border: Border(
+          bottom: BorderSide(color: theme.dividerTheme.color ?? theme.colorScheme.outlineVariant),
+        ),
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
+          constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
           child: Padding(
             padding: EdgeInsets.fromLTRB(narrow ? 4 : 20, 4, narrow ? 14 : 20, 4),
-            child: Row(
-              children: [
-                SizedBox(width: gutter + 8),
-                for (var i = 0; i < all.length; i++) ...[
-                  if (i > 0) SizedBox(width: narrow ? 12 : 24),
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            i == 0 ||
-                                    all[i].shownTitle != base.shownTitle ||
-                                    all[i].shownEdition == null
-                                ? '${all[i].shownTitle} (${all[i].language})'
-                                : '${all[i].shownEdition} (${all[i].language})',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
+            child: LayoutBuilder(
+              builder: (context, room) {
+                final labelSize = MediaQuery.textScalerOf(context)
+                    .scale(theme.textTheme.labelLarge?.fontSize ?? 14);
+                final inset = columns ? gutter : 0.0;
+                final slot = (room.maxWidth - inset - gap * (all.length - 1)) / all.length;
+                // Leave room for the arrow and several letters even at large
+                // text scales. Keep the text columns aligned whenever they fit.
+                final minimum = 36.0 + labelSize * 5.5;
+                final scroll = slot < minimum;
+                final width = scroll ? math.min(room.maxWidth, minimum + 40) : slot;
+                final compact = width < 40 + labelSize * 10;
+                final row = FocusTraversalGroup(
+                  policy: WidgetOrderTraversalPolicy(),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: TextDirection.ltr,
+                    children: [
+                      if (!scroll) SizedBox(width: inset),
+                      for (var i = 0; i < all.length; i++) ...[
+                        if (i > 0) SizedBox(width: scroll ? 8 : gap),
+                        SizedBox(
+                          width: width,
+                          child: _selector(context, all, i, compact: compact),
                         ),
-                        if (i > 0)
-                          IconButton(
-                            tooltip: tr('Close'),
-                            icon: const Icon(Icons.close, size: 14),
-                            visualDensity: VisualDensity.compact,
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-                            onPressed: () => onRemove(all[i].id),
-                          ),
                       ],
-                    ),
+                    ],
                   ),
-                ],
-              ],
+                );
+                return scroll ? _ScrollingSelectors(child: row) : row;
+              },
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget _selector(BuildContext context, List<PackInfo> all, int i, {required bool compact}) {
+    final selected = all[i];
+    final partner = i > 0
+        ? compared[i - 1]
+        : compared.length == 1
+        ? compared.single
+        : null;
+    final theme = Theme.of(context), colors = theme.colorScheme;
+    final duplicate = all.any((o) => o.id != selected.id && o.shownTitle == selected.shownTitle);
+    final title = Shelf.isMachine(selected.id)
+        ? tr('Machine translation')
+        : authorGroupOf(selected) == quranAuthor
+        ? selected.shownEdition ?? selected.author ?? selected.shownTitle
+        : duplicate
+        ? selected.shownEdition ?? selected.shownTitle
+        : selected.shownTitle;
+    final label = '$title (${selected.language})';
+    final full = title == selected.shownTitle ? label : '${selected.shownTitle} · $label';
+    final choose = tr('Choose edition for column {0}', [i + 1]);
+    final close = '${tr('Close')} · $full';
+    return Row(
+      children: [
+        Expanded(
+          // A separate Material keeps keyboard focus and hover ink visible
+          // above the opaque header background.
+          child: Material(
+            color: colors.surface,
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: colors.outline),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: PopupMenuButton<String>(
+              key: ValueKey('column-${selected.id}'),
+              tooltip: choose,
+              position: PopupMenuPosition.under,
+              onSelected: (id) async {
+                if (id == _close) {
+                  onRemove?.call(selected.id);
+                } else if (id == _independent && partner != null) {
+                  onIndependent?.call(partner);
+                } else if (id == _findEdition) {
+                  final entry = await findScriptureEdition(context, downloads());
+                  if (context.mounted && entry != null) {
+                    onChoose(selected.id, '$_installPrefix${entry.info().id}');
+                  }
+                } else {
+                  onChoose(selected.id, id);
+                }
+              },
+              itemBuilder: (_) => [
+                // Keep closing a column reachable even on a large shelf.
+                if (i > 0 && compact && onRemove != null) ...[
+                  PopupMenuItem<String>(
+                    value: _close,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.close, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(close, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),
+                  ),
+                  const PopupMenuDivider(),
+                ],
+                if (partner != null && onIndependent != null)
+                  PopupMenuItem<String>(
+                    value: _independent,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.view_column_outlined, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(tr('Independent parallel panes'))),
+                      ],
+                    ),
+                  ),
+                for (final option in {
+                  for (final o in [...all, ...others]) o.id: o,
+                }.values)
+                  CheckedPopupMenuItem<String>(
+                    value: option.id,
+                    checked: option.id == selected.id,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text('${_ViewBar.nameOf(option, base)} (${option.language})'),
+                        ),
+                        if (option.id != selected.id && all.any((o) => o.id == option.id))
+                          Icon(Icons.swap_horiz, size: 18, semanticLabel: tr('Swap columns')),
+                      ],
+                    ),
+                  ),
+                ..._editionDownloads(downloads(), base),
+                if (base.references != 'bible')
+                  _OtherLanguages(base, {
+                    for (final o in [...others, ...all]) o.id,
+                    if (authorGroupOf(base) == quranAuthor)
+                      for (final entry in quranEditions) entry.info().id,
+                  }),
+              ],
+              child: Semantics(
+                button: true,
+                label: '$choose, $full',
+                excludeSemantics: true,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 10),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge,
+                        ),
+                      ),
+                      Icon(Icons.arrow_drop_down, size: 22, color: colors.primary),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (i > 0 && !compact && onRemove != null)
+          IconButton(
+            tooltip: close,
+            icon: const Icon(Icons.close, size: 18),
+            onPressed: () => onRemove!(selected.id),
+          ),
+      ],
+    );
+  }
+}
+
+/// Let touch, mouse and keyboard users reach editions outside the viewport.
+class _ScrollingSelectors extends StatefulWidget {
+  const _ScrollingSelectors({required this.child});
+  final Widget child;
+
+  @override
+  State<_ScrollingSelectors> createState() => _ScrollingSelectorsState();
+}
+
+class _ScrollingSelectorsState extends State<_ScrollingSelectors> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollConfiguration(
+    behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+    child: Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      interactive: true,
+      child: SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        // The text columns always run left to right, including in an RTL UI.
+        reverse: Directionality.of(context) == TextDirection.rtl,
+        padding: const EdgeInsets.only(bottom: 8),
+        child: widget.child,
+      ),
+    ),
+  );
 }
 
 /// Offers what can stand beside a text: what is there already, what can be
@@ -970,7 +1308,7 @@ class _BesideChoice extends StatefulWidget {
 }
 
 class _BesideChoiceState extends State<_BesideChoice> {
-  Future<CorpusWork?>? _work;
+  Future<ReaderCatalogue>? _catalogue;
 
   /// The volumes of Migne with the columns beside those of this text.
   Future<List<CorpusText>>? _facing;
@@ -979,7 +1317,7 @@ class _BesideChoiceState extends State<_BesideChoice> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final shelf = ShelfScope.of(context), info = widget.pack.info;
-    _work ??= workWith(shelf, info);
+    _catalogue ??= readerCatalogue(shelf);
     _facing ??= () async {
       return [
         for (final id in sameVolume(info.id))
@@ -994,6 +1332,9 @@ class _BesideChoiceState extends State<_BesideChoice> {
   Widget build(BuildContext context) {
     ShelfScope.of(context);
     final others = widget.others();
+    final offers = isQuran(widget.pack)
+        ? availableQuranEditions(ShelfScope.read(context), widget.pack.info)
+        : const <CatalogueEntry>[];
     return ListView(
       controller: widget.controller,
       padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
@@ -1033,24 +1374,60 @@ class _BesideChoiceState extends State<_BesideChoice> {
           title: Text(tr('Translate by machine…')),
           onTap: () => Navigator.pop(context, _machine),
         ),
+        for (final entry in offers)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(_ViewBar.nameOf(entry.info(), widget.pack.info)),
+            subtitle: Text(trLanguage(entry.info().language)),
+            trailing: localQuranSource(entry.info().id) != null
+                ? Icon(Icons.file_open_outlined, semanticLabel: tr('Import'))
+                : Icon(Icons.download, semanticLabel: tr('Download')),
+            onTap: () => Navigator.pop(context, '$_installPrefix${entry.info().id}'),
+          ),
         FutureBuilder(
-          future: _work,
-          builder: (context, found) => found.connectionState != ConnectionState.done
-              ? const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              : switch (found.data) {
-                  final work? => WorkTexts(
+          future: _catalogue,
+          builder: (context, found) {
+            if (found.connectionState != ConnectionState.done) {
+              return const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            final info = widget.pack.info;
+            final work = found.data?.corpus.workOf(factsOf(info));
+            final without = {
+              info.id,
+              for (final o in others) o.id,
+              for (final entry in offers) entry.info().id,
+            };
+            final editions = work == null
+                ? null
+                : WorkTexts(
                     work,
-                    reading: widget.pack.info,
-                    without: {widget.pack.info.id, for (final o in others) o.id},
+                    reading: info,
+                    without: without,
                     onRead: (id) => Navigator.pop(context, id),
-                    // Who takes a text from this list wants to see it.
                     onGet: (id) => Navigator.pop(context, '$_downloadPrefix$id'),
-                  ),
-                  null => Message(tr('No other texts of this work are known.')),
-                },
+                  );
+            final available = editions != null && editions.work.variants.any(editions.shows);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (found.hasError || found.data?.partial == true)
+                  ListTile(
+                    title: Text(tr('Some editions could not be loaded.')),
+                    trailing: TextButton(
+                      onPressed: () =>
+                          setState(() => _catalogue = readerCatalogue(ShelfScope.read(context))),
+                      child: Text(tr('Retry')),
+                    ),
+                  )
+                else if (!available && others.isEmpty && offers.isEmpty)
+                  Message(tr('No other texts of this work are known.')),
+                ?editions,
+              ],
+            );
+          },
         ),
       ],
     );

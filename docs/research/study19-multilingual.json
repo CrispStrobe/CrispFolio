@@ -1,0 +1,67 @@
+{
+  "protocol": "study19-multilingual-form-selection-v1",
+  "release": "UD 2.17",
+  "selection": "First 64 eligible basic test sentences in released order using the existing STUDY-12 eligibility rules. Retain FORM tokens composed of Unicode letters/marks containing at least one letter other than folding-ignored tatweel or apostrophe modifiers; punctuation, digits, hyphenated forms and empty-fold markers are outside this explicit pilot. Sentences with no eligible FORM tokens are omitted before defining the DFM population. No result-based selection.",
+  "datasets": [
+    {
+      "language": "grc",
+      "treebank": "Ancient Greek PTNK",
+      "repository": "UniversalDependencies/UD_Ancient_Greek-PTNK",
+      "revision": "df0b550c9c6b52a568a0184bfcf190279ffe501a",
+      "path": "grc_ptnk-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "source_sha256": "0cbd3512c08f451b530aed0626d32e04f6164e9f1977de6c439c509d5e0016d9",
+      "source_bytes": 1209450,
+      "sample_sha256": "8844bf0ae170fc745a354ac7779ae28067760146acf76163fd40132a3f44ae40",
+      "eligible_sentences": 405,
+      "raw_sample_tokens": 1645,
+      "lexical_tokens": 1432,
+      "eligible_documents": 64
+    },
+    {
+      "language": "ar",
+      "treebank": "Arabic PUD",
+      "repository": "UniversalDependencies/UD_Arabic-PUD",
+      "revision": "2865170299b7bc25ae742fd5a0c62ca62022170c",
+      "path": "ar_pud-ud-test.conllu",
+      "licence": "CC-BY-SA-3.0",
+      "source_sha256": "befc6dd18b5b8803644ae8208e2e5f52c0957a36437627c05110914ec42281a3",
+      "source_bytes": 2401101,
+      "sample_sha256": "f5b0d4467d9d0d7227c1f0763406b870fe16757fc15d04b516d6c246c5a944a4",
+      "eligible_sentences": 1000,
+      "raw_sample_tokens": 1402,
+      "lexical_tokens": 1219,
+      "eligible_documents": 64
+    },
+    {
+      "language": "de",
+      "treebank": "German GSD",
+      "repository": "UniversalDependencies/UD_German-GSD",
+      "revision": "02f0333fe0a87d4faa83a6352ad5b2b4a1c8b991",
+      "path": "de_gsd-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "source_sha256": "23dec3e3dfe773b1f90f1510a49169a6bd391e940de47606375a43a431fda3cf",
+      "source_bytes": 1206273,
+      "sample_sha256": "72fff52bcea6837fad0ae029e2f4987b6319c8b2995de303b90542de411f169f",
+      "eligible_sentences": 742,
+      "raw_sample_tokens": 840,
+      "lexical_tokens": 711,
+      "eligible_documents": 64
+    },
+    {
+      "language": "en",
+      "treebank": "English EWT",
+      "repository": "UniversalDependencies/UD_English-EWT",
+      "revision": "c5baffde1e106bcd828c520109eb905bfc3ac06f",
+      "path": "en_ewt-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "source_sha256": "b837531faddd54f5c89cf5259cfe5306b075556a9ff19b2271393df29c6b02f8",
+      "source_bytes": 1899759,
+      "sample_sha256": "fd304d0c291f35e25e57e396e917e55659bb2b58cd5eaa2a3da0e13828633cfd",
+      "eligible_sentences": 1762,
+      "raw_sample_tokens": 1229,
+      "lexical_tokens": 1054,
+      "eligible_documents": 63
+    }
+  ]
+}

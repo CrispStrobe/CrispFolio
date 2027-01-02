@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// The stem fields of a dictionary line of Whitaker's WORDS.
@@ -13,10 +14,18 @@ const _stemWidth = 19;
 ImportResult importWordsLexicon(String source, PackInfo info) {
   final pack = PackBuilder(info);
   final result = ImportResult(pack);
-  void add(String headword, String pos, String number, String kind, String meaning) {
-    pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
+  void add(
+    String headword,
+    String pos,
+    String number,
+    String kind,
+    String meaning, [
+    String frequency = '',
+  ]) {
+    final start = pack.tokenCount;
+    final ref = pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': headword,
         'morph': [
           pos,
@@ -26,12 +35,29 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
         'gloss': meaning,
       }),
     );
-    pack.token(headword, layers: {'lemma': headword, 'pos': pos, 'gloss': meaning});
+    pack.token(
+      headword,
+      layers: {
+        'lemma': headword,
+        'pos': pos,
+        'gloss': meaning,
+        if (frequency.isNotEmpty) 'words-frequency': frequency,
+      },
+    );
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(meaning)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      partOfSpeech: pos,
+      senses: [LexicalSenseRecord(id: '$ref.s1', order: 1, definition: meaning)],
+    );
   }
 
+  final ordinals = <String>{};
   var any = false;
   for (final raw in source.split('\n')) {
     if (raw.trim().isEmpty) continue;
@@ -50,7 +76,45 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
     final number = inflected ? codes.elementAtOrNull(1) ?? '' : '';
     // `N 1 F`: the variant of the inflection says nothing to a reader.
     final kind = codes.elementAtOrNull(inflected ? 3 : 1) ?? '';
-    add(headword, pos, number, kind, meaning);
+    final frequency = line[106].trim();
+    // In the pinned DICTLINE.GEN the two Greek loanwords have one another's
+    // glosses. Correct only the two unmistakably transposed source records.
+    final key = switch ((headword, meaning)) {
+      ('Threnus', 'throne;') => 'thronus',
+      ('thronus', final text) when text.startsWith('Lamentations (pl. of Jeremiah);') => 'threnus',
+      _ => headword,
+    };
+    if (pos == 'NUM' && kind == 'X') {
+      // WORDS records related forms under the cardinal, but a reader who
+      // encounters tertia or semel looks up tertius or semel, not tres or unus.
+      final value = int.tryParse(codes.last);
+      if (value != null && value > 0) {
+        final ordinal = stems[1];
+        if (ordinal.isNotEmpty && ordinal != 'zzz' && ordinals.add('${ordinal}us')) {
+          add('${ordinal}us', pos, number, 'ORD', _ordinal(value), frequency);
+        }
+        final adverb = switch (value) {
+          1 || 2 || 3 => stems[3],
+          4 => 'quater',
+          _ => '${stems[3]}ies',
+        };
+        if (stems[3].isNotEmpty && stems[3] != 'zzz' || value == 4) {
+          final times = switch (value) {
+            1 => 'once',
+            2 => 'twice',
+            _ => '$value times',
+          };
+          add(adverb, 'ADV', '', '', times, frequency);
+        }
+        if (headword == 'sescenti') add('sexcenti', pos, number, 'CARD', meaning, frequency);
+      }
+    }
+    if (pos == 'NUM' && kind == 'ORD' && !ordinals.add(key)) continue;
+    if (key == 'uter' && pos == 'ADJ' && meaning.startsWith('|(w/que) ')) {
+      add('uterque', pos, number, kind, meaning.substring('|(w/que) '.length), frequency);
+    } else {
+      add(key, pos, number, kind, meaning, frequency);
+    }
     any = true;
     // Melior is not found under bonus by someone who does not know it.
     if (pos == 'ADJ' && kind == 'X' && stems.first != 'zzz') {
@@ -116,4 +180,17 @@ String headwordOf(List<String> stems, List<String> codes) {
   if (way == 'V 7 2') return '${stems[1]}am';
   final ending = _endings[way] ?? '';
   return '$first$ending${kind == 'DEP' && ending.endsWith('o') ? 'r' : ''}';
+}
+
+String _ordinal(int n) {
+  final suffix = switch (n % 100) {
+    11 || 12 || 13 => 'th',
+    _ => switch (n % 10) {
+      1 => 'st',
+      2 => 'nd',
+      3 => 'rd',
+      _ => 'th',
+    },
+  };
+  return '$n$suffix';
 }

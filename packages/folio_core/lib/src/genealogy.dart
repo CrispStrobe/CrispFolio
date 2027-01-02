@@ -159,19 +159,30 @@ class Genealogy {
           s.id,
     ];
     final rows = {for (final id in ids) id: Int16List(places.length)};
+    final rowList = [for (final id in ids) rows[id]!];
     for (final (i, p) in places.indexed) {
       final silent = {...states.silentAt(p)}, order = orders[i];
-      for (final id in ids) {
+      final seen = <String>{};
+      final ambiguous = <String>{};
+      for (final r in p.readings) {
+        for (final id in r.states) {
+          if (!seen.add(id)) ambiguous.add(id);
+        }
+      }
+      for (var k = 0; k < ids.length; k++) {
+        final id = ids[k];
+        if (silent.contains(id)) {
+          rowList[k][i] = order.shown;
+          continue;
+        }
         // Named for two readings of one place: which one it has cannot be told.
-        if (p.readings.where((r) => r.states.contains(id)).length > 1) {
-          rows[id]![i] = -1;
+        if (ambiguous.contains(id)) {
+          rowList[k][i] = -1;
           continue;
         }
         final (reading, basis) = states.readingOf(id, p);
-        rows[id]![i] = reading != null && basis != StateBasis.lacking
+        rowList[k][i] = reading != null && basis != StateBasis.lacking
             ? order.readings.indexOf(reading)
-            : reading == null && silent.contains(id)
-            ? order.shown
             : -1;
       }
     }
@@ -188,27 +199,27 @@ class Genealogy {
       return known * 10 >= places.length * 9;
     }
 
-    if (!ids.contains(edition) &&
+    if (!rows.containsKey(edition) &&
         printed.isNotEmpty &&
         !printed.contains(-1) &&
         !rows.values.any(isPrinted)) {
       rows[edition] = printed;
     }
-    int known(String id) => rows[id]!.where((r) => r >= 0).length;
-    final kept = [
-      for (final id in rows.keys)
-        if (known(id) > 0 && known(id) >= least * places.length) id,
-    ];
-    return Genealogy._(
-      kept,
-      {
-        for (final id in rows.keys)
-          if (!kept.contains(id)) id: known(id),
-      },
-      places,
-      [for (final id in kept) rows[id]!],
-      orders,
-    );
+    final minKnown = least * places.length;
+    final kept = <String>[];
+    final leftOut = <String, int>{};
+    for (final MapEntry(key: id, value: row) in rows.entries) {
+      var count = 0;
+      for (var i = 0; i < row.length; i++) {
+        if (row[i] >= 0) count++;
+      }
+      if (count > 0 && count >= minKnown) {
+        kept.add(id);
+      } else {
+        leftOut[id] = count;
+      }
+    }
+    return Genealogy._(kept, leftOut, places, [for (final id in kept) rows[id]!], orders);
   }
 
   /// Stands for the text of the edition itself.
@@ -230,7 +241,7 @@ class Genealogy {
   late final _index = {for (final (i, id) in witnesses.indexed) id: i};
 
   /// Whether we know of any two readings which one is older. If not, there are only agreements.
-  bool get hasDirection => _orders.any((o) => o.hasDirection);
+  late final bool hasDirection = _orders.any((o) => o.hasDirection);
 
   /// At how many places the edition or the reader says in which order the readings arose.
   int get statedPlaces => _orders.where((o) => o.isStated).length;
@@ -300,10 +311,14 @@ class Genealogy {
     });
   }();
 
+  final _descents = <int, Descent>{};
+
   /// The fewest older texts that explain [witness]: at each place, one of them has its reading or one from which
   /// it arose. Of several answers, that with the fewest changes counts.
-  Descent descentOf(String witness) {
-    final w = _index[witness]!, mine = _readings[w];
+  Descent descentOf(String witness) => _descent(_index[witness]!);
+
+  Descent _descent(int w) => _descents[w] ??= () {
+    final witness = witnesses[w], mine = _readings[w];
     final rows = <_Row>[], all = _Bits(places.length), covered = _Bits(places.length);
     for (var i = 0; i < mine.length; i++) {
       if (mine[i] >= 0) all.add(i);
@@ -327,7 +342,7 @@ class Genealogy {
       unexplained: all.count - covered.count,
       isExact: isExact,
     );
-  }
+  }();
 
   /// From whom each witness has its reading at the place [number] of [places]: the nearest ancestor that has the
   /// same words, or, if there is none among the first [connectivity], the nearest one with other words.
@@ -508,7 +523,7 @@ class _Order {
 
   bool get isVaried => _relations.any((r) => r != _Relation.same.index);
 
-  bool get hasDirection => _relations.any((r) => r == _Relation.older.index);
+  late final bool hasDirection = _relations.any((r) => r == _Relation.older.index);
 }
 
 class _Row {

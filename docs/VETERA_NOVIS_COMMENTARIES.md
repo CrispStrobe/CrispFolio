@@ -108,6 +108,15 @@ are preserved.
 | 140590 | 1129b26 | 1129b25 | 1.p11 | αὕτη ends 1129b25 and the rest follows on 1129b26. |
 | 140592 | 1130a6 | 1130a5 | 1.p15 | κάκιστος ends 1130a5 and the rest follows on 1130a6. |
 
+Two further lemmata start later in the reader than their marginal
+numbers suggest. In 1.p26 the words Ἐπεὶ δ’ ὅ τε ἄδικος start on
+Bywater 1131a10, one line after Hayduck 1131a9. In 1.p69 the lemma
+on exchange begins at Bywater 1133b1. Hayduck gives 1133a33, where
+the reader is still comparing shoemaker and farmer. Rackham also
+starts the exchange passage in 1133b. Both directions therefore use
+column 1133b in both readers. The index preserves Hayduck's printed
+locator and requires a unique Greek incipit on the adjacent line.
+
 The independent paragraph 1.p30 has the damaged locator `113a24`.
 Its seven-word lemma uniquely matches the end of 1131a24 and start of
 1131a25. The reader shows the original and the resolved locator. No VN

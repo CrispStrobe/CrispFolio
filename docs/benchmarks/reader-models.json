@@ -1,0 +1,121 @@
+[
+  {
+    "reference": "munqidh 1.5",
+    "model": "nlp-ar-v3-continued",
+    "tokens": 5,
+    "focus": [
+      {
+        "word": "في",
+        "expected": "ADP",
+        "observed": "ADP"
+      },
+      {
+        "word": "أزل",
+        "expected": "VERB",
+        "observed": "VERB"
+      }
+    ]
+  },
+  {
+    "reference": "munqidh 1.7",
+    "model": "nlp-ar-v3-continued",
+    "tokens": 8,
+    "focus": [
+      {
+        "word": "وحيلتي",
+        "expected": "NOUN",
+        "observed": "NOUN"
+      },
+      {
+        "word": "انحلت",
+        "expected": "VERB",
+        "observed": "VERB"
+      }
+    ]
+  },
+  {
+    "reference": "vulgata GEN.1.1",
+    "model": "nlp-la-v3-distilled",
+    "tokens": 8,
+    "focus": [
+      {
+        "word": "In",
+        "expected": "ADP",
+        "observed": "ADP"
+      },
+      {
+        "word": "creavit",
+        "expected": "VERB",
+        "observed": "VERB"
+      },
+      {
+        "word": "et",
+        "expected": "CCONJ",
+        "observed": "CCONJ"
+      },
+      {
+        "word": "terram",
+        "expected": "NOUN",
+        "observed": "NOUN"
+      }
+    ]
+  },
+  {
+    "reference": "vulgata MAT.1.2",
+    "model": "nlp-la-v3-distilled",
+    "tokens": 5,
+    "focus": [
+      {
+        "word": "genuit",
+        "expected": "VERB",
+        "observed": "VERB"
+      }
+    ]
+  },
+  {
+    "reference": "LUK.24.32",
+    "model": "nlp-grc-v3-expanded",
+    "tokens": 11,
+    "focus": [
+      {
+        "word": "εἶπαν",
+        "expected": "VERB",
+        "observed": "VERB"
+      },
+      {
+        "word": "πρὸς",
+        "expected": "ADP",
+        "observed": "ADP"
+      },
+      {
+        "word": "καρδία",
+        "expected": "NOUN",
+        "observed": "NOUN"
+      }
+    ]
+  },
+  {
+    "reference": "GEN.1.1",
+    "model": "nlp-he-v3-biblical",
+    "tokens": 8,
+    "focus": [
+      {
+        "word": "בָּרָא",
+        "expected": "VERB",
+        "observed": "VERB"
+      }
+    ]
+  },
+  {
+    "reference": "Saadi, Gulistan, preface",
+    "model": "nlp-fa-v3-distilled",
+    "tokens": 8,
+    "focus": [
+      {
+        "word": "حیات",
+        "expected": "NOUN",
+        "observed": "NOUN"
+      }
+    ]
+  }
+]

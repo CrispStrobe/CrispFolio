@@ -1,16 +1,54 @@
 part of '../details.dart';
 
+/// Keep the action and its explanation together when labels wrap. Opening
+/// the explanation must neither start a count nor change the selected links.
+Widget _linkAction(
+  BuildContext context, {
+  required IconData icon,
+  required String label,
+  required VoidCallback? onPressed,
+  required String help,
+  required List<String> Function() details,
+}) => Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Flexible(
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          visualDensity: VisualDensity.compact,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+        ),
+        onPressed: onPressed,
+        icon: Icon(icon, size: 18),
+        label: Text(label),
+      ),
+    ),
+    IconButton(
+      visualDensity: VisualDensity.compact,
+      tooltip: help,
+      icon: const Icon(Icons.info_outline, size: 18),
+      onPressed: () async {
+        final paragraphs = details();
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            scrollable: true,
+            title: Text(help),
+            content: SelectionArea(child: Text(paragraphs.join('\n\n'))),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+            ],
+          ),
+        );
+      },
+    ),
+  ],
+);
+
 /// The words that render a word in the text beside it, or that it renders.
 /// Where a program linked the wrong ones, a tap on the right ones corrects it.
 class _Counterparts extends StatefulWidget {
-  const _Counterparts(
-    this.pack,
-    this.from,
-    this.to,
-    this.other, {
-    super.key,
-    required this.onChanged,
-  });
+  const _Counterparts(this.pack, this.from, this.to, this.other, {required this.onChanged});
 
   /// The word [from] to [to] of [pack].
   final Pack pack;
@@ -35,8 +73,18 @@ class _CounterpartsState extends State<_Counterparts> {
   @override
   void didUpdateWidget(_Counterparts old) {
     super.didUpdateWidget(old);
+    final changed =
+        !identical(old.pack, widget.pack) ||
+        !identical(old.other, widget.other) ||
+        old.from != widget.from ||
+        old.to != widget.to;
     if (!identical(old.pack, widget.pack)) _pack = widget.pack;
     if (!identical(old.other, widget.other)) _other = widget.other;
+    if (changed) {
+      _marked = null;
+      _all = false;
+      _busy = false;
+    }
   }
 
   /// As many words as fit on a page or two. Beyond, only the neighbourhood is
@@ -80,6 +128,34 @@ class _CounterpartsState extends State<_Counterparts> {
     }
   }
 
+  List<String> _correctionDetails() {
+    // Match linkChange's storage direction, including reverse lookups.
+    final forward = linkLayerBetween(_pack, _other);
+    final (source, stored) = forward == null ? (_other, _pack) : (_pack, _other);
+    final layer = forward ?? linkLayerBetween(source, stored)!;
+    final prefix = linkNote(source.info.id);
+    final credit = layer == linkLayer(source.info.id)
+        ? stored.info.notes.where((note) => note.startsWith(prefix)).firstOrNull
+        : null;
+    return [
+      tr(
+        'Select the words in {0} that correspond to this occurrence. Clear the selection to leave it unlinked.',
+        [_other.info.shownTitle],
+      ),
+      tr(
+        'A new link can replace earlier links on the selected words. Saving leaves both texts unchanged and does not train a model.',
+      ),
+      tr(
+        'In {0}, the local correction layer {1} takes priority over {2}. Undo removes the overrides for the affected words.',
+        [stored.info.shownTitle, correctedLinkLayer(source.info.id), layer],
+      ),
+      tr(
+        'Each correction lists token positions in the corresponding passages, starting at 1. A zero means no link.',
+      ),
+      if (credit != null) "${tr('Word alignment')} · ${credit.substring(prefix.length)}",
+    ];
+  }
+
   String _text(Set<int> tokens) {
     final out = StringBuffer(), after = _other.layer('after')!;
     int? last;
@@ -102,12 +178,20 @@ class _CounterpartsState extends State<_Counterparts> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context), info = _other.info;
+    final theme = Theme.of(context), colors = theme.colorScheme, info = _other.info;
     final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
     final now = linkedTo(_pack, widget.from, widget.to, _other), marked = _marked;
-    final undo = marked == null && hasLinks(_pack, _other)
-        ? linkUndo(_pack, widget.from, widget.to, _other)
-        : null;
+    final hasAny = hasLinks(_pack, _other);
+    final undo = marked == null && hasAny ? linkUndo(_pack, widget.from, widget.to, _other) : null;
+    final AlignmentLinkOrigin? origin = marked != null
+        ? null
+        : !hasAny
+        ? (linked(_pack, _other) ? AlignmentLinkOrigin.editorial : null)
+        : undo != null
+        ? AlignmentLinkOrigin.reviewed
+        : (linkedByPeople(_pack, _other) || linkedByPeople(_other, _pack))
+        ? AlignmentLinkOrigin.editorial
+        : AlignmentLinkOrigin.automatic;
     final words = marked == null ? const <(int, int)>[] : _candidates(now);
     final chipStyle = marked == null ? null : readingStyle(context, info.language, 18);
     return Padding(
@@ -115,27 +199,52 @@ class _CounterpartsState extends State<_Counterparts> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            marked == null ? info.shownTitle : tr('Tap the words that belong to it'),
-            style: theme.textTheme.bodySmall,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  marked == null ? info.shownTitle : tr('Tap the words that belong to it'),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+              if (origin != null) ...[
+                const SizedBox(width: 8),
+                Flexible(child: _linkOriginBadge(theme, colors, origin)),
+              ],
+            ],
           ),
           if (marked == null) ...[
             if (now.isEmpty)
               Text(tr('No word is linked to it there'), style: theme.textTheme.bodyMedium)
             else
-              Text(
-                _text(now),
-                textDirection: direction,
-                style: readingStyle(context, info.language, 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _text(now),
+                      textDirection: direction,
+                      style: readingStyle(context, info.language, 20),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Copy translation'),
+                    icon: const Icon(Icons.copy, size: 17),
+                    onPressed: () => _copyReading(context, _text(now)),
+                  ),
+                ],
               ),
             Wrap(
               spacing: 8,
               children: [
-                if (hasLinks(_pack, _other))
-                  TextButton.icon(
+                if (hasAny)
+                  _linkAction(
+                    context,
+                    icon: Icons.link,
+                    label: tr('Correct the link'),
                     onPressed: _busy ? null : () => setState(() => _marked = {...now}),
-                    icon: const Icon(Icons.link, size: 20),
-                    label: Text(tr('Correct the link')),
+                    help: tr('How word links are corrected'),
+                    details: _correctionDetails,
                   ),
                 if (undo != null)
                   TextButton.icon(
@@ -201,11 +310,39 @@ class _CounterpartsState extends State<_Counterparts> {
       ),
     );
   }
+
+  Widget _linkOriginBadge(ThemeData theme, ColorScheme colors, AlignmentLinkOrigin origin) {
+    final (label, bg, fg) = switch (origin) {
+      AlignmentLinkOrigin.reviewed => (
+        tr('Reviewed'),
+        colors.primaryContainer,
+        colors.onPrimaryContainer,
+      ),
+      AlignmentLinkOrigin.editorial => (
+        tr('Editorial'),
+        colors.secondaryContainer,
+        colors.onSecondaryContainer,
+      ),
+      AlignmentLinkOrigin.automatic => (
+        tr('Automatic'),
+        colors.tertiaryContainer,
+        colors.onTertiaryContainer,
+      ),
+    };
+    return DecoratedBox(
+      key: const ValueKey('word-link-origin'),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+      ),
+    );
+  }
 }
 
 /// How the text beside it renders a word throughout, counted when a reader asks for it.
 class _Renderings extends StatefulWidget {
-  const _Renderings(this.pack, this.token, this.other, {super.key});
+  const _Renderings(this.pack, this.token, this.other);
 
   final Pack pack;
   final int token;
@@ -219,30 +356,75 @@ class _RenderingsState extends State<_Renderings> {
   Renderings? _found;
   bool _open = false, _busy = false;
   double _part = 0;
+  int _run = 0;
 
   /// The rendering whose places are shown.
   String? _chosen;
 
-  static const _shown = 12;
+  static const _sample = 400, _shown = 12, _references = 30;
+
+  List<String> _countDetails() {
+    final lemma = widget.pack.layer('lemma~')?.value(widget.token);
+    final title = widget.pack.info.shownTitle;
+    return [
+      if (lemma != null && lemma.isNotEmpty)
+        tr('This count matches the normalized lemma “{0}” in {1}.', [lemma, title])
+      else
+        tr(
+          'This word has no lemma. The count matches other words without lemmas in {0} by their estimated stem.',
+          [title],
+        ),
+      tr(
+        'For more than {0} matches, the app checks {0} evenly spaced occurrences. It counts only links marked as certain. The total includes occurrences without a certain link.',
+        [_sample],
+      ),
+      tr(
+        'In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.',
+        [widget.other.info.shownTitle],
+      ),
+      tr(
+        'The {0} most frequent groups show their most common spelling. Select one to see up to {1} distinct passage references.',
+        [_shown, _references],
+      ),
+    ];
+  }
+
+  @override
+  void didUpdateWidget(_Renderings old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.pack, widget.pack) ||
+        old.token != widget.token ||
+        !identical(old.other, widget.other)) {
+      _run++;
+      _found = null;
+      _open = false;
+      _busy = false;
+      _part = 0;
+      _chosen = null;
+    }
+  }
 
   Future<void> _count() async {
     _busy = true;
+    final run = ++_run;
     // Others get their turn between the steps, so that the page can be scrolled meanwhile. A bar that moves all the
     // time would have it painted more than counted.
     final watch = Stopwatch()..start(), shown = Stopwatch()..start();
     await Future<void>.delayed(Duration.zero);
+    if (!mounted || run != _run) return;
     late Renderings last;
-    for (final r in Renderings.count(widget.pack, widget.token, widget.other)) {
+    for (final r in Renderings.count(widget.pack, widget.token, widget.other, most: _sample)) {
       last = r;
       if (watch.elapsedMilliseconds < 25) continue;
       await Future<void>.delayed(Duration.zero);
-      if (!mounted) return;
+      if (!mounted || run != _run) return;
       if (shown.elapsedMilliseconds > 500) {
         setState(() => _part = r.looked / r.occurrences);
         shown.reset();
       }
       watch.reset();
     }
+    if (!mounted || run != _run) return;
     setState(() => _found = last);
   }
 
@@ -258,10 +440,13 @@ class _RenderingsState extends State<_Renderings> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextButton.icon(
+        _linkAction(
+          context,
+          icon: _open ? Icons.expand_less : Icons.expand_more,
+          label: tr('Its counterparts throughout the text'),
           onPressed: _toggle,
-          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
-          label: Text(tr('Its counterparts throughout the text')),
+          help: tr('How counterparts are counted'),
+          details: _countDetails,
         ),
         if (_open)
           if (found == null)
@@ -304,7 +489,7 @@ class _RenderingsState extends State<_Renderings> {
                   children: [
                     for (final ref in {
                       for (final t in r.places) widget.pack.refs[widget.pack.passageOf(t)],
-                    }.take(30))
+                    }.take(_references))
                       TextButton(
                         onPressed: () => openReader(context, widget.pack.info.id, ref: ref),
                         child: Text(shownRef(ref, widget.pack.info.references)),

@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "review": "model-assisted passage comparison",
+  "scope": "All nonempty English leaves of these two partial editions. Candidates support passage-level comparison only. No human validation, gold labels or word alignments.",
+  "path_convention": "Keys preserve exact spelling including the empty key. Arrays use one-based positions. Segment digests cover the UTF-8 bytes of the decoded JSON string, including markup.",
+  "revision": "e0f17ffb30d3973de8d2925b1138ec380753521b",
+  "registry_sha256": "a46ae70dcb9407a927242e984bc142e39662b4b376209d956558298686fc5545",
+  "summary": {
+    "candidate": 6,
+    "abstain": 11
+  },
+  "pairs": [
+    {
+      "title": "Menorat HaMaor",
+      "editions": {
+        "he": {
+          "id": "sefaria-tc-c232ae9fac71-he",
+          "tier": "A",
+          "licence": "LicenseRef-Public-Domain",
+          "path": "authors/yisrael-ben-yosef-alnaqua/works/menorat-hamaor/sefaria-tc-c232ae9fac71/he-json.json",
+          "sha256": "51000ed394c4241e928825ad777467c4aa9491c8b47ab6c65c43636ca4cee2b8",
+          "version": "Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934"
+        },
+        "en": {
+          "id": "sefaria-tc-198be0dfbaaf-en",
+          "tier": "A",
+          "licence": "CC0-1.0",
+          "path": "authors/yisrael-ben-yosef-alnaqua/works/menorat-hamaor/sefaria-tc-198be0dfbaaf/en-json.json",
+          "sha256": "f519b152514222965d4ecb1795cee269b4c04cde94720aee99f65fc5880de115",
+          "version": "Sefaria Community Translation"
+        }
+      },
+      "unpaired_hebrew_segments": 3649,
+      "passages": [
+        {
+          "source_path": [
+            "i; On Charity",
+            76
+          ],
+          "reader_ref": "i; On Charity.76",
+          "he_segment_sha256": "9d98269dc5be15a9748f4a60544250875d76ecf272dff321d0330c02ac923be2",
+          "en_segment_sha256": "1f00331202344deaf561fd6f31df361a9ac2e20cb9986b7b8ba5ac8cb4435c93",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "The order for redeeming family and teacher, the exception for a learned father and the closing rabbinic example correspond."
+        },
+        {
+          "source_path": [
+            "i; On Charity",
+            77
+          ],
+          "reader_ref": "i; On Charity.77",
+          "he_segment_sha256": "88d5e1fd3c2bc77802b7264fd65f224344d98491bf69abdcd4a8e687a4f43cb5",
+          "en_segment_sha256": "4512c38510c65c118749b30607661162aa7146fa636732e8fe5d6b6610fd6db1",
+          "decision": "abstain",
+          "classification": "heading",
+          "reason": "Both leaves contain only the heading introducing the order of redemption."
+        },
+        {
+          "source_path": [
+            "i; On Charity",
+            78
+          ],
+          "reader_ref": "i; On Charity.78",
+          "he_segment_sha256": "38ded8ef2022808f59862c648a015f350d660e855fbedd92fdd1a7e6651bb21c",
+          "en_segment_sha256": "2a11fe064320bd2d2eab7eb74a1ff8f9e115053a2365e4e621a1593624413b58",
+          "decision": "abstain",
+          "classification": "partial",
+          "reason": "English ends after the sequence of people to redeem. Hebrew continues through rules of precedence and provision for the poor."
+        },
+        {
+          "source_path": [
+            "ii; On Prayer",
+            "Birkat Kohanim",
+            10
+          ],
+          "reader_ref": "ii; On Prayer.Birkat Kohanim.10",
+          "he_segment_sha256": "77de354d3323624eb01f8688c517c5edca79947a3798b62468e9940779dbc0e1",
+          "en_segment_sha256": "1a5c8c23a256f05b26f6b80e2775446e9bce4ae0f3d055353b91d6ad0cd6dc82",
+          "decision": "abstain",
+          "classification": "editorial",
+          "reason": "The sequence of congregational responses agrees. English extends the Psalm 57 response beyond the Hebrew quotation and adds verse references."
+        },
+        {
+          "source_path": [
+            "ii; On Prayer",
+            "Pesach",
+            "ii",
+            7
+          ],
+          "reader_ref": "ii; On Prayer.Pesach.ii.7",
+          "he_segment_sha256": "01d0bed7deaffcb38a1be7392e302e1066d6fd7bb1da1846daeb8aca36dabd7d",
+          "en_segment_sha256": "79c02146109337ec4f6084b1c204f7d9a0f15c3a8c26883b9418e5d15f4e67b8",
+          "decision": "abstain",
+          "classification": "abridged",
+          "reason": "The search, storage and nullification sequence agrees. The English blessing abbreviates the Hebrew formula and compresses the closing declaration."
+        },
+        {
+          "source_path": [
+            "iii; On Repentance",
+            "Laws of Teshuvah",
+            16
+          ],
+          "reader_ref": "iii; On Repentance.Laws of Teshuvah.16",
+          "he_segment_sha256": "77df184877963302097391f36d065b4ce29c3fac5c1d9e9203ebc2e08a13fa3f",
+          "en_segment_sha256": "1c31b48296bef713ad16db67f387ba540f1aaf9d538af968ca9d3fdca8c27881",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "Both follow the same penitential sequence after apostasy, through immersion, reflection and the closing response to an insult."
+        },
+        {
+          "source_path": [
+            "iv; On Humility",
+            "Great is Humility",
+            20
+          ],
+          "reader_ref": "iv; On Humility.Great is Humility.20",
+          "he_segment_sha256": "8bd5169c8f11fe93df0ac57b9c256500c5b6cfced7d27fff60c6c1247b4d46c1",
+          "en_segment_sha256": "cfd911e6870f200a8561274864b0de637a99fb32a9f8ab60bc4f520a0a57a139",
+          "decision": "abstain",
+          "classification": "citation",
+          "reason": "The narrative about Abraham agrees broadly. Several proof-text references differ, including the final Psalm in Hebrew versus Isaiah in English."
+        },
+        {
+          "source_path": [
+            "v; On Fixed Hours of Study",
+            "Seeking Torah",
+            3
+          ],
+          "reader_ref": "v; On Fixed Hours of Study.Seeking Torah.3",
+          "he_segment_sha256": "d8fea3cffb169ee032baeb751e9fb8605282adb78355b5d104596d9fc5a7adad",
+          "en_segment_sha256": "d19f630d4df5f3f94918f706808a936811bf24c06bc7d52e82d884f21fd42797",
+          "decision": "abstain",
+          "classification": "citation",
+          "reason": "Both include the sale of property for study and the threefold ethical interpretation. The opening reference is Proverbs 3:15 in Hebrew and 3:5 in English."
+        },
+        {
+          "source_path": [
+            "vi; On the Commandments",
+            "Laws of mezuzah",
+            2
+          ],
+          "reader_ref": "vi; On the Commandments.Laws of mezuzah.2",
+          "he_segment_sha256": "ca242f64beb62d3074c6e91a784b943a53dc2dc97f2600ab15ed3450c8dad6cb",
+          "en_segment_sha256": "6afc33590c742084d3af6fa0bbe43fc667442a3db2020c11ba3967e4846903fc",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "The placement rules, tenant obligations, examples and closing contrast between royal and divine protection follow the same sequence."
+        },
+        {
+          "source_path": [
+            "vi; On the Commandments",
+            "Laws of mezuzah",
+            3
+          ],
+          "reader_ref": "vi; On the Commandments.Laws of mezuzah.3",
+          "he_segment_sha256": "15dda134e602be678df6b6d1e49f0f5a1a926ccb958e2d7499811a19c73966e3",
+          "en_segment_sha256": "20eb7afed8e5b1cb905f5e32f64d2f62f3d00c767b181a0223824c87e7351db4",
+          "decision": "abstain",
+          "classification": "unit",
+          "reason": "The final dimensional rule uses cubits in Hebrew and handbreadths in English. The unit change affects the substance of the claim."
+        },
+        {
+          "source_path": [
+            "Addendum",
+            7
+          ],
+          "reader_ref": "Addendum.7",
+          "he_segment_sha256": "390c0858cda82cddf404e9a26b1ca09f224723e89ff31ea23e22c8b1fd1024ac",
+          "en_segment_sha256": "033ba66c7fbc6c3dde1fc3a2259e194bff2fad6f7e5d8ef5ed1e3e8bd5e69ac2",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "The warning about reliance on strength, lion comparison and concluding Goliath example correspond."
+        },
+        {
+          "source_path": [
+            "Addendum",
+            8
+          ],
+          "reader_ref": "Addendum.8",
+          "he_segment_sha256": "40564234f49535631b88e2cfc336179d674dfc72260d25fc767f773b7cee5cea",
+          "en_segment_sha256": "717951b853d8ecba86331ef4246787266c4ec9b46a0cbe1fc2ddbfa397a16ab7",
+          "decision": "abstain",
+          "classification": "lexical",
+          "reason": "Both discuss the limits of strength. The object David takes from Goliath is a sword in Hebrew and a spear in English."
+        },
+        {
+          "source_path": [
+            "x; On Marriage",
+            "The severity of sexual immorality",
+            10
+          ],
+          "reader_ref": "x; On Marriage.The severity of sexual immorality.10",
+          "he_segment_sha256": "278129d9ff16287f0e74646b33e54d2b590d73cebce52ca57a300ffb100361c1",
+          "en_segment_sha256": "305954cc049709762583bfc627704b05828f35a54416ac60f41518edf7866d97",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "The same sequence links personal restraint, the juxtaposition of biblical passages, rabbinic teaching and the closing Hosea quotation."
+        },
+        {
+          "source_path": [
+            "xi; On the Education of Children",
+            "Chastisement of love",
+            1
+          ],
+          "reader_ref": "xi; On the Education of Children.Chastisement of love.1",
+          "he_segment_sha256": "bb8009414401bb743093163b7c43bf096e3e4d6be49ebcf1bfce6d60539bdf69",
+          "en_segment_sha256": "69701265b2d1f157044fff7eb8e9d8bbbbf6df2836bec0164041ecf7ab4cb9fb",
+          "decision": "abstain",
+          "classification": "partial",
+          "reason": "English ends with the list of three gifts. Hebrew continues through supporting verses and several generations of patriarchal examples."
+        }
+      ]
+    },
+    {
+      "title": "Parashat Derakhim",
+      "editions": {
+        "he": {
+          "id": "sefaria-tc-98a2eaae2792-he",
+          "tier": "B",
+          "licence": "CC-BY-NC-4.0",
+          "path": "authors/judah-rosanes/works/parashat-derakhim/sefaria-tc-98a2eaae2792/he-json.json",
+          "sha256": "7d22c20485263d0cfc9017107d6ae6153faaa05b53b71dfa267e35360a1c9288",
+          "version": "Jerusalem, 2005"
+        },
+        "en": {
+          "id": "sefaria-tc-d21e0fd7cda5-en",
+          "tier": "A",
+          "licence": "CC0-1.0",
+          "path": "authors/judah-rosanes/works/parashat-derakhim/sefaria-tc-d21e0fd7cda5/en-json.json",
+          "sha256": "3b12afea8645b3b1a701ce97bcec3e64e4741d89d5c8c2a3bf1fe5dd3d63bf69",
+          "version": "Sefaria Community Translation"
+        }
+      },
+      "unpaired_hebrew_segments": 1015,
+      "passages": [
+        {
+          "source_path": [
+            "",
+            8,
+            3
+          ],
+          "reader_ref": "8.3",
+          "he_segment_sha256": "1d21e6ac44ccab528d5b122d6c73194ad90e188f851e2dde01258ab526e38dab",
+          "en_segment_sha256": "ada9fd52093dc11d9c5791d4cf8bfb6a367eba8be715cd319a6561f6e10b0b44",
+          "decision": "abstain",
+          "classification": "abridged",
+          "reason": "Both discuss the merit of the land and Joshua. English shortens the final question about suppressing the inclination to idolatry and shifts a plural verb to singular."
+        },
+        {
+          "source_path": [
+            "",
+            8,
+            4
+          ],
+          "reader_ref": "8.4",
+          "he_segment_sha256": "c454bbf236fb391568801e3b1195026f5adcc95fe7282e7d2adcbb8dbf38ef04",
+          "en_segment_sha256": "eb15675ba6ac80d5624c684e8c06731b8345a4ede5a338a911443c7a14603d83",
+          "decision": "abstain",
+          "classification": "citation",
+          "reason": "The argument about Moses and the Jordan corresponds. The Deuteronomy citation spans 4:22–23 in Hebrew and 4:22–24 in English."
+        },
+        {
+          "source_path": [
+            "",
+            17,
+            13
+          ],
+          "reader_ref": "17.13",
+          "he_segment_sha256": "e349a341fbb971f30995aecf85dce2635e0eb4c4d745b9c6672246631d075956",
+          "en_segment_sha256": "37f5034f693b6e0641f11ec30619c66f81939a033e9a37cd27d8b1078cd2d850",
+          "decision": "candidate",
+          "classification": "candidate",
+          "reason": "The discussion follows the same legal interpretation of the midwives narrative, competing pre-Sinai views, sources and final application."
+        }
+      ]
+    }
+  ]
+}

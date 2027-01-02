@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_regression",
+  "cases": [
+    {
+      "id": "starter",
+      "target": [
+        "in",
+        "principio",
+        "creavit",
+        "magnus",
+        "deus",
+        "caelum",
+        "bono",
+        "verbum",
+        "dixit",
+        "lux",
+        "fulget",
+        "in",
+        "tenebris",
+        "semper",
+        "et",
+        "sapientia",
+        "manet"
+      ],
+      "reference": [
+        "rex",
+        "senatus",
+        "populus",
+        "legem",
+        "scripsit",
+        "in",
+        "urbe",
+        "antiqua"
+      ]
+    },
+    {
+      "id": "equal-rate",
+      "target": [
+        "idem",
+        "idem",
+        "solum",
+        "tres"
+      ],
+      "reference": [
+        "idem",
+        "alter"
+      ]
+    },
+    {
+      "id": "all-present",
+      "target": [
+        "idem",
+        "idem"
+      ],
+      "reference": [
+        "idem"
+      ]
+    }
+  ],
+  "normalization": "lowercase Latin v-to-u on these ASCII fixture forms"
+}

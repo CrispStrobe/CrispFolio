@@ -2,6 +2,7 @@
 library;
 
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
@@ -83,25 +84,38 @@ class ParallelHistory {
   /// Apply live confirmations after cache lookup. Never override editorial
   /// evidence, structural matches, omissions or a direct confirmation.
   ParallelSuggestions refine(Pack a, int i, Pack b, ParallelSuggestions base) {
-    if (base.method != 'position' || _links.length < 2) return base;
+    if (base.method != 'position') return base;
+    // An older positional result must not override an abstention.
+    if (bibleStudyPair(a.info, b.info) ||
+        teachingReaderPair(a.info, b.info) ||
+        sharesJudaicaWork(a.info, b.info) ||
+        isSourceRecensionPair(a.info, b.info)) {
+      return suggestParallel(a, i, b);
+    }
+    if (_links.length < 2) return base;
     final anchors = <(int, int)>[];
+    (int, int)? left, right;
     for (final (x, y) in _links) {
       final (l, r) = x.$1 == a.info.id ? (x, y) : (y, x);
       if (l.$1 != a.info.id || r.$1 != b.info.id) continue;
-      if (!_matches(a, l) || !_matches(b, r)) continue;
-      final u = a.find(l.$2).single, v = b.find(r.$2).single;
+      final u = _resolve(a, l), v = _resolve(b, r);
+      if (u == null || v == null) continue;
       if (u == i) return base;
-      if (a.end(u) > a.start(u) && b.end(v) > b.start(v)) anchors.add((u, v));
+      if (a.end(u) <= a.start(u) || b.end(v) <= b.start(v)) continue;
+      anchors.add((u, v));
+      if (u < i && (left == null || u > left.$1)) left = (u, v);
+      if (u > i && (right == null || u < right.$1)) right = (u, v);
     }
-    anchors.sort((x, y) => x.$1.compareTo(y.$1));
-    // Reject ambiguous endpoints and crossings in either direction.
-    for (var k = 1; k < anchors.length; k++) {
-      final prev = anchors[k - 1], next = anchors[k];
-      if (prev.$1 == next.$1 || prev.$2 >= next.$2) return base;
+    if (left == null || right == null || left.$2 >= right.$2) return base;
+    // A reorder wholly before or after this interval is harmless. Each
+    // boundary must still separate the same sets of links in both books.
+    for (final p in anchors) {
+      if (p == left || p == right) continue;
+      if (p.$1 < left.$1 && p.$2 < left.$2) continue;
+      if (p.$1 > right.$1 && p.$2 > right.$2) continue;
+      return base;
     }
-    final k = anchors.indexWhere((p) => p.$1 > i);
-    if (k <= 0) return base;
-    return ParallelIndex(a, b).betweenLinks(i, anchors[k - 1], anchors[k]) ?? base;
+    return ParallelIndex(a, b).betweenLinks(i, left, right) ?? base;
   }
 
   // Share only explicit passage anchors. Never include reading history or text.
@@ -121,9 +135,11 @@ class ParallelHistory {
     });
   }
 
-  bool _matches(Pack pack, _Endpoint point) {
+  bool _matches(Pack pack, _Endpoint point) => _resolve(pack, point) != null;
+
+  int? _resolve(Pack pack, _Endpoint point) {
     final found = pack.find(point.$2);
-    return found.length == 1 && _point(pack, found.single) == point;
+    return found.length == 1 && _point(pack, found.single) == point ? found.single : null;
   }
 
   /// Validate the complete exchange before changing local review state.

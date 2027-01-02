@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 /// Turns a STEPBible lexicon (TBESG, TFLSJ) into a pack: one passage
@@ -16,13 +17,17 @@ ImportResult importStepLexicon(String source, PackInfo info) {
     // entry it is grouped under.
     final id = cells[1].split(' ').first;
     final headword = cells[3].trim();
-    pack.passage(id);
+    final rawMorph = cells[5].trim();
+    final pos = normalizeLexiconPos(rawMorph);
+    final gloss = cells[6].trim();
+    final start = pack.tokenCount;
+    final ref = pack.passage(id);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': headword,
         'translit': cells[4].trim(),
-        'morph': cells[5].trim(),
-        'gloss': cells[6].trim(),
+        'morph': rawMorph,
+        'gloss': gloss,
       }),
     );
     final body = cells[7]
@@ -35,10 +40,47 @@ ImportResult importStepLexicon(String source, PackInfo info) {
         // The depth of a sense is shown by underscores.
         .replaceAll(RegExp(r'^_+\s*', multiLine: true), '')
         .trim();
-    pack.token(headword, after: ' ', layers: {'lemma': headword, 'gloss': cells[6].trim()});
+    pack.token(
+      headword,
+      after: ' ',
+      layers: {'lemma': headword, 'gloss': gloss, if (pos.isNotEmpty) 'pos': pos},
+    );
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(body)) {
       pack.token(m[1]!, after: m[2]!);
     }
+    final lines = [
+      for (final line in body.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ];
+    final stepSenses = <LexicalSenseRecord>[];
+    final numberedIdx = [
+      for (final (i, line) in lines.indexed)
+        if (hasLeadingSenseMarker(line)) i,
+    ];
+    if (numberedIdx.length >= 2) {
+      for (final (i, from) in numberedIdx.indexed) {
+        final to = i + 1 < numberedIdx.length ? numberedIdx[i + 1] : lines.length;
+        stepSenses.add(
+          LexicalSenseRecord(
+            id: '$id.s${i + 1}',
+            order: i + 1,
+            definition: lines.sublist(from, to).join('\n'),
+          ),
+        );
+      }
+    } else if (lines.isNotEmpty) {
+      for (final (i, line) in lines.indexed) {
+        stepSenses.add(LexicalSenseRecord(id: '$id.s${i + 1}', order: i + 1, definition: line));
+      }
+    }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawMorph.isNotEmpty ? rawMorph : null),
+      senses: stepSenses,
+    );
   }
   return ImportResult(pack);
 }
@@ -69,28 +111,122 @@ ImportResult importBdb(String lexicon, String index, String augmented, PackInfo 
       continue;
     }
     final strong = numbers[id] ?? const [];
+    final rawPos = e.getElement('pos')?.innerText.trim() ?? '';
+    final pos = normalizeLexiconPos(rawPos);
     final body = StringBuffer();
-    void write(XmlNode node) {
+    final preamble = StringBuffer();
+    final rawSenses = <(String senseId, String gloss, String definition)>[];
+    final sensePath = <String>[];
+    var senseOrdinal = 0;
+
+    String directDefs(XmlElement el) {
+      final defs = <String>[];
+      for (final child in el.children.whereType<XmlElement>()) {
+        if (child.localName == 'def') {
+          final t = child.innerText.replaceAll(RegExp(r'\s+'), ' ').trim();
+          if (t.isNotEmpty) defs.add(t);
+        }
+      }
+      return defs.join('; ');
+    }
+
+    void write(XmlNode node, {required bool inSense}) {
       if (node is XmlText) {
-        body.write(node.value.replaceAll(RegExp(r'\s+'), ' '));
+        final cleaned = node.value.replaceAll(RegExp(r'\s+'), ' ');
+        body.write(cleaned);
+        if (!inSense) preamble.write(cleaned);
       } else if (node is XmlElement) {
         if (const {'status', 'page'}.contains(node.localName)) return;
         if (node.localName == 'sense') {
-          body.write('\n${node.getAttribute('n') ?? ''} ');
+          final mark = (node.getAttribute('n') ?? '').trim();
+          senseOrdinal++;
+          final seg = mark.isNotEmpty ? mark : '$senseOrdinal';
+          sensePath.add(seg);
+          final sid = sensePath.join('.');
+          final localBuf = StringBuffer();
+          for (final child in node.children) {
+            if (child is XmlText) {
+              localBuf.write(child.value.replaceAll(RegExp(r'\s+'), ' '));
+            } else if (child is XmlElement &&
+                !const {'status', 'page', 'sense'}.contains(child.localName)) {
+              localBuf.write(child.innerText.replaceAll(RegExp(r'\s+'), ' '));
+            }
+          }
+          final localDef = localBuf.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+          final gloss = directDefs(node);
+          if (localDef.isNotEmpty || gloss.isNotEmpty) {
+            rawSenses.add((sid, gloss, localDef.isNotEmpty ? localDef : gloss));
+          }
+          body.write('\n$mark ');
+          for (final child in node.children) {
+            write(child, inSense: true);
+          }
+          sensePath.removeLast();
+          return;
         }
-        node.children.forEach(write);
+        for (final child in node.children) {
+          write(child, inSense: inSense);
+        }
       }
     }
 
-    e.children.forEach(write);
+    for (final child in e.children) {
+      write(child, inSense: false);
+    }
     if (e.getElement('status')?.innerText == 'base') result.warn('article is only an outline');
+    final entryGloss = rawSenses.isNotEmpty
+        ? (rawSenses.first.$2.isNotEmpty ? rawSenses.first.$2 : rawSenses.first.$3)
+        : directDefs(e);
     final pack = result.pack;
-    pack.passage(strong.firstOrNull ?? id);
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': headword}));
-    pack.token(headword, layers: {'lemma': headword, 'strong': strong.join(' ')});
-    for (final m in RegExp(r'(\S+)(\s*)').allMatches(body.toString().trim())) {
+    final start = pack.tokenCount;
+    final ref = pack.passage(strong.firstOrNull ?? id);
+    pack.annotations.add(
+      Annotation('head', start, start, {
+        'text': headword,
+        if (rawPos.isNotEmpty) 'morph': rawPos,
+        if (entryGloss.isNotEmpty) 'gloss': entryGloss,
+      }),
+    );
+    pack.token(
+      headword,
+      layers: {
+        'lemma': headword,
+        'strong': strong.join(' '),
+        if (pos.isNotEmpty) 'pos': pos,
+        if (entryGloss.isNotEmpty) 'gloss': entryGloss,
+      },
+    );
+    final bodyText = body.toString().trim();
+    for (final m in RegExp(r'(\S+)(\s*)').allMatches(bodyText)) {
       pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
     }
+    final bdbSenses = rawSenses.isNotEmpty
+        ? [
+            for (final (i, (sid, gloss, def)) in rawSenses.indexed)
+              LexicalSenseRecord(
+                id: '$id.$sid',
+                order: i + 1,
+                definition: def,
+                labels: [sid, if (gloss.isNotEmpty && gloss != def) gloss],
+              ),
+          ]
+        : [
+            if (bodyText.isNotEmpty)
+              LexicalSenseRecord(id: '$id.s1', order: 1, definition: bodyText),
+          ];
+    final cleanPreamble = preamble.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: headword,
+      partOfSpeech: pos.isNotEmpty ? pos : (rawPos.isNotEmpty ? rawPos : null),
+      senses: bdbSenses,
+      notes: [
+        if (rawSenses.isNotEmpty && cleanPreamble.isNotEmpty && cleanPreamble != headword)
+          cleanPreamble,
+      ],
+    );
   }
   return result;
 }

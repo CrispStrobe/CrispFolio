@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crisp_language/crispnlp.dart' show verifiedClassicalArabicArguments;
 import 'package:crypto/crypto.dart';
 
 import 'commands.dart' show Json;
@@ -9,6 +10,8 @@ import 'cancel.dart';
 import 'crisp_nlp.dart';
 import 'library.dart';
 import 'models.dart';
+
+export 'package:crisp_language/crispnlp.dart' show classicalArabicArguments;
 
 /// Never resolve an executable against a book's folder or shell input.
 final String? crispNlpExecutable = () {
@@ -43,9 +46,21 @@ Future<Json> predictCrispNlp(
   final hash = await sha256.bind(weights.openRead()).first;
   if (hash.toString() != model.sha256) throw UserError('Checksum mismatch for ${model.id}');
   cancel?.throwIfCancelled();
+  final executable = File(binary).uri.pathSegments.last.toLowerCase();
+  final full = executable == 'crispnlp' || executable == 'crispnlp.exe';
+  final classical = full
+      ? const <String>[]
+      : await verifiedClassicalArabicArguments(model.language, Platform.environment);
+  cancel?.throwIfCancelled();
   final child = await Process.start(
     binary,
-    ['--language', model.language, '--model', weights.absolute.path],
+    [
+      full ? 'analyze' : '--language',
+      model.language,
+      '--model',
+      weights.absolute.path,
+      ...classical,
+    ],
     // Older helpers require a positive flag. Preserve the operator's opt-out.
     environment: {'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1'},
   );

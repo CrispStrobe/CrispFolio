@@ -1,0 +1,38 @@
+name: Publish reviewed TC supplement
+on:
+  push:
+    branches: [corpus/tc-yalkut-anchors]
+    paths:
+      - .github/workflows/tc-supplement-publish.yml
+      - tool/tc_supplement.json
+      - tool/tc_supplement.py
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-hf-tc-supplement
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tool -p test_tc_supplement.py
+          python -m pip install 'huggingface_hub==0.36.0'
+      - run: python tool/tc_supplement.py --output "$RUNNER_TEMP/verified" --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - name: Record verified HF receipt
+        run: |
+          cp "$RUNNER_TEMP/verified/receipt.json" tool/tc_supplement_revision.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/tc_supplement_revision.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Pin verified independent TC supplement [skip ci]"
+          git push origin HEAD:corpus/tc-yalkut-anchors

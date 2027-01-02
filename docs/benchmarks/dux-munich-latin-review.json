@@ -1,0 +1,85 @@
+{
+  "witness": "Munich, Clm 7936b",
+  "scan": 5,
+  "facsimile": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb00060119/canvas/5",
+  "ocr_recipe": {
+    "schema_version": 1,
+    "kraken": "7.3",
+    "torch": "2.14.0",
+    "execution": {
+      "device": "cuda:0",
+      "threads": 2
+    },
+    "layout": {
+      "file": "blla.mlmodel",
+      "sha256": "77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056"
+    },
+    "models": [
+      {
+        "file": "medium.safetensors",
+        "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+      }
+    ],
+    "review_confidence": 0.8,
+    "direction": "ltr"
+  },
+  "lines": [
+    "l0004",
+    "l0005",
+    "l0006",
+    "l0007",
+    "l0008",
+    "l0009"
+  ],
+  "scholarly_reference": {
+    "publication": "Joseph Perles, Die in einer Münchener Handschrift aufgefundene erste lateinische Übersetzung des Maimonidischen Führers (1875)",
+    "printed_page": 107,
+    "pdf_page": 9,
+    "source": "https://sammlungen.ub.uni-frankfurt.de/cm/download/pdf/2868486#page=9",
+    "role": "Editorial text with recorded manuscript variants",
+    "image_checks": [
+      {
+        "line": "l0005",
+        "reading": "creator posuit",
+        "evidence": "Words visible in the image and corroborated by the printed passage."
+      },
+      {
+        "line": "l0007",
+        "observation": "The manuscript goes directly from the abbreviated propter to difficultatem. Perles records the absence of hoc in the manuscript."
+      }
+    ]
+  },
+  "scope": "Six development crops with the worker geometry. The 3000-pixel pass uses the same polygons scaled to the larger IIIF derivative. No diplomatic CER or accepted correction.",
+  "results": [
+    {
+      "height_px": 1500,
+      "ocr_hints": true,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "source_scan_sha256": "6fa71d82773959c87e3f22340be22c688bda0e926b598de3d9f6203e76e2bc3e",
+      "proposal_receipt_sha256": "50640c0b174404cc4cc1e66c643b00c4ecae4b290f3473a433daba7df5df9975",
+      "returned": 6,
+      "marked_unclear": 6,
+      "unchanged_from_ocr": 6
+    },
+    {
+      "height_px": 1500,
+      "ocr_hints": false,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "source_scan_sha256": "6fa71d82773959c87e3f22340be22c688bda0e926b598de3d9f6203e76e2bc3e",
+      "proposal_receipt_sha256": "b2ff0aa95cc7f64b7cfd7b9a6c14d9151bd01e6fd605719ce61e5f06b0f09fc3",
+      "returned": 6,
+      "marked_unclear": 6,
+      "unchanged_from_ocr": 0
+    },
+    {
+      "height_px": 3000,
+      "ocr_hints": false,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "source_scan_sha256": "1ea0512c866eecef9225cd742bf19c9541dd5af9494905c5eaa872998943a7e5",
+      "proposal_receipt_sha256": "4e375772de0d52d6ece0589849ae694442e198d03cd6adea2cf04c7beba3c6b7",
+      "returned": 6,
+      "marked_unclear": 6,
+      "unchanged_from_ocr": 0
+    }
+  ]
+}

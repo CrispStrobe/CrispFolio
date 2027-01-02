@@ -7,6 +7,8 @@ import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:crispfolio/parts/interlinear_text.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/words/words.dart';
+import 'package:flutter/semantics.dart' show SemanticsAction;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -65,6 +67,108 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
+  for (final (size, view) in [
+    (desktop, ReadingView.columns),
+    (phone, ReadingView.columns),
+    (const Size(320, 844), ReadingView.columns),
+    (phone, ReadingView.lines),
+    (desktop, ReadingView.words),
+  ]) {
+    testWidgets('paired link keeps both edition selectors and the layout ($view, $size)', (
+      tester,
+    ) async {
+      final shelf = await shelfWith([
+        importVerseLines('In principio', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+        importVerseLines('Am Anfang', 'GEN 1:1', info('luther', 'de', 'bible')),
+        importVerseLines('In the beginning', 'GEN 1:1', info('kjv', 'en', 'bible')),
+      ]);
+      shelf.views['vulgata'] = view;
+      await show(tester, shelf, size, route: '/read/vulgata,luther/GEN.1.1');
+
+      Finder selector(int n) => find.byTooltip('Choose edition for column $n');
+      Finder choice(String id) =>
+          find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<String> && w.value == id);
+      double left(String id) => tester.getTopLeft(find.byKey(ValueKey('column-$id'))).dx;
+
+      expect(left('vulgata'), lessThan(left('luther')));
+      expect(selector(1).hitTestable(), findsOneWidget);
+      expect(selector(2).hitTestable(), findsOneWidget);
+      expect(tester.getRect(selector(2)).right, lessThanOrEqualTo(size.width));
+      await tapVisible(tester, find.text('Title of luther (de)').hitTestable());
+      await tapVisible(tester, find.text('Independent parallel panes'));
+      expect(find.byTooltip('Save or share both panes'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Title of vulgata (la)').hitTestable());
+      await tapVisible(tester, choice('luther'));
+      expect(left('luther'), lessThan(left('vulgata')));
+      expect(shelf.beside['luther'], 'vulgata');
+      expect(shelf.views['luther'], view);
+
+      await tapVisible(tester, find.text('Title of vulgata (la)').hitTestable());
+      await tapVisible(tester, choice('kjv'));
+      expect(left('luther'), lessThan(left('kjv')));
+      expect(find.byKey(const ValueKey('column-vulgata')), findsNothing);
+      expect(shelf.beside['luther'], 'kjv');
+      expect(shelf.views['luther'], view);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('large-text edition strip supports keyboard, swipe and semantic actions', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final shelf = await shelfWith([
+      for (final id in ['one', 'two', 'three', 'four', 'five'])
+        importVerseLines('A', 'GEN 1:1', info(id, 'la', 'bible')),
+    ]);
+    shelf.linkAlone = false;
+    await show(tester, shelf, phone, route: '/read/one,two,three,four/GEN.1.1');
+    Finder column(String id) => find.byKey(ValueKey('column-$id'));
+    expect(column('four').hitTestable(), findsNothing);
+    expect(tester.getSize(column('one')).width, greaterThan(140));
+    expect(
+      find.bySemanticsLabel(RegExp(r'Choose edition for column 1, Title of one \(la\)')),
+      findsWidgets,
+    );
+
+    // Tab through the real popup controls; focus must reveal the hidden end.
+    final arrow = find.descendant(of: column('one'), matching: find.byIcon(Icons.arrow_drop_down));
+    Focus.of(tester.element(arrow)).requestFocus();
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+    }
+    expect(column('four').hitTestable(), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Close · Title of four (la)'), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<String> && w.value == 'five'),
+    );
+    expect(column('four'), findsNothing);
+    expect(column('five'), findsOneWidget);
+
+    await tester.drag(column('five'), const Offset(900, 0));
+    await tester.pumpAndSettle();
+    expect(column('one').hitTestable(), findsOneWidget);
+    await tester.drag(column('one'), const Offset(-900, 0));
+    await tester.pumpAndSettle();
+    final last = tester.getSemantics(
+      find.bySemanticsLabel(RegExp(r'Choose edition for column 4, Title of five \(la\)')).first,
+    );
+    last.owner!.performAction(last.id, SemanticsAction.tap);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Close · Title of five (la)'));
+    expect(column('five'), findsNothing);
+    expect(column('three').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in [const Size(390, 1600), const Size(320, 1600), desktop]) {
     testWidgets('every view shows what belongs together ($size)', (tester) async {
       final shelf = await open(tester, size);
@@ -96,8 +200,9 @@ void main() {
 
       await choose(tester, 'Word by word');
       expect(find.byType(InterlinearText), findsNWidgets(3));
-      expect(find.text('logos'), findsOneWidget);
-      expect(at(tester, 'Wort').top, greaterThan(tester.getRect(find.text('logos')).bottom));
+      final logosRects = interlinearRects(tester, 'logos');
+      expect(logosRects, hasLength(1));
+      expect(at(tester, 'Wort').top, greaterThan(logosRects.single.bottom));
 
       await choose(tester, 'Text');
       expect(find.textContaining('Wort', findRichText: true), findsNothing);
@@ -137,7 +242,66 @@ void main() {
     await tapVisible(tester, find.byTooltip('Options'));
     await tapVisible(tester, find.text('Glosses · Title of gr'));
     expect(line().glosses, isTrue);
+    await toggleOption(tester, 'Transliteration');
+    expect(line().glosses, isTrue);
     expect(line().translation?.info.id, 'de');
+  });
+
+  for (final accessible in [false, true]) {
+    testWidgets('independent form and syntax rows (semantics $accessible)', (tester) async {
+      final source = PackBuilder(info('forms', 'grc', 'plain'))
+        ..passage('1')
+        ..token(
+          'λόγος',
+          after: ' ',
+          layers: {
+            'pos': 'NOUN',
+            'morph': 'Number=Sing|Case=Nom',
+            'relation': 'nsubj',
+            'head': '1',
+          },
+        )
+        ..token('ἦν', layers: {'pos': 'VERB', 'relation': 'root'});
+      final shelf = await shelfWith([ImportResult(source)]);
+      shelf.views['forms'] = ReadingView.words;
+      await show(tester, shelf, desktop, route: '/read/forms/1');
+      expect(interlinearRects(tester, 'noun nom.sg'), isEmpty);
+      await toggleOption(tester, 'Morphology');
+      expect(interlinearRects(tester, 'noun nom.sg'), hasLength(1));
+      await toggleOption(tester, 'Syntax');
+      expect(interlinearRects(tester, 'nsubj → ἦν'), hasLength(1));
+      await toggleOption(tester, 'Morphology');
+      expect(interlinearRects(tester, 'noun nom.sg'), isEmpty);
+      expect(interlinearRects(tester, 'root'), hasLength(1));
+      await tapInterlinear(tester, 'nsubj → ἦν');
+      expect(find.text('λόγος'), findsWidgets);
+    }, semanticsEnabled: accessible);
+  }
+
+  testWidgets('turning off the last word aid restores paragraph spacing', (tester) async {
+    final shelf = await shelfWith([
+      verses('gr', 'grc', {
+        '1:1': ['φῶς', ...List.filled(6, 'λόγος ἦν ἐκεῖ')].join(' '),
+      }),
+    ]);
+    shelf.views['gr'] = ReadingView.text;
+    await show(tester, shelf, phone, route: '/read/gr/JHN.1.1');
+    final paragraph = find.byType(PassageText).first;
+    final original = tester.getSize(paragraph);
+    await choose(tester, 'Word by word');
+    for (var i = 0; i < 2; i++) {
+      if (i > 0) await toggleOption(tester, 'Transliteration');
+      expect(interlinearRects(tester, 'logos'), isNotEmpty);
+      expect(
+        tester.getSize(find.byType(InterlinearText).first).height,
+        greaterThan(original.height),
+      );
+      await toggleOption(tester, 'Transliteration');
+      expect(find.byType(InterlinearText), findsNothing);
+      expect(tester.getSize(paragraph), original);
+    }
+    await tapWord(tester, 'φῶς');
+    expect(find.text('φῶς'), findsWidgets);
   });
 
   testWidgets('a translation read word by word has the original below', (tester) async {
@@ -157,11 +321,11 @@ void main() {
     shelf.views = {'de': ReadingView.words};
     await show(tester, shelf, phone);
     await tapVisible(tester, find.text('Title of de'));
-    expect(find.text('ἀρχῇ²'), findsOneWidget);
-    expect(find.text('archē'), findsOneWidget);
+    expect(interlinearRects(tester, 'ἀρχῇ²'), hasLength(1));
+    expect(interlinearRects(tester, 'archē'), hasLength(1));
     await toggleOption(tester, 'Transliteration');
-    expect(find.text('ἀρχῇ²'), findsOneWidget);
-    expect(find.text('archē'), findsNothing);
+    expect(interlinearRects(tester, 'ἀρχῇ²'), hasLength(1));
+    expect(interlinearRects(tester, 'archē'), isEmpty);
   });
 
   testWidgets('closing the choice changes nothing', (tester) async {
@@ -238,7 +402,9 @@ void main() {
     expect(grcRect.left, greaterThan(laRect.right));
 
     // Technical metadata dialog opens from the (i) button in the AppBar.
-    await tester.tap(find.byTooltip('Technical metadata'));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.byTooltip('Technical metadata')),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Identifier'), findsOneWidget);
     expect(find.text('luther'), findsOneWidget);
@@ -342,13 +508,53 @@ void main() {
     expect(mismatch, isA<BesideNeedsMatching>());
   });
 
-  testWidgets('tapping any word column in InterlinearText selects its exact token', (tester) async {
+  testWidgets('revising a link updates interlinear text in place and after remount', (
+    tester,
+  ) async {
+    final source = Pack.open(
+      (PackBuilder(info('g', 'grc', 'plain'))
+            ..passage('1')
+            ..token('λόγος'))
+          .build(),
+    );
+    final target = Pack.open(
+      (PackBuilder(info('l', 'la', 'plain'))
+            ..passage('1')
+            ..token('verbum', layers: {linkLayer('g'): '1'}))
+          .build(),
+    );
+    Future<void> display(bool linked) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SelectionArea(
+            child: InterlinearText(
+              pack: source,
+              translation: target,
+              units: interlinear(source, 0, linked ? target : null),
+              size: 18,
+              onWord: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await display(false);
+    expect(interlinearRects(tester, 'verbum'), isEmpty);
+    await display(true);
+    expect(interlinearRects(tester, 'verbum'), hasLength(1));
+    await tester.pumpWidget(const SizedBox.shrink());
+    await display(false);
+    expect(interlinearRects(tester, 'verbum'), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('enabling accessibility exposes word buttons on an already painted row', (
+    tester,
+  ) async {
     final pack = Pack.open(
-      (PackBuilder(info('gr', 'grc', 'bible'))
-            ..passage('JHN.1.1')
-            ..token('ἐν', after: ' ')
-            ..token('ἀρχῇ', after: ' ')
-            ..token('λόγος', after: '.'))
+      (PackBuilder(info('ar', 'ar', 'plain'))
+            ..passage('1')
+            ..token('النبوة'))
           .build(),
     );
     final tapped = <int>[];
@@ -364,9 +570,62 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('ἐν'));
-    await tester.tap(find.text('archē'));
-    await tester.tap(find.text('λόγος.'));
-    expect(tapped, [0, 1, 2]);
-  });
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpAndSettle();
+      expect(find.text('النبوة'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('النبوة')), findsWidgets);
+      await tester.tap(find.text('النبوة'));
+    } finally {
+      handle.dispose();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    expect(tapped, [0, 0, 0]);
+  }, semanticsEnabled: false);
+
+  for (final accessible in [false, true]) {
+    testWidgets(
+      'tapping any word column in InterlinearText selects its exact token (semantics $accessible)',
+      (tester) async {
+        final pack = Pack.open(
+          (PackBuilder(info('gr', 'grc', 'bible'))
+                ..passage('JHN.1.1')
+                ..token('ἐν', after: ' ')
+                ..token(
+                  'ἀρχῇ',
+                  after: ' ',
+                  layers: const {'lemma': 'ἀρχή', 'relation': 'obl', 'head': '2'},
+                )
+                ..token('λόγος', after: '.'))
+              .build(),
+        );
+        final tapped = <int>[];
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: InterlinearText(
+                pack: pack,
+                units: interlinear(pack, 0),
+                size: 18,
+                lemmas: true,
+                syntax: true,
+                onWord: tapped.add,
+              ),
+            ),
+          ),
+        );
+        await tapInterlinear(tester, 'ἐν');
+        await tapInterlinear(tester, 'archē');
+        await tapInterlinear(tester, 'ἀρχή');
+        await tapInterlinear(tester, 'obl → λόγος');
+        await tapInterlinear(tester, 'λόγος.');
+        expect(tapped, [0, 1, 1, 1, 2]);
+      },
+      semanticsEnabled: accessible,
+    );
+  }
 }

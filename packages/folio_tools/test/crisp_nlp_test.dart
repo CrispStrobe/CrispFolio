@@ -9,6 +9,121 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a prefix tag can hide a corroborated stem class without changing the raw POS', () {
+    const verb = <String, Object?>{
+      'lex': 'رَأَى',
+      'diac': 'فَرَأَى',
+      'pos': 'verb',
+      'source': 'lex',
+      'prc2': 'fa_conj',
+    };
+    const token = <String, Object?>{
+      'text': 'فرأى',
+      'selected': 0,
+      'analyses': [verb],
+      'segments': ['ف', 'رأى'],
+      'segment_pos': ['CCONJ', 'VERB'],
+      'pos': 'CCONJ',
+    };
+    expect(arabicNlpMorphology(token)!.stemHint, 'VERB');
+    expect(token['pos'], 'CCONJ');
+    for (final change in <Map<String, Object?>>[
+      {'pos': 'NOUN'},
+      {
+        'segment_pos': ['CCONJ', 'NOUN'],
+      },
+      {
+        'segments': ['ف', 'رأي'],
+      },
+      {
+        'analyses': [
+          {...verb, 'prc2': '0'},
+        ],
+      },
+    ]) {
+      expect(arabicNlpMorphology({...token, ...change})!.stemHint, isNull);
+    }
+    final unknown = {...token, 'pos': 'X', 'segments': <String>[], 'segment_pos': null};
+    expect(arabicNlpMorphology(unknown)!.stemHint, 'VERB');
+    expect(
+      arabicNlpMorphology({
+        ...unknown,
+        'analyses': [
+          {...verb, 'source': 'backoff'},
+        ],
+      })!.stemHint,
+      isNull,
+    );
+  });
+
+  test('noun and adjective alternatives stay attached to the selected lemma', () {
+    const noun = <String, Object?>{
+      'lex': 'بَاقِي',
+      'diac': 'بَاقِيَةٌ',
+      'pos': 'noun',
+      'root': 'ب.ق.ي',
+      'cas': 'n',
+      'enc0': '0',
+      'rat': 'i',
+    };
+    final adj = {...noun, 'pos': 'adj', 'rat': 'n'};
+    final token = <String, Object?>{
+      'text': 'باقية',
+      'selected': 0,
+      'analyses': [noun, adj],
+    };
+    expect(arabicNlpMorphology(token)!.alternatePos, 'adj');
+    expect(arabicNlpMorphology({...token, 'selected': 1})!.alternatePos, 'noun');
+    expect(arabicNlpMorphology(token)!.lemmas, ['بَاقِي']);
+    for (final change in [
+      {'root': 'ب.ك.ي'},
+      {'cas': 'g'},
+      {'lex': 'بَاقِيَة'},
+      {'enc0': '3ms_poss'},
+      {'diac': 'بَاقِيَةً'},
+      {'pos': 'noun_prop'},
+      {'rat': ''},
+    ]) {
+      final result = arabicNlpMorphology({
+        ...token,
+        'analyses': [
+          noun,
+          {...adj, ...change},
+        ],
+      });
+      expect(result!.alternatePos, isNull, reason: change.toString());
+    }
+  });
+
+  test('a shared form can support two lemmas with the same grammatical evidence', () {
+    const chosen = <String, Object?>{
+      'lex': 'حَقِيق',
+      'diac': 'حَقِيقَةِ',
+      'pos': 'noun',
+      'root': 'ح.ق.ق',
+      'cas': 'g',
+    };
+    final other = {...chosen, 'lex': 'حَقِيقَة'};
+    final token = <String, Object?>{
+      'text': 'حقيقة',
+      'selected': 1,
+      'analyses': [
+        other,
+        chosen,
+        other,
+        {...other, 'lex': 'wrong-root', 'root': 'other'},
+        {...other, 'lex': 'wrong-pos', 'pos': 'adj'},
+        {...other, 'lex': 'wrong-case', 'cas': 'a'},
+        {...other, 'lex': 'wrong-form', 'diac': 'حَقِيقَةٌ'},
+        {...other, 'lex': 'extra', 'prc0': '0'},
+      ],
+    };
+    expect(arabicNlpMorphology(token)!.lemmas, ['حَقِيق', 'حَقِيقَة']);
+    expect(arabicNlpMorphology({...token, 'selected': 0})!.lemmas, ['حَقِيقَة', 'حَقِيق']);
+    expect(arabicNlpMorphology({...token, 'selected': -1}), isNull);
+    expect(arabicNlpMorphology({...token, 'text': 'حَقِيقَةٌ'}), isNull);
+  });
+
   test('variants follow language aliases independently of the default', () {
     expect(crispNlpOptions('hbo').map((m) => m.variant), [
       null,
@@ -17,6 +132,9 @@ void main() {
       'biblical',
       'biblical-broader',
       'biblical-library',
+      'biblical-library-names',
+      'biblical-expanded',
+      'biblical-clitics',
     ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
       null,
@@ -64,6 +182,53 @@ void main() {
       model.address,
       'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
       'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library/he_v3_biblical-library-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('dictionary-assisted Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-LIBRARY-NAMES')!;
+    expect(model.id, 'nlp-he-v3-biblical-library-names');
+    expect(model.language, 'he');
+    expect(model.sha256, '234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('expanded Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-EXPANDED')!;
+    expect(model.id, 'nlp-he-v3-biblical-expanded');
+    expect(model.language, 'he');
+    expect(model.sha256, 'cb07da2893a377c8cb7c91dc1f3b4995e2bd1d71c5b706ced9eebc32e2ef4b67');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+  test('Biblical Hebrew clitics has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-CLITICS')!;
+    expect(model.id, 'nlp-he-v3-biblical-clitics');
+    expect(model.language, 'he');
+    expect(model.sha256, '8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
     );
     expect(allModels.singleWhere((other) => model.id == other.id), same(model));
     expect(crispNlpFor('he'), isNot(same(model)));
@@ -230,6 +395,17 @@ void main() {
       'tokens': [first, second],
     });
     expect(parseCrispNlp(source, output())['tokens'], [first, second]);
+    String enriched(List<Json> readings) =>
+        jsonEncode({'native': jsonDecode(output()), 'readings': readings});
+    final verb = {'lemma': 'كتب', 'feats': 'Tense=Past', 'start': 99};
+    final name = {'lemma': 'علي', 'feats': '', 'upos': 'NOUN'};
+    final doc = parseCrispNlp(source, enriched([verb, name]));
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    expect(tokens.first['start'], 0);
+    expect(tokens.first['lemma'], 'كتب');
+    expect(tokens.first['feats'], 'Tense=Past');
+    expect(tokens.last['pos'], 'NOUN');
+    expect(() => parseCrispNlp(source, enriched([verb])), throwsA(isA<UserError>()));
     expect(() => parseCrispNlp('كتب', output()), throwsA(isA<UserError>()));
     second['head'] = 2;
     expect(() => parseCrispNlp(source, output()), throwsA(isA<UserError>()));

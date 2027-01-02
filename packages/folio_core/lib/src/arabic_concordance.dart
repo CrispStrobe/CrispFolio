@@ -10,6 +10,7 @@ enum ArabicKey {
   lemma('lemma'),
   root('root'),
   headword('text'),
+  lexiconRoot('text'),
   possibleRoot('text');
 
   const ArabicKey(this.layer);
@@ -26,6 +27,10 @@ enum ArabicKey {
         return compose(value);
       case headword:
         return arabicLexeme(value)?.headword;
+      case lexiconRoot:
+        // Only the curated entries. Do not mix in the edition's roots or
+        // heuristics, which can use a different analysis of weak letters.
+        return arabicLexeme(value)?.root;
       case possibleRoot:
         final analysis = analyzeArabicWord(value);
         if (analysis == null ||

@@ -1,0 +1,1611 @@
+{
+  "schema": "parallel-window-support-v1",
+  "rule": "Full windows; test relative per-case safety versus balanced reciprocal links, including no correct loss and no added wrong/absent links. Require positive aggregate correct gain. Select fewest disjoint/cross-work false links, then highest correct gain, then fewest total wrong links, then stable grid order. Freeze once; no reader promotion.",
+  "split": "qualification",
+  "audit": {
+    "manifestSha256": "248badca6b7db521d4d547c55f00fb338dbfd20a972346cb470a4ece69aacf39",
+    "encodingSha256": "719eebe8cca0bcf191cdcf3c55efee6aefa19cc94b963db0f71cb57d072d3639",
+    "vectorSha256": "b0211beb0104ab5f14d44f3049b229fb0490c8bb36e6d965191e182691a50201",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 963,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "gridSize": 8640,
+  "eligiblePolicies": null,
+  "developmentReceiptSha256": "887d8486b08fdf4c4ea1fdcee1b7bc9480df4a9d15683d28f26ea55b349a6479",
+  "selected": {
+    "method": "scaled",
+    "rawFloor": 0.84,
+    "directionalFraction": 0.2,
+    "supportView": "both",
+    "minimumAnchors": 2,
+    "minimumCoverage": 0.0,
+    "multiscale": false,
+    "fallback": "abstain",
+    "repair": "repair"
+  },
+  "baseline": {
+    "safe": true,
+    "gold": 183,
+    "correct": 136,
+    "wrong": 20,
+    "negativeWrong": 9
+  },
+  "result": {
+    "safe": false,
+    "gold": 183,
+    "correct": 156,
+    "wrong": 11,
+    "negativeWrong": 4,
+    "cases": [
+      {
+        "panel": "DA",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 3,
+          "wrong": -1,
+          "absentSource": -1,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 5,
+          "correct": 3,
+          "accepted": 5,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 2,
+          "wrong": -2,
+          "absentSource": -2,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 2,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 4,
+          "correct": 3,
+          "accepted": 5,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 3,
+          "accepted": 5,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 4,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "DA",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 7,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 4,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "delta": {
+          "correct": 1,
+          "wrong": 0,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "rawScaled": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        }
+      },
+      {
+        "panel": "APr",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": -2,
+          "absentSource": -2,
+          "absentTarget": -2
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 1,
+          "wrong": -1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "rawScaled": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "multiscalePassed": true,
+        "rawCentered": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "rawScaled": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      {
+        "panel": "APr-deu",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": -1,
+          "absentSource": -1,
+          "absentTarget": -1
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        }
+      },
+      {
+        "panel": "DA-vs-APr",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": -3,
+          "absentSource": -3,
+          "absentTarget": -3
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 6,
+          "wrong": 6,
+          "absentSource": 6,
+          "absentTarget": 6
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        }
+      },
+      {
+        "panel": "APr-vs-DA",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "delta": {
+          "correct": 0,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "multiscalePassed": false,
+        "rawCentered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "rawScaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        }
+      }
+    ]
+  },
+  "qualified": false,
+  "readerPromotion": false,
+  "panels": [
+    {
+      "id": "DA",
+      "pair": "grc-eng",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 68,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/grc.json",
+          "bytes": 293443,
+          "sha256": "7f3ab620613f75b65c9551017edb57bc5181d8347563ebcd2b9faf7543f47bb5",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: De Anima (Oxford, 1961)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/eng.json",
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "Edwin Wallace (Cambridge, 1882)"
+        }
+      ],
+      "selectedRefs": [
+        "402a",
+        "406b",
+        "411b",
+        "416a",
+        "421a",
+        "425b",
+        "430b",
+        "435b"
+      ]
+    },
+    {
+      "id": "APr",
+      "pair": "grc-eng",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 94,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/eng.json",
+          "bytes": 286242,
+          "sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. J. Jenkinson (1874–1941) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. J. Jenkinson (Oxford, 1928)"
+        }
+      ],
+      "selectedRefs": [
+        "24a",
+        "30b",
+        "37a",
+        "43b",
+        "50b",
+        "57a",
+        "63b",
+        "70b"
+      ]
+    },
+    {
+      "id": "APr-deu",
+      "pair": "grc-deu",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 94,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/project-gutenberg/de-pg78423.json",
+          "bytes": 280504,
+          "sha256": "531f6e80ba44e79ddf40ab0b44f861e2d1f4e09e50eef9a0f035b72f0bbe7bb5",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #78423; Eugen Rolfes (1852–1932), public domain; split by Bekker marginalia",
+          "edition": "Lehre vom Schluss (Erste Analytik); tr. Eugen Rolfes (1852–1932), 1921"
+        }
+      ],
+      "selectedRefs": [
+        "24a",
+        "30b",
+        "37a",
+        "43b",
+        "50b",
+        "57a",
+        "63b",
+        "70b"
+      ]
+    },
+    {
+      "id": "DA-vs-APr",
+      "pair": "grc-eng",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/grc.json",
+          "bytes": 293443,
+          "sha256": "7f3ab620613f75b65c9551017edb57bc5181d8347563ebcd2b9faf7543f47bb5",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: De Anima (Oxford, 1961)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/eng.json",
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "Edwin Wallace (Cambridge, 1882)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/eng.json",
+          "bytes": 286242,
+          "sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. J. Jenkinson (1874–1941) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. J. Jenkinson (Oxford, 1928)"
+        }
+      ]
+    },
+    {
+      "id": "APr-vs-DA",
+      "pair": "grc-eng",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/apr/aristotle-reader/eng.json",
+          "bytes": 286242,
+          "sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. J. Jenkinson (1874–1941) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. J. Jenkinson (Oxford, 1928)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/grc.json",
+          "bytes": 293443,
+          "sha256": "7f3ab620613f75b65c9551017edb57bc5181d8347563ebcd2b9faf7543f47bb5",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: De Anima (Oxford, 1961)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/da/aristotle-reader/eng.json",
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "Edwin Wallace (Cambridge, 1882)"
+        }
+      ]
+    }
+  ]
+}

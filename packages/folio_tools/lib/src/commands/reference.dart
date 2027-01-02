@@ -48,6 +48,10 @@ Future<Json> _works(Library library, Json a) async {
 
 Future<Json> _define(Library library, Json a) async {
   final fallbacks = a['fallbacks'] as String?;
+  final field = ((a['field'] as String?) ?? 'auto').trim().toLowerCase();
+  if (!const {'auto', 'headword', 'lemma', 'form', 'strong'}.contains(field)) {
+    throw UserError('Unknown field "$field": use auto, headword, lemma, form or strong');
+  }
   final words = {
     (a['word'] as String).trim(),
     if (fallbacks != null)
@@ -65,38 +69,438 @@ Future<Json> _define(Library library, Json a) async {
   if (dictionaries.isEmpty) {
     throw UserError('No such dictionary installed. See: folio aids <text>');
   }
+  // Scope inflection evidence to its language. A Greek form table must
+  // never turn a matching spelling in another dictionary into a Greek lemma.
+  final candidatesByLanguage = <String, Map<String, List<LexicalFormRecord>>>{};
+  if (field == 'form') {
+    for (final lang in dictionaries.map((d) => d.language.split('-').first).toSet()) {
+      final candidates = candidatesByLanguage[lang] = {};
+      for (final candidate in await lexicalFormLemmas(library, lang, words.first)) {
+        final lemma = candidate.lemma;
+        if (lemma == null || lemma.isEmpty) continue;
+        (candidates[lemma] ??= []).add(candidate);
+      }
+    }
+  }
   final entries = {for (final word in words) word: <Json>[]};
+  final wordnetRows = <String, List<Json>>{};
+  // A text with its own lemmatization supplies an explicit fallback order.
+  // For a standalone Latin lookup, preserve homographs and mark inferred keys.
+  late final readings = latinStudyReadings(words.first);
+  late final latin = {
+    for (final reading in readings)
+      if (fold(reading.lemma, 'la') != fold(words.first, 'la'))
+        fold(reading.lemma, 'la'): reading.lemma,
+  }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    for (final word in words) {
+    final formCandidates =
+        candidatesByLanguage[info.language.split('-').first] ??
+        const <String, List<LexicalFormRecord>>{};
+    final infer = field == 'auto' && fallbacks == null && familyOf(info.language) == 'latin';
+    final keys = {...words, if (infer) ...latin, if (field == 'form') ...formCandidates.keys};
+    if (infer) {
+      // Prefer the spelling used by each dictionary. An inflected
+      // assum- form has adsumo as its WORDS key.
+      final folded = keys.map((key) => fold(key, 'la')).toSet();
+      void suggest(String key) {
+        if (folded.add(fold(key, 'la'))) keys.add(key);
+      }
+
+      final nameLemmas = {
+        words.first,
+        for (final r in readings)
+          if (r.pos == 'name') r.lemma,
+      };
+      for (final lemma in nameLemmas) {
+        for (final variant in latinNameDictionaryLemmas(lemma)) {
+          suggest(variant);
+        }
+      }
+      if (folded.contains('adsumo') &&
+          !folded.contains('assumo') &&
+          _definitionPassages(pack, 'adsumo').isEmpty) {
+        suggest('assumo');
+      }
+      if (info.id == 'whitaker-la') {
+        // WORDS cites some joined ordinals with a fixed first component.
+        for (final (lemma, article) in const [
+          ('gazophylacium', 'gazophylachium'),
+          ('quintusdecimus', 'quintadecimus'),
+          ('octavusdecimus', 'octavodecimus'),
+        ]) {
+          if (folded.contains(fold(lemma, 'la')) && _definitionPassages(pack, lemma).isEmpty) {
+            suggest(article);
+          }
+        }
+      }
+      if (info.id == 'wikt-la-de') {
+        for (final lemma in readings.where((r) => r.pos == 'verb').map((r) => r.lemma).toSet()) {
+          for (final form in latinInfinitives(lemma, word: words.first)) {
+            suggest(form);
+          }
+        }
+      }
+    }
+    for (final word in keys) {
+      if (field == 'strong' && !_strongDefRe.hasMatch(word)) continue;
       final found = _definitionPassages(pack, word).toList();
       if (found.isEmpty) continue;
+      final rows = <Json>[];
       for (final p in found) {
-        final start = pack.start(p), text = pack.text(start + 1, pack.end(p));
+        final start = pack.start(p);
+        var text = pack.text(start + 1, pack.end(p));
+        // WORDS breaks longer articles across lines, encoded as separate
+        // passages even on old shelves. Keep the original passage IDs intact.
+        if (info.id == 'whitaker-la' && text.startsWith('|')) {
+          text = text.replaceFirst(RegExp(r'^\|+'), '');
+          if (rows.isNotEmpty &&
+              (rows.last['ref'] as String).split('~').first == pack.refs[p].split('~').first) {
+            final joined = '${rows.last['text']} $text';
+            rows.last['gloss'] = rows.last['text'] = joined;
+            final lastSenses = rows.last['senses'];
+            if (lastSenses is List && lastSenses.isNotEmpty && lastSenses.last is Map) {
+              final s = (lastSenses.last as Map).cast<String, Object?>();
+              s['definition'] = '${s['definition'] ?? ''} $text'.trim();
+              s['gloss'] = '${s['gloss'] ?? ''} $text'.trim();
+            }
+            final lastLexical = rows.last['lexical'];
+            if (lastLexical is Map) {
+              final lexSenses = lastLexical['senses'];
+              if (lexSenses is List && lexSenses.isNotEmpty && lexSenses.last is Map) {
+                final s = (lexSenses.last as Map).cast<String, Object?>();
+                s['definition'] = '${s['definition'] ?? ''} $text'.trim();
+              }
+            }
+            continue;
+          }
+        }
+        final headAnn = pack.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+        final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
+        final reviewStatus = entryReviewStatusOf(pack, p, headAnn: headAnn);
         final wnSenses = [
           for (final ann in pack.annotationsOf(p))
             if (ann.type == 'wordnet') ann.data,
         ];
+        final articleSenses = wnSenses.isEmpty
+            ? extractArticleSenses(
+                pack,
+                p,
+                edition: info.edition ?? info.title,
+                defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+              )
+            : const <HistoricalDictionarySense>[];
         final unreviewed = wnSenses.any((s) => s['definition_status'] == 'unreviewed');
-        entries[word]!.add({
+        final sensesJson = wnSenses.isNotEmpty
+            ? wnSenses
+            : [for (final s in articleSenses) s.toJson()];
+        final viaForm = field == 'form' && word != words.first && formCandidates.containsKey(word);
+        var lexical = lexicalEntryRecord(pack, p);
+        if (lexical.forms.isEmpty) {
+          final forms = await lexicalFormsForLemma(library, info.language, lexical.headword);
+          if (forms.isNotEmpty) {
+            lexical = LexicalEntryRecord(
+              id: lexical.id,
+              headword: lexical.headword,
+              language: lexical.language,
+              partOfSpeech: lexical.partOfSpeech,
+              senses: lexical.senses,
+              forms: forms,
+              structure: lexical.structure,
+              provisional: lexical.provisional,
+              notes: lexical.notes,
+            );
+          }
+        }
+        final evidence = _lexicalEvidence(pack, start, text);
+        if (!evidence.containsKey('pos') && (lexical.partOfSpeech ?? '').isNotEmpty) {
+          evidence['pos'] = lexical.partOfSpeech!;
+        }
+        rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
           'headword': pack.layer('lemma')!.value(start),
+          if (articleLabel.isNotEmpty) 'articleLabel': articleLabel,
           'gloss': ?_firstMeanings(pack, p),
           'text': text,
-          ..._lexicalEvidence(pack, start, text),
-          if (wnSenses.isNotEmpty) 'senses': wnSenses,
+          ...evidence,
+          if (sensesJson.isNotEmpty) 'senses': sensesJson,
+          if (sensesJson.isNotEmpty) 'senseCount': sensesJson.length,
           if (unreviewed) 'unreviewed': true,
-          if (fallbacks != null) 'matched': word,
+          if (reviewStatus.isNotEmpty) 'reviewStatus': reviewStatus,
+          if (viaForm) ...{
+            'matchedForm': words.first,
+            'formCandidates': [for (final c in formCandidates[word]!) c.toJson()],
+          } else if (fallbacks != null || !words.contains(word))
+            'matched': word,
+          if (!viaForm && !words.contains(word)) 'possibleMatch': true,
+          if (lexical.senses.isNotEmpty || lexical.forms.isNotEmpty) 'lexical': lexical.toJson(),
+          if (info.id == 'whitaker-la')
+            'frequency': pack.layer('words-frequency')?.value(start) ?? '',
           if (a['places'] == 'yes') 'places': _placesOf(pack, p),
           'licence': info.licence.id,
           'attribution': info.attribution,
         });
+        if (info.id == 'arabic-wordnet' || info.id == 'hebrew-wordnet') {
+          final synset = _omwSynset(pack, start, text);
+          if (synset != null) {
+            await _ensureWordnetIli();
+            final ili = _pwn30Ili(synset);
+            if (ili != null) {
+              rows.last.addAll({
+                'pwn30': synset,
+                'ili': ili,
+                'ciliCredit': _ciliCredit,
+                'ciliSource': _ciliSource,
+              });
+              (wordnetRows[ili] ??= []).add(rows.last);
+            }
+          }
+        } else if (wnSenses.isNotEmpty) {
+          final ilis = <String>{
+            for (final sense in wnSenses)
+              if ((sense['ili'] ?? '').trim() case final ili when ili.isNotEmpty && ili != 'in')
+                ili,
+          };
+          for (final ili in ilis) {
+            (wordnetRows[ili] ??= []).add(rows.last);
+          }
+        }
       }
-      break;
+      if (info.id == 'whitaker-la') {
+        // Keep homographs, preferring the conjugation supported by the form.
+        final citations = infer && latinAmbiguousVerbs.contains(word)
+            ? latinVerbAlternatives(words.first, word)
+            : const <String>{};
+        final preferred = citations.length == 1
+            ? switch (citations.single) {
+                'velle' => '#V6',
+                final infinitive when infinitive.endsWith('are') => '#V1',
+                _ => '#V3',
+              }
+            : null;
+        bool fits(Json row) => (row['ref'] as String).split('~').first.endsWith(preferred!);
+        rows.sort((a, b) {
+          if (preferred != null && fits(a) != fits(b)) return fits(a) ? -1 : 1;
+          return (a['frequency'] as String).compareTo(b['frequency'] as String);
+        });
+      }
+      (entries[word] ??= []).addAll(rows);
+      if (!infer && field != 'form') break;
     }
   }
-  return {'entries': entries.values.expand((e) => e).toList()};
+  await _linkWordnetEntries(library, wordnetRows);
+  final found = entries.values.expand((e) => e).toList();
+  // Keep direct headword lookup first. Only when nothing was found, try
+  // installed form/inflection tables with the same query.
+  if (found.isEmpty && field == 'auto') {
+    final fallback = await _define(library, {...a, 'field': 'form'});
+    if ((fallback['entries'] as List).isNotEmpty) return fallback;
+  }
+  return {'entries': found};
+}
+
+typedef LatinGloss = ({String lemma, String text, bool words});
+
+/// A capitalized form may be a name missing from the installed dictionary.
+/// Leave competing noun meanings for the reader until the edition or the
+/// reader identifies the form. A model's proper-name tag is a second cue.
+bool latinNeedsMeaningChoice(
+  String word,
+  List<LatinReading> readings,
+  List<LatinGloss> meanings, {
+  bool identified = false,
+  bool possibleName = false,
+}) =>
+    !identified &&
+    meanings.length > 1 &&
+    meanings.first.words &&
+    readings.firstOrNull?.pos == 'noun' &&
+    (possibleName || RegExp(r'^\p{Lu}', unicode: true).hasMatch(word));
+
+/// A short, local gloss for the first reading in sentence study.
+/// A supplied lemma constrains the lookup. Never search another lemma just
+/// because its definition is available. The full article stays in word study.
+LatinGloss? latinSentenceGloss(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  Pack? dictionary,
+  String? lemma,
+  String? pos,
+  String? morphology,
+}) {
+  final options = latinSentenceGlosses(
+    word,
+    language,
+    readings,
+    dictionary: dictionary,
+    lemma: lemma,
+    pos: pos,
+    morphology: morphology,
+  );
+  if (latinNeedsMeaningChoice(
+    word,
+    readings,
+    options,
+    identified: lemma != null || pos != null || morphology != null,
+  )) {
+    return null;
+  }
+  return options.firstOrNull;
+}
+
+/// Local hints take precedence. For WORDS return distinct short article
+/// meanings, keeping all homographs available for per-occurrence review.
+List<LatinGloss> latinSentenceGlosses(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  Pack? dictionary,
+  String? lemma,
+  String? pos,
+  String? morphology,
+  bool useGender = true,
+}) {
+  final first = pos == null
+      ? readings.firstOrNull
+      : readings.where((r) => r.pos == pos).firstOrNull;
+  final key = lemma ?? first?.lemma ?? word;
+  final hint = _localSentenceGloss(
+    word,
+    language,
+    readings,
+    lemma: lemma,
+    pos: pos,
+    morphology: morphology,
+  );
+  if (hint != null) return [hint];
+  if (dictionary == null ||
+      dictionary.info.id != 'whitaker-la' ||
+      dictionary.layer('lemma~')?.indexed != true) {
+    return const [];
+  }
+  final gloss = dictionary.layer('gloss');
+  if (gloss == null) return const [];
+  final expected = pos ?? (lemma == null ? first?.pos : null);
+  // Avoid turning a proper name into a similarly spelled common noun.
+  if (expected == 'name') return const [];
+  // The reader inflects ordinals as adjectives. WORDS indexes the
+  // corresponding headwords as numerals, separate from the cardinals.
+  final features = morphology ?? (lemma == null || lemma == first?.lemma ? first?.features : null);
+  final code = switch (expected) {
+    'adj' when features?.split('|').contains('NumType=Ord') == true => 'NUM',
+    'noun' => 'N',
+    'verb' => 'V',
+    'intj' => 'INTERJ',
+    _ => expected?.toUpperCase(),
+  };
+  final frequency = dictionary.layer('words-frequency');
+  final classes = dictionary.layer('pos');
+  final entries = <({int passage, String brief, String frequency})>[];
+  for (final passage in _definitionPassages(dictionary, key)) {
+    final t = dictionary.start(passage);
+    if (code != null && classes?.value(t) != code) continue;
+    final value = gloss.value(t).trim();
+    if (value.isEmpty || value.startsWith('|')) continue;
+    final brief = value.split(';').first.trim();
+    if (brief.isEmpty) continue;
+    entries.add((passage: passage, brief: brief, frequency: frequency?.value(t) ?? ''));
+  }
+  if (entries.isEmpty) return const [];
+  final gender = useGender && code == 'N' && entries.length > 1
+      ? _glossGender(key, readings, morphology)
+      : null;
+  final conflicts = <int>{};
+  if (gender != null) {
+    for (final entry in entries) {
+      final head = dictionary
+          .annotationsOf(entry.passage)
+          .where((a) => a.type == 'head')
+          .firstOrNull;
+      final label = head?.data['morph']?.split(' ').last;
+      if ((const {'M', 'F', 'N'}.contains(label) && label != gender) ||
+          (label == 'C' && gender == 'N')) {
+        conflicts.add(entry.passage);
+      }
+    }
+  }
+  entries.sort((a, b) {
+    if (conflicts.contains(a.passage) != conflicts.contains(b.passage)) {
+      return conflicts.contains(a.passage) ? 1 : -1;
+    }
+    if (a.frequency.isEmpty != b.frequency.isEmpty) return a.frequency.isEmpty ? 1 : -1;
+    final byFrequency = a.frequency.compareTo(b.frequency);
+    return byFrequency != 0 ? byFrequency : a.passage.compareTo(b.passage);
+  });
+  return [
+    for (final text in entries.map((e) => e.brief).toSet()) (lemma: key, text: text, words: true),
+  ];
+}
+
+String? _glossGender(String key, List<LatinReading> readings, String? morphology) {
+  String? tag(String features) =>
+      switch (features.split('|').where((t) => t.startsWith('Gender=')).firstOrNull) {
+        'Gender=Fem' => 'F',
+        'Gender=Masc' => 'M',
+        'Gender=Neut' => 'N',
+        _ => null,
+      };
+  if (morphology != null) return tag(morphology);
+  final values = {
+    for (final r in readings)
+      if (r.pos == 'noun' && fold(r.lemma, 'la') == fold(key, 'la')) tag(r.features),
+  };
+  return values.length == 1 ? values.single : null;
+}
+
+LatinGloss? _localSentenceGloss(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  String? lemma,
+  String? pos,
+  String? morphology,
+}) {
+  final first = pos == null
+      ? readings.firstOrNull
+      : readings.where((r) => r.pos == pos).firstOrNull;
+  final key = lemma ?? first?.lemma ?? word;
+  if (lemma != null) {
+    final specific = latinClassHints(word, lemma, pos, language);
+    if (specific.isNotEmpty) {
+      return (lemma: lemma, text: specific.map((h) => h.gloss).join(' / '), words: false);
+    }
+  }
+  final names = latinNameHints(readings, language, pos: pos, lemma: lemma, morphology: morphology);
+  if (names.isNotEmpty) {
+    return (
+      lemma: lemma ?? (names.length == 1 ? names.single.lemma : key),
+      text: names.map((h) => h.gloss).join(' / '),
+      words: false,
+    );
+  }
+  if (lemma == null && first != null) {
+    final sense = latinSenseForReading(word, first, language);
+    if (sense != null) return (lemma: key, text: sense, words: false);
+  }
+  if (lemma != null &&
+      (pos == 'verb' || pos == 'aux' || pos == null) &&
+      latinAmbiguousVerbs.contains(lemma.toLowerCase())) {
+    final hints = latinWordHints(word, language, readings, lemma: lemma, morphology: morphology);
+    if (hints.isNotEmpty) {
+      return (
+        lemma: lemma,
+        text: hints.map((h) => '${h.lemma} · ${h.gloss}').join(' / '),
+        words: false,
+      );
+    }
+  }
+  final local = latinAmbiguousVerbs.contains(key.toLowerCase()) && (pos ?? first?.pos) != 'verb'
+      ? null
+      : latinReadingHint([key], language, pos: pos ?? first?.pos);
+  if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
+  return null;
 }
 
 /// Distinct result shape from dictionary articles: source-scoped records and
@@ -140,30 +544,71 @@ Future<Json> _compactDefine(Library library, Json a) async {
   };
 }
 
-Iterable<int> _definitionPassages(Pack pack, String word) sync* {
-  final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
-  if (strong != null) {
-    final number =
-        '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
-    // G2424 also finds its divisions G2424G, G2424H and so on.
-    final layer = pack.layer('strong');
-    for (var p = 0; p < pack.passageCount; p++) {
-      final listed = layer?.value(pack.start(p)) ?? '';
-      for (final n in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
-        if (n.toLowerCase() == number.toLowerCase() ||
-            (n.length == 6 && number.length == 5 && n.startsWith(number))) {
-          yield p;
-          break;
-        }
+final _strongDefRe = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false);
+final _strongDefIndex = Expando<Map<String, List<int>>>();
+
+Map<String, List<int>> _strongPassagesOf(Pack pack) => _strongDefIndex[pack] ??= () {
+  final out = <String, List<int>>{};
+  final layer = pack.layer('strong');
+  void add(String key, int passage) {
+    final list = out[key] ??= <int>[];
+    if (list.isEmpty || list.last != passage) list.add(passage);
+  }
+
+  for (var p = 0; p < pack.passageCount; p++) {
+    final listed = layer?.value(pack.start(p)) ?? '';
+    for (final raw in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
+      final m = _strongDefRe.firstMatch(raw.trim());
+      if (m == null) continue;
+      final base = '${m[1]!.toUpperCase()}${m[2]!.padLeft(4, '0')}';
+      final suffix = m[3]!.toLowerCase();
+      if (suffix.isEmpty) {
+        add(base, p);
+      } else {
+        add('$base$suffix'.toLowerCase(), p);
+        // G2424 also finds its divisions G2424G, G2424H and so on.
+        add(base, p);
       }
+    }
+  }
+  return out;
+}();
+
+Iterable<int> _definitionPassages(Pack pack, String word) sync* {
+  if (word.contains('*')) {
+    final page = searchLexiconLemmas(pack, word, includeSubstring: false, limit: 50);
+    for (final hit in page.hits) {
+      yield hit.passage;
     }
     return;
   }
 
-  final lemma = pack.layer('lemma~')!;
+  final strong = _strongDefRe.firstMatch(word);
+  if (strong != null) {
+    final number =
+        '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
+    final key = number.length == 5 ? number : number.toLowerCase();
+    final hits = _strongPassagesOf(pack)[key];
+    if (hits != null) yield* hits;
+    return;
+  }
+
+  final lemma = pack.layer('lemma~');
   final folded = fold(word, pack.info.language);
+  if (folded.isEmpty) return;
+  if (lemma == null) {
+    final rawLemma = pack.layer('lemma') ?? pack.layer('text');
+    if (rawLemma == null) return;
+    for (var p = 0; p < pack.passageCount; p++) {
+      final start = pack.start(p);
+      if (start < pack.end(p) && fold(rawLemma.value(start), pack.info.language) == folded) {
+        yield p;
+      }
+    }
+    return;
+  }
   final at = lemma.terms.lowerBound(folded);
-  if (folded.isEmpty || at == lemma.terms.length || lemma.terms[at] != folded) return;
+  if (at == lemma.terms.length || lemma.terms[at] != folded) return;
   if (lemma.indexed) {
     final positions = Uint32List(lemma.count(at));
     lemma.positions(at, positions, 0);
@@ -176,6 +621,124 @@ Iterable<int> _definitionPassages(Pack pack, String word) sync* {
       if (lemma.id(pack.start(p)) == at) yield p;
     }
   }
+}
+
+Future<Json> _lexiconSearch(Library library, Json a) async {
+  final query = (a['query'] as String).trim();
+  final wanted = a['dictionary'] as String?;
+  final language = a['language'] as String?;
+  final pos = a['pos'] as String?;
+  final rawOffset = (a['offset'] as int?) ?? 0;
+  final offset = rawOffset < 0 ? 0 : rawOffset;
+  final rawLimit = (a['limit'] as int?) ?? 50;
+  final limit = rawLimit.clamp(1, 500);
+  final dictionaries = [
+    for (final p in library.packs)
+      if (p.references == 'lexicon' &&
+          (wanted == null || p.id == wanted) &&
+          (language == null || servesLanguage(p.language, language)))
+        p,
+  ];
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids <text>');
+  }
+  final allHits = <Json>[];
+  var total = 0;
+  for (final info in dictionaries) {
+    final pack = await library.open(info.id);
+    final page = searchLexiconLemmas(pack, query, pos: pos, limit: offset + limit);
+    total += page.total;
+    for (final hit in page.hits) {
+      allHits.add({
+        ...hit.toJson(),
+        'licence': info.licence.id,
+        'attribution': info.attribution,
+        '_rank': hit.matchRank,
+      });
+    }
+  }
+  allHits.sort((x, y) {
+    final rx = x['_rank'] as int, ry = y['_rank'] as int;
+    if (rx != ry) return rx.compareTo(ry);
+    final lx = (x['lemma'] as String).length, ly = (y['lemma'] as String).length;
+    if (lx != ly) return lx.compareTo(ly);
+    final byLemma = (x['lemma'] as String).compareTo(y['lemma'] as String);
+    if (byLemma != 0) return byLemma;
+    final byDict = (x['dictionary'] as String).compareTo(y['dictionary'] as String);
+    if (byDict != 0) return byDict;
+    return (x['ref'] as String).compareTo(y['ref'] as String);
+  });
+  final sliced = [
+    for (final row in allHits.skip(offset).take(limit))
+      Map<String, Object?>.from(row)..remove('_rank'),
+  ];
+  return {
+    'query': query,
+    'total': total,
+    'offset': offset,
+    'hasMore': offset + sliced.length < total,
+    'hits': sliced,
+  };
+}
+
+Future<Json> _lexiconSenses(Library library, Json a) async {
+  final query = (a['query'] as String).trim();
+  final wanted = a['dictionary'] as String?;
+  final language = a['language'] as String?;
+  final pos = a['pos'] as String?;
+  final rawOffset = (a['offset'] as int?) ?? 0;
+  final offset = rawOffset < 0 ? 0 : rawOffset;
+  final rawLimit = (a['limit'] as int?) ?? 50;
+  final limit = rawLimit.clamp(1, 500);
+  final dictionaries = [
+    for (final p in library.packs)
+      if (p.references == 'lexicon' &&
+          (wanted == null || p.id == wanted) &&
+          (language == null || servesLanguage(p.language, language)))
+        p,
+  ];
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids <text>');
+  }
+  final allHits = <Json>[];
+  var total = 0;
+  for (final info in dictionaries) {
+    final pack = await library.open(info.id);
+    final page = searchLexiconSenses(pack, query, pos: pos, limit: offset + limit);
+    total += page.total;
+    for (final hit in page.hits) {
+      allHits.add({
+        ...hit.toJson(),
+        'licence': info.licence.id,
+        'attribution': info.attribution,
+        '_rank': hit.matchRank,
+      });
+    }
+  }
+  allHits.sort((x, y) {
+    final rx = x['_rank'] as int, ry = y['_rank'] as int;
+    if (rx != ry) return rx.compareTo(ry);
+    final byLemma = (x['lemma'] as String).compareTo(y['lemma'] as String);
+    if (byLemma != 0) return byLemma;
+    final byDict = (x['dictionary'] as String).compareTo(y['dictionary'] as String);
+    if (byDict != 0) return byDict;
+    final byRef = (x['ref'] as String).compareTo(y['ref'] as String);
+    if (byRef != 0) return byRef;
+    final sx = ((x['sense'] as Map)['id'] as String? ?? '');
+    final sy = ((y['sense'] as Map)['id'] as String? ?? '');
+    return sx.compareTo(sy);
+  });
+  final sliced = [
+    for (final row in allHits.skip(offset).take(limit))
+      Map<String, Object?>.from(row)..remove('_rank'),
+  ];
+  return {
+    'query': query,
+    'total': total,
+    'offset': offset,
+    'hasMore': offset + sliced.length < total,
+    'hits': sliced,
+  };
 }
 
 Json _lexicalEvidence(Pack pack, int start, String text) {
@@ -353,27 +916,33 @@ Future<Json> _compare(Library library, Json a) async {
     final pack = await openOnce(library, info.id);
     final found = _corresponding(pack, a['ref'] as String, numbering);
     if (found.isEmpty) continue;
-    final apparatus = [
-      for (final p in found)
-        for (final a in pack.annotationsOf(p))
-          if (a.type == 'reading' || a.type == 'note')
-            {
-              'ref': pack.refs[p],
-              'kind': a.type,
-              'from': a.start - pack.start(p),
-              'to': a.end - pack.start(p),
-              'data': a.data,
-            },
-    ];
-    editions.add({
-      ..._source(info),
-      if (apparatus.isNotEmpty) 'apparatus': apparatus,
-      'refs': [for (final p in found) pack.refs[p]],
-      'text': [for (final p in found) pack.passageText(p)].join('\n'),
-    });
+    editions.add(bibleComparisonRow(pack, found));
   }
   if (editions.isEmpty) throw UserError('No installed edition has "${a['ref']}"');
   return {'editions': editions};
+}
+
+/// Text, attribution and apparatus for the verses aligned in the reader or
+/// resolved by the command-line comparison.
+Json bibleComparisonRow(Pack pack, Iterable<int> found) {
+  final apparatus = [
+    for (final p in found)
+      for (final a in pack.annotationsOf(p))
+        if (a.type == 'reading' || a.type == 'note')
+          {
+            'ref': pack.refs[p],
+            'kind': a.type,
+            'from': a.start - pack.start(p),
+            'to': a.end - pack.start(p),
+            'data': a.data,
+          },
+  ];
+  return {
+    ..._source(pack.info),
+    if (apparatus.isNotEmpty) 'apparatus': apparatus,
+    'refs': [for (final p in found) pack.refs[p]],
+    'text': [for (final p in found) pack.passageText(p)].join('\n'),
+  };
 }
 
 Future<Json> _crossReferences(Library library, Json a) async {
@@ -425,7 +994,11 @@ class _CommentaryIndex {
       var low = 0x7fffffff, high = 0;
       final end = math.min(pack.passageCount, base + _size);
       for (var p = base; p < end; p++) {
-        final range = pack.refs[p].split('~').first.split('-');
+        final address = pack.info.references == 'commentary'
+            ? pack.refs[p].split('~').first
+            : judaicaVerse(pack.info, pack.refs[p]);
+        if (address == null) continue;
+        final range = address.split('-');
         final from = verseCode(range.first), to = verseCode(range.last);
         if (from == null || to == null || from <= 0 || from > to || to > 0x7fffffff) continue;
         _bounds[2 * p] = from;
@@ -490,7 +1063,7 @@ Future<Json> _notes(Library library, Json a) async {
   final ends = _bibleRangeEnds(a['ref'] as String);
   if (ends == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
   final (start, end) = ends;
-  final commentaries = library.packs.where((p) => p.references == 'commentary');
+  final commentaries = library.packs.where(hasBibleNotes);
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
@@ -842,6 +1415,7 @@ Future<Json> _states(Library library, Json a) async {
               'places': places,
               'base': ?s.base,
               'name': ?s.name,
+              if (s.sourceLinks.isNotEmpty) 'sourceLinks': s.sourceLinks,
             },
       ],
     };
@@ -1032,4 +1606,113 @@ Future<Json> _variants(Library library, Json a) async {
   final info = pack.info;
   final source = {..._source(info), 'url': info.source, 'revision': ?info.revision};
   return {'source': source, 'total': total, 'counts': counts, 'readings': hits};
+}
+
+/// A Lewis & Short section is specific to its numbered article. Pack reference
+/// suffixes are collision counters and do not encode that number.
+String? latinSectionHint(Pack dictionary, String lemma, String key, String section) {
+  if (dictionary.info.id != 'lewis-short' ||
+      dictionary.layer('lemma~') == null ||
+      (section != 'I' && section != 'II')) {
+    return null;
+  }
+  final parts = RegExp(r'^([a-z]+)([0-9]*)$').firstMatch(key);
+  if (parts == null || fold(parts[1]!, 'la') != fold(lemma, 'la')) return null;
+  final text = dictionary.layer('text');
+  if (text == null) return null;
+  String? found;
+  for (final p in _definitionPassages(dictionary, lemma)) {
+    final first = dictionary.start(p) + 1, end = dictionary.end(p);
+    if (first >= end) continue;
+    final header = RegExp(
+      r'^(?:(\d+)\.\s+)?(\p{L}+)(?=[\s,.(])',
+      unicode: true,
+    ).firstMatch(text.value(first).trim());
+    if (header == null ||
+        (header[1] ?? '') != parts[2] ||
+        fold(header[2]!, 'la') != fold(lemma, 'la')) {
+      continue;
+    }
+    final headings = <String, String>{};
+    for (var i = first + 1; i < end; i++) {
+      final line = text.value(i).trim();
+      final m = RegExp(r'^(II?)\.\s+\S').firstMatch(line);
+      if (m == null) continue;
+      if (headings.containsKey(m[1])) return null;
+      headings[m[1]!] = line;
+    }
+    if (found != null || headings.length != 2) return null;
+    final line = headings[section]!;
+    found = line.length <= 200 ? line : '${String.fromCharCodes(line.runes.take(196))}…';
+  }
+  return found;
+}
+
+/// Entry lines stay in source order. Only explicit definitions can be chosen
+/// as a sentence gloss. Plain-text imports remain readable as whole articles.
+typedef LatinArticle = ({String head, int passage, List<({String text, bool definition})> lines});
+
+List<LatinArticle> latinDictionaryArticles(Pack pack, Iterable<String> lemmas) {
+  final text = pack.layer('text');
+  if (pack.info.references != 'lexicon' ||
+      familyOf(pack.info.language) != 'latin' ||
+      (pack.layer('lemma~') == null && pack.layer('lemma') == null) ||
+      text == null) {
+    return [];
+  }
+  final senses = pack.layer('teiSense');
+  final legacySample =
+      senses == null &&
+      pack.info.id == 'georges-1843-sample' &&
+      pack.info.source == 'https://doi.org/10.3931/e-rara-102286';
+  final articles = <LatinArticle>[];
+  final seen = <int>{};
+  for (final lemma in lemmas) {
+    if (lemma.isEmpty) continue;
+    for (final p in _definitionPassages(pack, lemma)) {
+      if (!seen.add(p)) continue;
+      final start = pack.start(p);
+      final label = pack
+          .annotationsOf(p)
+          .where((a) => a.type == 'head')
+          .firstOrNull
+          ?.data['articleLabel'];
+      final lines = <({String text, bool definition})>[];
+      if (senses == null && !legacySample) {
+        final record = lexicalEntryRecord(pack, p);
+        if (record.structure == 'explicit' && record.senses.isNotEmpty) {
+          for (final note in record.notes) {
+            final clean = note.trim();
+            if (clean.isNotEmpty) lines.add((text: clean, definition: false));
+          }
+          for (final s in record.senses) {
+            final def = s.definition.trim();
+            if (def.isEmpty) continue;
+            final shown = hasLeadingSenseMarker(def) || record.senses.length == 1
+                ? def
+                : '${s.order}. $def';
+            lines.add((text: shown, definition: true));
+            for (final ex in s.examples) {
+              final cleanEx = ex.trim();
+              if (cleanEx.isNotEmpty) lines.add((text: '· $cleanEx', definition: false));
+            }
+          }
+        }
+      }
+      if (lines.isEmpty) {
+        for (var i = start + 1; i < pack.end(p); i++) {
+          final line = text.value(i);
+          lines.add((
+            text: line,
+            definition:
+                senses?.value(i) == '1' || (legacySample && RegExp(r'^\d+\.\s+').hasMatch(line)),
+          ));
+        }
+      }
+      if (lines.isNotEmpty) {
+        articles.add((head: label ?? text.value(start), passage: p, lines: lines));
+      }
+    }
+  }
+  return articles;
 }

@@ -38,6 +38,65 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  test('a private dictionary does not request the remote editions of a book', () async {
+    final text = _plato('plato-grc', 'grc', 'τί').pack.info;
+    final dictionary = PackInfo.fromJson({...text.toJson(), 'references': 'lexicon'});
+    expect(await workWith(await shelfWith([]), dictionary), isNull);
+  });
+
+  test('retry restores missing indexes in order, preserving successful and empty lists', () async {
+    final sources = collectionsHere.take(3).toList();
+    final calls = <Collection>[];
+    final first = await SourceIndexes.load(
+      sources,
+      forStore: false,
+      read: (source) async {
+        calls.add(source);
+        if (source == sources.first && calls.length == 1) throw StateError('offline');
+        if (source == sources.last) return [];
+        return [Work('${source.id}\tla\t1\tTest author\tTest work\t\t\tCC-BY-4.0')];
+      },
+    );
+    expect(first.missing, [sources.first]);
+    expect(first.available.single.$1, sources[1]);
+    expect(first.partialCorpus.authors.any((a) => a.author == 'Test author'), isTrue);
+    final second = await first.retry();
+    expect(second.missing, isEmpty);
+    expect(second.available.map((e) => e.$1), sources.take(2));
+    expect(calls, [...sources, sources.first]);
+    expect(first.missing, [sources.first]);
+  });
+
+  test('direct readings follow catalogue type and store restrictions', () async {
+    final full = await shelfWith([], forStore: false);
+    final store = await shelfWith([], forStore: true);
+    expect(standaloneReading(full, 'munqidh')?.id, 'munqidh');
+    expect(standaloneReading(store, 'munqidh'), isNull);
+    expect(standaloneReading(full, 'quran'), isNull);
+    expect(standaloneReading(full, 'missing-id'), isNull);
+    final other = catalogue.firstWhere(
+      (e) => !const {'plain', 'bible'}.contains(e.info().references),
+    );
+    expect(standaloneReading(full, other.info().id), isNull);
+  });
+
+  testWidgets('a direct Arabic link offers the book before looking up related editions', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], forStore: false);
+    await show(tester, shelf, desktop, route: '/read/munqidh,munqidh-en-machine/1.1');
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(find.textContaining('opens at 1.1'), findsOneWidget);
+    final more = find.widgetWithText(TextButton, 'Translations and other editions');
+    expect(more, findsOneWidget);
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(more, findsNothing);
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(shelf.downloads, isEmpty);
+  });
+
   testWidgets('a restricted Quran offer opens a local file prompt without a corpus download', (
     tester,
   ) async {
@@ -55,6 +114,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Choose file'), findsOneWidget);
     expect(find.text(localQuranSource('quran').toString()), findsOneWidget);
+    expect(find.text('Import from source'), findsOneWidget);
     expect(shelf.downloads, isEmpty);
   });
 
@@ -140,8 +200,11 @@ void main() {
         findsNothing,
         reason: 'an author has works, not files; only a single text stands there itself',
       );
-      await tester.tap(find.widgetWithText(WorkTile, 'Euthyphro'));
-      await tester.pumpAndSettle();
+      // A filtered work is immediately reachable after the author search,
+      // even with an on-screen keyboard on a narrow phone.
+      final euthyphro = find.widgetWithText(WorkTile, 'Euthyphro');
+      expect(euthyphro.hitTestable(), findsOneWidget);
+      await tapVisible(tester, euthyphro);
       expect(find.byType(WorkPage), findsOneWidget);
       expect(find.text(trLanguage('grc')), findsOneWidget);
       // Schleiermacher's volume with nine other dialogues comes after the German Euthyphro.
@@ -259,6 +322,37 @@ void main() {
     expect(find.byKey(ValueKey(only)), findsOneWidget);
   });
 
+  testWidgets('library finds the full Plato catalogue before the learning editions', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, desktop);
+    await tester.enterText(find.byType(TextField).first, 'Plato');
+    await tester.pumpAndSettle();
+    final plato = tester.widget<AuthorTile>(find.byType(AuthorTile).first);
+    expect(plato.author.author, 'Plato');
+    expect(plato.author.works.length, greaterThanOrEqualTo(36));
+    final summary = find.descendant(of: find.byType(AuthorTile).first, matching: find.byType(Text));
+    expect(tester.widgetList<Text>(summary).map((t) => t.data).join(' '), contains('German'));
+    expect(tester.widgetList<Text>(summary).map((t) => t.data).join(' '), contains('English'));
+  });
+
+  testWidgets('all editions filters downloadable Euthyphro translations by language', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([_plato('plato-grc', 'grc', 'τί νεώτερον')]);
+    await show(tester, shelf, desktop, route: '/read/$_euthyphro.plato-grc');
+    await tapVisible(tester, find.byTooltip('Show another text beside this one'));
+    await tapVisible(tester, find.text('All translations and editions…'));
+    Finder chip(String language) => find.byKey(ValueKey('edition-language-$language'));
+    await tapVisible(tester, chip('de'));
+    expect(find.text('Friedrich Schleiermacher'), findsOneWidget);
+    expect(find.text('Benjamin Jowett'), findsNothing);
+    await tapVisible(tester, chip('en'));
+    expect(find.text('Benjamin Jowett'), findsOneWidget);
+    expect(find.text('Friedrich Schleiermacher'), findsNothing);
+  });
+
   testWidgets('the menu of translations offers what is not here, and shows it at once', (
     tester,
   ) async {
@@ -318,7 +412,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Language of the app'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'Deutsch'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Menü'), findsOneWidget);
     expect(shelf.language, 'de');

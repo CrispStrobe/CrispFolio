@@ -1,0 +1,14 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "revision": "e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf",
+  "path": "learning/tier-b/gltp",
+  "publish_run": 52412438472,
+  "editions": 16,
+  "files": 79,
+  "source_files": 47,
+  "source_bytes": 3380095,
+  "source_rows": 19233,
+  "verification": "Publisher byte-for-byte readback at immutable revision. Independent HF path check confirmed every file and matched all source payload Git blob IDs and byte lengths.",
+  "licence": "CC-BY-SA-4.0",
+  "tier": "B"
+}

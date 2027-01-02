@@ -1,6 +1,6 @@
 # Optional Arabic readings from OpenITI
 
-These twenty-five texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
+The readings documented here are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. These packs fetch directly from OpenITI.
 
 We apply the [OpenITI corpus licence](https://doi.org/10.5281/zenodo.10007820), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as for al-Ġazālī in this catalogue. These are repository witnesses. The DOI identifies the corpus and licence, not a byte-identical archive. Keep the edition identifier, attribution, noncommercial and share-alike terms with any adapted reading pack. Store builds exclude these entries.
 
@@ -64,3 +64,34 @@ flag possible omissions around V01P239 and V01P322, repetition at V01P454–464
 and uncertain page placement. The catalogue warns of gaps and repetition.
 Keep this witness out of blind alignment evaluation. The EScr transcription
 of Miḥakk al-naẓar is uncorrected OCR and was excluded.
+
+## Graeco-Arabic historical editions
+
+Four editions from the Digital Corpus for Graeco-Arabic Studies were checked against the edition descriptions, the bodies of the OpenITI files and their historical bibliographies. CrispFolio fetches the exact OpenITI release bytes as optional CC BY-NC-SA 4.0 downloads. All four passed catalogue import and pack reopening with unique passage references and zero importer warnings. [Pinned release](https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c) · [Edition rights review](GUIDE_ARABIC_RIGHTS.md#applying-german-terms-to-openiti-intake)
+
+| Witness | Print basis | Passages | Page markers |
+|---|---|---:|---:|
+| Aristotle, *Poetics*, Abū Bišr Mattā’s Arabic translation | Margoliouth 1887, pp. 1–76 | 88 | 76 |
+| Ibn Sīnā, *Al-Šifāʾ*, poetics section | Margoliouth 1887, pp. 80–112 | 23 | 33 |
+| Hippocrates, *Prognostic*, Arabic excerpts preserved by al-Yaʿqūbī | Klamroth 1886, pp. 189–233 | 57 | 30 |
+| Hippocratic Oath, Arabic witness preserved by Ibn Abī Uṣaybiʿa | Müller 1882, vol. 1, pp. 25–26 | 1 | 2 |
+
+[Margoliouth print record](https://catalogue.bnf.fr/ark:/12148/cb31183554c) · [Prognostic source](https://www.graeco-arabic-studies.org/texts/compare/prognostic) · [Oath source and translator attribution](https://www.graeco-arabic-studies.org/view/hipp.iusiur-transl-ar1)
+
+### Further historical texts
+
+Nine more direct OpenITI downloads use the same release pin and licence. Print dates and editorial credits were checked against the underlying Graeco-Arabic Corpus records and historical bibliographies. The source scope is explicit for extracts. Each file was opened through its catalogue entry and reopened as a reading pack with unique references and zero importer warnings.
+
+| Witness | Print basis | Passages | Page markers |
+|---|---|---:|---:|
+| Hippocrates, *Aphorisms*, al-Yaʿqūbī excerpts, attributed to al-Biṭrīq | Houtsma 1883, vol. 1, pp. 107–116 | 135 | 10 |
+| Hippocrates, *Aphorisms*, Ḥunayn’s Arabic translation | Tytler 1832, pp. 1–65 | 768 | 65 |
+| Ḥunayn ibn Isḥāq, letter on the Syriac and Arabic translations of Galen | Bergsträsser 1925, Arabic pp. 1–53 | 279 | 53 |
+| Apollonius, *Conics*, Arabic definitions and selection from Book V | Nix 1889, pp. 4–16 | 10 | 13 |
+| Aristotle, *On Interpretation*, Isḥāq ibn Ḥunayn’s Arabic translation | Pollak 1913, pp. 1–34 | 83 | 34 |
+| Aristotle, *Categories*, Isḥāq ibn Ḥunayn’s Arabic translation | Zenker 1846 | 33 | 47 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book I | Besthorn and Heiberg 1897 | 104 | 93 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book II | Besthorn and Heiberg 1900 | 32 | 38 |
+| al-Nayrīzī, Arabic commentary on Euclid, Book III | Besthorn and Heiberg 1905 | 85 | 74 |
+
+The third Euclid file identifies Book III in its text header and body. OpenITI’s version note mistakenly calls it Book II. The catalogue uses the book number and print date from the upstream Graeco-Arabic Corpus. [Graeco-Arabic source catalogue](https://www.graeco-arabic-studies.org/texts) · [Bergsträsser print record](https://works.www.wellcomecollection.org/works/j357bdwz) · [Zenker print record](https://www.nli.org.il/en/books/NNL_ALEPH990031617230205171/NLI) · [Besthorn–Heiberg bibliography](https://ci.nii.ac.jp/author/DA12560851)

@@ -1,0 +1,1040 @@
+{
+  "checked": "2027-01-01",
+  "publications": [
+    {
+      "revision": "31f83ebec7f959656216eeb7b14fe757b373f994",
+      "files": [
+        {
+          "path": "packs/wikt-tr.folio.gz",
+          "bytes": 4551809,
+          "sha256": "7d813e75b6b74e85755a61eb626201a8767d1413b1d97b1ef0d28fba64f98e0d"
+        },
+        {
+          "path": "packs/wikt-tr-de.folio.gz",
+          "bytes": 84860,
+          "sha256": "d299298fc8016e3206311a7b4d7db2ff419225e91b653289d1d2f9fada16963d"
+        },
+        {
+          "path": "packs/wikt-ar-de.folio.gz",
+          "bytes": 52173,
+          "sha256": "046c0aa993833b43c6ad4b6e9f6afc7c4f49622c79d06258650565497d74f121"
+        }
+      ]
+    },
+    {
+      "revision": "8861e76040cf889538339bcda318fb93ed56313c",
+      "files": [
+        {
+          "path": "packs/elementary-lewis.folio.gz",
+          "bytes": 4169473,
+          "sha256": "5f0548547972d1773dcbb8cb2c7b372d2aabda7b9b1ef4f972f956911148b5ad"
+        }
+      ]
+    },
+    {
+      "revision": "885068444b8330722ba93ce80a83bdb19bd1e509",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53131102300",
+      "files": [
+        {
+          "path": "packs/camena-gesner-1749.folio.gz",
+          "bytes": 7702482,
+          "sha256": "05905eb3dc64ff3127977dbebf8242e08a9afcf78fec66a5554ee9fc57ff3c03"
+        },
+        {
+          "path": "packs/camena-nolte-1744.folio.gz",
+          "bytes": 1993794,
+          "sha256": "6100e23930d7c2544563a62af435550fbc04e0729830a5f5821fd8b3fe0195fa"
+        },
+        {
+          "path": "packs/camena-junius-1606.folio.gz",
+          "bytes": 1944009,
+          "sha256": "c5444a870e265f0b083bcf27418d79cd8f693f1cf8ac87b3bc3ec928960420a7"
+        },
+        {
+          "path": "packs/camena-dausque-1677.folio.gz",
+          "bytes": 869711,
+          "sha256": "4166fd33e871e898172c3ab0aaa184b87b9f5d8fb085d59f4ec952e0119fd018"
+        },
+        {
+          "path": "packs/camena-hackspan-1664.folio.gz",
+          "bytes": 458621,
+          "sha256": "01b63ab643d3907882256f9688931bcd0372614993219a7fd2a5839b1faf725e"
+        },
+        {
+          "path": "packs/camena-kahl-1612.folio.gz",
+          "bytes": 2285011,
+          "sha256": "6612d33e652a24c2bb002bc2c7b80d32246828598481de8065394dd9459f6c91"
+        },
+        {
+          "path": "packs/camena-hofmann-nomenclator-1698.folio.gz",
+          "bytes": 2019391,
+          "sha256": "62ad8b9dc31c75c31f90eb83d343a60240797c5a320066c6986013d12f9752cb"
+        },
+        {
+          "path": "packs/camena-ducange-1710.folio.gz",
+          "bytes": 2994609,
+          "sha256": "b1e8ca80130996e3d34c99745de948c163fe83452323ba439546f7252d7da3e2"
+        },
+        {
+          "path": "packs/ducange-1736-ocr.folio.gz",
+          "bytes": 16374723,
+          "sha256": "ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7"
+        }
+      ]
+    },
+    {
+      "revision": "98f6c9b1e367be88e8a5a930058cccc734e78f3e",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53135617845",
+      "files": [
+        {
+          "path": "packs/camena-tixier-1607.folio.gz",
+          "bytes": 3909083,
+          "sha256": "17d15841fcbf8c504685b9777d76cea5cd485a0279d1b1d175208b5c65964628"
+        },
+        {
+          "path": "packs/camena-weinrich-1677.folio.gz",
+          "bytes": 5709567,
+          "sha256": "b86571681057925c8f7bb389551935b6a73a502d88ef43073b45d6cb6edfe347"
+        },
+        {
+          "path": "packs/camena-koenig-1678.folio.gz",
+          "bytes": 8393892,
+          "sha256": "36388e16bfe2789932b550309c6bab0af5bc9b35648d40e73466342b1c2946d9"
+        },
+        {
+          "path": "packs/camena-manutius-adagia-1603.folio.gz",
+          "bytes": 6808511,
+          "sha256": "207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c"
+        }
+      ]
+    },
+    {
+      "revision": "912ba8edce5e7e063578bf264ce7e00d2ce3541c",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53133493958",
+      "files": [
+        {
+          "path": "packs/forcellini-devit-ocr.folio.gz",
+          "bytes": 44702109,
+          "sha256": "3f35cf0b1ea48edf788009c1ad748b3ea72bb78cc83f98f0cc01999d5a4d65f6"
+        },
+        {
+          "path": "packs/steingass-1892-ocr.folio.gz",
+          "bytes": 17513325,
+          "sha256": "d9ca45f362a8976749e9252890ed12b1b20ca7b2177e40375fcbede1ccdb337e"
+        },
+        {
+          "path": "packs/payne-smith-1903-ocr.folio.gz",
+          "bytes": 7438315,
+          "sha256": "2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c"
+        },
+        {
+          "path": "packs/sedra-syriac.folio.gz",
+          "bytes": 12217775,
+          "sha256": "a4c6cf540e98dad0014eaf0c1377fec1f7e4fe99a6440dc12fb697e34dd1c135"
+        }
+      ]
+    },
+    {
+      "revision": "b6f111c0213bd552e7cfddc198779d986b808c28",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53137171496",
+      "files": [
+        {
+          "path": "packs/smith-hall-1871-ocr.folio.gz",
+          "bytes": 13841706,
+          "sha256": "e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16"
+        },
+        {
+          "path": "packs/steingass-1884-ocr.folio.gz",
+          "bytes": 8132420,
+          "sha256": "d26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a"
+        },
+        {
+          "path": "packs/kazimirski-1860-ocr.folio.gz",
+          "bytes": 8048347,
+          "sha256": "0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2"
+        }
+      ]
+    },
+    {
+      "revision": "9eb986adb30da9dda330e79185d0fd28bc996975",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53137577920",
+      "files": [
+        {
+          "path": "packs/camena-teissier-1686.folio.gz",
+          "bytes": 3000322,
+          "sha256": "d376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31"
+        },
+        {
+          "path": "packs/camena-alegambe-1643.folio.gz",
+          "bytes": 3124362,
+          "sha256": "f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c"
+        },
+        {
+          "path": "packs/camena-lycosthenes-1602.folio.gz",
+          "bytes": 2697779,
+          "sha256": "15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13"
+        }
+      ]
+    },
+    {
+      "revision": "ee76751293c94a1b70d047a88e039b386bbcb6fc",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53139522434",
+      "files": [
+        {
+          "path": "packs/camena-pena-lobel-1571.folio.gz",
+          "bytes": 2217455,
+          "sha256": "15ebd4fb35a127bfee89c6e1c57ceb1ea1ff519675870d5a2fccb82bde2a1553"
+        },
+        {
+          "path": "packs/camena-giovio-1596.folio.gz",
+          "bytes": 1653828,
+          "sha256": "8ec5ab00457f7a557c67adbce16bc91ed926548490b404f8b3df9515f7daa5ad"
+        },
+        {
+          "path": "packs/camena-lycosthenes-parabolae-1602.folio.gz",
+          "bytes": 554738,
+          "sha256": "f3aac0a67e1a664b0501860a3492055e96898ac0bdd5d524449b1d6c759636ed"
+        },
+        {
+          "path": "packs/camena-rossi-1645.folio.gz",
+          "bytes": 2056084,
+          "sha256": "89e2d682e247256e8f5ee6494d67e23ed295dd9b5c319a0577d21a6088544710"
+        },
+        {
+          "path": "packs/camena-lonitzer-1551.folio.gz",
+          "bytes": 588858,
+          "sha256": "9ef58b9160946c513b80aad0cbf7afd68d01efcd41937a9694d844115b20be75"
+        },
+        {
+          "path": "packs/camena-cartari-1581.folio.gz",
+          "bytes": 867270,
+          "sha256": "78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb"
+        }
+      ]
+    },
+    {
+      "revision": "f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53141095416",
+      "files": [
+        {
+          "path": "packs/camena-dupuy-1634.folio.gz",
+          "bytes": 3775166,
+          "sha256": "32689148cebb340a8569871dc0b52d9f84ffb09b40ed60eac3ac1d1aac54af6c"
+        },
+        {
+          "path": "packs/camena-pexenfelder-juridica-1704.folio.gz",
+          "bytes": 401562,
+          "sha256": "9593fb29b8f7cce080c730243b2e4beeb2f7d5ff1bc7a3dec8fde578f2f1a318"
+        },
+        {
+          "path": "packs/camena-pexenfelder-de-la-1704.folio.gz",
+          "bytes": 1112490,
+          "sha256": "2470029c221e2c6ec64dac5459b57ebb2132fb1de89cd8482034f05f06b9bb6e"
+        },
+        {
+          "path": "packs/camena-lauterbach-compendium.folio.gz",
+          "bytes": 1989602,
+          "sha256": "5ab61c3777ff1dd0cb5ead5848353f3dc26cbc636eea8c11c662acafe84d0b27"
+        },
+        {
+          "path": "packs/camena-lotichius-1625.folio.gz",
+          "bytes": 926332,
+          "sha256": "2b1241149f378b3ca641101a9af8e6adeabf914989355e216ccc1657bb7c3962"
+        },
+        {
+          "path": "packs/camena-beze-1580.folio.gz",
+          "bytes": 217386,
+          "sha256": "4829e82486cb0a5ff52261a1d1eb7988f998cf96105921f273e65a97a29db5ab"
+        },
+        {
+          "path": "packs/camena-reusner-1719.folio.gz",
+          "bytes": 119276,
+          "sha256": "640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97"
+        }
+      ]
+    },
+    {
+      "revision": "64ca0a23f7f07a75927de608ebc64358ee5b0bed",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53141411620",
+      "files": [
+        {
+          "path": "packs/sen-1841-ocr.folio.gz",
+          "bytes": 2182094,
+          "sha256": "acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6"
+        },
+        {
+          "path": "packs/barb-1886-ocr.folio.gz",
+          "bytes": 547932,
+          "sha256": "2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930"
+        },
+        {
+          "path": "packs/wahrmund-1870-ocr.folio.gz",
+          "bytes": 3074301,
+          "sha256": "725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e"
+        }
+      ]
+    },
+    {
+      "revision": "d350bb484934eb20c9278900fa68684ec364dc89",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53143514910",
+      "files": [
+        {
+          "path": "packs/camena-junius-appendix-1606.folio.gz",
+          "bytes": 469865,
+          "sha256": "50f2621d9e0e980b6bd05de18c0384e1bbe62155cf3ae5cb0178c69f92dd6437"
+        },
+        {
+          "path": "packs/camena-kahl-appendix-1612.folio.gz",
+          "bytes": 684367,
+          "sha256": "69577ee5ed0b3602fa1c6766c47dfb57e84329bac90aa5071e2edebb7162c3f8"
+        },
+        {
+          "path": "packs/camena-jonston-1650.folio.gz",
+          "bytes": 4729220,
+          "sha256": "3be3e98ef09b14b0a167e3ab4ddb66c0598d679b2bc4b1dfb8ac08ca2ddfeb22"
+        },
+        {
+          "path": "packs/camena-sj-privilegia-1615.folio.gz",
+          "bytes": 190580,
+          "sha256": "2d34e443603643d0420fe0d0be7369451fe14d2321754147c2faadfa046e4add"
+        },
+        {
+          "path": "packs/camena-bartholin-1660.folio.gz",
+          "bytes": 806758,
+          "sha256": "b95d0cb8d3bbe1157ed6d79ff63decc19525d6ee704648e1e73491a508988d01"
+        },
+        {
+          "path": "packs/camena-pexenfelder-apparatus-1670.folio.gz",
+          "bytes": 1710170,
+          "sha256": "249ed88b313dcdffe57dc4746dd75a70a589dc70f14c199d02429e5021cfbdc4"
+        },
+        {
+          "path": "packs/camena-zwinger-1724.folio.gz",
+          "bytes": 1811893,
+          "sha256": "189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d"
+        }
+      ]
+    },
+    {
+      "revision": "6ca1e086f3030cc1d7d4fe0df33c5256a8572108",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53143583634",
+      "files": [
+        {
+          "path": "packs/freytag-1837-ocr.folio.gz",
+          "bytes": 5985227,
+          "sha256": "5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a"
+        },
+        {
+          "path": "packs/wahrmund-1887-ar-de-ocr.folio.gz",
+          "bytes": 9044058,
+          "sha256": "8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a"
+        }
+      ]
+    },
+    {
+      "revision": "cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53147783413",
+      "files": [
+        {
+          "path": "packs/zenker-1866-ocr.folio.gz",
+          "bytes": 26214092,
+          "sha256": "fe887fbf0e88c517ba981ade5212d791196bea9e6abfa3e5a5d3d44768df668c"
+        },
+        {
+          "path": "packs/vullers-1855-ocr.folio.gz",
+          "bytes": 14292927,
+          "sha256": "3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50"
+        }
+      ]
+    },
+    {
+      "revision": "d9eb9332433ce72fc165207429c2eb0d217fb776",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53157431693",
+      "files": [
+        {
+          "path": "packs/vullers-1864-vol2-ocr.folio.gz",
+          "bytes": 22798262,
+          "sha256": "9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742"
+        }
+      ]
+    },
+    {
+      "revision": "8b00f860195c0fd86e7e7fcd7e0ee4904da53cfa",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53164805014",
+      "files": [
+        {
+          "path": "packs/pape-1864-ocr.folio.gz",
+          "bytes": 50260745,
+          "sha256": "e68083fc9a3672b747d823b2cba8aaba56678d7ed3d230e2dfa1a5f068c3637a"
+        }
+      ]
+    },
+    {
+      "revision": "50ff616b0c91e101363d9662202386a406247ed6",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53166019620",
+      "files": [
+        {
+          "path": "packs/bretschneider-1840-ocr.folio.gz",
+          "bytes": 7504275,
+          "sha256": "54674a6f13ea6c96732d574779a162a5102fed523fea79ce5c0d70e0e72324bd"
+        }
+      ]
+    },
+    {
+      "revision": "c51ade6f9c661167f0f2b4def5e4c0e071cacdda",
+      "note": "Rebuilt FreeDict packs with unified structured lexical import (entry notes/POS, structured senses); verified index and pack hashes.",
+      "files": [
+        {
+          "path": "packs/freedict-ara-eng.folio.gz",
+          "bytes": 11462112,
+          "sha256": "3249adc71b09fbf82206b99b511a17d25019df852b5ce099f84a1c6bea5b8493"
+        },
+        {
+          "path": "packs/freedict-deu-lat.folio.gz",
+          "bytes": 4953694,
+          "sha256": "a3d97fd60ac36c02d94ad6adfc70449196ff6deb0c262002ee6b23af15d8ef1b"
+        },
+        {
+          "path": "packs/freedict-ell-deu.folio.gz",
+          "bytes": 4517462,
+          "sha256": "4d1a0a9feb44271c69f5b2a7a4028b8531aff5ccf38d6d7f3fddf07f1e1559e4"
+        },
+        {
+          "path": "packs/freedict-ell-eng.folio.gz",
+          "bytes": 9461202,
+          "sha256": "8aff319d35c392bae35551f895d0169bec91466fe065f59e7c8de2f4dbe30d3f"
+        },
+        {
+          "path": "packs/freedict-ell-lat.folio.gz",
+          "bytes": 2432744,
+          "sha256": "e35b6fcf29cf25da65e84fcd6c822db023bf3dff9de94bb6c3a7177290cd530b"
+        },
+        {
+          "path": "packs/freedict-eng-lat.folio.gz",
+          "bytes": 608333,
+          "sha256": "36e0b9eda1df931ffa5bac60b3c0d28c7e6924e0b8fb1159e6cddf6aafc10942"
+        },
+        {
+          "path": "packs/freedict-lat-deu.folio.gz",
+          "bytes": 1288619,
+          "sha256": "104cdb08910ae437007525078e23d02af8d941c124b6bbec2431cedc4598d17f"
+        },
+        {
+          "path": "packs/freedict-lat-eng.folio.gz",
+          "bytes": 453450,
+          "sha256": "cd1de52972b13b9e792e1dbddb7a6a0a3d2f351ae13d450f1f7fd37a38ba8857"
+        },
+        {
+          "path": "packs/freedict-tur-deu.folio.gz",
+          "bytes": 184787,
+          "sha256": "c1558a5c84cb0f8be470156d1f38417acc410519b02e99280ad73224ff33d05b"
+        },
+        {
+          "path": "packs/freedict-tur-eng.folio.gz",
+          "bytes": 194500,
+          "sha256": "0761a2d5a0ae442c6ff0af03ac96d24600ad1c7e1366a6df66e35e2b6781186b"
+        }
+      ]
+    },
+    {
+      "revision": "8f67eaa0dceadf180fb13db508a2466a7b077222",
+      "note": "Rebuilt all 35 CAMENA Thesaurus Tier B packs with unified structured lexical import (TEI Lex-0/entry notes/POS); 35 packs verified against index.",
+      "files": [
+        {
+          "path": "packs/camena-alegambe-1643.folio.gz",
+          "bytes": 3418808,
+          "sha256": "8535e626dcb07e4ab9cf3cd99a1fab70286ded150fff767d63ffa23d0bab5d9e"
+        },
+        {
+          "path": "packs/camena-bartholin-1660.folio.gz",
+          "bytes": 865034,
+          "sha256": "189fe62a109924604ba2a664f54e63e708691992ad1c41f02669fbd04913ef93"
+        },
+        {
+          "path": "packs/camena-beze-1580.folio.gz",
+          "bytes": 239186,
+          "sha256": "c2beed15537395caf0909bf94fbfdea4ee28e146f2fbb8035c97e6b11f63ef65"
+        },
+        {
+          "path": "packs/camena-cartari-1581.folio.gz",
+          "bytes": 1249621,
+          "sha256": "3bbf1f7d777f25c5dc5c2dd4d9a464a5b013611ccf1ac0ee497731de2d1654c8"
+        },
+        {
+          "path": "packs/camena-dausque-1677.folio.gz",
+          "bytes": 2738234,
+          "sha256": "05ddc34cdf31d011015a4bd18ab84c9179c12c5578dc42414115baf8e4b2117b"
+        },
+        {
+          "path": "packs/camena-ducange-1710.folio.gz",
+          "bytes": 8253748,
+          "sha256": "7239ab42b539b9f81b3b9c317628b53142f56ce177813efad54ff4bd1caa8265"
+        },
+        {
+          "path": "packs/camena-dupuy-1634.folio.gz",
+          "bytes": 4634630,
+          "sha256": "bb42c3317c7af609b9eaed57700840d68988db311c5babb159b7b7858a4d9fe1"
+        },
+        {
+          "path": "packs/camena-gesner-1749.folio.gz",
+          "bytes": 22772025,
+          "sha256": "3a2e5b7f459b8b9390650eb0f619d5d3e39ffb13e2d29b9e8492dc7a14877afc"
+        },
+        {
+          "path": "packs/camena-giovio-1596.folio.gz",
+          "bytes": 1800559,
+          "sha256": "5342c422a1b8bc78e9c04d65fbc582588ca6af683940261e9975a61878df96c5"
+        },
+        {
+          "path": "packs/camena-hackspan-1664.folio.gz",
+          "bytes": 1484220,
+          "sha256": "6f90527682edc29cc34b4299e9be6e815231f01a1956729ba21b9a53f9a66817"
+        },
+        {
+          "path": "packs/camena-hofmann-nomenclator-1698.folio.gz",
+          "bytes": 4742508,
+          "sha256": "264ae8932c88a34dde8e885d017141ee1124e296cb3401a8cfb81d3eda215c6a"
+        },
+        {
+          "path": "packs/camena-jonston-1650.folio.gz",
+          "bytes": 5248351,
+          "sha256": "bfc6e546dcc6b8ce4be38d5b6e7e05aea1fbac90e18a58be5eb0b31c2070e8dc"
+        },
+        {
+          "path": "packs/camena-junius-1606.folio.gz",
+          "bytes": 5780032,
+          "sha256": "0e1a2495d80fd47b7d13888cf1549f569809000e34b6c53c4f580ff1ab57f15f"
+        },
+        {
+          "path": "packs/camena-junius-appendix-1606.folio.gz",
+          "bytes": 598861,
+          "sha256": "154a3415969de6333e7afab1cdff2962445cd3ef06685ba3126005a2f49fffb2"
+        },
+        {
+          "path": "packs/camena-kahl-1612.folio.gz",
+          "bytes": 5929520,
+          "sha256": "2f47f0a3265f836390ec0c1cac043a5a71af904fce7117488ccadbdca2101ac6"
+        },
+        {
+          "path": "packs/camena-kahl-appendix-1612.folio.gz",
+          "bytes": 862578,
+          "sha256": "51dc1c5518c5a0b394a4205f0719694f1369caf7309da2c78a3f925d50e4dcc9"
+        },
+        {
+          "path": "packs/camena-koenig-1678.folio.gz",
+          "bytes": 9645829,
+          "sha256": "2ae73c4b575dd6a1463e2ed2257766e7411a08db92bf81c2e03431d503fa4c5a"
+        },
+        {
+          "path": "packs/camena-lauterbach-compendium.folio.gz",
+          "bytes": 2252319,
+          "sha256": "6a9e967a173da1a329f1a535b27bdc2c8b433e8e3a6ffdc30b613d9dcea57a9f"
+        },
+        {
+          "path": "packs/camena-lonitzer-1551.folio.gz",
+          "bytes": 633386,
+          "sha256": "3483f483ea05f8ac549c353adad6a4ffe332822280d8324abd8ce98d94d828f8"
+        },
+        {
+          "path": "packs/camena-lotichius-1625.folio.gz",
+          "bytes": 994330,
+          "sha256": "2debac1f8db03ddb9a06736388863163ba7deaabd343111f637a191ab78a7e02"
+        },
+        {
+          "path": "packs/camena-lycosthenes-1602.folio.gz",
+          "bytes": 2941547,
+          "sha256": "24050f54e694f151d779488fa0ab486a64d79822fd23a72dc56666e1ec6ed5fb"
+        },
+        {
+          "path": "packs/camena-lycosthenes-parabolae-1602.folio.gz",
+          "bytes": 612934,
+          "sha256": "fbbd06b6f054ecd6963e4d4b146e818f4be2ef62550199f9b57223b4cff2156b"
+        },
+        {
+          "path": "packs/camena-manutius-adagia-1603.folio.gz",
+          "bytes": 7520915,
+          "sha256": "0b3c9a5fd8f95e2171139dbdd7a6f69517c238ae934a98db8d3b83f57fe3bdef"
+        },
+        {
+          "path": "packs/camena-nolte-1744.folio.gz",
+          "bytes": 6505265,
+          "sha256": "a1cdfeff40f288e071115315a3fedb4c1fec7f5b8474822da5dc11907e0effd5"
+        },
+        {
+          "path": "packs/camena-pena-lobel-1571.folio.gz",
+          "bytes": 2446065,
+          "sha256": "bbe4f194c282046f811b00a57987ec51b5055b992bb1a53467438a9a6b23e718"
+        },
+        {
+          "path": "packs/camena-pexenfelder-apparatus-1670.folio.gz",
+          "bytes": 1911537,
+          "sha256": "ca4e74d65b0c4e8e147b2604d83ebc3187925596bceddb1c7f577dfe28a61c25"
+        },
+        {
+          "path": "packs/camena-pexenfelder-de-la-1704.folio.gz",
+          "bytes": 1338783,
+          "sha256": "055a6453a7aa0b2d089252f4330cbc311fa66f857c12c29ea3ac7a16d279ee0c"
+        },
+        {
+          "path": "packs/camena-pexenfelder-juridica-1704.folio.gz",
+          "bytes": 480888,
+          "sha256": "d571c5ec86e6ca981def0158dc6a1875e4e64299715f91c7e661a27874c572cd"
+        },
+        {
+          "path": "packs/camena-reusner-1719.folio.gz",
+          "bytes": 135244,
+          "sha256": "22b1d2a130cc860ade1cc9f55b2956d10ca4ef746aa26d1fc76280cae5ffa2a2"
+        },
+        {
+          "path": "packs/camena-rossi-1645.folio.gz",
+          "bytes": 2191724,
+          "sha256": "df09582e74fe37067fbc37face45c932abe1ff6982783cbd7a512766e6a3105d"
+        },
+        {
+          "path": "packs/camena-sj-privilegia-1615.folio.gz",
+          "bytes": 211084,
+          "sha256": "26824a1f4201712b1f79f498e4433f5943bb532617f262f83256311d4bb5de30"
+        },
+        {
+          "path": "packs/camena-teissier-1686.folio.gz",
+          "bytes": 3555062,
+          "sha256": "41bf70214e5cd851f7b6b14adefdc76417a52ab866f20f56c3d25fc0bc31e3f9"
+        },
+        {
+          "path": "packs/camena-tixier-1607.folio.gz",
+          "bytes": 4283851,
+          "sha256": "26f0381a585fcf568572d9e2ab4ff13c3b1ed84efde969eb5b97aa475f765c6f"
+        },
+        {
+          "path": "packs/camena-weinrich-1677.folio.gz",
+          "bytes": 6287804,
+          "sha256": "f7e87d312c3b33af288b2a10db73dfcffdf498b9ef3db3145bad1a31f764f802"
+        },
+        {
+          "path": "packs/camena-zwinger-1724.folio.gz",
+          "bytes": 2440520,
+          "sha256": "cf03277e40e3e61d96fbb78727f462e77243d2587f5a5d0bbfb5259f3279a759"
+        }
+      ]
+    },
+    {
+      "revision": "443344e24bcd844c3385c53c80ffa0c16099b994",
+      "note": "Rebuilt Elementary Lewis pack with unified Perseus structured-lexical importer.",
+      "files": [
+        {
+          "path": "packs/elementary-lewis.folio.gz",
+          "bytes": 4944083,
+          "sha256": "fd1ae841274aab7b1699118c8ab27e09f195307bc80a7e2c0e888a338e6299fa"
+        }
+      ]
+    },
+    {
+      "revision": "8c1a55b203db664e3f7bb044af966771b8e2abfe",
+      "note": "Rebuilt 14 published multi-script/classical OCR lexica packs with unified structured lexical importer; index and file read-back verified.",
+      "files": [
+        {
+          "path": "packs/barb-1886-ocr.folio.gz",
+          "bytes": 727989,
+          "sha256": "f49b7cd436fadb7ff25f89b86e1a167226364443563f5b505776bb32af7e07f2"
+        },
+        {
+          "path": "packs/forcellini-devit-ocr.folio.gz",
+          "bytes": 49320366,
+          "sha256": "cefcd09f696bdadf4dd9231098b47c934b79b30f88a55b181b80e37c581cde16"
+        },
+        {
+          "path": "packs/freytag-1837-ocr.folio.gz",
+          "bytes": 7036809,
+          "sha256": "4864b76be4b333f6e95cf07d0cffac184f805323a92a69cfa75b4937797a5226"
+        },
+        {
+          "path": "packs/kazimirski-1860-ocr.folio.gz",
+          "bytes": 9989892,
+          "sha256": "d1b2c9f728d54ed68d352aafdf342003d4f671622945be42c597efcc66bd2410"
+        },
+        {
+          "path": "packs/payne-smith-1903-ocr.folio.gz",
+          "bytes": 8898112,
+          "sha256": "1c32ee6d7d37e6b79991f9d3ef7a3c6ce62c506669c02ff502c4f93a56f6e5a1"
+        },
+        {
+          "path": "packs/sen-1841-ocr.folio.gz",
+          "bytes": 2708742,
+          "sha256": "0f1e95f40ec257707cfc98341aba524263736223edb06916b0f9ee42ee4048f0"
+        },
+        {
+          "path": "packs/smith-hall-1871-ocr.folio.gz",
+          "bytes": 15582315,
+          "sha256": "624b89f7167496bd2f0f64f6ade39b2b2062d57ea7e7ea6d034671d46f80a058"
+        },
+        {
+          "path": "packs/steingass-1884-ocr.folio.gz",
+          "bytes": 10228376,
+          "sha256": "222aa766c2dc6b9e1f57aa69c8d2ce68731f694043ab44c05ba2faccae3493c8"
+        },
+        {
+          "path": "packs/steingass-1892-ocr.folio.gz",
+          "bytes": 21385546,
+          "sha256": "95bafc8f38c605a687bdea20e5137c5367f28cf3fcea173ae1460a4896e8d86a"
+        },
+        {
+          "path": "packs/vullers-1855-ocr.folio.gz",
+          "bytes": 14877291,
+          "sha256": "6b01d849e20ebde9e100975d77b9a9a22415d09edd91ee51c8e1eb5f3e732bde"
+        },
+        {
+          "path": "packs/vullers-1864-vol2-ocr.folio.gz",
+          "bytes": 22798604,
+          "sha256": "6a7311ad98b706da31ea4148101dd95eecc4c249ab27bdf0392ac3bf7429ae16"
+        },
+        {
+          "path": "packs/wahrmund-1870-ocr.folio.gz",
+          "bytes": 3704350,
+          "sha256": "d032785b58d026de995a0c01dd63ca9fb9b0d558d04bc0c75a6ef3d426f4571b"
+        },
+        {
+          "path": "packs/wahrmund-1887-ar-de-ocr.folio.gz",
+          "bytes": 11192136,
+          "sha256": "2d7ee5e2112155ebcd4f3d3670dda855623905f61f542a9525bfb14f4abb3dc0"
+        },
+        {
+          "path": "packs/zenker-1866-ocr.folio.gz",
+          "bytes": 26949332,
+          "sha256": "ccfc954307cab9550952f55d8804c8c6073cd11f6bd6499a535b552cd86bd631"
+        }
+      ]
+    },
+    {
+      "revision": "a365296286db9e4d5a89b2ec08f410afde0cfaa0",
+      "note": "Rebuilt Du Cange 1736 OCR pack with unified structured lexical importer.",
+      "files": [
+        {
+          "path": "packs/ducange-1736-ocr.folio.gz",
+          "bytes": 53125226,
+          "sha256": "2ffbf4dd742b2ed9132a3da92b0c5b1578debfe52a911b837666583d2255f31c"
+        }
+      ]
+    },
+    {
+      "revision": "4731337372d91b04b891721489c12ff02657a477",
+      "note": "Rebuilt Sedra Syriac V pack with unified structured-lexical importer.",
+      "files": [
+        {
+          "path": "packs/sedra-syriac.folio.gz",
+          "bytes": 14639493,
+          "sha256": "639c65ceccfa2de972082236151f9c1f8ffdb632e0e76e65a3ed416a81ad72d8"
+        }
+      ]
+    },
+    {
+      "revision": "bb8c70692e325b0396517d2f18b19879a1e98b92",
+      "note": "Rebuilt 27 Wiktionary (kaikki/Wiktextract) packs with unified structured lexical annotations; verified index and files.",
+      "files": [
+        {
+          "path": "packs/wikt-akk.folio.gz",
+          "bytes": 317647,
+          "sha256": "bd5c78a5cec0260d99a5f2c8cb0ab4da5ae9f222fea48bf60fc0c73fdf3ddc93"
+        },
+        {
+          "path": "packs/wikt-ang.folio.gz",
+          "bytes": 4999972,
+          "sha256": "e752d97cf1e34003d5d6349c33164a7f1797cb94345fd5a9b2e15c411c5183a8"
+        },
+        {
+          "path": "packs/wikt-ar-de.folio.gz",
+          "bytes": 128283,
+          "sha256": "0ad87f128376598fb9efaa39d3ff62291d2497a8cde98f8a0543e6cc68646910"
+        },
+        {
+          "path": "packs/wikt-cu.folio.gz",
+          "bytes": 940053,
+          "sha256": "e180f0e17cab439c19d63160f599f5307828d764ea08a37f1c25fc2f8137b3d0"
+        },
+        {
+          "path": "packs/wikt-dum.folio.gz",
+          "bytes": 471965,
+          "sha256": "cd98d49f394ce9705a775b3031a8336af98c1bc6e780a4339fafc48155a7bd41"
+        },
+        {
+          "path": "packs/wikt-egy.folio.gz",
+          "bytes": 1375963,
+          "sha256": "896073cccf1696aff9799891723f572373ce4bbf58ad486127cd798ffacbab0f"
+        },
+        {
+          "path": "packs/wikt-el.folio.gz",
+          "bytes": 10317530,
+          "sha256": "67eb5d3fa1e574a6041884d2e05648795e50291aa47c50f507dda657c98a316a"
+        },
+        {
+          "path": "packs/wikt-el-de.folio.gz",
+          "bytes": 86412,
+          "sha256": "21b080543473a1949c8ca7591107c0d67f1e13ca9ad487ffc20c1a65543c7aa2"
+        },
+        {
+          "path": "packs/wikt-enm.folio.gz",
+          "bytes": 4096265,
+          "sha256": "181d10245c0ef08b275e9ac17b9df27e2fd0ef6e1929c3c02c6bbfac9621b99a"
+        },
+        {
+          "path": "packs/wikt-frm.folio.gz",
+          "bytes": 929053,
+          "sha256": "98d7807c0a7af0dd8ce6873e34cac5e155df33703d425b606fac434ea45b7baa"
+        },
+        {
+          "path": "packs/wikt-fro.folio.gz",
+          "bytes": 1592994,
+          "sha256": "d03e7268f94d79eda0a665e1d7f8fd994b01edee55a3d06616d8e32e3f766c89"
+        },
+        {
+          "path": "packs/wikt-got.folio.gz",
+          "bytes": 1186005,
+          "sha256": "05cc78fde4556d06ea3d9c7db56aed77df25db9b900ab6e60c5ad61121a20743"
+        },
+        {
+          "path": "packs/wikt-hit.folio.gz",
+          "bytes": 185213,
+          "sha256": "0dcec6d668c9a4b12d979248175825835731a82d52cd7e086863100b364b2c5f"
+        },
+        {
+          "path": "packs/wikt-mga.folio.gz",
+          "bytes": 175915,
+          "sha256": "da9d69c7cc1fed5b778f6af750423fad02259c8ca593455a9e229d8e7de44dc2"
+        },
+        {
+          "path": "packs/wikt-nci.folio.gz",
+          "bytes": 716442,
+          "sha256": "8116f0595fd26339e6f98e318b2c8908e561771a80b2d134e72f50cd50a938b0"
+        },
+        {
+          "path": "packs/wikt-non.folio.gz",
+          "bytes": 1555966,
+          "sha256": "bc6a305a2c9c95076f2f1183e681d8e6b72471b19a16dee88b672e48f65d98f3"
+        },
+        {
+          "path": "packs/wikt-orv.folio.gz",
+          "bytes": 207522,
+          "sha256": "7a09ba2c3ac060e53dddb76d22095d327819b2342dd539b2b5f803a7e1a68c15"
+        },
+        {
+          "path": "packs/wikt-osx.folio.gz",
+          "bytes": 425555,
+          "sha256": "b829970138532b393d44a6047950e861ff9f4ae103d83eb43845539a13fc7ff3"
+        },
+        {
+          "path": "packs/wikt-peo.folio.gz",
+          "bytes": 191879,
+          "sha256": "4b6188448a3a08a50c8ececdafd54bedd84390f9c65c85d91f0ff3bc9d2f2801"
+        },
+        {
+          "path": "packs/wikt-pi.folio.gz",
+          "bytes": 1000309,
+          "sha256": "c33face18ce4df1d0d1f80e4394abdf85a5d710944a0238ec4fe81339a90ee74"
+        },
+        {
+          "path": "packs/wikt-pro.folio.gz",
+          "bytes": 141045,
+          "sha256": "71765025d4ee6aad7c1675869f66672f453cabf5d0108e874934451bea7aec36"
+        },
+        {
+          "path": "packs/wikt-sa.folio.gz",
+          "bytes": 5672190,
+          "sha256": "b635e3a7e44c17f9d1db6ef37bf74092cabb092567d4c092b07d494c862cbf8b"
+        },
+        {
+          "path": "packs/wikt-sga.folio.gz",
+          "bytes": 1096288,
+          "sha256": "228c2541af6596b26d8c887d438dcab8a432369d9ae3bcd4eb81cc295dbbc703"
+        },
+        {
+          "path": "packs/wikt-sux.folio.gz",
+          "bytes": 223345,
+          "sha256": "0001b1ee41f5a909e1e86206219669e62a1d574282e45d85c7e49a69460b011f"
+        },
+        {
+          "path": "packs/wikt-tr-de.folio.gz",
+          "bytes": 187343,
+          "sha256": "8267c7edb9427b2fba5d33ef87fe0bd4284c20de7bf4def845a1bddd864c0edb"
+        },
+        {
+          "path": "packs/wikt-uga.folio.gz",
+          "bytes": 236515,
+          "sha256": "858086c9fa371cd580288d7ef71215f92f5ae84bce4220a3295788a7dc05ba6b"
+        },
+        {
+          "path": "packs/wikt-wlm.folio.gz",
+          "bytes": 142152,
+          "sha256": "f799b05ec3b919d328cfe9ba076bd0cf0cff0aab1a686df389d79ae26588428c"
+        }
+      ]
+    },
+    {
+      "revision": "6bfb7f25d7852e341220b57376fa36ffdf01be46",
+      "note": "Rebuilt 13 large Wiktionary (kaikki/Wiktextract) packs with unified structured lexical annotations; wikt-la deferred due source size.",
+      "files": [
+        {
+          "path": "packs/wikt-ar.folio.gz",
+          "bytes": 9732398,
+          "sha256": "91dd587b980c187f008e02cce322323f1da33f1decca3e73155d6259939f0a92"
+        },
+        {
+          "path": "packs/wikt-arc.folio.gz",
+          "bytes": 553415,
+          "sha256": "999bb145116dc0e7f99c85793ac4933910c20043f7b1ed8829a8f0c976e379de"
+        },
+        {
+          "path": "packs/wikt-cop.folio.gz",
+          "bytes": 866733,
+          "sha256": "eac79c0e86bf9acd0dfbe707d77514582c6212de64594b4e83ee56de0475d4d5"
+        },
+        {
+          "path": "packs/wikt-fa.folio.gz",
+          "bytes": 6248372,
+          "sha256": "de55a9897f4099f8001c8c87922798b31d2cb476b1cd0b7745df09e0c8f34dd2"
+        },
+        {
+          "path": "packs/wikt-gmh.folio.gz",
+          "bytes": 176469,
+          "sha256": "1e99f16092f53470279eb3fe768e014373b6103cad603808fe026f88ad72ed10"
+        },
+        {
+          "path": "packs/wikt-goh.folio.gz",
+          "bytes": 625597,
+          "sha256": "58419c5e099a629314341d32276fc0accd065df31910c37c01bb37704f8c0189"
+        },
+        {
+          "path": "packs/wikt-grc.folio.gz",
+          "bytes": 10373697,
+          "sha256": "ca8f9094d246a27da7eb44799a685b2f0da3b8247e05c0945bd117a4971b927f"
+        },
+        {
+          "path": "packs/wikt-grc-de.folio.gz",
+          "bytes": 478781,
+          "sha256": "d4087c93116a921deb1fde863961bc062794b63c59353b9410d1e376e7f3f2ba"
+        },
+        {
+          "path": "packs/wikt-he.folio.gz",
+          "bytes": 4910921,
+          "sha256": "255fad292d984bc8f6b1ffa9a5d77108c6c3f74ced4baddd0b9b733c5055e2d2"
+        },
+        {
+          "path": "packs/wikt-la-de.folio.gz",
+          "bytes": 4564753,
+          "sha256": "1c55ca2724734bc6ed3f5910955b2ba261ff531fe79ea3c0b592bfca6a8413e9"
+        },
+        {
+          "path": "packs/wikt-ota.folio.gz",
+          "bytes": 3915346,
+          "sha256": "a7c23cca458e5de72ebaf793cf89f33f04217518d60c54364ec59e0d0a46a1a2"
+        },
+        {
+          "path": "packs/wikt-syc.folio.gz",
+          "bytes": 1244607,
+          "sha256": "e520c55bd47d40fd601efec49de99ad93b056c1b1dabf6d15e2ae5131f55fc1e"
+        },
+        {
+          "path": "packs/wikt-tr.folio.gz",
+          "bytes": 10258209,
+          "sha256": "9e09aad4ccf81f4639bab7e57cc219c23781580569f0a057ff5fefe4a010ddd0"
+        }
+      ]
+    },
+    {
+      "revision": "1f93780a1c750172e2330b210f12f804bac3f249",
+      "note": "Published full-volume Georges 1843 Latin-German OCR candidate pack from mirrored ETH TEI.",
+      "files": [
+        {
+          "path": "packs/georges-1843.folio.gz",
+          "bytes": 21162344,
+          "sha256": "6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1"
+        }
+      ]
+    },
+    {
+      "revision": "a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff",
+      "note": "Published full Persian-Persian Dehkhoda dictionary from CC0 DehkhodaProject release 1.0, with raw ZIP, derived JSONL.gz, metadata and catalogued pack.",
+      "files": [
+        {
+          "path": "lexicons/a/dehkhoda-fa/dehkhoda.zip",
+          "bytes": 255433034,
+          "sha256": "f4085fa6cc40ad15fe2a0e019983715774311bf6d8e371001532bb40d6b48663"
+        },
+        {
+          "path": "lexicons/a/dehkhoda-fa/dehkhoda-fa.jsonl.gz",
+          "bytes": 63057963,
+          "sha256": "e2c98aeb037bf27f1ef9dae94bee6c747d736f2ca9f72f743d68052bfbecf335"
+        },
+        {
+          "path": "packs/dehkhoda-fa.folio.gz",
+          "bytes": 256519840,
+          "sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed"
+        }
+      ]
+    },
+    {
+      "revision": "76749cc435842d893d83d14b4cda7de3dc0aac5f",
+      "note": "Published Radak Sefer HaShorashim rabbinic Hebrew root dictionary from Sefaria Berlin 1847 Public Domain text.",
+      "files": [
+        {
+          "path": "lexicons/a/radak-shorashim/radak-shorashim.jsonl.gz",
+          "bytes": 1745752,
+          "sha256": "c6ba1ccf1553a5fb8ff1e56151e888e645cdfdf7c02cbe1331eba6edd379a783"
+        },
+        {
+          "path": "packs/radak-shorashim.folio.gz",
+          "bytes": 3086738,
+          "sha256": "296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86"
+        }
+      ]
+    },
+    {
+      "revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
+      "note": "Published Sefer HeArukh rabbinic dictionary from Sefaria Lublin 1883 Public Domain text.",
+      "files": [
+        {
+          "path": "lexicons/a/sefer-hearukh/sefer-hearukh.jsonl.gz",
+          "bytes": 1411168,
+          "sha256": "49cf473427a9a5980bdddf7a01719e669eeabb8097052a4304e7dc3e5e0662a4"
+        },
+        {
+          "path": "packs/sefer-hearukh.folio.gz",
+          "bytes": 4516787,
+          "sha256": "989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a"
+        }
+      ]
+    },
+    {
+      "revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53171073893",
+      "note": "Column-OCR Batch 7 Tier A lexica: Steingass 1892 Persian-script fa->en (38,231 articles / 89,920 senses) and Steingass 1882 en->ar (10,983 articles / 28,557 senses).",
+      "files": [
+        {
+          "path": "packs/steingass-1892-fa-ocr.folio.gz",
+          "bytes": 26780443,
+          "sha256": "8e334a5c7d3b98eaf0d0804646ce2cedda273276f95345685379e5de6837f8fb"
+        },
+        {
+          "path": "packs/steingass-1882-en-ar-ocr.folio.gz",
+          "bytes": 6400424,
+          "sha256": "ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43"
+        }
+      ]
+    },
+    {
+      "revision": "52fb50be52ff218838f5a8920ae387a0c79dcdf1",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53299447197",
+      "note": "Column-OCR Batch 8 Tier A lexica: Alexandre 1861 grc->fr (74,295 articles / 109,051 French senses) and Quicherat & Daveluy 1892 la->fr (39,864 articles / 88,045 French senses).",
+      "files": [
+        {
+          "path": "packs/alexandre-1861-ocr.folio.gz",
+          "bytes": 43924772,
+          "sha256": "ed5803836af3c50b2e4db07850305cc7356099ea6dba1dce4927819658e49c3d"
+        },
+        {
+          "path": "packs/quicherat-1892-ocr.folio.gz",
+          "bytes": 31566246,
+          "sha256": "96a3141cdb3e645224cf9bef584b59eb79030cdb0f2c075b083547cf6a0cd003"
+        }
+      ]
+    }
+  ]
+}

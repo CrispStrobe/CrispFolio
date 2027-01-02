@@ -1,0 +1,8 @@
+# NumPy (BSD-3-Clause): offline semantic benchmark calculations and unit tests.
+numpy==2.3.5
+# SciPy (BSD-3-Clause) supplies the matching and distance routines.
+scipy==1.16.3
+# lxml (BSD-3-Clause) is also used by the Otzar publication workflows.
+lxml==6.1.1
+# Pillow supplies image fixtures for manuscript line, layout and training bundle tests.
+pillow==12.2.0

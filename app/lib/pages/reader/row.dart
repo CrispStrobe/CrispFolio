@@ -32,9 +32,19 @@ class _RowStyle {
     size = shelf.textSize * (narrow && columns ? 0.82 : 1);
     small = size * 0.92;
     showJudaeoArabicScript = shelf.showJudaeoArabicScript;
-    String scriptLanguage(String language) =>
-        showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
-    sourceStyle = readingStyle(context, scriptLanguage(pack.info.language), size);
+    TextStyle passageStyle(Pack book, double fontSize, {bool below = false}) {
+      final language = book.info.language;
+      // Preserve the edition's own vowel signs, including deliberately
+      // unvocalized editions. Prose and metre fonts can insert extra marks.
+      if (isArabic(language) && isQuran(book)) {
+        return readingStyle(context, language, fontSize, typed: true).copyWith(height: 1.95);
+      }
+      final script = showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
+      final style = readingStyle(context, script, fontSize);
+      return below ? style.copyWith(height: 1.35) : style;
+    }
+
+    sourceStyle = passageStyle(pack, size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
@@ -62,12 +72,18 @@ class _RowStyle {
     showCaseEndings = shelf.showCaseEndings;
     showEdition = shelf.showEdition;
     showPlaces = shelf.showPlaces;
+    showTerms = shelf.showTerms;
     showTransliteration = shelf.showTransliteration;
+    showLemmas =
+        shelf.showLemmas && (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin');
+    showMorphology = shelf.showMorphology && _hasForms(pack);
+    showSyntax = shelf.showSyntax && hasInlineSyntax(pack);
+    estimated = (showLemmas || showMorphology || showSyntax) && isGuessed(pack.info);
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;
     scoreColors = shelf.scoreColors;
     scoreLabels = shelf.scoreLabels;
-    arabicMetre = shelf.arabicLetters == ArabicLetters.metre;
+    arabicMetre = shelf.arabicLetters.scansMetre;
     sourceHasEdition = showEdition && pack.hasLayer(editionLayer);
     sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
     sourceIsArabic = isArabic(pack.info.language);
@@ -82,14 +98,14 @@ class _RowStyle {
         height: 1.35,
       );
       if (beside != null && besideLinked) {
-        final b = readingStyle(context, beside.info.language, size * 0.84).copyWith(height: 1.35);
+        final b = passageStyle(beside, size * 0.84, below: true);
         interlinearBelowStyle = b;
         interlinearMutedBelowStyle = b.copyWith(color: variant);
       }
     }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, scriptLanguage(p.info.language), small);
+      final base = passageStyle(p, small);
       otherStyles[p] = below ? base.copyWith(color: variant) : base;
       otherTitleStyles[p] = readingStyle(
         context,
@@ -98,6 +114,7 @@ class _RowStyle {
       ).copyWith(color: variant);
       otherHasEdition[p] = showEdition && p.hasLayer(editionLayer);
       otherDiplomatic[p] = !showEdition && hasDiplomaticAnnotations(p);
+      otherHasEditorialAlignment[p] = registeredEditorialAlignment(pack, p) != null;
       final arabic = isArabic(p.info.language);
       otherIsArabic[p] = arabic;
       if (arabicMetre && arabic) {
@@ -133,13 +150,19 @@ class _RowStyle {
   final otherTitleStyles = <Pack, TextStyle>{};
   final otherHasEdition = <Pack, bool>{};
   final otherDiplomatic = <Pack, bool>{};
+  final otherHasEditorialAlignment = <Pack, bool>{};
   final otherIsArabic = <Pack, bool>{};
   late final bool bySentence,
       showPoints,
       showCaseEndings,
       showEdition,
       showPlaces,
+      showTerms,
       showTransliteration,
+      showLemmas,
+      showMorphology,
+      showSyntax,
+      estimated,
       showJudaeoArabicScript,
       showGlosses,
       scoreColors,
@@ -151,6 +174,28 @@ class _RowStyle {
       besideLinked;
   late final ScoreLimits scoreLimits;
 
+  static final _termHighlightCaches =
+      Expando<({int conceptCount, Map<int, List<({int start, int end})>> byPassage})>();
+
+  List<({int start, int end})> termHighlightsOf(Pack pack, int passage) {
+    if (!showTerms) return const [];
+    final concordance = shelf.terminology;
+    final count = concordance.concepts.length;
+    var cache = _termHighlightCaches[pack];
+    if (cache == null || cache.conceptCount != count) {
+      cache = (conceptCount: count, byPassage: <int, List<({int start, int end})>>{});
+      _termHighlightCaches[pack] = cache;
+    }
+    return cache.byPassage.putIfAbsent(passage, () {
+      final hits = concordance.conceptsInPassage(pack, passage);
+      if (hits.isEmpty) return const [];
+      return [
+        for (final h in hits)
+          if (h.end > h.start) (start: h.start, end: h.end),
+      ];
+    });
+  }
+
   bool hasEditionOf(Pack pack, bool isSource) => isSource
       ? sourceHasEdition
       : (otherHasEdition[pack] ?? (showEdition && pack.hasLayer(editionLayer)));
@@ -158,6 +203,9 @@ class _RowStyle {
   bool isDiplomaticOf(Pack pack, bool isSource) => isSource
       ? sourceDiplomatic
       : (otherDiplomatic[pack] ?? (!showEdition && hasDiplomaticAnnotations(pack)));
+
+  bool hasEditorialAlignmentOf(Pack pack, Pack other) =>
+      otherHasEditorialAlignment[other] ?? registeredEditorialAlignment(pack, other) != null;
 
   bool isArabicOf(Pack pack, bool isSource) =>
       isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
@@ -239,10 +287,11 @@ class _RowLayoutCache {
     final only = beside == null
         ? const (before: <int>[], after: <int>[])
         : onlyBeside(pack, passage, beside);
-    final otherTitles = <String>[
-      if (beside != null)
-        for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
-    ];
+    final otherTitles = beside == null || (beside.annotations.isEmpty && !isQuran(beside))
+        ? const <String>[]
+        : <String>[
+            for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
+          ];
     final units = view == ReadingView.words
         ? interlinear(pack, passage, besideLinked ? beside : null)
         : const <InterlinearUnit>[];
@@ -290,6 +339,7 @@ class _Row extends StatefulWidget {
     required this.beside,
     this.extraColumns = const [],
     required this.marked,
+    this.recitedWord,
     this.reveal,
     this.inRange = false,
     required this.onWord,
@@ -308,6 +358,7 @@ class _Row extends StatefulWidget {
   final Pack? beside;
   final List<Pack> extraColumns;
   final List<Span> marked;
+  final ValueListenable<int?>? recitedWord;
   final TokenReveal? reveal;
   final bool inRange;
   final void Function(Pack pack, int token) onWord;
@@ -323,6 +374,29 @@ class _RowState extends State<_Row> {
   static final _headRef = RegExp(r'^head\d*$');
 
   bool _wasHighlighted = false;
+  int? _recited;
+
+  int? get _currentWord {
+    final token = widget.recitedWord?.value;
+    if (token == null ||
+        token < widget.pack.start(widget.passage) ||
+        token >= widget.pack.end(widget.passage)) {
+      return null;
+    }
+    return token;
+  }
+
+  void _wordChanged() {
+    final token = _currentWord;
+    if (_recited != token) setState(() => _recited = token);
+  }
+
+  List<Span> get _marks {
+    final token = _recited;
+    if (token == null) return widget.marked;
+    return [...widget.marked, (start: token, end: token + 1)]
+      ..sort((a, b) => a.start.compareTo(b.start));
+  }
 
   bool _isHighlighted() {
     final d = widget.controller.detail;
@@ -394,12 +468,19 @@ class _RowState extends State<_Row> {
   void initState() {
     super.initState();
     widget.rows[widget.passage] = context;
+    _recited = _currentWord;
+    widget.recitedWord?.addListener(_wordChanged);
     widget.controller.detailChanges.addListener(_onDetailChanged);
   }
 
   @override
   void didUpdateWidget(_Row oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.recitedWord != widget.recitedWord) {
+      oldWidget.recitedWord?.removeListener(_wordChanged);
+      widget.recitedWord?.addListener(_wordChanged);
+    }
+    _recited = _currentWord;
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.detailChanges.removeListener(_onDetailChanged);
       widget.controller.detailChanges.addListener(_onDetailChanged);
@@ -408,6 +489,7 @@ class _RowState extends State<_Row> {
 
   @override
   void dispose() {
+    widget.recitedWord?.removeListener(_wordChanged);
     widget.controller.detailChanges.removeListener(_onDetailChanged);
     if (widget.rows[widget.passage] == context) widget.rows.remove(widget.passage);
     super.dispose();
@@ -497,7 +579,16 @@ class _RowState extends State<_Row> {
 
   Widget _text(BuildContext context, Stretch part, List<Annotation> sourceNotes) {
     final rs = widget.rowStyle, pack = widget.pack;
-    if (widget.view == ReadingView.words) {
+    // Keep word mode selected so Display can restore the aids. With no
+    // second line the word grid would still pad every word and wrapped run.
+    final needsGrid =
+        rs.besideLinked ||
+        rs.showLemmas ||
+        rs.showMorphology ||
+        rs.showSyntax ||
+        rs.showTransliteration ||
+        (rs.showGlosses && (pack.hasLayer('gloss') || familyOf(pack.info.language) == 'latin'));
+    if (widget.view == ReadingView.words && needsGrid) {
       final beside = widget.beside;
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
@@ -508,13 +599,17 @@ class _RowState extends State<_Row> {
           translation: rs.besideLinked ? beside : null,
           originals: _arranged.originals,
           transliteration: rs.showTransliteration,
+          lemmas: rs.showLemmas,
+          morphology: rs.showMorphology,
+          syntax: rs.showSyntax,
+          estimated: rs.estimated,
           scoreLimits: rs.scoreLimits,
           scoreColors: rs.scoreColors,
           scoreLabels: rs.scoreLabels,
           glosses: rs.showGlosses,
           points: rs.showPoints,
-          caseEndings: rs.showCaseEndings,
-          marked: widget.marked,
+          caseEndings: rs.showCaseEndings || isQuran(pack),
+          marked: _marks,
           reveal: widget.reveal,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -539,7 +634,7 @@ class _RowState extends State<_Row> {
       isSource: true,
       knownPassage: widget.passage,
       notes: sourceNotes,
-      marked: widget.marked,
+      marked: _marks,
     );
   }
 
@@ -589,6 +684,7 @@ class _RowState extends State<_Row> {
     final verse =
         rs.arabicMetre &&
         rs.isArabicOf(pack, isSource) &&
+        !isQuran(pack) &&
         _stretchHasVowelSigns(pack, part.from, part.to, marks: rs.showPoints);
     final style = rs.styleOf(context, pack, isSource, verse: verse);
     return PassageText(
@@ -617,16 +713,18 @@ class _RowState extends State<_Row> {
       scoreLabels: rs.scoreLabels,
       learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
-      caseEndings: verse || rs.showCaseEndings,
+      caseEndings: verse || rs.showCaseEndings || isQuran(pack),
       edition: rs.hasEditionOf(pack, isSource),
       diplomatic: rs.isDiplomaticOf(pack, isSource),
       judaeoArabicScript: rs.showJudaeoArabicScript,
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: isSource ? widget.citations : const [],
+      termHighlights: rs.termHighlightsOf(pack, passage),
       onWord: (token) => widget.onWord(pack, token),
       onCitation: isSource ? widget.onCitation : null,
       cursor: false,
+      handleTap: false,
     );
   }
 
@@ -644,7 +742,7 @@ class _RowState extends State<_Row> {
     final showRef =
         part.from == otherPack.start(passage) &&
         (alone ||
-            registeredEditorialAlignment(widget.pack, otherPack) != null ||
+            rs.hasEditorialAlignmentOf(widget.pack, otherPack) ||
             otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
     final doubt = part.to == otherPack.end(passage)
         ? _doubt(rs.theme, otherPack, passage, notes)
@@ -776,11 +874,7 @@ class _RowState extends State<_Row> {
             : tr('Details of {0}, marked', [shownRef(ref, pack.info.references)]),
         excludeSemantics: true,
         onTap: widget.onPassage,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPassage,
-          child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
-        ),
+        child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
       ),
     );
 
@@ -886,17 +980,14 @@ class _RowState extends State<_Row> {
             children: [for (final l in lines) lineRow(l), ?sourceDoubt],
           );
 
-    final Widget verseRow = MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          number,
-          const SizedBox(width: 8),
-          Expanded(child: content),
-          if (narrow) const SizedBox(width: 10),
-        ],
-      ),
+    final Widget verseRow = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        number,
+        const SizedBox(width: 8),
+        Expanded(child: content),
+        if (narrow) const SizedBox(width: 10),
+      ],
     );
     final Widget mainRow = widget.inRange
         ? DecoratedBox(
@@ -905,7 +996,12 @@ class _RowState extends State<_Row> {
           )
         : verseRow;
 
+    final shared = {
+      for (final c in widget.citations)
+        if (c.targetPassages.isNotEmpty) (c.targetPackId, c.targetRef, c.targetPassages.last): c,
+    };
     final hasExtras =
+        shared.isNotEmpty ||
         startsSection ||
         onlyPassages.before.isNotEmpty ||
         onlyPassages.after.isNotEmpty ||
@@ -943,6 +1039,22 @@ class _RowState extends State<_Row> {
                   ),
                 ),
               mainRow,
+              if (shared.isNotEmpty)
+                inset(
+                  SelectionContainer.disabled(
+                    child: Wrap(
+                      children: [
+                        for (final c in shared.values)
+                          TextButton(
+                            onPressed: () => unawaited(
+                              _showSharedCitations(context, shelf, pack, widget.passage, c),
+                            ),
+                            child: Text('${tr('Cited by')} · ${c.citation.display}'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               for (final q in onlyPassages.after) inset(only(q)),
             ],
           );

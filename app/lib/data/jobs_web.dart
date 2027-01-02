@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart' show ensureLatinMorphologyLoaded, latinMorphologyLoaded;
 import 'package:folio_import/folio_import.dart' show entryOf, fromMirror, mirrorName;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -60,6 +61,7 @@ class Jobs {
       case 'model':
         return await _model(text(0), _seldom(tell), cancel: cancel);
       case 'link':
+        if (!latinMorphologyLoaded) await ensureLatinMorphologyLoaded();
         final links = startLinking(_linkJob(given));
         await _paced(links.run(), _seldom(tell), cancel: cancel);
         cancel?.throwIfCancelled();
@@ -68,6 +70,7 @@ class Jobs {
         final pieces = piecesNow(_linkJob(given));
         return pieces == null ? null : jsonEncode([pieces.source, pieces.translation]).toJS;
       case 'learn':
+        if (!latinMorphologyLoaded) await ensureLatinMorphologyLoaded();
         final links = _links = startLinking(_linkJob(given))..useNumbers = false;
         await _paced(links.learn(), _seldom(tell), cancel: cancel);
         cancel?.throwIfCancelled();
@@ -222,7 +225,8 @@ class Jobs {
       directions: given[2] == null
           ? null
           : (source: numbers(2), translation: numbers(3), width: (given[4] as JSNumber).toDartInt),
-      helpers: [for (var i = 5; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
+      morphology: (given[5] as JSBoolean).toDart,
+      helpers: [for (var i = 6; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
     );
   }
 

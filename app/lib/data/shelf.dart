@@ -10,10 +10,16 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import '../pages/patristic_links_vm.dart'
+    if (dart.library.js_interop) '../pages/patristic_links_web.dart'
+    as patristic_links;
 import '../words/words.dart';
 import 'arabic_letters.dart';
+import 'arabic_study.dart';
+import 'compact_dictionaries.dart';
 import 'build.dart' as build;
 import 'diacritics_fonts.dart';
+import 'learning_profiles.dart';
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
@@ -120,7 +126,18 @@ Map<String, String> get readerLanguages => {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier
-    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
+    implements
+        WritableLibrary,
+        SearchScopeLibrary,
+        GraphOverlayLibrary,
+        SidecarIndexLibrary,
+        StudyJobLibrary,
+        StandoffAlignmentLibrary,
+        CommentaryMapLibrary,
+        TransientLibrary,
+        ModelLibrary,
+        MeaningLibrary,
+        MarkingLibrary {
   Shelf(
     this._storage, {
     this._secrets,
@@ -140,116 +157,200 @@ class Shelf extends ChangeNotifier
 
   static const _serviceKeySlot = 'service.api_key';
 
+  @override
+  final SidecarStore sidecarStore = MemorySidecarStore();
+
+  @override
+  late final StudyJobStore studyJobStore = _StorageStudyJobStore(_storage);
+
+  @override
+  late final StandoffAlignmentStore standoffAlignmentStore = _StorageStandoffAlignmentStore(
+    _storage,
+  );
+
+  @override
+  late final CommentaryMapStore commentaryMapStore = _StorageCommentaryMapStore(_storage);
+
+  /// Persists a declarative [CommentaryMapDocument] so any matching work page
+  /// can browse bidirectional commentary links and export gaps offline.
+  Future<void> importCommentaryMap(CommentaryMapDocument doc) async {
+    await commentaryMapStore.writeMap(doc);
+    notifyListeners();
+  }
+
+  /// Removes a persisted commentary map by [id].
+  Future<bool> removeCommentaryMap(String id) async {
+    final removed = await commentaryMapStore.deleteMap(id);
+    if (removed) notifyListeners();
+    return removed;
+  }
+
+  /// Lists persisted commentary maps, optionally filtered by [packId],
+  /// [workId], or [packIds].
+  Future<List<CommentaryMapDocument>> listCommentaryMaps({
+    String? packId,
+    String? workId,
+    Iterable<String> packIds = const [],
+  }) => commentaryMapStore.listMaps(packId: packId, workId: workId, packIds: packIds);
+
+  /// Hydrates any persisted stand-off alignment between [source] and [target]
+  /// onto both packs in memory. Safe to call repeatedly.
+  Future<StandoffAlignment?> hydrateStandoff(
+    Pack source,
+    Pack target, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) => hydrateStandoffAlignment(this, source, target, sureThreshold: sureThreshold);
+
+  /// Opens any available alignment for an explicitly selected pair.
+  Future<void> prepareStandoff(Pack source, Pack target) async {
+    if (StandoffAlignment.of(source, target) != null) return;
+    final a = source.info.id, b = target.info.id;
+    final saved = await standoffAlignmentStore.readAlignment(a, b);
+    if (saved != null) {
+      // A revision mismatch must never turn a local edit into a cache miss.
+      StandoffAlignment.register(source, target, saved);
+      return;
+    }
+    if (offlineOnly ||
+        standTogether(source, target) ||
+        explains(source.info, target.info) ||
+        explains(target.info, source.info)) {
+      return;
+    }
+    try {
+      // Only time out the read. A timed-out Future keeps running, so do not
+      // let it write to the shelf after the reader has offered local matching.
+      final fetched = await _fetchPublishedPair(a, b).timeout(const Duration(seconds: 8));
+      if (fetched == null || offlineOnly) return;
+      final local = await standoffAlignmentStore.readAlignment(a, b);
+      if (local != null) {
+        StandoffAlignment.register(source, target, local);
+        return;
+      }
+      if (offlineOnly || !StandoffAlignment.register(source, target, fetched.doc)) return;
+      await standoffAlignmentStore.writeAlignment(fetched.doc);
+      notifyListeners();
+    } on Exception {
+      // The reader can still offer local matching when a published pair is unavailable.
+    } on StateError {
+      // Offline mode may have changed while opening the edition.
+    }
+  }
+
+  /// Persists a stand-off [AlignmentExchangeDocument] and immediately hydrates
+  /// it onto live cached [Pack] instances if both editions are open.
+  Future<bool> importStandoffAlignment(
+    AlignmentExchangeDocument doc, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) async {
+    await standoffAlignmentStore.writeAlignment(doc);
+    final src = _lately[doc.provenance.sourceEditionId]?.target;
+    final tgt = _lately[doc.provenance.targetEditionId]?.target;
+    final hydrated = src != null && tgt != null
+        ? StandoffAlignment.register(src, tgt, doc, sureThreshold: sureThreshold)
+        : false;
+    notifyListeners();
+    return hydrated;
+  }
+
+  /// Removes a persisted stand-off alignment for ([editionA], [editionB]) and
+  /// unregisters it from live cached [Pack] instances if open.
+  Future<bool> removeStandoffAlignment(String editionA, String editionB) async {
+    final removed = await standoffAlignmentStore.deleteAlignment(editionA, editionB);
+    final a = _lately[editionA]?.target;
+    final b = _lately[editionB]?.target;
+    if (a != null && b != null) {
+      StandoffAlignment.unregister(a, b);
+    }
+    notifyListeners();
+    return removed;
+  }
+
+  /// Lists all persisted stand-off alignments, optionally filtered to
+  /// [editionId].
+  Future<List<AlignmentExchangeDocument>> listStandoffAlignments({String? editionId}) =>
+      standoffAlignmentStore.listAlignments(editionId: editionId);
+
+  RemoteStandoffAlignmentIndex? _remoteStandoffIndex;
+
+  /// Loads and caches the pinned remote stand-off alignment catalog index from
+  /// `cstr/crispfolio-sources` (`PAIR-05B`). Returns `null` in [offlineOnly] mode.
+  Future<RemoteStandoffAlignmentIndex?> loadRemoteStandoffCatalog({
+    bool forceRefresh = false,
+  }) async {
+    if (offlineOnly) return null;
+    if (!forceRefresh && _remoteStandoffIndex != null) {
+      return _remoteStandoffIndex;
+    }
+    final index = await fetchRemoteStandoffIndex(
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    _remoteStandoffIndex = index;
+    return index;
+  }
+
+  /// Looks up a published, digest-pinned stand-off alignment for ([editionA],
+  /// [editionB]) in either order. Returns `null` when [offlineOnly] or absent.
+  Future<RemoteStandoffAlignmentEntry?> findPublishedStandoffAlignment(
+    String editionA,
+    String editionB,
+  ) async {
+    final index = await loadRemoteStandoffCatalog();
+    return index?.findForPair(editionA, editionB);
+  }
+
+  /// Explicitly downloads, SHA-256-verifies, persists, and hydrates a published
+  /// stand-off alignment for ([editionA], [editionB]) from
+  /// `cstr/crispfolio-sources`.
+  Future<({RemoteStandoffAlignmentEntry entry, bool hydrated})?> downloadPublishedStandoffAlignment(
+    String editionA,
+    String editionB, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) async {
+    if (offlineOnly) {
+      throw StateError('Cannot download published stand-off alignments in offline mode.');
+    }
+    final fetched = await _fetchPublishedPair(editionA, editionB);
+    if (fetched == null || offlineOnly) return null;
+    final hydrated = await importStandoffAlignment(fetched.doc, sureThreshold: sureThreshold);
+    return (entry: fetched.entry, hydrated: hydrated);
+  }
+
+  Future<({RemoteStandoffAlignmentEntry entry, AlignmentExchangeDocument doc})?>
+  _fetchPublishedPair(String editionA, String editionB) async {
+    final entry = await findPublishedStandoffAlignment(editionA, editionB);
+    if (entry == null || offlineOnly) return null;
+    final doc = await fetchRemoteStandoffAlignment(
+      entry,
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    return (entry: entry, doc: doc);
+  }
+
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;
 
   final Storage _storage;
+  late final arabicStudy = ArabicStudy(
+    CompactDictionaries(_storage, isOfflineOnly: () => offlineOnly),
+  );
   late final scans = LocalScans(_storage);
 
-  LearningProfile? _learningProfile;
-  LearningProfile? get learningProfile => _learningProfile;
-  Future<LearningProfile>? _learningLoad;
-  Future<void> _learningWrites = Future<void>.value();
-  static const _learningIndex = 'learning-profiles.json';
-  List<String> _learners = ['Default'];
-  int _learner = 0;
-  Set<int> _overlays = {};
-  Future<void>? _profilesLoad;
-  List<String> get learningProfiles => List.unmodifiable(_learners);
-  String get activeLearner => _learners[_learner];
-  bool get learningOverlay => _overlays.contains(_learner) && _learningProfile != null;
-
-  // Preserve the original v1 file at slot 0. Only integer slots enter paths.
-  String _profilePath(int slot) =>
-      slot == 0 ? 'learning-profile.json' : 'learning-profile-$slot.json';
-
-  Future<void> _openProfiles() => _profilesLoad ??= () async {
-    final data = await _json(_learningIndex);
-    if (data == null) return;
-    final names = (data['names'] as List).cast<String>();
-    final active = data['active'] as int;
-    final overlays = (data['overlays'] as List).cast<int>().toSet();
-    bool invalid(int n) => n < 0 || n >= names.length;
-    if (data['version'] != 1 ||
-        invalid(active) ||
-        overlays.any(invalid) ||
-        names.first != 'Default' ||
-        names.toSet().length != names.length ||
-        names.any((s) => s.trim().isEmpty || s.length > 64)) {
-      throw const FormatException('Invalid learner index');
-    }
-    _learners = names.toList();
-    _learner = active;
-    _overlays = overlays;
-  }();
-
-  Future<void> _saveProfiles(List<String> names, int active, Set<int> overlays) => _save(
-    _learningIndex,
-    {'version': 1, 'names': names, 'active': active, 'overlays': overlays.toList()..sort()},
-  );
-
-  Future<LearningProfile> _readLearner(int slot) async {
-    final stored = await _json(_profilePath(slot));
-    return stored == null ? LearningProfile() : LearningProfile.fromJson(stored);
-  }
-
-  Future<LearningProfile> openLearningProfile() => _learningLoad ??= () async {
-    await _openProfiles();
-    return _learningProfile = await _readLearner(_learner);
-  }();
-
-  Future<void> _serialLearning(Future<void> Function() edit) {
-    final write = _learningWrites.then((_) => edit());
-    _learningWrites = write.then((_) {}, onError: (_) {});
-    return write;
-  }
-
-  void _showLearner(LearningProfile next) {
-    _learningProfile = next;
-    _learningLoad = Future<LearningProfile>.value(next);
-    notifyListeners();
-  }
-
-  Future<void> selectLearner(String name) => _serialLearning(() async {
-    await _openProfiles();
-    final trimmed = name.trim();
-    if (trimmed.isEmpty || trimmed.length > 64) throw ArgumentError('Invalid learner name');
-    final names = [..._learners];
-    if (!names.contains(trimmed)) names.add(trimmed);
-    final slot = names.indexOf(trimmed);
-    if (slot == _learner) return;
-    final next = await _readLearner(slot);
-    await _saveProfiles(names, slot, _overlays);
-    _learners = names;
-    _learner = slot;
-    _showLearner(next);
-  });
-
-  Future<void> _writeLearning(LearningProfile Function(LearningProfile) edit) =>
-      _serialLearning(() async {
-        final current = await openLearningProfile();
-        final next = edit(LearningProfile.fromJson(current.toJson()));
-        await _save(_profilePath(_learner), next.toJson());
-        _showLearner(next);
-      });
-
+  late final _study = LearningProfiles(_storage, notifyListeners);
+  LearningProfiles get study => _study;
+  LearningProfile? get learningProfile => _study.learningProfile;
+  List<String> get learningProfiles => _study.learningProfiles;
+  String get activeLearner => _study.activeLearner;
+  bool get learningOverlay => _study.learningOverlay;
+  Future<LearningProfile> openLearningProfile() => _study.openLearningProfile();
+  Future<void> selectLearner(String name) => _study.selectLearner(name);
   Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
-      _writeLearning((profile) {
-        edit(profile);
-        return profile;
-      });
-
+      _study.updateLearningProfile(edit);
   Future<void> replaceLearningProfile(LearningProfile profile) =>
-      _writeLearning((_) => LearningProfile.fromJson(profile.toJson()));
-
-  Future<void> toggleLearningOverlay() => _serialLearning(() async {
-    await openLearningProfile();
-    final next = {..._overlays};
-    if (!next.remove(_learner)) next.add(_learner);
-    await _saveProfiles(_learners, _learner, next);
-    _overlays = next;
-    notifyListeners();
-  });
+      _study.replaceLearningProfile(profile);
+  Future<void> toggleLearningOverlay() => _study.toggleLearningOverlay();
 
   final SecretStore? _secrets;
   final Downloader _download;
@@ -311,21 +412,311 @@ class Shelf extends ChangeNotifier
   /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
   final progress = TaskProgressNotifier();
 
+  /// Persisted scholarly terminology review overrides (`SCH-03`), keyed by
+  /// `conceptId|editionId|ref|matchedForm`.
+  final Map<String, TermReviewStatus> terminologyReviews = {};
+
+  /// User-authored multilingual philosophical concepts persisted locally (`SCH-03`).
+  final List<TermConcept> customTerms = [];
+  TerminologyConcordance? _terminology;
+  bool _terminologyHasBuiltins = false;
+
+  /// Active terminology concordance combining built-in and custom concepts.
+  TerminologyConcordance get terminology {
+    if (_terminology == null || (!_terminologyHasBuiltins && terminologyLoaded)) {
+      _terminologyHasBuiltins = terminologyLoaded;
+      _terminology = TerminologyConcordance(concepts: [...pilotPhilosophicalTerms, ...customTerms]);
+    }
+    return _terminology!;
+  }
+
+  /// Ensures the deferred built-in terminology registry is loaded on web and
+  /// notifies listeners once available.
+  Future<void> ensureTerminologyReady() async {
+    if (terminologyLoaded) return;
+    await ensureTerminologyLoaded();
+    _terminology = null;
+    notifyListeners();
+  }
+
+  Future<void> _saveTerminology() => _save('terminology.json', {
+    'reviews': {for (final e in terminologyReviews.entries) e.key: e.value.name},
+    'customTerms': [for (final c in customTerms) c.toJson()],
+  });
+
+  /// Records or clears a scholarly review status for a terminology attestation.
+  Future<void> setTerminologyReview(String key, TermReviewStatus? status) async {
+    if (status == null) {
+      terminologyReviews.remove(key);
+    } else {
+      terminologyReviews[key] = status;
+    }
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Adds or updates a user-authored philosophical concept and persists it locally.
+  Future<void> addCustomTerm(TermConcept concept) async {
+    customTerms.removeWhere((c) => c.id == concept.id);
+    customTerms.add(concept);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Removes a user-authored philosophical concept by [id] and persists the change.
+  Future<void> removeCustomTerm(String id) async {
+    customTerms.removeWhere((c) => c.id == id);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Named reusable search scopes and local query history (`CAT-07`).
+  /// Persisted locally in `search_scopes.json`, separate from reading workspaces.
+  @override
+  final SearchScopeStore searchScopes = SearchScopeStore();
+
+  @override
+  Future<void> saveSearchScopes() => _save('search_scopes.json', searchScopes.toJson());
+
+  Future<SearchScope> upsertSearchScope(SearchScope scope) async {
+    final saved = searchScopes.upsertScope(scope);
+    notifyListeners();
+    await saveSearchScopes();
+    return saved;
+  }
+
+  Future<void> deleteSearchScope(String id) async {
+    if (!searchScopes.deleteScope(id)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<SearchQueryEntry?> recordSearchQuery({
+    required String query,
+    String? scopeId,
+    String? scopeName,
+    Iterable<String> layers = const [],
+    Map<String, Object?> normalization = const {},
+    SearchResultPosition? resultPosition,
+    int? lastMatchCount,
+  }) async {
+    final entry = searchScopes.recordQuery(
+      query: query,
+      scopeId: scopeId,
+      scopeName: scopeName,
+      layers: layers,
+      normalization: normalization,
+      resultPosition: resultPosition,
+      lastMatchCount: lastMatchCount,
+    );
+    if (entry == null) return null;
+    notifyListeners();
+    await saveSearchScopes();
+    return entry;
+  }
+
+  Future<void> toggleStarredQuery(String entryId, {String? label}) async {
+    searchScopes.toggleStar(entryId, label: label);
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> saveStarredSearchQuery({
+    required String query,
+    String? scopeId,
+    String? scopeName,
+    Iterable<String> layers = const [],
+    Map<String, Object?> normalization = const {},
+    String? label,
+    int? lastMatchCount,
+  }) async {
+    searchScopes.saveStarredQuery(
+      query: query,
+      scopeId: scopeId,
+      scopeName: scopeName,
+      layers: layers,
+      normalization: normalization,
+      label: label,
+      lastMatchCount: lastMatchCount,
+    );
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> dismissRecentSearchQuery(String entryId) async {
+    if (!searchScopes.dismissRecent(entryId)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> clearRecentSearchQueries() async {
+    searchScopes.clearRecent();
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> deleteSavedSearchQuery(String entryId) async {
+    if (!searchScopes.deleteSavedQuery(entryId)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> setSearchHistoryEnabled(bool enabled) async {
+    searchScopes.setHistoryEnabled(enabled);
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};
 
   ThemeMode theme = ThemeMode.system;
   double textSize = 19;
+  double resultTextSize = 16;
+  double panelWidth = 400;
 
   /// Last place read, by text.
   Map<String, String> places = {};
   List<String> recentTexts = [];
+
+  // The key is the source language. A Greek order must not affect
+  // translations or preferences for the other study languages.
+  final dictionaryOrders = <String, List<String>>{};
+  List<PackInfo> orderedDictionaries(PackInfo book, Iterable<PackInfo> dictionaries) {
+    final language = book.language.split('-').first;
+    final manual = dictionaryOrders[language] ?? const <String>[];
+    final historical =
+        studyPreset == StudyPreset.historical ||
+        const {'la', 'grc', 'hbo', 'arc', 'syc', 'jrb', 'gmh', 'goh', 'ota'}.contains(language) ||
+        book.references == 'bible' ||
+        book.references == 'quran' ||
+        book.id == 'munqidh';
+    final list = dictionaries.toList();
+    int priority(PackInfo p) {
+      final at = manual.indexOf(p.id);
+      if (at >= 0) return at;
+      final base = manual.length;
+      if (preferredSources.contains(p.id)) return base;
+      final edition = lookupHistoricalDictionary(p.id);
+      final target = edition?.targetLanguage;
+      final reader = target == null ? -1 : readers.indexOf(target);
+      final historicalMatch =
+          edition != null ||
+          const {'lane-ar', 'lisan-ar', 'qamus-ar', 'qamus-ilc-pilot'}.contains(p.id);
+      return base +
+          1 +
+          (historical && !historicalMatch ? readers.length + 2 : 0) +
+          (reader < 0 ? readers.length : reader);
+    }
+
+    final rank = {for (final p in list) p.id: priority(p)};
+    list.sort((a, b) {
+      final byRank = rank[a.id]!.compareTo(rank[b.id]!);
+      if (byRank != 0) return byRank;
+      if (a.id == 'lane-ar' || b.id == 'lane-ar') {
+        return a.id == b.id
+            ? 0
+            : a.id == 'lane-ar'
+            ? -1
+            : 1;
+      }
+      final name = a.title.compareTo(b.title);
+      return name == 0 ? a.id.compareTo(b.id) : name;
+    });
+    return list;
+  }
 
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
   StudyPreset studyPreset = StudyPreset.automatic;
   final studyLayouts = <String, Map<String, String>>{};
+  // The detail pane is replaced when moving between passage and word study.
+  // Remember one explicit prediction, without retaining its book or saving
+  // any text to settings. Pasted input never enters this cache.
+  ({
+    WeakReference<Pack> book,
+    int passage,
+    Json result,
+    Map<int, String> hints,
+    List<Json>? display,
+  })?
+  _arabicPrediction;
+
+  // Keep the original JSON and its neural POS separate from edition evidence.
+  List<Json>? arabicDisplayTokens(Json? result) {
+    final last = _arabicPrediction;
+    return last != null && identical(last.result, result) ? last.display : null;
+  }
+
+  String? liveArabicReading(Pack book, int passage, int token) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != passageModel('ar')?.id ||
+        !installedModels.contains(last.result['model'])) {
+      return null;
+    }
+    return last.hints[token];
+  }
+
+  Json? arabicPrediction(Pack book, int passage, String model) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != model ||
+        !installedModels.contains(model)) {
+      return null;
+    }
+    return last.result;
+  }
+
+  void rememberArabicPrediction(
+    Pack book,
+    int passage,
+    Json? result, {
+    ArabicNlpSentence? sentence,
+  }) {
+    if (result != null) {
+      List<Json>? display;
+      final hints = arabicEditionSuggestions(
+        book,
+        passage,
+        sentence?.forEdition(book, passage, result) ?? result,
+        onReading: (i, reading, rule) {
+          final tokens = (result['tokens'] as List).cast<Json>();
+          if (tokens[i]['selected'] case final int selected when selected >= 0) return;
+          final view = {
+            ...tokens[i],
+            'analyses': [reading],
+            'selected': 0,
+            'classical_rule': rule,
+          };
+          if (arabicNlpMorphology(view)?.stemHint == null) return;
+          (display ??= tokens.toList())[i] = view;
+        },
+      );
+      final refresh = hints.isNotEmpty || (_arabicPrediction?.hints.isNotEmpty ?? false);
+      _arabicPrediction = (
+        book: WeakReference(book),
+        passage: passage,
+        result: result,
+        hints: hints,
+        display: display,
+      );
+      if (refresh) notifyListeners();
+    } else if (identical(_arabicPrediction?.book.target, book) &&
+        _arabicPrediction?.passage == passage) {
+      final refresh = _arabicPrediction!.hints.isNotEmpty;
+      _arabicPrediction = null;
+      if (refresh) notifyListeners();
+    }
+  }
+
   final _nlpSelections = <String, String>{};
 
   CrispNlpModel? passageModel(String language) {
@@ -337,6 +728,9 @@ class Shelf extends ChangeNotifier
 
   Future<void> selectPassageModel(CrispNlpModel model) async {
     if (!crispNlpOptions(model.language).contains(model)) return;
+    if (model.language == 'ar' && _arabicPrediction?.result['model'] != model.id) {
+      _arabicPrediction = null;
+    }
     _nlpSelections[model.language] = model.id;
     await saveSettings();
   }
@@ -358,10 +752,10 @@ class Shelf extends ChangeNotifier
   }
 
   void recordReading(String id) {
+    final item = itemById(id);
     if (recentTexts.firstOrNull == id ||
-        !items.any(
-          (i) => i.info.id == id && const {'plain', 'bible'}.contains(i.info.references),
-        )) {
+        item == null ||
+        !const {'plain', 'bible'}.contains(item.info.references)) {
       return;
     }
     recentTexts = [id, ...recentTexts.where((other) => other != id && has(other)).take(4)];
@@ -370,6 +764,10 @@ class Shelf extends ChangeNotifier
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
+
+  /// Quran home preferences. A null parallel follows language and study
+  /// preferences. An empty string explicitly selects single-edition reading.
+  String? quranReading, quranParallel;
   final parallelHistory = ParallelHistory();
 
   Future<ParallelSuggestions> comparePassages(Pack a, int passage, Pack b) async {
@@ -487,7 +885,7 @@ class Shelf extends ChangeNotifier
 
   Future<void> deleteWorkspace(ReadingWorkspace item) {
     workspaces.remove(item);
-    return saveSettings(quiet: true);
+    return saveSettings();
   }
 
   // Only hashes live here. The actual links are layers on installed packs.
@@ -521,9 +919,9 @@ class Shelf extends ChangeNotifier
     final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
     final pack = has(mark.text) ? await open(mark.text) : null;
     final count = pack?.passageCount ?? 0;
-    final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
+    int pos(String ref) => pack == null ? count : (pack.find(ref).firstOrNull ?? count);
     final same = [...others.where((m) => m.text == mark.text), mark]
-      ..sort((a, b) => (at[a.ref] ?? count).compareTo(at[b.ref] ?? count));
+      ..sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
     marks = [...others.where((m) => m.text != mark.text), ...same];
     await _saveMarks();
   }
@@ -582,10 +980,9 @@ class Shelf extends ChangeNotifier
       for (final textId in touchedTexts) {
         if (!has(textId)) continue;
         final pack = await open(textId);
-        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
-        byText[textId]!.sort(
-          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
-        );
+        final count = pack.passageCount;
+        int pos(String ref) => pack.find(ref).firstOrNull ?? count;
+        byText[textId]!.sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
       }
       marks = [for (final list in byText.values) ...list];
       await _saveMarks();
@@ -669,6 +1066,7 @@ class Shelf extends ChangeNotifier
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true;
+  bool showLemmas = false, showMorphology = false, showSyntax = false;
   bool showJudaeoArabicScript = false;
   final glossEditions = <String>{};
 
@@ -684,15 +1082,37 @@ class Shelf extends ChangeNotifier
   /// The letters in which Arabic is shown.
   ArabicLetters arabicLetters = ArabicLetters.plain;
 
-  /// Chooses the letters for Arabic and loads their font.
-  Future<void> showArabicIn(ArabicLetters letters) async {
+  /// Chooses the letters for Arabic and loads their font (bundled or on-demand).
+  Future<void> showArabicIn(
+    ArabicLetters letters, {
+    Future<Uint8List> Function(String url)? fetch,
+    Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
+  }) async {
     final previous = arabicLetters;
     arabicLetters = letters;
     await saveSettings();
     try {
-      await letters.load();
+      if (letters.fileName != null && letters.downloadUrl != null) {
+        await notices.during(
+          tr('Loading font: {0}', [letters.family]),
+          DiacriticsFontLoader.ensureLoaded(
+            family: letters.family,
+            version: letters.version!,
+            fileName: letters.fileName!,
+            downloadUrl: letters.downloadUrl!,
+            storage: _storage,
+            expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+            fetch: fetch ?? _offlineFontGuard,
+            register: register,
+          ),
+        );
+      } else {
+        await letters.load();
+      }
+      if (!_disposed) notifyListeners();
     } catch (error) {
-      notices.say(explain(error));
+      notices.say(explain(error), kind: NoticeKind.error);
       if (arabicLetters == letters) {
         arabicLetters = previous;
         await saveSettings();
@@ -707,10 +1127,12 @@ class Shelf extends ChangeNotifier
   /// - [hebrewNoDagesh] (`ss01`): vowels & shin/sin dots only
   /// - [hebrewKnownOnly] (`ss03`): known lexicon words only
   /// - [hebrewBareYhwh] (`ss04`): leave the Tetragrammaton bare
+  /// - [hebrewDotsOnly] (`ss05`): dagesh, mappiq & shin/sin dots only
   /// - [hebrewMishnah] (`ss06`): the Mishnah as in the Kaufmann manuscript
   bool hebrewNoDagesh = false,
       hebrewKnownOnly = false,
       hebrewBareYhwh = false,
+      hebrewDotsOnly = false,
       hebrewMishnah = false;
 
   /// Chooses the font for Hebrew texts and loads it on demand (cached locally).
@@ -718,6 +1140,7 @@ class Shelf extends ChangeNotifier
     HebrewLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = hebrewLetters;
     hebrewLetters = letters;
@@ -732,11 +1155,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (hebrewLetters == letters) {
@@ -761,6 +1185,7 @@ class Shelf extends ChangeNotifier
     GreekLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = greekLetters;
     greekLetters = letters;
@@ -775,11 +1200,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (greekLetters == letters) {
@@ -789,8 +1215,26 @@ class Shelf extends ChangeNotifier
     }
   }
 
+  bool _disposed = false;
+
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
+
+  /// Whether all outbound network downloads and remote requests are blocked
+  /// (`PARITY-08`). Locally installed packs, cached fonts, and local imports
+  /// remain fully usable.
+  bool offlineOnly = false;
+
+  Future<Uint8List> Function(String url)? get _offlineFontGuard => offlineOnly
+      ? (_) => Future<Uint8List>.error(UserError(tr('Offline-only mode is enabled')))
+      : null;
+
+  /// Enables or disables offline-only mode and persists the preference.
+  Future<void> setOfflineOnly(bool value) async {
+    if (offlineOnly == value) return;
+    offlineOnly = value;
+    await saveSettings();
+  }
 
   Future<LatinToArabic>? _arabicReader;
 
@@ -807,6 +1251,9 @@ class Shelf extends ChangeNotifier
 
   /// Whether the columns and leaves of a print or a manuscript are shown within the text.
   bool showPlaces = true;
+
+  /// Whether registered philosophical terms are underlined inline in the reader.
+  bool showTerms = false;
 
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
@@ -910,12 +1357,18 @@ class Shelf extends ChangeNotifier
     // Restore only the overlay profile at startup. Corrupt learner data must
     // not block the rest of the library or be silently overwritten.
     try {
-      await _openProfiles();
-      if (_overlays.contains(_learner)) await openLearningProfile();
+      await _study.restoreOverlay();
     } catch (_) {
       // Learn reports the stored failure when the learner opens it.
     }
-    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions;
+    final Json? index,
+        meaning,
+        storedMarks,
+        storedChoices,
+        s,
+        storedSessions,
+        storedTerminology,
+        storedSearchScopes;
     final TranslationService? storedService;
     if (_storage case final BatchStorage batch) {
       final files = await batch.readMany(const [
@@ -926,6 +1379,8 @@ class Shelf extends ChangeNotifier
         'choices.json',
         'settings.json',
         'sessions.json',
+        'terminology.json',
+        'search_scopes.json',
       ]);
       index = _decodeJson(files['index.json']);
       meaning = _decodeJson(files['meaning.json']);
@@ -934,8 +1389,20 @@ class Shelf extends ChangeNotifier
       storedChoices = _decodeJson(files['choices.json']);
       s = _decodeJson(files['settings.json']);
       storedSessions = _decodeJson(files['sessions.json']);
+      storedTerminology = _decodeJson(files['terminology.json']);
+      storedSearchScopes = _decodeJson(files['search_scopes.json']);
     } else {
-      (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
+      (
+        index,
+        meaning,
+        storedService,
+        storedMarks,
+        storedChoices,
+        s,
+        storedSessions,
+        storedTerminology,
+        storedSearchScopes,
+      ) = await (
         _json('index.json'),
         _json('meaning.json'),
         _loadService(),
@@ -943,6 +1410,8 @@ class Shelf extends ChangeNotifier
         _json('choices.json'),
         _json('settings.json'),
         _json('sessions.json'),
+        _json('terminology.json'),
+        _json('search_scopes.json'),
       ).wait;
     }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
@@ -953,10 +1422,37 @@ class Shelf extends ChangeNotifier
     ];
     choices = {...?storedChoices?.cast()};
     sessions.restore(storedSessions);
+    searchScopes.restore(storedSearchScopes);
+    terminologyReviews.clear();
+    customTerms.clear();
+    _terminology = null;
+    if (storedTerminology?['reviews'] case final Map<Object?, Object?> rawReviews) {
+      for (final entry in rawReviews.entries) {
+        final status = TermReviewStatus.values.asNameMap()[entry.value];
+        if (entry.key is String && status != null) {
+          terminologyReviews[entry.key! as String] = status;
+        }
+      }
+    }
+    if (storedTerminology?['customTerms'] case final List<Object?> rawTerms) {
+      for (final raw in rawTerms) {
+        if (raw is Map<Object?, Object?>) {
+          final concept = TermConcept.fromJson(raw.cast<String, Object?>());
+          if (concept.id.isNotEmpty && concept.expressions.isNotEmpty) {
+            customTerms.add(concept);
+          }
+        }
+      }
+    }
     if (s != null) {
       final settings = s;
       theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
       textSize = (settings['textSize'] as num?)?.toDouble() ?? textSize;
+      resultTextSize = ((settings['resultTextSize'] as num?)?.toDouble() ?? resultTextSize).clamp(
+        13,
+        28,
+      );
+      panelWidth = ((settings['panelWidth'] as num?)?.toDouble() ?? panelWidth).clamp(280, 620);
       Set<String> installed(String key) =>
           (settings[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
       final readable = {
@@ -964,6 +1460,14 @@ class Shelf extends ChangeNotifier
           if (const {'plain', 'bible'}.contains(p.references)) p.id,
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
+      dictionaryOrders.clear();
+      if (settings['dictionaryOrders'] case final Json orders) {
+        for (final e in orders.entries) {
+          if (e.value case final List<Object?> items) {
+            dictionaryOrders[e.key] = items.whereType<String>().toSet().toList();
+          }
+        }
+      }
       preferredSources = installed('preferredSources');
       studyPreset =
           StudyPreset.values.asNameMap()[settings['studyPreset']] ?? StudyPreset.automatic;
@@ -991,6 +1495,10 @@ class Shelf extends ChangeNotifier
       };
       places = {...?(settings['places'] as Json?)?.cast()};
       beside = {...?(settings['beside'] as Json?)?.cast()};
+      if (settings['quranReading'] case final String id when has(id)) quranReading = id;
+      if (settings['quranParallel'] case final String id when id.isEmpty || has(id)) {
+        quranParallel = id;
+      }
       parallelHistory.restore(settings['parallelHistory']);
       workspaces.clear();
       if (settings['workspaces'] case final List<Object?> saved) {
@@ -1021,6 +1529,9 @@ class Shelf extends ChangeNotifier
       };
       bySentence = settings['bySentence'] as bool? ?? true;
       linkAlone = settings['linkAlone'] as bool? ?? true;
+      showLemmas = settings['inlineLemmas'] == true;
+      showMorphology = settings['inlineMorphology'] == true;
+      showSyntax = settings['inlineSyntax'] == true;
       showTransliteration = settings['transliteration'] as bool? ?? true;
       showJudaeoArabicScript = settings['judaeoArabicScript'] as bool? ?? false;
       glossEditions
@@ -1041,14 +1552,17 @@ class Shelf extends ChangeNotifier
       hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
       hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
       hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
+      hebrewDotsOnly = s['hebrewDotsOnly'] as bool? ?? false;
       hebrewMishnah = s['hebrewMishnah'] as bool? ?? false;
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
       greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
+      offlineOnly = s['offlineOnly'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showPlaces = s['placeMarks'] as bool? ?? true;
+      showTerms = s['philosophicalTerms'] as bool? ?? false;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -1068,30 +1582,53 @@ class Shelf extends ChangeNotifier
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
-    unawaited(arabicLetters.load().catchError((Object _) {}));
+    void notifyOnLoaded(Future<void> job) => unawaited(
+      job.then((_) {
+        if (!_disposed) notifyListeners();
+      }, onError: (Object _) {}),
+    );
+    if (arabicLetters.fileName != null && arabicLetters.downloadUrl != null) {
+      notifyOnLoaded(
+        DiacriticsFontLoader.ensureLoaded(
+          family: arabicLetters.family,
+          version: arabicLetters.version!,
+          fileName: arabicLetters.fileName!,
+          downloadUrl: arabicLetters.downloadUrl!,
+          storage: _storage,
+          expectedSha256: arabicLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
+      );
+    } else if (arabicLetters != ArabicLetters.plain) {
+      notifyOnLoaded(arabicLetters.load());
+    }
     if (hebrewLetters.fileName != null && hebrewLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: hebrewLetters.family,
           version: hebrewLetters.version!,
           fileName: hebrewLetters.fileName!,
           downloadUrl: hebrewLetters.downloadUrl!,
           storage: _storage,
-        ).catchError((Object _) {}),
+          expectedSha256: hebrewLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
       );
     }
     if (greekLetters.fileName != null && greekLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: greekLetters.family,
           version: greekLetters.version!,
           fileName: greekLetters.fileName!,
           downloadUrl: greekLetters.downloadUrl!,
           storage: _storage,
-        ).catchError((Object _) {}),
+          expectedSha256: greekLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
       );
     }
-    speak();
+    await _speak();
   }
 
   /// The effective UI language code (`en`, `de`, or `fr`).
@@ -1099,10 +1636,27 @@ class Shelf extends ChangeNotifier
       ? language!
       : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
 
+  int _languageRequest = 0;
+
   /// Sets the language of the app, as chosen or as on the device.
-  void speak() {
-    appLanguage = activeLanguage;
-    appearance.update(theme, activeLanguage);
+  void speak() => unawaited(_speak());
+
+  Future<void> _speak() async {
+    final request = ++_languageRequest;
+    final code = activeLanguage;
+    if (!languageReady(code)) {
+      try {
+        await prepareLanguage(code);
+      } catch (error) {
+        if (request != _languageRequest) return;
+        appearance.update(theme, appLanguage);
+        notices.say(explain(error), kind: NoticeKind.error);
+        return;
+      }
+      if (request != _languageRequest) return;
+    }
+    appLanguage = code;
+    appearance.update(theme, code);
     library.notify();
     marksNotifier.notify();
     notifyListeners();
@@ -1166,8 +1720,28 @@ class Shelf extends ChangeNotifier
 
   bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
-  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      _models.predictPassage(model, text, cancel);
+  Future<Json> predictPassage(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel, {
+    Pack? book,
+    int? passage,
+    ArabicNlpInput? input,
+    ArabicNlpSentence? sentence,
+  }) {
+    final models = _models;
+    if (model.language == 'ar' &&
+        book != null &&
+        passage != null &&
+        models is build.ArabicEditionPredictor &&
+        (input?.source ?? text) == (sentence?.text ?? book.passageText(passage))) {
+      final rows = arabicRankInput(book, passage, input: input, sentence: sentence);
+      if (rows != null) {
+        return (models as build.ArabicEditionPredictor).predictArabic(model, text, cancel, rows);
+      }
+    }
+    return models.predictPassage(model, text, cancel);
+  }
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
@@ -1189,8 +1763,10 @@ class Shelf extends ChangeNotifier
   final _modelsComing = <String, Future<void>>{};
 
   /// Downloads [model]. If that is under way, waits for it.
-  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) =>
-      _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) {
+    if (offlineOnly) return Future<void>.error(UserError(tr('Offline-only mode is enabled')));
+    return _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  }
 
   /// Does [work], unless it is among those [underWay] already. Then waits for
   /// that, and [cancel] ends only the waiting.
@@ -1243,6 +1819,7 @@ class Shelf extends ChangeNotifier
       if (engine is Closeable) await engine.close();
     }
     await _models.remove(id);
+    if (_arabicPrediction?.result['model'] == id) _arabicPrediction = null;
     await loadModels();
   }
 
@@ -1268,6 +1845,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Future<Uint8List?> finishedDirections(Uri address) async {
+    if (offlineOnly) return null;
     final client = http.Client();
     try {
       return await fetchFile(address, client);
@@ -1426,8 +2004,18 @@ class Shelf extends ChangeNotifier
   List<Machine> machinesFor(PackInfo text, String target) => [
     for (final m in models)
       if (installedModels.contains(m.id) && m.fits(text, target)) LocalMachine(this, m),
-    if (service case final s? when s.missing == null) s,
+    if (!offlineOnly)
+      if (service case final s? when s.missing == null) s,
   ];
+
+  /// Interactive alternatives only. Never reuse a configured key or silently
+  /// send a failed request to another host.
+  Iterable<TranslationService> get oneOffServices sync* {
+    if (offlineOnly) return;
+    for (final kind in [ServiceKind.lingva, ServiceKind.myMemory]) {
+      if (service?.kind != kind) yield TranslationService(kind);
+    }
+  }
 
   static bool isMachine(String id) => id.endsWith('-machine');
 
@@ -1454,6 +2042,9 @@ class Shelf extends ChangeNotifier
     bool ifBetter = false,
     List<int> notesIn = const [],
   }) async {
+    if (offlineOnly && machine is! LocalMachine) {
+      throw UserError(tr('Offline-only mode is enabled'));
+    }
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
     progress.setTranslating(source, (0, passages.length));
@@ -1508,20 +2099,39 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Updates [resultTextSize] in memory for live preview without writing to storage.
+  void previewResultTextSize(double size) {
+    resultTextSize = size.clamp(13, 28);
+    notifyListeners();
+  }
+
+  /// Updates [panelWidth] in memory for live side/contents panel resizing.
+  void previewPanelWidth(double width) {
+    final clamped = width.clamp(280.0, 620.0);
+    if (panelWidth == clamped) return;
+    panelWidth = clamped;
+    notifyListeners();
+  }
+
   Future<void> saveSettings({bool quiet = false}) {
-    appearance.update(theme, activeLanguage);
+    appearance.update(theme, languageReady(activeLanguage) ? activeLanguage : appLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
       'textSize': textSize,
+      'resultTextSize': resultTextSize,
+      'panelWidth': panelWidth,
       'places': places,
       'recentTexts': recentTexts,
+      'dictionaryOrders': dictionaryOrders,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
       'studyPreset': studyPreset.name,
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
+      'quranReading': ?quranReading,
+      'quranParallel': ?quranParallel,
       'parallelHistory': parallelHistory.toJson(),
       'workspaces': [for (final item in workspaces) item.toJson()],
       'alignmentCache': [
@@ -1532,6 +2142,9 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
+      'inlineLemmas': showLemmas,
+      'inlineMorphology': showMorphology,
+      'inlineSyntax': showSyntax,
       'judaeoArabicScript': showJudaeoArabicScript,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
@@ -1545,14 +2158,17 @@ class Shelf extends ChangeNotifier
       'hebrewNoDagesh': hebrewNoDagesh,
       'hebrewKnownOnly': hebrewKnownOnly,
       'hebrewBareYhwh': hebrewBareYhwh,
+      'hebrewDotsOnly': hebrewDotsOnly,
       'hebrewMishnah': hebrewMishnah,
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
       'greekAcuteOnly': greekAcuteOnly,
       'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
+      'offlineOnly': offlineOnly,
       'edition': showEdition,
       'placeMarks': showPlaces,
+      'philosophicalTerms': showTerms,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
@@ -1597,6 +2213,19 @@ class Shelf extends ChangeNotifier
     bool current() => identical(_opening[id], own);
     own = () async {
       try {
+        final info = packById(id);
+        if (!latinMorphologyLoaded && info != null && info.language.split('-').first == 'la') {
+          await ensureLatinMorphologyLoaded();
+        }
+        if (!chabadNotesLoaded && isChabadNotePack(id)) {
+          await ensureChabadNotesLoaded();
+        }
+        if (!alcorpusCitedDataLoaded && info != null && isAlcorpusCitedPack(info)) {
+          await ensureAlcorpusCitedDataLoaded();
+        }
+        if (!patristic_links.patristicLinksLoaded && info != null && info.references == 'bible') {
+          await patristic_links.ensurePatristicLinksLoaded();
+        }
         final pack = await _readPack(id);
         if (current()) _keep(id, pack, pack.byteLength);
         return pack;
@@ -1617,6 +2246,7 @@ class Shelf extends ChangeNotifier
 
   /// Makes sure that nobody gets the text [id] as it was.
   void _forget(String id) {
+    if (_arabicPrediction?.book.target?.info.id == id) _arabicPrediction = null;
     for (final own in _made.where((m) => stateOfId(m)!.$1 == id).toList()) {
       _made.remove(own);
       _forget(own);
@@ -1638,6 +2268,19 @@ class Shelf extends ChangeNotifier
     bool current() => identical(_reading[id], own);
     own = () async {
       try {
+        final info = packById(id);
+        if (!latinMorphologyLoaded && info != null && info.language.split('-').first == 'la') {
+          await ensureLatinMorphologyLoaded();
+        }
+        if (!chabadNotesLoaded && isChabadNotePack(id)) {
+          await ensureChabadNotesLoaded();
+        }
+        if (!alcorpusCitedDataLoaded && info != null && isAlcorpusCitedPack(info)) {
+          await ensureAlcorpusCitedDataLoaded();
+        }
+        if (!patristic_links.patristicLinksLoaded && info != null && info.references == 'bible') {
+          await patristic_links.ensurePatristicLinksLoaded();
+        }
         final pack = await _readPack(id);
         if (current()) _lately[id] = WeakReference(pack);
         return pack;
@@ -1663,6 +2306,9 @@ class Shelf extends ChangeNotifier
     final info = entry.info();
     if (!_allowed(entry)) {
       throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
+    }
+    if (archive == null && offlineOnly) {
+      throw UserError(tr('Offline-only mode is enabled'));
     }
     if (archive != null && has(info.id)) return const <String, int>{};
     return _once(_coming, info.id, () => _install(entry, info.id, cancel, archive), cancel);
@@ -1740,6 +2386,7 @@ class Shelf extends ChangeNotifier
     String translation, {
     WordLinkModel? model,
     MeaningSearchModel? semantic,
+    bool morphology = false,
     bool autoSemantic = true,
     bool reuse = true,
   }) async {
@@ -1751,15 +2398,22 @@ class Shelf extends ChangeNotifier
     notifyListeners();
     try {
       final texts = (await open(source), await open(translation));
+      if (morphology &&
+          (model != null ||
+              semantic != null ||
+              !supportsMorphology(texts.$1.info.language, texts.$2.info.language))) {
+        throw ArgumentError('Morphology requires offline Latin–German alignment.');
+      }
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation], sourceVersion = _versions[source];
       final reader =
           semantic ??
-          (autoSemantic
+          (autoSemantic && !morphology
               ? alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast)
               : null);
       var job = (
+        morphology: morphology,
         directions: null as SentenceDirections?,
         source: await _bytes(source),
         translation: await _bytes(translation),
@@ -1775,6 +2429,7 @@ class Shelf extends ChangeNotifier
         job.helpers,
         model,
         reader,
+        morphology: morphology,
       );
       final cached = _alignmentCache[key];
       if (reuse &&
@@ -1812,6 +2467,7 @@ class Shelf extends ChangeNotifier
         job = (
           source: job.source,
           translation: job.translation,
+          morphology: morphology,
           helpers: job.helpers,
           directions: directions,
         );
@@ -1845,7 +2501,14 @@ class Shelf extends ChangeNotifier
         if (signature != null && unchanged) {
           // For equal divisions the newly linked edition replaces the input.
           final next = id == translation
-              ? alignmentFingerprint(job.source, done, job.helpers, model, reader)!
+              ? alignmentFingerprint(
+                  job.source,
+                  done,
+                  job.helpers,
+                  model,
+                  reader,
+                  morphology: morphology,
+                )!
               : signature;
           _alignmentCache[key] = (next, id, alignmentOutputHash(done));
           if (_alignmentCache.length > 128) _alignmentCache.remove(_alignmentCache.keys.first);
@@ -1968,10 +2631,13 @@ class Shelf extends ChangeNotifier
     });
   }
 
-  static bool _sameWords(Pack a, Pack b) =>
-      a.tokenCount == b.tokenCount &&
-      a.passageCount == b.passageCount &&
-      [for (var p = 0; p < a.passageCount; p++) a.start(p) == b.start(p)].every((same) => same);
+  static bool _sameWords(Pack a, Pack b) {
+    if (a.tokenCount != b.tokenCount || a.passageCount != b.passageCount) return false;
+    for (var p = 0; p < a.passageCount; p++) {
+      if (a.start(p) != b.start(p)) return false;
+    }
+    return true;
+  }
 
   /// How often each text was stored.
   final _versions = <String, int>{};
@@ -1994,7 +2660,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> _findLemmas(String id, CancellationToken cancel) async {
-    final info = packs.firstWhere((p) => p.id == id);
+    final info = packById(id)!;
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
     cancel.throwIfCancelled();
     if (inflectionFor(info) case final tables? when _allowed(tables) && !has(tables.info().id)) {
@@ -2032,7 +2698,7 @@ class Shelf extends ChangeNotifier
     final sources = <Uint8List>[];
     // More words than these make it slower, and hardly better.
     var words = 0;
-    for (final i in _correctors(items.firstWhere((i) => i.info.id == id))) {
+    for (final i in _correctors(itemById(id)!)) {
       if (words > 3000000) break;
       words += i.words;
       sources.add(await _bytes(i.info.id));
@@ -2098,7 +2764,7 @@ class Shelf extends ChangeNotifier
     bool mishnah,
     MarkModel? selected,
   ) async {
-    final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
+    final info = packById(id)!, entry = marksFor(info)!;
     if (selected != null) {
       if (mishnah ||
           !markModelsFor(info.language).contains(selected) ||
@@ -2200,13 +2866,87 @@ class Shelf extends ChangeNotifier
     return open(id);
   }
 
+  /// Exports word-level alignments (including reader edits, unaligned spans,
+  /// and provenance) between [sourceId] and [targetId] as a portable
+  /// [AlignmentExchangeDocument] (`EVD-02`).
+  Future<AlignmentExchangeDocument> exportAlignmentExchange(
+    String sourceId,
+    String targetId, {
+    bool includeUnaligned = true,
+  }) async {
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Install both editions before exporting alignments.');
+    }
+    final first = await open(sourceId);
+    final second = await open(targetId);
+    // Preserve the stored direction when links reside on the first pack.
+    final (
+      source,
+      target,
+    ) = linkLayerBetween(first, second) == null && linkLayerBetween(second, first) != null
+        ? (second, first)
+        : (first, second);
+    return AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: includeUnaligned,
+    );
+  }
+
+  /// Imports a portable [AlignmentExchangeDocument] JSON payload, merges it
+  /// with local alignments according to [policy], and persists accepted edits
+  /// into the target edition's corrected link layer (`EVD-02`).
+  Future<AlignmentMergeResult> importAlignmentExchange(
+    String jsonText, {
+    AlignmentConflictResolution policy = AlignmentConflictResolution.keepReaderEdits,
+  }) async {
+    final AlignmentExchangeDocument incoming;
+    try {
+      incoming = AlignmentExchangeDocument.decodeJson(jsonText);
+    } on FormatException catch (e) {
+      throw UserError('Invalid alignment exchange file: ${e.message}');
+    }
+    final sourceId = incoming.provenance.sourceEditionId;
+    final targetId = incoming.provenance.targetEditionId;
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Alignment file requires installed editions "$sourceId" and "$targetId".');
+    }
+    final source = await open(sourceId);
+    final target = await open(targetId);
+    final local = AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: true,
+    );
+    final localByAnchor = {for (final u in local.units) u.anchorKey: u};
+    final result = local.merge(incoming, policy: policy);
+
+    // Apply all reader-edited units plus any newly added or policy-accepted incoming units.
+    final toApply = [
+      for (final u in result.document.units)
+        if (u.editedByReader ||
+            !localByAnchor.containsKey(u.anchorKey) ||
+            localByAnchor[u.anchorKey]!.conflictKey != u.conflictKey)
+          u,
+    ];
+    final changes = AlignmentExchangeDocument(
+      schemaVersion: result.document.schemaVersion,
+      provenance: result.document.provenance,
+      units: toApply,
+    ).toLinkChanges(source, target);
+    if (changes.isNotEmpty) {
+      await correctLinks((stored: targetId, source: sourceId, links: changes));
+    }
+    return result;
+  }
+
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
   Future<void> addMeanings(String id) =>
       _adding(id, AidKind.meanings, (cancel) => _addMeanings(id, cancel));
 
   Future<void> _addMeanings(String id, CancellationToken cancel) async {
-    final text = packs.firstWhere((p) => p.id == id);
+    final text = packById(id)!;
     final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry, cancel: cancel);
     await _change(
@@ -2326,6 +3066,55 @@ class Shelf extends ChangeNotifier
     await _saveMarks();
   }
 
+  // A single atomic storage write keeps the ordered layers and their IDs
+  // together on both IndexedDB and disk. Each layer retains its own header.
+  @override
+  Future<List<GraphOverlay>> overlaysOf(String textId) async {
+    final data = await _storage.read('$textId.layers');
+    if (data == null) return const [];
+    final bytes = ByteData.sublistView(data);
+    final layers = <GraphOverlay>[];
+    for (var start = 0; start < data.length;) {
+      final length = bytes.getUint32(start, Endian.little);
+      start += 4;
+      layers.add(GraphOverlay.open(Uint8List.sublistView(data, start, start + length)));
+      start += length;
+    }
+    return layers;
+  }
+
+  Future<void> _writeLayers(String id, List<GraphOverlay> layers) async {
+    if (layers.isEmpty) return _storage.delete('$id.layers');
+    final data = BytesBuilder(copy: false);
+    for (final layer in layers) {
+      final size = ByteData(4)..setUint32(0, layer.bytes.length, Endian.little);
+      data.add(size.buffer.asUint8List());
+      data.add(layer.bytes);
+    }
+    await _storage.write('$id.layers', data.takeBytes());
+  }
+
+  @override
+  Future<void> saveOverlay(String textId, Uint8List bytes) async {
+    final layer = GraphOverlay.open(bytes);
+    checkOverlayAnchor(await open(textId), layer);
+    final layers = await overlaysOf(textId);
+    await _writeLayers(textId, [
+      for (final o in layers)
+        if (o.info.id != layer.info.id) o,
+      layer,
+    ]);
+  }
+
+  @override
+  Future<bool> deleteOverlay(String textId, String overlayId) async {
+    final layers = await overlaysOf(textId);
+    final keep = layers.where((o) => o.info.id != overlayId).toList();
+    if (keep.length == layers.length) return false;
+    await _writeLayers(textId, keep);
+    return true;
+  }
+
   Future<void> remove(String id) async {
     items = [
       for (final i in items)
@@ -2336,6 +3125,8 @@ class Shelf extends ChangeNotifier
     preferredSources.remove(id);
     studyTasks.remove(id);
     views.remove(id);
+    if (quranReading == id) quranReading = null;
+    if (quranParallel == id) quranParallel = null;
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
     for (final partner in parallelHistory.partners(id)) {
       await forgetComparison(id, partner);
@@ -2345,6 +3136,7 @@ class Shelf extends ChangeNotifier
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
+    await _storage.delete('$id.layers');
     final base = LocalScans.base(id);
     if (base != null && !has(base) && !has('$base-reading')) await scans.delete(base);
     await _dropPrepared(id);
@@ -2354,6 +3146,8 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    _disposed = true;
+    _languageRequest++;
     // Disposing a shelf must never open a model store just to close it.
     if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [
@@ -2364,6 +3158,7 @@ class Shelf extends ChangeNotifier
     ]) {
       t.cancel();
     }
+    arabicStudy.dispose();
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();
@@ -2388,6 +3183,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
   /// Reads the [Shelf] without subscribing [context] to rebuilds.
   static Shelf read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Reads the [Shelf] without subscribing if a [ShelfScope] is present.
+  static Shelf? maybeRead(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ShelfScope>()?.notifier;
 }
 
 /// What went wrong, in words for the reader.
@@ -2396,3 +3195,263 @@ String explain(Object error) => switch (error) {
   FormatException(:final message) => trMessage(message),
   _ => trMessage('$error'),
 };
+
+/// Cross-platform [StudyJobStore] backed by [Storage] (local files on desktop/
+/// mobile, IndexedDB on web) so background study checkpoints survive restarts
+/// everywhere (STUDY-02).
+class _StorageStudyJobStore implements StudyJobStore {
+  _StorageStudyJobStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'study_jobs.index.json';
+  static String _jobSlot(String jobId) => 'study_job.$jobId.json';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidStudyJobId(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> ids) async {
+    final sorted = ids.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<StudyJobRecord?> readJob(String jobId) async {
+    if (!isValidStudyJobId(jobId)) {
+      throw FormatException('Invalid study job id "$jobId"');
+    }
+    final raw = await _storage.read(_jobSlot(jobId));
+    if (raw == null) return null;
+    final decoded = jsonDecode(utf8.decode(raw));
+    if (decoded is! Map<Object?, Object?>) return null;
+    return StudyJobRecord.fromJson(decoded.cast<String, Object?>());
+  }
+
+  @override
+  Future<void> writeJob(StudyJobRecord record) async {
+    if (!isValidStudyJobId(record.jobId)) {
+      throw FormatException('Invalid study job id "${record.jobId}"');
+    }
+    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(record.toJson())));
+    await _storage.write(_jobSlot(record.jobId), bytes);
+    final ids = await _readIndex();
+    if (ids.add(record.jobId)) {
+      await _writeIndex(ids);
+    }
+  }
+
+  @override
+  Future<bool> deleteJob(String jobId) async {
+    if (!isValidStudyJobId(jobId)) {
+      throw FormatException('Invalid study job id "$jobId"');
+    }
+    final ids = await _readIndex();
+    final existed = ids.remove(jobId) || await _storage.read(_jobSlot(jobId)) != null;
+    await _storage.delete(_jobSlot(jobId));
+    await _writeIndex(ids);
+    return existed;
+  }
+
+  @override
+  Future<List<StudyJobRecord>> listJobs() async {
+    final ids = await _readIndex();
+    final out = <StudyJobRecord>[];
+    for (final id in ids) {
+      try {
+        final rec = await readJob(id);
+        if (rec != null) out.add(rec);
+      } on FormatException {
+        // Skip corrupt checkpoint entries cleanly.
+      }
+    }
+    out.sort((a, b) => b.updatedAtIso.compareTo(a.updatedAtIso));
+    return out;
+  }
+}
+
+/// Cross-platform [StandoffAlignmentStore] backed by [Storage] (local files on
+/// desktop/mobile, IndexedDB on web) storing compact gzipped `.align.json.gz`
+/// bytes so stand-off alignments survive restarts everywhere (`PAIR-05`).
+class _StorageStandoffAlignmentStore implements StandoffAlignmentStore {
+  _StorageStandoffAlignmentStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'standoff_align.index.json';
+  static String _pairSlot(String pairKey) => 'standoff_align.$pairKey.gz';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidStandoffPairKey(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> keys) async {
+    final sorted = keys.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<AlignmentExchangeDocument?> readAlignment(String editionA, String editionB) async {
+    final key = standoffPairKey(editionA, editionB);
+    final raw = await _storage.read(_pairSlot(key));
+    if (raw == null) return null;
+    return decodeStandoffAlignmentBytes(raw);
+  }
+
+  @override
+  Future<void> writeAlignment(AlignmentExchangeDocument doc) async {
+    final key = standoffPairKey(doc.provenance.sourceEditionId, doc.provenance.targetEditionId);
+    final bytes = encodeStandoffAlignmentGzip(doc);
+    await _storage.write(_pairSlot(key), bytes);
+    final keys = await _readIndex();
+    if (keys.add(key)) {
+      await _writeIndex(keys);
+    }
+  }
+
+  @override
+  Future<bool> deleteAlignment(String editionA, String editionB) async {
+    final key = standoffPairKey(editionA, editionB);
+    final keys = await _readIndex();
+    final existed = keys.remove(key) || await _storage.read(_pairSlot(key)) != null;
+    await _storage.delete(_pairSlot(key));
+    await _writeIndex(keys);
+    return existed;
+  }
+
+  @override
+  Future<List<AlignmentExchangeDocument>> listAlignments({String? editionId}) async {
+    final filter = editionId?.trim() ?? '';
+    final keys = (await _readIndex()).toList()..sort();
+    final out = <AlignmentExchangeDocument>[];
+    for (final key in keys) {
+      final raw = await _storage.read(_pairSlot(key));
+      if (raw == null) continue;
+      try {
+        final doc = decodeStandoffAlignmentBytes(raw);
+        if (filter.isEmpty ||
+            doc.provenance.sourceEditionId == filter ||
+            doc.provenance.targetEditionId == filter) {
+          out.add(doc);
+        }
+      } on FormatException {
+        // Skip corrupt alignment entries cleanly.
+      }
+    }
+    return out;
+  }
+}
+
+/// Cross-platform [CommentaryMapStore] backed by [Storage] (local files on
+/// desktop/mobile, IndexedDB on web) storing compact gzipped
+/// `.commentary-map.json.gz` payloads for any base text & commentary tradition.
+class _StorageCommentaryMapStore implements CommentaryMapStore {
+  _StorageCommentaryMapStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'commentary_map.index.json';
+  static String _mapSlot(String id) => 'commentary_map.$id.gz';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidCommentaryMapId(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> ids) async {
+    final sorted = ids.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<CommentaryMapDocument?> readMap(String id) async {
+    if (!isValidCommentaryMapId(id)) return null;
+    final raw = await _storage.read(_mapSlot(id));
+    if (raw == null) return null;
+    return decodeCommentaryMapBytes(raw, fallbackId: id);
+  }
+
+  @override
+  Future<void> writeMap(CommentaryMapDocument doc) async {
+    if (!isValidCommentaryMapId(doc.id)) {
+      throw FormatException('Unsafe commentary map id "${doc.id}"');
+    }
+    await _storage.write(_mapSlot(doc.id), encodeCommentaryMapGzip(doc));
+    final ids = await _readIndex();
+    if (ids.add(doc.id)) {
+      await _writeIndex(ids);
+    }
+  }
+
+  @override
+  Future<bool> deleteMap(String id) async {
+    if (!isValidCommentaryMapId(id)) return false;
+    final ids = await _readIndex();
+    final existed = ids.remove(id) || await _storage.read(_mapSlot(id)) != null;
+    await _storage.delete(_mapSlot(id));
+    await _writeIndex(ids);
+    return existed;
+  }
+
+  @override
+  Future<List<CommentaryMapDocument>> listMaps({
+    String? packId,
+    String? workId,
+    Iterable<String> packIds = const [],
+  }) async {
+    final hasFilter =
+        (packId != null && packId.trim().isNotEmpty) ||
+        (workId != null && workId.trim().isNotEmpty) ||
+        packIds.any((p) => p.trim().isNotEmpty);
+    final ids = (await _readIndex()).toList()..sort();
+    final out = <CommentaryMapDocument>[];
+    for (final id in ids) {
+      final raw = await _storage.read(_mapSlot(id));
+      if (raw == null) continue;
+      try {
+        final doc = decodeCommentaryMapBytes(raw, fallbackId: id);
+        if (!hasFilter || doc.matchesWork(packId: packId, workId: workId, packIds: packIds)) {
+          out.add(doc);
+        }
+      } on FormatException {
+        // Skip corrupt map entries cleanly.
+      }
+    }
+    return out;
+  }
+}

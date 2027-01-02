@@ -1,0 +1,86 @@
+name: Verify expanded dataset parser coverage
+on:
+  push:
+    branches: [codex/source-native-etext-index-20270101]
+    paths:
+      - 'tool/build_dataset_index.py'
+      - 'tool/verify_source_native_tei.dart'
+      - '.github/workflows/verify-expanded-dataset.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: |
+          dart format packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
+          git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
+          dart test packages/folio_import/test/collections_test.dart --name 'dataset tickets|web dataset tickets'
+          dart test packages/folio_import/test/work_corpus_test.dart --name 'Islamicate authorities'
+      - run: |
+          python3 -m unittest discover -s tool -p test_build_dataset_index.py
+          python3 -m unittest discover -s tool -p test_close_etext_gaps.py
+      - run: |
+          python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
+          cat index-check/dataset-index/summary.json
+          python3 - <<'PY'
+          import json
+          s=json.load(open('index-check/dataset-index/summary.json'))
+          print('EEBO FORMAT RECOVERY',s['correctedFormatReaders'],'/',s['correctedFormatVariants'])
+          PY
+          python3 - <<'PY'
+          import json, collections
+          rows=[json.loads(line) for line in open('index-check/dataset-index/reader-gaps.jsonl')]
+          print('GAPS BY FORMAT / REASON',dict(collections.Counter((r['format'],r['status']) for r in rows)))
+          for r in rows:
+              if r['author'] in {'al-farabi','averroes','ikhwan-al-safa'}:
+                  print('PRIORITY GAP',r['status'],r['path'])
+          print('HELD GROUPS',collections.Counter((r['status'],r['licence']) for r in rows).most_common(40))
+          print('ACTIVE TEXT GAP EXAMPLES')
+          seen=set()
+          for r in rows:
+              k=(r['status'],r['format'],r['licence'])
+              if k not in seen:
+                  print(k,r['path'],r['bytes'])
+                  seen.add(k)
+          PY
+          ls -lh index-check/assets/reader-index.tsv.gz
+          python3 - <<'PY'
+          import gzip,collections
+          with gzip.open('index-check/assets/reader-index.tsv.gz','rt') as f:
+              next(f)
+              rows=[line.rstrip('\n').split('\t') for line in f if line.startswith('dataset-etext\t')]
+          print('GENERIC PARSERS',collections.Counter(row[-1] for row in rows))
+          import json
+          from pathlib import Path
+          reviewed=[r for name in ('arabico_latin_round3.json','arabico_latin_round4_openiti.json') for r in json.loads((Path('tool')/name).read_text()) if r.get('provider')=='openiti']
+          expected={f"authors/{r['author']}/works/{r['work']}/openiti-{r['item'].lower().replace('_','-')}/ar-openiti-markdown.txt" for r in reviewed}
+          actual={row[7].split('|',1)[0] for row in rows if row[-1]=='openiti'}
+          missing=expected-actual
+          if missing: raise RuntimeError(f'Missing {len(missing)} exact reviewed OpenITI readers: {sorted(missing)}')
+          print('EXACT REVIEWED OPENITI COVERAGE',len(expected),'/',len(expected))
+          PY
+      - name: Measure warm search and replay real pinned examples
+        run: |
+          dart format tool/benchmark_dataset_search.dart
+          dart run tool/benchmark_dataset_search.dart index-check/assets/reader-index.tsv.gz
+      - name: Replay every admitted source-native TEI and historical provider OCR
+        run: |
+          dart format tool/verify_source_native_tei.dart
+          dart run tool/verify_source_native_tei.dart index-check/assets/reader-index.tsv.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-dataset-index
+          path: index-check
+

@@ -1,0 +1,1097 @@
+{
+  "revision": "80d8149533eed21cb5df6b82c841f7e6463dfb17",
+  "review": {
+    "scope": "Tier B only. Exact original files, full source and variant records, work record and credited author name. These are hash and structure checks, not a critical collation.",
+    "lasciva-roma": "Verified all TEI header titles, nonempty bodies and named authors against the source. 73 OBI book openings checked. tlg0527.tlg035 opens with Osculetur me osculo oris sui, Song of Songs, despite the header. Preserve uncertain [Cicero] attribution.",
+    "lascivaLicence": "https://github.com/lascivaroma/additional-texts/blob/f1717ff5a6f2cb093363dcfade3c3b74965cdb02/LICENSE.md",
+    "gams-hpe": "Replayed tool/hammer_correspondence.py audit_one and records on 57 original TEI files. Checked per-letter licence targets, senders, dates, source metadata, credit, bodies and languages.",
+    "openiti": "Verified all original text headers, digests and sizes. Exact path and Git object IDs agree between the two reader mirror revisions and this snapshot. Each ID names an existing non-store catalogue entry.",
+    "openitiLicence": "https://openiti.org/documentation/"
+  },
+  "editions": {
+    "lasciva-roma/data/stoa0022/stoa036/stoa0022.stoa036.corpuscorporum-lat1.xml": {
+      "fingerprint": "463b6e2453853ab1d7b254ab9e95291fd2474a91990b24a9e7cff0db40263ea4",
+      "author": "Ambrosius Mediolanensis 340-397"
+    },
+    "lasciva-roma/data/stoa0022/stoa054/stoa0022.stoa054.corpuscorporum-lat1.xml": {
+      "fingerprint": "c5b95f5c1112b608a2a5321a8c96b9d90087a1f793a6116d20d6963bac18af55",
+      "author": "Ambrosius Mediolanensis 340-397"
+    },
+    "lasciva-roma/data/anthoLat/anthoLat/anthoLat.anthoLat.musisquedeoque-lat1.xml": {
+      "fingerprint": "e72fe3c1808f81f1e774643e7535b34e6bfdc15e35124e146da63e4056fec8c1"
+    },
+    "lasciva-roma/data/dlt000006/001/dlt000006.001.csl-lat1.xml": {
+      "fingerprint": "5605e96a0135e24dd496f493d06170295729ef91e48f785fb26c18c3315b38a0"
+    },
+    "lasciva-roma/data/lasc0001/lasc001/lasc0001.lasc001.musisquedeoque-lat1.xml": {
+      "fingerprint": "beb8e1200d7855ff0f85fe42e44c3014966199a3d805fa358a4477848808e24c"
+    },
+    "lasciva-roma/data/phi0692/phi002/phi0692.phi002.remacle-lat1.xml": {
+      "fingerprint": "afba970da5f201e82884105b4a099e0f609a8381d2fd54b303405a7202ea3236"
+    },
+    "lasciva-roma/data/phi0911/phi001/phi0911.phi001.thayer-lat1.xml": {
+      "fingerprint": "7cc2cf5bedb9fe2d9be6852b2244bd53cb3e8326dac4b33c95d482b70d582f33"
+    },
+    "lasciva-roma/data/stoa0297/stoa001/stoa0297.stoa001.thayer-lat1.xml": {
+      "fingerprint": "e4c84dd321651b7684b72ab6f0d8480c37e610890de780f48fe29b4724c95e0a"
+    },
+    "lasciva-roma/data/tlg0031/tlg001/tlg0031.tlg001.obi-lat1.xml": {
+      "fingerprint": "0081a4f74e5113e42aa2af34ab5a2f00ee2ff81748b244802981d2da2912a9e8",
+      "book": "MAT"
+    },
+    "lasciva-roma/data/tlg0031/tlg002/tlg0031.tlg002.obi-lat1.xml": {
+      "fingerprint": "1ade6c1d8ac5617af1bb0aba6df360e11278cc1098389b01e7bb5c950470bdec",
+      "book": "MRK"
+    },
+    "lasciva-roma/data/tlg0031/tlg003/tlg0031.tlg003.obi-lat1.xml": {
+      "fingerprint": "755158f7ac46eedb8013e88b6b69ccab1831cc603d51ca1ac45e721768599495",
+      "book": "LUK"
+    },
+    "lasciva-roma/data/tlg0031/tlg004/tlg0031.tlg004.obi-lat1.xml": {
+      "fingerprint": "3c5efd23c48ea0869c25e535f7deaa7f4ee013c8f623c18b5055df5f7b3e0029",
+      "book": "JHN"
+    },
+    "lasciva-roma/data/tlg0031/tlg005/tlg0031.tlg005.obi-lat1.xml": {
+      "fingerprint": "56086c9f1bb21c8c9e797d2604a0a3f2a33556b92a563ab2542852e2757f555c",
+      "book": "ACT"
+    },
+    "lasciva-roma/data/tlg0031/tlg006/tlg0031.tlg006.obi-lat1.xml": {
+      "fingerprint": "1f834bfcbc26805e4c3363ae75cef2786b9284de683181b692c669ba0ff6f25e",
+      "book": "ROM"
+    },
+    "lasciva-roma/data/tlg0031/tlg007/tlg0031.tlg007.obi-lat1.xml": {
+      "fingerprint": "f033b8bb08e3bbe0f5f19a282826df86efdea2e0b658e8724ba3534366b55b78",
+      "book": "1CO"
+    },
+    "lasciva-roma/data/tlg0031/tlg008/tlg0031.tlg008.obi-lat1.xml": {
+      "fingerprint": "6aafd8d6ccdd79c8c37a564d591bd6e8d6a20db6ca034fe2e3ec0ccc780d10b9",
+      "book": "2CO"
+    },
+    "lasciva-roma/data/tlg0031/tlg009/tlg0031.tlg009.obi-lat1.xml": {
+      "fingerprint": "31c1c12dcad7c58f60eba86fe0799e306a23540d1015fdceaba3882d77e9379e",
+      "book": "GAL"
+    },
+    "lasciva-roma/data/tlg0031/tlg010/tlg0031.tlg010.obi-lat1.xml": {
+      "fingerprint": "7d1408d394ce9001505704826757d21b5596770029fadf1aaebb6213a0438cea",
+      "book": "EPH"
+    },
+    "lasciva-roma/data/tlg0031/tlg011/tlg0031.tlg011.obi-lat1.xml": {
+      "fingerprint": "60767b1cb39e17f2042cf3641c7b24e0a774e2687ed3092c700add9e1fd2b867",
+      "book": "PHP"
+    },
+    "lasciva-roma/data/tlg0031/tlg012/tlg0031.tlg012.obi-lat1.xml": {
+      "fingerprint": "15b8b6a3400dc9dba6dd9da324204019cd8db864db601651bbbddafdd95bafd2",
+      "book": "COL"
+    },
+    "lasciva-roma/data/tlg0031/tlg013/tlg0031.tlg013.obi-lat1.xml": {
+      "fingerprint": "6bcedab5b1663f40d7b86c9cc1a3336985bbed846f67aeb43b0ae4574f85c7ce",
+      "book": "1TH"
+    },
+    "lasciva-roma/data/tlg0031/tlg014/tlg0031.tlg014.obi-lat1.xml": {
+      "fingerprint": "5ffbd1ba8db5ef651be758e48919e1027777b025b66058e568ec4d68d6364218",
+      "book": "2TH"
+    },
+    "lasciva-roma/data/tlg0031/tlg015/tlg0031.tlg015.obi-lat1.xml": {
+      "fingerprint": "eccf1d983b22c3292b3ac0d82368c7f042c142ca6b7d79a63a6f6492e58ff80c",
+      "book": "1TI"
+    },
+    "lasciva-roma/data/tlg0031/tlg016/tlg0031.tlg016.obi-lat1.xml": {
+      "fingerprint": "02e4100d5f1737bfd291649dd553c411460e4d2fefbab4c31d3a12e90861029e",
+      "book": "2TI"
+    },
+    "lasciva-roma/data/tlg0031/tlg017/tlg0031.tlg017.obi-lat1.xml": {
+      "fingerprint": "7ddaccc2c446cf602d9cdcbf94f1eddc5f2232a4fb95b9bee3a97fa1e997fe49",
+      "book": "TIT"
+    },
+    "lasciva-roma/data/tlg0031/tlg018/tlg0031.tlg018.obi-lat1.xml": {
+      "fingerprint": "fe4ec146f834a3577fa7ce345fed780dde7b421c2cfb3b07e5e6320e1977789f",
+      "book": "PHM"
+    },
+    "lasciva-roma/data/tlg0031/tlg019/tlg0031.tlg019.obi-lat1.xml": {
+      "fingerprint": "3a12c621ec9361fc2ec427724694801859f64c976ca5e001b4ac34c00f965c2a",
+      "book": "HEB"
+    },
+    "lasciva-roma/data/tlg0031/tlg020/tlg0031.tlg020.obi-lat1.xml": {
+      "fingerprint": "752ff5a9986e5600eec8bed07d3788de3f403d3693690eb2ad0699378a7af2bc",
+      "book": "JAS"
+    },
+    "lasciva-roma/data/tlg0031/tlg021/tlg0031.tlg021.obi-lat1.xml": {
+      "fingerprint": "fe46084ab4fe3fbb16436e6a08eb82952bac9f9370720b6d707a64172095c178",
+      "book": "1PE"
+    },
+    "lasciva-roma/data/tlg0031/tlg022/tlg0031.tlg022.obi-lat1.xml": {
+      "fingerprint": "f9c0e20ad5f955b77ee30a67f9dd79d6d683c44eebb8d9357844265bee738341",
+      "book": "2PE"
+    },
+    "lasciva-roma/data/tlg0031/tlg023/tlg0031.tlg023.obi-lat1.xml": {
+      "fingerprint": "f183df15c264dbb73b0f0cb7d82a161aec3ee310fe04fde6a6dccff293ef3c92",
+      "book": "1JN"
+    },
+    "lasciva-roma/data/tlg0031/tlg024/tlg0031.tlg024.obi-lat1.xml": {
+      "fingerprint": "9b68a850d6fe2caaaee8b6c0dc8bbf47fd22dbecc8e097060cec1c4a54022980",
+      "book": "2JN"
+    },
+    "lasciva-roma/data/tlg0031/tlg025/tlg0031.tlg025.obi-lat1.xml": {
+      "fingerprint": "36c7f1ec5d5c4eb201e4e876a5db4c531087faae785d01f7a47be021ce74e183",
+      "book": "3JN"
+    },
+    "lasciva-roma/data/tlg0031/tlg026/tlg0031.tlg026.obi-lat1.xml": {
+      "fingerprint": "d4647a478ccc463405f42af4248d960370b0268b08bde9c8dce1ded7f402add1",
+      "book": "JUD"
+    },
+    "lasciva-roma/data/tlg0031/tlg027/tlg0031.tlg027.obi-lat1.xml": {
+      "fingerprint": "8eebcaaa09a09d63b7b08dd0509485f90a19c7eb021c633774826a1c3f55d1a2",
+      "book": "REV"
+    },
+    "lasciva-roma/data/tlg0527/tlg001/tlg0527.tlg001.obi-lat1.xml": {
+      "fingerprint": "ed8a5b7b6b18e68f866c62b2f8436eaa124a70599ac50b09eb817ebf7bf72830",
+      "book": "GEN"
+    },
+    "lasciva-roma/data/tlg0527/tlg002/tlg0527.tlg002.obi-lat1.xml": {
+      "fingerprint": "770dd59d5297aefa1547a9145e14da933c0846712a7504f33d8b811d0c547ac3",
+      "book": "EXO"
+    },
+    "lasciva-roma/data/tlg0527/tlg003/tlg0527.tlg003.obi-lat1.xml": {
+      "fingerprint": "c1b91f51cdfde6a684f9af069f7dbdff8ecb26926b39a6c854183dbf532308b3",
+      "book": "LEV"
+    },
+    "lasciva-roma/data/tlg0527/tlg004/tlg0527.tlg004.obi-lat1.xml": {
+      "fingerprint": "7628f94a497db307dd4a9504802d8de0ca55f3bd6ab1af1268f3696e25c99a2b",
+      "book": "NUM"
+    },
+    "lasciva-roma/data/tlg0527/tlg005/tlg0527.tlg005.obi-lat1.xml": {
+      "fingerprint": "b34102232de8d1b9873970aeae6f65718afe3274288f22c223808ae58948adef",
+      "book": "DEU"
+    },
+    "lasciva-roma/data/tlg0527/tlg006/tlg0527.tlg006.obi-lat1.xml": {
+      "fingerprint": "99a205892ae42dea5cea91e7058699eba895d8300d2ac51ef52e7938b6496724",
+      "book": "JOS"
+    },
+    "lasciva-roma/data/tlg0527/tlg008/tlg0527.tlg008.obi-lat1.xml": {
+      "fingerprint": "4ee92a3ea1f4e44fb58afb08d05178cd5847d9c96626301639c702b0f13fb44d",
+      "book": "JDG"
+    },
+    "lasciva-roma/data/tlg0527/tlg010/tlg0527.tlg010.obi-lat1.xml": {
+      "fingerprint": "09102f77a8b38600adec92e17da3e0dfa49fd0eaec41eac46f15ce5056a5dcbf",
+      "book": "RUT"
+    },
+    "lasciva-roma/data/tlg0527/tlg011/tlg0527.tlg011.obi-lat1.xml": {
+      "fingerprint": "22c94bc6f0a089072d0e6799d869a3cf9e5ef6c273c809f967a7d4d3b9bc0641",
+      "book": "1SA"
+    },
+    "lasciva-roma/data/tlg0527/tlg012/tlg0527.tlg012.obi-lat1.xml": {
+      "fingerprint": "f626de9a2a1f090565fb51a7d4fda4c4526d041ad1420f92d1119f9b40bdb419",
+      "book": "2SA"
+    },
+    "lasciva-roma/data/tlg0527/tlg013/tlg0527.tlg013.obi-lat1.xml": {
+      "fingerprint": "3a062f69d8e9a44361b428ec164e6d5a23c2d253b0ffc04a2c2f19432320d8b6",
+      "book": "1KI"
+    },
+    "lasciva-roma/data/tlg0527/tlg014/tlg0527.tlg014.obi-lat1.xml": {
+      "fingerprint": "a39c668824c8f08a61d79d429b407308b222893ab97e2590013db79cd82621aa",
+      "book": "2KI"
+    },
+    "lasciva-roma/data/tlg0527/tlg015/tlg0527.tlg015.obi-lat1.xml": {
+      "fingerprint": "392eb750902f71a14f5bc54ad069a049b4217c61defe9e46d543cce63b2c86c3",
+      "book": "1CH"
+    },
+    "lasciva-roma/data/tlg0527/tlg016/tlg0527.tlg016.obi-lat1.xml": {
+      "fingerprint": "f639dcc88b88de1c3bd0dab09a348a5c806081cbfa7ffadeceb27046c1ef152b",
+      "book": "2CH"
+    },
+    "lasciva-roma/data/tlg0527/tlg017/tlg0527.tlg017.obi-lat1.xml": {
+      "fingerprint": "cd3f3abcc1b697b6eda1c2d4c21d52448d62b5ab3e4d6a8b1f0bc329e8cd57a3",
+      "book": "1ES"
+    },
+    "lasciva-roma/data/tlg0527/tlg018/tlg0527.tlg018.obi-lat1.xml": {
+      "fingerprint": "f15f0aac5cd7faa4ff681d1199da5a31e1efb1c640f2f0c7de7277bbf56c6160",
+      "book": "NEH"
+    },
+    "lasciva-roma/data/tlg0527/tlg019/tlg0527.tlg019.obi-lat1.xml": {
+      "fingerprint": "9a4309978703e1f140a2fc0b4478fba3a5dfd7195063236c646082211d8df412",
+      "book": "EST"
+    },
+    "lasciva-roma/data/tlg0527/tlg020/tlg0527.tlg020.obi-lat1.xml": {
+      "fingerprint": "3b53903aad5c3ddd58792ef0b4275945fd0638b631537b5265b52ce82e1b3bae",
+      "book": "JDT"
+    },
+    "lasciva-roma/data/tlg0527/tlg021/tlg0527.tlg021.obi-lat1.xml": {
+      "fingerprint": "55ba5826270a812fa6583f4f43ea28e23111370b1d5661bd5302142d6fe07b1e",
+      "book": "TOB"
+    },
+    "lasciva-roma/data/tlg0527/tlg023/tlg0527.tlg023.obi-lat1.xml": {
+      "fingerprint": "d074a5d4069c8150d2add5d3ff31e00ff0df153ffaef2c35f721a93e3d6d4845",
+      "book": "1MA"
+    },
+    "lasciva-roma/data/tlg0527/tlg024/tlg0527.tlg024.obi-lat1.xml": {
+      "fingerprint": "761fd823f623a11e1ead780eb443f225d76858682ec4282e09a6265f8f9bda34",
+      "book": "2MA"
+    },
+    "lasciva-roma/data/tlg0527/tlg027/tlg0527.tlg027.obi-lat1.xml": {
+      "fingerprint": "89ae820bfb7217b32e6fa291c094d8a5c25e2a045e589e9cfa5a3ddeba65abe7",
+      "book": "PSA"
+    },
+    "lasciva-roma/data/tlg0527/tlg028/tlg0527.tlg028.obi-lat1.xml": {
+      "fingerprint": "7a4901b5f697785bf31d9401d2664320933257856d25edaf0485ef129cd12293",
+      "book": "MAN"
+    },
+    "lasciva-roma/data/tlg0527/tlg029/tlg0527.tlg029.obi-lat1.xml": {
+      "fingerprint": "50e358a143c643f72e6e3d2a31c97068af569403248800357e7102b00ba80df8",
+      "book": "PRO"
+    },
+    "lasciva-roma/data/tlg0527/tlg030/tlg0527.tlg030.obi-lat1.xml": {
+      "fingerprint": "125aba307da1855a690c7ff54e04145594f96ab52211ff7d87df6ec73e5a1562",
+      "book": "ECC"
+    },
+    "lasciva-roma/data/tlg0527/tlg032/tlg0527.tlg032.obi-lat1.xml": {
+      "fingerprint": "3baaf95556d2511e86952d3bfdf096d5b58c03e0d3dd2de6e320bbb2a9bebae8",
+      "book": "JOB"
+    },
+    "lasciva-roma/data/tlg0527/tlg033/tlg0527.tlg033.obi-lat1.xml": {
+      "fingerprint": "c32fc2d30e9f93b3c66e06dc7a0abe5459eeb48d0d2dcc1af4d0f398a1a2e798",
+      "book": "WIS"
+    },
+    "lasciva-roma/data/tlg0527/tlg034/tlg0527.tlg034.obi-lat1.xml": {
+      "fingerprint": "90c70eaf1ab9b7c6bfeef770a9136f507398673c251399df19884d47d67d6a30",
+      "book": "SIR"
+    },
+    "lasciva-roma/data/tlg0527/tlg035/tlg0527.tlg035.obi-lat1.xml": {
+      "fingerprint": "893cb67dc477291d0fb5f7988b5ff29bcb92d74e67e9bd1f65f4eeb4d31e3f2a",
+      "book": "SNG",
+      "title": "Vulgate: Song of Songs"
+    },
+    "lasciva-roma/data/tlg0527/tlg036/tlg0527.tlg036.obi-lat1.xml": {
+      "fingerprint": "b9614e6f423ad0176344ff9edc2d49bdf6b5e3696a4d0b48179d98988bf6923e",
+      "book": "HOS"
+    },
+    "lasciva-roma/data/tlg0527/tlg037/tlg0527.tlg037.obi-lat1.xml": {
+      "fingerprint": "41445d212820c367af0458171106cacc9906ce82491a750c0785d02be3cbb26a",
+      "book": "AMO"
+    },
+    "lasciva-roma/data/tlg0527/tlg038/tlg0527.tlg038.obi-lat1.xml": {
+      "fingerprint": "4f771a3c958920878d389110f81dd6abf25315669e7b978ae556cd6b49fe3d4b",
+      "book": "MIC"
+    },
+    "lasciva-roma/data/tlg0527/tlg039/tlg0527.tlg039.obi-lat1.xml": {
+      "fingerprint": "79b9b3cdb8d17d8091f6dd000af8379a695cc178e2dcd81e5ac7f54099c8183e",
+      "book": "JOL"
+    },
+    "lasciva-roma/data/tlg0527/tlg040/tlg0527.tlg040.obi-lat1.xml": {
+      "fingerprint": "bdb63453fbf94bd82c8d3e792716e753528691925dea29c34862fff90dd26462",
+      "book": "OBA"
+    },
+    "lasciva-roma/data/tlg0527/tlg041/tlg0527.tlg041.obi-lat1.xml": {
+      "fingerprint": "c9bb6f5d15eac2fedccde5994d7280c33ff26ada0534b427d16873fb697e69b2",
+      "book": "JON"
+    },
+    "lasciva-roma/data/tlg0527/tlg042/tlg0527.tlg042.obi-lat1.xml": {
+      "fingerprint": "ee4afe703a56cf91b56b70c2df3b588ffa18dbe20356c10aa61ed6e1f0b0bfb3",
+      "book": "NAM"
+    },
+    "lasciva-roma/data/tlg0527/tlg043/tlg0527.tlg043.obi-lat1.xml": {
+      "fingerprint": "e2583d222cef9f0377e4ca6ab6f5dc248ed4d9ca1b04349c50db79fb792c1c8b",
+      "book": "HAB"
+    },
+    "lasciva-roma/data/tlg0527/tlg044/tlg0527.tlg044.obi-lat1.xml": {
+      "fingerprint": "a0934e448a195a81bf83de53d079455d94d9425bf6f0feea31660d9e03478fad",
+      "book": "ZEP"
+    },
+    "lasciva-roma/data/tlg0527/tlg045/tlg0527.tlg045.obi-lat1.xml": {
+      "fingerprint": "19c14ceb57e39c634341935331ca6dc25c377ef3d83ad7724d247dd88d7df409",
+      "book": "HAG"
+    },
+    "lasciva-roma/data/tlg0527/tlg046/tlg0527.tlg046.obi-lat1.xml": {
+      "fingerprint": "37ecbd3be379099adfb10c88f55d375c7836ed3ad72a8b688621d07368ecef79",
+      "book": "ZEC"
+    },
+    "lasciva-roma/data/tlg0527/tlg047/tlg0527.tlg047.obi-lat1.xml": {
+      "fingerprint": "069ad5023cbd4f6befc5f29924b16648b5ec95e3044da11a78868d84fca91317",
+      "book": "MAL"
+    },
+    "lasciva-roma/data/tlg0527/tlg048/tlg0527.tlg048.obi-lat1.xml": {
+      "fingerprint": "15395e340a0aaeb7f6e26fe4a878417df8901ba0096590c0da31e24f782837ad",
+      "book": "ISA"
+    },
+    "lasciva-roma/data/tlg0527/tlg049/tlg0527.tlg049.obi-lat1.xml": {
+      "fingerprint": "6e3e831edf098c6f8855f1177d45b8a912fef0dd7e2a44b6561952cd49a71ae8",
+      "book": "JER"
+    },
+    "lasciva-roma/data/tlg0527/tlg051/tlg0527.tlg051.obi-lat1.xml": {
+      "fingerprint": "59649e842929ecb1843b69365c55e6cccb8d3d0763c334d2fd0159a35c4316d0",
+      "book": "LAM"
+    },
+    "lasciva-roma/data/tlg0527/tlg053/tlg0527.tlg053.obi-lat1.xml": {
+      "fingerprint": "0b055fe7e2902df63c43341684f6b3d7b14a8a6a629f957eca443bb74d46ff70",
+      "book": "EZK"
+    },
+    "lasciva-roma/data/tlg0527/tlg056/tlg0527.tlg056.obi-lat1.xml": {
+      "fingerprint": "b1edc7cf9c808963a09bdf7671cf30b886a1f1567a962612e353a8d35576a600",
+      "book": "DAN"
+    },
+    "lasciva-roma/data/phi0631/phi007/phi0631.phi007.thayer-lat1.xml": {
+      "fingerprint": "07df2d3dfa3301c8d8809d5c696176c38f4e1ca9a60bbc84654b327a711e6fd1"
+    },
+    "lasciva-roma/data/phi0631/phi008/phi0631.phi008.thayer-lat1.xml": {
+      "fingerprint": "5a732a779d6511a843db976aac9c84554f37f0f315d30414466a51003d2d5c67"
+    },
+    "lasciva-roma/data/phi0830/phi001/phi0830.phi001.thayer-lat1.xml": {
+      "fingerprint": "e32e47a43f1d7ced5f2d1d8ea02d21112161d9e910f8326cf8c76daade764a9f"
+    },
+    "lasciva-roma/data/phi0022/phi001/phi0022.phi001.thayer-lat1.xml": {
+      "fingerprint": "89e9ec1b605fc7ed504ac753f987715564e2a293a92519337a58153494ba763e"
+    },
+    "lasciva-roma/data/phi0474/phi073/phi0474.phi073.corpcorp-lat1.xml": {
+      "fingerprint": "0a7557c8295c08d9999281c871b89f2390500c49548fbc3c24f8dc14ccd6cdbd",
+      "author": "[Cicero]"
+    },
+    "lasciva-roma/data/stoa0089/stoa001a/stoa0089.stoa001a.mgh-lat1.xml": {
+      "fingerprint": "8ea97dbf1522712a636c5def862a6454d37235373f4f12af23d164497f90911e",
+      "author": "Claudianus, Claudius c.370-c.404",
+      "extraCredit": "MGH and Bavarian State Library annotations · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/"
+    },
+    "lasciva-roma/data/phi1351/phi005/phi1351.phi005.lascivaroma-lat1.xml": {
+      "fingerprint": "2172d5b3c52e1dc25e247290a1dd2270c5afc29b41a87b5de2bced123c06214b"
+    },
+    "lasciva-roma/data/stoa0123a/stoa002/stoa0123a.stoa002.thayer-lat1.xml": {
+      "fingerprint": "72f8225aaf1846b526dce827b1d3733ae432648e081b8af8cc22b72e440c19f0"
+    },
+    "lasciva-roma/data/phi1251/phi001/phi1251.phi001.corpuscorporum-lat1.xml": {
+      "fingerprint": "1b47b322957deb5376517bc430ece759ea0e0e8dbbc1b570b87ad97c4654b8de",
+      "author": "Gaius fl.160"
+    },
+    "lasciva-roma/data/phi0887/phi001/phi0887.phi001.thayer-lat1.xml": {
+      "fingerprint": "ba11e5508d09368e558b87fed1e895fdf69a244b3c66966aec92c44a22104169"
+    },
+    "lasciva-roma/data/stoa0162/stoa007/stoa0162.stoa007.corpuscorporum-lat1.xml": {
+      "fingerprint": "fd4b440b907342058cae15b8e6ff19ee822d94684bbbaeb6843a9f4978518df8",
+      "author": "Hieronymus Stridonensis 340-420"
+    },
+    "lasciva-roma/data/stoa0162/stoa023/stoa0162.stoa023.corpuscorporum-lat1.xml": {
+      "fingerprint": "fa221c0ee99e961ade8ee350542e245fcc13e4b35f24aed47367e8910bad94ca",
+      "author": "Hieronymus Stridonensis 340-420"
+    },
+    "lasciva-roma/data/stoa0162/stoa038/stoa0162.stoa038.corpuscorporum-lat1.xml": {
+      "fingerprint": "476074b39641cd2acc5b3694b1f74afef69493305f23c6954d042e8e90c5248e",
+      "author": "Hieronymus Stridonensis 340-420"
+    },
+    "lasciva-roma/data/stoa0162/stoa062/stoa0162.stoa062.corpuscorporum-lat1.xml": {
+      "fingerprint": "efca1f7736c379f332ce59c0797acb8a17eabbc772c546ee337daa9c71f0aeab",
+      "author": "Hieronymus Stridonensis 340-420"
+    },
+    "lasciva-roma/data/stoa0149b/stoa023/stoa0149b.stoa023.corpuscorporum-lat1.xml": {
+      "fingerprint": "e2a458cec899671921f4cdeb124373f9fba1531d152e890febfe6f3503ad2d71",
+      "author": "Hilarius Pictaviensis 315-367"
+    },
+    "lasciva-roma/data/phi1263/phi001/phi1263.phi001.corpuscorporum-lat1.xml": {
+      "fingerprint": "d28a4685ab9df55b284af8b777e4ce0ef03c1a0d3ddbab42ef0dcdd0528ed81a"
+    },
+    "lasciva-roma/data/stoa0159/stoa004/stoa0159.stoa004.thayer-lat1.xml": {
+      "fingerprint": "7e3d119126938cb27c47767e15609b37de51673a51b7b563a74708f6c1c4f646"
+    },
+    "lasciva-roma/data/stoa0168/stoa001c/stoa0168.stoa001c.droitromain-lat1.xml": {
+      "fingerprint": "dd45ccc88905eafaddcc87201e52cddf9ed76d7ccdf23bb45a4f70d8a545e551"
+    },
+    "lasciva-roma/data/stoa0168/stoa001b/stoa0168.stoa001b.corpuscorporum-lat1.xml": {
+      "fingerprint": "ceae9cbb96389d7c98f9511341cb3c96eaf6ed399295805ba7edf988973399c7",
+      "author": "Iustinianus c.482-565"
+    },
+    "lasciva-roma/data/stoa0186/stoa001/stoa0186.stoa001.thayer-lat1.xml": {
+      "fingerprint": "574aeb7447ea5c93f94564bd44d21a59092fce185cb64f9a1a3cc77fc51ab42d"
+    },
+    "lasciva-roma/data/stoa0196/stoa001/stoa0196.stoa001.latinlibrary-lat1.xml": {
+      "fingerprint": "9dbecf2fe915d53233ac2833f19a2ec5940c777c96854f6b975c529bd4fbe2b4"
+    },
+    "lasciva-roma/data/stoa0205b/stoa001/stoa0205b.stoa001.bolton-lat1.xml": {
+      "fingerprint": "3c21682851ce5c298eca167ebebf046e5511a6f34d63b5b84f1d59387712aa22"
+    },
+    "lasciva-roma/data/stoa0209/stoa001/stoa0209.stoa001.thayer-lat1.xml": {
+      "fingerprint": "9408bbc27e5ed4fd6e87524e89134b4369d8140548e4c9f9b995cddcdc0a80ab"
+    },
+    "lasciva-roma/data/stoa0209/stoa002/stoa0209.stoa002.thayer-lat1.xml": {
+      "fingerprint": "ae9d72079395f978fd6766a623cab17e4f84fd067bb102e196d736af0ccd9283"
+    },
+    "lasciva-roma/data/stoa0213c/stoa001/stoa0213c.stoa001.latinlibrary-lat1.xml": {
+      "fingerprint": "de7ada043c646db30d5b24dad6eaa99f25c1a095806355e575b6cc3d4d7dc4f2"
+    },
+    "lasciva-roma/data/stoa0224/stoa004/stoa0224.stoa004.alim-lat1.xml": {
+      "fingerprint": "b6d0c9462bac0e9a7662d94e78c4696e2fa158b66f9d5b958c369af7d587d910",
+      "author": "Paulus Diaconus 720-799"
+    },
+    "lasciva-roma/data/stoa0200/stoa001/stoa0200.stoa001.latinlibrary-lat1.xml": {
+      "fingerprint": "2b9d8fbc4cbb3c975a8048e07cf10906c80f995f6961d5d174b0753a6f36f124"
+    },
+    "lasciva-roma/data/phi1512/phi001/phi1512.phi001.horatiusNet-lat1.xml": {
+      "fingerprint": "690d25ca77c130be1914f7bac78d1afff7a33ec4f6e9738d8b13029c89357130"
+    },
+    "lasciva-roma/data/phi1512/phi002/phi1512.phi002.horatiusNet-lat1.xml": {
+      "fingerprint": "1cb4b9773a55c37778d2c1d4ca5a259ebad6a46a6bc5884efdc60aed7b05af6c"
+    },
+    "lasciva-roma/data/phi1512/phi003/phi1512.phi003.horatiusNet-lat1.xml": {
+      "fingerprint": "d165f7e8759b260e3f4dc0115cf32b1f10ced94ddf640a09bba8397deec6db3a"
+    },
+    "lasciva-roma/data/phi1512/phi004/phi1512.phi004.horatiusNet-lat1.xml": {
+      "fingerprint": "dd9f3831705a96e900696e69e6d88023872e1ad622b5a898e666241a7cb8f363"
+    },
+    "lasciva-roma/data/phi1512/phi005/phi1512.phi005.horatiusNet-lat1.xml": {
+      "fingerprint": "0f5c5951d4cc5ddd575eea04565c37c4efad5c02f55eff34a303622a3add5760"
+    },
+    "lasciva-roma/data/phi1512/phi006/phi1512.phi006.horatiusNet-lat1.xml": {
+      "fingerprint": "c3c2097b339a86399ef0d81b6b37a321c0727d304a2dbd5261ef50f78a4c253d"
+    },
+    "lasciva-roma/data/stoa0004a/stoa001/stoa0004a.stoa001.horatiusNet-lat1.xml": {
+      "fingerprint": "688593afadc8c58f0a363cb96fdd706a11459f14ce7f93c10de7a24d5793e9e5"
+    },
+    "lasciva-roma/data/stoa0004a/stoa002/stoa0004a.stoa002.horatiusNet-lat1.xml": {
+      "fingerprint": "46140ef40771dbc68c2ef1c3e9071dec79363fbe57c0140ec76068c1f5aa97f7"
+    },
+    "lasciva-roma/data/stoa0004a/stoa003/stoa0004a.stoa003.horatiusNet-lat1.xml": {
+      "fingerprint": "1939491896f8df27c6f1ecc80b138879836b2ed2ba314c1c1efa2d79205678ea"
+    },
+    "lasciva-roma/data/stoa0004a/stoa004/stoa0004a.stoa004.horatiusNet-lat1.xml": {
+      "fingerprint": "a60c077647f0607336e7f860260a273f830dec40b2c9d0af86634ee5bc1cd811"
+    },
+    "lasciva-roma/data/stoa0004a/stoa005/stoa0004a.stoa005.horatiusNet-lat1.xml": {
+      "fingerprint": "f7a1c90e102ef8931b90345f8e6bed514de692f0d2a8a7c6edcd0a6ea7685f6d"
+    },
+    "lasciva-roma/data/stoa0004a/stoa006/stoa0004a.stoa006.horatiusNet-lat1.xml": {
+      "fingerprint": "dd5840e925de04e48407382285d1ba74361462890468212224f456000afe4997"
+    },
+    "lasciva-roma/data/phi1002/phi003/phi1002.phi003.latinlibrary-lat1.xml": {
+      "fingerprint": "d402684aa00ba124ee4cdd0fc54dbaf6a90763db849eb9a8e18ff68fc27d1b87"
+    },
+    "lasciva-roma/data/stoa0247/stoa001/stoa0247.stoa001.thayer-lat1.xml": {
+      "fingerprint": "73dd392787e14d639dabc01d4bb3f89daed3d2f08c7b08573abe60f0ab60e140"
+    },
+    "lasciva-roma/data/phi1011/phi001/phi1011.phi001.lascivaroma-lat1.xml": {
+      "fingerprint": "4cfa13e0f5cb59b3b87b559d0cacbacd05e1d604222e8c8695e495d42fa76e68"
+    },
+    "lasciva-roma/data/anthoLat/phi1017/anthoLat.phi1017.musisquedeoque-lat1.xml": {
+      "fingerprint": "a6c981ef822d6272b4d0cfe179a0402ea6acb57117a7f2cfec3e82b47c581f2c"
+    },
+    "lasciva-roma/data/phi1017/phi016/phi1017.phi016.corpuscorporum-lat1.xml": {
+      "fingerprint": "cb938492777e948154958b960142b52e72da982877bf1c42dd421356377bd988",
+      "author": "Seneca c.4BC–65"
+    },
+    "lasciva-roma/data/phi2349/phi005/phi2349.phi005.perseus-lat1.xml": {
+      "fingerprint": "0537637a22d3ae88be71ca94012812365943eceba5f1cbb0c5d320b258b2d30f",
+      "author": "Servius fl.c.400"
+    },
+    "lasciva-roma/data/phi2349/phi006/phi2349.phi006.perseus-lat1.xml": {
+      "fingerprint": "a0c09dc0f42e9d6e8c83a393b94c3c060817686d8857ae631c6ed5fc5512990e",
+      "author": "Servius fl.c.400"
+    },
+    "lasciva-roma/data/phi2349/phi007/phi2349.phi007.perseus-lat1.xml": {
+      "fingerprint": "b0c392292d89f34e51cc3916009ae668f48e14d55fe2dd6faa8aaa3f31d407ce",
+      "author": "Servius fl.c.400"
+    },
+    "lasciva-roma/data/phi1348/phi002/phi1348.phi002.thayer-lat1.xml": {
+      "fingerprint": "52810794c4a406bcdd964a21df97634fed27d728bb75941ca3f7c9b76e9a5b08"
+    },
+    "lasciva-roma/data/phi1348/phi005a/phi1348.phi005a.thayer-lat1.xml": {
+      "fingerprint": "a14a1e0741ee265cda26e893934730a033ad8cf4f268942e66bfd9ef2ff51cb4"
+    },
+    "lasciva-roma/data/phi1348/phi005b/phi1348.phi005b.thayer-lat1.xml": {
+      "fingerprint": "09f25a5d98d0e5a1c9928155c182d654f2aa514a695f9d462218170e6de01773"
+    },
+    "lasciva-roma/data/stoa0289/stoa001/stoa0289.stoa001.thayer-lat1.xml": {
+      "fingerprint": "787917f544b40538f2ee856bc708b1d3d5240b2bf9fdcf0ed3aefc7678d11726"
+    },
+    "lasciva-roma/data/phi0684/phi001/phi0684.phi001.remacle-lat1.xml": {
+      "fingerprint": "e3a97a953949e11fd581ecbaa3564a15db0c26645610b40fbae14dbfc3612686"
+    },
+    "lasciva-roma/data/phi0684/phi002/phi0684.phi002.thayer-lat1.xml": {
+      "fingerprint": "d9cfffb4e4f24b61ccff5ad5853d6ca2c85856bff58db3b9ebd4dea8925d6190"
+    },
+    "authors/abu-ubayd/works/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/original.txt": {
+      "fingerprint": "7610f68ccc2a3906793ae3ec8a4ee11da04282093d5c08e299a56450ac5e7dee",
+      "reader": "openiti-eiw-gharib-hadith",
+      "digest": "3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637",
+      "mirror": "124ccde40b3fb6f51571eed526ebfb6fefcdcbf5"
+    },
+    "authors/abu-ubayd/works/kitab-al-amthal-abu-ubayd/eiw-openiti-f413feb4750a/original.txt": {
+      "fingerprint": "03b5e0665f5d0be988ca2d062daee580b9898e3d27caa52aac8c8a2c171ce3c0",
+      "reader": "openiti-eiw-kitab-al-amthal-abu-ubayd",
+      "digest": "f413feb4750ab50982381f3ef3830443d4c73347ea8a73364b8f43b0895b0dd8",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/al-manzila-bayn-al-manzilatayn/eiw-openiti-711855368bb3/original.txt": {
+      "fingerprint": "89b7805b2ad5a70bce1ab2e9a80f4075f3be1610c5a3570f45719e627c288b9b",
+      "reader": "openiti-eiw-al-manzila-bayn-al-manzilatayn",
+      "digest": "711855368bb30ded9618f4441ff4166f038f81fd70f28532a84f1a3efcb50680",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/al-mustarshid-fi-al-tawhid/eiw-openiti-cc963c2decf8/original.txt": {
+      "fingerprint": "599fd06c7077cee44542846f70ed81b34c8f80102a86a8466e0ab99ddf557638",
+      "reader": "openiti-eiw-al-mustarshid-fi-al-tawhid",
+      "digest": "cc963c2decf80e29a8b82c3bb710d7d3d14e890147d6e983b7b7afbebeb4d2ee",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/answer-to-a-man-of-qum/eiw-openiti-b5740e8b5397/original.txt": {
+      "fingerprint": "d99a838993a7374093a3f5d08585f83b41bcd98363abe1176555371f7b7b7a59",
+      "reader": "openiti-eiw-answer-to-a-man-of-qum",
+      "digest": "b5740e8b5397037568ea23190364c7b9aa76955dcbb238406263730362cd9ee1",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/answer-to-al-nibai/eiw-openiti-40ef57c0b53a/original.txt": {
+      "fingerprint": "fafc5333e97e6ebb176b08499ca642c9d516b2142a337661b810f575baa85d6c",
+      "reader": "openiti-eiw-answer-to-al-nibai",
+      "digest": "40ef57c0b53acc3caedaeae107779d3740073bb5323dfef3cc07e833b3b029e4",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/answers-to-abu-al-qasim-al-razi/eiw-openiti-ffc139c9c011/original.txt": {
+      "fingerprint": "54f838eff13cc00b6e4b1395ded2afd633f6bce8435fe3b4ce42177f69380f7d",
+      "reader": "openiti-eiw-answers-to-abu-al-qasim-al-razi",
+      "digest": "ffc139c9c01126ca5970c9114913dcea59114a52ff79f44585e0de12473bd779",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/answers-to-al-husayn-al-tabari/eiw-openiti-2a04557ea62c/original.txt": {
+      "fingerprint": "c062cc651943ddae8088a37b4312e04cb78fbc367977f60d2645fa5b5e523648",
+      "reader": "openiti-eiw-answers-to-al-husayn-al-tabari",
+      "digest": "2a04557ea62cb035fb346a239f8fb06bb7d1f6fbc7d68580980bb1ed4f358e4b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/answers-to-the-questions-of-al-murtada/eiw-openiti-6d4b06675560/original.txt": {
+      "fingerprint": "b14ee3f53c29fc0b613206b4468dfed9a03da888f25fc93ad6134e00ea4ae8e3",
+      "reader": "openiti-eiw-answers-to-the-questions-of-al-murtada",
+      "digest": "6d4b066755601b019352ad131304ae39ad397e83cd4675027a2be928406ad5da",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/dawa-to-ahmad-ibn-yahya-ibn-zayd/eiw-openiti-0f647808871d/original.txt": {
+      "fingerprint": "641f8434d17b7d8ddee1d4eb6f10ff35e4e644e394f109d9fff0449914a6b9bb",
+      "reader": "openiti-eiw-dawa-to-ahmad-ibn-yahya-ibn-zayd",
+      "digest": "0f647808871d9a39962d3d55bbe37d975b2ba608f411d3de3f80e5f71789ad07",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/extracts-from-siyasat-al-nafs-al-hadi/eiw-openiti-3b66c9f164cd/original.txt": {
+      "fingerprint": "f4599966b10bccc4c1559c12362fbde3a49a20842af52c144576aa41683d078b",
+      "reader": "openiti-eiw-extracts-from-siyasat-al-nafs-al-hadi",
+      "digest": "3b66c9f164cd06cd41c679c33b9f309c222719a81555d8880a41b8c9ad34a98a",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/first-refutation-of-the-predestinarians/eiw-openiti-78b4ba1fc2f9/original.txt": {
+      "fingerprint": "67fdadff8ad21c7705a8d260c0900e1bb4b10920c8339a792d5699784f2402dd",
+      "reader": "openiti-eiw-first-refutation-of-the-predestinarians",
+      "digest": "78b4ba1fc2f933e99a13005039b6625d713aa236d58547af241368f039d48094",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/ithbat-al-nubuwwa/eiw-openiti-da5987f2abcd/original.txt": {
+      "fingerprint": "5e6a306124e011109aaf95dd84ee56ea20c13c175b07901f6d91f938724d75a5",
+      "reader": "openiti-eiw-ithbat-al-nubuwwa",
+      "digest": "da5987f2abcddc923ca362e62db4686a126be524601524395b00b27811041682",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-al-adl-wa-l-tawhid/eiw-openiti-a2d999c505f9/original.txt": {
+      "fingerprint": "0fc062590b609bd1bcd09c36c824e8056d8335efd47dd0490c7b3cd3c91d7ec9",
+      "reader": "openiti-eiw-kitab-al-adl-wa-l-tawhid",
+      "digest": "a2d999c505f98b70702e5d5c8cbb57b9fbbd2d4524853754e2943f788b098fb3",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-al-diyana/eiw-openiti-1265d2eb258b/original.txt": {
+      "fingerprint": "19131a39cac1d07a02cf6fedb66bc1cbca23b60600078393be7a2549e55a9d99",
+      "reader": "openiti-eiw-kitab-al-diyana",
+      "digest": "1265d2eb258b592cfece4d697908cad8a66c0aa5995ca6eb9ffd889cc80faa22",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-al-jumla/eiw-openiti-338d6e72982e/original.txt": {
+      "fingerprint": "2668bbddb40c95d4fd9f712fdefc5d8648f3e5b59014019f50228b94a0f9d9e1",
+      "reader": "openiti-eiw-kitab-al-jumla",
+      "digest": "338d6e72982eacba2c4ac61c2b68526cf8ee800b8b1e2f9be89e077f87ce5fa9",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-al-khashya/eiw-openiti-bcc3acd60751/original.txt": {
+      "fingerprint": "0e33b4db015763d8d46d16235cab9be4cf1a95021c22aa06c55c3d1727bc6b43",
+      "reader": "openiti-eiw-kitab-al-khashya",
+      "digest": "bcc3acd60751ec0e4bf905834e8d37c76ddf37dc2db4db604a16c8c00dd13269",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-al-qiyas/eiw-openiti-9c463efc799e/original.txt": {
+      "fingerprint": "4217268d68503c29d39ff65cd296e258da723ce6034ea44a121ddd5a058c1d4b",
+      "reader": "openiti-eiw-kitab-al-qiyas",
+      "digest": "9c463efc799ea748496a6870b68ddc172669528aa161c2bafc9a9aad4d7fc1ea",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/kitab-usul-al-din/eiw-openiti-d1a562141bab/original.txt": {
+      "fingerprint": "b6333af8a0de7d762599527356e7498276a5efbcb9b01789ed611d43c3095c20",
+      "reader": "openiti-eiw-kitab-usul-al-din",
+      "digest": "d1a562141babf331e7902779f3de520f9c74a291325db4dfb1125c8f76c80dd9",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/masala-on-slaughtered-animals/eiw-openiti-247f35eeccba/original.txt": {
+      "fingerprint": "d2f46c7128258292b38531e107c05a4811b1efd4f826e7d2a8dee67b425bfb98",
+      "reader": "openiti-eiw-masala-on-slaughtered-animals",
+      "digest": "247f35eeccbacadb54c2583870a93798b4bd4186fe6131704d40c7f53aa6a713",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/masala-on-the-imamate/eiw-openiti-c1f5cb47b50d/original.txt": {
+      "fingerprint": "39d7afac1929bccfaf348fdc971f2bafbee9717fb9640f3a613af9053dbcd9f4",
+      "reader": "openiti-eiw-masala-on-the-imamate",
+      "digest": "c1f5cb47b50d167619979476eb248c9741e22172ee425717c1d952ca30a20808",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/on-gods-knowledge-power-and-will/eiw-openiti-c7ce7831e0a3/original.txt": {
+      "fingerprint": "f8332f06fd2ac1246822123488e0f53108bbfbbc6c021a5b79a7257795b967a3",
+      "reader": "openiti-eiw-on-gods-knowledge-power-and-will",
+      "digest": "c7ce7831e0a3cba85c4de0831bfcdd0b232be89a913fb9fc2dd7d536971cf31c",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/on-prophethood-and-the-imamate/eiw-openiti-95d91053f61d/original.txt": {
+      "fingerprint": "2cf261ff11615ca8d796a65b2b3a77f6b899249baa13410dbf501a9dcced8e39",
+      "reader": "openiti-eiw-on-prophethood-and-the-imamate",
+      "digest": "95d91053f61ddd7def4c0203525af3e8b6cccfe7cff4a9a4bacee0a857072d98",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/on-the-faults-of-the-prophets/eiw-openiti-343c4974e288/original.txt": {
+      "fingerprint": "9409cdd718e5774dab81b8af638b35b1b7fd819082617bc0b92c44d0249494ab",
+      "reader": "openiti-eiw-on-the-faults-of-the-prophets",
+      "digest": "343c4974e288f14a440bc20b712f8794bdfeeb849337ad9433f63b352f84ff68",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/on-the-throne-and-the-footstool-al-hadi/eiw-openiti-17b5be56c666/original.txt": {
+      "fingerprint": "6273e0e27d214bdf38a3df4df989d5f7429252b20a5db5bb9363c29e8eb6efe6",
+      "reader": "openiti-eiw-on-the-throne-and-the-footstool-al-hadi",
+      "digest": "17b5be56c666164dc730b64beec23a5eac4acf391bb23febc801fd1486cb77c5",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/questions-of-abu-al-qasim-muhammad/eiw-openiti-7bb80351419f/original.txt": {
+      "fingerprint": "55d5f264a32b97b50debfad019306a194492bf11f6f47e7c1ebd2cb826d06de6",
+      "reader": "openiti-eiw-questions-of-abu-al-qasim-muhammad",
+      "digest": "7bb80351419fa3c4e0ca4a900f3c366466805ec9012a6d892949509ed901ad21",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/questions-of-ali-al-alawi/eiw-openiti-435d9a508cc9/original.txt": {
+      "fingerprint": "7c7dc9706127dc771ba15dd8f3b4a3acd499fc650b2656a14bea5a1f1af8dd52",
+      "reader": "openiti-eiw-questions-of-ali-al-alawi",
+      "digest": "435d9a508cc9c8360f2e27c904c4ee3131c2e4b55e3aba7d8e410e6ae88f2c29",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/questions-of-muhammad-ibn-ubayd-allah/eiw-openiti-83bc3e910b93/original.txt": {
+      "fingerprint": "baed432f49f1a30b4073be21b0fae18b547d34787409ebe7343314703c1faaf9",
+      "reader": "openiti-eiw-questions-of-muhammad-ibn-ubayd-allah",
+      "digest": "83bc3e910b93fcdb41b55a48b12661acb52acece49f89cb3e491e2e846dea69f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/refutation-of-al-hasan-ibn-muhammad-ibn-al-hanafiyya/eiw-openiti-a4ee866cefa7/original.txt": {
+      "fingerprint": "33e099d2826ab4adbdedde5c58058f86dd12a0f55ea55178a7789bd396a9d637",
+      "reader": "openiti-eiw-refutation-of-al-hasan-ibn-muhammad-ibn-al-hanafiyya",
+      "digest": "a4ee866cefa79a20a8379aeefd888bbb5f2232d8570864a2480d005ac52a5b00",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/refutation-of-sulayman-ibn-jarir/eiw-openiti-1f32cba2b20c/original.txt": {
+      "fingerprint": "ce5c277f32d8e9a9a55ebbfdcfe8c33c339691a4b01c6b911606e2a9c80e7034",
+      "reader": "openiti-eiw-refutation-of-sulayman-ibn-jarir",
+      "digest": "1f32cba2b20cf874805b8e416e14ec60bf337c09b7c59eeebad2468eb1c57c39",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/reply-to-the-people-of-sanaa/eiw-openiti-527ed98f1270/original.txt": {
+      "fingerprint": "e4bdd32ffb0b3f723b7b72e32cab10fed5944b90678353dd83ba04c0df5adc95",
+      "reader": "openiti-eiw-reply-to-the-people-of-sanaa",
+      "digest": "527ed98f1270ed5d336bb635db43e0659fd3a3895999e6065818abd56da71fb3",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/second-refutation-of-the-predestinarians/eiw-openiti-1c8dcabe8afe/original.txt": {
+      "fingerprint": "53b5c7ae9a6953a8475b5ca73cc8cf5a20e85bcf6e46da661512b7eb22288942",
+      "reader": "openiti-eiw-second-refutation-of-the-predestinarians",
+      "digest": "1c8dcabe8afe75c614840c45e57f0712370bec73f421379797c41ab3dd2f8dc0",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/tafsir-al-kursi/eiw-openiti-980dc61ba4cc/original.txt": {
+      "fingerprint": "8b4b28fc0c464110b5fa5c6c5191b04b609996e7bda0235258cfc51b18e12df3",
+      "reader": "openiti-eiw-tafsir-al-kursi",
+      "digest": "980dc61ba4cc196c3a0780fc81f5e7a324bca7cc36a1944aec89676be1a0af3f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/tafsir-maani-al-sunna/eiw-openiti-fd24560ff4ba/original.txt": {
+      "fingerprint": "de9a15d584af4f5c6d0cde708ca626838fd6481766e903308bc0edf7b5170122",
+      "reader": "openiti-eiw-tafsir-maani-al-sunna",
+      "digest": "fd24560ff4bafe6a0c4ede9a489f20b934d0a013d4063a0346782e1dab2eb4cd",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/tathbit-nubuwwat-muhammad/eiw-openiti-fb5e50a1a9b4/original.txt": {
+      "fingerprint": "8b2cb5c59024f75276ce3da3c1323eedbe63a9ec779bd67d9dc0e214a42b14d2",
+      "reader": "openiti-eiw-tathbit-nubuwwat-muhammad",
+      "digest": "fb5e50a1a9b40b380a8a9e7b6761a159e53939116f0dbd818e0da642fdf72683",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-hadi-yahya/works/the-ahd-of-al-hadi-to-his-governors/eiw-openiti-a5b861251631/original.txt": {
+      "fingerprint": "edbd4e72895b82d4a71bb537ee9b92d333858950e68fa75bd9e15a03cab705a5",
+      "reader": "openiti-eiw-the-ahd-of-al-hadi-to-his-governors",
+      "digest": "a5b8612516317417e5e058308f1178ae60a8c3a4c4c302cf17a5fd860d28275c",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-jahiz/works/fadl-hashim-ala-abd-shams/eiw-openiti-88fa13345d4a/original.txt": {
+      "fingerprint": "b260a70c3d920b9eaa95099839c09eed370b74047e866c8c10502763195681ec",
+      "reader": "openiti-eiw-fadl-hashim-ala-abd-shams",
+      "digest": "88fa13345d4a6a1bc27629734d49850ee0ed0616593e413457aead00ab30e0e5",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-jahiz/works/risala-fi-al-hakamayn/eiw-openiti-67561804a59c/original.txt": {
+      "fingerprint": "172eee9e7b5dcecc51f2604cdf9a640d1deb9d48408012c55d33c28007bd5757",
+      "reader": "openiti-eiw-risala-fi-al-hakamayn",
+      "digest": "67561804a59cd493320324acdc3edd3261073ebcb7334a0012a271dc11c9650d",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-jahiz/works/risalat-al-futya/eiw-openiti-71e8104b4842/original.txt": {
+      "fingerprint": "9d452c82ab8a909ce73ee60bea44e9213a0aa92986ad1b80a1aa7b827c523011",
+      "reader": "openiti-eiw-risalat-al-futya",
+      "digest": "71e8104b48425e08d32c6b6628656505c28ecc8d9f27437a68e812261c197a5b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-muhasibi/works/adab-al-nufus/eiw-openiti-d53b757dc48f/original.txt": {
+      "fingerprint": "8e8b403aa466e0b778c2c37335104f72e76be4b13e488bb39b878ce84811d1fa",
+      "reader": "openiti-eiw-adab-al-nufus",
+      "digest": "d53b757dc48fa65676e3a6776a3c670e7a6e4e05a237712b1e0fe07c8416e60b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-muhasibi/works/maiyyat-al-aql/eiw-openiti-bf33b07f0d3e/original.txt": {
+      "fingerprint": "a05f91099732f546d0684652781826b3f67e33b4772940044c933900f02bfe3c",
+      "reader": "openiti-eiw-maiyyat-al-aql",
+      "digest": "bf33b07f0d3e9f26c193ecaca254c370c033846d8e2025ad74dc09e1fdff2287",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-dalil-al-kabir/eiw-openiti-c2cfea171a98/original.txt": {
+      "fingerprint": "9aad02dbe06b7e038e611b1ac597377dbb92156547b958f3e3726575e11fb76f",
+      "reader": "openiti-eiw-al-dalil-al-kabir",
+      "digest": "c2cfea171a9825d4f85baf3a61851d2f72b2627730be5943a3289db17fbb871e",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-dalil-al-saghir/eiw-openiti-347fb3af76d1/original.txt": {
+      "fingerprint": "36ea20da105b1d65f9c9c27b38ce8213d342e395f03ba7eb933d41935f5447b1",
+      "reader": "openiti-eiw-al-dalil-al-saghir",
+      "digest": "347fb3af76d1a5425db5c7fd54ce672b673401b72789eab89c5f4ed323310155",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-hijra-li-l-zalimin/eiw-openiti-d4adf175a904/original.txt": {
+      "fingerprint": "75f103025d3e542bf6b86855b4d81f6e1286d246ccf6e90abf714851383af7df",
+      "reader": "openiti-eiw-al-hijra-li-l-zalimin",
+      "digest": "d4adf175a904e9a5cd6cd35a22dc00b5fd7c17ce5db25b8fa587f834beb2620a",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-imam-al-muftarad-al-taa/eiw-openiti-6ad20dc1d239/original.txt": {
+      "fingerprint": "3ec76a05a5ccf530eb3d220ffd0f16a9c9a3a4e268aa9b39bbd6a45d8d7beec5",
+      "reader": "openiti-eiw-al-imam-al-muftarad-al-taa",
+      "digest": "6ad20dc1d2396d66a5007454a985c69aec1b599bfd0bebe7fe117b632879f34f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-imama/eiw-openiti-05ea6a13bf55/original.txt": {
+      "fingerprint": "b80d881534aca9ec3a0921a23de660c792d72e60d10de7bd7bd9947015421bf3",
+      "reader": "openiti-eiw-al-imama",
+      "digest": "05ea6a13bf5532e8217f318a97cef2681834224079c83818786d761ce0fd61da",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-izat-al-baligha/eiw-openiti-e561920d4be9/original.txt": {
+      "fingerprint": "4d37368a0e75251c8baf565c3235fbeb5264824e2814000a4960d0fa03b1e89f",
+      "reader": "openiti-eiw-al-izat-al-baligha",
+      "digest": "e561920d4be9d8c057e18773335acbc36c6cbcf18b693eca8e409e305dc3b016",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-maknun/eiw-openiti-175639712992/original.txt": {
+      "fingerprint": "0b3cb2de0c3b8363cea4110757e7b9ac549aa52a784695d45d3491ce6b10df68",
+      "reader": "openiti-eiw-al-maknun",
+      "digest": "175639712992061f25f37160945c595cecc19ad1c1e9d21a276eec491a598730",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-mustarshid/eiw-openiti-09232d4c738b/original.txt": {
+      "fingerprint": "32ed1c2036f1bd5459458505967bb7c2eb1cec2603f66fde41a5c4de5c7dc87b",
+      "reader": "openiti-eiw-al-mustarshid",
+      "digest": "09232d4c738b4aa47261ba4055a22e718511bff806510606004b556f5d158f79",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-nasikh-wa-l-mansukh-al-qasim/eiw-openiti-f25ac17707e8/original.txt": {
+      "fingerprint": "a628c24a16349883b2805425136414a4f5be61b07bd95d6cb4f774985733e863",
+      "reader": "openiti-eiw-al-nasikh-wa-l-mansukh-al-qasim",
+      "digest": "f25ac17707e8e3a0dfff8dbfc5413d31096615d47cc908015a97c77abb851c58",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-qatl-wa-l-qital/eiw-openiti-91afbd98b240/original.txt": {
+      "fingerprint": "d2941b1c5164e7b26e5e7b005efc7c068e3b13562eaa55aef460eb28f74d7002",
+      "reader": "openiti-eiw-al-qatl-wa-l-qital",
+      "digest": "91afbd98b240e834ab533c157b9ed33614a788e0c308766b5d3a21ef30435d2f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt": {
+      "fingerprint": "fbb48113f5651eb640c762d46305ffb9a9484b3aa2cb90cce99cb000a8cfd6c7",
+      "reader": "openiti-eiw-rassi-nasara",
+      "digest": "7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0",
+      "mirror": "124ccde40b3fb6f51571eed526ebfb6fefcdcbf5"
+    },
+    "authors/al-qasim-al-rassi/works/al-tahara/eiw-openiti-ab757f75e187/original.txt": {
+      "fingerprint": "2ccf66ed55276db310b0a8d475766502f7937b23acc0aacf67a90b0ca8bfa154",
+      "reader": "openiti-eiw-al-tahara",
+      "digest": "ab757f75e18711dac739d0363ca399149732919deb6d626cece12625cd3dad79",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/answer-to-two-men-of-tabaristan/eiw-openiti-27e8edf0f8ca/original.txt": {
+      "fingerprint": "bdafb1ca006d3bb50d4cdd76cb88e5e65bd0755703bdb701eff521f22c85d79d",
+      "reader": "openiti-eiw-answer-to-two-men-of-tabaristan",
+      "digest": "27e8edf0f8ca1efccea6848d74fe1cc019f71044ab33cf6dde72fc25d943d43f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/debate-with-an-unbeliever/eiw-openiti-d1b9154eb636/original.txt": {
+      "fingerprint": "c4a9ae38d5daa195bfd7db476c46b98e02a96780d9407930d34656c0bf0f4c1c",
+      "reader": "openiti-eiw-debate-with-an-unbeliever",
+      "digest": "d1b9154eb6365cf367e5d8a136792811c1a9d059c96a5d5d28b56aad9dd4fdf5",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/madih-al-quran-al-kabir/eiw-openiti-69bb3b972339/original.txt": {
+      "fingerprint": "06c3fe146534a56f4a6a4f756dcc0fb78a2d68a440a56448224ec55aea3bdff8",
+      "reader": "openiti-eiw-madih-al-quran-al-kabir",
+      "digest": "69bb3b9723392c56618a995c8d22cc893f673f8eefb314455d02987ee1d4e67f",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/madih-al-quran-al-saghir/eiw-openiti-8e0293fae7e8/original.txt": {
+      "fingerprint": "aac3b5dba9515020ada2ce12be5df6c95249d35b25a3313060fe251be82a0bff",
+      "reader": "openiti-eiw-madih-al-quran-al-saghir",
+      "digest": "8e0293fae7e8f40e4971e5779ed41c6856674ed05d6044794530a02ea04b53b7",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/masail-al-qasim/eiw-openiti-e25474353138/original.txt": {
+      "fingerprint": "db60486abc0253e0d934bcd899485910cd109d475b7fb16f3ff2f372fba4ef70",
+      "reader": "openiti-eiw-masail-al-qasim",
+      "digest": "e25474353138e2907cf91a30f5c3a80163ae8d1e3f72bdc5e420759a2b058fcb",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/on-the-throne-and-the-footstool-al-qasim/eiw-openiti-37eada5b8ffe/original.txt": {
+      "fingerprint": "60a7290da0b31b9be6f19b90db0492234544b3739337388e3cd7f9d9886c033f",
+      "reader": "openiti-eiw-on-the-throne-and-the-footstool-al-qasim",
+      "digest": "37eada5b8ffe738a5a1855eed44435ef882101334284082d19e709c0e6bd48cf",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/refutation-of-ibn-al-muqaffa/eiw-openiti-e76ad016a628/original.txt": {
+      "fingerprint": "071871e5495104d2e64bfe50b382d4e3898516bd60b70f989776abb0121c8a45",
+      "reader": "openiti-eiw-refutation-of-ibn-al-muqaffa",
+      "digest": "e76ad016a628ac35d73d36eab280ce9977eaf5728422bc249877549ec6c73a84",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/refutation-of-the-mujbira/eiw-openiti-3d5b456b0711/original.txt": {
+      "fingerprint": "f0f1a8da7ba742eadfac65a6ff70c3dc3a6632935e18acc47ef900571373a5d6",
+      "reader": "openiti-eiw-refutation-of-the-mujbira",
+      "digest": "3d5b456b0711974f414d3c48627f794a8e2ef2eaae00fa53127bdb69e35d464b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/salat-al-yawm-wa-l-layla/eiw-openiti-2bf52561b35e/original.txt": {
+      "fingerprint": "f825dab0cae4a83281a082b415d07325f2871167ab9d99cd93c130f4c7067cf4",
+      "reader": "openiti-eiw-salat-al-yawm-wa-l-layla",
+      "digest": "2bf52561b35eedf63508d6ff6ab2d022a7bdeb027f28efc76a0f12689040c953",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/siyasat-al-nafs/eiw-openiti-080a8e7678c5/original.txt": {
+      "fingerprint": "fdaeed6bce44ad85f1f9026ede67ab0f9f0b513c0871ee93faed164078ecb297",
+      "reader": "openiti-eiw-siyasat-al-nafs",
+      "digest": "080a8e7678c5162b734bda52f6151b299b8e50652708741299ae450b5d93a6a0",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/tafsir-of-al-qasim/eiw-openiti-a3fe3711bf41/original.txt": {
+      "fingerprint": "bc7b91d31fa1d6011e5fb49e2d19f3536020f52f08c4c270b3cd1d4039e64a57",
+      "reader": "openiti-eiw-tafsir-of-al-qasim",
+      "digest": "a3fe3711bf417a8f2f5df56309b3b5f69a82dc67df3011f2417b51bae1bf996b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/tathbit-al-imama/eiw-openiti-6f11c14ec320/original.txt": {
+      "fingerprint": "db98ab7d6f60d8c44776d1923b2a29d7eed49cae0d83fd725373b3f416299bcf",
+      "reader": "openiti-eiw-tathbit-al-imama",
+      "digest": "6f11c14ec320504fe91aeaead8501cbf037ea5f0a757c346efb4506786e37ad9",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-qasim-al-rassi/works/usul-al-adl-wa-l-tawhid/eiw-openiti-758de137d91c/original.txt": {
+      "fingerprint": "b04fa0c722e7f4bcc2eed16e9ebf1dee218c6380cf8f23755e762d7193c9583f",
+      "reader": "openiti-eiw-usul-al-adl-wa-l-tawhid",
+      "digest": "758de137d91c7532d81c8516ec67e803a9901b87fbee98217b38c8dca899869b",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-shafii/works/al-sunan-al-mathura/eiw-openiti-fc756c45abb3/original.txt": {
+      "fingerprint": "34ccdbbdd24ea2a4a72deb18863eec52f1e428e92da017f5d27f17f5e9f83b65",
+      "reader": "openiti-eiw-al-sunan-al-mathura",
+      "digest": "fc756c45abb31d38d94d84437beebb75e00a5be4548957a85ea268fbbfd1aaa4",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-shafii/works/al-umm/eiw-openiti-9e5e2a1c82a5/original.txt": {
+      "fingerprint": "f73b49a5366582e9800424abe6dafe6f04f7ab54da5dda5f8950e789421af977",
+      "reader": "openiti-eiw-umm",
+      "digest": "9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff",
+      "mirror": "124ccde40b3fb6f51571eed526ebfb6fefcdcbf5"
+    },
+    "authors/al-shafii/works/jima-al-ilm/eiw-openiti-1836840993df/original.txt": {
+      "fingerprint": "f92943a1069f626abf1a3bc65065478f31b28211d1e63e0c8123cccde6895e10",
+      "reader": "openiti-eiw-jima-al-ilm",
+      "digest": "1836840993dfb3c57c3e3b152ad8c63b1e36f47e1c82c9043774178baec4eccd",
+      "mirror": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba"
+    },
+    "authors/al-shaybani/works/al-asl/eiw-openiti-bb0f57311ee2/original.txt": {
+      "fingerprint": "37b632eb92f5b27c798da14390abe6cbe014a6b1128beb8bb91ada6f5cb0dd72",
+      "reader": "openiti-eiw-asl",
+      "digest": "bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773",
+      "mirror": "124ccde40b3fb6f51571eed526ebfb6fefcdcbf5"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-1778/gams-hpe/de-tei.xml": {
+      "fingerprint": "a7b06eb7042f5170361dfa514b1ea063b4c89081ab8d302cba6bf568e8b29d25"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2210/gams-hpe/de-tei.xml": {
+      "fingerprint": "917e404c9b199e0e121829fdb7bf80607d03008e71d9202e387f3327386cd5aa"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2375/gams-hpe/de-tei.xml": {
+      "fingerprint": "202b8ece35cd9189b3cd9272be6be89bce571df4afed22316aab041fbb71e18c"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2423/gams-hpe/de-tei.xml": {
+      "fingerprint": "fbd6ada96d42851d248faa3bc6753d545d2b85f555ece75b6e571e2d26dbb015"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2425/gams-hpe/de-tei.xml": {
+      "fingerprint": "757d4419d9a168f011b3ec207769a4b7392a0b7112ffd64fc9c64c3d01ffe40c"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2477/gams-hpe/de-tei.xml": {
+      "fingerprint": "4982ead53a968cbf1a048f2eac0b40be7e52e7e7fd6f95b588e8be0c64b3c175"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2479/gams-hpe/de-tei.xml": {
+      "fingerprint": "1edf4f2b94cc6bb0cbb12e502efc13993d7e14f44fc42004cf1018c8244a059b"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2682/gams-hpe/de-tei.xml": {
+      "fingerprint": "0c4b1dd040130b58a3b16ef34ed23be81236260a7119095ad29a452c0cd68d99"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2723/gams-hpe/de-tei.xml": {
+      "fingerprint": "259ca9e13783f3d27c1b1f67c21774db8a906e3fbbf66bb8d37644cae1e19d0b"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2882/gams-hpe/de-tei.xml": {
+      "fingerprint": "c5f0b0f09fd8b00f598300a277deb6a7d8b09e4b8bfa66181eb94f26de8c4556"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2967/gams-hpe/de-tei.xml": {
+      "fingerprint": "24153bbb160abdf6f376c6d7680fc6bd460c0457fa2c2d6a083c9da6eab2f42b"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3065/gams-hpe/de-tei.xml": {
+      "fingerprint": "54c51280e6bc7ac1a878122a3109394cc1b1b7fcba9851e250b36c779c2089bb"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3109/gams-hpe/de-tei.xml": {
+      "fingerprint": "798c5a4b955db41abcb0069c3484c10841fa86156e57314d750deda7e0e19692"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3186/gams-hpe/de-tei.xml": {
+      "fingerprint": "ce4cd53f2e16c7f72a8fdf699b6b4fde2e2e2933b7f8b80e6cafcd8f2d00eb18"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3285/gams-hpe/de-tei.xml": {
+      "fingerprint": "ed9f9284cccf3c24f7b40c3bbc72d37b7f1a28d21ff35e495acf7f0ea18d4ea5"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3312/gams-hpe/de-tei.xml": {
+      "fingerprint": "f7121e93d2d396918d95da218b06170d0662b50128647df4205240f46c66a4b1"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3374/gams-hpe/de-tei.xml": {
+      "fingerprint": "16375d0b18eccb13193f9307e03e4dc9337e99d9a3a855aeb3ca83f147eff22f"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3406/gams-hpe/de-tei.xml": {
+      "fingerprint": "b0081eb8694447ff1b2f323811dec8de0e5deba0a3982a5b94f93b932aa42d41"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3464/gams-hpe/de-tei.xml": {
+      "fingerprint": "2e21ec48df0b26d5ced564e5db15513ff7c12a1b2318726ddaa5baa48b5516b5"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3515/gams-hpe/de-tei.xml": {
+      "fingerprint": "eef6e9be9b212e7ff1b59cc362bc1175a6baf545bd611895d52f367dd3fa567e"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3542/gams-hpe/de-tei.xml": {
+      "fingerprint": "b7ea66a8b8eecbb7c8716b43e9037cc176af3a7c5a332d4eda2f7ca69ced555f"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3585/gams-hpe/de-tei.xml": {
+      "fingerprint": "65c3a169f76cf27a273a11651532c6b430bb5111e44315f8c4c6cc4c6b497bef"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3683/gams-hpe/de-tei.xml": {
+      "fingerprint": "c772a9c615661f8e24f5cafacf35d0807a74a14537600b9b2f4e6a6ee44fe3eb"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3699/gams-hpe/de-tei.xml": {
+      "fingerprint": "182faa16d0e06a1c73338ae87b2432ebabe5ce0c54debd8e3232b184f3a7b746"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4047/gams-hpe/de-tei.xml": {
+      "fingerprint": "5ad5c6de8fc7ace3555ac746e853af0a59dcbe5b1bcc7b89dc13d3445913e9f0"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4171/gams-hpe/de-tei.xml": {
+      "fingerprint": "436c67492a0e51a0970f7c2b78552b1b5b0aa56470030b9572fdcde26d44cac3"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4339/gams-hpe/de-tei.xml": {
+      "fingerprint": "a921807087067e278ace86ca1128317078754cebe6b664f290fb07731346d065"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4419/gams-hpe/de-tei.xml": {
+      "fingerprint": "a81da02838d629fe54032a9cc27a77d9fd40a0830b0255d7b90afc4c8389635f"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4486/gams-hpe/de-tei.xml": {
+      "fingerprint": "a30f6f6516c5c306c87c4e65ebf0b179f93febbab233cf4235842bcc60dc1445"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4838/gams-hpe/de-tei.xml": {
+      "fingerprint": "507c2c4f06006657f516b5928f6a8c9130e049dddb8e8c353a4c6064dc3b3ec2"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4903/gams-hpe/de-tei.xml": {
+      "fingerprint": "7d2bfb562e66c9914598a77377d64de754e7b1476ecbc1bf28878493910a8ecb"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4984/gams-hpe/de-tei.xml": {
+      "fingerprint": "d712136ee937ac694a21befbaa830b405a1aae0dfa5f06470d85c2d1d50aa0ea"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5054/gams-hpe/de-tei.xml": {
+      "fingerprint": "4c4992e4928859dcfc30dac4301d3142b7ce6eda43212978deea42400b7a4124"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5203/gams-hpe/de-tei.xml": {
+      "fingerprint": "19a43004eb3365018a8741d746180c1617c660d13b5aeddd1bee713b24f00ca6"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5242/gams-hpe/de-tei.xml": {
+      "fingerprint": "645c3d8e02aa54d8423b70f27a142aa3d0196fcd9517e3b5f63a70beec8793b8"
+    },
+    "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5444/gams-hpe/de-tei.xml": {
+      "fingerprint": "f2d86be684a6e5d0c133dffad374ce9dfa5c04ae486c01a970a538dae4a4860b"
+    },
+    "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6561/gams-hpe/de-tei.xml": {
+      "fingerprint": "943b288c8d6e9d618fe960a8d2b369ffc425cb2135879b22ce0487e5d69699bd"
+    },
+    "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7380/gams-hpe/de-tei.xml": {
+      "fingerprint": "5d0cb209b12d4ce62a0d4220ae4fef7c37b4e5f765f5fc6bc41187995ce716e0"
+    },
+    "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7948/gams-hpe/fr-tei.xml": {
+      "fingerprint": "f302eea5dd0b7ce3e7d76e72e6d270bdeedbd9410c86a873d50ea437a9f8ec8f"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6223/gams-hpe/de-tei.xml": {
+      "fingerprint": "07939f2323742711be0acd14b0016c4a2792ab3a43c8b98919a2c9471708bf65"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6225/gams-hpe/de-tei.xml": {
+      "fingerprint": "b98443a670b127476725d5f78888dd9d6c43e0fe1dcee3eaa8e015ac2bfede09"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6282/gams-hpe/de-tei.xml": {
+      "fingerprint": "a06e1d4c402cbf409d3ddd5f322252f57849f5137d9d3a745169a9df99024e18"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6311/gams-hpe/de-tei.xml": {
+      "fingerprint": "3e10b17b36c2e7ae009ad0b41e8b7d2801b4709ff39f929dea24afb39e4cfd68"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6332/gams-hpe/de-tei.xml": {
+      "fingerprint": "2bad74e000abe9d36f4c315bd6485a580a49a523f5ce91480e3a0cd31f533019"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6373/gams-hpe/de-tei.xml": {
+      "fingerprint": "91f47e7d97b13b05658bc62f6b57e3db6fcd07ef132855b4a5dd83a7684867ed"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6417/gams-hpe/de-tei.xml": {
+      "fingerprint": "4a6006cfe692097d43b6ae47ffde6d32cfc6a2634570e99408144436b7f86b5a"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6499/gams-hpe/de-tei.xml": {
+      "fingerprint": "97669d4a6ac417b0f14438e3c3a88bf9447b7e112a7248e65fad4a83a77b1d41"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6664/gams-hpe/de-tei.xml": {
+      "fingerprint": "81b1421cfbb8a236591a364d8a4ef6176d077cb45e67fdd1ed4de6b3c13f5f6a"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6778/gams-hpe/de-tei.xml": {
+      "fingerprint": "6a484787c2dcf18299992cfbbaf4154eb26da14f87aa2ff81b9680753393342b"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6943/gams-hpe/de-tei.xml": {
+      "fingerprint": "0439f592911e06a66573b63d77e81ab1708e41443b66eb33d59afc3761a39c8e"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7120/gams-hpe/de-tei.xml": {
+      "fingerprint": "56309a5e93b32818166e4ee3a331376bba13c5c3685f3683c7b0ac5de3611631"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7483/gams-hpe/de-tei.xml": {
+      "fingerprint": "43f7a2e6d0f9535952581e660279ee1f7549d921c6cc3b30a48cf8cef62dd9ab"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7539/gams-hpe/de-tei.xml": {
+      "fingerprint": "c9cc9baea0467976e1cbce713daa437e473a250f23b6ac0faad021a2262734e5"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7821/gams-hpe/de-tei.xml": {
+      "fingerprint": "7ab189836d69e6eea424f3ec29bb9ce496a33d3d53e8ba3ae5f55c1871e064b2"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7844/gams-hpe/de-tei.xml": {
+      "fingerprint": "bc07499645f406c63fa14b15eb33029745ad9757794e6bfc0439d5a996a5884e"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7929/gams-hpe/de-tei.xml": {
+      "fingerprint": "e1f090466d616262874a79a6d513210546c1f1cc40564aaad397775f4dbe2729"
+    },
+    "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7931/gams-hpe/de-tei.xml": {
+      "fingerprint": "b8f28e44f6df775ed0a59f12577e6105cea731d33b8d5f988a4570cc59296079"
+    }
+  }
+}

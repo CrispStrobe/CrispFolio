@@ -53,6 +53,11 @@ class ProofreadRevision {
   final String timestamp;
 }
 
+final _statusByName = ProofreadStatus.values.asNameMap();
+final _brokenHyphenRe = RegExp(r'([\p{L}])[-‐‑¬]\s+([\p{Ll}])', unicode: true);
+final _capitalVFixRe = RegExp(r'\bV([bcdfghklmnpqrstxz])');
+final _diffTokenRe = RegExp(r'\S+|\s+');
+
 /// Passage revisions in save order, oldest first. Pack annotations retain
 /// insertion order even when two edits have the same timestamp.
 List<ProofreadRevision> proofreadHistoryOf(Pack pack, int passage) {
@@ -60,7 +65,7 @@ List<ProofreadRevision> proofreadHistoryOf(Pack pack, int passage) {
   for (final a in pack.annotationsOf(passage)) {
     if (a.type != 'proofread-revision') continue;
     final data = a.data;
-    final status = ProofreadStatus.values.asNameMap()[data['status']];
+    final status = _statusByName[data['status']];
     final before = data['before'], after = data['after'], timestamp = data['timestamp'];
     if (status == null || before == null || after == null || timestamp == null) continue;
     revisions.add(
@@ -154,9 +159,7 @@ ProofreadState proofreadStateOf(Pack pack, int passage) {
     if (a.type == 'ocr') ocr = a;
     if (a.type == 'doubt') hasDoubt = true;
   }
-  final parsedStatus = proof != null
-      ? ProofreadStatus.values.asNameMap()[proof.data['status']]
-      : null;
+  final parsedStatus = proof != null ? _statusByName[proof.data['status']] : null;
   final status =
       parsedStatus ?? (hasDoubt ? ProofreadStatus.problematic : ProofreadStatus.unproofread);
   return ProofreadState(
@@ -169,23 +172,77 @@ ProofreadState proofreadStateOf(Pack pack, int passage) {
 
 /// Computes overall proofreading progress across [pack].
 ProofreadSummary summarizeProofread(Pack pack) {
+  final count = pack.passageCount;
+  if (count == 0) {
+    return const ProofreadSummary(
+      total: 0,
+      unproofread: 0,
+      problematic: 0,
+      proofread: 0,
+      validated: 0,
+      editedCount: 0,
+    );
+  }
+  // -1 means the latest `proofread` annotation had no valid status (or none exists).
+  final statusIdx = Int8List(count)..fillRange(0, count, -1);
+  final hasDoubt = Uint8List(count);
+  final editedFlags = Uint8List(count);
+  final tokenCount = pack.tokenCount;
+
+  for (final a in pack.annotations) {
+    final type = a.type;
+    if (type != 'proofread' && type != 'ocr' && type != 'doubt') continue;
+    final empty = a.end > a.start ? null : pack.emptyPassage(a.data['in'] ?? a.data['sourceRef']);
+    var first = empty ?? pack.passageOf(a.start < tokenCount ? a.start : tokenCount);
+    var last = first;
+    if (a.end > a.start) {
+      last = pack.passageOf(a.end - 1);
+    } else if (empty == null && a.data['at'] == null && a.start == pack.start(first)) {
+      while (first > 0 && pack.start(first) == a.start) {
+        first--;
+      }
+      last = first;
+    }
+    if (type == 'proofread') {
+      final code = _statusByName[a.data['status']]?.index ?? -1;
+      for (var p = first; p <= last; p++) {
+        statusIdx[p] = code;
+      }
+    } else if (type == 'ocr') {
+      final isEdited = a.data['raw'] != null ? 1 : 0;
+      for (var p = first; p <= last; p++) {
+        editedFlags[p] = isEdited;
+      }
+    } else {
+      for (var p = first; p <= last; p++) {
+        hasDoubt[p] = 1;
+      }
+    }
+  }
+
   var unproofread = 0, problematic = 0, proofread = 0, validated = 0, edited = 0;
-  for (var p = 0; p < pack.passageCount; p++) {
-    final s = proofreadStateOf(pack, p);
-    if (s.edited) edited++;
-    switch (s.status) {
-      case ProofreadStatus.unproofread:
-        unproofread++;
-      case ProofreadStatus.problematic:
-        problematic++;
-      case ProofreadStatus.proofread:
-        proofread++;
-      case ProofreadStatus.validated:
-        validated++;
+  for (var p = 0; p < count; p++) {
+    if (editedFlags[p] != 0) edited++;
+    final code = statusIdx[p];
+    if (code >= 0) {
+      switch (ProofreadStatus.values[code]) {
+        case ProofreadStatus.unproofread:
+          unproofread++;
+        case ProofreadStatus.problematic:
+          problematic++;
+        case ProofreadStatus.proofread:
+          proofread++;
+        case ProofreadStatus.validated:
+          validated++;
+      }
+    } else if (hasDoubt[p] != 0) {
+      problematic++;
+    } else {
+      unproofread++;
     }
   }
   return ProofreadSummary(
-    total: pack.passageCount,
+    total: count,
     unproofread: unproofread,
     problematic: problematic,
     proofread: proofread,
@@ -399,10 +456,7 @@ String applyQuickOcrFixes(
   var out = text;
   if (brokenHyphens) {
     // Rejoin hyphenated line breaks like `con- sectetur` or `con-\nsectetur`.
-    out = out.replaceAllMapped(
-      RegExp(r'([\p{L}])[-‐‑¬]\s+([\p{Ll}])', unicode: true),
-      (m) => '${m[1]}${m[2]}',
-    );
+    out = out.replaceAllMapped(_brokenHyphenRe, (m) => '${m[1]}${m[2]}');
   }
   if (longS) {
     out = out.replaceAll('ſ', 's');
@@ -414,7 +468,7 @@ String applyQuickOcrFixes(
     }
   }
   if (capitalV) {
-    out = out.replaceAllMapped(RegExp(r'\bV([bcdfghklmnpqrstxz])'), (m) => 'U${m[1]}');
+    out = out.replaceAllMapped(_capitalVFixRe, (m) => 'U${m[1]}');
   }
   // Also allow callers to run edition normaliser checks if needed.
   assert(editionLayer.isNotEmpty);
@@ -430,53 +484,96 @@ List<DiffSegment> proofreadDiff(String original, String corrected) {
   if (n == 0) return [DiffSegment(DiffKind.insert, corrected)];
   if (m == 0) return [DiffSegment(DiffKind.delete, original)];
 
-  // Standard LCS dynamic programming on passage-length word lists.
-  final dp = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
-  for (var i = n - 1; i >= 0; i--) {
-    for (var j = m - 1; j >= 0; j--) {
-      dp[i][j] = a[i] == b[j]
-          ? dp[i + 1][j + 1] + 1
-          : (dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1]);
-    }
+  var prefix = 0;
+  final minLen = n < m ? n : m;
+  while (prefix < minLen && a[prefix] == b[prefix]) {
+    prefix++;
+  }
+  var suffix = 0;
+  while (suffix < minLen - prefix && a[n - 1 - suffix] == b[m - 1 - suffix]) {
+    suffix++;
   }
 
-  final raw = <DiffSegment>[];
-  var i = 0, j = 0;
-  while (i < n && j < m) {
-    if (a[i] == b[j]) {
-      raw.add(DiffSegment(DiffKind.equal, a[i]));
-      i++;
-      j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      raw.add(DiffSegment(DiffKind.delete, a[i]));
-      i++;
-    } else {
-      raw.add(DiffSegment(DiffKind.insert, b[j]));
-      j++;
-    }
-  }
-  while (i < n) {
-    raw.add(DiffSegment(DiffKind.delete, a[i++]));
-  }
-  while (j < m) {
-    raw.add(DiffSegment(DiffKind.insert, b[j++]));
-  }
-
-  // Merge adjacent segments of the same DiffKind.
   final merged = <DiffSegment>[];
-  for (final seg in raw) {
-    if (merged.isNotEmpty && merged.last.kind == seg.kind) {
-      merged[merged.length - 1] = DiffSegment(seg.kind, '${merged.last.text}${seg.text}');
+  DiffKind? currentKind;
+  final buf = StringBuffer();
+  void emit(DiffKind kind, String text) {
+    if (currentKind == kind) {
+      buf.write(text);
     } else {
-      merged.add(seg);
+      if (currentKind case final prev?) {
+        merged.add(DiffSegment(prev, buf.toString()));
+        buf.clear();
+      }
+      currentKind = kind;
+      buf.write(text);
     }
+  }
+
+  for (var k = 0; k < prefix; k++) {
+    emit(DiffKind.equal, a[k]);
+  }
+
+  final midN = n - prefix - suffix;
+  final midM = m - prefix - suffix;
+  if (midN > 0 && midM > 0) {
+    // Standard LCS dynamic programming on the differing middle slice.
+    final cols = midM + 1;
+    final dp = Int32List((midN + 1) * cols);
+    for (var i = midN - 1; i >= 0; i--) {
+      final row = i * cols;
+      final nextRow = row + cols;
+      final ai = a[prefix + i];
+      for (var j = midM - 1; j >= 0; j--) {
+        if (ai == b[prefix + j]) {
+          dp[row + j] = dp[nextRow + j + 1] + 1;
+        } else {
+          final down = dp[nextRow + j];
+          final right = dp[row + j + 1];
+          dp[row + j] = down >= right ? down : right;
+        }
+      }
+    }
+
+    var i = 0, j = 0;
+    while (i < midN && j < midM) {
+      if (a[prefix + i] == b[prefix + j]) {
+        emit(DiffKind.equal, a[prefix + i]);
+        i++;
+        j++;
+      } else if (dp[(i + 1) * cols + j] >= dp[i * cols + j + 1]) {
+        emit(DiffKind.delete, a[prefix + i]);
+        i++;
+      } else {
+        emit(DiffKind.insert, b[prefix + j]);
+        j++;
+      }
+    }
+    while (i < midN) {
+      emit(DiffKind.delete, a[prefix + i++]);
+    }
+    while (j < midM) {
+      emit(DiffKind.insert, b[prefix + j++]);
+    }
+  } else {
+    for (var i = 0; i < midN; i++) {
+      emit(DiffKind.delete, a[prefix + i]);
+    }
+    for (var j = 0; j < midM; j++) {
+      emit(DiffKind.insert, b[prefix + j]);
+    }
+  }
+
+  for (var k = n - suffix; k < n; k++) {
+    emit(DiffKind.equal, a[k]);
+  }
+  if (currentKind case final lastKind?) {
+    merged.add(DiffSegment(lastKind, buf.toString()));
   }
   return merged;
 }
 
-List<String> _diffTokens(String s) => [
-  for (final m in RegExp(r'\S+|\s+').allMatches(s)) m.group(0)!,
-];
+List<String> _diffTokens(String s) => [for (final m in _diffTokenRe.allMatches(s)) m.group(0)!];
 
 /// One matched occurrence in a CrispSorter-style bulk correction preview.
 class BulkCorrectionMatch {
@@ -606,15 +703,222 @@ BulkCorrectionPreview previewBulkCorrection(
 /// Applies every match in [preview] non-destructively to [pack], preserving
 /// raw OCR snapshots and folio line geometry on every touched passage.
 Uint8List applyBulkCorrection(Pack pack, BulkCorrectionPreview preview, {String reviewer = ''}) {
-  var current = pack;
-  Uint8List? latest;
+  final passageCount = pack.passageCount;
+  final currentTextByPassage = <int, String>{};
+  final initialTextByPassage = <int, String>{};
+  final editedOrder = <int, int>{};
+  final revisions = <({int passage, String before, String after})>[];
+
   for (final match in preview.matches) {
-    if (match.after.trim() == current.passageText(match.passage).trim()) continue;
-    final result = editPassage(current, match.passage, match.after, reviewer: reviewer);
-    latest = result.bytes;
-    current = Pack.open(latest);
+    final p = match.passage;
+    if (p < 0 || p >= passageCount) {
+      throw RangeError.index(p, pack.refs, 'passage');
+    }
+    final currentText = currentTextByPassage[p] ??= pack.passageText(p).trim();
+    initialTextByPassage.putIfAbsent(p, () => currentText);
+    final cleaned = match.after.trim();
+    if (cleaned == currentText) continue;
+    editedOrder.putIfAbsent(p, () => editedOrder.length);
+    revisions.add((passage: p, before: currentText, after: cleaned));
+    currentTextByPassage[p] = cleaned;
   }
-  return latest ?? PackBuilder.from(pack).build();
+  if (revisions.isEmpty) return PackBuilder.from(pack).build();
+
+  final passageMeta =
+      <
+        int,
+        ({
+          ProofreadStatus status,
+          String reviewer,
+          String note,
+          String originalRaw,
+          bool hasDoubt,
+          bool clearDoubt,
+        })
+      >{};
+  for (final p in editedOrder.keys) {
+    Annotation? proof;
+    Annotation? ocr;
+    var hasDoubt = false;
+    for (final a in pack.annotationsOf(p)) {
+      if (a.type == 'proofread') proof = a;
+      if (a.type == 'ocr') ocr = a;
+      if (a.type == 'doubt') hasDoubt = true;
+    }
+    final parsedStatus = proof != null ? _statusByName[proof.data['status']] : null;
+    final existingStatus =
+        parsedStatus ?? (hasDoubt ? ProofreadStatus.problematic : ProofreadStatus.unproofread);
+    final effectiveReviewer = reviewer.isNotEmpty ? reviewer : (proof?.data['reviewer'] ?? '');
+    final effectiveNote = proof?.data['note'] ?? '';
+    final originalRaw = ocr?.data['raw'] ?? initialTextByPassage[p]!;
+    final clearDoubt =
+        existingStatus == ProofreadStatus.proofread || existingStatus == ProofreadStatus.validated;
+    passageMeta[p] = (
+      status: existingStatus,
+      reviewer: effectiveReviewer,
+      note: effectiveNote,
+      originalRaw: originalRaw,
+      hasDoubt: hasDoubt,
+      clearDoubt: clearDoubt,
+    );
+  }
+
+  // Preserve non-derived layer names (PackBuilder.from drops fold/word caches).
+  final extraLayers = [
+    for (final name in pack.layerNames)
+      if (name != 'text' &&
+          name != 'after' &&
+          name != 'form' &&
+          name != 'word' &&
+          !name.endsWith('~'))
+        (name, pack.layer(name)!),
+  ];
+  final textLayer = pack.layer('text')!;
+  final afterLayer = pack.layer('after')!;
+
+  final builder = PackBuilder(pack.info);
+  final oldStarts = Int32List(passageCount);
+  final oldEnds = Int32List(passageCount);
+  final newStarts = Int32List(passageCount);
+  final newEnds = Int32List(passageCount);
+
+  for (var p = 0; p < passageCount; p++) {
+    final os = pack.start(p);
+    final oe = pack.end(p);
+    oldStarts[p] = os;
+    oldEnds[p] = oe;
+    if (editedOrder.containsKey(p)) {
+      final (:lead, :tokens) = tokenisePassage(currentTextByPassage[p]!);
+      builder.passage(pack.refs[p], lead: lead);
+      newStarts[p] = builder.tokenCount;
+      for (final (:word, :after) in tokens) {
+        builder.token(word, after: after);
+      }
+      // An empty correction still needs a span. A point between passages
+      // would attach the line, OCR and history to the preceding passage.
+      if (tokens.isEmpty) builder.token('', after: '');
+      newEnds[p] = builder.tokenCount;
+    } else {
+      builder.passage(pack.refs[p], lead: pack.lead(p));
+      newStarts[p] = builder.tokenCount;
+      if (extraLayers.isEmpty) {
+        for (var t = os; t < oe; t++) {
+          builder.token(textLayer.value(t), after: afterLayer.value(t));
+        }
+      } else {
+        for (var t = os; t < oe; t++) {
+          builder.token(
+            textLayer.value(t),
+            after: afterLayer.value(t),
+            layers: {
+              for (final (name, layer) in extraLayers)
+                if (layer.value(t) case final v when v.isNotEmpty) name: v,
+            },
+          );
+        }
+      }
+      newEnds[p] = builder.tokenCount;
+    }
+  }
+
+  final oldTokenCount = pack.tokenCount;
+  final totalDelta = builder.tokenCount - oldTokenCount;
+
+  int? targetPassageFor(Annotation a) {
+    if (a.start < a.end) {
+      if (a.start < 0 || a.start >= oldTokenCount) return null;
+      final p = pack.passageOf(a.start);
+      if (a.end <= oldEnds[p] && editedOrder.containsKey(p)) return p;
+      return null;
+    }
+    final x = a.start;
+    if (x < 0 || x > oldTokenCount) return null;
+    final lastP = x < oldTokenCount ? pack.passageOf(x) : passageCount - 1;
+    if (x == oldTokenCount && (oldStarts[lastP] != x || oldEnds[lastP] != x)) return null;
+    int? best;
+    var bestOrder = 0x7fffffff;
+    if (editedOrder[lastP] case final ord?) {
+      if (x >= oldStarts[lastP] &&
+          x <= oldEnds[lastP] &&
+          (x < oldEnds[lastP] || x == oldStarts[lastP])) {
+        best = lastP;
+        bestOrder = ord;
+      }
+    }
+    var q = lastP - 1;
+    while (q >= 0 && oldStarts[q] == x && oldEnds[q] == x) {
+      if (editedOrder[q] case final ord? when ord < bestOrder) {
+        best = q;
+        bestOrder = ord;
+      }
+      q--;
+    }
+    return best;
+  }
+
+  int remapStart(int index) {
+    if (index < 0) return index;
+    if (index >= oldTokenCount) return index + totalDelta;
+    final p = pack.passageOf(index);
+    return editedOrder.containsKey(p) ? newStarts[p] : newStarts[p] + (index - oldStarts[p]);
+  }
+
+  int remapEnd(int index) {
+    if (index <= 0) return index;
+    if (index >= oldTokenCount) return index + totalDelta;
+    final p = pack.passageOf(index - 1);
+    return editedOrder.containsKey(p) ? newEnds[p] : newStarts[p] + (index - oldStarts[p]);
+  }
+
+  for (final a in pack.annotations) {
+    final target = targetPassageFor(a);
+    if (target != null) {
+      if (a.type == 'proofread') continue;
+      if (a.type == 'ocr') continue;
+      if (passageMeta[target]!.clearDoubt && a.type == 'doubt') continue;
+      final ns = newStarts[target];
+      final ne = newEnds[target];
+      final mappedEnd = a.start == a.end && a.type != 'line' ? ns : ne;
+      builder.annotations.add(Annotation(a.type, ns, mappedEnd, a.data));
+    } else {
+      builder.annotations.add(Annotation(a.type, remapStart(a.start), remapEnd(a.end), a.data));
+    }
+  }
+
+  final timestamp = DateTime.now().toUtc().toIso8601String();
+  for (final MapEntry(key: p, value: meta) in passageMeta.entries) {
+    final ns = newStarts[p];
+    final ne = newEnds[p];
+    builder.annotations.add(Annotation('ocr', ns, ne, {'raw': meta.originalRaw}));
+    if (meta.status != ProofreadStatus.unproofread ||
+        meta.hasDoubt ||
+        meta.reviewer.isNotEmpty ||
+        meta.note.isNotEmpty) {
+      builder.annotations.add(
+        Annotation('proofread', ns, ne, {
+          'status': meta.status.name,
+          if (meta.reviewer.isNotEmpty) 'reviewer': meta.reviewer,
+          if (meta.note.isNotEmpty) 'note': meta.note,
+        }),
+      );
+    }
+  }
+  for (final rev in revisions) {
+    final p = rev.passage;
+    final meta = passageMeta[p]!;
+    builder.annotations.add(
+      Annotation('proofread-revision', newStarts[p], newEnds[p], {
+        'before': rev.before,
+        'after': rev.after,
+        'status': meta.status.name,
+        if (meta.reviewer.isNotEmpty) 'reviewer': meta.reviewer,
+        if (meta.note.isNotEmpty) 'note': meta.note,
+        'timestamp': timestamp,
+      }),
+    );
+  }
+
+  return builder.build();
 }
 
 /// One ranked OCR spelling suggestion derived from confusion pairs and edit distance.
@@ -639,22 +943,32 @@ String _ocrConfusionKey(String s) => s
 
 int _editDistanceBounded(String a, String b, {int maxDist = 2}) {
   final la = a.runes.toList(), lb = b.runes.toList();
-  if ((la.length - lb.length).abs() > maxDist) return maxDist + 1;
-  var prev = List<int>.generate(lb.length + 1, (i) => i);
-  for (var i = 0; i < la.length; i++) {
-    final curr = List<int>.filled(lb.length + 1, 0);
+  final na = la.length, nb = lb.length;
+  if ((na - nb).abs() > maxDist) return maxDist + 1;
+  var prev = Int32List(nb + 1);
+  var curr = Int32List(nb + 1);
+  for (var j = 0; j <= nb; j++) {
+    prev[j] = j;
+  }
+  for (var i = 0; i < na; i++) {
     curr[0] = i + 1;
     var rowMin = curr[0];
-    for (var j = 0; j < lb.length; j++) {
-      final cost = la[i] == lb[j] ? 0 : 1;
-      final v = [prev[j + 1] + 1, curr[j] + 1, prev[j] + cost].reduce((x, y) => x < y ? x : y);
+    final ai = la[i];
+    for (var j = 0; j < nb; j++) {
+      final del = prev[j + 1] + 1;
+      final ins = curr[j] + 1;
+      final sub = prev[j] + (ai == lb[j] ? 0 : 1);
+      var v = del < ins ? del : ins;
+      if (sub < v) v = sub;
       curr[j + 1] = v;
       if (v < rowMin) rowMin = v;
     }
     if (rowMin > maxDist) return maxDist + 1;
+    final tmp = prev;
     prev = curr;
+    curr = tmp;
   }
-  return prev.last;
+  return prev[nb];
 }
 
 /// A vocabulary by what OCR mistakes for each other, to look up many words
@@ -674,9 +988,16 @@ class OcrConfusions {
   /// or like none.
   String? of(String word) {
     if (_lower.contains(word.toLowerCase())) return null;
-    final alike = _byKey[_ocrConfusionKey(word)];
+    final key = _ocrConfusionKey(word);
+    final alike = _byKey[key];
     if (alike == null) return null;
-    return suggestOcrCorrections(word, alike, limit: 1).firstOrNull?.word;
+    return _suggestOcrCorrections(
+      word,
+      alike,
+      limit: 1,
+      knownConfusionKey: key,
+      candidatesMatchKey: true,
+    ).firstOrNull?.word;
   }
 }
 
@@ -687,11 +1008,22 @@ List<OcrSuggestion> suggestOcrCorrections(
   String word,
   Iterable<String> vocabulary, {
   int limit = 6,
+}) => _suggestOcrCorrections(word, vocabulary, limit: limit);
+
+List<OcrSuggestion> _suggestOcrCorrections(
+  String word,
+  Iterable<String> vocabulary, {
+  required int limit,
+  String? knownConfusionKey,
+  bool candidatesMatchKey = false,
 }) {
   final target = word.trim();
   if (target.isEmpty) return const [];
+  final targetUntrimmed = target.length == word.length;
   final targetLower = target.toLowerCase();
-  final targetConf = _ocrConfusionKey(target);
+  final targetConf = knownConfusionKey != null && targetUntrimmed
+      ? knownConfusionKey
+      : _ocrConfusionKey(target);
   final seen = <String>{targetLower};
   final out = <OcrSuggestion>[];
 
@@ -700,7 +1032,9 @@ List<OcrSuggestion> suggestOcrCorrections(
     if (cand.isEmpty) continue;
     final lower = cand.toLowerCase();
     if (!seen.add(lower)) continue;
-    final confHit = _ocrConfusionKey(cand) == targetConf;
+    final confHit =
+        (candidatesMatchKey && targetUntrimmed && cand.length == raw.length) ||
+        _ocrConfusionKey(cand) == targetConf;
     final dist = _editDistanceBounded(targetLower, lower, maxDist: 2);
     if (confHit || dist <= 2) {
       out.add(OcrSuggestion(word: cand, distance: dist, confusionMatch: confHit));

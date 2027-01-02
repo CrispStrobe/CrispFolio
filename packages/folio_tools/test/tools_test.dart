@@ -1251,6 +1251,67 @@ void main() {
     expect(showCorpus(none), contains('only in: '));
   });
 
+  test('Guide edition discovery agrees across browsing, CLI and MCP in both directions', () async {
+    Set<String> ids(Json row) => {
+      for (final l in (row['languages']! as List).cast<Json>())
+        for (final t in (l['texts']! as List).cast<Json>()) t['id']! as String,
+    };
+    const weiss = 'maimonides-guide-weiss';
+    const latin = 'maimonides-dux-munich-clm-7936b';
+    const buxtorf = 'dataset-etext.buxtorf-1629';
+    final snapshot = decodeReaderIndex(
+      Uint8List.fromList(
+        gzip.encode(
+          utf8.encode(
+            [
+              'crispfolio-reader-index-v2\t${'a' * 40}\t${'b' * 40}',
+              'dataset-etext\t$buxtorf\tla\t1\tMoses Maimonides\tGuide for the Perplexed\t'
+                  'Johann Buxtorf, Doctor perplexorum (1629)',
+            ].join('\n'),
+          ),
+        ),
+      ),
+    );
+    setReaderIndexLoader((id) async => snapshot[id]);
+    addTearDown(() => setReaderIndexLoader(null));
+    final germanResult = await run('editions', {'text': weiss, 'published': 'no'});
+    final latinResult = await run('editions', {'text': latin, 'published': 'no'});
+    expect(ids(germanResult), ids(latinResult));
+    expect(ids(germanResult), ids(await run('editions', {'text': buxtorf, 'published': 'no'})));
+    expect(ids(germanResult), ids(await run('corpus', {'query': weiss})));
+    expect((await findEntry(buxtorf))?.info().id, buxtorf);
+    expect(
+      ids(germanResult),
+      containsAll([
+        weiss,
+        latin,
+        buxtorf,
+        'otzar-etext-a.guide-munk-1856-jrb',
+        'guide-arabic-munk-draft',
+        'sefaria-classics.guide-for-the-perplexed',
+        'judaica-etext-a.sefaria-tc-b3d4934366b6-fr',
+      ]),
+    );
+    final response =
+        jsonDecode(
+              (await McpServer(_library).handle(
+                jsonEncode({
+                  'jsonrpc': '2.0',
+                  'id': 42,
+                  'method': 'tools/call',
+                  'params': {
+                    'name': 'find_editions',
+                    'arguments': {'text': weiss, 'published': 'no'},
+                  },
+                }),
+              ))!,
+            )
+            as Json;
+    expect((response['result'] as Json)['structuredContent'], germanResult);
+    final french = await run('editions', {'text': latin, 'language': 'fr', 'published': 'no'});
+    expect(ids(french), {'judaica-etext-a.sefaria-tc-b3d4934366b6-fr'});
+  });
+
   test('a search takes all installed books of a work', () async {
     Pack book(String id, String title, String words) => Pack.open(
       (PackBuilder(
@@ -1289,9 +1350,64 @@ void main() {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
+      'editions': {'text': 'maimonides-guide-weiss', 'published': 'no'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
+      'aggregate': {'text': 'gnt'},
+      'sketch': {'text': 'gnt', 'word': 'ἀρχή'},
+      'sketch-diff': {'text': 'gnt', 'word': 'ἀρχή', 'other': 'λόγος'},
+      'textometry': {'text': 'gnt'},
+      'keyness': {'text': 'gnt', 'reference': 'gnt'},
+      'thesaurus': {'text': 'gnt', 'word': 'ἀρχή'},
+      'trends': {'text': 'gnt', 'words': 'ἀρχή,λόγος', 'segments': 3},
+      'ngrams': {'text': 'gnt', 'n': 2, 'min_freq': 1},
+      'stylometry': {'text': 'gnt', 'by_part': 'yes', 'mfw': 10},
+      'concordance': {'text': 'gnt', 'query': 'λόγος', 'sort': 'right1'},
+      'vocab-growth': {'text': 'gnt', 'steps': 4},
+      'research': {'recipe': '{"version":1,"text":"gnt","steps":[{"op":"coverage"}]}'},
+      'reuse': {'text': 'gnt'},
+      'citation-graph': {'text': 'gnt'},
+      'collate-multi': {'text': 'gnt,gnt'},
+      'stemma': {'text': 'apparatus'},
+      'publish': {'text': 'apparatus'},
+      'correct-token': {'text': 'gnt', 'token': 0},
+      'annotate-apparatus': {
+        'text': 'gnt',
+        'stream': 'commentary',
+        'body': 'Editorial note',
+        'token': 0,
+      },
+      'eval-ud': {'predicted': 'gnt', 'gold': 'gnt'},
+      'matrix': {'text': 'gnt'},
+      'tei-extract': {'text': 'gnt', 'selector': 'cit'},
+      'tei-network': {'text': 'gnt'},
+      'stemma-diagnostics': {'text': 'apparatus'},
+      'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
+      'study-scale': {'scales': '1000', 'samples': 3, 'check_cancel': 'yes'},
+      'study-diff': {
+        'baseline': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+        'candidate': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+      },
+      'reuse-budget': {'dataset': 'builtin', 'external': 'builtin', 'budget': 8},
+      'commentary-map': {'action': 'list'},
+      'quran': {'ref': '1:1', 'presets': 'yes'},
+      'tafsir': {'ref': '1:1'},
+      'qiraat': {'readers': 'yes'},
+      'quran-witnesses': {'year_ce': 700},
+      'quran-parallels': {'ref': '5:32'},
+      'mutashabihat': {'ref': '1:1'},
+      'tajwid': {'arabic': 'مِنْ بَعْدِ'},
+      'isnad': {'arabic': 'حدثنا محمد عن مجاهد عن ابن عباس'},
+      'quran-research': {'ref': '1:1'},
+      'semitic-cognates': {
+        'text_a': 'قرآن فرقان صلاة',
+        'lang_a': 'ar',
+        'text_b': 'ܩܪܝܢܐ ܦܘܪܩܢܐ ܨܠܘܬܐ',
+        'lang_b': 'syr',
+      },
+      'intertext-discover': {'query': 'seven sleepers in the cave ephesus'},
+      'intertext-graph': {'ref': '112:1'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1331,6 +1447,28 @@ void main() {
       'inspect': {'language': 'ar', 'words': 'الكتاب'},
       'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'themes': <String, Object?>{},
+      'terms': {'query': 'intellect'},
+      'identity': {'query': 'Maimonides'},
+      'quotations': {'text': 'gnt', 'source': 'gnt'},
+      'shelfmarks': {'references': 'SCTA|Paris, BnF, MS lat. 15880|w1;DRCS|BnF lat. 15880|w2'},
+      'reception': {'query': 'Dux neutrorum'},
+      'diplomatic': {'text': 'gnt', 'ref': 'John.1.1'},
+      'historical-dict': {'query': 'Lewis & Short'},
+      'topics': {'query': 'creation'},
+      'alignment-export': {'text': 'gnt', 'target': 'gnt', 'limit': 2},
+      'lxx': {'book': 'JER.46.1'},
+      'dependence': {'query': 'λόγος', 'text': 'gnt', 'source': 'gnt'},
+      'marks-evidence': {'text': 'gnt'},
+      'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'scopes': {'action': 'list'},
+      'arabic-names': {'nasab': 'ibn Rushd'},
+      'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
+      'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
+      'dossier': {'text': 'gnt'},
+      'reconcile-corpus': {
+        'manifest_json':
+            '[{"id":"c1","sourceName":"OpenITI","title":"Logos","language":"grc","textLicence":"CC-BY-4.0","attribution":"Test","sourceVersion":"v1"}]',
+      },
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -1344,6 +1482,41 @@ void main() {
         'mode': 'declare',
       },
       'learn-tsv': {'text': 'gnt'},
+      'profile': {'text': 'gnt'},
+      'features': {'text': 'gnt'},
+      'values': {'text': 'gnt', 'feature': 'text'},
+      'graph-search': {'text': 'gnt', 'query': 'passage\n  word'},
+      'node': {'text': 'gnt', 'node': 0},
+      'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
+      'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
+      'doc': {'text': 'gnt'},
+      'overlays': {'text': 'gnt'},
+      'apparatus': {'text': 'apparatus'},
+      'appendix': {'text': 'gnt', 'format': 'markdown'},
+      'prosody-overlay': {'text': 'gnt', 'attach': 'no'},
+      'index': {'action': 'status', 'kind': 'all', 'text': 'gnt'},
+      'standoff-align': {'action': 'list'},
+      'study-job': {'action': 'list'},
+      'lexicon-search': {'query': 'ἀρχ*'},
+      'lexicon-senses': {'query': 'beginning'},
+      'cluster': {'text': 'gnt,gnt-de', 'method': 'ward', 'k': 2},
+      'rolling-style': {'target': 'gnt', 'references': 'gnt-de', 'window': 10, 'step': 10},
+      'eval-reuse': {
+        'text': 'gnt,gnt-de',
+        'gold': 'gnt,JHN 1:1,gnt-de,JHN 1:1',
+        'mode': 'verbatim',
+      },
+      'diachronic': {'text': 'gnt,gnt-de', 'queries': 'ἀρχῇ', 'bin_years': 100},
+      'adjudicate': {
+        'action': 'agreement',
+        'reviews': 'span:a:0-5->b:0-5,alice,confirmed\nspan:a:0-5->b:0-5,bob,confirmed',
+      },
+      'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
+      'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
+      'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
+      'topic-model': {'text': 'gnt,gnt-de', 'topics': 2, 'iterations': 15},
+      'authorship': {'mode': 'zeta', 'target': 'gnt', 'candidates': 'gnt-de', 'slice_tokens': 10},
+      'grammar-profile': {'text': 'tree'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -1379,6 +1552,8 @@ void main() {
             'meanings',
             'prepare',
             'meaning',
+            // Needs the two indexed fixtures in cross_language_test.dart.
+            'related-passages',
             'names',
           }.contains(c.name),
     )) {
@@ -1943,6 +2118,36 @@ void main() {
     final words = ((shown['passages'] as List).single as Json)['words'] as List;
     expect([for (final w in words) (w as Json)['translation']], ['Mensch', 'sprach']);
     expect(showInterlinear(shown), contains('= Mensch sprach'));
+    expect(done.containsKey('morphology'), isFalse);
+    await expectLater(
+      call('align', {'text': 'la', 'translation': 'de', 'morphology': 'unknown'}),
+      throwsA(isA<UserError>()),
+    );
+    for (final option in ['model', 'semantic']) {
+      await expectLater(
+        call('align', {
+          'text': 'la',
+          'translation': 'de',
+          'morphology': 'latin-german',
+          option: 'explicit',
+        }),
+        throwsA(
+          isA<UserError>().having((e) => e.message, 'message', contains('Offline morphology')),
+        ),
+      );
+    }
+    final normalized = await call('align', {
+      'model': 'none',
+      'semantic': 'none',
+      'text': 'la',
+      'translation': 'de',
+      'morphology': 'latin-german',
+    });
+    expect(normalized['morphology'], 'latin-german');
+    expect(normalized['linked'], 8);
+    expect(normalized.containsKey('model'), isFalse);
+    expect(normalized.containsKey('semantic'), isFalse);
+    expect(showInterlinear(await call('interlinear', place)), contains('= Mensch sprach'));
   });
 
   test('texts divided differently are matched with a model for meaning and known places', () async {
@@ -2177,6 +2382,11 @@ void main() {
     final large = models.singleWhere((m) => m.id == 'many-languages');
     expect(large.fits(john, 'de'), isTrue);
     expect(large.fits(plato, 'de'), isFalse);
+    expect(large.experimentalFor(plato, 'de'), isTrue);
+    expect(large.experimentalFor(plato, 'fr'), isFalse);
+    expect(large.experimentalFor(john, 'de'), isFalse);
+    expect(TranslationService(ServiceKind.lingva).usesModernGreek('grc'), isTrue);
+    expect(TranslationService(ServiceKind.chat).usesModernGreek('grc'), isFalse);
     expect(large.fits(info('l', 'la-x-medieval', 'plain'), 'de'), isTrue);
     expect(models.singleWhere((m) => m.id == 'madlad').fits(plato, 'fr'), isTrue);
 
@@ -2837,6 +3047,1460 @@ void main() {
       isNonZero,
     );
   });
+
+  test(
+    'SCH-04 identity resolves four-level IDs, cross-script variants, and ambiguity guards',
+    () async {
+      final guide =
+          PackBuilder(
+              PackInfo(
+                id: 'guide-he-tibbon',
+                title: 'מורה נבוכים',
+                author: 'רמב״ם',
+                translator: 'Samuel ibn Tibbon',
+                language: 'he',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('שכל');
+      final lib = MemoryLibrary([Pack.open(guide.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'identity');
+
+      final byText = await cmd.run(lib, {'text': 'guide-he-tibbon'});
+      final ed = byText['edition']! as Map<String, Object?>;
+      expect(ed['authorId'], 'author:maimonides');
+      expect(ed['workId'], 'work:maimonides/guide-for-the-perplexed');
+      expect(
+        ed['translationId'],
+        'translation:maimonides/guide-for-the-perplexed:he:samuel-ibn-tibbon',
+      );
+      expect(ed['editionId'], 'guide-he-tibbon');
+
+      final byArabic = await cmd.run(lib, {'query': 'دلالة الحائرين'});
+      expect(
+        (byArabic['work']! as Map<String, Object?>)['id'],
+        'work:maimonides/guide-for-the-perplexed',
+      );
+      expect((byArabic['editions']! as List).length, 1);
+
+      final bare = await cmd.run(lib, {'query': 'Gregory'});
+      expect(bare['ambiguous'], isTrue);
+      expect(cmd.show(bare), contains('Ambiguous bare short author name'));
+
+      final authorsTsv = await cmd.run(lib, {'kind': 'authors', 'format': 'tsv'});
+      expect(cmd.show(authorsTsv), startsWith('author_id\tpreferred_name\tfloruit\t'));
+      expect(cmd.show(authorsTsv), contains('author:john-scottus-eriugena\tJohn Scottus Eriugena'));
+      final worksTsv = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'tsv'});
+      expect(cmd.show(worksTsv), startsWith('work_id\tauthor_id\tpreferred_title\t'));
+      expect(cmd.show(worksTsv), contains('work:john-scottus-eriugena/periphyseon'));
+      final authorsMd = await cmd.run(lib, {'kind': 'authors', 'format': 'markdown'});
+      expect(cmd.show(authorsMd), contains('# Canonical Scholarly Authors ('));
+      expect(cmd.show(authorsMd), contains('`author:maximus-confessor`'));
+      final worksMd = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'markdown'});
+      expect(cmd.show(worksMd), contains('# Canonical Scholarly Works ('));
+      expect(cmd.show(worksMd), contains('`work:john-scottus-eriugena/periphyseon`'));
+    },
+  );
+
+  test('PARITY-01 usage screens local vs ungranted remote providers fail-closed', () async {
+    final cmd = commands.firstWhere((c) => c.name == 'usage');
+    final localUsage = await cmd.run(_library, {'text': 'gnt'});
+    final localPerm = localUsage['providerPermission']! as Map<String, Object?>;
+    expect(localPerm['provider'], 'local');
+    expect(localPerm['allowed'], isTrue);
+    expect(localPerm['status'], 'active');
+
+    final remoteUsage = await cmd.run(_library, {'text': 'gnt', 'provider': 'remote-api'});
+    final remotePerm = remoteUsage['providerPermission']! as Map<String, Object?>;
+    expect(remotePerm['provider'], 'remote-api');
+    expect(remotePerm['allowed'], isFalse);
+    expect(remotePerm['status'], 'missing');
+  });
+
+  test('SCH-03 terms supports domain, language, and passage concept detection across languages', () async {
+    final faPack = open(
+      importPlain('سعادت و فضیلت در فلسفه اخلاق', info('ethics-fa', 'fa', 'numbers')),
+    );
+    final dePack = open(
+      importPlain('Die Tugend und die Glückseligkeit', info('ethics-de', 'de', 'numbers')),
+    );
+    final lib = MemoryLibrary([faPack, dePack]);
+    final cmd = commands.firstWhere((c) => c.name == 'terms');
+
+    // Domain + language filter
+    final ethicsSa = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa'});
+    final ethicsConcepts = (ethicsSa['concepts']! as List).cast<Map<String, Object?>>();
+    expect(
+      ethicsConcepts.map((c) => c['id']),
+      containsAll(['virtue-arete', 'justice-dikaiosyne', 'happiness-eudaimonia']),
+    );
+    for (final c in ethicsConcepts) {
+      final exprs = (c['expressions']! as List).cast<Map<String, Object?>>();
+      expect(exprs.every((e) => e['language'] == 'sa'), isTrue);
+    }
+    expect(
+      (ethicsSa['languages']! as List).cast<String>(),
+      containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+    );
+
+    // Passage detection on Persian text finds virtue-arete and happiness-eudaimonia
+    // and collects attestations from both Persian and German installed editions.
+    final detected = await cmd.run(lib, {'text': 'ethics-fa', 'ref': '1'});
+    final found = (detected['concepts']! as List).cast<Map<String, Object?>>();
+    expect(found.map((c) => c['id']), containsAll(['virtue-arete', 'happiness-eudaimonia']));
+    final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
+    final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
+    expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
+
+    // Cross-edition terminology audit (`--with`) matches فضیلت → Tugend and سعادت → Glückseligkeit.
+    final audit = await cmd.run(lib, {'text': 'ethics-fa', 'with': 'ethics-de'});
+    expect(audit['matchedCount'], greaterThanOrEqualTo(2));
+    expect(audit['unmatchedCount'], 0);
+    final shown = cmd.show(audit);
+    expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
+    expect(shown, contains('Tugend'));
+    expect(shown, contains('Glückseligkeit'));
+
+    // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
+    final tsvGlossary = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa', 'format': 'tsv'});
+    expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
+    expect(cmd.show(tsvGlossary), contains('virtue-arete'));
+
+    final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
+    final customAudit = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'with': 'ethics-de',
+      'glossary': customTsv,
+      'query': 'custom-akhlaq',
+      'format': 'tsv',
+    });
+    expect(customAudit['matchedCount'], 1);
+    expect(cmd.show(customAudit), contains('custom-akhlaq'));
+    expect(cmd.show(customAudit), contains('\tmatched\t'));
+
+    // Whole-work concept profile when --text is passed without --ref (plus TSV & co-occurrences).
+    final profiled = await cmd.run(lib, {'text': 'ethics-de'});
+    final profile = profiled['profile']! as Map<String, Object?>;
+    expect(profile['editionId'], 'ethics-de');
+    expect(profile['passagesWithTerms'], 1);
+    expect(profile['coOccurrences'], isNotEmpty);
+    expect(cmd.show(profiled), contains('Concept profile:'));
+    expect(cmd.show(profiled), contains('Co-occurring concepts:'));
+    final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
+    expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+    final profileMd = await cmd.run(lib, {'text': 'ethics-de', 'format': 'markdown'});
+    expect(cmd.show(profileMd), contains('# Philosophical Concept Profile:'));
+    expect(cmd.show(profileMd), contains('`virtue-arete`'));
+    final queryMd = await cmd.run(lib, {'query': 'active intellect', 'format': 'markdown'});
+    expect(cmd.show(queryMd), contains('# Active Intellect (`active-intellect`)'));
+    expect(cmd.show(queryMd), contains('| Language | Form | Transliteration | Variants |'));
+
+    // Cross-work concept profile comparison across Persian & German via --profile_with.
+    final profileCmp = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'profile_with': 'ethics-de',
+      'format': 'tsv',
+    });
+    final cmpMap = profileCmp['profileComparison']! as Map<String, Object?>;
+    expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
+    expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
+    expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
+    final profileCmpMd = await cmd.run(lib, {
+      'text': 'ethics-fa',
+      'profile_with': 'ethics-de',
+      'format': 'markdown',
+    });
+    expect(cmd.show(profileCmpMd), contains('# Cross-Work Concept Comparison:'));
+    expect(cmd.show(profileCmpMd), contains('`virtue-arete`'));
+
+    // Cross-corpus concept profile via comma-separated IDs & CAT-07 scope:<facet-expr>.
+    final corpusRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'tsv'});
+    final corpusMap = corpusRes['corpusProfile']! as Map<String, Object?>;
+    expect(corpusMap['editionCount'], 2);
+    expect((corpusMap['languages']! as List).cast<String>(), containsAll(['fa', 'de']));
+    expect(
+      cmd.show(corpusRes),
+      startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
+    );
+    expect(cmd.show(corpusRes), contains('virtue-arete\t'));
+    final corpusMd = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'markdown'});
+    expect(cmd.show(corpusMd), contains('# Subcorpus Concept Profile:'));
+    expect(cmd.show(corpusMd), contains('`virtue-arete`'));
+
+    final scopedRes = await cmd.run(lib, {'text': 'scope:lang:de'});
+    final scopedCorpus = scopedRes['corpusProfile']! as Map<String, Object?>;
+    expect(scopedCorpus['editionIds'], ['ethics-de']);
+    expect(scopedRes['scope'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(scopedRes), contains('Corpus concept profile: 1 editions (de)'));
+    final scopedVirtue = (scopedRes['concepts']! as List).cast<Map<String, Object?>>().firstWhere(
+      (c) => c['id'] == 'virtue-arete',
+    );
+    final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
+    expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
+
+    // Concept co-occurrence network export (--format=graphml & --format=dot) and --progression=yes.
+    final gmlRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'graphml'});
+    expect(cmd.show(gmlRes), contains('<graphml '));
+    expect(cmd.show(gmlRes), contains('virtue-arete'));
+    final dotRes = await cmd.run(lib, {'text': 'ethics-de', 'format': 'dot'});
+    expect(cmd.show(dotRes), startsWith('graph '));
+    expect(cmd.show(dotRes), contains('--'));
+    final progRes = await cmd.run(lib, {'text': 'ethics-de', 'progression': 'yes', 'bins': 2});
+    expect(progRes['progression'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(progRes), contains('Concept progression:'));
+    final progTsv = await cmd.run(lib, {
+      'text': 'ethics-de',
+      'progression': 'yes',
+      'format': 'tsv',
+    });
+    expect(cmd.show(progTsv), startsWith('concept_id\tlabel\tdomain\ttotal_passages\t'));
+
+    // Edition × concept frequency matrix (--matrix=yes --format=csv|tsv --per_thousand=yes).
+    final matRes = await cmd.run(lib, {
+      'text': 'ethics-fa,ethics-de',
+      'matrix': 'yes',
+      'format': 'csv',
+      'per_thousand': 'yes',
+    });
+    expect(matRes['matrix'], isA<Map<Object?, Object?>>());
+    expect(cmd.show(matRes), startsWith('edition_id,title,language,total_passages,'));
+    expect(cmd.show(matRes), contains('ethics-de'));
+    final matText = await cmd.run(lib, {'text': 'scope:lang:de', 'matrix': 'yes'});
+    expect(cmd.show(matText), contains('Concept matrix: 1 edition(s)'));
+
+    // Cross-language conceptual similarity ranking (--similar=yes --format=tsv).
+    final simRes = await cmd.run(lib, {
+      'text': 'ethics-fa,ethics-de',
+      'similar': 'yes',
+      'format': 'tsv',
+    });
+    expect(simRes['similarity'], isA<List<Object?>>());
+    expect(
+      cmd.show(simRes),
+      startsWith('first_edition\tfirst_language\tsecond_edition\tsecond_language\t'),
+    );
+    expect(cmd.show(simRes), contains('ethics-fa\tfa\tethics-de\tde\t'));
+
+    // SCH-08: folio historical-dict --format=tsv exports filtered dictionaries and resolved citations.
+    final hdTsvCmd = commands.firstWhere((c) => c.name == 'historical-dict');
+    final hdDicts = await hdTsvCmd.run(lib, {
+      'language': 'la',
+      'target_language': 'de',
+      'format': 'tsv',
+    });
+    expect(hdTsvCmd.show(hdDicts), startsWith('id\ttitle\tauthor\tyear\t'));
+    expect(hdTsvCmd.show(hdDicts), contains('ingerslev-la-de\t'));
+    final hdTsvCites = await hdTsvCmd.run(lib, {
+      'citations': 'Arist. Metaph. 1028a; BSB II.1.14',
+      'format': 'tsv',
+    });
+    expect(hdTsvCmd.show(hdTsvCites), startsWith('work\tref\tresolved_work_id\t'));
+    expect(hdTsvCmd.show(hdTsvCites), contains('work:aristotle/metaphysics'));
+
+    // SCH-09: folio apparatus / critical_apparatus extracts, filters, exports, and computes witness agreement.
+    final appCmd = commands.firstWhere((c) => c.name == 'apparatus');
+    final appBuilder = PackBuilder(info('wit-base', 'la', 'numbers'))
+      ..passage('1.1')
+      ..token('principium', after: ' ')
+      ..token('sapientiae', after: ' ')
+      ..token('timor')
+      ..annotations.addAll([
+        Annotation('reading', 0, 1, {'text': 'initium', 'wit': '#A #B', 'note': 'fol. 1r'}),
+        Annotation('reading', 0, 2, {'text': 'principium verae', 'wit': '#C'}),
+        Annotation('unclear', 2, 3, {'text': 'amor', 'wit': '#B', 'cert': 'low'}),
+      ]);
+    final witB = PackBuilder(info('wit-b', 'la', 'numbers'))
+      ..passage('1.1')
+      ..token('initium', after: ' ')
+      ..token('sapientiae', after: ' ')
+      ..token('timor');
+    final appLib = MemoryLibrary([Pack.open(appBuilder.build()), Pack.open(witB.build())]);
+    final appRes = await appCmd.run(appLib, {'text': 'wit-base'});
+    expect(appCmd.show(appRes), contains('Apparatus: wit-base'));
+    expect(appCmd.show(appRes), contains('principium ] initium'));
+    final appOverlap = await appCmd.run(appLib, {
+      'text': 'wit-base',
+      'overlapping': 'yes',
+      'format': 'markdown',
+    });
+    expect(appCmd.show(appOverlap), contains('### 1.1'));
+    expect(appCmd.show(appOverlap), contains('principium ] initium'));
+    expect(appCmd.show(appOverlap), isNot(contains('amor')));
+    final appTsv = await appCmd.run(appLib, {'text': 'wit-base', 'witness': 'B', 'format': 'tsv'});
+    expect(appCmd.show(appTsv), startsWith('ref\tkind\tstart\tend\tlemma\treading\twitnesses\t'));
+    expect(appCmd.show(appTsv), contains('initium'));
+    final appAgree = await appCmd.run(appLib, {
+      'text': 'wit-base,wit-b',
+      'agreement': 'yes',
+      'format': 'tsv',
+    });
+    expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
+    expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
+    final appAgreeMd = await appCmd.run(appLib, {
+      'text': 'wit-base,wit-b',
+      'agreement': 'yes',
+      'format': 'markdown',
+    });
+    expect(appCmd.show(appAgreeMd), contains('# Witness Agreement Matrix'));
+    expect(appCmd.show(appAgreeMd), contains('| `wit-base` | `wit-b` |'));
+
+    // SCH-05: folio quotations --proclitics=yes --format=tsv matches Syriac proclitic quotations.
+    final quoteCmd = commands.firstWhere((c) => c.name == 'quotations');
+    final sycSrc = PackBuilder(info('arist-syc', 'syc', 'numbers'))
+      ..passage('3.5')
+      ..token('ܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܡܬܝܕܥܢܐ');
+    final sycCit = PackBuilder(info('barheb-syc', 'syc', 'numbers'))
+      ..passage('1.1')
+      ..token('ܐܡܪ', after: ' ')
+      ..token('ܕܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܠܡܬܝܕܥܢܐ');
+    final quoteLib = MemoryLibrary([Pack.open(sycSrc.build()), Pack.open(sycCit.build())]);
+    final quoteTsv = await quoteCmd.run(quoteLib, {
+      'text': 'barheb-syc',
+      'source': 'arist-syc',
+      'proclitics': 'yes',
+      'format': 'tsv',
+    });
+    expect(quoteTsv['stripSemiticProclitics'], isTrue);
+    expect((quoteTsv['summary']! as Map)['totalCandidates'], 1);
+    expect(quoteCmd.show(quoteTsv), startsWith('citing_edition\tciting_ref\tciting_start\t'));
+    expect(quoteCmd.show(quoteTsv), contains('barheb-syc\t1.1\t1\t5\tarist-syc\t3.5'));
+    final quoteMd = await quoteCmd.run(quoteLib, {
+      'text': 'barheb-syc',
+      'source': 'arist-syc',
+      'proclitics': 'yes',
+      'format': 'markdown',
+    });
+    expect(quoteCmd.show(quoteMd), contains('# Quotation Candidates Report'));
+    expect(quoteCmd.show(quoteMd), contains('barheb-syc 1.1'));
+
+    // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
+    final ankiDeck = await cmd.run(lib, {
+      'domain': 'Ethics',
+      'language': 'grc,ar',
+      'format': 'anki',
+    });
+    expect(ankiDeck['sourceLanguage'], 'grc');
+    expect(ankiDeck['targetLanguage'], 'ar');
+    expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
+    expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
+    expect(cmd.show(ankiDeck), contains('grc-ar'));
+
+    // SCH-10 × SCH-03: folio reception --trace=yes --terms maps concepts across the reception chain.
+    final recCmd = commands.firstWhere((c) => c.name == 'reception');
+    final recRes = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'reviewed': 'yes',
+      'terms': 'active intellect',
+    });
+    final bridge = recRes['terminologyBridge']! as Map<String, Object?>;
+    expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
+    expect(recCmd.show(recRes), contains('Terminology bridge'));
+    expect(recCmd.show(recRes), contains('العقل الفعّال'));
+    final recTsv = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'reviewed': 'yes',
+      'format': 'tsv',
+    });
+    expect(recCmd.show(recTsv), startsWith('id\tsource_work_id\tsource_language\trelation\t'));
+    final recGml = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'format': 'graphml',
+    });
+    expect(
+      recCmd.show(recGml),
+      contains('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">'),
+    );
+    final recDot = await recCmd.run(lib, {'format': 'dot', 'reviewed': 'yes'});
+    expect(recCmd.show(recDot), startsWith('digraph reception_graph {'));
+
+    // SCH-06: folio shelfmarks --format=tsv reconciles Süleymaniye & CUL Geniza variants.
+    final shelfCmd = commands.firstWhere((c) => c.name == 'shelfmarks');
+    final shelfTsv = await shelfCmd.run(lib, {
+      'references':
+          'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
+          'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
+          'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
+      'format': 'tsv',
+    });
+    expect(shelfCmd.show(shelfTsv), startsWith('canonical_key\tkind\trepository\t'));
+    expect(shelfCmd.show(shelfTsv), contains('ms:suleymaniye:ayasofya:2457'));
+    expect(shelfCmd.show(shelfTsv), contains('ms:cul:ts:ar. 43.1'));
+    expect((shelfTsv['summary']! as Map)['reconciledMultiAuthorityWitnesses'], 1);
+    final shelfMd = await shelfCmd.run(lib, {
+      'references':
+          'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
+          'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
+          'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
+      'conflicts_only': 'yes',
+      'format': 'markdown',
+    });
+    expect(shelfCmd.show(shelfMd), contains('# Shelfmark Reconciliation Report'));
+    expect(shelfCmd.show(shelfMd), contains('ms:suleymaniye:ayasofya:2457'));
+    expect(shelfCmd.show(shelfMd), isNot(contains('ms:cul:ts:ar. 43.1')));
+
+    // SCH-07: folio diplomatic --rules=medieval --summary=yes expands scholastic contractions.
+    final msPack = open(importPlain('ꝙ ē tñ', info('ms-la', 'la', 'numbers')));
+    final msLib = MemoryLibrary([msPack]);
+    final dipCmd = commands.firstWhere((c) => c.name == 'diplomatic');
+    final dipRes = await dipCmd.run(msLib, {
+      'text': 'ms-la',
+      'rules': 'medieval',
+      'summary': 'yes',
+    });
+    final dipSummary = dipRes['summary']! as Map<String, Object?>;
+    expect(dipSummary['offsetsVerified'], isTrue);
+    expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
+    expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
+    expect(dipCmd.show(dipRes), contains('quod est tamen'));
+    final dipTsv = await dipCmd.run(msLib, {'text': 'ms-la', 'rules': 'medieval', 'format': 'tsv'});
+    expect(dipCmd.show(dipTsv), startsWith('edition_id\tfolio\tscan_number\tfirst_passage\t'));
+    expect(dipCmd.show(dipTsv), contains('\tyes\tꝙ ē tñ\tquod est tamen'));
+    final dipMd = await dipCmd.run(msLib, {
+      'text': 'ms-la',
+      'rules': 'medieval',
+      'format': 'markdown',
+    });
+    expect(dipCmd.show(dipMd), contains('# Diplomatic / Normalized Synchronization Report'));
+    expect(dipCmd.show(dipMd), contains('quod est tamen'));
+
+    // SCH-08 × SCH-04: folio historical-dict filters by language and resolves inline citations.
+    final hdCmd = commands.firstWhere((c) => c.name == 'historical-dict');
+    final hdFiltered = await hdCmd.run(lib, {'language': 'la', 'target_language': 'de'});
+    expect(
+      (hdFiltered['dictionaries']! as List).cast<Map<String, Object?>>().map((d) => d['id']),
+      containsAll(['georges', 'georges-1843']),
+    );
+    final hdCites = await hdCmd.run(lib, {
+      'citations': 'See Arist. Metaph. 1028a; Porph. Isag. 2.15; BSB II.2.31.',
+    });
+    final extracted = (hdCites['extractedCitations']! as List).cast<Map<String, Object?>>();
+    expect(
+      extracted.map((c) => c['canonicalWorkId']),
+      containsAll([
+        'work:aristotle/metaphysics',
+        'work:porphyry/isagoge',
+        'work:shankara/brahmasutrabhashya',
+      ]),
+    );
+    expect(hdCmd.show(hdCites), contains('→ work:porphyry/isagoge'));
+    final hdDictMd = await hdCmd.run(lib, {
+      'language': 'la',
+      'target_language': 'de',
+      'format': 'markdown',
+    });
+    expect(hdCmd.show(hdDictMd), contains('# Historical Dictionary Register'));
+    expect(hdCmd.show(hdDictMd), contains('`georges`'));
+    final hdCiteMd = await hdCmd.run(lib, {
+      'citations': 'See Eriug. Periph. I.441; Ghaz. Mustasfa I.',
+      'format': 'markdown',
+    });
+    expect(hdCmd.show(hdCiteMd), contains('# Resolved Historical Dictionary Citations'));
+    expect(hdCmd.show(hdCiteMd), contains('`work:john-scottus-eriugena/periphyseon`'));
+    expect(hdCmd.show(hdCiteMd), contains('`work:al-ghazali/al-mustasfa`'));
+  });
+
+  test('BIB-10, MED-33, EVD-03 CLI/MCP commands: lxx, dependence, and marks-evidence', () async {
+    // 1. BIB-10: MT + LXX packs with Strong's links across Psalm numbering shift
+    final mtBuilder = PackBuilder(
+      PackInfo(
+        id: 'mt-cli',
+        title: 'MT CLI Fixture',
+        language: 'he',
+        references: 'bible',
+        numbering: 'original',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'MT Fixture',
+        source: 'fixture',
+      ),
+    );
+    mtBuilder.passage('PSA.23.6');
+    mtBuilder
+      ..token('טוֹב', after: ' ')
+      ..token('וָחֶסֶד', after: '');
+    mtBuilder
+      ..layer('lemma~', ['טוֹב', 'חֶסֶד'])
+      ..layer('strong', ['H2896', 'H2617']);
+
+    final lxxBuilder = PackBuilder(
+      PackInfo(
+        id: 'lxx-cli',
+        title: 'LXX CLI Fixture',
+        language: 'grc',
+        references: 'bible',
+        numbering: 'lxx',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'LXX Fixture',
+        source: 'fixture',
+      ),
+    );
+    lxxBuilder.passage('PSA.22.6');
+    lxxBuilder
+      ..token('τὸ', after: ' ')
+      ..token('ἔλεος', after: '');
+    lxxBuilder
+      ..layer('lemma~', ['ὁ', 'ἔλεος'])
+      ..layer('strong', ['', 'H2617']);
+
+    // 2. MED-33: Latin source + scholastic citing pack with verbatim quote & paraphrase
+    final srcBuilder = PackBuilder(
+      PackInfo(
+        id: 'da-la',
+        title: 'De anima Latin (13th century)',
+        author: 'Aristotle',
+        language: 'la',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Aristotle Fixture',
+        source: 'fixture',
+        edition: 'Critical philosophy edition 1260',
+      ),
+    );
+    srcBuilder.passage('3.5');
+    for (final (i, w) in const [
+      'intellectus',
+      'agens',
+      'separabilis',
+      'impassibilis',
+      'immixtus',
+      'substantia',
+    ].indexed) {
+      srcBuilder.token(w, after: i < 5 ? ' ' : '');
+    }
+    srcBuilder.layer('lemma~', [
+      'intellectus',
+      'agens',
+      'separabilis',
+      'impassibilis',
+      'immixtus',
+      'substantia',
+    ]);
+
+    final citeBuilder = PackBuilder(
+      PackInfo(
+        id: 'st-la',
+        title: 'Summa theologiae (13th century)',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Aquinas Fixture',
+        source: 'fixture',
+        edition: 'Critical philosophy edition 1270',
+      ),
+    );
+    citeBuilder.passage('q79.a4');
+    for (final (i, w) in const [
+      'substantiam',
+      'intellectus',
+      'agentis',
+      'separabilem',
+      'immixtam',
+    ].indexed) {
+      citeBuilder.token(w, after: i < 4 ? ' ' : '');
+    }
+    citeBuilder.layer('lemma~', ['substantia', 'intellectus', 'agens', 'separabilis', 'immixtus']);
+
+    // 3. EVD-03: Arabic pack with editorial case ending + generated lexical final sukūn
+    final arBuilder = PackBuilder(
+      PackInfo(
+        id: 'ar-evd',
+        title: 'Kitab al-Shifa (11th century)',
+        author: 'Ibn Sina',
+        language: 'ar',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Ibn Sina Fixture',
+        source: 'fixture',
+        edition: 'Cairo 1952 critical philosophy edition',
+      ),
+    );
+    arBuilder.passage('1');
+    arBuilder
+      ..token('كِتَابٌ', after: ' ')
+      ..token('من', after: '');
+    arBuilder
+      ..layer(markedLayer, ['', 'مِنْ'])
+      ..layer(marksLayer, ['', '*95']);
+
+    final lib = MemoryLibrary([
+      Pack.open(mtBuilder.build()),
+      Pack.open(lxxBuilder.build()),
+      Pack.open(srcBuilder.build()),
+      Pack.open(citeBuilder.build()),
+      Pack.open(arBuilder.build()),
+    ]);
+
+    // Verify `lxx` divergence mode and lexical correspondence mode
+    final lxxCmd = commands.firstWhere((c) => c.name == 'lxx');
+    final jerDiv = await lxxCmd.run(lib, {'book': 'JER.46.1'});
+    expect((jerDiv['divergences']! as List), isNotEmpty);
+    expect(lxxCmd.show(jerDiv), contains('JER 46–51'));
+
+    final lxxLex = await lxxCmd.run(lib, {'hebrew': 'mt-cli', 'greek': 'lxx-cli', 'query': 'חסד'});
+    final renderings = (lxxLex['renderings']! as List).cast<Json>();
+    expect(renderings.single['targetLemma'], 'ἔλεος');
+    expect(renderings.single['editorialCount'], 1);
+    expect(lxxCmd.show(lxxLex), contains('ἔλεος'));
+
+    // Verify `dependence` combined lemma + paraphrase command
+    final depCmd = commands.firstWhere((c) => c.name == 'dependence');
+    final dep = await depCmd.run(lib, {
+      'query': 'intellectus,agens',
+      'text': 'st-la',
+      'source': 'da-la',
+      'match_all': 'yes',
+    });
+    expect((dep['concordanceHits']! as List), hasLength(2));
+    expect((dep['paraphrases']! as List), hasLength(1));
+    expect(depCmd.show(dep), contains('Paraphrase candidates (unreviewed)'));
+
+    // Verify `marks-evidence` single-edition audit AND catalogue filtering
+    final evdCmd = commands.firstWhere((c) => c.name == 'marks-evidence');
+    final audit = await evdCmd.run(lib, {'text': 'ar-evd'});
+    final metrics = audit['metrics']! as Json;
+    expect(metrics['editorialMarkedWords'], 1);
+    expect(metrics['generatedMarkedWords'], 1);
+    expect(metrics['grammaticalCaseEndingCount'], 1);
+    expect(metrics['visibleFinalMarkCount'], 2);
+    expect(metrics['lexicalFinalMarkCount'], 1);
+    expect(evdCmd.show(audit), contains('caseEndings=1'));
+
+    final cat = await evdCmd.run(lib, {
+      'language': 'ar',
+      'genre': 'philosophy',
+      'century_min': 10,
+      'century_max': 12,
+    });
+    final eds = (cat['editions']! as List).cast<Json>();
+    expect(eds.map((e) => e['id']), ['ar-evd']);
+    expect(evdCmd.show(cat), contains('ar-evd'));
+  });
+
+  test('CAT-05 citation CLI/MCP command formats Chicago/MLA and reports page evidence', () async {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'farabi-ara',
+        title: 'Kitab al-Siyasa',
+        author: 'Abu Nasr al-Farabi',
+        language: 'ar',
+        references: 'numbers',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Arabic Wikisource contributors',
+        source: 'Arabic Wikisource',
+        revision: '09d1faf2',
+        edition: 'Beirut 1964',
+      ),
+    );
+    builder.passage('1');
+    builder.token('المبادئ', after: ' ');
+    builder.token('الأولى', after: '');
+    builder.annotations.add(Annotation('page', 0, 1, {'n': 'p. 31', 'edition': 'Beirut 1964'}));
+    builder.passage('2');
+    builder.token('الثاني', after: '');
+    builder.annotations.add(
+      Annotation('page', 2, 2, {'n': 'scan-0032', 'canvas': 'https://iiif.example/32'}),
+    );
+
+    final lib = MemoryLibrary([Pack.open(builder.build())]);
+    final cmd = commands.firstWhere((c) => c.name == 'citation');
+    expect(cmd.tool, 'format_citation');
+
+    // Verified printed pagination with optional reviewed native & transliterated titles
+    final printed = await cmd.run(lib, {
+      'text': 'farabi-ara',
+      'ref': '1',
+      'native_title': 'كتاب السياسة المدنية',
+      'transliterated_title': 'Kitāb al-Siyāsa al-Madaniyya',
+    });
+    expect(printed['editionId'], 'farabi-ara');
+    expect(printed['sourceVersion'], '09d1faf2');
+    final evPrint = printed['pageEvidence']! as Json;
+    expect(evPrint['kind'], 'editionPrintPage');
+    expect(evPrint['verifiedPrintPagination'], isTrue);
+    expect(evPrint['labels'], ['p. 31']);
+    final styles = printed['styles']! as Json;
+    expect(styles['chicagoNote'], contains('p. 31'));
+    expect(styles['chicagoNote'], contains('كتاب السياسة المدنية'));
+    expect(styles['chicagoNote'], contains('[Kitāb al-Siyāsa al-Madaniyya]'));
+    expect(styles['mlaWorksCited'], contains('rev. 09d1faf2'));
+    final shownAll = cmd.show(printed);
+    expect(shownAll, contains('Chicago (note):'));
+    expect(shownAll, contains('MLA (works cited):'));
+    expect(shownAll, contains('Edition print page (p. 31)'));
+
+    // Scan-only passage omits printed pagination with explicit explanation
+    final scan = await cmd.run(lib, {'text': 'farabi-ara', 'ref': '2', 'style': 'mla_in_text'});
+    expect(scan['selectedStyle'], 'mlaInText');
+    final evScan = scan['pageEvidence']! as Json;
+    expect(evScan['kind'], 'scanImage');
+    expect(evScan['verifiedPrintPagination'], isFalse);
+    expect(evScan['omissionReason'], isNotNull);
+    final shownMla = cmd.show(scan);
+    expect(shownMla, contains('al-Farabi'));
+    expect(shownMla, isNot(contains('Chicago (note):')));
+    expect(shownMla, contains('Note:'));
+  });
+
+  test('CAT-07 scopes CLI/MCP command saves/resolves scopes and powers search & kwic', () async {
+    final grc = PackBuilder(
+      PackInfo(
+        id: 'plato-grc',
+        title: 'Republic',
+        author: 'Plato',
+        language: 'grc',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Perseus',
+        revision: 'r1',
+      ),
+    );
+    grc
+      ..passage('1')
+      ..token('λόγος', after: ' ')
+      ..token('ἀληθής', after: '');
+
+    final lat = PackBuilder(
+      PackInfo(
+        id: 'aquinas-la',
+        title: 'Summa',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Open Latin',
+        revision: 'r2',
+      ),
+    );
+    lat
+      ..passage('1')
+      ..token('veritas', after: ' ')
+      ..token('ratio', after: '');
+
+    final lib = MemoryLibrary([Pack.open(grc.build()), Pack.open(lat.build())]);
+    final scopesCmd = commands.firstWhere((c) => c.name == 'scopes');
+    final searchCmd = commands.firstWhere((c) => c.name == 'search');
+    final kwicCmd = commands.firstWhere((c) => c.name == 'kwic');
+    expect(scopesCmd.tool, 'search_scopes');
+
+    // Save a named scope including one installed pack and one missing pack.
+    final saved = await scopesCmd(lib, {
+      'action': 'save',
+      'name': 'Greek Philosophy',
+      'editions': 'plato-grc,plotinus-missing',
+    });
+    final resolved = saved['resolved']! as Json;
+    expect(resolved['scopeId'], 'greek-philosophy');
+    expect(resolved['matchedIds'], ['plato-grc']);
+    expect(resolved['missingIds'], ['plotinus-missing']);
+    expect(scopesCmd.show(saved), contains('missing: plotinus-missing'));
+
+    // Search via scope:<id> searches only matched packs and records recent history.
+    final searchRes = await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'λόγος'});
+    expect((searchRes['texts']! as List), hasLength(1));
+    expect((searchRes['scope']! as Json)['missingIds'], ['plotinus-missing']);
+
+    // Concordance (kwic) via inline facet scope expression.
+    final kwicRes = await kwicCmd(lib, {'text': 'scope:lang:la', 'word': 'veritas'});
+    expect(kwicRes['occurrences'], 1);
+    expect((kwicRes['scope']! as Json)['matchedIds'], ['aquinas-la']);
+
+    // Star a query, clear recent history (keeping starred), pause logging.
+    await scopesCmd(lib, {
+      'action': 'star',
+      'name': 'greek-philosophy',
+      'query': 'λόγος',
+      'label': 'Logos study',
+    });
+    final cleared = await scopesCmd(lib, {'action': 'clear_history'});
+    expect(cleared['recentQueries'], isEmpty);
+    expect((cleared['savedQueries']! as List), hasLength(1));
+
+    await scopesCmd(lib, {'action': 'pause_history'});
+    await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'ἀληθής'});
+    final hist = await scopesCmd(lib, {'action': 'history'});
+    expect(hist['historyEnabled'], isFalse);
+    expect(hist['recentQueries'], isEmpty);
+    expect(scopesCmd.show(hist), contains('History logging: paused'));
+  });
+
+  test(
+    'CAT-06 reception CLI/MCP filters base/derivatives/translations and saves related scope',
+    () async {
+      final shifa =
+          PackBuilder(
+              PackInfo(
+                id: 'shifa-ar-cli',
+                title: 'Kitab al-Shifa',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final isharat =
+          PackBuilder(
+              PackInfo(
+                id: 'isharat-ar-cli',
+                title: 'al-Isharat wa-l-tanbihat',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final lib = MemoryLibrary([Pack.open(shifa.build()), Pack.open(isharat.build())]);
+      final recCmd = commands.firstWhere((c) => c.name == 'reception');
+      final searchCmd = commands.firstWhere((c) => c.name == 'search');
+
+      // Directional base works for al-Isharat includes Kitab al-Shifa and saves a related scope.
+      final res = await recCmd(lib, {
+        'query': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+        'direction': 'base',
+        'save_scope': 'Isharat Circle',
+      });
+      final relations = res['relations']! as Json;
+      expect((relations['baseWorks']! as List), isNotEmpty);
+      expect(
+        (relations['matchedInstalledIds']! as List),
+        containsAll(['shifa-ar-cli', 'isharat-ar-cli']),
+      );
+      final savedScope = res['savedScope']! as Json;
+      expect((savedScope['resolved']! as Json)['scopeId'], 'isharat-circle');
+      expect(recCmd.show(res), contains('Saved related scope Isharat Circle'));
+
+      // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
+      final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
+      expect((searchRes['texts']! as List), hasLength(2));
+
+      // Export reception chain as Markdown table.
+      final recMd = await recCmd(lib, {
+        'query': 'work:aristotle/de-anima',
+        'trace': 'yes',
+        'format': 'markdown',
+      });
+      expect(recCmd.show(recMd), contains('# Translation & Reception: De anima'));
+      expect(recCmd.show(recMd), contains('| Source | Relation | Target |'));
+    },
+  );
+
+  test(
+    'CAT-08 arabic-names CLI/MCP disambiguates Ibn Rushd, reports contradictions, and filters by reviewed death dates',
+    () async {
+      final cmd = commands.firstWhere((c) => c.name == 'arabic-names');
+      expect(cmd.tool, 'search_arabic_names');
+
+      final loose = await cmd(_library, {
+        'kunya': 'Abū al-Walīd',
+        'nasab': 'ibn Rushd',
+        'laqab': 'al-Ḥafīd',
+        'mode': 'loose',
+      });
+      final matches = (loose['matches']! as List).cast<Json>();
+      expect(matches.length, greaterThanOrEqualTo(2));
+      expect((matches.first['profile']! as Json)['id'], 'author:ibn-rushd');
+      final jadd = matches.firstWhere(
+        (m) => (m['profile']! as Json)['id'] == 'author:ibn-rushd-al-jadd',
+      );
+      expect(jadd['hasContradictions'], isTrue);
+      expect(cmd.show(loose), contains('evidence only, not identity verdicts'));
+
+      // Date-bounded AH death filter (500–530 AH -> keeps Ibn Rushd al-Jadd d. 520 AH, excludes al-Hafid d. 595 AH).
+      final dated = await cmd(_library, {
+        'nasab': 'ibn Rushd',
+        'death_from': 500,
+        'death_through': 530,
+        'era': 'ah',
+      });
+      final datedMatches = (dated['matches']! as List).cast<Json>();
+      expect(datedMatches.map((m) => (m['profile']! as Json)['id']), ['author:ibn-rushd-al-jadd']);
+    },
+  );
+
+  test(
+    'CAT-09 search-export CLI/MCP exports formula-safe TSV & XLSX with clitic expansion and truncation disclosure',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-export-cli',
+                title: 'Kitab al-Nafs',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Cairo 1952',
+                source: 'https://example.org/nafs',
+                revision: 'rev-1952',
+              ),
+            )
+            ..passage('1')
+            ..token('والعلم', after: ' ')
+            ..token('نور', after: '')
+            ..passage('2')
+            ..token('بالعلم', after: ' ')
+            ..token('حياة', after: '');
+      b.annotations.add(Annotation('page', 0, 1, {'n': 'p. 11', 'edition': 'Cairo 1952'}));
+
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'search-export');
+      expect(cmd.tool, 'export_search_results');
+
+      // Clitic-aware TSV export capped at 1 row discloses truncation explicitly.
+      final tsvRes = await cmd(lib, {
+        'text': 'ar-export-cli',
+        'query': 'علم',
+        'clitic_aware': 'yes',
+        'format': 'tsv',
+        'limit': 1,
+      });
+      expect(tsvRes['exportedRows'], 1);
+      expect(tsvRes['totalMatchingSpans'], 2);
+      expect(tsvRes['truncated'], isTrue);
+      expect(tsvRes['tsv'], contains('والعلم'));
+      expect(tsvRes['tsv'], contains('p. 11'));
+      expect(tsvRes['tsv'], contains('rev-1952'));
+      expect(cmd.show(tsvRes), contains('[Truncated at 1 of 2 spans]'));
+
+      // XLSX base64 export decodes to a valid ZIP archive.
+      final xlsxRes = await cmd(lib, {
+        'text': 'ar-export-cli',
+        'query': 'علم',
+        'clitic_aware': 'yes',
+        'format': 'xlsx_base64',
+      });
+      expect(xlsxRes['exportedRows'], 2);
+      expect(xlsxRes['truncated'], isFalse);
+      final bytes = base64Decode(xlsxRes['xlsxBase64']! as String);
+      expect(bytes.sublist(0, 4), [0x50, 0x4B, 0x03, 0x04]);
+    },
+  );
+
+  test(
+    'CAT-10 variant-passages CLI/MCP ranks synonym/clitic retrieval candidates with exact spans and non-dependence notice',
+    () async {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ghazali-var-cli',
+                title: 'Tahafut al-Falasifa',
+                author: 'Al-Ghazali',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('4.2')
+            ..token('الضروري', after: ' ')
+            ..token('بالوجود', after: ' ')
+            ..token('واحد', after: ' ')
+            ..token('بذاته', after: '');
+      final lib = MemoryLibrary([Pack.open(b.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'variant-passages');
+      expect(cmd.tool, 'research_variant_passages');
+
+      final res = await cmd(lib, {
+        'text': 'all',
+        'required': 'واجب|ضروري;وجود',
+        'optional': 'واحد;شريك',
+        'min_coverage': 50,
+        'window': 10,
+      });
+      final hits = (res['candidates']! as List).cast<Json>();
+      expect(hits, hasLength(1));
+      expect(hits.single['editionId'], 'ghazali-var-cli');
+      expect(hits.single['ref'], '4.2');
+      expect(hits.single['status'], 'candidate');
+      expect(cmd.show(res), contains('not a proven textual variant'));
+    },
+  );
+
+  test(
+    'CAT-04 dossier CLI/MCP separates source IDs, preserves calendar, and aggregates works without double-counting',
+    () async {
+      final origBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-grc-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'grc',
+                edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Perseus',
+                source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+                revision: 'v2026',
+              ),
+            )
+            ..passage('1.1')
+            ..token('πάντες', after: ' ')
+            ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-en-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'en',
+                translator: 'W. D. Ross',
+                licence: Licence.parse('LicenseRef-Public-Domain'),
+                attribution: 'Ross 1924',
+                source: 'https://archive.org/details/aristotlesmetaph00aris',
+              ),
+            )
+            ..passage('1.1')
+            ..token('All', after: ' ')
+            ..token('men', after: '.');
+
+      final lib = MemoryLibrary([Pack.open(origBuilder.build()), Pack.open(trBuilder.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'dossier');
+      final res = await cmd(lib, {'text': 'aristotle-metaph-grc-cli'});
+      final ed = res['editionDossier']! as Json;
+      final auth = res['authorDossier']! as Json;
+      final agg = auth['aggregation']! as Json;
+
+      expect(ed['packId'], 'aristotle-metaph-grc-cli');
+      expect((ed['verifiedSourceIds'] as List).first, containsPair('scheme', 'cts'));
+      expect((ed['imprint']! as Json)['publicationDate'], '1924 CE');
+      expect((ed['metrics']! as Json)['tokenCount'], 2);
+      expect((ed['metrics']! as Json)['printedPageCount'], 1);
+      expect(ed['deepLink'], '/read/aristotle-metaph-grc-cli');
+
+      expect(auth['authorId'], 'author:aristotle');
+      expect(agg['distinctWorkCount'], 1);
+      expect(agg['originalEditionCount'], 1);
+      expect(agg['translationEditionCount'], 1);
+      expect(agg['measuredTokenCount'], 4);
+      expect(cmd.show(res), contains('1 distinct work(s)'));
+    },
+  );
+
+  test(
+    'CAT-12 MCP exposes only permitted scope and citation metadata, redacts local paths, and blocks private history by default',
+    () async {
+      final permitted =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-open-pack',
+                author: 'Al-Farabi',
+                title: 'Kitab al-Huruf',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Open Arabic Corpus',
+                source: 'file:///home/private/user/local-copy.txt',
+              ),
+            )
+            ..passage('1.1')
+            ..token('الحرف');
+
+      final tierB =
+          PackBuilder(
+              PackInfo(
+                id: 'cat12-tierb-pack',
+                author: 'Ibn Rushd',
+                title: 'Tahafut (NC witness)',
+                language: 'ar',
+                licence: Licence.parse('CC-BY-NC-SA-4.0'),
+                attribution: 'OpenITI NC',
+                source: 'https://openiti.org/example',
+              ),
+            )
+            ..passage('1.1')
+            ..token('التهافت');
+
+      final lib = MemoryLibrary([Pack.open(permitted.build()), Pack.open(tierB.build())]);
+      lib.searchScopes.saveStarredQuery(query: 'private draft', scopeId: 'all');
+
+      final mcp = McpServer(lib, forStore: true);
+
+      // 1. Permitted edition citation succeeds and strips local file:// source path.
+      final okResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 1,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-open-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final okResult = okResp['result']! as Json;
+      expect(okResult['isError'], isNot(true));
+      final okStructured = okResult['structuredContent']! as Json;
+      expect(okStructured['editionId'], 'cat12-open-pack');
+      expect(okStructured.containsKey('source'), isFalse);
+
+      // 2. Non-permitted Tier B edition citation is rejected in store/MCP mode.
+      final blockedResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 2,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'format_citation',
+                      'arguments': {'text': 'cat12-tierb-pack', 'ref': '1.1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final blockedResult = blockedResp['result']! as Json;
+      expect(blockedResult['isError'], isTrue);
+      expect(
+        ((blockedResult['content']! as List).first as Json)['text'],
+        contains('not permitted'),
+      );
+
+      // 3. Scope preview over MCP filters out non-permitted Tier B packs.
+      final scopeResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 3,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'preview', 'languages': 'ar'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final scopeStructured = (scopeResp['result']! as Json)['structuredContent']! as Json;
+      final matched = ((scopeStructured['resolved']! as Json)['matchedIds']! as List)
+          .cast<String>();
+      expect(matched, ['cat12-open-pack']);
+      expect(matched, isNot(contains('cat12-tierb-pack')));
+
+      // 4. Private local search history is blocked over MCP by default.
+      final histResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 4,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_scopes',
+                      'arguments': {'action': 'history'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final histResult = histResp['result']! as Json;
+      expect(histResult['isError'], isTrue);
+      expect(
+        ((histResult['content']! as List).first as Json)['text'],
+        contains('Private local search history is not exposed over MCP'),
+      );
+    },
+  );
+
+  test(
+    'CAT-11 reconcile-corpus audits overlap, 3-layer rights, discovery blocks, and TSV via CLI and MCP',
+    () async {
+      final heldPack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'ar-ihya',
+                  title: 'Ihya ulum al-din',
+                  author: 'al-Ghazali',
+                  language: 'ar',
+                  licence: Licence.parse('CC-BY-4.0'),
+                  attribution: 'OpenITI verified witness',
+                  source: 'https://raw.githubusercontent.com/OpenITI/0505Ghazali.IhyaCulumDin',
+                  notes: const ['source-id: 0505Ghazali.IhyaCulumDin.Shamela0009472-ara1'],
+                ),
+              )
+              ..passage('1.1')
+              ..token('العلم'))
+            .build(),
+      );
+      final shelf = MemoryLibrary([heldPack]);
+      final cmd = commands.singleWhere((c) => c.name == 'reconcile-corpus');
+
+      final manifest = jsonEncode([
+        // 1. Exact OpenITI source-ID overlap, clean Tier A
+        {
+          'id': 'cand-exact',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.Shamela0009472-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI',
+          'sourceVersion': '2023.1.8',
+        },
+        // 2. Normalized work overlap (different witness of same OpenITI work), CC-BY-SA annotations -> Tier B
+        {
+          'id': 'cand-ann-tierb',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.JK000001-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'annotationLicence': 'CC-BY-SA-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI + CC-BY-SA morph',
+          'sourceVersion': '2023.1.8',
+        },
+        // 3. Discovery-only reference (kashshaf.com) — never an ingestion grant
+        {
+          'id': 'cand-kashshaf',
+          'sourceName': 'Kashshaf',
+          'author': 'Ibn Sina',
+          'title': 'al-Shifa',
+          'language': 'ar',
+          'discoveryReferenceOnly': true,
+          'authorDeathYear': 1037,
+        },
+        // 4. Unverified edition licence despite medieval death year -> rights-blocked
+        {
+          'id': 'cand-death-only',
+          'sourceName': 'ModernPrintScan',
+          'author': 'Ibn Rushd',
+          'title': 'Tahafut al-Tahafut',
+          'language': 'ar',
+          'authorDeathYear': 1198,
+        },
+      ]);
+
+      final full = await cmd(shelf, {'manifest_json': manifest, 'format': 'tsv'});
+      final summary = full['summary']! as Json;
+      expect(summary['totalCandidates'], 4);
+      expect(summary['exactOverlaps'], 1);
+      expect(summary['normalizedOverlaps'], 1);
+      expect(summary['discoveryReferences'], 1);
+      expect(summary['rightsBlocked'], 1);
+      expect(summary['tierAEligible'], 1);
+      expect(summary['tierBOnly'], 1);
+      expect(full['tsv'] as String, contains('cand-ann-tierb\tOpenITI'));
+      expect(cmd.show(full), contains('candidate_id\tsource_name'));
+
+      // Store mode excludes Tier B (CC-BY-SA annotation) candidate as rightsBlocked.
+      final store = await cmd(shelf, {'manifest_json': manifest, 'for_store': 'yes'});
+      final storeSummary = store['summary']! as Json;
+      expect(storeSummary['tierAEligible'], 1);
+      expect(storeSummary['tierBOnly'], 0);
+      expect(storeSummary['rightsBlocked'], 2);
+
+      // MCP store-mode automatically enforces forStore: true.
+      final mcp = McpServer(shelf, forStore: true);
+      final mcpResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 91,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'reconcile_arabic_corpus',
+                      'arguments': {'manifest_json': manifest},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final mcpStructured = (mcpResp['result']! as Json)['structuredContent']! as Json;
+      expect(mcpStructured['forStore'], isTrue);
+      expect((mcpStructured['summary']! as Json)['tierBOnly'], 0);
+
+      // Malformed JSON throws UserError.
+      await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
+    },
+  );
+
+  test(
+    'DH-38 CQP regex, grouped alternation, agreement constraints, within s, dep(), and GraphOverlay bridge work via CLI search, concordance, and MCP search_text',
+    () async {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'dh38-lat',
+          title: 'DH-38 Latin UD Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      b.passage('1.1');
+      b.token(
+        'Ille',
+        layers: {'lemma': 'ille', 'pos': 'DET', 'morph': 'Case=Nom|Number=Sing', 'relation': 'det'},
+      );
+      b.token(
+        'bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'rex',
+        layers: {
+          'lemma': 'rex',
+          'pos': 'NOUN',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'nsubj',
+        },
+      );
+      b.token(
+        'legit',
+        layers: {
+          'lemma': 'lego',
+          'pos': 'VERB',
+          'morph': 'Tense=Pres|Number=Sing',
+          'relation': 'root',
+        },
+      );
+      b.token(
+        'librum',
+        after: '. ',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.token(
+        'Bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'librum',
+        after: '.',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.layer('head', ['2', '2', '3', '', '3', '2', '3']);
+      final pack = Pack.open(b.build());
+
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'dh38-overlay',
+          title: 'DH-38 Discourse Overlay',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Overlay Test',
+          source: 'local',
+        ),
+        baseId: pack.info.id,
+        tokenCount: pack.tokenCount,
+      );
+      ob.graph.addContiguousNode('discourse', 0, 5);
+      final shelf = MemoryLibrary([pack]);
+      await shelf.saveOverlay(pack.info.id, ob.build());
+      final searchCmd = commands.singleWhere((c) => c.name == 'search');
+      final concCmd = commands.singleWhere((c) => c.name == 'concordance');
+
+      // 1. Grouped alternation + regex + agreement within s.
+      final agr = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'a:[pos="ADJ" & lemma=/^bon.*/] b:[pos="NOUN"] :: a.Case == b.Case within s',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(agr['matches'], 1);
+      final hitMatches = ((agr['hits']! as List).single as Json)['matches']! as List;
+      expect(hitMatches, ['bonus rex']);
+
+      // 2. dep(v, n, "obj") bridging UD layers into CorpusGraph + overlay boundary `within discourse`.
+      final depRes = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj") within discourse',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(depRes['matches'], 1);
+      expect(depRes['overlays'], isNotEmpty);
+
+      // 3. KWIC concordance supports CQP grouped alternation seamlessly.
+      final kwic = await concCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': '([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]',
+        'sort': 'document',
+        'window': 3,
+        'limit': 10,
+        'format': 'json',
+      });
+      expect(kwic['total_hits'], 2);
+
+      // 4. MCP `search_text` exposes DH-38 CQP query execution.
+      final mcp = McpServer(shelf);
+      final resp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 92,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_text',
+                      'arguments': {
+                        'text': 'dh38-lat',
+                        'query': 's:[pos="NOUN"] v:[pos="VERB"] :: dep(v, s, "nsubj") within s',
+                      },
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final sc = (resp['result']! as Json)['structuredContent']! as Json;
+      expect(sc['matches'], 1);
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

@@ -1,3 +1,4 @@
+import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/parts/vowel_comparison.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,7 @@ void main() {
       importVerseLines('كُتِبَ', 'JHN 1:1', info('arabic', 'ar', 'bible')),
     ], models: models);
     addTearDown(shelf.dispose);
+    shelf.arabicLetters = ArabicLetters.prose;
     final book = await shelf.open('arabic');
     final before = book.passageText(0);
     for (final m in markModelsFor('ar')) {
@@ -55,6 +57,9 @@ void main() {
     expect(models.inputs, ['كتب']);
     await tapVisible(tester, find.byKey(const ValueKey('marks-tashkeel')));
     expect(models.inputs, ['كتب', 'كتب']);
+    final prediction = tester.widget<SelectableText>(find.byKey(const ValueKey('marks-arabic')));
+    expect(prediction.textDirection, TextDirection.rtl);
+    expect(prediction.style?.fontFamily, 'Scheherazade New');
     expect(find.text('كَتَبَ'), findsOneWidget);
     expect(find.text('كُتُب'), findsOneWidget);
     await tapVisible(tester, find.text('Close'));

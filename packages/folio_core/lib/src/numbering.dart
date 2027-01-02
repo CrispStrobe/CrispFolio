@@ -1,6 +1,8 @@
 import 'line_groups.dart';
 import 'numbering.g.dart';
 import 'pack.dart';
+import 'vetera_sections.dart';
+import 'source_recensions.dart';
 
 /// How an edition counts biblical verses, compared with the Hebrew and Greek
 /// texts. English Bibles, for example, begin Malachi 4 where the Hebrew has
@@ -99,8 +101,37 @@ List<int> _computeAlongside(Pack pack, int passage, Pack other) {
   return besideByNumber(pack, passage, other);
 }
 
+/// Whether [other] has at least one passage corresponding to [passage] of [pack].
+bool hasAlongside(Pack pack, int passage, Pack other) {
+  final cached = _alongsideCache[pack]?[other]?[passage];
+  if (cached != null) return cached.isNotEmpty;
+  if (LineGroups.of(pack, other) == null &&
+      !isSourceRecensionPair(pack.info, other.info) &&
+      !isVeteraSectionPair(pack.info, other.info)) {
+    final ref = pack.refs[passage];
+    if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
+      if (other.findExact(ref) != null) return true;
+    } else if (!(ref.startsWith('PSA.') && ref.endsWith('.1'))) {
+      final fromNum = Numbering.named(pack.info.numbering);
+      final toNum = Numbering.named(other.info.numbering);
+      if (fromNum?._mappedToOriginal(ref) == null &&
+          toNum?._mappedFromOriginal(ref) == null &&
+          other.findExact(ref) != null) {
+        return true;
+      }
+    }
+  }
+  return alongside(pack, passage, other).isNotEmpty;
+}
+
 /// [alongside] as the references of the two passages have it.
 List<int> besideByNumber(Pack pack, int passage, Pack other) {
+  if (isSourceRecensionPair(pack.info, other.info)) {
+    return [?sourceRecensionAt(pack, passage, other)];
+  }
+  if (isVeteraSectionPair(pack.info, other.info)) {
+    return [?veteraSectionAt(pack, passage, other)];
+  }
   final ref = pack.refs[passage];
   if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
     final found = other.find(ref);
@@ -108,14 +139,22 @@ List<int> besideByNumber(Pack pack, int passage, Pack other) {
     if (other.spanning(ref) case final several?) return [several];
     if (Pack.spanOf(ref) case (final section, final from, final to)) {
       final above = section.isEmpty ? '' : '$section.';
-      final own = [for (var n = from; n <= to; n++) ...other.find('$above$n')];
+      final own = <int>[];
+      for (var n = from; n <= to; n++) {
+        final key = '$above$n';
+        if (other.findExact(key) case final exact?) {
+          own.add(exact);
+        } else {
+          own.addAll(other.find(key));
+        }
+      }
       if (own.isNotEmpty) return own;
     }
     for (var dot = ref.lastIndexOf('.'); dot > 0; dot = ref.lastIndexOf('.', dot - 1)) {
-      final larger = other.find(ref.substring(0, dot));
-      if (larger.isEmpty) continue;
+      final prefix = ref.substring(0, dot);
+      if (other.findExact(prefix) case final larger?) return [larger];
       // Otherwise they are its neighbours, and it is missing there.
-      return larger.length == 1 && other.refs[larger.single].length == dot ? larger : const [];
+      if (other.find(prefix).isNotEmpty) return const [];
     }
     return const [];
   }
@@ -131,7 +170,7 @@ List<int> besideByNumber(Pack pack, int passage, Pack other) {
   }
   return {
     for (final r in [
-      if (title != null && pack.find(title).isEmpty)
+      if (title != null && pack.findExact(title) == null && pack.find(title).isEmpty)
         ...correspondingRefs(title, pack.info, other.info),
       ...correspondingRefs(ref, pack.info, other.info),
     ])
@@ -168,10 +207,7 @@ List<int>? partsBeside(Pack pack, int passage, Pack other) {
     }
     if (pack.refs[passage].startsWith('$ref.')) {
       // What the other text has itself, such as a heading, is not among them.
-      final own = {
-        for (var q = 0; q < other.passageCount; q++)
-          if (other.refs[q].startsWith('$ref.')) other.refs[q],
-      };
+      final own = {for (final q in other.childrenOf(ref)) other.refs[q]};
       return [
         for (final p in pack.find(ref))
           if (!own.contains(pack.refs[p])) p,

@@ -1,0 +1,172 @@
+{
+  "checked": "2026-12-29",
+  "editions": [
+    {
+      "id": "beq3sc",
+      "title": "Quodlibeta",
+      "author": "Robert Holcot",
+      "language": "la",
+      "kilobytes": 66,
+      "url": "https://scta.info/api/corpus/v1/texts/beq3sc?format=xml",
+      "sha256": "0b22ea854c035c443618065f1f3b5b01d619aa7323b77f8e671145d1064d8f56",
+      "bytes": 147589,
+      "total": 8,
+      "held": [
+        {
+          "position": 1,
+          "title": "Quaestio 16 [Balliol 246 Transcription]",
+          "notice": "Published under a Creative Commons Attribution-NonCommercial-NoDerivs 3.0 License"
+        }
+      ],
+      "parts": [
+        {
+          "id": "scta.beq3sc",
+          "path": "authors/robert-holcot/works/scta-beq3sc/scta-reading/la-tei.xml",
+          "bytes": 149143,
+          "sha256": "88e251dcdd38a23b23f1b04dd0a273796b5282913bb25ef88ac920eca471ad30",
+          "licence": "CC-BY-NC-SA-4.0",
+          "tier": "B",
+          "components": 7,
+          "edition": "SCTA selection (7/8 components, CC-BY-NC-SA-4.0)"
+        }
+      ]
+    },
+    {
+      "id": "holcotcommentary",
+      "title": "Commentarius in libros sententiarum",
+      "author": "Robert Holcot",
+      "language": "la",
+      "kilobytes": 2026,
+      "url": "https://scta.info/api/corpus/v1/texts/holcotcommentary?format=xml",
+      "sha256": "3a5efcc499d3b02a97301a5fe9aa3b086df22fafc301ab67f6a3b2b64422c47d",
+      "bytes": 2434979,
+      "total": 19,
+      "held": [
+        {
+          "position": 1,
+          "title": "Liber I, Quaestio 1",
+          "notice": "Published under a Creative Commons Attribution-NonCommercial-NoDerivs 3.0 License"
+        }
+      ],
+      "parts": [
+        {
+          "id": "scta.holcotcommentary",
+          "path": "authors/robert-holcot/works/scta-holcotcommentary/scta-reading/la-tei.xml",
+          "bytes": 2416801,
+          "sha256": "bae919d34d46b9fa93acc3bf4774ae9b7d665f414c524bb67a1a6052969690a6",
+          "licence": "CC-BY-NC-SA-4.0",
+          "tier": "B",
+          "components": 18,
+          "edition": "SCTA selection (18/19 components, CC-BY-NC-SA-4.0)"
+        }
+      ]
+    },
+    {
+      "id": "olivicommentary",
+      "title": "Peter Jean Olivi Commentary",
+      "author": "Peter Jean Olivi",
+      "language": "la",
+      "kilobytes": 1372,
+      "url": "https://scta.info/api/corpus/v1/texts/olivicommentary?format=xml",
+      "sha256": "8da5eeab872473ac13f699f8d8c442f3e522c02fa6ec79b66fea893961f99a53",
+      "bytes": 1358376,
+      "total": 23,
+      "held": [],
+      "parts": [
+        {
+          "id": "scta.olivicommentary",
+          "path": "authors/peter-john-olivi/works/scta-olivicommentary/scta-reading/la-tei.xml",
+          "bytes": 120005,
+          "sha256": "0bc9cbceda4d4badd82a62a39039594481e9ae26b668268f8d98f5ade0d0a0e4",
+          "licence": "CC-BY-NC-SA-4.0",
+          "tier": "B",
+          "components": 2,
+          "edition": "SCTA selection (2/23 components, CC-BY-NC-SA-4.0)"
+        },
+        {
+          "id": "scta.olivicommentary-pd",
+          "path": "authors/peter-john-olivi/works/scta-olivicommentary/scta-reading-pd/la-tei.xml",
+          "bytes": 1276874,
+          "sha256": "74da86d98feb1b87c5130562c620fcc2f07fd157dd322365301163eda14c7ede",
+          "licence": "public_domain",
+          "tier": "A",
+          "components": 21,
+          "edition": "SCTA selection (21/23 components, public_domain)"
+        }
+      ]
+    },
+    {
+      "id": "lombardsententia",
+      "title": "Sententiae",
+      "author": "Peter Lombard",
+      "language": "la",
+      "kilobytes": 2548,
+      "url": "https://scta.info/api/corpus/v1/texts/lombardsententia?format=xml",
+      "sha256": "082b180778101b6ef8f82c08dc6329a5eb970e9b7d863fd00bb7a4a02f55ef0b",
+      "bytes": 4559801,
+      "total": 930,
+      "held": [
+        {
+          "position": 301,
+          "title": "Liber 2, Distinctio 16, Caput 1",
+          "notice": "Published under a Creative Commons Attribution-NonCommercial-NoDerivs 3.0 License"
+        },
+        {
+          "position": 302,
+          "title": "Liber 2, Distinctio 16, Caput 2",
+          "notice": "Published under a Creative Commons Attribution-NonCommercial-NoDerivs 3.0 License"
+        },
+        {
+          "position": 303,
+          "title": "Liber II, Distinctio 16, Caput 3",
+          "notice": "Published under a Creative Commons Attribution-NonCommercial-NoDerivs 3.0 License"
+        }
+      ],
+      "parts": [
+        {
+          "id": "scta.lombardsententia",
+          "path": "authors/peter-lombard/works/scta-lombardsententia/scta-reading/la-tei.xml",
+          "bytes": 1972439,
+          "sha256": "ab93f661c05580d2e0eb6df42cb0a734b98a56b66cf5d143ae2ca5c82e858604",
+          "licence": "CC-BY-NC-SA-4.0",
+          "tier": "B",
+          "components": 328,
+          "edition": "SCTA selection (328/930 components, CC-BY-NC-SA-4.0)"
+        },
+        {
+          "id": "scta.lombardsententia-by-sa",
+          "path": "authors/peter-lombard/works/scta-lombardsententia/scta-reading-by-sa/la-tei.xml",
+          "bytes": 2108085,
+          "sha256": "4417ac88dd65623d6a1f51d5aa2dd06406a456c2a39edfa040e2bb52ed7ee67a",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "components": 424,
+          "edition": "SCTA selection (424/930 components, CC-BY-SA-4.0)"
+        },
+        {
+          "id": "scta.lombardsententia-by",
+          "path": "authors/peter-lombard/works/scta-lombardsententia/scta-reading-by/la-tei.xml",
+          "bytes": 796391,
+          "sha256": "619789c0486f793cd31a40088201f10cc9b7c5d045deaa5de10e08de053d48f8",
+          "licence": "CC-BY-4.0",
+          "tier": "A",
+          "components": 169,
+          "edition": "SCTA selection (169/930 components, CC-BY-4.0)"
+        },
+        {
+          "id": "scta.lombardsententia-pd",
+          "path": "authors/peter-lombard/works/scta-lombardsententia/scta-reading-pd/la-tei.xml",
+          "bytes": 33535,
+          "sha256": "00ceada5550bb1ec194d55d1a7c0b9f1bba675c84d4352864c453dca7ef7dd01",
+          "licence": "public_domain",
+          "tier": "A",
+          "components": 6,
+          "edition": "SCTA selection (6/930 components, public_domain)"
+        }
+      ]
+    }
+  ],
+  "excluded": {
+    "summahalensis": "Legacy ND conflict unresolved"
+  }
+}

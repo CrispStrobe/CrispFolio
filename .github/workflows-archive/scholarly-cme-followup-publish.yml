@@ -1,0 +1,58 @@
+name: Publish 20 recovered Middle English e-text editions
+on:
+  push:
+    branches: [corpus/cme-followup-20261230]
+    paths:
+      - .github/workflows/scholarly-cme-followup-publish.yml
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/corpus/cme-followup-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tool -p 'test_scholarly_etext*.py'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Fetch and hash exact eight reviewed public XML files
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, time
+          sys.path.insert(0,'tool')
+          from mirror_scholarly_etexts import get, sha
+          cache=pathlib.Path('/tmp/cme-followup');cache.mkdir(exist_ok=True)
+          editions=json.load(open('tool/scholarly_etext_cme-followup_audit.json'))['editions']
+          if len(editions)!=20 or len({e['url'] for e in editions})!=8 or any(e['provider']!='cme' or e['decision']!='publish-tier-a' for e in editions):
+              raise ValueError('not the reviewed batch')
+          for item in editions:
+              p=cache/item['cache']
+              if not p.exists():
+                  p.write_bytes(get(item['url']))
+                  time.sleep(1)
+              data=p.read_bytes()
+              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
+                  raise ValueError('source changed: '+item['id'])
+              print('Verified',item['id'],flush=True)
+          PY
+      - name: Publish reviewed payloads and verify immutable HF read-back
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_scholarly_etexts.py --batch cme-followup --cached /tmp/cme-followup --publish --integrate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cme-followup-verified-receipt
+          path: |
+            tool/scholarly_etext_cme-followup_published.json
+            tool/scholarly_etext_cme-followup_receipt.json
+          if-no-files-found: error
+          retention-days: 7

@@ -8,6 +8,32 @@ typedef Bitext = ({List<int> source, List<int> target});
 /// sure that is, from 0 to 1.
 typedef WordLink = ({int source, int target, double score});
 
+/// A short, exclusive translation of one source occurrence. Offsets are
+/// zero-based positions in the target passage and the end is exclusive.
+/// Discontinuous, overlapping or malformed links cannot identify one span.
+({int start, int end, List<double> scores})? linkedWordSpan(
+  int source,
+  int targetLength,
+  List<WordLink> links, {
+  int maxWords = 3,
+}) {
+  if (source < 0) return null;
+  final hits = links.where((link) => link.source == source).toList()
+    ..sort((a, b) => a.target.compareTo(b.target));
+  if (hits.isEmpty || hits.length > maxWords) return null;
+  final start = hits.first.target, end = start + hits.length;
+  if (start < 0 || end > targetLength) return null;
+  for (final (i, hit) in hits.indexed) {
+    if (hit.target != start + i || !hit.score.isFinite || hit.score < 0 || hit.score > 1) {
+      return null;
+    }
+  }
+  if (links.any((link) => link.source != source && link.target >= start && link.target < end)) {
+    return null;
+  }
+  return (start: start, end: end, scores: [for (final hit in hits) hit.score]);
+}
+
 /// Finds which words of a translation render which words of the source, from
 /// nothing but the passages themselves: words that keep appearing in the same
 /// passages belong together.

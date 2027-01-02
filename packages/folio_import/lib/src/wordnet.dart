@@ -98,6 +98,8 @@ class Wordnet {
               if (url.isEmpty) url = _attr(e, 'url');
               if (citation.isEmpty) citation = _attr(e, 'citation');
               if (dcSource.isEmpty) dcSource = _attr(e, 'dc:source');
+              if (dcDescription.isEmpty) dcDescription = _attr(e, 'dc:description');
+              if (dcRights.isEmpty) dcRights = _attr(e, 'dc:rights');
             case 'LexicalEntry':
               lemma = null;
               entryId = _attr(e, 'id');
@@ -171,6 +173,12 @@ class Wordnet {
   String url = '';
   String citation = '';
   String dcSource = '';
+  String dcDescription = '';
+  String dcRights = '';
+
+  /// Whether the lexicon-level metadata discloses AI-assisted/unreviewed
+  /// translations (as in Arabic WordNet 4.0/4.1's `dc:description`).
+  bool get lexiconUnreviewed => _isUnreviewed(dcDescription, dcSource, citation);
 
   /// Meanings by word and part of speech.
   final _senses = <String, List<_Sense>>{};
@@ -241,8 +249,9 @@ ImportResult importWordnet(
         continue;
       }
       final parts = <String>[];
+      final unreviewed = s.unreviewedDefinition || net.lexiconUnreviewed;
       if (s.definition.isNotEmpty) {
-        final suffix = s.unreviewedDefinition ? (german ? ' [ungeprüft]' : ' [unreviewed]') : '';
+        final suffix = unreviewed ? (german ? ' [ungeprüft]' : ' [unreviewed]') : '';
         parts.add('${s.definition}$suffix');
       }
       void list(String name, Iterable<String> words) {
@@ -284,11 +293,12 @@ ImportResult importWordnet(
         if (net.lexiconId.isNotEmpty) 'lexicon': net.lexiconId,
         if (net.version.isNotEmpty) 'version': net.version,
         if (net.license.isNotEmpty) 'licence': net.license,
+        if (net.dcRights.isNotEmpty) 'rights': net.dcRights,
         if (source.isNotEmpty) 'source': source,
         if (note.isNotEmpty) 'note': note,
         if (confidence.isNotEmpty) 'confidence': confidence,
         if (s.definitionLanguage.isNotEmpty) 'definition_language': s.definitionLanguage,
-        if (s.unreviewedDefinition) 'definition_status': 'unreviewed',
+        if (unreviewed) 'definition_status': 'unreviewed',
         if (otherMatched) 'other_language': targetLang,
         if (otherMatched && other != null && other.lexiconId.isNotEmpty)
           'other_lexicon': other.lexiconId,
@@ -301,12 +311,19 @@ ImportResult importWordnet(
     if (body.isEmpty) continue;
     pack.passage(word.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': word}));
-    pack.token(word, after: '\n', layers: {'lemma': word});
+    final normPos = normalizeLexiconPos(kind);
+    pack.token(word, after: '\n', layers: {'lemma': word, if (normPos.isNotEmpty) 'pos': normPos});
     pack.token(names[kind] ?? kind, after: '\n');
     for (final (lines, meta) in body) {
       final start = pack.tokenCount;
       for (final line in lines.expand((l) => l.split('\n'))) {
-        pack.token(line, after: '\n');
+        // One posting per sense lets a reverse ILI lookup read just its
+        // annotation, even in a multilingual dictionary with 200k senses.
+        pack.token(
+          line,
+          after: '\n',
+          layers: {if (pack.tokenCount == start && meta.containsKey('ili')) 'ili': meta['ili']!},
+        );
       }
       pack.annotations.add(Annotation('wordnet', start, pack.tokenCount, meta));
     }

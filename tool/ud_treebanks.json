@@ -1,0 +1,246 @@
+{
+  "source": "https://github.com/UniversalDependencies",
+  "release": "r2.19",
+  "checked": "2026-12-31",
+  "note": "Official Universal Dependencies r2.19 treebanks; all are Tier B (CC BY-NC-SA 2.5/3.0 or CC BY-SA 4.0) and contain no ND material.",
+  "works": [
+    {
+      "id": "latin-perseus",
+      "repo": "UD_Latin-Perseus",
+      "commit": "a296f012949ef766ffdc5898ded59ffe0a7c3c6a",
+      "language": "la",
+      "licence": "CC-BY-NC-SA-2.5",
+      "author": "Perseus Digital Library",
+      "title": "Latin Dependency Treebank (Perseus)",
+      "description": "Classical Latin texts from the Perseus Digital Library",
+      "files": [
+        {
+          "name": "la_perseus-ud-train.conllu",
+          "bytes": 1853735,
+          "sha256": "49d2e3813fc34595fe8cf569f263df4396e4b21aba9429fcdb0eea3ae09e64fa",
+          "sentences": 1334,
+          "tokens": 18259
+        },
+        {
+          "name": "la_perseus-ud-test.conllu",
+          "bytes": 1153778,
+          "sha256": "e0e53fdcc8040a2a6d3b6e7b5dfa69fa35d355ce11cae0682b61e6848745d386",
+          "sentences": 939,
+          "tokens": 10964
+        }
+      ],
+      "sentences": 2273,
+      "tokens": 29223
+    },
+    {
+      "id": "latin-proiel",
+      "repo": "UD_Latin-PROIEL",
+      "commit": "5acbf8efa572ce37890768df5b72f1ad46194c44",
+      "language": "la",
+      "licence": "CC-BY-NC-SA-3.0",
+      "author": "PROIEL project",
+      "title": "PROIEL Latin treebank",
+      "description": "Latin texts from the PROIEL corpus, including the New Testament and classical prose",
+      "files": [
+        {
+          "name": "la_proiel-ud-train.conllu",
+          "bytes": 16736485,
+          "sha256": "4bcb47050363f32e6fad8f425d6d12bf4a1a44f1a24892aefd750f454c48f5cc",
+          "sentences": 16196,
+          "tokens": 177558
+        },
+        {
+          "name": "la_proiel-ud-dev.conllu",
+          "bytes": 1307452,
+          "sha256": "7a7531066438e3ce56ba7c92dfe95b92c1785dade58e55c9939b94db12fa7344",
+          "sentences": 1233,
+          "tokens": 13917
+        },
+        {
+          "name": "la_proiel-ud-test.conllu",
+          "bytes": 1316093,
+          "sha256": "bd3d538cf242e8940f09247fd55dc8f9417706f88c6685edd3c0873ebcea05bc",
+          "sentences": 1260,
+          "tokens": 14091
+        }
+      ],
+      "sentences": 18689,
+      "tokens": 205566
+    },
+    {
+      "id": "latin-llct",
+      "repo": "UD_Latin-LLCT",
+      "commit": "ea247fcae4a9eff57fc44f91b8c2848a4a6f26cf",
+      "language": "la",
+      "licence": "CC-BY-SA-4.0",
+      "author": "LLCT project",
+      "title": "Late Latin Charter Treebank (LLCT)",
+      "description": "Late Latin charters from early medieval Tuscany",
+      "files": [
+        {
+          "name": "la_llct-ud-train.conllu",
+          "bytes": 18830634,
+          "sha256": "c2a5d35cbec2c93e9772a8bbddbf963c7f438570a430e316bc47071214012d51",
+          "sentences": 7289,
+          "tokens": 194143
+        },
+        {
+          "name": "la_llct-ud-dev.conllu",
+          "bytes": 2357828,
+          "sha256": "040457f2e47265a5676c83ce236e1d625af41eda8f779812841e8ba84e28480c",
+          "sentences": 850,
+          "tokens": 24189
+        },
+        {
+          "name": "la_llct-ud-test.conllu",
+          "bytes": 2345127,
+          "sha256": "81d9f57de66d83303ad4df54a60cd445ac089b50070d369831a632b4cf948e64",
+          "sentences": 884,
+          "tokens": 24079
+        }
+      ],
+      "sentences": 9023,
+      "tokens": 242411
+    },
+    {
+      "id": "latin-udante",
+      "repo": "UD_Latin-UDante",
+      "commit": "f366aa0e12b65a3ede0bd673f0cdb07cfa5c76fe",
+      "language": "la",
+      "licence": "CC-BY-NC-SA-3.0",
+      "author": "UDante project",
+      "title": "UDante Latin treebank",
+      "description": "Latin works of Dante and related texts",
+      "files": [
+        {
+          "name": "la_udante-ud-train.conllu",
+          "bytes": 3006783,
+          "sha256": "7308e1b9145bc5c4e6febc1149722a8fed89b2cf5a59a9a83ec53744de57744f",
+          "sentences": 926,
+          "tokens": 30463
+        },
+        {
+          "name": "la_udante-ud-dev.conllu",
+          "bytes": 1153076,
+          "sha256": "11d96611add7862a886ca77bebc4bb32c8d314a2f6eec6f1a6a2d116abaae7e4",
+          "sentences": 376,
+          "tokens": 11616
+        },
+        {
+          "name": "la_udante-ud-test.conllu",
+          "bytes": 1319702,
+          "sha256": "04776291b43c9dfafe88310977e4019b1659ea4d08a89fe3965dc53444145d02",
+          "sentences": 421,
+          "tokens": 13476
+        }
+      ],
+      "sentences": 1723,
+      "tokens": 55555
+    },
+    {
+      "id": "greek-perseus",
+      "repo": "UD_Ancient_Greek-Perseus",
+      "commit": "84daf01a020539d6e1e44bb286b8f6352719d869",
+      "language": "grc",
+      "licence": "CC-BY-NC-SA-2.5",
+      "author": "Perseus Digital Library",
+      "title": "Ancient Greek Dependency Treebank (Perseus)",
+      "description": "Ancient Greek texts from the Perseus Digital Library",
+      "files": [
+        {
+          "name": "grc_perseus-ud-train.conllu",
+          "bytes": 14826658,
+          "sha256": "1358c5b76007063d83b25ebf871ee41bfd07feb32ad62985f892ba368ad71221",
+          "sentences": 11476,
+          "tokens": 159895
+        },
+        {
+          "name": "grc_perseus-ud-dev.conllu",
+          "bytes": 2080657,
+          "sha256": "cc55827d3c693c3cfd1dc57e17a43fa642eb2a084e2e4762d4087acee9061dfd",
+          "sentences": 1137,
+          "tokens": 22135
+        },
+        {
+          "name": "grc_perseus-ud-test.conllu",
+          "bytes": 1979037,
+          "sha256": "c87a5b138555d429d702d8358f7d5832562b1009d10b8c2f1e63035247914ee1",
+          "sentences": 1306,
+          "tokens": 20959
+        }
+      ],
+      "sentences": 13919,
+      "tokens": 202989
+    },
+    {
+      "id": "greek-proiel",
+      "repo": "UD_Ancient_Greek-PROIEL",
+      "commit": "ff965a3c0d3822f46cd180193236116c941555b5",
+      "language": "grc",
+      "licence": "CC-BY-NC-SA-3.0",
+      "author": "PROIEL project",
+      "title": "PROIEL Ancient Greek treebank",
+      "description": "Ancient Greek texts from the PROIEL corpus, including the New Testament",
+      "files": [
+        {
+          "name": "grc_proiel-ud-train.conllu",
+          "bytes": 21135121,
+          "sha256": "216ad9f521adc8230761ef18cbb75f284adb5757ddfcd050eec9ec01ea913d0f",
+          "sentences": 15016,
+          "tokens": 187039
+        },
+        {
+          "name": "grc_proiel-ud-dev.conllu",
+          "bytes": 1535810,
+          "sha256": "cffc67101c5a7a4ed3f97a9cb022cfb33ab832b572da45fb2fd2b14f598d2cf0",
+          "sentences": 1019,
+          "tokens": 13652
+        },
+        {
+          "name": "grc_proiel-ud-test.conllu",
+          "bytes": 1488736,
+          "sha256": "f364f41a55018a7cc38540395b31206197d71f54eb3d3a6ab046e1bdc51cf23c",
+          "sentences": 1047,
+          "tokens": 13314
+        }
+      ],
+      "sentences": 17082,
+      "tokens": 214005
+    },
+    {
+      "id": "greek-ptnk",
+      "repo": "UD_Ancient_Greek-PTNK",
+      "commit": "7633ef3e0537fe8602d30b259666adf071afd252",
+      "language": "grc",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PTNK project",
+      "title": "Periphrastic New Testament Greek treebank (PTNK)",
+      "description": "Ancient Greek New Testament treebank",
+      "files": [
+        {
+          "name": "grc_ptnk-ud-train.conllu",
+          "bytes": 2152769,
+          "sha256": "d0c722c2ad4b581d50242d537a2e592bde7574d6568897fd1391eabcf5e15db0",
+          "sentences": 727,
+          "tokens": 18440
+        },
+        {
+          "name": "grc_ptnk-ud-dev.conllu",
+          "bytes": 1220917,
+          "sha256": "0333f37960923b688bc5ee7d06c760b762ecd6727379bf3ce477f905f23cd70b",
+          "sentences": 439,
+          "tokens": 10723
+        },
+        {
+          "name": "grc_ptnk-ud-test.conllu",
+          "bytes": 1209682,
+          "sha256": "cb53849fcd5f25ab5baa88f24c7a227d3f6b8fd2feebad23ab0d7de842dbab52",
+          "sentences": 410,
+          "tokens": 10346
+        }
+      ],
+      "sentences": 1576,
+      "tokens": 39509
+    }
+  ]
+}

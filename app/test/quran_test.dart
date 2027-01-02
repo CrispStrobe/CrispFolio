@@ -1,8 +1,11 @@
+import 'package:crispfolio/data/arabic_letters.dart';
+import 'package:crispfolio/data/bible_editions.dart';
 import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/parts/quran_audio.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -32,10 +35,31 @@ ImportResult quran({bool translation = false, bool analyzed = false}) {
 }
 
 void main() {
+  testWidgets('Arabic Quran keeps edition marks despite prose preferences', (tester) async {
+    final shelf = await shelfWith([quran()]);
+    shelf.arabicLetters = ArabicLetters.vowels;
+    shelf.showCaseEndings = false;
+    await show(tester, shelf, desktop, route: '/read/quran/2.255');
+    final passage = tester.widget<PassageText>(find.byType(PassageText).first);
+    expect(passage.style.fontFamily, ArabicLetters.plain.family);
+    expect(passage.caseEndings, isTrue);
+    expect(shelf.arabicLetters, ArabicLetters.vowels);
+  });
+
+  test('recitation follows the exact ayah and stops at sura boundaries', () {
+    final pack = Pack.open(quran().pack.build());
+    expect(Reciter.husary.audio('2.255').path, '/data/Husary_128kbps/002255.mp3');
+    expect(() => Reciter.alafasy.audio('2.287'), throwsArgumentError);
+    expect(nextRecitation(pack, 5, repeat: false), 6);
+    expect(nextRecitation(pack, 6, repeat: false), isNull);
+    expect(nextRecitation(pack, 6, repeat: true), 6);
+    expect(nextRecitation(pack, pack.passageCount - 1, repeat: false), isNull);
+  });
+
   testWidgets('range study searches the full selection by meaning', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Related passages'));
+    await selectStudyTask(tester, 'Related passages');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Search by meaning'));
     await tester.pumpAndSettle();
@@ -47,6 +71,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('private Quran editions stay out of store offers', () async {
+    final shelf = await shelfWith([], forStore: true);
+    final offers = availableQuranEditions(shelf, info('quran', 'ar', 'plain'));
+    expect(offers.map((e) => e.info().id), contains('pickthall'));
+    expect(offers.where((e) => localQuranSource(e.info().id) != null), isEmpty);
+  });
+
+  testWidgets('column and verse menus search all other Quran editions offline', (tester) async {
+    final shelf = await shelfWith([quran()]);
+    await show(tester, shelf, desktop, route: '/read/quran/2.255');
+    Future<void> checkSearch() async {
+      await tapVisible(tester, find.text('Find editions (${quranEditions.length - 1})'));
+      final dialog = find.byType(AlertDialog);
+      await tester.enterText(
+        find.descendant(of: dialog, matching: find.byType(TextField)),
+        'palmer',
+      );
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: dialog, matching: find.text('The Koran')), findsOneWidget);
+      await tester.enterText(
+        find.descendant(of: dialog, matching: find.byType(TextField)),
+        'saeed sato',
+      );
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: dialog, matching: find.text('クルアーン')), findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.byIcon(Icons.file_open_outlined)),
+        findsOneWidget,
+      );
+      expect(shelf.has('quran-ja-saeedsato'), isFalse);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(shelf.has('quran-en-palmer'), isFalse);
+    }
+
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await checkSearch();
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await checkSearch();
+  });
+
   testWidgets('translation study inspects supplied Arabic and offers predictions separately', (
     tester,
   ) async {
@@ -54,19 +121,42 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/quran-en/2.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Words'));
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Inspect words in another edition'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Inspect words in Title of quran'));
+    await tester.tap(find.byTooltip('Inspect words in Title of quran'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(shelf.installedModels, isEmpty);
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('nlp-ar-v3'), findsNothing);
+    final details = find.byTooltip('Syntax');
+    await tester.ensureVisible(details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
     expect(find.textContaining('nlp-ar-v3'), findsOneWidget);
+    expect(find.textContaining('UTF-8'), findsOneWidget);
+    await tester.tap(find.text('Close').last);
+    await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Words offers morphology for the current ayah without selecting a word', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([quran(translation: true)]);
+    await show(tester, shelf, desktop, route: '/read/quran-en/2.255');
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await selectStudyTask(tester, 'Words');
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Import Quran morphology'));
+    final page = tester.widget<ImportPage>(find.byType(ImportPage));
+    expect(page.ayah, '2.255');
+    expect(page.parallel, 'quran-en');
   });
 
   testWidgets('translation offers local morphology for the current ayah on a phone', (
@@ -95,8 +185,7 @@ void main() {
     await shelf.setMark(Mark.at(pack, 1, 'My private reading'));
     await shelf.setMark(Mark.at(pack, 4, 'Outside the range'));
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
-    final notes = find.widgetWithText(ChoiceChip, 'Notes');
-    await tester.tap(notes);
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(find.text('My private reading'), findsOneWidget);
     expect(find.text('Outside the range'), findsNothing);
@@ -126,8 +215,7 @@ void main() {
     expect(table, contains('JHN.1.3 · 1'));
     expect(table, isNot(contains('JHN.1.4')));
     expect(table, isNot(contains('My private reading')));
-    final words = find.widgetWithText(ChoiceChip, 'Words');
-    await tester.tap(words);
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(of: find.byType(DetailView), matching: find.byTooltip('Next passage')),
@@ -138,7 +226,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back to passage'));
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(words).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Words'), findsOneWidget);
     expect(second, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -149,7 +237,7 @@ void main() {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1');
     await tapWord(tester, 'ἀρχῇ');
-    final build = find.text('Build word search');
+    final build = find.byTooltip('Build word search');
     await tester.ensureVisible(build);
     await tester.pumpAndSettle();
     await tester.tap(build);
@@ -173,7 +261,7 @@ void main() {
     final shelf = await shelfWith([quran(analyzed: true)]);
     await show(tester, shelf, desktop, route: '/read/quran/1.1');
     await tapWord(tester, 'كلمة');
-    final build = find.text('Build word search');
+    final build = find.byTooltip('Build word search');
     await tester.ensureVisible(build);
     await tester.pumpAndSettle();
     await tester.tap(build);
@@ -236,7 +324,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(find.text('Title of second')).dy,
@@ -269,7 +357,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Compare'));
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
     expect(find.text('No other installed edition covers this passage.'), findsOneWidget);
     await tester.tap(find.text('Find editions'));
@@ -278,10 +366,10 @@ void main() {
     await shelf.add(latin().pack.build());
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Inspect words in Title of vulgate'), findsOneWidget);
+    expect(find.byTooltip('Inspect words in Title of vulgate'), findsOneWidget);
     final beside = find.descendant(
       of: find.byType(DetailView),
-      matching: find.text('Side by side'),
+      matching: find.byTooltip('Side by side'),
     );
     await tester.ensureVisible(beside);
     await tester.pumpAndSettle();
@@ -331,11 +419,10 @@ void main() {
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
     expect(find.text('translation-1-1'), findsOneWidget);
-    expect(find.widgetWithText(ChoiceChip, 'Words'), findsOneWidget);
-    final compare = find.widgetWithText(ChoiceChip, 'Compare');
-    await tester.tap(compare);
+    expect(find.widgetWithText(ChoiceChip, 'Words'), findsNothing);
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
-    expect(find.text('Search in Title of quran-en'), findsOneWidget);
+    expect(find.byTooltip('Search in Title of quran-en'), findsOneWidget);
     int passage() => tester.widget<DetailView>(find.byType(DetailView)).detail.passage;
     Future<void> scroll() async {
       await tester.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
@@ -345,7 +432,7 @@ void main() {
     await scroll();
     final selected = passage();
     expect(selected, greaterThan(0));
-    expect(tester.widget<ChoiceChip>(compare).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Compare'), findsOneWidget);
     await tester.tap(find.text('Pin passage'));
     await tester.pumpAndSettle();
     await scroll();
@@ -353,8 +440,8 @@ void main() {
     await tester.tap(find.text('Follow reading'));
     await tester.pumpAndSettle();
     expect(passage(), greaterThan(selected));
-    expect(tester.widget<ChoiceChip>(compare).selected, isTrue);
-    await tester.tap(find.text('Search in Title of quran-en'));
+    expect(find.byTooltip('Study current passage · Compare'), findsOneWidget);
+    await tester.tap(find.byTooltip('Search in Title of quran-en'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsWidgets);
     await tester.pageBack();
@@ -366,16 +453,10 @@ void main() {
     await show(tester, await shelfWith([greek()]), phone, route: '/read/gnt/JHN.1.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    final notes = find.widgetWithText(ChoiceChip, 'Notes');
-    await tester.ensureVisible(notes);
-    await tester.pumpAndSettle();
-    await tester.tap(notes);
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(find.text('No notes for this passage.'), findsOneWidget);
-    final words = find.widgetWithText(ChoiceChip, 'Words');
-    await tester.ensureVisible(words);
-    await tester.pumpAndSettle();
-    await tester.tap(words);
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     expect(find.textContaining('N-DSF'), findsWidgets);
     final word = find.widgetWithText(ListTile, 'ἀρχῇ');
@@ -388,7 +469,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(back);
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(words).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Words'), findsOneWidget);
     expect(find.text('No notes for this passage.'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -421,6 +502,16 @@ void main() {
       await tester.tap(second);
       await tester.pumpAndSettle();
       expect(find.text('Al-Baqara 2.142'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.format_list_numbered).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '٢');
+      await tester.pumpAndSettle();
+      expect(find.text('Al-Faatiha'), findsNothing);
+      await tester.tap(find.byTooltip('Choose an ayah'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, '4'));
+      await tester.pumpAndSettle();
+      expect(find.text('Al-Baqara 2.4'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

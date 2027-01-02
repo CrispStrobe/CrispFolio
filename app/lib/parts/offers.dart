@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:http/http.dart' as http;
 
 import 'package:file_selector/file_selector.dart' show XFile, openFile;
 import 'package:url_launcher/url_launcher.dart' show launchUrl;
@@ -10,13 +13,117 @@ import 'package:material_ui/material_ui.dart';
 import '../data/catalogue_cache.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../pages/corpus_graph_page.dart' deferred as corpus_graph_page;
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
+import 'catalogue_facets.dart';
+import 'catalogue_chronology.dart';
 import 'common.dart';
+import 'deferred_page.dart';
 import 'model_offer.dart';
+import 'paderborn_reading.dart';
 import 'study_sections.dart';
+
+Future<void> getScriptureEdition(BuildContext context, Shelf shelf, CatalogueEntry entry) {
+  final info = cachedEntryInfo(entry);
+  final local = localQuranSource(info.id);
+  if (local != null) return _openQuranFile(context, shelf, info, local);
+  return getEntry(shelf, entry);
+}
+
+const _quranLimit = 8 * 1024 * 1024;
+
+/// Keep the private copy on the reader's device. The importer requires
+/// the exact pinned file, including the publisher's notice.
+Future<void> _readQuranSource(Shelf shelf, PackInfo info, Uri source) async {
+  final client = http.Client();
+  try {
+    if (shelf.offlineOnly) throw UserError(tr('Offline-only mode is enabled'));
+    final response = await client
+        .send(http.Request('GET', source))
+        .timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200) {
+      throw http.ClientException('HTTP ${response.statusCode}', source);
+    }
+    final bytes = BytesBuilder(copy: false);
+    await for (final chunk in response.stream.timeout(const Duration(seconds: 20))) {
+      if (shelf.offlineOnly) throw UserError(tr('Offline-only mode is enabled'));
+      if (bytes.length + chunk.length > _quranLimit) {
+        throw FormatException('The text differs from the verified copy of ${info.title}');
+      }
+      bytes.add(chunk);
+    }
+    if (!shelf.has(info.id)) {
+      await shelf.add(importLocalQuran(info.id, bytes.takeBytes()).pack.build());
+    }
+  } finally {
+    client.close();
+  }
+}
+
+Future<void> _openQuranFile(
+  BuildContext context,
+  Shelf shelf,
+  PackInfo info,
+  Uri source, {
+  Future<XFile?> Function()? pickArchive,
+}) async {
+  final choose = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(info.shownTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('Choose an unchanged quran.json file from this source for private reading.')),
+            ModelSource(source.toString()),
+            Credit('${info.licence.name} · ${info.attribution}'),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Choose file'))),
+        if (!shelf.offlineOnly)
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr('Import from source')),
+          ),
+      ],
+    ),
+  );
+  if (choose == null || !context.mounted) return;
+  if (!choose) {
+    await _tell(
+      shelf,
+      tr('Downloading {0}', [info.shownTitle]),
+      _readQuranSource(shelf, info, source),
+      done: tr('{0} is ready', [info.shownTitle]),
+    );
+    return;
+  }
+  try {
+    final file = await (pickArchive?.call() ?? openFile());
+    if (file == null || !context.mounted) return;
+    if (await file.length() > _quranLimit) {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    final bytes = await file.readAsBytes();
+    if (!context.mounted || shelf.has(info.id)) return;
+    await _tell(
+      shelf,
+      tr('Preparing for reading and search'),
+      Future<void>(() => shelf.add(importLocalQuran(info.id, bytes).pack.build())),
+      done: tr('{0} is ready', [info.shownTitle]),
+    );
+  } catch (e) {
+    shelf.notices.say(explain(e), kind: NoticeKind.error);
+  }
+}
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
 Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
@@ -81,6 +188,40 @@ Future<void> _tell(
 
 String describe(PackInfo i) => [?i.author, ?i.shownEdition].join(' · ');
 
+/// Compact measured text/OCR quality summary, used in browsers and metadata dialogs.
+String qualityScoreText(OcrQualityScore q) => [
+  if (q.bpc != null) '${q.bpc!.toStringAsFixed(2)} ${tr('bits/char')}',
+  if (q.junkPercent != null) '${q.junkPercent!.toStringAsFixed(2)}% ${tr('junk tokens')}',
+  if (q.vowellessPercent != null)
+    '${q.vowellessPercent!.toStringAsFixed(2)}% ${tr('vowelless tokens')}',
+  if (q.weirdPermille != null) '${q.weirdPermille!.toStringAsFixed(2)}‰ ${tr('odd characters')}',
+  if (q.chars != null) tr('sample {0} chars', [grouped(q.chars!)]),
+].join(' · ');
+
+class _MeasuredQualityLine extends StatelessWidget {
+  const _MeasuredQualityLine({required this.id, required this.initial, required this.builder});
+
+  final String id;
+  final OcrQualityScore? initial;
+  final Widget Function(OcrQualityScore score) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (initial case final score?) {
+      return score.hasMetrics ? builder(score) : const SizedBox.shrink();
+    }
+    return FutureBuilder<OcrQualityScore?>(
+      future: loadOcrQualityScoreFor(id),
+      builder: (context, snapshot) {
+        if (snapshot.data case final score? when score.hasMetrics) {
+          return builder(score);
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+}
+
 /// The credit for something quoted from the text or dictionary [info].
 class SourceCredit extends StatelessWidget {
   const SourceCredit(this.info, {super.key, this.name});
@@ -132,51 +273,6 @@ class OfferTile extends StatelessWidget {
   /// Downloads it, if more is to be done than that.
   final VoidCallback? onGet;
 
-  Future<void> _openQuranFile(BuildContext context, Shelf shelf, PackInfo info, Uri source) async {
-    final choose = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(info.shownTitle),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(tr('Choose an unchanged quran.json file from this source for private reading.')),
-              ModelSource(source.toString()),
-              Credit('${info.licence.name} · ${info.attribution}'),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(tr('Choose file')),
-          ),
-        ],
-      ),
-    );
-    if (choose != true || !context.mounted) return;
-    try {
-      final file = await (pickArchive?.call() ?? openFile());
-      if (file == null || !context.mounted) return;
-      if (await file.length() > 8 * 1024 * 1024) {
-        throw FormatException('The text differs from the verified copy of ${info.title}');
-      }
-      final bytes = await file.readAsBytes();
-      if (!context.mounted || shelf.has(info.id)) return;
-      await _tell(
-        shelf,
-        tr('Preparing for reading and search'),
-        Future<void>(() => shelf.add(importLocalQuran(info.id, bytes).pack.build())),
-        done: tr('{0} is ready', [info.shownTitle]),
-      );
-    } catch (e) {
-      shelf.notices.say(explain(e), kind: NoticeKind.error);
-    }
-  }
-
   /// A host can supply a file picker instead of the platform default.
   final Future<XFile?> Function()? pickArchive;
 
@@ -211,6 +307,7 @@ class OfferTile extends StatelessWidget {
                   ?from,
                   info.licence.name,
                   if (local == null) decimal(entry.size) else tr('Open local file'),
+                  if (isPoorOcrInfo(info)) tr('Poor OCR'),
                 ].join(' · '),
               ),
               if (entry.verifiedArchive case final url?
@@ -323,7 +420,8 @@ class OfferTile extends StatelessWidget {
                 IconButton.filledTonal(
                   tooltip: tr('Open local file'),
                   icon: const Icon(Icons.file_open_outlined),
-                  onPressed: () => _openQuranFile(context, shelf, info, local),
+                  onPressed: () =>
+                      _openQuranFile(context, shelf, info, local, pickArchive: pickArchive),
                 )
               else
                 IconButton.filledTonal(
@@ -346,89 +444,191 @@ Future<void> showAbout(
   PackInfo info, {
   int? words,
   Pack? pack,
-}) => showDialog<void>(
-  context: context,
-  builder: (context) {
-    final theme = Theme.of(context).textTheme;
-    Widget line(String label, String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: theme.bodySmall),
-          SelectableText(value, style: theme.bodyMedium),
-        ],
-      ),
-    );
-    final layers = pack == null
-        ? const <String>[]
-        : [
-            for (final name in pack.layerNames)
-              if (name != 'after' && name != 'form' && name != 'word' && !name.endsWith('~')) name,
-          ];
-    final annCounts = <String, int>{};
-    if (pack != null) {
-      for (final a in pack.annotations) {
-        annCounts[a.type] = (annCounts[a.type] ?? 0) + 1;
+  String? currentRef,
+  void Function(String ref)? onOpenRef,
+}) {
+  final shelf = ShelfScope.maybeRead(context);
+  final forStore = storeBuild || (shelf?.forStore ?? false);
+  final claims = catalogueEvidenceFor([info], forStore: forStore);
+  final chronology = CatalogueAuthorChronology(forStore: forStore);
+  final dateClaims = chronology.claimsFor(chronology.authorIdFor(info));
+  return showDialog<void>(
+    context: context,
+    builder: (context) {
+      final theme = Theme.of(context).textTheme;
+      Widget line(String label, String value) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: theme.bodySmall),
+            SelectableText(value, style: theme.bodyMedium),
+          ],
+        ),
+      );
+      final layers = pack == null
+          ? const <String>[]
+          : [
+              for (final name in pack.layerNames)
+                if (name != 'after' && name != 'form' && name != 'word' && !name.endsWith('~'))
+                  name,
+            ];
+      final annCounts = <String, int>{};
+      if (pack != null) {
+        for (final a in pack.annotations) {
+          annCounts[a.type] = (annCounts[a.type] ?? 0) + 1;
+        }
       }
-    }
-    final annSummary = [
-      for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
-        '${e.key} (${grouped(e.value)})',
-    ].join(', ');
-    return AlertDialog(
-      title: Text(info.shownTitle),
-      content: SizedBox(
-        width: 560,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              line(tr('Identifier'), info.id),
-              line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
-              if (info.author case final a?) line(tr('Author'), a),
-              if (info.shownEdition case final e?) line(tr('Edition'), e),
-              line(tr('Reference scheme'), _places(info)),
-              if (pack != null)
-                line(
-                  tr('Size'),
-                  '${grouped(pack.passageCount)} · ${tr('{0} words', [grouped(pack.tokenCount)])}',
-                )
-              else if (words != null)
-                line(tr('Words'), grouped(words)),
-              if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
-              if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
-              line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
-              line(tr('Credit'), info.attribution),
-              for (final e in UsageReport(info).decisions.entries)
-                line(
-                  tr(switch (e.key) {
-                    UsagePurpose.commercial => 'Commercial use',
-                    UsagePurpose.offline => 'Offline storage',
-                    UsagePurpose.redistribution => 'Redistribution',
-                    UsagePurpose.aiPrompt => 'AI prompts',
-                    UsagePurpose.aiTraining => 'AI training',
-                  }),
-                  '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
+      final annSummary = [
+        for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+          '${e.key} (${grouped(e.value)})',
+      ].join(', ');
+      return AlertDialog(
+        title: Text(info.shownTitle),
+        content: SizedBox(
+          width: 560,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                line(tr('Identifier'), info.id),
+                line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
+                if (info.author case final a?) line(tr('Author'), a),
+                if (info.shownEdition case final e?) line(tr('Edition'), e),
+                line(tr('Reference scheme'), _places(info)),
+                CatalogueFacetEvidence(claims),
+                CatalogueAuthorDateEvidence(dateClaims),
+                if (pack != null)
+                  line(
+                    tr('Size'),
+                    '${grouped(pack.passageCount)} · ${tr('{0} words', [grouped(pack.tokenCount)])}',
+                  )
+                else if (words != null)
+                  line(tr('Words'), grouped(words)),
+                if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
+                if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
+                line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
+                if (isPoorOcrInfo(info))
+                  line(
+                    tr('Text quality'),
+                    tr(
+                      'Poor OCR — raw machine transcription, not proofread. '
+                      'Garbled words and headers may remain.',
+                    ),
+                  ),
+                _MeasuredQualityLine(
+                  id: info.id,
+                  initial: info.ocrQuality,
+                  builder: (quality) => line(tr('Measured text score'), qualityScoreText(quality)),
                 ),
-              Text(
-                tr(
-                  'Licence metadata only; check edition, territory and provider terms separately.',
+                line(tr('Credit'), info.attribution),
+                for (final e in UsageReport(info).decisions.entries)
+                  line(
+                    tr(switch (e.key) {
+                      UsagePurpose.commercial => 'Commercial use',
+                      UsagePurpose.offline => 'Offline storage',
+                      UsagePurpose.redistribution => 'Redistribution',
+                      UsagePurpose.aiPrompt => 'AI prompts',
+                      UsagePurpose.aiTraining => 'AI training',
+                    }),
+                    '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
+                  ),
+                line(
+                  tr('Provider access'),
+                  pack != null
+                      ? tr('Local edition · no remote provider grant required')
+                      : tr('Remote providers require an active reviewed edition grant'),
                 ),
-              ),
-              if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
-              line(tr('Source'), info.source),
-              if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
-              for (final n in info.notes) line(tr('Please note'), n),
-            ],
+                Text(
+                  tr(
+                    'Licence metadata only; check edition, territory and provider terms separately.',
+                  ),
+                ),
+                if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
+                line(tr('Source'), info.source),
+                if (info.id.startsWith('christian-commentaries.') ||
+                    info.id.startsWith('christian-sermons.'))
+                  TextButton(
+                    onPressed: () async {
+                      final uri = Uri.tryParse(info.source);
+                      if (uri != null && uri.scheme == 'https' && uri.host == 'huggingface.co') {
+                        await launchUrl(uri);
+                      }
+                    },
+                    child: Text(tr('Open original text and licence')),
+                  ),
+                if (paderbornReading[info.id] case final links?) ...[
+                  Text(
+                    'Paderborn · Encyclopedia of Concise Concepts by Women Philosophers',
+                    style: theme.bodySmall,
+                  ),
+                  for (final link in links.entries)
+                    TextButton(
+                      onPressed: () async {
+                        if (!await launchUrl(Uri.parse(link.value)).catchError((_) => false) &&
+                            context.mounted) {
+                          await showDialog<void>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: Text(link.key),
+                              content: SelectableText(link.value),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: Text(tr('Close')),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+                      },
+                      child: Text(link.key),
+                    ),
+                ],
+                if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
+                for (final n in info.notes) line(tr('Please note'), n),
+              ],
+            ),
           ),
         ),
-      ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-    );
-  },
-);
+        actions: [
+          if (pack != null)
+            TextButton(
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                unawaited(
+                  pushDeferredPage<void>(
+                    context,
+                    navigator: navigator,
+                    load: corpus_graph_page.loadLibrary,
+                    builder: (_) => corpus_graph_page.CorpusGraphPage(
+                      forStore: forStore,
+                      pack: pack,
+                      library: shelf?.has(pack.info.id) == true ? shelf : null,
+                      service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
+                          ? shelf?.service
+                          : null,
+                      initialRef: currentRef,
+                      onOpenRef: onOpenRef == null
+                          ? null
+                          : (ref) {
+                              navigator.pop();
+                              onOpenRef(ref);
+                            },
+                    ),
+                  ),
+                );
+              },
+              child: Text(tr('Schema & graph')),
+            ),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+        ],
+      );
+    },
+  );
+}
 
 /// How places in a text are named.
 String _places(PackInfo info) => switch (info.references) {
@@ -450,6 +650,19 @@ String _places(PackInfo info) => switch (info.references) {
 
 /// What helps with reading [pack], to download and to use.
 class ReadingAids extends StatefulWidget {
+  /// The same model choice and download guard from the library, exposed
+  /// inline in word and passage study without listing other aids again.
+  const ReadingAids.analysis(this.pack, {super.key})
+    : kinds = const {AidKind.analysis},
+      analysisOnly = true,
+      missing = false,
+      onBeside = null,
+      onTranslate = null,
+      chapterNotes = null,
+      header = null;
+
+  final bool analysisOnly;
+
   const ReadingAids(
     this.pack, {
     super.key,
@@ -458,12 +671,14 @@ class ReadingAids extends StatefulWidget {
     this.onBeside,
     this.onTranslate,
     this.chapterNotes,
-  });
+    this.header,
+  }) : analysisOnly = false;
 
   final Pack pack;
 
   /// Installed and embedded notes belong with the commentary sources.
   final Widget? chapterNotes;
+  final Widget? header;
 
   /// Only these. Without them, everything.
   final Set<AidKind>? kinds;
@@ -479,6 +694,12 @@ class ReadingAids extends StatefulWidget {
   State<ReadingAids> createState() => _ReadingAidsState();
 }
 
+/// Per-shelf bounded cache of [aidsFor] results so switching between packs
+/// (e.g. Greek ↔ German in side-by-side mode) or remounting [ReadingAids]
+/// avoids recomputing catalogue filters.
+final _shelfAidsCache = Expando<Map<Object, List<Aid>>>();
+const _shelfAidsCacheMax = 64;
+
 class _ReadingAidsState extends State<ReadingAids> {
   final _all = <AidKind>{};
 
@@ -486,6 +707,96 @@ class _ReadingAidsState extends State<ReadingAids> {
   String? _analyser;
   bool _asked = false;
   CatalogueEntry? _edition;
+  String? _editionForId;
+  List<CatalogueEntry>? _commentaries;
+  String? _commentariesForId;
+
+  Pack? _aidsPack;
+  List<String>? _aidsReaders;
+  bool? _aidsForStore;
+  CatalogueEntry? _aidsEdition;
+  List<CatalogueEntry>? _aidsCommentaries;
+  Set<AidKind>? _aidsKinds;
+  List<Aid> _cachedAids = const [];
+
+  static bool _sameList(List<String>? a, List<String> b) {
+    if (identical(a, b)) return true;
+    if (a == null || a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  static bool _sameKinds(Set<AidKind>? a, Set<AidKind>? b) {
+    if (identical(a, b)) return true;
+    if (a == null || b == null || a.length != b.length) return false;
+    for (final k in a) {
+      if (!b.contains(k)) return false;
+    }
+    return true;
+  }
+
+  static int _kindsMask(Set<AidKind>? kinds) {
+    if (kinds == null) return -1;
+    var mask = 0;
+    for (final k in kinds) {
+      mask |= 1 << k.index;
+    }
+    return mask;
+  }
+
+  List<Aid> _aidsFor(Shelf shelf) {
+    final pack = widget.pack;
+    final readers = shelf.readers;
+    final forStore = shelf.forStore;
+    final edition = _edition;
+    final commentaries = _commentaries;
+    final kinds = widget.kinds;
+    if (identical(_aidsPack, pack) &&
+        _sameList(_aidsReaders, readers) &&
+        _aidsForStore == forStore &&
+        identical(_aidsEdition, edition) &&
+        identical(_aidsCommentaries, commentaries) &&
+        _sameKinds(_aidsKinds, kinds)) {
+      return _cachedAids;
+    }
+    final info = pack.info;
+    final shelfCache = _shelfAidsCache[shelf] ??= <Object, List<Aid>>{};
+    final key = (
+      info.id,
+      info.language,
+      info.references,
+      info.edition,
+      readers.join('\x00'),
+      forStore,
+      edition,
+      commentaries?.length ?? -1,
+      _kindsMask(kinds),
+    );
+    var resolved = shelfCache[key];
+    if (resolved == null) {
+      resolved = aidsFor(
+        info,
+        readers: readers,
+        canHold: shelf.canHold,
+        edition: edition,
+        commentaries: commentaries,
+        kinds: kinds,
+      );
+      if (shelfCache.length >= _shelfAidsCacheMax) {
+        shelfCache.remove(shelfCache.keys.first);
+      }
+      shelfCache[key] = resolved;
+    }
+    _aidsPack = pack;
+    _aidsReaders = List<String>.of(readers);
+    _aidsForStore = forStore;
+    _aidsEdition = edition;
+    _aidsCommentaries = commentaries;
+    _aidsKinds = kinds == null ? null : Set<AidKind>.of(kinds);
+    return _cachedAids = resolved;
+  }
 
   static const _modelKinds = {
     AidKind.points,
@@ -495,17 +806,59 @@ class _ReadingAidsState extends State<ReadingAids> {
     AidKind.search,
   };
 
+  void _checkAnalysedEdition() {
+    final kinds = widget.kinds;
+    final id = widget.pack.info.id;
+    if (kinds != null && !kinds.contains(AidKind.edition)) return;
+    if (_editionForId == id) return;
+    _editionForId = id;
+    _edition = null;
+    analysedEdition(widget.pack.info).then((found) {
+      if (mounted && _editionForId == id && found != null) {
+        setState(() => _edition = found);
+      }
+    }).ignore();
+  }
+
+  void _checkCommentaries() {
+    final kinds = widget.kinds;
+    final info = widget.pack.info;
+    if (kinds != null && !kinds.contains(AidKind.commentary)) return;
+    if (_commentariesForId == info.id) return;
+    _commentariesForId = info.id;
+    _commentaries = null;
+    if (!hasDeferredCommentaries(info)) return;
+    final cached = commentariesOn(info);
+    if (cached.isNotEmpty) {
+      _commentaries = cached;
+      return;
+    }
+    commentariesFor(info).then((found) {
+      if (mounted && _commentariesForId == info.id && found.isNotEmpty) {
+        setState(() => _commentaries = found);
+      }
+    }).ignore();
+  }
+
+  @override
+  void didUpdateWidget(ReadingAids oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || !_sameKinds(oldWidget.kinds, widget.kinds)) {
+      _all.clear();
+      _analyser = null;
+      _checkAnalysedEdition();
+      _checkCommentaries();
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_asked) return;
     _asked = true;
+    _checkAnalysedEdition();
+    _checkCommentaries();
     final kinds = widget.kinds;
-    if (kinds == null || kinds.contains(AidKind.edition)) {
-      analysedEdition(widget.pack.info).then((found) {
-        if (mounted && found != null) setState(() => _edition = found);
-      }).ignore();
-    }
     if (kinds == null || kinds.any(_modelKinds.contains)) {
       final shelf = ShelfScope.of(context);
       WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());
@@ -516,13 +869,7 @@ class _ReadingAidsState extends State<ReadingAids> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
     final byKind = <AidKind, List<Aid>>{};
-    for (final a in aidsFor(
-      info,
-      readers: shelf.readers,
-      canHold: shelf.canHold,
-      edition: _edition,
-      kinds: widget.kinds,
-    )) {
+    for (final a in _aidsFor(shelf)) {
       if ((!shelf.forStore || a.storeSafe) &&
           !(widget.missing && shelf.has(a.id)) &&
           isOffered(a, widget.pack)) {
@@ -548,47 +895,68 @@ class _ReadingAidsState extends State<ReadingAids> {
       return [...preferred, ...installed, ...rest];
     }
 
-    return StudySections('aids', [
-      for (final kind in <AidKind>{
-        // For a text missing its marks, restoration directly affects the
-        // displayed words. Keep it ahead of optional external resources.
-        AidKind.points,
-        if (info.references == 'bible' || isQuran(widget.pack)) ...[
-          AidKind.translation,
-          AidKind.crossReferences,
-          AidKind.commentary,
-          AidKind.dictionary,
-          AidKind.edition,
-          AidKind.analysis,
+    if (widget.analysisOnly) {
+      final models = choices(AidKind.analysis);
+      if (models.length == 1 && isAnalysedBy(info, models.single.model! as AnalysisModel)) {
+        return const SizedBox.shrink();
+      }
+      if (models.isEmpty) return const SizedBox.shrink();
+      return ExpansionTile(
+        dense: true,
+        tilePadding: EdgeInsets.zero,
+        title: Text(tr('Analysis model'), style: Theme.of(context).textTheme.labelLarge),
+        children: [
+          models.length == 1 ? _AidTile(models.single, widget.pack) : _analysis(shelf, models),
         ],
-        ...AidKind.values,
-      })
-        if (choices(kind) case final some
-            when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
-          StudySection(kind.name, trMessage(kind.title), [
-            SectionTitle(trMessage(kind.title)),
-            if (kind == AidKind.commentary) ?widget.chapterNotes,
-            if (kind == AidKind.analysis && some.length > 1)
-              _analysis(shelf, some)
-            else
-              for (final a in _all.contains(kind) ? some : some.take(4))
-                _AidTile(
-                  a,
-                  widget.pack,
-                  onBeside: widget.onBeside,
-                  onTranslate: widget.onTranslate,
+      );
+    }
+    return StudySections(
+      'aids',
+      [
+        for (final kind in <AidKind>{
+          // For a text missing its marks, restoration directly affects the
+          // displayed words. Keep it ahead of optional external resources.
+          AidKind.points,
+          if (info.references == 'bible' || isQuran(widget.pack)) ...[
+            AidKind.translation,
+            AidKind.crossReferences,
+            AidKind.commentary,
+            AidKind.dictionary,
+            AidKind.edition,
+            AidKind.analysis,
+          ],
+          ...AidKind.values,
+        })
+          if (choices(kind) case final some
+              when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
+            StudySection(kind.name, trMessage(kind.title), [
+              SectionTitle(trMessage(kind.title)),
+              if (kind == AidKind.commentary) ?widget.chapterNotes,
+              if (kind == AidKind.analysis && some.length > 1)
+                _analysis(shelf, some)
+              else
+                for (final a in _all.contains(kind) ? some : some.take(4))
+                  _AidTile(
+                    a,
+                    widget.pack,
+                    onBeside: widget.onBeside,
+                    onTranslate: widget.onTranslate,
+                  ),
+              if (some.length > 4 && !_all.contains(kind) && kind != AidKind.analysis)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    key: ValueKey(kind),
+                    onPressed: () => setState(() => _all.add(kind)),
+                    child: Text(tr('{0} more', [some.length - 4])),
+                  ),
                 ),
-            if (some.length > 4 && !_all.contains(kind) && kind != AidKind.analysis)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  onPressed: () => setState(() => _all.add(kind)),
-                  child: Text(tr('{0} more', [some.length - 4])),
-                ),
-              ),
-          ]),
-    ], focused: widget.kinds != null);
+            ]),
+      ],
+      focused: widget.kinds != null,
+      header: widget.header,
+    );
   }
 
   /// Several programs do the same for a language, some of them larger.
@@ -741,7 +1109,6 @@ class _AidTile extends StatelessWidget {
     final provenance = aid.kind == AidKind.points
         ? VowelProvenance(pack.info, shelf, applied: model == null && !aid.more)
         : null;
-    final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
@@ -757,21 +1124,9 @@ class _AidTile extends StatelessWidget {
     );
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
-      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (
-        tr('Analysed by a program: {0}', [name]),
-        null,
-        null,
-      ),
+      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (name, null, null),
       AidKind.analysis => (
-        knowsNames
-            ? tr(
-                'Find class, form and dictionary form of every word, what it depends on, and names. {0}',
-                [choice == null ? name : ''],
-              ).trim()
-            : tr(
-                'Find class, form and dictionary form of every word, and what it depends on. {0}',
-                [choice == null ? name : ''],
-              ).trim(),
+        name,
         tr('Analyse'),
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),
@@ -852,17 +1207,19 @@ class _AidTile extends StatelessWidget {
         ),
       ),
       AidKind.meanings when pack.layerNames.contains('sense') => (
-        tr('Every word has its meaning at its place'),
+        pack.info.notes.contains('Meanings and semantic domains: ${entry!.info().attribution}')
+            ? tr('Word senses · {0}', [name])
+            : tr('Senses'),
         null,
         null,
       ),
       AidKind.meanings => (
-        tr('What each word means at its place, with its semantic domain. {0}', [name]),
+        tr('Word senses · {0}', [name]),
         tr('Add'),
         () => add(
           shelf.addMeanings(id),
           tr('Adding meanings to {0}', [pack.info.shownTitle]),
-          tr('{0}: each word shows its meaning now', [pack.info.shownTitle]),
+          tr('Word senses · {0}', [name]),
         ),
       ),
       AidKind.translation when here && onBeside != null => (
@@ -937,7 +1294,7 @@ class _AidTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.bodyMedium),
+                if (choice == null) Text(title, style: theme.bodyMedium),
                 ?choice,
                 if (aid.kind == AidKind.points && here && model is MarkModel && model.experimental)
                   TextButton(
@@ -971,8 +1328,9 @@ class _AidTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          if (aid.kind == AidKind.points &&
-              (model != null || entry != null || provenance!.recorded.isNotEmpty))
+          if (aid.kind == AidKind.analysis ||
+              (aid.kind == AidKind.points &&
+                  (model != null || entry != null || provenance!.recorded.isNotEmpty)))
             IconButton(
               tooltip: tr('Technical metadata'),
               icon: const Icon(Icons.info_outline, size: 18),

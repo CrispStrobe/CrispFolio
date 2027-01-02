@@ -1,0 +1,57 @@
+name: STUDY-12 independent grammar pilot
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study12_ud_baseline.py'
+      - 'tool/test_study12_ud_baseline.py'
+      - 'docs/research/study12-ud.json'
+      - '.github/workflows/study12-ud-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  grammar-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [la, sa, grc]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.11'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Test masking, numeric comparisons, and input pins
+        run: python -m unittest discover -s tool -p test_study12_ud_baseline.py
+      - name: Install pinned external tool
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          python -m pip install stanza==1.10.1 numpy==1.26.4
+          mkdir -p study12-output
+          python -m pip freeze > study12-output/python-environment.txt
+      - name: Predict from masked gold tokens and compare with official scorer
+        run: python tool/study12_ud_baseline.py --language ${{ matrix.language }} --output study12-output/${{ matrix.language }}
+      - name: Archive allowed source and prediction receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study12-ud-${{ matrix.language }}
+          path: |
+            docs/research/study12-ud.json
+            docs/research/study12-ud.md
+            study12-output/python-environment.txt
+            study12-output/*/gold.conllu
+            study12-output/*/model-input.conllu
+            study12-output/*/predicted.conllu
+            study12-output/*/official.json
+            study12-output/*/folio.json
+            study12-output/*/receipt.json
+          if-no-files-found: warn

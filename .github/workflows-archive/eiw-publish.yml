@@ -1,0 +1,31 @@
+name: Publish reviewed Early Islamic Works corpus
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tool/eiw_publish_request.json]
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-eiw-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '180'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
+      # Publish the reviewed reader snapshot. Live listings can change during a run.
+      - run: PYTHONPATH=tool python -m unittest -v test_eiw
+      - run: python tool/publish_eiw.py --cache eiw/downloads --metadata tool/eiw_catalogue_snapshot --supplement tool/eiw_translations --reviewed-editions tool/eiw_reviewed_editions.json
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

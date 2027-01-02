@@ -9,6 +9,8 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/scan_document_io.dart'
     if (dart.library.js_interop) '../data/scan_document_web.dart';
 import 'package:folio_tools/scan_inputs.dart';
+import 'package:folio_tools/witness_ocr_io.dart'
+    if (dart.library.js_interop) '../data/witness_ocr_web.dart';
 import 'package:folio_translate/folio_translate.dart' show HtrPageResult;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -17,9 +19,11 @@ import '../data/ocr_cache.dart';
 import '../data/ocr_weights.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/save_file.dart';
 import '../words/words.dart';
-import 'proofread_page.dart';
+import 'import_page.dart';
+import 'proofread_page.dart' deferred as proofread_page;
 import 'settings_page.dart';
 
 /// Also guard retries within a single OCR pass once Stop is pressed.
@@ -75,11 +79,13 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   int _preview = 0;
   bool _fraktur = false, _running = false, _stop = false, _saving = false;
   String? _error, _progress;
+  CancellationToken? _witnessCancel;
   bool get _locked => _running || _opening || _saving || _pages.isNotEmpty;
 
   @override
   void dispose() {
     _stop = true;
+    _witnessCancel?.cancel();
     if (!_running && !_saving) unawaited(_inputs.close());
     for (final controller in [_title, _source, _first, _language, _author, _leaf]) {
       controller.dispose();
@@ -93,6 +99,77 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       final picked = await openFiles();
       if (!mounted || picked.isEmpty || _locked) return;
       await _prepare(picked);
+    } catch (e) {
+      if (mounted) setState(() => _error = explain(e));
+    }
+  }
+
+  Future<void> _openWitnessJob() async {
+    try {
+      final file = await openFile();
+      if (file == null || !mounted || _locked) return;
+      final source = await file.readAsString();
+      if (!mounted || _locked) return;
+      final job = WitnessOcrJob.parse(source);
+      var result = source;
+      if (!job.complete) {
+        if (!witnessOcrWorkerConfigured) {
+          throw UserError(tr('Run this job on an OCR worker and open the completed result.'));
+        }
+        final approved = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr('Run witness OCR job?')),
+            content: Text(
+              '${job.info.edition ?? job.info.title}\n${job.coverage}\n'
+              '${job.pages.length} ${tr('Pages')}',
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(tr('Run OCR')),
+              ),
+            ],
+          ),
+        );
+        if (approved != true || !mounted) return;
+        final token = _witnessCancel = CancellationToken();
+        setState(() {
+          _opening = true;
+          _stop = false;
+          _error = null;
+        });
+        try {
+          result = await runWitnessOcrWorker(
+            source,
+            cancel: token,
+            progress: (line) {
+              if (mounted) setState(() => _progress = line);
+            },
+          );
+        } finally {
+          _witnessCancel = null;
+          if (mounted) {
+            setState(() {
+              _opening = false;
+              _progress = null;
+              _stop = false;
+            });
+          }
+        }
+      }
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ImportPage(
+            format: 'witness-ocr',
+            initialFiles: [(name: '${job.info.id}$witnessOcrSuffix', bytes: utf8.encode(result))],
+          ),
+        ),
+      );
+    } on CancelledException {
+      return;
     } catch (e) {
       if (mounted) setState(() => _error = explain(e));
     }
@@ -200,6 +277,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   Future<void> _start() async {
     if (_running || _files.isEmpty || _saving) return;
     final shelf = ShelfScope.of(context);
+    if (shelf.offlineOnly) {
+      setState(() => _error = tr('Offline-only mode is enabled'));
+      return;
+    }
     final service = shelf.service;
     if (service == null || !service.supportsLlmOcr) return;
     final ocr = shelf.llmOcrModel, review = shelf.llmReviewModel;
@@ -422,8 +503,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       if (local) await cache.clear();
       if (mounted) {
         unawaited(
-          Navigator.of(context).pushReplacement<void, void>(
-            MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack)),
+          pushReplacementDeferredPage<void, void>(
+            context,
+            load: proofread_page.loadLibrary,
+            builder: (_) => proofread_page.ProofreadPage(pack: pack),
           ),
         );
       }
@@ -506,7 +589,12 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             if (_progress case final progress?) ...[
               Text(progress),
               OutlinedButton(
-                onPressed: _stop ? null : () => setState(() => _stop = true),
+                onPressed: _stop
+                    ? null
+                    : () {
+                        _witnessCancel?.cancel();
+                        setState(() => _stop = true);
+                      },
                 child: Text(_stop ? tr('Stopping…') : tr('Stop')),
               ),
             ],
@@ -518,6 +606,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               icon: const Icon(Icons.photo_library_outlined),
               label: Text(tr('Choose scans')),
             ),
+            OutlinedButton(onPressed: _openWitnessJob, child: Text(tr('Open witness OCR job'))),
             if (_files.isNotEmpty) ...[
               gap,
               TextButton(

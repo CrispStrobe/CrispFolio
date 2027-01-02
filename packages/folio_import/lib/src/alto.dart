@@ -21,6 +21,8 @@ class ManuscriptLine {
     this.polygon = const [],
     this.box,
     this.confidence,
+    this.joinBefore,
+    this.joinAfter,
   });
 
   final String id;
@@ -33,6 +35,9 @@ class ManuscriptLine {
 
   /// Mean recognition confidence in `[0, 1]`, or null if the file gives none.
   final double? confidence;
+
+  /// ALTO word substitutions at the first and last string of this line.
+  final String? joinBefore, joinAfter;
 }
 
 /// One text region on a folio (main column, marginalia, running title, etc.).
@@ -204,6 +209,11 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
         var polygon = const <Point>[];
         final confs = <double>[];
         // Some programs leave out the spaces, and then in the whole line.
+        final strings = child.childElements.where((e) => e.localName == 'String');
+        String? substitution(XmlElement? element, String type) =>
+            element?.getAttribute('SUBS_TYPE') == type
+            ? element?.getAttribute('SUBS_CONTENT')
+            : null;
         final spaced = child.childElements.any((e) => e.localName == 'SP');
         for (final sub in child.childElements) {
           switch (sub.localName) {
@@ -228,6 +238,8 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
           ManuscriptLine(
             id: child.getAttribute('ID') ?? '${regionId}_l$lineIndex',
             text: buf.toString().trim(),
+            joinBefore: substitution(strings.firstOrNull, 'HypPart2'),
+            joinAfter: substitution(strings.lastOrNull, 'HypPart1'),
             baseline: baseline,
             polygon: polygon,
             box: box,
@@ -498,6 +510,10 @@ ImportResult importManuscriptPages(
           if (page.image.isNotEmpty) 'image': page.image,
           if (page.width != null) 'width': '${page.width}',
           if (page.height != null) 'height': '${page.height}',
+          'canvas': ?page.metadata['canvas'],
+          'scan': ?page.metadata['scan'],
+          'printed_folio': ?page.metadata['printed_folio'],
+          'layout_repair': ?page.metadata['layout_repair'],
         }),
       );
     }
@@ -526,6 +542,8 @@ ImportResult importManuscriptPages(
           Annotation('line', from, to, {
             'id': line.id,
             'region': region.type,
+            'joinBefore': ?line.joinBefore,
+            'joinAfter': ?line.joinAfter,
             if (line.box case final b?) 'bbox': '${b.x},${b.y},${b.width},${b.height}',
             if (line.baseline.isNotEmpty) 'baseline': _formatPoints(line.baseline),
             if (line.polygon.isNotEmpty) 'polygon': _formatPoints(line.polygon),

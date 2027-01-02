@@ -92,6 +92,9 @@ void main() {
     expect(entries['meaning']!.alignment, AlignmentKind.neural);
     expect(entries['links']!.alignment, AlignmentKind.supervised);
     expect(entries['links-awesome']!.toJson()['experimentalOutsidePairs'], isTrue);
+    expect(entries['links-awesome']!.evidence, contains('72 held-out XL-WA sentence pairs'));
+    expect(entries['links-awesome']!.evidenceSource, contains('ALIGNMENT_BENCHMARKS.md'));
+    expect(entries['links-awesome']!.pairs, isNot(contains(('en', 'es'))));
     expect(entries['links']!.pairs, contains(('en', 'grc')));
     expect(entries['links']!.pairs, isNot(contains(('la', 'la'))));
     expect(entries['arabic-german']!.pairs, {('ar', 'de')});
@@ -109,9 +112,20 @@ void main() {
       BrowserModelRequirement.translationConversion,
     );
     expect(
-      browserModelRequirement(entries['nlp-ar-v3']!.local!, 2),
+      browserModelRequirement(entries['nlp-ar-v3-tafsir-encoder']!.local!, 2),
       BrowserModelRequirement.nativeHelper,
     );
+    for (final id in [
+      'nlp-grc-v3',
+      'nlp-grc-v3-expanded',
+      'nlp-la-v3',
+      'nlp-la-v3-distilled',
+      'nlp-ar-v3',
+      'nlp-ar-v3-distilled',
+      'nlp-ar-v3-continued',
+    ]) {
+      expect(browserModelRequirement(entries[id]!.local!, 1), isNull);
+    }
     final platforms = entries['lector-2b-v1-q4_k']!.toJson()['platforms'] as Map;
     expect(platforms['web']['supported'], isFalse);
     expect(platforms['desktop']['startupGates'], contains('CRISPEMBED_QWEN35_QUANT'));

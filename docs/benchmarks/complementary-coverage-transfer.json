@@ -1,0 +1,2279 @@
+{
+  "schema": "ari06-complementary-coverage-transfer-v1",
+  "developmentReceipt": "complementary-coverage-development.json",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "comparison": "CSLS on original full E5 or word-weighted region pool; no cross-method denominator mixing",
+  "absoluteGate": true,
+  "genuineNaturalGain": 0,
+  "readerPromotion": false,
+  "priorCitedRuleComparison": {
+    "development": {
+      "priorReceipt": "ari06-cited-semantic-development.json",
+      "priorReceiptSha256": "4d63a3ee1f78d5fd44d5d44f9ed9a63aa67c08f43a4d426b57fcc7585a7065bd",
+      "overlappingCorrect": [
+        {
+          "case": "alcorpus-jazzar-obl.la/split-arabic",
+          "edge": [
+            "1:1",
+            "0:1"
+          ]
+        }
+      ],
+      "additionalCorrect": []
+    },
+    "holdout": {
+      "priorReceipt": "ari06-cited-semantic-holdout.json",
+      "priorReceiptSha256": "a0819f0199e41aebb49a11e30411d15abee6744f17fcf3ad662e1f099647e687",
+      "overlappingCorrect": [
+        {
+          "case": "alcorpus-albu-intro-js.la/split-latin",
+          "edge": [
+            "844:845",
+            "845:845"
+          ]
+        },
+        {
+          "case": "alcorpus-albu-intro-js.la/split-latin-missing-fine",
+          "edge": [
+            "844:845",
+            "845:845"
+          ]
+        },
+        {
+          "case": "alcorpus-albu-intro-js.la/split-latin-missing-coarse",
+          "edge": [
+            "844:845",
+            "845:845"
+          ]
+        }
+      ],
+      "additionalCorrect": []
+    },
+    "natural": {
+      "priorReceipt": "ari06-cited-semantic-natural.json",
+      "priorReceiptSha256": "5bfebb74c91039e890001f4a20a7dece450d6fa2b0764f0fa712322be82ee069",
+      "overlappingCorrect": [],
+      "additionalCorrect": []
+    },
+    "confirmation": {
+      "priorReceipt": "ari06-cited-semantic-confirmation.json",
+      "priorReceiptSha256": "6c297d45f62dbcf43decae92b826b4a3aef0b53b11ccf2dab00839ec9a453991",
+      "overlappingCorrect": [],
+      "additionalCorrect": []
+    }
+  },
+  "limitations": [
+    "Replay uses previously examined citation panels; selection uses only development.",
+    "Saffar later target passages are new to the Plato comparison, but Arabic 33–39 also occur in the separate John of Seville wide-transfer roster.",
+    "Aphorisms 46–62 are beyond the latest wide-transfer source range. Their anonymous attribution does not establish a named independent translator.",
+    "Pooled baselines are not the latest balanced-window chain baseline.",
+    "No independent human annotation for the structural paragraph proxies; synthetic omission and merge cases repeat passages."
+  ],
+  "stages": {
+    "holdout": {
+      "identity": {
+        "trainSha256": "27a77de4cb8ed2271d6603425b903b241219be9b3bfc1bcb4b3cc4e37dd4d9a8",
+        "developmentSha256": "380d503e0978daa9c6deb4dc9beaf02650c6f85a4c96dd2b995a6c391beb4e79",
+        "lexicon": {
+          "trainingRows": 364,
+          "trainingWorks": [
+            "alcorpus-aver-mcint.ar",
+            "alcorpus-avic-an.ar",
+            "alcorpus-fara-int.ar",
+            "alcorpus-juzjani-prol.ar"
+          ],
+          "associations": 754,
+          "associationSha256": "aa0225419ad3024d11adacd43ea55860cb8e9ff6e5811b879b2ce1979f37a617"
+        },
+        "scorerSha256": "0497d9389a6f586b297f2592f333d3fd4e8cb89096dfdfbb4c00ce23a5e0aa57"
+      },
+      "audit": {
+        "inputSha256": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+        "receiptSha256": "d5fec1aeb44a1234c8b98a626aa544f3d3d16e41be8337f468b2132abd3bbd4e",
+        "packs": {
+          "alcorpus-albu-intro.ar": {
+            "sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5",
+            "packSha256": "05e45c4e92d1aeee285ee79f5d08a2cf58a5dae5648500d9d231e5dd2999e0bf"
+          },
+          "alcorpus-albu-intro-her.la": {
+            "sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df",
+            "packSha256": "ae7c74ae0416899e0d2a2845b2a4d79d60a989c0d39eeb6cb5d0d345a6fb33b5"
+          },
+          "alcorpus-albu-intro-js.la": {
+            "sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304",
+            "packSha256": "3aa0bb1a1b3078fef6e95f50e505a13d728ccdbc8b84f23fe69d1f370cfc90d7"
+          }
+        },
+        "panels": {
+          "alcorpus-albu-intro-her.la": {
+            "translator": "Hermann of Carinthia",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 48,
+            "eligibleBlocks": 45,
+            "sampleBlocks": [
+              "32:33",
+              "112:113",
+              "169:170",
+              "173:174",
+              "179:180",
+              "186:187",
+              "195:196",
+              "210:211",
+              "214:215",
+              "222:223",
+              "228:229",
+              "234:235",
+              "242:243",
+              "246:247",
+              "278:279",
+              "406:407"
+            ]
+          },
+          "alcorpus-albu-intro-js.la": {
+            "translator": "John of Seville",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 48,
+            "eligibleBlocks": 184,
+            "sampleBlocks": [
+              "21:22",
+              "275:276",
+              "545:546",
+              "705:706",
+              "786:787",
+              "844:845",
+              "869:870",
+              "898:899",
+              "926:927",
+              "978:979",
+              "1006:1007",
+              "1032:1033",
+              "1058:1059",
+              "1087:1088",
+              "1229:1230",
+              "1393:1394"
+            ]
+          }
+        },
+        "vectorSha256": "46bcc3f10a940f65ec78554c0281270f85a1aeb5750a79ceec80089b892eb837",
+        "uniqueVectors": 190,
+        "truncatedVectors": 0,
+        "regionInputSha256": "0c792cbd635d33dcea0505ae1660427150a8752819473391adda34f68d1be2bc",
+        "regionVectors": {
+          "vectorSha256": "119aed9087f1aba72bac29ae0ef31bad69f71a30eba64042268d959c221f241c",
+          "uniqueVectors": 477,
+          "truncatedVectors": 0
+        },
+        "wholeVector": "original full E5"
+      },
+      "frozenSha256": "979bb1222eadd093d4d3cef2b667095234e8f05367bb4450287f18ddb82989b4",
+      "selected": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.0,
+        "lexicalMinimum": 1,
+        "requireAnchorLexical": false
+      },
+      "diagnostic": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.01,
+        "lexicalMinimum": 0,
+        "requireAnchorLexical": false
+      },
+      "result": {
+        "totals": {
+          "gold": 464,
+          "baselineCorrect": 174,
+          "baselineWrong": 73,
+          "correct": 177,
+          "wrong": 73,
+          "gainedCorrect": 3,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la/complete": {
+            "gold": 32,
+            "baselineCorrect": 11,
+            "baselineWrong": 6,
+            "correct": 11,
+            "wrong": 6,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 24,
+            "baselineCorrect": 10,
+            "baselineWrong": 4,
+            "correct": 10,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 24,
+            "baselineCorrect": 9,
+            "baselineWrong": 5,
+            "correct": 9,
+            "wrong": 5,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic": {
+            "gold": 32,
+            "baselineCorrect": 8,
+            "baselineWrong": 2,
+            "correct": 8,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin": {
+            "gold": 32,
+            "baselineCorrect": 7,
+            "baselineWrong": 4,
+            "correct": 7,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 6,
+            "baselineWrong": 3,
+            "correct": 6,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 7,
+            "baselineWrong": 4,
+            "correct": 7,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 4,
+            "baselineWrong": 3,
+            "correct": 4,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 4,
+            "baselineWrong": 2,
+            "correct": 4,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 7,
+            "correct": 0,
+            "wrong": 7,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 5,
+            "correct": 0,
+            "wrong": 5,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/complete": {
+            "gold": 32,
+            "baselineCorrect": 20,
+            "baselineWrong": 1,
+            "correct": 20,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 24,
+            "baselineCorrect": 15,
+            "baselineWrong": 3,
+            "correct": 15,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 24,
+            "baselineCorrect": 14,
+            "baselineWrong": 3,
+            "correct": 14,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic": {
+            "gold": 32,
+            "baselineCorrect": 12,
+            "baselineWrong": 2,
+            "correct": 12,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin": {
+            "gold": 32,
+            "baselineCorrect": 13,
+            "baselineWrong": 0,
+            "correct": 14,
+            "wrong": 0,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 9,
+            "baselineWrong": 2,
+            "correct": 9,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 8,
+            "baselineWrong": 1,
+            "correct": 8,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 7,
+            "baselineWrong": 3,
+            "correct": 8,
+            "wrong": 3,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 9,
+            "correct": 0,
+            "wrong": 9,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      },
+      "sameModelDiagnostic": {
+        "totals": {
+          "gold": 464,
+          "baselineCorrect": 174,
+          "baselineWrong": 73,
+          "correct": 177,
+          "wrong": 75,
+          "gainedCorrect": 3,
+          "newWrong": 2,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la/complete": {
+            "gold": 32,
+            "baselineCorrect": 11,
+            "baselineWrong": 6,
+            "correct": 11,
+            "wrong": 6,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 24,
+            "baselineCorrect": 10,
+            "baselineWrong": 4,
+            "correct": 10,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 24,
+            "baselineCorrect": 9,
+            "baselineWrong": 5,
+            "correct": 9,
+            "wrong": 5,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic": {
+            "gold": 32,
+            "baselineCorrect": 8,
+            "baselineWrong": 2,
+            "correct": 8,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin": {
+            "gold": 32,
+            "baselineCorrect": 7,
+            "baselineWrong": 4,
+            "correct": 7,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 6,
+            "baselineWrong": 3,
+            "correct": 6,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 7,
+            "baselineWrong": 4,
+            "correct": 7,
+            "wrong": 4,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-arabic-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 4,
+            "baselineWrong": 3,
+            "correct": 4,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-latin-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 4,
+            "baselineWrong": 2,
+            "correct": 4,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 7,
+            "correct": 0,
+            "wrong": 7,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la/split-disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 5,
+            "correct": 0,
+            "wrong": 6,
+            "gainedCorrect": 0,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": [
+              [
+                "32:32",
+                "406:407"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-js.la/complete": {
+            "gold": 32,
+            "baselineCorrect": 20,
+            "baselineWrong": 1,
+            "correct": 20,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 24,
+            "baselineCorrect": 15,
+            "baselineWrong": 3,
+            "correct": 15,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 24,
+            "baselineCorrect": 14,
+            "baselineWrong": 3,
+            "correct": 14,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic": {
+            "gold": 32,
+            "baselineCorrect": 12,
+            "baselineWrong": 2,
+            "correct": 12,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin": {
+            "gold": 32,
+            "baselineCorrect": 13,
+            "baselineWrong": 0,
+            "correct": 14,
+            "wrong": 0,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 9,
+            "baselineWrong": 2,
+            "correct": 9,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin-missing-fine": {
+            "gold": 24,
+            "baselineCorrect": 10,
+            "baselineWrong": 1,
+            "correct": 11,
+            "wrong": 1,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-arabic-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 8,
+            "baselineWrong": 1,
+            "correct": 8,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-latin-missing-coarse": {
+            "gold": 20,
+            "baselineCorrect": 7,
+            "baselineWrong": 3,
+            "correct": 8,
+            "wrong": 4,
+            "gainedCorrect": 1,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "844:845",
+                "845:845"
+              ]
+            ],
+            "addedWrong": [
+              [
+                "1229:1230",
+                "705:705"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-js.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 9,
+            "correct": 0,
+            "wrong": 9,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la/split-disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      }
+    },
+    "natural": {
+      "identity": {
+        "trainSha256": "27a77de4cb8ed2271d6603425b903b241219be9b3bfc1bcb4b3cc4e37dd4d9a8",
+        "developmentSha256": "380d503e0978daa9c6deb4dc9beaf02650c6f85a4c96dd2b995a6c391beb4e79",
+        "lexicon": {
+          "trainingRows": 364,
+          "trainingWorks": [
+            "alcorpus-aver-mcint.ar",
+            "alcorpus-avic-an.ar",
+            "alcorpus-fara-int.ar",
+            "alcorpus-juzjani-prol.ar"
+          ],
+          "associations": 754,
+          "associationSha256": "aa0225419ad3024d11adacd43ea55860cb8e9ff6e5811b879b2ce1979f37a617"
+        },
+        "scorerSha256": "0497d9389a6f586b297f2592f333d3fd4e8cb89096dfdfbb4c00ce23a5e0aa57"
+      },
+      "audit": {
+        "inputSha256": "53ddc3c343ba70442222a01558c9dd8a03bf555195dcac7e19f2c48c220449df",
+        "receiptSha256": "d5fec1aeb44a1234c8b98a626aa544f3d3d16e41be8337f468b2132abd3bbd4e",
+        "packs": {
+          "alcorpus-albu-intro.ar": {
+            "sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5",
+            "packSha256": "05e45c4e92d1aeee285ee79f5d08a2cf58a5dae5648500d9d231e5dd2999e0bf"
+          },
+          "alcorpus-albu-intro-her.la": {
+            "sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df",
+            "packSha256": "ae7c74ae0416899e0d2a2845b2a4d79d60a989c0d39eeb6cb5d0d345a6fb33b5"
+          },
+          "alcorpus-albu-intro-js.la": {
+            "sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304",
+            "packSha256": "3aa0bb1a1b3078fef6e95f50e505a13d728ccdbc8b84f23fe69d1f370cfc90d7"
+          }
+        },
+        "panels": {
+          "alcorpus-albu-intro-her.la": {
+            "translator": "Hermann of Carinthia",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 10,
+            "exactTwoGroups": 55,
+            "eligibleGroups": 10,
+            "sharedArabicCuts": [
+              [
+                825,
+                860
+              ],
+              [
+                22781,
+                22841
+              ],
+              [
+                37458,
+                37513
+              ],
+              [
+                48074,
+                48163
+              ],
+              [
+                50901,
+                50976
+              ],
+              [
+                65546,
+                65623
+              ],
+              [
+                65623,
+                65664
+              ],
+              [
+                65695,
+                65757
+              ],
+              [
+                66338,
+                66371
+              ],
+              [
+                77019,
+                77077
+              ]
+            ],
+            "selectedRangeIds": [
+              [
+                "3:3"
+              ],
+              [
+                "63:63"
+              ],
+              [
+                "96:96"
+              ],
+              [
+                "132:132"
+              ],
+              [
+                "149:149"
+              ],
+              [
+                "285:285"
+              ],
+              [
+                "286:286"
+              ],
+              [
+                "288:288"
+              ],
+              [
+                "290:290"
+              ],
+              [
+                "325:325"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-js.la": {
+            "translator": "John of Seville",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 20,
+            "exactTwoGroups": 55,
+            "eligibleGroups": 10,
+            "sharedArabicCuts": [
+              [
+                825,
+                860
+              ],
+              [
+                22781,
+                22841
+              ],
+              [
+                37458,
+                37513
+              ],
+              [
+                48074,
+                48163
+              ],
+              [
+                50901,
+                50976
+              ],
+              [
+                65546,
+                65623
+              ],
+              [
+                65623,
+                65664
+              ],
+              [
+                65695,
+                65757
+              ],
+              [
+                66338,
+                66371
+              ],
+              [
+                77019,
+                77077
+              ]
+            ],
+            "selectedRangeIds": [
+              [
+                "14:14",
+                "15:15"
+              ],
+              [
+                "353:353",
+                "354:354"
+              ],
+              [
+                "546:546",
+                "547:547"
+              ],
+              [
+                "709:709",
+                "710:710"
+              ],
+              [
+                "754:754",
+                "755:755"
+              ],
+              [
+                "1110:1110",
+                "1111:1111"
+              ],
+              [
+                "1112:1112",
+                "1113:1113"
+              ],
+              [
+                "1115:1115",
+                "1116:1116"
+              ],
+              [
+                "1128:1128",
+                "1129:1129"
+              ],
+              [
+                "1273:1273",
+                "1274:1274"
+              ]
+            ]
+          }
+        },
+        "vectorSha256": "fe7f3fc4e0f83cf3f674565dc82283a964bfcd4ac9d91d5c1caa79043064b7c1",
+        "uniqueVectors": 60,
+        "truncatedVectors": 0,
+        "regionInputSha256": "51aed64eea589efca4186cedf09ecd368dddc45496d946a49ef05a3b899f2a65",
+        "regionVectors": {
+          "vectorSha256": "e9e8f08c3dd6269de7ef44a4143cb4b115907be8e395eb422f6aa0b1776551b5",
+          "uniqueVectors": 159,
+          "truncatedVectors": 0
+        },
+        "wholeVector": "original full E5"
+      },
+      "frozenSha256": "979bb1222eadd093d4d3cef2b667095234e8f05367bb4450287f18ddb82989b4",
+      "selected": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.0,
+        "lexicalMinimum": 1,
+        "requireAnchorLexical": false
+      },
+      "diagnostic": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.01,
+        "lexicalMinimum": 0,
+        "requireAnchorLexical": false
+      },
+      "result": {
+        "totals": {
+          "gold": 98,
+          "baselineCorrect": 39,
+          "baselineWrong": 6,
+          "correct": 39,
+          "wrong": 6,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/complete": {
+            "gold": 20,
+            "baselineCorrect": 9,
+            "baselineWrong": 0,
+            "correct": 9,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 14,
+            "baselineCorrect": 6,
+            "baselineWrong": 0,
+            "correct": 6,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 15,
+            "baselineCorrect": 8,
+            "baselineWrong": 0,
+            "correct": 8,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/complete": {
+            "gold": 20,
+            "baselineCorrect": 6,
+            "baselineWrong": 0,
+            "correct": 6,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 15,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 14,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      },
+      "sameModelDiagnostic": {
+        "totals": {
+          "gold": 98,
+          "baselineCorrect": 39,
+          "baselineWrong": 6,
+          "correct": 42,
+          "wrong": 9,
+          "gainedCorrect": 3,
+          "newWrong": 3,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/complete": {
+            "gold": 20,
+            "baselineCorrect": 9,
+            "baselineWrong": 0,
+            "correct": 9,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": [
+              [
+                "alcorpus-albu-intro-her.la:96:96",
+                "alcorpus-albu-intro-js.la:353:353"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 14,
+            "baselineCorrect": 6,
+            "baselineWrong": 0,
+            "correct": 6,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": [
+              [
+                "alcorpus-albu-intro-her.la:96:96",
+                "alcorpus-albu-intro-js.la:353:353"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 15,
+            "baselineCorrect": 8,
+            "baselineWrong": 0,
+            "correct": 8,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": [
+              [
+                "alcorpus-albu-intro-her.la:96:96",
+                "alcorpus-albu-intro-js.la:353:353"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/complete": {
+            "gold": 20,
+            "baselineCorrect": 6,
+            "baselineWrong": 0,
+            "correct": 7,
+            "wrong": 0,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "alcorpus-albu-intro-js.la:1273:1273",
+                "alcorpus-albu-intro-her.la:325:325"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 15,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 6,
+            "wrong": 0,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "alcorpus-albu-intro-js.la:1273:1273",
+                "alcorpus-albu-intro-her.la:325:325"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 14,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 6,
+            "wrong": 0,
+            "gainedCorrect": 1,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [
+              [
+                "alcorpus-albu-intro-js.la:1273:1273",
+                "alcorpus-albu-intro-her.la:325:325"
+              ]
+            ],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 3,
+            "correct": 0,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "identity": {
+        "trainSha256": "27a77de4cb8ed2271d6603425b903b241219be9b3bfc1bcb4b3cc4e37dd4d9a8",
+        "developmentSha256": "380d503e0978daa9c6deb4dc9beaf02650c6f85a4c96dd2b995a6c391beb4e79",
+        "lexicon": {
+          "trainingRows": 364,
+          "trainingWorks": [
+            "alcorpus-aver-mcint.ar",
+            "alcorpus-avic-an.ar",
+            "alcorpus-fara-int.ar",
+            "alcorpus-juzjani-prol.ar"
+          ],
+          "associations": 754,
+          "associationSha256": "aa0225419ad3024d11adacd43ea55860cb8e9ff6e5811b879b2ce1979f37a617"
+        },
+        "scorerSha256": "0497d9389a6f586b297f2592f333d3fd4e8cb89096dfdfbb4c00ce23a5e0aa57"
+      },
+      "audit": {
+        "inputSha256": "6dc9d79346d6eacb28a38eeff994a41474e4416b7d04fd5db6ee848fe0cbe658",
+        "receiptSha256": "d5fec1aeb44a1234c8b98a626aa544f3d3d16e41be8337f468b2132abd3bbd4e",
+        "packs": {
+          "alcorpus-albu-intro.ar": {
+            "sha256": "16919808d2faadf8bcc1ff5fa029d518a89b3fc3f22c44d63f2c591ef103aee5",
+            "packSha256": "05e45c4e92d1aeee285ee79f5d08a2cf58a5dae5648500d9d231e5dd2999e0bf"
+          },
+          "alcorpus-albu-intro-her.la": {
+            "sha256": "4b7e969e0b31f289ae6e7d6cf609474b22f576a14abbb993d57967b86daed6df",
+            "packSha256": "ae7c74ae0416899e0d2a2845b2a4d79d60a989c0d39eeb6cb5d0d345a6fb33b5"
+          },
+          "alcorpus-albu-intro-js.la": {
+            "sha256": "e6da73998e1d6b01bc6b0fd8b322573d9ce605d222414d5b72e16f2cc53ce304",
+            "packSha256": "3aa0bb1a1b3078fef6e95f50e505a13d728ccdbc8b84f23fe69d1f370cfc90d7"
+          }
+        },
+        "panels": {
+          "alcorpus-albu-intro-her.la": {
+            "translator": "Hermann of Carinthia",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 3,
+            "exactFreshGroups": 54,
+            "priorInputs": {
+              "holdout": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+              "natural": "53ddc3c343ba70442222a01558c9dd8a03bf555195dcac7e19f2c48c220449df"
+            },
+            "eligibleGroups": 3,
+            "sharedArabicCuts": [
+              [
+                61324,
+                61402
+              ],
+              [
+                63096,
+                63124
+              ],
+              [
+                63524,
+                63568
+              ]
+            ],
+            "selectedRangeIds": [
+              [
+                "264:264"
+              ],
+              [
+                "274:274"
+              ],
+              [
+                "276:276"
+              ]
+            ]
+          },
+          "alcorpus-albu-intro-js.la": {
+            "translator": "John of Seville",
+            "arabic": "alcorpus-albu-intro.ar",
+            "rows": 9,
+            "exactFreshGroups": 54,
+            "priorInputs": {
+              "holdout": "ec1a016f587c91e182190f5788a3597c890ddda7ee9f7790e5e61a6471a5b91d",
+              "natural": "53ddc3c343ba70442222a01558c9dd8a03bf555195dcac7e19f2c48c220449df"
+            },
+            "eligibleGroups": 3,
+            "sharedArabicCuts": [
+              [
+                61324,
+                61402
+              ],
+              [
+                63096,
+                63124
+              ],
+              [
+                63524,
+                63568
+              ]
+            ],
+            "selectedRangeIds": [
+              [
+                "972:972",
+                "973:973",
+                "974:974"
+              ],
+              [
+                "1038:1038",
+                "1039:1039",
+                "1040:1040"
+              ],
+              [
+                "1055:1055",
+                "1056:1056",
+                "1057:1057"
+              ]
+            ]
+          }
+        },
+        "vectorSha256": "21d1a164272ec06a5b415ea1c496e0a83556beea779ce6f00f49ccb67dd76808",
+        "uniqueVectors": 24,
+        "truncatedVectors": 0,
+        "regionInputSha256": "5045fc55cdfaabca475e3932ae3c68e4af657187b66374843853f51f523e9056",
+        "regionVectors": {
+          "vectorSha256": "5d91bcd69236f8f93b71c103435c55596c22fe7462c3fa95df37a2614e0416ff",
+          "uniqueVectors": 33,
+          "truncatedVectors": 0
+        },
+        "wholeVector": "original full E5"
+      },
+      "frozenSha256": "979bb1222eadd093d4d3cef2b667095234e8f05367bb4450287f18ddb82989b4",
+      "selected": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.0,
+        "lexicalMinimum": 1,
+        "requireAnchorLexical": false
+      },
+      "diagnostic": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.01,
+        "lexicalMinimum": 0,
+        "requireAnchorLexical": false
+      },
+      "result": {
+        "totals": {
+          "gold": 42,
+          "baselineCorrect": 11,
+          "baselineWrong": 4,
+          "correct": 11,
+          "wrong": 4,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/complete": {
+            "gold": 9,
+            "baselineCorrect": 3,
+            "baselineWrong": 0,
+            "correct": 3,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 0,
+            "correct": 2,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/complete": {
+            "gold": 9,
+            "baselineCorrect": 1,
+            "baselineWrong": 1,
+            "correct": 1,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 0,
+            "correct": 2,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 6,
+            "baselineCorrect": 1,
+            "baselineWrong": 1,
+            "correct": 1,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      },
+      "sameModelDiagnostic": {
+        "totals": {
+          "gold": 42,
+          "baselineCorrect": 11,
+          "baselineWrong": 4,
+          "correct": 11,
+          "wrong": 5,
+          "gainedCorrect": 0,
+          "newWrong": 1,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/complete": {
+            "gold": 9,
+            "baselineCorrect": 3,
+            "baselineWrong": 0,
+            "correct": 3,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/source-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 0,
+            "correct": 2,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-her.la-to-alcorpus-albu-intro-js.la/target-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/complete": {
+            "gold": 9,
+            "baselineCorrect": 1,
+            "baselineWrong": 1,
+            "correct": 1,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/source-omissions": {
+            "gold": 6,
+            "baselineCorrect": 2,
+            "baselineWrong": 0,
+            "correct": 2,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/target-omissions": {
+            "gold": 6,
+            "baselineCorrect": 1,
+            "baselineWrong": 1,
+            "correct": 1,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "alcorpus-albu-intro-js.la-to-alcorpus-albu-intro-her.la/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 1,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": [
+              [
+                "alcorpus-albu-intro-js.la:973:973",
+                "alcorpus-albu-intro-her.la:274:274"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "saffar": {
+      "identity": {
+        "trainSha256": "27a77de4cb8ed2271d6603425b903b241219be9b3bfc1bcb4b3cc4e37dd4d9a8",
+        "developmentSha256": "380d503e0978daa9c6deb4dc9beaf02650c6f85a4c96dd2b995a6c391beb4e79",
+        "lexicon": {
+          "trainingRows": 364,
+          "trainingWorks": [
+            "alcorpus-aver-mcint.ar",
+            "alcorpus-avic-an.ar",
+            "alcorpus-fara-int.ar",
+            "alcorpus-juzjani-prol.ar"
+          ],
+          "associations": 754,
+          "associationSha256": "aa0225419ad3024d11adacd43ea55860cb8e9ff6e5811b879b2ce1979f37a617"
+        },
+        "scorerSha256": "0497d9389a6f586b297f2592f333d3fd4e8cb89096dfdfbb4c00ce23a5e0aa57"
+      },
+      "audit": {
+        "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+        "inputs": [
+          {
+            "id": "alcorpus-saffar-astrolab.ar",
+            "sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+            "bytes": 81499,
+            "licence": "CC-BY-SA-4.0",
+            "path": "authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab/alcorpus-v040-ar/ar-tei.xml"
+          },
+          {
+            "id": "alcorpus-saffar-astrolab-pt.la",
+            "sha256": "b0b7d02dac9f89b115c89bd78d401fa65d44521e949fae4e5dd3e9c73026003b",
+            "bytes": 82453,
+            "licence": "CC-BY-SA-4.0",
+            "path": "authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab-pt/alcorpus-v040-la/la-tei.xml"
+          }
+        ],
+        "translator": "Plato of Tivoli",
+        "gold": "structural paragraph proxies",
+        "priorParagraphs": [
+          [
+            17,
+            26
+          ],
+          [
+            20,
+            27
+          ]
+        ],
+        "freshParagraphs": [
+          [
+            33,
+            42
+          ],
+          [
+            34,
+            41
+          ]
+        ],
+        "reviewer": "procedural content read before scoring; not independent human gold",
+        "regionInputSha256": "1d751221c423f6d305827d72082f60a11927ef0a0d8666950798c422f7eb5ccd",
+        "regionVectors": {
+          "vectorSha256": "705376acc4d6bab9fa92de6c5660e226ea2576853d09ac432070cb376f2c2f52",
+          "uniqueVectors": 445,
+          "truncatedVectors": 0
+        },
+        "wholeVector": "word-weighted region pool"
+      },
+      "frozenSha256": "979bb1222eadd093d4d3cef2b667095234e8f05367bb4450287f18ddb82989b4",
+      "selected": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.0,
+        "lexicalMinimum": 1,
+        "requireAnchorLexical": false
+      },
+      "diagnostic": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.01,
+        "lexicalMinimum": 0,
+        "requireAnchorLexical": false
+      },
+      "result": {
+        "totals": {
+          "gold": 32,
+          "baselineCorrect": 15,
+          "baselineWrong": 1,
+          "correct": 15,
+          "wrong": 1,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "Saffar-Plato/complete": {
+            "gold": 10,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/source-omissions": {
+            "gold": 7,
+            "baselineCorrect": 3,
+            "baselineWrong": 0,
+            "correct": 3,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/target-omissions": {
+            "gold": 8,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/later-natural-omissions": {
+            "gold": 7,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      },
+      "sameModelDiagnostic": {
+        "totals": {
+          "gold": 32,
+          "baselineCorrect": 15,
+          "baselineWrong": 1,
+          "correct": 15,
+          "wrong": 1,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "Saffar-Plato/complete": {
+            "gold": 10,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/source-omissions": {
+            "gold": 7,
+            "baselineCorrect": 3,
+            "baselineWrong": 0,
+            "correct": 3,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/target-omissions": {
+            "gold": 8,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "Saffar-Plato/later-natural-omissions": {
+            "gold": 7,
+            "baselineCorrect": 4,
+            "baselineWrong": 0,
+            "correct": 4,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      }
+    },
+    "aphorisms": {
+      "identity": {
+        "trainSha256": "27a77de4cb8ed2271d6603425b903b241219be9b3bfc1bcb4b3cc4e37dd4d9a8",
+        "developmentSha256": "380d503e0978daa9c6deb4dc9beaf02650c6f85a4c96dd2b995a6c391beb4e79",
+        "lexicon": {
+          "trainingRows": 364,
+          "trainingWorks": [
+            "alcorpus-aver-mcint.ar",
+            "alcorpus-avic-an.ar",
+            "alcorpus-fara-int.ar",
+            "alcorpus-juzjani-prol.ar"
+          ],
+          "associations": 754,
+          "associationSha256": "aa0225419ad3024d11adacd43ea55860cb8e9ff6e5811b879b2ce1979f37a617"
+        },
+        "scorerSha256": "0497d9389a6f586b297f2592f333d3fd4e8cb89096dfdfbb4c00ce23a5e0aa57"
+      },
+      "audit": {
+        "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+        "inputs": [
+          {
+            "id": "alcorpus-mesue-aph.ar",
+            "sha256": "7b98aa0d492a9de53105f8951393096cf6d18dd2f270db3424ecf0ef20e9892d",
+            "bytes": 39977,
+            "path": "authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph/alcorpus-v040-ar/ar-tei.xml",
+            "licence": "CC-BY-SA-4.0"
+          },
+          {
+            "id": "alcorpus-mesue-aph-a.la",
+            "sha256": "6397d0c2b4facef56356877f4eaf0997230c45a66812013971fa7032bc84714d",
+            "bytes": 33678,
+            "path": "authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph-a/alcorpus-v040-la/la-tei.xml",
+            "licence": "CC-BY-SA-4.0"
+          },
+          {
+            "id": "alcorpus-mesue-aph-b.la",
+            "sha256": "921fcdd561fc15d0439ae7cbeca043511768de0ab7c1633483220d334b2757ac",
+            "bytes": 34246,
+            "path": "authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph-b/alcorpus-v040-la/la-tei.xml",
+            "licence": "CC-BY-SA-4.0"
+          }
+        ],
+        "translators": [
+          "anonymous",
+          "Giles of Santarém"
+        ],
+        "gold": "content-checked paragraph proxy; synthetic merges separately labeled",
+        "sourceParagraphs": [
+          46,
+          62
+        ],
+        "priorWideTransferSourceEnd": 45,
+        "regionInputSha256": "3349b5bad86123a4f70e4a1db4376c9a9e3a762413c3e694d918fad42a507ee8",
+        "regionVectors": {
+          "vectorSha256": "af0aedcd650529c6ddfc12d165d2eec54a324f7751e8ec3665a4c22aacd7c5a8",
+          "uniqueVectors": 158,
+          "truncatedVectors": 0
+        },
+        "wholeVector": "word-weighted region pool",
+        "adapterSha256": "c6c056a798c9309b61c221d4cd22a1999e9d2ad0423e2f4d25738ca2a1ff43b4"
+      },
+      "frozenSha256": "979bb1222eadd093d4d3cef2b667095234e8f05367bb4450287f18ddb82989b4",
+      "selected": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.0,
+        "lexicalMinimum": 1,
+        "requireAnchorLexical": false
+      },
+      "diagnostic": {
+        "regionFloor": 0.65,
+        "regionGap": 0.0,
+        "pooledGap": 0.01,
+        "lexicalMinimum": 0,
+        "requireAnchorLexical": false
+      },
+      "result": {
+        "totals": {
+          "gold": 184,
+          "baselineCorrect": 39,
+          "baselineWrong": 20,
+          "correct": 39,
+          "wrong": 20,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "a/natural": {
+            "gold": 17,
+            "baselineCorrect": 6,
+            "baselineWrong": 2,
+            "correct": 6,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/synthetic-omissions": {
+            "gold": 12,
+            "baselineCorrect": 4,
+            "baselineWrong": 1,
+            "correct": 4,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-ar": {
+            "gold": 17,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-la": {
+            "gold": 17,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-ar-missing-coarse": {
+            "gold": 16,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-la-missing-coarse": {
+            "gold": 16,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/natural": {
+            "gold": 16,
+            "baselineCorrect": 6,
+            "baselineWrong": 2,
+            "correct": 6,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/synthetic-omissions": {
+            "gold": 11,
+            "baselineCorrect": 4,
+            "baselineWrong": 2,
+            "correct": 4,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-ar": {
+            "gold": 16,
+            "baselineCorrect": 1,
+            "baselineWrong": 2,
+            "correct": 1,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-la": {
+            "gold": 16,
+            "baselineCorrect": 2,
+            "baselineWrong": 2,
+            "correct": 2,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-ar-missing-coarse": {
+            "gold": 15,
+            "baselineCorrect": 1,
+            "baselineWrong": 3,
+            "correct": 1,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-la-missing-coarse": {
+            "gold": 15,
+            "baselineCorrect": 1,
+            "baselineWrong": 2,
+            "correct": 1,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      },
+      "sameModelDiagnostic": {
+        "totals": {
+          "gold": 184,
+          "baselineCorrect": 39,
+          "baselineWrong": 20,
+          "correct": 39,
+          "wrong": 20,
+          "gainedCorrect": 0,
+          "newWrong": 0,
+          "lostCorrect": 0
+        },
+        "cases": {
+          "a/natural": {
+            "gold": 17,
+            "baselineCorrect": 6,
+            "baselineWrong": 2,
+            "correct": 6,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/synthetic-omissions": {
+            "gold": 12,
+            "baselineCorrect": 4,
+            "baselineWrong": 1,
+            "correct": 4,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-ar": {
+            "gold": 17,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-la": {
+            "gold": 17,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-ar-missing-coarse": {
+            "gold": 16,
+            "baselineCorrect": 2,
+            "baselineWrong": 1,
+            "correct": 2,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/merge-la-missing-coarse": {
+            "gold": 16,
+            "baselineCorrect": 5,
+            "baselineWrong": 0,
+            "correct": 5,
+            "wrong": 0,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "a/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/natural": {
+            "gold": 16,
+            "baselineCorrect": 6,
+            "baselineWrong": 2,
+            "correct": 6,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/synthetic-omissions": {
+            "gold": 11,
+            "baselineCorrect": 4,
+            "baselineWrong": 2,
+            "correct": 4,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-ar": {
+            "gold": 16,
+            "baselineCorrect": 1,
+            "baselineWrong": 2,
+            "correct": 1,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-la": {
+            "gold": 16,
+            "baselineCorrect": 2,
+            "baselineWrong": 2,
+            "correct": 2,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-ar-missing-coarse": {
+            "gold": 15,
+            "baselineCorrect": 1,
+            "baselineWrong": 3,
+            "correct": 1,
+            "wrong": 3,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/merge-la-missing-coarse": {
+            "gold": 15,
+            "baselineCorrect": 1,
+            "baselineWrong": 2,
+            "correct": 1,
+            "wrong": 2,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          },
+          "b/disjoint": {
+            "gold": 0,
+            "baselineCorrect": 0,
+            "baselineWrong": 1,
+            "correct": 0,
+            "wrong": 1,
+            "gainedCorrect": 0,
+            "newWrong": 0,
+            "lostCorrect": 0,
+            "addedCorrect": [],
+            "addedWrong": []
+          }
+        }
+      }
+    }
+  }
+}

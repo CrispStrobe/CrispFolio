@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(52));
+    expect(works, hasLength(59));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -183,7 +183,7 @@ void main() {
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(212));
+    expect(works, hasLength(259));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -235,7 +235,10 @@ void main() {
   test('the Persian books are whole, without what someone put for a translation', () async {
     final persian = collections.singleWhere((c) => c.id == 'persian-wikisource');
     final works = await worksOf(persian);
-    expect([for (final work in works) WikisourcePages(work.place).pages.length], [90, 14, 13]);
+    expect(
+      [for (final work in works) WikisourcePages(work.place).pages.length],
+      [90, 14, 13, 97, 19, 1, 8, 5, 5, 6, 3, 1, 7],
+    );
     const title = 'تحفه/باب دوم';
     const text =
         'باب دوم در مکاید\nفقال لا. ترجمه [...] و پسر او\nترجمه [...]\nکید اول\nکید او این است.';
@@ -264,7 +267,7 @@ void main() {
   test('a Latin work keeps the additions of its editor, not what Wikisource has around it', () async {
     final latin = collections.singleWhere((c) => c.id == 'latin-wikisource');
     final works = await worksOf(latin);
-    expect(works, hasLength(95));
+    expect(works, hasLength(115));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'la');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -329,7 +332,7 @@ void main() {
   test('a Greek translation has the numbers of Homer, and a play its speakers', () async {
     final greek = collections.singleWhere((c) => c.id == 'greek-wikisource');
     final works = await worksOf(greek);
-    expect(works, hasLength(47));
+    expect(works, hasLength(62));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'el');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);

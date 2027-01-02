@@ -1,5 +1,17 @@
 part of '../reader_page.dart';
 
+Future<bool?> confirmRemoveWorkspace(BuildContext context, String name) => showDialog<bool>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(tr('Remove workspace “{0}”?', [name])),
+    content: Text(tr('Your editions, notes and word links will be kept.')),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
+    ],
+  ),
+);
+
 class _Workspaces extends StatefulWidget {
   const _Workspaces(this.reader, {required this.roomy});
   final ReaderController reader;
@@ -24,17 +36,7 @@ class _WorkspacesState extends State<_Workspaces> {
     final name = remove?.name ?? _name.text.trim();
     if (_busy || name.isEmpty) return;
     if (remove != null) {
-      final confirm = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(tr('Remove workspace “{0}”?', [name])),
-          content: Text(tr('Your editions, notes and word links will be kept.')),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
-          ],
-        ),
-      );
+      final confirm = await confirmRemoveWorkspace(context, name);
       if (!mounted || confirm != true) return;
     }
     setState(() => _busy = true);
@@ -120,7 +122,13 @@ String _alignmentLabel(ActiveAlignment active) => switch (active.source) {
   AlignmentSource.none => tr('No word links yet'),
   AlignmentSource.supplied => tr('Links supplied with the edition'),
   AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
+  AlignmentSource.morphology => tr('Latin–German morphology'),
   AlignmentSource.statistical => tr('Statistical alignment'),
+  AlignmentSource.standoffEditorial => tr('Stand-off editorial alignment'),
+  AlignmentSource.standoffAutomatic =>
+    active.credit == null
+        ? tr('Stand-off automatic alignment (unverified)')
+        : tr('Stand-off automatic alignment ({0}, unverified)', [active.credit!]),
   AlignmentSource.other => tr('Method not recorded'),
   AlignmentSource.model =>
     active.model == null

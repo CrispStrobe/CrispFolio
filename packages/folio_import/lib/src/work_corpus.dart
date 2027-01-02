@@ -66,10 +66,13 @@ class CorpusText {
 }
 
 /// All texts to read, of the catalogue and of the collections in [from].
-Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
+Future<List<CorpusText>> corpusTexts(
+  Iterable<Collection> from, {
+  Future<List<Work>> Function(Collection) read = worksOf,
+}) async {
   // Each index is a file of its own on the web, so they come side by side.
   final works = await Future.wait([
-    for (final c in from) worksOf(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
+    for (final c in from) read(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
   ]);
   return [
     for (final e in catalogue)
@@ -78,13 +81,44 @@ Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
   ];
 }
 
+// The HF registry groups editions under the same author/work path.
+// Only use full, revision- and digest-pinned reading tickets.
+final _pinnedEdition = RegExp(
+  r'^authors/([a-z0-9-]+)/works/([a-z0-9-]+)/[^|]+\|[a-f0-9]{40}\|[a-f0-9]{64}$',
+);
+
+String? _datasetWork(CorpusText text) {
+  final place = text.work?.place;
+  if (place == null || !place.startsWith('authors/')) return null;
+  final match = _pinnedEdition.firstMatch(place);
+  return match == null ? null : '${match[1]}/${match[2]}';
+}
+
 /// [texts] by author, work and language, see [Corpus].
 Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
   texts,
   (t) => t.facts,
   translatorOf: (t) => t.translator,
+  datasetWork: _datasetWork,
   within: volumeContents(texts),
 );
+
+/// Locate an exact reviewed work in the offered corpus. Match the authority
+/// via the shared fast author index before checking titles, not by scanning
+/// every author's script variants. A missing work is not a similar title.
+List<WorkGroup<CorpusText>> catalogueWorksForAuthority(
+  Corpus<CorpusText> corpus,
+  ScholarlyWorkRecord target,
+) {
+  final authority = lookupScholarlyAuthor(target.authorId);
+  if (authority == null) return const [];
+  return [
+    for (final author in corpus.authors)
+      if (matchesCatalogueAuthority(author.author, authority))
+        for (final work in author.works)
+          if (lookupScholarlyWork(work.title, author: author.author)?.id == target.id) work,
+  ];
+}
 
 /// Which works the volumes hold that are named after none of them. Those of the Patrologia Graeca
 /// are told by the places of [texts].

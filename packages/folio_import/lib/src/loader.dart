@@ -16,6 +16,18 @@ class Loader {
   Future<String> call(Uri address) async =>
       utf8.decode(await _fetch(address), allowMalformed: true);
 
+  /// A text whose XML declaration may name ISO-8859-1 instead of UTF-8.
+  Future<String> xml(Uri address) async {
+    final bytes = await _fetch(address);
+    final head = latin1.decode(bytes.length > 256 ? bytes.sublist(0, 256) : bytes);
+    final match = RegExp(r'''encoding\s*=\s*["']([^"']+)''', caseSensitive: false).firstMatch(head);
+    final encoding = match?.group(1)?.toLowerCase();
+    if (encoding == 'iso-8859-1' || encoding == 'latin1' || encoding == 'latin-1') {
+      return latin1.decode(bytes);
+    }
+    return utf8.decode(bytes, allowMalformed: true);
+  }
+
   /// The lines of a large file, each made when it is asked for. A phone has no
   /// room for the whole file as text, let alone for that and all its lines.
   Future<Iterable<String>> lines(Uri address) async => linesOf(await _fetch(address));
@@ -39,14 +51,19 @@ class Loader {
   );
 
   /// The files of a ZIP archive whose names end in [ending], sorted by name.
-  Future<List<String>> zip(Uri address, String ending) async {
+  Future<List<String>> zip(Uri address, String ending) async => [
+    for (final (_, contents) in await zipEntries(address, ending)) contents,
+  ];
+
+  /// The files and their names of a ZIP archive, sorted by name.
+  Future<List<(String, String)>> zipEntries(Uri address, String ending) async {
     final files = ZipDecoder()
         .decodeBytes(await _fetch(address))
         .files
         .where((f) => f.isFile && f.name.endsWith(ending))
         .toList();
     files.sort((a, b) => a.name.compareTo(b.name));
-    return [for (final f in files) utf8.decode(f.content)];
+    return [for (final f in files) (f.name, utf8.decode(f.content))];
   }
 
   /// Several files, a few at a time, in their order.

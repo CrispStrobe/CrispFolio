@@ -15,12 +15,43 @@ class CitationIndex {
   final List<CitationEdge> incoming;
 }
 
+class _IncomingIndex {
+  _IncomingIndex(this.edges, this._backlinks);
+
+  static final empty = _IncomingIndex(const <CitationEdge>[], const <_Backlink>[]);
+
+  final List<CitationEdge> edges;
+  final List<_Backlink> _backlinks;
+  Map<int, List<CitationEdge>>? _byPassage;
+
+  List<CitationEdge> forPassage(int passage) =>
+      (_byPassage ??= _buildByPassage())[passage] ?? const <CitationEdge>[];
+
+  Map<int, List<CitationEdge>> _buildByPassage() {
+    if (_backlinks.isEmpty) return const <int, List<CitationEdge>>{};
+    final out = <int, List<CitationEdge>>{};
+    for (final b in _backlinks) {
+      if (b.passages.length == 1) {
+        (out[b.passages.first] ??= <CitationEdge>[]).add(b.edge);
+      } else {
+        final seen = <int>{};
+        for (final p in b.passages) {
+          if (seen.add(p)) (out[p] ??= <CitationEdge>[]).add(b.edge);
+        }
+      }
+    }
+    return {
+      for (final MapEntry(:key, :value) in out.entries) key: List<CitationEdge>.unmodifiable(value),
+    };
+  }
+}
+
 /// What is known about the texts of a shelf: the citations in each, found once,
 /// and the ones that lead from and to a text.
 class _Known {
   final found = <String, Future<List<FoundCitation>>>{};
   final outgoing = <String, Future<List<CitationEdge>>>{};
-  final incoming = <String, Future<List<_Backlink>>>{};
+  final incoming = <String, Future<_IncomingIndex>>{};
   final inDictionaries = <String, Future<List<_InDictionary>>>{};
   List<PackInfo>? rankedPacks;
   String rankedLanguage = '';
@@ -174,11 +205,11 @@ Future<List<CitationEdge>> _outgoing(Shelf shelf, Pack pack) => _once(
   },
 );
 
-Future<List<_Backlink>> _incoming(Shelf shelf, Pack pack) =>
+Future<_IncomingIndex> _incoming(Shelf shelf, Pack pack) =>
     _once((_known[shelf] ??= _Known()).incoming, pack, _libraryKey(shelf, pack.info), () async {
       // Most texts are not among those that citations are understood of.
-      if (!canBeCited(pack.info)) return const [];
-      final out = <_Backlink>[], slices = Slices(every: 64);
+      if (!canBeCited(pack.info)) return _IncomingIndex.empty;
+      final out = <_Backlink>[], edges = <CitationEdge>[], slices = Slices(every: 64);
       for (final info in _peers(shelf, pack.info).toList()) {
         if (info.references == 'bible') continue;
         final other = await _open(shelf, info.id);
@@ -186,27 +217,50 @@ Future<List<_Backlink>> _incoming(Shelf shelf, Pack pack) =>
         final matcher = CitationMatcher(info);
         for (final (:passage, :ref, :citation) in await _citationsOf(shelf, other)) {
           if (matcher.match(passage, ref, citation, pack) case final r?) {
-            out.add((edge: CitationEdge.of(r, info), passages: r.targetPassages));
+            final edge = CitationEdge.of(r, info);
+            edges.add(edge);
+            out.add((edge: edge, passages: r.targetPassages));
           }
           if (slices.next() case final pause?) await pause;
         }
       }
-      return out;
+      return _IncomingIndex(List<CitationEdge>.unmodifiable(edges), out);
     });
 
 /// Loads (and caches per [Shelf] and library composition) all verified outgoing
 /// citations and incoming backlinks for [pack].
 Future<CitationIndex> loadCitationIndex(Shelf shelf, Pack pack) async {
   final outgoing = await _outgoing(shelf, pack), incoming = await _incoming(shelf, pack);
-  return CitationIndex(outgoing: outgoing, incoming: [for (final b in incoming) b.edge]);
+  return CitationIndex(outgoing: outgoing, incoming: incoming.edges);
+}
+
+/// Keep one result per citing passage across an overlapping target range.
+List<CitationEdge> distinctCitingPassages(
+  Iterable<CitationEdge> edges,
+  String sourceId,
+  String sourceRef,
+) {
+  final seen = <(String, String)>{(sourceId, sourceRef)};
+  return [
+    for (final edge in edges)
+      if (seen.add((edge.fromPack, edge.fromRef))) edge,
+  ];
+}
+
+Future<List<CitationEdge>> sharedCitationSources(
+  Shelf shelf,
+  Pack target,
+  Iterable<int> passages,
+  String sourceId,
+  String sourceRef,
+) async {
+  final index = await _incoming(shelf, target);
+  return distinctCitingPassages(passages.expand(index.forPassage), sourceId, sourceRef);
 }
 
 /// Incoming backlinks ("cited by") pointing to a single [passage] of [pack].
 Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, int passage) async =>
-    [
-      for (final b in await _incoming(shelf, pack))
-        if (b.passages.contains(passage)) b.edge,
-    ];
+    (await _incoming(shelf, pack)).forPassage(passage);
 
 /// An article that cites a passage, what it says there, and where that is.
 typedef CitingArticle = ({PackInfo dictionary, String headword, String said, ArticlePlace place});

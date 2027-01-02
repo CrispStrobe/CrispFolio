@@ -1,0 +1,783 @@
+{
+  "stage": "dev",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "doi": "10.5281/zenodo.21065898",
+  "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "manifestSha256": "5e2e20fd91a6cc239b6d59ad3cb299a3f509437f9d2b4906bb611addf244f5aa",
+  "unitsSha256": "1012f146d59a2dcec10834f25fc6f73710cdfba59f0d0af01ed439b81f2a54d5",
+  "uniqueWindows": 573,
+  "panels": {
+    "albumasar-conjunctions-ii": {
+      "work": "alcorpus-albu-coni",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Tractatus II, eight numbered differentiae. Matching printed topics; exclude the initial heading paragraph on each side.",
+      "topics": [
+        "kingdom succession",
+        "direction of transferred rule",
+        "duration and strength of rule",
+        "rulers' nativities",
+        "length of rule",
+        "causes of setbacks",
+        "time of setbacks and succession",
+        "conjunctions and earthly events"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "c6c48600cb590d3037552ada0edb8acf4120c69f9bea914cd55616666453c4ff",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; Ab\u016b Ma\u02bf\u0161ar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; transcribed by: Samer Alsaj",
+          "path": "authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "310130cc8b6b183844798c7441faf8d968e9c13a39917105f192ea33a3baf4e3",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b Ma\u02bf\u0161ar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; Ab\u016b Ma\u02bf\u0161ar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; translated by: anonymous, surely John of Seville; transcribed by: Anna Plate; and: Carolin Helmer",
+          "path": "authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "avic-qualities-i": {
+      "work": "alcorpus-avic-qual",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Part I: Arabic nine printed sections and Latin nine chapters; the Latin sixth is misnumbered 4, matched by ripening/putrefaction heading.",
+      "topics": [
+        "order of elements",
+        "conditions of the sea",
+        "alternation of heat and cold",
+        "size and strength of bodies",
+        "actions/passions of four qualities",
+        "ripening, putrefaction and combustion",
+        "cooking, evaporation and melting",
+        "liquefaction and solidification",
+        "moist and dry"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "0e87f2bd709f591b8a7b129b4ea36ca2172033d025c47b75c7641c17597599ce",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; transcribed by: Kaddour Alkassem; ,: Samer Alsaj; and: Azzam Hasan",
+          "path": "authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-qual/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "1c5875eda0274511709b6909a59464f8006c60c3d1bb8364221fa8b4fc9fa769",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber quartus naturalium De actionibus et passionibus qualitatum primarum, ed. Simone Van Riet (Louvain-La-Neuve/Leiden, 1989).; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id. al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t, ed. Ibrahim Madkour and Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; translated by: anonymous, probably Juan Gonzalves de Burgos; and: Salomon; transcribed by: Carolin Helmer; and: Katrin Fischer; and: Anna Plate",
+          "path": "authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-qual/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "gazali-metaphysics-divisions": {
+      "work": "alcorpus-gazali-maqasid",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Arabic part 2 article 1; Latin pars 1 tractatus 1, eight numbered divisions. Opening topics checked independently; logic section omitted from this Latin witness, not treated as false links.",
+      "topics": [
+        "substance and accident",
+        "universal and particular",
+        "one and many",
+        "prior and posterior",
+        "cause and caused",
+        "finite and infinite",
+        "potential and actual",
+        "necessary and possible"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "750fedf670dc52768ff533f4c00b66bd6288dcb091846eca218e66eb79a3afb5",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-\u0120az\u0101l\u012b (Algazel), Maq\u0101\u1e63id al-fal\u0101sifa, ed. Mu\u1e25y\u012b ad-D\u012bn \u1e62. al-Kurd\u012b (Cairo, 1936).; transcribed by: Samer Alsaj; and: Azzam Hasan",
+          "path": "authors/alcorpus-gazali-c7828af709/works/alcorpus-gazali-maqasid/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "b1f4801d99f42c5d41c5a6eb1f977b5a1638db1a8fc90a521a529aef4716a594",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-\u0120az\u0101l\u012b (Algazel), Algazel\u2019s Metaphysics: A Mediaeval Translation, ed. Joseph T. Muckle (Toronto, 1933).; MS Vatican, BAV, Vat. lat. 4481.; translated by: Dominicus Gundisalvi; and: Magister Iohannes; transcribed by: Carolin Helmer",
+          "path": "authors/alcorpus-gazali-c7828af709/works/alcorpus-gazali-maqasid/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "aristotle-parts-xiii": {
+      "work": "alcorpus-aris-anim2",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Book XIII, numbered sections 1\u20138, verified opening topics. Group all following unnumbered paragraphs until the next numbered section. Different paragraph segmentation is not separate gold.",
+      "topics": [
+        "teeth",
+        "horns",
+        "head and neck",
+        "internal organs",
+        "blood vessels",
+        "lung",
+        "paired internal organs",
+        "bladder"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "2c465133f5712b71c68005baa8327892ffa4d4424b0f9446a5b0508b08115c85",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, The Arabic Version of Aristotle\u2019s Parts of Animals: Book XI\u2013XIV of the Kit\u0101b al-\u1e24ayaw\u0101n, ed. Remke Kruk (Amsterdam/Oxford, 1979).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; transcribed by: Azzam Hasan",
+          "path": "authors/alcorpus-aris-a90dfe4fb4/works/alcorpus-aris-anim2/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "d312fdc538b9df8c54a03621d6b744255764d04a323a20f2c12e308048b13c2d",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Aristotle, De animalibus: Michael Scot\u2019s Arabic\u2013Latin Translation, Part Two, Books XI\u2013XIV: Parts of Animals, ed. Aafke M. I. van Oppenraaij (Leiden/Boston/Cologne, 1998).; Aristotle, Aristotelis opera, ed. Immanuel Bekker, vol. 1 (Berlin, 1831).; translated by: Michael Scot; transcribed by: Anna Plate",
+          "path": "authors/alcorpus-aris-a90dfe4fb4/works/alcorpus-aris-anim2/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "avic-de-caelo": {
+      "work": "alcorpus-avic-caelo",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Arabic chapters 1\u201310; Latin ten unnumbered divisions. Opening propositions checked in both witnesses, not inferred from equal counts.",
+      "topics": [
+        "powers of simple and compound bodies",
+        "three kinds of natural motion",
+        "ascending and descending motion",
+        "circular motion and rupture",
+        "visible celestial bodies",
+        "opinions on celestial motion",
+        "circular motion and changing position",
+        "earth at rest",
+        "heavy and light",
+        "plurality of worlds"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "28e397af2652631124e9f010b6855ac6aee24aa83eb45ccd2741a3c01f4ce1aa",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Sam\u0101\u02be wa-l-\u02bf\u0101lam, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 1\u201376.; transcribed by: Azzam Hasan; and: Samer Alsaj",
+          "path": "authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-caelo/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "3cdef9371f41f8e5ff1bcd7998c99170e900a48c2316a9d720841e10a92106b7",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Michel Renaud, \u2018Le De celo et mundo d\u2019Avicenne\u2019, in: Bulletin de philosophie m\u00e9di\u00e9vale 15 (1973), pp. 92\u2013130, here pp. 93\u2013130.; MS Vatican, BAV, Urb. lat. 186, ff. 83r\u2013102v.; translated by: Juan Gonzalves de Burgos; and: Salomon; transcribed by: Leandra Fuchs",
+          "path": "authors/alcorpus-avic-794c5d4118/works/alcorpus-avic-caelo/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "albucasis-chirurgia-i": {
+      "work": "alcorpus-albucasis-chirurgia",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Arabic part I subdivisions 1\u201312; Latin chapters II\u2013XIII. Matching printed topical headings independently checked. Exclude the Latin introductory chapter and Arabic general part introduction.",
+      "topics": [
+        "head cautery I",
+        "head cautery II",
+        "recent hemicrania",
+        "chronic hemicrania",
+        "ear pain",
+        "facial affliction",
+        "chronic apoplexy",
+        "forgetfulness",
+        "paralysis",
+        "epilepsy",
+        "melancholia",
+        "eye affliction"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "7efc2848c2af119984c46efa663676192014ebe18fe03962152f1d5c7538d4eb",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b l-Q\u0101sim \u1e2aalaf al-Zahr\u0101w\u012b (Albucasis), On Surgery and Instruments, ed. Geoffrey L. Lewis and Martin S. Spink (London, 1973).; transcribed by: Samer Alsaj; and: Azzam Hasan",
+          "path": "authors/alcorpus-albucasis-9efab7f888/works/alcorpus-albucasis-chirurgia/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "fdab5aedc97800947988de810ecc58cb32142baa58af1bbc7e464066a4c9a4e4",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ab\u016b l-Q\u0101sim \u1e2aalaf al-Zahr\u0101w\u012b (Albucasis), Albucasis Chirurgicorum omnium primarij, lib. tres (Strasbourg, 1532).; translated by: Gerard of Cremona; transcribed by: Irina Galynina",
+          "path": "authors/alcorpus-albucasis-9efab7f888/works/alcorpus-albucasis-chirurgia/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "ibn-tumart-union": {
+      "work": "alcorpus-ibntum-unione",
+      "referenceType": "Manually checked structural/paragraph overlap proxies; not word-level gold",
+      "mapping": "Five directly corresponding units; Latin main tractate, Murshida I/II and two laudes matched by opening and ending topics. Exclude three Latin closing/translator/scribe colophon paragraphs; no omission claim.",
+      "topics": [
+        "creed",
+        "first guide on divine unity",
+        "second guide on divine unity",
+        "first praise",
+        "second praise"
+      ],
+      "witnesses": {
+        "ar": {
+          "sha256": "c9be6838d6f1330e7386a77bd70f0ac0eead6c6d570a891a44ba3cf7e84ce8fd",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn T\u016bmart (Habentometus), \u02bfAq\u012bda, in: Id., Le livre de Mohammed ibn Toumert, Mahdi des Almohades, ed. Ign\u00e1c Goldziher (Algiers, 1903), pp. 229\u2013244.; transcribed by: Kaddour Alkassem; and: Samer Alsaj, with minor adjustments to modern notation",
+          "path": "authors/alcorpus-ibntum-303ff47cc3/works/alcorpus-ibntum-unione/alcorpus-v040-ar/ar-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        },
+        "la": {
+          "sha256": "a9c5eca46e232a9e86be9f40ac6d77f76c93ffb7b4b58cc046a2cf07996a4dd3",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Marie-Th\u00e9r\u00e8se d\u2019Alverny, \u2018Marc de Tol\u00e8de, traducteur d\u2019Ibn T\u016bmart\u2019, in: Ead., La connaissance de l\u2019Islam dans l\u2019Occident m\u00e9di\u00e9val, ed. Charles Burnett (Aldershot, 1994), pp. 1\u2013148, art. II, here pp. 53\u201367.; MS Paris, BM, 780, ff. 108vb\u2013113rb.; translated by: Mark of Toledo; transcribed by: Carolin Helmer",
+          "path": "authors/alcorpus-ibntum-303ff47cc3/works/alcorpus-ibntum-unione/alcorpus-v040-la/la-tei.xml",
+          "licence": "CC-BY-SA-4.0"
+        }
+      },
+      "referenceEdges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "sourceIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "targetIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "windowCounts": {
+        "ar": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "la": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    }
+  }
+}

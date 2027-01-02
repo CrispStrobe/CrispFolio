@@ -1,0 +1,44 @@
+name: Expanded lexical preset regression
+
+on:
+  pull_request:
+    paths:
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/test/expanded_lexical_presets_test.dart'
+      - 'app/lib/pages/research_page.dart'
+      - 'app/lib/pages/statistics_page.dart'
+      - '.github/workflows/lexical-preset-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  presets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Resolve Reader
+        working-directory: app
+        run: flutter pub get
+      - name: Format touched sources
+        run: |
+          dart format packages/folio_core/lib/src/lexical_exclusions.dart packages/folio_core/test/expanded_lexical_presets_test.dart
+          (cd app && dart format lib/pages/research_page.dart lib/pages/statistics_page.dart)
+          git diff --binary > "$RUNNER_TEMP/preset-format.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preset-format
+          path: ${{ runner.temp }}/preset-format.patch
+      - name: Core exclusion and preservation tests
+        run: dart test packages/folio_core/test/expanded_lexical_presets_test.dart packages/folio_core/test/lexical_selection_pipeline_test.dart
+      - name: Reader analysis
+        working-directory: app
+        run: flutter analyze --no-pub

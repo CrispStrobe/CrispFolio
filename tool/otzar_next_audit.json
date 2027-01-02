@@ -1,0 +1,3253 @@
+{
+  "schema": 1,
+  "selected": 182,
+  "reviewed": 182,
+  "decisions": [
+    {
+      "title": "Ben Yehoyada on Arakhin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Kodashim/Ben%20Yehoyada%20on%20Arakhin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "838e87a91a3aece48816ee3c5e60e70cc61b6989915bad5825554925b3bb8976"
+    },
+    {
+      "title": "Ben Yehoyada on Avodah Zarah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Avodah%20Zarah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "160ea01e97b1f30b17ac884d40555f3b9ee98f253f2ad8348c128ab37bf0225a"
+    },
+    {
+      "title": "Ben Yehoyada on Bava Batra",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Bava%20Batra/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "288e815cea2dac7ab407a0e366d19accd599c8ac4f70d03408639ab8f0684b8d"
+    },
+    {
+      "title": "Ben Yehoyada on Bava Kamma",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Bava%20Kamma/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d714b64ee40abf9d06b631a62ea1cfe8643ab832badda4b9a6a6290eac048cdd"
+    },
+    {
+      "title": "Ben Yehoyada on Bava Metzia",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Bava%20Metzia/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3ad115c62245623c1b6cc3aee3d490dcf99ff7acefe069687f43d6065daa68d6"
+    },
+    {
+      "title": "Ben Yehoyada on Beitzah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Moed/Ben%20Yehoyada%20on%20Beitzah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "95a5d4e23314cda05e7fe84a9800d64fc0ca7ee97df8178affb7f4ef665638ef"
+    },
+    {
+      "title": "Ben Yehoyada on Bekhorot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Kodashim/Ben%20Yehoyada%20on%20Bekhorot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "18cacc0cc4e83b41e9b1eff7386e0ccb9e4786a654e1ac959fd7a720af262a77"
+    },
+    {
+      "title": "Ben Yehoyada on Berakhot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Zeraim/Ben%20Yehoyada%20on%20Berakhot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f50d97200f98d9624a6d86f515593cc8c6a864b7a650ccbf8aeb731d901676d3"
+    },
+    {
+      "title": "Ben Yehoyada on Chagigah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Moed/Ben%20Yehoyada%20on%20Chagigah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5da86b80e13168a4a55522b144b1fde55cabe2e0f6117c5763a072b4be2bf0ae"
+    },
+    {
+      "title": "Ben Yehoyada on Chullin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Kodashim/Ben%20Yehoyada%20on%20Chullin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "84bf53f78c4b584feb7cb82d78fbf05b559ef0af525a0b1a471deb0aa9cc5395"
+    },
+    {
+      "title": "Ben Yehoyada on Eduyot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Eduyot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1c75789e6c4950192c9f548cf81ab4762f9d92793953c42e34ea73ba96560ab4"
+    },
+    {
+      "title": "Ben Yehoyada on Eruvin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Eruvin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "371138fb6fd9bff495ea7ebc250737ec1e2dc1fc13ea0b555ed7a3ee01ffff77"
+    },
+    {
+      "title": "Ben Yehoyada on Gittin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nashim/Ben%20Yehoyada%20on%20Gittin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "07030ca179e94c1738ab2b2d614893e4829aea260d162f4d0c61e76ee64128e5"
+    },
+    {
+      "title": "Ben Yehoyada on Horayot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nezikin/Ben%20Yehoyada%20on%20Horayot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "bf833b152438609c9d221f29153bc190b61b62cc5064d82701c2b3a6df2c93c8"
+    },
+    {
+      "title": "Ben Yehoyada on Ketubot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Ketubot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7e2f8027902caf1fbd5cba408a7d5ef7b18eb67d9593655d54b955290f7a7614"
+    },
+    {
+      "title": "Ben Yehoyada on Kiddushin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Kiddushin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f07d9a779cabe8ca6950d797b59bddae57cf0043ddab069dcf51a42aa485079b"
+    },
+    {
+      "title": "Ben Yehoyada on Makkot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Makkot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "682dbac3f5629c0b3b625353258d89b7d725c66df4c46f40e993f62202ea25de"
+    },
+    {
+      "title": "Ben Yehoyada on Megillah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Megillah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9d823f8b85b3bfc3855fec6e53b1d06622636f7655b4b232a7f7acef53715203"
+    },
+    {
+      "title": "Ben Yehoyada on Menachot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Kodashim/Ben%20Yehoyada%20on%20Menachot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c27e8310dff9bae9b672fca68c812472f8970b2494ed779427af449059de896c"
+    },
+    {
+      "title": "Ben Yehoyada on Moed Katan",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Moed%20Katan/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "748b21cde92f6b07ea76906cd71017c3896d66213c6d0c0b87d8c043359d1c9f"
+    },
+    {
+      "title": "Ben Yehoyada on Nazir",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Nazir/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8958625a452a058375d12220557a96d4a814279101b38547ec4e3ac6ed4b529d"
+    },
+    {
+      "title": "Ben Yehoyada on Nedarim",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nashim/Ben%20Yehoyada%20on%20Nedarim/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fd67727ad7b27672900369210311a3c519707ce0fe933bbbefce6b316bf9aea1"
+    },
+    {
+      "title": "Ben Yehoyada on Niddah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Tahorot/Ben%20Yehoyada%20on%20Niddah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fafa778bbb5f845a5282ea62fdbddd6f76244dfeefb73d6b2e2f9e25142fa75f"
+    },
+    {
+      "title": "Ben Yehoyada on Pesachim",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Pesachim/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2430be64608c6f40f3e0a8e8e7f9bda372b968f2d0c619b39eb73507fdddc916"
+    },
+    {
+      "title": "Ben Yehoyada on Rosh Hashanah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Rosh%20Hashanah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "34214f811f6968cfebc988dbeed865859b147e04e60a2a1d7e4c4b7411f61051"
+    },
+    {
+      "title": "Ben Yehoyada on Sanhedrin",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Sanhedrin/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "79fae7a19f51d1afe4635724948f41252c0c43d6a8563b3634429cc163e8a286"
+    },
+    {
+      "title": "Ben Yehoyada on Shabbat",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Shabbat/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0ef34f5cb605ed2115827141318214298f9893d8fdfd39a18b610fa9309e38a6"
+    },
+    {
+      "title": "Ben Yehoyada on Shevuot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Ben%20Yehoyada%20on%20Shevuot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7cccfe930109a6b2317a29ff19c615b23aaee07147a1a886e74710da6b095128"
+    },
+    {
+      "title": "Ben Yehoyada on Sotah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nashim/Ben%20Yehoyada%20on%20Sotah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "dbf9aa26f6fef7f7dc2cb78ad03f04718906717e593d70a439a1492ed05677e6"
+    },
+    {
+      "title": "Ben Yehoyada on Sukkah",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Moed/Ben%20Yehoyada%20on%20Sukkah/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1afd579c0b63eba41fc324418f97967b1e4e56bceddce9b99734cbc23d34f341"
+    },
+    {
+      "title": "Ben Yehoyada on Taanit",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Moed/Ben%20Yehoyada%20on%20Taanit/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c3c547fd084e850e1da8e2a0a9d78858f8005ccf483ef11329ec5d0ed6396d31"
+    },
+    {
+      "title": "Ben Yehoyada on Yevamot",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Nashim/Ben%20Yehoyada%20on%20Yevamot/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "82390ec5061bab3a2b56ae27b8ce078b6b589bb1de3099d7425bf5c502828880"
+    },
+    {
+      "title": "Ben Yehoyada on Yoma",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Moed/Ben%20Yehoyada%20on%20Yoma/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "CC0",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "67085670f05ff2f018ff5074ef136054583793441af78689ef881e88617c94cf"
+    },
+    {
+      "title": "Ben Yehoyada on Zevachim",
+      "version": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Ben%20Yehoyada/Seder%20Kodashim/Ben%20Yehoyada%20on%20Zevachim/Hebrew/Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Ben Yehoyada, Jerusalem, 1897",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001933802/NLIl",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e8eba93fc8f6da67913cd58cd87876f85fff90e275dc9e6b28b1342b8492f028"
+    },
+    {
+      "title": "Benayahu on Beitzah",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Beitzah/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Berakhot",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Berakhot/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Chagigah",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Chagigah/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Eruvin",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Eruvin/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Megillah",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Megillah/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Moed Katan",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Moed%20Katan/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Pesachim",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Pesachim/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Rosh Hashanah",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Rosh%20Hashanah/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Shabbat",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Shabbat/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Sukkah",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Sukkah/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Taanit",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Taanit/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Benayahu on Yoma",
+      "version": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Benayahu/Benayahu%20on%20Yoma/Hebrew/Senlake%20edition%202019%20based%20on%20Benayahu%2C%20Jerusalem%2C%201905.json",
+      "author_topics": [
+        "yosef-hayyim"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Senlake edition 2019 based on Benayahu, Jerusalem, 1905",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001188281/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "uncleared or changed grant: unknown"
+    },
+    {
+      "title": "Harchev Davar on Deuteronomy",
+      "version": "Sefer Torat Elohim, Vilna 1879",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Harchev%20Davar/Torah/Harchev%20Davar%20on%20Deuteronomy/Hebrew/Sefer%20Torat%20Elohim%2C%20Vilna%201879.json",
+      "author_topics": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Torat Elohim, Vilna 1879",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002095301",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6841b0901d4b1755dc28368583af76c39a8263d5b782479123e5cc39c42acd21"
+    },
+    {
+      "title": "Harchev Davar on Exodus",
+      "version": "Sefer Torat Elohim, Vilna 1879",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Harchev%20Davar/Torah/Harchev%20Davar%20on%20Exodus/Hebrew/Sefer%20Torat%20Elohim%2C%20Vilna%201879.json",
+      "author_topics": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Torat Elohim, Vilna 1879",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002095301",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d862ffc1741b7761f34f52faad1ddaa38928576379703e8e1422239686c08bb0"
+    },
+    {
+      "title": "Harchev Davar on Genesis",
+      "version": "Sefer Torat Elohim, Vilna 1879",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Harchev%20Davar/Torah/Harchev%20Davar%20on%20Genesis/Hebrew/Sefer%20Torat%20Elohim%2C%20Vilna%201879.json",
+      "author_topics": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Torat Elohim, Vilna 1879",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002095301",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1a7ab83315a5cdc90a20c4162f399e561d78d424a17341c90ecd9157268f31e4"
+    },
+    {
+      "title": "Harchev Davar on Leviticus",
+      "version": "Sefer Torat Elohim, Vilna 1879",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Harchev%20Davar/Torah/Harchev%20Davar%20on%20Leviticus/Hebrew/Sefer%20Torat%20Elohim%2C%20Vilna%201879.json",
+      "author_topics": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Torat Elohim, Vilna 1879",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002095301",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e5f69589b3f2fded89b9bab9d7932b6a53bde4af3ec6204c06e12f70103d8d49"
+    },
+    {
+      "title": "Harchev Davar on Numbers",
+      "version": "Sefer Torat Elohim, Vilna 1879",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Harchev%20Davar/Torah/Harchev%20Davar%20on%20Numbers/Hebrew/Sefer%20Torat%20Elohim%2C%20Vilna%201879.json",
+      "author_topics": [
+        "naphtali-zevi-yehudah-berlin"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefer Torat Elohim, Vilna 1879",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002095301",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6212e6fca64810afe94d5b2390b102933d3b5bea53c784baa255c7e8e90a2cb0"
+    },
+    {
+      "title": "Jerusalem Talmud Avodah Zarah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Avodah%20Zarah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1823442ca718100474a5e81875365869217c70d2c9e43cd25e58e4b0f16a52e3"
+    },
+    {
+      "title": "Jerusalem Talmud Bava Batra",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Bava%20Batra/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "00c9dc3552eeac341be851158b93b70d9345fff10eb030b07ba3b05e767489a9"
+    },
+    {
+      "title": "Jerusalem Talmud Bava Kamma",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Bava%20Kamma/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "36afbb828a45491b68a57de3653e6ad77022fe4f27ec7ae261c87f4825aadb9d"
+    },
+    {
+      "title": "Jerusalem Talmud Bava Metzia",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Bava%20Metzia/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9338582c1b9e25017a7ab0deaa7e6fd9c576fe8c8eca27e1524cc0f5672da9be"
+    },
+    {
+      "title": "Jerusalem Talmud Beitzah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Beitzah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "67c652b145cf24b851bd8fe49e390432e2b238b79b1473fc3c0af2bf857ee112"
+    },
+    {
+      "title": "Jerusalem Talmud Berakhot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Berakhot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5ebc2d4be32fe4d7ef832f5bea9c644593c436bd0c1ba3bfbb24472b86e077ef"
+    },
+    {
+      "title": "Jerusalem Talmud Bikkurim",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Bikkurim/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f1527077fec3f8bc70d734e151f57e6ab15a9c66db80b970ad9beb78734bebbc"
+    },
+    {
+      "title": "Jerusalem Talmud Chagigah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Chagigah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "056e63d6dfea2d84ebfe080281ee5e2c6e0f03010d60ba17e77c9dad73987607"
+    },
+    {
+      "title": "Jerusalem Talmud Challah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Challah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "63c92449ce3cbf9d8a76af8f2360459d061bef8621bf440ccc9d3ca94b81b960"
+    },
+    {
+      "title": "Jerusalem Talmud Demai",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Demai/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1f70bd486bb161758475cc9fc7fdfdfb54b8cc328cb976c0880c2dffa97c4a7d"
+    },
+    {
+      "title": "Jerusalem Talmud Eruvin",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Eruvin/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "74b18883cecde06cb76c1955d3900a536ef172dae111dcfe9030c76645a999ec"
+    },
+    {
+      "title": "Jerusalem Talmud Gittin",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Gittin/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5519d0f3e6bef059ddd88294e8fefe0c673e32dcd9149f6d1d67f439fe433c41"
+    },
+    {
+      "title": "Jerusalem Talmud Horayot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Horayot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ddd247e615119640beb329cf01b4415600727c134d025b6ab6d8189d1c3063f3"
+    },
+    {
+      "title": "Jerusalem Talmud Ketubot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Ketubot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "07c1e9b3125cbbd1fe0de6fe10834748a2cfd159fba65dd3e954894bd451b4d5"
+    },
+    {
+      "title": "Jerusalem Talmud Kiddushin",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Kiddushin/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "74522e8b1a2ad1194f448e9ba981a00f17505561a6705baeecf9a6b69c2a0399"
+    },
+    {
+      "title": "Jerusalem Talmud Kilayim",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Kilayim/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5bddccd61fb1a103faefb93f48ecedbd2c1239ddd351fe3e97d0731bc180e28f"
+    },
+    {
+      "title": "Jerusalem Talmud Maaser Sheni",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Maaser%20Sheni/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "abc43099ac03e70ce9e1ca275a242d89ac5a055d207c9ca127c1d562f4fbb456"
+    },
+    {
+      "title": "Jerusalem Talmud Maasrot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Maasrot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3b049276136c7db8c3b5b1f05f72c9b8dbee4e5b11126b113af4a8ef02d5acd3"
+    },
+    {
+      "title": "Jerusalem Talmud Makkot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Makkot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6dd238323a34a45b3491ecc8c0a87bc648e01873befc33c798884e57b1c7d7f7"
+    },
+    {
+      "title": "Jerusalem Talmud Megillah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Megillah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3c99d3169dce7c05174cd9623990412d21343e90536b1fdb97395fde8798a351"
+    },
+    {
+      "title": "Jerusalem Talmud Moed Katan",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Moed%20Katan/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d96bbf54631a2d95009088ea9e076d48c403c558afc5771ca5596a19c21f28ef"
+    },
+    {
+      "title": "Jerusalem Talmud Nazir",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Nazir/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9da1381c437383e63d0a93c6adec4b5a445ad03874cbaaf2964d35a9222292cf"
+    },
+    {
+      "title": "Jerusalem Talmud Nedarim",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Nedarim/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3dd52d3cc1586684fe6e5286d99fd0d3f1bd7ecc1ac59d51f84ff3d82202dcf4"
+    },
+    {
+      "title": "Jerusalem Talmud Niddah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Tahorot/Jerusalem%20Talmud%20Niddah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5d6c63c1370a13c7f565f97aa80b28214dea6340bcb3266118d8611e8a156ff8"
+    },
+    {
+      "title": "Jerusalem Talmud Orlah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Orlah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3705dc718723e98547ef519ed3cd6055f28146a9ac53184002d478894b42441f"
+    },
+    {
+      "title": "Jerusalem Talmud Peah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Peah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ab222bb08723cbc7686a765e8acdff75f3b2c9832704b0a053ca56b6a972e2c3"
+    },
+    {
+      "title": "Jerusalem Talmud Pesachim",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Pesachim/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "58962a217723cd905ba5c6c1f8e3656a5129dfdbf3c69aa702928746a008df45"
+    },
+    {
+      "title": "Jerusalem Talmud Rosh Hashanah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Rosh%20Hashanah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4117626c97176c9c587fbd7a0313e66c632ecb071c2e6667915319da7d47c070"
+    },
+    {
+      "title": "Jerusalem Talmud Sanhedrin",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Sanhedrin/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "834c8863bfb8c71ae6d2088e3b3c1f6795e1e8d892238d2e2cfae345bdb52eaa"
+    },
+    {
+      "title": "Jerusalem Talmud Shabbat",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Shabbat/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "243f200f02304a5b731444a3163fa5d2f3bc0340914733a32d02b1a9ce82cd7c"
+    },
+    {
+      "title": "Jerusalem Talmud Shekalim",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Shekalim/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a21090a21fe48843a63aeb34de9aa94bd2cc8c3efa949b0c6ab68ac938c4e2f3"
+    },
+    {
+      "title": "Jerusalem Talmud Sheviit",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Sheviit/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b3b2a7691ad4678e42987ecd0d36345e2ed2efd7445d5baaa090bcda9852456a"
+    },
+    {
+      "title": "Jerusalem Talmud Shevuot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nezikin/Jerusalem%20Talmud%20Shevuot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fb651bc9af4fd275a81574c17e709e52333829724dc44f983366c2672757ae76"
+    },
+    {
+      "title": "Jerusalem Talmud Sotah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Sotah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8a47a8bd16b3b13ce1baeafa9740d40d22314e2128bc74f258c324d2569fad53"
+    },
+    {
+      "title": "Jerusalem Talmud Sukkah",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Sukkah/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "87805133f2efe9e65c27cebe99e51cfc5af6b557d2b497c9b012cc20338338f5"
+    },
+    {
+      "title": "Jerusalem Talmud Taanit",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Taanit/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0571f61d6bb6819d95e462625fca5b3fd902fcb07e7a223ba4145c7eabb18d1f"
+    },
+    {
+      "title": "Jerusalem Talmud Terumot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Zeraim/Jerusalem%20Talmud%20Terumot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e757baa5ca586189bd31eabd4fb2ce5b309e1f7f87d6bd2bd69431af93277cd2"
+    },
+    {
+      "title": "Jerusalem Talmud Yevamot",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Nashim/Jerusalem%20Talmud%20Yevamot/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4b98d5918ed9492cf312405105cae260825131169feb0de084d7be84f3c98801"
+    },
+    {
+      "title": "Jerusalem Talmud Yoma",
+      "version": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Yoma/English/Le%20Talmud%20de%20J%C3%A9rusalem%2C%20traduit%20par%20Moise%20Schwab%2C%201878-1890%20%5Bfr%5D.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002182155/NLI",
+          "actualLanguage": "fr"
+        }
+      ],
+      "status": "staged",
+      "sha256": "50bcbb2913e26ce7def77d6600bcb17a5f40b454a5cea86e4eea4d30f6503c52"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Arakhin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Arakhin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4e57c12c6637b10f26790843563d696ec297a751b614eedb5823e2d77d3860af"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Avodah Zarah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Avodah%20Zarah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "28a655926db514abb633ba5742f7a20870a0d5b3e1d4391bd9459befb2b73f9b"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Bava Batra",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Bava%20Batra/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "26afa2c7fcf48537e2cca78d4ae74c147aa632d9b98b69bc435886f7e818564e"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Bava Kamma",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Bava%20Kamma/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4fb0eaf4f6345d90bc671b8cc407057741f2e8b9d396569fc4878441da948a55"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Bava Metzia",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Bava%20Metzia/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fbf031dcb2b8dc8f77ba0d311f3bd49a6c781bb40960db72d54b3a71a37a6db6"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Beitzah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Beitzah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "44baff17f7361a73c93c7d35f160f10b7698329cb8cec3a3950a49c126edb468"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Bekhorot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Bekhorot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "fcb296a03bf1f6f6ff822763eea7323e469b19d217ce3af3417684c0ba6c52f0"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Berakhot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Berakhot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4e11fb210268e1957e5452ccb2c34c2e56e056f43fbc33f341247baa7368b5b8"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Bikkurim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Bikkurim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "131fe5f7b9c81c9f14119495028ef4df0c1137920eb2d116b707ced5a0a29493"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Chagigah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Chagigah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "389c913058c18588be663dea692088ecc77a48a123871b16c44514fa0cadf6de"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Challah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Challah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "dd86fc3ebffbff4cb982768f31a49798a31a5b97ee443356d0d78d7d008d2b6d"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Chullin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Chullin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f98e94ffeef6a18f06a542e348c198fdc57a5f591f933fe8d16b1775f4dcdf1a"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Demai",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Demai/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ab0cdb22f1189c4bef6f6c5159d2a9db407f783b03bbb4740d5b2b1930847702"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Eduyot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Eduyot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b866f0ce269fc04547e0abb38a026f8daa742939088c5471c7418a1c4208eaef"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Eruvin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Eruvin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "afea1dc0f61a088f5e51200b1c588d2434c2e9659cbef6c0f4a58a8f6ccea471"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Gittin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Gittin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "946b672cab3804808ce32d8351ce68046f8811de29058ae05736f663f7fd472f"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Horayot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Horayot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "308fba4c284da37bef04be34a43808b10d7fa4642bc99264d3c6c018274ddad4"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Kelim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Kelim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9885f234706c4a69afce535db1151a48525436d00f6280717289064da4fb0f77"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Keritot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Keritot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2e2f046f14c1252c0e1b29e57c366c9a39ee9487611f4962be65f4292892eb48"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Ketubot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Ketubot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3ab7e54bd64a4e80d775ed46b12c049a43a66e46cc311691e67fa0081d4a5409"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Kiddushin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Kiddushin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "77082ae738a5f77071a0571dafb5e9d0447bda6c9ba6d50ed367a9564bbcee71"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Kilayim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Kilayim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c332489acdfc483dfd8b9203d10e247a86cb6a5e0b747db9eacab3a7f75710bb"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Kinnim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Kinnim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6f115b5293634d3b60e02257da6d9765455c3f40278bde126d2436102165cf7c"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Maaser Sheni",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Maaser%20Sheni/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3537aa4c2d6eb09bdac376e34ef3b5c4a6b7152686a8692b2274a2745cd20a75"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Maasrot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Maasrot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9b778d1265f426fbdb77d4b5fc04faab49a861fa2876b9be07dc819c441b0780"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Makhshirin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Makhshirin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b4fcb68f0d490ecc4c7688c684b5f5aa4f998f7c7ce3f41c7687f4f01e21b62a"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Makkot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Makkot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "55a76321f620ef28b9b37f775a4692a3d392e9b955bb916aa497860c350bc19b"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Megillah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Megillah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3c2545d91e5bc8601c6b557fc46670f3bece69a24cde0f9b154d07947f2b93df"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Meilah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Meilah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "64a41f1b68dc8078d67035cfa93d83e15ed55412f0ea33a22e56bc6cb174da7e"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Menachot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Menachot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "42c5e6b1f5cf6930952038ad9f56efcbdca6cbc262b598d276bcf75ef0e790d1"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Middot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Middot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "df3dc5a524297e1ef1c2ad84bf12ab7a8142c9e9195321a2a7393768872abea3"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Mikvaot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Mikvaot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cde0865dadcb8882a87ea79667dd0106324f6687412f7e96fdc409f785a74a4b"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Moed Katan",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Moed%20Katan/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ea323c530bcf1da9bde668beb4c88a862d3bec645738129221d34f617da711e0"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Nazir",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Nazir/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c5b0152c790f47a659648f4091b70c4fe58184cdd730609cde2316590527a705"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Nedarim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Nedarim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1c5d61a6508c4f67a818bd5083004063b150cba522cf4b6abc7451b3ad568a46"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Negaim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Negaim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2f188d1b873a14d1b7943d4c4f1b124adaa6b32817c450396d81697f455ca5a5"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Niddah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Niddah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7bcf32e596067e54e1b6ac449c879c09c475645acc5f52535d7ceca18f15130b"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Oholot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Oholot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b63dfa603d873200644a6a8cf60950ce1c4e2c96c22df3464dc8cc737420ddfb"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Oktzin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Oktzin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "83a0500457ba8c283d8446f530a0b85020514dca74ad07d22c6716ff037db716"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Orlah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Orlah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0aa00493ea241c983355e827f4a4537354bc0443436e5e25969e450e688cd1ec"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Parah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Parah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5e379c968254bceea4f5ac9ddd4a7fcfcad0d7f4436d3d31f6a1426fcef2505d"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Peah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Peah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8ed2d351f2d86fe2da846585e89720cb9e1ef927f071dd16d844a7f1e2ad53ad"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Pesachim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Pesachim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ce8f482e7080f209037b348bc06d95b6cb0d12306cebc5cb858ff0db35960c37"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Rosh Hashanah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Rosh%20Hashanah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c699b5b9ba3eed82538a65e66b97a45a7eba192db151e719e409bb0a0550d8c2"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Sanhedrin",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Sanhedrin/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2dcd993997e9130b06db6006678441d927a331bf71e1a3ca1a706876cf097362"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Shabbat",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Shabbat/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7863e0d460947468946bf47fd5071757639cf97483c1296edade20ed62f326b3"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Shekalim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Shekalim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9b55a83b9d59d3fc0b079f1991c3e3547245a3982b569d17f52e9ef847639dd8"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Sheviit",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Sheviit/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c09f68f859458c30376072064df258d3259cddfb09879e3aa68f9c834684bf39"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Shevuot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nezikin/Lechem%20Shamayim%20on%20Mishnah%20Shevuot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "466847a8deb91970043912733f2ebc491477adf5a18e063d3dcd893ab696ecaf"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Sotah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Sotah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c5da84e5255df77db80bb44dfcfc9fc4c2048c5c81faae970a4a1c346c7e7979"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Sukkah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Sukkah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ae0d85b6706a377b9f0c44092d691d9ae7e5c6212549972e3af8f0e4f71cb330"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Ta'anit",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Ta%27anit/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6840e9f3ebd10d5045fcd0349618884d32f5b705d2ebc7f9fc70566983ca325f"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Tahorot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Tahorot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "91079d7a6b1abb79e4bef13d7367e1e44dd48401b45521a56dd63d498c3954ed"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Tamid",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Tamid/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b527f8171b4b5a3aee7d53c1c6c712fe050eb080d71641cb590f1093d070081c"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Temurah",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Temurah/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5f8dc89cb581c8a3109ce9005f480dc5047f0d1d64c19d6d9abad7f86147c997"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Terumot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Zeraim/Lechem%20Shamayim%20on%20Mishnah%20Terumot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "242b8f52d6a9f728b7b657e1f598cfac9cb9d10644d60f0c23d5e7e644e9023e"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Tevul Yom",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Tevul%20Yom/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e5d297389bdbf548fb51270c806c1859fa2fbbb81ada53e9ba481ae4789ecd1d"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Yadayim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Yadayim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7eb6ca7e12b8a7a75ab173296650b71ee1c5b0e4bca875d876a6852bca328af5"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Yevamot",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Nashim/Lechem%20Shamayim%20on%20Mishnah%20Yevamot/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5ab24c90f9c05da1c71ebbecbadac5ebf9e01bc2c1df4530616151253c364604"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Yoma",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Moed/Lechem%20Shamayim%20on%20Mishnah%20Yoma/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "41e149a1050501bac9047e82880b0732292c6c4bf5c9a918facf7ea00a93e7be"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Zavim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Tahorot/Lechem%20Shamayim%20on%20Mishnah%20Zavim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8fe57a1eed859ce710f92e67b4071ffe9f23393482b8270a15b18e1aa2caf922"
+    },
+    {
+      "title": "Lechem Shamayim on Mishnah Zevachim",
+      "version": "Jerusalem, 1978",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Mishnah/Acharonim%20on%20Mishnah/Lechem%20Shamayim/Seder%20Kodashim/Lechem%20Shamayim%20on%20Mishnah%20Zevachim/Hebrew/Jerusalem%2C%201978.json",
+      "author_topics": [
+        "yaakov-emden"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 1978",
+          "license": "PD",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990012730190205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a115e7461087073aa57532f170e9418353451a5bc39b5a82ee118a115ed5daa8"
+    },
+    {
+      "title": "Radak on Amos",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Amos/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Ezekiel",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Ezekiel/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Habakkuk",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Habakkuk/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Haggai",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Haggai/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Hosea",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Hosea/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on I Kings",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Kings/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on I Samuel",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Samuel/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on II Kings",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Kings/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on II Samuel",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Samuel/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Isaiah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Isaiah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Jeremiah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jeremiah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Joel",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joel/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Jonah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jonah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Joshua",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joshua/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Judges",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Judges/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Malachi",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Malachi/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Micah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Micah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Nahum",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Nahum/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Obadiah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Obadiah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Zechariah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zechariah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Radak on Zephaniah",
+      "version": "Radak on Nach",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zephaniah/Hebrew/Radak%20on%20Nach.json",
+      "author_topics": [
+        "radak"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Radak on Nach",
+          "license": "Public Domain",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "export metadata mismatch"
+    },
+    {
+      "title": "Rashi on Deuteronomy",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Deuteronomy/English/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c36a97f834d87f8cc45622b4d463d6c277034b16094593186a5d2c6603fa942d"
+    },
+    {
+      "title": "Rashi on Deuteronomy",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Deuteronomy/Hebrew/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2da361007fb1d5da779f1343d35f9083a7d838a8b89668c956f1aee10d169031"
+    },
+    {
+      "title": "Rashi on Exodus",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Exodus/English/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "dd47c29c785eecbfa372ed10d871e069335e9fe944255c07ce03f89d98cab1bb"
+    },
+    {
+      "title": "Rashi on Exodus",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Exodus/Hebrew/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "87eb80777f73e10157b5d7adcf92cf3b76eb9d8914a3864bf2e77bfed46cbfb2"
+    },
+    {
+      "title": "Rashi on Genesis",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Genesis/English/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7fc7ff3001d511cb6f784d761732428eae480e9edb848cceb686a31025b82583"
+    },
+    {
+      "title": "Rashi on Genesis",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Genesis/Hebrew/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "cbc16a6a2593dc06289853feff799a27aa4c8a4efdf99c279cbf7c4faed5fd02"
+    },
+    {
+      "title": "Rashi on Leviticus",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Leviticus/English/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d3bd14c4ec47e8583e8eb27cc409999e378ba567e4c79c09fe02ed10e7670e3e"
+    },
+    {
+      "title": "Rashi on Leviticus",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Leviticus/Hebrew/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "he"
+        },
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0eb026299faa291b600e51b3a4141ad71002be5561b481bfd12e6678eb666585"
+    },
+    {
+      "title": "Rashi on Numbers",
+      "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Numbers/English/Pentateuch%20with%20Rashi%27s%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann%2C%201929-1934.json",
+      "author_topics": [
+        "rashi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "eb9d5dce8b8843d5efe0a6c4996605dd63a1a47bccabfb9abeda3a66a9aecc01"
+    }
+  ]
+}

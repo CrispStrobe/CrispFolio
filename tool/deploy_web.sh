@@ -9,6 +9,7 @@ cd "$(dirname "$0")/.."
 
 ./tool/build_web.sh
 site=app/build/web
+rm -f "$site/pages-revision.txt"
 dart tool/model_inventory.dart > "$site/model-inventory.json"
 python3 tool/web_release.py "$site"
 python3 tool/web_release.py "$site" --check "$(git rev-parse HEAD)"
@@ -28,9 +29,13 @@ rm -rf "$site/packs" "$site/models" "$site/meaning"
 # editions across subsequent Pages deployments without source credentials.
 if git fetch -q origin gh-pages; then
   if git cat-file -e FETCH_HEAD:readings 2>/dev/null; then
-    git archive FETCH_HEAD readings | tar -x -C "$site"
+    # Keep the new recovery page. The old worker bypasses this network path.
+    git archive FETCH_HEAD -- readings ':(exclude)readings/update' | tar -x -C "$site"
   fi
 fi
+for name in index.html recover.mjs standby.js; do
+  cmp "app/web/readings/update/$name" "$site/readings/update/$name"
+done
 if [ -f build/arabic/publish/manifest.json ]; then
   mkdir -p "$site/readings/v1"
   for id in munqidh arabic-chainbank arabic-wordnet arabic-verb-tables lane-ar lisan-ar; do
@@ -49,7 +54,14 @@ parent=
 if git fetch -q origin gh-pages 2>/dev/null; then parent=$(git rev-parse FETCH_HEAD); fi
 # A build that waited long must not replace the site of a newer commit.
 published=
-[ -z "$parent" ] || published=$(git log -1 --format=%s "$parent" | sed -n 's/^Web app from //p')
+if [ -n "$parent" ]; then
+  # Reading-only commits may have followed the last app build.
+  published=$(git show "$parent:version.json" 2>/dev/null |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"])' 2>/dev/null || true)
+  case "$published" in
+    ''|*[!0-9a-f]*) published=$(git log -1 --format=%s "$parent" | sed -n 's/^Web app from //p') ;;
+  esac
+fi
 if [ -n "$published" ]; then
   if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
     git fetch -q --unshallow --filter=tree:0 origin main || true
@@ -78,3 +90,10 @@ GIT_INDEX_FILE=$index git --work-tree="$site" add --all --force .
 tree=$(GIT_INDEX_FILE=$index git write-tree)
 commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Web app from $(git rev-parse --short HEAD)")
 git push origin "$commit:refs/heads/gh-pages"
+
+# Only the job that actually pushed this commit can upload its build.
+# Write the marker after committing so it can name the exact artifact.
+printf '%s\n' "$commit" > "$site/pages-revision.txt"
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'published=true\nprevious=%s\n' "$parent" >> "$GITHUB_OUTPUT"
+fi

@@ -29,7 +29,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Lexicon'),
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).last,
       );
       await tester.tap(find.text('Lexicon'));
       await tester.pumpAndSettle();

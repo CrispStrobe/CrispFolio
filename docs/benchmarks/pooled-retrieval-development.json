@@ -1,0 +1,5877 @@
+{
+ "audits": {
+  "identity/development": {
+   "manifestSha256": "e466990b4e205b5a35d3bc0ff593362c8d0ece60aa80f2315afdc226e939249b",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 576,
+   "unitsSha256": "4b6fab7fdf38a32cf0b307ef7e84078430de3d8c2673c380320c2e9ea40867d1",
+   "vectorSha256": "e571fe011301aaecf3312d0b88d55c951aa91f989387d90103342bd06ff3d254"
+  },
+  "identity/qualification": {
+   "manifestSha256": "061669ecb90e2a59cb7c34c20531cf5b54a1d7ec6ac1bfc9cb8e41f6b30c12f9",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 576,
+   "unitsSha256": "1ddb5675b13b8f4eb2053d60068397818b4076cefe3c9d1de92b672dad9c7221",
+   "vectorSha256": "2cbe191f9d435894736cd3044793c2181a15aab433f3c82f0a9440bae45246a8"
+  },
+  "span/avic-generation": {
+   "manifestSha256": "974710f42694c0b7c5c6d07c9ee2ae51a14dc30a9d91f21bf02fab86cfef6a66",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 546,
+   "unitsSha256": "926e0ed8a69a99768e90dfe4dfe6fcc3f94dbb34898f8c5c0929a4a44823ff20",
+   "vectorSha256": "89a6684f9ab55e952a8cc695176eee0b3483187a47f5c13a5da901efc2e9ec8a"
+  },
+  "span/causis-replay": {
+   "manifestSha256": "5f8c8a8e96ca6866bc5811ee95f6dd26ec035736e9e15bc7abd5ab927cdc6b3a",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 436,
+   "unitsSha256": "3bd727a9fb9bb812bb65f77cb69a779ba4e84824064b607207d724680b0380ce",
+   "vectorSha256": "77fad3e7f8662a5f2e28bf396860580c2310aae742864fce1e2c029f843cc9d3"
+  },
+  "span/chapter-confirmation": {
+   "manifestSha256": "d343bb1968114dcb5dfac4aeb3b22bea22a011253eefb91901eb7c37185e5e88",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 411,
+   "unitsSha256": "764828c7d7d99362d3f43ee072d5e16f5bb4106f7d4fe09a0f6b8566e2c19b43",
+   "vectorSha256": "ea0036f7e57dbd58fb0a12d72e72a663bf83e148f46cd62f60bd3f186ca1d9cb"
+  },
+  "span/meteorology-confirmation": {
+   "manifestSha256": "e8ecf5704df5ec0a501262df9406de8d9c808a6d8d655b1c08640a646236df5c",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 457,
+   "unitsSha256": "f210258807d16f39c0987934b10e6b8ae3d6057229355478c3eb1f1574aed051",
+   "vectorSha256": "07fd2e409db0b322709b5ad1d73e888265c53a0c149c7591b64fd81c39d2347b"
+  }
+ },
+ "fields": [
+  "cases",
+  "gold",
+  "baselineCorrect",
+  "baselineWrong",
+  "correct",
+  "wrong",
+  "gainedCorrect",
+  "lostCorrect",
+  "newWrong",
+  "absentAccepted"
+ ],
+ "mode": "development",
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "profiles": {
+  "full": {
+   "baseline": {
+    "absentAccepted": 18,
+    "baselineCorrect": 42,
+    "baselineWrong": 63,
+    "cases": 18,
+    "correct": 42,
+    "gainedCorrect": 0,
+    "gold": 56,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 63
+   },
+   "cases": {
+    "previous-development/full/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 4,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 4
+    },
+    "previous-development/full/omit-source-0": {
+     "absentAccepted": 2,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/full/omit-source-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 4
+    },
+    "previous-development/full/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 2
+    },
+    "previous-development/full/omit-source-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/full/omit-target-0": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 2
+    },
+    "previous-development/full/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/full/omit-target-2": {
+     "absentAccepted": 2,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 4
+    },
+    "previous-development/full/omit-target-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "wrong": 3
+    },
+    "previous-qualification/full/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 2,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 5
+    },
+    "previous-qualification/full/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 3
+    },
+    "previous-qualification/full/omit-source-1": {
+     "absentAccepted": 2,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 4
+    },
+    "previous-qualification/full/omit-source-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 4
+    },
+    "previous-qualification/full/omit-source-3": {
+     "absentAccepted": 2,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 4
+    },
+    "previous-qualification/full/omit-target-0": {
+     "absentAccepted": 2,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 5
+    },
+    "previous-qualification/full/omit-target-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 3
+    },
+    "previous-qualification/full/omit-target-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 4
+    },
+    "previous-qualification/full/omit-target-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "wrong": 3
+    }
+   },
+   "developmentQualified": true,
+   "grid": "H4sIAAAAAAAC/+3cbY6bSBRG4Q3xgyo+DGuJsv9tDFB0RtODUZcJBsOjSKhlcvpNLlVFGd/jX79CVzRtUceircYfhmOoi3L4E7rfxX/Pjq8PJ+N4+vs5JPJQsklkLOL3s3VXTL+2G05WWZnDMYwnp/NBqNC9QlfHffga95lklWZM9cpckynzB5lfQ7oI/fch3wxx45AfzhXx2mjVz+gD+nnoyrLdzMt2yJ44G1b8O6UOFyfMFwe6Ad2wrG0YEldKnW+RIWanblhgNlzX66Wu7EJCQhsk8nTk89nSxDRb6vzJ0s5PO8qFjXfdj8fHE3J8dZidfS44/DyCVVgCp2O5DKaX6/gXOWU9oqx1KmvMLuuGGbJb5h5k3c63sPJE/1HFLarHvCvp898dnhCtpjKFJwvRtEEdqKUFBXpmdP3W1M3Dv8t/d3jzu9ohV3O1PDGVJx/8nN1C1c1LWPfWhXOn1PWrWaWr2S4VtxuP7ZOrOZa1TfPzzivf+6v77rmCw+FwOBwOh8PhcDgc7rVnT3rekUwErfJCmQgyZTIRNPYzEZgITAQmAhOBicBEQCK1zDMRmAia5RWXicBEgDIRmAhMBCYCE4GJgMPhcDgcDofD4XA4HI6JgGQiaJUXykSQKZOJwESAcgKYCEwEJgITgYmARDIRmAhMBM3yTAQmAhMBykRgIjARmAhMBCYCDofD4XA4HA6Hw+FwuD2ePa004vapEffxpBEXiTyOXPmIa26Bye+AqedPB/I/HJAp82eZz0d8UxbTc/V2OFm/aZbJlPmzzJV+0D9zJeR2kp6QXG2ZLf+0zJbQy6B9Qh/5ZJfITqZxtCt6l9XXin+70Ru/rk1EIk9F7vL+MM6Tpc6fZ/OXM4TFZ3nleOxW+oa61Pd27q8/UdidOgnN6a1DT20PWS/vtJHasIRBT4weMyTmbxUJ1YW3CyccChep7LXW3WZCqydXZfoShKqIS9eznlKfhIYxtF42SW61/h1Q39Vxn2yGfGvhUzjdLp/Nue64K45P6yAOh8PhcDgcjn2AZB/okJfJPpApk32gFxXKPmAfsA/YB4Yg+wCJ1CTPPmAfmNPsA/YB+wDKPmAfsA/YB+wD9oGuWxz7AGd8WgdxOBwOh8PhcOwDJPtAh7xM9oFMmewDvahQJgD7gH2AtOKzD5BI9gH7gH1gTrMP2AfsAyj7gH3APmAfsA/YB7pucewDHM46iMPhcDgcDofzeRUS+ZM+2i710Xb53kJMn5Glf5NQoXuFPh/3TZnGffvGuSZT5ub+gtUOnmuh1dzHHR7QK6EHdQncKNVAPPMY3rCY3ijVQPw76Mr+JaRdSJO/8/ks8uV9GvITyZXJ0qbJEsulx3v9eHw8IcdXh+16nwtOHXCPFxp73v4gUln3KWtMZa3fueK9nvnyINjQ+f5IZJ//FOeIe8JumeeqbTV/v0foskXUM6LVVKWw0q08nIyLO1zoidH1G9Ps84d8of/u97RDruZqeWIqTz74OXuFa625dfdvw+P/r+ZYnbaIi42Q9fQ3lsFm+hSp6m++8L29uLo7cDgcDofD4XA4HA6HYyEgkSwEoUJ1ystkIbAQoCwEFoKByEJgIbAQWAi681kIWguVlYXAQmAhsBA09bMQ3NNYCCwEFgILgYWAw+FwOBwOh8PhcDgcCwGJZCEIFcpCkMlCYCFAWQgsBKOJhcBCgLIQdOcjtRayEFgILAQWAguBhcBCYCGwEFgILAQWAgsBh8PhcDgcDofD4XC4q3O//wHm0fI5q7QBAA==",
+   "gridEncoding": "gzip+base64-json",
+   "gridRows": 3888,
+   "gridSha256": "ca5ff295c910448ac20240056655b73fabebf4c495330ff75b9a45ae29663151",
+   "qualificationGate": true,
+   "safePolicies": 1482,
+   "selected": {
+    "combine": "rescue",
+    "extent": "balanced",
+    "kind": "vote",
+    "margin": 0.0,
+    "minimumGroups": 2,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": -0.025,
+    "workMargin": 0.0
+   },
+   "summary": {
+    "absentAccepted": 18,
+    "baselineCorrect": 42,
+    "baselineWrong": 63,
+    "cases": 18,
+    "correct": 56,
+    "gainedCorrect": 14,
+    "gold": 56,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 63
+   }
+  },
+  "partial": {
+   "baseline": {
+    "absentAccepted": 16,
+    "baselineCorrect": 56,
+    "baselineWrong": 56,
+    "cases": 36,
+    "correct": 56,
+    "gainedCorrect": 0,
+    "gold": 112,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 56
+   },
+   "cases": {
+    "previous-development/source-first-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/source-first-half/omit-source-0": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/source-first-half/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/source-first-half/omit-source-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 2
+    },
+    "previous-development/source-first-half/omit-source-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/source-first-half/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 2
+    },
+    "previous-development/source-first-half/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 3
+    },
+    "previous-development/source-first-half/omit-target-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-qual"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 2
+    },
+    "previous-development/source-first-half/omit-target-3": {
+     "absentAccepted": 2,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "wrong": 2
+    },
+    "previous-development/target-last-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-source-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/target-last-half/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-log",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 1
+    },
+    "previous-development/target-last-half/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-qual"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/target-last-half/omit-target-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-an",
+       "alcorpus-avic-an"
+      ],
+      [
+       "alcorpus-avic-met",
+       "alcorpus-avic-met"
+      ],
+      [
+       "alcorpus-avic-qual",
+       "alcorpus-avic-log"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/source-first-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 2,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/source-first-half/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/source-first-half/omit-source-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/source-first-half/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/source-first-half/omit-source-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/source-first-half/omit-target-0": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/source-first-half/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/source-first-half/omit-target-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/source-first-half/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/target-last-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/target-last-half/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/target-last-half/omit-source-1": {
+     "absentAccepted": 2,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 2,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/target-last-half/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 1
+    },
+    "previous-qualification/target-last-half/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/target-last-half/omit-target-0": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/target-last-half/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/target-last-half/omit-target-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-albu-abbr"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim2"
+      ],
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 2
+    },
+    "previous-qualification/target-last-half/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim2",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anim3"
+      ],
+      [
+       "alcorpus-aris-anpost",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "wrong": 2
+    }
+   },
+   "developmentQualified": true,
+   "grid": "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",
+   "gridEncoding": "gzip+base64-json",
+   "gridRows": 7776,
+   "gridSha256": "3b0b7e4892646e877dd14131cf7d94e0853d2db97cf23b3921bd9523cb095509",
+   "qualificationGate": true,
+   "safePolicies": 1872,
+   "selected": {
+    "combine": "rescue",
+    "extent": "shorter",
+    "kind": "affinity",
+    "margin": 0.01,
+    "minimumGroups": 2,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "coarse",
+    "scaleFloor": -0.025,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 16,
+    "baselineCorrect": 56,
+    "baselineWrong": 56,
+    "cases": 36,
+    "correct": 95,
+    "gainedCorrect": 39,
+    "gold": 112,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 56
+   }
+  },
+  "short": {
+   "baseline": {
+    "absentAccepted": 2,
+    "baselineCorrect": 0,
+    "baselineWrong": 7,
+    "cases": 36,
+    "correct": 0,
+    "gainedCorrect": 0,
+    "gold": 112,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 7
+   },
+   "cases": {
+    "previous-development/short-source/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-source/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-qual"
+     ],
+     "wrong": 0
+    },
+    "previous-development/short-target/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log",
+      "alcorpus-avic-qual"
+     ],
+     "target": [
+      "alcorpus-avic-an",
+      "alcorpus-avic-met",
+      "alcorpus-avic-log"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-source/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-aris-anim3",
+       "alcorpus-aris-anim3"
+      ]
+     ],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-albu-abbr"
+     ],
+     "wrong": 0
+    },
+    "previous-qualification/short-target/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-albu-abbr",
+       "alcorpus-aris-anpost"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost",
+      "alcorpus-albu-abbr"
+     ],
+     "target": [
+      "alcorpus-aris-anim2",
+      "alcorpus-aris-anim3",
+      "alcorpus-aris-anpost"
+     ],
+     "wrong": 0
+    }
+   },
+   "developmentQualified": true,
+   "grid": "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",
+   "gridEncoding": "gzip+base64-json",
+   "gridRows": 7776,
+   "gridSha256": "da9c0b342e7b2150f7629797aae01522a4c5f9ed1123414f0edb1d2587844e6f",
+   "qualificationGate": true,
+   "safePolicies": 1914,
+   "selected": {
+    "combine": "replace",
+    "extent": "balanced",
+    "kind": "affinity",
+    "margin": 0.0,
+    "minimumGroups": 1,
+    "nullScore": 0.05,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": 0.0,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 0,
+    "baselineCorrect": 0,
+    "baselineWrong": 7,
+    "cases": 36,
+    "correct": 7,
+    "gainedCorrect": 7,
+    "gold": 112,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 0
+   }
+  },
+  "span": {
+   "baseline": {
+    "absentAccepted": 9,
+    "baselineCorrect": 76,
+    "baselineWrong": 9,
+    "cases": 16,
+    "correct": 76,
+    "gainedCorrect": 0,
+    "gold": 85,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 9
+   },
+   "cases": {
+    "avic-generation/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 6,
+     "baselinePairs": [
+      [
+       "10",
+       "10"
+      ],
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "13",
+       "13"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 6,
+     "gainedCorrect": 0,
+     "gold": 6,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "10",
+       "10"
+      ],
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "13",
+       "13"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "source": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ],
+     "target": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ],
+     "wrong": 0
+    },
+    "avic-generation/disjoint": {
+     "absentAccepted": 1,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "11",
+       "13"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "13"
+      ]
+     ],
+     "source": [
+      "10",
+      "11",
+      "12"
+     ],
+     "target": [
+      "13",
+      "14",
+      "15"
+     ],
+     "wrong": 1
+    },
+    "avic-generation/source-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 4,
+     "baselinePairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "source": [
+      "11",
+      "12",
+      "14",
+      "15"
+     ],
+     "target": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ],
+     "wrong": 0
+    },
+    "avic-generation/target-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 4,
+     "baselinePairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "12",
+       "12"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "15",
+       "15"
+      ]
+     ],
+     "source": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ],
+     "target": [
+      "11",
+      "12",
+      "14",
+      "15"
+     ],
+     "wrong": 0
+    },
+    "causis-replay/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 10,
+     "baselinePairs": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "17",
+       "17"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "25",
+       "25"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ],
+      [
+       "9",
+       "9"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 10,
+     "gainedCorrect": 0,
+     "gold": 12,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "17",
+       "17"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "25",
+       "25"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ],
+      [
+       "9",
+       "9"
+      ]
+     ],
+     "source": [
+      "1",
+      "3",
+      "6",
+      "9",
+      "11",
+      "14",
+      "17",
+      "20",
+      "22",
+      "25",
+      "28",
+      "31"
+     ],
+     "target": [
+      "1",
+      "3",
+      "6",
+      "9",
+      "11",
+      "14",
+      "17",
+      "20",
+      "22",
+      "25",
+      "28",
+      "31"
+     ],
+     "wrong": 0
+    },
+    "causis-replay/disjoint": {
+     "absentAccepted": 3,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "11",
+       "17"
+      ],
+      [
+       "6",
+       "28"
+      ],
+      [
+       "9",
+       "20"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "17"
+      ],
+      [
+       "6",
+       "28"
+      ],
+      [
+       "9",
+       "20"
+      ]
+     ],
+     "source": [
+      "1",
+      "3",
+      "6",
+      "9",
+      "11",
+      "14"
+     ],
+     "target": [
+      "17",
+      "20",
+      "22",
+      "25",
+      "28",
+      "31"
+     ],
+     "wrong": 3
+    },
+    "causis-replay/source-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 6,
+     "baselinePairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 6,
+     "gainedCorrect": 0,
+     "gold": 8,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ]
+     ],
+     "source": [
+      "3",
+      "6",
+      "11",
+      "14",
+      "20",
+      "22",
+      "28",
+      "31"
+     ],
+     "target": [
+      "1",
+      "3",
+      "6",
+      "9",
+      "11",
+      "14",
+      "17",
+      "20",
+      "22",
+      "25",
+      "28",
+      "31"
+     ],
+     "wrong": 0
+    },
+    "causis-replay/target-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 7,
+     "baselinePairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "20",
+       "20"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 7,
+     "gainedCorrect": 0,
+     "gold": 8,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "11",
+       "11"
+      ],
+      [
+       "14",
+       "14"
+      ],
+      [
+       "20",
+       "20"
+      ],
+      [
+       "22",
+       "22"
+      ],
+      [
+       "28",
+       "28"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "31",
+       "31"
+      ]
+     ],
+     "source": [
+      "1",
+      "3",
+      "6",
+      "9",
+      "11",
+      "14",
+      "17",
+      "20",
+      "22",
+      "25",
+      "28",
+      "31"
+     ],
+     "target": [
+      "3",
+      "6",
+      "11",
+      "14",
+      "20",
+      "22",
+      "28",
+      "31"
+     ],
+     "wrong": 0
+    },
+    "chapter-confirmation/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 5,
+     "baselinePairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 5,
+     "gainedCorrect": 0,
+     "gold": 7,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "source": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "target": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "wrong": 0
+    },
+    "chapter-confirmation/disjoint": {
+     "absentAccepted": 2,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "1",
+       "5"
+      ],
+      [
+       "2",
+       "6"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1",
+       "5"
+      ],
+      [
+       "2",
+       "6"
+      ]
+     ],
+     "source": [
+      "1",
+      "2",
+      "3"
+     ],
+     "target": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "wrong": 2
+    },
+    "chapter-confirmation/source-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 4,
+     "baselinePairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 4,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "source": [
+      "2",
+      "3",
+      "5",
+      "6"
+     ],
+     "target": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "wrong": 0
+    },
+    "chapter-confirmation/target-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ],
+     "source": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "target": [
+      "2",
+      "3",
+      "5",
+      "6"
+     ],
+     "wrong": 0
+    },
+    "meteorology-confirmation/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 11,
+     "baselinePairs": [
+      [
+       "1:1",
+       "1:1"
+      ],
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:4",
+       "1:4"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:7",
+       "1:7"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 11,
+     "gainedCorrect": 0,
+     "gold": 12,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1:1",
+       "1:1"
+      ],
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:4",
+       "1:4"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:7",
+       "1:7"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "source": [
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:4",
+      "1:5",
+      "1:6",
+      "1:7",
+      "1:8",
+      "1:9",
+      "2:1",
+      "2:2",
+      "2:3"
+     ],
+     "target": [
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:4",
+      "1:5",
+      "1:6",
+      "1:7",
+      "1:8",
+      "1:9",
+      "2:1",
+      "2:2",
+      "2:3"
+     ],
+     "wrong": 0
+    },
+    "meteorology-confirmation/disjoint": {
+     "absentAccepted": 3,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "1:1",
+       "1:8"
+      ],
+      [
+       "1:3",
+       "1:7"
+      ],
+      [
+       "1:4",
+       "2:1"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1:1",
+       "1:8"
+      ],
+      [
+       "1:3",
+       "1:7"
+      ],
+      [
+       "1:4",
+       "2:1"
+      ]
+     ],
+     "source": [
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:4",
+      "1:5",
+      "1:6"
+     ],
+     "target": [
+      "1:7",
+      "1:8",
+      "1:9",
+      "2:1",
+      "2:2",
+      "2:3"
+     ],
+     "wrong": 3
+    },
+    "meteorology-confirmation/source-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 8,
+     "baselinePairs": [
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 8,
+     "gainedCorrect": 0,
+     "gold": 8,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "source": [
+      "1:2",
+      "1:3",
+      "1:5",
+      "1:6",
+      "1:8",
+      "1:9",
+      "2:2",
+      "2:3"
+     ],
+     "target": [
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:4",
+      "1:5",
+      "1:6",
+      "1:7",
+      "1:8",
+      "1:9",
+      "2:1",
+      "2:2",
+      "2:3"
+     ],
+     "wrong": 0
+    },
+    "meteorology-confirmation/target-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 8,
+     "baselinePairs": [
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 8,
+     "gainedCorrect": 0,
+     "gold": 8,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "1:2",
+       "1:2"
+      ],
+      [
+       "1:3",
+       "1:3"
+      ],
+      [
+       "1:5",
+       "1:5"
+      ],
+      [
+       "1:6",
+       "1:6"
+      ],
+      [
+       "1:8",
+       "1:8"
+      ],
+      [
+       "1:9",
+       "1:9"
+      ],
+      [
+       "2:2",
+       "2:2"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ]
+     ],
+     "source": [
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:4",
+      "1:5",
+      "1:6",
+      "1:7",
+      "1:8",
+      "1:9",
+      "2:1",
+      "2:2",
+      "2:3"
+     ],
+     "target": [
+      "1:2",
+      "1:3",
+      "1:5",
+      "1:6",
+      "1:8",
+      "1:9",
+      "2:2",
+      "2:3"
+     ],
+     "wrong": 0
+    }
+   },
+   "developmentQualified": false,
+   "grid": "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",
+   "gridEncoding": "gzip+base64-json",
+   "gridRows": 7776,
+   "gridSha256": "0fb4055392cb427c5531e33d2ebc4794d951cde973bb55efa6ed941d5dd8b91e",
+   "qualificationGate": false,
+   "safePolicies": 990,
+   "selected": {
+    "combine": "rescue",
+    "extent": "balanced",
+    "kind": "affinity",
+    "margin": 0.0,
+    "minimumGroups": 1,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": -0.025,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 9,
+    "baselineCorrect": 76,
+    "baselineWrong": 9,
+    "cases": 16,
+    "correct": 76,
+    "gainedCorrect": 0,
+    "gold": 85,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 9
+   }
+  }
+ },
+ "readerPromotion": false,
+ "rule": "Select independently for full, partial, short and span profiles, only on previously examined identity and chapter-reference panels. Recompute pooled window CSLS and per-work maxima after every omitted source/target work. Select a candidate replacement or add-only rescue only if EVERY case adds zero wrong edges and loses zero prior correct edges, then maximize gained correct edges, then minimize wrong edges, then stable grid order. The explicit null competes with every potential identity. Freeze before fresh translator-isolated witnesses and editorially cross-referenced spans; require no added false links, no lost prior correct, and positive recall gain in each promoted profile. No reader promotion even on qualification."
+}

@@ -73,6 +73,12 @@ python3 tool/score_nlp_review.py ar.review.json ar.adjudicated.json /path/to/cri
 
 All six panels passed an offline Chromium workflow test with temporary placeholder tags. The five native scoring runs also used placeholder tags to check the file format and offsets. These checks yield no linguistic accuracy estimate. No placeholder sheet belongs in a training or evaluation set.
 
+## Arabic written tokens and clitics
+
+For a written-token POS sheet, keep the original spelling and pick one POS for each supplied written word. In a separate UD-style component pass, record literal clitic boundaries on the same text. Keep the definite article attached to its nominal and record conjunction, preposition and pronominal clitics according to the Arabic UD convention. The source bytes must still concatenate to the written form. Record elided or normalized spellings separately so an evaluator can mask their nonliteral boundaries. [Arabic UD tokenization](https://universaldependencies.org/ar/index.html)
+
+QCRI WikiNews and NoorGhateh use a finer morphology convention that separates the article. CrispEmbed reports their published annotation and an article-attached projection on the same predictions. On screened WikiNews, the article-attached reference has 3,209 split words, compared with 6,809 in the published reference. Keep the source convention with every sheet and benchmark score. [CrispEmbed clitic comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-literal-selection/README.md)
+
 ## Persian cross-checks outside the six panels
 
 The [Persian Digital Library manifest](../tool/persian_works.json) adds 110 works from the Roshan Institute at the University of Maryland. The [edition notes](SOURCES.md) describe their Ganjoor origin, the parallel files and missing edition information. The snapshot at [1d9ec24](https://github.com/PersDigUMD/PDL/tree/1d9ec2450d62874f60dc5fd9e6c55c7048c5a36c) is CC BY-SA 4.0. Reserve this source for evaluation. Exclude it from training, distillation, vocabulary construction, threshold tuning and checkpoint selection.

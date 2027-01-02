@@ -1,0 +1,67 @@
+name: STUDY-12 CQP historical query parity
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study12_cqp*'
+      - 'tool/test_study12_cqp.py'
+      - 'tool/study19_cqp_windows.*'
+      - 'tool/test_study19_cqp_windows.py'
+      - 'packages/folio_core/lib/src/statistics.dart'
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/lib/src/textometry.dart'
+      - 'docs/research/study12-ud.json'
+      - 'packages/folio_core/lib/src/cqp_engine.dart'
+      - 'packages/folio_core/lib/src/query.dart'
+      - 'packages/folio_core/lib/src/conllu.dart'
+      - '.github/workflows/study12-cqp.yml'
+permissions:
+  contents: read
+jobs:
+  cqp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Install system headers
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev libpcre2-dev pkg-config
+      - name: Install pinned CWB / CQP bindings
+        run: |
+          Rscript -e 'install.packages("pak")'
+          Rscript -e 'pak::pkg_install(c("github::PolMine/RcppCWB@482694a85bd7fc882880bf36c6218b6f0257e651", "jsonlite"), ask = FALSE)'
+      - name: Resolve Dart packages
+        run: dart pub get
+      - name: Freeze licensed gold corpora
+        run: python3 tool/study12_cqp.py prepare study12-cqp-output --full
+      - name: Run CrispFolio corpus queries
+        run: dart run tool/study12_cqp_observations.dart study12-cqp-output
+      - name: Run CWB CQP corpus queries
+        run: Rscript tool/study12_cqp_reference.R study12-cqp-output
+      - name: Compare exact result multisets
+        run: python3 tool/study12_cqp.py compare study12-cqp-output
+      - name: Independent CQP concordance-window and lexical-selection ablation
+        run: |
+          PYTHONPATH=tool python3 -m unittest discover -s tool -p 'test_study19_cqp_windows.py'
+          dart run tool/study19_cqp_windows.dart study12-cqp-output
+          python3 tool/study19_cqp_windows.py study12-cqp-output
+      - name: Archive reference results and comparison
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study12-cqp-reference
+          path: |
+            study12-cqp-output/receipt.json
+            study12-cqp-output/folio.json
+            study12-cqp-output/cqp.json
+            study12-cqp-output/study19-window-receipt.json
+          if-no-files-found: warn

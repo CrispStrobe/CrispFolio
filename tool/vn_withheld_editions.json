@@ -1,27 +1,26 @@
 {
   "schema": 1,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "policy": "Per-language exclusions. Incomplete and unreviewed are not a finding of copyright restriction. No blocked access bypass; no new use of uncertain rights. Alternative leads are not acquisition permits.",
   "inventory_rows": 694,
   "inventory_states": {
-    "access-denied": 7,
-    "candidate": 197,
+    "access-denied": 8,
     "existing-original": 309,
     "existing-paired": 40,
-    "export-error": 15,
-    "hold": 34,
+    "export-error": 16,
+    "hold": 59,
     "incomplete": 24,
-    "published-verified": 54,
-    "reviewed-for-publication": 9,
-    "rights-review": 5
+    "published-verified": 160,
+    "rights-review": 5,
+    "scripture-compared": 73
   },
-  "uninspected_candidates": 197,
+  "uninspected_candidates": 0,
   "counts": {
-    "access-blocked": 7,
-    "export-invalid": 15,
+    "access-blocked": 8,
+    "export-invalid": 16,
     "incomplete": 24,
     "legacy-reader-hold": 2,
-    "rights-hold": 34,
+    "rights-hold": 59,
     "rights-review": 5
   },
   "records": [
@@ -54,6 +53,20 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "cajetan-in-isagogen-porphyrii",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Commentaria in Isagogen Porphyrii",
+      "work_url": "https://veteranovis.org/works/cajetan-in-isagogen-porphyrii",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "English export returned HTTP 403. No retry or alternate VN endpoint.",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "lennerz-de-deo-uno",
       "language": "la",
       "author": "Heinrich Lennerz",
@@ -64,8 +77,16 @@
       "reason": "HTTP 403; do not retry",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Third edition, Latin. Library record only, no verified distribution rights",
+          "url": "https://pkk.piarista.hu/eredmenyek?rnums=192428",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "michael-in-ethica-v",
@@ -137,8 +158,16 @@
       "reason": "HTTP 403 on public export; not retried",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Freddoso, On Divine Foreknowledge. Partial translation. Permission needed",
+          "url": "https://books.google.com/books?id=2tvYv6Z_QWIC",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "suarez-disputationes-metaphysicae",
@@ -151,8 +180,16 @@
       "reason": "HTTP 403; do not retry",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "CUA Press translation of disputation I only. Permission needed",
+          "url": "https://www.cuapress.org/9780813234038/metaphysical-disputation-i/",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
@@ -311,8 +348,16 @@
         "sha256": "be5c5f3603db19116d02df5e3cdb63f5384c3476b5359002494341a61d0b4e0a",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "D. M. Moffat, Yale Studies in English 36 (1908). Collate against print and exclude modern website additions",
+          "url": "https://dick.wursten.be/deplanctu.htm",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "expositio-super-orationem-dominicam",
@@ -375,6 +420,26 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "felder-apologeticae-i",
+      "language": "en",
+      "author": "Hilarin Felder",
+      "title": "Apologeticae sive Theologiae Fundamentalis, Tomus I: Demonstratio Christiana",
+      "work_url": "https://veteranovis.org/works/felder-apologeticae-i",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "Unresolved English source reference for section-5001. Obtain a corrected export.",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/hilarin-felder/works/felder-apologeticae-i/vetera-novis/la-tei.xml",
+        "sha256": "0435acb3757010124a52579d889533ac03530a33849b4ef741d44986e9c6c0ee",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "on-the-divine-institution-of-the-papacy",
       "language": "en",
       "author": "Tommaso de Vio Cajetan",
@@ -431,8 +496,16 @@
         "sha256": "c415287cae33aa0ca7ecef82572df0288021c4a11ba659e5d1ac0bbc1dd6a3a9",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "en",
+          "coverage": "Two 2026 AI-assisted translations by Dick Wursten. Confirm permission before copying either version",
+          "url": "https://dick.wursten.be/alain_de_lille_deincarnatione.htm",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "rhythmus-de-miseria-mundi",
@@ -490,8 +563,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Pesch, Compendium. Verify volume II before acquisition",
+          "url": "https://openlibrary.org/books/OL24624558M/Compendium_theologiae_dogmaticae",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-controversiis-tertia-controversia-generalis-de-summo-pontifice",
@@ -503,8 +584,19 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "licensed-scan",
+          "language": "la",
+          "coverage": "Robert Bellarmine, Ingolstadt, Sartorius 1599, first volume, third controversy, five books. Erzbischöfliche Akademische Bibliothek Paderborn, urn:nbn:de:hbz:466:1-53860. PDF and IIIF available. Scan only, defer until transcription",
+          "url": "https://digital.ub.uni-paderborn.de/eab/content/titleinfo/3445135",
+          "checked": "2026-12-29",
+          "licence": "CC-BY-4.0",
+          "tier": "A",
+          "terms": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-fide-catholica",
@@ -617,8 +709,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "de",
+          "coverage": "J. B. Heinrich, Mainz 1900, Franz Kirchheim. Verify scan and transcription against print",
+          "url": "https://openlibrary.org/books/OL7219191M/Lehrbuch_der_katholischen_Dogmatik",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "hurtado-universa-philosophia",
@@ -643,8 +743,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Hurtado, Universa philosophia. Check print and scan terms",
+          "url": "https://books.google.com/books?id=XvXZPm6vWekC",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "matthew-of-aquasparta-quaestiones-de-christo",
@@ -849,8 +957,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Alamanni, Summa philosophiae. Verify volume and scan terms",
+          "url": "https://books.google.com/books?id=R5RPAAAAcAAJ",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "summa-theologiae-scotisticae",
@@ -874,7 +990,7 @@
       "catalogue_state": "existing-original",
       "category": "legacy-reader-hold",
       "reason": "Dodds 1933/1963 source credit specifies propositions 1–65, whereas the previously mirrored TEI has 211. Rights for 66–211 are not evidenced; withhold the entire original reader offer pending a separately verified scope-limited witness.",
-      "next_action": "Obtain explicit scope rights or independently clear a 1–65-only witness. Review historical HF catalogue/raw exposure separately; preserve immutable audit history.",
+      "next_action": "Obtain explicit scope rights or independently clear a 1–65-only witness. Active quarantine verified. Preserve immutable audit history.",
       "hf_revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
       "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
       "alternatives": [
@@ -902,7 +1018,7 @@
       "catalogue_state": "existing-paired",
       "category": "legacy-reader-hold",
       "reason": "Taylor 1804 historical translation contains modern VN bracketed supplements with no separately evidenced grant. Existing reader exclusion retained.",
-      "next_action": "Use a separately cleared historical Taylor witness; retain the immutable receipt and review historical HF catalogue/raw exposure separately.",
+      "next_action": "Use the separate historical Taylor witness. Active quarantine verified. Preserve the immutable receipt.",
       "sha256": "855e9b765b8652b04c691fba27f836db7c300a01bd5aae692cec25773510d583",
       "existing_vn_original": {
         "language": "grc",
@@ -923,6 +1039,59 @@
           "path": "authors/proclus/proclus-in-platonis-cratylum/commentary-editions/en-tei.xml",
           "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
           "reader_id": "neoplatonic.cratylus-taylor"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "aristotelis-physica",
+      "language": "en",
+      "author": "Aristotle",
+      "title": "Physica",
+      "work_url": "https://veteranovis.org/works/aristotelis-physica",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Separate 1930 Hardie/Gaye translation and VN provisional CC BY appendix (section-93476) require individual scope labels and rights treatment. Do not apply a blanket historical-translation label.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-hardie-gaye-physics-en-1930",
+          "title": "Physics (R. P. Hardie and R. K. Gaye)",
+          "url": "https://github.com/johnhboyer-sys/aristotle-reader/tree/6c251a5/sources/phys-hardie",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": "English translation by R. P. Hardie and R. K. Gaye, Physica, The Works of Aristotle translated into English, vol. 2 (Oxford: Clarendon Press, 1930), public domain."
+        },
+        {
+          "id": "src-vetera-novis-aristotle-physics-vii-second-version-en",
+          "title": "Aristotle, Physics VII 1-3, the second version (English translation)",
+          "url": "https://archive.org/details/aristotelisphysi00aris",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Carl Prantl (Leipzig: Teubner, 1879)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-4.0",
+        "file": "authors/aristotle/works/aristotelis-physica/vetera-novis/grc-tei.xml",
+        "sha256": "8a2a49ffd137ba8ce17b8093bcd7e2b4421abf6bc10b9f5f5046dd8b735b4fae",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Hardie and Gaye, Oxford 1930, books I–VIII. Does not replace the alternative VII appendix",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/aristotle/works/phys/aristotle-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "c0a2629507b43a46b531e5f49c1bcd2a0db66bc6832d396b71d3248237a39816",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "reader_id": "tlg0086.tlg031.reader-eng"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1009,6 +1178,138 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "cano-de-locis-theologicis",
+      "language": "en",
+      "author": "Melchor Cano",
+      "title": "De locis theologicis",
+      "work_url": "https://veteranovis.org/works/cano-de-locis-theologicis",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "The English contribution is CC0. Its parallel Latin uses the reading text of Juan Belda Plans (BAC 2006), checked against Salamanca W0031. The rights of the modern base and dependence of the translation need separate evidence.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-cano-dlt-en-schola-cc0-2026",
+          "title": "Vetera Novis English translation of Melchor Cano, De locis theologicis",
+          "url": "https://veteranovis.org/",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "English translation produced for Vetera Novis with AI assistance; released under CC0 1.0."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/melchor-cano/works/cano-de-locis-theologicis/vetera-novis/la-tei.xml",
+        "sha256": "2cd9793897ef8b7c2a207ea7228550f03ae26c38deddc382cbb2fe9f13f9edc1",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "city-of-god",
+      "language": "en",
+      "author": "Augustine of Hippo",
+      "title": "City of God",
+      "work_url": "https://veteranovis.org/works/city-of-god",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-npnf-augustine-city-of-god-dods-schaff-1887-eng",
+          "title": "The City of God, NPNF First Series, Volume 2",
+          "url": "https://ccel.org/ccel/schaff/npnf102/npnf102.iv.html",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "English translation of Augustine's City of God by Marcus Dods, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 2 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
+        }
+      ],
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Marcus Dods, George Wilson, J. J. Smith. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-city-of-god.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-city-of-god",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "410f756743ca97148b8b68f86446165e009703afb76e0d6d0f6e2e0ce9c51847"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "confessions",
+      "language": "en",
+      "author": "Augustine of Hippo",
+      "title": "Confessions",
+      "work_url": "https://veteranovis.org/works/confessions",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-npnf-augustine-confessions-pilkington-schaff-1887-eng",
+          "title": "The Confessions of St. Augustin, NPNF First Series, Volume 1",
+          "url": "https://ccel.org/ccel/schaff/npnf101/npnf101.vi.html",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "English translation of Augustine's Confessions by J. G. Pilkington, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 1 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
+        }
+      ],
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, J. G. Pilkington. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-confessions.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-confessions",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "5350ea0b0b3cd8bf367b4197502cc30d5d7f01be4053324009edc6094d38525a"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "correctorium-fratris-thomae",
+      "language": "en",
+      "author": "William de la Mare",
+      "title": "Correctorium fratris Thomae",
+      "work_url": "https://veteranovis.org/works/correctorium-fratris-thomae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Simpson redistribution permission does not establish an open grant for adaptation.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-simpson-correctorium-en",
+          "title": "William de la Mare, Corrective of Brother Thomas, trans. Peter L. P. Simpson",
+          "url": "https://www.aristotelophile.com/Books/Translations/DelaMare%20format.pdf",
+          "licence_code": "redistribution_permission",
+          "licence_url": "https://www.aristotelophile.com/Books/Translations/COPYRIGHT%20NOTICE1.pdf",
+          "basis": "open_license",
+          "credit": "English translation by Peter L. P. Simpson (aristotelophile.com), used by his permission; the Latin follows its paragraphs. Copyright remains with the translator."
+        }
+      ],
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
       "language": "en",
       "author": "John of St. Thomas",
@@ -1069,8 +1370,16 @@
         "sha256": "f89f590daf35cb6f80f5b1a1523b5675725f80daf40e15bea9b0ec73f39a2a12",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "The Material Logic of John of St. Thomas. Verify selected treatises and rights",
+          "url": "https://openlibrary.org/books/OL6157044M/The_material_logic_of_John_of_St._Thomas",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
@@ -1232,8 +1541,56 @@
         "sha256": "ac04d5d1d37c24405af3cce5478b23e86c0bdf24964874c2a73b8b93ad3060cb",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "en",
+          "coverage": "Fordham Medieval Sourcebook. Verify translator and downstream rights before copying",
+          "url": "https://sourcebooks.fordham.edu/basis/aquinas-eternity.asp",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "de-consideratione",
+      "language": "en",
+      "author": "Bernard of Clairvaux",
+      "title": "De Consideratione",
+      "work_url": "https://veteranovis.org/works/de-consideratione",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-lewis-de-consideratione-en-1908; life dates for George Lewis and the provenance of the English export still need verification.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-lewis-de-consideratione-en-1908",
+          "title": "George Lewis, M.A., Select Treatises of S. Bernard of Clairvaux: De Consideratione, translated with an historical introduction and analytical summaries (Oxford: at the Clarendon Press, 1908)",
+          "url": "https://archive.org/details/saintbernardonco0000geor",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/bernard-of-clairvaux/works/de-consideratione/vetera-novis/la-tei.xml",
+        "sha256": "d1c7d9a2aa42e08febaca2de5482972dc29bae2dd04e519972a09438cc895767",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "George Lewis 1908. Check the scan and transcription rights separately",
+          "url": "https://archive.org/details/bernarddeclirvau00bernuoft",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-ecclesiastica-potestate",
@@ -1264,8 +1621,16 @@
         "sha256": "72da77169b41b9f73ed4b566818ca5f1324c8bf014bd14b9463e7e7efed0192e",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Giles of Rome on Ecclesiastical Power. Translation rights required",
+          "url": "https://openlibrary.org/books/OL2547200M/Giles_of_Rome_on_ecclesiastical_power",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-ente-et-essentia",
@@ -1296,8 +1661,18 @@
         "sha256": "8aa4710d16273a20a7c3926f050f726dd3e027efaa5604fe9e3c58e6f8f7a0a1",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "open-edition-review",
+          "language": "en",
+          "coverage": "Forage, edited AI working translation from Parma 1864–65. Check six versus seven chapters and retain attribution and ShareAlike before importing",
+          "url": "https://forage.com/aquinas/being-and-essence/",
+          "checked": "2026-12-29",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-esse-et-essentia",
@@ -1365,6 +1740,50 @@
     },
     {
       "slug": "elementatio-theologica-proclus",
+      "language": "en",
+      "author": "Proclus",
+      "title": "Elementatio theologica",
+      "work_url": "https://veteranovis.org/works/elementatio-theologica-proclus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Quarantined Dodds base edition. Section scope unresolved.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-schola-ai-2026-proclus-elementatio-theologica-en",
+          "title": "Original AI-assisted English translation of Proclus, Elements of Theology, propositions 1-65, made from the Greek (2026)",
+          "url": "https://veteranovis.org",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "Original AI-assisted English translation by Vetera Novis (veteranovis.org); pending human editorial review."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-4.0",
+        "file": "authors/proclus/works/elementatio-theologica-proclus/vetera-novis/grc-tei.xml",
+        "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Thomas Taylor via Plato Scroll. Historical translation with uncollated transcription",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/proclus/elementatio-theologica-proclus/taylor-historical-plato-scroll/en-tei.xml",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "f53f3d6569cb088b6ed77721ae9d785dd220120cd64f6a3f61ea8b31f951c059",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "elementatio-theologica-proclus",
       "language": "la",
       "author": "Proclus",
       "title": "Elementatio theologica",
@@ -1401,6 +1820,115 @@
         }
       ],
       "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "felder-apologeticae-ii",
+      "language": "en",
+      "author": "Hilarin Felder",
+      "title": "Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica",
+      "work_url": "https://veteranovis.org/works/felder-apologeticae-ii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Both VN headers specify the 1920 Paderborn edition. The linked digitization apologeticaesive0012phil is catalogued as 1923. Confirm the specific edition and component identity before publication.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-felder-apologeticae-ii-en-v1",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        },
+        {
+          "id": "src-felder-apologeticae-ii-en-v2",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        },
+        {
+          "id": "src-felder-apologeticae-ii-en-v3",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        },
+        {
+          "id": "src-felder-apologeticae-ii-en-v4",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        },
+        {
+          "id": "src-felder-apologeticae-ii-en-v5",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        },
+        {
+          "id": "src-felder-apologeticae-ii-en-v6",
+          "title": "English translation of Hilarin Felder O.M.Cap., Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica (Paderborn 1920), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/apologeticaesive0012phil",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translation to English as an original contribution to Vetera Novis"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/hilarin-felder/works/felder-apologeticae-ii/vetera-novis/la-tei.xml",
+        "sha256": "f4fc44e326a851bb47adfa07facdb2de2be90d1640b7e048da0f2fa1c7ac2296",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "isagoge-philosophica",
+      "language": "en",
+      "author": "Pedro da Fonseca",
+      "title": "Isagoge Philosophica",
+      "work_url": "https://veteranovis.org/works/isagoge-philosophica",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "The English AI translation is CC0. VN states the underlying Latin provenance was not recorded. Its correction notice covers house spelling. Verify a historical base before new reuse.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-fonseca-isagoge-en-translation",
+          "title": "Pedro da Fonseca, S.J., Isagoge Philosophica - English Translation",
+          "url": "https://veteranovis.org/works/isagoge-philosophica",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Translated by AI assistant (Nemotron-3-Ultra) under human supervision, released to public domain"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/pedro-da-fonseca/works/isagoge-philosophica/vetera-novis/la-tei.xml",
+        "sha256": "168e68df6507968f5254e39175e2a1fcb11c21956dd836631b5fb35457d9e8e6",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
     },
     {
       "slug": "itinerarium-mentis-in-deum",
@@ -1498,6 +2026,210 @@
       "alternative_status": "leads-recorded"
     },
     {
+      "slug": "la-evolucion-homogenea-del-dogma-catolico",
+      "language": "en",
+      "author": "Francisco Marín-Sola",
+      "title": "La evolución homogénea del dogma católico",
+      "work_url": "https://veteranovis.org/works/la-evolucion-homogenea-del-dogma-catolico",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN contribution declared public domain without attribution or a matching release basis.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-schola-marin-sola-evolucion-en",
+          "title": "English translation of Marín-Sola, *La evolución homogénea del dogma católico* (Introducción and Capítulo I), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/la-evolucion-homogenea-del-dogma-catolico",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "es",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/francisco-marin-sola/works/la-evolucion-homogenea-del-dogma-catolico/vetera-novis/es-tei.xml",
+        "sha256": "63c54673ee3251b71abc2a033e1050ecfcf547be652aa80c471d93f818729f93",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "on-the-catechising-of-the-uninstructed",
+      "language": "en",
+      "author": "Augustine of Hippo",
+      "title": "On the Catechising of the Uninstructed",
+      "work_url": "https://veteranovis.org/works/on-the-catechising-of-the-uninstructed",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-npnf-augustine-catechising-salmond-schaff-1887-eng",
+          "title": "On the Catechising of the Uninstructed, NPNF First Series, Volume 3",
+          "url": "https://ccel.org/ccel/schaff/npnf103/npnf103.iv.iii.html",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "English translation of Augustine's On the Catechising of the Uninstructed by S. D. F. Salmond, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 3 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/augustine-of-hippo/works/on-the-catechising-of-the-uninstructed/vetera-novis/la-tei.xml",
+        "sha256": "dd358c3e6759ddf9ec5baa494d463e285d90ed3c698d8cff82178fa96e8def20",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Stewart Dingwall Fordyce Salmond. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-the-catechising-of-the-uninstructed.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-the-catechising-of-the-uninstructed",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "1e207ce5e8fe7f135c567d39d2457269df8da595281ac2282922d7f29ecb650d"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "on-the-trinity",
+      "language": "en",
+      "author": "Augustine of Hippo",
+      "title": "On the Trinity",
+      "work_url": "https://veteranovis.org/works/on-the-trinity",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-npnf-augustine-on-the-trinity-haddan-shedd-1887-eng",
+          "title": "On the Holy Trinity, NPNF First Series, Volume 3",
+          "url": "https://ccel.org/ccel/schaff/npnf103/npnf103.iv.i.html",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "English translation of Augustine's On the Trinity by Arthur West Haddan, revised and annotated by W. G. T. Shedd, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 3 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
+        }
+      ],
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Arthur West Haddan. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-the-holy-trinity.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-the-holy-trinity",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "dd238d348968525c7a5977d50239fad98627b32a5ba990ffff6f906dc9d5aaf9"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "peter-lombard-sententiae-books-i-ii",
+      "language": "en",
+      "author": "Peter Lombard",
+      "title": "Sentences, Books I–II",
+      "work_url": "https://veteranovis.org/works/peter-lombard-sententiae-books-i-ii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "The CC0 translation expressly uses the 1971 Grottaferrata edition. English TEI also contains critical readings. Resolve modern editorial rights or obtain a translation based on a historical print.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-schola-ai-2026-peter-lombard-sentences-i-ii-en",
+          "title": "Original AI-assisted English translation of Peter Lombard, Sentences, Books I–II (2026)",
+          "url": "https://veteranovis.org",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Original AI-assisted English candidate translation prepared for Vetera Novis from the 1971 Latin edition; no modern English translation used; pending human editorial review."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/peter-lombard/works/peter-lombard-sententiae-books-i-ii/vetera-novis/la-tei.xml",
+        "sha256": "373314cfd92f5574a4564da9fd9180363ee8212688fea6ff90073eca3d622556",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Franciscan Archive Book I. Check permission and coverage separately for both books",
+          "url": "https://www.franciscan-archive.org/lombardus/I-Sent.html",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-alcibiades-1",
+      "language": "en",
+      "author": "Plato",
+      "title": "Alcibiades 1",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-1",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-alcibiades-1 / review undated public-domain edition: src-jowett-1892-alcibiades-1 / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-alcibiades-1",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-1/vetera-novis/grc-tei.xml",
+        "sha256": "a3f04854a329343e1566883a4f78c5c945f1ed01ce6cb363aff8938b55b3d5a2",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "coverage": "96.59% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Independent Loeb version from Plato Reader, different from Jowett",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/alcibiades-1/plato-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "f9f4865c637ed11e52857dcc690844b8aebce5f5076351c556b18bcf57712e65",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
       "slug": "plato-alcibiades-1",
       "language": "es",
       "author": "Plato",
@@ -1535,15 +2267,66 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274437",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-alcibiades-1/azcarate-wikisource/es-tei.xml",
-          "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da"
+          "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da",
+          "reader_id": "vn-spanish-wikisource.plato-alcibiades-1",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-alcibiades-2",
+      "language": "en",
+      "author": "Plato",
+      "title": "Alcibiades 2",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-2",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-alcibiades-2 / review undated public-domain edition: src-jowett-1892-alcibiades-2 / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-alcibiades-2",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-2/vetera-novis/grc-tei.xml",
+        "sha256": "a07b02a5f28d8e846f2fee305c10d227add091c1073492653bd1c3d0133e8411",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "coverage": "97.90% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Independent Loeb version from Plato Reader, different from Jowett",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/alcibiades-2/plato-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "d415a40cf9f629a5e4f00a378ea14317e6b0a28d733dc62a144d6508944eb827",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1586,15 +2369,17 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1633125",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-alcibiades-2/azcarate-wikisource/es-tei.xml",
-          "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54"
+          "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54",
+          "reader_id": "vn-spanish-wikisource.plato-alcibiades-2",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1637,15 +2422,17 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274326",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-cleitophon/azcarate-wikisource/es-tei.xml",
-          "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273"
+          "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273",
+          "reader_id": "vn-spanish-wikisource.plato-cleitophon",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1688,15 +2475,17 @@
           "url": "https://es.wikisource.org/wiki/Crit%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF readback verified. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274327",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-crito/azcarate-wikisource/es-tei.xml",
-          "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd"
+          "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd",
+          "reader_id": "vn-spanish-wikisource.plato-crito",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1739,15 +2528,115 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF readback verified. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274746",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-euthyphro/azcarate-wikisource/es-tei.xml",
-          "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e"
+          "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e",
+          "reader_id": "vn-spanish-wikisource.plato-euthyphro",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-gorgias",
+      "language": "en",
+      "author": "Plato",
+      "title": "Gorgias",
+      "work_url": "https://veteranovis.org/works/plato-gorgias",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-gorgias / review undated public-domain edition: src-jowett-1892-gorgias / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-gorgias",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-gorgias/vetera-novis/grc-tei.xml",
+        "sha256": "4e697728ffd1c9e6587dab6aab53637466aaccb9ce4c010ed093038579259337",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "coverage": "86.62% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/gorgias/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "5034013e1a32aa4c70fee476a7e60e67221b4c7f1dd60b4574fd054d0d104a04",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-ion",
+      "language": "en",
+      "author": "Plato",
+      "title": "Ion",
+      "work_url": "https://veteranovis.org/works/plato-ion",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-ion / review undated public-domain edition: src-jowett-1892-ion / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-ion",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-ion/vetera-novis/grc-tei.xml",
+        "sha256": "8412ea507d457a71d20d8df60b51fc385f5c8addeec0703c5060580a5a6cb5e6",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/1635",
+          "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1635. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/ion/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "64180dbd00291b86925d3e1c87ba6e352f072e073fc0a95cf37761bedf58251d",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1790,15 +2679,66 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274335",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-ion/azcarate-wikisource/es-tei.xml",
-          "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656"
+          "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656",
+          "reader_id": "vn-spanish-wikisource.plato-ion",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-laches",
+      "language": "en",
+      "author": "Plato",
+      "title": "Laches",
+      "work_url": "https://veteranovis.org/works/plato-laches",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-laches / review undated public-domain edition: src-jowett-1892-laches / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-laches",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-laches/vetera-novis/grc-tei.xml",
+        "sha256": "693420a6ae7b7c84808b6f2bdc3f94a7f1dc7b9f622717ee9945b96b19890ad5",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/1584",
+          "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1584. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/laches/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "6cbab79f050432fc413f6a775f2bdcf6c60a40bcfd4d30d1afeb771885ce918c",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1841,15 +2781,66 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274336",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-laches/azcarate-wikisource/es-tei.xml",
-          "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a"
+          "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a",
+          "reader_id": "vn-spanish-wikisource.plato-laches",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-meno",
+      "language": "en",
+      "author": "Plato",
+      "title": "Meno",
+      "work_url": "https://veteranovis.org/works/plato-meno",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-meno / review undated public-domain edition: src-jowett-1892-meno / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-meno",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-meno/vetera-novis/grc-tei.xml",
+        "sha256": "fcdb23dd466215ea290f62bd592298f51bb4afeedecac16bbc59ac7ec0f7f13f",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "Jowett text comparison",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "coverage": "81.78% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/meno/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "d13b2127c097fae2ca733f1eca2b4ee2be16133f4aaeecda9749b45fd70e4548",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1892,15 +2883,17 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1274333",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-phaedrus/azcarate-wikisource/es-tei.xml",
-          "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc"
+          "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc",
+          "reader_id": "vn-spanish-wikisource.plato-phaedrus",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1943,15 +2936,17 @@
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         },
         {
-          "status": "independent-locally-validated",
+          "status": "independent-hf-verified",
           "language": "es",
           "licence": "CC-BY-SA-4.0",
           "tier": "B",
-          "coverage": "Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "coverage": "Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
           "url": "https://es.wikisource.org/w/index.php?oldid=1633118",
           "registry": "tool/vn_spanish_works.json",
           "path": "authors/plato/works/plato-philebus/azcarate-wikisource/es-tei.xml",
-          "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137"
+          "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137",
+          "reader_id": "vn-spanish-wikisource.plato-philebus",
+          "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2075,6 +3070,78 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "scotus-academicus-vii",
+      "language": "en",
+      "author": "Claude Frassen",
+      "title": "Scotus Academicus, Tomus septimus: De Incarnatione Verbi Divini",
+      "work_url": "https://veteranovis.org/works/scotus-academicus-vii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Translation sections cite the Latin 1900 print as public domain without an English credit. Only the introduction has a separate VN CC BY English grant. Obtain component-specific translation evidence.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-frassen-scotus-academicus-t7-1900",
+          "title": "R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata, Tomus septimus (Editio nova, Romae: Ex Typographia Sallustiana, 1900)",
+          "url": "https://archive.org/details/scotusacademicus07fras",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": ""
+        },
+        {
+          "id": "src-vetera-novis-scotus-academicus-vii-saints-en",
+          "title": "Frassen, Scotus Academicus VII, introduction on the cult of the Saints (English translation)",
+          "url": "https://archive.org/details/scotusacademicus07fras",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/claude-frassen/works/scotus-academicus-vii/vetera-novis/la-tei.xml",
+        "sha256": "4eef9f11e6ce9d3ba24f9345339a4dec6847bebc93fa9b09443873071052cf78",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "scotus-academicus-viii",
+      "language": "en",
+      "author": "Claude Frassen",
+      "title": "Scotus Academicus, Tomus octavus: De Divino Gratiae Beneficio, et initium De Virtutibus Theologicis",
+      "work_url": "https://veteranovis.org/works/scotus-academicus-viii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "The English translation cites the historical Latin print as public domain without a separate English translation grant or credit.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-frassen-scotus-academicus-t8-1900",
+          "title": "R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata, Tomus octavus (Editio nova, Romae: Ex Typographia Sallustiana, 1900)",
+          "url": "https://archive.org/details/scotusacademicus08fras",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/claude-frassen/works/scotus-academicus-viii/vetera-novis/la-tei.xml",
+        "sha256": "10482f0aa494f7b842f912618d391e94f6d3aa10b3dd9b61846deed95198ac62",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "sententia-libri-de-anima",
       "language": "en",
       "author": "Thomas Aquinas",
@@ -2103,8 +3170,31 @@
         "sha256": "6eec21aa663abc631287b438b00a80c043344cbd1f9661770fb76c941f1a45d9",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "historical-print-ocr-only",
+          "language": "la",
+          "coverage": "Independent Latin base for De anima, Parma, Opera omnia 20, pp. 1–144. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+          "url": "https://archive.org/details/sanctithomaeaqui20thom/page/1/mode/1up",
+          "checked": "2026-12-29",
+          "role": "historical-latin-base-only",
+          "volume": 20,
+          "printed_pages": [
+            1,
+            144
+          ],
+          "scan_leaves": [
+            15,
+            158
+          ],
+          "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+          "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+          "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+          "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+          "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "sententia-libri-de-sensu-et-sensato",
@@ -2135,8 +3225,31 @@
         "sha256": "2bf70600cbddb36b45a686ecdf1cf4ad139a58160d39b3c8f11747b479aac073",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "historical-print-ocr-only",
+          "language": "la",
+          "coverage": "Independent Latin base for De sensu et sensato, Parma, Opera omnia 20, pp. 145–196. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file. De memoria starts separately at p. 197",
+          "url": "https://archive.org/details/sanctithomaeaqui20thom/page/145/mode/1up",
+          "checked": "2026-12-29",
+          "role": "historical-latin-base-only",
+          "volume": 20,
+          "printed_pages": [
+            145,
+            196
+          ],
+          "scan_leaves": [
+            159,
+            210
+          ],
+          "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+          "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+          "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+          "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+          "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "sententia-libri-ethicorum",
@@ -2167,8 +3280,31 @@
         "sha256": "d31d1ab8eb0444fb9701e77e00ac007e0a33092d9856a43e1f2b8a61d3e8afd3",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "historical-print-ocr-only",
+          "language": "la",
+          "coverage": "Independent Latin base for Ethica Nicomachea, Parma, Opera omnia 21, pp. 1–363. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+          "url": "https://archive.org/details/sanctithomaeaqu21thom/page/1/mode/1up",
+          "checked": "2026-12-29",
+          "role": "historical-latin-base-only",
+          "volume": 21,
+          "printed_pages": [
+            1,
+            363
+          ],
+          "scan_leaves": [
+            17,
+            391
+          ],
+          "ocr_url": "https://archive.org/download/sanctithomaeaqu21thom/sanctithomaeaqu21thom_djvu.txt",
+          "ocr_sha256": "e20d6e810f9ecf5c29727949d87cde6a0fbdaca2f08b38d67541d5a15b23170b",
+          "scan_metadata_sha256": "86ac94c2be66f95447f8ecfeab58be96f6610d40d6d0dde541519d4048a7e828",
+          "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+          "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "suarez-disputationes-metaphysicae",
@@ -2298,6 +3434,153 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "summa-theologiae-prima-secundae",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Summa Theologiae, Prima Secundae",
+      "work_url": "https://veteranovis.org/works/summa-theologiae-prima-secundae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Mixed English edition combining New Advent (revised 1920) and Project Gutenberg 17897 (Benziger 1947), including modern corrections and supplementation. Establish component rights and translator dates independently.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-summa-1a2ae-dominican-fathers-gutenberg-17897",
+          "title": "Summa Theologica, Part I-II, translated by the Fathers of the English Dominican Province (Benziger Brothers, Complete American Edition, 1947), Project Gutenberg eBook #17897",
+          "url": "https://www.gutenberg.org/ebooks/17897",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Fathers of the English Dominican Province. Digital text from Project Gutenberg eBook #17897, produced by Sandra K. Perry with corrections and supplementation by David McClamrock, from the Benziger Brothers Complete American Edition (1947)."
+        },
+        {
+          "id": "src-summa-1a2ae-dominican-fathers-new-advent",
+          "title": "The Summa Theologiae of St. Thomas Aquinas, translated by Fathers of the English Dominican Province (second and revised edition, 1920), New Advent",
+          "url": "https://www.newadvent.org/summa/2088.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Fathers of the English Dominican Province. Digital text from New Advent, compared with the printed edition."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/summa-theologiae-prima-secundae/vetera-novis/la-tei.xml",
+        "sha256": "eb926d5cb391adf9c10b51f59f5f96dd8858ffcf5ae51b1e98661b5884220a55",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 17897. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p1-p2-en-pg17897.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "9722b299e1a91c43f989a282ebd857c92fdde442611035cba002f94b817c2be0",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "summa-theologiae-secunda-secundae",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Summa Theologiae, Secunda Secundae",
+      "work_url": "https://veteranovis.org/works/summa-theologiae-secunda-secundae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "1916 English print and Project Gutenberg 18755 (Benziger 1947) with corrections and supplementation. Verify individual translator and supplement rights. The older Latin bibliography also points vol. X to IX.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-summa-2a2ae-dominican-fathers-1916",
+          "title": "The Summa Theologica of St. Thomas Aquinas, Part II (Second Part), QQ. I-XLVI, translated by Fathers of the English Dominican Province (London: Burns Oates & Washbourne, 1916)",
+          "url": "https://archive.org/details/in.ernet.dli.2015.188904",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Fathers of the English Dominican Province, from the printed edition of 1916."
+        },
+        {
+          "id": "src-summa-2a2ae-dominican-fathers-gutenberg-18755",
+          "title": "Summa Theologica, Part II-II, translated by the Fathers of the English Dominican Province (Benziger Brothers, Complete American Edition, 1947), Project Gutenberg eBook #18755",
+          "url": "https://www.gutenberg.org/ebooks/18755",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Fathers of the English Dominican Province. Digital text from Project Gutenberg eBook #18755, produced by Sandra K. Perry with corrections and supplementation by David McClamrock, from the Benziger Brothers Complete American Edition (1947)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/summa-theologiae-secunda-secundae/vetera-novis/la-tei.xml",
+        "sha256": "279b25f6e2ed25b2b992e08326c28c14749728da427a06e9f36b1ffab6bdf8d4",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 18755. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p2-p2-en-pg18755.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "eeea1030b31e6c5d4b6fb7522770f108902d704cb2eee56bae1b10b1afa57b6f",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "summa-theologiae-tertia-pars",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Summa Theologiae, Tertia Pars",
+      "work_url": "https://veteranovis.org/works/summa-theologiae-tertia-pars",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Project Gutenberg 19950 (Benziger 1947), including corrections and supplementation. Establish translator and supplement rights independently before redistribution.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-summa-3a-dominican-fathers-gutenberg-19950",
+          "title": "Summa Theologica, Part III, translated by the Fathers of the English Dominican Province (Benziger Brothers, Complete American Edition, 1947), Project Gutenberg eBook #19950",
+          "url": "https://www.gutenberg.org/ebooks/19950",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Fathers of the English Dominican Province. Digital text from Project Gutenberg eBook #19950, produced by Sandra K. Perry with corrections and supplementation by David McClamrock, from the Benziger Brothers Complete American Edition (1947)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/summa-theologiae-tertia-pars/vetera-novis/la-tei.xml",
+        "sha256": "ab4d05cdf488448f0bd377c2a85ca4d441f59e2d48e5bf33784f9fc8396f569f",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 19950. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p3-en-pg19950.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "4adb238f7c98be1c4c7d71275d29d479d923d2c447d16a692365c79ada81cdb5",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
       "slug": "summa-totius-logicae-aristotelis",
       "language": "pt",
       "author": "Pseudo-Thomas Aquinas",
@@ -2324,6 +3607,38 @@
         "licence": "CC0-1.0",
         "file": "authors/pseudo-thomas-aquinas/works/summa-totius-logicae-aristotelis/vetera-novis/la-tei.xml",
         "sha256": "8da4731170985cee9304d899b1ee01606f277139cf4814ac742aa4c7db5e4750",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "the-great-letter",
+      "language": "en",
+      "author": "Macarius of Egypt",
+      "title": "The Great Letter",
+      "work_url": "https://veteranovis.org/works/the-great-letter",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Resolve rights of the underlying Staats 1984 critical text before reuse.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-macarius-great-letter-english-2026",
+          "title": "The Great Letter, English translation (submission 104)",
+          "url": "https://archive.org/details/macarius-the-great-great-letter-greek-source-edition-v-1-0",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "New English translation supplied by the contributor under Vetera Novis's contributor terms, translated from the cited Greek source edition."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC0-1.0",
+        "file": "authors/macarius-of-egypt/works/the-great-letter/vetera-novis/grc-tei.xml",
+        "sha256": "09a3918bb452b722fff3399bff5a6832aa2d2b07bae0a8d363e2cb9a4f91c9d6",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
       "alternatives": [],
@@ -2391,8 +3706,16 @@
       "category": "rights-review",
       "reason": "Exact edition rights not yet established; not a redistribution grant.",
       "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Lennerz, 1934. No redistribution grant established",
+          "url": "https://openlibrary.org/books/OL18088185M/De_gratia_redemptoris",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     }
   ],
   "partial_published": [
@@ -2460,7 +3783,7 @@
   "legacy_exposure": {
     "checked": "2026-12-28",
     "hf_revision": "5b80c02da41c3074e8b9d6c62952dbba4d87b460",
-    "status": "active-exposure-confirmed; quarantine pending",
+    "status": "quarantined",
     "records": [
       {
         "id": "proclus/elementatio-theologica-proclus/vetera-novis/grc-tei",
@@ -2479,6 +3802,31 @@
         "manifest": true
       }
     ],
-    "action": "Run python tool/vn_legacy_holds.py --publish with existing HF secret in next VN publication job; verify current raw paths and catalog/manifest absence. Preserve all history and independent replacements; no rights clearance implied."
+    "action": "Both held raw paths and active catalogue records were removed. Retain the immutable historical receipts and exclude both identities from reacquisition and reader offers.",
+    "verified": "2026-12-29",
+    "quarantine_revision": "d1ef189a2ae83bb7ec3fbb96f3214461e62f191e",
+    "run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291",
+    "quarantine": {
+      "checked": "2026-12-29",
+      "run": 52407236291,
+      "prior_revision": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
+      "hf_revision": "d1ef189a2ae83bb7ec3fbb96f3214461e62f191e",
+      "audit": "audit/vn-legacy-hold-242b18cf2ebb15eff47f7c329b317f0b102d6ccdb59a4751bd27842842563457.json",
+      "verified": "Independent HF file lookup returned both paths missing. Audit bytes matched. Compared complete sources, variants and manifest to the parent after removing the two held identities and their otherwise unused sources. All other records were identical.",
+      "counts_before_after": {
+        "sources": [
+          4472,
+          4470
+        ],
+        "variants": [
+          4973,
+          4971
+        ],
+        "manifest": [
+          4973,
+          4971
+        ]
+      }
+    }
   }
 }

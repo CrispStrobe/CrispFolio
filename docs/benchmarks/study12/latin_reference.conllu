@@ -1,0 +1,38 @@
+# sent_id = la-ref-1
+1	Senatus	senatus	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	legem	lex	NOUN	_	Case=Acc|Number=Sing	3	obj	_	_
+3	sanxit	sancio	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	in	in	ADP	_	_	5	case	_	_
+5	urbe	urbs	NOUN	_	Case=Abl|Number=Sing	3	obl	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = la-ref-2
+1	Populus	populus	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+2	et	et	CCONJ	_	_	3	cc	_	_
+3	senatus	senatus	NOUN	_	Case=Nom|Number=Sing	1	conj	_	_
+4	pacem	pax	NOUN	_	Case=Acc|Number=Sing	5	obj	_	_
+5	servaverunt	servo	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = la-ref-3
+1	In	in	ADP	_	_	2	case	_	_
+2	foro	forum	NOUN	_	Case=Abl|Number=Sing	4	obl	_	_
+3	senatus	senatus	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	_
+4	decrevit	decerno	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	imperium	imperium	NOUN	_	Case=Acc|Number=Sing	4	obj	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = la-ref-4
+1	Urbs	urbs	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	imperium	imperium	NOUN	_	Case=Acc|Number=Sing	3	obj	_	_
+3	tenet	teneo	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	et	et	CCONJ	_	_	6	cc	_	_
+5	legem	lex	NOUN	_	Case=Acc|Number=Sing	6	obj	_	_
+6	custodit	custodio	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	conj	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = la-ref-5
+1	Senatus	senatus	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+2	sapientia	sapientia	NOUN	_	Case=Abl|Number=Sing	3	obl	_	_
+3	regit	rego	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	3	punct	_	_

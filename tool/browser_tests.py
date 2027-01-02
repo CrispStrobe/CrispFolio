@@ -15,7 +15,8 @@ def suite(files):
     for i, file in enumerate(files):
         text = file.read_text(encoding="utf-8")
         # Let the test runner interpret metadata, including platform restrictions.
-        if (re.search(r"^\s*@", text, re.M) or
+        # Member overrides on fixture classes do not configure a test library.
+        if (re.search(r"^\s*@(?!override\b)", text, re.M) or
                 not re.search(r"^void main\(\) \{", text, re.M)):
             separate.append(file)
             continue
@@ -43,7 +44,7 @@ def main():
                     out.flush()
                     targets.append(Path(out.name).relative_to(Path.cwd()))
             print(f"{package}: {len(files)} files in {len(targets)} suites", flush=True)
-            subprocess.run(["dart", "test", "-p", "chrome", "-j", "2", *targets], check=True)
+            subprocess.run(["dart", "test", "-p", "chrome", "--reporter", "expanded", "-j", "2", *targets], check=True)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,24 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'quran_test.dart' show quran;
 import 'support.dart';
+
+class _RecordingService extends TranslationService {
+  _RecordingService() : super(ServiceKind.chat, address: 'https://example.invalid', model: 'test');
+  final requests = <(String, String, String)>[];
+
+  @override
+  Stream<MachinePassage> translate(
+    Pack pack,
+    List<int> passages,
+    String target, {
+    Guide guide = const Guide(),
+  }) async* {
+    requests.add((pack.passageText(passages.single), pack.info.language, target));
+    yield (passage: passages.single, text: 'Translated gloss', links: const []);
+  }
+}
 
 void main() {
   testWidgets('word by word, with a translation that gets linked', (tester) async {
@@ -32,7 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Word by word').last);
     await tester.pumpAndSettle();
-    expect(find.text('ektisen'), findsNWidgets(2));
+    expect(interlinearRects(tester, 'ektisen'), hasLength(2));
     await tapVisible(tester, find.byTooltip('Choose word aligner'));
     expect(find.text('awesome-align-co (mBERT)'), findsOneWidget);
     await tapVisible(tester, find.byTooltip('Matching method'));
@@ -44,10 +61,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Link the words').last);
     await tester.pumpAndSettle();
-    expect(find.text('schuf', findRichText: true), findsNWidgets(2));
+    expect(interlinearRects(tester, 'schuf'), hasLength(2));
 
-    await tester.tap(find.text('ektisen').first);
-    await tester.pumpAndSettle();
+    await tapInterlinear(tester, 'ektisen');
     final beside = tester.widget<PassageText>(find.byType(PassageText).first);
     expect(beside.pack.text(beside.counterparts.single, beside.counterparts.single + 1), 'schuf');
 
@@ -55,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Transliteration').last);
     await tester.pumpAndSettle();
-    expect(find.text('ektisen'), findsNothing);
+    expect(interlinearRects(tester, 'ektisen'), isEmpty);
   });
 
   for (final (name, size) in [('a phone', const Size(360, 640)), ('a desktop', desktop)]) {
@@ -87,7 +103,7 @@ void main() {
       }
 
       expect(await links(), {1});
-      await tap(find.text('ektisen').first);
+      await tapInterlinear(tester, 'ektisen');
       await tap(find.text('Correct the link'));
       expect(tester.getSize(find.widgetWithText(FilterChip, 'Gott')).height, greaterThan(40));
       await tap(find.widgetWithText(FilterChip, 'Gott'));
@@ -197,6 +213,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Bible model for secular Greek requires explicit selection', (tester) async {
+    final shelf = await shelfWith([importPlain('τίς οὗτος;', info('dialogue', 'grc', 'plain'))])
+      ..readers = ['de'];
+    await show(tester, shelf, desktop, route: '/read/dialogue/1');
+    await tapVisible(tester, find.byTooltip('Show another text beside this one'));
+    await tapVisible(tester, find.text('Translate by machine…'));
+    expect(find.text('Download the model'), findsNothing);
+    expect(find.textContaining('Modern Greek (el)'), findsOneWidget);
+    expect(find.byTooltip('Set up a service'), findsOneWidget);
+    expect(shelf.oneOffServices.map((s) => s.kind), [ServiceKind.lingva, ServiceKind.myMemory]);
+    await tapVisible(tester, find.text('Try the Bible model'));
+    expect(find.textContaining('OPUS-MT tc-bible-big'), findsWidgets);
+    expect(find.text('Download the model'), findsOneWidget);
+  });
+
   testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
     final shelf = await shelfWith([greek()])
       ..readers = ['de'];
@@ -207,7 +238,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Translate by machine…'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('can be wrong in any place'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Machine translation'));
     expect(find.textContaining('can be wrong in any place'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     expect(tester.takeException(), isNull);
     await tapVisible(tester, find.text('Download the model'));
     expect(shelf.installedModels, {'many-languages'});
@@ -219,7 +253,10 @@ void main() {
     expect(made.passageText(0), 'Wort Wort');
     expect(made.info.edition, contains('not checked'));
     expect(find.textContaining('Wort', findRichText: true), findsWidgets);
+    expect(find.textContaining('Translated by a machine'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Machine translation'));
     expect(find.textContaining('Translated by a machine'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     // More of the text joins what is there.
     await shelf.translateInto(
       'gnt',
@@ -274,25 +311,102 @@ void main() {
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
     expect(find.text('Dictionaries'), findsWidgets);
+    // The New Testament lexicons precede general Greek in the four-item preview.
+    await tapVisible(tester, find.byKey(const ValueKey(AidKind.dictionary)));
     expect(find.text('Wiktionary: Ancient Greek, with English definitions'), findsOneWidget);
     expect(find.textContaining('Wiktionary: Latin'), findsNothing);
 
     await tester.tapOnText(find.textRange.ofSubstring('λόγος').first);
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Translate'));
-    await tester.tap(find.text('Translate'));
-    await tester.pumpAndSettle();
+    final toggle = find.text('Translate John 1:2 → English');
+    await tapVisible(tester, toggle);
     expect(find.text('Set up a service'), findsOneWidget);
+    expect(find.text('Translate with lingva.ml'), findsOneWidget);
+    expect(find.text('Translate with api.mymemory.translated.net'), findsOneWidget);
+    await tapVisible(tester, find.text('Set up a service'));
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    expect(find.text('LibreTranslate'), findsOneWidget);
+    expect(find.text('OpenAI'), findsOneWidget);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
     await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Translate'));
-    await tester.tap(find.text('Translate'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.textContaining('Translate with OPUS-MT'));
+    final result = find.text('Machine translation');
+    expect(find.textContaining('Machine translation, not checked.'), findsNothing);
+    await tapVisible(tester, result);
     expect(find.textContaining('Machine translation, not checked.'), findsOneWidget);
-    await tester.ensureVisible(find.text('Hide the translation'));
-    await tester.tap(find.text('Hide the translation'));
+    await tapVisible(tester, find.text('Close'));
+    expect(result, findsOneWidget);
+    await tapVisible(tester, toggle);
+    expect(result, findsNothing);
+    await tapVisible(tester, toggle);
+    expect(result, findsOneWidget);
+
+    // Repeating the request with another provider replaces the saved verse.
+    final service = _RecordingService();
+    await shelf.setService(service);
     await tester.pumpAndSettle();
-    expect(find.text('Show the translation'), findsOneWidget);
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('λόγος.', 'grc', 'en')]);
+    final saved = await shelf.open(machineId('gnt', 'en'));
+    expect(saved.passageText(saved.find('JHN.1.2').single), 'Translated gloss');
+    expect(saved.info.attribution, contains('example.invalid'));
+    expect(find.text('Translated gloss'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tafsir translates only the selected source passage on request', (tester) async {
+    final commentary = importTafsir(
+      '[{"ref":"١.١-٣","text":"تفسير"},{"ref":"۱.۴","text":"آخر"}]',
+      PackInfo.fromJson({
+        ...info('local-note', 'ar', 'plain').toJson(),
+        'licence': 'LicenseRef-Unknown',
+      }),
+    );
+    final service = _RecordingService();
+    final shelf = await shelfWith([quran(), commentary]);
+    await shelf.setService(service);
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of quran'));
+    await tapVisible(tester, find.byTooltip('Menu'));
+    await tapVisible(tester, find.text('Compare tafsīr'));
+    await tapVisible(tester, find.text('Title of local-note'));
+    await tapVisible(tester, find.text('Translate this note → English'));
+    expect(service.requests, isEmpty);
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('تفسير', 'ar', 'en')]);
+    expect(find.text('Translated gloss'), findsOneWidget);
+    expect(shelf.has(machineId('local-note', 'en')), isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a Glossa request translates only this note in the chosen language', (tester) async {
+    final text = importPlain('In principio creavit', info('vulgata', 'la', 'plain'));
+    text.pack.annotations.add(Annotation('note', 0, 1, {'text': 'Non dicit'}));
+    final service = _RecordingService();
+    final shelf = await shelfWith([text]);
+    await shelf.setService(service);
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of vulgata'));
+    await tapVisible(tester, find.bySemanticsLabel(RegExp('^Details of 1')));
+    await tapVisible(tester, find.text('Included with this edition'));
+    await tapVisible(tester, find.text('Translate this note → English'));
+    await tapVisible(tester, find.text('Into English'));
+    await tester.tap(find.text('Into German'));
+    await tester.pumpAndSettle();
+    expect(service.requests, isEmpty);
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('Non dicit', 'la', 'de')]);
+    expect(find.text('Translated gloss'), findsOneWidget);
+    expect(shelf.has(machineId('vulgata', 'de')), isFalse);
+    await tapVisible(tester, find.text('Into German'));
+    await tester.tap(find.text('Into English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Translated gloss'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -301,15 +415,15 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la'});
-    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     await tapWord(tester, 'cano');
     await tester.pumpAndSettle();
     expect(find.text('noun, nominative, plural'), findsOneWidget);
-    expect(find.text('Depends on: Arma (subject)'), findsOneWidget);
-    expect(find.text('Found by a program, not checked'), findsOneWidget);
+    expect(find.text('subject → Arma'), findsOneWidget);
+    expect(find.textContaining('Depends on: Arma'), findsNothing);
+    expect(find.text('Found by a program, not checked'), findsNothing);
   });
 
   testWidgets('programs of several sizes stand in one menu', (tester) async {
@@ -319,12 +433,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Analyse'), findsOneWidget);
     await choose(tester, 'Model', 'LatinCy la_core_web_md (Latin, vectors) · 70 MB');
-    await tester.ensureVisible(find.text('Analyse'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la-md'});
-    expect(find.textContaining('Analysed by a program: LatinCy la_core_web_md'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_md'), findsOneWidget);
     // Another one can still do it again.
     await choose(tester, 'Model', 'LatinCy la_core_web_sm (Latin) · 19 MB');
     expect(find.text('Analyse'), findsOneWidget);
@@ -335,11 +446,10 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('what it depends on, and names'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     const names = 'Find the names of persons, places and peoples';
     expect(find.text(names), findsNothing);
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     // This one found none, as those did that were used before.
     expect(find.text(names), findsOneWidget);
     await tester.ensureVisible(find.text('Find').last);
@@ -347,7 +457,7 @@ void main() {
     await tester.tap(find.text('Find').last);
     await tester.pumpAndSettle();
     expect(find.text('The names in this text are marked'), findsOneWidget);
-    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     expect(shelf.installedModels, {'words-la'});
   });
 
@@ -387,7 +497,7 @@ void main() {
 
     await tapWord(tester, 'Παῦλος');
     await tester.pumpAndSettle();
-    expect(find.textContaining('Name of a person, as a program found'), findsOneWidget);
+    expect(find.text('Name of a person'), findsOneWidget);
     expect(find.text('Find all names of this kind'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

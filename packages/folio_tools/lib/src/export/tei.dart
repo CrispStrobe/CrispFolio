@@ -8,6 +8,7 @@ List<String> _teiHead(
   bool comparison = false,
 }) {
   final info = texts.first.info;
+  final languages = {for (final t in texts) t.info.language};
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"$type><teiHeader><fileDesc>',
@@ -23,7 +24,7 @@ List<String> _teiHead(
     else
       '<sourceDesc>${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
     '</fileDesc>${apparatus?.encoding ?? ''}<profileDesc>${apparatus?.profile.join() ?? ''}'
-        '<langUsage><language ident="${_attribute(info.language)}"/></langUsage>'
+        '<langUsage>${[for (final l in languages) '<language ident="${_attribute(l)}"/>'].join()}</langUsage>'
         '</profileDesc></teiHeader>',
     ...?apparatus?.apart,
   ];
@@ -31,6 +32,9 @@ List<String> _teiHead(
 
 /// Without somebody who makes a file available, there can be no licence in it.
 const _teiPublisher = '<authority>Written with CrispFolio</authority>';
+
+final _lexSenseNumber = RegExp(r'^(\d+)[.)] (.+)$');
+final _lexEtymology = RegExp('^(Etymology|Herkunft): ');
 
 /// A dictionary as TEI Lex-0. Numbered lines are the meanings; what stands
 /// above them describes the word.
@@ -43,12 +47,11 @@ String _lex0(Pack pack, Iterable<int> passages) {
     final id = 'e${p + 1}';
     final lines = pack.text(start + 1, end).split('\n').map((l) => l.trim());
     final senses = <StringBuffer>[], above = <String>[], below = <String>[];
-    final number = RegExp(r'^(\d+)[.)] (.+)$');
     for (final l in lines.where((l) => l.isNotEmpty)) {
-      if (number.firstMatch(l) case final m?) {
+      if (_lexSenseNumber.firstMatch(l) case final m?) {
         final n = senses.length + 1;
         senses.add(StringBuffer('<sense xml:id="$id.s$n" n="${m[1]}"><def>${_x(m[2]!)}</def>'));
-      } else if (RegExp('^(Etymology|Herkunft): ').hasMatch(l)) {
+      } else if (_lexEtymology.hasMatch(l)) {
         below.add('<etym>${_x(l.substring(l.indexOf(' ') + 1))}</etym>');
       } else if (senses.isEmpty) {
         above.add(l);
@@ -102,20 +105,22 @@ String _tei(
   );
   String body(int text) {
     if (text == 0 && passages != null) {
+      final pagesByPassage = _pagesByPassage(primary);
       final inner = [
         for (final p in primaryPassages)
           if (primary.end(p) > primary.start(p) ||
               primary.lead(p).trim().isNotEmpty ||
               (apparatus?.isAt(p) ?? false))
             '<ab n="${_attribute(primary.refs[p])}">'
-                '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus)}'
+                '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus, pages: pagesByPassage[p] ?? const <Annotation>[])}'
                 '</ab>',
       ].join('\n');
+      if (inner.trim().isEmpty) return '<gap reason="omitted"/>';
       return isEpidoc
           ? '<div type="edition" xml:lang="${_attribute(primary.info.language)}">\n$inner\n</div>'
           : inner;
     }
-    return [
+    final inner = [
       for (final r in rows)
         if (text == 0)
           '<ab n="${_attribute(r.ref)}">${[
@@ -124,6 +129,7 @@ String _tei(
         else if (r.others[text - 1].isNotEmpty)
           '<ab n="${_attribute(r.ref)}">${_x(r.others[text - 1])}</ab>',
     ].join('\n');
+    return inner.trim().isEmpty ? '<gap reason="omitted"/>' : inner;
   }
 
   String one(int i) =>
@@ -155,6 +161,7 @@ String _comparisonTei(
   final selected = passages.toSet().toList()..sort();
   final states = TextStates.mayBeIn(primary) ? _TeiApparatus(primary, selected) : null;
   final apparatus = states == null || states.isEmpty ? null : states;
+  final pagesByPassage = _pagesByPassage(primary);
   final bodies = [for (final _ in texts) <String>[]];
   final groups = [for (final _ in texts.skip(1)) <String>[]];
   for (final (row, p) in selected.indexed) {
@@ -166,7 +173,7 @@ String _comparisonTei(
     final id = 'e0r$row';
     bodies.first.add(
       '<ab xml:id="$id" n="${_attribute(primary.refs[p])}">'
-      '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus)}</ab>',
+      '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus, pages: pagesByPassage[p] ?? const <Annotation>[])}</ab>',
     );
     for (var i = 1; i < texts.length; i++) {
       final target = texts[i], ids = <String>[];
@@ -200,6 +207,7 @@ String _comparisonTei(
       }
     }
   }
+  final hasLinks = groups.any((g) => g.isNotEmpty);
   return [
     ..._teiHead(
       texts,
@@ -207,16 +215,18 @@ String _comparisonTei(
       apparatus: apparatus,
       comparison: true,
     ),
-    '<standOff>',
-    for (var i = 1; i < texts.length; i++)
-      if (groups[i - 1].isNotEmpty)
-        '<linkGrp type="${registeredEditorialAlignment(primary, texts[i]) != null ? 'chapter-estimate' : 'comparison'}">'
-            '${groups[i - 1].join('\n')}</linkGrp>',
-    '</standOff>',
+    if (hasLinks) ...[
+      '<standOff>',
+      for (var i = 1; i < texts.length; i++)
+        if (groups[i - 1].isNotEmpty)
+          '<linkGrp type="${registeredEditorialAlignment(primary, texts[i]) != null ? 'chapter-estimate' : 'comparison'}">'
+              '${groups[i - 1].join('\n')}</linkGrp>',
+      '</standOff>',
+    ],
     '<text><group>',
     for (final (i, text) in texts.indexed)
       '<text xml:id="edition$i" xml:lang="${_attribute(text.info.language)}" n="${_attribute(text.info.id)}"><body>\n'
-          '${bodies[i].join('\n')}\n</body></text>',
+          '${bodies[i].isEmpty ? '<gap reason="omitted"/>' : bodies[i].join('\n')}\n</body></text>',
     '</group></text>',
     '</TEI>',
     '',
@@ -327,6 +337,17 @@ String _teiAttrs(Map<String, String> data, List<String> keys) {
   return '$out';
 }
 
+Map<int, List<Annotation>> _pagesByPassage(Pack pack) {
+  final out = <int, List<Annotation>>{};
+  if (pack.passageCount == 0 || pack.tokenCount == 0) return out;
+  for (final a in pack.annotations) {
+    if (a.type == 'page' && a.start >= 0 && a.start < pack.tokenCount) {
+      (out[pack.passageOf(a.start)] ??= []).add(a);
+    }
+  }
+  return out;
+}
+
 String _teiPassage(
   Pack pack,
   int passage, {
@@ -334,6 +355,7 @@ String _teiPassage(
   required bool caseEndings,
   required bool edition,
   _TeiApparatus? apparatus,
+  List<Annotation>? pages,
 }) {
   final start = pack.start(passage), end = pack.end(passage);
   final count = end - start;
@@ -439,11 +461,15 @@ String _teiPassage(
   }
 
   // Include page breaks inside this passage alongside its normal annotations.
-  final all = [
-    ...pack.annotationsOf(passage),
-    for (final a in pack.annotations)
-      if (a.type == 'page' && a.start >= start && a.start < end) a,
-  ];
+  final pageAnns =
+      pages ??
+      [
+        for (final a in pack.annotations)
+          if (a.type == 'page' && a.start >= start && a.start < end) a,
+      ];
+  final all = pageAnns.isEmpty
+      ? pack.annotationsOf(passage)
+      : [...pack.annotationsOf(passage), ...pageAnns];
 
   for (final a in all) {
     order++;
@@ -615,54 +641,67 @@ String _teiPassage(
   final nested = <_TeiSpan>[];
   final stack = <_TeiSpan>[];
   final waiting = [for (final s in spans) ..._dividedBy(s, spans)]..sort(_outerFirst);
-  while (waiting.isNotEmpty) {
-    final s = waiting.removeAt(0);
+  var head = 0;
+  while (head < waiting.length) {
+    final s = waiting[head++];
     while (stack.isNotEmpty && stack.last.to <= s.from) {
       stack.removeLast();
     }
     if (stack.isNotEmpty && s.to > stack.last.to) {
       if (s.whole) continue;
-      waiting
-        ..addAll(_cut(s, stack.last.to))
-        ..sort(_outerFirst);
+      for (final part in _cut(s, stack.last.to)) {
+        var lo = head, hi = waiting.length;
+        while (lo < hi) {
+          final mid = (lo + hi) >> 1;
+          if (_outerFirst(waiting[mid], part) <= 0) {
+            lo = mid + 1;
+          } else {
+            hi = mid;
+          }
+        }
+        waiting.insert(lo, part);
+      }
       continue;
     }
     nested.add(s);
     stack.add(s);
   }
 
-  final pointsByPos = <int, List<_TeiPoint>>{};
-  for (final pt in points) {
-    pointsByPos.putIfAbsent(pt.pos, () => []).add(pt);
-  }
-  for (final list in pointsByPos.values) {
-    list.sort((a, b) => a.order.compareTo(b.order));
-  }
+  points.sort((a, b) {
+    final c = a.pos.compareTo(b.pos);
+    return c != 0 ? c : a.order.compareTo(b.order);
+  });
 
   final out = StringBuffer();
   final open = <_TeiSpan>[];
-  var nextSpan = 0;
+  var nextSpan = 0, nextPoint = 0, cursor = 0;
 
-  void emitPoints(int pos) {
-    final list = pointsByPos.remove(pos);
-    if (list == null) return;
-    for (final pt in list) {
-      out.write(pt.xml);
+  while (true) {
+    var i = raw.length + 1;
+    if (open.isNotEmpty && open.last.to < i) i = open.last.to;
+    if (nextPoint < points.length && points[nextPoint].pos < i) i = points[nextPoint].pos;
+    if (nextSpan < nested.length && nested[nextSpan].from < i) i = nested[nextSpan].from;
+    if (i > raw.length) break;
+
+    if (i > cursor) {
+      out.write(_x(raw.substring(cursor, i)));
+      cursor = i;
     }
-  }
-
-  for (var i = 0; i <= raw.length; i++) {
     // Close spans ending at i before opening new spans or trailing points.
     while (open.isNotEmpty && open.last.to == i) {
       out.write(open.removeLast().close);
     }
-    emitPoints(i);
+    while (nextPoint < points.length && points[nextPoint].pos == i) {
+      out.write(points[nextPoint++].xml);
+    }
     while (nextSpan < nested.length && nested[nextSpan].from == i) {
       final s = nested[nextSpan++];
       out.write(s.open);
       open.add(s);
     }
-    if (i < raw.length) out.write(_x(raw[i]));
+  }
+  if (cursor < raw.length) {
+    out.write(_x(cursor == 0 ? raw : raw.substring(cursor)));
   }
   while (open.isNotEmpty) {
     out.write(open.removeLast().close);
@@ -672,12 +711,12 @@ String _teiPassage(
 
 final _msColRefPattern = RegExp(r'^(\d+[rv])([a-z])\.');
 final _spellingOnlyPattern = RegExp(r'[ſæœÆŒﬀﬁﬂﬃﬄﬅﬆ]');
+final _xmlIdUnsafe = RegExp(r'[^A-Za-z0-9._-]');
+final _xmlIdStart = RegExp(r'^[A-Za-z_]');
 
 String _xmlId(String raw, Set<String> used, String prefix) {
-  final cleaned = raw.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
-  final base = cleaned.isEmpty || !RegExp(r'^[A-Za-z_]').hasMatch(cleaned)
-      ? '${prefix}_$cleaned'
-      : cleaned;
+  final cleaned = raw.replaceAll(_xmlIdUnsafe, '_');
+  final base = cleaned.isEmpty || !_xmlIdStart.hasMatch(cleaned) ? '${prefix}_$cleaned' : cleaned;
   var candidate = base;
   var n = 2;
   while (!used.add(candidate)) {
@@ -755,7 +794,7 @@ String exportManuscriptTei(
 
   // Pre-collect facsimile surfaces and zones in document order.
   final surfaces =
-      <({String id, String n, String image, String? width, String? height, List<String> zones})>[];
+      <({String id, String n, String image, Map<String, String> provenance, List<String> zones})>[];
   final pageSurfaceId = <Annotation, String>{};
   final annZoneId = <Annotation, String>{};
   var activeSurfaceIndex = -1;
@@ -773,8 +812,7 @@ String exportManuscriptTei(
           id: sid,
           n: folio,
           image: image.isNotEmpty ? image : rawFacs,
-          width: a.data['width'],
-          height: a.data['height'],
+          provenance: a.data,
           zones: <String>[],
         ));
         activeSurfaceIndex = surfaces.length - 1;
@@ -812,13 +850,21 @@ String exportManuscriptTei(
   if (includeFacsimile && surfaces.isNotEmpty) {
     out.add('<facsimile>');
     for (final s in surfaces) {
-      final dims = s.width != null && s.height != null
-          ? ' ulx="0" uly="0" lrx="${_attribute(s.width!)}" lry="${_attribute(s.height!)}"'
+      final width = s.provenance['width'], height = s.provenance['height'];
+      final dims = width != null && height != null
+          ? ' ulx="0" uly="0" lrx="${_attribute(width)}" lry="${_attribute(height)}"'
           : '';
+      final canvas = s.provenance['canvas'];
       out.add(
         '  <surface xml:id="${_attribute(s.id)}"'
-        '${s.n.isNotEmpty ? ' n="${_attribute(s.n)}"' : ''}$dims>',
+        '${s.n.isNotEmpty ? ' n="${_attribute(s.n)}"' : ''}'
+        '${canvas != null ? ' corresp="${_attribute(canvas)}"' : ''}$dims>',
       );
+      for (final key in ['scan', 'printed_folio']) {
+        if (s.provenance[key] case final value?) {
+          out.add('    <desc type="${key.replaceAll('_', '-')}">${_x(value)}</desc>');
+        }
+      }
       if (s.image.isNotEmpty) {
         out.add('    <graphic url="${_attribute(s.image)}"/>');
       }

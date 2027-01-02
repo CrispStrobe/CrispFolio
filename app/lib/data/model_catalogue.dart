@@ -2,16 +2,31 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'ocr_weights.dart';
+import 'word_alignment.dart' show hasNeuralEvidence, neuralEvidenceSource;
 
 /// The browser store and the inventory use the same local-model limits.
 enum BrowserModelRequirement { nativeHelper, translationConversion, extraWorkers, modelTooLarge }
 
+const browserTranslationLimitMB = 200;
+
 BrowserModelRequirement? browserModelRequirement(LocalModel model, int workers) {
+  if (model is CrispNlpModel &&
+      const {
+        'nlp-grc-v3',
+        'nlp-grc-v3-expanded',
+        'nlp-la-v3',
+        'nlp-la-v3-distilled',
+        'nlp-ar-v3',
+        'nlp-ar-v3-distilled',
+        'nlp-ar-v3-continued',
+      }.contains(model.id)) {
+    return null;
+  }
   if (model is CrispNlpModel || model.native != null) return BrowserModelRequirement.nativeHelper;
   if (model.convert && !model.convertsInPassing) {
     return BrowserModelRequirement.translationConversion;
   }
-  if (model.kept < 200) return null;
+  if (model.kept < browserTranslationLimitMB) return null;
   if (model is WordLinkModel && model.kept < 300) {
     return workers > 1 ? null : BrowserModelRequirement.extraWorkers;
   }
@@ -277,6 +292,10 @@ CatalogueModel _localEntry(LocalModel model) {
     CrispNlpModel() => (
       'Held-out POS and span scores on the treebanks and model revisions listed in the report.',
       '${_source}docs/crispnlp.md',
+    ),
+    WordLinkModel() when hasNeuralEvidence(model) => (
+      'Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.',
+      neuralEvidenceSource,
     ),
     MarkModel(id: 'marks-arabic') => ('Word confidence calibrated on WikiNews.', null),
     MarkModel(id: 'marks-hebrew') => (

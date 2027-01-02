@@ -1,0 +1,49 @@
+{
+  "registry": {
+    "schema": 1,
+    "checked": "2026-12-29",
+    "id": "castellano-venetiane-pacis",
+    "source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82",
+    "source_bytes": 234882,
+    "decision": "publish-tier-b",
+    "licence": "CC-BY-NC-SA-4.0",
+    "base_edition": "Giovanni Monticolo, RIS² XXII/4, Città di Castello 1900–1901, pp. 485–519",
+    "base_editor_death_year": 1909,
+    "digital_editor": "Michele Vescovo",
+    "rights_reason": "Exact cached CESURA TEI header identifies Vescovo and explicitly grants CC BY-NC-SA 4.0. The introduction identifies the historical Monticolo base and corrections to the prior digital version. The related Aracne edition also credits Vescovo and identifies the same historical base. No conflicting grant or third-party text provenance appears in this exported reading track. Retain the digital-edition licence, do not claim PD for its markup.",
+    "evidence": [
+      "https://www.cesura.info/textor/castellano-venetiane-pacis",
+      "https://doi.org/10.5281/zenodo.25013504",
+      "https://www.treccani.it/enciclopedia/giovanni-monticolo/",
+      "https://www.detail-aracne.it/exist/apps/aracne/sites/ara81/bibliography.html"
+    ],
+    "scope": "One Latin reading track, books I and II, 717 + 516 sequential numbered nonempty verses and 35 print-page markers. No inline apparatus, notes or separate metrical annotation imported. Not independently collated against all printed lines."
+  },
+  "published": [
+    {
+      "id": "castellano-da-bassano/poema-venetiane-pacis/cesura-textor/la-tei",
+      "author": "castellano-da-bassano",
+      "work": "poema-venetiane-pacis",
+      "source": "cesura-textor",
+      "variant": "la-tei",
+      "path": "authors/castellano-da-bassano/works/poema-venetiane-pacis/cesura-textor/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "CC-BY-NC-SA-4.0",
+      "credit": "Michele Vescovo (digital ed.); Giovanni Monticolo (1900–1901 base ed.); CESURA Textor, CC BY-NC-SA 4.0; https://doi.org/10.5281/zenodo.25013504",
+      "bytes": 41821,
+      "sha256": "139c7fe880819a480e3a28552fe3223235d65cb031c54d87c180651494532831",
+      "quality": "edition-tei",
+      "notes": "Both books, 1,233 numbered verses; historical Monticolo edition, 1900–1901, pp. 485–519; Textor revised the earlier digital reading. Original Latin track only; excludes introduction, metrical analysis and standOff. Digital edition licence retained; not a new critical edition. Structural checks, not independent token-level collation.",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=castellano-venetiane-pacis&data=tei&lang=en",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.textor-castellano-venetiane-pacis",
+      "components": 1,
+      "verses": 1233,
+      "source_bytes": 234882,
+      "source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82",
+      "uncompressed_bytes": 128591,
+      "uncompressed_sha256": "f7646ed31c402d8aaa751dfb78fb60b196c29e7388625e6453a3690cb82cced3"
+    }
+  ]
+}

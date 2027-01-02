@@ -7,6 +7,16 @@
       "verification": "publisher SHA-256 readback; independent remote byte/catalogue/manifest verification"
     },
     {
+      "registry_sha256": "28920b105029884d1121d681d679d42b7ccd2a823b7d7cc7d87b4f7ffc490f33",
+      "hf_revision": "852b196847489b62be2bd0b724766186271a9d91",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
+      "registry_sha256": "439ac95d11ffadc274b439b49ac690b5987f746ea48cd40343e41913237c1eb5",
+      "hf_revision": "9a51227c2523aa2badb73407b2eac7071bc4c461",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
       "registry_sha256": "74a3787312f67583bbad428007c55f5f699548eb6d1ec9b25321cbe14b2e48aa",
       "hf_revision": "22b86619d938f76a9a00659d67c31ba400098999",
       "verification": "Publisher SHA-256 readback; independent full raw, catalogue, manifest and original section-ID verification"
@@ -15,6 +25,26 @@
       "registry_sha256": "b885cfd2f9d0312bf819fb89fc8107a5c2b186b9e6cc17c8a7d86086fef6afa7",
       "hf_revision": "52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
       "verification": "publisher SHA-256 readback; independent remote byte/catalogue/manifest verification, plus independent object identity and size checks"
+    },
+    {
+      "registry_sha256": "cea1aad6024d381610af1f12ca907b01f34289216b816544a8cdcfbf3c87e586",
+      "hf_revision": "a8bc601cc0a0d6154d0a2e401e31c196aeeb5bd4",
+      "verification": "Independent full HF raw, audit, catalogue, manifest and original section-ID verification"
+    },
+    {
+      "registry_sha256": "cfb542ca51a8e29396d8ff799c4298261459244add5469070e346f1de950c879",
+      "hf_revision": "863265942babe78c8636c51d2df6b6098ab12dbf",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
+      "registry_sha256": "ec9fa1cb9fe81375496f3841919c63e16306a5ce238fa32aaa679ef63272bb75",
+      "hf_revision": "800ba93f083d80331f5d9401a5564868d6851867",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
+      "registry_sha256": "fcb984f1aeddc74efe2fbf2e0fa17e43b34dffb1dddeb183dcc0f404ba049903",
+      "hf_revision": "813e514de9a15d12e426a5393eaf49ff55d06f38",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
     }
   ]
 }

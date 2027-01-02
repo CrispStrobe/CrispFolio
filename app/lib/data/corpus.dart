@@ -1,18 +1,125 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
 import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import '../words/words.dart';
+import 'catalogue_cache.dart';
 import 'shelf.dart';
 
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
+  if (kIsWeb && _readerRevision.isNotEmpty) datasetEtextCollection,
   for (final c in collections)
     if (!kIsWeb || c.inBrowsers) c,
 ];
+
+// The Pages build emits one compressed reader index instead of requiring a
+// separate deferred module download for every collection. Native/dev builds
+// keep the generated collection readers as a fallback.
+const _readerRevision = String.fromEnvironment('GIT_HASH_FULL');
+const _datasetRevision = String.fromEnvironment('DATASET_REVISION');
+Map<String, List<Work>>? _webWorks;
+Future<Map<String, List<Work>>>? _loadingWebWorks;
+
+Future<Map<String, List<Work>>> _loadWebWorks() async {
+  final data = await rootBundle.load('reader-index.tsv.gz');
+  final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  return decodeReaderIndex(bytes, commit: _readerRevision, dataset: _datasetRevision);
+}
+
+/// Register the same current index for collection browsing and stable ID lookups.
+void initializeWebReaderIndex() {
+  if (kIsWeb && _readerRevision.isNotEmpty) {
+    setReaderIndexLoader(_readWebWorks);
+  }
+}
+
+Future<List<Work>?> _readWebWorks(String id) async {
+  try {
+    final rows = _webWorks ??= await (_loadingWebWorks ??= _loadWebWorks());
+    return rows[id] ?? (id == datasetEtextCollection.id ? const <Work>[] : null);
+  } catch (_) {
+    // Older/offline assets may use deferred modules, but the additional dataset
+    // must remain explicitly unavailable rather than looking like an empty corpus.
+    if (id == datasetEtextCollection.id) rethrow;
+    return null;
+  } finally {
+    _loadingWebWorks = null;
+  }
+}
+
+Future<List<Work>> readCollectionWorks(Collection collection) => worksOf(collection);
+
+/// A page-local snapshot. Keep successful indexes (including empty ones)
+/// during a retry, but never share partial results with the global corpus.
+class SourceIndexes {
+  SourceIndexes._(this._entries, this._forStore, this._read);
+
+  final Map<Collection, List<Work>?> _entries;
+  final bool _forStore;
+  final Future<List<Work>> Function(Collection) _read;
+
+  late final available = [
+    for (final entry in _entries.entries)
+      if (entry.value case final works? when works.isNotEmpty) (entry.key, works),
+  ];
+  late final missing = [
+    for (final e in _entries.entries)
+      if (e.value == null) e.key,
+  ];
+
+  static Future<SourceIndexes> load(
+    Iterable<Collection> sources, {
+    required bool forStore,
+    Future<List<Work>> Function(Collection) read = readCollectionWorks,
+  }) => SourceIndexes._({for (final c in sources) c: null}, forStore, read).retry();
+
+  Future<SourceIndexes> retry() async {
+    final entries = Map.of(_entries);
+    final admitted = <String, bool>{};
+    bool allows(String licence) => admitted.putIfAbsent(
+      licence,
+      () => Licence.parse(licence).availableInCorpus(forStore: _forStore),
+    );
+    await Future.wait(
+      missing.map((c) async {
+        final List<Work> works;
+        try {
+          works = await _read(c);
+        } on Object {
+          // Deferred libraries on the web may throw an Error while offline.
+          return;
+        }
+        entries[c] = [
+          for (final w in works)
+            if (allows(w.licence ?? c.licence)) w,
+        ];
+      }),
+    );
+    return SourceIndexes._(entries, _forStore, _read);
+  }
+
+  final _search = <Collection, WorkSearchIndex>{};
+
+  Iterable<Work> search(Collection source, List<Work> works, String query) {
+    if (query.trim().isEmpty) return works;
+    return (_search[source] ??= WorkSearchIndex(works)).search(query);
+  }
+
+  /// Browsing authors should not trigger another download of missing indexes.
+  late final partialCorpus = corpusOf([
+    for (final e in catalogue)
+      if (const {'bible', 'plain'}.contains(cachedEntryInfo(e).references) &&
+          cachedEntryInfo(e).licence.availableInCorpus(forStore: _forStore))
+        CorpusText.single(e),
+    for (final (source, works) in available)
+      for (final work in works) CorpusText.of(source, work),
+  ]);
+}
 
 typedef CorpusWork = WorkGroup<CorpusText>;
 
@@ -32,7 +139,10 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {
-      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      final (texts, readings) = await (
+        corpusTexts(collectionsHere, read: readCollectionWorks),
+        medievalReadings(),
+      ).wait;
       _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
         for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
@@ -45,33 +155,75 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   }
 }
 
+/// Reader lookups can still use the available source lists if one deferred
+/// collection or the separate facsimile catalogue fails. Only corpusFor caches
+/// a complete result. Each retry reuses successfully loaded collection rows.
+typedef ReaderCatalogue = ({Corpus<CorpusText> corpus, bool partial});
+
+Future<ReaderCatalogue> readerCatalogue(Shelf shelf) async {
+  try {
+    return (corpus: await corpusFor(shelf), partial: false);
+  } on Object {
+    final indexes = await SourceIndexes.load(
+      collectionsHere,
+      forStore: storeBuild || shelf.forStore,
+    );
+    return (corpus: indexes.partialCorpus, partial: true);
+  }
+}
+
 /// The work that [info] is a text of, with all its texts, or null.
-Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
-    (await corpusFor(shelf)).workOf(factsOf(info));
+Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async => info.references == 'lexicon'
+    ? null
+    : (await readerCatalogue(shelf)).corpus.workOf(factsOf(info));
+
+List<PackInfo>? _localCorpusPacks;
+Corpus<PackInfo>? _localCorpus;
 
 /// The books on this device of the work that [info] is a book of, in order, if
 /// books are texts of their own: `Lingua Latina V` to `X`.
 ({String title, List<String> ids})? booksHere(Shelf shelf, PackInfo info) {
   // The corpus is made of all texts here, so first a look at the title alone.
   if (workPartOf(info.title) == null) return null;
-  final work = Corpus.of(
-    shelf.packs.where((p) => const {'bible', 'plain'}.contains(p.references)),
-    factsOf,
-  ).workOf(factsOf(info));
+  final packs = shelf.packs;
+  final corpus = identical(_localCorpusPacks, packs) && _localCorpus != null
+      ? _localCorpus!
+      : (_localCorpus = Corpus.of(
+          (_localCorpusPacks = packs).where((p) => const {'bible', 'plain'}.contains(p.references)),
+          factsOf,
+        ));
+  final work = corpus.workOf(factsOf(info));
   if (work == null || work.partOf(info.id) == null) return null;
-  final language = info.language.split('-').first;
+  final dash = info.language.indexOf('-');
+  final language = dash < 0 ? info.language : info.language.substring(0, dash);
   final ids = [
     for (final p in work.variants)
-      if (p.language.split('-').first == language && work.partOf(p.id) != null) p.id,
+      if ((p.language.contains('-') ? p.language.split('-').first : p.language) == language &&
+          work.partOf(p.id) != null)
+        p.id,
   ];
   return ids.length < 2 ? null : (title: trTitle(work.title), ids: ids);
+}
+
+/// A direct link to a standalone reading needs no deferred collection indexes.
+/// Keep the same reading types and distribution checks as [corpusFor]. The
+/// shared lookup also contains hadith entries outside the standalone list.
+CorpusText? standaloneReading(Shelf shelf, String id) {
+  final hit = catalogueLookup()[id];
+  if (hit == null ||
+      !catalogue.contains(hit.entry) ||
+      !const {'bible', 'plain'}.contains(hit.info.references) ||
+      !hit.info.licence.availableInCorpus(forStore: storeBuild || shelf.forStore)) {
+    return null;
+  }
+  return CorpusText.single(hit.entry);
 }
 
 /// What is known of the text with [id], which is not installed: its work and,
 /// if it can be downloaded, the text. An id with the numbers of a work tells
 /// that much even where nobody offers the edition.
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
-  final work = (await corpusFor(shelf))
+  final work = (await readerCatalogue(shelf)).corpus
       .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
   return work == null
       ? null

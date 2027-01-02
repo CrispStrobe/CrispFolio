@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": "Commons file-specific CC BY-SA 3.0",
+  "rows": [
+    {
+      "file": "BAVLI 04 Pesahim 10 ARVE PESAHIM linenumbers.pdf",
+      "sha1": "b026660712f1365a35e812022a079de6d1a0c31e",
+      "pages": 95,
+      "characters": 162179,
+      "invalid_control_or_replacement": 39931,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    },
+    {
+      "file": "BAVLI 07 Sukka 03 LULAV HAGAZUL linenumbers.pdf",
+      "sha1": "aeb6db18dbabb7225146cf399975ea5effba9d75",
+      "pages": 53,
+      "characters": 210605,
+      "invalid_control_or_replacement": 25394,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    },
+    {
+      "file": "BAVLI 19 Kiddushin 01 29-41 num.pdf",
+      "sha1": "4457e42a0e3d3ac4162e66bb52ce0739ccbd71c1",
+      "pages": 63,
+      "characters": 131176,
+      "invalid_control_or_replacement": 23729,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    },
+    {
+      "file": "BAVLI 21 Bava metsia 02 ELU METSIOT linenumbers.pdf",
+      "sha1": "4216447da2df431e8da8cb5b685e697c4e93a137",
+      "pages": 75,
+      "characters": 98647,
+      "invalid_control_or_replacement": 23575,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    },
+    {
+      "file": "BAVLI 21 Bava metsia 03 HAMAFQID linenumbers.pdf",
+      "sha1": "4c06b36254221ed5c156fcc5290de3f96a86c910",
+      "pages": 251,
+      "characters": 163017,
+      "invalid_control_or_replacement": 16388,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    },
+    {
+      "file": "BAVLI 21 Bava metsia 06 HASOKHER ET HA'UMANIN line.pdf",
+      "sha1": "1d10f86219057e1a9f28726ccdf875cffbaa98b9",
+      "pages": 37,
+      "characters": 106549,
+      "invalid_control_or_replacement": 14231,
+      "odf_zip_header": false,
+      "status": "held: corrupt PDF text layer; no approved native text acquisition"
+    }
+  ]
+}

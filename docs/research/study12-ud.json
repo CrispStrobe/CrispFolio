@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "study": "STUDY-12",
+  "protocol": "pretokenized-cross-treebank-pilot",
+  "stanza_version": "1.10.1",
+  "torch_version": "2.5.1",
+  "python_version": "3.11.11",
+  "official_scorer": {
+    "repository": "ufal/conll2018",
+    "revision": "f2bc4dd16326d149d68bb53b427d3266fbe6a00a",
+    "path": "evaluation_script/conll18_ud_eval.py",
+    "sha256": "589506a892ccb4aa8b0164b2dcc6536ecb571441786f0618c0f6328656c1a582",
+    "licence": "MPL-2.0"
+  },
+  "resources": {
+    "repository": "stanfordnlp/stanza-resources",
+    "revision": "21fb79277e6a353ac7fded1252abbd1654c9efb4",
+    "path": "resources_1.10.0.json",
+    "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+  },
+  "percentage_point_tolerance": 0.0051,
+  "selection": "First eligible sentences in released test order; basic consecutive IDs, 1–80 words, nonblank whitespace-free forms and complete lemma, UPOS, HEAD and DEPREL; exclude MWT and empty nodes.",
+  "datasets": [
+    {
+      "language": "la",
+      "treebank": "Latin LLCT",
+      "repository": "UniversalDependencies/UD_Latin-LLCT",
+      "revision": "df63d06c5a7788b457f50bf37526146e9225c27d",
+      "release": "UD 2.17",
+      "path": "la_llct-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "split": "test",
+      "source_sha256": "81d9f57de66d83303ad4df54a60cd445ac089b50070d369831a632b4cf948e64",
+      "source_bytes": 2345127,
+      "sample_sha256": "3a803e3ebc64fe55425e055329823cdd24f3a374744f3480b9a71b24ff31012d",
+      "sentence_ids": [
+        "test-s1",
+        "test-s4",
+        "test-s5",
+        "test-s6",
+        "test-s7",
+        "test-s8",
+        "test-s9",
+        "test-s10",
+        "test-s11",
+        "test-s13",
+        "test-s14",
+        "test-s15",
+        "test-s16",
+        "test-s17",
+        "test-s18",
+        "test-s19",
+        "test-s20",
+        "test-s21",
+        "test-s22",
+        "test-s23",
+        "test-s24",
+        "test-s25",
+        "test-s26",
+        "test-s27",
+        "test-s29",
+        "test-s31",
+        "test-s32",
+        "test-s33",
+        "test-s34",
+        "test-s35",
+        "test-s36",
+        "test-s37"
+      ],
+      "tokens": 1027,
+      "eligible_sentences": 803,
+      "source_sentences": 884,
+      "excluded_sentences": {
+        "size": 57,
+        "missing_or_space": 23,
+        "nonbasic_rows": 1
+      },
+      "model": {
+        "repository": "stanfordnlp/stanza-la",
+        "revision": "3047a913665d621be10f53ea66e89c4287b5f68b",
+        "release": "v1.10.0",
+        "licence": "Apache-2.0",
+        "package": "ittb",
+        "training_treebank": "Latin ITTB",
+        "files": [
+          {
+            "path": "models/tokenize/ittb.pt",
+            "md5": "177cc8348d0b2c0396d533b17595da19",
+            "bytes": 623669
+          },
+          {
+            "path": "models/pos/ittb_nocharlm.pt",
+            "md5": "a992487ac0ee4d54e9a3e5207416ad6f",
+            "bytes": 23900184
+          },
+          {
+            "path": "models/lemma/ittb_nocharlm.pt",
+            "md5": "99f74a105480aad15767793d9f8867e9",
+            "bytes": 3206190
+          },
+          {
+            "path": "models/depparse/ittb_nocharlm.pt",
+            "md5": "e5dbf4d4806d0d880bbdffe452fbac49",
+            "bytes": 114809221
+          },
+          {
+            "path": "models/pretrain/conll17.pt",
+            "md5": "6e1befd1339ffade757db8294fc1803d",
+            "bytes": 106974152
+          }
+        ]
+      }
+    },
+    {
+      "language": "sa",
+      "treebank": "Sanskrit UFAL",
+      "repository": "UniversalDependencies/UD_Sanskrit-UFAL",
+      "revision": "dfb6802fca96a447032a8b5743ab42d7507c4fec",
+      "release": "UD 2.17",
+      "path": "sa_ufal-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "split": "test",
+      "source_sha256": "8e956d19e67e96d8fce8807a37f6d5b995db35df12a8b7ba233dbbaf74a4aa6f",
+      "source_bytes": 424719,
+      "sample_sha256": "571a271742ceb5041e23586896b8332abb6eac1bae267a72a8071178a8aa8315",
+      "sentence_ids": [
+        "panc0.s1",
+        "panc0.s2e",
+        "panc0.s5",
+        "panc0.s6",
+        "panc0.s13",
+        "panc0.s14a",
+        "panc0.s14b",
+        "panc0.s17",
+        "panc0.s17b",
+        "panc0.s24",
+        "panc0.s28",
+        "panc0.s29",
+        "panc0.s32",
+        "panc0.s36",
+        "panc0.s40",
+        "panc0.s46",
+        "panc0.s47",
+        "panc0.s47b",
+        "panc0.s48",
+        "panc1.s1",
+        "panc1.s4",
+        "panc1.s5",
+        "panc1.s9",
+        "panc1.s10"
+      ],
+      "tokens": 143,
+      "eligible_sentences": 95,
+      "source_sentences": 230,
+      "excluded_sentences": {
+        "nonbasic_rows": 135
+      },
+      "model": {
+        "repository": "stanfordnlp/stanza-sa",
+        "revision": "5bec5f27b4c99cebfc8b9efad273786fd5e3fde3",
+        "release": "v1.10.0",
+        "licence": "Apache-2.0",
+        "package": "vedic",
+        "training_treebank": "Sanskrit Vedic",
+        "files": [
+          {
+            "path": "models/tokenize/vedic.pt",
+            "md5": "a5fa6d31f4f4095c70d019cff86aa18d",
+            "bytes": 621547
+          },
+          {
+            "path": "models/pos/vedic_nocharlm.pt",
+            "md5": "f242a28212b83e4210b1b8f53020beb7",
+            "bytes": 17424592
+          },
+          {
+            "path": "models/lemma/vedic_nocharlm.pt",
+            "md5": "b5f226a68fc3238e27e826bc52f42eb9",
+            "bytes": 4050550
+          },
+          {
+            "path": "models/depparse/vedic_nocharlm.pt",
+            "md5": "d067af2b19e158b7c923b0c8956be1e8",
+            "bytes": 118509815
+          },
+          {
+            "path": "models/pretrain/fasttext157.pt",
+            "md5": "ebcd86695151eeabb3e6986cb3fe69cb",
+            "bytes": 186438324
+          }
+        ]
+      }
+    },
+    {
+      "language": "grc",
+      "treebank": "Ancient Greek PTNK",
+      "repository": "UniversalDependencies/UD_Ancient_Greek-PTNK",
+      "revision": "df0b550c9c6b52a568a0184bfcf190279ffe501a",
+      "release": "r2.17",
+      "path": "grc_ptnk-ud-test.conllu",
+      "licence": "CC-BY-SA-4.0",
+      "split": "test",
+      "source_sha256": "0cbd3512c08f451b530aed0626d32e04f6164e9f1977de6c439c509d5e0016d9",
+      "source_bytes": 1209450,
+      "sample_sha256": "55aba02dd8b0107af93086714ee6597f6c35703c821ec73cff74a29bf620557a",
+      "sentence_ids": [
+        "Septuagint-Genesis-19:1-grc",
+        "Septuagint-Genesis-19:2-grc",
+        "Septuagint-Genesis-19:3-grc",
+        "Septuagint-Genesis-19:4-grc",
+        "Septuagint-Genesis-19:5-grc",
+        "Septuagint-Genesis-19:6-grc",
+        "Septuagint-Genesis-19:7-grc",
+        "Septuagint-Genesis-19:8-grc",
+        "Septuagint-Genesis-19:9-grc",
+        "Septuagint-Genesis-19:10-grc",
+        "Septuagint-Genesis-19:11-grc",
+        "Septuagint-Genesis-19:12-grc",
+        "Septuagint-Genesis-19:13-grc",
+        "Septuagint-Genesis-19:14-grc",
+        "Septuagint-Genesis-19:15-grc",
+        "Septuagint-Genesis-19:16-grc",
+        "Septuagint-Genesis-19:17-grc",
+        "Septuagint-Genesis-19:18-grc",
+        "Septuagint-Genesis-19:19-grc",
+        "Septuagint-Genesis-19:20-grc",
+        "Septuagint-Genesis-19:21-grc",
+        "Septuagint-Genesis-19:22-grc",
+        "Septuagint-Genesis-19:23-grc",
+        "Septuagint-Genesis-19:24-grc",
+        "Septuagint-Genesis-19:25-grc",
+        "Septuagint-Genesis-19:26-grc",
+        "Septuagint-Genesis-19:27-grc",
+        "Septuagint-Genesis-19:28-grc",
+        "Septuagint-Genesis-19:29-grc",
+        "Septuagint-Genesis-19:30-grc",
+        "Septuagint-Genesis-19:31-grc",
+        "Septuagint-Genesis-19:32-grc"
+      ],
+      "tokens": 863,
+      "eligible_sentences": 405,
+      "source_sentences": 410,
+      "excluded_sentences": {
+        "nonbasic_rows": 5
+      },
+      "model": {
+        "repository": "stanfordnlp/stanza-grc",
+        "revision": "8ba93e62a79b67636fe8cd6a2ddd296dc19444b9",
+        "release": "v1.10.0",
+        "licence": "Apache-2.0",
+        "package": "perseus",
+        "training_treebank": "Ancient Greek Perseus",
+        "files": [
+          {
+            "path": "models/tokenize/perseus.pt",
+            "md5": "03f28ac135b1e50d909233806fd13131",
+            "bytes": 643313
+          },
+          {
+            "path": "models/pos/perseus_nocharlm.pt",
+            "md5": "fefd8557710fe69fe34604fc49002653",
+            "bytes": 18372328
+          },
+          {
+            "path": "models/lemma/perseus_nocharlm.pt",
+            "md5": "1244829f0b77e534b6f186ef8aaef8d0",
+            "bytes": 4754169
+          },
+          {
+            "path": "models/depparse/perseus_nocharlm.pt",
+            "md5": "732eb815a1fc97540b9934e8e5e57c73",
+            "bytes": 92638319
+          },
+          {
+            "path": "models/pretrain/conll17.pt",
+            "md5": "264dac470d65eba9b8aa937fbf162c85",
+            "bytes": 19844392
+          }
+        ]
+      }
+    }
+  ]
+}

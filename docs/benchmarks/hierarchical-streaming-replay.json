@@ -1,0 +1,770 @@
+{
+ "audits": {
+  "chapter-confirmation": {
+   "manifestSha256": "d343bb1968114dcb5dfac4aeb3b22bea22a011253eefb91901eb7c37185e5e88",
+   "unitsSha256": "764828c7d7d99362d3f43ee072d5e16f5bb4106f7d4fe09a0f6b8566e2c19b43",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "ea0036f7e57dbd58fb0a12d72e72a663bf83e148f46cd62f60bd3f186ca1d9cb",
+   "uniqueVectors": 411,
+   "truncatedVectors": 0
+  },
+  "meteorology-confirmation": {
+   "manifestSha256": "e8ecf5704df5ec0a501262df9406de8d9c808a6d8d655b1c08640a646236df5c",
+   "unitsSha256": "f210258807d16f39c0987934b10e6b8ae3d6057229355478c3eb1f1574aed051",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "07fd2e409db0b322709b5ad1d73e888265c53a0c149c7591b64fd81c39d2347b",
+   "uniqueVectors": 457,
+   "truncatedVectors": 0
+  },
+  "causis-replay": {
+   "manifestSha256": "5f8c8a8e96ca6866bc5811ee95f6dd26ec035736e9e15bc7abd5ab927cdc6b3a",
+   "unitsSha256": "3bd727a9fb9bb812bb65f77cb69a779ba4e84824064b607207d724680b0380ce",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "77fad3e7f8662a5f2e28bf396860580c2310aae742864fce1e2c029f843cc9d3",
+   "uniqueVectors": 436,
+   "truncatedVectors": 0
+  },
+  "avic-generation": {
+   "manifestSha256": "974710f42694c0b7c5c6d07c9ee2ae51a14dc30a9d91f21bf02fab86cfef6a66",
+   "unitsSha256": "926e0ed8a69a99768e90dfe4dfe6fcc3f94dbb34898f8c5c0929a4a44823ff20",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "89a6684f9ab55e952a8cc695176eee0b3483187a47f5c13a5da901efc2e9ec8a",
+   "uniqueVectors": 546,
+   "truncatedVectors": 0
+  }
+ },
+ "cases": {
+  "chapter-confirmation/intact": {
+   "windowPairs": 42158,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 60,
+    "centered-coarse": 6,
+    "centered-fine": 106,
+    "centered-corroborated": 57
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/targetOmissions": {
+   "windowPairs": 25413,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 40,
+    "centered-coarse": 5,
+    "centered-fine": 65,
+    "centered-corroborated": 28
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/sourceOmissions": {
+   "windowPairs": 23540,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 37,
+    "centered-coarse": 4,
+    "centered-fine": 69,
+    "centered-corroborated": 25
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/bothStaggered": {
+   "windowPairs": 19360,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 3,
+    "fine": 34,
+    "centered-coarse": 3,
+    "centered-fine": 67,
+    "centered-corroborated": 12
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/sourceMerges": {
+   "windowPairs": 42158,
+   "tileCells": 4312,
+   "anchors": {
+    "coarse": 5,
+    "fine": 60,
+    "centered-coarse": 5,
+    "centered-fine": 107,
+    "centered-corroborated": 52
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/targetMerges": {
+   "windowPairs": 42158,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 5,
+    "fine": 60,
+    "centered-coarse": 5,
+    "centered-fine": 104,
+    "centered-corroborated": 47
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/reverse": {
+   "windowPairs": 42158,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 60,
+    "centered-coarse": 6,
+    "centered-fine": 106,
+    "centered-corroborated": 57
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/permutation": {
+   "windowPairs": 42158,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 60,
+    "centered-coarse": 6,
+    "centered-fine": 106,
+    "centered-corroborated": 57
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/prefixSuffix": {
+   "windowPairs": 30336,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 40,
+    "centered-coarse": 6,
+    "centered-fine": 79,
+    "centered-corroborated": 45
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/suffixPrefix": {
+   "windowPairs": 25200,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 37,
+    "centered-coarse": 4,
+    "centered-fine": 71,
+    "centered-corroborated": 34
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "chapter-confirmation/disjointPrefixSuffix": {
+   "windowPairs": 4851,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 1,
+    "fine": 15,
+    "centered-coarse": 2,
+    "centered-fine": 39,
+    "centered-corroborated": 25
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "chapter-confirmation/disjointSuffixPrefix": {
+   "windowPairs": 2660,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 2,
+    "fine": 13,
+    "centered-coarse": 1,
+    "centered-fine": 25,
+    "centered-corroborated": 8
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "chapter-confirmation/disjointEvenOdd": {
+   "windowPairs": 8470,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 2,
+    "fine": 22,
+    "centered-coarse": 2,
+    "centered-fine": 42,
+    "centered-corroborated": 15
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "chapter-confirmation/disjointOddEven": {
+   "windowPairs": 10944,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 2,
+    "fine": 18,
+    "centered-coarse": 3,
+    "centered-fine": 49,
+    "centered-corroborated": 17
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "meteorology-confirmation/intact": {
+   "windowPairs": 51612,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 12,
+    "fine": 106,
+    "centered-coarse": 12,
+    "centered-fine": 145,
+    "centered-corroborated": 114
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/targetOmissions": {
+   "windowPairs": 41208,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 9,
+    "fine": 86,
+    "centered-coarse": 9,
+    "centered-fine": 120,
+    "centered-corroborated": 89
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/sourceOmissions": {
+   "windowPairs": 41492,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 9,
+    "fine": 84,
+    "centered-coarse": 9,
+    "centered-fine": 119,
+    "centered-corroborated": 88
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/bothStaggered": {
+   "windowPairs": 30340,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 7,
+    "fine": 70,
+    "centered-coarse": 8,
+    "centered-fine": 104,
+    "centered-corroborated": 62
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/sourceMerges": {
+   "windowPairs": 51612,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 8,
+    "fine": 106,
+    "centered-coarse": 8,
+    "centered-fine": 145,
+    "centered-corroborated": 91
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/targetMerges": {
+   "windowPairs": 51612,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 8,
+    "fine": 106,
+    "centered-coarse": 8,
+    "centered-fine": 145,
+    "centered-corroborated": 65
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/reverse": {
+   "windowPairs": 51612,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 12,
+    "fine": 106,
+    "centered-coarse": 12,
+    "centered-fine": 145,
+    "centered-corroborated": 114
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/permutation": {
+   "windowPairs": 51612,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 12,
+    "fine": 106,
+    "centered-coarse": 12,
+    "centered-fine": 145,
+    "centered-corroborated": 114
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/prefixSuffix": {
+   "windowPairs": 32505,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 69,
+    "centered-coarse": 6,
+    "centered-fine": 105,
+    "centered-corroborated": 64
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/suffixPrefix": {
+   "windowPairs": 32683,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 72,
+    "centered-coarse": 6,
+    "centered-fine": 104,
+    "centered-corroborated": 63
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "meteorology-confirmation/disjointPrefixSuffix": {
+   "windowPairs": 4332,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 2,
+    "fine": 18,
+    "centered-coarse": 2,
+    "centered-fine": 39,
+    "centered-corroborated": 10
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "meteorology-confirmation/disjointSuffixPrefix": {
+   "windowPairs": 4392,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 1,
+    "fine": 22,
+    "centered-coarse": 3,
+    "centered-fine": 37,
+    "centered-corroborated": 10
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "meteorology-confirmation/disjointEvenOdd": {
+   "windowPairs": 12423,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 3,
+    "fine": 37,
+    "centered-coarse": 4,
+    "centered-fine": 58,
+    "centered-corroborated": 13
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "meteorology-confirmation/disjointOddEven": {
+   "windowPairs": 12312,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 39,
+    "centered-coarse": 5,
+    "centered-fine": 60,
+    "centered-corroborated": 21
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "causis-replay/intact": {
+   "windowPairs": 46948,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 24,
+    "fine": 89,
+    "centered-coarse": 29,
+    "centered-fine": 120,
+    "centered-corroborated": 74
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/targetOmissions": {
+   "windowPairs": 35890,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 20,
+    "fine": 72,
+    "centered-coarse": 23,
+    "centered-fine": 106,
+    "centered-corroborated": 60
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/sourceOmissions": {
+   "windowPairs": 36300,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 20,
+    "fine": 72,
+    "centered-coarse": 22,
+    "centered-fine": 95,
+    "centered-corroborated": 55
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/bothStaggered": {
+   "windowPairs": 30300,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 14,
+    "fine": 62,
+    "centered-coarse": 18,
+    "centered-fine": 84,
+    "centered-corroborated": 44
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/sourceMerges": {
+   "windowPairs": 46948,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 17,
+    "fine": 89,
+    "centered-coarse": 19,
+    "centered-fine": 123,
+    "centered-corroborated": 63
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/targetMerges": {
+   "windowPairs": 46948,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 18,
+    "fine": 89,
+    "centered-coarse": 20,
+    "centered-fine": 119,
+    "centered-corroborated": 63
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/reverse": {
+   "windowPairs": 46948,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 24,
+    "fine": 89,
+    "centered-coarse": 29,
+    "centered-fine": 120,
+    "centered-corroborated": 74
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/permutation": {
+   "windowPairs": 46948,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 24,
+    "fine": 89,
+    "centered-coarse": 29,
+    "centered-fine": 120,
+    "centered-corroborated": 74
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/prefixSuffix": {
+   "windowPairs": 25670,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 17,
+    "fine": 49,
+    "centered-coarse": 17,
+    "centered-fine": 89,
+    "centered-corroborated": 36
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/suffixPrefix": {
+   "windowPairs": 25482,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 15,
+    "fine": 53,
+    "centered-coarse": 18,
+    "centered-fine": 84,
+    "centered-corroborated": 35
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/disjointPrefixSuffix": {
+   "windowPairs": 5472,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 3,
+    "fine": 21,
+    "centered-coarse": 4,
+    "centered-fine": 40,
+    "centered-corroborated": 8
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "causis-replay/disjointSuffixPrefix": {
+   "windowPairs": 5487,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 19,
+    "centered-coarse": 6,
+    "centered-fine": 33,
+    "centered-corroborated": 11
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "causis-replay/disjointEvenOdd": {
+   "windowPairs": 16048,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 13,
+    "fine": 50,
+    "centered-coarse": 15,
+    "centered-fine": 76,
+    "centered-corroborated": 55
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "causis-replay/disjointOddEven": {
+   "windowPairs": 8056,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 9,
+    "fine": 37,
+    "centered-coarse": 12,
+    "centered-fine": 49,
+    "centered-corroborated": 23
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/intact": {
+   "windowPairs": 73505,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 103,
+    "centered-coarse": 6,
+    "centered-fine": 150,
+    "centered-corroborated": 111
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/targetOmissions": {
+   "windowPairs": 50851,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 74,
+    "centered-coarse": 4,
+    "centered-fine": 125,
+    "centered-corroborated": 71
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/sourceOmissions": {
+   "windowPairs": 50630,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 79,
+    "centered-coarse": 4,
+    "centered-fine": 130,
+    "centered-corroborated": 78
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/bothStaggered": {
+   "windowPairs": 41998,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 3,
+    "fine": 71,
+    "centered-coarse": 3,
+    "centered-fine": 117,
+    "centered-corroborated": 61
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "avic-generation/sourceMerges": {
+   "windowPairs": 73505,
+   "tileCells": 6930,
+   "anchors": {
+    "coarse": 4,
+    "fine": 103,
+    "centered-coarse": 4,
+    "centered-fine": 154,
+    "centered-corroborated": 73
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/targetMerges": {
+   "windowPairs": 73505,
+   "tileCells": 6710,
+   "anchors": {
+    "coarse": 4,
+    "fine": 103,
+    "centered-coarse": 4,
+    "centered-fine": 150,
+    "centered-corroborated": 79
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "avic-generation/reverse": {
+   "windowPairs": 73505,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 103,
+    "centered-coarse": 6,
+    "centered-fine": 150,
+    "centered-corroborated": 111
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/permutation": {
+   "windowPairs": 73505,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 6,
+    "fine": 103,
+    "centered-coarse": 6,
+    "centered-fine": 150,
+    "centered-corroborated": 111
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/prefixSuffix": {
+   "windowPairs": 52710,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 74,
+    "centered-coarse": 4,
+    "centered-fine": 130,
+    "centered-corroborated": 76
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/suffixPrefix": {
+   "windowPairs": 52205,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 4,
+    "fine": 84,
+    "centered-coarse": 4,
+    "centered-fine": 123,
+    "centered-corroborated": 70
+   },
+   "priorPassed": true,
+   "centeredPassed": true
+  },
+  "avic-generation/disjointPrefixSuffix": {
+   "windowPairs": 9009,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 1,
+    "fine": 26,
+    "centered-coarse": 1,
+    "centered-fine": 56,
+    "centered-corroborated": 15
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "avic-generation/disjointSuffixPrefix": {
+   "windowPairs": 8432,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 1,
+    "fine": 34,
+    "centered-coarse": 1,
+    "centered-fine": 48,
+    "centered-corroborated": 13
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "avic-generation/disjointEvenOdd": {
+   "windowPairs": 18204,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 1,
+    "fine": 42,
+    "centered-coarse": 2,
+    "centered-fine": 75,
+    "centered-corroborated": 21
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  },
+  "avic-generation/disjointOddEven": {
+   "windowPairs": 18526,
+   "tileCells": 4096,
+   "anchors": {
+    "coarse": 2,
+    "fine": 45,
+    "centered-coarse": 2,
+    "centered-fine": 73,
+    "centered-corroborated": 21
+   },
+   "priorPassed": false,
+   "centeredPassed": false
+  }
+ },
+ "exactAnchorIdentities": true,
+ "scoreAbsoluteTolerance": 1e-12,
+ "unchangedPriorDecisions": 56,
+ "readerPromotion": false
+}

@@ -59,6 +59,10 @@ void main() {
     expect(parts.last.layers['analysis'], contains('IMPV'));
     expect(parts.last.layers['morph'], contains('Mood=Imp'));
     const stem = '(1:1:1:1)\tkataba\tV\tSTEM|POS:V|ROOT:ktb';
+    final noun = quranSegments(['(1:1:1:1)\tkitAb\tN\tSTEM|POS:N|VN|DEF']).single;
+    expect(noun.layers['morph'], 'VerbForm=Vnoun|Definite=Def');
+    final demonstrative = quranSegments(['(1:1:1:1)\th*A\tDEM\tSTEM|POS:DEM|MS']).single;
+    expect(demonstrative.layers['morph'], 'PronType=Dem|Gender=Masc|Number=Sing');
     final jussive = quranSegments(['$stem|IMPF|MOOD:JUS']).single;
     expect(explainMorphology(jussive.layers['morph']!, 'ar'), 'imperfective, jussive');
     for (final broken in [

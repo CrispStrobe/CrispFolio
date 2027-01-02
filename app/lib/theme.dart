@@ -1,8 +1,40 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/arabic_letters.dart';
 import 'data/diacritics_fonts.dart';
 import 'data/shelf.dart';
+
+const deferScriptFonts = bool.fromEnvironment('FOLIO_DEFER_SCRIPTS');
+const _scripts = {
+  'Noto Sans Syriac': 'assets/fonts/NotoSansSyriac.ttf',
+  'Noto Sans Thai': 'assets/fonts/NotoSansThai.ttf',
+  'Noto Sans Coptic': 'assets/fonts/NotoSansCoptic-Regular.ttf',
+};
+final _requested = <String>{};
+
+Future<void> _ensureScript(String family) async {
+  final asset = _scripts[family];
+  if (asset == null || !_requested.add(family)) return;
+  try {
+    await (FontLoader(family)..addFont(rootBundle.load(asset))).load();
+  } catch (_) {
+    // Let a later visit retry a transient failure.
+    _requested.remove(family);
+  }
+}
+
+/// A quotation or title may use any script regardless of the book's language.
+/// Restore the full fallback chain after first paint, one face at a time.
+/// Explicit reading styles can request their own face immediately.
+Future<void> loadFallbackScripts() async {
+  await WidgetsBinding.instance.endOfFrame;
+  for (final family in _scripts.keys) {
+    await _ensureScript(family);
+  }
+}
 
 const _fallback = [
   'Gentium Plus',
@@ -11,6 +43,8 @@ const _fallback = [
   'Noto Sans Syriac',
   'Noto Sans Coptic',
   'Noto Sans Thai',
+  'Edition Titles',
+  'Edition Kana Hangul',
 ];
 
 List<String> _fallbackFor(String family) => _fallbacks[family] ??= List.unmodifiable([
@@ -111,7 +145,7 @@ TextStyle readingStyle(
       !typed && (isArabic(language) || isHebrew(language) || isAncientGreek(language));
   final shelf = needsShelf ? ShelfScope.maybeOf(context) : null;
   final arabic = switch (shelf?.arabicLetters) {
-    ArabicLetters.metre when !verse => ArabicLetters.plain,
+    final chosen? when chosen.scansMetre && !verse => ArabicLetters.plain,
     final chosen => chosen ?? ArabicLetters.plain,
   };
   final hebrew = shelf?.hebrewLetters ?? HebrewLetters.plain;
@@ -130,7 +164,7 @@ TextStyle readingStyle(
     _ => ('Gentium Plus', 1.0, 1.55),
   };
   final features = switch (baseLang) {
-    'ar' when arabic == ArabicLetters.vowels && shelf != null && !shelf.showCaseEndings => [
+    'ar' when arabic.addsVowels && shelf != null && !shelf.showCaseEndings => [
       FontFeature.stylisticSet(1),
     ],
     'hbo' || 'he' || 'arc' when shelf != null => hebrewFontFeatures(
@@ -138,6 +172,7 @@ TextStyle readingStyle(
       noDagesh: shelf.hebrewNoDagesh,
       knownOnly: shelf.hebrewKnownOnly,
       bareYhwh: shelf.hebrewBareYhwh,
+      dotsOnly: shelf.hebrewDotsOnly,
       mishnah: shelf.hebrewMishnah,
     ),
     'grc' when shelf != null => greekFontFeatures(
@@ -148,6 +183,9 @@ TextStyle readingStyle(
     ),
     _ => const <FontFeature>[],
   };
+  if (deferScriptFonts && _scripts.containsKey(family) && !_requested.contains(family)) {
+    unawaited(_ensureScript(family));
+  }
   return TextStyle(
     fontFamily: family,
     fontFamilyFallback: _fallbackFor(family),

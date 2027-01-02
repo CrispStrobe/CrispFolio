@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrispFolio · Update</title>
+<style>
+  :root { color-scheme: light dark }
+  body { margin: 15vh auto; padding: 1.5rem; max-width: 32rem; font: 1.125rem/1.55 system-ui }
+  a { margin-inline-end: 1em }
+  h1 { font-size: 1.4rem }
+</style>
+<h1>CrispFolio</h1>
+<p role="status">Checking for updates…</p>
+<a id="retry" hidden href="">Retry</a>
+<a id="reset" hidden>Hard reset</a>
+<a id="return" hidden href="../../">Return to reader</a>
+<script type="module">
+  const labels = {
+    en: {
+      installing: 'Installing the latest reader…',
+      waiting: 'Save your work, then close other CrispFolio windows or choose Hard reset.',
+      error: 'Could not verify the new reader. Check your connection and try again. Your saved texts are still on this device.',
+      retry: 'Retry', reset: 'Hard reset', back: 'Return to reader',
+    },
+    de: {
+      installing: 'Die neueste Version wird installiert…',
+      waiting: 'Speichern Sie Ihre Arbeit. Schließen Sie andere CrispFolio-Fenster oder wählen Sie „Zurücksetzen“.',
+      error: 'Die neue Version konnte nicht geprüft werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ihre gespeicherten Texte bleiben auf diesem Gerät.',
+      retry: 'Erneut versuchen', reset: 'Zurücksetzen', back: 'Zurück zum Lesefenster',
+    },
+    fr: {
+      installing: 'Installation de la dernière version…',
+      waiting: 'Enregistrez votre travail, puis fermez les autres fenêtres de CrispFolio ou choisissez « Réinitialiser ».',
+      error: 'Impossible de vérifier la nouvelle version. Vérifiez votre connexion et réessayez. Vos textes enregistrés restent sur cet appareil.',
+      retry: 'Réessayer', reset: 'Réinitialiser', back: 'Revenir à la lecture',
+    },
+  };
+  const language = navigator.language.split('-')[0];
+  const text = labels[language] || labels.en;
+  document.documentElement.lang = labels[language] ? language : 'en';
+  const reset = document.querySelector('#reset');
+  const resetUrl = new URL(location.href);
+  resetUrl.search = '?reset=' + Date.now();
+  reset.href = resetUrl.href;
+  reset.textContent = text.reset;
+  const retry = document.querySelector('#retry');
+  retry.textContent = text.retry;
+  retry.href = location.href;
+  retry.onclick = event => { event.preventDefault(); location.reload(); };
+  const back = document.querySelector('#return');
+  back.textContent = text.back;
+  back.hash = location.hash;
+  const status = document.querySelector('p');
+  // Some browsers keep a background client alive even after the visible
+  // reader closes. Keep an explicit way out without closing another editor.
+  const offerRecovery = () => {
+    back.hidden = false;
+    retry.hidden = false;
+    reset.hidden = new URL(location.href).searchParams.has('reset');
+  };
+  setTimeout(offerRecovery, 15000);
+  const report = state => {
+    if (status.dataset.state === state) return;
+    if (state === 'waiting' || state === 'error') offerRecovery();
+    status.dataset.state = state;
+    status.textContent = text[state];
+  };
+  report('installing');
+  import('./recover.mjs?reset=4').then(({recover}) => recover(window, report)).catch(error => {
+    console.error(error);
+    report('error');
+  });
+</script>
+</html>

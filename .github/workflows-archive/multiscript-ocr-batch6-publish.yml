@@ -1,0 +1,121 @@
+name: Sharded column-OCR Batch 6 (Tier A Bretschneider 1840 complete A–Ω, grc→la)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-multiscript-ocr-batch6
+  cancel-in-progress: false
+jobs:
+  ocr_shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Bretschneider 1840 (3rd ed., complete A–Ω, 499 pp., NOT_IN_COPYRIGHT, 2 cols) - 5 shards
+          - lexicon_id: bretschneider-1840-ocr
+            pdf_url: https://archive.org/download/lexiconmanualeg04bretgoog/lexiconmanualeg04bretgoog.pdf
+            langs: grc+lat
+            columns: 2
+            shard: 0
+            start: 1
+            end: 100
+          - lexicon_id: bretschneider-1840-ocr
+            pdf_url: https://archive.org/download/lexiconmanualeg04bretgoog/lexiconmanualeg04bretgoog.pdf
+            langs: grc+lat
+            columns: 2
+            shard: 1
+            start: 101
+            end: 200
+          - lexicon_id: bretschneider-1840-ocr
+            pdf_url: https://archive.org/download/lexiconmanualeg04bretgoog/lexiconmanualeg04bretgoog.pdf
+            langs: grc+lat
+            columns: 2
+            shard: 2
+            start: 201
+            end: 300
+          - lexicon_id: bretschneider-1840-ocr
+            pdf_url: https://archive.org/download/lexiconmanualeg04bretgoog/lexiconmanualeg04bretgoog.pdf
+            langs: grc+lat
+            columns: 2
+            shard: 3
+            start: 301
+            end: 400
+          - lexicon_id: bretschneider-1840-ocr
+            pdf_url: https://archive.org/download/lexiconmanualeg04bretgoog/lexiconmanualeg04bretgoog.pdf
+            langs: grc+lat
+            columns: 2
+            shard: 4
+            start: 401
+            end: 510
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Poppler, Tesseract grc+lat, and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-grc tesseract-ocr-lat
+          python3 -m pip install -q Pillow
+      - name: Run column-OCR shard ${{ matrix.lexicon_id }} #${{ matrix.shard }}
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: >-
+          python3 -m tool.batch_ocr_lexicon shard
+          --lexicon-id "${{ matrix.lexicon_id }}"
+          --pdf-url "${{ matrix.pdf_url }}"
+          --langs "${{ matrix.langs }}"
+          --columns "${{ matrix.columns }}"
+          --dpi 220
+          --start-page "${{ matrix.start }}"
+          --end-page "${{ matrix.end }}"
+          --out "$RUNNER_TEMP/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr6-${{ matrix.lexicon_id }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl
+          retention-days: 1
+
+  assemble_and_publish:
+    needs: ocr_shard
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and huggingface_hub
+        run: python3 -m pip install -q Pillow 'huggingface_hub==0.36.0'
+      - name: Run Python OCR TEI unit tests
+        run: python3 -m unittest tool/test_multiscript_ocr_tei.py tool/test_multiscript_lexicon_ocr.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr6-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Assemble TEI, build & smoke-verify pack, and publish to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_multiscript_ocr_batch6.py
+          --shards-dir "$RUNNER_TEMP/shards"
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

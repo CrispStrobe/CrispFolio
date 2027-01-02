@@ -1,0 +1,5399 @@
+{
+  "schema": 1,
+  "checked": "2026-12-30",
+  "scope": "Discovery only, individual files not all reviewed. Actual file licence must be checked; 19 inspected headers say CC BY-NC-SA 3.0 IT, while records say CC BY-NC 3.0. No implied clearance from collection metadata.",
+  "source": "https://dspace-clarin-it.ilc.cnr.it/server/api/discover/search/objects?query=digilibLT&size=100",
+  "records": [
+    {
+      "handle": "20.500.11752/OPEN-579",
+      "uuid": "f1ae0e71-39e3-4bb9-8d9c-f0f3d1db113a",
+      "title": "De controuersiis agrorum",
+      "authors": [
+        "Agennius Vrbicus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-579",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-580",
+      "uuid": "efc980e8-f750-469e-ac9c-fdd11c094d3e",
+      "title": "De metris Horatianis",
+      "authors": [
+        "Aphtonius = Marius Victorinus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-580",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-581",
+      "uuid": "30edecfb-91fb-4cd2-a0e1-0d681963e7ec",
+      "title": "Ars de orthographia",
+      "authors": [
+        "Agroecius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-581",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-582",
+      "uuid": "8f7f290f-4eb7-4dad-8b05-bc59360253a3",
+      "title": "Altercatio Hadriani Augusti et Epicteti Philosophi",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-582",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-583",
+      "uuid": "1ab97b98-b037-4fc5-8eb1-15e00cb25f2f",
+      "title": "Asclepius",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-583",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-584",
+      "uuid": "e3aa90c4-187b-49b0-a7af-a9db869a7d6f",
+      "title": "Rerum gestarum libri qui supersunt",
+      "authors": [
+        "Ammianus Marcellinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-584",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-585",
+      "uuid": "9d8d4372-49dc-4d76-a1d9-6234c0a0c8a2",
+      "title": "Liber memorialis",
+      "authors": [
+        "Lucius Ampelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-585",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-586",
+      "uuid": "fa7f0296-2315-4430-8ac3-f77907954dc6",
+      "title": "Excerpta Valesiana pars posterior",
+      "authors": [
+        "Anonymus Valesianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-586",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-587",
+      "uuid": "66b7d1cc-194c-4794-8a49-b4b6b0f85b1d",
+      "title": "Ad Theodoricum regem Francorum epistula de obseruatione ciborum",
+      "authors": [
+        "Anthimus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-587",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-588",
+      "uuid": "c6b36fbc-f45a-4a87-a5ac-2f78fe2bd767",
+      "title": "De metris omnibus",
+      "authors": [
+        "Aphthonius = Marius Victorinus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-588",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-590",
+      "uuid": "d18c9cf2-4891-476b-b240-0dcaa205385c",
+      "title": "De re coquinaria",
+      "authors": [
+        "Apicius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-590",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-591",
+      "uuid": "f287a66d-e33a-4acc-a64b-3fbc2b58a75c",
+      "title": "De rhetorica",
+      "authors": [
+        "Augustinus, Aurelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-591",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-592",
+      "uuid": "e6a09aac-d14b-4bb6-b98c-a490a9a46fba",
+      "title": "Liber de Caesaribus",
+      "authors": [
+        "Sextus Aurelius Victor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-592",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-593",
+      "uuid": "8dc4fdaa-9429-4dac-83ae-10d7015a20fb",
+      "title": "Epitome de Caesaribus",
+      "authors": [
+        "Aurelius Victor Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-593",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-594",
+      "uuid": "a7d6585a-6f6a-40d9-b4c9-d670a2a66537",
+      "title": "Liber de uiris illustribus urbis Romae",
+      "authors": [
+        "Aurelius Victor Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-594",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-595",
+      "uuid": "1b3d1e6c-7e7f-4db2-91d5-bca8964b8be7",
+      "title": "Origo gentis Romanae",
+      "authors": [
+        "Aurelius Victor Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-595",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-596",
+      "uuid": "f347a27b-81b6-4cb4-b703-3ffa8fb7aca5",
+      "title": "De figuris",
+      "authors": [
+        "Aquila Romanus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-596",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-597",
+      "uuid": "4c43700f-0de6-47d5-8e9f-747d09fbfe33",
+      "title": "Exempla elocutionum",
+      "authors": [
+        "Arusianus Messius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-597",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-598",
+      "uuid": "b40bb3b0-bac5-4c42-b2bd-090f232c4b17",
+      "title": "Grammatica Vergiliana",
+      "authors": [
+        "Asper (Aemilius?)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-598",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-599",
+      "uuid": "9aead9be-43d1-4f62-a248-3164f7d51a1e",
+      "title": "Ars Grammatica",
+      "authors": [
+        "Asper (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-599",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-600",
+      "uuid": "8a8eb2e0-e458-44fe-b17f-8f63d8926d2e",
+      "title": "Excerpta de Scauro et Palladio",
+      "authors": [
+        "Audax"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-600",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-601",
+      "uuid": "c77d325e-c689-4045-ac14-0d4508b460f5",
+      "title": "Gratiarum Actio",
+      "authors": [
+        "Ausonius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-601",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-602",
+      "uuid": "ce929a33-9c26-44a1-b6e6-847a55ccc62b",
+      "title": "Cento nuptialis: epistula praef.",
+      "authors": [
+        "Ausonius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-602",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-603",
+      "uuid": "3d578d40-4dc8-429c-a7f3-4d6f772e21b3",
+      "title": "De Metris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-603",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-604",
+      "uuid": "96382f06-e03e-4327-9e78-f62d5cc8d213",
+      "title": "Breviatio pedum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-604",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-605",
+      "uuid": "0e1a5277-e702-4ea4-a60b-509aefb9f27d",
+      "title": "Analytica priora Aristotelis latine uersa",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-605",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-606",
+      "uuid": "9e1bb584-eef5-4c3f-bcf1-a4a1b0bc6c5c",
+      "title": "Analytica posteriora Aristotelis latine uersa",
+      "authors": [
+        "Boethius (Ps.) - Iacobus Veneticus Graecus (?)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-606",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-607",
+      "uuid": "07e08806-071a-48a8-acbc-ead7795e428a",
+      "title": "Categoriae Aristotelis Latine uersae",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-607",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-608",
+      "uuid": "a23629cb-0261-4fc3-a1ad-3a68bd9f4f89",
+      "title": "In categorias Aristotelis commentarius",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-608",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-609",
+      "uuid": "7cc206e7-746b-468e-aacc-743ce2532396",
+      "title": "Philosophiae consolatio",
+      "authors": [
+        "Boethius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-609",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-610",
+      "uuid": "d85bab97-2583-43b2-96a6-1b7f659b501b",
+      "title": "De differentiis topicis",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-610",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-611",
+      "uuid": "c4d07270-8fc1-4d9c-9fa4-fa8de2e5c778",
+      "title": "De diuisione",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-611",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-612",
+      "uuid": "5777e18b-ca96-4256-bd47-fae573f7884a",
+      "title": "De sophisticis elenchis liber Aristotelis latine uersus",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-612",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-613",
+      "uuid": "3ef2f01f-c789-44ff-be4f-d8f6a35c01cc",
+      "title": "Peri hermeneias liber Aristotelis latine uersus",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-613",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-614",
+      "uuid": "c5a064a0-c937-4a80-884f-f493f01d81d2",
+      "title": "In Porphyrii Isagogen commentarii prima editio",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-614",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-615",
+      "uuid": "e21c10ce-3174-46eb-842f-9cae79e38833",
+      "title": "Porphyrii Isagoge e Graeco uersa",
+      "authors": [
+        "Boethius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-615",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-616",
+      "uuid": "7b75b30a-22af-4c55-8613-2e0bb41917ba",
+      "title": "De syllogismo categorico",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-616",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-617",
+      "uuid": "e5e66edc-822d-4c4f-bcde-08f07f82183e",
+      "title": "Introductio ad syllogismos cathegoricus",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-617",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-618",
+      "uuid": "6a761413-6053-4d5f-a3a6-f3822f5f965f",
+      "title": "De hypotheticis syllogismis",
+      "authors": [
+        "Boethius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-618",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-619",
+      "uuid": "8f3edd11-d1cc-476f-ba93-fcd911d4d460",
+      "title": "De salutaribus praeceptis",
+      "authors": [
+        "Caelius Aurelianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-619",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-620",
+      "uuid": "8be0bf72-670c-4ce8-a5e6-8a99c982c990",
+      "title": "De speciali significatione diaeticarum passionum",
+      "authors": [
+        "Caelius Aurelianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-620",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-621",
+      "uuid": "45d8d259-6a0b-4539-9d34-f308876bab05",
+      "title": "Gynaeciorum Sorani e graeco uersorum et retractatorum quae exstant",
+      "authors": [
+        "Caelius Aurelianus / Mustio"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-621",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-622",
+      "uuid": "d45973e2-e3a0-4f03-bda3-eff5267b1e44",
+      "title": "Fragmenta de Gynaeciis Sorani",
+      "authors": [
+        "Caelius Aurelianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-622",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-623",
+      "uuid": "c6351836-5d8d-4cb1-9f46-3ad38eac7f7b",
+      "title": "Celerum passionum libri III",
+      "authors": [
+        "Caelius Aurelianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-623",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-624",
+      "uuid": "2aec496d-5741-49a2-b452-0ca3a8315288",
+      "title": "Tardarum passionum libri V",
+      "authors": [
+        "Caelius Aurelianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-624",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-625",
+      "uuid": "f8956d43-8c99-4062-9351-325b191b5563",
+      "title": "Declamationum excerpta",
+      "authors": [
+        "Calpurnius Flaccus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-625",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-626",
+      "uuid": "c361439f-289c-460f-997a-0d7240893cf0",
+      "title": "De orthographia",
+      "authors": [
+        "Caper (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-626",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-627",
+      "uuid": "19c45a7d-9d43-4ece-9e01-71b115025558",
+      "title": "Anecdoton Holderi quod dicitur, scilicet excerpta ex Cassiodori libello de ordine generis Cassiodororum ",
+      "authors": [
+        "Cassiodorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-627",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-628",
+      "uuid": "6c30a39b-ad47-4e03-be9b-0f2266a8c49e",
+      "title": "Chronica",
+      "authors": [
+        "Cassiodorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-628",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-629",
+      "uuid": "c09fa2e0-0289-49b2-8035-81524aabc5fb",
+      "title": "De orthographia",
+      "authors": [
+        "Cassiodorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-629",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-630",
+      "uuid": "3b5af683-ddc5-46d0-bfad-53db09db0129",
+      "title": "Institutiones",
+      "authors": [
+        "Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-630",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-631",
+      "uuid": "e82df43d-b262-44fd-91e6-f21786c2496f",
+      "title": "De medicina",
+      "authors": [
+        "Cassius Felix"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-631",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-632",
+      "uuid": "52f78a13-41d1-469c-9551-43ff32f97a46",
+      "title": "De die natali liber ad Q. Caerellium",
+      "authors": [
+        "Censorinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-632",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-633",
+      "uuid": "fecfa910-429a-4200-a1d5-866058b95b01",
+      "title": "Fragmentum Censorini(epitoma disciplinarum)",
+      "authors": [
+        "Censorinus (ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-633",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-634",
+      "uuid": "eff1862e-222c-4bfa-a277-7ea39a66a1c4",
+      "title": "Artis architectonicae priuatis usibus adbreuiatus liber",
+      "authors": [
+        "Marcus Cetius Faventinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-634",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-635",
+      "uuid": "beabcb54-6c2d-4a71-a84c-fa85b986aeb8",
+      "title": "Ars grammatica",
+      "authors": [
+        "Charisius, Flauius Sosipater"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-635",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-636",
+      "uuid": "2598458e-b302-4b45-a7a5-3d8fde8c833a",
+      "title": "Chronica",
+      "authors": [
+        "Chronographus anni CCCLIV - Furius Dionysius Filocalus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-636",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-637",
+      "uuid": "91694e13-9d89-4b73-b9a3-33ef5382251c",
+      "title": "Ars grammatica",
+      "authors": [
+        "Cledonius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-637",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-638",
+      "uuid": "f5aaa686-642d-419b-b2c0-dd663d44a2b9",
+      "title": "Libellus de statibus",
+      "authors": [
+        "Clodianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-638",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-639",
+      "uuid": "16b14753-b416-4598-ba89-9dba4bb352a7",
+      "title": "Collatio Alexandri et Dindimi",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-639",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-640",
+      "uuid": "5f7974a9-a521-471c-8434-8f2d8217264e",
+      "title": "Commonitorium Palladii de uita Bragmanorum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-640",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-641",
+      "uuid": "daa12413-2fdf-4630-81fb-54f48bcf8c94",
+      "title": "De nomine et uerbo",
+      "authors": [
+        "Consentius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-641",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-642",
+      "uuid": "6927492d-e3db-4315-a857-290bb5c41ff7",
+      "title": "De barbarismis et metaplasmis",
+      "authors": [
+        "Consentius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-642",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-643",
+      "uuid": "9033db17-8e76-490c-b6e7-2100bd2c9c0e",
+      "title": "Epistula ad Optatianum Porfyrium",
+      "authors": [
+        "Constantinus (Imperator Constantinus Magnus)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-643",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-644",
+      "uuid": "ab32a130-f9b0-41ea-bc82-75ae71e7ca11",
+      "title": "Curiosum Vrbis Romae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-644",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-645",
+      "uuid": "05d4be01-380a-4688-909f-4656ec61bee5",
+      "title": "De lapidibus",
+      "authors": [
+        "Damigeron"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-645",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-646",
+      "uuid": "ea8f2c3b-a477-4c2b-8e0f-f2731e19e8e8",
+      "title": "De excidio Troiae historia",
+      "authors": [
+        "Dares Phrygius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-646",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-647",
+      "uuid": "771c448a-fee8-4651-8183-bae55a695a89",
+      "title": "De attributis personis et negotiis ex Ciceronis de Inuentione libro primo",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-647",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-648",
+      "uuid": "c09fbbc3-c793-434a-8c6d-64d461c9f86d",
+      "title": "De conceptu (de morbis mulierum)",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-648",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-649",
+      "uuid": "ed280c6d-3ab4-41f5-9977-537dc0707d51",
+      "title": "De idiomatibus casuum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-649",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-650",
+      "uuid": "8eb42e39-3bfe-415a-a43f-bd4f07c800a7",
+      "title": "De nominibus gallicis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-650",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-651",
+      "uuid": "75c9dbc0-16a3-4ac0-893b-e8399c0e4e5c",
+      "title": "De observantia ciborum = De uictu II",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-651",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-652",
+      "uuid": "7fbf1ea5-cf29-4cb9-8ca6-de9ef5529a9c",
+      "title": "De Physiognomonia liber",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-652",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-653",
+      "uuid": "e86e5c95-89a8-4e02-a8bf-237c9b51e035",
+      "title": "De rebus bellicis",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-653",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-654",
+      "uuid": "c7cd79d0-413f-4520-abca-b0d94a89f1ae",
+      "title": "De structuris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-654",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-655",
+      "uuid": "fd3f5aa6-4ec2-4fda-b5ee-72a1088d8c00",
+      "title": "De Taxone (Recensio α)",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-655",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-656",
+      "uuid": "e02779b9-be64-4425-9167-5fd1f7337eb8",
+      "title": "Demensuratio prouinciarum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-656",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-657",
+      "uuid": "f6d7129d-5a86-4405-86ed-b98537830cb9",
+      "title": "Ephemeris belli troiani",
+      "authors": [
+        "Dictys Cretensis"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-657",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-658",
+      "uuid": "1e9a467c-397d-4dfa-a813-9af3a2ba356b",
+      "title": "Ars grammatica",
+      "authors": [
+        "Diomedes"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-658",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-659",
+      "uuid": "427abc87-cb15-4478-9961-5836ed4b8b6e",
+      "title": "De herbis femininis",
+      "authors": [
+        "Dioscorides Latinus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-659",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-660",
+      "uuid": "fd0244c6-a94c-4651-a160-16e32c7b102d",
+      "title": "Diuisio orbis terrarum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-660",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-661",
+      "uuid": "d487ddfb-b6b0-4d57-9206-e61cfaf20397",
+      "title": "Donatiani fragmentum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-661",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-662",
+      "uuid": "dd88fdbd-c701-4202-b69d-fbd9e9a34ad5",
+      "title": "Explanationes in Artem Donati",
+      "authors": [
+        "Sergius (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-662",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-663",
+      "uuid": "d5ffefc9-643d-461c-bcf5-368dddb5f290",
+      "title": "Excerpta de comoedia",
+      "authors": [
+        "Donatus, Aelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-663",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-664",
+      "uuid": "cee3f21a-0069-4daa-ba1b-c2953aa68fe3",
+      "title": "Epistula ad Munatium",
+      "authors": [
+        "Aelius Donatus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-664",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-665",
+      "uuid": "513c9d97-a5d3-4cb9-acdc-1abae42ecc44",
+      "title": "Praefatio comm. in Verg. Eclogas",
+      "authors": [
+        "Aelius Donatus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-665",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-666",
+      "uuid": "2f669212-fe19-4f20-a1c1-4a225affa92b",
+      "title": "Vita Terentii",
+      "authors": [
+        "Donatus, Aelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-666",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-667",
+      "uuid": "42ce5827-5b73-448e-ba8f-4204ccb248a7",
+      "title": "Vita Vergilii",
+      "authors": [
+        "Aelius Donatus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-667",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-668",
+      "uuid": "f7d357e1-ed80-42d0-b24e-f596be75871f",
+      "title": "Ars maior",
+      "authors": [
+        "Donatus, Aelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-668",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-669",
+      "uuid": "d21b01a4-3601-447c-9993-1da2b2f1d7ab",
+      "title": "Ars minor",
+      "authors": [
+        "Donatus, Aelius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-669",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-670",
+      "uuid": "b835931b-a8be-46ca-9bbb-1329143c3d96",
+      "title": "Ars Grammatica",
+      "authors": [
+        "Dositheus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-670",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-671",
+      "uuid": "36890be8-2b7f-4595-a5b6-0efb716422fa",
+      "title": "Hermeneumata Leidensia",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-671",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-672",
+      "uuid": "cc4c6d76-3855-4177-8405-9224917eaa8d",
+      "title": "De ethopoeia",
+      "authors": [
+        "Emporius Rhetor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-672",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-673",
+      "uuid": "800b4ac4-88b7-4398-b64b-d0f43e5605c1",
+      "title": "Alexandri Magni Macedonis epitoma rerum gestarum",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-673",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-674",
+      "uuid": "a90306ff-9a61-45f2-81cc-198ac6706168",
+      "title": "Commentum Terentii",
+      "authors": [
+        "Eugraphius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-674",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-675",
+      "uuid": "356c9afc-c728-444d-8c7d-7e7202a053ed",
+      "title": "Breuiarium ab urbe condita",
+      "authors": [
+        "Eutropius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-675",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-676",
+      "uuid": "7d0f14c1-ba79-40e4-b026-a4e06dbd3334",
+      "title": "Ars de uerbo",
+      "authors": [
+        "Eutyches"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-676",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-677",
+      "uuid": "6f7a2500-d866-42ed-8986-f6c1f365bf7b",
+      "title": "De comoedia uel de fabula",
+      "authors": [
+        "Euantius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-677",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-678",
+      "uuid": "efc56a54-2de1-46bf-a1d4-5987c53ed12e",
+      "title": "Ars Bobiensis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-678",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-679",
+      "uuid": "1d971f63-b503-42ea-9bd5-6c7b535aa999",
+      "title": "Excerpta rhetorica e codice Parisino 7530 edita",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-679",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-680",
+      "uuid": "c8d7df55-1bb7-45a5-8ed5-5adef88b87cf",
+      "title": "Expositio totius mundi et gentium",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-680",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-681",
+      "uuid": "e9b7f769-b4f1-4569-a15c-1a1123f11463",
+      "title": "Opusculum",
+      "authors": [
+        "Iulius Exuperantius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-681",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-682",
+      "uuid": "a2475955-4cae-4d4d-849a-12dca3bdad92",
+      "title": "Disputatio de somnio Scipionis",
+      "authors": [
+        "Favonius Eulogius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-682",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-683",
+      "uuid": "88b5fa12-d590-41e8-afa0-2d29d094b997",
+      "title": "Breuiarium",
+      "authors": [
+        "Rufius Festus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-683",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-684",
+      "uuid": "898356f0-64fd-43e5-b388-59e7f1320091",
+      "title": "Pauli Diaconi Epitome",
+      "authors": [
+        "Festus (Sextus Pompeius Festus)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-684",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-685",
+      "uuid": "7ec597fb-2b99-441e-9e37-2815e8bc3468",
+      "title": "Mathesis",
+      "authors": [
+        "Firmicus Maternus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-685",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-686",
+      "uuid": "82bee182-7667-46ab-894a-35f1cb7086e4",
+      "title": "Epitoma de Tito Liuio",
+      "authors": [
+        "Florus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-686",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-687",
+      "uuid": "23068247-bb22-4bd0-af23-aff42d72413f",
+      "title": "Ars rhetorica",
+      "authors": [
+        "Fortunatianus, Consultus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-687",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-688",
+      "uuid": "214700de-a883-4e48-b583-15bf0b69e8e1",
+      "title": "De metris Horatianis",
+      "authors": [
+        "Atilius Fortunatianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-688",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-689",
+      "uuid": "91fdadb3-a2b5-4a8e-a64e-46eaf6ca5a7b",
+      "title": "Fragmentum (antidotum) traditum cum pseudo-Apuleio",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-689",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-690",
+      "uuid": "f765f744-2089-48f0-b957-ba639f08adc6",
+      "title": "Fragmentum Berolinense de heroo hexametro",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-690",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-691",
+      "uuid": "79b0f540-6f9e-442d-9553-67be712812e0",
+      "title": "Fragmentum Berolinense de speciebus hexametri",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-691",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-692",
+      "uuid": "244af3b0-d231-4b81-ba48-2ca46e33f351",
+      "title": "Fragmentum Bobiense de accentibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-692",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-693",
+      "uuid": "848a4635-dadb-41c0-9e92-02e1c27013d9",
+      "title": "Fragmentum Bobiense de finalibus syllabis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-693",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-694",
+      "uuid": "2086e60d-77c3-44da-b274-5d670e5a34b4",
+      "title": "Fragmentum Bobiense de metris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-694",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-695",
+      "uuid": "e3ce7598-8ae8-49bc-aacc-13ca3e149db6",
+      "title": "Fragmentum Bobiense de nomine",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-695",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-696",
+      "uuid": "6c243847-588b-450a-8219-c6d75fef7700",
+      "title": "Fragmentum Bobiense de nomine et pronomine",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-696",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-697",
+      "uuid": "cc5891f5-c000-4b3f-a313-d2e30e82abc2",
+      "title": "Fragmentum Bobiense de propriis nominibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-697",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-698",
+      "uuid": "151a1c5e-10a5-4ead-94f0-b734f25f4133",
+      "title": "Fragmentum Bobiense de uerbo = ad Seuerianum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-698",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-699",
+      "uuid": "5119188d-b1af-4e85-9411-8e1ec5a1555c",
+      "title": "Fragmentum Bobiense de uersibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-699",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-700",
+      "uuid": "fd0df8ce-2180-4534-a60e-fee15ae76590",
+      "title": "Fragmentum Leuantinum in artes Donati",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-700",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-701",
+      "uuid": "8698d20b-bf12-41d4-b7eb-8d3865af20bb",
+      "title": "Fragmentum Leidense in artes Donati",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-701",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-702",
+      "uuid": "4b766ed4-52df-4e49-8351-bb2f446fb1f2",
+      "title": "Fragmentum Monacense de barbarismo",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-702",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-703",
+      "uuid": "724a288d-8a90-4162-80fb-943c2aa8d958",
+      "title": "Fragmentum Parisinum de iambico metro",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-703",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-704",
+      "uuid": "3e25a195-e760-4ded-be8a-887f13ae4451",
+      "title": "Fragmentum Parisinum de nominibus in ct",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-704",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-705",
+      "uuid": "bfcaee89-80d3-48ea-99d5-008e83f727db",
+      "title": "Fragmentum Parisinum de notis [= notarum quae uersibus apponi consuerunt laterculus]",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-705",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-706",
+      "uuid": "37662e7f-85b0-4c4c-bc74-b1b6ebd64f15",
+      "title": "Fragmentum Parisinum de praepositionibus et uerbis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-706",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-707",
+      "uuid": "d025aa60-efb3-4e38-ac87-e0c5ffbc5cc5",
+      "title": "Fragmentum Parisinum de rhythmo",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-707",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-708",
+      "uuid": "55ad4782-ba41-423d-80b1-c7ac6325ee85",
+      "title": "Fragmentum Parisinum de uerbo",
+      "authors": [
+        "Macrobius Ambrosius Theodosius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-708",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-709",
+      "uuid": "f325bdd9-572b-4ac1-9317-f7f497187fa6",
+      "title": "Fragmentum Sangallense de epodo octosyllabo",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-709",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-710",
+      "uuid": "a22be182-51c4-425f-ab9c-a4ac721507e5",
+      "title": "Fragmentum Sangallense de iambico trimetro",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-710",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-711",
+      "uuid": "7c174a1b-4df4-46e5-a3cc-cc1e8976939d",
+      "title": "Fragmentum Sangallense de pentametro",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-711",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-712",
+      "uuid": "42d5fe4f-a816-424d-a311-8febe3500bd4",
+      "title": "Fragmentum Sangallense de scansione heroici uersus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-712",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-713",
+      "uuid": "c1af313a-d060-404c-9124-67f55c44b611",
+      "title": "Fragmentum Sangermanense de schematibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-713",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-714",
+      "uuid": "4afad9c0-12e6-433a-8038-c0b185b27b2d",
+      "title": "Fragmentum Vaticanum de positura, de chria, de poemate, de versu, de accentibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-714",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-715",
+      "uuid": "0787d5a5-f37a-4a6b-819d-8fb538cae2b2",
+      "title": "Fragmentum Vindobonense de pedibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-715",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-716",
+      "uuid": "aa014fd7-a7bf-41d8-b203-e4045dc21ae5",
+      "title": "Fragmentum Weissenburgense de caesuris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-716",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-717",
+      "uuid": "180f25a8-53a2-4a4f-9801-a7fa96555f18",
+      "title": "De aetatibus mundi et hominis",
+      "authors": [
+        "Fulgentius (Fabius Planciades Fulgentius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-717",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-718",
+      "uuid": "ac8ca3a1-58e9-486c-a41f-6f96fc16463a",
+      "title": "Expositio sermonum antiquorum",
+      "authors": [
+        "Fulgentius (Fabius Planciades Fulgentius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-718",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-719",
+      "uuid": "2e4d8826-a87a-4b16-939b-42eed83e68f8",
+      "title": "Expositio Vergilianae continentiae",
+      "authors": [
+        "Fulgentius (Fabius Planciades Fulgentius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-719",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-720",
+      "uuid": "74951b6e-f3ba-4a9c-8125-370570189d94",
+      "title": "Mythologiarum libri",
+      "authors": [
+        "Fulgentius (Fabius Planciades Fulgentius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-720",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-721",
+      "uuid": "e79826a3-0aa8-4b15-83ab-6896fba6c205",
+      "title": "Fulgentii ut fingitur Planciadis super Thebaiden commentariolum",
+      "authors": [
+        "Fulgentius (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-721",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-722",
+      "uuid": "bda5c6f6-f52c-4ecf-a038-4a51fe9ffb73",
+      "title": "Medicinae ex holeribus et pomis",
+      "authors": [
+        "Gargilius Martialis"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-722",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-723",
+      "uuid": "c43410e4-947b-4410-a10f-241840e73922",
+      "title": "Curae boum ex corpore Gargili Martialis",
+      "authors": [
+        "Gargilius Martialis (dub.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-723",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-724",
+      "uuid": "6bb51c4b-9249-4e64-943e-0850e3d21cde",
+      "title": "De hortis",
+      "authors": [
+        "Gargilius Martialis"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-724",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-725",
+      "uuid": "dd3f4568-81b0-4f7f-894c-775d4f461bbb",
+      "title": "Fragmenta",
+      "authors": [
+        "Gargilius Martialis Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-725",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-726",
+      "uuid": "3162df89-28ca-4d7d-9b9e-cfb892a28b8b",
+      "title": "De speciebus locutionis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-726",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-727",
+      "uuid": "200de87b-bf28-49a9-b575-360d6f6cc9e7",
+      "title": "Reliquiae",
+      "authors": [
+        "Granius Licinianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-727",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-728",
+      "uuid": "e1643d7c-8f65-468e-b15b-e57ca63a2667",
+      "title": "Commentum in Ciceronis rhetorica",
+      "authors": [
+        "Grillius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-728",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-729",
+      "uuid": "8e8e6d68-288c-4c5e-9314-23e16ed4054d",
+      "title": "Laudatio funebris in honorem Matidiae socrus; aliae orationis fragmentum",
+      "authors": [
+        "Hadrianus Caesar"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-729",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-730",
+      "uuid": "567d7f63-f6da-417f-8775-c74381ff845a",
+      "title": "Hegesippi qui dicitur Historiae libri 5 ",
+      "authors": [
+        "Hegesippus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-730",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-731",
+      "uuid": "7d6a2950-65cc-4208-80ee-f7728778ad62",
+      "title": "De cursu temporum",
+      "authors": [
+        "Hilarianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-731",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-732",
+      "uuid": "231bbe4a-ddba-4a98-b455-4c7757ad9f16",
+      "title": "De aere aquis locis",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-732",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-733",
+      "uuid": "8c9ba251-04b4-4a19-8315-33bbc3f22130",
+      "title": "Aphorismi",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-733",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-734",
+      "uuid": "4c447692-277b-4a66-99cf-f546633180fa",
+      "title": "De numeris septenariis (De septimanis)",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-734",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-735",
+      "uuid": "40b73ccc-88ac-48d5-ab1b-55d7fd39adce",
+      "title": "Prognosticum",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-735",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-736",
+      "uuid": "692123e4-c65e-441f-a930-156d75b9ff4d",
+      "title": "Historia Apollonii regis Tyri recensio A",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-736",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-737",
+      "uuid": "0b80808c-2d95-45ad-806f-52834bf82d70",
+      "title": "De metatione (uel munitionibus) castrorum",
+      "authors": [
+        "Hyginus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-737",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-738",
+      "uuid": "6fcacedb-d46e-4050-8da9-98f9194c80a7",
+      "title": "Incerti auctoris tractatus de adtributis personae et negotio (siue Commentarius in Ciceronis de Inuentione)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-738",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-739",
+      "uuid": "d460b205-5c5f-4896-aff7-0fcd19d466fc",
+      "title": "De summa temporum uel origine actibusque gentis Romanorum.",
+      "authors": [
+        "Iordanes"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-739",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-740",
+      "uuid": "bfdbb529-34b4-420e-ae50-b7af6332d557",
+      "title": "Itinerarium Antonini Augusti",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-740",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-741",
+      "uuid": "0e1163a7-bccf-4dc3-a2ce-bfb8a693c6fd",
+      "title": "Itinerarium Alexandri",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-741",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-742",
+      "uuid": "bf9bd3f3-0049-4ebf-b4bb-4ca67f78fb9d",
+      "title": "Itinerarium Burdigalense",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-742",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-743",
+      "uuid": "089ca469-6622-4d31-94dd-420825fe661b",
+      "title": "Itinerarium Gaditanum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-743",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-744",
+      "uuid": "c5dd10ba-0edb-493b-9ad0-c341488c239d",
+      "title": "Chronica",
+      "authors": [
+        "Isidorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-744",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-745",
+      "uuid": "d3abf3e2-2023-454a-af54-b8fa21d3340c",
+      "title": "Dedicatio historiarum Gothorum, Vandalorum, Sueborum ad Sisenandum regem",
+      "authors": [
+        "Isidorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-745",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-746",
+      "uuid": "32be0bd9-83a7-4f33-9b6f-7218a5ef9b9e",
+      "title": "Historia Gothorum, Vandalorum, Sueborum",
+      "authors": [
+        "Isidorus (Isidorus Hispalensis)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-746",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-747",
+      "uuid": "146cc243-d723-45cc-a09d-fb342a0afba5",
+      "title": "De uiris illustribus urbis Romae",
+      "authors": [
+        "Isidorus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-747",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-748",
+      "uuid": "365e781e-0357-4d1c-bb5c-86837751a3e6",
+      "title": "Cosmographia",
+      "authors": [
+        "Honorius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-748",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-749",
+      "uuid": "fb12b5df-44ed-4d83-932a-854899b1be41",
+      "title": "Epitoma (Iulius Paris)",
+      "authors": [
+        "Iulius Paris"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-749",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-750",
+      "uuid": "c564e29d-0760-4319-b97c-0a1b1c74852f",
+      "title": "Liber de aduerbio (in Charisio)",
+      "authors": [
+        "Iulius Romanus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-750",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-751",
+      "uuid": "c70a9770-20ef-49bb-b027-b093bfd8e802",
+      "title": "De figuris sententiarum et elocutionis",
+      "authors": [
+        "Iulius Rufinianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-751",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-752",
+      "uuid": "b5d577c6-9ca6-4035-9174-6e9752bf7a48",
+      "title": "De schematis dianoeas",
+      "authors": [
+        "Iulius Rufinianus Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-752",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-753",
+      "uuid": "9e4058e7-8f5b-48c4-a4d6-a04653683d8c",
+      "title": "De schematis lexeos",
+      "authors": [
+        "Iulius Rufinianus Ps."
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-753",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-754",
+      "uuid": "85192799-48e9-481c-a4b7-0a8e81864698",
+      "title": "Praecepta artis rhetoricae",
+      "authors": [
+        "Iulius Severianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-754",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-755",
+      "uuid": "c376c0b6-1c8b-48b6-9bc0-acb96d3fb512",
+      "title": "Res gestae Alexandri Macedonis translatae ex Aesopo graeco",
+      "authors": [
+        "Iulius Valerius Alexander Polemus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-755",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-756",
+      "uuid": "e09fe596-52e3-4f2d-a723-6e912bc60e64",
+      "title": "Ars rhetorica",
+      "authors": [
+        "Iulius Victor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-756",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-757",
+      "uuid": "895460f1-9deb-4437-aadd-c33dbf5a4927",
+      "title": "Epitoma historiarum Philippicarum ",
+      "authors": [
+        "Marcus Iunianus Iustinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-757",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-758",
+      "uuid": "43c15a51-c6af-4eff-b822-42039619b99b",
+      "title": "Testimonia et fragmenta (Cornelius Labeo)",
+      "authors": [
+        "Cornelius Labeo"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-758",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-759",
+      "uuid": "1ba08b84-7eee-484e-801c-ae248c769655",
+      "title": "In Statii Thebaida commentum",
+      "authors": [
+        "Lactantius Placidus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-759",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-760",
+      "uuid": "c06ea6aa-6183-4e1d-b0bc-2065fd44dadc",
+      "title": "Glossae",
+      "authors": [
+        "Lactantius Placidus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-760",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-761",
+      "uuid": "46269640-dbe3-471d-bb70-59c7bba70265",
+      "title": "Liber de asse",
+      "authors": [
+        "Balbus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-761",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-762",
+      "uuid": "a770bdd0-8a0f-4186-904e-0496b71c763b",
+      "title": "Liber de praenominibus",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-762",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-763",
+      "uuid": "2d234677-3e92-4572-b57f-ac754ba33aa2",
+      "title": "In somnium Scipionis commentarii",
+      "authors": [
+        "Macrobius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-763",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-764",
+      "uuid": "fd549f04-e226-4799-9a46-4a3b27185b26",
+      "title": "Saturnalia",
+      "authors": [
+        "Macrobius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-764",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-765",
+      "uuid": "c912d018-c6b3-40dc-a6d0-7f0ecd7fa393",
+      "title": "Mallius Theodorus de metris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-765",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-766",
+      "uuid": "c6745d7c-8641-4ba4-ae82-54de2dbb60ec",
+      "title": "Chronicon",
+      "authors": [
+        "Marcellinus comes"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-766",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-767",
+      "uuid": "0c4236f8-5dac-4d87-9ec8-53606258d8fc",
+      "title": "De medicamentis liber",
+      "authors": [
+        "Marcellus Empiricus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-767",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-768",
+      "uuid": "d14f2373-cf0e-4182-832b-9c3e5603a5fe",
+      "title": "De definitionibus",
+      "authors": [
+        "Marius Victorinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-768",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-769",
+      "uuid": "4932cb49-d16c-40da-95a0-791fcb0e40b7",
+      "title": "Explanationes in rhetoricam Ciceronis",
+      "authors": [
+        "Marius Victorinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-769",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-770",
+      "uuid": "f16bea9f-d78a-42a1-a641-5252726d078b",
+      "title": "Ars",
+      "authors": [
+        "Marius Victorinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-770",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-771",
+      "uuid": "6cead742-2803-4451-b1bf-86e7f7e82902",
+      "title": "De nuptiis Philologiae et Mercurii",
+      "authors": [
+        "Martianus Capella"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-771",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-772",
+      "uuid": "9cc4f33d-3304-4310-b4c1-a645b91ce377",
+      "title": "De b muta et u uocali",
+      "authors": [
+        "Martyrius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-772",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-773",
+      "uuid": "99db86c9-89d7-40f8-8eb7-4eda108f4d44",
+      "title": "De ratione metrorum",
+      "authors": [
+        "Maximus Victorinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-773",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-774",
+      "uuid": "079b399c-3244-4280-9e5a-dd3173056a51",
+      "title": "Fragmenta panegyrici prosa conscripti",
+      "authors": [
+        "Merobaudes (Flavius Merobaudes)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-774",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-775",
+      "uuid": "f5291fd9-3a1d-4c2b-9afe-b7ef9e94e6b5",
+      "title": "De herba uettonica liber",
+      "authors": [
+        "Antonius Musa"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-775",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-776",
+      "uuid": "b3389dda-f8f3-45b6-a9f9-88917789d2a8",
+      "title": "Mythographus Vaticanus I",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-776",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-777",
+      "uuid": "f224c1ae-15f4-49e7-9b7d-b400fd7cfde7",
+      "title": "Epitoma",
+      "authors": [
+        "Ianuarius Nepotianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-777",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-778",
+      "uuid": "5c172e80-2ca2-4eb1-8552-768beed4cc3a",
+      "title": "De compendiosa doctrina libri XX",
+      "authors": [
+        "Nonius Marcellus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-778",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-779",
+      "uuid": "72d519d0-ad1a-4ad6-84ba-d27f787531f5",
+      "title": "Notitia Galliarum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-779",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-780",
+      "uuid": "0fa6c68c-b9ab-4b88-9cb0-4f2c7000a5b0",
+      "title": "Notitia urbis Constantinopolitanae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-780",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-781",
+      "uuid": "fd179d58-23f8-4721-9829-dbc334f1b85a",
+      "title": "Prodigiorum Liber",
+      "authors": [
+        "Iulius Obsequens"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-781",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-782",
+      "uuid": "8c362156-8544-4f31-a121-8562f718ff72",
+      "title": "Origo Constantini imperatoris (= Excerpta Valesiana pars prior)",
+      "authors": [
+        "Anonymus Valesianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-782",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-783",
+      "uuid": "4db15bd7-29fb-4f30-993c-6c08af611e7b",
+      "title": "Origo gentis Romanorum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-783",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-784",
+      "uuid": "6d96a6da-5b06-400e-9c8d-08a14e5b8df9",
+      "title": "[Victorini siue Palaemonis] Ars ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-784",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-785",
+      "uuid": "b9c866eb-72b4-4120-b3df-483293609652",
+      "title": "De insitione",
+      "authors": [
+        "Palladius Rutilius Taurus Aemilianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-785",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-786",
+      "uuid": "ba9805fc-d8ec-48bd-88b2-f8969670a4bd",
+      "title": "Panegyrici Latini",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-786",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-787",
+      "uuid": "68acbc83-47e3-4a43-888f-342405a7bdd4",
+      "title": "Panegyricus dictus Theodosio imperatori (Romae a. 389 p. Chr.)",
+      "authors": [
+        "Drepanius, Latinus Pacatus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-787",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-788",
+      "uuid": "53b5b1bb-fb66-47b0-ada8-2601a196d956",
+      "title": "Panegyricus dictus Constantino imperatori (Romae a. 321 p. Chr.)",
+      "authors": [
+        "Nazarius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-788",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-789",
+      "uuid": "29de17c4-8102-4bd3-b5a4-be97560b2f18",
+      "title": "Panegyricus dictus Iuliano imperatori (Constantinopoli a. 362 p. Chr.) - Gratiarum actio de consulatu suo",
+      "authors": [
+        "Mamertinus, Claudius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-789",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-790",
+      "uuid": "58bb1642-8a8c-4a6a-8d45-2a446ffd90cf",
+      "title": "Panegyricus dictus Constantino imperatori (Treueris a. 312 p. Chr.) - Gratiarum actio",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-790",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-791",
+      "uuid": "ee2c1465-de53-454b-86a9-167afc47634d",
+      "title": "Panegyricus dictus Constantino imperatori (Treueris a. 310 p. Chr.)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-791",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-792",
+      "uuid": "37c09a34-a96d-4278-bd99-6d026ff71698",
+      "title": "Panegyricus dictus Maximiano et Constantino (Treueris? a. 307 p. Chr.)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-792",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-793",
+      "uuid": "8c2dc867-215b-4d15-93cd-0aa0c0c7589d",
+      "title": "Panegyricus dictus Augustoduni a. 297-8 - oratio pro instaurandis scholis",
+      "authors": [
+        "Eumenius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-793",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-794",
+      "uuid": "4f4e7719-422b-42cc-82a4-ef09824bd827",
+      "title": "Panegyricus dictus Constantio Caesari (Treueris a. 297-8)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-794",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-795",
+      "uuid": "4e8e35ff-7e83-4862-9472-2696e0ac5836",
+      "title": "Panegyricus dictus Maximiano et Diocletiano (Treueris a. 289 p. Chr.)",
+      "authors": [
+        "Mamertinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-795",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-796",
+      "uuid": "3f4a235f-d971-4432-a39c-453fab786d51",
+      "title": "Panegyricus dictus Treueris? a. 291 p. Chr. - Genethliacus  Maximiani Augusti",
+      "authors": [
+        "Mamertinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-796",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-797",
+      "uuid": "b66c2ea2-fe01-4276-9524-1f11a5a32e87",
+      "title": "Panegyricus dictus Constantino filio Constantii (Treueris a. 313 p. Chr.)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-797",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-798",
+      "uuid": "8c6cf0d7-d450-423c-a727-f25dcfad1f2b",
+      "title": "Fragmentum de orthographia",
+      "authors": [
+        "Papiri(a)nus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-798",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-799",
+      "uuid": "b32d3694-6ec6-4d6a-b4ee-62acb3cfa537",
+      "title": "Ars veterinaria",
+      "authors": [
+        "Pelagonius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-799",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-800",
+      "uuid": "5a8480e4-d609-43fa-a344-d6ea4da234e7",
+      "title": "Hermeneumata Monacensia",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-800",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-801",
+      "uuid": "c208c02d-c0be-485f-a3c8-993903442ffe",
+      "title": "Hermeneumata Amploniana",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-801",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-802",
+      "uuid": "7b5b2299-e692-45bf-98c4-70dd99dc4306",
+      "title": "Hermeneumata Bruxellensia",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-802",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-803",
+      "uuid": "d95a2ae2-45cf-4a0e-ba9e-46d717e095f8",
+      "title": "Hermeneumata Vaticana",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-803",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-804",
+      "uuid": "c619b043-edb4-4691-9a36-1604889630e9",
+      "title": "Epistula Porfyrii",
+      "authors": [
+        "Optatianus Porfyrius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-804",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-805",
+      "uuid": "3f2de166-8ac9-47eb-a5e9-d5e95e2d1563",
+      "title": "Passio Sanctarum Perpetuae et Felicitatis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-805",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-806",
+      "uuid": "d3baaf9e-758a-417b-bc32-4e24f1679ee9",
+      "title": "De natura generis humani",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-806",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-807",
+      "uuid": "38361ab5-0c6f-49f1-b371-82d6f90c98e8",
+      "title": "Tribunus Marianus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-807",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-808",
+      "uuid": "d5184171-b8c0-47a5-90d3-168714336ce3",
+      "title": "Fragmentum Parisinum",
+      "authors": [
+        "Dositheus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-808",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-809",
+      "uuid": "5fbeb888-3536-4ece-9254-ce3ff1839d90",
+      "title": "De finalibus",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-809",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-810",
+      "uuid": "b47ef297-70a4-4831-9bca-f61b53d41663",
+      "title": "De metris Horatii",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-810",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-811",
+      "uuid": "5d11a273-32ca-4e59-9e7c-97d96a0dc122",
+      "title": "In Donati artem maiorem",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-811",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-812",
+      "uuid": "dff4c517-667e-44ff-b5ca-e3cea70f1cab",
+      "title": "In Donati artem minorem",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-812",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-813",
+      "uuid": "b683c847-4ffd-4108-b129-7d7604322edb",
+      "title": "De compositionibus",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-813",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-814",
+      "uuid": "0e823191-37b6-4248-b4d6-f1dcd3b16c0c",
+      "title": "Genera Versuum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-814",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-815",
+      "uuid": "6844f2e1-c0aa-4a0b-a128-a14eed3d7e7a",
+      "title": "Poeticae species Latinae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-815",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-816",
+      "uuid": "2036a339-92c2-47c8-ab6b-cd99d5b2f41f",
+      "title": "De curis boum epitoma",
+      "authors": [
+        "Vegetius (Flauius Vegetius Renatus)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-816",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-817",
+      "uuid": "36747593-a8a4-4a2c-b77c-ba78b3419617",
+      "title": "Timaeus, a Calcidio translatus commentarioque instructus",
+      "authors": [
+        "Calcidius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-817",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-818",
+      "uuid": "5428f5c5-435f-4662-a6c8-ffa4cc0e46cb",
+      "title": "Liber medicinae recensio β",
+      "authors": [
+        "Placitus (Sextus Placitus Papiriensis)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-818",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-819",
+      "uuid": "04ffeac8-de16-496b-a550-0432b5f2c409",
+      "title": "Fragmentum Spangenberg",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-819",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-820",
+      "uuid": "152195d3-fad7-4eda-bd46-9db34f766410",
+      "title": "Codex Euricianus sive Edictum Eurici regis ",
+      "authors": [
+        "Euricus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-820",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-821",
+      "uuid": "8444d13c-0d54-4a1a-a2a9-6699df5ef63a",
+      "title": "Collatio legum mosaicarum et romanarum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-821",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-822",
+      "uuid": "389ff207-93e4-4ce5-bb05-8047670016e6",
+      "title": "Consultatio veteris cuiusdam iurisconsulti",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-822",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-823",
+      "uuid": "e78cd6c9-1d64-4d44-a046-829bc524bd82",
+      "title": "Digesta seu Pandectae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-823",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-824",
+      "uuid": "9ecebb5a-9796-437c-a8d4-73c65a5dd6ae",
+      "title": "Iustiniani Institutiones",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-824",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-825",
+      "uuid": "a6523a4e-ff7e-403b-9b3c-4627e575f654",
+      "title": "Decretum provinciae Africae ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-825",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-826",
+      "uuid": "a8f1a997-1683-49c6-af76-022b755888c8",
+      "title": "Edictum Theodorici regis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-826",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-827",
+      "uuid": "6e770965-ccb7-42bb-8477-29b9baa84863",
+      "title": "Lex Romana Burgundionum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-827",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-828",
+      "uuid": "9297a4c9-a5cb-4340-b841-6966f7363f46",
+      "title": "Rubrica de iure criminali ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-828",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-829",
+      "uuid": "83770d14-f0bd-419b-8f07-cd7d9f2cef27",
+      "title": "Constitutiones Sirmondianae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-829",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-830",
+      "uuid": "22549d95-70e9-49c9-b4cc-dae55cde8f58",
+      "title": "LEGES NOVELLAE AD THEODOSIANUM PERTINENTES",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-830",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-831",
+      "uuid": "a6a1172d-a0ab-4f1b-8d49-438d803d6e58",
+      "title": "[Gaius]  Gai Institutionum epitome\n                ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-831",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-832",
+      "uuid": "d33e4052-abe8-4c32-9649-57db4ca40757",
+      "title": "Gai Institutionum commentarii quattuor",
+      "authors": [
+        "Gaius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-832",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-833",
+      "uuid": "f48b8afa-9664-4516-bbd6-6bc9426422a4",
+      "title": "Paraphrasis Themistiana",
+      "authors": [
+        "Ps. Augustinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-833",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-834",
+      "uuid": "fbe61d33-82e7-40c2-9898-de18b0ada083",
+      "title": "Commentum artis Donati",
+      "authors": [
+        "Pompeius Maurus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-834",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-835",
+      "uuid": "eb0a7f6d-4b3f-4779-9887-473decf850e5",
+      "title": "Peregrinatio Egeriae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-835",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-836",
+      "uuid": "63cb6769-758d-4cc6-a727-835dc8ca87be",
+      "title": "Periochae Liuii",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-836",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-837",
+      "uuid": "fb2880c0-322d-4df8-bf80-a1bd9b927339",
+      "title": "Explanationes in bucolica Vergilii",
+      "authors": [
+        "Philargyrius / Philagrius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-837",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-838",
+      "uuid": "7a69a06d-baa3-405d-a394-3e59d54549ff",
+      "title": "Ars (siue de nomine et uerbo)",
+      "authors": [
+        "Phocas"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-838",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-839",
+      "uuid": "356519df-60bc-4108-8afb-4d533d0bacb4",
+      "title": "De aspiratione",
+      "authors": [
+        "ps. Phocas"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-839",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-840",
+      "uuid": "61bef79b-f7c5-47d0-806a-d360c1b08769",
+      "title": "Physiologus latinus rec. B",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-840",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-841",
+      "uuid": "4fce29d0-4dc0-42fc-9601-e68953c794da",
+      "title": "Liber medicinae recensio α",
+      "authors": [
+        "Placitus (Sextus Placitus Papiriensis)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-841",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-842",
+      "uuid": "fa9fdca3-578e-4dba-a36f-023e2444da3f",
+      "title": "De medicina",
+      "authors": [
+        "Plinius Secundus Iunior"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-842",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-843",
+      "uuid": "3b662300-f1a4-4d5d-bd76-721aae8adf22",
+      "title": "Laterculus",
+      "authors": [
+        "Polemius Siluius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-843",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-844",
+      "uuid": "49874dce-ed43-483c-86c5-b53040a681dc",
+      "title": "Institutio de nomine et pronomine et uerbo",
+      "authors": [
+        "Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-844",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-845",
+      "uuid": "b4954c13-6aa1-4fcf-963c-002f4c822239",
+      "title": "Libri minores [De arte metrica / de metris Terentii; De figuris numerorum; Epistula ad Symmachum; Praexercitamina rhetorica siue de rhetorica]",
+      "authors": [
+        "Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-845",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-846",
+      "uuid": "e0c9b56d-42da-40f4-a36d-326eecff46fc",
+      "title": "Partitiones ",
+      "authors": [
+        "Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-846",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-847",
+      "uuid": "8a4b540a-f061-4971-8576-9bbfd6aa1439",
+      "title": "Institutiones siue Ars",
+      "authors": [
+        "Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-847",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-848",
+      "uuid": "ccd846ac-ee58-4ade-aea4-b2b93526dd3d",
+      "title": "[Priscianus] de accentibus\n    ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-848",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-849",
+      "uuid": "13da1ec0-f1c8-4462-b42f-1f82a394f025",
+      "title": "De ultimis syllabis liber",
+      "authors": [
+        "Probus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-849",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-850",
+      "uuid": "30474c6b-1994-4f5a-b9de-c1eaa564a743",
+      "title": "Catholica nominum et uerborum",
+      "authors": [
+        "Probus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-850",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-851",
+      "uuid": "81310cf6-09d5-4e83-9253-3db3ddb2526d",
+      "title": "Instituta artium",
+      "authors": [
+        "Probus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-851",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-852",
+      "uuid": "949566c7-a10f-446e-8d3c-df2d697c9c07",
+      "title": "Prouinciarum laterculus Veronensis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-852",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-853",
+      "uuid": "de1f4f05-a99d-461f-8748-7c374a237e53",
+      "title": "Querolus",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-853",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-854",
+      "uuid": "cc197880-2339-41d9-b7ef-7a5409e20ccd",
+      "title": "Rufinus, Commentaria in metra Terentiana",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-854",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-855",
+      "uuid": "ac6f557d-aaa6-4bed-b826-8667b466f1c7",
+      "title": "Artes grammaticae",
+      "authors": [
+        "Sacerdos, Marius Plotius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-855",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-856",
+      "uuid": "24da3123-afb8-43b9-983a-005add15a277",
+      "title": "De orthographia liber",
+      "authors": [
+        "Scaurus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-856",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-857",
+      "uuid": "f9b9b16e-cc4c-43c1-a844-593d141d30b0",
+      "title": "De ordinatione partium orationis",
+      "authors": [
+        "Scaurus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-857",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-858",
+      "uuid": "485e75d9-215f-420e-a130-0e297fdcf057",
+      "title": "Scholia in Verg. Ecl. et Georg. Bernensia",
+      "authors": [
+        "Philargyrius / Philagrius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-858",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-859",
+      "uuid": "1bee0d4d-e39b-4b69-96d9-ca36bf778e38",
+      "title": "Scholia cod. Memmiani in Suetonii Iul. 1-32",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-859",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-860",
+      "uuid": "9f2535b7-4756-481f-9175-878d22c773f0",
+      "title": "Scholia in Germanici Aratea Basileensia",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-860",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-861",
+      "uuid": "f2db318a-7a5f-4bef-8620-94a99c54ac23",
+      "title": "Scholia in Germanici Aratea Sangermanensia",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-861",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-862",
+      "uuid": "8d232af0-d068-4976-8d46-f668db122509",
+      "title": "Scholia in Germanici Aratea Strozziana",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-862",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-863",
+      "uuid": "65c571e4-ba2e-48ac-aefa-e1a3c18b5cd4",
+      "title": "Scholia in Horatium glossarum G appendicis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-863",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-864",
+      "uuid": "bea24e6d-2fd9-47e9-96bd-2f47bbdd497a",
+      "title": "Commenta Bernensia in Lucanum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-864",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-865",
+      "uuid": "33377b36-3430-4e42-a19d-fa39c00b6c8e",
+      "title": "Adnotationes super Lucanum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-865",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-866",
+      "uuid": "ec10cf35-bf7d-4cf6-8525-fa327fff5174",
+      "title": "Adnotationes super Lucanum: supplementum",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-866",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-867",
+      "uuid": "317100c1-ee82-4c79-a5d7-bf72d105d389",
+      "title": "Scholia in Optatianum Porfyrium",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-867",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-868",
+      "uuid": "07c50658-4a41-4d60-931f-4566dcd51383",
+      "title": "Scholia in orationes Ciceronis codicum Cluniacensis 498 et Ambrosiani C 29",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-868",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-869",
+      "uuid": "a84d91e0-663d-4dbc-975e-1e50f1301ab1",
+      "title": "Scholia in orationes Ciceronis Gronouiana codicis Voss. lat. Q 138",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-869",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-870",
+      "uuid": "728e7490-64a1-459b-9cb1-d918a008d526",
+      "title": "Scholia in orationes Ciceronis codicis Vaticani rescripti",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-870",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-871",
+      "uuid": "962752f1-2619-40b7-a934-6120e574e903",
+      "title": "Scholia in Statii Achilleida",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-871",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-872",
+      "uuid": "4dd9368d-60ca-422c-b719-55736e240b10",
+      "title": "Scholia in Verg. codicis Medicei",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-872",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-873",
+      "uuid": "9c89e046-a023-4e3e-a232-3645fc7e649b",
+      "title": "Scholia in Verg. codicis rescripti Veronensis",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-873",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-874",
+      "uuid": "35a558ed-58eb-4e6d-be7f-c73f45e2e66b",
+      "title": "De littera, de syllaba, de pedibus, de accentibus, de distinctione",
+      "authors": [
+        "Sergius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-874",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-875",
+      "uuid": "0a7c6dca-85fb-4288-b4eb-e5cab2f4d0b5",
+      "title": "De arte grammatica",
+      "authors": [
+        "Ps. Sergius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-875",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-876",
+      "uuid": "5e1f4b75-e232-4b59-88fc-806c37c285ad",
+      "title": "Commentarius in Vergilii Aeneidos libros",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-876",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-877",
+      "uuid": "16546ed1-d479-4c10-adbf-d736ffe68b40",
+      "title": "Servius, Centimeter",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-877",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-878",
+      "uuid": "29a0535a-aa11-4e52-9f25-c9154733d147",
+      "title": "De pedibus",
+      "authors": [
+        "Seuerus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-878",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-879",
+      "uuid": "dcd19c37-92d7-404d-b543-8e68178bb9e8",
+      "title": "Collectanea Rerum Memorabilium",
+      "authors": [
+        "Iulius Solinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-879",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-880",
+      "uuid": "2fa81e81-20ae-47ce-9852-1586d4a0fa29",
+      "title": "Institutiones oratoriae",
+      "authors": [
+        "Sulpicius Victor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-880",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-881",
+      "uuid": "4a14da93-bcda-47f4-8a4a-4a4177921994",
+      "title": "Epistulae",
+      "authors": [
+        "Symmachus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-881",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-882",
+      "uuid": "9b2e572e-e63a-43d9-870b-13c10474939f",
+      "title": "Fragmenta",
+      "authors": [
+        "Symmachus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-882",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-883",
+      "uuid": "a6a243ca-dd24-49ab-9c87-750e0ec0864d",
+      "title": "Orationes",
+      "authors": [
+        "Quintus Aurelius Symmachus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-883",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-884",
+      "uuid": "5397c8af-c6af-4aec-9b3e-f1961b6db214",
+      "title": "Relationes",
+      "authors": [
+        "Quintus Aurelius Symmachus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-884",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-885",
+      "uuid": "427af2d6-c975-4f9a-b749-51e52e1f8541",
+      "title": "Synonima Ciceronis (in Charisio)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-885",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-886",
+      "uuid": "c3c3ef99-ade0-4918-b448-7303fd019c0e",
+      "title": "Testamentum Porcelli",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-886",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-887",
+      "uuid": "a15d5160-2d13-4e4c-aa12-1410f59cd339",
+      "title": "Euporiston libri III",
+      "authors": [
+        "Theodorus Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-887",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-888",
+      "uuid": "c04b135d-5457-42a2-9d10-c33e77178113",
+      "title": "Libri de physicis fragmentum",
+      "authors": [
+        "Theodorus Priscianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-888",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-889",
+      "uuid": "0f91a84c-36af-4a68-aa80-283c2a153287",
+      "title": "Additamenta ad Theodorum Priscianum",
+      "authors": [
+        "Priscianus Theodorus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-889",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-890",
+      "uuid": "5b5b4690-cb27-4cc6-8c5d-db787f8c96e9",
+      "title": "De simplici medicina liber",
+      "authors": [
+        "Theodorus Priscianus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-890",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-891",
+      "uuid": "e93b0ea8-53a5-41e3-a1bd-15ccd9a8066b",
+      "title": "De uesicae uitiis capitulum",
+      "authors": [
+        "Theodorus Priscianus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-891",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-892",
+      "uuid": "7c40e923-3393-4a31-bad7-65f1bcde3283",
+      "title": "De sepulchris",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-892",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-893",
+      "uuid": "d5b81636-3fd1-4f20-b66c-165a84dfc2c4",
+      "title": "Epitoma rei militaris",
+      "authors": [
+        "Flavius Vegetius Renatus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-893",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-894",
+      "uuid": "50701037-ac0f-4f67-9108-e444a9741008",
+      "title": "Digesta artis mulomedicinae",
+      "authors": [
+        "Vegetius (Flauius Vegetius Renatus)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-894",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-895",
+      "uuid": "464119d2-4c20-404c-af15-1d867a40bbbe",
+      "title": "De fluminibus fontibus lacubus nemoribus paludibus montibus gentibus per litteras libellus",
+      "authors": [
+        "Vibius Sequester"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-895",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-896",
+      "uuid": "23fa52a3-92ea-4211-b112-7d5b421fef28",
+      "title": "De regionibus Vrbis Romae",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-896",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-897",
+      "uuid": "22a3ad39-a0ee-4f02-b1c0-504ed152740b",
+      "title": "Fragmentum de soloecismo et barbarismo",
+      "authors": [
+        "Victorinus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-897",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-898",
+      "uuid": "46c32d4d-c8b8-4d74-9388-efc4df960449",
+      "title": "Epistula ad Pentadium nepotem suum",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-898",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-899",
+      "uuid": "ed8093d7-cba5-49ac-b322-3b21b2a66356",
+      "title": "Expositionis membrorum epitome anonyma altera uberior",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-899",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-900",
+      "uuid": "d63c91b8-775a-48c2-a637-742e633d325c",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio G",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-900",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-901",
+      "uuid": "b835eb90-7949-489b-a48a-939a890aa778",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio Li",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-901",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-902",
+      "uuid": "3a6fea62-75c5-407b-8ad3-5704c34df877",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio M",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-902",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-903",
+      "uuid": "532e45e1-a988-41f0-9ab7-9bf0383b2e02",
+      "title": "Medicorum placita in cod. Bruxellensi",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-903",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-904",
+      "uuid": "a01148d4-fb14-403e-9955-a5f677879b37",
+      "title": "Excerpta: appendix Apicii",
+      "authors": [
+        "Vinidarius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-904",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-905",
+      "uuid": "a8289037-1b7a-4445-9ffa-b4398e6dc797",
+      "title": "De morte testamentoque Alexandri Magni",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-905",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-906",
+      "uuid": "8d2a68ff-e64f-4a4d-92d2-467eace16567",
+      "title": "De Taxone (Recensio β)",
+      "authors": [
+        "Anonymus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-906",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-907",
+      "uuid": "2969a476-67dc-4bbe-91a6-4ecf2175fb0c",
+      "title": "De origine actibusque Getarum",
+      "authors": [
+        "Iordanes"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-907",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-908",
+      "uuid": "4f5ecc8b-bb1b-4578-9ec1-2dd565f90a85",
+      "title": "Historia Apollonii regis Tyri recensio B",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-908",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-909",
+      "uuid": "1e886074-5a98-4dab-a48e-a50fbf73d34b",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio C",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-909",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-910",
+      "uuid": "02effd82-7425-49a9-99fd-7957539dc74f",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio D",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-910",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-911",
+      "uuid": "7e3a1fee-fe45-413c-8941-4d3230a0c1f8",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio L",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-911",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-912",
+      "uuid": "ca238e9e-9b1d-4105-8635-efa9ad2ac968",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio P",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-912",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-913",
+      "uuid": "b6f5e458-f275-445e-a211-cb5f8ae73765",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio Ba",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-913",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-914",
+      "uuid": "ed0d4e54-bfb9-475a-a09c-1cd676b71f30",
+      "title": "Epitome anonyma (quae gynaecia uocatur) recensio E",
+      "authors": [
+        "Vindicianus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-914",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-915",
+      "uuid": "6b16de40-5a1f-49ce-804b-c1cde0704393",
+      "title": "Scholia in orationes Ciceronis codicis rescripti Bobiensis (Ambrosiana recentiora)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-915",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-916",
+      "uuid": "01ce7407-a52b-491b-9e58-690a95576da9",
+      "title": "Physiologus latinus recensio Y",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-916",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-917",
+      "uuid": "4c875e76-3a0a-4125-8a1c-686ecc294874",
+      "title": "Commentarii in diuinationem in Quintum Caecilium",
+      "authors": [
+        "Asconius Pedianus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-917",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-918",
+      "uuid": "9a708a39-f346-4bf7-a825-dfd0c9bea74c",
+      "title": "Vergilius orator an poeta",
+      "authors": [
+        "Florus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-918",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-919",
+      "uuid": "a3e3c333-154c-4ea4-9fe8-c30b7a228dd5",
+      "title": "Appendix Probi",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-919",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-920",
+      "uuid": "ef2dc8fa-4a38-4e29-b883-ecfb3d1401d9",
+      "title": "Commentum de agrorum qualitate",
+      "authors": [
+        "pseudo-Agennius Vrbicus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-920",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-921",
+      "uuid": "c624a466-fe26-401d-b0cd-35b36afead96",
+      "title": "Historia Augusta",
+      "authors": [
+        "Scriptores Historiae Augustae"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-921",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-922",
+      "uuid": "98bf5d0a-3861-41d0-9742-cf93488b91a4",
+      "title": "Epistola Alexandri ad Aristotelem",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-922",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-923",
+      "uuid": "e91e20d3-2bbe-42c1-9ebc-d6051f3d8897",
+      "title": "Commentum de controuersiis",
+      "authors": [
+        "pseudo-Agennius Vrbicus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-923",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-924",
+      "uuid": "b253faf6-3b8a-4112-809e-ac90c5f86ab2",
+      "title": "Prologi historiarum Philippicarum Pompei Trogi",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-924",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-925",
+      "uuid": "6cd75454-e6d5-4ff5-822b-7807a345a054",
+      "title": "De orthographia",
+      "authors": [
+        "Velius Longus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-925",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-926",
+      "uuid": "c8837ef4-62bd-4c7b-9671-687ed6ee9f67",
+      "title": "De condicionibus agrorum",
+      "authors": [
+        "Siculus Flaccus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-926",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-927",
+      "uuid": "aaf9a234-f6ff-4300-a6b1-ea4b42737501",
+      "title": "Analytica priora Aristotelis latine uersa (recensio Carnutensis, partes\n                    quaedam seorsum editae)",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-927",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-928",
+      "uuid": "a740d694-1cc6-432b-9891-b5aa6f94a3e7",
+      "title": "Categoriae Aristotelis Latine uersae (editio composita)",
+      "authors": [
+        "Boethius (Anicius Manlius Seuerinus Boethius)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-928",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-929",
+      "uuid": "07b275ad-ee28-4723-ab49-c272c12945e8",
+      "title": "De uerbis dubiis",
+      "authors": [
+        "Caper (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-929",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-930",
+      "uuid": "dbc99bc7-fa1d-48de-8305-5d5df910bc12",
+      "title": "Commentarium de oratione et de octo partibus orationis Artis Secundae Donati",
+      "authors": [
+        "Sergius (Ps.-Cassiodorus)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-930",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-931",
+      "uuid": "fc3e6a99-f6d8-46dd-adc9-3d64e1408b0d",
+      "title": "Epistulae",
+      "authors": [
+        "Ausonius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-931",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-932",
+      "uuid": "f3551f4e-eaac-4147-9fc8-75b41a304a9f",
+      "title": "De philosophia et de partibus eius",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-932",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-933",
+      "uuid": "4bbeaedc-5615-4a91-ad68-bed7ae97f924",
+      "title": "Vita M. Annaei Lucani",
+      "authors": [
+        "Vacca"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-933",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-934",
+      "uuid": "5b3b891a-8af8-41cb-bb71-f1ced5807e27",
+      "title": "De bello ciuili inter Caesarem et Pompeium",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-934",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-935",
+      "uuid": "6867d051-2baf-4654-8892-86e8c809fee4",
+      "title": "Praeceptum de loco communi",
+      "authors": [
+        "Emporius Rhetor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-935",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-936",
+      "uuid": "45f8e2cf-9832-4180-b0b4-65f6155a1d3b",
+      "title": "Praeceptum demonstratiuae materiae",
+      "authors": [
+        "Emporius Rhetor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-936",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-937",
+      "uuid": "f7163745-77ac-4802-ae4e-e1f28c6c7f13",
+      "title": "Praeceptum deliberatiuae",
+      "authors": [
+        "Emporius Rhetor"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-937",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-938",
+      "uuid": "6b17b4fd-5fd1-41dc-be00-a1be5b79334a",
+      "title": "Vita Vergilii",
+      "authors": [
+        "Phocas"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-938",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-939",
+      "uuid": "4c74b9ae-03d9-43ff-98e4-7f7dcb2f3f88",
+      "title": "De natura humana",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-939",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-940",
+      "uuid": "0086cbb7-2307-48ab-991f-bce666b490fc",
+      "title": "Vita Vergilii",
+      "authors": [
+        "Seruius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-940",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-941",
+      "uuid": "411f7e3e-f748-46a9-9f86-adbed331a07b",
+      "title": "Mythographus Vaticanus II",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-941",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-942",
+      "uuid": "3f4465a3-f8c5-4d9c-974d-741bcc98e241",
+      "title": "De uictu I",
+      "authors": [
+        "Hippocrates Latinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-942",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-943",
+      "uuid": "8cc2f687-54e9-4117-9b0a-3a855ecddbcd",
+      "title": "σχήματα λόγου",
+      "authors": [
+        "Asper (Aemilius Asper?)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-943",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-944",
+      "uuid": "38a504f3-a35a-4144-bc0b-a7b7371b0772",
+      "title": "Vitae Vergilii",
+      "authors": [
+        "Philargirius (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-944",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-945",
+      "uuid": "516d3a4d-6765-430a-96ca-ca700af12e15",
+      "title": "Augustini Ars Breuiata ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-945",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-946",
+      "uuid": "5e4cd6cf-8cb2-4f6d-9953-26f69a46c91b",
+      "title": "Regulae",
+      "authors": [
+        "Ps. Aurelius Augustinus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-946",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-947",
+      "uuid": "9a8d8fe9-49c4-4f3d-8d4c-11860e1856b9",
+      "title": "De finalibus metrorum [De finalibus]",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-947",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-948",
+      "uuid": "4a41deb6-3abc-4c59-8de0-32d2cd0c06ed",
+      "title": "Ars, sive Regulae ",
+      "authors": [
+        "Palaemon (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-948",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-949",
+      "uuid": "78914bc8-b223-4a3c-96ea-710bbf4cbb03",
+      "title": "De nomine",
+      "authors": [
+        "Probus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-949",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-950",
+      "uuid": "794e9b63-7ea3-455a-b5f5-34639f07f21d",
+      "title": "Rufinus,  De compositione et de numeris oratorum ",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-950",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-951",
+      "uuid": "9e0dbca0-ec5e-44f9-9808-d600cbd2cf6a",
+      "title": "De litteris, de syllabis, de metris",
+      "authors": [
+        "Terentianus Maurus"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-951",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-952",
+      "uuid": "8049f6fd-f77b-4773-9513-1f32e5923b2a",
+      "title": "Breuis expositio Vergilii Georgicorum",
+      "authors": [
+        "Philargyrius / Philagrius"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-952",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-953",
+      "uuid": "8425119d-4c52-4563-b418-f800ab3a855a",
+      "title": "Vita Vergilii",
+      "authors": [
+        "Probus (Ps.)"
+      ],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-953",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    },
+    {
+      "handle": "20.500.11752/OPEN-954",
+      "uuid": "dad68a49-c6b8-49b0-96f3-03b0ec02f10e",
+      "title": "Vita Vergilii (Bernensis)",
+      "authors": [],
+      "record": "https://hdl.handle.net/20.500.11752/OPEN-954",
+      "metadata_rights": [
+        "http://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "repository_languages": [
+        "lat"
+      ]
+    }
+  ]
+}

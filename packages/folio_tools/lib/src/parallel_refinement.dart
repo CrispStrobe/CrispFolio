@@ -13,7 +13,6 @@ import 'package:folio_translate/folio_translate.dart';
 import 'alignment_semantics.dart';
 import 'models.dart';
 import 'parallel_navigation.dart';
-import 'translation.dart' show sameWork;
 
 typedef RefinementWindow = ({int from, int to, int start, int end});
 typedef RefinedSpan = ({int from, int to, int start, int end});
@@ -31,6 +30,28 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
       target.tokenCount == 0) {
     return null;
   }
+  // Even a small book can have only one supported passage. Keep the
+  // matcher inside that address in both directions.
+  // A recension pair supports passage navigation, not sentence equivalence.
+  if (teachingReaderPair(source.info, target.info)) return null;
+  if (bibleStudyPair(source.info, target.info)) return null;
+  if (isSourceRecensionPair(source.info, target.info)) return null;
+  if (sharesJudaicaWork(source.info, target.info)) {
+    final suggestion = suggestParallel(source, passage, target);
+    if (suggestion.method == 'lexical-group' || suggestion.method == 'commentary-quote') {
+      return null;
+    }
+    final choices = suggestion.choices;
+    if (choices.length != 1) return null;
+    final p = choices.single.passage;
+    final w = (
+      from: source.start(passage),
+      to: source.end(passage),
+      start: target.start(p),
+      end: target.end(p),
+    );
+    return _boundedWindow(source, target, w) ? w : null;
+  }
   final token = (source.start(passage) + source.end(passage)) ~/ 2;
   final map = registeredEditorialAlignment(source, target);
   if (map != null) {
@@ -44,12 +65,10 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
   if (isRegisteredEditorialPair(source, target)) return null;
   // Known shared editorial addresses must never leak across chunks or
   // columns, even when both works would fit inside one small window.
-  if (sharesWrootChunks(source.info, target.info) ||
-      hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info)) {
-    final ref = source.refs[passage];
-    final exact = target.find(ref).where((p) => target.refs[p] == ref).toList();
-    if (exact.length != 1) return null;
-    final p = exact.single;
+  final index = ParallelIndex(source, target);
+  if (index.usesEditorialAddresses) {
+    final p = index.editorialPassage(passage);
+    if (p == null) return null;
     final w = (
       from: source.start(passage),
       to: source.end(passage),
@@ -61,7 +80,7 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
   if (source.tokenCount <= _limit && target.tokenCount <= _limit) {
     return (from: 0, to: source.tokenCount, start: 0, end: target.tokenCount);
   }
-  final suggestions = ParallelIndex(source, target).at(passage);
+  final suggestions = index.at(passage);
   if (suggestions.choices.isEmpty) return null;
   // Limit model and matcher work even for very large books. A guessed window
   // is deliberately wider than the preview; poor evidence remains an abstention.
@@ -104,7 +123,15 @@ String? refinementModelKey(MeaningSearchModel? model) => model == null
     : '${model.id}:${model.sha256}:${model.prompt}';
 
 List<int> _window(RefinementWindow w) => [w.from, w.to, w.start, w.end];
+// Check direct requests and old cached windows against current evidence too.
 bool _validWindow(Pack a, Pack b, RefinementWindow w) =>
+    _boundedWindow(a, b, w) &&
+    (!sharesJudaicaWork(a.info, b.info) || w == refinementWindow(a, a.passageOf(w.from), b));
+
+bool _boundedWindow(Pack a, Pack b, RefinementWindow w) =>
+    !teachingReaderPair(a.info, b.info) &&
+    !bibleStudyPair(a.info, b.info) &&
+    !isSourceRecensionPair(a.info, b.info) &&
     w.from >= 0 &&
     w.from < w.to &&
     w.to <= a.tokenCount &&
@@ -112,7 +139,9 @@ bool _validWindow(Pack a, Pack b, RefinementWindow w) =>
     w.start < w.end &&
     w.end <= b.tokenCount &&
     w.to - w.from <= _limit &&
-    w.end - w.start <= _limit;
+    w.end - w.start <= _limit &&
+    // Check direct calls and previously saved refinement windows too.
+    (!isVeteraSectionPair(a.info, b.info) || veteraReadingSpan(a, w.from, w.to, b, w.start, w.end));
 
 /// Cache name includes the window, direction and model; bytes are validated
 /// against both full packs and the algorithm version upon reopening.
@@ -130,9 +159,17 @@ class ParallelRefinement {
   final String? modelKey, _fingerprint;
 
   RefinedSpan? at(int token, {bool reverse = false}) {
-    // At most a few hundred pieces in a bounded window.
-    for (final s in spans) {
-      if (reverse ? token >= s.start && token < s.end : token >= s.from && token < s.to) {
+    var lo = 0, hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      final s = spans[mid];
+      final a = reverse ? s.start : s.from;
+      final b = reverse ? s.end : s.to;
+      if (token < a) {
+        hi = mid;
+      } else if (token >= b) {
+        lo = mid + 1;
+      } else {
         return reverse ? (from: s.start, to: s.end, start: s.from, end: s.to) : s;
       }
     }

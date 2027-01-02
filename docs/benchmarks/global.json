@@ -1,0 +1,1050 @@
+{
+  "astronomy": {
+    "changes": {
+      "alhaz-conf/child-5": {
+        "added": [
+          [
+            4,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "alhaz-conf/child-6": {
+        "added": [
+          [
+            4,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/child-0": {
+        "added": [
+          [
+            10,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/child-1": {
+        "added": [
+          [
+            10,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/child-2": {
+        "added": [
+          [
+            10,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/child-4": {
+        "added": [
+          [
+            10,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/omit-3": {
+        "added": [
+          [
+            16,
+            3
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 200,
+        "cases": 72,
+        "correct": 1151,
+        "gold": 1630,
+        "lostCorrect": 97,
+        "manyCorrect": 1062,
+        "manyGold": 1536,
+        "negativeWrong": 17,
+        "newWrong": 108,
+        "wrong": 111
+      },
+      "guarded": {
+        "addedCorrect": 7,
+        "cases": 72,
+        "correct": 1055,
+        "gold": 1630,
+        "lostCorrect": 0,
+        "manyCorrect": 1001,
+        "manyGold": 1536,
+        "negativeWrong": 6,
+        "newWrong": 0,
+        "wrong": 49
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 72,
+        "correct": 1048,
+        "gold": 1630,
+        "lostCorrect": 0,
+        "manyCorrect": 994,
+        "manyGold": 1536,
+        "negativeWrong": 6,
+        "newWrong": 0,
+        "wrong": 49
+      }
+    }
+  },
+  "natural": {
+    "changes": {
+      "Saffar3/original": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 1,
+        "cases": 1,
+        "correct": 10,
+        "gold": 10,
+        "lostCorrect": 0,
+        "manyCorrect": 3,
+        "manyGold": 3,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 0
+      },
+      "guarded": {
+        "addedCorrect": 1,
+        "cases": 1,
+        "correct": 10,
+        "gold": 10,
+        "lostCorrect": 0,
+        "manyCorrect": 3,
+        "manyGold": 3,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 1
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 1,
+        "correct": 9,
+        "gold": 10,
+        "lostCorrect": 0,
+        "manyCorrect": 3,
+        "manyGold": 3,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 1
+      }
+    }
+  },
+  "paired": {
+    "changes": {
+      "alhaz-conf/children-5": {
+        "added": [
+          [
+            4,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "alhaz-conf/children-6": {
+        "added": [
+          [
+            4,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/children-16": {
+        "added": [
+          [
+            15,
+            4
+          ]
+        ],
+        "wrong": []
+      },
+      "thab-ann/parents-0": {
+        "added": [
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 165,
+        "cases": 52,
+        "correct": 815,
+        "gold": 1150,
+        "lostCorrect": 59,
+        "manyCorrect": 757,
+        "manyGold": 1089,
+        "negativeWrong": 0,
+        "newWrong": 51,
+        "wrong": 68
+      },
+      "guarded": {
+        "addedCorrect": 5,
+        "cases": 52,
+        "correct": 714,
+        "gold": 1150,
+        "lostCorrect": 0,
+        "manyCorrect": 682,
+        "manyGold": 1089,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 52
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 52,
+        "correct": 709,
+        "gold": 1150,
+        "lostCorrect": 0,
+        "manyCorrect": 677,
+        "manyGold": 1089,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 52
+      }
+    }
+  },
+  "previous": {
+    "changes": {
+      "IA/missingMember-2-3to1": {
+        "added": [
+          [
+            3,
+            2
+          ]
+        ],
+        "wrong": []
+      },
+      "IA/triple-1-1to3": {
+        "added": [
+          [
+            2,
+            4
+          ]
+        ],
+        "wrong": []
+      },
+      "IA/triple-1-3to1": {
+        "added": [
+          [
+            4,
+            2
+          ]
+        ],
+        "wrong": []
+      },
+      "IA/triple-2-1to3": {
+        "added": [
+          [
+            2,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/intact": {
+        "added": [
+          [
+            6,
+            6
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/missingMember-5-1to3": {
+        "added": [
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/swap-1-1to3": {
+        "added": [
+          [
+            4,
+            6
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/swap-8-3to1": {
+        "added": [
+          [
+            6,
+            6
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/triple-1-1to3": {
+        "added": [
+          [
+            4,
+            6
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/triple-5-1to3": {
+        "added": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "wrong": []
+      },
+      "Saffar/triple-8-3to1": {
+        "added": [
+          [
+            6,
+            6
+          ]
+        ],
+        "wrong": []
+      },
+      "Spir/triple-2-1to3": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Spir/triple-2-3to1": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 81,
+        "cases": 68,
+        "correct": 421,
+        "gold": 448,
+        "lostCorrect": 13,
+        "manyCorrect": 101,
+        "manyGold": 112,
+        "negativeWrong": 65,
+        "newWrong": 114,
+        "wrong": 121
+      },
+      "guarded": {
+        "addedCorrect": 15,
+        "cases": 68,
+        "correct": 368,
+        "gold": 448,
+        "lostCorrect": 0,
+        "manyCorrect": 81,
+        "manyGold": 112,
+        "negativeWrong": 22,
+        "newWrong": 0,
+        "wrong": 35
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 68,
+        "correct": 353,
+        "gold": 448,
+        "lostCorrect": 0,
+        "manyCorrect": 78,
+        "manyGold": 112,
+        "negativeWrong": 22,
+        "newWrong": 0,
+        "wrong": 35
+      }
+    }
+  },
+  "previousConfirmation": {
+    "changes": {
+      "GC/triple-1-1to3": {
+        "added": [
+          [
+            2,
+            4
+          ]
+        ],
+        "wrong": []
+      },
+      "Oec/missingMember-1-1to3": {
+        "added": [
+          [
+            1,
+            2
+          ]
+        ],
+        "wrong": []
+      },
+      "Oec/missingMember-1-3to1": {
+        "added": [
+          [
+            2,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Oec/missingMember-2-3to1": {
+        "added": [
+          [
+            2,
+            2
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 71,
+        "cases": 60,
+        "correct": 223,
+        "gold": 258,
+        "lostCorrect": 13,
+        "manyCorrect": 84,
+        "manyGold": 96,
+        "negativeWrong": 50,
+        "newWrong": 101,
+        "wrong": 123
+      },
+      "guarded": {
+        "addedCorrect": 4,
+        "cases": 60,
+        "correct": 169,
+        "gold": 258,
+        "lostCorrect": 0,
+        "manyCorrect": 62,
+        "manyGold": 96,
+        "negativeWrong": 18,
+        "newWrong": 0,
+        "wrong": 44
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 60,
+        "correct": 165,
+        "gold": 258,
+        "lostCorrect": 0,
+        "manyCorrect": 59,
+        "manyGold": 96,
+        "negativeWrong": 18,
+        "newWrong": 0,
+        "wrong": 44
+      }
+    }
+  },
+  "relative": {
+    "changes": {
+      "Cantica/missingParent-3-3to1": {
+        "added": [
+          [
+            6,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/missingMember-4-3to1": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/missingParent-3-1to3": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/missingParent-4-1to3": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/missingParent-4-3to1": {
+        "added": [
+          [
+            1,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/triple-3-1to3": {
+        "added": [
+          [
+            3,
+            4
+          ]
+        ],
+        "wrong": []
+      },
+      "Introduction/triple-3-3to1": {
+        "added": [
+          [
+            4,
+            3
+          ]
+        ],
+        "wrong": []
+      },
+      "visibility/other-0-10": {
+        "added": [
+          [
+            7,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "visibility/other-0-11": {
+        "added": [
+          [
+            7,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "visibility/other-0-9": {
+        "added": [
+          [
+            7,
+            1
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 149,
+        "cases": 131,
+        "correct": 945,
+        "gold": 1201,
+        "lostCorrect": 94,
+        "manyCorrect": 502,
+        "manyGold": 742,
+        "negativeWrong": 70,
+        "newWrong": 82,
+        "wrong": 95
+      },
+      "guarded": {
+        "addedCorrect": 10,
+        "cases": 131,
+        "correct": 900,
+        "gold": 1201,
+        "lostCorrect": 0,
+        "manyCorrect": 480,
+        "manyGold": 742,
+        "negativeWrong": 33,
+        "newWrong": 0,
+        "wrong": 68
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 131,
+        "correct": 890,
+        "gold": 1201,
+        "lostCorrect": 0,
+        "manyCorrect": 475,
+        "manyGold": 742,
+        "negativeWrong": 33,
+        "newWrong": 0,
+        "wrong": 68
+      }
+    }
+  },
+  "swapped": {
+    "changes": {
+      "alhaz-conf/childSwap-3": {
+        "added": [
+          [
+            3,
+            1
+          ]
+        ],
+        "wrong": []
+      },
+      "alhaz-conf/childSwap-5": {
+        "added": [
+          [
+            6,
+            2
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 109,
+        "cases": 42,
+        "correct": 763,
+        "gold": 1078,
+        "lostCorrect": 70,
+        "manyCorrect": 709,
+        "manyGold": 1023,
+        "negativeWrong": 0,
+        "newWrong": 60,
+        "wrong": 60
+      },
+      "guarded": {
+        "addedCorrect": 2,
+        "cases": 42,
+        "correct": 726,
+        "gold": 1078,
+        "lostCorrect": 0,
+        "manyCorrect": 700,
+        "manyGold": 1023,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 32
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 42,
+        "correct": 724,
+        "gold": 1078,
+        "lostCorrect": 0,
+        "manyCorrect": 698,
+        "manyGold": 1023,
+        "negativeWrong": 0,
+        "newWrong": 0,
+        "wrong": 32
+      }
+    }
+  },
+  "wide": {
+    "changes": {
+      "Astrolabe/intact": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingMember-1-1to3": {
+        "added": [
+          [
+            9,
+            10
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingMember-1-3to1": {
+        "added": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingMember-12-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingMember-7-1to3": {
+        "added": [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingParent-7-1to3": {
+        "added": [
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/missingParent-7-3to1": {
+        "added": [
+          [
+            10,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/swap-1-1to3": {
+        "added": [
+          [
+            9,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/swap-1-3to1": {
+        "added": [
+          [
+            7,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/swap-12-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/swap-7-1to3": {
+        "added": [
+          [
+            9,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/triple-1-1to3": {
+        "added": [
+          [
+            9,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/triple-1-3to1": {
+        "added": [
+          [
+            7,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/triple-12-1to3": {
+        "added": [
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/triple-12-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Astrolabe/triple-7-1to3": {
+        "added": [
+          [
+            9,
+            11
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingMember-15-1to3": {
+        "added": [
+          [
+            5,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingMember-8-1to3": {
+        "added": [
+          [
+            5,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingParent-8-1to3": {
+        "added": [
+          [
+            5,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingParent-8-3to1": {
+        "added": [
+          [
+            5,
+            5
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/triple-1-1to3": {
+        "added": [
+          [
+            1,
+            2
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 359,
+        "cases": 91,
+        "correct": 1008,
+        "gold": 1086,
+        "lostCorrect": 15,
+        "manyCorrect": 123,
+        "manyGold": 147,
+        "negativeWrong": 72,
+        "newWrong": 115,
+        "wrong": 124
+      },
+      "guarded": {
+        "addedCorrect": 26,
+        "cases": 91,
+        "correct": 690,
+        "gold": 1086,
+        "lostCorrect": 0,
+        "manyCorrect": 62,
+        "manyGold": 147,
+        "negativeWrong": 53,
+        "newWrong": 0,
+        "wrong": 160
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 91,
+        "correct": 664,
+        "gold": 1086,
+        "lostCorrect": 0,
+        "manyCorrect": 59,
+        "manyGold": 147,
+        "negativeWrong": 53,
+        "newWrong": 0,
+        "wrong": 160
+      }
+    }
+  },
+  "wideConfirmation": {
+    "changes": {
+      "Astrolabe/missingMember-9-1to3": {
+        "added": [
+          [
+            9,
+            9
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/intact": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingMember-14-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingMember-8-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/missingParent-14-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/swap-14-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/triple-14-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ]
+        ],
+        "wrong": []
+      },
+      "Giles/triple-8-3to1": {
+        "added": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            9
+          ]
+        ],
+        "wrong": []
+      }
+    },
+    "totals": {
+      "global": {
+        "addedCorrect": 231,
+        "cases": 54,
+        "correct": 695,
+        "gold": 727,
+        "lostCorrect": 6,
+        "manyCorrect": 79,
+        "manyGold": 96,
+        "negativeWrong": 11,
+        "newWrong": 21,
+        "wrong": 25
+      },
+      "guarded": {
+        "addedCorrect": 10,
+        "cases": 54,
+        "correct": 480,
+        "gold": 727,
+        "lostCorrect": 0,
+        "manyCorrect": 63,
+        "manyGold": 96,
+        "negativeWrong": 17,
+        "newWrong": 0,
+        "wrong": 85
+      },
+      "skip": {
+        "addedCorrect": 0,
+        "cases": 54,
+        "correct": 470,
+        "gold": 727,
+        "lostCorrect": 0,
+        "manyCorrect": 62,
+        "manyGold": 96,
+        "negativeWrong": 17,
+        "newWrong": 0,
+        "wrong": 85
+      }
+    }
+  }
+}

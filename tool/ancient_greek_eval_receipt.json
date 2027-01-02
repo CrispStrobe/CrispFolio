@@ -1,0 +1,301 @@
+{
+  "evaluated_at": "2027-01-02T12:26:59Z",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "policy_holds": {
+    "mms_grc_pronunciation": "Held for informed human listening checks (no synthetic listening scores).",
+    "pyaegean_12b_translation": "Explicitly deferred per PLAN.md item 4.",
+    "published_weights": "None — read-only remote evaluation receipt only."
+  },
+  "alignment_ugarit": {
+    "dataset": "https://github.com/UgaritAlignment/Alignment-Gold-Standards/tree/71ecd92479ae7025a6d3a3b340edf14ffe148281",
+    "licence": "CC-BY-SA-4.0",
+    "dragoman": {
+      "repo": "open-greek/dragoman",
+      "revision": "d99cc149eb0ca45ab5f6fd7ab715acaa4efe816f",
+      "layer": 8,
+      "fp32": {
+        "grc-en": {
+          "dev_rows": 83,
+          "test_rows": 191,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.7543,
+            "recall": 0.5422,
+            "f1": 0.6309,
+            "aer": 0.3656,
+            "predictions": 1514,
+            "gold_sure": 1968
+          },
+          "test": {
+            "precision": 0.7597,
+            "recall": 0.5383,
+            "f1": 0.6301,
+            "aer": 0.3669,
+            "predictions": 3042,
+            "gold_sure": 4068
+          }
+        },
+        "grc-la": {
+          "dev_rows": 30,
+          "test_rows": 70,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.7674,
+            "recall": 0.7487,
+            "f1": 0.758,
+            "aer": 0.2417,
+            "predictions": 417,
+            "gold_sure": 398
+          },
+          "test": {
+            "precision": 0.8165,
+            "recall": 0.8299,
+            "f1": 0.8232,
+            "aer": 0.1769,
+            "predictions": 1030,
+            "gold_sure": 982
+          }
+        },
+        "grc-pt": {
+          "dev_rows": 55,
+          "test_rows": 128,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.15,
+          "dev": {
+            "precision": 0.7518,
+            "recall": 0.5786,
+            "f1": 0.6539,
+            "aer": 0.3425,
+            "predictions": 713,
+            "gold_sure": 852
+          },
+          "test": {
+            "precision": 0.7487,
+            "recall": 0.5887,
+            "f1": 0.6591,
+            "aer": 0.3372,
+            "predictions": 1878,
+            "gold_sure": 2176
+          }
+        }
+      },
+      "fp32_vs_q8_0_intermediates": {
+        "probe_sentences": 20,
+        "layer": 8,
+        "max_abs_diff_max": 0.069908,
+        "max_abs_diff_mean": 0.050972,
+        "mean_token_cosine": 0.999919
+      },
+      "q8_0_simulated": {
+        "grc-en": {
+          "dev_rows": 83,
+          "test_rows": 191,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.7555,
+            "recall": 0.5396,
+            "f1": 0.6296,
+            "aer": 0.3668,
+            "predictions": 1505,
+            "gold_sure": 1968
+          },
+          "test": {
+            "precision": 0.7601,
+            "recall": 0.5376,
+            "f1": 0.6298,
+            "aer": 0.3673,
+            "predictions": 3035,
+            "gold_sure": 4068
+          }
+        },
+        "grc-la": {
+          "dev_rows": 30,
+          "test_rows": 70,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.1,
+          "dev": {
+            "precision": 0.7724,
+            "recall": 0.7487,
+            "f1": 0.7604,
+            "aer": 0.2392,
+            "predictions": 413,
+            "gold_sure": 398
+          },
+          "test": {
+            "precision": 0.8182,
+            "recall": 0.8279,
+            "f1": 0.823,
+            "aer": 0.1771,
+            "predictions": 1023,
+            "gold_sure": 982
+          }
+        },
+        "grc-pt": {
+          "dev_rows": 55,
+          "test_rows": 128,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.15,
+          "dev": {
+            "precision": 0.7521,
+            "recall": 0.5798,
+            "f1": 0.6548,
+            "aer": 0.3416,
+            "predictions": 714,
+            "gold_sure": 852
+          },
+          "test": {
+            "precision": 0.7481,
+            "recall": 0.5873,
+            "f1": 0.658,
+            "aer": 0.3383,
+            "predictions": 1874,
+            "gold_sure": 2176
+          }
+        }
+      }
+    },
+    "e5_small_baseline": {
+      "repo": "intfloat/multilingual-e5-small",
+      "revision": "main",
+      "layer": -1,
+      "fp32": {
+        "grc-en": {
+          "dev_rows": 83,
+          "test_rows": 191,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.1047,
+            "recall": 0.1402,
+            "f1": 0.1199,
+            "aer": 0.8817,
+            "predictions": 3181,
+            "gold_sure": 1968
+          },
+          "test": {
+            "precision": 0.1117,
+            "recall": 0.1844,
+            "f1": 0.1391,
+            "aer": 0.8633,
+            "predictions": 7759,
+            "gold_sure": 4068
+          }
+        },
+        "grc-la": {
+          "dev_rows": 30,
+          "test_rows": 70,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.1028,
+            "recall": 0.2487,
+            "f1": 0.1455,
+            "aer": 0.8587,
+            "predictions": 1109,
+            "gold_sure": 398
+          },
+          "test": {
+            "precision": 0.1244,
+            "recall": 0.3086,
+            "f1": 0.1773,
+            "aer": 0.8253,
+            "predictions": 2613,
+            "gold_sure": 982
+          }
+        },
+        "grc-pt": {
+          "dev_rows": 55,
+          "test_rows": 128,
+          "selected_method": "softmax_inter",
+          "selected_threshold": 0.05,
+          "dev": {
+            "precision": 0.0967,
+            "recall": 0.196,
+            "f1": 0.1295,
+            "aer": 0.8746,
+            "predictions": 2090,
+            "gold_sure": 852
+          },
+          "test": {
+            "precision": 0.0807,
+            "recall": 0.1535,
+            "f1": 0.1058,
+            "aer": 0.898,
+            "predictions": 5255,
+            "gold_sure": 2176
+          }
+        }
+      }
+    }
+  },
+  "ocr_pg142_p300": {
+    "reference": "tool/greek/check.json (CLLG-3 polytonic Greek transcription on PG 142 n300; note CLLG-3 itself is an automated reference, not human-proofread ground truth)",
+    "reference_sample_lines": [
+      "ψυχὴ πᾶσαν ἔχουσα σοφίαν, θείαν ἅμα δὴ καὶ ἀν-",
+      "θρωπικὴν, πᾶσαν γνῶσιν, τῶν γεγονότων, τῶν ὄν-",
+      "υτων, τῶν ἐσομένων, οὐ φύσει, οὐ χάριτι, διὰ δὲ τὴν"
+    ],
+    "ppocr_historical_greek": {
+      "repo": "cruziii/ppocr-historical-ocr-onnx",
+      "revision": "96698c7c463b",
+      "licence": "Apache-2.0",
+      "lines": 59,
+      "fp32_vs_fp16_intermediates": {
+        "probe_lines": 15,
+        "max_abs_logit_diff_max": 0.01139,
+        "exact_line_agreement": "57/59"
+      },
+      "fp32": {
+        "cer_vs_cllg3_nfc": 0.0125,
+        "cer_vs_cllg3_base": 0.0073,
+        "sample_lines": [
+          "ψυχὴ πᾶσαν ἔχουσα σοφίαν, θείαν ἄμα δὴ καὶ ἀν-",
+          "θρωπικὴν, πᾶσαν γνῶσιν, τῶν γεγονότων, τῶν ὄν-",
+          "των, τῶν ἐσομένων, οὐ φύσει, οὐ χάριτι, διὰ δὲ τὴν"
+        ],
+        "cpu_lines_per_sec": 15.76
+      },
+      "fp16": {
+        "cer_vs_cllg3_nfc": 0.0132,
+        "cer_vs_cllg3_base": 0.0077,
+        "sample_lines": [
+          "ψυχὴ πᾶσαν ἔχουσα σοφίαν, θείαν ἄμα δὴ καὶ ἀν-",
+          "θρωπικὴν, πᾶσαν γνῶσιν, τῶν γεγονότων, τῶν ὄν-",
+          "των, τῶν ἐσομένων, οὐ φύσει, οὐ χάριτι, διὰ δὲ τὴν"
+        ],
+        "cpu_lines_per_sec": 9.36
+      }
+    },
+    "pg_ocr_greek_v1": {
+      "repo": "loay/pg-ocr-greek-v1",
+      "revision": "607f4869ad21",
+      "licence": "Apache-2.0",
+      "lines": 59,
+      "fp16": {
+        "cer_vs_cllg3_nfc": 0.0147,
+        "cer_vs_cllg3_base": 0.0084,
+        "cpu_lines_per_sec": 3.24,
+        "sample_lines": [
+          "ψυχὴ πᾶσαν ἔχουσα σοφίαν, θείαν ἅμα δὴ καὶ ἀν-",
+          "θρωπικήν, πᾶσαν γνῶσιν, τῶν γεγονότων, τῶν ὄν-",
+          "των, τῶν ἐσομένων, οὐ φύσει, οὐ χάριτι, διὰ δὲ τὴν"
+        ]
+      },
+      "int8": {
+        "cer_vs_cllg3_nfc": 0.0147,
+        "cer_vs_cllg3_base": 0.0084,
+        "cpu_lines_per_sec": 3.44,
+        "sample_lines": [
+          "ψυχὴ πᾶσαν ἔχουσα σοφίαν, θείαν ἅμα δὴ καὶ ἀν-",
+          "θρωπικήν, πᾶσαν γνῶσιν, τῶν γεγονότων, τῶν ὄν-",
+          "των, τῶν ἐσομένων, οὐ φύσει, οὐ χάριτι, διὰ δὲ τὴν"
+        ]
+      },
+      "fp16_vs_int8_exact_line_agreement": "57/59"
+    }
+  }
+}

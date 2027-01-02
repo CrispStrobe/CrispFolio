@@ -1,0 +1,89 @@
+name: STUDY-12 quanteda keyness reference
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study12_quanteda_keyness.R'
+      - 'tool/study12_keyness_fixture.*'
+      - 'tool/study17_lexical_selection.*'
+      - 'tool/study19_multilingual_*'
+      - 'tool/study23_correspondence_analysis.*'
+      - 'tool/test_study23_correspondence_analysis.py'
+      - 'tool/study24_collocation_opportunity.*'
+      - 'tool/test_study24_collocation_opportunity.py'
+      - 'tool/study25_sklearn_dfm.py'
+      - 'tool/test_study25_sklearn_dfm.py'
+      - 'tool/test_study19_multilingual_prepare.py'
+      - 'docs/research/study19-multilingual.json'
+      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
+      - 'packages/folio_core/lib/src/fold.dart'
+      - 'tool/study12_cqp.py'
+      - 'docs/research/study12-ud.json'
+      - 'packages/folio_core/lib/src/textometry.dart'
+      - 'packages/folio_core/test/textometry_test.dart'
+      - '.github/workflows/study12-quanteda-keyness.yml'
+permissions:
+  contents: read
+jobs:
+  quanteda-keyness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+      - run: dart pub get
+      - name: Export unrounded production keyness observations
+        run: |
+          mkdir -p study12-quanteda-output
+          dart run tool/study12_keyness_fixture.dart tool/study12_keyness_fixture.json study12-quanteda-output/crispfolio.json
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - name: Install system headers
+        run: sudo apt-get update && sudo apt-get install -y libicu-dev libtbb-dev libcurl4-openssl-dev libssl-dev libxml2-dev
+      - name: Install exact quanteda source revisions
+        run: |
+          Rscript -e 'install.packages("pak")'
+          Rscript -e 'pak::pkg_install(c("github::quanteda/quanteda@dbcdd921e38b2157644f7423ad12e307ef54a5f0", "github::quanteda/quanteda.textstats@9fc27080decb093d45aeb018255c1528da9780a4"), ask = FALSE)'
+      - name: Compare every feature and both orientations to the exact and quanteda references
+        run: Rscript tool/study12_quanteda_keyness.R tool/study12_keyness_fixture.json study12-quanteda-output/crispfolio.json study12-quanteda-output
+      - name: Prepare frozen historical input
+        run: python3 tool/study12_cqp.py prepare study17-historical-input
+      - name: Independent historical feature-selection comparison
+        run: |
+          dart run tool/study17_lexical_selection.dart study17-historical-input/inputs.json study17-historical-observations.json
+          Rscript tool/study17_lexical_selection.R study17-historical-input/inputs.json study17-historical-observations.json study12-quanteda-output/study17-historical-receipt.json
+      - name: Independent multilingual feature-selection comparison
+        run: |
+          PYTHONPATH=tool python3 -m unittest discover -s tool -p 'test_study19_multilingual_prepare.py'
+          python3 tool/study19_multilingual_prepare.py study19-multilingual-input.json --cache study19-input-cache
+          dart run tool/study19_multilingual_selection.dart study19-multilingual-input.json study19-multilingual-observations.json
+          Rscript tool/study19_multilingual_selection.R study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study19-multilingual-receipt.json
+      - name: Independent scikit-learn DFM and smoothed TF-IDF comparison
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study25"
+          "$RUNNER_TEMP/study25/bin/python" -m pip install --only-binary=:all: \
+            scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0
+          "$RUNNER_TEMP/study25/bin/python" --version
+          PYTHONPATH=tool "$RUNNER_TEMP/study25/bin/python" -B -m unittest tool/test_study25_sklearn_dfm.py -v
+          "$RUNNER_TEMP/study25/bin/python" tool/study25_sklearn_dfm.py study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study25-sklearn-receipt.json
+      - name: Independent unique-token context association comparison
+        run: |
+          dart run tool/study24_collocation_opportunity.dart study12-quanteda-output/study24-observations.json
+          "$RUNNER_TEMP/study25/bin/python" tool/study24_collocation_opportunity.py study12-quanteda-output/study24-observations.json study12-quanteda-output/study24-receipt.json
+      - name: Independent direct SVD correspondence analysis
+        run: |
+          dart run tool/study23_correspondence_analysis.dart study12-quanteda-output/study23-ca-observations.json
+          "$RUNNER_TEMP/study25/bin/python" tool/study23_correspondence_analysis.py study12-quanteda-output/study23-ca-observations.json study12-quanteda-output/study23-ca-receipt.json
+      - name: Archive independent reference outputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study12-quanteda-keyness
+          path: study12-quanteda-output/
+          if-no-files-found: warn

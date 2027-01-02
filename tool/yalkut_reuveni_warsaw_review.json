@@ -1,0 +1,128 @@
+{
+  "checked": "2026-12-29",
+  "status": "review-only",
+  "work": "Yalkut Reuveni on the Torah",
+  "edition": {
+    "catalogue_title": "Yalkut Reubeni",
+    "place": "Warsaw",
+    "year": 1889,
+    "volume": 2,
+    "printed_page": 3,
+    "printed_folio_mark": "ב",
+    "holding_library": "University of Illinois Urbana-Champaign",
+    "shelfmark": "296.02 Y1R",
+    "source_of_description": "Internet Archive item metadata and the printed page header. The title leaf has not been collated."
+  },
+  "source": {
+    "item": "https://archive.org/details/yalkutreubeni02unse",
+    "metadata": "https://archive.org/metadata/yalkutreubeni02unse",
+    "ark": "ark:/13960/t3c01n88q",
+    "viewer": "https://archive.org/details/yalkutreubeni02unse/page/n6/mode/1up",
+    "manifest": "https://iiif.archive.org/iiif/3/yalkutreubeni02unse/manifest.json",
+    "manifest_sha256": "b76f90b8e7f44de3866b4ff87f51bd96986772239943090bc3bd03c2b5bb78fc",
+    "canvas": "https://iiif.archive.org/iiif/yalkutreubeni02unse$6/canvas",
+    "canvas_index_zero_based": 6,
+    "leaf_number": 7,
+    "scan_data": "https://ia601507.us.archive.org/5/items/yalkutreubeni02unse/yalkutreubeni02unse_scandata.xml",
+    "scan_data_sha256": "6e803bbac23ba841d9deee360af1384a9a00855089f6b70642e5747c649617c1",
+    "page_check": "BookReader page n6 and IIIF canvas index 6 both select yalkutreubeni02unse_0007.jp2. Scan metadata maps leaf 7 to printed page 3, visible alongside ב.",
+    "review_image": "https://iiif.archive.org/image/iiif/3/yalkutreubeni02unse%2Fyalkutreubeni02unse_jp2.zip%2Fyalkutreubeni02unse_jp2%2Fyalkutreubeni02unse_0007.jp2/full/1800,/0/default.jpg",
+    "image_width_px": 1800,
+    "image_height_px": 3134,
+    "image_bytes": 1234504,
+    "image_sha256": "5e8170f2db3cfe5736b38a37226151a6e4610827f39b769d9637130565a595fe",
+    "hash_scope": "SHA-256 of the response bytes read for review. IIIF renderings and manifest serializations can change.",
+    "rights_review": "The historic print is dated 1889. The catalogue supplied no explicit reuse licence for the scan. No image or Internet Archive OCR is included. Check the edition and rights independently before any release."
+  },
+  "anchor": {
+    "candidate": "Leviticus 1:1",
+    "status": "page-context-only",
+    "evidence": "The page opens with ויקרא אל משה וידבר ה׳ אליו מאהל מועד לאמר. The six excerpts continue the discussion of the small aleph.",
+    "comparison": "https://he.wikisource.org/w/index.php?oldid=3086109",
+    "limits": "The first four printed blocks have parallels on the incomplete Hebrew Wikisource page. These six later blocks are transcribed from the Warsaw scan alone. No verse alignment, cross-edition identity or translation link is asserted."
+  },
+  "transcription": {
+    "method": "AI model visual transcription from one page image, without an OCR text layer. No independent human proofreading.",
+    "languages": [
+      "he",
+      "arc"
+    ],
+    "scope": "Six complete blocks with enlarged opening words, numbered here by their order on this page. The ordinals are local review locators. Block 8 keeps the second explanation after the internal separator.",
+    "excluded": "Blocks 1–4 are outside this review. Block 11 begins ת״ח at the foot of the page and is cut off. Its continuation has not been inferred.",
+    "normalization": "Flatten line breaks and type sizes. Use single spaces, Unicode geresh and gershayim, and a colon for the internal two-dot separator. Omit the terminal two dots. Separate small Rashi-type parenthetical sigla from the body without expanding them. In block 8 the lightly spaced עילאה וכד is split into two words.",
+    "locator_units": "Approximate top and bottom pixel rows in the reviewed JPEG, measured from the top. Ranges can overlap at line boundaries.",
+    "hash_scope": "Each body_sha256 covers only the exact UTF-8 bytes of body, without a trailing newline or the separate siglum.",
+    "release_status": "Withhold from reader catalogues, corpus releases, training and reference links pending verification of the full text, sigla, provenance and rights."
+  },
+  "paragraphs": [
+    {
+      "page_ordinal": 5,
+      "image_rows_px": [
+        1615,
+        1814
+      ],
+      "body": "ידוע שיש ק״ך צרופי אלה״ים ומשה לא היה יכול להמתיק רק קי״ט צירופים וכמנין מע״ט שנא׳ ותחסרהו מע״ט מאלהים וז״ש ויקרא אל משה וגו׳ מאהל מו״עד בגי׳ ק״ך וא׳ זעירא להיות א׳ שחסר מן הצרופים",
+      "parenthetical_siglum": "(מג״ע)",
+      "siglum_status": "unverified",
+      "body_sha256": "0da8b22b5e105e06ee7dd1d3dd475d01dcbc912e7ba7af6909dbdcf9e8df0ab1"
+    },
+    {
+      "page_ordinal": 6,
+      "image_rows_px": [
+        1802,
+        2010
+      ],
+      "body": "רב המנונא סבא היה גילגול מר״עה גם רש״בי היה דוגמא מר״עה אבל לא בעיקר אור הזוהר שלו שהיה לו בלוחות אחרונים שהרי נתמעטו ממנו אלף חלקים שהוא א׳ זעירא דויקרא",
+      "parenthetical_siglum": "(מדרם)",
+      "siglum_status": "uncertain",
+      "siglum_review": "Check the final letter of the small printed abbreviation. No expansion inferred.",
+      "body_sha256": "75923102f663326cb24830b83899cc0c77b5f071562db76141014c93f22751c6"
+    },
+    {
+      "page_ordinal": 7,
+      "image_rows_px": [
+        1995,
+        2137
+      ],
+      "body": "למה א׳ זעירא משום דמשה היה שלם בכל צד רק חסרון מעט היה לו לפי שפירש מאשתו",
+      "parenthetical_siglum": "(זוהר)",
+      "siglum_status": "unverified",
+      "body_sha256": "1c6e7919738254d23f73e93cf4f9161b8c28ab745fbcde585ff6643afa2a219c"
+    },
+    {
+      "page_ordinal": 8,
+      "image_rows_px": [
+        2124,
+        2450
+      ],
+      "body": "עוד ט״א לפי שהקב״ה כשהוא שורה למעלה הוא מלך עילאה וכיון דנחית לתתא מלך איהו אבל לאו עילאה כבקדמייתא בג״כ א׳ זעירא משל למלך כשהוא יושב בכסא וכתרו עליו אקרי מלך עילאה וכד נחית ואזיל לבי עבדא מלך זוטא אקרי : עוד טעם א׳ בגין דקריאה זו לא הוי בשלימו דהוה במשכנא ולא במקדשא גם הוי בארעא נוכראה",
+      "parenthetical_siglum": null,
+      "siglum_status": "absent",
+      "body_sha256": "ad18c7d4c02dd6d0fa3ef2292e117d15592d447bc11b017ef3f50a80da2c69ea"
+    },
+    {
+      "page_ordinal": 9,
+      "image_rows_px": [
+        2435,
+        2578
+      ],
+      "body": "ויקרא אלף זעירא שהוא מטטר״ון ש״ר הפנ״ים בגי׳ אלף חסר חד אל משה שזכה משה למטטרון",
+      "parenthetical_siglum": "(מג״ע אופן רכ״ב)",
+      "siglum_status": "uncertain",
+      "siglum_review": "Check the numeral in the small type. No target passage assigned.",
+      "body_sha256": "cca65b6463093b121cd2632410a40f23bddaa61a9882441fdd32b86998778247"
+    },
+    {
+      "page_ordinal": 10,
+      "image_rows_px": [
+        2563,
+        2770
+      ],
+      "body": "מן אותו עת שירדה איקונין של יעקב למטה מאותו עת מתחלת הנבואה שנקראת יק״ר ודבר זה נרמז במל׳ ויקרא אלף זעירא קרי ביה ויקר שהיא הנבואה",
+      "parenthetical_siglum": "(אופן ת״ח)",
+      "siglum_status": "uncertain",
+      "siglum_review": "The first letter of the numeral is unclear. Compare מ״ח before resolving the reference.",
+      "body_sha256": "30188cfcad7f164c8f31aa3a8453aa9ad30cad8d89f07dbd2d6e34a221c24fd6"
+    }
+  ]
+}

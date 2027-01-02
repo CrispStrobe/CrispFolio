@@ -12,6 +12,7 @@ import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/reading_workspace.dart';
 import '../data/routes.dart';
 import '../data/sessions.dart';
 import '../data/shelf.dart';
@@ -220,8 +221,10 @@ Future<void> openStudySession(BuildContext context, StudySession session) async 
     context,
     session.primaryId,
     compared: installedCompared,
-    ref: session.ref,
+    ref: session.refFor(session.primaryId),
     endRef: session.endRef,
+    parallelRef: installedCompared.length == 1 ? session.parallelRef : null,
+    paneSessionId: session.id,
   );
 }
 
@@ -243,6 +246,7 @@ Future<StudySession?> showSaveSessionDialog(
   List<String> comparedIds = const [],
   String? ref,
   String? endRef,
+  Map<String, String> paneRefs = const {},
   ReadingView? view,
 }) async {
   final shelf = ShelfScope.read(context);
@@ -257,6 +261,7 @@ Future<StudySession?> showSaveSessionDialog(
     comparedIds: comparedIds,
     ref: ref,
     endRef: endRef,
+    paneRefs: paneRefs,
     view: view,
     favorite: result.$2,
   );
@@ -583,6 +588,24 @@ class _SessionsTabState extends State<_SessionsTab> {
     final store = shelf.sessions;
     final sessions = store.sessions;
     final q = _query.trim().toLowerCase();
+    final layouts = shelf.workspaces;
+    final visibleLayouts = [
+      for (final item in layouts)
+        if (q.isEmpty ||
+            [
+              item.name,
+              item.ref,
+              ?item.start,
+              ?item.end,
+              item.source,
+              ...item.editions,
+            ].any((v) => v.toLowerCase().contains(q)) ||
+            [
+              item.source,
+              ...item.editions,
+            ].any((id) => _displayAssetTitle(shelf, id).toLowerCase().contains(q)))
+          item,
+    ];
     final visible = q.isEmpty
         ? sessions
         : [
@@ -603,13 +626,15 @@ class _SessionsTabState extends State<_SessionsTab> {
             ),
           ],
         ),
-        if (sessions.length >= 3 || q.isNotEmpty) ...[
+        if (layouts.isNotEmpty || sessions.length >= 3 || q.isNotEmpty) ...[
           const SizedBox(height: 12),
           TextField(
             controller: _filterController,
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
-              labelText: tr('Filter sessions'),
+              labelText: layouts.isEmpty
+                  ? tr('Filter sessions')
+                  : tr('Filter sessions and workspaces'),
               prefixIcon: const Icon(Icons.search),
               suffixIcon: q.isEmpty
                   ? null
@@ -625,15 +650,34 @@ class _SessionsTabState extends State<_SessionsTab> {
           ),
         ],
         const SizedBox(height: 12),
-        if (sessions.isEmpty)
+        if (visibleLayouts.isNotEmpty) ...[
+          Semantics(
+            header: true,
+            child: Text(tr('Reading workspaces'), style: Theme.of(context).textTheme.titleMedium),
+          ),
+          const SizedBox(height: 8),
+          for (final item in visibleLayouts) _WorkspaceCard(item),
+          if (visible.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Semantics(
+              header: true,
+              child: Text(tr('Sessions'), style: Theme.of(context).textTheme.titleMedium),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ],
+        if (sessions.isEmpty && layouts.isEmpty)
           Message(
             tr(
               'No saved sessions yet. Create one here or save your current reading layout from the reader menu.',
             ),
             icon: Icons.layers_outlined,
           )
-        else if (visible.isEmpty)
-          Message(tr('No matching sessions'), icon: Icons.search_off),
+        else if (visible.isEmpty && visibleLayouts.isEmpty)
+          Message(
+            layouts.isEmpty ? tr('No matching sessions') : tr('No matching sessions or workspaces'),
+            icon: Icons.search_off,
+          ),
         for (final session in visible)
           _SessionCard(
             session: session,
@@ -648,6 +692,57 @@ class _SessionsTabState extends State<_SessionsTab> {
             onDelete: () => unawaited(store.deleteSession(session.id)),
           ),
       ],
+    );
+  }
+}
+
+class _WorkspaceCard extends StatelessWidget {
+  const _WorkspaceCard(this.item);
+  final ReadingWorkspace item;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final source = shelf.packById(item.source);
+    final ref = item.start == null
+        ? item.ref
+        : item.end == null || item.end == item.start
+        ? item.start!
+        : '${item.start}-${item.end}';
+    final label = [
+      _displayAssetTitle(shelf, item.source),
+      source == null ? ref : shownRef(ref, source.references),
+      for (final id in item.editions) _displayAssetTitle(shelf, id),
+      if (source == null) tr('Not installed'),
+    ].join(' · ');
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        title: Text(item.name),
+        subtitle: Text(label),
+        onTap: () => openReader(
+          context,
+          item.source,
+          compared: item.editions,
+          ref: item.start ?? item.ref,
+          endRef: item.end,
+          workspace: item,
+        ),
+        trailing: IconButton(
+          tooltip: tr('Remove workspace'),
+          icon: const Icon(Icons.delete_outline),
+          onPressed: () async {
+            if (await confirmRemoveWorkspace(context, item.name) != true || !context.mounted) {
+              return;
+            }
+            try {
+              await shelf.deleteWorkspace(item);
+            } on Exception catch (e) {
+              if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+            }
+          },
+        ),
+      ),
     );
   }
 }
@@ -734,8 +829,9 @@ class _SessionCard extends StatelessWidget {
                     final link = readerRouteName(
                       session.primaryId,
                       compared: session.comparedIds,
-                      ref: session.ref,
+                      ref: session.refFor(session.primaryId),
                       endRef: session.endRef,
+                      parallelRef: session.parallelRef,
                     );
                     await Clipboard.setData(ClipboardData(text: link));
                     if (!context.mounted) return;
@@ -773,7 +869,7 @@ class _SessionCard extends StatelessWidget {
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
-                    label: Text(_displayAssetTitle(shelf, id)),
+                    label: Text([_displayAssetTitle(shelf, id), ?session.paneRefs[id]].join(' · ')),
                     onPressed: promotable.contains(id) ? () => onPromoteAsset(id) : null,
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
                     onDeleted:

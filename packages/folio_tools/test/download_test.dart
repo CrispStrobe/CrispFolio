@@ -36,6 +36,29 @@ CatalogueEntry entry({bool alsoMade = false}) => CatalogueEntry(
 void main() {
   const file = '__salve__';
 
+  test('a caller cannot override the catalogue digest for a credited download', () async {
+    final bytes = gzip.encode(utf8.encode('tampered'));
+    final client = MockClient((_) async => http.Response.bytes(bytes, 200));
+    for (final id in ['tatoeba-ar-en', 'tatoeba-ar-de']) {
+      final item = entryOf(id);
+      expect(item.madeSha256, matches(RegExp(r'^[a-f0-9]{64}$')));
+      for (final pin in [null, sha256.convert(bytes).toString()]) {
+        await expectLater(
+          download(item, client, expectedSha256: pin),
+          throwsA(
+            isA<UserError>().having((e) => e.toString(), 'problem', contains('Checksum mismatch')),
+          ),
+        );
+      }
+    }
+    final matching = CatalogueEntry.made(
+      1,
+      entry().info,
+      madeSha256: sha256.convert(bytes).toString(),
+    );
+    expect(utf8.decode((await download(matching, client)).bytes), 'tampered');
+  });
+
   test('supplying the publisher archive keeps the network revision and credit', () async {
     final url = Uri.parse('https://example.org/archive.zip');
     final bytes = Uint8List.fromList(utf8.encode('salve'));

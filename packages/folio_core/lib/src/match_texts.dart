@@ -9,12 +9,29 @@ import 'numbering.dart';
 import 'pack.dart';
 import 'transliterate.dart';
 import 'unicode.dart';
+import 'vetera_sections.dart';
+import 'source_recensions.dart';
 import 'word_numbers.dart';
 
 /// Whether the passages of the two texts correspond, so that they can stand
 /// side by side. One may hold only a part of the other, such as one gospel. If
 /// not, a [TextMatcher] can divide the translation anew.
 bool dividedAlike(Pack a, Pack b) {
+  if (isSourceRecensionPair(a.info, b.info)) {
+    for (var p = 0; p < a.passageCount; p++) {
+      if (sourceRecensionAt(a, p, b) != null) return true;
+    }
+    return false;
+  }
+  if (isVeteraSectionPair(a.info, b.info)) {
+    // Even a short excerpt may stand alongside its original. Only the exact
+    // intersection is shown, regardless of section lengths or order.
+    if (!sharesVeteraSections(a.info, b.info)) return false;
+    for (var p = 0; p < a.passageCount; p++) {
+      if (veteraSectionAt(a, p, b) != null) return true;
+    }
+    return false;
+  }
   // Each volume of Migne numbers its paragraphs for itself. Only the columns say what belongs together there, as
   // [FacingColumns] has it.
   if (sameVolume(a.info.id).contains(b.info.id) || sameVolume(b.info.id).contains(a.info.id)) {
@@ -54,25 +71,101 @@ bool dividedAlike(Pack a, Pack b) {
 /// What names and numbers have in common in two languages, once written in the
 /// same letters: `Φίλιππος` and `Philip` give `filip`. Null for short words.
 String? likeKey(String word, String language) {
-  if (RegExp(r'^\d+$').hasMatch(word)) return word;
-  final latin = String.fromCharCodes(
-    decompose(
-      (transliterate(word, language) ?? word).toLowerCase(),
-    ).where((r) => r >= 0x61 && r <= 0x7A),
-  );
-  if (latin.length < 5) return null;
-  final plain = latin
-      .replaceAll('ph', 'f')
-      .replaceAll('th', 't')
-      .replaceAll('ch', 'k')
-      .replaceAll(RegExp('[cq]'), 'k')
-      .replaceAll(RegExp('[jy]'), 'i')
-      .replaceAll(RegExp('[wv]'), 'u');
-  return plain.length > 5 ? plain.substring(0, 5) : plain;
+  if (word.isNotEmpty) {
+    var allDigits = true;
+    for (var i = 0; i < word.length; i++) {
+      final c = word.codeUnitAt(i);
+      if (c < 0x30 || c > 0x39) {
+        allDigits = false;
+        break;
+      }
+    }
+    if (allDigits) return word;
+  }
+  final latin = <int>[];
+  for (final r in decompose((transliterate(word, language) ?? word).toLowerCase())) {
+    if (r >= 0x61 && r <= 0x7A) latin.add(r);
+  }
+  final len = latin.length;
+  if (len < 5) return null;
+  final out = Uint8List(5);
+  var outLen = 0;
+  for (var i = 0; i < len && outLen < 5;) {
+    final c = latin[i];
+    if (i + 1 < len && latin[i + 1] == 0x68) {
+      if (c == 0x70) {
+        out[outLen++] = 0x66; // ph -> f
+        i += 2;
+        continue;
+      }
+      if (c == 0x74) {
+        out[outLen++] = 0x74; // th -> t
+        i += 2;
+        continue;
+      }
+      if (c == 0x63) {
+        out[outLen++] = 0x6B; // ch -> k
+        i += 2;
+        continue;
+      }
+    }
+    out[outLen++] = switch (c) {
+      0x63 || 0x71 => 0x6B, // c, q -> k
+      0x6A || 0x79 => 0x69, // j, y -> i
+      0x77 || 0x76 => 0x75, // w, v -> u
+      _ => c,
+    };
+    i++;
+  }
+  return String.fromCharCodes(out, 0, outLen);
 }
 
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
+
+/// Region of source and target tokens, end-exclusive.
+typedef SemanticRegion = ({int from, int to, int start, int end});
+
+/// Exact all-candidate evidence. A budget failure yields no regions, not
+/// partial or locally approximated confidence.
+typedef GlobalSemanticEvidence = ({
+  List<SemanticRegion> supported,
+  List<SemanticRegion> anchors,
+  int comparisons,
+  int requiredComparisons,
+  bool budgetExceeded,
+});
+
+class _SemanticEvidence {
+  double inside = -1, outside = -1, first = -1, second = -1;
+  int index = -1, count = 0, alternatives = 0;
+  bool valid = true;
+
+  void add(int j, double score, bool sameBead) {
+    if (!score.isFinite) {
+      valid = false;
+      return;
+    }
+    count++;
+    if (sameBead) {
+      inside = math.max(inside, score);
+    } else {
+      outside = math.max(outside, score);
+      alternatives++;
+    }
+    if (score > first) {
+      second = first;
+      first = score;
+      index = j;
+    } else if (score > second) {
+      second = score;
+    }
+  }
+
+  bool get supportsBead => valid && alternatives > 0 && inside >= .18 && inside - outside >= .08;
+  int? get best =>
+      valid && count >= 2 && index >= 0 && first >= .18 && first - second >= .08 ? index : null;
+}
 
 /// How far the result of a [TextMatcher] can be relied on: places can be off by a
 /// sentence, or by some, or the texts may not belong together at all.
@@ -156,6 +249,7 @@ class TextMatcher {
   final _sourceNumbers = <String, int>{}, _targetNumbers = <String, int>{};
   late final List<int> _sourceWords, _targetWords;
   late final Int32List _count;
+  late final _positions = _targetPositions();
   final _helpers = <Bitext>[];
 
   /// For words of the source, words that render them, and how much meeting them
@@ -193,7 +287,17 @@ class TextMatcher {
   /// its proposed counterpart to nearby alternatives in both directions.
   /// This is a conservative model agreement check, not independent gold or a
   /// probability of translation equivalence. Tiny pieces abstain.
-  Iterable<({int from, int to, int start, int end})> get semanticMatches sync* {
+  Iterable<({int from, int to, int start, int end})> get semanticMatches =>
+      semanticMatchesWithAlternatives(radius: 4);
+
+  /// Diagnostic variant: compare with all other pieces when [radius] is null,
+  /// or with that many neighbouring pieces on each side. The default reader
+  /// keeps its original four-piece neighbourhood. This changes neither the
+  /// navigation beads nor the fixed score/margin requirements.
+  Iterable<({int from, int to, int start, int end})> semanticMatchesWithAlternatives({
+    required int? radius,
+  }) sync* {
+    if (radius != null && radius < 0) throw ArgumentError.value(radius, 'radius');
     final compare = similarity;
     if (compare == null) return;
     bool supported(int i, int from, int to, bool reverse) {
@@ -202,7 +306,9 @@ class TextMatcher {
       double sim(int j) => reverse ? compare(j, i) : compare(i, j);
       var best = -1.0, alternative = -1.0;
       var alternatives = 0;
-      for (var j = math.max(0, from - 4); j < math.min(other.length, to + 4); j++) {
+      final lower = radius == null ? 0 : math.max(0, from - radius);
+      final upper = radius == null ? other.length : math.min(other.length, to + radius);
+      for (var j = lower; j < upper; j++) {
         if (other[j].letters < 20) continue;
         final score = sim(j);
         if (!score.isFinite) return false;
@@ -229,6 +335,125 @@ class TextMatcher {
         end: _to[b.d - 1].to,
       );
     }
+  }
+
+  /// Diagnostic high-confidence subset of the existing navigation beads.
+  /// Keep whole globally supported beads, and recover globally unique mutual
+  /// one-to-one pieces inside the remaining beads. Crossed anchors abstain;
+  /// unmatched pieces are never assigned a fallback destination.
+  Iterable<SemanticRegion> get semanticGlobalAnchors sync* {
+    yield* globalSemanticEvidence().anchors;
+  }
+
+  /// Compute whole-bead and reciprocal-anchor evidence in one exact pass.
+  /// Each eligible cross-side pair with at least one matched piece is scored
+  /// once. Unmatched pieces still compete; unmatched/unmatched pairs cannot
+  /// affect any proposed region. O(n*m) worst-case work and O(n+m) storage.
+  /// [maxComparisons] is an optional strict budget: exceed it and abstain
+  /// before calling the similarity function. Navigation remains unchanged.
+  GlobalSemanticEvidence globalSemanticEvidence({int? maxComparisons}) {
+    if (maxComparisons != null && maxComparisons < 0) {
+      throw ArgumentError.value(maxComparisons, 'maxComparisons');
+    }
+    final compare = similarity;
+    final supported = <SemanticRegion>[], anchors = <SemanticRegion>[];
+    if (compare == null) {
+      return (
+        supported: supported,
+        anchors: anchors,
+        comparisons: 0,
+        requiredComparisons: 0,
+        budgetExceeded: false,
+      );
+    }
+    final fromBead = Int32List(_from.length)..fillRange(0, _from.length, -1);
+    final toBead = Int32List(_to.length)..fillRange(0, _to.length, -1);
+    for (final (k, b) in _beads.indexed) {
+      if (b.a == b.b || b.c == b.d) continue;
+      fromBead.fillRange(b.a, b.b, k);
+      toBead.fillRange(b.c, b.d, k);
+    }
+    final from = [
+      for (var i = 0; i < _from.length; i++)
+        if (_from[i].letters >= 20) i,
+    ];
+    final to = [
+      for (var j = 0; j < _to.length; j++)
+        if (_to[j].letters >= 20) j,
+    ];
+    final activeFrom = from.where((i) => fromBead[i] >= 0).length;
+    final activeTo = to.where((j) => toBead[j] >= 0).toList();
+    final required = activeFrom * to.length + (from.length - activeFrom) * activeTo.length;
+    if (maxComparisons != null && required > maxComparisons) {
+      return (
+        supported: supported,
+        anchors: anchors,
+        comparisons: 0,
+        requiredComparisons: required,
+        budgetExceeded: true,
+      );
+    }
+    final rows = List.generate(_from.length, (_) => _SemanticEvidence());
+    final cols = List.generate(_to.length, (_) => _SemanticEvidence());
+    var comparisons = 0;
+    for (final i in from) {
+      final assigned = fromBead[i] >= 0;
+      for (final j in assigned ? to : activeTo) {
+        final same = assigned && fromBead[i] == toBead[j];
+        final score = compare(i, j);
+        comparisons++;
+        if (assigned) rows[i].add(j, score, same);
+        if (toBead[j] >= 0) cols[j].add(i, score, same);
+      }
+    }
+    bool whole(int a, int b, List<_Piece> pieces, List<_SemanticEvidence> evidence) {
+      for (var i = a; i < b; i++) {
+        if (pieces[i].letters < 20 || !evidence[i].supportsBead) return false;
+      }
+      return true;
+    }
+
+    for (final b in _beads) {
+      if (b.a == b.b || b.c == b.d) continue;
+      final span = (
+        from: _from[b.a].from,
+        to: _from[b.b - 1].to,
+        start: _to[b.c].from,
+        end: _to[b.d - 1].to,
+      );
+      if (whole(b.a, b.b, _from, rows) && whole(b.c, b.d, _to, cols)) {
+        supported.add(span);
+        anchors.add(span);
+        continue;
+      }
+      final pairs = <(int, int)>[];
+      for (var i = b.a; i < b.b; i++) {
+        final j = rows[i].best;
+        if (j != null && j >= b.c && j < b.d && cols[j].best == i) pairs.add((i, j));
+      }
+      // A pair crosses if any earlier target is >= it or any later target is
+      // <= it. Prefix maxima and suffix minima replace the old pairwise scan.
+      final suffix = Int32List(pairs.length);
+      var minAfter = _to.length;
+      for (var k = pairs.length - 1; k >= 0; k--) {
+        suffix[k] = minAfter;
+        minAfter = math.min(minAfter, pairs[k].$2);
+      }
+      var maxBefore = -1;
+      for (final (k, (i, j)) in pairs.indexed) {
+        if (maxBefore < j && j < suffix[k]) {
+          anchors.add((from: _from[i].from, to: _from[i].to, start: _to[j].from, end: _to[j].to));
+        }
+        maxBefore = math.max(maxBefore, j);
+      }
+    }
+    return (
+      supported: supported,
+      anchors: anchors,
+      comparisons: comparisons,
+      requiredComparisons: required,
+      budgetExceeded: false,
+    );
   }
 
   static List<int> _numbers(Pack pack, Map<String, int> numbers, {required bool lemmas}) {
@@ -446,7 +671,51 @@ class TextMatcher {
   /// the words to be expected there. Rare words say more.
   double _gain(Map<int, double> expected, int t) {
     final w = _targetWords[t], p = expected[w];
-    return p == null ? 0 : math.log(1 + p * _targetWords.length / (_count[w] + 1) / 20);
+    return p == null ? 0 : _wordGain(w, p);
+  }
+
+  double _wordGain(int word, double weight) =>
+      math.log(1 + weight * _targetWords.length / (_count[word] + 1) / 20);
+
+  /// Target pieces for each word, in order, repeating for each occurrence.
+  /// Use one packed array so scoring a band visits only words with evidence.
+  (Int32List, Int32List) _targetPositions() {
+    final starts = Int32List(_count.length + 1);
+    for (var w = 0; w < _count.length; w++) {
+      starts[w + 1] = starts[w] + _count[w];
+    }
+    final positions = Int32List(starts.last);
+    final used = Int32List.fromList(starts);
+    for (var j = 0; j < _to.length; j++) {
+      for (var t = _to[j].from; t < _to[j].to; t++) {
+        positions[used[_targetWords[t]]++] = j + 1;
+      }
+    }
+    return (starts, positions);
+  }
+
+  void _wordEvidence(_Piece source, int first, int width, Float64List scores) {
+    final expected = <int, double>{};
+    _expect(source, expected);
+    final (starts, positions) = _positions;
+    for (final MapEntry(key: word, value: weight) in expected.entries) {
+      final end = starts[word + 1];
+      var low = starts[word], high = end;
+      while (low < high) {
+        final mid = (low + high) ~/ 2;
+        if (positions[mid] < first) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      final gain = _wordGain(word, weight);
+      for (var at = low; at < end; at++) {
+        final index = positions[at] - first;
+        if (index >= width) break;
+        scores[index] += gain;
+      }
+    }
   }
 
   /// Names and numbers look alike in two languages, once written in the same
@@ -510,7 +779,12 @@ class TextMatcher {
 
   /// Kinds of matches, and what the rarer ones cost.
   static const _kinds = [
-    (1, 1, 0.0), (1, 2, 2.0), (2, 1, 2.0), (1, 3, 4.0), (3, 1, 4.0), (2, 2, 4.0), //
+    (1, 1, 0.0),
+    (1, 2, 2.0),
+    (2, 1, 2.0),
+    (1, 3, 4.0),
+    (3, 1, 4.0),
+    (2, 2, 4.0), //
     (1, 4, 6.0), (4, 1, 6.0), (1, 0, 5.0), (0, 1, 5.0),
   ];
 
@@ -574,6 +848,7 @@ class TextMatcher {
     final widest = widths.reduce(math.max);
     final like = List.generate(4, (_) => Float32List(widest));
     final close = List.generate(4, (_) => Float32List(widest));
+    final wordScores = Float64List(widest);
     final best = List.generate(n + 1, (_) => Float64List(0));
     final kind = List.generate(n + 1, (_) => Int8List(0));
     var highest = double.negativeInfinity, lastI = n, lastJ = m;
@@ -586,16 +861,12 @@ class TextMatcher {
       // How well each piece in reach fits the source piece before this place.
       final now = like[i % 4]..fillRange(0, width, 0);
       if (i > 0) {
-        final expected = <int, double>{};
-        _expect(_from[i - 1], expected);
+        wordScores.fillRange(0, width, 0);
+        _wordEvidence(_from[i - 1], low(i), width, wordScores);
         for (var x = 0; x < width; x++) {
           final j = low(i) + x;
           if (j < 1 || j > m) continue;
-          var sum = 0.0;
-          for (var t = _to[j - 1].from; t < _to[j - 1].to; t++) {
-            sum += _gain(expected, t);
-          }
-          now[x] = sum + (_fixed[(i - 1, j - 1)] ?? 0);
+          now[x] = wordScores[x] + (_fixed[(i - 1, j - 1)] ?? 0);
         }
         if (similarity case final similarity?) {
           final means = close[i % 4]..fillRange(0, width, 0);
@@ -625,13 +896,7 @@ class TextMatcher {
           if (before == double.negativeInfinity) continue;
           var value = before - cost;
           if (a > 0 && b > 0) {
-            var ls = 0, lt = 0;
-            for (var q = 1; q <= a; q++) {
-              ls += _from[i - q].letters;
-            }
-            for (var q = 1; q <= b; q++) {
-              lt += _to[j - q].letters;
-            }
+            final ls = here[i] - here[i - a], lt = there[j] - there[j - b];
             final mean = (ls * ratio + lt) / 2;
             final z = (lt - ls * ratio) / math.sqrt(8 * mean + 1);
             value += 1.5 - math.min(z * z / 2, 25) - lt * need - pull * (j - centre[i]).abs();
@@ -691,6 +956,12 @@ class TextMatcher {
       }
     }
 
+    // The inferred band might not connect the two edges. No finite path is
+    // evidence for gaps, and there is no valid traceback cell in that case.
+    if (!highest.isFinite) {
+      _beads = [];
+      return;
+    }
     final beads = <({int a, int b, int c, int d})>[];
     for (var j = m; j > lastJ; j--) {
       beads.add((a: lastI, b: lastI, c: j - 1, d: j));

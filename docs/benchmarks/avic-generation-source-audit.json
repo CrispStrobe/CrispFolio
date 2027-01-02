@@ -1,0 +1,29 @@
+{
+  "work": "alcorpus-avic-gen",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "doi": "10.5281/zenodo.21065898",
+  "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "witnessSha256": {
+    "ar": "3306aea0e3b73dbf538913fcf8cba4e8f61f2a034a3a17e03256d99d3729bf26",
+    "la": "59dce0eded9941d34066d2479f72a69670b8d1d5f71215803a3748a00d925ef8"
+  },
+  "editionCredits": {
+    "ar": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Kawn wa-l-fas\u0101d, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 77\u2013200.; transcribed by: Kaddour Alkassem; ,: Samer Alsaj; and: Azzam Hasan",
+    "la": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber tertius naturalium De generatione et corruptione, ed. Simone Van Riet (Louvain-La-Neuve/Leiden, 1987).; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t: al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 77\u2013200.; translated by: anonymous, probably Juan Gonzalves de Burgos; and: Salomon; transcribed by: Carolin Helmer; and: Anna Plate"
+  },
+  "manifestSha256": "974710f42694c0b7c5c6d07c9ee2ae51a14dc30a9d91f21bf02fab86cfef6a66",
+  "unitsSha256": "926e0ed8a69a99768e90dfe4dfe6fcc3f94dbb34898f8c5c0929a4a44823ff20",
+  "referenceIds": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "fullHeadingCensus": 15,
+  "uniqueWindows": 546,
+  "windowWidthWords": 32,
+  "referenceType": "Independently numbered chapter headings, cross-checked by topic; not reviewed span gold."
+}
