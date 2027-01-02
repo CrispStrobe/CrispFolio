@@ -83,3 +83,21 @@ A gap closes only once the particular e-text is verified, catalogued,
 mapped to a reader ticket, and can open. Mere metadata, scans, or a queued
 job do not satisfy this criterion. Publish the exact remaining counts by
 status and do not claim zero gaps before the reconciliation confirms it.
+
+## Arabic Van Dyck book slices
+
+[eBible’s edition notice](https://ebible.org/arb-vd/copyright.htm) identifies
+the Syrian Mission translation contributed by the American Bible Society
+as public domain. The [verse-per-line archive](https://ebible.org/Scriptures/arb-vd_vpl.zip)
+and its uncompressed text matched both SHA-256 pins in
+`tool/arabic_vocalized_works.json`. Its 31,104 distinct verse records split
+into 66 book files using the byte-preserving procedure in
+`tool/mirror_vocalized.py`. Each file matched its registry digest, byte
+count and corresponding variant in Hugging Face revision
+`8345f1693f0204ac5a2c75027114a1d201dc13cc`.
+
+The catalogue omitted the rights fields on these rows. The reader accepts
+that omission only for matching book, source, credit, licence, quality,
+URL and file pins. Any new rights field requires review. The VPL reader
+keeps the publisher’s chapter and verse numbers, maps eleven book codes to
+USFM and uses the same numbering scheme as the complete Van Dyck edition.

@@ -43,6 +43,7 @@ import 'paged_tei.dart';
 import 'sefaria.dart';
 import 'talmud_lines.dart' show Beside;
 import 'tei.dart';
+import 'tokenise.dart' show addPassage;
 import 'translators.dart';
 import 'treebanks.dart';
 import 'turns.dart';
@@ -1598,6 +1599,44 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
   return (int.parse(from), int.parse(length));
 }
 
+// The eBible VPL IDs differ from USFM in eleven books. Keep the printed
+// coordinates so each passage resolves in the full Van Dyck edition too.
+ImportResult _vanDyckBook(String text, String path, PackInfo info) {
+  const aliases = {
+    'SOL': 'SNG',
+    'EZE': 'EZK',
+    'JOE': 'JOL',
+    'NAH': 'NAM',
+    'MAR': 'MRK',
+    'JOH': 'JHN',
+    'PHI': 'PHP',
+    'JAM': 'JAS',
+    '1JO': '1JN',
+    '2JO': '2JN',
+    '3JO': '3JN',
+  };
+  final book = RegExp(
+    r'^authors/bible/works/van-dyck-([a-z0-9]{3})/ebible-van-dyck/ar-vpl\.txt$',
+  ).firstMatch(path)?[1]?.toUpperCase();
+  final usfm = aliases[book] ?? book;
+  if (book == null || (!protestantOtOrder.contains(usfm) && !newTestamentOrder.contains(usfm))) {
+    throw const FormatException('Unsupported dataset e-text');
+  }
+  final result = ImportResult(PackBuilder(info));
+  final verse = RegExp(r'^([A-Z0-9]{3}) ([1-9]\d*):([1-9]\d*) (.+)$');
+  final seen = <String>{};
+  for (final line in const LineSplitter().convert(text)) {
+    final m = verse.firstMatch(line);
+    if (m == null || m[1] != book || m[4]!.trim().isEmpty) {
+      throw const FormatException('Unsupported dataset e-text');
+    }
+    final ref = '$usfm.${m[2]}.${m[3]}';
+    if (!seen.add(ref)) throw const FormatException('Unsupported dataset e-text');
+    addPassage(result.pack, ref, m[4]!);
+  }
+  return result;
+}
+
 /// The current Pages build supplies these rows separately from the native index.
 final datasetEtextCollection = Collection(
   id: 'dataset-etext',
@@ -1626,6 +1665,7 @@ final datasetEtextCollection = Collection(
       'sefaria',
       'gutenberg',
       'openiti',
+      'vpl',
     }.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
@@ -1649,6 +1689,7 @@ final datasetEtextCollection = Collection(
       'sefaria' => importSefaria(source, info),
       'gutenberg' => importGutenberg(source, info),
       'openiti' => importOpenIti(source, info),
+      'vpl' => _vanDyckBook(source, path, info),
       _ => importOcr(source, info),
     };
     if (result.pack.tokenCount == 0) {

@@ -8,6 +8,7 @@ source formats remain discovery metadata and are counted as unresolved.
 import argparse
 import gzip
 import hashlib
+from functools import lru_cache
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -50,6 +51,38 @@ def openiti_licence(v, source, reviewed):
             and "https://kitab-project.org/docs/openITI" in str(source.get("rights", ""))):
         return None
     return OPENITI_LICENCE
+
+
+@lru_cache(maxsize=1)
+def _van_dyck_pins():
+    """Only the individually verified Arabic VPL slices, never the other registry entries."""
+    registry = json.loads((ROOT / "tool" / "arabic_vocalized_works.json").read_text(encoding="utf-8"))
+    return {r["file"]: r for r in registry["works"] if r["source_id"] == "ebible-van-dyck"}
+
+
+def _verified_van_dyck(v, source, work):
+    # The mirror omitted rights_basis and rights. eBible identifies this exact
+    # edition as public domain at https://ebible.org/arb-vd/copyright.htm.
+    # tool/mirror_vocalized.py checks the notice, the VPL and all 66 slices.
+    pin = _van_dyck_pins().get(v.get("path"))
+    return bool(pin and
+                v.get("author") == source.get("author") == pin["author_id"] == "bible" and
+                v.get("work") == source.get("work") == pin["work_id"] and
+                v.get("source") == source.get("source") == pin["source_id"] and
+                v.get("variant") == pin["variant_id"] == "ar-vpl" and
+                v.get("id") == source["id"] + "/ar-vpl" and
+                v.get("language") == pin["language"] == "ar" and
+                v.get("format") == pin["format"] == "txt" and
+                v.get("licence") == source.get("licence") == pin["licence"] == "LicenseRef-Public-Domain" and
+                v.get("source_url") == source.get("url") == pin["source_url"] ==
+                "https://ebible.org/Scriptures/arb-vd_vpl.zip" and
+                work.get("title") == pin["title"] and source.get("title") == pin["edition_title"] and
+                source.get("collection") == "arabic-vocalized" and
+                v.get("credit") == source.get("credit") == pin["credit"] and
+                v.get("quality") == source.get("quality") == pin["quality"] and
+                v.get("notes") == source.get("notes") == pin["notes"] and
+                v.get("bytes") == pin["bytes"] and v.get("sha256") == pin["sha256"] and
+                "rights" not in source and "rights_basis" not in v)
 
 
 def fetch(url):
@@ -426,7 +459,11 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
         return "openiti-review-required" if parser == "openiti" else "rights-not-admitted", parser, licence
     if parser != "openiti" and FALLBACK_LICENCES.get(source.get("licence")) != licence:
         return "source-licence-mismatch", parser, licence
-    if not (v.get("credit") and (v.get("rights_basis") or source.get("rights"))
+    if v.get("source") == "ebible-van-dyck":
+        if not _verified_van_dyck(v, source, w):
+            return "rights-evidence-missing-or-held", parser, licence
+        parser = "vpl"
+    elif not (v.get("credit") and (v.get("rights_basis") or source.get("rights"))
             and not (isinstance(source.get("rights"), dict) and source["rights"].get("pass") is False)):
         return "rights-evidence-missing-or-held", parser, licence
     if not v.get("quality"):
@@ -556,6 +593,8 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision, 
         cells = [rid, v["language"], max(1, round(v["bytes"] / 1000)), names[aid], w["title"],
                  edition, f'{path}|{revision}|{v["sha256"]}', licence, v["credit"],
                  "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or "", parser]
+        if parser == "vpl":
+            cells[9], cells[11] = "bible", "eng"
         rows.append(("dataset-etext", "\t".join(re.sub(r"\s+", " ", str(c)).strip() for c in cells)))
         seen.add(path)
     return rows

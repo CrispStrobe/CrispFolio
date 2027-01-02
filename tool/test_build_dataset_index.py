@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -314,6 +315,43 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertFalse(build(dict(derivative,conversion_coverage={})))
         ledger = reader_gap_ledger(authors, works, sources, [original,derivative], readers, {})
         self.assertEqual([r["status"] for r in ledger],["source-markup-with-reader","reader-mapped"])
+
+    def test_van_dyck_admission_requires_the_exact_published_slices(self):
+        registry = Path(__file__).with_name("arabic_vocalized_works.json")
+        pins = [r for r in json.loads(registry.read_text(encoding="utf-8"))["works"]
+                if r["source_id"] == "ebible-van-dyck"]
+        authors = [dict(id="bible", name="Bible")]
+        works, sources, variants = [], [], []
+        for p in pins:
+            wid = "bible/" + p["work_id"]
+            sid = wid + "/ebible-van-dyck"
+            common = dict(author="bible", work=p["work_id"], source="ebible-van-dyck",
+                          credit=p["credit"], quality=p["quality"], notes=p["notes"],
+                          licence="LicenseRef-Public-Domain")
+            works.append(dict(id=wid, title=p["title"]))
+            sources.append(dict(common, id=sid, title=p["edition_title"],
+                                collection="arabic-vocalized", url=p["source_url"]))
+            variants.append(dict(common, id=sid + "/ar-vpl", variant="ar-vpl", path=p["file"],
+                                 sha256=p["sha256"], bytes=p["bytes"], language="ar", format="txt",
+                                 source_url=p["source_url"]))
+        rows = additional_reader_rows(authors, works, sources, variants, [], "a"*40)
+        self.assertEqual(len(rows), 66)
+        for (_, row), p in zip(rows, pins):
+            cells = row.split("\t")
+            self.assertEqual(cells[6], p["file"] + "|" + "a"*40 + "|" + p["sha256"])
+            self.assertEqual(cells[9:12], ["bible", "", "eng"])
+            self.assertEqual(cells[15], "vpl")
+        for changed in [dict(sha256="0"*64), dict(bytes=42), dict(credit="other"),
+                        dict(language="en"), dict(source_url="https://example.org"),
+                        dict(variant="modified"), dict(path=pins[1]["file"])]:
+            with self.subTest(changed=changed):
+                self.assertEqual(additional_reader_rows(authors, works, sources,
+                                 [dict(variants[0], **changed)], [], "a"*40), [])
+        for changed in [dict(rights={"pass": False}), dict(url="https://example.org"),
+                        dict(credit="other"), dict(licence="CC0-1.0")]:
+            with self.subTest(changed=changed):
+                self.assertEqual(additional_reader_rows(authors, works, [dict(sources[0], **changed)],
+                                 variants[:1], [], "a"*40), [])
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

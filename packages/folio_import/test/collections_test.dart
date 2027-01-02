@@ -47,6 +47,57 @@ void main() {
     }
   });
 
+  test('Van Dyck dataset slices preserve pointing and resolve USFM Bible references', () async {
+    Future<Pack> read(String code, String text) async {
+      final path = 'authors/bible/works/van-dyck-${code.toLowerCase()}/ebible-van-dyck/ar-vpl.txt';
+      final bytes = utf8.encode(text);
+      final cells = [
+        'dataset-etext.test-vpl',
+        'ar',
+        '1',
+        'Bible',
+        'Test',
+        'Van Dyck',
+        '$path|${'a' * 40}|${sha256.convert(bytes)}',
+        'LicenseRef-Public-Domain',
+        'eBible',
+        'bible',
+        '',
+        'eng',
+        'ebible-van-dyck',
+        '',
+        '',
+        'vpl',
+      ];
+      final entry = entryOf('dataset-etext\t${cells.join('\t')}');
+      return Pack.open((await entry.build(Files({path: bytes}).call)).pack.build());
+    }
+
+    for (final (source, usfm) in [
+      ('GEN', 'GEN'),
+      ('SOL', 'SNG'),
+      ('EZE', 'EZK'),
+      ('JOE', 'JOL'),
+      ('NAH', 'NAM'),
+      ('MAR', 'MRK'),
+      ('JOH', 'JHN'),
+      ('PHI', 'PHP'),
+      ('JAM', 'JAS'),
+      ('1JO', '1JN'),
+      ('2JO', '2JN'),
+      ('3JO', '3JN'),
+    ]) {
+      final pack = await read(source, '$source 1:1 فِي ٱلْبَدْءِ\r\n$source 1:3 كَلِمَة\r\n');
+      expect(pack.info.references, 'bible');
+      expect(pack.info.numbering, 'eng');
+      expect(refsOf(pack), ['$usfm.1.1', '$usfm.1.3']);
+      expect(pack.passageText(0), 'فِي ٱلْبَدْءِ');
+    }
+    for (final text in ['EXO 1:1 أ', 'GEN 1:1 أ\nGEN 1:1 ب', 'GEN 1:0 أ', '1:1 أ']) {
+      await expectLater(read('GEN', text), throwsFormatException);
+    }
+  });
+
   test('web dataset tickets verify bytes and open both text and TEI', () async {
     const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
     for (final (name, text) in [
