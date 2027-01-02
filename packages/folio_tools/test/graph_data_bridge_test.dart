@@ -165,14 +165,36 @@ void main() {
         expect(aggCsv.body, contains(r'typ\sp'));
         expect(aggCsv.body, contains('WayX'));
 
+        final checkOk = await _get(
+          bridge,
+          '/graph/check?text=bhsa-bridge&query=$q&features=typ,lemma&fmt=lex-orig-plain',
+          token: secret,
+        );
+        expect(checkOk.status, HttpStatus.ok);
+        final ckJson = jsonDecode(checkOk.body) as Map<String, Object?>;
+        expect(ckJson['valid'], isTrue);
+        expect(ckJson['atomCount'], 2);
+
+        final checkBad = await _get(
+          bridge,
+          '/graph/check?text=bhsa-bridge&query=${Uri.encodeQueryComponent('clause bad_feat=1')}',
+          token: secret,
+        );
+        expect(checkBad.status, HttpStatus.ok);
+        final badJson = jsonDecode(checkBad.body) as Map<String, Object?>;
+        expect(badJson['valid'], isFalse);
+        expect(badJson['error'], contains('Unknown feature "bad_feat"'));
+
         // Generated R and Python bridge clients advertise graph helpers
         final pyRes = await _get(bridge, '/client.py', token: secret);
         expect(pyRes.status, HttpStatus.ok);
+        expect(pyRes.body, contains('def graph_check'));
         expect(pyRes.body, contains('def graph_search_dataframe'));
         expect(pyRes.body, contains('def graph_aggregate_dataframe'));
 
         final rRes = await _get(bridge, '/client.R', token: secret);
         expect(rRes.status, HttpStatus.ok);
+        expect(rRes.body, contains('folio_graph_check <- function'));
         expect(rRes.body, contains('folio_graph_search <- function'));
         expect(rRes.body, contains('folio_graph_aggregate <- function'));
       },

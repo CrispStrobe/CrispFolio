@@ -959,11 +959,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
               icon: const Icon(Icons.filter_list),
               onPressed: () => unawaited(_openLexicalFilter()),
             ),
-          IconButton(
-            tooltip: 'Copy statistics JSON receipt',
-            icon: const Icon(Icons.receipt_long_outlined),
-            onPressed: () => _copyTextometryReceipt(ShelfScope.of(context)),
-          ),
+          if (!compact)
+            IconButton(
+              tooltip: 'Copy statistics JSON receipt',
+              icon: const Icon(Icons.receipt_long_outlined),
+              onPressed: () => _copyTextometryReceipt(ShelfScope.of(context)),
+            ),
           IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -1056,6 +1057,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       icon: const Icon(Icons.filter_list),
                       label: const Text('Lexical exclusions'),
                       onPressed: () => unawaited(_openLexicalFilter()),
+                    ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.receipt_long_outlined),
+                      label: const Text('Copy statistics JSON receipt'),
+                      onPressed: () => _copyTextometryReceipt(ShelfScope.of(context)),
                     ),
                   ],
                 ),

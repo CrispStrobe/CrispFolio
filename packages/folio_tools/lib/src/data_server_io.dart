@@ -176,6 +176,7 @@ class FolioDataServer {
               '/graph/profile',
               '/graph/features',
               '/graph/values',
+              '/graph/check',
               '/graph/search',
               '/graph/node',
               '/graph/traverse',
@@ -305,6 +306,12 @@ class FolioDataServer {
         return ('features', withParams('features', const {}), null);
       case '/graph/values':
         return ('values', withParams('values', const {}), null);
+      case '/graph/check':
+        return (
+          'graph-search',
+          withParams('graph-search', {'dry_run': 'yes', 'format': 'json'}),
+          null,
+        );
       case '/graph/search':
         final fmt = (qp['format'] ?? 'json').trim().toLowerCase();
         final args = withParams('graph-search', {'format': fmt});

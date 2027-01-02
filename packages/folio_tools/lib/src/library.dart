@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'commentary_map_store.dart';
+import 'edition_concordance_store.dart';
 import 'sidecar_manager.dart';
 import 'standoff_alignment_store.dart';
 import 'study_job_store.dart';
@@ -97,7 +98,8 @@ class MemoryLibrary
         SidecarIndexLibrary,
         StudyJobLibrary,
         StandoffAlignmentLibrary,
-        CommentaryMapLibrary {
+        CommentaryMapLibrary,
+        EditionConcordanceLibrary {
   MemoryLibrary(
     Iterable<Pack> packs, {
     SearchScopeStore? searchScopes,
@@ -106,13 +108,15 @@ class MemoryLibrary
     StudyJobStore? studyJobStore,
     StandoffAlignmentStore? standoffAlignmentStore,
     CommentaryMapStore? commentaryMapStore,
+    EditionConcordanceStore? editionConcordanceStore,
   }) : _packs = {for (final p in packs) p.info.id: p},
        searchScopes = searchScopes ?? SearchScopeStore(),
        _overlays = {for (final e in overlays.entries) e.key: List<GraphOverlay>.of(e.value)},
        sidecarStore = sidecarStore ?? MemorySidecarStore(),
        studyJobStore = studyJobStore ?? MemoryStudyJobStore(),
        standoffAlignmentStore = standoffAlignmentStore ?? MemoryStandoffAlignmentStore(),
-       commentaryMapStore = commentaryMapStore ?? MemoryCommentaryMapStore();
+       commentaryMapStore = commentaryMapStore ?? MemoryCommentaryMapStore(),
+       editionConcordanceStore = editionConcordanceStore ?? MemoryEditionConcordanceStore();
 
   final Map<String, Pack> _packs;
   final Map<String, List<GraphOverlay>> _overlays;
@@ -128,6 +132,9 @@ class MemoryLibrary
 
   @override
   final CommentaryMapStore commentaryMapStore;
+
+  @override
+  final EditionConcordanceStore editionConcordanceStore;
 
   @override
   final SearchScopeStore searchScopes;

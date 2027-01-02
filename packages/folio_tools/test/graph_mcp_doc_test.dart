@@ -181,8 +181,34 @@ void main() {
         final vals = await call('feature_values', {'text': 'bhsa-demo', 'feature': 'typ'});
         expect(vals['distinctCount'], 2);
 
-        // Structural crossing-boundary search (count_only + full results)
+        // Structural crossing-boundary search (dry_run + count_only + full results)
         const q = 'v:verse verse_no=1\nc:clause\nc <> v';
+        final dryOk = await call('search_graph', {
+          'text': 'bhsa-demo',
+          'query': q,
+          'dry_run': 'yes',
+        });
+        expect(dryOk['valid'], isTrue);
+        expect(dryOk['atomCount'], 2);
+        expect(dryOk['relationCount'], 1);
+
+        final dryBad = await call('search_graph', {
+          'text': 'bhsa-demo',
+          'query': 'clause bogus_feat=1',
+          'dry_run': 'yes',
+        });
+        expect(dryBad['valid'], isFalse);
+        expect(dryBad['error'], contains('Unknown feature "bogus_feat"'));
+
+        final dryBadFmt = await call('search_graph', {
+          'text': 'bhsa-demo',
+          'query': q,
+          'fmt': 'nonexistent-fmt',
+          'dry_run': 'yes',
+        });
+        expect(dryBadFmt['valid'], isFalse);
+        expect(dryBadFmt['error'], contains('Unknown text format'));
+
         final counted = await call('search_graph', {
           'text': 'bhsa-demo',
           'query': q,
