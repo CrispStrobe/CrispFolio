@@ -17,6 +17,22 @@ Each page or line crop is scaled to at most **3,072 pixels** on its longest edge
 
 ---
 
+## Practice with a known transcription
+
+[Download the practice PNG](research/ocr-practice.png) using the raw file or save the image below. It is a typeset English exercise created for this guide. It makes no claim about historical print accuracy.
+
+![Three English lines for comparison with the transcription below](research/ocr-practice.png)
+
+Choose English and run the local workflow above. Before correcting anything, compare the line order, punctuation and spelling against the reference.
+
+```text
+A letter from the library.
+The first copy has eleven lines.
+In the second, one line is lost.
+```
+
+The local Chromium test of the browser worker recovered these three lines. Recognising just the second line from its bounding box returned *The first copy has eleven lines.* Try the same comparison on a page with marginalia. Record a skipped line separately from a substitution within a line. See [native comparison](LOCAL_OCR.md#compare-two-transcriptions).
+
 ## 2. Supported Languages
 
 | Language | Language Tag | Model |

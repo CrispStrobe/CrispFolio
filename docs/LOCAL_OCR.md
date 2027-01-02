@@ -18,6 +18,18 @@ CrispFolio runs optical character recognition (OCR) and handwritten text recogni
 
 ---
 
+## Compare two transcriptions
+
+Use the [practice page and reference](WEB_OCR.md#practice-with-a-known-transcription) for an initial check. Save the original line output before correction. On a historical page select one ordinary line and one difficult region such as a marginal addition. Transcribe each independently from the image. Compare the same regions with each recognizer, preserving model ID, crop, decoding settings and image reference.
+
+| Disagreement | First check | Editorial record |
+|---|---|---|
+| An entire line is absent | Inspect the line polygons and reading order | Mark the uncovered region and record any new segmentation |
+| Long ſ appears as f | Enlarge the glyph and compare the same type elsewhere | Retain the diplomatic reading and document any normalisation separately |
+| A Hebrew point or Greek breathing is absent | Check resolution, crop and the printed original | Record uncertainty rather than silently supplying a likely sign |
+
+A line recognizer and a whole-page model can differ because of layout as well as character recognition. Evaluate segmentation separately where possible. See the [historical OCR evaluation](OCR_BENCHMARK.md) and [Hebrew HTR notes](HEBREW_MANUSCRIPT_HTR.md).
+
 ## 2. Choosing a Local Recognizer Model
 
 | Use Case | Recommended Model | Approximate Weight Size & Notes |
