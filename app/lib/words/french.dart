@@ -1458,10 +1458,7 @@ const french = {
   // Statistics
   'Statistics': 'Statistiques',
   'Words that often stand near': 'Mots souvent proches',
-  'Up to five words away, more often than chance would have it.':
-      'Jusqu’à cinq mots de distance, plus souvent que par hasard.',
   'Where it is found': 'Où il apparaît',
-  '{0} times in all': '{0} fois au total',
   '{0} in 10,000 words': '{0} pour 10\u202F000 mots',
   'Part': 'Partie',
   'The whole text': 'Tout le texte',

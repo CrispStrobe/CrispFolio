@@ -43,7 +43,10 @@ const frenchMessages = {
   "Low motif rarity ({0}) on \"{1}\". Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.": "Le motif « {1} » est courant (rareté {0}). Pour éviter de surinterpréter la ressemblance, cherchez des mots ou des détails narratifs qui dépassent les thèmes monothéistes habituels.",
   "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, allusion, or polemical_reworking unless verbatim written transmission is established.": "Le lien entre langues ({0} → {1}) est classé comme citation directe. Dans l’Arabie de l’Antiquité tardive, la transmission était surtout orale et multilingue. En l’absence de preuve d’une transmission écrite mot à mot, envisagez un motif oral partagé, une allusion ou un remaniement polémique.",
   "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Post-7th-century Rabbinic or apocryphal redactions may reflect Islamic influence rather than serving as a pre-Quranic source.": "Risque d’anachronisme. « {0} » ({1}) est postérieur à « {2} » ({3}). Les rédactions rabbiniques ou apocryphes postérieures au VIIᵉ siècle peuvent refléter une influence islamique. Vérifiez leur datation avant de les retenir comme sources précoraniques.",
-  "Dating stratum uncertain on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "La datation de {0} → {1} reste incertaine. Précisez les dates limites de composition avant de déduire le sens de la transmission.",
+  "Low distinctiveness ({0}) on \"{1}\". Risk of parallelomania: verify distinctive phrasing or structural detail beyond common shared terminology.": "Le parallèle « {1} » est peu distinctif (rareté {0}). Pour éviter de surinterpréter la ressemblance, cherchez des formulations ou des détails de structure qui dépassent la terminologie commune.",
+  "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Verify whether an intermediary translation, florilegium, commentary, or oral circulation mediates the parallel rather than verbatim source copying.": "Le lien entre langues ({0} → {1}) est classé comme citation directe. Vérifiez si une traduction intermédiaire, un florilège, un commentaire ou une circulation orale explique le parallèle plutôt qu’une copie mot à mot de la source.",
+  "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Check reverse influence, a shared earlier source, or later redaction/interpolation before directing this link.": "Risque d’anachronisme. « {0} » ({1}) est postérieur à « {2} » ({3}). Envisagez une influence inverse, une source commune plus ancienne ou un remaniement ultérieur avant d’orienter ce lien.",
+  "Dating bounds missing on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "La datation de {0} → {1} reste incertaine. Précisez les dates limites de composition avant de déduire le sens de la transmission.",
   "No Semitic cognate cluster detected between the supplied segments.":
       "Aucun groupe de mots sémitiques apparentés détecté entre les deux passages.",
   "High parallelomania risk: only ubiquitous monotheistic/basic Semitic roots matched. Do not treat shared baseline vocabulary as evidence of textual dependence.": "Risque élevé de surinterprétation. Les rapprochements se limitent à des termes monothéistes courants ou à des racines sémitiques de base. Le vocabulaire commun ne prouve aucune dépendance textuelle.",
@@ -1598,6 +1601,11 @@ const frenchMessages = {
       'La réponse du modèle de langue ne contenait pas d’objet JSON',
   'Expected JSON object from LLM': 'Objet JSON attendu du modèle de langue',
   'Expected JSON array': 'Tableau JSON attendu',
+  'Edition concordance input is empty.': 'La concordance d’éditions fournie est vide.',
+  'Importing a TSV concordance requires a valid --id (lowercase letters, digits, ., _, -).':
+      'L’importation d’une concordance TSV exige un --id valide (minuscules, chiffres, ., _, -).',
+  'Invalid edition concordance payload: expected JSON, TSV, or gzipped .edition-concordance.json.gz.': 'Concordance d’éditions non valide : JSON, TSV ou .edition-concordance.json.gz compressé attendu.',
+  'Unsafe edition concordance id "{0}"': 'Identifiant de concordance d’éditions non sûr « {0} »',
   'Unsafe sidecar filename "{0}"': 'Nom de fichier d’index auxiliaire non sûr « {0} »',
   'Unsafe study job id "{0}"': 'Identifiant de tâche d’étude non sûr « {0} »',
   'Corrupt study job checkpoint for "{0}"':
