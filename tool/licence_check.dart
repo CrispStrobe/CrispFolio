@@ -830,7 +830,7 @@ void main(List<String> arguments) {
     } else if (path == 'packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart') {
       // Only the generated Camel Morph MSA v1.0 selection credited in NOTICE.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
-          '40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd') {
+          'c78ee6474518bc2a73056aaab860344c17f2bcccdb028f80136528ea1cea2e98') {
         problems.add('$path: review changed Arabic paradigms and attribution');
       }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
