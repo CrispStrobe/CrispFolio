@@ -73,10 +73,18 @@ try {
   await tap(/^Show another text beside/);
   await tap(/Download Platons Werke/, 'menuitem');
   await page.getByRole('button', {name: /^Show another text beside.*Euthyphron/}).waitFor();
+  // Start at the requested section with a fresh document. A same-document
+  // hash change followed by reload can race the previous reader's route updates.
+  await page.goto('about:blank');
   await page.goto(new URL('#/read/tlg0059.tlg001.plato-grc,tlg0059.tlg001.schleiermacher-deu/3e', site).href);
-  await page.reload();
   await enable();
-  await page.getByRole('button', {name: /^Details of 4a$/}).waitFor();
+  const turn = page.getByRole('button', {name: /^Details of 4a$/});
+  try {
+    await turn.waitFor();
+  } catch (error) {
+    console.error(page.url(), (await page.locator('body').ariaSnapshot()).slice(0, 2500), errors);
+    throw error;
+  }
   const pair = await page.locator('body').ariaSnapshot();
   assert.match(pair, /ΕΥΘ\. Διώκω\. Euth\. Ich verfolge, ΣΩ\. Τίνα[;;] Sok\. Und wen/);
   assert.match(pair, /ΕΥΘ\. Ὁ ἐμὸς πατήρ\. Euth\. Mein Vater/);
