@@ -2,6 +2,8 @@
 // Pure factual multi-edition bibliographic concordance (CC0-1.0).
 library;
 
+import 'edition_concordance.dart';
+
 /// One canonical sermon or treatise entry in Meister Eckhart's German corpus,
 /// mapping identifiers across Quint/Steer (DW), Franz Pfeiffer (1857),
 /// Philipp Strauch's *Paradisus anime intelligentis* (1919), Franz Jostes (1895),
@@ -122,6 +124,47 @@ class EckhartConcordance {
           (e.paradisus != null && 'paradisus ${e.paradisus}'.contains(q)) ||
           (e.field1909 != null && 'field ${e.field1909!.toLowerCase()}'.contains(q));
     }).toList();
+  }
+
+  /// Projects this legacy Eckhart concordance into the universal declarative
+  /// [EditionConcordanceDocument] schema.
+  EditionConcordanceDocument toUniversal({String id = 'meister-eckhart-german'}) {
+    return EditionConcordanceDocument(
+      id: id,
+      title: 'Meister Eckhart German Works Multi-Edition Concordance',
+      author: 'Meister Eckhart',
+      canonicalAuthorId: 'author:meister-eckhart',
+      licence: 'CC0-1.0',
+      schemes: eckhartEditionSchemes,
+      entries: [
+        for (final e in entries)
+          EditionConcordanceEntry(
+            id: e.id,
+            kind: e.kind,
+            canonicalTitle: e.canonicalTitle ?? '',
+            incipit: e.latinLemma,
+            loci: e.bibleRef.trim().isEmpty ? const [] : [e.bibleRef.trim()],
+            authenticity: e.authenticity,
+            refs: {
+              if (e.dw != null && e.dw!.isNotEmpty) 'dw': e.dw!,
+              if (e.pfeiffer != null && e.pfeiffer!.isNotEmpty) 'pfeiffer': e.pfeiffer!,
+              if (e.evans != null && e.evans!.isNotEmpty) 'evans': e.evans!,
+              if (e.paradisus != null) 'paradisus': '${e.paradisus}',
+              if (e.jostes != null) 'jostes': '${e.jostes}',
+              if (e.sievers != null) 'sievers': '${e.sievers}',
+              if (e.field1909 != null && e.field1909!.isNotEmpty) 'field_1909': e.field1909!,
+            },
+            pages: {
+              if (e.pfeifferPages != null && e.pfeifferPages!.isNotEmpty)
+                'pfeiffer': e.pfeifferPages!,
+            },
+            metadata: {
+              if (e.dwVolume != null && e.dwVolume!.isNotEmpty) 'dw_volume': e.dwVolume!,
+              if (e.dwEditor != null && e.dwEditor!.isNotEmpty) 'dw_editor': e.dwEditor!,
+            },
+          ),
+      ],
+    );
   }
 
   static String _normEd(String raw) => raw

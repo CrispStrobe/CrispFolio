@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'adjudication.dart';
 import 'diachronic.dart';
+import 'intertext_graph.dart';
 import 'pack.dart';
 import 'structure.dart';
 import 'text_reuse.dart';
@@ -447,6 +448,127 @@ class IntertextualityNetwork {
     return b.toString();
   }
 
+  /// Projects this multi-evidence [IntertextualityNetwork] into a Layer-4
+  /// [IntertextGraph] so methodological guardrails (`parallelomania`,
+  /// `oralityVsWritten`, `anachronism`, `undatedStratum`), multi-hop reception
+  /// chain tracing, and RDF/Turtle or TEI `<linkGrp>` exports operate over the
+  /// exact same nodes and edges without duplicating graph logic.
+  IntertextGraph toIntertextGraph() {
+    IntertextTradition inferTradition(IntertextNetworkNode n) {
+      final probe = '${n.id} ${n.label} ${n.language}'.toLowerCase();
+      if (probe.contains('quran') || probe.contains('qur\'an')) return IntertextTradition.quran;
+      if (probe.contains('tafsir') || probe.contains('tabari')) {
+        return IntertextTradition.classicalTafsir;
+      }
+      if (probe.contains('syriac') || n.language == 'syr' || n.language == 'syc') {
+        return IntertextTradition.syriac;
+      }
+      if (probe.contains('mishnah') || probe.contains('talmud') || probe.contains('midrash')) {
+        return IntertextTradition.rabbinic;
+      }
+      if (probe.contains('plato') || probe.contains('aristotle')) {
+        return IntertextTradition.classicalGreek;
+      }
+      if (probe.contains('proclus') || probe.contains('plotinus') || probe.contains('neoplaton')) {
+        return IntertextTradition.neoplatonic;
+      }
+      if (probe.contains('avicenna') ||
+          probe.contains('averroes') ||
+          probe.contains('farabi') ||
+          probe.contains('ibn sina') ||
+          probe.contains('ibn rushd')) {
+        return IntertextTradition.islamicPhilosophy;
+      }
+      if (probe.contains('maimonides') || n.language == 'jrb') {
+        return IntertextTradition.jewishPhilosophy;
+      }
+      if (probe.contains('aquinas') || probe.contains('scholast')) {
+        return IntertextTradition.scholastic;
+      }
+      if (probe.contains('eckhart') || probe.contains('cusa') || n.language == 'gmh') {
+        return IntertextTradition.germanMysticism;
+      }
+      if (n.language == 'sa') return IntertextTradition.indian;
+      if (n.language == 'grc') return IntertextTradition.classicalGreek;
+      if (n.language == 'la') return IntertextTradition.latinClassical;
+      if (n.language == 'hbo' || n.language == 'he') return IntertextTradition.hebrewBible;
+      return IntertextTradition.general;
+    }
+
+    IntertextEdgeKind edgeKindFor(IntertextNetworkEdge e) => switch (e.evidenceKind) {
+      IntertextEvidenceKind.explicitCitation => IntertextEdgeKind.directQuotation,
+      IntertextEvidenceKind.lexical => IntertextEdgeKind.directQuotation,
+      IntertextEvidenceKind.allusive => IntertextEdgeKind.allusion,
+      IntertextEvidenceKind.semantic => IntertextEdgeKind.sharedOralMotif,
+      IntertextEvidenceKind.reviewed =>
+        e.subtype.toLowerCase().contains('allusion')
+            ? IntertextEdgeKind.allusion
+            : IntertextEdgeKind.directQuotation,
+    };
+
+    double normalizedRarity(double weight) {
+      if (!weight.isFinite || weight <= 0) return 0.0;
+      if (weight <= 1.0) return weight;
+      // Normalize unbounded BM25 / Tesserae / G2 weights smoothly into (0, 1].
+      return weight / (weight + 1.0);
+    }
+
+    final gNodes = <IntertextNode>[
+      for (final n in nodes)
+        IntertextNode(
+          id: n.id,
+          label: n.label,
+          tradition: inferTradition(n),
+          language: n.language,
+          terminusPostQuem: n.year != null ? (n.isUncertainYear ? n.year! - 25 : n.year) : null,
+          terminusAnteQuem: n.year != null ? (n.isUncertainYear ? n.year! + 25 : n.year) : null,
+          sourceCorpus: n.installed ? 'installed' : 'external',
+        ),
+    ];
+
+    final gEdges = <IntertextEdge>[
+      for (final e in edges)
+        IntertextEdge(
+          id: e.edgeId,
+          sourceId: e.sourceId,
+          targetId: e.targetId,
+          kind: edgeKindFor(e),
+          motif: e.subtype.isNotEmpty ? '${e.evidenceKind.name}:${e.subtype}' : e.evidenceKind.name,
+          evidence:
+              '${e.sourceRef} -> ${e.targetRef}'
+              '${e.competingCommonSources.isNotEmpty ? ' (common sources: ${e.competingCommonSources.join(', ')})' : ''}'
+              '${e.sourceSnippet.isNotEmpty ? ' | ${e.sourceSnippet}' : ''}',
+          rarityScore: normalizedRarity(e.weight),
+          sourceDataset: 'intertextuality_network',
+        ),
+    ];
+
+    return IntertextGraph(nodes: gNodes, edges: gEdges);
+  }
+
+  /// Runs CrispFolio's shared Layer-4 methodological guardrails (`parallelomania`,
+  /// `oralityVsWritten`, `anachronism`, `undatedStratum`) over this network.
+  List<GuardrailFinding> auditGuardrails() => toIntertextGraph().auditGuardrails();
+
+  /// Traces multi-hop directed reception chains across this network.
+  List<ReceptionChain> traceReceptionChains({
+    String? startId,
+    String? targetId,
+    String? containsNodeId,
+    int maxDepth = 4,
+  }) => toIntertextGraph().traceReceptionChains(
+    startId: startId,
+    targetId: targetId,
+    containsNodeId: containsNodeId,
+    maxDepth: maxDepth,
+  );
+
+  /// Exports this network as RDF/Turtle via the shared [IntertextGraph] serializer.
+  String toTurtleRdf() => toIntertextGraph().toTurtleRdf();
+
+  /// Exports this network as a TEI `<linkGrp>` block via [IntertextGraph].
+  String toTeiLinkGrp() => toIntertextGraph().toTeiLinkGrp();
+
   Map<String, Object?> toJson() => {
     'filter': filter.toJson(),
     'node_count': nodes.length,
@@ -458,6 +580,109 @@ class IntertextualityNetwork {
     'edges': [for (final e in edges) e.toJson()],
     'unmatched_bridges': [for (final u in unmatchedBridges) u.toJson()],
   };
+}
+
+/// Projects any Layer-4 [IntertextGraph] into an [IntertextualityNetwork] so
+/// filter-preserving CSV/GraphML/DOT views and GUI network renderers work
+/// seamlessly on TUK, Sefaria, BIBLINDEX, and curated cross-tradition graphs.
+extension IntertextGraphNetworkBridge on IntertextGraph {
+  IntertextualityNetwork toIntertextualityNetwork({
+    IntertextFilter filter = const IntertextFilter(),
+  }) {
+    IntertextEvidenceKind evidenceFor(IntertextEdgeKind k) => switch (k) {
+      IntertextEdgeKind.directQuotation => IntertextEvidenceKind.explicitCitation,
+      IntertextEdgeKind.allusion ||
+      IntertextEdgeKind.polemicalReworking => IntertextEvidenceKind.allusive,
+      IntertextEdgeKind.sharedOralMotif ||
+      IntertextEdgeKind.exegeticalReception => IntertextEvidenceKind.semantic,
+      IntertextEdgeKind.lexicalCognate => IntertextEvidenceKind.lexical,
+    };
+
+    int? midpointYear(IntertextNode n) {
+      if (n.terminusPostQuem != null && n.terminusAnteQuem != null) {
+        return ((n.terminusPostQuem! + n.terminusAnteQuem!) / 2).round();
+      }
+      return n.terminusPostQuem ?? n.terminusAnteQuem;
+    }
+
+    IntertextDirectionStatus directionFor(IntertextNode? src, IntertextNode? dst) {
+      if (src == null || dst == null) return IntertextDirectionStatus.uncertainUndated;
+      if (src.terminusPostQuem != null &&
+          dst.terminusAnteQuem != null &&
+          src.terminusPostQuem! > dst.terminusAnteQuem!) {
+        return IntertextDirectionStatus.reversed;
+      }
+      if (src.terminusAnteQuem != null &&
+          dst.terminusPostQuem != null &&
+          src.terminusAnteQuem! < dst.terminusPostQuem!) {
+        return IntertextDirectionStatus.chronological;
+      }
+      final sy = midpointYear(src);
+      final ty = midpointYear(dst);
+      if (sy == null || ty == null) return IntertextDirectionStatus.uncertainUndated;
+      if ((ty - sy).abs() <= 25) return IntertextDirectionStatus.contemporary;
+      return ty > sy ? IntertextDirectionStatus.chronological : IntertextDirectionStatus.reversed;
+    }
+
+    final inDeg = <String, int>{};
+    final outDeg = <String, int>{};
+    final counts = <IntertextEvidenceKind, int>{};
+    final netEdges = <IntertextNetworkEdge>[];
+
+    for (final e in edges) {
+      final src = nodes[e.sourceId];
+      final dst = nodes[e.targetId];
+      final ev = evidenceFor(e.kind);
+      counts[ev] = (counts[ev] ?? 0) + 1;
+      outDeg[e.sourceId] = (outDeg[e.sourceId] ?? 0) + 1;
+      inDeg[e.targetId] = (inDeg[e.targetId] ?? 0) + 1;
+      netEdges.add(
+        IntertextNetworkEdge(
+          edgeId: e.id,
+          sourceId: e.sourceId,
+          sourceRef: e.sourceId,
+          sourceSnippet: e.motif,
+          targetId: e.targetId,
+          targetRef: e.targetId,
+          targetSnippet: e.evidence,
+          evidenceKind: ev,
+          subtype: e.kind.id,
+          weight: e.rarityScore,
+          directionStatus: directionFor(src, dst),
+          sourceYear: src != null ? midpointYear(src) : null,
+          targetYear: dst != null ? midpointYear(dst) : null,
+        ),
+      );
+    }
+
+    final netNodes = <IntertextNetworkNode>[
+      for (final n in nodes.values)
+        IntertextNetworkNode(
+          id: n.id,
+          label: n.label,
+          kind: n.sourceCorpus == 'installed' ? 'work' : 'external',
+          language: n.language,
+          year: midpointYear(n),
+          isUncertainYear:
+              n.terminusPostQuem != null &&
+              n.terminusAnteQuem != null &&
+              (n.terminusAnteQuem! - n.terminusPostQuem!).abs() > 25,
+          installed: n.sourceCorpus == 'installed',
+          inDegree: inDeg[n.id] ?? 0,
+          outDegree: outDeg[n.id] ?? 0,
+        ),
+    ];
+
+    final base = IntertextualityNetwork(
+      nodes: netNodes,
+      edges: netEdges,
+      unmatchedBridges: const [],
+      filter: const IntertextFilter(),
+      evidenceCounts: counts,
+      commonSourcesDetected: const [],
+    );
+    return base.filtered(filter);
+  }
 }
 
 IntertextEvidenceKind _evidenceKindForReuse(ReuseMatch m) {

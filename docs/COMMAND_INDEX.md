@@ -2,7 +2,7 @@
 
 Generated from the Dart registry by [document_commands.dart](../tool/document_commands.dart). For CLI-only operations and worked examples, see the [command guide](CLI_REFERENCE.md).
 
-The registry contains 152 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
+The registry contains 153 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
 
 | CLI | MCP tool | Parameters |
 |---|---|---|
@@ -42,6 +42,7 @@ The registry contains 152 shared commands. An asterisk marks a required argument
 | `folio diplomatic` | `diplomatic_sync` | `text*`, `ref`, `folio`, `scan`, `limit=5`, `rules`, `summary=no`, `format=text` |
 | `folio doc` | `document_corpus` | `text*`, `service`, `format=markdown` |
 | `folio dossier` | `author_edition_dossier` | `text`, `author` |
+| `folio edition-concordance` | `edition_concordance` | `action=auto`, `concordance`, `id`, `title`, `author`, `ref`, `from`, `to`, `query`, `pack`, `author_id`, `work`, `format=text` |
 | `folio editions` | `find_editions` | `text*`, `language`, `installed=no`, `published=yes` |
 | `folio eval-reuse` | `evaluate_text_reuse` | `text`, `rankings`, `split=test`, `gold*`, `mode=hybrid`, `feature=auto`, `min_tokens=4`, `directed=no`, `limit=100`, `format=text` |
 | `folio eval-ud` | `evaluate_ud_annotations` | `predicted`, `gold`, `predicted_conllu`, `gold_conllu`, `manifest`, `alignment=pretokenized`, `max_mismatches=30`, `format=text` |
@@ -50,7 +51,7 @@ The registry contains 152 shared commands. An asterisk marks a required argument
 | `folio features` | `list_features` | `text*`, `kind=all` |
 | `folio grammar-profile` | `corpus_grammar_profile` | `text*`, `reference`, `verb`, `include_punct=no`, `max_frames=20`, `max_contrasts=25`, `format=text` |
 | `folio graph-aggregate` | `aggregate_graph` | `text*`, `query*`, `group_by*`, `cross_by`, `node_index=0`, `cross_node_index`, `format=text` |
-| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `dry_run=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
+| `folio graph-search` | `search_graph` | `text*`, `query*`, `count_only=no`, `offset=0`, `limit=25`, `format=text`, `fmt`, `features` |
 | `folio historical-dict` | `historical_dictionary` | `query`, `text`, `language`, `target_language`, `citations`, `limit=20`, `format=text` |
 | `folio hypotheses` | `suggest_research_hypotheses` | `text*`, `reference*`, `kinds=all`, `fdr_alpha=0.05`, `budget=20`, `bin_years=100`, `common_source`, `assistant_model`, `gold_keys`, `format=text` |
 | `folio identity` | `scholarly_identity` | `text`, `query`, `kind=works`, `format=text` |
@@ -59,7 +60,7 @@ The registry contains 152 shared commands. An asterisk marks a required argument
 | `folio interlinear` | `read_interlinear` | `text*`, `ref*`, `with`, `marks=no`, `case_endings=yes`, `limit=10` |
 | `folio intertext-discover` | `intertext_discover` | `query=`, `text=`, `ref=`, `language=en`, `targets=`, `semantic=no`, `model=`, `limit=10`, `format=text` |
 | `folio intertext-graph` | `intertext_graph` | `ref=`, `tuk`, `sefaria`, `biblindex`, `chains=yes`, `corpora=no`, `format=text` |
-| `folio intertext-network` | `corpus_intertext_network` | `text*`, `evidence=all`, `mode=hybrid`, `common_source`, `reviews`, `min_weight=0.0`, `uncertain_only=no`, `include_unmatched=yes`, `format=text` |
+| `folio intertext-network` | `corpus_intertext_network` | `text*`, `evidence=all`, `mode=hybrid`, `common_source`, `reviews`, `min_weight=0.0`, `uncertain_only=no`, `include_unmatched=yes`, `guardrails=no`, `chains=no`, `format=text` |
 | `folio isnad` | `quran_isnad` | `ref=`, `arabic=`, `from=`, `to=`, `format=text` |
 | `folio keyness` | `corpus_keyness` | `text*`, `reference=all`, `unit=auto`, `structure`, `graph_node`, `sort=ll`, `exclude_terms`, `limit=30` |
 | `folio kwic` | `corpus_concordance` | `text*`, `word*`, `mode=form`, `language`, `morph`, `section`, `limit=5`, `offset=0` |
@@ -138,7 +139,7 @@ The registry contains 152 shared commands. An asterisk marks a required argument
 | `folio tei-extract` | `extract_tei_elements` | `text*`, `selector=cit`, `children=quote,bibl,ref`, `where_attr`, `where_pattern`, `limit=100`, `format=table` |
 | `folio tei-network` | `tei_cooccurrence_network` | `text*`, `tag=persName`, `group_by=auto`, `unit=passage`, `min_weight=1`, `format=table` |
 | `folio terms` | `terminology_concordance` | `query`, `domain`, `language`, `text`, `ref`, `with`, `profile_with`, `glossary`, `progression`, `bins=8`, `matrix`, `per_thousand=no`, `similar=no`, `format=text` |
-| `folio textometry` | `corpus_textometry` | `text*`, `query`, `part`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `min_freq=2`, `opportunity=token-context`, `ca=no`, `ca_max_rows=0`, `ca_max_columns=100`, `limit=25` |
+| `folio textometry` | `corpus_textometry` | `text*`, `query`, `part`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `opportunity=token-context`, `ca=no`, `ca_max_rows=0`, `ca_max_columns=100`, `limit=25` |
 | `folio texts` | `list_texts` | — |
 | `folio themes` | `thematic_dossiers` | `topic` |
 | `folio thesaurus` | `word_thesaurus` | `text*`, `word*`, `window=3`, `limit=20` |
