@@ -1,9 +1,9 @@
 {
   "name": "CrispFolio",
   "version": "0.3.0+3",
-  "gitHash": "1e4ff1b98",
-  "commit": "1e4ff1b983e2bd6af30834cc835cbed50cca0119",
-  "buildUtc": "2027-01-02T08:04:37Z",
-  "datasetRevision": "dceed8b5197a933cf879cc1e64dba825abe78e6c",
-  "cacheVersion": "0.3.0+3-1e4ff1b98-dceed8b5197a933cf879cc1e64dba825abe78e6c-2027-01-02T08:04:37Z"
+  "gitHash": "c0a5c55fc",
+  "commit": "c0a5c55fc65955eca8c3bee63aea3ba7efa7e604",
+  "buildUtc": "2027-01-02T08:56:29Z",
+  "datasetRevision": "620747100bc9cbf509abe4d7b65372462e9b9a5a",
+  "cacheVersion": "0.3.0+3-c0a5c55fc-620747100bc9cbf509abe4d7b65372462e9b9a5a-2027-01-02T08:56:29Z"
 }
