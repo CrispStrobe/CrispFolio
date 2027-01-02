@@ -380,7 +380,9 @@ class MeaningIndex {
     if (limit <= 0) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
     }
-    final candidates = crossLanguageHits(passage, target, limit: max(150, limit), minimum: minimum);
+    // Keep reader and benchmark shortlists identical through 300 results.
+    final depth = max(300, limit);
+    final candidates = crossLanguageHits(passage, target, limit: depth, minimum: minimum);
     final semantic = candidates.take(limit).toList();
     if (candidates.isEmpty) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
@@ -536,10 +538,10 @@ class MeaningIndex {
     final pivot = target.direction(anchor.start, anchor.end);
     final nearby = pivot == null
         ? <int, double>{}
-        : {for (final h in target.nearest(pivot, limit: max(150, limit))) h.passage: h.score};
+        : {for (final h in target.nearest(pivot, limit: depth)) h.passage: h.score};
     final lexicalHits = anchorProfile.isEmpty
         ? <int, double>{}
-        : lexical.topMatches(anchorProfile, limit: max(150, limit), exclude: excluded);
+        : lexical.topMatches(anchorProfile, limit: depth, exclude: excluded);
 
     final byPassage = {for (final h in candidates) h.passage: h};
     final extraIds = <int>{...nearby.keys, ...lexicalHits.keys}
@@ -586,6 +588,7 @@ class MeaningIndex {
     // semantic candidates also get exact lexical corroboration in rank fusion.
     // A reporting cue (e.g. "written", "fulfilled") contributes only when
     // independent multi-term wording evidence is already present.
+    final attributed = <int>{};
     final lexScores = <int, double>{};
     final cue = _attribution[target.pack.info.language.split('-').first.toLowerCase()];
     if (!anchorProfile.isEmpty) {
@@ -595,6 +598,7 @@ class MeaningIndex {
           if (cue != null &&
               s >= 0.22 &&
               cue.hasMatch(fold(target.pack.passageText(h.passage), target.pack.info.language))) {
+            attributed.add(h.passage);
             s += 0.18;
           }
           lexScores[h.passage] = s;
@@ -634,6 +638,9 @@ class MeaningIndex {
         final semSupport = (h.score >= 0.14 || (nearby[p] ?? 0.0) >= 0.28 || lexVal >= 0.45)
             ? 1.0
             : 0.45;
+        // Strong matches already saturate containment. Preserve attribution
+        // evidence even when its lexical rank cannot increase further.
+        if (attributed.contains(p)) score += 0.025 * semSupport;
         score += (1.6 * strength * semSupport) / (10 + r);
       }
       return score;
@@ -659,10 +666,11 @@ class MeaningIndex {
 
   // The cue only modifies a passage with independent wording evidence.
   static final _attribution = {
-    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet)\b'),
-    'fr': RegExp(r'\b(?:ecrit|accompli|prophete)\b'),
-    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten)\b'),
-    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam)\b'),
+    'es': RegExp(r'\b(?:escrito|cumpliese|profeta|escritura|fue dicho|dice)\b'),
+    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet|it is said|he saith|saith the lord)\b'),
+    'fr': RegExp(r'\b(?:ecrit|accompli|prophete|ecriture|il est dit|a dit)\b'),
+    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten|schrift|gesagt|spricht)\b'),
+    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam|scriptura|dictum est|dicit)\b'),
   };
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);

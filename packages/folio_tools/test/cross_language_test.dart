@@ -38,12 +38,12 @@ MeaningIndex fixture(
   return index;
 }
 
-MeaningIndex quotationTarget(String first, String second) {
+MeaningIndex quotationTarget(String first, String second, {String language = 'en'}) {
   final b = PackBuilder(
     PackInfo(
       id: 'target',
       title: 'Target',
-      language: 'en',
+      language: language,
       licence: Licence.parse('CC0-1.0'),
       attribution: 'test',
       source: 'test',
@@ -83,6 +83,20 @@ void main() {
       final target = quotationTarget('today they repeat $phrase', 'written they repeat $phrase');
       final hits = q.crossLanguageRankings(0, target);
       expect(hits.counterpart, 0);
+      expect(hits.related.first.passage, expected, reason: phrase);
+      expect(hits.related.first.score, hits.related[1].score);
+    }
+  });
+
+  test('Spanish reporting language needs corroborating wording', () {
+    final q = fixture('fr');
+    for (final (phrase, expected) in [('scarlet thread binds', 2), ('scarlet alone appears', 1)]) {
+      final target = quotationTarget(
+        'hoy repiten $phrase',
+        'escrito repiten $phrase',
+        language: 'es',
+      );
+      final hits = q.crossLanguageRankings(0, target);
       expect(hits.related.first.passage, expected, reason: phrase);
       expect(hits.related.first.score, hits.related[1].score);
     }
@@ -240,7 +254,7 @@ void main() {
       return Pack.open(b.build());
     }
 
-    // 180 filler passages so the embedded quote falls outside top-150 semantic
+    // 620 filler passages so the embedded quote falls outside top-300 semantic
     // candidates and must be rescued by target-language lexical recall + stemming.
     final enPassages = <String>[
       'Context before the law of the ox.',
@@ -254,9 +268,9 @@ void main() {
       'Kontext nach dem Gesetz vom Ochsen.',
       // Boilerplate decoy sharing many stopwords / common words with high semantic similarity
       'Aber der Herr sprach nicht euch wird ihnen denn auch werden wenn sein soll.',
-      for (var i = 0; i < 310; i++)
+      for (var i = 0; i < 620; i++)
         'Allgemeines Wort ueber Himmel Erde Koenig Volk und Gesetz Vers $i.',
-      // Passage 314: long NT-style verse with inflected German forms (Ochse, Maul, verbindet, drischt)
+      // Passage 624: long NT-style verse with inflected German forms (Ochse, Maul, verbindet, drischt)
       'Denn im Gesetz Moses steht geschrieben und wir fragen ernstlich ob Gott sich um den Ochse kuemmert oder das Maul verbindet waehrend er drischt fuer unsere Belehrung.',
     ];
 
@@ -275,18 +289,21 @@ void main() {
     tgt.add(Float32List.fromList([1, 0, 0, 0])); // 1: confirmed counterpart
     tgt.add(Float32List.fromList([0, 0, 1, 0])); // 2: next context
     tgt.add(Float32List.fromList([0.85, 0, 0, 0.52])); // 3: boilerplate decoy
-    for (var i = 0; i < 310; i++) {
-      // 155 fillers above 314 + 155 opposite fillers keep corpus mean near zero!
-      final x = i < 155 ? 0.55 - i * 0.001 : -(0.55 - (i - 155) * 0.001);
+    for (var i = 0; i < 620; i++) {
+      // 310 fillers above 624 + 310 opposite fillers keep corpus mean near zero!
+      final x = i < 310 ? 0.55 - i * 0.0005 : -(0.55 - (i - 310) * 0.0005);
       final w = i.isEven ? 0.83 : -0.83;
       tgt.add(Float32List.fromList([x, 0, 0, w]));
     }
-    // Passage 314: diluted vector (rank ~157 semantically, still positive cosine)
+    // Passage 624: diluted vector (rank ~312 semantically, still positive cosine)
     tgt.add(Float32List.fromList([0.32, 0, 0, 0.94]));
 
     final ranks = src.crossLanguageRankings(1, tgt, limit: 5);
+    expect(src.crossLanguageHits(1, tgt, limit: 300).map((h) => h.passage), isNot(contains(624)));
+    final deep = src.crossLanguageRankings(1, tgt, limit: 300);
+    expect(ranks.related.map((h) => h.passage), deep.related.take(5).map((h) => h.passage));
     expect(ranks.counterpart, 1);
-    expect(ranks.related.map((h) => h.passage), contains(314));
+    expect(ranks.related.map((h) => h.passage), contains(624));
     expect(ranks.related.map((h) => h.passage), isNot(contains(1)));
   });
 
