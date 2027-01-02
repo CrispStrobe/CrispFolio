@@ -860,8 +860,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
                           ),
                           onPressed: () async {
                             final entry = await findScriptureEdition(context, entries);
-                            if (entry != null && mounted)
+                            if (entry != null && context.mounted) {
                               await getScriptureEdition(context, shelf, entry);
+                            }
                           },
                         ),
                       ),

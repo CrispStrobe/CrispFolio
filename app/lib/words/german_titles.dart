@@ -425,6 +425,9 @@ const germanTitles = {
   'The Septuagint in English': 'Die Septuaginta, englisch',
   'L. C. L. Brenton, Greek text': 'L. C. L. Brenton, griechischer Text',
   'Smith and Van Dyck': 'Smith und Van Dyck',
+  'Tanzil, Uthmani': 'Tanzil, uthmanische Schrift',
+  'Tanzil, Simple clean': 'Tanzil, einfacher Text ohne Vokalzeichen',
+  'Tanzil, Uthmani minimal': 'Tanzil, uthmanische Schrift mit reduzierter Vokalisierung',
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 
   'Mishnah': 'Mischna',
