@@ -1613,6 +1613,29 @@
       "pack_sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed",
       "catalogue_id": "dehkhoda-fa",
       "articles": 343308
+    },
+    {
+      "id": "radak-shorashim",
+      "direction": "he->he",
+      "format": "Sefaria JSON API -> JSONL.gz -> folio pack",
+      "source": "https://www.sefaria.org/Sefer_HaShorashim",
+      "licence": "Public Domain (Library of Israel scan; Sefaria version)",
+      "tier": "A",
+      "status": "integrated",
+      "entries": 2101,
+      "notes": "Radak, Sefer HaShorashim, Berlin 1847; Sefaria Public Domain digitization from NLI scan. Plain-text conversion of HTML; 2,101 root entries; needs_review for quoting.",
+      "hf_revision": "76749cc435842d893d83d14b4cda7de3dc0aac5f",
+      "hf_path": "lexicons/a/radak-shorashim/radak-shorashim.jsonl.gz",
+      "hf_files": [
+        "lexicons/a/radak-shorashim/radak-shorashim.jsonl.gz",
+        "lexicons/a/radak-shorashim/metadata.json"
+      ],
+      "pack_revision": "76749cc435842d893d83d14b4cda7de3dc0aac5f",
+      "pack_path": "packs/radak-shorashim.folio.gz",
+      "pack_bytes": 3086738,
+      "pack_sha256": "296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86",
+      "catalogue_id": "radak-shorashim",
+      "articles": 2101
     }
   ],
   "held_or_unclear": [

@@ -3,6 +3,8 @@ part of '../catalogue.dart';
 /// Dictionary source bytes mirrored in cstr/crispfolio-sources at this commit.
 /// See tool/mirror_lexicon_sources.py and tool/lexicon_sources_published.json.
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
+const _radakShorashimPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/76749cc435842d893d83d14b4cda7de3dc0aac5f/packs';
 const _jastrowPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65069618f934382520f2a0264c48c0e596c78f56/packs';
 const _qamusPacks =
@@ -172,6 +174,34 @@ final _jastrow = CatalogueEntry.made(
   madeAt: _jastrowPacks,
   madeSha256: 'fdd494f4fc87235aba712a3b8ca8c0cfceb804c226e7e9ede80282315d594b24',
 );
+final _radakShorashim = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'radak-shorashim',
+    title: 'Radak · Sefer HaShorashim (ספר השרשים)',
+    author: 'Rabbi David Kimchi (Radak)',
+    edition: 'Berlin 1847 · Sefaria Public Domain digitization · 2,101 entries',
+    language: 'he',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Rabbi David Kimchi (Radak), Sefer HaShorashim (The Book of Roots), Berlin 1847 edition. '
+        'Digital text from Sefaria (https://www.sefaria.org/Sefer_HaShorashim), version '
+        '"Sefer HaShorashim, Berlin 1847", source https://www.nli.org.il/he/books/NNL_ALEPH001750891/NLI, '
+        'marked Public Domain by Sefaria. Converted to plain text and packed by CrispFolio.',
+    source: 'https://www.sefaria.org/Sefer_HaShorashim',
+    revision: 'Berlin 1847 · Sefaria Public Domain',
+    references: 'lexicon',
+    notes: const [
+      'Medieval Hebrew root dictionary by Radak (13th c.), covering Biblical and Rabbinic Hebrew and Biblical Aramaic roots.',
+      'Plain-text conversion of the Sefaria Berlin 1847 digitization; HTML markup and links removed, line breaks normalized. Entries are roots/headwords with commentary; check the printed edition before quoting.',
+      'Raw JSONL with original HTML and metadata are mirrored under lexicons/a/radak-shorashim/.',
+    ],
+  ),
+  madeAt: _radakShorashimPacks,
+  madeSha256: '296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86',
+);
+
+
 
 final _abbottSmith = _scriptureDictionary(
   path: 'a/abbott-smith/abbott-smith.tei.xml',

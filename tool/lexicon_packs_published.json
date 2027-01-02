@@ -969,6 +969,22 @@
           "sha256": "2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed"
         }
       ]
+    },
+    {
+      "revision": "76749cc435842d893d83d14b4cda7de3dc0aac5f",
+      "note": "Published Radak Sefer HaShorashim rabbinic Hebrew root dictionary from Sefaria Berlin 1847 Public Domain text.",
+      "files": [
+        {
+          "path": "lexicons/a/radak-shorashim/radak-shorashim.jsonl.gz",
+          "bytes": 1745752,
+          "sha256": "c6ba1ccf1553a5fb8ff1e56151e888e645cdfdf7c02cbe1331eba6edd379a783"
+        },
+        {
+          "path": "packs/radak-shorashim.folio.gz",
+          "bytes": 3086738,
+          "sha256": "296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86"
+        }
+      ]
     }
   ]
 }
