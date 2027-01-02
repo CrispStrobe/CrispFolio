@@ -2,16 +2,50 @@ import 'dart:io';
 
 import 'package:crispfolio/data/asset_store.dart';
 import 'package:crispfolio/data/speech_assets.dart';
+import 'package:crispfolio/parts/model_language.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final catalog = SpeechAssets.decode(File('assets/crispasr.json').readAsStringSync());
+  test('recognition languages do not imply voices', () {
+    for (final language in ['grc', 'el', 'la', 'he', 'ar', 'de', 'fa']) {
+      expect(catalog.languageCodes, contains(language));
+      expect(catalog.select(language: language, task: 'asr', query: 'omniasr'), hasLength(11));
+    }
+    expect(catalog.select(language: 'hbo', query: 'omniasr'), isEmpty);
+    expect(catalog.select(language: 'grc', playable: true, query: 'omniasr'), isEmpty);
+  });
+  testWidgets('large language lists open on demand and search by exact code', (tester) async {
+    String? selected;
+    final codes = catalog.select(language: 'grc', query: 'omniasr').first.languages;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ModelLanguage(
+            codes: codes,
+            value: null,
+            summary: '${codes.length} · Languages',
+            onChanged: (code) => selected = code,
+          ),
+        ),
+      ),
+    );
+    expect(find.textContaining('grc'), findsNothing);
+    await tester.tap(find.text('1670 · Languages'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'GRC');
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('grc').first);
+    await tester.pumpAndSettle();
+    expect(selected, 'grc');
+  });
   test('files have immutable URLs and unique digests', () {
     expect(catalog.all.length, greaterThan(600));
     expect(

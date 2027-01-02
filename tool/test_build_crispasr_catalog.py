@@ -15,6 +15,17 @@ class SpeechManifestTest(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / 'app/assets/crispasr.json'
         cls.rows = json.loads(path.read_bytes())
 
+    def test_recognizer_languages(self):
+        models = [r for r in self.rows if r['backend'].startswith('omniasr')]
+        self.assertEqual(len(models), 11)
+        for model in models:
+            self.assertEqual(model['kind'], 'asr')
+            codes = model['languages']
+            self.assertEqual(len(set(codes)), 1670)
+            self.assertEqual(codes, models[0]['languages'])
+            self.assertTrue({'grc', 'el', 'ar', 'he', 'de', 'fa', 'la'} <= set(codes))
+            self.assertFalse({'*', 'hbo'} & set(codes))
+
     def test_published_snapshot(self):
         # These counts cover the complete pinned registry and catalogue union.
         rows = self.rows

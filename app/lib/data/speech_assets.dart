@@ -38,17 +38,22 @@ class SpeechAsset {
   late final gguf = file.toLowerCase().endsWith('.gguf');
   late final verified =
       bytes > 0 && RegExp(r'^[a-f0-9]{64}$').hasMatch(digest) && validAssetUrl(url);
+  String? _locale;
+  late String _text;
   bool matches(Iterable<String> terms) {
-    final text = [
-      title,
-      backend,
-      kind,
-      file,
-      aliases,
-      licence,
-      for (final code in languages) ...[trLanguage(code), languageNames[code] ?? code],
-    ].join(' ').toLowerCase();
-    return terms.every((term) => languages.contains(term) || text.contains(term));
+    if (_locale != appLanguage) {
+      _text = [
+        title,
+        backend,
+        kind,
+        file,
+        aliases,
+        licence,
+        for (final code in languages) ...[trLanguage(code), languageNames[code] ?? code],
+      ].join(' ').toLowerCase();
+      _locale = appLanguage;
+    }
+    return terms.every((term) => languages.contains(term) || _text.contains(term));
   }
 }
 
@@ -125,6 +130,7 @@ class SpeechAssets {
     for (final item in (jsonDecode(data) as List).cast<Map<String, dynamic>>()) SpeechAsset(item),
   ]);
   final List<SpeechAsset> all;
+  late final languageCodes = {for (final item in all) ...item.languages};
   static Future<SpeechAssets>? _catalogue;
   static Future<SpeechAssets> load() =>
       _catalogue ??= rootBundle.loadString('assets/crispasr.json').then(SpeechAssets.decode);

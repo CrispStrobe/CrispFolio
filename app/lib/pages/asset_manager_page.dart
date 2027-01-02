@@ -213,8 +213,22 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SelectableText(
-                  [item.backend, _task(item.kind), ...item.languages.map(_name)].join(' · '),
+                  [
+                    item.backend,
+                    _task(item.kind),
+                    if (item.languages.length <= 6) ...item.languages.map(_name),
+                  ].join(' · '),
                 ),
+                if (item.languages.length > 6)
+                  ModelLanguage(
+                    codes: item.languages,
+                    value: item.languages.contains(language) ? language : null,
+                    summary: '${item.languages.length} · ${tr('Languages')}',
+                    onChanged: (v) {
+                      Navigator.pop(context);
+                      filter(() => language = v);
+                    },
+                  ),
                 if (credits != null)
                   ExpansionTile(title: Text(tr('Credit')), children: [SelectableText(credits)]),
                 for (final file in files) ...[
@@ -309,8 +323,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
         query
             .split(RegExp(r'\s+'))
             .every(('mms grc ancient greek cfvoice ${tr('Ancient Greek')}'.toLowerCase()).contains);
-    final languages = {?language, if (greek) 'grc', for (final f in all) ...f.languages}.toList()
-      ..sort((a, b) => _name(a).compareTo(_name(b)));
+    final languages = {
+      ?language,
+      if (greek && (!readerOnly || canPlayGreek)) 'grc',
+      if (readerOnly)
+        for (final voice in voices.values) ...voice.languages
+      else
+        ...?catalog?.languageCodes,
+    };
     final tasks = all.map((f) => f.kind).toSet().toList()
       ..sort((a, b) => _task(a).compareTo(_task(b)));
     final rows =
