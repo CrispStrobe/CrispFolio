@@ -3,6 +3,7 @@ import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/parts/quran_audio.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -32,6 +33,16 @@ ImportResult quran({bool translation = false, bool analyzed = false}) {
 }
 
 void main() {
+  test('recitation follows the exact ayah and stops at sura boundaries', () {
+    final pack = Pack.open(quran().pack.build());
+    expect(Reciter.husary.audio('2.255').path, '/data/Husary_128kbps/002255.mp3');
+    expect(() => Reciter.alafasy.audio('2.287'), throwsArgumentError);
+    expect(nextRecitation(pack, 5, repeat: false), 6);
+    expect(nextRecitation(pack, 6, repeat: false), isNull);
+    expect(nextRecitation(pack, 6, repeat: true), 6);
+    expect(nextRecitation(pack, pack.passageCount - 1, repeat: false), isNull);
+  });
+
   testWidgets('range study searches the full selection by meaning', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');

@@ -389,7 +389,7 @@ jobs:
         working-directory: app
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev libgomp1 libgfortran5
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev liblzma-dev libgomp1 libgfortran5
           flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           test -x build/linux/x64/release/bundle/crispfolio
           build/linux/x64/release/bundle/crisp-ar --help

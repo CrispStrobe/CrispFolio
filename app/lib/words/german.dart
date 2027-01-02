@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Play ayah': 'Vers abspielen',
+  'Repeat ayah': 'Vers wiederholen',
+  'Playback speed': 'Wiedergabegeschwindigkeit',
+  'Reciter': 'Rezitator',
+  'Quran recitation': 'Koranrezitation',
   'Possible parallels': 'Mögliche Parallelen',
   'Across languages': 'Sprachübergreifend',
   'Shared wording': 'Gemeinsamer Wortlaut',

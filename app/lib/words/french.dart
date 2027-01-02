@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Play ayah': 'Écouter le verset',
+  'Repeat ayah': 'Répéter le verset',
+  'Playback speed': 'Vitesse de lecture',
+  'Reciter': 'Récitateur',
+  'Quran recitation': 'Récitation du Coran',
   'Possible parallels': 'Parallèles possibles',
   'Across languages': 'Entre les langues',
   'Shared wording': 'Formulations communes',

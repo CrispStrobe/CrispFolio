@@ -63,6 +63,7 @@ import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/token_reveal.dart';
+import '../parts/quran_audio.dart';
 import '../parts/read_aloud.dart';
 import '../parts/reader_bar.dart';
 import '../parts/status_bar.dart';
