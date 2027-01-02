@@ -34,9 +34,6 @@ const germanTitles = {
       'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, Prüfung erforderlich)',
   'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries':
       'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33.595 mögliche OCR-Einträge',
-  'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)':
-      'Wörterbuch von Dehkhoda · لغت‌نامهٔ دهخدا (Persisch–Persisch, vollständig)',
-  'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries': 'Datenabzug der Website der Universität Teheran · DehkhodaProject CC0, Version 1.0 · 343.308 Einträge',
   "1930 · Public Domain · Kufan numbering": "1930 · Gemeinfrei · Kufische Verszählung",
   "1861/1876 · Public Domain · Kufan-aligned (Flügel original)":
       "1861/1876 · Gemeinfrei · Kufische Zählung (im Original nach Flügel)",
@@ -864,4 +861,12 @@ const germanTitles = {
   'Braunschweig 1864 (Vols. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu column OCR, 57,428 candidate entries': 'Braunschweig 1864 (Bd. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu Spalten-OCR, 57.428 Kandidateneinträge',
   'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)': 'Bretschneider Lexicon Manuale Graeco-Latinum in libros Novi Testamenti · 1840 (Spalten-OCR, ungeprüft)',
   'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries': 'Leipzig 1840 (vollständig A–Ω, grc→la) · IA Gemeinfrei grc+lat Spalten-OCR, 3.364 Kandidateneinträge',
+  'Steingass Comprehensive Persian–English Dictionary · 1892 (Persian-script column OCR, needs review)':
+      'Steingass Persisch-Englisches Wörterbuch · 1892 (persische Schrift, Spalten-OCR, ungeprüft)',
+  'London 1892 (1,556 pp., fa→en) · IA CC0 1.0 fas+eng column OCR, 38,231 candidate entries':
+      'London 1892 (1.556 S., fa→en) · IA CC0 1.0 fas+eng Spalten-OCR, 38.231 Kandidateneinträge',
+  'Steingass English–Arabic Dictionary · 1882 (column OCR, needs review)':
+      'Steingass Englisch-Arabisches Wörterbuch · 1882 (Spalten-OCR, ungeprüft)',
+  'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries':
+      'London 1882 (484 S., en→ar) · IA Gemeinfrei eng+ara Spalten-OCR, 10.983 Kandidateneinträge',
 };

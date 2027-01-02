@@ -34,9 +34,6 @@ const frenchTitles = {
       'Georges 1843 · Dictionnaire latin–allemand (OCR, à vérifier)',
   'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries':
       'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33 595 entrées potentielles issues de l’OCR',
-  'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)':
-      'Dictionnaire de Dehkhoda · لغت‌نامهٔ دهخدا (persan–persan, intégral)',
-  'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries': 'Extraction du site de l’Université de Téhéran · DehkhodaProject CC0, version 1.0 · 343 308 entrées',
   "1930 · Public Domain · Kufan numbering": "1930 · Domaine public · Numérotation de Koufa",
   "1861/1876 · Public Domain · Kufan-aligned (Flügel original)":
       "1861/1876 · Domaine public · Numérotation de Koufa (Flügel dans l’original)",
@@ -872,4 +869,9 @@ const frenchTitles = {
   'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)':
       'Lexicon Manuale Graeco-Latinum de Bretschneider · 1840 (OCR en colonnes, à réviser)',
   'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries': 'Leipzig 1840 (complet A–Ω, grc→la) · IA domaine public OCR grc+lat en colonnes, 3 364 entrées candidates',
+  'Steingass Comprehensive Persian–English Dictionary · 1892 (Persian-script column OCR, needs review)': 'Dictionnaire persan-anglais de Steingass · 1892 (écriture persane, OCR en colonnes, à réviser)',
+  'London 1892 (1,556 pp., fa→en) · IA CC0 1.0 fas+eng column OCR, 38,231 candidate entries': 'Londres 1892 (1 556 p., fa→en) · IA CC0 1.0 OCR fas+eng en colonnes, 38 231 entrées candidates',
+  'Steingass English–Arabic Dictionary · 1882 (column OCR, needs review)':
+      'Dictionnaire anglais-arabe de Steingass · 1882 (OCR en colonnes, à réviser)',
+  'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries': 'Londres 1882 (484 p., en→ar) · IA domaine public OCR eng+ara en colonnes, 10 983 entrées candidates',
 };
