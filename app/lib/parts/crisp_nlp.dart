@@ -532,7 +532,27 @@ class _PredictionState extends State<_Prediction> {
     return null;
   }
 
+  // The neural tag describes the written token. CAMeL can select a
+  // different class for its stem, especially when clitics are attached.
+  String? _arabicMorphology(Json token) {
+    if (widget.model.language != 'ar') return null;
+    final selected = token['selected'];
+    final analyses = token['analyses'];
+    if (selected is! int || analyses is! List || selected < 0 || selected >= analyses.length) {
+      return null;
+    }
+    if (analyses[selected]
+        case {'diac': final String form, 'lex': final String lemma, 'pos': final String pos}
+        when lemma.isNotEmpty &&
+            pos.isNotEmpty &&
+            compatibleArabicReading(token['text'] as String, form)) {
+      return "${tr('Possible lemma (CAMeL Morph)')} · $lemma · $pos · $form";
+    }
+    return null;
+  }
+
   String _describe(int index, Json token, List<Json> tokens) {
+    final morphology = _arabicMorphology(token);
     final parts = (token['segments']! as List<Object?>).cast<String>();
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
@@ -554,11 +574,13 @@ class _PredictionState extends State<_Prediction> {
         [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
             .join(' + '),
       if (label.isNotEmpty) label,
-      if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
+      if (morphology == null)
+        if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
       if (role != null && role.toLowerCase() != label.toLowerCase()) hint == null ? role : '$role*',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
+      ?morphology,
     ].join('   ');
   }
 }

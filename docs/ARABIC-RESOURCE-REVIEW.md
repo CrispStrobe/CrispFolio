@@ -117,3 +117,38 @@ Divide each of lemma, upos and joint by words. The denominator includes only
 integer words with both gold labels. The scorer compares NFC lemmas and exact
 UPOS, counts missing predictions as errors for the missing fields, and reports
 unlabelled words separately. It performs no training or inference.
+
+## Paired context check
+
+The [15 original pairs](../tool/data/arabic_contrasts.tsv) use identical
+unpointed spellings in contrasting sentences. The assistant supplied the
+sentences, target indices (zero-based), vocalized lemmas and POS before
+running predictions. These synthetic probes lack independent human review.
+They give no estimate of accuracy on al-Ghazālī or on classical prose generally.
+
+| Input | Exact lemma | Neural POS | Lemma + neural POS | Lemma + CAMeL class | Both contexts jointly correct |
+|---|---:|---:|---:|---:|---:|
+| Isolated target | 10/30 | 12/30 | 6/30 | 8/30 | 0/15 |
+| Sentence | 12/30 | 23/30 | 12/30 | 12/30 | 3/15 |
+| Sentence with classical ranking | 12/30 | 23/30 | 12/30 | 12/30 | 3/15 |
+| Classical ranking with Ichkil | 25/30 | 23/30 | 20/30 | 25/30 | 8/15 |
+
+A matching lemma and CAMeL class were available for 29 targets. The inventory
+offers خُلْق where the reference asks for خُلُق. Keep that variant visible as
+a strict miss. Adding Ichkil gained ten joint matches and lost two. It selected
+شِعْر for hair and سِحْر for the hour before dawn. The latter two examples
+show why a POS match alone cannot resolve same-class homographs.
+
+Use [CrispEmbed 6f58662](https://github.com/CrispStrobe/CrispEmbed/tree/6f58662fdfc237cbf87be86fe430bec92ab6b2a6/tools/arabic_nlp)
+with its pinned ggml submodule, the [continued Q8](https://huggingface.co/cstr/CrispNLP-GGUF/blob/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf)
+and the [local resources](crispnlp.md#optional-classical-arabic-morphology-on-desktop).
+Run from the CrispFolio repository root.
+
+```sh
+python3 tool/arabic_contrasts.py /path/to/crisp-ar /path/to/ar_v3_continued-q8_0.gguf \
+  "$CRISPNLP_AR_MANIFEST" --diacritizer "$CRISPNLP_AR_ICHKIL" --audit contrast.json
+```
+
+The audit records each target's selected lemma, document POS and morphology
+class in that order. Exact lemma scoring allows canonical Unicode equivalence.
+The pair count requires correct lemma and neural POS in both sentences.
