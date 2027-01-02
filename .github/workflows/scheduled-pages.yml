@@ -203,5 +203,6 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
           node tool/catalogue_smoke.mjs
           node tool/reader_plato_smoke.mjs "$READER_URL"
+          node tool/reader_latin_smoke.mjs "$READER_URL"
           FOLIO_MOBILE=1 node tool/reader_quran_smoke.mjs "$READER_URL"
           node tool/reader_quran_smoke.mjs "$READER_URL"
