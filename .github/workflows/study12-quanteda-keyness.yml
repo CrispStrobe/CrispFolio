@@ -8,6 +8,8 @@ on:
       - 'tool/study12_keyness_fixture.*'
       - 'tool/study17_lexical_selection.*'
       - 'tool/study19_multilingual_*'
+      - 'tool/study25_sklearn_dfm.py'
+      - 'tool/test_study25_sklearn_dfm.py'
       - 'tool/test_study19_multilingual_prepare.py'
       - 'docs/research/study19-multilingual.json'
       - 'packages/folio_core/lib/src/lexical_exclusions.dart'
@@ -58,6 +60,14 @@ jobs:
           python3 tool/study19_multilingual_prepare.py study19-multilingual-input.json --cache study19-input-cache
           dart run tool/study19_multilingual_selection.dart study19-multilingual-input.json study19-multilingual-observations.json
           Rscript tool/study19_multilingual_selection.R study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study19-multilingual-receipt.json
+      - name: Independent scikit-learn DFM and smoothed TF-IDF comparison
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study25"
+          "$RUNNER_TEMP/study25/bin/python" -m pip install --only-binary=:all: \
+            scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0
+          "$RUNNER_TEMP/study25/bin/python" --version
+          PYTHONPATH=tool "$RUNNER_TEMP/study25/bin/python" -B -m unittest tool/test_study25_sklearn_dfm.py -v
+          "$RUNNER_TEMP/study25/bin/python" tool/study25_sklearn_dfm.py study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study25-sklearn-receipt.json
       - name: Archive independent reference outputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
