@@ -72,6 +72,43 @@ class GraphAggregation {
   }
 }
 
+/// Structured result of dry-run parsing and validating a [GraphQuery] against a [CorpusGraph].
+class GraphQueryCheck {
+  const GraphQueryCheck({
+    required this.valid,
+    this.error,
+    this.atomCount = 0,
+    this.relationCount = 0,
+    this.quantifierCount = 0,
+    this.nodeTypes = const [],
+    this.features = const [],
+    this.edges = const [],
+    this.aliases = const [],
+  });
+
+  final bool valid;
+  final String? error;
+  final int atomCount;
+  final int relationCount;
+  final int quantifierCount;
+  final List<String> nodeTypes;
+  final List<String> features;
+  final List<String> edges;
+  final List<String> aliases;
+
+  Map<String, Object?> toJson() => {
+    'valid': valid,
+    if (error != null) 'error': error,
+    'atomCount': atomCount,
+    'relationCount': relationCount,
+    'quantifierCount': quantifierCount,
+    'nodeTypes': nodeTypes,
+    'features': features,
+    'edges': edges,
+    if (aliases.isNotEmpty) 'aliases': aliases,
+  };
+}
+
 enum _PredOp { eq, neq, folded, regex, gt, gte, lt, lte, range, present, absent }
 
 class _FeaturePred {
@@ -191,6 +228,7 @@ class _Relation {
     this.edgeValues = const [],
     this.minHops = 1,
     this.maxHops = 1,
+    this.distance = 0,
     this.leftFeature,
     this.rightFeature,
   });
@@ -202,6 +240,9 @@ class _Relation {
   final List<String> edgeValues;
   final int minHops;
   final int maxHops;
+
+  /// Maximum slot gap/offset for k-near spatial relations (`<k:`, `:k>`, `=k:`, `:k=`, `:k:`).
+  final int distance;
   final String? leftFeature;
   final String? rightFeature;
 
@@ -233,19 +274,22 @@ class _Relation {
       case _RelKind.disjoint:
         return !g.overlapsNode(a, b);
       case _RelKind.adjacentBefore:
-        return g.lastSlot(a) + 1 == g.firstSlot(b);
+        final gap = g.firstSlot(b) - g.lastSlot(a) - 1;
+        return gap >= 0 && gap <= distance;
       case _RelKind.adjacentAfter:
-        return g.lastSlot(b) + 1 == g.firstSlot(a);
+        final gap = g.firstSlot(a) - g.lastSlot(b) - 1;
+        return gap >= 0 && gap <= distance;
       case _RelKind.precedes:
         return g.lastSlot(a) < g.firstSlot(b);
       case _RelKind.follows:
         return g.firstSlot(a) > g.lastSlot(b);
       case _RelKind.sameStart:
-        return g.firstSlot(a) == g.firstSlot(b);
+        return (g.firstSlot(a) - g.firstSlot(b)).abs() <= distance;
       case _RelKind.sameEnd:
-        return g.lastSlot(a) == g.lastSlot(b);
+        return (g.lastSlot(a) - g.lastSlot(b)).abs() <= distance;
       case _RelKind.sameBounds:
-        return g.firstSlot(a) == g.firstSlot(b) && g.lastSlot(a) == g.lastSlot(b);
+        return (g.firstSlot(a) - g.firstSlot(b)).abs() <= distance &&
+            (g.lastSlot(a) - g.lastSlot(b)).abs() <= distance;
       case _RelKind.distinct:
         return a != b;
       case _RelKind.edgeOut:
@@ -327,39 +371,79 @@ class _Relation {
         return g.levUp(boundNode, type: wantType);
       case _RelKind.overlaps:
       case _RelKind.sameSlots:
-      case _RelKind.sameBounds:
-        return g.overlapping(boundNode, type: wantType);
+        final res = g.overlapping(boundNode, type: wantType);
+        if (wantType == null || g.nodeType(boundNode) == wantType) {
+          return [...res, boundNode]..sort();
+        }
+        return res;
       case _RelKind.crosses:
         return [
           for (final c in g.overlapping(boundNode, type: wantType))
             if (g.crossesBoundary(boundNode, c)) c,
         ];
       case _RelKind.adjacentBefore:
-        final slot = g.lastSlot(boundNode) + 1;
-        if (slot >= g.slotCount) return const [];
-        return [
-          for (final c in g.nodesAtSlot(slot, type: wantType))
-            if (g.firstSlot(c) == slot) c,
-        ];
+        if (g.slotCount == 0) return const [];
+        final lo = g.lastSlot(boundNode) + 1;
+        if (lo >= g.slotCount) return const [];
+        final hi = (lo + distance).clamp(lo, g.slotCount - 1);
+        final out = <int>{};
+        for (var s = lo; s <= hi; s++) {
+          for (final c in g.nodesAtSlot(s, type: wantType)) {
+            if (g.firstSlot(c) == s) out.add(c);
+          }
+        }
+        return out.toList()..sort();
       case _RelKind.adjacentAfter:
-        final slot = g.firstSlot(boundNode) - 1;
-        if (slot < 0) return const [];
-        return [
-          for (final c in g.nodesAtSlot(slot, type: wantType))
-            if (g.lastSlot(c) == slot) c,
-        ];
+        if (g.slotCount == 0) return const [];
+        final hi = g.firstSlot(boundNode) - 1;
+        if (hi < 0) return const [];
+        final lo = (hi - distance).clamp(0, hi);
+        final out = <int>{};
+        for (var s = lo; s <= hi; s++) {
+          for (final c in g.nodesAtSlot(s, type: wantType)) {
+            if (g.lastSlot(c) == s) out.add(c);
+          }
+        }
+        return out.toList()..sort();
       case _RelKind.sameStart:
-        final slot = g.firstSlot(boundNode);
-        return [
-          for (final c in g.nodesAtSlot(slot, type: wantType))
-            if (g.firstSlot(c) == slot) c,
-        ];
+        if (g.slotCount == 0) return const [];
+        final base = g.firstSlot(boundNode);
+        final lo = (base - distance).clamp(0, g.slotCount - 1);
+        final hi = (base + distance).clamp(0, g.slotCount - 1);
+        final out = <int>{};
+        for (var s = lo; s <= hi; s++) {
+          for (final c in g.nodesAtSlot(s, type: wantType)) {
+            if (g.firstSlot(c) == s) out.add(c);
+          }
+        }
+        return out.toList()..sort();
       case _RelKind.sameEnd:
-        final slot = g.lastSlot(boundNode);
-        return [
-          for (final c in g.nodesAtSlot(slot, type: wantType))
-            if (g.lastSlot(c) == slot) c,
-        ];
+        if (g.slotCount == 0) return const [];
+        final base = g.lastSlot(boundNode);
+        final lo = (base - distance).clamp(0, g.slotCount - 1);
+        final hi = (base + distance).clamp(0, g.slotCount - 1);
+        final out = <int>{};
+        for (var s = lo; s <= hi; s++) {
+          for (final c in g.nodesAtSlot(s, type: wantType)) {
+            if (g.lastSlot(c) == s) out.add(c);
+          }
+        }
+        return out.toList()..sort();
+      case _RelKind.sameBounds:
+        if (g.slotCount == 0) return const [];
+        final first = g.firstSlot(boundNode);
+        final last = g.lastSlot(boundNode);
+        final lo = (first - distance).clamp(0, g.slotCount - 1);
+        final hi = (first + distance).clamp(0, g.slotCount - 1);
+        final out = <int>{};
+        for (var s = lo; s <= hi; s++) {
+          for (final c in g.nodesAtSlot(s, type: wantType)) {
+            if (g.firstSlot(c) == s && (g.lastSlot(c) - last).abs() <= distance) {
+              out.add(c);
+            }
+          }
+        }
+        return out.toList()..sort();
       case _RelKind.edgeOut:
         return _walkNeighbors(g, boundNode, forward: true, wantType: wantType);
       case _RelKind.edgeIn:
@@ -439,15 +523,24 @@ class _Relation {
   };
 }
 
-enum _QuantKind { without, withExist, orBranch }
+enum _QuantKind { without, withExist, orBranch, whereHave }
 
 class _Quantifier {
-  const _Quantifier({required this.parentAtom, required this.kind, required this.branches});
+  const _Quantifier({
+    required this.parentAtom,
+    required this.kind,
+    required this.branches,
+    this.antecedent,
+  });
 
   final int parentAtom;
   final _QuantKind kind;
 
-  /// Each branch is a nested [GraphQuery] whose atom 0 is anchored to `parentAtom`.
+  /// Antecedent sub-query for `/where/ ... /have/ ... /-/` (anchored on `parentAtom`).
+  final GraphQuery? antecedent;
+
+  /// Each branch is a nested [GraphQuery] whose atom 0 is anchored to `parentAtom`
+  /// (or to `antecedent`'s primary sub-atom for `_QuantKind.whereHave`).
   final List<GraphQuery> branches;
 }
 
@@ -496,24 +589,52 @@ class GraphQuery {
   List<String> get referencedTypes => [
     for (final a in _atoms)
       if (a.type != '*') a.type,
+    for (final q in _quantifiers) ...[
+      if (q.antecedent case final ant?) ...ant.referencedTypes,
+      for (final b in q.branches) ...b.referencedTypes,
+    ],
   ];
   Set<String> get referencedFeatures => {
     for (final a in _atoms)
       for (final p in a.predicates)
         if (p.feature != 'discontinuous') p.feature,
     for (final r in _relations) ...[?r.leftFeature, ?r.rightFeature],
-    for (final q in _quantifiers)
+    for (final q in _quantifiers) ...[
+      if (q.antecedent case final ant?) ...ant.referencedFeatures,
       for (final b in q.branches) ...b.referencedFeatures,
+    ],
   };
   Set<String> get referencedEdges => {
     for (final r in _relations)
       if (r.edgeName != null) r.edgeName!,
-    for (final q in _quantifiers)
+    for (final q in _quantifiers) ...[
+      if (q.antecedent case final ant?) ...ant.referencedEdges,
       for (final b in q.branches) ...b.referencedEdges,
+    ],
   };
 
   /// Parses a structural query template string.
   static GraphQuery parse(String source) => _GraphQueryParser(source).parse();
+
+  /// Parses and validates [source] against [g] without executing a search.
+  static GraphQueryCheck inspect(String source, CorpusGraph g) {
+    try {
+      final q = GraphQuery.parse(source);
+      q.validate(g);
+      return GraphQueryCheck(
+        valid: true,
+        atomCount: q._atoms.length,
+        relationCount: q._relations.length,
+        quantifierCount: q._quantifiers.length,
+        nodeTypes: q.referencedTypes.toSet().toList()..sort(),
+        features: q.referencedFeatures.toList()..sort(),
+        edges: q.referencedEdges.toList()..sort(),
+        aliases: q._aliases.keys.toList()..sort(),
+      );
+    } on FormatException catch (e) {
+      return GraphQueryCheck(valid: false, error: e.message);
+    }
+  }
 
   /// Validates that all referenced node types, features, and edges exist in [g].
   /// Throws a descriptive [FormatException] naming valid symbols on mismatch.
@@ -543,6 +664,7 @@ class GraphQuery {
       }
     }
     for (final q in _quantifiers) {
+      q.antecedent?.validate(g);
       for (final b in q.branches) {
         b.validate(g);
       }
@@ -809,13 +931,23 @@ class GraphQuery {
     int parentNode, {
     bool Function()? isCancelled,
   }) {
-    bool branchHits(GraphQuery branch) =>
-        branch._execute(g, anchoredRoot: parentNode, isCancelled: isCancelled).isNotEmpty;
-    return switch (q.kind) {
-      _QuantKind.without => !branchHits(q.branches.first),
-      _QuantKind.withExist => branchHits(q.branches.first),
-      _QuantKind.orBranch => q.branches.any(branchHits),
-    };
+    bool branchHits(GraphQuery branch, int root) =>
+        branch._execute(g, anchoredRoot: root, isCancelled: isCancelled).isNotEmpty;
+    switch (q.kind) {
+      case _QuantKind.without:
+        return !q.branches.any((b) => branchHits(b, parentNode));
+      case _QuantKind.withExist:
+      case _QuantKind.orBranch:
+        return q.branches.any((b) => branchHits(b, parentNode));
+      case _QuantKind.whereHave:
+        final ant = q.antecedent!;
+        for (final binding in ant._execute(g, anchoredRoot: parentNode, isCancelled: isCancelled)) {
+          if (isCancelled?.call() ?? false) return false;
+          final targetNode = binding[1];
+          if (!q.branches.any((b) => branchHits(b, targetNode))) return false;
+        }
+        return true;
+    }
   }
 
   static List<int>? _narrowCandidates(CorpusGraph g, _Atom atom) {
@@ -893,33 +1025,75 @@ class _GraphQueryParser {
       final line = lines[i];
       final text = line.text;
 
-      // Quantifier blocks: /without/, /with/, /or/ ... /-/
-      if (text == '/without/' || text == '/with/' || text == '/or/') {
-        while (stack.isNotEmpty && stack.last.$1 >= line.indent) {
+      if (text == '/have/' || text == '/-/') {
+        throw FormatException('Line ${line.lineNumber}: Unexpected "$text" outside quantifier');
+      }
+
+      // Quantifier blocks: /without/, /with/ (... /or/ ...), /or/ (... || ...), /where/ ... /have/ ... /-/
+      if (text == '/without/' || text == '/with/' || text == '/or/' || text == '/where/') {
+        while (stack.isNotEmpty && stack.last.$1 > line.indent) {
           stack.removeLast();
         }
         if (stack.isEmpty) {
-          throw FormatException('Line ${line.lineNumber}: "$text" must be indented under a node');
+          throw FormatException(
+            'Line ${line.lineNumber}: "$text" must follow or be indented under a node',
+          );
         }
         final parentAtom = stack.last.$2;
-        final kind = text == '/without/'
-            ? _QuantKind.without
-            : (text == '/with/' ? _QuantKind.withExist : _QuantKind.orBranch);
-        // Find matching /-/ at same or shallower indent (nesting-aware).
-        var depth = 1;
+        final kind = switch (text) {
+          '/without/' => _QuantKind.without,
+          '/with/' => _QuantKind.withExist,
+          '/where/' => _QuantKind.whereHave,
+          _ => _QuantKind.orBranch,
+        };
+        // Find matching /-/ (nesting-aware across /without/, /with/, /where/, and standalone /or/).
+        final openKinds = <_QuantKind>[kind];
         var closeIdx = -1;
+        var haveIdx = -1;
         final splitIndices = <int>[];
         for (var j = i + 1; j < end; j++) {
           final t = lines[j].text;
-          if (t == '/without/' || t == '/with/' || t == '/or/') {
-            depth++;
+          if (t == '/without/') {
+            openKinds.add(_QuantKind.without);
+          } else if (t == '/with/') {
+            openKinds.add(_QuantKind.withExist);
+          } else if (t == '/where/') {
+            openKinds.add(_QuantKind.whereHave);
+          } else if (t == '/have/') {
+            if (openKinds.length == 1 && kind == _QuantKind.whereHave) {
+              if (haveIdx >= 0) {
+                throw FormatException(
+                  'Line ${lines[j].lineNumber}: Duplicate "/have/" in /where/ quantifier',
+                );
+              }
+              haveIdx = j;
+            } else if (openKinds.last != _QuantKind.whereHave) {
+              throw FormatException(
+                'Line ${lines[j].lineNumber}: "/have/" requires a matching /where/ quantifier',
+              );
+            }
+          } else if (t == '/or/') {
+            if (openKinds.length == 1 &&
+                (kind == _QuantKind.withExist ||
+                    kind == _QuantKind.without ||
+                    (kind == _QuantKind.whereHave && haveIdx >= 0))) {
+              splitIndices.add(j);
+            } else if (openKinds.last == _QuantKind.withExist ||
+                openKinds.last == _QuantKind.without ||
+                openKinds.last == _QuantKind.whereHave) {
+              // Branch separator belonging to an inner /with/, /without/, or /where/.../have/.
+            } else {
+              openKinds.add(_QuantKind.orBranch);
+            }
           } else if (t == '/-/') {
-            depth--;
-            if (depth == 0) {
+            openKinds.removeLast();
+            if (openKinds.isEmpty) {
               closeIdx = j;
               break;
             }
-          } else if (depth == 1 && kind == _QuantKind.orBranch && t == '||') {
+          } else if (openKinds.length == 1 &&
+              (kind == _QuantKind.orBranch || kind == _QuantKind.withExist) &&
+              t == '||') {
             splitIndices.add(j);
           }
         }
@@ -928,15 +1102,44 @@ class _GraphQueryParser {
             'Line ${line.lineNumber}: Unclosed quantifier "$text" (missing /-/)',
           );
         }
-        final branches = <GraphQuery>[];
-        var segStart = i + 1;
-        for (final sp in [...splitIndices, closeIdx]) {
-          branches.add(
-            _parseBlock(lines, segStart, sp, inheritedParentType: atoms[parentAtom].type),
+        if (kind == _QuantKind.whereHave) {
+          if (haveIdx < 0) {
+            throw FormatException(
+              'Line ${line.lineNumber}: /where/ quantifier is missing "/have/" before /-/',
+            );
+          }
+          final ant = _parseBlock(
+            lines,
+            i + 1,
+            haveIdx,
+            inheritedParentType: atoms[parentAtom].type,
           );
-          segStart = sp + 1;
+          if (ant.atomCount < 2) {
+            throw FormatException(
+              'Line ${line.lineNumber}: /where/ antecedent must declare at least one node',
+            );
+          }
+          final targetType = ant._atoms[1].type;
+          final branches = <GraphQuery>[];
+          var segStart = haveIdx + 1;
+          for (final sp in [...splitIndices, closeIdx]) {
+            branches.add(_parseBlock(lines, segStart, sp, inheritedParentType: targetType));
+            segStart = sp + 1;
+          }
+          quantifiers.add(
+            _Quantifier(parentAtom: parentAtom, kind: kind, antecedent: ant, branches: branches),
+          );
+        } else {
+          final branches = <GraphQuery>[];
+          var segStart = i + 1;
+          for (final sp in [...splitIndices, closeIdx]) {
+            branches.add(
+              _parseBlock(lines, segStart, sp, inheritedParentType: atoms[parentAtom].type),
+            );
+            segStart = sp + 1;
+          }
+          quantifiers.add(_Quantifier(parentAtom: parentAtom, kind: kind, branches: branches));
         }
-        quantifiers.add(_Quantifier(parentAtom: parentAtom, kind: kind, branches: branches));
         i = closeIdx + 1;
         continue;
       }
@@ -1005,6 +1208,7 @@ class _GraphQueryParser {
               edgeValues: prefixRel.edgeValues,
               minHops: prefixRel.minHops,
               maxHops: prefixRel.maxHops,
+              distance: prefixRel.distance,
               leftFeature: prefixRel.leftFeature,
               rightFeature: prefixRel.rightFeature,
             ),
@@ -1037,6 +1241,7 @@ class _GraphQueryParser {
       edgeValues: op.edgeValues,
       minHops: op.minHops,
       maxHops: op.maxHops,
+      distance: op.distance,
       leftFeature: op.leftFeature,
       rightFeature: op.rightFeature,
     );
@@ -1061,6 +1266,23 @@ class _GraphQueryParser {
       _ => null,
     };
     if (simple != null) return _ParsedRel(simple);
+
+    // k-near spatial relations: `<k:`, `:k>`, `=k:`, `:k=`, `:k:`
+    if (RegExp(r'^<(\d+):$').firstMatch(token) case final m?) {
+      return _ParsedRel(_RelKind.adjacentBefore, distance: int.parse(m[1]!));
+    }
+    if (RegExp(r'^:(\d+)>$').firstMatch(token) case final m?) {
+      return _ParsedRel(_RelKind.adjacentAfter, distance: int.parse(m[1]!));
+    }
+    if (RegExp(r'^=(\d+):$').firstMatch(token) case final m?) {
+      return _ParsedRel(_RelKind.sameStart, distance: int.parse(m[1]!));
+    }
+    if (RegExp(r'^:(\d+)=$').firstMatch(token) case final m?) {
+      return _ParsedRel(_RelKind.sameEnd, distance: int.parse(m[1]!));
+    }
+    if (RegExp(r'^:(\d+):$').firstMatch(token) case final m?) {
+      return _ParsedRel(_RelKind.sameBounds, distance: int.parse(m[1]!));
+    }
 
     // Outgoing edge: `-edge>`, `-edge[v1|v2]>`, `-edge*1..3>`, `-edge[v]*1..3>`
     final outMatch = RegExp(
@@ -1280,6 +1502,7 @@ class _ParsedRel {
     this.edgeValues = const [],
     this.minHops = 1,
     this.maxHops = 1,
+    this.distance = 0,
     this.leftFeature,
     this.rightFeature,
   });
@@ -1289,6 +1512,7 @@ class _ParsedRel {
   final List<String> edgeValues;
   final int minHops;
   final int maxHops;
+  final int distance;
   final String? leftFeature;
   final String? rightFeature;
 }
