@@ -18,6 +18,10 @@ Completed plan items and lanes, newest first.
   - Extended [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) with major Italian, Central European, Iberian, and Dutch archives & fonds — Florence `BML` (`Plut.`, `Conv. Soppr.`) & `BNCF`, Milan `Ambrosiana` (`Ambr.`), Prague `NK CR`, Kraków `BJ`, Madrid `BNE`, Utrecht `UB Utrecht`, and Leiden `BPL`.
   - Synchronized [`SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md), [`CLI_REFERENCE.md`](CLI_REFERENCE.md), [`README.md`](../README.md), and [`PLAN.md`](../PLAN.md) to the live **51-dictionary** `historicalDictionaryRegister` (including Alexandre 1861 `grc→fr`, Quicherat 1892 `la→fr`, Radak *Sefer ha-Shorashim*, *Sefer he-Arukh*, and Steingass 1882 `en→ar`).
 
+### Eynollah in the native library (2027-01-02)
+
+- [x] `native/build.sh` now builds a CrispEmbed that has the [Eynollah engines](LOCAL_OCR.md#2-choosing-a-local-recognizer-model). The source it used before did not, so the app could not run them. On one 1782 page the library reads all 29 lines as the CrispEmbed command does. The Linux x86-64 library has 5.5 MB. Greek Compact x1 is exported as soon as the pinned source contains it. It does not yet.
+
 ### Codex Archives completed pilots & benchmarks (CA-01–03, CA-08)
 
 - [x] **CA-08 pilot.** Reader → Menu → Possible parallels scans installed texts on demand, including other passages in the current work. [Reader](app/lib/pages/reader/echoes.dart) shows progress, stop control and up to 60 ranked suggestions. [Historical dictionary](packages/folio_core/lib/src/historical_dictionary.dart) and its [matcher](packages/folio_core/lib/src/passage_echoes.dart) use structured sense quotations, six folded words with three distinct content words, or five overlapping terms with at least 60% Dice similarity and three in relative order. Wording and paraphrase comparisons require matching language tags for ordinary texts. Cross-language themes use the [terminology registry](packages/folio_core/lib/src/term_concordance.dart). These are hypotheses. No inferred result is written into the citation graph.

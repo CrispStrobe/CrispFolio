@@ -14,6 +14,7 @@ if(NOT MSVC)
     src/kraken_blla.cpp
     src/eynollah_seg.cpp
     src/eynollah_ocr.cpp
+    src/greek_compact.cpp
     src/math_ocr.cpp
     src/qwen35_ocr.cpp
     src/qwen2vl_ocr.cpp
@@ -74,6 +75,12 @@ function(add_folio)
       ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
       ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
       stbi_load_from_memory stbi_image_free
+    )
+  endif()
+  # Lines of polytonic Greek print.
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/greek_compact.h)
+    list(APPEND functions
+      greek_compact_ocr_init greek_compact_ocr_recognize_raw_with_confidence greek_compact_ocr_free
     )
   endif()
   # Medieval TrOCR (HTR-02) and Qwen3.5 OCR (HTR-04) recognizers (FH-3).
