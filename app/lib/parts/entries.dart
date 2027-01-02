@@ -1,13 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart' show Json, readerCommands;
-import 'package:folio_tools/folio_tools.dart' deferred as all_commands;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'cited_place.dart';
+import 'command_catalogue_vm.dart' if (dart.library.js_interop) 'command_catalogue_web.dart';
 import 'offers.dart';
 import 'lexical_article.dart';
 import 'model_offer.dart' show ModelSource;
@@ -20,8 +20,7 @@ Future<Json> runCommand(Shelf shelf, String name, Json arguments) async {
   for (final command in readerCommands) {
     if (command.name == name) return command(shelf, arguments);
   }
-  await all_commands.loadLibrary();
-  return all_commands.commands.firstWhere((c) => c.name == name)(shelf, arguments);
+  return runCatalogueCommand(shelf, name, arguments);
 }
 
 /// A place in the text of an article: the id of the dictionary, the article, and
