@@ -1,9 +1,9 @@
 {
   "dataset": "cstr/crispfolio-sources",
-  "revision": "1fbfe93ddbd72e1a5438dabd10416c9215c8ee32",
-  "readerCommit": "5c6873c7ecb99409ccaf16ea47bcf8058922400d",
-  "authors": 8426,
-  "works": 24459,
+  "revision": "60ed65f8c59d4a8beedbea689f253a641bf12fb7",
+  "readerCommit": "7d68a828ccfe172dd6bc7735290cd024736fef31",
+  "authors": 8476,
+  "works": 24559,
   "variants": 26404,
   "sources": 25710,
   "exactReaderPathMatches": 25248,
