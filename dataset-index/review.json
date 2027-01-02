@@ -1,5 +1,5 @@
 {
-  "revision": "e5f08f1fc053d7c6e6c9bf3b088fdf9e284ac784",
+  "revision": "2284056edc39f9729aaf358c3049138fdca9e711",
   "issues": [
     {
       "reason": "reader-path-outside-index",
