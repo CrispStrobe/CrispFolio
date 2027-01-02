@@ -337,6 +337,35 @@ class MeaningIndex {
     _rowBias = bias;
   }
 
+  /// Unit direction of [passage], optionally blended with up to [contextWindow]
+  /// same-section neighbouring passages (2x weight on the focal passage) so
+  /// short verses carry their narrative pericope across non-parallel corpora.
+  Float32List? _windowDirection(int passage, int contextWindow) {
+    final center = direction(pack.start(passage), pack.end(passage));
+    if (center == null || contextWindow <= 0) return center;
+    final ref = pack.refs[passage];
+    final dot = ref.indexOf('.');
+    final prefix = dot < 0 ? ref : ref.substring(0, dot + 1);
+    final out = Float32List(_size);
+    for (var j = 0; j < _size; j++) {
+      out[j] = 2.0 * center[j];
+    }
+    for (var step = -contextWindow; step <= contextWindow; step++) {
+      if (step == 0) continue;
+      final other = passage + step;
+      if (other < 0 || other >= pack.passageCount) continue;
+      final otherRef = pack.refs[other];
+      if (dot < 0 ? otherRef.contains('.') : !otherRef.startsWith(prefix)) continue;
+      final dir = direction(pack.start(other), pack.end(other));
+      if (dir == null) continue;
+      final w = 1.0 / step.abs();
+      for (var j = 0; j < _size; j++) {
+        out[j] += w * dir[j];
+      }
+    }
+    return toLength1(out);
+  }
+
   /// Compare prepared passages across languages using one multilingual
   /// model. No reference labels or aligned passage numbers enter the score.
   List<MeaningHit> crossLanguageHits(
@@ -344,6 +373,8 @@ class MeaningIndex {
     MeaningIndex target, {
     int limit = 5,
     double minimum = 0.60,
+    bool allowSameLanguage = false,
+    int contextWindow = 0,
   }) {
     if (passage < 0 ||
         passage >= pack.passageCount ||
@@ -353,11 +384,11 @@ class MeaningIndex {
         _size != target._size ||
         !complete ||
         !target.complete ||
-        pack.info.language == target.pack.info.language ||
+        (!allowSameLanguage && pack.info.language == target.pack.info.language) ||
         !meaningModels.any((m) => m.id == model && m.languages.isEmpty)) {
       return const [];
     }
-    final query = direction(pack.start(passage), pack.end(passage));
+    final query = _windowDirection(passage, contextWindow);
     if (query == null || !query.any((x) => x != 0)) return const [];
     return target
         .nearest(query, limit: limit)
@@ -375,18 +406,32 @@ class MeaningIndex {
     List<MeaningHit> related,
     int? counterpart,
   })
-  crossLanguageRankings(int passage, MeaningIndex target, {int limit = 5, double minimum = 0}) {
+  crossLanguageRankings(
+    int passage,
+    MeaningIndex target, {
+    int limit = 5,
+    double minimum = 0,
+    bool allowSameLanguage = false,
+    int contextWindow = 0,
+  }) {
     if (limit <= 0) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
     }
     // Keep reader and benchmark shortlists identical through 300 results.
     final depth = max(300, limit);
-    final candidates = crossLanguageHits(passage, target, limit: depth, minimum: minimum);
+    final candidates = crossLanguageHits(
+      passage,
+      target,
+      limit: depth,
+      minimum: minimum,
+      allowSameLanguage: allowSameLanguage,
+      contextWindow: contextWindow,
+    );
     final semantic = candidates.take(limit).toList();
     if (candidates.isEmpty) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
     }
-    final queryDir = direction(pack.start(passage), pack.end(passage));
+    final queryDir = _windowDirection(passage, contextWindow);
     if (candidates.length < 2 || queryDir == null) {
       return (semantic: semantic, contextual: semantic, related: semantic, counterpart: null);
     }
@@ -503,6 +548,61 @@ class MeaningIndex {
             related: reranked.take(limit).toList(),
             counterpart: null,
           );
+        }
+      }
+      if (allowSameLanguage && pack.info.language == target.pack.info.language) {
+        // On non-parallel same-language cross-work pairs (e.g. English Quran <->
+        // KJV, Greek LXX <-> Greek NT, Arabic Quran <-> Van Dyck), fuse vector
+        // neighbours with IDF-weighted lexical containment without deleting #1.
+        final lexical = target._lexicalIndex();
+        final srcProfile = lexical.profileOfText(pack.passageText(passage));
+        if (!srcProfile.isEmpty) {
+          final lexHits = lexical.topMatches(srcProfile, limit: max(150, limit));
+          final byPassage = {for (final h in candidates) h.passage: h};
+          final extra = lexHits.keys.where((p) => !byPassage.containsKey(p)).toSet();
+          if (extra.isNotEmpty) {
+            for (final h in target.nearest(queryDir, limit: extra.length, where: extra.contains)) {
+              if (!h.score.isFinite || h.score < minimum) continue;
+              byPassage[h.passage] = h;
+            }
+          }
+          final pool = byPassage.values.toList();
+          final bySem = List<MeaningHit>.of(pool)..sort((a, b) => b.score.compareTo(a.score));
+          final semRank = {for (final (i, h) in bySem.indexed) h.passage: i + 1};
+          final lexScores = <int, double>{};
+          for (final h in pool) {
+            final s = lexHits[h.passage] ?? lexical.containment(srcProfile, h.passage);
+            if (s >= 0.16) lexScores[h.passage] = s;
+          }
+          if (lexScores.isNotEmpty) {
+            final byLexList = [
+              for (final h in pool)
+                if (lexScores.containsKey(h.passage)) h,
+            ]..sort((a, b) => lexScores[b.passage]!.compareTo(lexScores[a.passage]!));
+            final lexRank = {for (final (i, h) in byLexList.indexed) h.passage: i + 1};
+            double fuseSame(MeaningHit h) {
+              var s = 1.0 / (25 + semRank[h.passage]!);
+              if (lexRank[h.passage] case final r?) {
+                final lv = lexScores[h.passage] ?? 0.0;
+                final strength = min(1.0, lv / 0.36);
+                final semSupport = (h.score >= 0.14 || lv >= 0.45) ? 1.0 : 0.45;
+                s += (1.2 * strength * semSupport) / (12 + r);
+              }
+              return s;
+            }
+
+            final scores = {for (final h in pool) h.passage: fuseSame(h)};
+            pool.sort((a, b) {
+              final cmp = scores[b.passage]!.compareTo(scores[a.passage]!);
+              return cmp == 0 ? b.score.compareTo(a.score) : cmp;
+            });
+            return (
+              semantic: semantic,
+              contextual: semantic,
+              related: pool.take(limit).toList(),
+              counterpart: null,
+            );
+          }
         }
       }
       return (semantic: semantic, contextual: semantic, related: semantic, counterpart: null);
@@ -1283,6 +1383,33 @@ class _LexicalIndex {
       total += eIdf;
     }
     return _PassageProfile(terms, _seqPerPassage[passage], total);
+  }
+
+  /// Builds a lexical profile for external same-language text weighted by this
+  /// target pack's IDF table (used for non-parallel cross-work retrieval).
+  _PassageProfile profileOfText(String text) {
+    final raw = fold(text, pack.info.language).split(MeaningIndex._echoBreaks);
+    final words = [
+      for (final w in raw)
+        if (w.length >= 3 && !_stops.contains(w)) w,
+    ];
+    if (words.isEmpty) return const _PassageProfile([], [], 0);
+    final seen = <String>{};
+    final terms = <_LexTerm>[];
+    final seq = <String>[];
+    var total = 0.0;
+    for (final w in words) {
+      final st = _stem(w, _lang);
+      final validStem = st != null && st != w ? st : null;
+      seq.add(validStem ?? w);
+      if (!seen.add(w)) continue;
+      final eIdf = _exactIdf[w] ?? 0.0;
+      final sIdf = validStem == null ? 0.0 : (_stemIdf[validStem] ?? 0.0);
+      if (eIdf <= 0.0 && sIdf <= 0.0) continue;
+      terms.add((exact: w, stem: validStem, exactIdf: eIdf, stemIdf: sIdf));
+      total += eIdf > 0 ? eIdf : sIdf;
+    }
+    return _PassageProfile(terms, seq, total);
   }
 
   /// IDF-weighted asymmetric containment blending recall against the anchor

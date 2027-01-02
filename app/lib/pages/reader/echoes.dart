@@ -35,21 +35,17 @@ class _EchoSearchState extends State<_EchoSearch> {
         final pack = info.id == widget.source.info.id
             ? widget.source
             : await widget.shelf.openTransient(info.id);
+        if (!mounted || !running) return;
         for (var p = 0; p < pack.passageCount; p++) {
           if (!mounted || !running) return;
           final hit = query.match(pack, p);
           scanned++;
           if (hit != null) {
             hits.add(hit);
-            hits.sort((a, b) {
-              final kind = a.kind.index.compareTo(b.kind.index);
-              if (kind != 0) return kind;
-              final score = b.strength.compareTo(a.strength);
-              if (score != 0) return score;
-              final edition = a.edition.compareTo(b.edition);
-              return edition == 0 ? a.ref.compareTo(b.ref) : edition;
-            });
-            if (hits.length > 60) hits.removeLast();
+            final trimmed = trimPassageEchoes(hits);
+            hits
+              ..clear()
+              ..addAll(trimmed);
           }
           if (timer.elapsedMilliseconds >= 12) {
             setState(() {});
@@ -201,7 +197,7 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
     for (final info in shelf.packs.toList()) {
       if (!mounted || !running) return;
       if (info.id == source.info.id ||
-          info.language == source.info.language ||
+          (info.language == source.info.language && sameWork(source.info, info)) ||
           Shelf.isMachine(info.id) ||
           const {'forms', 'lexicon'}.contains(info.references)) {
         continue;
@@ -213,13 +209,18 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
           final bytes = await shelf.readDirections(info.id, query.model);
           if (bytes == null) continue;
           final target = await shelf.openTransient(info.id);
+          if (!mounted || !running) return;
           final index = MeaningIndex.read(target, query.model, bytes);
           if (!await _valid(index)) {
             skipped++;
             continue;
           }
           if (!mounted || !running) return;
-          final rankings = query.crossLanguageRankings(widget.passage, index);
+          final rankings = query.crossLanguageRankings(
+            widget.passage,
+            index,
+            allowSameLanguage: info.language == source.info.language,
+          );
           if (rankings.semantic.isEmpty) continue;
           if (rankings.counterpart case final p?) counterparts[info.id] = target.refs[p];
           for (final (matches, list) in [

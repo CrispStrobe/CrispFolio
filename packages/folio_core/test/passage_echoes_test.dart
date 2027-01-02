@@ -150,4 +150,73 @@ void main() {
     expect(q.match(lex, 0)?.evidence, contains('Work 2.4'));
     expect(q.match(lex, 1), isNull);
   });
+
+  test('Arabic, Hebrew, and Spanish function words do not trigger false paraphrases', () {
+    for (final (lang, words) in [
+      ('ar', 'الذي التي الذين كانت كانوا يكون'),
+      ('he', 'אשר הנה אתה אתם היה היו'),
+      ('es', 'para como pero sobre porque cuando'),
+    ]) {
+      final query = PassageEchoQuery(
+        _pack('s', lang, [('1', words)]),
+        0,
+        registry: TerminologyConcordance(concepts: []),
+      );
+      expect(query.match(_pack('t', lang, [('2', words)]), 0), isNull, reason: lang);
+    }
+  });
+
+  test('long paragraph preview centers on late wording match', () {
+    final padding = List.filled(45, 'chronicle narrative commentary background').join(' ');
+    const quote = 'wisdom guides reason toward truth through patient study';
+    final longPack = _pack('patristic', 'en', [('1', '$padding $quote $padding')]);
+    final hit = PassageEchoQuery(
+      _pack('src', 'en', [('1', quote)]),
+      0,
+      registry: TerminologyConcordance(concepts: []),
+    ).match(longPack, 0);
+    expect(hit, isNotNull);
+    expect(hit!.kind, EchoKind.wording);
+    expect(hit.preview, contains('wisdom guides reason'));
+    expect(hit.preview.startsWith('…'), isTrue);
+  });
+
+  test('trimPassageEchoes prevents 60-result cap category starvation', () {
+    final raw = <PassageEcho>[
+      for (var i = 0; i < 45; i++)
+        (
+          kind: EchoKind.wording,
+          edition: 'ed',
+          ref: 'w$i',
+          preview: 'p',
+          evidence: 'e',
+          strength: 100 - i,
+        ),
+      for (var i = 0; i < 30; i++)
+        (
+          kind: EchoKind.paraphrase,
+          edition: 'ed',
+          ref: 'p$i',
+          preview: 'p',
+          evidence: 'e',
+          strength: 80 - i,
+        ),
+      for (var i = 0; i < 30; i++)
+        (
+          kind: EchoKind.theme,
+          edition: 'ed',
+          ref: 't$i',
+          preview: 'p',
+          evidence: 'e',
+          strength: 10 + i,
+        ),
+    ];
+    final trimmed = trimPassageEchoes(raw);
+    expect(trimmed.length, 60);
+    expect(trimmed.where((h) => h.kind == EchoKind.wording).length, greaterThanOrEqualTo(20));
+    expect(trimmed.where((h) => h.kind == EchoKind.paraphrase).length, greaterThanOrEqualTo(20));
+    expect(trimmed.where((h) => h.kind == EchoKind.theme).length, greaterThanOrEqualTo(15));
+    // Strongest theme hit survives despite 75 wording/paraphrase hits ahead of it.
+    expect(trimmed.any((h) => h.ref == 't29'), isTrue);
+  });
 }

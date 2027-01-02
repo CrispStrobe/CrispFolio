@@ -109,7 +109,7 @@ The registry contains 153 shared commands. An asterisk marks a required argument
 | `folio reading` | `set_reading` | `text*`, `ref*`, `witnesses*`, `words`, `after`, `before`, `nth`, `reading`, `lost=no`, `kind`, `note`, `by`, `remove=no` |
 | `folio reception` | `trace_reception` | `query`, `trace=no`, `reviewed=no`, `direction=all`, `relation`, `save_scope`, `terms`, `format=text` |
 | `folio reconcile-corpus` | `reconcile_arabic_corpus` | `manifest_json*`, `for_store=no`, `format=json` |
-| `folio related-passages` | `related_passages` | `text*`, `ref*`, `targets=`, `mode=related`, `model=`, `limit=5`, `minimum=0`, `format=text` |
+| `folio related-passages` | `related_passages` | `text*`, `ref*`, `targets=`, `mode=related`, `model=`, `limit=5`, `minimum=0`, `same_language=auto`, `window=0`, `format=text` |
 | `folio renderings` | `word_renderings` | `text*`, `word*`, `with`, `limit=12`, `places=2000` |
 | `folio research` | `corpus_research` | `recipe*`, `table`, `format=run` |
 | `folio reuse` | `corpus_text_reuse` | `text*`, `against`, `directed=no`, `ranking=no`, `mode=hybrid`, `tesserae_stopword_count=10`, `tesserae_exclude_terms`, `anchor_profile`, `tesserae_max_source_df_ratio`, `feature=auto`, `min_tokens=4`, `unattributed=no`, `common_source`, `min_cosine=0.72`, `cluster=yes`, `min_overlap=0.35`, `cluster_align=no`, `verify_ai=no`, `align=no`, `promote=no`, `heatmap=no`, `use_index=no`, `limit=30` |
