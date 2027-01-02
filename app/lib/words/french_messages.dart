@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Incomplete Quran chapter list': 'La liste des sourates est incomplète.',
+  'Unexpected Quran numbering at sura {0}': 'Numérotation inattendue à la sourate {0}.',
+  'Missing or misplaced ayah {0}.{1}': 'Le verset {0}.{1} est absent ou mal placé.',
   "{0}: Unknown text format \"{1}\". Available: {2}":
       "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
   "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
