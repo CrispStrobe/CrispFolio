@@ -84,3 +84,13 @@ For `aīam`, the existing forms and agreement with `suam cupidam` support `anim
 Use the existing diplomatic and normalized offset mapping for search and editioning. A scholarly bracketed display should be derived from the recorded expansion, including the `<ex>` letters where available.
 
 Before adapting a model, compare the existing CrispFolio reading engine, the reviewed expansion rules, raw Salamanca predictions, and Salamanca predictions with contextual validation. Freeze independent pages from Books I, II, and III. Keep all copies of a typeset page in the same split. Report expansion precision and recall, changes outside marked spans, join precision and recall, strict CER, and the number of cases sent to review. Training examples should identify the verified source form and retain historically attested spelling. Add Dux-specific fine-tuning only where the held-out comparison shows a repeatable gain.
+
+## Held-out 1520 editioning pilot
+
+The [pilot receipts](benchmarks/dux-1520-pilot/README.md) cover 12 typeset
+pages across Books I–III, with the supplied Munich PDF as the image
+reference. The native run used the resident ByT5 JSONL CLI and packed
+CANINE Q8_0. The independent image reads cover the first five body rows
+per page. Use the continuous reading draft and keep machine candidates in
+the separate editing copy until review. The provisional line sample does
+not establish whole-page CER or qualify a fine-tune.

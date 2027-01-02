@@ -1,0 +1,491 @@
+{
+  "schema": "crispfolio.dux-1520-pilot.v1",
+  "sourceWitness": "munich",
+  "witnessLicence": "LicenseRef-NoC-NC-1.0",
+  "selection": "Page groups fixed from the layout and chapter inventory before pilot inference. All mapped copies and the provisional Paris offset candidates are reserved together. The stock recognizer training exposure is unknown.",
+  "reviewSource": {
+    "id": "bsb10140241",
+    "shelfmark": "2 A.hebr. 180",
+    "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241",
+    "pdfSha256": "450c209ed58d8b532952ce0275d26dd306faa0961895d58fbf0e2c003a8015f1",
+    "rendering": "pdftoppm -scale-to 2100 -jpeg -singlefile; one-based PDF page"
+  },
+  "exclusionsByBambergScan": {
+    "train_pages": [
+      19,
+      24,
+      39,
+      48,
+      68,
+      73,
+      86,
+      95,
+      107,
+      130,
+      148,
+      159,
+      172,
+      184,
+      212,
+      223
+    ],
+    "validation_pages": [
+      51,
+      97,
+      145,
+      187
+    ],
+    "test_pages": [
+      26,
+      118,
+      200
+    ],
+    "reading_v2": [
+      42,
+      106,
+      173,
+      69,
+      134,
+      191
+    ],
+    "previous_passages": [
+      6,
+      15,
+      16,
+      21,
+      22,
+      77,
+      177,
+      214,
+      227,
+      229
+    ]
+  },
+  "previousTrainingReceiptSha256": "4596e22fa617b422552c8d04194869f41aa04a733c7872d0d18d490bacea8aa7",
+  "crosswalkSha256": {
+    "mdz": "2f196bbdde5c4451f434ee7e9e4cb0f905317fe68f6803d3f6c0195e0d684186",
+    "paris": "0911085e5747312b878534270fa1829d06612b2223097e90b357226468564255"
+  },
+  "pages": [
+    {
+      "id": "dux-1520-031",
+      "book": "I",
+      "split": "holdout",
+      "stratum": "opening",
+      "witnesses": {
+        "bamberg": {
+          "scan": 31,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/31",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=31",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 33,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/33",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=33",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 35,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/35",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=35",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 39,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f39.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 33,
+        "sha256": "bb0cc10050a6349122a26642438b71483d8391d4fc9da41b5c5fe360ddf79efd"
+      }
+    },
+    {
+      "id": "dux-1520-045",
+      "book": "I",
+      "split": "holdout",
+      "stratum": "abbreviations",
+      "witnesses": {
+        "bamberg": {
+          "scan": 45,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/45",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=45",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 47,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/47",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=47",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 49,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/49",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=49",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 53,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f53.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 47,
+        "sha256": "bfe1e52025590d6e84162d9991b153899d0e72189393de7ea2d973f521a369dd"
+      }
+    },
+    {
+      "id": "dux-1520-057",
+      "book": "I",
+      "split": "holdout",
+      "stratum": "marginalia",
+      "witnesses": {
+        "bamberg": {
+          "scan": 57,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/57",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=57",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 59,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/59",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=59",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 61,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/61",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=61",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 65,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f65.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 59,
+        "sha256": "7f4796b2bb1178cfb6ee8cc16670eb51b2d26cf8cd94628ab5aee1249267946e"
+      }
+    },
+    {
+      "id": "dux-1520-074",
+      "book": "I",
+      "split": "holdout",
+      "stratum": "opening-and-abbreviations",
+      "witnesses": {
+        "bamberg": {
+          "scan": 74,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/74",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=74",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 76,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/76",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=76",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 78,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/78",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=78",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 82,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f82.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 76,
+        "sha256": "8b09393aa3d93b6f06fa24e0ec289026fba2f9d5e973ea3a3db90a73357900f1"
+      }
+    },
+    {
+      "id": "dux-1520-085",
+      "book": "II",
+      "split": "holdout",
+      "stratum": "opening",
+      "witnesses": {
+        "bamberg": {
+          "scan": 85,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/85",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=85",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 87,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/87",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=87",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 89,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/89",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=89",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 93,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f93.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 87,
+        "sha256": "2e6f32b6dd720d363c6a21564a626a0f50ffc1cb030a80df7ace22b7167a4d3b"
+      }
+    },
+    {
+      "id": "dux-1520-100",
+      "book": "II",
+      "split": "holdout",
+      "stratum": "opening",
+      "witnesses": {
+        "bamberg": {
+          "scan": 100,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/100",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=100",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 102,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/102",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=102",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 104,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/104",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=104",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 108,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f108.item",
+          "status": "reserved-unverified-offset"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 102,
+        "sha256": "1ee79eb2b0eaaef56d1d8ac7ecab1abcd0ce33123713aa9bb187060aa87f0628"
+      }
+    },
+    {
+      "id": "dux-1520-115",
+      "book": "II",
+      "split": "holdout",
+      "stratum": "continuous-body",
+      "witnesses": {
+        "bamberg": {
+          "scan": 115,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/115",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=115",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 117,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/117",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=117",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 119,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/119",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=119",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 123,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f123.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 117,
+        "sha256": "c8cd9979e9558d968f960d590d74d91e8e51d7353828ae53c946f84ca4de1150"
+      }
+    },
+    {
+      "id": "dux-1520-133",
+      "book": "II",
+      "split": "holdout",
+      "stratum": "continuous-body",
+      "witnesses": {
+        "bamberg": {
+          "scan": 133,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/133",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=133",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 135,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/135",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=135",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 137,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/137",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=137",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 141,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f141.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 135,
+        "sha256": "430dcfbb0d07ca34e900f36b9e963cf9f1717890dd4755916ae483e71b086757"
+      }
+    },
+    {
+      "id": "dux-1520-153",
+      "book": "III",
+      "split": "holdout",
+      "stratum": "continuous-body",
+      "witnesses": {
+        "bamberg": {
+          "scan": 153,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/153",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=153",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 155,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/155",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=155",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 157,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/157",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=157",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 161,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f161.item",
+          "status": "reserved-unverified-offset"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 155,
+        "sha256": "ff5b33dc9193bd8031422db53071cd513a3de8d91738d0c3763032dadf6b64cf"
+      }
+    },
+    {
+      "id": "dux-1520-158",
+      "book": "III",
+      "split": "holdout",
+      "stratum": "opening",
+      "witnesses": {
+        "bamberg": {
+          "scan": 158,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/158",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=158",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 160,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/160",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=160",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 162,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/162",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=162",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 166,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f166.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 160,
+        "sha256": "64c620879b8dd08fb303e06ce34d5c463dbe38ab73d422c2a084ab6cc3877e66"
+      }
+    },
+    {
+      "id": "dux-1520-197",
+      "book": "III",
+      "split": "holdout",
+      "stratum": "continuous-body",
+      "witnesses": {
+        "bamberg": {
+          "scan": 197,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/197",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=197",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 199,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/199",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=199",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 201,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/201",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=201",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 205,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f205.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 199,
+        "sha256": "5997ec13a07b08e47fad1e4ebdceb92884cf302e3f34504c1596bdb9a370b008"
+      }
+    },
+    {
+      "id": "dux-1520-225",
+      "book": "III",
+      "split": "holdout",
+      "stratum": "late-and-dense",
+      "witnesses": {
+        "bamberg": {
+          "scan": 225,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11396763/canvas/225",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11396763?page=225",
+          "status": "anchor"
+        },
+        "munich": {
+          "scan": 227,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10140241/canvas/227",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=227",
+          "status": "text-crosswalk"
+        },
+        "regensburg": {
+          "scan": 229,
+          "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb11059947/canvas/229",
+          "url": "https://www.digitale-sammlungen.de/en/view/bsb11059947?page=229",
+          "status": "text-crosswalk"
+        },
+        "paris": {
+          "scan": 233,
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k8703449v/f233.item",
+          "status": "text-crosswalk"
+        }
+      },
+      "reviewImage": {
+        "pdfPage": 227,
+        "sha256": "0e536ee90c05b363f2c1290c658a427cfd664c6175415824b31825a96e886d9a"
+      }
+    }
+  ]
+}

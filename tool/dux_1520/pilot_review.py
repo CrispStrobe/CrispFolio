@@ -86,7 +86,8 @@ def _line(node, draft, candidates):
 
 def _candidates(line, next_line):
     changes = [dict(c) for c in line.get('changes', [])]
-    if line.get('joinsNext') and not any(c['kind'] in {'join', 'boundary'} for c in changes):
+    if ('v2Before' not in line and line.get('joinsNext')
+            and not any(c['kind'] in {'join', 'boundary'} for c in changes)):
         changes.append({'kind': 'join', 'before': '', 'after': 'Join to the following source line.',
                         'status': 'proposed'})
     for change in changes:
@@ -124,6 +125,8 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
     _element(availability, 'licence', 'No Copyright – Non-Commercial Use Only', target=LICENSE)
     source_desc = _element(file_desc, 'sourceDesc')
     source = _element(source_desc, 'p', f'Derived from {witness_name} line references of the 1520 print. ')
+    if source_witness == 'munich':
+        _element(source_desc, 'p', 'Bayerische Staatsbibliothek, 2 A.hebr. 180, via the Munich Digitization Center (MDZ).')
     _element(source, 'ref', f'CrispFolio {witness_name} diplomatic text', target=reader)
 
     facsimile = _element(tei, 'facsimile')
@@ -180,6 +183,37 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
     return tei, ledger
 
 
+def build_continuous(pages, *, source_witness):
+    """Use the frozen baseline reflow while linking each fragment to its source."""
+    edition = 'maimonides-dux-1520-pilot-reading'
+    tei, _ = build_review(pages, edition_id=edition, source_witness=source_witness)
+    tei.find('./teiHeader/fileDesc/titleStmt/title').text = 'Dux neutrorum (1520) · continuous pilot reading'
+    body = tei.find('./text/body')
+    markers = [child.find('pb') for child in body if child.find('pb') is not None]
+    for child in list(body):
+        body.remove(child)
+    for page, marker in zip(pages, markers, strict=True):
+        paragraph = None
+        previous = None
+        for index, line in enumerate(page['lines']):
+            mode = line['v2Before']
+            if mode not in ('b', 's', 'i', 'd', 'h'):
+                raise ValueError(f"Unknown v2 boundary at {line['sourceRef']}")
+            ref = line['sourceRef']
+            source = f'{SOURCE_READER}{source_witness}/{quote(ref)}'
+            if paragraph is None or mode == 'b':
+                paragraph = _element(body, 'ab', n=ref, source=source)
+                if index == 0:
+                    marker.tail = None
+                    paragraph.append(marker)
+            elif mode == 's':
+                previous.tail = ' '
+            elif mode in ('d', 'h'):
+                previous.text = previous.text[:-1]
+            previous = _element(paragraph, 'seg', line['reading'].strip(), corresp=source, n=ref)
+    return tei
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('panel', type=Path, help='JSON array of pilot pages or object with a pages array')
@@ -187,6 +221,7 @@ def main(argv=None):
     parser.add_argument('--id', default=REVIEW_ID, help='ID for the derived editable edition')
     parser.add_argument('--source-witness', choices=SOURCE_WITNESSES,
                         help='Source of sourceRef; defaults to sourceWitness in the JSON, then Bamberg')
+    parser.add_argument('--continuous', action='store_true', help='Also export the continuous reading with the pinned v2 boundaries')
     args = parser.parse_args(argv)
     data = json.loads(args.panel.read_text(encoding='utf-8'))
     panel = data if isinstance(data, dict) else {'pages': data}
@@ -194,6 +229,10 @@ def main(argv=None):
                                source_witness=args.source_witness or panel.get('sourceWitness', 'bamberg'))
     args.outdir.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(tei).write(args.outdir / f'{args.id}.xml', encoding='utf-8', xml_declaration=True)
+    if args.continuous:
+        continuous = build_continuous(panel['pages'], source_witness=ledger['sourceWitness'])
+        ET.ElementTree(continuous).write(args.outdir / 'maimonides-dux-1520-pilot-reading.xml',
+                                         encoding='utf-8', xml_declaration=True)
     (args.outdir / 'review.json').write_text(
         json.dumps(ledger, ensure_ascii=False, indent=2) + '\n', encoding='utf-8',
     )

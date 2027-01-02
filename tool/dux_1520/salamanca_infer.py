@@ -197,6 +197,11 @@ def main():
     )
     parser.add_argument("--byt5-binary", type=Path)
     parser.add_argument("--byt5-model", type=Path)
+    parser.add_argument(
+        "--byt5-jsonl",
+        action="store_true",
+        help="Keep one ByT5 context loaded across windows",
+    )
     parser.add_argument("--canine-binary", type=Path)
     parser.add_argument("--canine-model", type=Path)
     parser.add_argument("--canine-batch-size", choices=range(1, 5), type=int)
@@ -210,6 +215,7 @@ def main():
         (
             args.byt5_binary,
             args.byt5_model,
+            args.byt5_jsonl,
             args.canine_binary,
             args.canine_model,
             args.canine_batch_size,

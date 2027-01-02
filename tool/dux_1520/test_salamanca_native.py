@@ -6,7 +6,13 @@ import unittest
 from unittest.mock import patch
 
 from salamanca_infer import validate_panel
-from salamanca_native import engine, expansion_payloads, infer_native, parse_boundaries
+from salamanca_native import (
+    engine,
+    expansion_payloads,
+    infer_native,
+    parse_boundaries,
+    stream_expansions,
+)
 
 
 class NativeSalamancaTest(unittest.TestCase):
@@ -18,6 +24,7 @@ class NativeSalamancaTest(unittest.TestCase):
         args = argparse.Namespace(
             byt5_binary="byt5",
             byt5_model="by.gguf",
+            byt5_jsonl=False,
             canine_binary="canine",
             canine_model="ca.gguf",
             canine_batch_size=2,
@@ -73,6 +80,20 @@ class NativeSalamancaTest(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "overlong"):
             list(expansion_payloads([{"id": "overlong", "text": invalid}]))
+
+    def test_stream_preserves_unicode_and_checks_order_and_completion(self):
+        request = [("window", "aīam\nx".encode()), ("next", b"u")]
+        good = '{"id":"window","text":"animam\\nx"}\n{"id":"next","text":"u"}\n'
+        with patch("salamanca_native.invoke", return_value=good) as invoke:
+            predictions = stream_expansions(["byt5", "weights"], request)
+        self.assertEqual(predictions[0], {"id": "window", "prediction": "animam\nx"})
+        self.assertEqual(invoke.call_args.args[0], ["byt5", "weights", "--jsonl"])
+        for invalid in (good.rstrip("\n"), good.replace('"window"', '"late"'), "\n"):
+            with (
+                patch("salamanca_native.invoke", return_value=invalid),
+                self.assertRaises(ValueError),
+            ):
+                stream_expansions(["byt5", "weights"], request)
 
     def test_model_digest_must_match_the_release(self):
         with tempfile.TemporaryDirectory() as directory:

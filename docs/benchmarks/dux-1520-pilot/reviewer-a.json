@@ -1,0 +1,594 @@
+{
+  "status": "Provisional image-only agent reference. First five body rows, not a whole-page scholarly transcription.",
+  "lines": [
+    {
+      "text": "tum ex eius accidentibus, tum ex eius operibus, et ex comparatione nimis remota inter ipsum",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00033-002-body",
+      "sourceRef": "33.1",
+      "visualLine": 1
+    },
+    {
+      "text": "& id quod est extra. Huius rei exemplum est & similitudo. Si velles insinuare regi alicuius terræ alicui",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00033-003-body",
+      "sourceRef": "33.2",
+      "visualLine": 2
+    },
+    {
+      "text": "homini, cui ignotus est: multis viis posses hoc facere: vel dicendo qꝙ rex est longus, albus, & ca-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00033-004-body",
+      "sourceRef": "33.3",
+      "visualLine": 3
+    },
+    {
+      "text": "nus. Et iste modus est insinuatio ex accidentibus. Poteris etiam dicere qꝙ rex est ille homo quem",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00033-005-body",
+      "sourceRef": "33.4",
+      "visualLine": 4
+    },
+    {
+      "text": "circumstat hominum multitudo, equitum, & peditum, cum ensibus evaginatis, & vexilla ex pa-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00033-006-body",
+      "sourceRef": "33.5",
+      "visualLine": 5
+    },
+    {
+      "text": "qꝙ attribuit sit perfectio in ipso: quia invenitur perfectio in nobis. Omnis enim species perfectio-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00047-003-body",
+      "sourceRef": "47.1",
+      "visualLine": 2
+    },
+    {
+      "text": "nis est acquisitio: nec eis inquisitio invenitur in quolibet inquisitore. Scias autem qꝙ cum attribue-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00047-004-body",
+      "sourceRef": "47.2",
+      "visualLine": 3
+    },
+    {
+      "text": "ris aliquid creatori elongaberis ab eo dupliciter. Vno modo: quia quicquid ei attribueris, nobis quid attribu-",
+      "unclear": false,
+      "expansions": [],
+      "id": "bsb10140241-00047-006-body",
+      "sourceRef": "47.3",
+      "visualLine": 4
+    },
+    {
+      "text": "est perfectio. Alio modo: quia nihil aliud est in eo, sed sua substantia est sua perfectio: sicut ostens-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00047-007-body",
+      "sourceRef": "47.4",
+      "visualLine": 5
+    },
+    {
+      "text": "adiutorio tuo, ratio sua est: quia ipse movet cælum altum circumdans: & revoluit ipsum po-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00059-002-body",
+      "sourceRef": "59.1",
+      "visualLine": 1
+    },
+    {
+      "text": "tentia sua & voluntate. Sic etiam qꝙ dictum est in fine versus eiusdem, Et cum altitudine sua ca-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00059-003-body",
+      "sourceRef": "59.2",
+      "visualLine": 2
+    },
+    {
+      "text": "los eius, expositio est, qꝙ altitudine sua revoluit cælos. Et dixit Araboth in verbo ascensionis cæ-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00059-004-body",
+      "sourceRef": "59.3",
+      "visualLine": 3
+    },
+    {
+      "text": "los & nomine altitudinis: quoniam in motu, cæli alti, in motu diurno moventur omnes cæli si-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00059-005-body",
+      "sourceRef": "59.4",
+      "visualLine": 4
+    },
+    {
+      "text": "cut movetur pars in toto: & hoc est imperium forte qꝙ movet omnia. Et ideo vocaverunt nomen",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00059-006-body",
+      "sourceRef": "59.5",
+      "visualLine": 5
+    },
+    {
+      "text": "sicut invenies manifeste cum inspexeris & intellexer is in libro eius de entibus transmutabili-",
+      "unclear": true,
+      "reason": "Word is clearly split at the line end; transcribed as visible, spacing in intellexer[is] uncertain.",
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00076-002-body",
+      "sourceRef": "76.1",
+      "visualLine": 1
+    },
+    {
+      "text": "bus. Iste sunt credulitates de viis loquentium in assertione novitatis mundi. Cum vero per",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00076-003-body",
+      "sourceRef": "76.2",
+      "visualLine": 2
+    },
+    {
+      "text": "probationes istas affirmatum est eis qꝙ mundus est novus, sequitur necessario qꝙ habet artifi-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00076-004-body",
+      "sourceRef": "76.3",
+      "visualLine": 3
+    },
+    {
+      "text": "cem qui renovavit ipsum cum intentione & voluntate et electione, postea explanaverunt per",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00076-005-body",
+      "sourceRef": "76.4",
+      "visualLine": 4
+    },
+    {
+      "text": "vias, quas ostendam tibi in capitulo sequenti.",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00076-006-body",
+      "sourceRef": "76.5",
+      "visualLine": 5
+    },
+    {
+      "text": "dixit Aristoteles qꝙ cæli est apprehensus & imaginans: secundum intellectum convenit cum dictis prophetarum,",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00087-002-body",
+      "sourceRef": "87.1",
+      "visualLine": 1
+    },
+    {
+      "text": "& receptores nostræ legis vel sapientes. Scias autem qꝙ eos qui conveniunt in hoc qꝙ regimen inferio-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00087-003-body",
+      "sourceRef": "87.2",
+      "visualLine": 2
+    },
+    {
+      "text": "ris mundi proficit cum virtutibus quæ diffunduntur super ipsum ex parte cælorum sicut prædiximus: & qꝙ",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00087-004-body",
+      "sourceRef": "87.3",
+      "visualLine": 3
+    },
+    {
+      "text": "cæli apprehendunt omnia quæ regunt & sciunt ea, hoc autem invenitur in lege sicut dicit scriptura,",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00087-005-body",
+      "sourceRef": "87.4",
+      "visualLine": 4
+    },
+    {
+      "text": "Divisit eos dns Deus tuus omnibus populis qꝙ est dicere: Posuit eos mediatores ad regendum",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00087-006-body",
+      "sourceRef": "87.5",
+      "visualLine": 5
+    },
+    {
+      "text": "vt addificet. Apparet ergo qꝙ renovationes immutant voluntates, & impedimenta resistunt",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00102-001-body",
+      "sourceRef": "102.1",
+      "visualLine": 1
+    },
+    {
+      "text": "voluntati, vt agens non operetur qꝙ vult. Hoc autem totum erit cum fuerint actiones",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00102-002-body",
+      "sourceRef": "102.2",
+      "visualLine": 2
+    },
+    {
+      "text": "propter aliquem finem ullo modo, nisi qꝙ sequitur voluntatem, ipsa voluntas non eget expe-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00102-003-body",
+      "sourceRef": "102.3",
+      "visualLine": 3
+    },
+    {
+      "text": "ctatore. Iste autem volens scilicet non habeat prohibentia, non sequitur vt semper operetur",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00102-004-body",
+      "sourceRef": "102.4",
+      "visualLine": 4
+    },
+    {
+      "text": "cum non fuerit finis extra ipsum propter quem operetur: quoniam operatio in talibus sequitur",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00102-005-body",
+      "sourceRef": "102.5",
+      "visualLine": 5
+    },
+    {
+      "text": "pidus: et putat homo qꝙ lux augmentata est plus qꝙ erat: sicut dictum est. Erit populus in Si-",
+      "unclear": true,
+      "reason": "Opening is a continuation fragment from the preceding page; first word uncertain.",
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00117-002-body",
+      "sourceRef": "117.1",
+      "visualLine": 1
+    },
+    {
+      "text": "on: et in Hierusalem plorans non plorabit. Et est finis huius rationis, Erit lux lunæ sicut lux",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00117-003-body",
+      "sourceRef": "117.2",
+      "visualLine": 2
+    },
+    {
+      "text": "Solis: & lux Solis erit septempliciter sicut lux septem dierum quando sanaverit Dominus",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00117-004-body",
+      "sourceRef": "117.3",
+      "visualLine": 3
+    },
+    {
+      "text": "contritionem populi sui: & curabit vulnus percussionis eius, qꝙ est dicere, quia levabit",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00117-005-body",
+      "sourceRef": "117.4",
+      "visualLine": 4
+    },
+    {
+      "text": "ruinam eorum de manu Sennacherib. Quod autem dixit, sicut lux septem dierum: dixerunt ex",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00117-006-body",
+      "sourceRef": "117.5",
+      "visualLine": 5
+    },
+    {
+      "text": "Dominus ad Iose: & dixit Dominus ad Gedeonem: plures autem eorum ita loquebantur. Di-",
+      "unclear": true,
+      "reason": "Name reads Iose/Josue uncertain in this crop.",
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00135-002-body",
+      "sourceRef": "135.1",
+      "visualLine": 1
+    },
+    {
+      "text": "xit dominus ad me, Factum est verbum domini ad me, Spiritus dni fuit super me, & multa talia.",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00135-003-body",
+      "sourceRef": "135.2",
+      "visualLine": 2
+    },
+    {
+      "text": "Omnia vero quæ veniunt secundum aliquam prædictarum quatuor viarum sunt prophetiæ: & qꝙ talia di-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00135-004-body",
+      "sourceRef": "135.3",
+      "visualLine": 3
+    },
+    {
+      "text": "cunt prophete nuncupant. Quod autem dicit, Dominus venit ad illum in somnio noctis, non est pro-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00135-005-body",
+      "sourceRef": "135.4",
+      "visualLine": 4
+    },
+    {
+      "text": "phetia ullo modo: nec ille homo propheta est: sed venit ad ipsum aliqua cautela a Deo: & fecit",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00135-006-body",
+      "sourceRef": "135.5",
+      "visualLine": 5
+    },
+    {
+      "text": "nunt herbas boni odoris. Istud autem est de beneficiis Creatoris: & bonitas eius etiam in eo qꝙ",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00155-002-body",
+      "sourceRef": "155.1",
+      "visualLine": 1
+    },
+    {
+      "text": "convenit animali debili. Iustitia vero Dei & æquitas eius inter ipsa est manifesta valde: quia",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00155-003-body",
+      "sourceRef": "155.2",
+      "visualLine": 2
+    },
+    {
+      "text": "in generatione & corruptione non præeminent quædam aliis: ita vt singulare aliquid non",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00155-004-body",
+      "sourceRef": "155.3",
+      "visualLine": 3
+    },
+    {
+      "text": "separatur ab aliis in aliqua potentia sibi appropriata, vel in membro superaddito super aliud",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00155-005-body",
+      "sourceRef": "155.4",
+      "visualLine": 4
+    },
+    {
+      "text": "singulare suæ speciei. Sed omnes potentiæ naturales animales & vitales: & membra qꝙ inveniunt in vno",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00155-006-body",
+      "sourceRef": "155.5",
+      "visualLine": 5
+    },
+    {
+      "text": "philosophos est de genere impossibilium. Similiter dicunt philosophi qꝙ inveniri quadratum",
+      "unclear": true,
+      "reason": "The page begins mid-sentence; opening word is a continuation.",
+      "joinNext": false,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00160-002-body",
+      "sourceRef": "160.1",
+      "visualLine": 1
+    },
+    {
+      "text": "cuius diameter sit æqualis lateri: vel angulum solidum quem constituunt quatuor anguli sim-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00160-003-body",
+      "sourceRef": "160.2",
+      "visualLine": 2
+    },
+    {
+      "text": "plices stantes: & ista similia sunt de genere impossibilium. Quidam vero de illis qui ignorant",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00160-004-body",
+      "sourceRef": "160.3",
+      "visualLine": 3
+    },
+    {
+      "text": "viam disciplinabilium, nec intelligunt de istis nisi verba simplicia, nec intelligunt rationem cum",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00160-005-body",
+      "sourceRef": "160.4",
+      "visualLine": 4
+    },
+    {
+      "text": "dicunt qꝙ sunt possibilia. Vellem autem scire vtrum sit porta illa aperta licita: & quilibet po-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00160-006-body",
+      "sourceRef": "160.5",
+      "visualLine": 5
+    },
+    {
+      "text": "damnum in pecunia æqualiter. Scriptura vero dicit, Qui convictus fuerit in iudicio, duo reddet",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00199-002-body",
+      "sourceRef": "199.1",
+      "visualLine": 1
+    },
+    {
+      "text": "proximo suo, illud qꝙ accepit, & aliud tantum addet fur, quia furatus est. Scito etiam qꝙ omne da-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [
+        {
+          "before": "qꝙ",
+          "after": "quod"
+        }
+      ],
+      "id": "bsb10140241-00199-003-body",
+      "sourceRef": "199.2",
+      "visualLine": 2
+    },
+    {
+      "text": "mnum quod magis consuetum est, pœna ipsius & multa debet esse maior vt homines prohi-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00199-004-body",
+      "sourceRef": "199.3",
+      "visualLine": 3
+    },
+    {
+      "text": "beantur ab illo. Quod autem raro solet contingere, pœna ipsius erit levior. Et ideo multa ill-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00199-005-body",
+      "sourceRef": "199.4",
+      "visualLine": 4
+    },
+    {
+      "text": "ius qui furatur oues, est duplo maior qꝙ alterius rei mobilis, scilicet restituet quadruplum. Et",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00199-006-body",
+      "sourceRef": "199.5",
+      "visualLine": 5
+    },
+    {
+      "text": "in libris de pulchritudine gradus sapientiæ, & gloriæ ipsius, & de paucitate illorum qui ac-",
+      "unclear": false,
+      "joinNext": true,
+      "expansions": [],
+      "id": "bsb10140241-00227-003-body",
+      "sourceRef": "227.1",
+      "visualLine": 2
+    },
+    {
+      "text": "quirunt eam: sicut scriptura dixit: Non multi sapientes: & iterum: Sapientia vnde invenietur",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00227-004-body",
+      "sourceRef": "227.2",
+      "visualLine": 3
+    },
+    {
+      "text": "& multa similia: totum hoc inquam dicitur de sapientia quæ docet nos probare legis opiniones",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00227-005-body",
+      "sourceRef": "227.3",
+      "visualLine": 4
+    },
+    {
+      "text": "In verbis autem sapientum ratio illa frequenter invenitur: quia ipsi ponunt sapientiam legis",
+      "unclear": false,
+      "joinNext": false,
+      "expansions": [],
+      "id": "bsb10140241-00227-006-body",
+      "sourceRef": "227.4",
+      "visualLine": 5
+    }
+  ],
+  "omissions": [
+    {
+      "group": "dux-1520-045",
+      "beforeSourceRef": "47.1",
+      "text": "sunt ab eo removenda: non qꝙ attribuetur ei aliquid non additum super substantiam eius: vel qꝙ id",
+      "unclear": false,
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=47",
+      "reason": "Image shows a body line that the published layout classified outside MainZone."
+    },
+    {
+      "group": "dux-1520-225",
+      "beforeSourceRef": "227.1",
+      "text": "est qꝙ probat ea quæ recipimus ex lege, ex ipsis potentiis animalibus. Quicquid autem invenietis",
+      "unclear": false,
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=227",
+      "reason": "Image shows a body line that the published layout classified outside MainZone."
+    }
+  ],
+  "independentReviewSha256": "e3506bb247a927e6e8e5713e07f07c2e5101eae2dbda8a18fd96581e925a1ca4"
+}

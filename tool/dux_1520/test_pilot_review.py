@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from pilot_review import SOURCE_READER, TEI_NS, build_review, main
+from pilot_review import SOURCE_READER, TEI_NS, build_continuous, build_review, main
 
 
 def _line(ref, reading, **fields):
@@ -60,6 +60,19 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(tei.find('.//ab').get('source'), f'{SOURCE_READER}munich/23.45')
         self.assertEqual(ledger['pages'][0]['id'], 'pilot-21')
         self.assertEqual(ledger['sourceWitness'], 'munich')
+
+    def test_continuous_joins_keep_both_original_links(self):
+        pages = panel()
+        for code, line in zip('bdb', pages[0]['lines'], strict=True):
+            line['v2Before'] = code
+        doc = build_continuous(pages, source_witness='bamberg')
+        first, second = doc.findall('text/body/ab')
+        self.assertEqual(''.join(first.itertext()), 'Vidit aīam suam cupidam de aīam aīam')
+        self.assertEqual(second.get('n'), '21.47')
+        segments = first.findall('seg')
+        self.assertEqual([seg.get('corresp') for seg in segments],
+                         [f'{SOURCE_READER}bamberg/21.45', f'{SOURCE_READER}bamberg/21.46'])
+        self.assertIsNone(doc.find('.//app'))
 
     def test_refuses_duplicate_source_references(self):
         source = panel()

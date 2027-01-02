@@ -1,0 +1,29 @@
+{
+  "backend": "crispembed",
+  "device": "cpu",
+  "threshold": 0.0016470615519210696,
+  "pins": {
+    "expander": {
+      "repo": "cstr/byt5-salamanca-abbr-GGUF",
+      "revision": "bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573",
+      "precision": "Q8_0",
+      "sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3",
+      "executable_sha256": "af405ce06fd55f5af4e0a7290f8c3a73c26c07097b73b8541184564491f20ab7"
+    },
+    "boundary": {
+      "repo": "cstr/canine-salamanca-boundary-GGUF",
+      "revision": "a621f799ee21871350a775666eac6e54e84235ae",
+      "precision": "Q8_0",
+      "sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540",
+      "executable_sha256": "6f8523287eee79ab955d023183c4f9a44040ceb12d688549a21b96aad01a1574"
+    }
+  },
+  "canine": {
+    "batch_size": 2,
+    "padding": "compact"
+  },
+  "byt5": {
+    "mode": "persistent-jsonl"
+  },
+  "panel_sha256": "8ba8b0cf94b73d4e835d5f79743e59ab0797990ce0ac34db2768be5b395ce6d3"
+}
