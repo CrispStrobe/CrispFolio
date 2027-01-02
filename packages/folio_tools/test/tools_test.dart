@@ -1513,6 +1513,12 @@ void main() {
       },
       'notebook': {'action': 'init', 'text': 'gnt', 'title': 'Smoke Notebook'},
       'intertext-network': {'text': 'gnt,gnt-de', 'mode': 'verbatim'},
+      'edition-concordance': {
+        'concordance': 'eckhart',
+        'ref': '52',
+        'from': 'dw',
+        'to': 'pfeiffer',
+      },
       'hypotheses': {'text': 'gnt', 'reference': 'gnt-de', 'budget': 5},
       'topic-model': {'text': 'gnt,gnt-de', 'topics': 2, 'iterations': 15},
       'authorship': {'mode': 'zeta', 'target': 'gnt', 'candidates': 'gnt-de', 'slice_tokens': 10},
