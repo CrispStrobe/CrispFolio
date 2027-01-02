@@ -2,6 +2,13 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-02 · Direct desktop packages
+
+- Added a manual universal macOS build that uses a single host. It checks the app signature and both speech helpers on disk, then uploads a workflow artifact.
+- Added archive checks for speech executables, runtime libraries and credits on Linux and macOS. The App Store archive must exclude the direct speech components.
+- Verified the [universal macOS artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53268165167) against the published SHA-256 digest. The extracted app passed strict signature verification. The reader, speech helpers and C2PA library include arm64 and x86_64. Both helpers inherit the app sandbox. Voice weights remain optional.
+- Verified the Linux archive contents and confirmed that the installed Greek voice remains discoverable under `mms-grc` after restart.
+
 ## 2027-01-02 · Ancient Greek read aloud
 
 - Added local conversion, verified downloads, import and removal for the optional Ancient Greek voice. The reader keeps verse breaks and supports longer Greek phrases.
