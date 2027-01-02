@@ -33,6 +33,17 @@ dart run tool/benchmark_ugarit_models.dart /path/to/Alignment-Gold-Standards dr-
 
 The [benchmark](../tool/benchmark_ugarit_models.dart) checks the GGUF against the [registered digest](../tool/alignment_model_eval.dart) and uses the [pinned Ugarit revision](https://github.com/UgaritAlignment/Alignment-Gold-Standards/tree/71ecd92479ae7025a6d3a3b340edf14ffe148281). Four synthetic pairs check agreement with the upstream extraction algorithm. Independently annotated pairs are needed to judge alignment quality. No new reader downloads are enabled by this test.
 
+### Remote compute benchmarks (2 January 2027)
+
+Evaluated via [`tool/colab_eval_ancient_greek.py`](../tool/colab_eval_ancient_greek.py) on Colab Tesla T4 GPU ([receipt](../tool/ancient_greek_eval_receipt.json)); no new reader weights were published, MMS pronunciation profiles remain held for informed human listening checks, and the 12B model (`pyaegean-grc-gemma4-12b-gguf`) remains deferred.
+
+- **Word alignment on full pinned Ugarit (`71ecd92479ae`, CC BY-SA 4.0, duplicate-grouped 30/70 dev/test split, thresholds tuned on dev only):**
+  - Pre-quantization intermediate check on `open-greek/dragoman@d99cc149eb0c` (CC BY 4.0, layer 8, 20 probe sentences): FP32 vs `Q8_0` mean token cosine **`0.999919`** (`max_abs_diff_mean = 0.050972`, `max_abs_diff_max = 0.069908`).
+  - Held-out test scores (unnormalized layer-8 dot-product softmax intersection): `Dragoman (FP32 / Q8_0)` achieved **`grc-la` 0.1769 / 0.1771 AER** (F1 `0.8232 / 0.8230`, 70 test rows), **`grc-pt` 0.3372 / 0.3383 AER** (F1 `0.6591 / 0.6580`, 128 test rows), and **`grc-en` 0.3669 / 0.3673 AER** (F1 `0.6301 / 0.6298`, 191 test rows) — preserving FP32 accuracy within `≤ 0.0011` AER across all three pairs, vs raw final-layer `intfloat/multilingual-e5-small` (`0.8253–0.8980` AER).
+- **Printed polytonic Greek OCR on real Patrologia Graeca scans (PG Vol. 142 p. 300, 59 real line crops from [`tool/greek/check.json`](../tool/greek/check.json), compared against the automated CLLG-3 reference):**
+  - `cruziii/ppocr-historical-ocr-onnx@96698c7c463b` (Apache-2.0): pre-quantization FP32 vs FP16 `max_abs_logit_diff = 0.01139` (`57/59` exact line agreement); vs CLLG-3 **`1.25%` NFC / `0.73%` base-letter diff** at **`15.76` lines/s CPU** (`FP32`, 11.87 MB) and **`1.32%` NFC / `0.77%` base diff** at **`9.36` lines/s CPU** (`FP16`, 5.99 MB).
+  - `loay/pg-ocr-greek-v1@607f4869ad21` (Apache-2.0): `57/59` exact line agreement between `FP16` and `INT8`; vs CLLG-3 **`1.47%` NFC / `0.84%` base-letter diff** for both `FP16` (`3.24` lines/s CPU) and `INT8` (`3.44` lines/s CPU). Both models corrected CLLG-3's stray leading `υ` in line 3 (`των` vs `υτων`); human-proofread page ground truth across multiple volumes remains needed before enabling reader downloads.
+
 ## First trials
 
 | Use | Candidate | Licence reported by publisher | What to test |

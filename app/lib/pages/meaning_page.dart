@@ -235,7 +235,7 @@ class _MeaningPageState extends State<MeaningPage> {
                 info,
                 live == null ? _shelf.prepared[key] : (done: live.$1, of: live.$2),
                 working: _shelf.preparing == key,
-                finished: finishedMeaning(info.id, _model) != null,
+                finishedMegabytes: finishedMeaningMegabytes(info.id, _model),
                 onPrepare:
                     (ready || finishedMeaning(info.id, _model) != null) && _shelf.preparing == null
                     ? () => _try(() async {
@@ -291,7 +291,7 @@ class _TextTile extends StatelessWidget {
     this.info,
     this.state, {
     required this.working,
-    required this.finished,
+    required this.finishedMegabytes,
     required this.onPrepare,
   });
 
@@ -299,8 +299,8 @@ class _TextTile extends StatelessWidget {
   final Prepared? state;
   final bool working;
 
-  /// Whether what it needs can be downloaded instead of computed here.
-  final bool finished;
+  /// Size in MB when what it needs can be downloaded instead of computed here.
+  final int? finishedMegabytes;
   final VoidCallback? onPrepare;
 
   @override
@@ -319,8 +319,8 @@ class _TextTile extends StatelessWidget {
                 : state == null || state.done == 0
                 ? working
                       ? tr('Starting')
-                      : finished
-                      ? tr('Can be downloaded, {0} MB', [finishedMeanings[info.id]])
+                      : finishedMegabytes != null
+                      ? tr('Can be downloaded, {0} MB', [finishedMegabytes])
                       : tr('Not prepared yet')
                 : tr('{0} of {1} parts ready', [state.done, state.of]),
           ),

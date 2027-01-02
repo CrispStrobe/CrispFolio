@@ -56,4 +56,21 @@ void main() {
     expect(find.text('Open an Arabic Quran edition to compare wording.'), findsOneWidget);
     expect(shelf.downloads, isEmpty);
   });
+
+  testWidgets('Quran study connects directly to cross-language related passages and reception', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([quran(analyzed: true)]);
+    await show(tester, shelf, desktop, route: '/read/quran/1.1');
+    await chooseInMenu(tester, 'Roots, themes and parallel ayahs');
+    expect(find.byTooltip('Across languages'), findsOneWidget);
+    expect(find.byTooltip('Reception workbench'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Across languages'));
+    expect(find.textContaining('Across languages · 1.1'), findsOneWidget);
+    final relatedChip = tester.widget<ChoiceChip>(
+      find.ancestor(of: find.text('Related passages'), matching: find.byType(ChoiceChip)),
+    );
+    expect(relatedChip.selected, isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }

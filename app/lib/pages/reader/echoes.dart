@@ -119,10 +119,16 @@ class _EchoSearchState extends State<_EchoSearch> {
 /// A separate ranked list so approximate neighbours cannot displace
 /// wording matches. Only reads vectors already stored on this device.
 class _AcrossLanguages extends StatefulWidget {
-  const _AcrossLanguages(this.shelf, this.source, this.passage);
+  const _AcrossLanguages(
+    this.shelf,
+    this.source,
+    this.passage, {
+    this.initialRanking = _Ranking.context,
+  });
   final Shelf shelf;
   final Pack source;
   final int passage;
+  final _Ranking initialRanking;
   @override
   State<_AcrossLanguages> createState() => _AcrossLanguagesState();
 }
@@ -143,7 +149,7 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
   final bySimilarity = <_LanguageMatch>[];
   final related = <_LanguageMatch>[];
   final counterparts = <String, String>{};
-  var ranking = _Ranking.context;
+  late var ranking = widget.initialRanking;
   List<_LanguageMatch> get hits => switch (ranking) {
     _Ranking.context => byContext,
     _Ranking.similarity => bySimilarity,
