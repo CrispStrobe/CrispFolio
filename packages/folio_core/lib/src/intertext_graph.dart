@@ -33,12 +33,26 @@ enum IntertextTradition {
   christianArabic('christian-arabic', 'Christian-Arabic & Biblia Arabica'),
   epigraphic('epigraphic', 'Pre-Islamic Epigraphy & Poetry'),
   quran('quran', 'Quran'),
-  classicalTafsir('classical-tafsir', 'Classical Tafsīr & Qiṣaṣ al-Anbiyāʾ');
+  classicalTafsir('classical-tafsir', 'Classical Tafsīr & Qiṣaṣ al-Anbiyāʾ'),
+  classicalGreek('classical-greek', 'Classical Greek Philosophy & Literature'),
+  neoplatonic('neoplatonic', 'Neoplatonic & Late-Antique Philosophy'),
+  latinClassical('latin-classical', 'Classical Latin Literature'),
+  scholastic('scholastic', 'Medieval Latin Scholasticism'),
+  islamicPhilosophy('islamic-philosophy', 'Classical Islamic Philosophy (Falsafa / Kalām)'),
+  jewishPhilosophy('jewish-philosophy', 'Medieval Jewish Philosophy'),
+  germanMysticism('german-mysticism', 'Late-Medieval German & Speculative Mysticism'),
+  renaissance('renaissance', 'Renaissance & Early-Modern Philosophy'),
+  indian('indian', 'Classical Indian & Sanskrit Philosophy'),
+  general('general', 'General / Cross-Corpus');
 
   const IntertextTradition(this.id, this.label);
 
   final String id;
   final String label;
+
+  /// Whether this tradition belongs to the Quranic / Late-Antique Arabian milieu
+  /// where specific 7th-century Arabian / *Isrāʾīliyyāt* guardrail notes apply.
+  bool get isQuranicMilieu => this == quran || this == classicalTafsir || this == epigraphic;
 
   static IntertextTradition parse(String raw) {
     final s = raw.trim().toLowerCase();
@@ -59,13 +73,42 @@ enum IntertextTradition {
       return rabbinic;
     }
     if (s.contains('syriac') || s.contains('syr')) return syriac;
-    if (s.contains('greek') || s.contains('patrist')) return patristicGreek;
+    if (s.contains('neoplaton') || s.contains('proclus') || s.contains('plotinus')) {
+      return neoplatonic;
+    }
+    if (s.contains('scholast') || s.contains('aquinas') || s.contains('medieval latin')) {
+      return scholastic;
+    }
+    if (s.contains('falsafa') ||
+        s.contains('kalam') ||
+        s.contains('avicenna') ||
+        s.contains('averroes') ||
+        s.contains('farabi')) {
+      return islamicPhilosophy;
+    }
+    if (s.contains('jewish philos') || s.contains('maimonides') || s.contains('judaeo-arabic')) {
+      return jewishPhilosophy;
+    }
+    if (s.contains('mystic') || s.contains('eckhart') || s.contains('cusa') || s.contains('gmh')) {
+      return germanMysticism;
+    }
+    if (s.contains('renaissance') || s.contains('early modern') || s.contains('early-modern')) {
+      return renaissance;
+    }
+    if (s.contains('sanskrit') || s.contains('indian') || s.contains('vedanta')) return indian;
+    if (s.contains('patrist')) return patristicGreek;
+    if (s.contains('classical greek') || s.contains('plato') || s.contains('aristotle')) {
+      return classicalGreek;
+    }
+    if (s.contains('greek')) return patristicGreek;
+    if (s.contains('latin')) return latinClassical;
     if (s.contains('ethiop') || s.contains('geez')) return ethiopian;
     if (s.contains('tafsir') || s.contains('islamic') || s.contains('openiti')) {
       return classicalTafsir;
     }
     if (s.contains('quran')) return quran;
-    return epigraphic;
+    if (s.contains('epigraph') || s.contains('pre-islamic')) return epigraphic;
+    return general;
   }
 }
 
@@ -340,9 +383,12 @@ class IntertextGraph {
     ];
   }
 
-  /// Extracts the local ego-subgraph (up to [hops] steps) around [quranRef].
-  IntertextGraph subgraphForQuran(String quranRef, {int hops = 2}) {
-    final frontier = {for (final n in nodesForQuran(quranRef)) n.id};
+  /// Extracts the local ego-subgraph (up to [hops] steps) around [seedNodeIds].
+  IntertextGraph subgraphForNodes(Iterable<String> seedNodeIds, {int hops = 2}) {
+    final frontier = {
+      for (final id in seedNodeIds)
+        if (nodes.containsKey(id)) id,
+    };
     final visited = <String>{...frontier};
     var current = frontier;
     for (var step = 0; step < hops; step++) {
@@ -369,6 +415,14 @@ class IntertextGraph {
       ],
     );
   }
+
+  /// Extracts the local ego-subgraph (up to [hops] steps) around [nodeId].
+  IntertextGraph subgraphForNode(String nodeId, {int hops = 2}) =>
+      subgraphForNodes([nodeId], hops: hops);
+
+  /// Extracts the local ego-subgraph (up to [hops] steps) around [quranRef].
+  IntertextGraph subgraphForQuran(String quranRef, {int hops = 2}) =>
+      subgraphForNodes([for (final n in nodesForQuran(quranRef)) n.id], hops: hops);
 
   /// Traces directed multi-hop reception chains starting from [startId] (or
   /// passing through any node matching [containsNodeId]).
@@ -420,20 +474,22 @@ class IntertextGraph {
   }
 
   /// Executes CrispFolio's 3 critical scholarly methodological guardrails over
-  /// every edge in the graph:
+  /// every edge in the graph (tradition-agnostic across any historical corpus):
   /// 1. **Parallelomania**: flags low-rarity matches (`rarityScore < 0.45`).
-  /// 2. **Orality vs. written dependence**: flags cross-lingual `directQuotation`
-  ///    edges (especially into the Quran) where oral/liturgical circulation is
-  ///    historically more plausible than verbatim codex copying.
-  /// 3. **Anachronism / dating strata**: flags directed edges whose source
-  ///    `terminusPostQuem` postdates the target `terminusAnteQuem` (e.g., a
-  ///    post-7th-c. Midrash cited as a "source" for the Quran), plus notes
-  ///    undated strata.
+  /// 2. **Orality / mediation vs. written dependence**: flags cross-lingual
+  ///    `directQuotation` edges where translation mediation, intermediary
+  ///    witnesses, or oral circulation should be checked before claiming
+  ///    verbatim written copying.
+  /// 3. **Anachronism / chronological inversion**: flags directed edges whose
+  ///    source `terminusPostQuem` postdates the target `terminusAnteQuem`, plus
+  ///    notes undated nodes.
   List<GuardrailFinding> auditGuardrails() {
     final findings = <GuardrailFinding>[];
     for (final e in edges) {
       final src = nodes[e.sourceId];
       final dst = nodes[e.targetId];
+      final quranicMilieu =
+          (src?.tradition.isQuranicMilieu ?? false) || (dst?.tradition.isQuranicMilieu ?? false);
 
       // 1. Parallelomania check
       if (e.rarityScore < 0.45) {
@@ -442,16 +498,18 @@ class IntertextGraph {
             kind: GuardrailKind.parallelomania,
             severity: GuardrailSeverity.warning,
             edgeId: e.id,
-            message:
-                'Low motif rarity (${e.rarityScore.toStringAsFixed(2)}) on "${e.motif}". '
-                'Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.',
+            message: quranicMilieu
+                ? 'Low motif rarity (${e.rarityScore.toStringAsFixed(2)}) on "${e.motif}". '
+                      'Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.'
+                : 'Low distinctiveness (${e.rarityScore.toStringAsFixed(2)}) on "${e.motif}". '
+                      'Risk of parallelomania: verify distinctive phrasing or structural detail beyond common shared terminology.',
           ),
         );
       }
 
       if (src == null || dst == null) continue;
 
-      // 2. Orality vs. written dependence check
+      // 2. Orality / translation mediation vs. written dependence check
       final crossLingual =
           src.language.isNotEmpty && dst.language.isNotEmpty && src.language != dst.language;
       if (crossLingual && e.kind == IntertextEdgeKind.directQuotation) {
@@ -460,15 +518,18 @@ class IntertextGraph {
             kind: GuardrailKind.oralityVsWritten,
             severity: GuardrailSeverity.warning,
             edgeId: e.id,
-            message:
-                'Cross-lingual edge (${src.language} → ${dst.language}) typed as direct_quotation. '
-                'Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, '
-                'allusion, or polemical_reworking unless verbatim written transmission is established.',
+            message: quranicMilieu
+                ? 'Cross-lingual edge (${src.language} → ${dst.language}) typed as direct_quotation. '
+                      'Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, '
+                      'allusion, or polemical_reworking unless verbatim written transmission is established.'
+                : 'Cross-lingual edge (${src.language} → ${dst.language}) typed as direct_quotation. '
+                      'Verify whether an intermediary translation, florilegium, commentary, or oral circulation '
+                      'mediates the parallel rather than verbatim source copying.',
           ),
         );
       }
 
-      // 3. Anachronism / dating strata check
+      // 3. Anachronism / chronological inversion check
       if (src.terminusPostQuem != null &&
           dst.terminusAnteQuem != null &&
           src.terminusPostQuem! > dst.terminusAnteQuem!) {
@@ -477,21 +538,24 @@ class IntertextGraph {
             kind: GuardrailKind.anachronism,
             severity: GuardrailSeverity.critical,
             edgeId: e.id,
-            message:
-                'ANACHRONISM RISK: "${src.label}" (${src.dateRangeLabel}) postdates '
-                '"${dst.label}" (${dst.dateRangeLabel}). Post-7th-century Rabbinic or apocryphal '
-                'redactions may reflect Islamic influence rather than serving as a pre-Quranic source.',
+            message: quranicMilieu
+                ? 'ANACHRONISM RISK: "${src.label}" (${src.dateRangeLabel}) postdates '
+                      '"${dst.label}" (${dst.dateRangeLabel}). Post-7th-century Rabbinic or apocryphal '
+                      'redactions may reflect Islamic influence rather than serving as a pre-Quranic source.'
+                : 'ANACHRONISM RISK: "${src.label}" (${src.dateRangeLabel}) postdates '
+                      '"${dst.label}" (${dst.dateRangeLabel}). Check reverse influence, a shared earlier '
+                      'source, or later redaction/interpolation before directing this link.',
           ),
         );
-      } else if (src.datingStratum == DatingStratum.uncertain ||
-          dst.datingStratum == DatingStratum.uncertain) {
+      } else if ((src.terminusPostQuem == null && src.terminusAnteQuem == null) ||
+          (dst.terminusPostQuem == null && dst.terminusAnteQuem == null)) {
         findings.add(
           GuardrailFinding(
             kind: GuardrailKind.undatedStratum,
             severity: GuardrailSeverity.info,
             edgeId: e.id,
             message:
-                'Dating stratum uncertain on ${src.id} → ${dst.id}; attach terminus post/ante quem '
+                'Dating bounds missing on ${src.id} → ${dst.id}; attach terminus post/ante quem '
                 'before inferring direction of transmission.',
           ),
         );
