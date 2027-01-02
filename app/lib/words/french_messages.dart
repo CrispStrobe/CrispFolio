@@ -175,6 +175,8 @@ const frenchMessages = {
   "Different reader index revision": "Version différente de l’index de lecture",
   "The published reader catalogue is unavailable.":
       "Le catalogue de lecture publié est indisponible.",
+  "CRISPNLP_AR_ICHKIL requires the absolute path to the verified Ichkil Q8 model":
+      "CRISPNLP_AR_ICHKIL exige le chemin absolu du modèle Ichkil Q8 vérifié",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "L’arabe classique nécessite CRISPNLP_AR_MANIFEST et CRISPNLP_AR_SHA256",
   "The source has no readable text": "La source ne contient aucun texte lisible",

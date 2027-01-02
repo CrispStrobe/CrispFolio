@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crisp_language/crispnlp.dart' show verifiedClassicalArabicArguments;
 import 'package:crypto/crypto.dart';
 
 import 'commands.dart' show Json;
@@ -9,6 +10,8 @@ import 'cancel.dart';
 import 'crisp_nlp.dart';
 import 'library.dart';
 import 'models.dart';
+
+export 'package:crisp_language/crispnlp.dart' show classicalArabicArguments;
 
 /// Never resolve an executable against a book's folder or shell input.
 final String? crispNlpExecutable = () {
@@ -45,6 +48,10 @@ Future<Json> predictCrispNlp(
   cancel?.throwIfCancelled();
   final executable = File(binary).uri.pathSegments.last.toLowerCase();
   final full = executable == 'crispnlp' || executable == 'crispnlp.exe';
+  final classical = full
+      ? const <String>[]
+      : await verifiedClassicalArabicArguments(model.language, Platform.environment);
+  cancel?.throwIfCancelled();
   final child = await Process.start(
     binary,
     [
@@ -52,7 +59,7 @@ Future<Json> predictCrispNlp(
       model.language,
       '--model',
       weights.absolute.path,
-      if (!full) ...classicalArabicArguments(model.language, Platform.environment),
+      ...classical,
     ],
     // Older helpers require a positive flag. Preserve the operator's opt-out.
     environment: {'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1'},
@@ -80,21 +87,4 @@ Future<Json> predictCrispNlp(
     timeout.cancel();
     detach?.call();
   }
-}
-
-/// Opt in only with a pinned local morphology bundle and an updated crisp-ar.
-/// Leave model-only installs and other languages on the existing invocation.
-List<String> classicalArabicArguments(String language, Map<String, String> env) {
-  if (language != 'ar' || env['CRISPNLP_CLASSICAL'] != '1') return const [];
-  final manifest = env['CRISPNLP_AR_MANIFEST'];
-  final digest = env['CRISPNLP_AR_SHA256'];
-  if (manifest == null ||
-      manifest.trim().isEmpty ||
-      digest == null ||
-      !RegExp(r'^[0-9a-f]{64}$').hasMatch(digest)) {
-    throw const FormatException(
-      'Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256',
-    );
-  }
-  return ['--classical', '--manifest', manifest, '--sha256', digest];
 }

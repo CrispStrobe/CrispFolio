@@ -172,6 +172,8 @@ const germanMessages = {
   "Different reader index revision": "Abweichende Version des Textindex",
   "The published reader catalogue is unavailable.":
       "Der veröffentlichte Lesekatalog ist nicht verfügbar.",
+  "CRISPNLP_AR_ICHKIL requires the absolute path to the verified Ichkil Q8 model":
+      "CRISPNLP_AR_ICHKIL erfordert den absoluten Pfad zum geprüften Ichkil-Q8-Modell",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
