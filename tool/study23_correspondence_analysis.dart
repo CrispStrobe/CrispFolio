@@ -29,10 +29,21 @@ void main(List<String> args) {
     });
   }
 
-  add('zero', {'empty': {}, 'zero': {'a': 0}});
-  add('single-row', {'one': {'a': 3, 'b': 7}});
-  add('single-column', {'a': {'x': 7}, 'b': {'x': 3}});
-  add('independent', {'a': {'x': 2, 'y': 3}, 'b': {'x': 4, 'y': 6}});
+  add('zero', {
+    'empty': {},
+    'zero': {'a': 0},
+  });
+  add('single-row', {
+    'one': {'a': 3, 'b': 7},
+  });
+  add('single-column', {
+    'a': {'x': 7},
+    'b': {'x': 3},
+  });
+  add('independent', {
+    'a': {'x': 2, 'y': 3},
+    'b': {'x': 4, 'y': 6},
+  });
   add('pruned', {
     'a': {'alpha': 10, 'beta': 5},
     'b': {'alpha': 5, 'beta': 10},
@@ -44,13 +55,23 @@ void main(List<String> args) {
     'b': {'c': 3, 'b': 2, 'a': 1},
   }, maxColumns: 2);
   final diagonal = {
-    'a': {'x': 5}, 'b': {'y': 5}, 'c': {'z': 5},
+    'a': {'x': 5},
+    'b': {'y': 5},
+    'c': {'z': 5},
   };
   add('repeated-full', diagonal);
   add('repeated-split', diagonal, dims: 1);
 
-  final b = PackBuilder(PackInfo(id: 'study23.ca', title: 'CA fixture', language: 'en',
-    licence: Licence.parse('CC0-1.0'), attribution: 'Generated fixture', source: 'test'));
+  final b = PackBuilder(
+    PackInfo(
+      id: 'study23.ca',
+      title: 'CA fixture',
+      language: 'en',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Generated fixture',
+      source: 'test',
+    ),
+  );
   b.passage('1.1');
   for (final w in ['a', 'a', 'b', 'outside']) {
     b.token(w);
@@ -62,7 +83,12 @@ void main(List<String> args) {
   b.passage('3.1');
   b.token('rare');
   final pack = Pack.open(b.build());
-  final input = correspondenceInput([pack], tokenScope: {pack: {0, 1, 2, 4, 5, 6, 8}});
+  final input = correspondenceInput(
+    [pack],
+    tokenScope: {
+      pack: {0, 1, 2, 4, 5, 6, 8},
+    },
+  );
   add('production-scope', input.table, maxColumns: 2);
 
   final rng = Random(2311);
@@ -71,14 +97,11 @@ void main(List<String> args) {
     final n = 2 + rng.nextInt(14);
     final table = {
       for (var i = 0; i < m; i++)
-        'r$i': {
-          for (var j = 0; j < n; j++) 'f$j': rng.nextInt(4) == 0 ? 0 : rng.nextInt(50),
-        },
+        'r$i': {for (var j = 0; j < n; j++) 'f$j': rng.nextInt(4) == 0 ? 0 : rng.nextInt(50)},
     };
     add('generated-$k', table, dims: 1 + rng.nextInt(3), maxColumns: 1 + rng.nextInt(n));
   }
-  File(args.single).writeAsStringSync(jsonEncode({
-    'protocol': 'study23-correspondence-svd-v1',
-    'cases': cases,
-  }));
+  File(
+    args.single,
+  ).writeAsStringSync(jsonEncode({'protocol': 'study23-correspondence-svd-v1', 'cases': cases}));
 }

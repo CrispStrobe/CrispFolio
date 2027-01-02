@@ -140,8 +140,11 @@ void main() {
       expect(population['input_tokens'], 8);
       expect(population['retained_tokens'], 8);
       final limited = await run('textometry', {
-        'text': 'parts', 'structure': 'quote', 'ca': 'yes',
-        'ca_max_rows': 1, 'ca_max_columns': 2,
+        'text': 'parts',
+        'structure': 'quote',
+        'ca': 'yes',
+        'ca_max_rows': 1,
+        'ca_max_columns': 2,
       }, lib);
       final limitedCa = limited['correspondence_analysis'] as Json;
       final limitedPopulation = limitedCa['population'] as Json;

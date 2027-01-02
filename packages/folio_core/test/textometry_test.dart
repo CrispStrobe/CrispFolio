@@ -171,19 +171,37 @@ void main() {
     expect(narrow.excludedRows, ['b']);
     expect(narrow.rowCoords, isEmpty);
     expect(narrow.retainedTokens, 10);
-    expect(() => correspondenceAnalysis({'a': {'bad': -1}}), throwsArgumentError);
+    expect(
+      () => correspondenceAnalysis({
+        'a': {'bad': -1},
+      }),
+      throwsArgumentError,
+    );
   });
 
   test('correspondence input shares scoped original-token and row-cap semantics', () {
-    final input = correspondenceInput([pack], tokenScope: {pack: {0, 1, 8, 10}});
+    final input = correspondenceInput(
+      [pack],
+      tokenScope: {
+        pack: {0, 1, 8, 10},
+      },
+    );
     expect(input.sourceRows, 2);
     expect(input.table, {
       '1': {'deus': 1, 'bonus': 1},
       '2': {'rex': 1, 'bellum': 1},
     });
-    final limited = correspondenceInput([pack], tokenScope: {pack: {0, 1, 8, 10}}, maxRows: 1);
+    final limited = correspondenceInput(
+      [pack],
+      tokenScope: {
+        pack: {0, 1, 8, 10},
+      },
+      maxRows: 1,
+    );
     expect(limited.sourceRows, 2);
-    expect(limited.table, {'1': {'deus': 1, 'bonus': 1}});
+    expect(limited.table, {
+      '1': {'deus': 1, 'bonus': 1},
+    });
     expect(correspondenceInput([pack], tokenScope: {}).table, isEmpty);
   });
 

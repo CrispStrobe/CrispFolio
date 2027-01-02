@@ -667,14 +667,24 @@ String _showTextometry(Json r) {
     }
   }
   if (r['correspondence_analysis'] case final Json ca) {
-    final inertia = (ca['explained_inertia_pct'] as List).map((v) => (v as num).toStringAsFixed(2)).join('%, ');
+    final inertia = (ca['explained_inertia_pct'] as List)
+        .map((v) => (v as num).toStringAsFixed(2))
+        .join('%, ');
     final rows = (ca['rows'] as Map).cast<String, Object?>();
-    lines.add(inertia.isEmpty ? 'Correspondence Analysis: no nonzero axes.' : 'Correspondence Analysis (inertia: $inertia%):');
+    lines.add(
+      inertia.isEmpty
+          ? 'Correspondence Analysis: no nonzero axes.'
+          : 'Correspondence Analysis (inertia: $inertia%):',
+    );
     if (ca['population'] case final Json population) {
-      lines.add('  Retained ${(population['retained_rows'] as List).length}/${population['source_rows']} rows; ${population['retained_tokens']}/${population['input_tokens']} input tokens.');
+      lines.add(
+        '  Retained ${(population['retained_rows'] as List).length}/${population['source_rows']} rows; ${population['retained_tokens']}/${population['input_tokens']} input tokens.',
+      );
     }
     for (final e in rows.entries) {
-      lines.add('  ${e.key}: ${(e.value as List).map((v) => (v as num).toStringAsFixed(4)).join(', ')}');
+      lines.add(
+        '  ${e.key}: ${(e.value as List).map((v) => (v as num).toStringAsFixed(4)).join(', ')}',
+      );
     }
   }
   return lines.join('\n');

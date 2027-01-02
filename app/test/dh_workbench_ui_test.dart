@@ -166,14 +166,20 @@ void main() {
       final selector = tester.widget<DropdownMenu<String?>>(find.byKey(const ValueKey('tei null')));
       selector.onSelected!('quote');
       await tester.pumpAndSettle();
-      final scopedInput = correspondenceInput([pack],
+      final scopedInput = correspondenceInput(
+        [pack],
         tokenScope: {pack: SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet()},
         maxRows: 24,
       );
       final scopedCa = correspondenceAnalysis(scopedInput.table, maxColumns: 60);
       final scopedD1 = scopedCa.explainedInertia.isEmpty ? 0.0 : scopedCa.explainedInertia.first;
       expect(find.textContaining('Dim 1: ${scopedD1.toStringAsFixed(1)}%'), findsOneWidget);
-      expect(find.textContaining('${scopedCa.retainedTokens}/${scopedCa.inputTokens} input tokens retained'), findsOneWidget);
+      expect(
+        find.textContaining(
+          '${scopedCa.retainedTokens}/${scopedCa.inputTokens} input tokens retained',
+        ),
+        findsOneWidget,
+      );
 
       // Hit dispersion + collocation metric switcher.
       final hits = Query.parse('verbum').run(pack);

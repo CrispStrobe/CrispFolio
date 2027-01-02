@@ -1510,6 +1510,7 @@ class CorrespondenceAnalysisResult {
   });
 
   final List<double> eigenvalues;
+
   /// Percentages, not fractions, of total inertia in the retained table.
   final List<double> explainedInertia;
   final Map<String, List<double>> rowCoords;

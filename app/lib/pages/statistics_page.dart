@@ -242,7 +242,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
     if (_ca != null && _caScope == scope) return;
     final tokenScope = _part == null && _structureTag == null
         ? null
-        : { _pack: SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag).tokens().toSet() };
+        : {
+            _pack: SubcorpusSlice(
+              _pack,
+              part: _part,
+              structureSelector: _structureTag,
+            ).tokens().toSet(),
+          };
     final input = correspondenceInput([_pack], tokenScope: tokenScope, maxRows: 24);
     _ca = correspondenceAnalysis(input.table, dims: 2, maxColumns: 60);
     _caSourceRows = input.sourceRows;
@@ -1175,7 +1181,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   if (_showCa && _ca != null) ...[
                     const SizedBox(height: 16),
-                    _CaScatterCard(ca: _ca!, sourceRows: _caSourceRows, selectedTerm: _brushedTerm, onSelectTerm: _brushTerm),
+                    _CaScatterCard(
+                      ca: _ca!,
+                      sourceRows: _caSourceRows,
+                      selectedTerm: _brushedTerm,
+                      onSelectTerm: _brushTerm,
+                    ),
                   ],
                 ],
                 if (others.isNotEmpty) ...[
@@ -3144,7 +3155,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
 }
 
 class _CaScatterCard extends StatelessWidget {
-  const _CaScatterCard({required this.ca, required this.sourceRows, this.selectedTerm, this.onSelectTerm});
+  const _CaScatterCard({
+    required this.ca,
+    required this.sourceRows,
+    this.selectedTerm,
+    this.onSelectTerm,
+  });
 
   final CorrespondenceAnalysisResult ca;
   final int sourceRows;
@@ -3175,18 +3191,19 @@ class _CaScatterCard extends StatelessWidget {
             ),
             if (ca.eigenvalues.isEmpty)
               const Text('No nonzero correspondence axes for the selected table.')
-            else SizedBox(
-              height: 260,
-              child: CustomPaint(
-                painter: _CaScatterPainter(
-                  ca: ca,
-                  rowColor: colors.primary,
-                  colColor: colors.tertiary,
-                  axisColor: colors.outlineVariant,
-                  textColor: colors.onSurface,
+            else
+              SizedBox(
+                height: 260,
+                child: CustomPaint(
+                  painter: _CaScatterPainter(
+                    ca: ca,
+                    rowColor: colors.primary,
+                    colColor: colors.tertiary,
+                    axisColor: colors.outlineVariant,
+                    textColor: colors.onSurface,
+                  ),
                 ),
               ),
-            ),
             if (onSelectTerm != null && ca.colCoords.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
