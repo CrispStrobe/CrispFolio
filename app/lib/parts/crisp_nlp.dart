@@ -534,14 +534,28 @@ class _PredictionState extends State<_Prediction> {
 
   // The neural tag describes the written token. CAMeL can select a
   // different class for its stem, especially when clitics are attached.
-  String? _arabicMorphology(Json token) {
+  ({String text, String? stem})? _arabicMorphology(Json token) {
     if (widget.model.language != 'ar') return null;
     final reading = arabicNlpMorphology(token);
     if (reading == null) return null;
     final title = reading.lemmas.length == 1
         ? tr('Possible lemma (CAMeL Morph)')
         : tr('Possible lemmas (CAMeL Morph, selected first)');
-    return "$title · ${reading.lemmas.join('، ')} · ${reading.pos} · ${reading.form}";
+    final alternative = reading.alternatePos;
+    if (alternative == null) {
+      return (
+        stem: reading.stemHint,
+        text: "$title · ${reading.lemmas.join('، ')} · ${reading.pos} · ${reading.form}",
+      );
+    }
+    String label(String tag) => trGrammar(explainWordClass(tag.toUpperCase()));
+    return (
+      stem: reading.stemHint,
+      text: [
+        "$title · ${reading.lemmas.join('، ')} · ${label(reading.pos)} · ${reading.form}",
+        "${tr('Also possible')} · ${reading.lemmas.first} · ${label(alternative)}",
+      ].join('\n'),
+    );
   }
 
   String _describe(int index, Json token, List<Json> tokens) {
@@ -550,7 +564,7 @@ class _PredictionState extends State<_Prediction> {
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
     final unknown = token['dep'] == 'other';
-    final pos = token['pos'] as String;
+    final pos = morphology?.stem ?? token['pos'] as String;
     final label = wordClassOf(pos).isEmpty ? '' : trGrammar(explainWordClass(pos));
     final hint = widget.model.language != 'la'
         ? null
@@ -566,14 +580,17 @@ class _PredictionState extends State<_Prediction> {
       if (parts.length > 1)
         [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
             .join(' + '),
-      if (label.isNotEmpty) label,
+      if (morphology?.stem != null)
+        "${tr('Possible stem class')} · $label"
+      else if (label.isNotEmpty)
+        label,
       if (morphology == null)
         if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
       if (role != null && role.toLowerCase() != label.toLowerCase()) hint == null ? role : '$role*',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
-      ?morphology,
+      ?morphology?.text,
     ].join('   ');
   }
 }
