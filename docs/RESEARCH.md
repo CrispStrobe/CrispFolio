@@ -8,6 +8,8 @@ Use **Statistics → Research recipes** to assemble an analysis, or supply its J
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
 process, install a model, edit an edition or promote a quotation.
 
+Start with the [Latin case study](CASE_STUDIES.md#3-voice-and-recurring-wording-in-latin) to see the question, expected evidence and limits of the example below. For an assistant client use the [MCP exchange](MCP_EXAMPLES.md).
+
 ## Try a complete study
 
 The [target](research/target.conllu) and [reference](research/reference.conllu) contain four
@@ -56,6 +58,10 @@ The concordance keeps `Case=Acc,Nom` distinct from `Case=Acc`. Editions without 
 selected annotation contribute no hits, just as in the frequency table.
 Edit the generated command to change the 100-hit preview limit. In tables grouped by
 passage, select the reference to read the passage directly.
+
+### Interpreting the voice table
+
+In part A the two rows for active and passive each report one observation among two recorded voice values. The eight token rows include punctuation and words for which verb voice is inapplicable. The coverage column is therefore 2/8, while each rate is 1/2 × 10,000. In part B a single active observation gives 10,000 per 10,000. Retain the counts alongside the rates. See [study design](METHODOLOGY.md).
 
 ## Verify expected results
 

@@ -2,8 +2,25 @@
 
 The CLI, reader and MCP server share a command registry. A dash in the MCP column means no direct tool is listed. Use `folio help` for the installed CLI and `tools/list` for the running server. Some operations need a native helper or local file access.
 
+## Find a command
+
+Use the [generated shared command index](COMMAND_INDEX.md) for registry names, required arguments and defaults. This guide groups the operations by task and also covers CLI-only entry points. The compiled version is authoritative for a particular installation.
+
+After [importing the small Latin study](RESEARCH.md#try-a-complete-study), compare a lemma search with an exact query and request an edition-specific citation.
+
+```sh
+folio search lab-target 'lemma:puer'
+folio search lab-target 'text=puer'
+folio citation lab-target A.1
+```
+
+The first query returned two passages and the second one. For the corresponding tool calls see [MCP examples](MCP_EXAMPLES.md).
+
+Maintainers can regenerate the index from the repository root with `dart run tool/document_commands.dart` after `dart pub get`. Add `--check` to compare it with the tracked file without writing. Review the CLI-specific entries separately with `folio help`.
+
 ### Conventions
-- **Global flags:** Add `--json` to any command for formatted JSON output. Run `folio help <command>` for quick terminal help.
+
+- **Global flags:** Use `--json` for structured output where supported. Run `folio help <command>` for quick terminal help.
 - **Underscores & hyphens:** Multi-word options accept either style on the command line (e.g., `--min_tokens=5` or `--min-tokens=5`).
 - **Positional shortcuts:** Required arguments (and free `query`, `ref`, or `words` arguments) may be passed positionally without `--name=`, e.g. `folio read sblgnt "JHN 1,1-5"`.
 - **File inputs (`@file`):** Parameters marked `(@file)` accept either inline text or `--param=@path/to/file`.
@@ -261,4 +278,4 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 | `folio run` | Execute a `.folio` workbench script file, stdin (`-`), or inline `--expr` pipeline | `<script.folio \| ->` or `--expr "<script>"`, `--json` |
 | `folio shell` | Start an interactive offline workbench REPL (same language as the GUI Console) | *(none — supports `help`, `texts`, `vars`, `clear`, `exit`)* |
 | `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/graph/profile`, `/graph/features`, `/graph/values`, `/graph/search`, `/graph/node`, `/graph/traverse`, `/graph/aggregate`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
-| `folio mcp` | Serve all 139 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
+| `folio mcp` | Serve registered tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |

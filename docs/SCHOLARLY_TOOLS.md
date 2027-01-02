@@ -2,7 +2,15 @@
 
 This guide explains how to use CrispFolio’s scholarly research tools across the **Reader App**, the **CLI (`folio`)**, and the **MCP server (`folio mcp`)**.
 
-Every tool keeps automatically detected candidates strictly separate from human-reviewed or editorial entries and attaches source, attribution, and licence provenance to every result.
+## Begin with a question
+
+**Do two terms refer to the same concept in context?** Run `folio terms "active intellect"`. The registry identifies the concept as `active-intellect` and lists, among other forms, νοῦς ποιητικός and *intellectus agens*. Start with the suggested locus in Aristotle, *De anima* III.5, 430a10. Read a translation and check whether the expression is explicit, supplied by a commentator or absent. Cite the passage separately from the registry entry.
+
+**Does a dictionary citation identify the passage I need?** Compare the work, numbering system and edition returned by the resolver with the abbreviation in the article. Preserve the printed citation even after identifying a candidate passage. Record unresolved alternatives.
+
+**What supports a proposed reading?** Start with a locus and list the sigla. Check for missing witnesses or a change of hand before counting agreement. Return to the scan and distinguish editorial expansions from original characters.
+
+The examples below use local edition IDs. Substitute your own installed texts and distinguish curated links from automatically proposed candidates. See [case studies](CASE_STUDIES.md) and [citation practice](CITING.md).
 
 ---
 
@@ -280,4 +288,4 @@ folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=markdown > witness_ag
 folio states ms-pack --state=A --ref=1.1
 ```
 
-For multi-witness collation graphs, phylogenetic stemmatology, and critical edition publishing (Web/Typst/LaTeX `reledmac`), continue to the [Digital Humanities Workbench](DH_WORKBENCH.md#4-multi-witness-collation-stemmatology--critical-publishing).
+For multi-witness collation graphs, phylogenetic stemmatology, and critical edition publishing (Web/Typst/LaTeX `reledmac`), continue to the [collation](dh/COLLATION.md), [stemmatology](dh/STEMMATOLOGY.md) and [critical edition](dh/CRITICAL_EDITIONS.md) chapters.

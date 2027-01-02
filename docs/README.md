@@ -2,6 +2,15 @@
 
 [Open the reader](https://crispstrobe.github.io/CrispFolio/) · [Try four browser exercises](TRY_IT.md) · [Getting started](GETTING_STARTED.md) · [Report an observation](TESTING.md)
 
+## Choose a starting point
+
+| I am looking for… | Guides |
+|---|---|
+| A particular script, dictionary or processing model | [Languages](LANGUAGES.md) · [Interfaces and devices](PLATFORMS.md) · [Related projects](ECOSYSTEM.md) |
+| A question for a paper or seminar | [Case studies](CASE_STUDIES.md) · [Teaching](TEACHING.md) · [Handbook by question](dh/README.md) |
+| A defensible comparison | [Methods](METHODOLOGY.md) · [Validation](VALIDATION.md) · [How to cite results](CITING.md) |
+| Practical help | [Frequently asked questions](FAQ.md) · [Private material and services](PRIVACY.md) |
+
 ## Read and interpret a text
 
 | I want to… | Guide |
@@ -24,8 +33,8 @@
 
 ## Use scripts or an assistant
 
-- [CLI and MCP reference](CLI_REFERENCE.md) maps commands to tools. A dash in the MCP column indicates no direct equivalent.
-- [MCP server](MCP_SERVER.md) covers setup, corpus inspection, provenance and service permissions.
+- [CLI and MCP reference](CLI_REFERENCE.md) maps commands to tools. The [generated index](COMMAND_INDEX.md) lists shared parameters and defaults. A dash in the MCP column indicates no direct equivalent.
+- [MCP server](MCP_SERVER.md) covers setup, corpus inspection, provenance and service permissions. Try a [worked conversation](MCP_EXAMPLES.md).
 - [Build from source](../README.md#run-from-source) and [design notes](DESIGN.md) describe the application and its storage format.
 
 ## Identify sources and rights

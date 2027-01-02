@@ -2,7 +2,7 @@
 
 CrispFolio includes a local **Model Context Protocol (MCP)** server (`folio mcp`) that connects your installed editions, dictionaries, apparatus witnesses, and annotated corpus graphs directly to AI assistants—such as Claude Desktop, Cursor, or VS Code—over standard input/output (stdio).
 
-Instead of guessing from memory or uploading entire books, an assistant inspects exact schemas, runs structural queries and aggregations locally on your machine, and quotes only verified passages with edition and licence citations.
+For a first session, [repeat a Latin search and examine the actual tool results](MCP_EXAMPLES.md). Check each quotation against the passage returned by the tool. A remote client can receive retrieved excerpts even when searches run locally. See [privacy and service boundaries](PRIVACY.md).
 
 ---
 
@@ -171,7 +171,7 @@ Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named e
 | --- | --- | --- | --- | --- |
 | `text` | string | yes | — | Installed edition ID |
 | `node` | integer | yes | — | Zero-based starting node ID |
-| `relation` | string | yes | `"levUp"`, `"levDown"`, `"overlapping"`, `"crossing"`, `"next"`, `"prev"`, or any edge feature name |
+| `relation` | string | yes | — | `"levUp"`, `"levDown"`, `"overlapping"`, `"crossing"`, `"next"`, `"prev"`, or any edge feature name |
 | `direction` | string | no | `"out"` | `"out"` or `"in"` (applies to edge features) |
 | `type` | string | no | *(all)* | Optional target node-type filter (defaults to same type for `next`/`prev`) |
 | `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
