@@ -182,22 +182,41 @@ Future<void> _cmdVerify(
   }
 }
 
+void _loadDatasetIndex(File indexFile) {
+  final works = <Work>[];
+  for (final raw in const LineSplitter().convert(indexFile.readAsStringSync())) {
+    if (raw.isEmpty) continue;
+    final row = raw.startsWith('dataset-etext\t') ? raw.substring('dataset-etext\t'.length) : raw;
+    if (row.startsWith('dataset-etext.')) {
+      works.add(Work(row, collection: datasetEtextCollection.id));
+    }
+  }
+  final frozen = List<Work>.unmodifiable(works);
+  setReaderIndexLoader((id) async => id == datasetEtextCollection.id ? frozen : null);
+}
+
 Future<void> main(List<String> args) async {
   if (args.isEmpty) {
     stderr.writeln(
-      'Usage: export <workId> <out.json> | export-terms <out.json> | verify <src> <tgt> <align.json.gz>',
+      'Usage: export <workId> <out.json> | export-terms <out.json> | verify <src> <tgt> <align.json.gz> [--cache-dir <dir>] [--dataset-index <tsv>]',
     );
     exitCode = 64;
     return;
   }
   Directory? cacheDir;
+  File? datasetIndex;
   final positional = <String>[];
   for (var i = 0; i < args.length; i++) {
     if (args[i] == '--cache-dir' && i + 1 < args.length) {
       cacheDir = Directory(args[++i]);
+    } else if (args[i] == '--dataset-index' && i + 1 < args.length) {
+      datasetIndex = File(args[++i]);
     } else {
       positional.add(args[i]);
     }
+  }
+  if (datasetIndex != null) {
+    _loadDatasetIndex(datasetIndex);
   }
   switch (positional.first) {
     case 'export' when positional.length == 3:

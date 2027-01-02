@@ -4,9 +4,9 @@ import 'package:folio_tools/folio_tools.dart';
 
 /// Supply local .folio and .meaning pairs as path stems, source first.
 /// Reference numbers select queries and evaluate rankings, never score them.
-Future<MeaningIndex> read(String stem) async {
+Future<MeaningIndex> read(String stem, String model) async {
   final pack = Pack.open(await File('$stem.folio').readAsBytes());
-  final index = MeaningIndex.read(pack, finishedModel, await File('$stem.meaning').readAsBytes());
+  final index = MeaningIndex.read(pack, model, await File('$stem.$model').readAsBytes());
   if (!index.complete || index.stated != await index.digest()) {
     throw FormatException('Mismatched index: $stem');
   }
@@ -36,6 +36,71 @@ const pairs = [
   ('24.35', '21.33'),
 ];
 // Fixed before inspecting scores on these Old Testament to New Testament links.
+// Reserved before the January 2 reader-depth comparison. Never used in scoring.
+const holdout = [
+  ('GEN.15.5', 'ROM.4.18'),
+  ('EXO.21.24', 'MAT.5.38'),
+  ('DEU.19.15', '2CO.13.1'),
+  ('DEU.32.21', 'ROM.10.19'),
+  ('ISA.40.8', '1PE.1.25'),
+  ('ISA.52.7', 'ROM.10.15'),
+  ('ISA.53.1', 'JHN.12.38'),
+  ('ISA.65.1', 'ROM.10.20'),
+  ('HOS.6.6', 'MAT.9.13'),
+  ('ZEC.13.7', 'MAT.26.31'),
+];
+
+// Previously unscored excerpts from sustained quotations. Neighbouring
+// controls are outside the quoted span, not necessarily unrelated in theme.
+const splitProbes = [
+  ('ISA.6.10', 'ACT.28.27', 'ACT.28.28'),
+  ('ISA.53.8', 'ACT.8.33', 'ACT.8.34'),
+  ('JER.31.33', 'HEB.8.10', 'HEB.8.13'),
+  ('JER.31.34', 'HEB.8.12', 'HEB.8.13'),
+  ('JOL.2.29', 'ACT.2.18', 'ACT.2.22'),
+  ('JOL.2.30', 'ACT.2.19', 'ACT.2.22'),
+  ('ISA.40.4', 'LUK.3.5', 'LUK.3.7'),
+  ('ISA.42.2', 'MAT.12.19', 'MAT.12.22'),
+  ('ISA.42.3', 'MAT.12.20', 'MAT.12.22'),
+  ('DEU.30.14', 'ROM.10.8', 'ROM.10.9'),
+];
+
+// Separate final check after the first split set became development data.
+const confirmation = [
+  ('AMO.5.25', 'ACT.7.42', 'ACT.7.41'),
+  ('AMO.5.26', 'ACT.7.43', 'ACT.7.44'),
+  ('ISA.59.20', 'ROM.11.26', 'ROM.11.28'),
+  ('ISA.65.2', 'ROM.10.21', 'ROM.11.1'),
+  ('GEN.2.2', 'HEB.4.4', 'HEB.4.3'),
+  ('ISA.28.16', '1PE.2.6', '1PE.2.7'),
+  ('ISA.8.17', 'HEB.2.13', 'HEB.2.14'),
+  ('ISA.40.6', '1PE.1.24', '1PE.1.23'),
+];
+
+// Positive locus and a competing nearby passage outside that quotation.
+const reserve = [
+  ('GEN.18.14', 'ROM.9.9', 'ROM.9.10'),
+  ('GEN.5.24', 'HEB.11.5', 'HEB.11.6'),
+  ('EXO.2.14', 'ACT.7.27', 'ACT.7.29'),
+  ('EXO.3.5', 'ACT.7.33', 'ACT.7.35'),
+  ('EXO.24.8', 'HEB.9.20', 'HEB.9.21'),
+  ('DEU.18.19', 'ACT.3.23', 'ACT.3.24'),
+  ('ISA.49.6', 'ACT.13.47', 'ACT.13.48'),
+  ('ISA.56.7', 'MRK.11.17', 'MRK.11.18'),
+];
+
+// Shared narrative details, not claims about textual dependence.
+const quranNarratives = [
+  ('12.4', 'GEN.37.9', 'GEN.37.7'),
+  ('12.18', 'GEN.37.31', 'GEN.37.23'),
+  ('12.36', 'GEN.40.17', 'GEN.40.20'),
+  ('12.43', 'GEN.41.2', 'GEN.41.14'),
+  ('20.20', 'EXO.4.3', 'EXO.4.6'),
+  ('26.63', 'EXO.14.21', 'EXO.14.25'),
+  ('11.44', 'GEN.8.4', 'GEN.8.7'),
+  ('2.60', 'EXO.17.6', 'EXO.17.9'),
+];
+
 const reception = [
   ('GEN.15.6', 'ROM.4.3'),
   ('GEN.2.24', 'EPH.5.31'),
@@ -120,7 +185,12 @@ bool _usesOriginalNumbering(String? numbering, String book) {
 int? _resolveRef(Pack pack, String ref) {
   final book = ref.split('.').first;
   if (_usesOriginalNumbering(pack.info.numbering, book)) {
-    const origShifts = {'MIC.5.2': 'MIC.5.1', 'JOL.2.28': 'JOL.3.1'};
+    const origShifts = {
+      'MIC.5.2': 'MIC.5.1',
+      'JOL.2.28': 'JOL.3.1',
+      'JOL.2.29': 'JOL.3.2',
+      'JOL.2.30': 'JOL.3.3',
+    };
     if (origShifts[ref] case final shifted?) {
       final hit = pack.find(shifted);
       if (hit.isNotEmpty) return hit.single;
@@ -155,22 +225,42 @@ Future<void> main(List<String> args) async {
   final includeNegatives = flags.contains('--negatives');
   final nonParallelOnly = flags.contains('--non-parallel');
 
-  final source = await read(stems.first);
+  final quran = flags.contains('--quran-only');
+  final model = quran ? finishedSemiticModel : finishedModel;
+  final source = await read(stems.first, model);
   print(
     'source,target,group,query,expected,similarity_rank,context_rank,without_counterpart_rank,related_rank,related_pool_rank,counterpart_confirmed',
   );
   for (final path in stems.skip(1)) {
-    final target = await read(path);
+    final target = await read(path, model);
     final groups = <(String, List<(String, String)>)>[
       if (!nonParallelOnly) ...[
         ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
         ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
       ],
+      if (flags.contains('--split')) ...[
+        ('split', [for (final p in splitProbes) (p.$1, p.$2)]),
+        ('nearby', [for (final p in splitProbes) (p.$1, p.$3)]),
+      ],
       ('reception', reception),
       ('transfer', transfer),
       ('fresh', fresh),
+      if (flags.contains('--holdout')) ('holdout', holdout),
       if (includeNegatives) ('negative', negativeControls),
     ];
+    if (flags.contains('--confirmation-only')) {
+      groups
+        ..clear()
+        ..add(('confirmation', [for (final p in confirmation) (p.$1, p.$2)]))
+        ..add(('contrast', [for (final p in confirmation) (p.$1, p.$3)]));
+    }
+    if (quran || flags.contains('--reserve-only')) {
+      final rows = quran ? quranNarratives : reserve;
+      groups
+        ..clear()
+        ..add((quran ? 'narrative' : 'reserve', [for (final p in rows) (p.$1, p.$2)]))
+        ..add((quran ? 'alternative' : 'adjacent', [for (final p in rows) (p.$1, p.$3)]));
+    }
     for (final (name, probes) in groups) {
       final counts = List.filled(10, 0);
       var cpConfirmed = 0;
