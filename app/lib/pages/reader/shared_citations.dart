@@ -16,6 +16,7 @@ Future<void> _showSharedCitations(
   const edition = 'church.npnf2-04';
   if (!patristic_links.patristicLinksLoaded) {
     await patristic_links.ensurePatristicLinksLoaded();
+    if (!context.mounted) return;
   }
   final patristic = patristic_links.athanasiusLinksTable[ref] ?? const <(String, String, String)>[];
   final previews = {
