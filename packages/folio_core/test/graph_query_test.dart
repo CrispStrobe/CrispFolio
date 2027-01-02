@@ -224,5 +224,159 @@ v1 .verse_no<verse_no. v2
       final nodes = (json['nodes']! as List).cast<Map<String, Object?>>();
       expect(nodes.first['features'], {'lemma': 'ה', 'pos': 'art'});
     });
+
+    test(
+      'supports Text-Fabric /with/.../or/, universal /where/.../have/, and same-indent quantifiers',
+      () {
+        // Standard Text-Fabric /with/ ... /or/ ... /-/ at same indent as parent atom
+        final withOr = GraphQuery.parse('''
+clause
+/with/
+  word pos=verb
+/or/
+  word pos=conj
+/-/
+''').run(g).toList();
+        // c1 has verb (slot 2) and conj (slot 7); c3 has conj (slot 7); c2 has neither
+        expect(withOr, hasLength(2));
+
+        // Same-indent /without/ matches clauses lacking a verb (c2 and c3)
+        final sameIndentWithout = GraphQuery.parse('''
+clause
+/without/
+  word pos=verb
+/-/
+''').run(g).toList();
+        expect(sameIndentWithout, hasLength(2));
+
+        // Universal quantifier /where/ ... /have/ ... /-/
+        // Verses where EVERY contained clause contains a verb:
+        // v1 has c2 (no verb!) -> fails; v2 has c3 (no verb!) -> fails!
+        // Wait: c2 has slots {0,1,4,5,6} all inside v1 (0..6), and c3 has slots {7,8,9} all inside v2 (7..9).
+        final allClausesHaveVerb = GraphQuery.parse('''
+verse
+/where/
+  clause
+/have/
+  word pos=verb
+/-/
+''').run(g).toList();
+        expect(allClausesHaveVerb, isEmpty);
+
+        // Verses where EVERY contained clause contains a noun (subs):
+        // c2 has subs (slots 1, 6) and c3 has subs (slot 9) -> both v1 and v2 satisfy!
+        final allClausesHaveSubs = GraphQuery.parse('''
+verse
+/where/
+  clause
+/have/
+  word pos=subs
+/-/
+''').run(g).toList();
+        expect(allClausesHaveSubs, hasLength(2));
+
+        // Test /have/ with /or/ branches on clauses where every word is conj OR art OR subs (only c3)
+        final pureNominal = GraphQuery.parse('''
+clause
+/where/
+  word
+/have/
+  == word pos=conj
+/or/
+  == word pos=art|subs
+/-/
+''').run(g).toList();
+        expect(pureNominal, hasLength(1));
+        expect(g.firstSlot(pureNominal.single[0]), 7); // c3
+
+        // Missing /have/ and unknown feature inside /where/ or /have/ fail clearly
+        expect(
+          () => GraphQuery.parse('verse\n/where/\n  clause\n/-/'),
+          throwsA(isA<FormatException>()),
+        );
+        expect(
+          () =>
+              GraphQuery.parse('verse\n/where/\n  clause bogus=x\n/have/\n  word\n/-/').validate(g),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
+
+    test(
+      'supports Text-Fabric k-near spatial relations (<k:, :k>, =k:, :k=, :k:) and GraphQuery.inspect',
+      () {
+        // Slot 2 (verb ברא) is separated from slot 4 (prep את) by 1 intervening slot (slot 3 אלהים).
+        expect(GraphQuery.parse('v:word pos=verb\np:word pos=prep\nv <: p').count(g), 0);
+        final nearBefore = GraphQuery.parse(
+          'v:word pos=verb\np:word pos=prep\nv <1: p',
+        ).run(g).toList();
+        expect(nearBefore, hasLength(1));
+        expect(nearBefore.single.nodes, [2, 4]);
+
+        final nearAfter = GraphQuery.parse(
+          'p:word pos=prep\nv:word pos=verb\np :1> v',
+        ).run(g).toList();
+        expect(nearAfter, hasLength(1));
+        expect(nearAfter.single.nodes, [4, 2]);
+
+        // Near-start (=1:) on clause c3 (slots 7..9) finds words at slot 6, 7, 8
+        final nearStart = GraphQuery.parse('''
+c:clause typ=NmCl
+w:word
+c =1: w
+''').run(g).toList();
+        expect(nearStart.any((m) => m[1] == 8 && g.firstSlot(m[0]) == 7), isTrue);
+
+        // Near-end (:1=) on verse v1 (slots 0..6) finds word at slot 5, 6, 7
+        final nearEnd = GraphQuery.parse('''
+v:verse verse_no=1
+w:word pos=conj
+v :1= w
+''').run(g).toList();
+        expect(nearEnd, hasLength(1));
+        expect(nearEnd.single[1], 7);
+
+        // Near-bounds (:1:) matches both (v1 0..6, c2 0..6) and (v2 7..9, c3 7..9),
+        // while (:2:) also catches (v1 0..6, c1 2..8).
+        final nearBounds1 = GraphQuery.parse('''
+v:verse
+c:clause
+v :1: c
+''').run(g).toList();
+        expect(nearBounds1, hasLength(2));
+        final nearBounds2 = GraphQuery.parse('''
+v:verse
+c:clause
+v :2: c
+''').run(g).toList();
+        expect(nearBounds2, hasLength(3));
+
+        // Dry-run GraphQuery.inspect
+        final ok = GraphQuery.inspect('''
+v:verse verse_no=1
+c:clause typ=WayX
+  /without/
+    word pos=conj
+  /-/
+c <> v
+''', g);
+        expect(ok.valid, isTrue);
+        expect(ok.error, isNull);
+        expect(ok.atomCount, 2);
+        expect(ok.relationCount, 1);
+        expect(ok.quantifierCount, 1);
+        expect(ok.nodeTypes, containsAll(['clause', 'verse', 'word']));
+        expect(ok.features, containsAll(['pos', 'typ', 'verse_no']));
+        expect(ok.aliases, ['c', 'v']);
+
+        final badSyntax = GraphQuery.inspect('clause\n/where/\n  word\n/-/', g);
+        expect(badSyntax.valid, isFalse);
+        expect(badSyntax.error, contains('/have/'));
+
+        final badSchema = GraphQuery.inspect('clause nope=1', g);
+        expect(badSchema.valid, isFalse);
+        expect(badSchema.error, contains('Unknown feature "nope"'));
+      },
+    );
   });
 }
