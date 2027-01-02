@@ -2,9 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart' show buildStatisticsReceipt;
+import 'package:folio_tools/folio_tools.dart' show buildStatisticsReceipt, folioVersionLabel;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -61,9 +62,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _isLexical(FeatureUnit unit) =>
       const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit);
   List<String> _termsFor(FeatureUnit unit) => _isLexical(unit) ? _lexicalTerms : const [];
-  List<({String part, int matches, int words, double rate})> _spread = const [];
   DispersionResult? _dispersion;
-  List<Hit> _scopedHits = const [];
+  List<Hit> _effectiveHits = const [];
+  CollocationContextResult? _metricContext;
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
   String _teiGroupBy = 'text';
@@ -72,7 +73,6 @@ class _StatisticsPageState extends State<StatisticsPage> {
   StructureCrossTab? _teiCrossTab;
   late LexicalRichness _richness;
   AssociationMetric _collocMetric = AssociationMetric.logDice;
-  CollocationContextResult? _metricCollocContext;
   List<CollocationScore> _metricCollocs = const [];
   bool _showMetricCollocs = false;
   bool _showCa = false;
@@ -197,30 +197,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
     return tokens == null ? null : {_pack: tokens};
   }
 
-  List<Hit> _filterHits(List<Hit> hits, Set<int>? allowed) {
-    if (allowed == null) return hits;
-    final out = <Hit>[];
-    for (final hit in hits) {
-      final spans = <Span>[
-        for (final span in hit.spans)
-          if (_spanInScope(span, allowed)) span,
-      ];
-      if (spans.isNotEmpty) out.add((passage: hit.passage, spans: spans));
-    }
-    return out;
-  }
-
-  static bool _spanInScope(Span span, Set<int> allowed) {
-    if (span.start >= span.end) return false;
-    for (var t = span.start; t < span.end; t++) {
-      if (!allowed.contains(t)) return false;
-    }
-    return true;
-  }
-
   void _count() {
     final allowed = _scopeTokens();
-    final tokenScope = _tokenScope(allowed);
     _richness = lexicalRichness(
       Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
     );
@@ -249,33 +227,36 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _teiCrossTab = null;
     }
     if (widget.hits case final hits?) {
-      final scopedHits = _filterHits(hits, allowed);
-      _scopedHits = scopedHits;
-      _spread = spread(_pack, scopedHits);
-      _dispersion = computeDispersion(_pack, hits, allowedTokens: allowed);
-      _kwicBase = kwicFromHits(_pack, scopedHits, sortBy: KwicSortKey.document, limit: 120);
-      _telling = _statistics.near(scopedHits, excludeTerms: _lexicalTerms);
-      if (widget.query case final q? when q.trim().isNotEmpty) {
-        try {
-          final ctx = collocationContextAnalysis(
-            [_pack],
-            Query.parse(q),
-            sortBy: _collocMetric,
-            minFreq: 1,
-            limit: 25,
-            excludeTerms: _lexicalTerms,
-            tokenScope: tokenScope,
-          );
-          _metricCollocContext = ctx;
-          _metricCollocs = [for (final row in ctx.rows) row.score];
-        } catch (_) {
-          _metricCollocContext = null;
-          _metricCollocs = const [];
-        }
-      } else {
-        _metricCollocContext = null;
-        _metricCollocs = const [];
-      }
+      _effectiveHits = hitsInTokenScope(hits, allowed);
+      _dispersion = computeDispersion(_pack, _effectiveHits, allowedTokens: allowed);
+      _kwicBase = kwicFromHits(
+        _pack,
+        _effectiveHits,
+        allowedTokens: allowed,
+        sortBy: KwicSortKey.document,
+        limit: 120,
+      );
+      final result = collocationContextFromHits(
+        {_pack: _effectiveHits},
+        sortBy: _collocMetric,
+        minFreq: 1,
+        limit: 25,
+        excludeTerms: _lexicalTerms,
+        tokenScope: _tokenScope(allowed),
+      );
+      _metricContext = result;
+      _metricCollocs = [for (final row in result.rows) row.score];
+      _telling = [
+        for (final c in _metricCollocs)
+          (
+            word: c.word,
+            count: c.cooccurrence,
+            expected: result.eligibleTokens == 0
+                ? 0.0
+                : result.contextTokens * c.corpusFreq / result.eligibleTokens,
+            weight: c.logLikelihood,
+          ),
+      ];
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
@@ -287,6 +268,48 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _brushedKwic = _computeBrushedKwic(term, allowed);
     }
   }
+
+  String get _metricOption => switch (_collocMetric) {
+    AssociationMetric.logDice => 'logdice',
+    AssociationMetric.mi => 'mi',
+    AssociationMetric.mi3 => 'mi3',
+    AssociationMetric.tScore => 'tscore',
+    AssociationMetric.logLikelihood => 'll',
+  };
+
+  Map<String, Object?> _hitStatisticsReceipt() => {
+    'schema': 'folio.reader-hit-textometry',
+    'version': 1,
+    'engine': folioVersionLabel,
+    'input': {
+      'id': _pack.info.id,
+      'language': _pack.info.language,
+      'sha256': sha256.convert(_pack.bytes).toString(),
+    },
+    'query': widget.query,
+    'hit_source': 'supplied-search-hits',
+    'source_match_count': widget.hits!.fold<int>(0, (n, h) => n + h.spans.length),
+    'scope': {'part': _part, 'structure': _structureTag},
+    'settings': {
+      'opportunity': 'token-context',
+      'window': 5,
+      'min_freq': 1,
+      'limit': 25,
+      'metric': _metricOption,
+      'exclude_terms': _lexicalTerms,
+    },
+    'selected_hits': [
+      for (final hit in _effectiveHits)
+        {
+          'passage': hit.passage,
+          'spans': [
+            for (final span in hit.spans) {'start': span.start, 'end': span.end},
+          ],
+        },
+    ],
+    'collocation_context': collocationContextJson(_metricContext!),
+    'dispersion': dispersionJson(_dispersion!),
+  };
 
   void _computeCa() {
     final scope = (_part, _structureTag);
@@ -306,8 +329,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
       if (_structureTag != null) 'structure': _structureTag,
       if (widget.query case final q? when q.trim().isNotEmpty) ...{
         'query': q,
-        'metric': _collocMetric.name,
+        'metric': _metricOption,
         'window': 5,
+        'min_freq': 1,
+        'limit': 25,
         'opportunity': 'token-context',
       },
       if (_showCa && _ca != null) ...{'ca': 'yes', 'ca_max_rows': 24, 'ca_max_columns': 60},
@@ -327,40 +352,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
       },
       if (_ocrWarning.hasWarning) 'ocr_warning': _ocrWarning.toJson(),
       if (widget.query case final q? when q.trim().isNotEmpty) 'query': q,
-      if (_metricCollocContext case final ctx?) ...{
-        'metric': _collocMetric.name,
-        'collocation_opportunity': 'token-context',
-        'collocation_population': {
-          'query_matches': ctx.queryMatches,
-          'excluded_node_tokens': ctx.excludedNodeTokens,
-          'eligible_tokens': ctx.eligibleTokens,
-          'context_tokens': ctx.contextTokens,
-          'background_tokens': ctx.eligibleTokens - ctx.contextTokens,
-        },
-        'collocations': [
-          for (final row in ctx.rows)
-            {
-              'word': row.score.word,
-              'cooccurrence': row.score.cooccurrence,
-              'corpus_freq': row.score.corpusFreq,
-              'log_dice': row.score.logDice,
-              'mi': row.score.mi,
-              'mi3': row.score.mi3,
-              't_score': row.score.tScore,
-              'll': row.score.logLikelihood,
-              'contingency': row.table.toJson(),
-            },
-        ],
-      },
-      if (_dispersion case final disp?)
-        'dispersion': {
-          'matches': disp.totalMatches,
-          'eligible_tokens': disp.totalWords,
-          'parts': disp.partsCount,
-          'parts_with_hits': disp.partsWithHits,
-          'juilland_d': disp.juillandD,
-          'gries_dp': disp.griesDP,
-        },
+      if (_metricContext case final ctx?)
+        ...() {
+          final exact = collocationContextJson(ctx);
+          final rows = exact.remove('rows');
+          return {
+            'metric': _metricOption,
+            'collocation_opportunity': 'token-context',
+            'collocation_population': exact,
+            'collocations': rows,
+          };
+        }(),
+      if (_dispersion case final disp?) 'dispersion': dispersionJson(disp),
       if (_showCa && _ca != null)
         'correspondence_analysis': {
           'eigenvalues': _ca!.eigenvalues,
@@ -438,9 +441,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   KwicConcordanceResult? _computeBrushedKwic(String term, Set<int>? allowed) {
     try {
-      final hits = _filterHits(Query.parse(term).run(_pack), allowed);
+      final hits = hitsInTokenScope(Query.parse(term).run(_pack), allowed);
       if (hits.isEmpty) return null;
-      return kwicFromHits(_pack, hits, sortBy: KwicSortKey.gdex, limit: 8);
+      return kwicFromHits(_pack, hits, allowedTokens: allowed, sortBy: KwicSortKey.gdex, limit: 8);
     } catch (_) {
       return null;
     }
@@ -928,10 +931,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
     }
 
     final others = _othersFor(ShelfScope.of(context).items);
-    final matches = hits == null ? null : _scopedHits.fold<int>(0, (n, h) => n + h.spans.length);
-    final maxRate = hits != null && _spread.isNotEmpty
-        ? _spread.map((p) => p.rate).reduce((a, b) => a > b ? a : b)
-        : 0.0;
+    final suppliedMatches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
+    final dispersion = _dispersion;
+    final spreadRows =
+        dispersion?.parts ?? const <({String part, int matches, int words, double per10k})>[];
+    final maxRate = spreadRows.fold<double>(0, (largest, p) => math.max(largest, p.per10k));
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
@@ -968,12 +972,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ? 'matrix ${_pack.info.id} unit=${_matrixUnit.name} weighting=${_matrixWeighting.name} format=csv'
                   : (_showKeyness && _keynessRefId != null)
                   ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
-                  : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
-              if (_part != null && !_showMatrix) cmd += ' part=$_part';
-              if (_structureTag != null) cmd += ' structure=$_structureTag';
-              if (!_showMatrix && !(_showKeyness && _keynessRefId != null) && _showCa) {
-                cmd += ' ca=yes ca_max_rows=24 ca_max_columns=60';
-              }
+                  : 'textometry ${_pack.info.id}${widget.query != null ? ' query=${jsonEncode(widget.query)}' : ''}';
               final terms = _showMatrix
                   ? _termsFor(_matrixUnit)
                   : (_showKeyness && _keynessRefId != null)
@@ -986,6 +985,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_matrixByPart) cmd += ' by_part=yes';
                 if (_matrixMinDocs != 1) cmd += ' min_docs=$_matrixMinDocs';
                 if (_matrixMaxDocs != null) cmd += ' max_docs=$_matrixMaxDocs';
+              } else if (!_showKeyness || _keynessRefId == null) {
+                if (_part != null) cmd += ' part=${jsonEncode(_part)}';
+                if (_structureTag != null) cmd += ' structure=${jsonEncode(_structureTag)}';
+                if (widget.query != null) {
+                  cmd += ' min_freq=1 limit=25 metric=$_metricOption window=5';
+                }
+                if (_showCa) cmd += ' ca=yes ca_max_rows=24 ca_max_columns=60';
               }
               unawaited(
                 Navigator.of(context).push(
@@ -1060,67 +1066,80 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               if (hits != null) ...[
-                if (_teiTags.isNotEmpty || _parts.isNotEmpty) ...[
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      if (_teiTags.isNotEmpty)
-                        DropdownMenu<String?>(
-                          key: ValueKey('tei $_structureTag'),
-                          label: const Text('TEI tag'),
-                          initialSelection: _structureTag,
-                          requestFocusOnTap: false,
-                          dropdownMenuEntries: [
-                            const DropdownMenuEntry(value: null, label: 'All text'),
-                            for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
-                          ],
-                          onSelected: (t) => setState(() {
-                            _structureTag = t;
-                            _count();
-                          }),
-                        ),
-                      if (_parts.isNotEmpty)
-                        DropdownMenu<String?>(
-                          key: ValueKey('part $_part'),
-                          label: Text(tr('Part')),
-                          initialSelection: _part,
-                          requestFocusOnTap: false,
-                          dropdownMenuEntries: [
-                            DropdownMenuEntry(value: null, label: tr('The whole text')),
-                            for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
-                          ],
-                          onSelected: (p) => setState(() {
-                            _part = p;
-                            _count();
-                          }),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                _Words(
-                  tr('Words that often stand near'),
-                  tr('Up to five words away, more often than chance would have it.'),
-                  _telling,
-                  info: info,
-                  onTap: _search,
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (_parts.isNotEmpty)
+                      DropdownMenu<String?>(
+                        key: ValueKey('hit-part $_part'),
+                        label: const Text('Part'),
+                        initialSelection: _part,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          const DropdownMenuEntry(value: null, label: 'All parts'),
+                          for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                        ],
+                        onSelected: (value) => setState(() {
+                          _part = value;
+                          _count();
+                        }),
+                      ),
+                    if (_teiTags.isNotEmpty)
+                      DropdownMenu<String?>(
+                        key: ValueKey('hit-tei $_structureTag'),
+                        label: const Text('TEI tag'),
+                        initialSelection: _structureTag,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          const DropdownMenuEntry(value: null, label: 'All text'),
+                          for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                        ],
+                        onSelected: (value) => setState(() {
+                          _structureTag = value;
+                          _count();
+                        }),
+                      ),
+                  ],
                 ),
-                if (_metricCollocs.isNotEmpty ||
-                    (_kwicBase != null && _kwicBase!.totalHits > 0)) ...[
+                if (dispersion != null)
+                  Text(
+                    'Scope: ${dispersion.totalMatches} of $suppliedMatches supplied matches · ${dispersion.totalWords} eligible tokens',
+                    key: const ValueKey('hit-scope-summary'),
+                  ),
+                if (dispersion != null)
+                  Text(
+                    'Juilland D ${dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${dispersion.griesDP.toStringAsFixed(2)}',
+                  ),
+                TextButton(
+                  onPressed: () {
+                    unawaited(
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: const JsonEncoder.withIndent('  ').convert(_hitStatisticsReceipt()),
+                        ),
+                      ),
+                    );
+                    ShelfScope.of(context).notices.say('Copied hit statistics JSON');
+                  },
+                  child: const Text('Copy hit statistics JSON'),
+                ),
+                const Text(
+                  'Uses supplied search hits. Console reruns the query; JSON preserves the exact selected offsets.',
+                ),
+                if (_metricContext != null || _kwicBase != null) ...[
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      if (_metricCollocs.isNotEmpty)
+                      if (_metricContext != null)
                         FilterChip(
                           label: const Text('Association metrics'),
                           selected: _showMetricCollocs,
                           onSelected: (v) => setState(() => _showMetricCollocs = v),
                         ),
-                      if (_kwicBase != null && _kwicBase!.totalHits > 0)
+                      if (_kwicBase != null)
                         FilterChip(
                           label: const Text('KWIC & dispersion'),
                           selected: _showKwic,
@@ -1130,6 +1149,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   if (_showKwic && _kwicBase != null) ...[
                     const SizedBox(height: 12),
+                    const Text(
+                      'KWIC displays surrounding document context, including text outside the selected scope.',
+                    ),
                     _KwicDispersionCard(
                       pack: _pack,
                       baseResult: _kwicBase!,
@@ -1145,11 +1167,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       },
                     ),
                   ],
-                  if (_showMetricCollocs && _metricCollocs.isNotEmpty) ...[
+                  if (_showMetricCollocs && _metricContext != null) ...[
                     const SizedBox(height: 12),
                     _Heading(
                       'Collocation association metrics',
-                      'Unique lexical tokens near the query versus the rest of the text; signed G² is descriptive.',
+                      'Unique eligible lexical tokens near the supplied hits versus the remaining selected text; signed G² is descriptive.',
                     ),
                     Wrap(
                       spacing: 8,
@@ -1172,7 +1194,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    for (final c in _metricCollocs.take(15))
+                    if (_metricCollocs.isEmpty)
+                      const Text('No candidates in the selected context.'),
+                    for (final c in _metricCollocs)
                       InkWell(
                         onTap: () => _search(c.word),
                         child: _Row(
@@ -1186,27 +1210,36 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                   ],
                 ],
-                if ((_spread.length > 1 || _dispersion != null) && _parts.isNotEmpty) ...[
+                if (!_showMetricCollocs)
+                  _Words(
+                    tr('Words that often stand near'),
+                    'Unique positions within five tokens; expected counts use the selected background.',
+                    _telling,
+                    info: info,
+                    onTap: _search,
+                  ),
+                if (dispersion != null) ...[
                   const SizedBox(height: 28),
                   _Heading(
                     tr('Where it is found'),
-                    '${tr('{0} times in all', [grouped(matches!)])}'
-                    '${_dispersion == null ? '' : ' · Juilland D ${_dispersion!.juillandD.toStringAsFixed(2)} · Gries DP ${_dispersion!.griesDP.toStringAsFixed(2)}'}',
+                    '${dispersion.totalMatches} matches · ${dispersion.totalWords} eligible tokens',
                   ),
-                  for (final p in _spread)
+                  if (spreadRows.length > 200)
+                    const Text('Showing the first 200 parts; JSON contains all parts.'),
+                  for (final p in spreadRows.take(200))
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _Row(
                           Text(_name(p.part)),
                           p.matches,
-                          tr('{0} in 10,000 words', [decimal(p.rate.toStringAsFixed(1))]),
+                          tr('{0} in 10,000 words', [decimal(p.per10k.toStringAsFixed(1))]),
                         ),
                         if (maxRate > 0)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: LinearProgressIndicator(
-                              value: (p.rate / maxRate).clamp(0.0, 1.0),
+                              value: (p.per10k / maxRate).clamp(0.0, 1.0),
                               minHeight: 4,
                             ),
                           ),

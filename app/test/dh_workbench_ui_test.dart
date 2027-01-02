@@ -138,8 +138,8 @@ void main() {
     (tester) async {
       final tei = importTei(
         '<TEI><text><body>'
-        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote><bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
-        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote><bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
+        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote> <bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
+        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote> <bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
         '<div type="textpart" n="3"><p n="1">pax vobis verbum veritatis.</p></div>'
         '</body></text></TEI>',
         info('tei-stat', 'la', 'TEI Study'),
@@ -182,8 +182,10 @@ void main() {
         findsOneWidget,
       );
 
-      // Hit dispersion + collocation metric switcher.
-      final hits = Query.parse('verbum').run(pack);
+      // Supply only a subset of the search results, not every query hit.
+      final allHits = Query.parse('verbum').run(pack);
+      expect(allHits.length, 3);
+      final hits = [allHits.first, allHits.last];
       await _pumpPage(
         tester,
         shelf,
@@ -191,9 +193,67 @@ void main() {
       );
       expect(find.textContaining('Juilland D'), findsOneWidget);
       expect(find.textContaining('Gries DP'), findsOneWidget);
+      expect(find.textContaining('Scope: 2 of 2 supplied matches'), findsOneWidget);
+      final hitSelector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('hit-tei null')),
+      );
+      hitSelector.onSelected!('quote');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Scope: 1 of 2 supplied matches'), findsOneWidget);
+      final allowed = SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet();
+      final selected = hitsInTokenScope(hits, allowed);
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      final copy = tester.widget<TextButton>(
+        find.widgetWithText(TextButton, 'Copy hit statistics JSON'),
+      );
+      copy.onPressed!();
+      await tester.pumpAndSettle();
+      final receipt = jsonDecode(copied!) as Map<String, dynamic>;
+      expect(receipt['source_match_count'], 2);
+      expect(receipt['scope'], {'part': null, 'structure': 'quote'});
+      expect(receipt['selected_hits'], [
+        {
+          'passage': selected.single.passage,
+          'spans': [
+            for (final span in selected.single.spans) {'start': span.start, 'end': span.end},
+          ],
+        },
+      ]);
+      expect(
+        receipt['collocation_context'],
+        collocationContextJson(
+          collocationContextFromHits(
+            {pack: selected},
+            tokenScope: {pack: allowed},
+            minFreq: 1,
+            limit: 25,
+          ),
+        ),
+      );
+      expect(
+        receipt['dispersion'],
+        dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed)),
+      );
       await tester.tap(find.text('Association metrics'));
       await tester.pumpAndSettle();
       expect(find.text('Collocation association metrics'), findsOneWidget);
+      final partSelector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('hit-part null')),
+      );
+      partSelector.onSelected!(pack.parts.last);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Scope: 0 of 2 supplied matches · 0 eligible tokens'),
+        findsOneWidget,
+      );
+      expect(find.text('No candidates in the selected context.'), findsOneWidget);
+
       expect(tester.takeException(), isNull);
     },
   );
@@ -203,8 +263,8 @@ void main() {
     (tester) async {
       final tei = importTei(
         '<TEI><text><body>'
-        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote><bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
-        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote><bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
+        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote> <bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
+        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote> <bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
         '<div type="textpart" n="3"><p n="1">pax vobis verbum veritatis.</p></div>'
         '</body></text></TEI>',
         info('tei-scope', 'la', 'TEI Scoped Study'),
@@ -231,19 +291,28 @@ void main() {
         StatisticsPage(key: const ValueKey('scoped-hits'), pack: pack, query: 'verbum', hits: hits),
       );
 
-      // Unscoped hits cover all 3 occurrences across all 3 parts.
-      expect(find.textContaining('3 times in all'), findsOneWidget);
+      // Unscoped hits cover all 3 supplied occurrences across all 3 parts.
+      expect(find.textContaining('Scope: 3 of 3 supplied matches'), findsOneWidget);
       await tester.tap(find.text('Association metrics'));
       await tester.pumpAndSettle();
-      expect(find.text('veritatis'), findsWidgets);
+      await tester.tap(find.text('Copy collocation JSON receipt'));
+      await tester.pumpAndSettle();
+      final unscopedDoc = jsonDecode(copied!) as Map<String, Object?>;
+      final unscopedWords = ((unscopedDoc['collocations'] as List).cast<Map<String, Object?>>())
+          .map((c) => c['word'])
+          .toList();
+      expect(unscopedWords, contains('veritatis'));
 
       // Select TEI <quote>: collocations and dispersion must restrict to quote tokens only.
-      final selector = tester.widget<DropdownMenu<String?>>(find.byKey(const ValueKey('tei null')));
+      copied = null;
+      final selector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('hit-tei null')),
+      );
       selector.onSelected!('quote');
       await tester.pumpAndSettle();
 
       final expectedDisp = computeDispersion(pack, hits, allowedTokens: quoteTokens);
-      expect(find.textContaining('2 times in all'), findsOneWidget);
+      expect(find.textContaining('Scope: 2 of 3 supplied matches'), findsOneWidget);
       expect(
         find.textContaining('Juilland D ${expectedDisp.juillandD.toStringAsFixed(2)}'),
         findsOneWidget,
@@ -269,6 +338,7 @@ void main() {
       expect(pop['query_matches'], 2);
       final colls = (receiptDoc['collocations'] as List).cast<Map<String, Object?>>();
       expect(colls.map((c) => c['word']), isNot(contains('veritatis')));
+      expect(colls.map((c) => c['word']), contains('principio'));
       expect(colls.every((c) => c['contingency'] is Map), isTrue);
 
       // Also check CA JSON receipt in non-hit mode under TEI <quote> scope.

@@ -25,6 +25,30 @@ void main() {
   final library = MemoryLibrary([target, reference]);
   Future<Json> run(String name, Json args, [MemoryLibrary? lib]) =>
       commands.singleWhere((c) => c.name == name).call(lib ?? library, args);
+  test('textometry exports the exact token-context and dispersion populations', () async {
+    final query = Query.parse('light');
+    final hits = query.run(target);
+    final expected = collocationContextJson(
+      collocationContextFromHits({target: hits}, minFreq: 1, limit: 25),
+    );
+    final result = await run('textometry', {
+      'text': 'target',
+      'query': 'light',
+      'min_freq': 1,
+      'limit': 25,
+    });
+    final rows = expected.remove('rows');
+    expect(result['collocations'], rows);
+    expect(result['collocation_population'], expected);
+    expect(result['dispersion'], dispersionJson(computeDispersion(target, hits)));
+    expect((result['collocations'] as List).cast<Json>().map((r) => r['word']), contains('and'));
+    final defaults = await run('textometry', {'text': 'target', 'query': 'light'});
+    expect(
+      (defaults['collocations'] as List).cast<Json>().map((r) => r['word']),
+      isNot(contains('and')),
+    );
+  });
+
   test(
     'keyness automatic reference excludes target; exact input digests and terms recorded',
     () async {
