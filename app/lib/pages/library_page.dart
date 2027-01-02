@@ -26,6 +26,7 @@ import 'import_page.dart';
 import 'lookup_page.dart';
 import 'marks_page.dart';
 import 'medieval_sources_page.dart';
+import 'quran_home_page.dart';
 import 'reader_page.dart';
 import 'search_all_page.dart';
 import 'sessions_page.dart';
@@ -331,6 +332,13 @@ class _LibraryPageState extends State<LibraryPage> {
             .toLowerCase()
             .contains(q.toLowerCase());
     final otherTexts = snap.otherTexts;
+    final quranHome = TextButton.icon(
+      icon: const Icon(Icons.format_list_numbered, size: 20),
+      label: Text(tr('Quran by sura')),
+      onPressed: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const QuranHomePage())),
+    );
     final browse = LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -449,9 +457,12 @@ class _LibraryPageState extends State<LibraryPage> {
               title: Text(label),
               leading: const Icon(Icons.menu_book_outlined),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      key == 'quran' ? const QuranHomePage() : ScriptureSources(type: key),
+                ),
+              ),
             ),
           if (allTexts.isNotEmpty)
             ListTile(
@@ -484,10 +495,16 @@ class _LibraryPageState extends State<LibraryPage> {
             leading: const Icon(Icons.explore_outlined),
             title: Text(tr('Browse')),
             subtitle: Text(tr('Religious scriptures and sources')),
-            children: [browse, ...offers],
+            children: [quranHome, browse, ...offers],
           )
         else if (q.isEmpty) ...[
-          SectionTitle(tr('Browse')),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: SectionTitle(tr('Browse'))),
+              Flexible(flex: 2, child: quranHome),
+            ],
+          ),
           browse,
           ...offers,
         ],
@@ -1073,6 +1090,19 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         }
       }
       if (rows.isEmpty) continue;
+      if (type == 'quran' && widget.type == null) {
+        rows.insert(
+          0,
+          ListTile(
+            leading: const Icon(Icons.format_list_numbered),
+            title: Text(tr('Quran by sura')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const QuranHomePage())),
+          ),
+        );
+      }
       if (widget.type != null) {
         groups.addAll(rows);
       } else {
