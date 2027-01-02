@@ -2,13 +2,13 @@
 
 CrispFolio is an open-source reader and research environment for historical texts. You can compare editions, consult dictionaries, search annotated corpora and prepare critical editions. The reader runs in a browser and on desktop and mobile devices. The `folio` command line and a local MCP server support repeatable analyses.
 
-[Open the reader](https://crispstrobe.github.io/CrispFolio/) · [Browser exercises](docs/TRY_IT.md) · [Documentation](docs/README.md) · [Releases](https://github.com/CrispStrobe/CrispFolio/releases)
+[Open the reader](https://crispstrobe.github.io/CrispFolio/) · [Browser exercises](docs/TRY_IT.md) · [Research cookbook](docs/RESEARCH_COOKBOOK.md) · [Documentation](docs/README.md) · [Releases](https://github.com/CrispStrobe/CrispFolio/releases)
 
 [Quran research tools](docs/QURAN_WORKBENCH.md) · [Cross-tradition reception](docs/INTERTEXT_RECEPTION.md)
 
 ## Quick Start
 
-**Which vowel signs belong to the edition?** Open *Al-Siyāsa (attributed)* in **Texts**. In **Display**, toggle **Classical prose vowels by the font**. Compare the second passage before and after the change. To examine a different kind of evidence, select الرحمن in the first passage and inspect [CrispNLP's proposed syntax](docs/TRY_IT.md#2-arabic-syntax).
+**Which vowel signs belong to the edition?** Use the [Arabic practice file](docs/TRY_IT.md#prepare-the-arabic-example) or open *Al-Siyāsa (attributed)* if installed. In **Display**, toggle **Classical prose vowels by the font**. Compare the second passage before and after the change. To examine a different kind of evidence, select الرحمن in the first passage and inspect [CrispNLP's proposed syntax](docs/TRY_IT.md#2-arabic-syntax).
 
 **How often does λόγος occur?** In **Texts**, filter for `sblgnt` and download *Novum Testamentum Graece*. Compare `lemma:λόγος` with `text=λόγος` in **Search**. [The Greek exercises](docs/TRY_IT.md#3-greek-lemma-search) explain why Matthew 5:32 appears in only one set of results.
 

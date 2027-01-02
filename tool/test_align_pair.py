@@ -235,6 +235,38 @@ class AlignPairTest(unittest.TestCase):
         covered_tgt = [s["ref"] for u in p_units for s in u["target"]]
         self.assertEqual(covered_tgt, [str(j + 1) for j in range(120)])
 
+    def test_gmh_stemming_and_anchored_sections(self) -> None:
+        self.assertTrue(ap.is_stopword("daz", "gmh"))
+        self.assertEqual(ap.stem_token("abegescheidenheit", "gmh"), "abegescheiden")
+        src = {
+            "info": {"id": "eckhart.gmh", "language": "gmh", "revision": "r1", "tokenCount": 12},
+            "passages": [
+                {"ref": "1", "tokens": ["Unmatched", "sermon", "intro"], "after": [" ", " ", "."]},
+                {"ref": "2", "tokens": ["Diu", "sêle", "ist", "ein", "bilde", "gotes"], "after": [" ", " ", " ", " ", " ", "."]},
+                {"ref": "3", "tokens": ["Von", "der", "wârheit"], "after": [" ", " ", "."]},
+            ],
+        }
+        tgt = {
+            "info": {"id": "eckhart.de", "language": "de", "revision": "r2", "tokenCount": 9},
+            "passages": [
+                {"ref": "1", "tokens": ["Die", "Seele", "ist", "ein", "Bild", "Gottes"], "after": [" ", " ", " ", " ", " ", "."]},
+                {"ref": "2", "tokens": ["Von", "der", "Wahrheit"], "after": [" ", " ", "."]},
+            ],
+        }
+        doc, receipt = ap.align_packs(
+            src,
+            tgt,
+            ap.TerminologyIndex(None),
+            ap.DenseEncoder("none"),
+            anchored_sections=[([1, 2], [0, 1])],
+        )
+        self.assertEqual(receipt["paragraphUnitsAligned"], 2)
+        self.assertEqual(receipt["paragraphUnitsUnaligned"], 1)
+        p_units = [u for u in doc["units"] if u["granularity"] == "paragraph"]
+        unmatched = [u for u in p_units if u["source"] == [{"ref": "1"}]]
+        self.assertEqual(len(unmatched), 1)
+        self.assertEqual(unmatched[0]["target"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

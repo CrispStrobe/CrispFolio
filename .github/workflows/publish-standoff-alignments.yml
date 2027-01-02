@@ -10,6 +10,10 @@ on:
         description: 'Optional comma-separated subset of pair IDs'
         required: false
         default: ''
+      lane:
+        description: 'Roadmap lane label for HF commit & audit receipt'
+        required: false
+        default: 'PAIR-07'
 permissions:
   contents: read
 concurrency:
@@ -39,13 +43,13 @@ jobs:
           python -m pip install sentence-transformers
       - name: Run Python and Dart stand-off alignment tests
         run: |
-          python -m unittest tool/test_align_pair.py
+          python -m unittest tool/test_align_pair.py tool/test_align_eckhart_cusa.py
           dart test packages/folio_core/test/standoff_alignment_test.dart
       - name: Build, verify 4 reader modes, and publish stand-off alignments to HF
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          ARGS="--encoder ${{ inputs.encoder || 'e5' }} --publish"
+          ARGS="--encoder ${{ inputs.encoder || 'e5' }} --lane ${{ inputs.lane || 'PAIR-07' }} --publish"
           if [ -n "${{ inputs.only }}" ]; then
             ARGS="$ARGS --only ${{ inputs.only }}"
           fi
