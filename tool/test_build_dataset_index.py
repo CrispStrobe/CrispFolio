@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from build_dataset_index import (additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
-                                 reader_gap_ledger, reader_rows, reviewed_openiti)
+                                 reader_gap_ledger, reader_rows, reviewed_openiti, work_gaps, legacy_latin_matches)
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -23,6 +23,36 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertCountEqual([row["reason"] for row in issues], [
             "duplicate-variant", "duplicate-path", "variant-without-source",
             "variant-without-work", "reader-path-outside-index", "conflicting-reader-paths"])
+
+    def test_work_holds_do_not_double_count_missing_editions(self):
+        authors = [{"id": "a"}]
+        works = [{"id": "a/" + w} for w in ("empty", "held", "readable")]
+        variants = [dict(id=w + ext, author="a", work=w, path=w + ext)
+                    for w in ("held", "readable") for ext in (".pdf", ".txt")]
+        ledger = [dict(path=v["path"], status=status) for v, status in zip(variants, (
+            "facsimile-needs-text", "rights-not-admitted", "facsimile-with-reader", "reader-mapped"))]
+        reader = [("en", "one\ten\t1\tA\tB\tE\treadable.txt|pin")]
+        gaps = list(work_gaps(compact_catalog(authors, works, variants, reader, "a"*40, ledger=ledger)))
+        self.assertEqual([(g["id"], g["status"]) for g in gaps],
+                         [("a/empty", "no-variants"), ("a/held", "multiple-holds")])
+        self.assertEqual(len(gaps[1]["variants"]), 2)
+
+    def test_mime_formats_require_compatible_payloads(self):
+        self.assertEqual(dataset_parser(dict(format="text/plain", path="book.txt")), "plain")
+        self.assertIsNone(dataset_parser(dict(format="text/plain", path="book.xml")))
+        self.assertIsNone(dataset_parser(dict(format="text/plain", path="book-wikitext.txt")))
+        tei = dict(format="application/tei+xml", path="a87711.xml", quality="proofread-tei")
+        self.assertEqual(dataset_parser(tei), "tei-cited")
+        self.assertIsNone(dataset_parser(dict(tei, path="a87711.html")))
+        self.assertIsNone(dataset_parser(dict(tei, quality="unknown")))
+
+    def test_legacy_latin_exact_identity(self):
+        v = dict(author="archipoeta", work="archipoeta-carmina", language="la",
+                 source="latin-library-extra", path="latin-library-extra/archipoeta-carmina.txt",
+                 sha256="f6dc2d7bc38929cb6e6ef3389b0cf66dc9e98317fbdf5863bc90b1e234ea8203")
+        self.assertTrue(legacy_latin_matches(v))
+        for field in v:
+            self.assertFalse(legacy_latin_matches(dict(v, **{field: "other"})), field)
 
     def test_exact_dispatcher_shards_and_path_mapping(self):
         with tempfile.TemporaryDirectory() as folder:

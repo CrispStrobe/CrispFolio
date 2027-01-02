@@ -203,6 +203,18 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
             "works": rows}
 
 
+def work_gaps(catalog):
+    """Count each inaccessible work once, retaining all variant holds."""
+    for wid, _, author, title, variants in catalog["works"]:
+        if any(v[6] and v[8] == "reader-mapped" for v in variants):
+            continue
+        reasons = sorted({v[8] for v in variants})
+        yield {"id": wid, "author": author, "title": title,
+               "status": ("no-variants" if not reasons else
+                          reasons[0] if len(reasons) == 1 else "multiple-holds"),
+               "variants": [{"id": v[0], "path": v[1], "status": v[8]} for v in variants]}
+
+
 # Only licenses supported for this generic distribution lane. Legacy
 # public_domain is the exact historical registry spelling, not a rights guess.
 FALLBACK_LICENCES = {
@@ -228,6 +240,10 @@ def effective_format(v):
     filename must all agree. Keep source records and payload hashes unchanged.
     """
     form = str(v.get("format") or "").lower()
+    if form == "text/plain" and (v.get("path") or "").endswith(".txt"):
+        return "txt"
+    if form == "application/tei+xml" and (v.get("path") or "").endswith(".xml"):
+        return "tei"
     if (form == "txt" and v.get("source") == "eebo-tcp"
             and re.search(r"/[a-z]{2,3}-[abn]\d+\.xml$", v.get("path") or "", re.I)
             and "tei p5 xml" in str(v.get("quality") or "").lower()):
@@ -360,6 +376,9 @@ def dataset_parser(v):
         if source == "project-gutenberg" or source.startswith("project-gutenberg-"):
             return "gutenberg"
         return "plain"
+    if (form == "tei" and v.get("format") == "application/tei+xml"
+            and quality == "proofread-tei"):
+        return "tei-cited"
     if legacy_tei_spec(v):
         return "tei-cited"
     if form in {"tei", "xml", "gz", "gzip", "xml.gz", "tei.gz"}:
@@ -375,6 +394,20 @@ def dataset_parser(v):
             and "transcription" in quality):
         return "sefaria"
     return None
+
+
+# Public-domain texts checked against dataset revision 8345f169. Only these
+# files predate the normal authors/<id>/works/<work>/<source>/ layout here.
+LATIN_EXTRA = {
+    ("archipoeta", "archipoeta-carmina"): "f6dc2d7bc38929cb6e6ef3389b0cf66dc9e98317fbdf5863bc90b1e234ea8203",
+    ("miscellanea-carminum", "miscellanea-carminum"): "4cf35b6e8cd25eec495aa9f0339697e2c5254f77b7bda594c0646ec6b1bf7751",
+}
+
+
+def legacy_latin_matches(v):
+    return (v.get("source") == "latin-library-extra" and v.get("language") == "la"
+            and v.get("path") == f"latin-library-extra/{v['work']}.txt"
+            and v.get("sha256") == LATIN_EXTRA.get((v["author"], v["work"]), ""))
 
 
 def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path, reviewed):
@@ -410,7 +443,7 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
             and not re.search(r"[|\x00-\x20]", path) and ".." not in path.split("/")):
         return "unsupported-language-or-path", parser, licence
     if not path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/"):
-        if not legacy_tei_source_matches(v, source):
+        if not (legacy_tei_source_matches(v, source) or legacy_latin_matches(v)):
             return "unsupported-language-or-path", parser, licence
     if parser is None:
         return "unsupported-format", parser, licence
@@ -553,6 +586,15 @@ def build(site, commit, revision):
     catalog["counts"]["reviewCounts"] = dict(Counter(i["reason"] for i in issues))
     (target / "review.json").write_text(json.dumps({
         "revision": revision, "issues": issues}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    gaps = list(work_gaps(catalog))
+    counts = catalog["counts"]
+    if len(gaps) + counts["worksWithReader"] != counts["works"]:
+        raise ValueError("Work coverage does not reconcile")
+    counts["worksWithoutReader"] = len(gaps)
+    counts["workGapCounts"] = dict(Counter(row["status"] for row in gaps))
+    (target / "work-gaps.json").write_text(json.dumps({
+        "revision": revision, "readerCommit": commit, "works": gaps},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     index_data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":")).encode()
     (target / "catalog.json").write_bytes(index_data)
     (target / "reader-gaps.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in ledger if r["status"] != "reader-mapped"), encoding="utf-8")
